@@ -1,0 +1,21 @@
+/* Peetri Pizza 18.16 */
+/* 3 — today's number without the date */
+html body .pp1914-num.pp1916-today>small{display:none!important}
+/* 1 — Väljastus groups */
+html body #pp155-station-list#pp155-station-list.pp1916-grouped{display:flex!important;flex-direction:column!important}
+html body #pp155-station-list.pp1916-grouped>*{order:0}
+html body #pp155-station-list.pp1916-grouped>.pp155-station-order.pp1916-k{order:2}
+html body #pp155-station-list.pp1916-grouped>.pp155-empty{order:3}
+html body #pp155-station-list .pp155-station-order.pp1916-first{position:relative;margin-top:34px!important}
+html body #pp155-station-list .pp155-station-order.pp1916-first::before{content:"KLIENT TULEB";position:absolute;left:2px;top:-26px;font-size:14px;font-weight:900;line-height:1;letter-spacing:.06em;color:#3c4a42}
+html body #pp155-station-list .pp155-station-order.pp1916-first.pp1916-k::before{content:"KULLER";color:#1d4f91}
+/* 6 — empty Väljastus: big and calm */
+html body #pp155-station-list .pp155-empty{font-size:24px!important;font-weight:900!important;color:#1e6b43!important;text-align:center!important;padding:36px 12px!important}
+html body #pp155-station-list .pp155-empty::before{content:"✓ ";}
+/* 5 — ready card wait colours */
+html body #ordersPage#ordersPage .pp112-done-card.pp1916-w0 :is(.pp1730-wait,.pp154-pickup-tag){color:#5d6b63!important}
+html body #ordersPage#ordersPage .pp112-done-card.pp1916-w30 :is(.pp1730-wait,.pp154-pickup-tag){color:#a05a00!important}
+html body #ordersPage#ordersPage .pp112-done-card.pp1916-w60 :is(.pp1730-wait,.pp154-pickup-tag){color:#b3261e!important}
+/* 2 — dough: same as last order */
+#pp1916-same{display:block;width:100%;min-height:48px;margin:0 0 12px;border:2px solid #1e6b43;border-radius:12px;background:#fff;color:#1e6b43;font-size:16px;font-weight:800;cursor:pointer}
+#pp1916-same[hidden]{display:none}
