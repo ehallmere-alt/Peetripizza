@@ -2,8 +2,9 @@
 /**
  * v18.22 print hub: a tablet sends a ticket, the kitchen computer (Chrome with --kiosk-printing) prints it.
  * One queue per pizzeria (session pizzeria id). Only logged-in kitchen devices can use it.
- * A job keeps the ticket data only until it is printed or 30 minutes old; then only id/number/state stay for 10 minutes.
- * The customer phone is part of the ticket (kitchen only) and is never written to logs. Nothing is sent to peetripizza.ee.
+ * A job keeps ticket data only until its print submission is acknowledged, needs operator review, or 30 minutes elapse.
+ * The customer phone is part of the ticket (kitchen only) and is never written to logs.
+ * v18.23: no automatic retries after a job has been handed out; uncertain jobs become needs_review. Nothing is sent to peetripizza.ee.
  */
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
@@ -45,8 +46,9 @@ foreach($state['jobs'] as $j){
  if(!is_array($j)||!is_string($j['id']??null))continue;
  $age=$now-(int)($j['at']??0);
  if($age>2400)continue;
- if($age>1800||in_array($j['state']??'',['printed','failed'],true))unset($j['details']);
+ if($age>1800||in_array($j['state']??'',['printed','submitted','failed','needs_review'],true))unset($j['details']);
  if(($j['state']??'')==='queued'&&$age>1800)$j['state']='expired';
+ if(($j['state']??'')==='sent'&&$now-(int)($j['sent_at']??0)>90){$j['state']='needs_review';unset($j['details']);}
  $jobs[]=$j;
 }
 $state['jobs']=array_slice($jobs,-60);
@@ -65,7 +67,7 @@ function pp1822_str($v,int $max,string $re='/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*
  return mb_substr($s,0,$max);
 }
 if($method==='GET'){
- pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'']);
+ pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'needs_review'=>count(array_filter($state['jobs'],static fn($j)=>($j['state']??'')==='needs_review')),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'']);
 }
 $in=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($in))pp1822_reply(422,['ok'=>false,'error'=>'invalid_json']);
@@ -104,8 +106,8 @@ if($action==='next'){
  foreach($state['jobs'] as $i=>$j){
   $st=$j['state']??'';
   if(!isset($j['details']))continue;
-  // A job handed out but not reported back in 90 s goes out again (at most 3 times).
-  if($st==='queued'||($st==='sent'&&$now-(int)($j['sent_at']??0)>90&&(int)($j['tries']??0)<3)){$pick=$i;break;}
+  // v18.23: never auto-resubmit a job after it was handed to a device. The browser may have printed before losing the acknowledgement.
+  if($st==='queued'){$pick=$i;break;}
  }
  $out=null;
  if($pick!==null){
@@ -119,7 +121,7 @@ if($action==='done'){
  $jid=$in['job']??'';
  if(!is_string($jid)||!preg_match('/^[a-f0-9]{16}$/D',$jid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_job']);
  $found=false;
- foreach($state['jobs'] as $i=>$j){if(($j['id']??'')===$jid){$state['jobs'][$i]['state']=!empty($in['printed'])?'printed':'failed';$state['jobs'][$i]['done_at']=$now;unset($state['jobs'][$i]['details']);$found=true;break;}}
+ foreach($state['jobs'] as $i=>$j){if(($j['id']??'')===$jid&&in_array($j['state']??'',['sent','needs_review'],true)){$state['jobs'][$i]['state']=!empty($in['printed'])?'submitted':'failed';$state['jobs'][$i]['done_at']=$now;unset($state['jobs'][$i]['details']);$found=true;break;}}
  if(!$found)pp1822_reply(404,['ok'=>false,'error'=>'not_found']);
  pp1822_save($file,$state);
  pp1822_reply(200,['ok'=>true]);
