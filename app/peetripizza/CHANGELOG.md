@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.25.0 — 2026-11-29 (Smart Order Check, review-only)
+- Owner selected #2 "Smart Order Check": before kitchen-side `Üle antud` (both the ready-order card and Väljastus station) a compact order checklist opens, showing the actual ready-card product lines and quantities, a packing/serving check, and a highlighted warning for special items or swaps. Every row must be checked before handover can proceed.
+- This intercepts only the existing handover click. The current authenticated `api/pickup.php` workflow remains the sole writer. `Tühista` is unaffected; the main kitchen screen and other modules are unchanged.
+- Checks are ephemeral on this browser and apply to a single handover only: no customer or checklist data are stored or sent, and re-opening requires a new check. If the order contents change mid-check, handover is blocked and the list must be reviewed again.
+- No server-side enforcement or cross-device audit in this first phase. UI tests on the real tablet/PC still required before deployment. Independent draft PR based on 18.22 main; sequencing with proposed 18.23/18.24 Print Hub PRs must be reconciled before merging.
+
+
 ## 18.22.0 — 2026-11-29
 - Owner: "а если я на планшете, то как там печатать?" The POS-58 is on USB at the kitchen PC (Chrome with `--kiosk-printing`). New print hub: Seaded → Printer has two switches per device: "See arvuti on köögi printer" (PC: takes tickets from the pizzeria's queue every 3 s and prints them silently with the same 18.21 ticket) and "Prindi köögi arvutis" (tablet: "Prindi" on the card and in the order window sends the ticket to the queue; toast "Saadetud köögi printerisse", or a warning when the PC has not been seen for 30 s). Both off = printing as before.
 - New `api/print-queue-v1822.php` (login + CSRF, one queue per pizzeria in `private_data/print-queue-<id>.json`, ticket data deleted when printed or after 30 min, a job not reported back in 90 s goes out again, max 3 tries, max 30 waiting, same order twice in 5 s = one job). New `assets/print-hub-v1822.js/.css`. `print-monitor-v1714.js`: no "kas tšekk tuli välja?" bar on the PC for hub tickets. Auto print is unchanged (still prints on the device where it is switched on). Late loader cache key 18.22.0.
