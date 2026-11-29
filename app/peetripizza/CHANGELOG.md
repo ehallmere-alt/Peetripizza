@@ -1,5 +1,8 @@
 # Changelog
 
+## 18.21.0 — 2026-11-29
+- Owner: "распечатал сам, но окно вылезло всеравно" (Chrome on the kitchen PC runs with `--kiosk-printing`, so the print itself is silent). The ticket is now printed from a hidden frame inside the page instead of a pop-up window (`print-v169.js` `print()`); the frame is removed after printing. The pop-up stays only as a fallback. Print log, "Juba prinditud" question and auto-print are unchanged. Late loader cache key 18.21.0.
+
 ## 18.20.0 — 2026-11-29
 - Owner (photo of a DEMO ticket): "где добавка juustuäär, пицца тонкой не может быть, только толстая". DEMO order Jaan: Pepperoni (family) now `Põhi: thick` (was thin with juustuäär). DEMO orders already saved on a tablet by 18.18/18.19 are fixed on load (any DEMO item with juustuäär and thin/whole grain dough becomes thick). DEMO data only; LIVE orders are shown as the site sends them. app-core cache key 18.20.0.
 - Owner (photo of a real LIVE ticket): site's "Äär: Cheese" is shown as "Juustuäär" (card and ticket; the card hid the bare "Cheese" chip before); thick dough is called "panni" ("suur · panni"); the ticket prints the same ready time as the card (`orderDeadline` of the card's order, was the raw site time); sauces and drinks added to a pizza ("Lisandid: Garlic dipsauce") are printed as their own line under LISAKS. Late loader cache key 18.20.0.
