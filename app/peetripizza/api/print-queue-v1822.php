@@ -4,7 +4,8 @@
  * One queue per pizzeria (session pizzeria id). Only logged-in kitchen devices can use it.
  * A job keeps ticket data only until its print submission is acknowledged, needs operator review, or 30 minutes elapse.
  * The customer phone is part of the ticket (kitchen only) and is never written to logs.
- * v18.23: no automatic retries after a job has been handed out; uncertain jobs become needs_review. Nothing is sent to peetripizza.ee.
+ * v18.23: no automatic retries after a job has been handed out; uncertain jobs become needs_review.
+ * v18.24: one auto job per order per location with a 24-hour non-sensitive tombstone. Nothing is sent to peetripizza.ee.
  */
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
@@ -45,7 +46,8 @@ $jobs=[];
 foreach($state['jobs'] as $j){
  if(!is_array($j)||!is_string($j['id']??null))continue;
  $age=$now-(int)($j['at']??0);
- if($age>2400)continue;
+ // Keep non-sensitive tombstones for accepted auto jobs for 24 h to prevent double printing across tablets.
+ if($age>((($j['kind']??'')==='auto')?86400:2400))continue;
  if($age>1800||in_array($j['state']??'',['printed','submitted','failed','needs_review'],true))unset($j['details']);
  if(($j['state']??'')==='queued'&&$age>1800)$j['state']='expired';
  if(($j['state']??'')==='sent'&&$now-(int)($j['sent_at']??0)>90){$j['state']='needs_review';unset($j['details']);}
@@ -75,7 +77,7 @@ $action=$in['action']??'';
 if($action==='enqueue'){
  $d=$in['details']??null;$kind=$in['kind']??'manual';
  if(!is_array($d))pp1822_reply(422,['ok'=>false,'error'=>'invalid_details']);
- if(!in_array($kind,['manual','copy','retry'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
+ if(!in_array($kind,['manual','copy','retry','auto'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
  $oid=$d['id']??'';
  if(!is_string($oid)||!preg_match('/^(?:live-[a-f0-9]{24}|demo-[a-z0-9-]{1,24})$/D',$oid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_order']);
  $items=[];
@@ -90,6 +92,10 @@ if($action==='enqueue'){
   'dineIn'=>!empty($d['dineIn']),'serving'=>pp1822_str($d['serving']??'',20,'/^[A-Za-z_-]*$/'),
   'payment'=>pp1822_str($d['payment']??'',40),'note'=>pp1822_str($d['note']??'',500,'/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$/u'),
   'created'=>max(0,(int)($d['created']??0)),'deadline'=>max(0,(int)($d['deadline']??0))];
+ // A previously accepted automatic job is a permanent no-repeat claim within the retention window.
+ if($kind==='auto')foreach($state['jobs'] as $j){
+  if(($j['order']??'')===$oid&&($j['kind']??'')==='auto')pp1822_reply(200,['ok'=>true,'job'=>$j['id'],'duplicate'=>true,'state'=>$j['state']??'unknown','station_seen_ago'=>pp1822_station_age($state['station'],$now)]);
+ }
  $active=array_filter($state['jobs'],static fn($j)=>in_array($j['state']??'',['queued','sent'],true));
  if(count($active)>=30)pp1822_reply(429,['ok'=>false,'error'=>'queue_full']);
  // The same order sent twice within 5 s is one press, not two tickets.
