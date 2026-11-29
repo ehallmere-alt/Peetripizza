@@ -9,6 +9,17 @@ Python standard library only; no packages, network, web server, API keys, or cre
 
 `print_demo_gui.py` is a standard-library Tkinter window for Windows. It displays the fixed 58-mm demo receipt, permits setting the installed Windows queue name (default `POS-58`), and asks for an explicit confirmation before submitting **one** demo job. No downloads, installers, background services or credentials are supplied; this is source in GitHub only. It has **not** been tested on the owner's PC or physical printer.
 
+## Offline acceptance queue prototype (uninstalled)
+
+`offline_queue_gui.py` adds three **hard-coded** demonstration orders and a local SQLite record under the Windows user profile. It requires explicit opt-in for physical DEMO printing (off on every program start). Once enabled, clicking **Võta vastu** submits the corresponding DEMO receipt to POS-58 without a Windows dialog.
+
+- **Only demo jobs**, no real order ingestion, APIs, network traffic or background services.
+- The SQLite record is written **before** the call to the Windows spooler. After a crash or uncertain failure, it will not silently print again. These cases require manual investigation.
+- "Submitted" means accepted by the Windows print spooler **not** proof of physical paper output.
+- No UI in this prototype to delete/retry/reset queue entries. Avoid unsafe duplicate prints.
+- `test_offline_queue_gui.py` contains offline tests for the acceptance record, restart behavior and ticket width.
+- The Windows print flow has **not** yet been physically tested by the owner. This is source code only; nothing was installed.
+
 ## Behavior
 
 - Default execution is safe preview, **no physical print**.
