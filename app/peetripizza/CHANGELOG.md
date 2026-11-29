@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.23.0 — 2026-11-29
+- Smart Print safety patch, staged for review only: the Print Hub server no longer automatically redispatches an order once it has been handed to the kitchen browser. A job with an uncertain result after 90 s becomes `needs_review` and loses its customer ticket payload rather than risking another physical print.
+- Status panel displays waiting and review-needed counts for this pizzeria. Browser submission is explicitly distinguished from confirmed paper output. Kitchen tab pauses polling when hidden.
+- The confirmed existing manual print flow is unchanged; auto-print after `Võta vastu` remains **disabled/not implemented** until operator-tested acceptance integration. No external Peetri Pizza API write, Wolt or Bolt integration.
+
+
 ## 18.22.0 — 2026-11-29
 - Owner: "а если я на планшете, то как там печатать?" The POS-58 is on USB at the kitchen PC (Chrome with `--kiosk-printing`). New print hub: Seaded → Printer has two switches per device: "See arvuti on köögi printer" (PC: takes tickets from the pizzeria's queue every 3 s and prints them silently with the same 18.21 ticket) and "Prindi köögi arvutis" (tablet: "Prindi" on the card and in the order window sends the ticket to the queue; toast "Saadetud köögi printerisse", or a warning when the PC has not been seen for 30 s). Both off = printing as before.
 - New `api/print-queue-v1822.php` (login + CSRF, one queue per pizzeria in `private_data/print-queue-<id>.json`, ticket data deleted when printed or after 30 min, a job not reported back in 90 s goes out again, max 3 tries, max 30 waiting, same order twice in 5 s = one job). New `assets/print-hub-v1822.js/.css`. `print-monitor-v1714.js`: no "kas tšekk tuli välja?" bar on the PC for hub tickets. Auto print is unchanged (still prints on the device where it is switched on). Late loader cache key 18.22.0.
