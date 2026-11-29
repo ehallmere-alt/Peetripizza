@@ -1,6 +1,6 @@
 /* Peetri Pizza Smart Order Check v18.25 — confirmation before kitchen handover.
    Local, temporary checklist only. Never changes the official order, printer or kitchen status.
-   Existing pickup.php flow remains the sole writer of handover status. */
+   Existing pickup.php flow remains the sole writer of handover status. The separate Väljastus UI is hidden; checks happen on Valmis cards. */
 (()=>{
  'use strict';
  if(window.PP1825OrderCheck)return;
@@ -56,10 +56,7 @@
  }
  function nativeFor(target){
   const btn=target.closest?.('button.pp154-handover');
-  if(btn&&done.contains(btn))return btn;
-  const stage=target.closest?.('button[data-pp155-pickup]');
-  if(stage)return getNative(stage.dataset.pp155Pickup||'');
-  return null;
+  return btn&&done.contains(btn)?btn:null;
  }
  window.addEventListener('click',event=>{
   const target=event.target;
