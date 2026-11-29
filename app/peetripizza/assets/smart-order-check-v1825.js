@@ -1,92 +1,99 @@
-/* Peetri Pizza Smart Order Check v18.25 — confirmation before kitchen handover.
-   Local, temporary checklist only. Never changes the official order, printer or kitchen status.
-   Existing pickup.php flow remains the sole writer of handover status. The separate Väljastus UI is hidden; checks happen on Valmis cards. */
+/* Peetri Pizza 18.25 — a short reminder when a cook presses "Valmis".
+   Neither order nor official vendor data changes until the original action runs.
+   No checklist, no pickup-stage interruption, no storage of customer information. */
 (()=>{
  'use strict';
- if(window.PP1825OrderCheck)return;
- const done=document.getElementById('doneOrders');
- if(!done)return;
- const dialog=document.createElement('dialog');
- dialog.id='pp1825-check';
- dialog.className='pp1825-check';
- dialog.setAttribute('aria-labelledby','pp1825-title');
- dialog.innerHTML='<div class="pp1825-panel"><div class="pp1825-top"><div><small>PEETRI PIZZA · VÄLJASTUS</small><h2 id="pp1825-title">Kontrolli tellimust</h2><p id="pp1825-subtitle"></p></div><button type="button" id="pp1825-close" aria-label="Sulge">✕</button></div><p class="pp1825-help">Märgi iga toode kontrollituks. Ära anna tellimust üle enne, kui kõik on kaasas.</p><div id="pp1825-warning" class="pp1825-warning" hidden></div><div id="pp1825-rows" class="pp1825-rows"></div><label class="pp1825-pack"><input type="checkbox" id="pp1825-pack"><span id="pp1825-pack-text">Pakend ja kotid kontrollitud</span></label><div class="pp1825-footer"><span id="pp1825-progress" role="status" aria-live="polite"></span><button type="button" id="pp1825-confirm" disabled>✓ Kinnita ja anna üle</button></div><p class="pp1825-notice">Kinnitus kehtib ainult sellele üleandmisele. Ametlikku tellimust ei muudeta.</p></div>';
- document.body.append(dialog);
- const rows=dialog.querySelector('#pp1825-rows'),warning=dialog.querySelector('#pp1825-warning'),pack=dialog.querySelector('#pp1825-pack'),confirmButton=dialog.querySelector('#pp1825-confirm'),progress=dialog.querySelector('#pp1825-progress');
- let selected=null;
- let permission=null;
- const matchId=id=>/^(?:live-[a-f0-9]{24}|demo-[A-Za-z0-9-]{1,80})$/.test(id);
- const getCard=id=>[...done.querySelectorAll('.pp112-done-card[data-order-id]')].find(c=>c.dataset.orderId===id);
- const getNative=id=>getCard(id)?.querySelector('button.pp154-handover');
- const identity=card=>(card.dataset.orderId||'')+'|'+[...card.querySelectorAll('.pp112-product')].map(n=>n.textContent.trim()).join('|')+'|'+(card.dataset.boxes||'');
- const special=/juustuäär|juustu vahetus|ilma|asend|vahet|allerg|gluteen|extra|lisand|lisaks|kast|sauce|jook|joog|cola|fanta|vesi|red bull/i;
- function update(){
-  const all=[...rows.querySelectorAll('input[type=checkbox]')];
-  const count=all.filter(x=>x.checked).length+(pack.checked?1:0);
-  progress.textContent=count+' / '+(all.length+1)+' kontrollitud';
-  confirmButton.disabled=count!==all.length+1||all.length===0;
+ if(window.PP1825Reminder)return;
+ const modal=document.createElement('dialog');
+ modal.id='pp1825-reminder';
+ modal.className='pp1825-reminder';
+ modal.setAttribute('aria-labelledby','pp1825-title');
+ modal.innerHTML='<section class="pp1825-content"><div class="pp1825-heading"><div><small>PEETRI PIZZA · TELLIMUS</small><h2 id="pp1825-title">Ära unusta kaasa panna</h2><p id="pp1825-number"></p></div><button type="button" id="pp1825-x" aria-label="Sulge">✕</button></div><div id="pp1825-extras" class="pp1825-extras"></div><div id="pp1825-remarks" class="pp1825-remarks" hidden></div><p class="pp1825-info">Kontrolli lisasid enne tellimuse valmismärkimist.</p><div class="pp1825-buttons"><button id="pp1825-cancel" class="pp1825-back" type="button">Tagasi</button><button id="pp1825-go" class="pp1825-go" type="button">✓ Valmis</button></div></section>';
+ document.body.append(modal);
+ const list=modal.querySelector('#pp1825-extras');
+ const note=modal.querySelector('#pp1825-remarks');
+ let pending=null,permitted='';
+ const escValue=v=>String(v??'').trim();
+ const pattern=/(?:dipsauce|dipikaste|kast(?:e|med)|sauce|joog|drink|cola|coca|fanta|sprite|limonaad|vesi|water|mahl|energiajook|red\s*bull|dessert|jäätis|salat|napkin|salvrät|lisaks)/i;
+ const extraSuffix=/(?:lisandid|lisaks|joogid|kastmed|sauces|extras)\s*:\s*([^;|\n]+)/ig;
+ function orderInfo(btn){
+  const live=btn.matches('[data-kitchen-action="done"]'),id=btn.dataset.id||'';
+  if(!id)return null;
+  let o;
+  if(live)o=(window.pp153RawLiveOrders||[]).find(x=>x&&x.id===id);
+  else if(!document.body.classList.contains('live-active'))o=window.PP1825GetDemo?.(id);
+  if(!o||!Array.isArray(o.items))return null;
+  return {button:btn,id,number:escValue(o.number),items:o.items,note:escValue(o.note||o.notes||'')};
  }
- function close(){selected=null;dialog.close();}
- function open(id){
-  const card=getCard(id),native=getNative(id);
-  if(!card||!native||native.disabled||native.textContent.includes('Tühista'))return;
-  const items=[...card.querySelectorAll('.pp112-product')].map(n=>n.textContent.trim()).filter(Boolean);
-  if(!items.length){alert('Tellimuse tooteid ei leitud. Kontrolli originaaltellimust enne üleandmist.');return;}
-  selected={id,signature:identity(card)};
-  rows.replaceChildren();warning.hidden=true;warning.textContent='';
-  const heading=card.querySelector('.pp112-number')?.textContent?.trim()||'';
-  dialog.querySelector('#pp1825-subtitle').textContent=heading;
-  const meaningful=items.filter(x=>special.test(x));
-  if(meaningful.length){
-   warning.hidden=false;
-   warning.textContent='Tähelepanu: kontrolli eriti hoolikalt lisandeid, jooke, kastmeid ja erisoove.';
+ function reminders(info){
+  const result=[];
+  const seen=new Set();
+  const add=(label,qty=1)=>{
+   label=escValue(label);
+   if(!label||seen.has(label+'-'+qty))return;
+   seen.add(label+'-'+qty);result.push({label,qty:Number(qty)||1});
+  };
+  for(const item of info.items){
+   const raw=escValue(Array.isArray(item)?item[0]:(item?.name||item?.title));
+   const qty=Array.isArray(item)?item[1]:item?.quantity??item?.qty??1;
+   if(!raw)continue;
+   // Standalone sauces, drinks and other accompaniments must be included in the bag.
+   if(pattern.test(raw)&&!/\b(põhi|juust|äär)\s*:/i.test(raw))add(raw,qty);
+   // Drinks or sauces may also be embedded in a pizza's structured toppings.
+   for(const m of raw.matchAll(extraSuffix)){
+    for(const part of m[1].split(/[,/]+/)){
+     if(pattern.test(part))add(part,1);
+    }
+   }
   }
-  items.forEach((line,index)=>{
-   const label=document.createElement('label');label.className='pp1825-item';
-   const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.index=String(index);
-   const text=document.createElement('span');text.textContent=line;
-   if(special.test(line))label.classList.add('pp1825-special');
-   label.append(checkbox,text);rows.append(label);
-  });
-  pack.checked=false;
-  dialog.querySelector('#pp1825-pack-text').textContent=card.dataset.boxes==='KOHAPEAL'?'Serveerimine kontrollitud':'Pakend, kastmed ja kotid kontrollitud';
-  update();
-  if(typeof dialog.showModal==='function')dialog.showModal();
-  else {selected=null;alert('Tellimuse kontrolliaken ei ole selles brauseris toetatud. Üleandmine peatatud.');}
+  return result;
  }
- function nativeFor(target){
-  const btn=target.closest?.('button.pp154-handover');
-  return btn&&done.contains(btn)?btn:null;
+ function close(){pending=null;if(modal.open)modal.close();}
+ function show(info){
+  pending=info;
+  modal.querySelector('#pp1825-number').textContent='#'+(info.number||'—');
+  const items=reminders(info);
+  list.replaceChildren();
+  if(!items.length){
+   const blank=document.createElement('p');
+   blank.className='pp1825-none';
+   blank.textContent='Lisatooteid ei ole. Kontrolli siiski tellimust.';
+   list.append(blank);
+  } else {
+   for(const x of items){
+    const row=document.createElement('div');row.className='pp1825-item';
+    const qty=document.createElement('b');qty.textContent=x.qty+'×';
+    const label=document.createElement('strong');label.textContent=x.label;
+    row.append(qty,label);list.append(row);
+   }
+  }
+  note.hidden=!info.note;
+  note.textContent=info.note?'KLIENDI MÄRKUS · '+info.note:'';
+  try{modal.showModal();}catch(_){pending=null;return false;}
+  return true;
  }
- window.addEventListener('click',event=>{
-  const target=event.target;
+ window.addEventListener('click',e=>{
+  const target=e.target;
   if(!(target instanceof Element))return;
-  const native=nativeFor(target);
-  if(!native||native.disabled||native.textContent.includes('Tühista'))return; // do not intercept undo
-  const card=native.closest('.pp112-done-card');
-  const id=card?.dataset.orderId||'';
-  if(!matchId(id))return;
-  if(permission===native){permission=null;return;} // single sanctioned activation
-  event.preventDefault();event.stopImmediatePropagation();
-  if(dialog.open)return; // prevent double modal on repeated taps
-  open(id);
+  const btn=target.closest('button[data-action="done"],button[data-kitchen-action="done"]');
+  if(!btn)return;
+  const id=String(btn.dataset.id||'');
+  if(permitted===id){return;}
+  if(btn.disabled||modal.open||!document.getElementById('ordersPage')?.contains(btn))return;
+  const info=orderInfo(btn);if(!info)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  show(info);
  },true);
- rows.addEventListener('change',update);
- pack.addEventListener('change',update);
- dialog.querySelector('#pp1825-close').addEventListener('click',close);
- dialog.addEventListener('cancel',()=>{selected=null});
- confirmButton.addEventListener('click',()=>{
-  if(confirmButton.disabled||!selected)return;
-  const {id,signature}=selected,card=getCard(id),native=getNative(id);
-  if(!card||identity(card)!==signature||!native||native.disabled||native.textContent.includes('Tühista')){
-   close();alert('Tellimus on muutunud. Ava kontroll uuesti.');return;
-  }
-  if([...rows.querySelectorAll('input[type=checkbox]')].some(x=>!x.checked)||!pack.checked)return;
+ modal.querySelector('#pp1825-x').addEventListener('click',close);
+ modal.querySelector('#pp1825-cancel').addEventListener('click',close);
+ modal.addEventListener('cancel',()=>{pending=null;});
+ modal.querySelector('#pp1825-go').addEventListener('click',()=>{
+  if(!pending)return;
+  const {button,id}=pending;
   close();
-  permission=native;
-  // Existing pickup handler performs its normal authenticated server request.
-  native.click();
-  permission=null;
+  if(!button.isConnected||button.disabled)return;
+  permitted=id;
+  try{button.click();}finally{permitted='';}
  });
- window.PP1825OrderCheck={version:'18.25.0'};
+ window.PP1825Reminder={consume:id=>permitted===String(id),version:'18.25.0'};
 })();
