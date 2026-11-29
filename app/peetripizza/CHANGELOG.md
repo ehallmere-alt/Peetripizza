@@ -1,8 +1,8 @@
 # Changelog
 
 ## 18.25.0 — 2026-11-29 (Smart Order Check, review-only)
-- Owner selected #2 "Smart Order Check": before kitchen-side `Üle antud` (both the ready-order card and Väljastus station) a compact order checklist opens, showing the actual ready-card product lines and quantities, a packing/serving check, and a highlighted warning for special items or swaps. Every row must be checked before handover can proceed.
-- This intercepts only the existing handover click. The current authenticated `api/pickup.php` workflow remains the sole writer. `Tühista` is unaffected; the main kitchen screen and other modules are unchanged.
+- Owner selected #2 "Smart Order Check": before kitchen-side `Üle antud` on the ready-order card a compact order checklist opens, showing the actual ready-card product lines and quantities, a packing/serving check, and a highlighted warning for special items or swaps. Every row must be checked before handover can proceed.
+- Standalone Väljastus buttons, station and quick-view presentation are hidden as requested by the owner, while the underlying DOM and pickup handlers remain intact for compatibility. This intercepts only the existing handover click on Valmis cards. The current authenticated `api/pickup.php` workflow remains the sole writer. `Tühista` is unaffected; the main kitchen screen and other modules are unchanged.
 - Checks are ephemeral on this browser and apply to a single handover only: no customer or checklist data are stored or sent, and re-opening requires a new check. If the order contents change mid-check, handover is blocked and the list must be reviewed again.
 - No server-side enforcement or cross-device audit in this first phase. UI tests on the real tablet/PC still required before deployment. Independent draft PR based on 18.22 main; sequencing with proposed 18.23/18.24 Print Hub PRs must be reconciled before merging.
 
