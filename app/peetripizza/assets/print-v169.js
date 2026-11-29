@@ -102,11 +102,18 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0 0 2mm}
   `<div class="end">* * *</div></main></body></html>`;
 }
 function print(details,automatic,kind){kind=kind||(automatic?'auto':'manual');const mon=window.PPPrintMonitor;if(!details||!Array.isArray(details.items)){msg('Tellimuse andmed pole saadaval.');return false;}
- let w=null;try{w=window.open('','_blank','width=460,height=700');}catch(_){/* Popup blocked */}
+ // v18.21 owner: "окно вылезло всеравно" — print from a hidden frame inside the page, so no extra window stays open
+ // (with Chrome --kiosk-printing the ticket now prints with no window at all). The old pop-up stays as a fallback.
+ let w=null,frame=null;
+ try{frame=document.createElement('iframe');frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='Peetri Pizza tšekk';frame.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;border:0;opacity:0;pointer-events:none;z-index:-1';document.body.append(frame);w=frame.contentWindow;}catch(_){try{frame&&frame.remove()}catch(__){}frame=null;w=null;}
+ if(!w){try{w=window.open('','_blank','width=460,height=700');}catch(_){/* Popup blocked */}}
  if(!w){addJournal(details,'blocked');try{mon?.failed(details,kind,'blocked')}catch(_){}msg('Brauser blokeeris hüpikakna. Ava Seaded ja prindi käsitsi.');return false;}
- try{w.document.open();w.document.write(html(details,kind));try{mon?.opened(details,kind,w)}catch(_){}w.document.close();w.focus();setTimeout(()=>{try{w.print()}catch(e){/* Browser may prohibit background print */}},350);
+ const drop=()=>{try{frame?frame.remove():w.close()}catch(_){}};
+ try{w.document.open();w.document.write(html(details,kind));try{mon?.opened(details,kind,w)}catch(_){}w.document.close();if(!frame)w.focus();
+  try{w.addEventListener('afterprint',()=>setTimeout(drop,1500));}catch(_){}setTimeout(drop,120000);
+  setTimeout(()=>{try{w.focus();w.print()}catch(e){/* Browser may prohibit background print */}},350);
  addJournal(details,'dialog');msg(automatic?'Printimisdialoog käivitatud. Kontrolli printerit.':'Printimisdialoog avatud. Kontrolli printerit.');return true;
- }catch(_){try{w.close()}catch(__){}addJournal(details,'error');try{mon?.failed(details,kind,'failed')}catch(__){}msg('Printimist ei saanud käivitada.');return false;}
+ }catch(_){drop();addJournal(details,'error');try{mon?.failed(details,kind,'failed')}catch(__){}msg('Printimist ei saanud käivitada.');return false;}
 }
 function fromRaw(id){const raw=(window.pp153RawLiveOrders||[]).find(o=>o?.id===id);if(raw)return {id:raw.id,number:raw.number,status:raw.status,created:raw.created,customerName:raw.customerName||'',customerPhone:raw.customerPhone||'',dineIn:!!raw.dineIn,deadline:raw.deadline||0,payment:raw.payment||'',serving:raw.serving||'',note:raw.note||raw.notes||'',items:raw.items||[]};const snap=window.pp145LatestSnapshot?.orders?.find(o=>o.id===id);return snap?{...snap,customerName:'',serving:'',note:''}:null;}
 function enqueue(o){if(!queue.some(q=>q.id===o.id)){queue.push({id:o.id,number:String(o.number||'')});queue=queue.slice(-50);write(queueKey,queue);}renderJournal();}
