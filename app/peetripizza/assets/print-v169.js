@@ -54,8 +54,8 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0 0 2mm}
 .logo{display:block;width:62%;max-width:42mm;height:auto;margin:0 auto}
 .sub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:10px;font-weight:700;letter-spacing:.04em;margin:2px 0 0}
 .banner{text-align:center;font-size:12px;font-weight:900;letter-spacing:.15em;border:1.5px solid #000;margin:4px 0 0}
-.num{font-size:30px;line-height:1;font-weight:900;text-align:center;margin:4px 0 0;border:2px solid #000;border-radius:6px;padding:2px 0}
-.num small{font-size:11px;font-weight:700;vertical-align:middle}
+.num{font-size:20px;line-height:1.1;font-weight:900;text-align:center;margin:4px 0 0;border:1.5px solid #000;border-radius:4px;padding:1px 0}
+.num small{font-size:10px;font-weight:700;vertical-align:middle}
 .name{font-size:17px;line-height:1.15;font-weight:900;text-align:center;margin:3px 0 0}
 .phone{font-size:12px;font-weight:700;text-align:center}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0}

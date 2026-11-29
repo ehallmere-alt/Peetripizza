@@ -1,7 +1,7 @@
 # Changelog
 
 ## 18.19.0 — 2026-11-29
-- Owner (photo of the real POS-58 tickets): "компактнее текст". The kitchen printer is 58 mm (≈48 mm printable), so the 18.17 ticket fonts were too big and words broke in the middle ("Pepp-eroni"). `print-v169.js` ticket CSS only: smaller type (items 13 px, number 30 px, name 17 px), logo 62 %, tighter spacing, KARBID/MAKSE as one line "KARBID: …", width follows the paper (`@page` without a fixed size), words wrap only at spaces. Content unchanged. Late loader cache key 18.19.0.
+- Owner (photo of the real POS-58 tickets): "компактнее текст". The kitchen printer is 58 mm (≈48 mm printable), so the 18.17 ticket fonts were too big and words broke in the middle ("Pepp-eroni"). `print-v169.js` ticket CSS only: smaller type (items 13 px, number 20 px with a thin frame, name 17 px), logo 62 %, tighter spacing, KARBID/MAKSE as one line "KARBID: …", width follows the paper (`@page` without a fixed size), words wrap only at spaces. Content unchanged. Late loader cache key 18.19.0.
 
 ## 18.18.0 — 2026-11-29
 - Owner: DEMO must always display one new order, one preparing and one ready. Local demo examples now maintain exactly one order in each status, including after accepting/finishing an example; additional example refreshes the new slot instead of creating a fourth order. Undo restores the prior three-order snapshot. Existing browser DEMO data is not imported into the new demo-only storage key. LIVE and read-only JSON previews stay unchanged.
