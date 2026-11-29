@@ -1,28 +1,25 @@
-/* v18.25 Smart Order Check: isolated handover dialog, no kitchen layout changes */
-.pp1825-check{border:0;border-radius:16px;padding:0;width:min(96vw,560px);max-height:92dvh;box-shadow:0 24px 90px #0e1f1744;color:#172820;background:#fff}
-.pp1825-check::backdrop{background:#101b15b8}
-.pp1825-panel{padding:22px;overflow-y:auto;max-height:92dvh;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-.pp1825-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.pp1825-top small{font-size:11px;color:#65756b;letter-spacing:.11em;font-weight:800}
-.pp1825-top h2{margin:6px 0;font-size:24px;line-height:1.15}
-.pp1825-top p{margin:0;font-weight:750;color:#456151}
-#pp1825-close{width:44px;height:44px;border:1px solid #dae5dd;background:#fff;border-radius:10px;color:#243b2d;font-size:20px;flex-shrink:0}
-.pp1825-help,.pp1825-notice{color:#56665c;font-size:13px;line-height:1.45}
-.pp1825-help{margin:16px 0}.pp1825-notice{margin:12px 0 0}
-.pp1825-warning{padding:12px 14px;background:#fff3d8;color:#74420b;border-left:4px solid #e6a72e;border-radius:8px;font-weight:750;font-size:13px;margin-bottom:12px}
-.pp1825-rows{display:grid;gap:9px}
-.pp1825-item,.pp1825-pack{display:flex;align-items:center;gap:13px;padding:14px 12px;background:#f6f8f6;border:1px solid #dce5de;border-radius:11px;min-height:52px;font-weight:700;line-height:1.35}
-.pp1825-special{border-color:#e8c47b;background:#fff9eb}
-.pp1825-item input,.pp1825-pack input{appearance:auto;width:23px;height:23px;flex-shrink:0;accent-color:#21804c}
-.pp1825-pack{margin-top:14px;background:#eaf5ec;border-color:#c6e1cd}
-.pp1825-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
-#pp1825-progress{font-weight:750;font-size:13px;color:#56665c}
-#pp1825-confirm{border:0;background:#197944;color:#fff;padding:15px 18px;min-height:48px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}
-#pp1825-confirm:disabled{background:#b2c2b7;color:#3e5848;cursor:not-allowed}
-@media(max-width:480px){.pp1825-panel{padding:16px}.pp1825-footer{flex-direction:column;align-items:stretch}#pp1825-confirm{width:100%}}
-
-/* Owner 29.11: standalone Väljastus screen is not needed. Hide its presentation only.
-   Keep hidden DOM and the existing pickup API / Valmis cards intact for dependent modules. */
+/* 18.25 — Simple accessory reminder; the kitchen order cards retain their approved appearance. */
+.pp1825-reminder{padding:0;border:0;border-radius:16px;width:min(93vw,520px);max-height:90dvh;box-shadow:0 25px 80px #0b1c184d;background:#fff;color:#1a3023}
+.pp1825-reminder::backdrop{background:#14251eaf}
+.pp1825-content{padding:22px;font:inherit;max-height:90dvh;overflow:auto}
+.pp1825-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pp1825-heading small{font-size:11px;letter-spacing:.07em;color:#6a766e;font-weight:800}
+.pp1825-heading h2{font-size:23px;line-height:1.15;margin:6px 0;color:#1b2c22}
+.pp1825-heading p{font-weight:700;margin:5px 0 0;color:#718079}
+#pp1825-x{width:42px;height:42px;flex-shrink:0;border:1px solid #dce3de;border-radius:9px;background:white;color:#43594a;font-size:19px}
+.pp1825-extras{display:grid;gap:9px;margin:20px 0 10px}
+.pp1825-item{display:flex;align-items:center;gap:12px;background:#edf6ef;border:1px solid #c4dec8;border-radius:11px;padding:14px;line-height:1.35}
+.pp1825-item b{font-size:20px;color:#166b38;min-width:40px}
+.pp1825-item strong{font-size:16px;color:#203c29}
+.pp1825-none{background:#f4f6f4;color:#58675c;padding:13px;border-radius:10px;margin:0}
+.pp1825-remarks{background:#fff3df;border-left:4px solid #dd9c23;padding:12px;border-radius:8px;font-size:14px;font-weight:700;white-space:pre-wrap;margin-top:12px}
+.pp1825-info{margin:14px 0 20px;font-size:13px;color:#67756e}
+.pp1825-buttons{display:flex;gap:12px}
+.pp1825-buttons button{flex:1;min-height:48px;border-radius:10px;font-size:16px;font-weight:750;cursor:pointer}
+.pp1825-back{border:1px solid #d7e2da;background:#f5f6f5;color:#243d2d}
+.pp1825-go{background:#1b8245;color:white;border:0}
+@media(max-width:480px){.pp1825-content{padding:17px}.pp1825-buttons{gap:8px}}
+/* Owner: standalone Väljastus not needed. Preserve hidden elements and native pickup handlers. */
 html body #pp155-pickup-open,
 html body #pp158-pickup-quick,
 html body #pp155-station,
