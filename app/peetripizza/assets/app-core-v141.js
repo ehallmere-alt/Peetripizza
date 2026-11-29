@@ -201,7 +201,7 @@ function pp178Parse(raw){
  const name0=code?main.replace(/\s*\((large|small|family|medium)\)\s*$/i,'').trim():main;
  const name=/^kana[\s-]*pesto$/i.test(name0)?'Fit Lap Kanaga':name0; // v17.55: owner's name for Kana-pesto
  const badge=fit&&size?{large:'Suur täistera',small:'Väike täistera',family:'Pere täistera',medium:'Keskmine täistera'}[size]||null:null; // v17.55: card badge for whole grain
- const words={large:'suur',small:'väike',family:'pere',medium:'keskmine',thin:'õhuke',thick:'paks'};
+ const words={large:'suur',small:'väike',family:'pere',medium:'keskmine',thin:'õhuke',thick:'panni'}; // v18.20 owner: thick dough is called "panni"
  const codeTitle=code?(fit?`${words[size]||size} · fitlap`:`${words[size]||size} · ${words[dough]||dough}`):'';
  // Show only what differs from the standard pizza; "regular" adds nothing for the cook.
  const mods=[];
@@ -214,7 +214,7 @@ function pp178Parse(raw){
    if(/^(light|less|vähe|vähem)$/.test(low)){mods.push(['VÄHEM JUUSTU','warn']);continue;}
   }
   if(/^põhi$/i.test(label)){if(fit&&code)continue;mods.push([fit?'TÄISTERA':(words[low]||val)+' põhi','info']);continue;} // v17.55: whole grain is in the badge // v17.34: owner calls whole grain dough "Fitlap"
-  if(/^äär$/i.test(label)){mods.push([val.charAt(0).toUpperCase()+val.slice(1),'warn']);continue;} // v17.35: "Äär: juustuäär" -> "Juustuäär"
+  if(/^äär$/i.test(label)){mods.push([/^(cheese|juust|juustu)\b/i.test(low)?'Juustuäär':val.charAt(0).toUpperCase()+val.slice(1),'warn']);continue;} // v18.20 owner: site sends "Äär: Cheese" = juustuäär // v17.35: "Äär: juustuäär" -> "Juustuäär"
   if(/^pakend$/i.test(label)){mods.push([/brand|bränd/i.test(val)?'Brändikarp':'Pakend: '+val,/brand|bränd/i.test(val)?'info pp1760-brand':'info']);continue;}
   mods.push([label?label+': '+val:val,'warn']);
  }

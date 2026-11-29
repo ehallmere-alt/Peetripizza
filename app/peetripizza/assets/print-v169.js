@@ -20,21 +20,26 @@ function html(details,kind){
  const tz={timeZone:'Europe/Tallinn'};
  const date=Number(details.created)>0?new Intl.DateTimeFormat('et-EE',{...tz,day:'2-digit',month:'2-digit',year:'2-digit'}).format(new Date(details.created)):'';
  const time=Number(details.created)>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(details.created)):'';
- const due=Number(details.deadline)>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(details.deadline)):'';
+ // v18.20: the ready time is the one the card shows (accept time + chosen minutes, Ooteaeg), not the raw site value.
+ const dueAt=(()=>{try{const o=typeof shownOrders==='function'&&shownOrders().find(x=>String(x.id)===String(details.id));if(o&&typeof orderDeadline==='function'){const d=Number(orderDeadline(o));if(d>0)return d}}catch(_){}return Number(details.deadline)||0})();
+ const due=dueAt>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(dueAt)):'';
  const width=prefs.width===58?52:74;
  const info=window.PPOrderInfo;
  const items=(Array.isArray(details.items)?details.items:[]).slice(0,80).map(x=>Array.isArray(x)?x:[x?.name||x?.title||'Toode',x?.quantity||x?.qty||1]);
+ const SIDE=/dip|sauce|kaste|cola|fanta|sprite|vesi|water|mahl|juice|jook|drink|limonaad/i,sides=[]; // v18.20 owner: a sauce added to a pizza is printed on its own line under LISAKS
  const entryList=items.map(([raw,n])=>{
   const q=Math.max(0,Math.min(999,Number(n)||0));
   const p=info?info.parse(raw):{name:text(raw),code:null,codeTitle:'',mods:[],extras:[]};
   // same marks as on the card: - for "ilma/vähem", + for additions (plain ASCII, every printer has it).
   const sign=t=>/^(ilma|vähem|without|no\b|-)/i.test(t)?'- ':(/^(topelt|lisa|extra|äär|\+|juust$|[\p{L}-]*äär$)/iu.test(t)||/:\s*(juustuäär|extra|topelt)/i.test(t))?'+ ':'';
   const mods=p.mods.map(([t,k])=>`<span class="mod${k==='warn'?' warn':''}">${esc(sign(t)+t)}</span>`).join('');
+  for(const x of p.extras.filter(x=>SIDE.test(x)))sides.push(`<div class="line"><b class="q">${esc(q)}×</b><div class="what"><div class="nm"><strong>${esc(text(x))}</strong></div></div></div>`);
+  p.extras=p.extras.filter(x=>!SIDE.test(x));
   const extras=p.extras.length?`<div class="extras">+ ${p.extras.map(esc).join(', ')}</div>`:'';
   return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${p.code&&p.codeTitle?`<small>${esc(p.codeTitle)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}${extras}</div></div>`];
  });
  // pizzas first, the rest under "LISAKS" (same order as the card on screen).
- const pz=entryList.filter(x=>x[0]).map(x=>x[1]).join(''),rest=entryList.filter(x=>!x[0]).map(x=>x[1]).join('');
+ const pz=entryList.filter(x=>x[0]).map(x=>x[1]).join(''),rest=entryList.filter(x=>!x[0]).map(x=>x[1]).join('')+sides.join('');
  const entries=pz&&rest?pz+'<div class="sec">LISAKS</div>'+rest:pz+rest;
  const payTx=(()=>{try{const c=window.PP1728&&window.PP1728.payChip(details.payment||(()=>{try{return (shownOrders().find(o=>String(o.id)===String(details.id))||{}).payment}catch(_){return ''}})());return c?String(c[0]):''}catch(_){return ''}})();
  const boxes=info?info.boxes({items,dineIn:!!details.dineIn}):[];
