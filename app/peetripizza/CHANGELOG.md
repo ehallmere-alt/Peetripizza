@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.18.0 — 2026-11-29
+- Owner: DEMO must always display one new order, one preparing and one ready. Local demo examples now maintain exactly one order in each status, including after accepting/finishing an example; additional example refreshes the new slot instead of creating a fourth order. Undo restores the prior three-order snapshot. Existing browser DEMO data is not imported into the new demo-only storage key. LIVE and read-only JSON previews stay unchanged.
+- Cache-bust app-core to load the updated demo workflow without a stale browser bundle. No changes to approved kitchen design or live API.
+
 ## 18.17.0 — 2026-11-29
 - Owner: "кнопочку чтоб распечатать заказ, чек красивым, лого и без DEMO текста". New `assets/print-v1917.js/.css`: small "Prindi" button with a printer icon next to the order number on every card (hidden on folded cards). Same print path as the order window (`PPPrint169.printManual`, asks "Juba prinditud" before a copy); window capture listener so the card does not fold/open. Card bottom untouched, no animation.
 - 80 mm ticket redesigned (`print-v169.js` `html()`): black-and-white Peetri Pizza logo (inline PNG, no extra request), pizzeria + date + time line, big number, name, phone, black KAASA/KULLERIGA/KOHAPEAL label with "Valmis HH:MM", TELLIMUS / LISAKS sections, KARBID and MAKSE rows, MÄRKUS box. "DEMO" removed from name and number, the "Köögi sisemine väljavõte…" footer and the ⚑/⚠ symbols removed (plain ASCII -/+ marks). Late loader cache key bumped to 18.17.0 so tablets load the new ticket.
