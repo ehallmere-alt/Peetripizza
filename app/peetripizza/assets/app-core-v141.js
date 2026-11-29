@@ -4,7 +4,7 @@ const now = Date.now();
 const DEFAULT_ORDERS = [
  // v17.13: three demo orders that look like real LIVE ones (SÕ/VÕ codes, boxes): KAASA, KOHAPEAL, KULLERIGA.
  {id:'demo-201',number:'DEMO-1',status:'new',customerName:'Mari (DEMO)',customerPhone:'+372 5123 4567',items:[['Peetri Pizza (large) — Põhi: thin; Äär: regular; Juust: regular',1],['Margherita (small) — Põhi: thick; Äär: regular; Juust: extra',2],['Coca-Cola 0,5l',1]],amount:31.70,created:now-2*60000,minutes:20,serving:'takeAway',payment:'card'},
- {id:'demo-202',number:'DEMO-2',status:'active',customerName:'Jaan (DEMO)',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (family) — Põhi: thin; Äär: juustuäär; Juust: regular',1],['Küüslaugukaste',2]],amount:24.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
+ {id:'demo-202',number:'DEMO-2',status:'active',customerName:'Jaan (DEMO)',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (family) — Põhi: thick; Äär: juustuäär; Juust: regular',1],['Küüslaugukaste',2]],amount:24.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
  {id:'demo-203',number:'DEMO-3',status:'done',customerName:'Liis (DEMO)',items:[['Kebab (small) — Põhi: thin',1],['Vesi',1]],amount:11.50,created:now-27*60000,completed:now-6*60000,minutes:20,serving:'takeAway',payment:'online'}
 ];
 const safeLoad=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
@@ -21,6 +21,8 @@ let focusMode=!!safeLoad('pp-focus-v15',false);
 // v18.18: exactly one DEMO order in each status, independent of LIVE/JSON.
 const demoKey='pp-demo-showcase-v1818';
 let orders=safeLoad(demoKey,structuredClone(DEFAULT_ORDERS));
+// v18.20: cheese crust (juustuäär) exists only on thick dough — fix DEMO orders saved by 18.18/18.19.
+if(Array.isArray(orders))for(const o of orders)if(o&&Array.isArray(o.items))o.items=o.items.map(it=>Array.isArray(it)&&/juustuäär/i.test(String(it[0]))?[String(it[0]).replace(/Põhi:\s*(thin|whole grain)/i,'Põhi: thick'),it[1]]:it);
 let demoSequence=Number(safeLoad('pp-demo-seq-v1818',0))||0;
 function keepDemoThree(preferredId=''){
  const statuses=['new','active','done'];
@@ -199,7 +201,7 @@ function pp178Parse(raw){
  const name0=code?main.replace(/\s*\((large|small|family|medium)\)\s*$/i,'').trim():main;
  const name=/^kana[\s-]*pesto$/i.test(name0)?'Fit Lap Kanaga':name0; // v17.55: owner's name for Kana-pesto
  const badge=fit&&size?{large:'Suur täistera',small:'Väike täistera',family:'Pere täistera',medium:'Keskmine täistera'}[size]||null:null; // v17.55: card badge for whole grain
- const words={large:'suur',small:'väike',family:'pere',medium:'keskmine',thin:'õhuke',thick:'paks'};
+ const words={large:'suur',small:'väike',family:'pere',medium:'keskmine',thin:'õhuke',thick:'panni'}; // v18.20 owner: thick dough is called "panni"
  const codeTitle=code?(fit?`${words[size]||size} · fitlap`:`${words[size]||size} · ${words[dough]||dough}`):'';
  // Show only what differs from the standard pizza; "regular" adds nothing for the cook.
  const mods=[];
@@ -212,7 +214,7 @@ function pp178Parse(raw){
    if(/^(light|less|vähe|vähem)$/.test(low)){mods.push(['VÄHEM JUUSTU','warn']);continue;}
   }
   if(/^põhi$/i.test(label)){if(fit&&code)continue;mods.push([fit?'TÄISTERA':(words[low]||val)+' põhi','info']);continue;} // v17.55: whole grain is in the badge // v17.34: owner calls whole grain dough "Fitlap"
-  if(/^äär$/i.test(label)){mods.push([val.charAt(0).toUpperCase()+val.slice(1),'warn']);continue;} // v17.35: "Äär: juustuäär" -> "Juustuäär"
+  if(/^äär$/i.test(label)){mods.push([/^(cheese|juust|juustu)\b/i.test(low)?'Juustuäär':val.charAt(0).toUpperCase()+val.slice(1),'warn']);continue;} // v18.20 owner: site sends "Äär: Cheese" = juustuäär // v17.35: "Äär: juustuäär" -> "Juustuäär"
   if(/^pakend$/i.test(label)){mods.push([/brand|bränd/i.test(val)?'Brändikarp':'Pakend: '+val,/brand|bränd/i.test(val)?'info pp1760-brand':'info']);continue;}
   mods.push([label?label+': '+val:val,'warn']);
  }
