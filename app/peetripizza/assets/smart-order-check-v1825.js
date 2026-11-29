@@ -19,7 +19,7 @@
  const getCard=id=>[...done.querySelectorAll('.pp112-done-card[data-order-id]')].find(c=>c.dataset.orderId===id);
  const getNative=id=>getCard(id)?.querySelector('button.pp154-handover');
  const identity=card=>(card.dataset.orderId||'')+'|'+[...card.querySelectorAll('.pp112-product')].map(n=>n.textContent.trim()).join('|')+'|'+(card.dataset.boxes||'');
- const special=/juust|ilma|asend|vahet|allerg|gluteen|extra|lisa|ää[r]|põhi|kast|sauce|jook|joog|cola|fanta|vesi|red bull/i;
+ const special=/juustuäär|juustu vahetus|ilma|asend|vahet|allerg|gluteen|extra|lisand|lisaks|kast|sauce|jook|joog|cola|fanta|vesi|red bull/i;
  function update(){
   const all=[...rows.querySelectorAll('input[type=checkbox]')];
   const count=all.filter(x=>x.checked).length+(pack.checked?1:0);
