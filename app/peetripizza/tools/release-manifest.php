@@ -2,8 +2,8 @@
 /** Auto-generated 17.67.0 file checksum map; do not include this file itself. */
 return [
   'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
-  'assets/print-hub-v1822.js' => '0d7ffec8ce21f59be759c5850f7bcb5b6916ba89663f999f517c99762d9a9cf4',
-  'api/print-queue-v1822.php' => '647807b0c47ce4389f59422642dcdc723e949f0e0ac68a044306f5641e40179e',
+  'assets/print-hub-v1822.js' => 'c2dbcb2c7bc58bad1420068b6f76ccfc4854e01444d0981ceb9eca59825ff8c6',
+  'api/print-queue-v1822.php' => '78726b34f506a0231ef29e92b05e42ac9c6a6280cca402427a87a351d1c652e5',
   'assets/print-v1917.css' => '5d2a518794cb2b04a0c1ce449f060e8cfb42358a468c1d1d6b856659078b16e4',
   'assets/print-v1917.js' => '51659c9e5b7ed568809e87f291b6fc7296ca21df4094c189392a6b90974ff2fd',
   'auth/pizzeria-list-v1815.php' => '9543ead25fd32f8fee0e8c3d67980328a4f353384b508706d86a754f9a7dce12',
@@ -54,7 +54,7 @@ return [
     'devices-v1795.php' => '74d1422f9580d84a178318615b619cc4a84c01ad9008a85756bab9e69b8eff9b',
 
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '64a707476dd0ca60a8ab55fa2512ea5899ab37c38c9d6feb39b43bbd4771d540',
+    'CHANGELOG.md' => 'ed6b7eb1e98739f0fa974df974d7d3aceb5e32c9c5313619c386c1b46df67410',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'README-RU.md' => 'f2ba7a9b8bddaa457603b218ce53af0acf27f5cc8cb533d757dcdc84b33a46b7',
@@ -92,7 +92,7 @@ return [
     'assets/.htaccess' => '6560f42da16e81d94024a61f59e92fb2c8055e4c7efeafcfb6c0c0c73c4eaf55',
     'assets/app-a-v1767.js' => '61ed7b86129e251a2e7316244ad0d71b0cec72df9edc633b0d69766e6207c0d0',
     'assets/app-b-v1767.js' => 'da459a7ddca5fa339ea4d897d977b427ff0182953c17934400fe7425dfcd2607',
-    'assets/app-core-v141.js' => 'c435d629a5ecec9038b93dfc727846debc9b6d8f825fb6b5f0703de0843d6ba0',
+    'assets/app-core-v141.js' => 'c12a9d8de54abbaab20ce75983e7eae6b0911cf9a639850e83d94bd352b7908d',
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
@@ -266,7 +266,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
     'assets/logo-fallback-v1795.js' => '7926e6f41708686c4c12fe06fc5f773c14a27da2c6eecee652a5fe7171a02910',
-    'dashboard.php' => '741d3f0b201406d371b5f0d68aba30d7f9aa2ada34d270159ca14c8cc13bc15d',
+    'dashboard.php' => '9c18ed5ddad8253c43ee19f49940188a6924a0f1909687252649a5a46c014601',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'index.php' => 'ebebc8da2935b37e484c8ecd43fa8a24d9d1161717af1a65b6a4f870e348e062',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
