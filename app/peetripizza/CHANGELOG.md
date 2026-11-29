@@ -1,5 +1,17 @@
 # Changelog
 
+## 18.28.0 — 2026-11-30 (audit pack: menu, Halduskeskus, Heli, texts, Prindi at the bottom)
+- Owner asked to check the whole app and Halduskeskus (also with the Claude design / accessibility / copy / security plugins) and said "делаем все" to the six fixes, plus "Принт можно перенести в низ".
+- 1: the "UUS TELLIMUS" bar (and the dough reminder) is hidden while the menu is open; it covered the top of the menu. Halduskeskus pages (settings-pro, devices, health, analytics-pro) with an expired session now go to the login page instead of showing raw JSON (`pp_require_login(false)`).
+- 2: Halduskeskus pages in plain Estonian: no "V17.95", "DEVICE CONTROL CENTER", "SYSTEM HEALTH 2.0", "Analytics Pro"; one big "← Tellimused" button (48 px) on every page; devices named "Tahvel (Android) · Chrome" / "Arvuti (Windows)" instead of "muu"; darker grey text (contrast ≥ 4.5) and readable buttons (`assets/admin-v1828.css`).
+- 3: Halduskeskus has three cards: Seadmed, Süsteemi tervis, Statistika. The "Rakenduse seaded" card (only went back to the dashboard) and the decorative banner are gone. check.php stays (it was not linked anywhere).
+- 4: Süsteemi tervis shows one line on top: "Kõik töötab" or "Vaja tähelepanu" with the reason in words; PHP/JSON/cURL details folded under "Tehniline info".
+- 5: Seaded → Heli: one switch, one signal list (old "Vana:" tones hidden unless one is chosen), volume, "Aktiveeri heli" + "Proovi heli"; urgent sound, repeat, overdue/offline sounds and test buttons are folded under "Lisaks" (moved, not removed). Status line shows only when it says more than the switch.
+- 6: Taigna tellimine shows plain sentences instead of server codes (e.g. "after_cutoff_frozen_only"). Seaded hints: Valmistamisaeg, "Kaardi all / Eraldi veerus", Printer (was "Smart Print") with one line under each switch, "POS-58 = 58 mm" (the saved paper width is not changed).
+- Owner 01:02 "звук сделай погромче и может другой оригинальный": found why it was quiet — since 17.87 the new-order sound went through a second "reliable" audio context that always played a quiet fixed sine (max gain .18) and ignored the chosen tone. Now that context plays the chosen tone through a compressor; master louder (−26 dB, ×12, gain 1.9, peak ≈ 1.0, no clipping). New tone "Peetri (uus, kõige kuuldavam)": bright G6–C7–E7 chime twice, bell body + square attack; default for tablets that never picked a tone (a saved choice stays). `sound-v141.js` + same text in `app-a-v1767.js` (bundle-drift PASS).
+- Owner: "Prindi" moved from the header line to the bottom of the card next to price and payment, 56 px tall (`print-v1917.js`, `assets/ui-v1828.css`). The main button goes full width under it.
+- New files: `assets/ui-v1828.js/.css`, `assets/admin-v1828.css`. Nothing is sent to Peetri Pizza. Tests not run (owner's rule).
+
 ## 18.27.0 — 2026-11-29 (Valmis one tap again)
 - Owner after installing 18.26: "сделай как раньше, а то слишком много кнопок нажимать". The "ÄRA UNUSTA KAASA PANNA!" window on Valmis is off: `smart-order-check-v1825.js` is no longer loaded (file kept). Valmis is one tap again, and the old 10 s bottom panel "ÄRA UNUSTA" (ops-v1747, sauces/drinks/boxes) shows after it as before 18.25.
 - Owner also: "и вот ootel и ahju" → chose to remove both. The "Ootel 1 SÕ · 2 VP" and "Ahju 1 Pere P" chips above the Uued and Valmistamisel columns are hidden by CSS (ops-v1746/v1747, ui-v1830 kept: they still count for other places).

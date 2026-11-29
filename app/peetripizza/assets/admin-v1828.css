@@ -1,0 +1,21 @@
+/* Peetri Pizza v18.28 — Halduskeskus pages: one big back button, readable grey text, readable buttons. */
+header a.pp1828-back,header .top a.pp1828-back{
+ display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;
+ background:#eef5f0;color:#14532f;font-weight:800;font-size:16px;text-decoration:none}
+header a.pp1828-back:active{background:#dfece3}
+/* grey help text: contrast ≥ 4.5 on white */
+.intro,.sub,.card small,.note,.footnote,.box small,.metrics small,.check p,.device p,.summary small,main>small{color:#4f5f56!important}
+.eyebrow{color:#14683f!important}
+/* white text on buttons: dark enough green */
+#refresh{background:#14683f!important;color:#fff!important}
+.hero button,.hero #refresh{background:#fff!important;color:#14532f!important;min-height:48px;font-weight:800}
+button:disabled{opacity:.6}
+/* Süsteemi tervis: technical part folded */
+details.pp1828-tech{margin-top:22px}
+details.pp1828-tech>summary{cursor:pointer;list-style:none;min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:14px;background:#eef5f0;color:#14532f;font-weight:800;font-size:16px}
+details.pp1828-tech>summary::-webkit-details-marker{display:none}
+details.pp1828-tech>summary::after{content:'▾'}
+details.pp1828-tech[open]>summary::after{content:'▴'}
+details.pp1828-tech>.metrics{margin-top:16px}
+#pp1828-why{margin:10px 0 0;font-size:16px;line-height:1.5;color:#fff}
+#pp1828-why:empty{display:none}

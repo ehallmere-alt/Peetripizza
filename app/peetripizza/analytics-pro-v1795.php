@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
-pp_require_login();
+pp_require_login(false); // 18.28: expired session → login page, not JSON
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -13,21 +13,22 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Analytics Pro · Peetri Pizza</title>
+<title>Statistika · Peetri Pizza</title>
 <link rel="stylesheet" href="assets/analytics-pro-v1795.css">
 <script src="assets/analytics-pro-v1795.js" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
+<link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 </head>
 <body>
 <header>
   <div class="top">
-    <a href="settings-pro-v1795.php">← Seaded Pro</a>
+    <a class="pp1828-back" href="settings-pro-v1795.php">← Halduskeskus</a>
     <strong>PEETRI PIZZA <span>OS</span></strong>
   </div>
 </header>
 <main>
-  <div class="eyebrow">ANALYTICS PRO · V17.95</div>
-  <h1>Statistika <span>Pro</span></h1>
+  <div class="eyebrow">PEETRI PIZZA · HALDUSKESKUS</div>
+  <h1>Statistika</h1>
   <p class="intro">Tellimuste ülevaade ja müügistatistika</p>
 
   <nav class="periods" aria-label="Periood">
