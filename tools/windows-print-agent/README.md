@@ -25,8 +25,6 @@ Python standard library only; no packages, network, web server, API keys, or cre
 
 ## Safety
 
-The repo's `main` is behind deployed server v18.15.0. This standalone directory can be
-reviewed independently, but must **not** be merged as an integrated solution or deployed
-until synchronization and testing are complete.
+The current GitHub `main` declares v18.17.0; the last owner-provided production archive showed v18.15.0. Actual production deployment has **not** been re-verified. This demo code is in `main` but is **not** installed as a Windows service and must not be used for live orders. See `docs/PEETRI-SHARED-STATUS.md` before further changes.
 
 No printer or Windows machine has been accessed by ChatGPT.
