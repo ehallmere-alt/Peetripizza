@@ -53,7 +53,8 @@ foreach($state['jobs'] as $j){
  if(($j['state']??'')==='sent'&&$now-(int)($j['sent_at']??0)>90){$j['state']='needs_review';unset($j['details']);}
  $jobs[]=$j;
 }
-$state['jobs']=array_slice($jobs,-60);
+// Keep 24h auto-print tombstones across busy kitchen shifts; never discard an active claim.
+$state['jobs']=$jobs;
 function pp1822_save(string $file,array $state): void {
  $tmp=$file.'.'.bin2hex(random_bytes(6)).'.tmp';
  $data=json_encode($state,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
