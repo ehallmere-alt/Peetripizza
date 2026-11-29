@@ -1,6 +1,8 @@
 <?php
 /** Auto-generated 17.67.0 file checksum map; do not include this file itself. */
 return [
+  'assets/smart-order-check-v1825.css' => '852087645c0aafb5d9bcab6076860e6d41cc1339d734a7910e7042bca93cdae9',
+  'assets/smart-order-check-v1825.js' => '835c6a237e05d369908c2989f7267dfc11cfaa4f3af3428cb291baa3239e9647',
   'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
   'assets/print-hub-v1822.js' => 'ea724d61e222a56937a591ed7ca14cf45dd0f2ce5b4f598a2905ae40ac288f85',
   'api/print-queue-v1822.php' => '77494bd6bd637ef8813024e806e65a4de7ef3c3d9ec840aedee2f8d53bbe589d',
@@ -54,7 +56,7 @@ return [
     'devices-v1795.php' => '74d1422f9580d84a178318615b619cc4a84c01ad9008a85756bab9e69b8eff9b',
 
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => 'c494b344f571d6f350062acb5f5f531b6d2182c6ee7af0326cf4ba29b7ca8d51',
+    'CHANGELOG.md' => '108bb182785a0bff47323aa45343d795da4c1cd9d76aab44bc29752a52ceaee5',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'README-RU.md' => 'f2ba7a9b8bddaa457603b218ce53af0acf27f5cc8cb533d757dcdc84b33a46b7',
@@ -266,7 +268,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
     'assets/logo-fallback-v1795.js' => '7926e6f41708686c4c12fe06fc5f773c14a27da2c6eecee652a5fe7171a02910',
-    'dashboard.php' => 'b95f12305a5e80aaf63ca8e3628b9830b4f54a3a60eb11f9129ff63d8394ffd7',
+    'dashboard.php' => '518923ec8f9f4e8dfeb30857dd211f22b1bf4c1f4f12133056baa4c0fdf3a46e',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'index.php' => 'ebebc8da2935b37e484c8ecd43fa8a24d9d1161717af1a65b6a4f870e348e062',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
