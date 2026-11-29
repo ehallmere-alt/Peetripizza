@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.26.0 — 2026-11-29 (fixes for the 18.25 Valmis reminder, Claude)
+- Checked 18.25 in DEMO and LIVE (mocked) before install. Three fixes, nothing else changed:
+- The old 10 s bottom panel "ÄRA UNUSTA" (ops-v1747) opened together with the new window, so the cook saw two reminders. It is now hidden by CSS (module stays, its one-tap Valmis still works).
+- Other products were missed: the list used only a word filter (sauce/drink names), so e.g. "Brownie" or a dessert did not show, and a pizza line with "Kaste: …" in its options could be taken as an extra. Now the same split as the receipt (LISAKS) and the old panel: every non-pizza product (no size/code) is listed with its quantity, plus sauces/drinks added inside a pizza. Same names are summed.
+- Title is "ÄRA UNUSTA KAASA PANNA!" as the owner wrote it. "✓ Valmis" finds the card's current button if a LIVE poll rebuilt the card while the window was open.
+
 ## 18.25.0 — 2026-11-29 (ready-order extras reminder, draft)
 - Owner rejected a long checklist before handover. Pressing **Valmis** on an in-progress order now opens one short popup **Ära unusta kaasa panna** listing sauces, drinks and other accompanying items from that order, and the customer note if present. **Tagasi** cancels without changing status; **Valmis** continues the original readiness action.
 - DEMO uses the existing local order; LIVE uses the current normalized live order (read-only upstream). No changes to print, kitchen-status APIs or external Peetri Pizza. Existing LIVE undo flow remains.
