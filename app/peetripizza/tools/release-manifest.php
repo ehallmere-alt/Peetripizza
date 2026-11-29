@@ -51,7 +51,7 @@ return [
     'devices-v1795.php' => '74d1422f9580d84a178318615b619cc4a84c01ad9008a85756bab9e69b8eff9b',
 
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '94f5cd3fe3e1456cb3e1819fd49dd1c0e7c4c0e8073a027901c5cb107359b7c2',
+    'CHANGELOG.md' => '46a8090a546841680d9af16a947ed38ec8a2d0c0117e8280d5a3e4a147749776',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'README-RU.md' => 'f2ba7a9b8bddaa457603b218ce53af0acf27f5cc8cb533d757dcdc84b33a46b7',
@@ -248,7 +248,7 @@ return [
     'assets/pickup-v155.js' => 'e2add07cbfd5f88f28319d2f3f46439325b8bfa2e022e47f4fc8449df8f9d7d0',
     'assets/pp-logo-square.png' => 'da0b906448b832447ccd66d10be5a23c71bcc0e9dc7af4c91df09570c0e72250',
     'assets/print-monitor-v1714.js' => '410a32ecf55df9d21e4c7ee2a565e48404a99a33515e0c2ef77396fe42f8c936',
-    'assets/print-v169.js' => '0435026ecbf5347883ff6b8e5fa4ec90f6c0666c3e0b37f7ce7c00aec557d49f',
+    'assets/print-v169.js' => 'fd68869fb66af8703f527ef6e89dafb7659e0fcf8968a0a261d4fab5bd3e166c',
     'assets/settings-v169.css' => '8b2a876abc2495d06fc241190f1738ebddfb2381794debf480d3d45d8b972db2',
     'assets/sound-v141.js' => '273b08f84f526150fa3a9fb220b4d2ffe7b3c8661ea11a031e0c5710a9e9d6e0',
     'assets/stats-v143.js' => 'ee385e0eb3ec80260c2cfcd3225112fa75014d36391cccf7fee1bd1824517f92',
