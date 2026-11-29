@@ -1,6 +1,8 @@
 <?php
 /** Auto-generated 17.67.0 file checksum map; do not include this file itself. */
 return [
+  'assets/login-v1828.css' => '6e251d096984cf5baaf25df56d2d310ce41804f51c67487ca76a23efc51f7d1e',
+  'assets/login-v1828.js' => '459df2afda8170972ac06308365a1614d282ad51e2294778b2a44c111d360cb7',
   'assets/admin-v1828.css' => '5e3d343652cf6a3abb439daf15dd71851768bce873121303a2c464a15bea6c49',
   'assets/ui-v1828.css' => 'c902616ac904160c9b77dacb0f1659020b77ec66feb8b2e16f9cc4f4210765d1',
   'assets/ui-v1828.js' => 'ed99508a1ed5ba939a51e982b38682670583013b4ff50e9fb58542f692e8127a',
@@ -59,7 +61,7 @@ return [
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
 
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '203bfe330fb96ba1ad50002cca1b8fb5801975b4f50e5ab85c9f942bf4be349c',
+    'CHANGELOG.md' => '6c77e0a56cbe1a649f36e3e21f49a31d1002f7de8f72c1ea35f7050461338f3b',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'README-RU.md' => 'f2ba7a9b8bddaa457603b218ce53af0acf27f5cc8cb533d757dcdc84b33a46b7',
@@ -271,9 +273,9 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
     'assets/logo-fallback-v1795.js' => '7926e6f41708686c4c12fe06fc5f773c14a27da2c6eecee652a5fe7171a02910',
-    'dashboard.php' => 'baaf9544f1116639e028c736f2472bbaa802e54a5ddc56922736dbdef871ca4c',
+    'dashboard.php' => 'f42046bec92d86085b960b6b675693a78ab4138427334c68f00860c552258a1e',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
-    'index.php' => 'ebebc8da2935b37e484c8ecd43fa8a24d9d1161717af1a65b6a4f870e348e062',
+    'index.php' => '770cebae0f1ad807300661faadab890b82fb3ef5724c73bd0c339a02487978e2',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'setup_staff.php' => 'a41b7364014dc1f6b0303f428e5f1730d23ef24cf82dacbd602b85c8781ad2cf',

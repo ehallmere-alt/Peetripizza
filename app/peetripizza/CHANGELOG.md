@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.28.1 — 2026-11-30 (login page)
+- Owner after the login check: "текст слева замени чем-нибудь, список пиццерий сделай чтоб скрывалась, лого побольше".
+- Left side: the feature list ("80 mm print" was wrong, the printer is 58 mm) and "Service App v17.67" are replaced by a greeting by the time of day ("Tere õhtust!") and one plain line. Logo 200 px (was 120), phone 84 px (was 64).
+- Pizzeria list folds away: one row with the chosen pizzeria and "Muuda ▾"; tap opens the list, picking one closes it and puts the cursor in the password field. Nothing chosen yet → the list is open. Same radio inputs are posted, login logic unchanged (`assets/login-v1828.js/.css`).
+- Date "Pühapäev, 29. november" (the month was capitalised by old CSS). Removed "LIVE on ainult lugemiseks" from the note under the button.
+
 ## 18.28.0 — 2026-11-30 (audit pack: menu, Halduskeskus, Heli, texts, Prindi at the bottom)
 - Owner asked to check the whole app and Halduskeskus (also with the Claude design / accessibility / copy / security plugins) and said "делаем все" to the six fixes, plus "Принт можно перенести в низ".
 - 1: the "UUS TELLIMUS" bar (and the dough reminder) is hidden while the menu is open; it covered the top of the menu. Halduskeskus pages (settings-pro, devices, health, analytics-pro) with an expired session now go to the login page instead of showing raw JSON (`pp_require_login(false)`).
