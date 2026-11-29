@@ -11,12 +11,14 @@
  const $=id=>document.getElementById(id);
  const loc=document.querySelector('meta[name="pp-location-id"]')?.content||'local';
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
- const KS='pp1822-station:'+loc,KH='pp1822-hub:'+loc;
+ const KS='pp1822-station:'+loc,KH='pp1822-hub:'+loc,KA='pp1824-accept-auto:'+loc;
  const get=k=>{try{return localStorage.getItem(k)==='1'}catch(_){return false}};
  const set=(k,v)=>{try{v?localStorage.setItem(k,'1'):localStorage.removeItem(k)}catch(_){}};
  const say=m=>{try{typeof toast==='function'?toast(m):0}catch(_){}};
  const dev=()=>{let d='';try{d=localStorage.getItem('pp1714-device')||''}catch(_){}return (d||'Koogi arvuti').replace(/[^A-Za-z0-9 ._-]/g,'').slice(0,24)||'Koogi arvuti';};
- let station=get(KS),hub=get(KH)&&!station,busy=false,lastPrinted='',timer=null,lastSeen=null;
+ let station=get(KS),hub=get(KH)&&!station,autoAccept=get(KA)&&hub,busy=false,lastPrinted='',timer=null,lastSeen=null;
+ const accepting=new Set();
+ const oldAuto=()=>!!$('pp169-auto-print')?.checked;
 
  async function api(body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
@@ -33,9 +35,25 @@
    const age=j.station_seen_ago;
    if(age===null||age===undefined||age>30)say('Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.');
    else say('Saadetud köögi printerisse');
-   status();
-  }catch(e){say('Ei saanud saata köögi printerisse. Proovi uuesti.');}
+   status();return true;
+  }catch(e){say('Ei saanud saata köögi printerisse. Proovi uuesti.');return false;}
  }
+ async function afterAccepted(details){
+  if(!autoAccept||!hub||station||oldAuto()||!details||!Array.isArray(details.items))return;
+  const id=String(details.id||'');
+  if(!/^(?:live-[a-f0-9]{24}|demo-[a-z0-9-]{1,24})$/.test(id)||accepting.has(id))return;
+  accepting.add(id);
+  try{await send(details,'auto');}finally{accepting.delete(id);}
+ }
+ window.addEventListener('pp155:status-saved',e=>{
+  if(e.detail?.status!=='active'||!document.body.classList.contains('live-active'))return;
+  const order=window.PPPrint169?.fromRaw?.(String(e.detail.id||''));
+  if(order)afterAccepted(order);
+ });
+ window.addEventListener('pp1824:demo-accepted',e=>{
+  if(document.body.classList.contains('live-active'))return;
+  afterAccepted(e.detail);
+ });
  function wrap(){
   const P=window.PPPrint169;if(!P||P.__pp1822)return !!P;
   const orig=P.printManual.bind(P);
@@ -89,16 +107,24 @@
   const box=document.querySelector('#settingsPage .pp169-print-settings');if(!box||$('pp1822-station'))return;
   const a=row('pp1822-station','See arvuti on köögi printer','Lülita sisse arvutis, mille külge on printer ühendatud. Tahvlite tšekid prinditakse siin.');
   const b=row('pp1822-hub','Prindi köögi arvutis','Lülita sisse tahvlis. „Prindi” saadab tšeki köögi arvuti printerisse.');
+  const c=row('pp1824-auto-accept','Prindi pärast „Võta vastu”','Väljas vaikimisi. Ainult selle tahvli vastuvõetud tellimused. Korduvtrükki ei tehta automaatselt.');
   const s=document.createElement('div');s.id='pp1822-status';s.className='pp1822-status';s.setAttribute('role','status');
-  const first=box.querySelector('.settingsrow');first?first.before(a,b,s):box.append(a,b,s);
-  const ia=a.querySelector('input'),ib=b.querySelector('input');ia.checked=station;ib.checked=hub;
-  ia.addEventListener('change',()=>{station=ia.checked;set(KS,station);if(station){hub=false;ib.checked=false;set(KH,false);}run();status();});
-  ib.addEventListener('change',()=>{hub=ib.checked;set(KH,hub);if(hub){station=false;ia.checked=false;set(KS,false);run();}status();});
+  const first=box.querySelector('.settingsrow');first?first.before(a,b,c,s):box.append(a,b,c,s);
+  const ia=a.querySelector('input'),ib=b.querySelector('input'),ic=c.querySelector('input');ia.checked=station;ib.checked=hub;ic.checked=autoAccept;
+  ia.addEventListener('change',()=>{station=ia.checked;set(KS,station);if(station){hub=false;ib.checked=false;set(KH,false);autoAccept=false;ic.checked=false;set(KA,false);}run();status();});
+  ib.addEventListener('change',()=>{hub=ib.checked;set(KH,hub);if(hub){station=false;ia.checked=false;set(KS,false);run();}else{autoAccept=false;ic.checked=false;set(KA,false);}status();});
+  ic.addEventListener('change',()=>{
+   if(ic.checked&&(!hub||station||oldAuto())){
+    ic.checked=false;say('Lülita tahvlis sisse „Prindi köögi arvutis” ja lülita vana automaatprint välja.');return;
+   }
+   if(ic.checked&&!confirm('Kas lubada pärast „Võta vastu” automaatne tšekk köögi printerisse? Kontrolli kõigepealt DEMO-tellimusega.')){ic.checked=false;return;}
+   autoAccept=ic.checked;set(KA,autoAccept);status();
+  });
   status();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui,{once:true});else ui();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&station)poll()});
  setInterval(()=>{ui();if(hub&&document.querySelector('#settingsPage.active'))status();},15000);
  run();
- window.PP1822={send,poll,state:()=>({station,hub,busy,lastPrinted})};
+ window.PP1822={send,poll,state:()=>({station,hub,autoAccept,busy,lastPrinted})};
 })();
