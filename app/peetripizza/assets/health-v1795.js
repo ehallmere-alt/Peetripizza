@@ -2,9 +2,9 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const labels = {
-runtime:'PHP',json:'JSON',curl:'cURL',storage:'Andmesalvestus',
+runtime:'Server (PHP)',json:'JSON',curl:'Ühendus veebiga (cURL)',storage:'Andmete salvestus',
 database:'Andmebaas',session:'Seanss',staff_credentials:'Sisselogimine',
-logging:'Vealogimine',http_protection:'HTTP-kaitse',
+logging:'Vealogi',http_protection:'Failide kaitse',
 release:'Failide terviklus',storage_size:'Andmete maht',disk:'Kettaruum'
 };
 let busy = false;
@@ -48,15 +48,20 @@ async function refresh() {
   $('okCount').textContent = counts.ok;
   $('warnCount').textContent = counts.warn;
   $('errorCount').textContent = counts.error;
-  $('overall').textContent = counts.error
-   ? '● Vajab tähelepanu'
-   : counts.warn ? '● Töötab · hoiatused'
-   : '● Süsteem töötab';
+  // 18.28: one plain line on top, details folded under "Tehniline info".
+  const names = st => data.checks.filter(c => c.state === st).map(c => labels[c.key] || c.key).join(', ');
+  $('overall').textContent = counts.error ? '● Vaja tähelepanu'
+   : '● Kõik töötab';
+  const why = $('pp1828-why');
+  if (why) why.textContent = counts.error
+   ? 'Probleem: ' + names('error') + '. Anna sellest juhile teada.'
+   : counts.warn ? 'Väike märkus (köögi tööd ei sega): ' + names('warn') + '.' : '';
   $('updated').textContent = 'Viimati kontrollitud: ' +
    new Date(Number(data.checked_at)*1000).toLocaleString('et-EE');
  } catch(e) {
-  $('overall').textContent = '● Kontroll ebaõnnestus';
-  $('problem').textContent = 'Diagnostika viga: ' + e.message;
+  $('overall').textContent = '● Kontroll ei õnnestunud';
+  $('problem').textContent = 'Serverist ei tulnud vastust. Proovi uuesti või laadi leht uuesti.';
+  if ($('pp1828-why')) $('pp1828-why').textContent = '';
  } finally {
   busy = false;
   $('refresh').disabled = false;

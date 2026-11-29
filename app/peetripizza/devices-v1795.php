@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
-pp_require_login();
+pp_require_login(false); // 18.28: expired session → login page, not JSON
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -44,20 +44,21 @@ main{padding:16px 12px}
 </style>
 <script src="assets/devices-v1795.js" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
+<link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 </head>
 <body>
-<header><a href="dashboard.php">← Tagasi töölauale</a></header>
+<header><a class="pp1828-back" href="dashboard.php">← Tellimused</a></header>
 <main>
-<small>PEETRI PIZZA · DEVICE CONTROL CENTER</small>
-<h1>Ühendatud seadmed</h1>
+<small>PEETRI PIZZA · HALDUSKESKUS</small>
+<h1>Seadmed</h1>
 <div class="toolbar">
 <span id="updated">Andmeid laaditakse…</span>
 <button id="refresh" type="button">↻ Uuenda</button>
 </div>
 <div class="summary">
-<div class="box"><small>Registreeritud</small><strong id="total">—</strong></div>
-<div class="box"><small>Võrgus</small><strong id="online">—</strong></div>
-<div class="box"><small>Hoiatused</small><strong id="warnings">—</strong></div>
+<div class="box"><small>Kokku</small><strong id="total">—</strong></div>
+<div class="box"><small>Praegu ühenduses</small><strong id="online">—</strong></div>
+<div class="box"><small>Vajab tähelepanu</small><strong id="warnings">—</strong></div>
 </div>
 <p id="error"></p>
 <div id="devices" class="devices"></div>

@@ -59,12 +59,18 @@ async function refresh() {
       card.className = 'device';
 
       const title = document.createElement('h3');
-      title.textContent = d.name || d.kind || 'Seade';
+      // 18.28: "Android · Chrome" → "Tahvel · Chrome", "muu" → "Seade"
+      title.textContent = String(d.name || d.kind || 'Seade')
+        .replace(/^Android\b/, 'Tahvel (Android)')
+        .replace(/^iPhone\/iPad\b/, 'iPhone / iPad')
+        .replace(/^Windows\b/, 'Arvuti (Windows)')
+        .replace(/^Mac\b/, 'Arvuti (Mac)')
+        .replace(/^muu\b/, 'Seade');
 
       const badge = document.createElement('span');
       badge.className = 'tag' + (isOnline && fresh ? '' : ' off');
-      badge.textContent = !isOnline ? 'Võrguühendus puudub'
-        : !fresh ? 'LIVE aegunud' : 'Ühendatud';
+      badge.textContent = !isOnline ? 'Pole ühenduses'
+        : !fresh ? 'LIVE ei uuene' : 'Ühenduses';
 
       card.append(
         title,
@@ -72,7 +78,7 @@ async function refresh() {
         item('Režiim', String(d.mode || '').toUpperCase()),
         item('Versioon', d.version || '—'),
         item('Viimati nähtud', date(Number(d.seen))),
-        item('LIVE uuendatud', date(Number(d.live_at))),
+        item('LIVE viimati', date(Number(d.live_at))),
         item('Ekraan', d.screen || '—')
       );
 
@@ -80,7 +86,7 @@ async function refresh() {
     }
 
   } catch (e) {
-    $('error').textContent = 'Seadmete laadimine ebaõnnestus: ' + e.message;
+    $('error').textContent = 'Seadmeid ei saanud laadida. Proovi uuesti.';
   }
 }
 

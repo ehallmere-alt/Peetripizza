@@ -1,0 +1,29 @@
+/* Peetri Pizza v18.28 — owner "делаем все" + "Принт можно перенести в низ" (30.11.2026). */
+
+/* 1: the "UUS TELLIMUS" bar (and the dough reminder) no longer covers the open menu */
+html body:has(#drawer.open) #pp179-new,
+html body:has(#drawer.open) #pp179-dough{visibility:hidden!important}
+
+/* Owner: "Prindi" at the bottom of the card, big enough for a finger */
+html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+ align-self:stretch;min-height:56px!important;min-width:56px;padding:0 16px!important;margin:0!important;
+ border:1.5px solid #cfd8d2!important;border-radius:14px!important;background:#fff!important;color:#1f2a24!important;
+ font-weight:800!important;font-size:16px!important;line-height:1!important;letter-spacing:.01em;cursor:pointer;box-shadow:none!important;
+ transition:none!important;animation:none!important;flex:none!important;width:auto!important}
+html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print:active{background:#eef3ef!important}
+html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print svg{flex:none;width:20px;height:20px}
+html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard.pp1729-folded .cardfoot>.pp1917-print.pp1917-print{display:none!important}
+@media(max-width:520px){html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print span{display:none}}
+
+/* 5: Heli — the status line only when it says something the switch does not */
+#settingsPage .pp141-sound-status:has([data-state="off"]),
+#settingsPage .pp141-sound-head{display:none!important}
+#settingsPage .pp141-sound-buttons{display:flex;flex-wrap:wrap;gap:10px}
+#settingsPage .pp141-sound-buttons>button{min-height:48px;padding:0 18px;font-size:15px;font-weight:800;border-radius:12px}
+#settingsPage details.pp1828-more{margin-top:16px;border-top:1px solid #e4ebe6;padding-top:6px}
+#settingsPage details.pp1828-more>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#1f5a3a}
+#settingsPage details.pp1828-more>summary::-webkit-details-marker{display:none}
+#settingsPage details.pp1828-more>summary::after{content:'▾';font-size:14px}
+#settingsPage details.pp1828-more[open]>summary::after{content:'▴'}
+#settingsPage .pp1828-more-body>*{margin-top:12px}
