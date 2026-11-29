@@ -1,7 +1,7 @@
 <?php
 /** Auto-generated 17.67.0 file checksum map; do not include this file itself. */
 return [
-  'assets/smart-order-check-v1825.css' => '9cbadeb173d396f35acbb271817b8f1207ceba34b5d5fdf0cf6fe0ebc7c0ca35',
+  'assets/smart-order-check-v1825.css' => '07dea27995b1e284aea15a715dd7c41d89e021804b394840e90f7f924fb659fa',
   'assets/smart-order-check-v1825.js' => '5231547b6c2f9fcf35507d9b1b189e98c80aea7b084dea62bc0f61c97377c14f',
   'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
   'assets/print-hub-v1822.js' => 'ea724d61e222a56937a591ed7ca14cf45dd0f2ce5b4f598a2905ae40ac288f85',
@@ -56,7 +56,7 @@ return [
     'devices-v1795.php' => '74d1422f9580d84a178318615b619cc4a84c01ad9008a85756bab9e69b8eff9b',
 
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => 'd7f932f376fe1e84fa0324e9693118f1a2c35bf6aa9cd5e98ad230424d934d25',
+    'CHANGELOG.md' => 'b526deebfb173095da40c59cf86fda9b2726ad48ffe522c72d5c0f75e0d5859d',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'README-RU.md' => 'f2ba7a9b8bddaa457603b218ce53af0acf27f5cc8cb533d757dcdc84b33a46b7',
