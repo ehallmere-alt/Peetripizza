@@ -1,0 +1,5 @@
+/* Peetri Pizza v18.17 — small "Prindi" button next to the order number. Quiet, no animation. */
+html body #ordersPage#ordersPage .ordercard .pp117-identity-line>.pp1917-print{display:inline-flex!important;align-items:center;gap:5px;height:34px;min-width:34px;padding:0 10px;margin:0 2px;border:1.5px solid #cfd8d2!important;border-radius:9px;background:#fff!important;color:#1f2a24!important;font:700 13px/1 inherit;letter-spacing:.02em;cursor:pointer;box-shadow:none!important;transition:none!important;animation:none!important;vertical-align:middle;flex:none}
+html body #ordersPage#ordersPage .ordercard .pp117-identity-line>.pp1917-print:active{background:#eef3ef!important}
+html body #ordersPage#ordersPage .ordercard .pp117-identity-line>.pp1917-print svg{flex:none}
+html body #ordersPage#ordersPage .ordercard.pp1729-folded .pp1917-print{display:none!important}
