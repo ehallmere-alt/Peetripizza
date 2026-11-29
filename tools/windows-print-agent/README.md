@@ -5,6 +5,10 @@ Status: **test-only prototype, not installed, not connected to kitchen API**.
 Hardware target: Windows 10 Pro, USB POS-58 / Xprinter XP-58IIK (58 mm, ESC/POS).
 Python standard library only; no packages, network, web server, API keys, or credentials.
 
+## Test GUI (new, uninstalled)
+
+`print_demo_gui.py` is a standard-library Tkinter window for Windows. It displays the fixed 58-mm demo receipt, permits setting the installed Windows queue name (default `POS-58`), and asks for an explicit confirmation before submitting **one** demo job. No downloads, installers, background services or credentials are supplied; this is source in GitHub only. It has **not** been tested on the owner's PC or physical printer.
+
 ## Behavior
 
 - Default execution is safe preview, **no physical print**.
