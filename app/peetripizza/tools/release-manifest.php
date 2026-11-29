@@ -1,6 +1,8 @@
 <?php
 /** Auto-generated 17.67.0 file checksum map; do not include this file itself. */
 return [
+  'assets/smart-order-check-v1825.css' => '21e77c16fa09bcd1d695ae2c4dedb1cc7931436916bd0154a1bd4f5b1b71abfc',
+  'assets/smart-order-check-v1825.js' => '158d0d6e6ca843d7679cbd6826fe22eda6f37d488c6eeb3e5483b76e3fbb45e7',
   'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
   'assets/print-hub-v1822.js' => 'ea724d61e222a56937a591ed7ca14cf45dd0f2ce5b4f598a2905ae40ac288f85',
   'api/print-queue-v1822.php' => '77494bd6bd637ef8813024e806e65a4de7ef3c3d9ec840aedee2f8d53bbe589d',
@@ -54,7 +56,7 @@ return [
     'devices-v1795.php' => '74d1422f9580d84a178318615b619cc4a84c01ad9008a85756bab9e69b8eff9b',
 
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => 'c494b344f571d6f350062acb5f5f531b6d2182c6ee7af0326cf4ba29b7ca8d51',
+    'CHANGELOG.md' => '3ccedfd2c8cc0514677b3c370b1d8d560bbccb170a355b243b08db766b3e7cdd',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'README-RU.md' => 'f2ba7a9b8bddaa457603b218ce53af0acf27f5cc8cb533d757dcdc84b33a46b7',
@@ -92,7 +94,7 @@ return [
     'assets/.htaccess' => '6560f42da16e81d94024a61f59e92fb2c8055e4c7efeafcfb6c0c0c73c4eaf55',
     'assets/app-a-v1767.js' => '61ed7b86129e251a2e7316244ad0d71b0cec72df9edc633b0d69766e6207c0d0',
     'assets/app-b-v1767.js' => 'da459a7ddca5fa339ea4d897d977b427ff0182953c17934400fe7425dfcd2607',
-    'assets/app-core-v141.js' => 'c435d629a5ecec9038b93dfc727846debc9b6d8f825fb6b5f0703de0843d6ba0',
+    'assets/app-core-v141.js' => '69526824b6b6f55e15596794d97ebdc8ac086f746980057f83798e11a2accdf9',
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
@@ -266,7 +268,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
     'assets/logo-fallback-v1795.js' => '7926e6f41708686c4c12fe06fc5f773c14a27da2c6eecee652a5fe7171a02910',
-    'dashboard.php' => 'b95f12305a5e80aaf63ca8e3628b9830b4f54a3a60eb11f9129ff63d8394ffd7',
+    'dashboard.php' => 'ed0487dc24c72c1597856befb179d12aa7232c2df0177a8aa77cc02e6c968527',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'index.php' => 'ebebc8da2935b37e484c8ecd43fa8a24d9d1161717af1a65b6a4f870e348e062',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
