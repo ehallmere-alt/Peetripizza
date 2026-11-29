@@ -1,5 +1,8 @@
 # Changelog
 
+## 18.20.0 — 2026-11-29
+- Owner (photo of a DEMO ticket): "где добавка juustuäär, пицца тонкой не может быть, только толстая". DEMO order Jaan: Pepperoni (family) now `Põhi: thick` (was thin with juustuäär). DEMO orders already saved on a tablet by 18.18/18.19 are fixed on load (any DEMO item with juustuäär and thin/whole grain dough becomes thick). DEMO data only; LIVE orders are shown as the site sends them. app-core cache key 18.20.0.
+
 ## 18.19.0 — 2026-11-29
 - Owner (photo of the real POS-58 tickets): "компактнее текст". The kitchen printer is 58 mm (≈48 mm printable), so the 18.17 ticket fonts were too big and words broke in the middle ("Pepp-eroni"). `print-v169.js` ticket CSS only: smaller type (items 13 px, number 15 px with a thin frame, name 17 px), logo 62 %, tighter spacing, KARBID/MAKSE as one line "KARBID: …", width follows the paper (`@page` without a fixed size), words wrap only at spaces. Content unchanged. Late loader cache key 18.19.0.
 

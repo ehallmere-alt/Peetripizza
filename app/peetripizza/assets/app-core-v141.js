@@ -4,7 +4,7 @@ const now = Date.now();
 const DEFAULT_ORDERS = [
  // v17.13: three demo orders that look like real LIVE ones (SÕ/VÕ codes, boxes): KAASA, KOHAPEAL, KULLERIGA.
  {id:'demo-201',number:'DEMO-1',status:'new',customerName:'Mari (DEMO)',customerPhone:'+372 5123 4567',items:[['Peetri Pizza (large) — Põhi: thin; Äär: regular; Juust: regular',1],['Margherita (small) — Põhi: thick; Äär: regular; Juust: extra',2],['Coca-Cola 0,5l',1]],amount:31.70,created:now-2*60000,minutes:20,serving:'takeAway',payment:'card'},
- {id:'demo-202',number:'DEMO-2',status:'active',customerName:'Jaan (DEMO)',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (family) — Põhi: thin; Äär: juustuäär; Juust: regular',1],['Küüslaugukaste',2]],amount:24.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
+ {id:'demo-202',number:'DEMO-2',status:'active',customerName:'Jaan (DEMO)',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (family) — Põhi: thick; Äär: juustuäär; Juust: regular',1],['Küüslaugukaste',2]],amount:24.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
  {id:'demo-203',number:'DEMO-3',status:'done',customerName:'Liis (DEMO)',items:[['Kebab (small) — Põhi: thin',1],['Vesi',1]],amount:11.50,created:now-27*60000,completed:now-6*60000,minutes:20,serving:'takeAway',payment:'online'}
 ];
 const safeLoad=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
@@ -21,6 +21,8 @@ let focusMode=!!safeLoad('pp-focus-v15',false);
 // v18.18: exactly one DEMO order in each status, independent of LIVE/JSON.
 const demoKey='pp-demo-showcase-v1818';
 let orders=safeLoad(demoKey,structuredClone(DEFAULT_ORDERS));
+// v18.20: cheese crust (juustuäär) exists only on thick dough — fix DEMO orders saved by 18.18/18.19.
+if(Array.isArray(orders))for(const o of orders)if(o&&Array.isArray(o.items))o.items=o.items.map(it=>Array.isArray(it)&&/juustuäär/i.test(String(it[0]))?[String(it[0]).replace(/Põhi:\s*(thin|whole grain)/i,'Põhi: thick'),it[1]]:it);
 let demoSequence=Number(safeLoad('pp-demo-seq-v1818',0))||0;
 function keepDemoThree(preferredId=''){
  const statuses=['new','active','done'];
