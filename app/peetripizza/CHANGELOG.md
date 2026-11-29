@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.24.0 — 2026-11-29 (staged / not deployed)
+- New **OFF-BY-DEFAULT** `Prindi pärast „Võta vastu”` toggle on the tablet (Seaded → Printer), available only with `Prindi köögi arvutis` enabled and old arrival-based automatic printing disabled. This device sends a `kind=auto` print job only after an accepted local DEMO transition or successful local LIVE kitchen status POST (`pp155:status-saved`). It never writes statuses to peetripizza.ee.
+- Backend recognizes auto jobs; for each pizzeria and order it accepts only one auto job within a 24-hour non-sensitive job-record retention window across multiple tablets. Once handed out, an unacknowledged job is never automatically reprinted (depends on 18.23 safety fix). Manual `Prindi` and deliberate `copy` still work as before.
+- New DEMO-only accepted event is emitted after local status save. No change to official/live order intake, screen design or current manual print flow.
+- **Safety**: this is source for review; no live print tests/failed-network scenarios were run in this session. Toggle remains off and should only be activated after safe DEMO testing with the physical POS-58.
+
+
 ## 18.23.0 — 2026-11-29
 - Smart Print safety patch, staged for review only: the Print Hub server no longer automatically redispatches an order once it has been handed to the kitchen browser. A job with an uncertain result after 90 s becomes `needs_review` and loses its customer ticket payload rather than risking another physical print.
 - Status panel displays waiting and review-needed counts for this pizzeria. Browser submission is explicitly distinguished from confirmed paper output. Kitchen tab pauses polling when hidden.
