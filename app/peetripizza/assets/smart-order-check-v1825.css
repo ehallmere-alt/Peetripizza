@@ -20,3 +20,11 @@
 #pp1825-confirm{border:0;background:#197944;color:#fff;padding:15px 18px;min-height:48px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}
 #pp1825-confirm:disabled{background:#b2c2b7;color:#3e5848;cursor:not-allowed}
 @media(max-width:480px){.pp1825-panel{padding:16px}.pp1825-footer{flex-direction:column;align-items:stretch}#pp1825-confirm{width:100%}}
+
+/* Owner 29.11: standalone Väljastus screen is not needed. Hide its presentation only.
+   Keep hidden DOM and the existing pickup API / Valmis cards intact for dependent modules. */
+html body #pp155-pickup-open,
+html body #pp158-pickup-quick,
+html body #pp155-station,
+html body #pp1711-pickup,
+html body #pp158-open-station{display:none!important}
