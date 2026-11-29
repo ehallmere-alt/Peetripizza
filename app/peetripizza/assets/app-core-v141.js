@@ -387,6 +387,8 @@ function onOrdersClick(e){
  else{o.status='done';o.completed=Date.now();}
  keepDemoThree(o.id);
  save();renderOrders();renderAux();
+ // DEMO-only event emitted after the local accept transition has been saved. Never used by LIVE.
+ if(action==='accept')window.dispatchEvent(new CustomEvent('pp1824:demo-accepted',{detail:{...o,items:Array.isArray(o.items)?o.items.map(x=>[x[0],x[1]]):[]}}));
  offerUndo(o,before,`Tellimus #${o.number}: ${action==='accept'?'vastu võetud':'valmis'}`);
  toast(action==='accept'?'Tellimus vastu võetud':'Tellimus märgitud valmis');
 }
