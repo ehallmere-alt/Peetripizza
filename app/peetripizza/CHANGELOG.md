@@ -1,11 +1,10 @@
 # Changelog
 
-## 18.25.0 — 2026-11-29 (Smart Order Check, review-only)
-- Owner selected #2 "Smart Order Check": before kitchen-side `Üle antud` on the ready-order card a compact order checklist opens, showing the actual ready-card product lines and quantities, a packing/serving check, and a highlighted warning for special items or swaps. Every row must be checked before handover can proceed.
-- Standalone Väljastus buttons, station and quick-view presentation are hidden as requested by the owner, while the underlying DOM and pickup handlers remain intact for compatibility. This intercepts only the existing handover click on Valmis cards. The current authenticated `api/pickup.php` workflow remains the sole writer. `Tühista` is unaffected; the main kitchen screen and other modules are unchanged.
-- Checks are ephemeral on this browser and apply to a single handover only: no customer or checklist data are stored or sent, and re-opening requires a new check. If the order contents change mid-check, handover is blocked and the list must be reviewed again.
-- No server-side enforcement or cross-device audit in this first phase. UI tests on the real tablet/PC still required before deployment. Independent draft PR based on 18.22 main; sequencing with proposed 18.23/18.24 Print Hub PRs must be reconciled before merging.
-
+## 18.25.0 — 2026-11-29 (ready-order extras reminder, draft)
+- Owner rejected a long checklist before handover. Pressing **Valmis** on an in-progress order now opens one short popup **Ära unusta kaasa panna** listing sauces, drinks and other accompanying items from that order, and the customer note if present. **Tagasi** cancels without changing status; **Valmis** continues the original readiness action.
+- DEMO uses the existing local order; LIVE uses the current normalized live order (read-only upstream). No changes to print, kitchen-status APIs or external Peetri Pizza. Existing LIVE undo flow remains.
+- Owner confirmed separate Väljastus screen is unnecessary. Its visible button, station and quick summary are hidden; underlying pickup API/DOM stays for compatibility.
+- Checklist before Üle antud was removed. No checkboxes and no forced handover verification. Real-device test pending, not yet merged or deployed.
 
 ## 18.22.0 — 2026-11-29
 - Owner: "а если я на планшете, то как там печатать?" The POS-58 is on USB at the kitchen PC (Chrome with `--kiosk-printing`). New print hub: Seaded → Printer has two switches per device: "See arvuti on köögi printer" (PC: takes tickets from the pizzeria's queue every 3 s and prints them silently with the same 18.21 ticket) and "Prindi köögi arvutis" (tablet: "Prindi" on the card and in the order window sends the ticket to the queue; toast "Saadetud köögi printerisse", or a warning when the PC has not been seen for 30 s). Both off = printing as before.
