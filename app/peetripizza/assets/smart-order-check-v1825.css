@@ -25,5 +25,8 @@ html body #pp158-pickup-quick,
 html body #pp155-station,
 html body #pp1711-pickup,
 html body #pp158-open-station{display:none!important}
-/* 18.26: the old 10 s bottom panel "ÄRA UNUSTA" (ops-v1747) showed together with the window. Hidden, not removed. */
-html body #pp1747-forget{display:none!important}
+/* 18.27: the 18.25 window is off again, so the old 10 s bottom panel "ÄRA UNUSTA" (ops-v1747) is visible as before. */
+/* 18.27 owner: no "Ootel …" / "Ahju …" size chips above the Uued and Valmistamisel columns. Hidden, modules kept. */
+html body #ordersPage .pp1746-oven,
+html body #ordersPage .pp1747-wait,
+html body #ordersPage .pp1830-headsizes{display:none!important}

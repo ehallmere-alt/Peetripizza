@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.27.0 — 2026-11-29 (Valmis one tap again)
+- Owner after installing 18.26: "сделай как раньше, а то слишком много кнопок нажимать". The "ÄRA UNUSTA KAASA PANNA!" window on Valmis is off: `smart-order-check-v1825.js` is no longer loaded (file kept). Valmis is one tap again, and the old 10 s bottom panel "ÄRA UNUSTA" (ops-v1747, sauces/drinks/boxes) shows after it as before 18.25.
+- Owner also: "и вот ootel и ahju" → chose to remove both. The "Ootel 1 SÕ · 2 VP" and "Ahju 1 Pere P" chips above the Uued and Valmistamisel columns are hidden by CSS (ops-v1746/v1747, ui-v1830 kept: they still count for other places).
+- Väljastus stays hidden (owner asked for that in 18.25): `smart-order-check-v1825.css` still loads only for that.
+
 ## 18.26.0 — 2026-11-29 (fixes for the 18.25 Valmis reminder, Claude)
 - Checked 18.25 in DEMO and LIVE (mocked) before install. Three fixes, nothing else changed:
 - The old 10 s bottom panel "ÄRA UNUSTA" (ops-v1747) opened together with the new window, so the cook saw two reminders. It is now hidden by CSS (module stays, its one-tap Valmis still works).

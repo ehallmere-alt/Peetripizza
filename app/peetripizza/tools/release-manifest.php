@@ -1,7 +1,7 @@
 <?php
 /** Auto-generated 17.67.0 file checksum map; do not include this file itself. */
 return [
-  'assets/smart-order-check-v1825.css' => 'bc4d9a85d03de7717744ee4105bd111027aa81ab6583c8556dcf9bc206b2c246',
+  'assets/smart-order-check-v1825.css' => '07dea27995b1e284aea15a715dd7c41d89e021804b394840e90f7f924fb659fa',
   'assets/smart-order-check-v1825.js' => '5231547b6c2f9fcf35507d9b1b189e98c80aea7b084dea62bc0f61c97377c14f',
   'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
   'assets/print-hub-v1822.js' => 'ea724d61e222a56937a591ed7ca14cf45dd0f2ce5b4f598a2905ae40ac288f85',
@@ -56,7 +56,7 @@ return [
     'devices-v1795.php' => '74d1422f9580d84a178318615b619cc4a84c01ad9008a85756bab9e69b8eff9b',
 
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '772334a3fa71cf1adc7ddbffd3038bdc7a4a8b9125f226486a07440525214203',
+    'CHANGELOG.md' => 'b526deebfb173095da40c59cf86fda9b2726ad48ffe522c72d5c0f75e0d5859d',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'README-RU.md' => 'f2ba7a9b8bddaa457603b218ce53af0acf27f5cc8cb533d757dcdc84b33a46b7',
@@ -268,7 +268,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
     'assets/logo-fallback-v1795.js' => '7926e6f41708686c4c12fe06fc5f773c14a27da2c6eecee652a5fe7171a02910',
-    'dashboard.php' => 'c3aadafc3d692b644fce449a6bcea5dabe7f2635e26be33b13bad84ce2522879',
+    'dashboard.php' => 'c2e4945c1ca5a1b6858b683d5ed747cda1c818d5e32c599b53344406a56fe541',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'index.php' => 'ebebc8da2935b37e484c8ecd43fa8a24d9d1161717af1a65b6a4f870e348e062',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
