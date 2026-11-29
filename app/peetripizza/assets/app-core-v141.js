@@ -42,6 +42,8 @@ keepDemoThree();
 try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}
 let previewOrders=null;
 const shownOrders=()=>previewOrders===null?orders:previewOrders;
+// DEMO data is available for the short Valmis accessory reminder without exposing LIVE data.
+window.PP1825GetDemo=id=>!document.body.classList.contains('live-active')&&previewOrders===null?orders.find(o=>String(o.id)===String(id)):null;
 const isPreview=()=>previewOrders!==null;
 let minutes=Math.max(5,Math.min(120,Number(safeLoad('pp-minutes-v1',20))||20));
 let sound=!!safeLoad('pp-sound-v1',false);
@@ -381,7 +383,7 @@ function onOrdersClick(e){
  if(action!=='accept'&&action!=='done')return;
  if(action==='accept'&&o.status!=='new')return;
  if(action==='done'&&o.status!=='active')return;
- if(action==='done'&&!confirm(`Kas tellimus #${o.number} on valmis?`))return;
+ if(action==='done'&&!window.PP1825Reminder?.consume(o.id)&&!confirm(`Kas tellimus #${o.number} on valmis?`))return;
  const before={status:o.status,accepted:o.accepted,completed:o.completed,minutes:o.minutes,snapshot:structuredClone(orders)};
  if(action==='accept'){o.status='active';o.accepted=Date.now();o.minutes=minutes;}
  else{o.status='done';o.completed=Date.now();}
