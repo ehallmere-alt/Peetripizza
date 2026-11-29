@@ -126,7 +126,7 @@ class QueueApp:
             if not messagebox.askyesno(
                 "Enable test printing",
                 "Enable immediate physical printing of offline DEMO orders "
-                "after clicking 'Vota vastu'?\n\n"
+                "after clicking 'Võta vastu'?\n\n"
                 "No Windows print dialog will appear. This does NOT connect to real orders.",
                 parent=self.root,
             ):
@@ -142,7 +142,7 @@ class QueueApp:
             state = self.queue.status(oid)
             ttk.Label(row, text=f"{oid}  |  {qty}x {product} {size}", width=36).pack(side="left")
             if state == "new":
-                ttk.Button(row, text="Vota vastu", command=lambda o=order: self.accept(o)).pack(side="right")
+                ttk.Button(row, text="Võta vastu", command=lambda o=order: self.accept(o)).pack(side="right")
             else:
                 ttk.Label(row, text=state.upper()).pack(side="right")
 
