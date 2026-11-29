@@ -114,7 +114,7 @@ window.PPPrintMonitor={
   local.lastOk=Date.now();
   const id=details&&details.id;
   if(ID_RE.test(id||'')&&kind!=='auto'&&kind!=='test')post({action:'claim',order:id,number:String(details.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),kind}).catch(()=>{});
-  if(kind==='test')return;
+  if(kind==='test'||(details&&details.viaHub))return; // v18.22: tickets from a tablet print on the kitchen PC without the "kas tšekk tuli välja?" bar
   let asked=false;const later=()=>{if(asked)return;asked=true;askResult(details,kind);};
   try{w.addEventListener('afterprint',()=>setTimeout(later,300));}catch(_){}
   setTimeout(()=>{try{if(w.closed)later();}catch(_){later();}},20000);
