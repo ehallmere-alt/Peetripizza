@@ -5,8 +5,7 @@ const DEFAULT_ORDERS = [
  // v17.13: three demo orders that look like real LIVE ones (SÕ/VÕ codes, boxes): KAASA, KOHAPEAL, KULLERIGA.
  {id:'demo-201',number:'DEMO-1',status:'new',customerName:'Mari (DEMO)',customerPhone:'+372 5123 4567',items:[['Peetri Pizza (large) — Põhi: thin; Äär: regular; Juust: regular',1],['Margherita (small) — Põhi: thick; Äär: regular; Juust: extra',2],['Coca-Cola 0,5l',1]],amount:31.70,created:now-2*60000,minutes:20,serving:'takeAway',payment:'card'},
  {id:'demo-202',number:'DEMO-2',status:'active',customerName:'Jaan (DEMO)',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (family) — Põhi: thin; Äär: juustuäär; Juust: regular',1],['Küüslaugukaste',2]],amount:24.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
- {id:'demo-203',number:'DEMO-3',status:'active',customerName:'Katrin (DEMO)',customerPhone:'+372 5822 3344',items:[['Hawaii (large) — Põhi: thin; Äär: regular; Juust: regular; Pakend: branded',1],['Kana-pesto (small) — Põhi: whole grain; Äär: regular; Juust: regular',1],['Topolino (small) — Põhi: thin; Äär: regular; Juust: none',1]],amount:21.90,created:now-19*60000,minutes:20,serving:'delivery',payment:'online',note:'Helistage, kui olete ukse taga'},
- {id:'demo-204',number:'DEMO-4',status:'done',customerName:'Liis (DEMO)',items:[['Kebab (small) — Põhi: thin',1],['Vesi',1]],amount:11.50,created:now-27*60000,completed:now-6*60000,minutes:20,serving:'takeAway',payment:'online'}
+ {id:'demo-203',number:'DEMO-3',status:'done',customerName:'Liis (DEMO)',items:[['Kebab (small) — Põhi: thin',1],['Vesi',1]],amount:11.50,created:now-27*60000,completed:now-6*60000,minutes:20,serving:'takeAway',payment:'online'}
 ];
 const safeLoad=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
 let filter='all';
@@ -19,7 +18,26 @@ let historyQuery='';
 let historySort='newest';
 let overviewExpanded=!!safeLoad('pp-overview-expanded-v22',false);
 let focusMode=!!safeLoad('pp-focus-v15',false);
-let orders=safeLoad('pp-demo-orders-v2',DEFAULT_ORDERS);
+// v18.18: exactly one DEMO order in each status, independent of LIVE/JSON.
+const demoKey='pp-demo-showcase-v1818';
+let orders=safeLoad(demoKey,structuredClone(DEFAULT_ORDERS));
+let demoSequence=Number(safeLoad('pp-demo-seq-v1818',0))||0;
+function keepDemoThree(preferredId=''){
+ const statuses=['new','active','done'];
+ const chosen=[];
+ for(const status of statuses){
+  const match=orders.find(o=>o&&o.status===status&&o.id===preferredId)||orders.find(o=>o&&o.status===status&&o.id!==preferredId);
+  if(match){chosen.push(match);continue;}
+  const base=DEFAULT_ORDERS.find(o=>o.status===status);
+  const serial=++demoSequence;
+  const offset=status==='new'?2:status==='active'?10:18;
+  chosen.push({...structuredClone(base),id:'demo-show-'+serial,number:'DEMO-'+(serial+3),created:Date.now()-offset*60000,...(status==='done'?{completed:Date.now()-3*60000}:{})});
+ }
+ orders=chosen;
+ try{localStorage.setItem('pp-demo-seq-v1818',JSON.stringify(demoSequence))}catch(_){}
+}
+keepDemoThree();
+try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}
 let previewOrders=null;
 const shownOrders=()=>previewOrders===null?orders:previewOrders;
 const isPreview=()=>previewOrders!==null;
@@ -118,14 +136,14 @@ let productStatus='Kõik';
 let productUndo=null;
 let productUndoTimer=null;
 const saveProducts=()=>localStorage.setItem('pp-products-v1',JSON.stringify(products));
-const save=()=>localStorage.setItem('pp-demo-orders-v2',JSON.stringify(orders));
+const save=()=>localStorage.setItem(demoKey,JSON.stringify(orders));
 // One-step reversible demo workflow. Never applies to imported JSON or a remote system.
 let lastDemoChange=null;
 let undoTimeout=null;
 function clearUndo(){lastDemoChange=null;clearTimeout(undoTimeout);const bar=$('undoBar');if(bar)bar.hidden=true;}
 function offerUndo(order,before,label){
  clearUndo();
- lastDemoChange={id:order.id,before:{...before},afterStatus:order.status};
+ lastDemoChange={id:order.id,before:{...before},afterStatus:order.status,snapshot:before.snapshot};
  $('undoText').textContent=label+' · 15 sek jooksul saab tagasi võtta';
  $('undoBar').hidden=false;
  undoTimeout=setTimeout(clearUndo,15000);
@@ -135,7 +153,9 @@ function undoDemoChange(){
  const record=lastDemoChange;
  const current=orders.find(o=>o.id===record.id);
  if(!current||current.status!==record.afterStatus)return clearUndo();
- Object.assign(current,record.before);save();clearUndo();renderOrders();renderAux();toast('Viimane muudatus tühistatud');
+ if(Array.isArray(record.snapshot))orders=record.snapshot;
+ else Object.assign(current,record.before);
+ keepDemoThree();save();clearUndo();renderOrders();renderAux();toast('Viimane muudatus tühistatud');
 }
 
 const pad=n=>String(n).padStart(2,'0');
@@ -360,19 +380,22 @@ function onOrdersClick(e){
  if(action==='accept'&&o.status!=='new')return;
  if(action==='done'&&o.status!=='active')return;
  if(action==='done'&&!confirm(`Kas tellimus #${o.number} on valmis?`))return;
- const before={status:o.status,accepted:o.accepted,completed:o.completed,minutes:o.minutes};
+ const before={status:o.status,accepted:o.accepted,completed:o.completed,minutes:o.minutes,snapshot:structuredClone(orders)};
  if(action==='accept'){o.status='active';o.accepted=Date.now();o.minutes=minutes;}
  else{o.status='done';o.completed=Date.now();}
+ keepDemoThree(o.id);
  save();renderOrders();renderAux();
  offerUndo(o,before,`Tellimus #${o.number}: ${action==='accept'?'vastu võetud':'valmis'}`);
  toast(action==='accept'?'Tellimus vastu võetud':'Tellimus märgitud valmis');
 }
 
-function addDemo(){if(isPreview()){toast('JSON eelvaade on ainult lugemiseks');return;}const n=orders.filter(o=>String(o.id).startsWith('demo-')).length;const kind=n%3;const number='DEMO-'+(n+1);
- const pick=[{customerName:'Mari (DEMO)',items:[['Peetri Pizza (large) — Põhi: thin; Äär: regular; Juust: regular',1],['Coca-Cola 0,5l',1]],amount:16.90,serving:'takeAway'},
-  {customerName:'Jaan (DEMO)',dineIn:true,items:[['Margherita (small) — Põhi: thin; Äär: regular; Juust: regular',2]],amount:15.80,serving:'takeAway'},
-  {customerName:'Katrin (DEMO)',items:[['BBQ (family) — Põhi: thick; Äär: regular; Juust: extra',1],['Küüslaugukaste',1]],amount:21.40,serving:'delivery'}][kind];
- orders.unshift(Object.assign({id:'demo-'+Date.now(),number,status:'new',created:Date.now(),minutes,payment:'online'},pick));save();renderOrders();beep();toast('Uus näidistellimus lisatud')}
+function addDemo(){
+ if(isPreview()){toast('JSON eelvaade on ainult lugemiseks');return;}
+ // Refresh the NEW fixture, never create a fourth demo order.
+ orders=orders.filter(o=>o.status!=='new');
+ keepDemoThree();save();renderOrders();renderAux();beep();toast('Uus näidistellimus lisatud');
+}
+
 const pages={orders:['Tellimuste ülevaade','Kiire ja selge köögi töölaud.'],couriers:['Kullerite haldus','Meeskond ja tarneülevaade.'],products:['Toodete saadavus','Hallake demo toodete saadavust.'],statistics:['Statistika','Tellimuste tulemused ühes kohas.'],settings:['Seaded','Kohandage oma töölauda.']};
 function showPage(page){if(!pages[page])return;document.body.classList.toggle('pp-orders-view',page==='orders');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page+'Page'));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));$('pageTitle').innerHTML=pages[page][0]+'<span class="period">.</span>';$('pageSubtitle').textContent=pages[page][1];$('overview').style.display=page==='orders'?'':'none';$('demoAdd').style.display=page==='orders'&&!isPreview()&&!document.body.classList.contains('live-active')?'':'none';renderAux();if(typeof renderPerformance==='function')renderPerformance();closeMenu();window.scrollTo({top:0,behavior:'smooth'})}
 function openMenu(){$('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('backdrop').hidden=false;$('menuBtn').setAttribute('aria-expanded','true')}
@@ -475,7 +498,7 @@ function changeCompact(value){compact=!!value;localStorage.setItem('pp-compact-v
 $('compactMode').addEventListener('change',e=>changeCompact(e.target.checked));
 $('compactSetting').addEventListener('change',e=>changeCompact(e.target.checked));
 $('toggleHistory').addEventListener('click',()=>{showHistory=!showHistory;renderOrders()});
-$('menuBtn').addEventListener('click',openMenu);$('closeDrawer').addEventListener('click',closeMenu);$('backdrop').addEventListener('click',closeMenu);document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));$('demoAdd').addEventListener('click',addDemo);$('newOrders').addEventListener('click',onOrdersClick);$('activeOrders').addEventListener('click',onOrdersClick);$('closeOrder').addEventListener('click',()=>$('orderDialog').close());$('orderDialog').addEventListener('click',e=>{if(e.target===$('orderDialog'))$('orderDialog').close()});$('soundBtn').addEventListener('click',()=>{sound=!sound;localStorage.setItem('pp-sound-v1',JSON.stringify(sound));renderAux();window.PPSound?.sync();if(sound)window.PPSound?.preview()});$('soundToggle').addEventListener('change',e=>{sound=e.target.checked;localStorage.setItem('pp-sound-v1',JSON.stringify(sound));renderAux();window.PPSound?.sync();if(sound)window.PPSound?.preview()});for(const [id,change] of [['minusMinutes',-5],['plusMinutes',5]])$(id).addEventListener('click',()=>{minutes=Math.max(5,Math.min(120,minutes+change));localStorage.setItem('pp-minutes-v1',JSON.stringify(minutes));renderAux();countMetrics()});$('undoAction').addEventListener('click',undoDemoChange);$('resetDemo').addEventListener('click',()=>{if(!confirm('Kas taastada näidistellimused?'))return;clearUndo();orders=structuredClone(DEFAULT_ORDERS).map((o,i)=>({...o,created:Date.now()-(i+2)*4*60000}));save();renderOrders();renderAux();toast('Näidisandmed taastatud')});$('addCourier').addEventListener('click',()=>{const name=prompt('Kulleri nimi');if(name&&name.trim()){couriers.push(name.trim().slice(0,60));localStorage.setItem('pp-couriers-v1',JSON.stringify(couriers));renderAux()}});$('courierList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-courier]');if(!b)return;couriers.splice(Number(b.dataset.deleteCourier),1);localStorage.setItem('pp-couriers-v1',JSON.stringify(couriers));renderAux()});$('productList').addEventListener('click',e=>{const b=e.target.closest('[data-product]');if(b)toggleProductV140(Number(b.dataset.product));});document.getElementById('pp137-category-tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;productCategory=b.dataset.category;try{localStorage.setItem('pp-products-cat-v182',JSON.stringify(productCategory))}catch(_){}document.querySelectorAll('#pp137-category-tabs [data-category]').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});renderAux()});document.getElementById('pp137-product-search')?.addEventListener('input',e=>{productQuery=e.target.value.trim().toLocaleLowerCase('et-EE');renderAux()});document.getElementById('pp140-status-tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(!b)return;productStatus=b.dataset.status;renderAux()});document.getElementById('pp140-search-clear')?.addEventListener('click',()=>{const input=$('pp137-product-search');input.value='';productQuery='';renderAux();input.focus()});document.getElementById('pp140-undo-action')?.addEventListener('click',undoProductV140);window.addEventListener('storage',e=>{if(e.key!=='pp-products-v1')return;const saved=safeLoad('pp-products-v1',[]);if(!Array.isArray(saved))return;products=products.map(p=>{const found=saved.find(x=>x&&x.name===p.name);return {...p,available:found?!!found.available:p.available}});productUndo=null;renderAux()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});function clock(){$('clock').textContent=timeString(new Date())}clock();setInterval(clock,15000);setInterval(refreshTimers,1000);renderOrders();renderAux();
+$('menuBtn').addEventListener('click',openMenu);$('closeDrawer').addEventListener('click',closeMenu);$('backdrop').addEventListener('click',closeMenu);document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));$('demoAdd').addEventListener('click',addDemo);$('newOrders').addEventListener('click',onOrdersClick);$('activeOrders').addEventListener('click',onOrdersClick);$('closeOrder').addEventListener('click',()=>$('orderDialog').close());$('orderDialog').addEventListener('click',e=>{if(e.target===$('orderDialog'))$('orderDialog').close()});$('soundBtn').addEventListener('click',()=>{sound=!sound;localStorage.setItem('pp-sound-v1',JSON.stringify(sound));renderAux();window.PPSound?.sync();if(sound)window.PPSound?.preview()});$('soundToggle').addEventListener('change',e=>{sound=e.target.checked;localStorage.setItem('pp-sound-v1',JSON.stringify(sound));renderAux();window.PPSound?.sync();if(sound)window.PPSound?.preview()});for(const [id,change] of [['minusMinutes',-5],['plusMinutes',5]])$(id).addEventListener('click',()=>{minutes=Math.max(5,Math.min(120,minutes+change));localStorage.setItem('pp-minutes-v1',JSON.stringify(minutes));renderAux();countMetrics()});$('undoAction').addEventListener('click',undoDemoChange);$('resetDemo').addEventListener('click',()=>{if(!confirm('Kas taastada näidistellimused?'))return;clearUndo();orders=structuredClone(DEFAULT_ORDERS).map((o,i)=>({...o,created:Date.now()-(i+2)*4*60000}));keepDemoThree();save();renderOrders();renderAux();toast('Näidisandmed taastatud')});$('addCourier').addEventListener('click',()=>{const name=prompt('Kulleri nimi');if(name&&name.trim()){couriers.push(name.trim().slice(0,60));localStorage.setItem('pp-couriers-v1',JSON.stringify(couriers));renderAux()}});$('courierList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-courier]');if(!b)return;couriers.splice(Number(b.dataset.deleteCourier),1);localStorage.setItem('pp-couriers-v1',JSON.stringify(couriers));renderAux()});$('productList').addEventListener('click',e=>{const b=e.target.closest('[data-product]');if(b)toggleProductV140(Number(b.dataset.product));});document.getElementById('pp137-category-tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;productCategory=b.dataset.category;try{localStorage.setItem('pp-products-cat-v182',JSON.stringify(productCategory))}catch(_){}document.querySelectorAll('#pp137-category-tabs [data-category]').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});renderAux()});document.getElementById('pp137-product-search')?.addEventListener('input',e=>{productQuery=e.target.value.trim().toLocaleLowerCase('et-EE');renderAux()});document.getElementById('pp140-status-tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(!b)return;productStatus=b.dataset.status;renderAux()});document.getElementById('pp140-search-clear')?.addEventListener('click',()=>{const input=$('pp137-product-search');input.value='';productQuery='';renderAux();input.focus()});document.getElementById('pp140-undo-action')?.addEventListener('click',undoProductV140);window.addEventListener('storage',e=>{if(e.key!=='pp-products-v1')return;const saved=safeLoad('pp-products-v1',[]);if(!Array.isArray(saved))return;products=products.map(p=>{const found=saved.find(x=>x&&x.name===p.name);return {...p,available:found?!!found.available:p.available}});productUndo=null;renderAux()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});function clock(){$('clock').textContent=timeString(new Date())}clock();setInterval(clock,15000);setInterval(refreshTimers,1000);renderOrders();renderAux();
 
 // v1.2: safe, read-only local integration preflight (never exposes credentials).
 async function checkIntegration(){
