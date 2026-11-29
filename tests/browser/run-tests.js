@@ -34,6 +34,57 @@ const liveOrder=(i,st)=>({id:'live-'+i.toString(16).padStart(24,'0'),number:Stri
 const browser=await chromium.launch();
 const url=BASE+'dashboard.php';
 
+await test('18.28 workstation setup, routed test ticket and location isolation', async()=>{
+ const p=await page(browser,{viewport:{width:1024,height:768}});
+ await p.goto(url);
+ await p.click('[data-open-setup]');
+ await p.waitForFunction(()=>!document.querySelector('#shift-print').disabled);
+ await p.selectOption('#shift-text','xl');
+ assert(await p.inputValue('#pp145-text-scale')==='xl','text setting not applied');
+ await p.selectOption('#shift-role','hub');
+ assert(await p.isChecked('#pp1822-hub'),'printer route not applied');
+ const response=p.waitForResponse(r=>r.url().includes('print-queue-v1822') && r.request().method()==='POST' && r.request().postDataJSON()?.action==='enqueue');
+ await p.click('#shift-print');
+ assert((await (await response).json()).ok,'test ticket rejected');
+ async function waiting(){return p.evaluate(async()=> (await (await fetch('api/print-queue-v1822.php')).json()).waiting);}
+ assert(await waiting()===1,'test ticket missing');
+ await p.click('#shift-done');
+ await p.reload();
+ assert(!await p.isVisible('#shift-invite'),'completed setup offered again');
+ await p.setExtraHTTPHeaders({'X-PP-Test-Location':'100'});
+ await p.goto(url+'?second=1');
+ await p.waitForSelector('#shift-invite');
+ await p.click('[data-open-setup]');
+ await p.waitForFunction(()=>!document.querySelector('#shift-role').disabled);
+ assert(await p.inputValue('#shift-role')==='local','another location inherited hub');
+ assert(await waiting()===0,'another location sees queued ticket');
+ assert((await p.locator('#shift-setup summary').textContent()).includes('Test B'),'wrong location');
+ await p.ctx.close();
+});
+
+await test('18.28 accept, ready, packing quantities and history survive reload', async()=>{
+ const p=await page(browser);
+ await p.goto(url);
+ await p.waitForSelector('#newOrders [data-action="accept"]');
+ const id=await p.locator('#newOrders [data-action="accept"]').first().getAttribute('data-id');
+ await p.click('#newOrders [data-action="accept"]');
+ await p.click('#pp1737-sheet [data-min].on');
+ const card=p.locator('#activeOrders [data-order-id="'+id+'"]');
+ await card.waitFor();
+ await p.evaluate(id=>{
+  const o=window.PP1825GetDemo(id);
+  o.items=[['Margherita (large) — Põhi: thin; Lisandid: Küüslaugukaste',2],['Küüslaugukaste',1]];
+ },id);
+ await card.locator('[data-action="done"]').evaluate(btn=>{btn.click();btn.click();});
+ await p.waitForFunction(id=>window.PP1825GetDemo(id)?.status==='done',id);
+ assert(/3× Küüslaugukaste/.test(await p.locator('#pp1747-forget').textContent()),'packing quantity');
+ await p.reload();
+ await p.waitForFunction(id=>window.PP1825GetDemo?.(id)?.status==='done',id);
+ await p.evaluate(()=>{if(document.querySelector('#toggleHistory').getAttribute('aria-expanded')!=='true')document.querySelector('#toggleHistory').click();});
+ assert(await p.locator('#doneOrders').textContent().then(t=>t.includes('Margherita')),'missing ready order');
+ await p.ctx.close();
+});
+
 await test('Loads without JavaScript errors, release meta present',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForTimeout(2500);
  const rel=await p.evaluate(()=>document.querySelector('meta[name="peetri-release"]')?.content);
@@ -105,14 +156,15 @@ await test('Product contract: no kitchen search, no LIVE Engine badges, Ooteaeg 
 await test('Demo orders: add, accept moves to Valmistamisel, timers tick',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForTimeout(1500);
  await p.evaluate(()=>document.getElementById('demoAdd').click());await p.waitForTimeout(300);
- const before=await p.evaluate(()=>({n:document.querySelectorAll('#newOrders .ordercard').length,a:document.querySelectorAll('#activeOrders .ordercard').length}));
- assert(before.n>0,'no new demo orders');
- const t1=await p.evaluate(()=>document.querySelector('#ordersPage [data-timer]')?.textContent);
- await p.click('#newOrders .ordercard button[data-action="accept"]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(400);
- const after=await p.evaluate(()=>({n:document.querySelectorAll('#newOrders .ordercard').length,a:document.querySelectorAll('#activeOrders .ordercard').length}));
- assert(after.n===before.n-1&&after.a===before.a+1,`accept did not move order ${JSON.stringify(before)} -> ${JSON.stringify(after)}`);
+ const accept=p.locator('#newOrders .ordercard button[data-action="accept"]').first();
+ const id=await accept.getAttribute('data-id');
+ await accept.click();
+ await p.click('#pp1737-sheet [data-min].on');
+ const active=p.locator('#activeOrders [data-order-id="'+id+'"]');
+ await active.waitFor();
+ const t1=await active.locator('[data-timer]').first().textContent();
  await p.waitForTimeout(2200);
- const t2=await p.evaluate(()=>document.querySelector('#ordersPage [data-timer]')?.textContent);
+ const t2=await active.locator('[data-timer]').first().textContent();
  assert(t1&&t2&&t1!==t2,'timer did not tick ('+t1+' / '+t2+')');
  const levels=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard')].every(c=>{const t=c.querySelector('.pp117-countdown');if(!t)return true;const want=c.classList.contains('urgency-late')?'late':c.classList.contains('urgency-soon')?'soon':'normal';return t.dataset.level===want}));
  assert(levels,'timer colour level out of sync with urgency');
@@ -230,7 +282,7 @@ await test('v17.4: identical LIVE polls keep the same cards, changed data re-ren
  const kept=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard')].map(c=>c.dataset.pp174Mark||''));
  assert(calls>before,'LIVE not polled again');assert(kept.length===2&&kept.every(x=>x==='1'),'cards were rebuilt on identical data: '+JSON.stringify(kept));
  const t1=await p.evaluate(()=>document.querySelector('#ordersPage [data-timer]')?.textContent);await p.waitForTimeout(2100);
- const t2=await p.evaluate(()=>document.querySelector('#ordersPage [data-timer]')?.textContent);
+ const t2=await active.locator('[data-timer]').first().textContent();
  assert(t1&&t2&&t1!==t2,'timers stopped ticking ('+t1+' / '+t2+')');
  extra=true;await p.waitForTimeout(11000);
  const after=await p.evaluate(()=>({n:document.querySelectorAll('#ordersPage .ordercard').length,marked:document.querySelectorAll('#ordersPage .ordercard[data-pp174-mark]').length}));

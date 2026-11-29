@@ -26,7 +26,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 </header>
 
 <main>
-  <div class="eyebrow">HALDUSKESKUS · V17.95</div>
+  <div class="eyebrow">HALDUSKESKUS</div>
   <h1>Seaded <span>Pro</span></h1>
   <p class="intro">Seadmed, diagnostika ja haldustööriistad ühes kohas.</p>
 
@@ -65,7 +65,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
   <h2>Töölaud</h2>
   <div class="cards">
 
-    <a class="card" href="dashboard.php">
+    <a class="card" href="dashboard.php#seadistus">
       <span class="icon">⚙</span>
       <span class="body">
         <strong>Rakenduse seaded</strong>

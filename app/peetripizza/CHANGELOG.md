@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.28.0 — workstation setup and kitchen workflow
+- Offer setup per pizzeria and browser. Reopen it in Seaded, choose a print role, set text and sound, and try a labelled test ticket through the selected route.
+- Keep a selected preparation time when a LIVE refresh replaces the card during acceptance. Group standalone and embedded sides by quantity in the existing ready reminder.
+- Shorten connection messages, enlarge card actions, unify drawer icons and scope the offline order snapshot to its pizzeria and session.
+
 ## 18.27.0 — 2026-11-29 (Valmis one tap again)
 - Owner after installing 18.26: "сделай как раньше, а то слишком много кнопок нажимать". The "ÄRA UNUSTA KAASA PANNA!" window on Valmis is off: `smart-order-check-v1825.js` is no longer loaded (file kept). Valmis is one tap again, and the old 10 s bottom panel "ÄRA UNUSTA" (ops-v1747, sauces/drinks/boxes) shows after it as before 18.25.
 - Owner also: "и вот ootel и ahju" → chose to remove both. The "Ootel 1 SÕ · 2 VP" and "Ahju 1 Pere P" chips above the Uued and Valmistamisel columns are hidden by CSS (ops-v1746/v1747, ui-v1830 kept: they still count for other places).
