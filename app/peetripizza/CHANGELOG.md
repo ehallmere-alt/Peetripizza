@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.22.0 — 2026-11-29
+- Owner: "а если я на планшете, то как там печатать?" The POS-58 is on USB at the kitchen PC (Chrome with `--kiosk-printing`). New print hub: Seaded → Printer has two switches per device: "See arvuti on köögi printer" (PC: takes tickets from the pizzeria's queue every 3 s and prints them silently with the same 18.21 ticket) and "Prindi köögi arvutis" (tablet: "Prindi" on the card and in the order window sends the ticket to the queue; toast "Saadetud köögi printerisse", or a warning when the PC has not been seen for 30 s). Both off = printing as before.
+- New `api/print-queue-v1822.php` (login + CSRF, one queue per pizzeria in `private_data/print-queue-<id>.json`, ticket data deleted when printed or after 30 min, a job not reported back in 90 s goes out again, max 3 tries, max 30 waiting, same order twice in 5 s = one job). New `assets/print-hub-v1822.js/.css`. `print-monitor-v1714.js`: no "kas tšekk tuli välja?" bar on the PC for hub tickets. Auto print is unchanged (still prints on the device where it is switched on). Late loader cache key 18.22.0.
+
 ## 18.21.0 — 2026-11-29
 - Owner: "распечатал сам, но окно вылезло всеравно" (Chrome on the kitchen PC runs with `--kiosk-printing`, so the print itself is silent). The ticket is now printed from a hidden frame inside the page instead of a pop-up window (`print-v169.js` `print()`); the frame is removed after printing. The pop-up stays only as a fallback. Print log, "Juba prinditud" question and auto-print are unchanged. Late loader cache key 18.21.0.
 
