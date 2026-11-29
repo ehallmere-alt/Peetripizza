@@ -29,7 +29,7 @@ def demo_receipt() -> bytes:
     ]
     if any(len(line) > 32 for line in lines):
         raise ValueError("Receipt exceeds 58mm paper width")
-    return b"\\x1b@" + ("\\n".join(lines) + "\\n").encode("ascii")
+    return bytes((27, 64)) + (chr(10).join(lines) + chr(10)).encode("ascii")
 
 
 class DOC_INFO_1W(ctypes.Structure):
