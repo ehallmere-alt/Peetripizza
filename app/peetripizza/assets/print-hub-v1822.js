@@ -51,7 +51,7 @@
 
  /* Kitchen computer: take tickets from the queue and print them */
  async function poll(){
-  if(!station||busy)return;
+  if(!station||busy||document.hidden)return;
   const P=window.PPPrint169;if(!P||typeof P.print!=='function')return;
   busy=true;
   try{
@@ -59,7 +59,8 @@
    if(j.job&&j.job.details){
     const d=Object.assign({},j.job.details,{viaHub:true});
     let ok=false;try{ok=P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false}
-    lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
+    if(ok)lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
+    // Spooler/browser submission is not physical-paper confirmation. Failed acknowledgements are never auto-retried.
     await api({action:'done',job:j.job.id,printed:ok}).catch(()=>{});
     setTimeout(()=>{busy=false;poll()},2500);status();return; // one ticket at a time
    }
@@ -76,10 +77,13 @@
  }
  async function status(){
   const el=$('pp1822-status');if(!el)return;
-  if(station){el.textContent='See arvuti prindib köögi tšekke.'+(lastPrinted?' Viimane: #'+lastPrinted:'')+(lastSeen?'':' Ühendan…');return;}
-  if(!hub){el.textContent='';return;}
-  try{const j=await api(null);const a=j.station_seen_ago;el.textContent=a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.'+(j.waiting?' Ootel: '+j.waiting:''):'Köögi arvuti ei vasta. Ava seal rakendus ja lülita sisse „See arvuti on köögi printer”.';}
-  catch(_){el.textContent='Serverit ei saa kätte.';}
+  if(!station&&!hub){el.textContent='';return;}
+  try{
+   const j=await api(null),a=j.station_seen_ago;
+   const extra=(j.waiting?' Ootel: '+j.waiting+'.':'')+(j.needs_review?' Kontrolli printerit: '+j.needs_review+' ebakindlat tšekki. Ära prindi automaatselt uuesti.':'');
+   if(station)el.textContent='Köögi printeri arvuti: '+(lastSeen?'ühendatud.':'ühendan…')+(lastPrinted?' Viimane #'+lastPrinted+' (saadetud brauseri printimisse; paberväljund vajab kontrolli).':'')+extra;
+   else el.textContent=(a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.':'Köögi arvuti ei vasta. Ava seal rakendus ja lülita sisse „See arvuti on köögi printer”.')+extra;
+  }catch(_){el.textContent='Printeri järjekorra olek pole saadaval. Kontrolli ühendust.';}
  }
  function ui(){
   const box=document.querySelector('#settingsPage .pp169-print-settings');if(!box||$('pp1822-station'))return;
@@ -93,6 +97,7 @@
   status();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui,{once:true});else ui();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&station)poll()});
  setInterval(()=>{ui();if(hub&&document.querySelector('#settingsPage.active'))status();},15000);
  run();
  window.PP1822={send,poll,state:()=>({station,hub,busy,lastPrinted})};
