@@ -13,10 +13,13 @@ const text=v=>String(v??'').slice(0,400);
 const msg=m=>{if($('pp169-print-status'))$('pp169-print-status').textContent=m;};
 function addJournal(details,outcome){journal.push({id:String(details.id||'').slice(0,60),number:text(details.number).slice(0,20),at:new Date().toISOString(),outcome});journal=journal.slice(-120);write(logKey,journal);renderJournal();}
 function renderJournal(){const box=$('pp169-print-history');if(!box)return;box.replaceChildren();const status=document.createElement('p');status.textContent=queue.length?`Ootel: ${queue.length} tellimust`:'Ootel tellimusi pole';box.append(status);for(const row of [...journal].reverse().slice(0,25)){const div=document.createElement('div');div.className='pp169-print-log-row';div.textContent=`${new Date(row.at).toLocaleString('et-EE')} · #${row.number} · ${row.outcome==='dialog'?'Dialoog avati (füüsiline print teadmata)':row.outcome==='blocked'?'Brauser blokeeris printimise':'Printimine ebaõnnestus'}`;box.append(div)}}
-// v17.8: same picture as the kitchen card: big number + name, phone, boxes, only real changes.
+// v18.17: clean receipt — black/white logo on top, no "DEMO" words, no disclaimer, no symbols a thermal printer may lack.
+const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAABSAQAAAABSk79qAAAFgUlEQVR42pWXvW4lSRXHf1Xd624k474SGxjJmr4SCQFCFpGDEbdX4gEIeAA/gsk2GE2XZh6ADQlnsw0JCctICAICZyRItIfEGTVgibLp23+C6r5fbg8zJ7mtunXqnPM/30YAyKbfTyELwK0l/0yWJazdp7IYAQ8lUIXPkRIB7j9LsQAwzOlgzOHRh6UF6ABmIPuQzNyj/3xnATwAT+3/Bnh/cPb7nyBpfL/VAQ1zx+9+aIF1YvGHQoa5Y39vgf4ZaBKG3f5h1toJ48P/buGGDZwbkrNIGg/rUdu4kiTfjiYW+/Z1L+z4Tr3F6240YT2v7tImjS6Xrw/+2TxxYGnWpbBcXWI2d7r5u2M8OFnAG+8bLjcwNklMnFfsygK8AMdiX6UUXNkTUb/6OZKQjBTqyeeFpPhWHVnI5LN97//93xYo9kLyD5TA3V/oeBlyzg+klH+zwAXYrcsaWEJ3DpnvSkood1m+90sLeIZ8E+aC7/Me7/EvR4c/7rJUI8h9OWF7O8DZQw0dxuMXc7knSQqVRCtp4BzOQdT6jcRKMYtGkrSeALBj/jnBg+WRGwjgHFwhmk3ULt7CeFuS5FBEHnUjAC0rSQOtQhYySf0xrQIbKWtXEaFJBplmKgQDjpADdP09cIObKsw9V3xjBK4BvnDwmgboDXSU+Yf1eQTUbM33FANZxA0AORCRpEAlV/WV90UHbWSrmIc3EDMejYMcTBzr1wJHFsZAjTsgp+zrCkLmLriALEWWpx2orwWFh9ancrNlqboT01XELEDlCknCKLJigMwnSNqtX4BF91OLTMwBXAmssdyxAsh9KviTYiknWndR+LMsFB28oB6kSDFApIdiTJ3J/H7MrB+X/ss8lMCS5eCIPFhMhBTM/U7ljwAZbrng5rQDw0DTj3XMpvx0r/K7MVU3thyDWzou/WJxwkvGaIA8YPl60b46nW5vWuS5wBvjTF0K4MYlc087S/X1n4jLbq9XgvFQiCNBPCHivxrz5NLnLG48N43H53KJpQSOgNOBiwHCGZ5rm8w1jnJYXsO1c4Uvhx2QWw20kTZQ+6tUimP6oY5tJmUDK6rQbrxfSINRR9tRuwBLqsSyEqvwqlJf9AzU3eR9U8VtadXbAA0LcsB44cOrBf1pbwb4djR/0y4afMf7HFiwxAInYDBxSVxGe88/30yIpUjXGv7YTGXLYxwEsLwPntBA4F/5yDJVnTyhtOjguyx1KRjgF98mnd+Nz0mK2dh/i9Q5/Ni7WEnqzVBkkkvK12O+xNTboIJjkOeSShK1pJ54UkgoYGA1IhanJnHuOMeAcSy240Z5Mvb5L1LY2d3K2TR4jlhaWMLAMl04K+lx4eoo9Z4cCAmjxrjbAk7heJGieCxCzV+5w5vfLe6zKSu7eirMcTXQKtTBSIpjlSZUcgAvU0NHkq93+rqRBvWFpFTLRBaKYey3lf47BszOAGUGMGQRmGpZTv8IHJueBf1ofvOxIc+dsi5P4GdHcMnNAWIHdJSMvyzh13D9W3B4HpHkNUtdNX70GHWZ1GcaKv3DAj96Rso0CWQcUfdgz3iEd+hZ6lbTV9h8+XooPmbLBpXKb48e+YiU8PQoUvtqK+XWGGOM2c7+1VO5f6ZuJikH0007L3eAc+rE8mR4nWfqAGqjTe7v09zWYABW9hkOPpSz8zxgkZmH+OEQ/3VybWN585xbdMCTHw6f8/vQDk0Q6f/tUPtoJZYnK8gPujmw3c4mduCSbO/FaX7fOah1sAVku5vLHGWS3YN/GouNnlv/+oMxfQ+hWY6VpBGz1zOBNTPA16mOudTedhaYJ67YxF0SLw+15A53mxkYxidRR5FgnE2R+NRFKI3BgdVzCe02hicyWmcAD1X8rE0cSIyfRP8D5bB5jNz6qiEAAAAASUVORK5CYII=';
+const noDemo=v=>String(v??'').replace(/\s*\(\s*demo\s*\)\s*/ig,' ').replace(/\bdemo[\s-]*/ig,'').replace(/\s{2,}/g,' ').trim();
 function html(details,kind){
  const tz={timeZone:'Europe/Tallinn'};
- const date=Number(details.created)>0?new Intl.DateTimeFormat('et-EE',{...tz,dateStyle:'short',timeStyle:'short'}).format(new Date(details.created)):'—';
+ const date=Number(details.created)>0?new Intl.DateTimeFormat('et-EE',{...tz,day:'2-digit',month:'2-digit',year:'2-digit'}).format(new Date(details.created)):'';
+ const time=Number(details.created)>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(details.created)):'';
  const due=Number(details.deadline)>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(details.deadline)):'';
  const width=prefs.width===58?52:74;
  const info=window.PPOrderInfo;
@@ -24,22 +27,74 @@ function html(details,kind){
  const entryList=items.map(([raw,n])=>{
   const q=Math.max(0,Math.min(999,Number(n)||0));
   const p=info?info.parse(raw):{name:text(raw),code:null,codeTitle:'',mods:[],extras:[]};
-  // v17.30: same marks as on the card: − for "ilma/vähem", + for additions.
-  const sign=t=>/^(ilma|vähem|without|no\b|-)/i.test(t)?'− ':(/^(topelt|lisa|extra|äär|\+|juust$|[\p{L}-]*äär$)/iu.test(t)||/:\s*(juustuäär|extra|topelt)/i.test(t))?'+ ':'';
-  const mods=p.mods.map(([t,k])=>`<span class="mod ${k==='warn'?'warn':''}">${esc(sign(t)+t)}</span>`).join('');
+  // same marks as on the card: - for "ilma/vähem", + for additions (plain ASCII, every printer has it).
+  const sign=t=>/^(ilma|vähem|without|no\b|-)/i.test(t)?'- ':(/^(topelt|lisa|extra|äär|\+|juust$|[\p{L}-]*äär$)/iu.test(t)||/:\s*(juustuäär|extra|topelt)/i.test(t))?'+ ':'';
+  const mods=p.mods.map(([t,k])=>`<span class="mod${k==='warn'?' warn':''}">${esc(sign(t)+t)}</span>`).join('');
   const extras=p.extras.length?`<div class="extras">+ ${p.extras.map(esc).join(', ')}</div>`:'';
-  return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong>${p.code?`<small>${esc(p.codeTitle)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}${extras}</div></div>`];
+  return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${p.code&&p.codeTitle?`<small>${esc(p.codeTitle)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}${extras}</div></div>`];
  });
- // v17.30: pizzas first, the rest under "LISAKS" (same order as the card on screen).
+ // pizzas first, the rest under "LISAKS" (same order as the card on screen).
  const pz=entryList.filter(x=>x[0]).map(x=>x[1]).join(''),rest=entryList.filter(x=>!x[0]).map(x=>x[1]).join('');
- const entries=pz&&rest?pz+'<div class="lisaks">LISAKS</div>'+rest:pz+rest;
- const pay=(()=>{try{const c=window.PP1728&&window.PP1728.payChip(details.payment||(()=>{try{return (shownOrders().find(o=>String(o.id)===String(details.id))||{}).payment}catch(_){return ''}})());return c?`<div class="pay">MAKSE: <b>${esc(c[0])}</b></div>`:''}catch(_){return ''}})();
+ const entries=pz&&rest?pz+'<div class="sec">LISAKS</div>'+rest:pz+rest;
+ const payTx=(()=>{try{const c=window.PP1728&&window.PP1728.payChip(details.payment||(()=>{try{return (shownOrders().find(o=>String(o.id)===String(details.id))||{}).payment}catch(_){return ''}})());return c?String(c[0]):''}catch(_){return ''}})();
  const boxes=info?info.boxes({items,dineIn:!!details.dineIn}):[];
- const boxHtml=boxes===null?'<div class="boxes">KOHAPEAL · karpi pole vaja</div>':boxes.length?`<div class="boxes">KARBID: ${boxes.map(([k,n])=>`<b>${n}× ${esc(k)}</b>`).join(' · ')}</div>`:'';
- const name=text(details.customerName||details.customer||'');
+ const boxTx=boxes===null?'karpi pole vaja':boxes.length?boxes.map(([k,n])=>`${n}× ${esc(k)}`).join(', '):'';
+ const name=noDemo(text(details.customerName||details.customer||''));
  const phone=text(details.customerPhone||'');
  const type=details.dineIn?'KOHAPEAL':details.serving==='delivery'?'KULLERIGA':'KAASA';
- return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Peetri Pizza #${esc(details.number)}</title><style>@page{size:${prefs.width}mm auto;margin:3mm}html,body{margin:0;padding:0;background:white;color:#000;font:13px/1.3 Arial,sans-serif}main{max-width:${width}mm;margin:0 auto;padding:2mm 0}.top{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;letter-spacing:.05em}.num{font-size:34px;font-weight:900;text-align:center;margin:6px 0 2px;border:2px solid #000;border-radius:6px;padding:2px 0}.num small{font-size:13px;font-weight:700}.name{font-size:22px;font-weight:900;text-align:center;margin:4px 0 0;overflow-wrap:anywhere}.phone{font-size:16px;font-weight:bold;text-align:center;margin:2px 0}.meta{display:flex;justify-content:space-between;font-size:12px;margin-top:6px}.type{font-weight:900;border:1.5px solid #000;padding:0 5px}.boxes{margin:8px 0 0;padding:5px 6px;border:1.5px dashed #000;font-size:13px}.line{display:flex;gap:6px;margin:8px 0;overflow-wrap:anywhere}.q{min-width:28px;font-size:18px}.multi .q{background:#000;color:#fff;text-align:center;border-radius:4px;padding:0 3px;height:24px}.what strong{font-size:17px}.code{display:inline-block;font-weight:900;font-size:14px;border:2px solid #000;border-radius:4px;padding:0 4px;margin-right:5px}.what small{display:block;font-size:11px;text-transform:uppercase}.mods{margin-top:3px}.mod{display:inline-block;font-size:12px;border:1px solid #000;border-radius:3px;padding:0 4px;margin:2px 3px 0 0}.mod.warn{font-weight:900;border-width:2px}.extras{font-size:13px;font-weight:bold;margin-top:3px}.copy{text-align:center;font-size:15px;font-weight:900;letter-spacing:.2em;border:2px dashed #000;margin:4px 0}.rule{border-top:1px dashed #000;margin:9px 0}.lisaks{font-size:11px;font-weight:900;letter-spacing:.12em;border-top:1px dashed #000;margin-top:8px;padding-top:5px}.pay{margin:6px 0 0;font-size:14px}.note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;font-weight:bold}small.foot{display:block;color:#333;font-size:10px}@media screen{body{padding:10px}main{border:1px dashed #aaa;padding:10px}}</style></head><body><main><div class="top"><span>PEETRI PIZZA · KÖÖK</span><span>${esc(date)}</span></div>${kind==='copy'?'<div class="copy">KOOPIA</div>':kind==='retry'?'<div class="copy">KORDUSPRINT</div>':kind==='test'?'<div class="copy">TESTPRINT</div>':''}<div class="num">${(m=>m?'<small>#'+esc(m[1])+'</small>'+esc(m[2]):'#'+esc(text(details.number)))(String(text(details.number)).replace(/^#/,'').match(/^(\d{6}-)(\d{1,5})$/))}</div>${name?`<div class="name">${esc(name)}</div>`:''}${phone?`<div class="phone">Tel ${esc(phone)}</div>`:''}<div class="meta"><span class="type">${type}</span><span>${due?'Valmis kell <b>'+esc(due)+'</b>':''}</span></div>${(()=>{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' \n ')+' \n '+String(details.note||'')):[];return f.length?`<div class="allergy" style="margin:8px 0 0;padding:6px;border:3px solid #000;font-size:16px;font-weight:900;text-transform:uppercase">⚠ ${f.map(x=>esc(text(x))).join(' · ')}</div>`:''})()}<div class="rule"></div>${entries||'<p>Kontrolli tooteid originaaltellimusest.</p>'}${boxHtml}${pay}<div class="rule"></div>${details.note?`<b>⚑ KLIENDI MÄRKUS</b><p class="note">${esc(text(details.note))}</p><div class="rule"></div>`:''}<small class="foot">Köögi sisemine väljavõte. Ei muuda ametlikke tellimusi.</small></main></body></html>`;
+ const where=(()=>{try{return noDemo(document.querySelector('.pp114-location')?.textContent||'').slice(0,30)}catch(_){return ''}})();
+ const rawNum=noDemo(text(details.number)).replace(/^#/,'');
+ const m=rawNum.match(/^(\d{6}-)(\d{1,5})$/);
+ const num=m?`<small>${esc(m[1])}</small>${esc(m[2])}`:esc(rawNum||'—');
+ const banner=kind==='copy'?'KOOPIA':kind==='retry'?'KORDUSPRINT':kind==='test'?'TESTPRINT':'';
+ const allergy=(()=>{try{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' \n ')+' \n '+String(details.note||'')):[];return f.length?`<div class="allergy">ALLERGIA: ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
+ const info2=[boxTx?`<div class="kv"><span>KARBID</span><b>${boxTx}</b></div>`:'',payTx?`<div class="kv"><span>MAKSE</span><b>${esc(payTx)}</b></div>`:''].join('');
+ const css=`@page{size:${prefs.width}mm auto;margin:2mm 3mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:14px/1.3 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:${width}mm;margin:0 auto;padding:1mm 0 3mm}
+.logo{display:block;width:78%;max-width:60mm;height:auto;margin:0 auto}
+.sub{display:flex;justify-content:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;margin:4px 0 0}
+.banner{text-align:center;font-size:15px;font-weight:900;letter-spacing:.2em;border:2px solid #000;margin:6px 0 0;padding:1px 0}
+.num{font-size:40px;line-height:1.05;font-weight:900;text-align:center;margin:8px 0 0;border:3px solid #000;border-radius:8px;padding:3px 0}
+.num small{font-size:14px;font-weight:700;vertical-align:middle}
+.name{font-size:22px;font-weight:900;text-align:center;margin:6px 0 0;overflow-wrap:anywhere}
+.phone{font-size:16px;font-weight:700;text-align:center;margin:1px 0 0}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0}
+.type{background:#000;color:#fff;font-weight:900;font-size:14px;letter-spacing:.06em;padding:2px 8px;border-radius:4px}
+.due{font-size:14px}.due b{font-size:20px}
+.allergy{margin:8px 0 0;padding:5px 6px;border:3px solid #000;font-size:16px;font-weight:900;text-transform:uppercase}
+.sec{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.16em;margin:10px 0 2px}
+.sec::before,.sec::after{content:"";flex:1;border-top:2px solid #000}
+.line{display:flex;gap:7px;padding:6px 0;border-bottom:1px dashed #000;overflow-wrap:anywhere}
+.line:last-child,.line:has(+.sec),.line:has(+.rule){border-bottom:0}
+.q{min-width:30px;font-size:19px;line-height:24px}
+.multi .q{background:#000;color:#fff;text-align:center;border-radius:4px;height:24px;padding:0 3px}
+.what{flex:1;min-width:0}.nm{display:flex;align-items:center;gap:6px}
+.what strong{font-size:18px;line-height:24px}
+.code{flex:none;font-weight:900;font-size:14px;border:2px solid #000;border-radius:4px;padding:0 4px;line-height:18px}
+.what small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:1px}
+.mods{margin-top:3px}.mod{display:inline-block;font-size:13px;font-weight:700;border:1px solid #000;border-radius:3px;padding:0 4px;margin:2px 3px 0 0}
+.mod.warn{font-weight:900;border-width:2px}
+.extras{font-size:13px;font-weight:700;margin-top:3px}
+.rule{border-top:2px solid #000;margin:8px 0 6px}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:3px 0}.kv span{font-weight:700;letter-spacing:.06em}.kv b{text-align:right;text-transform:uppercase}
+.note{margin:8px 0 0;padding:6px 7px;border:2px solid #000;border-radius:6px}.note span{display:block;font-size:11px;font-weight:900;letter-spacing:.14em}
+.note p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;font-weight:700}
+.end{text-align:center;font-size:12px;letter-spacing:.3em;margin:10px 0 0}
+@media screen{body{padding:10px;background:#eee}main{background:#fff;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.2)}}`;
+ return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Peetri Pizza ${esc(rawNum)}</title><style>${css}</style></head><body><main>`+
+  `<img class="logo" src="${LOGO}" alt="Peetri Pizza">`+
+  `<div class="sub">${where?`<span>${esc(where)}</span>`:''}${date?`<span>${esc(date)}</span>`:''}${time?`<span>${esc(time)}</span>`:''}</div>`+
+  (banner?`<div class="banner">${banner}</div>`:'')+
+  `<div class="num">${num}</div>`+
+  (name?`<div class="name">${esc(name)}</div>`:'')+
+  (phone?`<div class="phone">${esc(phone)}</div>`:'')+
+  `<div class="meta"><span class="type">${type}</span>${due?`<span class="due">Valmis <b>${esc(due)}</b></span>`:''}</div>`+
+  allergy+
+  `<div class="sec">TELLIMUS</div>`+
+  (entries||'<p>Kontrolli tooteid originaaltellimusest.</p>')+
+  (info2?`<div class="rule"></div>${info2}`:'')+
+  (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(text(details.note))}</p></div>`:'')+
+  `<div class="end">* * *</div></main></body></html>`;
 }
 function print(details,automatic,kind){kind=kind||(automatic?'auto':'manual');const mon=window.PPPrintMonitor;if(!details||!Array.isArray(details.items)){msg('Tellimuse andmed pole saadaval.');return false;}
  let w=null;try{w=window.open('','_blank','width=460,height=700');}catch(_){/* Popup blocked */}
