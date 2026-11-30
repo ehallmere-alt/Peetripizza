@@ -7,7 +7,7 @@ $location=$_SESSION['pp_pizzeria']??null;
 if (!is_array($location)|| (int)($location['id']??0)<1){http_response_code(403);exit('Pizzeria sisselogimine on vajalik.');}
 $locationName=htmlspecialchars((string)($location['name']??'Pizzeria'),ENT_QUOTES,'UTF-8');
 $csrf=htmlspecialchars(pp_csrf(),ENT_QUOTES,'UTF-8');
-$embed=isset($_GET['embed']); // v18.43: shown inside the kitchen app (dashboard), own header hidden
+$embed=isset($_GET['embed']); // v18.44: shown inside the kitchen app (dashboard), own header hidden
 header("Content-Security-Policy: frame-ancestors 'self'");
 ?><!doctype html><html lang="et"<?= $embed?' class="pp1843-embed"':'' ?>><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taigna tellimine — Peetri Pizza</title><link rel="stylesheet" href="assets/dough-v106.css?v=10.6.0"><link rel="stylesheet" href="assets/dough-v144.css?v=14.4.0"><link rel="stylesheet" href="assets/dough-v169.css?v=16.9.2"><link rel="stylesheet" href="assets/dough-v1712.css?v=17.12.0"><link rel="stylesheet" href="assets/dough-v1714.css?v=17.14.0">
 <link rel="stylesheet" href="assets/dough-v1739.css?v=17.39.0">
