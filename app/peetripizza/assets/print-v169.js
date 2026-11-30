@@ -30,14 +30,23 @@ function html(details,kind){
  const entryList=items.map(([raw,n])=>{
   const q=Math.max(0,Math.min(999,Number(n)||0));
   const p=info?info.parse(raw):{name:text(raw),code:null,codeTitle:'',mods:[],extras:[]};
-  // same marks as on the card: - for "ilma/vähem", + for additions (plain ASCII, every printer has it).
-  const sign=t=>/^(ilma|vähem|without|no\b|-)/i.test(t)?'- ':(/^(topelt|lisa|extra|äär|\+|juust$|[\p{L}-]*äär$)/iu.test(t)||/:\s*(juustuäär|extra|topelt)/i.test(t))?'+ ':'';
-  // v18.32 owner: every change to the pizza on its own line in one block under the name (cheese, + additions, - removals).
-  // "Sibul: ilma" reads as "- Sibul"; order: removals, then plain choices (cheese), then additions.
-  const rank=t=>t.startsWith('- ')?0:t.startsWith('+ ')?2:1;
   for(const x of p.extras.filter(x=>SIDE.test(x)))sides.push(`<div class="line"><b class="q">${esc(q)}×</b><div class="what"><div class="nm"><strong>${esc(text(x))}</strong></div></div></div>`);
   p.extras=p.extras.filter(x=>!SIDE.test(x));
-  const mods=p.mods.map(([t])=>{const m=String(t).match(/^([^:]+):\s*(ilma|none|no|without|puudub)$/i);return m?'- '+m[1].trim():sign(t)+t}).concat(p.extras.map(x=>'+ '+text(x))).map((t,i)=>[rank(t),i,t]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>`<div class="mod">${esc(x[2])}</div>`).join('');
+  // v18.32 owner ("добавки логичнее", "не понятно всё равно", "ещё может быть замена соуса"): changes are sorted into
+  // signed rows under the pizza — ILMA (leave out), VAHETUS (swap: cheese, sauce), LISA (add). Packaging is in KARBID.
+  const rows={ILMA:[],VAHETUS:[],LISA:[],MUU:[]},low=s=>String(s).trim().toLocaleLowerCase('et-EE');
+  for(const [t0] of p.mods){const t=String(t0).trim(),m=t.match(/^([^:]+):\s*(.+)$/),lab=m?low(m[1]):'',val=m?m[2].trim():t;
+   if(/^brändikarp$|^pakend$/i.test(m?m[1].trim():t))continue;
+   if(/^ilma juustuta$/i.test(t)){rows.ILMA.push('juust');continue;}
+   if(/^juust$/i.test(t)){rows.LISA.push('topelt juust');continue;}
+   if(/^vähem juustu$/i.test(t)){rows.VAHETUS.push('vähem juustu');continue;}
+   if(/^(ilma|without|remove)$/i.test(lab)){rows.ILMA.push(low(val));continue;}
+   if(m&&/^(ilma|none|no|without|puudub|ei)$/i.test(val)){rows.ILMA.push(lab);continue;}
+   if(/äär$/i.test(t)&&!m){rows.LISA.push(low(t));continue;}
+   if(/^(juust|cheese|kaste|sauce|tomatikaste|põhjakaste)$/i.test(lab)){rows.VAHETUS.push(`${/^(juust|cheese)$/.test(lab)?'juust':'kaste'}: ${low(val)}`);continue;}
+   rows.MUU.push(t);}
+  for(const x of p.extras)rows.LISA.push(low(text(x)));
+  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
   return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${p.code&&p.codeTitle?`<small>${esc(p.codeTitle)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`];
  });
  // pizzas first, the rest under "LISAKS" (same order as the card on screen).
@@ -80,7 +89,8 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0 0 2mm}
 .what strong{font-size:13px}
 .code{display:inline-block;font-weight:900;font-size:10px;border:1.5px solid #000;border-radius:3px;padding:0 2px;line-height:12px;margin-right:3px;vertical-align:1px}
 .what small{display:block;font-size:9px;font-weight:700;text-transform:uppercase}
-.mods{margin:2px 0 0;padding:0 0 0 4px;border-left:2px solid #000}.mod{font-size:11px;line-height:14px;font-weight:700}
+.mods{margin:3px 0 0}.mod{display:flex;gap:4px;align-items:flex-start;margin:0 0 2px;font-size:12px;line-height:15px;font-weight:700}
+.mod b{flex:none;width:15mm;background:#000;color:#fff;font-size:9px;letter-spacing:.06em;text-align:center;border-radius:2px;line-height:15px}.mod span{flex:1;min-width:0}
 .rule{border-top:1.5px solid #000;margin:4px 0 3px}
 .kv{font-size:11px;margin:1px 0}.kv span{font-weight:700}.kv span::after{content:": "}.kv b{text-transform:uppercase}
 .note{margin:4px 0 0;padding:2px 4px;border:1.5px solid #000;border-radius:4px}.note span{display:block;font-size:9px;font-weight:900;letter-spacing:.1em}

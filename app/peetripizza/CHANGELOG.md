@@ -3,9 +3,10 @@
 ## 18.32.0 — 2026-11-30 (receipt)
 - Owner on a real POS-58 receipt: "Уберем MAKSE! И добавки как-то пологичнее".
 - No "MAKSE: …" line on the receipt any more (KARBID stays).
-- Everything changed on a pizza is one block under the name, one line each, with a bar on the left: removals first ("- Sibul", "- ILMA JUUSTUTA"; "Sibul: ilma" now reads "- Sibul"), then choices ("Juust: mozzarella"), then additions ("+ Garlic", "+ Juustuäär"). No more boxed chips next to a loose "+ Garlic, Jalapeño" line. Sauces/drinks still go to LISAKS.
+- Owner: "добавки логичнее", then "не понятно всё равно, ещё может быть замена соуса". Under each pizza the changes are sorted into signed rows (black label + text): ILMA (leave out: "juust, sibul"), VAHETUS (swap: "juust: mozzarella", "kaste: bbq"), LISA (add: "juustuäär, jalapeño", "topelt juust"). Packaging is not repeated (KARBID). Sauces/drinks as separate products still go to LISAKS.
+- LIVE: a sauce choice on a pizza is now read too (`sauce`/`sauceType`/`sauce_type`/`pizzaSauce`/`baseSauce` → "Kaste: …", field names guessed, read-only), so a sauce swap reaches the card and the receipt.
 - Allergy box: items are no longer glued with a line break, so "Sibul: ilma" + next item "Garlic dip" no longer prints a false "ALLERGIA: ILMA GARLIC".
-- Only `assets/print-v169.js` (+ version). Same ticket for Prindi, auto print and the kitchen computer.
+- `assets/print-v169.js`, `api/live-normalize-v150.php` (+ version). Same ticket for Prindi, auto print and the kitchen computer.
 
 ## 18.31.0 — 2026-11-30 (closed screen logo)
 - Owner: «Тут поставим лого пеетри». The closed/night screen shows the square Peetri logo (`pp-logo-square.png`, 132 px, 96 px on low screens) instead of the red text "Peetri Pizza". KOLDE, clock, date and the "Suletud" pill are unchanged. CSS only (`assets/night-logo-v1831.css`), no animation.

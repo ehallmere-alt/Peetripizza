@@ -49,10 +49,11 @@ function pp150_items(array $order):array {
         $size=pp150_label($item['size']??$item['pizzaSize']??null);
         if($size!=='')$name.=' ('.$size.')';
         $spec=[];
-        foreach(['base'=>'Põhi','dough'=>'Põhi','doughType'=>'Põhi','rim'=>'Äär','cheese'=>'Juust','packaging'=>'Pakend'] as $key=>$label){
+        foreach(['base'=>'Põhi','dough'=>'Põhi','doughType'=>'Põhi','rim'=>'Äär','cheese'=>'Juust','sauce'=>'Kaste','sauceType'=>'Kaste','sauce_type'=>'Kaste','pizzaSauce'=>'Kaste','baseSauce'=>'Kaste','packaging'=>'Pakend'] as $key=>$label){
+            // v18.32 owner: "может быть замена соуса" — sauce field names are guessed (read-only); first one wins.
             $v=pp150_label($item[$key]??null);
             if($v==='')continue;
-            if($label==='Põhi' && count(array_filter($spec,fn($s)=>str_starts_with($s,'Põhi:'))))continue;
+            if(($label==='Põhi'||$label==='Kaste') && count(array_filter($spec,fn($s)=>str_starts_with($s,$label.':'))))continue;
             $spec[]=$label.': '.$v;
         }
         $added=[];
