@@ -61,7 +61,7 @@ if(!empty($row['site_sent_at'])||($row['site_status']??'')==='sent')pp1843d_repl
 if(in_array(($row['site_status']??''),['sending','unknown'],true))pp1843d_reply(409,['ok'=>false,'error'=>'result_unknown','state'=>$row['site_status']]);
 if(!in_array((string)($row['status']??''),['Tellitud','Salvestatud'],true))pp1843d_reply(409,['ok'=>false,'error'=>'order_not_sendable']);
 $tz=new DateTimeZone('Europe/Tallinn');$now=new DateTimeImmutable('now',$tz);
-$testMode=PHP_SAPI==='cli-server'&&getenv('PP1843_TEST_MODE')==='1';
+$testMode=PHP_SAPI==='cli-server'&&getenv('PP1843_TEST_MODE')==='1'&&in_array($_SERVER['REMOTE_ADDR']??'', ['127.0.0.1','::1'],true);
 try{$created=(new DateTimeImmutable((string)($row['created_at']??'')))->setTimezone($tz);}catch(Throwable $e){$created=null;}
 if(!$testMode&&!in_array((int)$now->format('N'),[1,3,5],true))pp1843d_reply(409,['ok'=>false,'error'=>'not_order_day']);
 if(!$created||(!$testMode&&$now->getTimestamp()-$created->getTimestamp()>900))pp1843d_reply(409,['ok'=>false,'error'=>'too_old']);
