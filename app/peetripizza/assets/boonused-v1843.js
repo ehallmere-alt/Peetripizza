@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.43 — owner: bonuses must WORK. Boonused QR page now does what the official bonus page does:
+/* Peetri Pizza v18.44 — guarded bonus operations. Boonused QR page now does what the official bonus page does:
  * scan the customer's QR (pp-customer:<id>) → name + balance → "Lisa lõigud" (pick a till receipt) / "Kasuta" (free pizzas on an open receipt).
  * Everything goes through api/bonus-v1843.php. Changes are OFF until switched on; every change asks first.
  * The old QR card (modules-v1769 / boonused-qr-v1776) is hidden, not removed. Nothing about the customer is saved on the tablet. */
