@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.32.0 — 2026-11-30 (receipt)
+- Owner on a real POS-58 receipt: "Уберем MAKSE! И добавки как-то пологичнее".
+- No "MAKSE: …" line on the receipt any more (KARBID stays).
+- Everything changed on a pizza is one block under the name, one line each, with a bar on the left: removals first ("- Sibul", "- ILMA JUUSTUTA"; "Sibul: ilma" now reads "- Sibul"), then choices ("Juust: mozzarella"), then additions ("+ Garlic", "+ Juustuäär"). No more boxed chips next to a loose "+ Garlic, Jalapeño" line. Sauces/drinks still go to LISAKS.
+- Allergy box: items are no longer glued with a line break, so "Sibul: ilma" + next item "Garlic dip" no longer prints a false "ALLERGIA: ILMA GARLIC".
+- Only `assets/print-v169.js` (+ version). Same ticket for Prindi, auto print and the kitchen computer.
+
 ## 18.30.0 — 2026-11-30 (login page)
 - Owner after the login check: "текст слева замени чем-нибудь, список пиццерий сделай чтоб скрывалась, лого побольше".
 - Left side: the feature list ("80 mm print" was wrong, the printer is 58 mm) and "Service App v17.67" are replaced by a greeting by the time of day ("Tere õhtust!") and one plain line. Logo 200 px (was 120), phone 84 px (was 64).
