@@ -68,7 +68,7 @@ accessible();
 const topbar=document.querySelector('.topbar'),warn=document.createElement('div');
 warn.className='pp164-connection-warning';warn.id='pp164-connection-warning';warn.dataset.active='false';warn.setAttribute('role','alert');
 const message=document.createElement('span'),retry=document.createElement('button');
-retry.type='button';retry.textContent='↻ Kontrolli';retry.setAttribute('aria-label','Proovi LIVE-tellimusi uuesti laadida');
+retry.type='button';retry.textContent='Proovi uuesti';retry.setAttribute('aria-label','Proovi LIVE-tellimusi uuesti laadida');
 warn.append(message,retry);if(topbar)topbar.after(warn);
 let received=false,last=0,failed=false,attempts=0;
 const isLive=()=>document.body.classList.contains('live-active');
@@ -78,12 +78,12 @@ const paint=()=>{
  warn.dataset.active=String(!!danger);
  if(!danger)return;
  const age=last?Math.max(0,Math.floor((Date.now()-last)/1000)):0;
- message.textContent=offline?'⚠ Võrguühendus puudub. Kontrolli internetti.':failed?'⚠ LIVE-ühendus katkes. Viimased tellimused võivad olla aegunud.':`⚠ LIVE-andmed pole ${age} sekundit uuenenud.`;
+ message.textContent=offline?'⚠ Võrguühendus puudub. Kontrolli internetti.':failed?'Tellimusi ei uuendata. Ekraanil on viimased tellimused.':`⚠ LIVE-andmed pole ${age} sekundit uuenenud.`;
  retry.disabled=offline;retry.title=offline?'Internet puudub':'Uuenda LIVE olemasoleva ühenduse kaudu';
 };
 retry.addEventListener('click',()=>{if(!isLive()||navigator.onLine===false)return;retry.disabled=true;retry.textContent='Kontrollin…';document.dispatchEvent(new Event('pp:refresh-live'));
  // A retry can be blocked by network/auth; never claim reconnection from clicking.
- setTimeout(()=>{retry.disabled=false;retry.textContent='↻ Kontrolli';paint()},6000)});
+ setTimeout(()=>{retry.disabled=false;retry.textContent='Proovi uuesti';paint()},6000)});
 window.addEventListener('pp150:live-synced',e=>{received=true;failed=false;attempts=0;last=Number(e.detail?.lastSuccess)||Date.now();paint()});
 window.addEventListener('pp150:live-failed',e=>{failed=true;attempts=Number(e.detail?.failures)||attempts+1;paint()});
 window.addEventListener('pp150:live-stopped',()=>{received=false;failed=false;last=0;attempts=0;paint()});

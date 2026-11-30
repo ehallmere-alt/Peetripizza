@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.29.0 — workstation setup and kitchen workflow
+- Offer setup per pizzeria and browser. Reopen it in Seaded, choose a print role, set text and sound, and try a labelled test ticket through the selected route.
+- Keep a selected preparation time when a LIVE refresh replaces the card during acceptance. Group standalone and embedded sides by quantity in the existing ready reminder.
+- Shorten connection messages, enlarge card actions, unify drawer icons and scope the offline order snapshot to its pizzeria and session.
+
+
 ## 18.28.0 — 2026-11-30 (audit pack: menu, Halduskeskus, Heli, texts, Prindi at the bottom)
 - Owner asked to check the whole app and Halduskeskus (also with the Claude design / accessibility / copy / security plugins) and said "делаем все" to the six fixes, plus "Принт можно перенести в низ".
 - 1: the "UUS TELLIMUS" bar (and the dough reminder) is hidden while the menu is open; it covered the top of the menu. Halduskeskus pages (settings-pro, devices, health, analytics-pro) with an expired session now go to the login page instead of showing raw JSON (`pp_require_login(false)`).

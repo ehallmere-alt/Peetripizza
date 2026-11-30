@@ -28,13 +28,25 @@
   other:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/></svg>'
  };
  function forgetList(o){
-  const out=[];
-  for(const it of (Array.isArray(o.items)?o.items:[])){
-   const [raw,q]=Array.isArray(it)?it:[it?.name,it?.quantity];const p=parse(raw);
-   if(p&&(p.size||p.code))continue;
-   const name=String((p&&p.name)||raw||'').split(' — ')[0].trim();if(!name)continue;
-   out.push([SAUCE.test(name)?'dip':DRINK.test(name)?'cup':'other',qty(q)+'× '+name]);
+  const counts=new Map();
+  function add(name, amount){
+   name=String(name||'').trim();
+   if(!name)return;
+   const key=name.toLocaleLowerCase('et');
+   const entry=counts.get(key)||{name,count:0};
+   entry.count+=qty(amount);
+   counts.set(key,entry);
   }
+  for(const it of (Array.isArray(o.items)?o.items:[])){
+   const [raw,q]=Array.isArray(it)?it:[it?.name,it?.quantity];
+   const p=parse(raw);
+   if(p&&(p.size||p.code)){
+    for(const side of p.extras||[])if(SAUCE.test(side)||DRINK.test(side))add(side,q);
+   }else add(p?.name||raw,q);
+  }
+  const out=Array.from(counts.values(),({name,count})=>[
+   SAUCE.test(name)?'dip':DRINK.test(name)?'cup':'other',count+'× '+name
+  ]);
   let boxes=null;try{boxes=window.PPOrderInfo?.boxes(o)}catch(_){}
   if(Array.isArray(boxes)&&boxes.length)out.push(['box',boxes.map(([k,n])=>n+'× '+k).join(' · ')]);
   return out;

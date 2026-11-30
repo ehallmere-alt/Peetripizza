@@ -73,7 +73,7 @@ $action=$in['action']??'';
 if($action==='enqueue'){
  $d=$in['details']??null;$kind=$in['kind']??'manual';
  if(!is_array($d))pp1822_reply(422,['ok'=>false,'error'=>'invalid_details']);
- if(!in_array($kind,['manual','copy','retry'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
+ if(!in_array($kind,['manual','copy','retry','test'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
  $oid=$d['id']??'';
  if(!is_string($oid)||!preg_match('/^(?:live-[a-f0-9]{24}|demo-[a-z0-9-]{1,24})$/D',$oid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_order']);
  $items=[];
