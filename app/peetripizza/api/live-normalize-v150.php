@@ -13,6 +13,15 @@ function pp150_label(mixed $v): string {
     }
     return pp150_text($v);
 }
+// v18.35: the base sauce / cheese every pizza has anyway (upstream codes guessed: "sauce", "regular", "tomato", plain "cheese"…).
+function pp150_is_default(string $v,string $label): bool {
+    $x=strtolower(trim(preg_replace('/[\s_-]+/',' ',$v)??''));
+    $common=['regular','default','standard','normal','tavaline','classic','basic','yes','true','1','base'];
+    if(in_array($x,$common,true))return true;
+    if($label==='Kaste')return in_array($x,['sauce','tomato','tomato sauce','tomatoes','tomatokaste','tomatikaste','pizza sauce','pizzakaste','red','red sauce','marinara'],true);
+    if($label==='Juust')return in_array($x,['cheese','juust','tavaline juust','regular cheese'],true); // owner: the usual is plain "juust"; any mozzarella / vegan is a swap;
+    return false;
+}
 function pp150_epoch(mixed $value): ?int {
     if($value===null||$value==='')return null;
     if(is_numeric($value)){
@@ -53,23 +62,53 @@ function pp150_items(array $order):array {
             // v18.32 owner: "может быть замена соуса" — sauce field names are guessed (read-only); first one wins.
             $v=pp150_label($item[$key]??null);
             if($v==='')continue;
+            // v18.35 owner: "Касте можно убрать, ставить если только есть замена или дополнительный соус".
+            // The pizza's usual sauce / cheese is not a change, so it is not shown (card and ticket).
+            if(($label==='Kaste'||$label==='Juust')&&pp150_is_default($v,$label))continue;
             if(($label==='Põhi'||$label==='Kaste') && count(array_filter($spec,fn($s)=>str_starts_with($s,$label.':'))))continue;
             $spec[]=$label.': '.$v;
         }
-        $added=[];
-        foreach(['addedToppings','additionalToppings','extraToppings','extras','additions'] as $key){
+        // v18.35 owner: "2x pepperoni" was missing. Count every added topping with its amount (quantity/amount/count,
+        // or the same topping listed twice), so "pepperoni" ×2 shows as "2x pepperoni". A topping of the pizza itself
+        // with an amount above 1 (double portion) is shown too. Field names are guessed (read-only).
+        $addedN=[];
+        $addTop=static function(mixed $t,int $times=1)use(&$addedN):void{
+            $v=pp150_label($t);if($v==='')return;
+            $q=1;
+            if(is_array($t))foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=max(1,min(9,(int)$t[$qk]));break;}}
+            $addedN[$v]=($addedN[$v]??0)+$q*$times;
+        };
+        $addedKeys=['addedToppings','additionalToppings','extraToppings','extras','additions','added_toppings','additional_toppings','extra_toppings','toppingsAdded','addons','addOns'];
+        foreach($addedKeys as $key){
             if(!isset($item[$key])||!is_array($item[$key]))continue;
-            foreach(array_slice($item[$key],0,25) as $t){$v=pp150_label($t);if($v!=='')$added[]=$v;}
+            foreach(array_slice($item[$key],0,25) as $t)$addTop($t);
         }
+        // v18.35 real shape (order-shape.php, 30.11): pizzas[].toppings[] = {topping_id, name, isSauce, isOriginal}, no amount.
+        // isOriginal=false → the customer added it (the same one twice → "2x"); added on top of the pizza's own → "topelt".
+        // A sauce (isSauce) that is not the pizza's own → "Kaste: name" (swap or extra sauce); the pizza's own sauce is not shown.
+        $orig=[];$sauces=[];
         if(isset($item['toppings'])&&is_array($item['toppings'])){
             foreach(array_slice($item['toppings'],0,50) as $t){
                 if(!is_array($t))continue;
+                $v=pp150_label($t);if($v==='')continue;
+                $isOrig=array_key_exists('isOriginal',$t)?in_array($t['isOriginal'],[true,1,'1','true'],true):null;
+                $isSauce=in_array($t['isSauce']??false,[true,1,'1','true'],true);
                 $flag=$t['isExtra']??$t['is_extra']??$t['added']??$t['additional']??false;
-                if(!in_array($flag,[true,1,'1','true'],true))continue;
-                $v=pp150_label($t);if($v!=='')$added[]=$v;
+                $isAdded=in_array($flag,[true,1,'1','true'],true)||$isOrig===false;
+                if($isOrig===true){$orig[$v]=true;}
+                if($isAdded&&$isSauce){$sauces[$v]=($sauces[$v]??0)+1;continue;}
+                $q=null;foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=(int)$t[$qk];break;}}
+                if($isAdded)$addTop($t);
+                elseif($q!==null&&$q>1)$addTop($t); // a pizza's own topping, double portion
             }
         }
-        $added=array_slice(array_unique($added),0,15);
+        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?$n.'x ':'').str_replace(';',',',$v);
+        $added=[];
+        foreach(array_slice($addedN,0,15,true) as $v=>$n){
+            // extra on top of the pizza's own topping: 1 more = "topelt pepperoni" (2 in total, like the panel's "2x pepperoni")
+            if(isset($orig[$v]))$added[]=($n===1?'topelt ':($n+1).'x ').$v;
+            else $added[]=($n>1?$n.'x ':'').$v;
+        }
         // v17.54: toppings the customer does NOT want -> "Ilma: x" (red "−" chip on the card). Field names guessed, read-only.
         $removed=[];
         foreach(['removedToppings','removed_toppings','excludedToppings','excluded_toppings','withoutToppings','without_toppings','removed','excluded','without'] as $key){
@@ -80,7 +119,9 @@ function pp150_items(array $order):array {
             foreach(array_slice($item['toppings'],0,50) as $t){
                 if(!is_array($t))continue;
                 $flag=$t['isRemoved']??$t['is_removed']??$t['removed']??$t['excluded']??$t['is_excluded']??false;
-                if(!in_array($flag,[true,1,'1','true'],true))continue;
+                // v18.35: a topping of the pizza with amount 0 is left out too (guessed shape).
+                $zero=false;foreach(['quantity','qty','amount','count'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$zero=(int)$t[$qk]===0;break;}}
+                if(!in_array($flag,[true,1,'1','true'],true)&&!$zero)continue;
                 $v=pp150_label($t);if($v!=='')$removed[]=$v;
             }
         }
@@ -132,5 +173,7 @@ function pp150_clean_order(array $order): array {
         'dineIn'=>(bool)preg_match('/dine|eat.?in|here|kohapeal|restaurant|table|in.?house|on.?site/i',pp150_text($order['serving']??$order['delivery_type']??'',60)),
         'payment'=>pp150_text($order['payment_type']??'—',24),
         'completed'=>$completed??0,'customerName'=>pp_kitchen_customer_name($order),'customerPhone'=>pp_kitchen_customer_phone($order),
+        // v18.35: delivery address for the kitchen card (delivery orders only, kitchen session only, never logged).
+        'customerAddress'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')&&function_exists('pp_kitchen_customer_address')?pp_kitchen_customer_address($order):'',
         'note'=>$comments,'preview'=>true];
 }

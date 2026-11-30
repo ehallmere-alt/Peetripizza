@@ -60,11 +60,40 @@ $sample=[];foreach($container as $order){
  $sample[]=shape($order);
  if(count($sample)>=3)break;
 }
-$result=['ok'=>true,'diagnostic'=>'keys_and_counts_only','pizzeria_id'=>(int)$loc['id'],'total_orders'=>count($container),'samples'=>$sample];
+// v18.35: what one pizza looks like inside (toppings, amounts, sauce, cheese). Only the product part of an order:
+// short text/number values of the pizza and its topping lists, no customer fields.
+function pp1835_val(mixed $v): mixed {
+ if(is_bool($v)||is_int($v)||is_float($v))return $v;
+ if(is_string($v)&&strlen($v)<=40&&!preg_match('/@|\+?\d{6,}/',$v))return $v;
+ if(is_array($v)&&!array_is_list($v)){$o=[];foreach($v as $k=>$x){if(is_string($k)&&(is_scalar($x)))$o[$k]=pp1835_val($x);if(count($o)>=8)break;}return $o;}
+ return is_array($v)?'list('.count($v).')':'…';
+}
+function pp1835_product(array $p): array {
+ $out=[];
+ foreach($p as $k=>$v){
+  if(!is_string($k)||!preg_match('/^[A-Za-z][A-Za-z0-9_]{0,48}$/D',$k))continue;
+  if(preg_match('/note|comment|remark|message|customer|client|address|phone|mail/i',$k)){$out[$k]='(peidetud)';continue;}
+  if(is_array($v)&&array_is_list($v)){
+   $els=[];foreach(array_slice($v,0,12) as $e)$els[]=is_array($e)?array_map('pp1835_val',array_filter($e,fn($x)=>!is_array($x)||!array_is_list($x))):pp1835_val($e);
+   $out[$k]=$els;
+  }else $out[$k]=pp1835_val($v);
+  if(count($out)>=40)break;
+ }
+ return $out;
+}
+$products=[];
+foreach($container as $order){
+ if(!is_array($order))continue;
+ foreach(['pizzas','simpleProducts','items','products','order_items'] as $f){
+  if(!isset($order[$f])||!is_array($order[$f]))continue;
+  foreach($order[$f] as $p){if(is_array($p)){$products[]=['from'=>$f]+pp1835_product($p);if(count($products)>=6)break 3;}}
+ }
+}
+$result=['ok'=>true,'diagnostic'=>'keys_and_counts_only','pizzeria_id'=>(int)$loc['id'],'total_orders'=>count($container),'samples'=>$sample,'products'=>$products];
 if(($_GET['view']??'')==='html'){
  header('Content-Type: text/html; charset=utf-8');
  $json=htmlspecialchars(json_encode($result,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT|JSON_INVALID_UTF8_SUBSTITUTE),ENT_QUOTES,'UTF-8');
  echo '<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tellimuse väljad</title><style>body{font:15px/1.45 system-ui,sans-serif;margin:0;padding:16px;background:#f5f7f5;color:#14231a}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 12px;color:#4b5a50}pre{background:#fff;border:1px solid #d7e2da;border-radius:12px;padding:14px;overflow:auto;font-size:13px;white-space:pre-wrap}a{color:#196a3b;font-weight:700}</style></head><body><h1>Peetri Pizza tellimuse väljad</h1><p>Ainult väljade nimed ja lühikesed koodid (nt <b>takeaway</b>, <b>large</b>). Klientide nimesid, telefone ega aadresse siin ei ole. Tee sellest ekraanipilt ja saada arendajale.</p><pre>'.$json.'</pre><p><a href="../dashboard.php">← Tagasi töölauale</a></p></body></html>';
  exit;
 }
-echo json_encode(['ok'=>true,'diagnostic'=>'keys_and_counts_only','pizzeria_id'=>(int)$loc['id'],'total_orders'=>count($container),'samples'=>$sample],JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
+echo json_encode($result,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
