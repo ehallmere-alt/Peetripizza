@@ -33,8 +33,8 @@ function html(details,kind){
   for(const x of p.extras.filter(x=>SIDE.test(x)))sides.push(`<div class="line"><b class="q">${esc(q)}×</b><div class="what"><div class="nm"><strong>${esc(text(x))}</strong></div></div></div>`);
   p.extras=p.extras.filter(x=>!SIDE.test(x));
   // v18.32 owner ("добавки логичнее", "не понятно всё равно", "ещё может быть замена соуса"): changes are sorted into
-  // signed rows under the pizza — ILMA (leave out), VAHETUS (swap: cheese, sauce), LISA (add). Packaging is in KARBID.
-  const rows={ILMA:[],VAHETUS:[],LISA:[],MUU:[]},low=s=>String(s).trim().toLocaleLowerCase('et-EE');
+  // signed rows under the pizza — ILMA (leave out), LISA (add), VAHETUS (swap: cheese, sauce; owner: "Vahetus после пиццы" = last). Packaging is in KARBID.
+  const rows={ILMA:[],LISA:[],VAHETUS:[],MUU:[]},low=s=>String(s).trim().toLocaleLowerCase('et-EE');
   for(const [t0] of p.mods){const t=String(t0).trim(),m=t.match(/^([^:]+):\s*(.+)$/),lab=m?low(m[1]):'',val=m?m[2].trim():t;
    if(/^brändikarp$|^pakend$/i.test(m?m[1].trim():t))continue;
    if(/^ilma juustuta$/i.test(t)){rows.ILMA.push('juust');continue;}
