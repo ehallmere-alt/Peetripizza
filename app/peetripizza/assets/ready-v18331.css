@@ -1,0 +1,8 @@
+/* 18.33.1 — Valmis showed a count but no cards (owner, LIVE 30.11: "Готовых заказов нету").
+ * Cause: 18.25 (smart-order-check-v1825.css) hid the standalone Väljastus and with it, by mistake,
+ * #pp158-pickup-quick (the Valmis block) and #pp1711-pickup (the ready cards themselves).
+ * The count kept working, the cards stayed hidden in both modes ("All" and "Kolmas veerg").
+ * Here only the ready block and its cards are shown again; the standalone Väljastus
+ * (#pp155-pickup-open, #pp155-station, #pp158-open-station) stays hidden. Nothing removed. */
+html body #ordersPage #pp158-pickup-quick#pp158-pickup-quick{display:block!important}
+html body #ordersPage #pp1711-pickup#pp1711-pickup{display:grid!important}
