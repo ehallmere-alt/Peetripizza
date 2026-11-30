@@ -74,7 +74,27 @@
    if(!tag){tag=document.createElement('i');tag.className='pp1836-rim';tag.textContent='JUUSTUÄÄR';code.append(tag);code.classList.add('pp1836-has-rim');}
   }
  }
+ // v18.36 owner: "замену соуса сделай как сыр" → "Kaste: bbq sauce" becomes the same yellow line as the cheese swap.
+ const escH=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function sauce(card){
+  for(const m of card.querySelectorAll('.pp177-mod:not([data-pp1836])')){
+   const x=(m.textContent||'').trim().match(/^(?:kaste|sauce)\s*:\s*(.+)$/i);
+   if(!x)continue;
+   m.dataset.pp1836='1';
+   const val=x[1].trim(),extra=/^(x\d+|extra|lisa|double|topelt)\b/i.test(val);
+   m.classList.remove('pp177-mod-warn','pp177-mod-info','pp1728-plus');
+   m.classList.add('pp1870-cheese','pp1836-sauce');
+   m.innerHTML='<i aria-hidden="true">'+(extra?'+':'⇄')+'</i><small>'+(extra?'LISA KASTE':'KASTME VAHETUS')+'</small><b>'+escH(val)+'</b>';
+   m.title=(extra?'Lisa kaste: ':'Kaste vahetatud: ')+val;
+   const box=m.parentElement;if(!box||!box.parentElement)continue;
+   let row=box.parentElement.querySelector(':scope>.pp1870-swap');
+   if(!row){row=document.createElement('div');row.className='pp1870-swap';box.before(row);}
+   row.append(m);
+   if(!box.children.length)box.hidden=true;
+  }
+ }
  function apply(){
+  for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{sauce(card);}catch(_){}}
   for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{rim(card);}catch(_){}}
   for(const card of document.querySelectorAll('#ordersPage .ordercard')){
    try{

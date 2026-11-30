@@ -3,6 +3,7 @@
 ## 18.36.0 — 2026-11-30 (x2, juustuäär in the pizza chip)
 - Owner: "Не topelt а x2". Counts read "x2 pepperoni" (the pizza's own topping + one added = x2; the same addition twice = x2), also for an extra sauce (`api/live-normalize-v150.php`).
 - Owner: "juustuäär давай сделаем в плашке где SP VP". The cheese crust is shown inside the pizza code chip as a yellow second line "JUUSTUÄÄR" (SP/VP/SÕ/VÕ…); the separate Juustuäär chip is hidden, not removed (`assets/card-v1834.js/.css`). Ticket unchanged.
+- Owner: "замену соуса сделай как сыр". "Kaste: bbq sauce" is the same yellow line as the cheese swap: "⇄ KASTME VAHETUS bbq sauce" (an extra sauce "x2 …"/"extra …": "+ LISA KASTE"), in the swap row under the pizza name (`card-v1834.js/.css`).
 
 ## 18.35.0 — 2026-11-30 (card like the Peetri Pizza panel)
 - Owner, with photos of the Peetri Pizza panel and our card: "Куда начинки пропадают? Проверь все!". LIVE now counts added toppings with their amount: "2x pepperoni" (quantity/qty/amount/count on the topping, or the same topping listed twice), more field names for added toppings (`addedToppings`, `additionalToppings`, `extraToppings`, `extras`, `additions`, `addons`, …), a pizza's own topping with amount > 1 is shown as added, amount 0 as ILMA. Field names are guessed (read-only); `api/order-shape.php?view=html` now also shows what one product looks like inside (keys and short codes only, customer fields hidden) so the real shape can be confirmed.

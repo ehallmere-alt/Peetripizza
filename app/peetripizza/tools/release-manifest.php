@@ -2,7 +2,7 @@
 /** Auto-generated 18.36.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '9c08e7aeb05b56ece0fb8584c6603a173fe43580dc1c29a3b597cf62e0a0971d',
+    'CHANGELOG.md' => 'aac8dca6f1dc1bdc02c102360c9e731b5650bd7f395cf2a7529be498c0e3d6f8',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -72,8 +72,8 @@ return [
     'assets/boonused-qr-v1776.js' => '1156528852ded8bf34a51253bf258aaf77acf4b5a6bf0b9053abe8b5d2d5ed0b',
     'assets/boot-v170.js' => 'c9327bd31803a961a360b8dd9f7076b0988806334163128f40cbe0105ff77722',
     'assets/card-v177.css' => '063e0b207d9652408d5b08afaf89a032c6290cf5cf0ae709da5e764fa61c42f7',
-    'assets/card-v1834.css' => '4624004e562e0868c8af70ba50ae430e963a951f50d14487268bf920db993ab0',
-    'assets/card-v1834.js' => '7f6807be4bdeee628f305ba7249489257a72431ec8fd786071db7aaa5f2884fc',
+    'assets/card-v1834.css' => '3580aac6eb5362da88228f0cf6c0107ae53d136d23e0a173489d1328f431eb82',
+    'assets/card-v1834.js' => 'eb96bf0b024cb39a33d028e62913f8d274930e1cb9d5f1ad518b469a9c259c8d',
     'assets/card-v1870.css' => '8b9e555cd2d5ccd9e2efa4bb2fb5779bbe381c36d9bd2e2864fc8cfacd30fe15',
     'assets/card-v1870.js' => 'a0388f70c99b1da61e29b08395549ae4de6c1235570bb8267e880a74c5cb0909',
     'assets/check-v1749.css' => '8f0ef2788b75e4dc11d92b5223231415e5307757f156ff78cba45e81969a7633',
