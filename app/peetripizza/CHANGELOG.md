@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.33.1 — 2026-11-30 (Valmis empty)
+- Owner on LIVE: "Готовых заказов нету" — the Valmis column showed a count (4) but no cards.
+- Cause: since 18.25 `smart-order-check-v1825.css` hid the standalone Väljastus and with it, by mistake, the Valmis block `#pp158-pickup-quick` and the ready cards `#pp1711-pickup`. The count kept counting, the cards were hidden in both modes (All and Kolmas veerg).
+- New layer `assets/ready-v18331.css` shows the Valmis block and cards again. Standalone Väljastus buttons/station stay hidden. No JS changed: LIVE, timers, printing, Üle antud work as before.
+
 ## 18.33.0 — 2026-11-30 (launch pack: 1, 2, 4, 6)
 - Owner picked 1, 2, 4, 6 of the launch pack ("4 сделай со всеми точками так").
 - 1 · Ticket on "Võta vastu": a LIVE order prints once when it is accepted. Seaded → Printer → "Prindi „Võta vastu” vajutamisel" (per device; until chosen it is on where printing is set up: "Prindi köögi arvutis" tablet or the kitchen computer). Tablet → kitchen computer queue (new kind `auto`, queued once per order), kitchen computer → prints itself. One print for all tablets via the print log claim (`auto`, first claim wins, same as the old auto print; a ticket already printed with "Prindi" is not printed again). Undo (Tagasi → accept again) and Valmis never print. "Prindi" stays for a copy. Hooked on a successful `api/kitchen-status.php` save only (`assets/launch-v1833.js`), so LIVE, timers and Valmis are unchanged.
