@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.44.0 — 2026-12-01 (safe official writes)
+- Dough sending now writes a durable sending marker before calling the official internal-orders API. A sent/uncertain result cannot be automatically retried; a final local write failure is reported as unknown rather than success. Only local Tellitud / Salvestatud orders can be sent.
+- Bonus QR customer lookup now uses a CSRF-protected POST body, keeping the QR identifier out of the URL. The server verifies closed/open invoice state, used flags and available slice balance before an operation.
+- Added a per-pizzeria bonus operation ledger containing only operation hashes and states; customer identifiers and raw invoice numbers are not stored. Completed or uncertain operations are blocked from repeat submission.
+- Added isolated mock-upstream API regression tests for successful writes, duplicate attempts and ambiguous upstream responses. The release-check workflow runs the test suites against a copied app; no production API is contacted.
+- Both write switches remain OFF by default. Kitchen layout and LIVE read-only behaviour are unchanged. This release is a PR candidate until reviewed and separately approved for deployment.
+
 ## 18.43.0 — 2026-11-30 (Köögi juhend, dough inside the app)
 - Owner: "Köögi juhend сделай информативнее и понятнее". `juhend.php` rewritten with the real button names (Alusta valmistamist → time 10–60 min → Valmis → Üle antud / Kullerile antud), undo (↶ Tagasi 10 s, ↶ Tühista), a shift-start checklist, how to read a card (size chips, + / 2x, ILMA, JUUSTUÄÄR/VAHETUS, KASTMED/JOOGID, MAKSTUD/MAKSA KOHAL, phone, address), the menu pages (Taigna tellimine, Tooted, Seaded, Statistika) and an "if something is wrong" table. Still one A4 page when printed.
 - Owner: "Taigna tellimus как будто на другом сайте заказывается в другом окне". Taigna tellimine was a separate page with its own header and colours, and the order screen (LIVE, new-order sound) was closed while it was open. Now it opens inside the kitchen app under the normal header (`assets/dough-embed-v1843.js/.css`, frame with `dough.php?embed=1`, which only hides the page's own header via `assets/dough-v1843.css`). LIVE and the sound keep running, unsaved amounts stay when you switch pages. `dough.php` itself, saving, history and the 15:05 rules are unchanged; if the frame cannot show the page, the app goes to `dough.php` as before. `dough.php` sends `frame-ancestors 'self'`, `.htaccess` allows only this file in a frame from the same site.
