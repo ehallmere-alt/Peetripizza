@@ -123,10 +123,6 @@ if($a==='earn'||$a==='spend'){
     if($a==='spend'){
         $n=$in['pizzas']??0;
         if(!is_int($n)||$n<1||$n>20)pp1843b_reply(422,['ok'=>false,'error'=>'invalid_pizzas']);
-        [$bc,$bj,$be]=pp1843_call('GET','/api/bonus/customers/'.rawurlencode($id),$H);
-        if($bc!==200||!is_array($bj))$fail($bc,$bj,$be);
-        $balance=is_numeric($bj['sliceBalance']??null)?max(0,(int)$bj['sliceBalance']):0;
-        if($n*10>$balance)pp1843b_reply(409,['ok'=>false,'error'=>'insufficient_slices']);
         $body['pizzaCount']=$n;
     }
 
@@ -149,6 +145,13 @@ if($a==='earn'||$a==='spend'){
     }
     if(count($operations)>=5000){
         flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'operation_ledger_full']);
+    }
+    // Read the balance while holding the per-pizzeria lock so two local tablets cannot spend the same stale balance.
+    if($a==='spend'){
+        [$bc,$bj,$be]=pp1843_call('GET','/api/bonus/customers/'.rawurlencode($id),$H);
+        if($bc!==200||!is_array($bj)){flock($lock,LOCK_UN);fclose($lock);$fail($bc,$bj,$be);}
+        $balance=is_numeric($bj['sliceBalance']??null)?max(0,(int)$bj['sliceBalance']):0;
+        if($n*10>$balance){flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(409,['ok'=>false,'error'=>'insufficient_slices']);}
     }
     $operations[$opKey]=['state'=>'pending','at'=>date(DATE_ATOM)];
     if(!pp1843b_save_ledger($ledgerFile,$operations)){
