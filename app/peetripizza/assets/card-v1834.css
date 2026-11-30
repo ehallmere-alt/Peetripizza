@@ -1,0 +1,7 @@
+/* Peetri Pizza v18.34 — order number next to the name, small (card-v1834.js). The old number line is hidden only on cards that got the new one. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1834-has-num .pp117-identity-line .order-number{display:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1734-namerow .pp1834-num{display:inline-block;align-self:center;margin:0 2px 0 8px;font-size:17px;font-weight:800;line-height:1;color:#3a463f;white-space:nowrap;letter-spacing:0}
+/* Owner: "С кнопки Prindi убери текст, оставь только иконку". Square icon button; the main button takes the freed space. aria-label "Prindi tellimus" stays. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print{padding:0!important;width:56px!important;min-width:56px!important;gap:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print span{display:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print svg{width:24px;height:24px}

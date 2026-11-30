@@ -1,0 +1,6 @@
+/* Peetri Pizza v18.34 — link to the staff sheet (juhend.php) in Seaded and on the login page. */
+#settingsPage .pp1834-guide{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 10px 10px 15px;border:1px solid #cfddd4;border-radius:12px;background:#fff;color:#173629}
+#settingsPage .pp1834-guide strong{display:block;font-weight:750}
+#settingsPage .pp1834-guide small{display:block;color:#4f5f56;font-size:14px}
+#settingsPage .pp1834-guide a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#14683f;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
+.pl-card .pl1834-guide{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:10px;border-radius:12px;border:1px solid #cfddd4;color:#14683f;font-weight:800;text-decoration:none;background:#fff}
