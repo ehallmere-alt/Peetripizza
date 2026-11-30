@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.34.0 — 2026-11-30 (staff sheet in the app)
+- Owner: "Памятку добавь в настройки и на страницу логина". The A4 staff sheet (Estonian) is now a page in the app: `juhend.php` (no login needed, no data; buttons "← Tagasi" and "⎙ Prindi", one A4 page when printed; `assets/juhend-v1834.css/.js`).
+- Seaded: a row "Köögi juhend · Ava juhend" under Töökoha seadistus. Login page: "Köögi juhend: kuidas töötada" under the login button (`assets/guide-v1834.css`). The main board is unchanged.
+
 ## 18.33.0 — 2026-11-30 (launch pack: 1, 2, 4, 6)
 - Owner picked 1, 2, 4, 6 of the launch pack ("4 сделай со всеми точками так").
 - 1 · Ticket on "Võta vastu": a LIVE order prints once when it is accepted. Seaded → Printer → "Prindi „Võta vastu” vajutamisel" (per device; until chosen it is on where printing is set up: "Prindi köögi arvutis" tablet or the kitchen computer). Tablet → kitchen computer queue (new kind `auto`, queued once per order), kitchen computer → prints itself. One print for all tablets via the print log claim (`auto`, first claim wins, same as the old auto print; a ticket already printed with "Prindi" is not printed again). Undo (Tagasi → accept again) and Valmis never print. "Prindi" stays for a copy. Hooked on a successful `api/kitchen-status.php` save only (`assets/launch-v1833.js`), so LIVE, timers and Valmis are unchanged.
