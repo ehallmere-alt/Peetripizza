@@ -1,0 +1,10 @@
+/* Peetri Pizza v18.43 — dough.php shown inside the kitchen app (?embed=1): the app's own header is above, so the page's header and big title are hidden. */
+html.pp1843-embed .pp1740-top,html.pp1843-embed .intro{display:none!important}
+html.pp1843-embed body{background:transparent!important}
+html.pp1843-embed .wrap{padding-top:14px!important;max-width:none!important}
+/* v18.43: "Saada Peetri Pizzale" switch + send result */
+.pp1843-send{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0;padding:12px 16px;border-radius:16px;background:#fff;border:1px solid #dbe6df}
+.pp1843-send strong{display:block;font-size:16px}.pp1843-send small{display:block;color:#4b5b52;font-size:13px;line-height:1.35}
+.pp1843-send button{min-width:96px;min-height:44px;border-radius:12px;border:2px solid #b9c9be;background:#f2f5f3;color:#13241b;font:inherit;font-weight:800;cursor:pointer}
+.pp1843-send.on{border-color:#14683f;background:#eef6f1}.pp1843-send.on button{background:#14683f;border-color:#14683f;color:#fff}
+.pp1843-sent{margin-top:6px;font-weight:700}.pp1843-sent.ok{color:#14683f}.pp1843-sent.bad{color:#9a5b00}

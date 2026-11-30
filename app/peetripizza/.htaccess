@@ -4,6 +4,10 @@ Options -Indexes
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "no-referrer"
 Header always set X-Frame-Options "DENY"
+# v18.43: Taigna tellimine opens inside the kitchen app (same site only)
+<Files "dough.php">
+Header always set X-Frame-Options "SAMEORIGIN"
+</Files>
 </IfModule>
 
 # Deny direct HTTP access to local state/temporary files (PHP filesystem access is unaffected).

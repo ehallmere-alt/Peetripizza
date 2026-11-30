@@ -1,0 +1,64 @@
+<?php
+declare(strict_types=1);
+/*
+ * Peetri Pizza v18.43 — owner: «надо сделать чтобы работало, тесто заказываем через приложение» + real bonuses.
+ * Shared helpers for the two things we now SEND to peetripizza.ee, each behind its own per-pizzeria switch
+ * (OFF until the owner turns it on after one real test):
+ *   dough → POST https://peetripizza.ee/api/internal-orders {items:[{product_id,quantity}]}   (official kitchen app, x-session-id)
+ *   bonus → https://peetripizza.ee/api/bonus/... (official bonus page; own login with the same pizzeria password, X-Session-Id)
+ * Request shapes were read from the official pages' own scripts on 30.11.2026. No password is stored anywhere:
+ * the bonus session is opened once at our login (same password) and kept in the PHP session only.
+ * Nothing about customers is written to logs or files.
+ */
+
+function pp1843_dir(): string {return dirname(__DIR__).'/private_data';}
+
+/** Per-pizzeria switches: ['dough'=>bool,'bonus'=>bool]. Missing file = everything OFF. */
+function pp1843_switches(int $loc): array {
+    $f=pp1843_dir().'/official-switch-v1843-'.$loc.'.json';
+    $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
+    return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true];
+}
+function pp1843_set_switch(int $loc,string $what,bool $on): bool {
+    if(!in_array($what,['dough','bonus'],true))return false;
+    $dir=pp1843_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
+    $s=pp1843_switches($loc);$s[$what]=$on;$s['changed_at']=date(DATE_ATOM);
+    $f=$dir.'/official-switch-v1843-'.$loc.'.json';$tmp=$f.'.'.bin2hex(random_bytes(6)).'.tmp';
+    if(@file_put_contents($tmp,json_encode($s))===false||!@rename($tmp,$f)){@unlink($tmp);return false;}
+    @chmod($f,0600);return true;
+}
+
+/** One HTTPS call to peetripizza.ee. Returns [httpCode, decodedJson|null, curlErrorNo]. */
+function pp1843_call(string $method,string $path,array $headers=[],?array $body=null): array {
+    if(!function_exists('curl_init'))return [0,null,-1];
+    $h=curl_init('https://peetripizza.ee'.$path);
+    $hd=array_merge(['Accept: application/json'],$headers);
+    $opt=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>12,
+          CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchen/18.43'];
+    if($method==='POST'){
+        $opt[CURLOPT_POST]=true;
+        if($body!==null){$opt[CURLOPT_POSTFIELDS]=json_encode($body,JSON_UNESCAPED_UNICODE);$hd[]='Content-Type: application/json';}
+        else $opt[CURLOPT_POSTFIELDS]='';
+    }
+    $opt[CURLOPT_HTTPHEADER]=$hd;
+    curl_setopt_array($h,$opt);
+    $raw=curl_exec($h);$code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
+    $j=(!$err&&is_string($raw)&&$raw!==''&&strlen($raw)<2000000)?json_decode($raw,true):null;
+    return [$code,is_array($j)?$j:null,$err];
+}
+
+/** Short, safe text of an error answer from the site (no customer data: only message/errors strings, cut). */
+function pp1843_site_message(?array $j): string {
+    if(!is_array($j))return '';
+    $m=$j['message']??'';
+    if(is_array($j['errors']??null)){$parts=[];array_walk_recursive($j['errors'],function($v)use(&$parts){if(is_string($v))$parts[]=$v;});if($parts)$m=implode(', ',$parts);}
+    $m=is_string($m)?trim(preg_replace('/\s+/u',' ',$m)??''):'';
+    return function_exists('mb_substr')?mb_substr($m,0,160,'UTF-8'):substr($m,0,160);
+}
+
+/** Bonus login with the pizzeria's password (same as the panel). Returns the bonus session id or null. */
+function pp1843_bonus_login(int $id,string $password): ?string {
+    [$code,$j]=pp1843_call('POST','/api/bonus/login',[],['id'=>$id,'password'=>$password]);
+    $sid=is_array($j)?($j['sessionId']??null):null;
+    return $code===200&&is_string($sid)&&strlen($sid)>=8&&strlen($sid)<=512?$sid:null;
+}
