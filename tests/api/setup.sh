@@ -6,6 +6,7 @@ SRC="$1"
 pkill -f "^php -S 127[.]0[.]0[.]1:809[789]" || true
 W="$A/web/d1/d2"
 rm -rf "$A/web"
+rm -f "$A/internal-orders.json" "$A/bonus-ops.json"
 mkdir -p "$W"
 cp -r "$SRC" "$W/peetripizza"
 mkdir -p "$W/peetripizza/private_data"
