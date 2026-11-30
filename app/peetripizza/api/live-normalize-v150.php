@@ -86,7 +86,7 @@ function pp150_items(array $order):array {
         // v18.35 real shape (order-shape.php, 30.11): pizzas[].toppings[] = {topping_id, name, isSauce, isOriginal}, no amount.
         // isOriginal=false → the customer added it (the same one twice → "2x"); added on top of the pizza's own → "topelt".
         // A sauce (isSauce) that is not the pizza's own → "Kaste: name" (swap or extra sauce); the pizza's own sauce is not shown.
-        $orig=[];$sauces=[];
+        $orig=[];$origN=[];$sauces=[];
         if(isset($item['toppings'])&&is_array($item['toppings'])){
             foreach(array_slice($item['toppings'],0,50) as $t){
                 if(!is_array($t))continue;
@@ -95,20 +95,23 @@ function pp150_items(array $order):array {
                 $isSauce=in_array($t['isSauce']??false,[true,1,'1','true'],true);
                 $flag=$t['isExtra']??$t['is_extra']??$t['added']??$t['additional']??false;
                 $isAdded=in_array($flag,[true,1,'1','true'],true)||$isOrig===false;
-                if($isOrig===true){$orig[$v]=true;}
+                if($isOrig===true){$orig[$v]=true;$origN[$v]=($origN[$v]??0)+1;}
                 if($isAdded&&$isSauce){$sauces[$v]=($sauces[$v]??0)+1;continue;}
                 $q=null;foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=(int)$t[$qk];break;}}
                 if($isAdded)$addTop($t);
                 elseif($q!==null&&$q>1)$addTop($t); // a pizza's own topping, double portion
             }
         }
-        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?'x'.$n.' ':'').str_replace(';',',',$v);
+        // v18.38 owner: "пепперони так и не появилась" — the pizza's own topping listed twice (both isOriginal) is a double
+        // portion too: show it as "x2 pepperoni" like the panel does.
+        foreach($origN as $v=>$n){if($n>1&&!isset($addedN[$v]))$addedN[$v]=$n-1;}
+        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?$n.'x ':'').str_replace(';',',',$v);
         $added=[];
         foreach(array_slice($addedN,0,15,true) as $v=>$n){
             // extra on top of the pizza's own topping counts the own one too: own + 1 added = "x2 pepperoni"
             // v18.36 owner: "Не topelt а x2" → "x2 pepperoni" (count in total, like the panel)
-            $total=isset($orig[$v])?$n+1:$n;
-            $added[]=($total>1?'x'.$total.' ':'').$v;
+            // v18.38 owner: "Если два раза добавка то 2x, если просто одна ещё тогда просто +" → count the additions only.
+            $added[]=($n>1?$n.'x ':'').$v;
         }
         // v17.54: toppings the customer does NOT want -> "Ilma: x" (red "−" chip on the card). Field names guessed, read-only.
         $removed=[];

@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.37.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.39.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '230b1bfb9a280cb4ce2a4d62764b449c539c0617b7e56793bff42993d4c8efa8',
+    'CHANGELOG.md' => '6ac684052685ccf19393906f8bf5614f8f1aac15e02e08b4510a33341597b984',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -29,7 +29,7 @@ return [
     'api/kitchen-status.php' => '555c61c2ddd5d066ec11f89f7709e51a96a7c031eb13232a1df2d247feca1dc3',
     'api/live-health-v1774.php' => '06598ec360e951c09649606a36d9ca9afc7ce319097a50e460b7d7ae9df5c1ee',
     'api/live-health.php' => '271e09373d9c94edffd58801d20171ed70adfe9198a08ed7c8d52f90e857f861',
-    'api/live-normalize-v150.php' => '0585e74de454f1b1b1e94d1337903d901bde0e558fa0ccc176b7cecb4c8934a0',
+    'api/live-normalize-v150.php' => 'e3e9fb20dc5d744b7e4c8cc52f5c4ddd32e01973bfe915924a59850ae809964b',
     'api/live.php' => 'cb52d32a697fd7139591f8e3d88efcbfe8362e3bd2157761c525aa8d8ded640d',
     'api/official-dryrun-v1833.php' => 'f57f2495c18a2cacfcea548cb0c39b6b2af575beab2c2432d7e871b4d8b3829d',
     'api/official-order-check-v1768.php' => '47698b5adac1595314e35df2918fc1c71bddd5f6665a2f7f7c9101a1460c7e71',
@@ -44,6 +44,7 @@ return [
     'api/pickup.php' => '34a2fab9b31c8b6de9bafa9cd10c232d75a5183cb046f278632b84a5ffd25ef4',
     'api/print-log.php' => 'aed3028d99033da7be4efa8f2a69e62c946e39144e67c1f0ec8d016811719290',
     'api/print-queue-v1822.php' => 'cdedd3786f5f44b48d54e96c012e6d9281d99550df93cbe7ef16e954343b3de4',
+    'api/products-v1839.php' => '3c3571b92fedbcbcf5645ecb8f202d71d8a1e267d07151182bbb791544ccd887',
     'api/realtime-policy-v1768.php' => 'cf58dbf18a9f80fa334ccb258b39b2642b8db8227eb3fbca0cb868e55f812903',
     'api/release.php' => '3aac494a86f7961c3f7882b9caa6809e7c5cdd5abe9e5839a27d97134a151af1',
     'api/site-status.php' => '671ec46d222463edc87d3fd0eda8598609ec4c7ba60d626e065cf379b9747a4a',
@@ -259,6 +260,8 @@ return [
     'assets/print-v169.js' => 'aab7841864ab4209390eeb6539d09063076e06820de97238cfec48319b803083',
     'assets/print-v1917.css' => '5d2a518794cb2b04a0c1ce449f060e8cfb42358a468c1d1d6b856659078b16e4',
     'assets/print-v1917.js' => 'f320eefca85415a34535d7085998e643378861772821d189640559f305bf63bf',
+    'assets/products-v1839.css' => '920268f706ad0ed07ff39cfffb5b91dddd2422df1782387e04071bd52be04b62',
+    'assets/products-v1839.js' => 'ff7ce14118ef624ae36a51531eef45be6eca5d59f08b06b62911e9d51ca403f3',
     'assets/ready-v18331.css' => '6eef9f81c62a73c023baf06f752e47585bc222087b9f4a1b245fba5e21633f73',
     'assets/settings-cleanup-v1782.js' => 'd2cc4d40a81c193530400e44d1e88a5cc341f95969696910fa69d2bb86dd2256',
     'assets/settings-pro-v1795.css' => '711f7592aa6acee7699e55b5599db6eea01fde04dc7337cf1bc60e612ec1c145',
@@ -297,7 +300,7 @@ return [
     'auth/public-catalog.php' => '80ccdf011ec8816d1e020a5c0afc05cdd52c15f755b26410ca9470157482329d',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
-    'dashboard.php' => 'a06176d227f7bfe7528511d7dbfe8b753c0f1e58b47fc95bbb5d03c12d8c3c64',
+    'dashboard.php' => 'fcaeabcebf1a9fe7d894584f288025d8b2165299923e8ee59f53c564874fcdd1',
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'health-v1795.php' => '8ec6ac7c7f2fdef52ecd42080bc8d4ab46dc37b9c853f9da568f896df6c6fc97',

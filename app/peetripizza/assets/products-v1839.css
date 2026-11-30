@@ -1,0 +1,2 @@
+/* v18.39 owner: "уберем Kõik" — three category tabs fill the row. */
+html body #productsPage#productsPage #pp137-category-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
