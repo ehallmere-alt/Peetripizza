@@ -19,19 +19,34 @@ require_once __DIR__.'/upstream-read-v1768.php';
 require_once __DIR__.'/live-normalize-v150.php';
 
 $api=new PPUpstreamRead1768($token,(int)$loc['id']);
-function pp1839_list(mixed $data): array {
-    if(!is_array($data))return [];
-    foreach(['data','toppings','products','simpleProducts','simple_products','items'] as $k)if(isset($data[$k])&&is_array($data[$k])&&array_is_list($data[$k]))return $data[$k];
-    return array_is_list($data)?$data:[];
+// v18.40: the site answered (no error) but not as a plain list → collect every object that has a name, at any depth
+// (a list, a map by id, or groups by category); the group key is kept as the category.
+function pp1839_list(mixed $data,string $group='',int $depth=0): array {
+    if(!is_array($data)||$depth>4)return [];
+    if(isset($data['name'])||isset($data['title'])){$x=$data;if($group!==''&&!isset($x['category']))$x['category']=$group;return [$x];}
+    $out=[];
+    foreach($data as $k=>$v){
+        if(!is_array($v))continue;
+        $g=is_string($k)&&!ctype_digit($k)&&!in_array($k,['data','items','list','toppings','products','simpleProducts','simple_products','result'],true)?$k:$group;
+        foreach(pp1839_list($v,$g,$depth+1) as $x){$out[]=$x;if(count($out)>=400)return $out;}
+    }
+    return $out;
+}
+function pp1839_shape(mixed $v,int $depth=0): mixed {
+    if(!is_array($v))return gettype($v);
+    if($depth>=3)return array_is_list($v)?'list('.count($v).')':'object';
+    if(array_is_list($v))return ['list('.count($v).')'=>$v?pp1839_shape($v[0],$depth+1):null];
+    $o=[];foreach(array_slice($v,0,12,true) as $k=>$x){$kk=is_string($k)&&preg_match('/^[A-Za-z][A-Za-z0-9_ -]{0,48}$/D',$k)?$k:(is_int($k)||ctype_digit((string)$k)?'#id':'?');$o[$kk]=pp1839_shape($x,$depth+1);}
+    return $o;
 }
 function pp1839_flag(array $x,array $keys): bool {foreach($keys as $k)if(isset($x[$k])&&in_array($x[$k],[true,1,'1','true'],true))return true;return false;}
 function pp1839_text(array $x,array $keys): string {foreach($keys as $k){if(!isset($x[$k]))continue;$v=pp150_label($x[$k]);if($v!=='')return strtolower($v);}return '';}
 const PP1839_DRINK='/pepsi|cola|fanta|sprite|7\s*up|mirinda|vesi|water|mahl|juice|jäätee|ice\s*tea|fuze|lipton|red\s*bull|limonaad|neptunas|kali|õlu|beer|\d+[.,]?\d*\s*l\b|0[.,]\d+\s*l|jook|drink/i';
 const PP1839_SAUCE='/kaste|dip|sauce|ketšup|ketchup|majonees|aioli|salsa/i';
 
-$out=['toppings'=>[],'products'=>[]];$fields=['toppings'=>[],'products'=>[]];$errors=[];
+$out=['toppings'=>[],'products'=>[]];$shape=[];$fields=['toppings'=>[],'products'=>[]];$errors=[];
 foreach(['toppings'=>'toppings','products'=>'products'] as $key=>$module){
-    try{$list=pp1839_list($api->get($module));}catch(Throwable $e){$errors[$key]=$e->getMessage();continue;}
+    try{$raw=$api->get($module);$shape[$key]=pp1839_shape($raw);$list=pp1839_list($raw);}catch(Throwable $e){$errors[$key]=$e->getMessage();continue;}
     foreach(array_slice($list,0,300) as $x){
         if(!is_array($x))continue;
         if(!$fields[$key])$fields[$key]=array_values(array_filter(array_keys($x),fn($k)=>is_string($k)&&preg_match('/^[A-Za-z][A-Za-z0-9_]{0,48}$/D',$k)));
@@ -48,7 +63,7 @@ foreach(['toppings'=>'toppings','products'=>'products'] as $key=>$module){
         $out[$key][]=['id'=>substr($id,0,40),'name'=>$name,'kind'=>$kind];
     }
 }
-$result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'fields'=>$fields,'errors'=>$errors];
+$result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'fields'=>$fields,'shape'=>$shape,'errors'=>$errors];
 if(($_GET['view']??'')==='html'){
     header('Content-Type: text/html; charset=utf-8');
     $row=fn($p)=>'<li>'.htmlspecialchars($p['name'],ENT_QUOTES,'UTF-8').' <small>'.htmlspecialchars($p['kind'],ENT_QUOTES,'UTF-8').'</small></li>';
@@ -56,7 +71,7 @@ if(($_GET['view']??'')==='html'){
     echo '<h1>Selle pitsarestorani tooted Peetri Pizza saidilt</h1>';
     echo '<h2>Lisandid ('.count($out['toppings']).')</h2><ul>'.implode('',array_map($row,$out['toppings'])).'</ul>';
     echo '<h2>Tooted ('.count($out['products']).')</h2><ul>'.implode('',array_map($row,$out['products'])).'</ul>';
-    echo '<h2>Väljad</h2><pre>'.htmlspecialchars(json_encode(['fields'=>$fields,'errors'=>$errors],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),ENT_QUOTES,'UTF-8').'</pre><p><a href="../dashboard.php">← Tagasi töölauale</a></p></body></html>';
+    echo '<h2>Väljad</h2><pre>'.htmlspecialchars(json_encode(['fields'=>$fields,'shape'=>$shape,'errors'=>$errors],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),ENT_QUOTES,'UTF-8').'</pre><p><a href="../dashboard.php">← Tagasi töölauale</a></p></body></html>';
     exit;
 }
 header('Content-Type: application/json; charset=utf-8');

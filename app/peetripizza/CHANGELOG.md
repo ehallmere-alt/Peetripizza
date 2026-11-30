@@ -1,5 +1,8 @@
 # Changelog
 
+## 18.40.0 — 2026-11-30 (product list shape)
+- Owner's check of `api/products-v1839.php?view=html` on Kolde: no errors, but 0 toppings / 0 products (the site's answer was not a plain list). The reader now collects every object with a name at any depth (a list, a map by id, or groups by category; the group name becomes the category) and the page shows the answer's shape (`shape`: keys and types only, no values). Until a list is found the old list stays on the tablet.
+
 ## 18.39.0 — 2026-11-30 (Toodete saadavus from the site)
 - Owner (photo of Toodete saadavus): "уберем Kõik". The Kõik tab is hidden (not removed), three tabs fill the row, the page opens on Pitsad (`assets/products-v1839.js/.css`).
 - Owner: "проверь добавки Kolde! У нас нету фанты, колы! У нас пепси!". The list was a fixed list from 14.0. Lisandid and Joogid now come from the logged-in pizzeria's own lists on peetripizza.ee (`api/products-v1839.php`, read-only GET toppings + simple-products via the 17.68 adapter; dips/sauces go to Lisandid, drinks to Joogid). Pizzas are unchanged. "Otsas" marks stay on the device as before (same category + name). If the site cannot be read, the old list stays; the last good list is kept per pizzeria. `api/products-v1839.php?view=html` shows the list and field names for checking (field names guessed: name/title, isSauce, category/type).
