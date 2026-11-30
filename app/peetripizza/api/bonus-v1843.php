@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v18.43 — Boonused that work: the official bonus page's requests, through our server.
+ * Peetri Pizza v18.44 — guarded bonus operations through the official API.
  *   GET  ?a=state                 → {enabled, connected}
- *   GET  ?a=customer&id=<secureId>→ {name, balance, pizzas}      (secureId = the customer's QR "pp-customer:<id>")
+ *   POST {action:"customer",id}  → {name, balance, pizzas} (QR id is never put in the URL)
  *   GET  ?a=invoices              → till receipts: closed (to add slices) + open (to spend)
  *   POST {action:"login",password}→ open the bonus session again (password is NOT stored)
  *   POST {action:"switch",on}     → allow changes for this pizzeria (OFF by default)
  *   POST {action:"earn",id,invoice}         → POST /api/bonus/customers/<id>/slices/earn  {ccInvoiceNumber}
  *   POST {action:"spend",id,invoice,pizzas} → POST /api/bonus/customers/<id>/slices/spend {ccInvoiceNumber,pizzaCount}
- * Nothing about customers is logged or stored on our server.
+ * The operation ledger stores only one-way operation hashes and states, never customer identifiers.
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
 require_once dirname(__DIR__).'/auth/official-v1843.php';
@@ -17,7 +17,16 @@ pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
 function pp1843b_reply(int $code,array $b): never {http_response_code($code);echo json_encode($b,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
+function pp1843b_save_ledger(string $file,array $operations): bool {
+    $json=json_encode(['operations'=>$operations],JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE|JSON_PRETTY_PRINT);
+    if(!is_string($json))return false;
+    $tmp=$file.'.'.bin2hex(random_bytes(8)).'.tmp';
+    $n=@file_put_contents($tmp,$json,LOCK_EX);
+    if($n!==strlen($json)||!@rename($tmp,$file)){@unlink($tmp);return false;}
+    @chmod($file,0600);return true;
+}
 function pp1843b_str($v,int $max=80): string {if(!is_scalar($v))return '';$v=trim(preg_replace('/\s+/u',' ',(string)$v)??'');return function_exists('mb_substr')?mb_substr($v,0,$max,'UTF-8'):substr($v,0,$max);}
 
 $loc=$_SESSION['pp_pizzeria']??null;$pid=is_array($loc)?(int)($loc['id']??0):0;
@@ -68,11 +77,12 @@ $secure=function($v): string {
 };
 
 if($a==='customer'){
-    $id=$secure($_GET['id']??'');
+    if($method!=='POST')pp1843b_reply(405,['ok'=>false,'error'=>'post_required']);
+    $id=$secure($in['id']??'');
     [$c,$j,$e]=pp1843_call('GET','/api/bonus/customers/'.rawurlencode($id),$H);
     if($c!==200||!is_array($j))$fail($c,$j,$e);
-    $bal=is_numeric($j['sliceBalance']??null)?(int)$j['sliceBalance']:0;
-    pp1843b_reply(200,['ok'=>true,'name'=>pp1843b_str($j['name']??''),'balance'=>$bal,'pizzas'=>intdiv(max(0,$bal),10),'per_pizza'=>10]);
+    $bal=is_numeric($j['sliceBalance']??null)?max(0,(int)$j['sliceBalance']):0;
+    pp1843b_reply(200,['ok'=>true,'name'=>pp1843b_str($j['name']??''),'balance'=>$bal,'pizzas'=>intdiv($bal,10),'per_pizza'=>10]);
 }
 if($a==='invoices'){
     $out=[];
@@ -83,8 +93,8 @@ if($a==='invoices'){
         foreach((array_is_list($j)?$j:[]) as $inv){
             if(!is_array($inv)||!is_scalar($inv['number']??null))continue;
             $rows=[];$slices=0;
-            foreach((is_array($inv['rows']??null)?$inv['rows']:[]) as $r){if(!is_array($r))continue;$s=is_numeric($r['totalSlices']??null)?(int)$r['totalSlices']:0;$slices+=$s;if(count($rows)<8)$rows[]=['text'=>pp1843b_str($r['description']??'',60),'qty'=>is_numeric($r['quantity']??null)?(float)$r['quantity']:0,'slices'=>$s];}
-            $list[]=['number'=>$inv['number'],'total'=>is_numeric($inv['total']??null)?(float)$inv['total']:null,
+            foreach((is_array($inv['rows']??null)?$inv['rows']:[]) as $r){if(!is_array($r))continue;$n=is_numeric($r['totalSlices']??null)?(int)$r['totalSlices']:0;$slices+=$n;if(count($rows)<8)$rows[]=['text'=>pp1843b_str($r['description']??'',60),'qty'=>is_numeric($r['quantity']??null)?(float)$r['quantity']:0,'slices'=>$n];}
+            $list[]=['number'=>(string)$inv['number'],'total'=>is_numeric($inv['total']??null)?(float)$inv['total']:null,
                 'opened'=>pp1843b_str($inv['timeOpened']??'',40),'closed'=>pp1843b_str($inv['timeClosed']??'',40),
                 'rows'=>$rows,'slices'=>$slices,'earned'=>!empty($inv['slicesEarnedBy']),'spent'=>!empty($inv['slicesSpentBy'])];
             if(count($list)>=40)break;
@@ -98,10 +108,65 @@ if($a==='earn'||$a==='spend'){
     $id=$secure($in['id']??'');
     $inv=$in['invoice']??null;
     if(!(is_int($inv)||(is_string($inv)&&preg_match('/^[A-Za-z0-9_-]{1,40}$/D',$inv))))pp1843b_reply(422,['ok'=>false,'error'=>'invalid_invoice']);
+    $invoiceNumber=(string)$inv;
+    $kind=$a==='earn'?'closed':'open';
+    [$ic,$invoices,$ie]=pp1843_call('GET','/api/bonus/invoices/'.$kind,$H);
+    if($ic!==200||!is_array($invoices)||!array_is_list($invoices))$fail($ic,$invoices,$ie);
+    $matched=null;
+    foreach($invoices as $candidate){
+        if(is_array($candidate)&&is_scalar($candidate['number']??null)&&(string)$candidate['number']===$invoiceNumber){$matched=$candidate;break;}
+    }
+    if($matched===null)pp1843b_reply(409,['ok'=>false,'error'=>'invoice_state_mismatch']);
+    $usedField=$a==='earn'?'slicesEarnedBy':'slicesSpentBy';
+    if(!empty($matched[$usedField]))pp1843b_reply(409,['ok'=>false,'error'=>'invoice_already_used']);
     $body=['ccInvoiceNumber'=>$inv];
-    if($a==='spend'){$n=$in['pizzas']??0;if(!is_int($n)||$n<1||$n>20)pp1843b_reply(422,['ok'=>false,'error'=>'invalid_pizzas']);$body['pizzaCount']=$n;}
+    if($a==='spend'){
+        $n=$in['pizzas']??0;
+        if(!is_int($n)||$n<1||$n>20)pp1843b_reply(422,['ok'=>false,'error'=>'invalid_pizzas']);
+        [$bc,$bj,$be]=pp1843_call('GET','/api/bonus/customers/'.rawurlencode($id),$H);
+        if($bc!==200||!is_array($bj))$fail($bc,$bj,$be);
+        $balance=is_numeric($bj['sliceBalance']??null)?max(0,(int)$bj['sliceBalance']):0;
+        if($n*10>$balance)pp1843b_reply(409,['ok'=>false,'error'=>'insufficient_slices']);
+        $body['pizzaCount']=$n;
+    }
+
+    // Only a one-way hash of pizzeria + operation + till receipt is stored, never customer or receipt data.
+    $dir=pp1843_dir();
+    if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1843b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
+    $lock=@fopen($dir.'/bonus-operations-'.$pid.'.lock','c');
+    if(!$lock||!flock($lock,LOCK_EX)){if(is_resource($lock))fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);}
+    $ledgerFile=$dir.'/bonus-operations-'.$pid.'.json';
+    $decoded=is_file($ledgerFile)?json_decode((string)@file_get_contents($ledgerFile),true):['operations'=>[]];
+    if(!is_array($decoded)||!is_array($decoded['operations']??null)){
+        flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'storage_invalid']);
+    }
+    $operations=$decoded['operations'];
+    $opKey=hash('sha256',$pid."\\0".$a."\\0".$invoiceNumber);
+    if(isset($operations[$opKey])){
+        $state=(string)($operations[$opKey]['state']??'pending');
+        flock($lock,LOCK_UN);fclose($lock);
+        pp1843b_reply(409,['ok'=>false,'error'=>$state==='complete'?'operation_already_recorded':'operation_result_unknown']);
+    }
+    if(count($operations)>=5000){
+        flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'operation_ledger_full']);
+    }
+    $operations[$opKey]=['state'=>'pending','at'=>date(DATE_ATOM)];
+    if(!pp1843b_save_ledger($ledgerFile,$operations)){
+        flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'storage_write_failed']);
+    }
+
     [$c,$j,$e]=pp1843_call('POST','/api/bonus/customers/'.rawurlencode($id).'/slices/'.$a,$H,$body);
-    if($c<200||$c>=300)$fail($c,$j,$e);
-    pp1843b_reply(200,['ok'=>true]);
+    if($c>=200&&$c<300&&!$e){
+        $operations[$opKey]=['state'=>'complete','at'=>date(DATE_ATOM)];
+        $saved=pp1843b_save_ledger($ledgerFile,$operations);
+        flock($lock,LOCK_UN);fclose($lock);
+        if(!$saved)pp1843b_reply(502,['ok'=>false,'error'=>'operation_result_unknown']);
+        pp1843b_reply(200,['ok'=>true]);
+    }
+    // A timeout or non-2xx can follow an upstream commit. Never repeat automatically.
+    $operations[$opKey]=['state'=>'unknown','at'=>date(DATE_ATOM),'http'=>$c];
+    pp1843b_save_ledger($ledgerFile,$operations);
+    flock($lock,LOCK_UN);fclose($lock);
+    pp1843b_reply(502,['ok'=>false,'error'=>'operation_result_unknown','http'=>$c]);
 }
 pp1843b_reply(422,['ok'=>false,'error'=>'invalid_action']);

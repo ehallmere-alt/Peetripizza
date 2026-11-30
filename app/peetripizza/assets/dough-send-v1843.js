@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.43 — owner: «надо сделать чтобы работало, тесто заказываем через приложение».
+/* Peetri Pizza v18.44 — «надо сделать чтобы работало, тесто заказываем через приложение».
  * After "Salvesta tellimus" saves a NEW order, it is also sent to Peetri Pizza (api/dough-send-v1843.php → the official
  * internal-orders request), but only when "Saada Peetri Pizzale" is ON for this pizzeria (OFF by default) and after a confirm.
  * Editing an order that was already sent does not change it at Peetri Pizza: the page says so. */
@@ -9,7 +9,7 @@
  let enabled=false,orderDay=true;
  const csrf=()=>window.PP_DOUGH_CSRF||'';
  const post=b=>fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(b)}).then(async r=>{let j={};try{j=await r.json();}catch(_){}return j;});
- const ERR={sending_off:'saatmine on välja lülitatud',site_login_needed:'logi rakendusest välja ja uuesti sisse',after_cutoff_chilled:'jahutatud tainast saab tellida kuni 15:05',already_sent:'see tellimus on juba saadetud',too_old:'saata saab ainult just salvestatud tellimust',not_order_day:'Peetri Pizzale saab tellida ainult esmaspäeval, kolmapäeval ja reedel',site_unreachable:'Peetri Pizza ei vasta',site_refused:'Peetri Pizza ei võtnud vastu'};
+ const ERR={sending_off:'saatmine on välja lülitatud',site_login_needed:'logi rakendusest välja ja uuesti sisse',after_cutoff_chilled:'jahutatud tainast saab tellida kuni 15:05',already_sent:'see tellimus on juba saadetud',too_old:'saata saab ainult just salvestatud tellimust',not_order_day:'Peetri Pizzale saab tellida ainult esmaspäeval, kolmapäeval ja reedel',site_unreachable:'Peetri Pizza ei vasta',site_refused:'Peetri Pizza ei võtnud vastu',result_unknown:'Saatmise tulemus pole kindel. Kontrolli Peetri Pizza tellimusi enne uut katset.',order_not_sendable:'Seda tellimust ei saa enam tarnijale saata.'};
  // switch row under the cut-off notice
  const row=document.createElement('div');row.id='pp1843-send';row.className='pp1843-send';
  row.innerHTML='<div><strong>Saada Peetri Pizzale</strong><small id="pp1843-send-note">Kontrollin…</small></div><button type="button" id="pp1843-send-btn" aria-pressed="false">Väljas</button>';
