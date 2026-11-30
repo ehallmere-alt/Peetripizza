@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
-pp_require_login();
+pp_require_login(false); // 18.28: expired session → login page, not JSON
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -17,30 +17,33 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/health-v1795.css">
 <script src="assets/health-v1795.js" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
+<link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 </head>
 <body>
-<header><a href="dashboard.php">← Tagasi töölauale</a></header>
+<header><a class="pp1828-back" href="dashboard.php">← Tellimused</a></header>
 <main>
-<div class="eyebrow">PEETRI PIZZA · SYSTEM HEALTH 2.0</div>
+<div class="eyebrow">PEETRI PIZZA · HALDUSKESKUS</div>
 <h1>Süsteemi tervis</h1>
-<p class="sub">Serveri diagnostika ja failide tervikluse kontroll</p>
+<p class="sub">Kas server ja failid on korras. Kontroll käib iga minut ise.</p>
 <section class="hero">
 <div>
-<small>ÜLDINE OLEK</small>
+<small>OLEK</small>
 <h2 id="overall">Kontrollin süsteemi…</h2>
+<p id="pp1828-why"></p>
 <p id="updated">Andmeid laaditakse</p>
 </div>
-<button type="button" id="refresh">↻ Kontrolli uuesti</button>
+<button type="button" id="refresh">↻ Kontrolli kohe</button>
 </section>
+<details class="pp1828-tech"><summary>Tehniline info</summary>
 <div class="metrics">
 <article><small>Korras</small><strong id="okCount">—</strong></article>
 <article><small>Hoiatused</small><strong id="warnCount">—</strong></article>
 <article><small>Vead</small><strong id="errorCount">—</strong></article>
 </div>
-<h2 class="section-title">Diagnostika</h2>
 <div id="checks" class="checks"></div>
+</details>
 <p id="problem" role="alert"></p>
-<p class="footnote">See leht ei muuda tellimusi ega seadistusi. Välise tellimusserveri ja avalike HTTP-kaitsereeglite tööd ei kinnitata selle kontrolliga.</p>
+<p class="footnote">See leht ainult vaatab, midagi ei muuda.</p>
 </main>
 </body>
 </html>

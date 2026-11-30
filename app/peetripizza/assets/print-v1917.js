@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.17 — "Prindi" button on every order card (next to the order number).
+/* Peetri Pizza v18.17 — "Prindi" button on every order card (18.28: at the bottom, next to the main button).
  * Uses the same print path as the order window (PPPrint169.printManual → asks before a copy).
  * Screen only: nothing is sent to Peetri Pizza. The button is added again after each card re-render, before paint. */
 (function(){
@@ -14,11 +14,16 @@
   return {id:String(o.id),number:String(o.number),customer:String(o.customerName||''),customerName:String(o.customerName||''),customerPhone:String(o.customerPhone||''),dineIn:!!o.dineIn,status:String(o.status),serving:String(o.serving||''),payment:o.payment||'',deadline:Number(o.deadline)||((Number(o.accepted||o.created)>0&&Number(o.minutes)>0)?Number(o.accepted||o.created)+Number(o.minutes)*60000:0),note:String(note||''),created:Number(o.created)||0,items:(Array.isArray(o.items)?o.items:[]).map(v=>Array.isArray(v)?[String(v[0]),Number(v[1])||0]:[String(v?.name||''),Number(v?.quantity)||1])};
  }
  function add(){
-  for(const line of document.querySelectorAll('#ordersPage .ordercard[data-order-id] .pp117-identity-line')){
-   if(line.querySelector(':scope>.pp1917-print'))continue;
+  // 18.28 (owner): the button sits at the bottom of the card, left of the main button. Header line as fallback.
+  for(const card of document.querySelectorAll('#ordersPage .ordercard[data-order-id]')){
+   const foot=card.querySelector('.cardfoot'),line=card.querySelector('.pp117-identity-line');
+   const have=card.querySelector('.pp1917-print');
+   const main=foot&&foot.querySelector(':scope>button.done,:scope>button.accept,:scope>button[data-action]');
+   if(have){if(foot&&have.parentElement!==foot){main?main.before(have):foot.append(have);}continue;}
+   if(!foot&&!line)continue;
    const b=document.createElement('button');b.type='button';b.className='pp1917-print';b.title='Prindi tellimus';b.setAttribute('aria-label','Prindi tellimus');
    b.innerHTML=ICON+'<span>Prindi</span>';
-   const num=line.querySelector('.order-number');num?num.after(b):line.prepend(b);
+   if(foot){main?main.before(b):foot.append(b);}else{const num=line.querySelector('.order-number');num?num.after(b):line.prepend(b);}
   }
  }
  // live-status-v155 stops clicks in document capture, so listen on window capture.

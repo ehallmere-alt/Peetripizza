@@ -65,7 +65,7 @@ if (!is_file($root . '/assets/ops-v1740.js') || !is_file($root . '/assets/ops-v1
 if (!is_file($root . '/assets/ops-v1741.js') || !is_file($root . '/assets/ops-v1741.css') || !str_contains((string)@file_get_contents($root . '/dashboard.php'), 'ops-v1741.js')) $errors[] = 'Missing v17.41 layer';
 if (!is_file($root . '/assets/app-v1748.css') || !str_contains($html, 'assets/app-v1748.css?v=') || !is_file($root . '/api/dough-site.php')) $errors[] = 'Missing v17.48 layer (one stylesheet, dough-site)';
 foreach (['assets/timer-v1767.js','assets/app-a-v1767.js','assets/app-b-v1767.js','assets/app-v1767.css','tools/diag.php'] as $f17) if (!is_file($root . '/' . $f17) || ($f17 !== 'tools/diag.php' && !str_contains($html, $f17 . '?v='))) $errors[] = 'Missing v17.67 layer (' . $f17 . ')';
-echo "Peetri Pizza v18.28 local smoke check — " . count($seen) . " assets referenced\n";
+echo "Peetri Pizza v18.29 local smoke check — " . count($seen) . " assets referenced\n";
 if ($errors) { foreach ($errors as $error) echo "FAIL: $error\n"; exit(1); }
 echo "OK: all referenced assets present, page IDs and boot guards found.\n";
 echo "NOTE: not a test of upstream LIVE, real printer, or PHP session setup.\n";

@@ -117,15 +117,16 @@ try{(function(){
 /* == assets/sound-v141.js == */
 try{(function(){
 /* Peetri Pizza v14.1 — local Web Audio notifications, never communicates with upstream API.
+   v18.28: louder master (−26 dB, ×12, gain 1.9), new default tone "peetri", reliable context uses the chosen tone.
    v17.64: owner «эти не слышно» — new loud tones (bell, alarm, beep) in 1–3 kHz that cut through kitchen noise,
    master compressor+gain instead of the old .28 amplitude cap; old tones kept as options. */
 (function(){
  'use strict';
  const AudioCtor=window.AudioContext||window.webkitAudioContext;
- const allowedTones=new Set(['bell','alarm','beep','double','classic','soft']);
+ const allowedTones=new Set(['peetri','bell','alarm','beep','double','classic','soft']);
  const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v}catch(_){return fallback}};
  const TONE_KEY='pp-sound-tone-v1764';
- const state={tone:read(TONE_KEY,'bell'),volume:read('pp-sound-volume-v141',80)};
+ const state={tone:read(TONE_KEY,'peetri'),volume:read('pp-sound-volume-v141',80)};
  if(!allowedTones.has(state.tone))state.tone='bell';
  state.volume=Math.max(0,Math.min(100,Number(state.volume)||0));
  let ctx=null,bus=null,needsGesture=true,failed=false,activePromise=null;
@@ -153,8 +154,8 @@ try{(function(){
    if(!AudioCtor){failed=true;update();return Promise.resolve(false)}
    try{
      if(!ctx){ctx=new AudioCtor();ctx.onstatechange=()=>{needsGesture=ctx.state!=='running';update()};
-       try{const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=6;comp.ratio.value=8;comp.attack.value=.002;comp.release.value=.15;
-         const g=ctx.createGain();g.gain.value=1.6;comp.connect(g);g.connect(ctx.destination);bus=comp;}catch(_){bus=null;}}
+       try{const comp=ctx.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=4;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
+         const g=ctx.createGain();g.gain.value=1.9;comp.connect(g);g.connect(ctx.destination);bus=comp;}catch(_){bus=null;}}
      if(ctx.state==='running'){needsGesture=false;failed=false;update();return Promise.resolve(true)}
      // Always call resume directly from gesture event when possible.
      if(!activePromise){activePromise=ctx.resume().then(()=>{
@@ -198,7 +199,9 @@ try{(function(){
    if(!ctx||ctx.state!=='running'||state.volume<=0||document.hidden)return false;
    try{
      const t=ctx.currentTime+.025;
-     if(state.tone==='bell'){bellAt(t,1320,.9);bellAt(t+.45,1320,.9);bellAt(t+.9,1760,1);}
+     // v18.28 owner «громче и другой оригинальный»: Peetri = bright G6–C7–E7 chime twice, bell body + square attack
+     if(state.tone==='peetri'){for(let r=0;r<2;r++){const b=t+r*.85;[[0,1568],[.17,2093],[.34,2637]].forEach(([d,hz],i)=>{bellAt(b+d,hz,1);oscillatorAt(b+d,hz,i===2?.22:.12,'square',.42);});}}
+     else if(state.tone==='bell'){bellAt(t,1320,.9);bellAt(t+.45,1320,.9);bellAt(t+.9,1760,1);}
      else if(state.tone==='alarm'){for(let i=0;i<3;i++){oscillatorAt(t+i*.5,1000,.22,'square',.5);oscillatorAt(t+i*.5+.24,1500,.22,'square',.5);}}
      else if(state.tone==='beep'){for(let i=0;i<3;i++){oscillatorAt(t+i*.3,2000,.18,'square',.55);}}
      else if(state.tone==='classic')oscillatorAt(t,820,.25,'sine',.5);
@@ -217,6 +220,7 @@ try{(function(){
  // Uses the same simple oscillator technique as
  // the already-working "Kuula hoiatust" preview.
  let reliableCtx = null;
+ let reliableBus = null; // v18.28: loud compressor bus for the reliable context too
  let reliableError = '';
 
  function activateReliable(){
@@ -257,6 +261,13 @@ try{(function(){
       state.volume <= 0)
      return false;
 
+   // v18.28: the reliable context plays the chosen loud tone through a compressor (before: quiet fixed sine, tone ignored)
+   try {
+     if(!reliableBus){const comp=c.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=4;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
+       const g=c.createGain();g.gain.value=1.9;comp.connect(g);g.connect(c.destination);reliableBus=comp;}
+     const sc=ctx,sb=bus;ctx=c;bus=reliableBus;
+     try{if(kind==='offline'?offlinePattern():kind==='urgent'?urgentPattern():soundPattern())return true;}finally{ctx=sc;bus=sb;}
+   } catch (_) {}
    try {
      const start = c.currentTime + .025;
      const volume = Math.max(
