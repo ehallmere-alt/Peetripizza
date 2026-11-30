@@ -6,6 +6,10 @@ function mock_reply(int $status,array $body): never {http_response_code($status)
 function mock_read(string $name,array $fallback=[]): array {$v=@json_decode((string)@file_get_contents(__DIR__.'/'.$name),true);return is_array($v)?$v:$fallback;}
 function mock_write(string $name,array $value): bool {return @file_put_contents(__DIR__.'/'.$name,json_encode($value,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)!==false;}
 
+if($path==='/api/simple-products')mock_reply(200,[
+    ['id'=>11,'name'=>'Coca-Cola 0,5l'],
+    ['id'=>99,'name'=>'#99']
+]);
 if($path==='/api/internal-orders'&&($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
     if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
     $body=json_decode((string)file_get_contents('php://input'),true);
