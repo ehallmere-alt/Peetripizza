@@ -78,9 +78,11 @@ function pp1740_collect(mixed $v,array &$out,int $depth=0): void {
     if(!is_array($v)||$depth>6)return;
     $container=false;foreach($v as $child)if(is_array($child)&&array_is_list($child)&&$child!==[]&&is_array($child[0]??null)){$container=true;break;}
     if(!$container&&!array_is_list($v)&&isset($v['id'])&&is_numeric($v['id'])){$n=pp176_name($v);$rid=(int)$v['id'];if($rid>0&&$n!==''&&!isset($out[(string)$rid]))$out[(string)$rid]=$n;}
+    // v18.42: the site sends toppings as a plain map {"<id>":"Pepperoni"} → id + name (only values with letters)
+    if(!array_is_list($v))foreach($v as $k=>$x)if(is_string($x)&&(is_int($k)||ctype_digit((string)$k))&&(int)$k>0&&preg_match('/\p{L}/u',$x)&&!isset($out[(string)$k]))$out[(string)$k]=function_exists('mb_substr')?mb_substr(trim($x),0,80,'UTF-8'):substr(trim($x),0,80);
     foreach($v as $child)if(is_array($child))pp1740_collect($child,$out,$depth+1);
 }
-$catFile=$dir.'/site-catalog.json';
+$catFile=$dir.'/site-catalog-v1842.json'; // v18.42: new file, so the old catalog without topping names is not used for another hour
 if(is_file($catFile)){$c=json_decode((string)@file_get_contents($catFile),true);if(is_array($c)&&empty($c['toppings'])&&empty($c['products'])&&time()-(int)($c['_at']??0)>300)@unlink($catFile);}
 $catalog=pp176_cache($catFile,3600,static function()use($token):?array{
     $out=['toppings'=>[],'products'=>[],'_shape'=>[]];$any=false;
@@ -95,7 +97,7 @@ if(($_GET['debug']??'')==='names'){ // logged-in kitchen only: shape of the cata
     pp176_reply(200,['ok'=>true,'shape'=>$catalog['_shape']??null,'toppings'=>count($catalog['toppings']??[]),'products'=>count($catalog['products']??[]),'stale'=>!empty($catalog['_stale'])]);
 }
 $named=static function(array $ids,string $key)use($catalog):array{
-    $out=[];foreach($ids as $i){$n=$catalog[$key][(string)$i]??'';$out[]=['id'=>$i,'name'=>$n!==''?$n:('#'.$i)];}
+    $out=[];foreach($ids as $i){$n=$catalog[$key][(string)$i]??'';if($n==='')continue;$out[]=['id'=>$i,'name'=>$n];} // v18.42 owner: "добавки под номерами" → an item without a name is not shown
     usort($out,static fn($a,$b)=>strcmp($a['name'],$b['name']));return $out;
 };
 // Today's opening hours (1 = Monday ... 7 = Sunday, as the site uses).

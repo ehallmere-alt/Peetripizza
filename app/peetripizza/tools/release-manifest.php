@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.41.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.42.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '5bee53251ce950635c2b4398b50d42dce6b3c6ba32353618380db8874a545cd0',
+    'CHANGELOG.md' => 'e010d262b1bf8960369e6e45ba9c5476efdcefb4922e95c29de94a7459ecab44',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -44,10 +44,10 @@ return [
     'api/pickup.php' => '34a2fab9b31c8b6de9bafa9cd10c232d75a5183cb046f278632b84a5ffd25ef4',
     'api/print-log.php' => 'aed3028d99033da7be4efa8f2a69e62c946e39144e67c1f0ec8d016811719290',
     'api/print-queue-v1822.php' => 'cdedd3786f5f44b48d54e96c012e6d9281d99550df93cbe7ef16e954343b3de4',
-    'api/products-v1839.php' => 'f2eacc65a4cf9382d9c0cf242212b31e64ec01639bbcb4ec91ad5932ee79098d',
+    'api/products-v1839.php' => '79eb392adf675595592ba53216e8c8a223a0155932acdf7083a6e4063e695d01',
     'api/realtime-policy-v1768.php' => 'cf58dbf18a9f80fa334ccb258b39b2642b8db8227eb3fbca0cb868e55f812903',
     'api/release.php' => '3aac494a86f7961c3f7882b9caa6809e7c5cdd5abe9e5839a27d97134a151af1',
-    'api/site-status.php' => '671ec46d222463edc87d3fd0eda8598609ec4c7ba60d626e065cf379b9747a4a',
+    'api/site-status.php' => '15459bb28cfdc2b5770678a699fb33aeb6a667244a63b0244873c744898a2de2',
     'api/socket-readiness-v1768.php' => '0c09dfce83d10939353503b84f3f1c38d88ceda5beca8c68a27f8b360046d976',
     'api/socket-telemetry-v1768.php' => '6efc8360eb5f4f6612c9884712baaae00f9b7c4dd11a263e32f3c586282d400a',
     'api/socket-url-audit-v1768.php' => '5bed732e4f275f011cdfd7db3ef6d305f037b0e7651ee90474529d37c9d8cdd3',
@@ -261,7 +261,7 @@ return [
     'assets/print-v1917.css' => '5d2a518794cb2b04a0c1ce449f060e8cfb42358a468c1d1d6b856659078b16e4',
     'assets/print-v1917.js' => 'f320eefca85415a34535d7085998e643378861772821d189640559f305bf63bf',
     'assets/products-v1839.css' => '920268f706ad0ed07ff39cfffb5b91dddd2422df1782387e04071bd52be04b62',
-    'assets/products-v1839.js' => 'ae01bc636aefed5749bd9235918ef94d1fb53e0bb1e6677cca0ae3084a750ed1',
+    'assets/products-v1839.js' => 'f580076b6c2cadbaffa8cadf5ca4d1a397e558573d10d95319dbef353dfd4aae',
     'assets/ready-v18331.css' => '6eef9f81c62a73c023baf06f752e47585bc222087b9f4a1b245fba5e21633f73',
     'assets/settings-cleanup-v1782.js' => 'd2cc4d40a81c193530400e44d1e88a5cc341f95969696910fa69d2bb86dd2256',
     'assets/settings-pro-v1795.css' => '711f7592aa6acee7699e55b5599db6eea01fde04dc7337cf1bc60e612ec1c145',
@@ -300,7 +300,7 @@ return [
     'auth/public-catalog.php' => '80ccdf011ec8816d1e020a5c0afc05cdd52c15f755b26410ca9470157482329d',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
-    'dashboard.php' => 'b782a7fd36dc8ac0b45d49be43be6ac8d9552aca073c9ebba01f01bf7425363e',
+    'dashboard.php' => 'f31c60509164f6376eb47422119fd485436d44dc84a7eff2e70f906a8c4fdb90',
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'health-v1795.php' => '8ec6ac7c7f2fdef52ecd42080bc8d4ab46dc37b9c853f9da568f896df6c6fc97',

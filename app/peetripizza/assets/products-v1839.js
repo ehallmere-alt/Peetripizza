@@ -24,7 +24,8 @@
   let list;try{list=products;}catch(_){return false;}
   if(!Array.isArray(list))return false;
   const state=new Map(list.map(p=>[p.category+'|'+p.name,p.available]));
-  const uniq=a=>[...new Set(a.map(s=>String(s).trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'et-EE'));
+  // v18.42: a bare number is never a product name (ids that slipped in from 18.41)
+  const uniq=a=>[...new Set(a.map(s=>String(s).trim()).filter(s=>/\p{L}/u.test(s)))].sort((x,y)=>x.localeCompare(y,'et-EE'));
   const mk=(category,name)=>({category,name,available:state.has(category+'|'+name)?!!state.get(category+'|'+name):true});
   const pizzas=Array.isArray(cat.pitsad)&&cat.pitsad.length>=5?uniq(cat.pitsad).map(n=>mk('Pitsad',n)):list.filter(p=>p.category==='Pitsad');
   const next=[...pizzas,...uniq(cat.lisandid).map(n=>mk('Lisandid',n)),...uniq(cat.joogid).map(n=>mk('Joogid',n))];

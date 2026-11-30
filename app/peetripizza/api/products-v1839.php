@@ -26,8 +26,9 @@ function pp1839_list(mixed $data,string $group='',int $depth=0): array {
     if(isset($data['name'])||isset($data['title'])){$x=$data;if($group!==''&&!isset($x['category']))$x['category']=$group;return [$x];}
     $out=[];
     foreach($data as $k=>$v){
+        // v18.42: only a value with letters is a name (a list of ids like ["12","15"] is not a topping)
         // v18.41: toppings come as {"<id>":"Pepperoni", …} — a plain name with its id as the key
-        if(is_string($v)&&trim($v)!==''&&(is_int($k)||ctype_digit((string)$k))){$out[]=['id'=>(string)$k,'name'=>$v]+($group!==''?['category'=>$group]:[]);continue;}
+        if(is_string($v)&&preg_match('/\p{L}/u',$v)&&(is_int($k)||ctype_digit((string)$k))){$out[]=['id'=>(string)$k,'name'=>$v]+($group!==''?['category'=>$group]:[]);continue;}
         if(!is_array($v))continue;
         $g=is_string($k)&&!ctype_digit($k)&&!in_array($k,['data','items','list','toppings','products','simpleProducts','simple_products','result'],true)?$k:$group;
         foreach(pp1839_list($v,$g,$depth+1) as $x){$out[]=$x;if(count($out)>=400)return $out;}
@@ -52,7 +53,7 @@ foreach(['toppings'=>'toppings','products'=>'products'] as $key=>$module){
     foreach(array_slice($list,0,300) as $x){
         if(!is_array($x))continue;
         if(!$fields[$key])$fields[$key]=array_values(array_filter(array_keys($x),fn($k)=>is_string($k)&&preg_match('/^[A-Za-z][A-Za-z0-9_]{0,48}$/D',$k)));
-        $name=pp150_label($x['name']??$x['title']??$x['label']??null);if($name==='')continue;
+        $name=pp150_label($x['name']??$x['title']??$x['label']??null);if($name===''||!preg_match('/\p{L}/u',$name))continue;
         if(pp1839_flag($x,['deleted','is_deleted','isDeleted','hidden','is_hidden','isHidden','archived','disabled']))continue;
         if(isset($x['active'])&&in_array($x['active'],[false,0,'0','false'],true))continue;
         $id=is_scalar($x['id']??null)?(string)$x['id']:'';
@@ -84,7 +85,7 @@ $pizzas=[];$pizzaFrom='';
 foreach(['pizzas','pizza','menu'] as $path){
     $raw=pp1839_get($path,$token);if(!is_array($raw))continue;
     $shape['pizzas:'.$path]=pp1839_shape($raw);
-    foreach(pp1839_list($raw) as $x){$n=pp150_label($x['name']??$x['title']??null);if($n!==''&&!preg_match(PP1839_DRINK,$n))$pizzas[]=['id'=>is_scalar($x['id']??null)?substr((string)$x['id'],0,40):'','name'=>$n];if(count($pizzas)>=80)break;}
+    foreach(pp1839_list($raw) as $x){$n=pp150_label($x['name']??$x['title']??null);if($n!==''&&preg_match('/\p{L}/u',$n)&&!preg_match(PP1839_DRINK,$n))$pizzas[]=['id'=>is_scalar($x['id']??null)?substr((string)$x['id'],0,40):'','name'=>$n];if(count($pizzas)>=80)break;}
     if($pizzas){$pizzaFrom=$path;break;}
 }
 $result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'pizzas'=>$pizzas,'pizzasFrom'=>$pizzaFrom,'missing'=>['toppings'=>count($miss['toppings']),'products'=>count($miss['products'])],'fields'=>$fields,'shape'=>$shape,'errors'=>$errors];
