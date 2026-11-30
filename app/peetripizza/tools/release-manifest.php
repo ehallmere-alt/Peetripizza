@@ -1,8 +1,10 @@
 <?php
 /** Auto-generated 18.29.0 file checksum map; do not include this file itself. */
 return [
+  'assets/login-v1828.js' => '537a240e71417da398d742fc89bfb78135ea2d9e2af616b6b17e235dc9148f75',
+  'assets/login-v1828.css' => '30fe85786f1a629bb87d51ae73f719fe4636bdee49f290d6b5fe12520d6db0ed',
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => 'f382dcb31c41d814f92b8930b62a0918cc5015f60396d94b797d76ba7edfe5fb',
+    'CHANGELOG.md' => '1c7d1f80e1f8869cb92ac066a5874e3007b1241f201262cf3337584455a6984e',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -284,11 +286,11 @@ return [
     'auth/public-catalog.php' => '80ccdf011ec8816d1e020a5c0afc05cdd52c15f755b26410ca9470157482329d',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
-    'dashboard.php' => '0c2eaedac243082ee9d7ba1b87afbc8317ddc4012de8bdcd61b83f428880b575',
+    'dashboard.php' => 'd51057e0b52b5cd05ef993e9648d7a0244e0791b6e99aa802a2f7392c8b7bfda',
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'health-v1795.php' => '8ec6ac7c7f2fdef52ecd42080bc8d4ab46dc37b9c853f9da568f896df6c6fc97',
-    'index.php' => 'ebebc8da2935b37e484c8ecd43fa8a24d9d1161717af1a65b6a4f870e348e062',
+    'index.php' => '0dc08441a03c6c719b7000c4e5a6c10d45219197dc4317e45fcd8f2976cdbc43',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'settings-pro-v1795.php' => '23bc64d91817155e97831c6a037d0db3acea959a4b9d628adf7b69a332308502',

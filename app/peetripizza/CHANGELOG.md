@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.30.0 — 2026-11-30 (login page)
+- Owner after the login check: "текст слева замени чем-нибудь, список пиццерий сделай чтоб скрывалась, лого побольше".
+- Left side: the feature list ("80 mm print" was wrong, the printer is 58 mm) and "Service App v17.67" are replaced by a greeting by the time of day ("Tere õhtust!") and one plain line. Logo 200 px (was 120), phone 84 px (was 64).
+- Pizzeria list folds away: one row with the chosen pizzeria and "Muuda ▾"; tap opens the list, picking one closes it and puts the cursor in the password field. Nothing chosen yet → the list is open. Same radio inputs are posted, login logic unchanged (`assets/login-v1828.js/.css`).
+- Date "Pühapäev, 29. november" (the month was capitalised by old CSS). Removed "LIVE on ainult lugemiseks" from the note under the button.
+
 ## 18.29.0 — workstation setup and kitchen workflow
 - Offer setup per pizzeria and browser. Reopen it in Seaded, choose a print role, set text and sound, and try a labelled test ticket through the selected route.
 - Keep a selected preparation time when a LIVE refresh replaces the card during acceptance. Group standalone and embedded sides by quantity in the existing ready reminder.

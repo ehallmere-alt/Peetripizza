@@ -1,0 +1,28 @@
+/* Peetri Pizza v18.30.0 — login (owner 30.11): bigger logo, greeting on the left, pizzeria list folds away. */
+
+/* Bigger logo */
+html body .pl-brand .pl-logo,html body .pl-logo{width:200px!important;height:200px!important;border-radius:36px!important}
+html body .pl-brand .pl-logo img,html body .pl-logo img{width:200px!important;height:200px!important}
+@media(max-width:700px){
+ html body .pl-brand .pl-logo,html body .pl-logo,html body .pl-brand .pl-logo img,html body .pl-logo img{width:84px!important;height:84px!important;border-radius:20px!important}
+}
+/* Estonian date: "Pühapäev, 29. november" (the old CSS capitalised every word) */
+html body #pl-date{text-transform:none!important}
+html body #pl-date::first-letter{text-transform:uppercase}
+
+/* Greeting instead of the feature list and the old version line */
+html body .pl-points,html body .pl-ver{display:none!important}
+.pl1828-hello{margin:0;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.15;color:#fff;letter-spacing:-.02em}
+.pl1828-sub{margin:10px 0 0;font-size:18px;line-height:1.45;color:rgba(255,255,255,.85);max-width:340px}
+@media(max-width:700px){.pl1828-left{display:none}}
+
+/* Pizzeria list folds away: one row with the chosen place + "Muuda" */
+.pl1828-pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:10px 14px;
+ border:2px solid #1d7a49;border-radius:16px;background:#f0f8f3;color:#14301f;font:inherit;text-align:left;cursor:pointer}
+.pl1828-pick-main{display:flex;align-items:center;gap:12px;min-width:0;font-weight:800;font-size:18px}
+.pl1828-pick-main .pl-place-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl1828-pick-main .pl-place-town{display:block;font-weight:600;font-size:13px;color:#4f5f56}
+.pl1828-pick-act{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:#fff;border:1.5px solid #cfe0d5;font-weight:800;font-size:15px;color:#14532f}
+html body .pl1828-closed #pl-places,html body .pl1828-closed #pl-search,html body .pl1828-closed #pl-empty{display:none!important}
+html body .pl1828-open #pl-places{margin-top:10px!important;max-height:min(46vh,360px)!important;overflow:auto!important}
+.pl1828-open .pl1828-pick{border-color:#cfe0d5;background:#fff}
