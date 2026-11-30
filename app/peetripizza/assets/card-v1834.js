@@ -93,13 +93,52 @@
    if(!box.children.length)box.hidden=true;
   }
  }
+ // v18.37 owner: "Dipsause и напитки отдельно в графе" → after the pizzas: KASTMED (dips), then JOOGID (drinks), each with its own label.
+ // Only CSS order + two label elements; the item lines are not moved (other scripts own their order).
+ const DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|\d+[.,]\d+\s*l\b/i;
+ const SAUCE=/kaste|dip|sauce|ketšup|ketchup|majonees|aioli|salsa/i;
+ function groups(card){
+  // ready card: li[data-pp1830=sauce|drink] in .pp112-products (column); active card: chips (span) in .pp1728-lisaks.
+  const ready=card.classList.contains('pp112-done-card');
+  const box=card.querySelector(ready?'.pp112-products':'.pp117-ticket-items>.pp1728-lisaks');if(!box)return;
+  const kids=[...box.children].filter(e=>!e.classList.contains('pp1837-grp'));
+  const kind=e=>{
+   if(ready){const k=e.dataset&&e.dataset.pp1830;return k==='sauce'||k==='drink'?k:null;}
+   if(e.tagName!=='SPAN')return null;
+   const t=e.textContent||'';
+   return SAUCE.test(t)?'sauce':DRINK.test(t)?'drink':'other';
+  };
+  const types=kids.map(kind);
+  const has={sauce:types.includes('sauce'),drink:types.includes('drink')};
+  box.classList.toggle('pp1837-groups',has.sauce||has.drink);
+  const set=(e,o)=>{if(e.style.getPropertyValue('order')!==String(o))e.style.setProperty('order',String(o),'important');};
+  let after=false;
+  kids.forEach((e,i)=>{
+   const k=types[i];
+   if(k){after=true;e.dataset.pp1837=k;set(e,k==='sauce'?11:k==='drink'?21:31);}
+   else{delete e.dataset.pp1837;set(e,after?40:0);}
+  });
+  for(const [k,label,o] of [['sauce','KASTMED',10],['drink','JOOGID',20]]){
+   let l=box.querySelector(':scope>.pp1837-grp-'+k);
+   if(!has[k]){if(l)l.remove();continue;}
+   if(!l){l=document.createElement('div');l.className='pp1837-grp pp1837-grp-'+k;l.textContent=label;set(l,o);box.append(l);}
+  }
+  // "other" extras (not a dip, not a drink) keep a plain LISAKS label after the two groups
+  let l=box.querySelector(':scope>.pp1837-grp-other');
+  if(!ready&&types.includes('other')&&(has.sauce||has.drink)){if(!l){l=document.createElement('div');l.className='pp1837-grp pp1837-grp-other';l.textContent='LISAKS';set(l,30);box.append(l);}}
+  else if(l)l.remove();
+ }
  function apply(){
+  for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{groups(card);}catch(_){}}
   for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{sauce(card);}catch(_){}}
   for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{rim(card);}catch(_){}}
   for(const card of document.querySelectorAll('#ordersPage .ordercard')){
    try{
     const row=card.querySelector('.pp1734-namerow');
-    putNum(card,row&&row.querySelector('.pp92-customer'),card.querySelector('.pp117-identity-line .order-number'));
+    // v18.37: an order without a phone has no name row → the number goes right after the name itself.
+    const nm=row?row.querySelector('.pp92-customer'):card.querySelector('.pp117-ticket-identity>.pp92-customer');
+    card.classList.toggle('pp1837-norow',!row);
+    putNum(card,nm,card.querySelector('.pp117-identity-line .order-number'));
     address(card,card.querySelector('.pp117-identity-line'));
     sum(card);
    }catch(_){}

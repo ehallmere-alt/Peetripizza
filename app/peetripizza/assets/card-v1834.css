@@ -28,3 +28,12 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code>i.pp1836-rim{display:block!important;font:900 11px/1.15 Manrope,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:0!important;color:#3a2a00!important;background:#ffd76a!important;border-radius:5px!important;padding:2px 4px!important;white-space:nowrap!important;text-transform:uppercase!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) em.pp1836-rim-moved{display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-swap{flex-wrap:wrap!important;gap:6px!important}
+/* v18.37: number after the name when the order has no phone (no name row). */
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1837-norow .pp117-ticket-identity{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1837-norow .pp117-ticket-identity>:not(.pp92-customer,.pp1834-num){flex:0 0 100%!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1837-norow .pp117-ticket-identity>.pp92-customer{flex:0 1 auto!important;display:inline-flex!important;vertical-align:middle;width:auto!important;max-width:calc(100% - 120px)}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1837-norow .pp117-ticket-identity>.pp1834-num{display:inline-block;vertical-align:middle;margin:0 0 0 10px;font:800 17px/1 Manrope,system-ui,sans-serif;color:#3a463f;white-space:nowrap;letter-spacing:0}
+/* v18.37 owner: dips and drinks in their own groups, KASTMED then JOOGID (the old KOTTI label is hidden, not removed). */
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1728-lisaks.pp1837-groups{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp1837-grp{display:block!important;flex:0 0 100%!important;width:100%!important;margin:6px 0 0!important;font:900 12px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.08em;color:#5b6a61}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp112-products.pp1837-groups>.pp1913-bag{display:none!important}
