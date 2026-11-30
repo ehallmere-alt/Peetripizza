@@ -13,6 +13,15 @@ function pp150_label(mixed $v): string {
     }
     return pp150_text($v);
 }
+// v18.35: the base sauce / cheese every pizza has anyway (upstream codes guessed: "sauce", "regular", "tomato", "mozzarella"…).
+function pp150_is_default(string $v,string $label): bool {
+    $x=strtolower(trim(preg_replace('/[\s_-]+/',' ',$v)??''));
+    $common=['regular','default','standard','normal','tavaline','classic','basic','yes','true','1','base'];
+    if(in_array($x,$common,true))return true;
+    if($label==='Kaste')return in_array($x,['sauce','tomato','tomato sauce','tomatoes','tomatokaste','tomatikaste','pizza sauce','pizzakaste','red','red sauce','marinara'],true);
+    if($label==='Juust')return in_array($x,['cheese','mozzarella','mozzarella cheese','mozarella','juust'],true);
+    return false;
+}
 function pp150_epoch(mixed $value): ?int {
     if($value===null||$value==='')return null;
     if(is_numeric($value)){
@@ -53,6 +62,9 @@ function pp150_items(array $order):array {
             // v18.32 owner: "может быть замена соуса" — sauce field names are guessed (read-only); first one wins.
             $v=pp150_label($item[$key]??null);
             if($v==='')continue;
+            // v18.35 owner: "Касте можно убрать, ставить если только есть замена или дополнительный соус".
+            // The pizza's usual sauce / cheese is not a change, so it is not shown (card and ticket).
+            if(($label==='Kaste'||$label==='Juust')&&pp150_is_default($v,$label))continue;
             if(($label==='Põhi'||$label==='Kaste') && count(array_filter($spec,fn($s)=>str_starts_with($s,$label.':'))))continue;
             $spec[]=$label.': '.$v;
         }
