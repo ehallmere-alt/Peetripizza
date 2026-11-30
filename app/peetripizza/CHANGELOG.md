@@ -7,6 +7,9 @@
 - Allergy box: items are no longer glued with a line break, so "Sibul: ilma" + next item "Garlic dip" no longer prints a false "ALLERGIA: ILMA GARLIC".
 - Only `assets/print-v169.js` (+ version). Same ticket for Prindi, auto print and the kitchen computer.
 
+## 18.31.0 — 2026-11-30 (closed screen logo)
+- Owner: «Тут поставим лого пеетри». The closed/night screen shows the square Peetri logo (`pp-logo-square.png`, 132 px, 96 px on low screens) instead of the red text "Peetri Pizza". KOLDE, clock, date and the "Suletud" pill are unchanged. CSS only (`assets/night-logo-v1831.css`), no animation.
+
 ## 18.30.0 — 2026-11-30 (login page)
 - Owner after the login check: "текст слева замени чем-нибудь, список пиццерий сделай чтоб скрывалась, лого побольше".
 - Left side: the feature list ("80 mm print" was wrong, the printer is 58 mm) and "Service App v17.67" are replaced by a greeting by the time of day ("Tere õhtust!") and one plain line. Logo 200 px (was 120), phone 84 px (was 64).
