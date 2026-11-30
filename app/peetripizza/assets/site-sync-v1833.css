@@ -1,0 +1,12 @@
+/* Peetri Pizza v18.33 — Halduskeskus → Peetri Pizza sait (dry-run journal). */
+.pp1833-list{display:grid;gap:10px}
+.pp1833-row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid #e1e9e4;border-radius:14px;padding:14px 16px}
+.pp1833-row time{font-weight:800;font-size:17px;color:#1b3026}
+.pp1833-row strong{display:block;font-size:16px}
+.pp1833-row code{display:block;margin-top:4px;font-size:13px;color:#4f5f56;word-break:break-all}
+.pp1833-row small{display:block;margin-top:4px;color:#4f5f56;font-size:13px}
+.pp1833-tag{font-weight:800;font-size:14px;border-radius:10px;padding:7px 10px;white-space:nowrap}
+.pp1833-tag.ok{background:#e3f4ea;color:#14532f}
+.pp1833-tag.bad{background:#fdeceb;color:#8a1f17}
+.pp1833-empty{background:#fff;border:1px dashed #cfdcd4;border-radius:14px;padding:22px;color:#4f5f56;font-size:16px}
+@media (max-width:560px){.pp1833-row{grid-template-columns:52px 1fr}.pp1833-tag{grid-column:2;justify-self:start}}

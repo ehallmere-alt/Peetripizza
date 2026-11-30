@@ -19,6 +19,11 @@ header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 
 function respond68(int $code,array $data): never {
+    // v18.33: every answer for a real attempt goes to this pizzeria's dry-run journal (Halduskeskus → Peetri Pizza sait).
+    if (isset($GLOBALS['pp1833_ctx']) && is_array($GLOBALS['pp1833_ctx'])) {
+        pp1833_journal($GLOBALS['pp1833_ctx'],$code,$data);
+        unset($GLOBALS['pp1833_ctx']);
+    }
     http_response_code($code);
     echo json_encode(
         $data,
@@ -26,6 +31,48 @@ function respond68(int $code,array $data): never {
         JSON_INVALID_UTF8_SUBSTITUTE
     );
     exit;
+}
+
+/*
+ * v18.33 dry-run journal, one file per pizzeria: private_data/official-dryrun-<id>.jsonl (last 300 lines).
+ * Keeps only: time, action, order number, chosen wait time, the request that WOULD be sent (path without
+ * the secure id), the status Peetri Pizza showed and the result. No secure ids, no customer data.
+ */
+function pp1833_journal(array $ctx,int $code,array $data): void {
+    $branch=(int)($ctx['branch']??0);
+    if ($branch<1) return;
+    $action=(string)($ctx['action']??'');
+    $wait=$ctx['wait']??null;
+    $entry=[
+        'at'=>date('c'),
+        'action'=>$action,
+        'number'=>(string)($ctx['number']??''),
+        'wait'=>is_int($wait)?$wait:null,
+        'request'=>$action==='confirm'
+            ? 'PUT /api/orders/{secure_id}/confirmed'.(is_int($wait)?' {"waitTime":'.$wait.'}':'')
+            : 'PUT /api/orders/{secure_id}/ready',
+        'site_status'=>isset($GLOBALS['pp1833_site_status'])?substr((string)$GLOBALS['pp1833_site_status'],0,24):null,
+        'serving'=>isset($GLOBALS['pp1833_serving'])?substr((string)$GLOBALS['pp1833_serving'],0,16):null,
+        'http'=>$code,
+        'result'=>!empty($data['ok'])?(($data['mode']??'')==='DRY_RUN'?'would_send':'sent'):(string)($data['error']??'error'),
+        'proposed'=>isset($data['proposed_status'])?(string)$data['proposed_status']:null,
+    ];
+    $dir=dirname(__DIR__).'/private_data';
+    if (!is_dir($dir)) return;
+    $file=$dir.'/official-dryrun-'.$branch.'.jsonl';
+    $line=json_encode($entry,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE);
+    if (!is_string($line)) return;
+    $h=@fopen($file,'c+');
+    if (!$h) return;
+    if (flock($h,LOCK_EX)) {
+        $old=stream_get_contents($h);
+        $lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];
+        $lines[]=$line;
+        $lines=array_slice($lines,-300);
+        rewind($h);ftruncate($h,0);fwrite($h,implode("\n",$lines)."\n");fflush($h);flock($h,LOCK_UN);
+    }
+    fclose($h);
+    @chmod($file,0600);
 }
 
 if (($_SERVER['REQUEST_METHOD']??'') !== 'POST') {
@@ -78,6 +125,9 @@ if (!is_array($body)) {
 $localId=$body['id']??null;
 $action=$body['action']??null;
 $waitTime=$body['waitTime']??null;
+$number=$body['number']??'';
+$number=is_string($number)||is_int($number)?preg_replace('/[^A-Za-z0-9-]/','',(string)$number):'';
+$number=substr((string)$number,0,20);
 
 if (
     !is_string($localId) ||
@@ -119,6 +169,10 @@ $branchId=is_array($branch)
     : 0;
 
 session_write_close();
+
+if ($branchId>0 && is_string($localId) && in_array($action,['confirm','ready'],true)) {
+    $GLOBALS['pp1833_ctx']=['branch'=>$branchId,'action'=>$action,'number'=>$number,'wait'=>is_int($waitTime)?$waitTime:null];
+}
 
 if (
     $branchId<1 ||
@@ -280,6 +334,7 @@ try {
     $lock=fopen($lockPath,'c');
 
     if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) {
+        unset($GLOBALS['pp1833_ctx']); // a double tap is not a new attempt
         respond68(409,[
             'ok'=>false,
             'error'=>'action_in_progress'
@@ -311,6 +366,15 @@ try {
 
     if (count($orders)>3000) {
         throw new RuntimeException('too_many_orders');
+    }
+
+    // v18.33: remember what the site shows for this order (status names are still unverified).
+    foreach ($orders as $o33) {
+        if (is_array($o33) && PP1768OfficialPreflight::localId($o33)===$localId) {
+            $GLOBALS['pp1833_site_status']=is_scalar($o33['status']??null)?(string)$o33['status']:'?';
+            $GLOBALS['pp1833_serving']=is_scalar($o33['serving']??null)?(string)$o33['serving']:'?';
+            break;
+        }
     }
 
     $preflight=PP1768OfficialPreflight::check(

@@ -29,7 +29,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <main>
   <div class="eyebrow">PEETRI PIZZA</div>
   <h1>Halduskeskus</h1>
-  <p class="intro">Tahvlid, serveri olek ja statistika.</p>
+  <p class="intro">Tahvlid, serveri olek, statistika ja side Peetri Pizza saidiga.</p>
 
 
   <div class="cards">
@@ -57,6 +57,15 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
       <span class="body">
         <strong>Statistika</strong>
         <small>Tellimused ja müük päevade ja tundide kaupa</small>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="card" href="site-sync-v1833.php">
+      <span class="icon">⇄</span>
+      <span class="body">
+        <strong>Peetri Pizza sait</strong>
+        <small>Mida „Võta vastu” ja „Valmis” saidile saadaks (proovirežiim)</small>
       </span>
       <span class="arrow">→</span>
     </a>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.33.0 — 2026-11-30 (launch pack: 1, 2, 4, 6)
+- Owner picked 1, 2, 4, 6 of the launch pack ("4 сделай со всеми точками так").
+- 1 · Ticket on "Võta vastu": a LIVE order prints once when it is accepted. Seaded → Printer → "Prindi „Võta vastu” vajutamisel" (per device; until chosen it is on where printing is set up: "Prindi köögi arvutis" tablet or the kitchen computer). Tablet → kitchen computer queue (new kind `auto`, queued once per order), kitchen computer → prints itself. One print for all tablets via the print log claim (`auto`, first claim wins, same as the old auto print; a ticket already printed with "Prindi" is not printed again). Undo (Tagasi → accept again) and Valmis never print. "Prindi" stays for a copy. Hooked on a successful `api/kitchen-status.php` save only (`assets/launch-v1833.js`), so LIVE, timers and Valmis are unchanged.
+- 6 · Peetri Pizza site, dry run: LIVE "Võta vastu" / "Valmis" now ask `api/official-status-gateway-v1768.php` in the background what WOULD be sent (it was never called before). `PP1768_OFFICIAL_WRITES` stays false, nothing is sent. Every attempt goes to the pizzeria's journal `private_data/official-dryrun-<id>.jsonl` (time, action, order number, wait time, the request path without secure id, the status the site shows, result; no customer data, last 300). New Halduskeskus card "Peetri Pizza sait" (`site-sync-v1833.php`, `api/official-dryrun-v1833.php`) shows it, so one real test order is enough before switching on.
+- 4 · Every pizzeria: the name under the logo comes from the login (was always "KOLDE"; Kolde id 47 keeps "KOLDE"), also in old headers. Kept per pizzeria on a shared tablet as well: notification log, dough reminder (done today / snooze) and default wait time (`location-scope-v1815.js`). Server data, print queue and print log were already per pizzeria.
+- 2 · Staff sheet (Estonian, A4): outside the app, in the project files.
+
 ## 18.32.0 — 2026-11-30 (receipt)
 - Owner on a real POS-58 receipt: "Уберем MAKSE! И добавки как-то пологичнее".
 - No "MAKSE: …" line on the receipt any more (KARBID stays).

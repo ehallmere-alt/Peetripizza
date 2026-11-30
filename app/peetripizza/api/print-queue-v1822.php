@@ -73,7 +73,7 @@ $action=$in['action']??'';
 if($action==='enqueue'){
  $d=$in['details']??null;$kind=$in['kind']??'manual';
  if(!is_array($d))pp1822_reply(422,['ok'=>false,'error'=>'invalid_details']);
- if(!in_array($kind,['manual','copy','retry','test'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
+ if(!in_array($kind,['manual','copy','retry','test','auto'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
  $oid=$d['id']??'';
  if(!is_string($oid)||!preg_match('/^(?:live-[a-f0-9]{24}|demo-[a-z0-9-]{1,24})$/D',$oid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_order']);
  $items=[];
@@ -90,6 +90,8 @@ if($action==='enqueue'){
   'created'=>max(0,(int)($d['created']??0)),'deadline'=>max(0,(int)($d['deadline']??0))];
  $active=array_filter($state['jobs'],static fn($j)=>in_array($j['state']??'',['queued','sent'],true));
  if(count($active)>=30)pp1822_reply(429,['ok'=>false,'error'=>'queue_full']);
+ // v18.33: the "Võta vastu" ticket ('auto') goes to the queue once per order, ever (while the job is remembered).
+ if($kind==='auto'){foreach($state['jobs'] as $j){if(($j['order']??'')===$oid&&($j['kind']??'')==='auto')pp1822_reply(200,['ok'=>true,'job'=>$j['id'],'duplicate'=>true,'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);}}
  // The same order sent twice within 5 s is one press, not two tickets.
  foreach($active as $j){if(($j['order']??'')===$oid&&($j['kind']??'')===$kind&&$now-(int)($j['at']??0)<5)pp1822_reply(200,['ok'=>true,'job'=>$j['id'],'duplicate'=>true,'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);}
  $id=bin2hex(random_bytes(8));
