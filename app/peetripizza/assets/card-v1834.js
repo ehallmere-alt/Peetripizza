@@ -61,7 +61,41 @@
   address(card,kids.pop()||null);
   readySum(card);
  }
+ // v18.36 owner: "juustuäär давай сделаем в плашке где SP VP" → the cheese crust goes into the pizza code chip
+ // (second line "JUUSTUÄÄR"); the separate chip is hidden, not removed.
+ const RIM=/^\+?\s*juustuäär$/i;
+ function rim(card){
+  for(const code of card.querySelectorAll('.pp119-code[data-size]')){
+   const row=code.closest('.product-line,.pp112-product,li');if(!row)continue;
+   const chips=[...row.querySelectorAll('em')].filter(e=>!e.closest('.pp119-code')&&RIM.test(e.textContent.trim()));
+   let tag=code.querySelector('.pp1836-rim');
+   if(!chips.length){if(tag&&!row.querySelector('.pp1836-rim-moved'))tag.remove();continue;}
+   for(const e of chips)e.classList.add('pp1836-rim-moved');
+   if(!tag){tag=document.createElement('i');tag.className='pp1836-rim';tag.textContent='JUUSTUÄÄR';code.append(tag);code.classList.add('pp1836-has-rim');}
+  }
+ }
+ // v18.36 owner: "замену соуса сделай как сыр" → "Kaste: bbq sauce" becomes the same yellow line as the cheese swap.
+ const escH=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function sauce(card){
+  for(const m of card.querySelectorAll('.pp177-mod:not([data-pp1836])')){
+   const x=(m.textContent||'').trim().match(/^(?:kaste|sauce)\s*:\s*(.+)$/i);
+   if(!x)continue;
+   m.dataset.pp1836='1';
+   const val=x[1].trim(),extra=/^(x\d+|extra|lisa|double|topelt)\b/i.test(val);
+   m.classList.remove('pp177-mod-warn','pp177-mod-info','pp1728-plus');
+   m.classList.add('pp1870-cheese','pp1836-sauce');
+   m.innerHTML='<i aria-hidden="true">'+(extra?'+':'⇄')+'</i><small>'+(extra?'LISA KASTE':'KASTME VAHETUS')+'</small><b>'+escH(val)+'</b>';
+   m.title=(extra?'Lisa kaste: ':'Kaste vahetatud: ')+val;
+   const box=m.parentElement;if(!box||!box.parentElement)continue;
+   let row=box.parentElement.querySelector(':scope>.pp1870-swap');
+   if(!row){row=document.createElement('div');row.className='pp1870-swap';box.before(row);}
+   row.append(m);
+   if(!box.children.length)box.hidden=true;
+  }
+ }
  function apply(){
+  for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{sauce(card);}catch(_){}}
+  for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{rim(card);}catch(_){}}
   for(const card of document.querySelectorAll('#ordersPage .ordercard')){
    try{
     const row=card.querySelector('.pp1734-namerow');

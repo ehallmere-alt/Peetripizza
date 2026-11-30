@@ -23,3 +23,8 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pi
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1835-paymoved .pp112-card-identity .pp1728-pay{display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1834-has-num .pp112-number{display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1834-num{display:inline-block;margin:0 0 0 10px;font-size:17px;font-weight:800;line-height:1;color:#3a463f;white-space:nowrap;vertical-align:middle;letter-spacing:0}
+/* v18.36 owner: juustuäär inside the SÕ/SP chip, second line. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code.pp1836-has-rim{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:auto!important;min-height:46px!important;padding:4px 4px 5px!important;gap:3px!important;overflow:visible!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code>i.pp1836-rim{display:block!important;font:900 11px/1.15 Manrope,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:0!important;color:#3a2a00!important;background:#ffd76a!important;border-radius:5px!important;padding:2px 4px!important;white-space:nowrap!important;text-transform:uppercase!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) em.pp1836-rim-moved{display:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-swap{flex-wrap:wrap!important;gap:6px!important}
