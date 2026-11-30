@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.41.0 — 2026-11-30 (Kolde toppings, switched-off items, pizzas)
+- Owner's check on Kolde: Lisandid (0) — the site sends toppings as a map `{"<id>":"name"}`; these are now read as id + name.
+- Owner: "У нас нету фанты, колы!". The pizzeria's own `missingToppingIds` / `missingSimpleProductIds` (session `pizzeria`, public `pizzeria-list` as a fallback, read-only) are applied: what this pizzeria switched off on the site is marked "saidil otsas" on the check page and not shown in Toodete saadavus.
+- Owner: "и так понимаю пицц?". The site's pizza list is tried read-only (`pizzas`, `pizza`, `menu`); if it gives at least 5 names they replace the old pizza list, otherwise the old list stays. The check page shows what was found and the answer's shape.
+
 ## 18.40.0 — 2026-11-30 (product list shape)
 - Owner's check of `api/products-v1839.php?view=html` on Kolde: no errors, but 0 toppings / 0 products (the site's answer was not a plain list). The reader now collects every object with a name at any depth (a list, a map by id, or groups by category; the group name becomes the category) and the page shows the answer's shape (`shape`: keys and types only, no values). Until a list is found the old list stays on the tablet.
 

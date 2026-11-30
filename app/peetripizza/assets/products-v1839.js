@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.39 — Toodete saadavus.
+/* Peetri Pizza v18.39/18.41 — Toodete saadavus.
  * Owner: "уберем Kõik" → the Kõik tab is hidden (not removed), the page opens on Pitsad.
  * Owner: "проверь добавки Kolde! У нас нету фанты, колы! У нас пепси!" → Lisandid and Joogid come from this pizzeria's
  * own lists on peetripizza.ee (api/products-v1839.php, read-only). Pizzas stay as they are. The "Otsas" marks stay
@@ -24,9 +24,9 @@
   let list;try{list=products;}catch(_){return false;}
   if(!Array.isArray(list))return false;
   const state=new Map(list.map(p=>[p.category+'|'+p.name,p.available]));
-  const pizzas=list.filter(p=>p.category==='Pitsad');
   const uniq=a=>[...new Set(a.map(s=>String(s).trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'et-EE'));
   const mk=(category,name)=>({category,name,available:state.has(category+'|'+name)?!!state.get(category+'|'+name):true});
+  const pizzas=Array.isArray(cat.pitsad)&&cat.pitsad.length>=5?uniq(cat.pitsad).map(n=>mk('Pitsad',n)):list.filter(p=>p.category==='Pitsad');
   const next=[...pizzas,...uniq(cat.lisandid).map(n=>mk('Lisandid',n)),...uniq(cat.joogid).map(n=>mk('Joogid',n))];
   const same=next.length===list.length&&next.every((p,i)=>p.category===list[i].category&&p.name===list[i].name);
   if(same)return true;
@@ -43,9 +43,12 @@
    if(!r.ok)return;
    const j=await r.json();
    if(!j||!j.ok)return;
-   const t=Array.isArray(j.toppings)?j.toppings:[],p=Array.isArray(j.products)?j.products:[];
+   // v18.41: what this pizzeria switched off on the site (missing) is not shown at all — "у нас нету колы, фанты".
+   const t=(Array.isArray(j.toppings)?j.toppings:[]).filter(x=>!x.missing),p=(Array.isArray(j.products)?j.products:[]).filter(x=>!x.missing);
    const cat={lisandid:[...t.filter(x=>x.kind!=='sauce').map(x=>x.name),...t.filter(x=>x.kind==='sauce').map(x=>x.name),...p.filter(x=>x.kind!=='drink').map(x=>x.name)],
               joogid:p.filter(x=>x.kind==='drink').map(x=>x.name),at:Date.now()};
+   // v18.41: pizzas from the site only when it really gave a list; otherwise the old list stays.
+   const pz=(Array.isArray(j.pizzas)?j.pizzas:[]).map(x=>x&&x.name).filter(Boolean);if(pz.length>=5)cat.pitsad=pz;
    if(apply(cat))lsSet(KEY,JSON.stringify(cat));
   }catch(_){}
  }
