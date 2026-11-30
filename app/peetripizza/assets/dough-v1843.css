@@ -1,0 +1,4 @@
+/* Peetri Pizza v18.43 — dough.php shown inside the kitchen app (?embed=1): the app's own header is above, so the page's header and big title are hidden. */
+html.pp1843-embed .pp1740-top,html.pp1843-embed .intro{display:none!important}
+html.pp1843-embed body{background:transparent!important}
+html.pp1843-embed .wrap{padding-top:14px!important;max-width:none!important}

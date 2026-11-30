@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.43.0 — 2026-11-30 (Köögi juhend, dough inside the app)
+- Owner: "Köögi juhend сделай информативнее и понятнее". `juhend.php` rewritten with the real button names (Alusta valmistamist → time 10–60 min → Valmis → Üle antud / Kullerile antud), undo (↶ Tagasi 10 s, ↶ Tühista), a shift-start checklist, how to read a card (size chips, + / 2x, ILMA, JUUSTUÄÄR/VAHETUS, KASTMED/JOOGID, MAKSTUD/MAKSA KOHAL, phone, address), the menu pages (Taigna tellimine, Tooted, Seaded, Statistika) and an "if something is wrong" table. Still one A4 page when printed.
+- Owner: "Taigna tellimus как будто на другом сайте заказывается в другом окне". Taigna tellimine was a separate page with its own header and colours, and the order screen (LIVE, new-order sound) was closed while it was open. Now it opens inside the kitchen app under the normal header (`assets/dough-embed-v1843.js/.css`, frame with `dough.php?embed=1`, which only hides the page's own header via `assets/dough-v1843.css`). LIVE and the sound keep running, unsaved amounts stay when you switch pages. `dough.php` itself, saving, history and the 15:05 rules are unchanged; if the frame cannot show the page, the app goes to `dough.php` as before. `dough.php` sends `frame-ancestors 'self'`, `.htaccess` allows only this file in a frame from the same site.
+
 ## 18.42.0 — 2026-11-30 (numbers in Lisandid)
 - Owner after 18.41: "снизу добавок добавки под номерами". Lists of ids (e.g. `["12","15"]`) inside the site's answer were taken as names. Only a value with letters is a name now (server and tablet; numbers already saved on the tablet are dropped).
 - Same photo: the "Kodulehel otsas" block showed switched-off toppings as "LISAND #100". `api/site-status.php` now reads the site's topping map `{"<id>":"name"}` (new catalog cache file, so the old one without names is not used), and an item without a name is not shown.
