@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.42.0 — 2026-11-30 (numbers in Lisandid)
+- Owner after 18.41: "снизу добавок добавки под номерами". Lists of ids (e.g. `["12","15"]`) inside the site's answer were taken as names. Only a value with letters is a name now (server and tablet; numbers already saved on the tablet are dropped).
+- Same photo: the "Kodulehel otsas" block showed switched-off toppings as "LISAND #100". `api/site-status.php` now reads the site's topping map `{"<id>":"name"}` (new catalog cache file, so the old one without names is not used), and an item without a name is not shown.
+
 ## 18.41.0 — 2026-11-30 (Kolde toppings, switched-off items, pizzas)
 - Owner's check on Kolde: Lisandid (0) — the site sends toppings as a map `{"<id>":"name"}`; these are now read as id + name.
 - Owner: "У нас нету фанты, колы!". The pizzeria's own `missingToppingIds` / `missingSimpleProductIds` (session `pizzeria`, public `pizzeria-list` as a fallback, read-only) are applied: what this pizzeria switched off on the site is marked "saidil otsas" on the check page and not shown in Toodete saadavus.
