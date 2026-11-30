@@ -1,0 +1,5 @@
+/* Peetri Pizza v18.31.0 — night/closed screen (owner 30.11): real Peetri logo instead of the "Peetri Pizza" text.
+   Pure CSS over ops-v1750 / app-b-v1767 (.pp1750-logo b). Text stays in DOM for screen readers. No animation. */
+html body #pp1718-night .pp1750-logo{opacity:1}
+html body #pp1718-night .pp1750-logo b{display:block;width:132px;height:132px;border-radius:26px;background:#00824a url("pp-logo-square.png") center/cover no-repeat;font-size:0!important;line-height:0;color:transparent!important;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media (max-height:620px){html body #pp1718-night .pp1750-logo b{width:96px;height:96px;border-radius:20px}}

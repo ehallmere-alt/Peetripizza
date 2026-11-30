@@ -1,10 +1,11 @@
 <?php
 /** Auto-generated 18.29.0 file checksum map; do not include this file itself. */
 return [
+  'assets/night-logo-v1831.css' => '534adb85d63855f39ddf36d4952f13e615e747d872ecbc6c917dd29333f80992',
   'assets/login-v1828.js' => '537a240e71417da398d742fc89bfb78135ea2d9e2af616b6b17e235dc9148f75',
   'assets/login-v1828.css' => '30fe85786f1a629bb87d51ae73f719fe4636bdee49f290d6b5fe12520d6db0ed',
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '1c7d1f80e1f8869cb92ac066a5874e3007b1241f201262cf3337584455a6984e',
+    'CHANGELOG.md' => '9c6f958b30306b5b77a6cac612e0c4b3c3e9fced2e55ba04edddf35c0b30bdde',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -286,7 +287,7 @@ return [
     'auth/public-catalog.php' => '80ccdf011ec8816d1e020a5c0afc05cdd52c15f755b26410ca9470157482329d',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
-    'dashboard.php' => 'd51057e0b52b5cd05ef993e9648d7a0244e0791b6e99aa802a2f7392c8b7bfda',
+    'dashboard.php' => 'aa3c76c02d9054f91be8cdde766976c06d2c2711944e60c1a5158d8c3516ec1e',
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
     'dough.php' => 'febb10f60c0ddb56aaa884035be3e13bb4bcb02b0d65e1f2dac033e74629d1f6',
     'health-v1795.php' => '8ec6ac7c7f2fdef52ecd42080bc8d4ab46dc37b9c853f9da568f896df6c6fc97',
