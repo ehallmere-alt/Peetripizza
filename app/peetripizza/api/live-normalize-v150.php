@@ -56,20 +56,33 @@ function pp150_items(array $order):array {
             if(($label==='Põhi'||$label==='Kaste') && count(array_filter($spec,fn($s)=>str_starts_with($s,$label.':'))))continue;
             $spec[]=$label.': '.$v;
         }
-        $added=[];
-        foreach(['addedToppings','additionalToppings','extraToppings','extras','additions'] as $key){
+        // v18.35 owner: "2x pepperoni" was missing. Count every added topping with its amount (quantity/amount/count,
+        // or the same topping listed twice), so "pepperoni" ×2 shows as "2x pepperoni". A topping of the pizza itself
+        // with an amount above 1 (double portion) is shown too. Field names are guessed (read-only).
+        $addedN=[];
+        $addTop=static function(mixed $t,int $times=1)use(&$addedN):void{
+            $v=pp150_label($t);if($v==='')return;
+            $q=1;
+            if(is_array($t))foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=max(1,min(9,(int)$t[$qk]));break;}}
+            $addedN[$v]=($addedN[$v]??0)+$q*$times;
+        };
+        $addedKeys=['addedToppings','additionalToppings','extraToppings','extras','additions','added_toppings','additional_toppings','extra_toppings','toppingsAdded','addons','addOns'];
+        foreach($addedKeys as $key){
             if(!isset($item[$key])||!is_array($item[$key]))continue;
-            foreach(array_slice($item[$key],0,25) as $t){$v=pp150_label($t);if($v!=='')$added[]=$v;}
+            foreach(array_slice($item[$key],0,25) as $t)$addTop($t);
         }
         if(isset($item['toppings'])&&is_array($item['toppings'])){
             foreach(array_slice($item['toppings'],0,50) as $t){
                 if(!is_array($t))continue;
                 $flag=$t['isExtra']??$t['is_extra']??$t['added']??$t['additional']??false;
-                if(!in_array($flag,[true,1,'1','true'],true))continue;
-                $v=pp150_label($t);if($v!=='')$added[]=$v;
+                $isAdded=in_array($flag,[true,1,'1','true'],true);
+                $q=null;foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=(int)$t[$qk];break;}}
+                if($isAdded)$addTop($t);
+                elseif($q!==null&&$q>1)$addTop($t); // a pizza's own topping, double portion
             }
         }
-        $added=array_slice(array_unique($added),0,15);
+        $added=[];
+        foreach(array_slice($addedN,0,15,true) as $v=>$n)$added[]=($n>1?$n.'x ':'').$v;
         // v17.54: toppings the customer does NOT want -> "Ilma: x" (red "−" chip on the card). Field names guessed, read-only.
         $removed=[];
         foreach(['removedToppings','removed_toppings','excludedToppings','excluded_toppings','withoutToppings','without_toppings','removed','excluded','without'] as $key){
@@ -80,7 +93,9 @@ function pp150_items(array $order):array {
             foreach(array_slice($item['toppings'],0,50) as $t){
                 if(!is_array($t))continue;
                 $flag=$t['isRemoved']??$t['is_removed']??$t['removed']??$t['excluded']??$t['is_excluded']??false;
-                if(!in_array($flag,[true,1,'1','true'],true))continue;
+                // v18.35: a topping of the pizza with amount 0 is left out too (guessed shape).
+                $zero=false;foreach(['quantity','qty','amount','count'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$zero=(int)$t[$qk]===0;break;}}
+                if(!in_array($flag,[true,1,'1','true'],true)&&!$zero)continue;
                 $v=pp150_label($t);if($v!=='')$removed[]=$v;
             }
         }
@@ -132,5 +147,7 @@ function pp150_clean_order(array $order): array {
         'dineIn'=>(bool)preg_match('/dine|eat.?in|here|kohapeal|restaurant|table|in.?house|on.?site/i',pp150_text($order['serving']??$order['delivery_type']??'',60)),
         'payment'=>pp150_text($order['payment_type']??'—',24),
         'completed'=>$completed??0,'customerName'=>pp_kitchen_customer_name($order),'customerPhone'=>pp_kitchen_customer_phone($order),
+        // v18.35: delivery address for the kitchen card (delivery orders only, kitchen session only, never logged).
+        'customerAddress'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')&&function_exists('pp_kitchen_customer_address')?pp_kitchen_customer_address($order):'',
         'note'=>$comments,'preview'=>true];
 }

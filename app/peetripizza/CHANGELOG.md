@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.35.0 — 2026-11-30 (card like the Peetri Pizza panel)
+- Owner, with photos of the Peetri Pizza panel and our card: "Куда начинки пропадают? Проверь все!". LIVE now counts added toppings with their amount: "2x pepperoni" (quantity/qty/amount/count on the topping, or the same topping listed twice), more field names for added toppings (`addedToppings`, `additionalToppings`, `extraToppings`, `extras`, `additions`, `addons`, …), a pizza's own topping with amount > 1 is shown as added, amount 0 as ILMA. Field names are guessed (read-only); `api/order-shape.php?view=html` now also shows what one product looks like inside (keys and short codes only, customer fields hidden) so the real shape can be confirmed.
+- Owner: "номер заказа сделай полным как в оригинале". The number next to the name is always the full one, "261130-3" (no "#"), on every card.
+- Owner: "не вижу адреса доставки". Courier orders show the delivery address on its own line under the chips (`customerAddress`, kitchen session only, never logged; `pp_kitchen_customer_address()` in `api/customer-name.php`, field names guessed).
+- Owner: "MAKSTUD поставь под сумму". The payment chip sits under the sum.
+- Owner: "карточки сделай одинаковыми". The Valmis (ready) card gets the same head as the others: full number after the name, address line, sum with the payment chip under it. Old elements stay in the DOM, only hidden (`assets/card-v1834.js/.css`).
+
 ## 18.34.0 — 2026-11-30 (staff sheet in the app)
 - Owner: "Памятку добавь в настройки и на страницу логина". The A4 staff sheet (Estonian) is now a page in the app: `juhend.php` (no login needed, no data; buttons "← Tagasi" and "⎙ Prindi", one A4 page when printed; `assets/juhend-v1834.css/.js`).
 - Owner (photo of a LIVE card): "Номер заказа сделай рядом с именем и поменьше". Order cards show the number right after the customer's name, 17 px grey ("#3"; another day "#261129-3"). The old number line is hidden on those cards, the element stays for other scripts (`assets/card-v1834.js/.css`).
