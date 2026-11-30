@@ -1,0 +1,61 @@
+<?php
+// Test-only router: handles v18.44 write endpoints locally and forwards legacy read fixtures to :8099.
+$mode=@trim((string)@file_get_contents(__DIR__.'/mode.txt'))?:'ok';
+$path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);
+function mock_reply(int $status,array $body): never {http_response_code($status);header('Content-Type: application/json');echo json_encode($body,JSON_UNESCAPED_UNICODE);exit;}
+function mock_read(string $name,array $fallback=[]): array {$v=@json_decode((string)@file_get_contents(__DIR__.'/'.$name),true);return is_array($v)?$v:$fallback;}
+function mock_write(string $name,array $value): bool {return @file_put_contents(__DIR__.'/'.$name,json_encode($value,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)!==false;}
+
+if($path==='/api/internal-orders'&&($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
+    if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
+    $body=json_decode((string)file_get_contents('php://input'),true);
+    $rows=mock_read('internal-orders.json',[]);
+    $rows[]=['items'=>$body['items']??[]];
+    mock_write('internal-orders.json',$rows);
+    if($mode==='internal-ambiguous')mock_reply(500,['error'=>'mock_response_lost_after_accept']);
+    mock_reply(200,['success'=>true]);
+}
+if($path==='/api/bonus/login'&&($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
+    $body=json_decode((string)file_get_contents('php://input'),true);
+    if(!empty($body['password']))mock_reply(200,['sessionId'=>'mock-bonus-session']);
+    mock_reply(401,['error'=>'mock_login_required']);
+}
+if(str_starts_with($path,'/api/bonus/')){
+    if(($_SERVER['HTTP_X_SESSION_ID']??'')!=='mock-bonus-session')mock_reply(401,['error'=>'session']);
+    if($path==='/api/bonus/session')mock_reply(200,['isLoggedIn'=>true]);
+    if($path==='/api/bonus/invoices/closed')mock_reply(200,[
+        ['number'=>'MOCK-CLOSED-1','total'=>20,'timeOpened'=>'2026-12-01T10:00:00+02:00','timeClosed'=>'2026-12-01T10:10:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Pizza','quantity'=>1,'totalSlices'=>10]]],
+        ['number'=>'MOCK-CLOSED-AMBIG','total'=>18,'timeOpened'=>'2026-12-01T11:00:00+02:00','timeClosed'=>'2026-12-01T11:10:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Pizza','quantity'=>1,'totalSlices'=>10]]],
+        ['number'=>'MOCK-CLOSED-USED','total'=>18,'timeOpened'=>'2026-12-01T12:00:00+02:00','timeClosed'=>'2026-12-01T12:10:00+02:00','slicesEarnedBy'=>'staff','rows'=>[['description'=>'Pizza','quantity'=>1,'totalSlices'=>10]]]
+    ]);
+    if($path==='/api/bonus/invoices/open')mock_reply(200,[
+        ['number'=>'MOCK-OPEN-1','total'=>20,'timeOpened'=>'2026-12-01T13:00:00+02:00','timeClosed'=>null,'slicesSpentBy'=>null,'rows'=>[['description'=>'Pizza','quantity'=>1,'totalSlices'=>0]]],
+        ['number'=>'MOCK-OPEN-2','total'=>25,'timeOpened'=>'2026-12-01T13:10:00+02:00','timeClosed'=>null,'slicesSpentBy'=>null,'rows'=>[['description'=>'Pizza','quantity'=>1,'totalSlices'=>0]]],
+        ['number'=>'MOCK-OPEN-USED','total'=>20,'timeOpened'=>'2026-12-01T13:20:00+02:00','timeClosed'=>null,'slicesSpentBy'=>'staff','rows'=>[['description'=>'Pizza','quantity'=>1,'totalSlices'=>0]]]
+    ]);
+    if(preg_match('~^/api/bonus/customers/([A-Za-z0-9_-]+)(?:/slices/(earn|spend))?$~',$path,$m)){
+        $customer=$m[1];$action=$m[2]??'';
+        if($action==='')mock_reply(200,['id'=>$customer,'name'=>'Mock Customer','sliceBalance'=>20]);
+        if(($_SERVER['REQUEST_METHOD']??'GET')!=='POST')mock_reply(405,['error'=>'method']);
+        $body=json_decode((string)file_get_contents('php://input'),true);$invoice=(string)($body['ccInvoiceNumber']??'');
+        $ops=mock_read('bonus-ops.json',[]);
+        foreach($ops as $op)if(($op['action']??'')===$action&&($op['invoice']??'')===$invoice)mock_reply(409,['error'=>'duplicate']);
+        $ops[]=['action'=>$action,'invoice'=>$invoice,'customer'=>$customer];mock_write('bonus-ops.json',$ops);
+        if($mode==='bonus-ambiguous'&&$invoice==='MOCK-CLOSED-AMBIG')mock_reply(500,['error'=>'mock_response_lost_after_accept']);
+        mock_reply(200,['success'=>true]);
+    }
+}
+
+// Existing read-only fixtures continue to be served by the legacy test mock on loopback :8099.
+if(!function_exists('curl_init'))mock_reply(503,['error'=>'curl_unavailable']);
+$uri=$_SERVER['REQUEST_URI']??'/';$method=$_SERVER['REQUEST_METHOD']??'GET';$headers=[];
+foreach(function_exists('getallheaders')?(getallheaders()?:[]):[] as $name=>$value){
+    if(in_array(strtolower($name),['host','content-length','connection'],true))continue;
+    $headers[]=$name.': '.$value;
+}
+$ch=curl_init('http://127.0.0.1:8099'.$uri);
+$options=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_CUSTOMREQUEST=>$method,CURLOPT_HTTPHEADER=>$headers,CURLOPT_CONNECTTIMEOUT=>2,CURLOPT_TIMEOUT=>8,CURLOPT_FOLLOWLOCATION=>false];
+$body=(string)file_get_contents('php://input');if($body!=='')$options[CURLOPT_POSTFIELDS]=$body;
+curl_setopt_array($ch,$options);$response=curl_exec($ch);$status=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);curl_close($ch);
+if(!is_string($response))mock_reply(502,['error'=>'legacy_mock_unavailable']);
+http_response_code($status?:502);header('Content-Type: application/json');echo $response;
