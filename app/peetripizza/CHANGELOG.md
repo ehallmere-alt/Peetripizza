@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.37.0 — 2026-11-30 (dips and drinks apart)
+- Owner: "Dipsause и напитки отдельно в графе". On order and ready cards the extras are grouped: KASTMED (dips/sauces) first, then JOOGID (drinks), each under its own label; anything else keeps a LISAKS label. Only CSS order + labels, the items themselves are not moved (the old KOTTI label on ready cards is hidden, not removed).
+- Fix: an order without a phone had its number under the name; it now sits right after the name like on the other cards.
+
 ## 18.36.0 — 2026-11-30 (x2, juustuäär in the pizza chip)
 - Owner: "Не topelt а x2". Counts read "x2 pepperoni" (the pizza's own topping + one added = x2; the same addition twice = x2), also for an extra sauce (`api/live-normalize-v150.php`).
 - Owner: "juustuäär давай сделаем в плашке где SP VP". The cheese crust is shown inside the pizza code chip as a yellow second line "JUUSTUÄÄR" (SP/VP/SÕ/VÕ…); the separate Juustuäär chip is hidden, not removed (`assets/card-v1834.js/.css`). Ticket unchanged.
