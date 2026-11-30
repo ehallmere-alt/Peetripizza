@@ -1,5 +1,3 @@
-> **АРХИВНЫЙ HANDOFF — снимок версии 17.0.0.** Этот документ сохранён для исторических технических деталей и не описывает текущее состояние приложения. Для текущих правил и версии используй AGENTS.md, docs/PEETRI-SHARED-STATUS.md и app/peetripizza/CHANGELOG.md. Указанные ниже версия 17.0, старые кнопки, серверные пути, этапы деплоя и приоритеты нельзя считать актуальными без повторной проверки.
-
 # HANDOFF TO CLAUDE — Peetri Pizza Service App v17.0
 
 You are receiving the existing Peetri Pizza kitchen application. **Preserve behavior and the approved homepage exactly.** The user works in Russian; the UI is in Estonian. Build on the supplied files; do not redesign the kitchen homepage without explicit approval.
