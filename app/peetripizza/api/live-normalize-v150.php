@@ -102,12 +102,13 @@ function pp150_items(array $order):array {
                 elseif($q!==null&&$q>1)$addTop($t); // a pizza's own topping, double portion
             }
         }
-        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?$n.'x ':'').str_replace(';',',',$v);
+        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?'x'.$n.' ':'').str_replace(';',',',$v);
         $added=[];
         foreach(array_slice($addedN,0,15,true) as $v=>$n){
-            // extra on top of the pizza's own topping: 1 more = "topelt pepperoni" (2 in total, like the panel's "2x pepperoni")
-            if(isset($orig[$v]))$added[]=($n===1?'topelt ':($n+1).'x ').$v;
-            else $added[]=($n>1?$n.'x ':'').$v;
+            // extra on top of the pizza's own topping counts the own one too: own + 1 added = "x2 pepperoni"
+            // v18.36 owner: "Не topelt а x2" → "x2 pepperoni" (count in total, like the panel)
+            $total=isset($orig[$v])?$n+1:$n;
+            $added[]=($total>1?'x'.$total.' ':'').$v;
         }
         // v17.54: toppings the customer does NOT want -> "Ilma: x" (red "−" chip on the card). Field names guessed, read-only.
         $removed=[];

@@ -61,7 +61,21 @@
   address(card,kids.pop()||null);
   readySum(card);
  }
+ // v18.36 owner: "juustuäär давай сделаем в плашке где SP VP" → the cheese crust goes into the pizza code chip
+ // (second line "JUUSTUÄÄR"); the separate chip is hidden, not removed.
+ const RIM=/^\+?\s*juustuäär$/i;
+ function rim(card){
+  for(const code of card.querySelectorAll('.pp119-code[data-size]')){
+   const row=code.closest('.product-line,.pp112-product,li');if(!row)continue;
+   const chips=[...row.querySelectorAll('em')].filter(e=>!e.closest('.pp119-code')&&RIM.test(e.textContent.trim()));
+   let tag=code.querySelector('.pp1836-rim');
+   if(!chips.length){if(tag&&!row.querySelector('.pp1836-rim-moved'))tag.remove();continue;}
+   for(const e of chips)e.classList.add('pp1836-rim-moved');
+   if(!tag){tag=document.createElement('i');tag.className='pp1836-rim';tag.textContent='JUUSTUÄÄR';code.append(tag);code.classList.add('pp1836-has-rim');}
+  }
+ }
  function apply(){
+  for(const card of document.querySelectorAll('#ordersPage :is(.ordercard,.pp112-done-card)')){try{rim(card);}catch(_){}}
   for(const card of document.querySelectorAll('#ordersPage .ordercard')){
    try{
     const row=card.querySelector('.pp1734-namerow');

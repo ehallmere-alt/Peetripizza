@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.36.0 — 2026-11-30 (x2, juustuäär in the pizza chip)
+- Owner: "Не topelt а x2". Counts read "x2 pepperoni" (the pizza's own topping + one added = x2; the same addition twice = x2), also for an extra sauce (`api/live-normalize-v150.php`).
+- Owner: "juustuäär давай сделаем в плашке где SP VP". The cheese crust is shown inside the pizza code chip as a yellow second line "JUUSTUÄÄR" (SP/VP/SÕ/VÕ…); the separate Juustuäär chip is hidden, not removed (`assets/card-v1834.js/.css`). Ticket unchanged.
+
 ## 18.35.0 — 2026-11-30 (card like the Peetri Pizza panel)
 - Owner, with photos of the Peetri Pizza panel and our card: "Куда начинки пропадают? Проверь все!". LIVE now counts added toppings with their amount: "2x pepperoni" (quantity/qty/amount/count on the topping, or the same topping listed twice), more field names for added toppings (`addedToppings`, `additionalToppings`, `extraToppings`, `extras`, `additions`, `addons`, …), a pizza's own topping with amount > 1 is shown as added, amount 0 as ILMA. Field names are guessed (read-only); `api/order-shape.php?view=html` now also shows what one product looks like inside (keys and short codes only, customer fields hidden) so the real shape can be confirmed.
 - Checked against the real shape (owner sent `order-shape.php`): `pizzas[].toppings[]` = {topping_id, name, isSauce, isOriginal}, no amounts. Toppings with `isOriginal=false` are the customer's additions (this is why they were missing: the old code only looked for isExtra/added). The same addition twice → "2x jalapeno"; an addition on top of the pizza's own topping → "topelt pepperoni". A sauce that is not the pizza's own (`isSauce`, `isOriginal=false`) → "Kaste: bbq sauce"; the pizza's own sauce is not shown. Address comes from `customer_address`, cheese `regular` = usual (hidden), `mozzarella` = swap.
