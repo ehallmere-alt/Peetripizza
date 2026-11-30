@@ -282,7 +282,7 @@ await test('v17.4: identical LIVE polls keep the same cards, changed data re-ren
  const kept=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard')].map(c=>c.dataset.pp174Mark||''));
  assert(calls>before,'LIVE not polled again');assert(kept.length===2&&kept.every(x=>x==='1'),'cards were rebuilt on identical data: '+JSON.stringify(kept));
  const t1=await p.evaluate(()=>document.querySelector('#ordersPage [data-timer]')?.textContent);await p.waitForTimeout(2100);
- const t2=await active.locator('[data-timer]').first().textContent();
+ const t2=await p.evaluate(()=>document.querySelector('#ordersPage [data-timer]')?.textContent);
  assert(t1&&t2&&t1!==t2,'timers stopped ticking ('+t1+' / '+t2+')');
  extra=true;await p.waitForTimeout(11000);
  const after=await p.evaluate(()=>({n:document.querySelectorAll('#ordersPage .ordercard').length,marked:document.querySelectorAll('#ordersPage .ordercard[data-pp174-mark]').length}));
@@ -366,7 +366,22 @@ await test('v17.4: JS errors are journaled to api/client-log.php (scrubbed)',asy
 });
 
 // ---------------- v17.14 Regression Guard ----------------
-const fakePrint=()=>{window.__printed=[];window.__openBlocked=false;window.open=function(){if(window.__openBlocked)return null;const w={closed:false,_h:'',document:{open(){},write(h){w._h+=h},close(){window.__printed.push(w._h)}},focus(){},print(){},addEventListener(){},close(){w.closed=true}};return w;};};
+const fakePrint=()=>{
+ window.__printed=[];
+ window.__openBlocked=false;
+ function ticketWindow(){
+  if(window.__openBlocked)return null;
+  let html='';
+  return {closed:false,document:{open(){},write(s){html+=s},close(){window.__printed.push(html)}},
+   focus(){},print(){},addEventListener(){},close(){this.closed=true}};
+ }
+ window.open=ticketWindow;
+ const descriptor=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'contentWindow');
+ Object.defineProperty(HTMLIFrameElement.prototype,'contentWindow',{...descriptor,get(){
+  if(this.title==='Peetri Pizza tšekk')return ticketWindow();
+  return descriptor.get.call(this);
+ }});
+};
 const tab=(p,t)=>p.evaluate(t=>{window.PP1721.tab=t},t).then(()=>p.waitForTimeout(200));
 const late=async p=>{await p.waitForFunction(()=>window.PPPrintMonitor&&window.PPHealth&&document.getElementById('pp1714-print-monitor'),null,{timeout:8000});};
 
