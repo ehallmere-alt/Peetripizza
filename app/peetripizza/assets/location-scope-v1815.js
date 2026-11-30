@@ -8,7 +8,8 @@
  const meta=document.querySelector('meta[name="pp-location-id"]');
  const id=String(parseInt(meta&&meta.content,10)||0);
  if(id==='0')return;
- const KEYS=['pp-products-v1','pp-couriers-v1'];
+ // v18.33: also the notification log, dough reminder (done today / snooze) and the default wait time.
+ const KEYS=['pp-products-v1','pp-couriers-v1','pp146-notification-log','pp147-read-count','pp179-dough-done','pp179-dough-snooze','pp-minutes-v1'];
  const OWNER='pp1815-location';
  try{
   const ls=window.localStorage;
