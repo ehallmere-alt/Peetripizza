@@ -93,7 +93,8 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
     <section class="box">
       <h3>Menüü ☰ (vasakul üleval)</h3>
       <dl class="legend menu">
-        <dt>Taigna tellimine</dt><dd>Vali kogused, <b>Salvesta tellimus</b>. Värske tainas kuni <b>15:05</b>, hiljem ainult külmutatud. Tellimus jääb köögirakendusse, tarnijale see ise ei lähe.</dd>
+        <dt>Taigna tellimine</dt><dd>Tellime <b>E, K, R</b>. Vali kogused, <b>Salvesta tellimus</b>, kinnita „Saada Peetri Pizzale”. Jahutatud tainas kuni <b>15:05</b>.</dd>
+        <dt>Boonused QR</dt><dd>Skanni kliendi QR: näed saldot. <b>Lisa lõigud</b>: vali kassa tšekk. 10 lõiku = tasuta pitsa.</dd>
         <dt>Tooted</dt><dd>Kui midagi on otsas, märgi <b>Otsas</b>. Kui tuli tagasi: <b>Saadaval</b>.</dd>
         <dt>Seaded</dt><dd>Heli, printer, see juhend.</dd>
         <dt>Statistika</dt><dd>Päeva tellimused ja ajad.</dd>
@@ -114,7 +115,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
   </div>
 
   <div class="foot">
-    <span><b>NB:</b> Valmis, Üle antud, Otsas ja ooteaeg jäävad meie köögirakendusse. Peetri Pizza saidil need praegu ei muutu.</span>
+    <span><b>NB:</b> Valmis, Üle antud, Otsas ja ooteaeg jäävad meie köögirakendusse, Peetri Pizza saidil need ei muutu. Peetri Pizzale lähevad ainult taignatellimus ja boonused.</span>
   </div>
 </main>
 </body>

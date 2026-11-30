@@ -23,6 +23,7 @@ $catalog=[
  'flour'=>['name'=>'Puistejahu','pack'=>25,'frozen'=>false],
  'go'=>['name'=>'GO pitsapõhjad','pack'=>6,'frozen'=>false],
  'glutenfree'=>['name'=>'Gluteenivabast jahust põhi','pack'=>30,'frozen'=>false],
+ 'focaccia'=>['name'=>'Focaccia sai','pack'=>6,'frozen'=>false], // v18.43: also in the official list
 ];
 // v17.14: an order can be edited until the supplier cut-off (first 15:05 after it was created).
 const PP_DOUGH_EDIT_CUTOFF='15:05';

@@ -1,0 +1,111 @@
+/* Peetri Pizza v18.43 — owner: bonuses must WORK. Boonused QR page now does what the official bonus page does:
+ * scan the customer's QR (pp-customer:<id>) → name + balance → "Lisa lõigud" (pick a till receipt) / "Kasuta" (free pizzas on an open receipt).
+ * Everything goes through api/bonus-v1843.php. Changes are OFF until switched on; every change asks first.
+ * The old QR card (modules-v1769 / boonused-qr-v1776) is hidden, not removed. Nothing about the customer is saved on the tablet. */
+(function(){
+ 'use strict';
+ if(window.PP1843Bonus)return;
+ const box=document.getElementById('pp1775-bonus-container'),page=document.getElementById('pp1775-bonus-page');
+ if(!box||!page)return;
+ const API='api/bonus-v1843.php';
+ const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
+ const get=q=>fetch(API+'?'+q,{credentials:'same-origin',cache:'no-store'}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}});
+ const post=b=>fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(b)}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}});
+ const ERR={bonus_login_needed:'Boonuste konto pole ühendatud. Sisesta parool üleval.',not_found:'Klienti ei leitud.',invalid_customer:'See ei ole Peetri Pizza kliendi QR-kood.',changes_off:'Muutmine on välja lülitatud.',site_unreachable:'Peetri Pizza ei vasta.',site_refused:'Peetri Pizza ei võtnud vastu.',wrong_password:'Vale parool.',too_many_attempts:'Liiga palju katseid, proovi hiljem.'};
+ const why=j=>(ERR[j&&j.error]||'Viga')+(j&&j.message?' ('+j.message+')':'');
+ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+ const money=v=>v==null?'':v.toFixed(2).replace('.',',')+' €';
+ const hhmm=s=>{const m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:'';};
+
+ const root=el('div','pp1843b');root.innerHTML=
+  '<div class="pp1843b-bar"><div><strong>Boonuste konto</strong><small id="pp1843b-conn">Kontrollin…</small></div>'+
+  '<form id="pp1843b-login" hidden><input type="password" id="pp1843b-pw" autocomplete="current-password" placeholder="Pitsarestorani parool" maxlength="256"><button type="submit">Ühenda</button></form></div>'+
+  '<div class="pp1843b-bar"><div><strong>Boonuste muutmine</strong><small id="pp1843b-swnote"></small></div><button type="button" id="pp1843b-sw" aria-pressed="false">Väljas</button></div>'+
+  '<div class="pp1843b-scan"><button type="button" class="pp1843b-big" id="pp1843b-cam">◎ Skanni kliendi QR</button><button type="button" id="pp1843b-file">▣ QR pildilt</button><input type="file" id="pp1843b-fileinput" accept="image/*" hidden>'+
+  '<video id="pp1843b-video" playsinline muted hidden></video><p id="pp1843b-msg" role="status" aria-live="polite"></p></div>'+
+  '<section id="pp1843b-customer" hidden></section>';
+ box.prepend(root);
+ const $=id=>root.querySelector('#'+id);
+ const msg=(t,bad)=>{const m=$('pp1843b-msg');m.textContent=t||'';m.classList.toggle('bad',!!bad);};
+ let enabled=false,connected=false,cust=null,stream=null,timer=0,busy=false;
+
+ function paintSwitch(){const b=$('pp1843b-sw');b.textContent=enabled?'Sees':'Väljas';b.setAttribute('aria-pressed',String(enabled));b.closest('.pp1843b-bar').classList.toggle('on',enabled);
+  $('pp1843b-swnote').textContent=enabled?'Lõike saab lisada ja kasutada (iga kord küsitakse üle).':'Näed klienti ja saldot. Lõikude lisamiseks lülita sisse.';}
+ function paintConn(){$('pp1843b-conn').textContent=connected?'✓ Ühendatud Peetri Pizza boonussüsteemiga':'Pole ühendatud. Sisesta pitsarestorani parool (sama mis sisselogimisel).';$('pp1843b-login').hidden=connected;}
+ async function state(){const j=await get('a=state');if(j&&j.ok){enabled=!!j.enabled;connected=!!j.connected;}paintSwitch();paintConn();}
+
+ $('pp1843b-login').addEventListener('submit',async e=>{e.preventDefault();const pw=$('pp1843b-pw').value;if(!pw)return;const j=await post({action:'login',password:pw});$('pp1843b-pw').value='';if(j&&j.ok){connected=true;paintConn();msg('');}else msg(why(j),true);});
+ $('pp1843b-sw').addEventListener('click',async()=>{const want=!enabled;if(want&&!confirm('Lülitada boonuste muutmine sisse? Lõigud lisatakse ja kasutatakse päriselt Peetri Pizza süsteemis.'))return;const j=await post({action:'switch',on:want});if(j&&j.ok){enabled=!!j.enabled;paintSwitch();if(cust)renderCustomer();}});
+
+ /* ---------- QR ---------- */
+ function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const v=$('pp1843b-video');v.hidden=true;v.srcObject=null;$('pp1843b-cam').textContent='◎ Skanni kliendi QR';}
+ function found(raw){const v=String(raw||'').trim();if(!v.startsWith('pp-customer:')){msg(ERR.invalid_customer,true);return false;}stopCam();openCustomer(v.slice(12));return true;}
+ async function startCam(){
+  if(stream){stopCam();return;}
+  if(!('BarcodeDetector' in window)){msg('See brauser ei loe QR-koodi kaameraga. Kasuta „QR pildilt”.',true);return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval.',true);return;}
+  const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').textContent='Peata kaamera';msg('Suuna kaamera kliendi QR-koodile.');
+  const det=new BarcodeDetector({formats:['qr_code']});
+  const tick=async()=>{if(!stream)return;try{const r=await det.detect(v);if(r[0]&&r[0].rawValue&&found(r[0].rawValue))return;}catch(_){}timer=setTimeout(tick,250);};tick();
+ }
+ $('pp1843b-cam').addEventListener('click',startCam);
+ $('pp1843b-file').addEventListener('click',()=>$('pp1843b-fileinput').click());
+ $('pp1843b-fileinput').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(!('BarcodeDetector' in window)){msg('See brauser ei loe QR-koodi.',true);return;}
+  try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(await createImageBitmap(f));if(!(r[0]&&found(r[0].rawValue)))msg('QR-koodi ei leitud. Proovi selgemat pilti.',true);}catch(_){msg('Pilti ei saanud lugeda.',true);}});
+ new MutationObserver(()=>{if(!page.classList.contains('active'))stopCam();}).observe(page,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();});
+
+ /* ---------- customer ---------- */
+ async function openCustomer(id){
+  msg('Laen kliendi andmeid…');const j=await get('a=customer&id='+encodeURIComponent(id));
+  if(!j||!j.ok){msg(why(j),true);if(j&&j.error==='bonus_login_needed'){connected=false;paintConn();}return;}
+  cust={id,name:j.name,balance:j.balance,pizzas:j.pizzas,per:j.per_pizza||10};msg('');renderCustomer();loadInvoices();
+ }
+ let inv={closed:[],open:[]},mode='earn',pick=null,count=1;
+ async function loadInvoices(){const j=await get('a=invoices');if(j&&j.ok){inv={closed:j.closed||[],open:j.open||[]};}else{inv={closed:[],open:[]};msg(why(j),true);}renderCustomer();}
+ function renderCustomer(){
+  const s=$('pp1843b-customer');s.hidden=!cust;if(!cust)return;s.replaceChildren();
+  const head=el('div','pp1843b-head');
+  const who=el('div');who.append(el('strong','pp1843b-name',cust.name||'Klient'),el('small',null,'Saldo'));
+  const bal=el('div','pp1843b-bal');bal.append(el('b',null,String(cust.balance)),el('span',null,' lõiku'),el('small',null,cust.pizzas?('= '+cust.pizzas+' tasuta pitsa'+(cust.pizzas>1?'t':'')):('tasuta pitsani veel '+Math.max(0,cust.per-cust.balance))));
+  const close=el('button','pp1843b-x','✕');close.type='button';close.setAttribute('aria-label','Sulge klient');close.onclick=()=>{cust=null;pick=null;renderCustomer();};
+  head.append(who,bal,close);s.append(head);
+  const tabs=el('div','pp1843b-tabs');
+  for(const [k,t] of [['earn','+ Lisa lõigud'],['spend','Kasuta pitsasid']]){const b=el('button',mode===k?'on':'',t);b.type='button';b.onclick=()=>{mode=k;pick=null;count=1;renderCustomer();};tabs.append(b);}
+  s.append(tabs);
+  const list=mode==='earn'?inv.closed:inv.open;
+  const help=el('p','pp1843b-help',mode==='earn'?'Vali kassa tšekk, mille klient just maksis:':(cust.pizzas?'Vali avatud kassa tšekk ja mitu pitsat:':'Tasuta pitsa jaoks on vaja '+cust.per+' lõiku.'));s.append(help);
+  if(mode==='spend'&&!cust.pizzas)return;
+  if(!list.length){s.append(el('p','pp1843b-empty',mode==='earn'?'Kassas pole viimaseid tšekke.':'Kassas pole avatud tšekki.'));}
+  const ul=el('div','pp1843b-list');
+  for(const i of list){
+   const used=mode==='earn'?i.earned:i.spent;
+   const b=el('button','pp1843b-inv'+(pick===i.number?' sel':'')+(used?' used':''));b.type='button';b.disabled=used;
+   const top=el('div');top.append(el('b',null,'#'+i.number),el('span',null,hhmm(mode==='earn'?i.closed:i.opened)),el('span',null,money(i.total)));
+   if(mode==='earn')top.append(el('em',null,used?'juba lisatud':('+'+i.slices+' lõiku')));
+   b.append(top,el('small',null,(i.rows||[]).map(r=>(r.qty?r.qty+'× ':'')+r.text).join(', ')));
+   b.onclick=()=>{pick=i.number;renderCustomer();};ul.append(b);
+  }
+  s.append(ul);
+  const act=el('div','pp1843b-act');
+  if(mode==='spend'){const max=Math.max(1,Math.min(cust.pizzas,20));count=Math.min(count,max);
+   const minus=el('button',null,'−'),plus=el('button',null,'+'),n=el('b',null,count+' pitsa'+(count>1?'t':''));minus.type=plus.type='button';
+   minus.disabled=count<=1;plus.disabled=count>=max;minus.onclick=()=>{count--;renderCustomer();};plus.onclick=()=>{count++;renderCustomer();};act.append(minus,n,plus);}
+  const go=el('button','pp1843b-go',mode==='earn'?'Lisa lõigud':'Kasuta '+count*cust.per+' lõiku');go.type='button';
+  go.disabled=!pick||!enabled||busy;
+  if(!enabled)act.append(el('small','pp1843b-off','Muutmine on välja lülitatud (üleval).'));
+  go.onclick=async()=>{
+   const i=list.find(x=>x.number===pick);if(!i)return;
+   const text=mode==='earn'?('Lisa kliendile '+(cust.name||'')+' '+i.slices+' lõiku tšekilt #'+i.number+'?'):('Kasuta kliendi '+(cust.name||'')+' '+count+' tasuta pitsa'+(count>1?'t':'')+' ('+count*cust.per+' lõiku) tšekil #'+i.number+'?');
+   if(!confirm(text))return;
+   busy=true;renderCustomer();
+   const j=await post(mode==='earn'?{action:'earn',id:cust.id,invoice:i.number}:{action:'spend',id:cust.id,invoice:i.number,pizzas:count});
+   busy=false;pick=null;
+   if(j&&j.ok){const done=mode==='earn'?'✓ Lõigud lisatud.':'✓ Pitsad kasutatud.';await openCustomer(cust.id);msg(done);}else{msg(why(j),true);renderCustomer();}
+  };
+  act.append(go);s.append(act);
+ }
+ state();
+ window.PP1843Bonus=Object.freeze({open:openCustomer});
+})();

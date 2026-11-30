@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/auth/bootstrap.php';
 require_once __DIR__ . '/auth/pizzeria-list-v1815.php';
+require_once __DIR__ . '/auth/official-v1843.php';
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
@@ -33,6 +34,8 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
                 session_regenerate_id(true);
                 $_SESSION['pp_pizzeria']=['id'=>(int)$location['id'],'name'=>(string)$location['name']];
                 $_SESSION['pp_upstream_session']=$token;
+                // v18.43: same password opens the official bonus page session (kept only in the PHP session, password not stored)
+                try{$bs=pp1843_bonus_login((int)$location['id'],$password);if($bs!==null)$_SESSION['pp_bonus_session']=$bs;else unset($_SESSION['pp_bonus_session']);}catch(Throwable $e){unset($_SESSION['pp_bonus_session']);}
                 $_SESSION['pp_logged_in']=time();
                 $_SESSION['pp_last_seen']=time();
                 header('Location: /peetripizza/',true,303);exit;
