@@ -75,4 +75,20 @@ jobs:
           print("\n".join(report))
           if errors:
               raise SystemExit(1)
+
+      - name: Run isolated API regression suites (mock upstream only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -m | grep -qi '^curl          PY
+
+          bash -n tests/api/setup.sh
+          python3 -m py_compile tests/api/battery.py tests/api/v1844.py
+          php -l tests/api/upstream.php
+          php -l tests/api/upstream-v1844.php
+          bash tests/api/setup.sh app/peetripizza
+          cleanup() { pkill -f '^php -S 127[.]0[.]0[.]1:809[789]' || true; }
+          trap cleanup EXIT
+          python3 tests/api/battery.py
+          python3 tests/api/v1844.py
           PY
