@@ -26,7 +26,14 @@
  function close(){sheet.hidden=true;target=null;}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function choose(m){
-  const btn=target;close();if(!btn||!btn.isConnected)return;
+  let btn=target;
+  close();
+  if(!btn)return;
+  if(!btn.isConnected){
+   const field=btn.hasAttribute('data-kitchen-action')?'data-kitchen-action':'data-action';
+   btn=document.querySelector('#newOrders button['+field+'="'+CSS.escape(btn.getAttribute(field))+'"][data-id="'+CSS.escape(btn.dataset.id)+'"]');
+  }
+  if(!btn||btn.disabled)return;
   const id=btn.dataset.id;
   if(btn.dataset.kitchenAction==='active'){pending.set(id,m);}
   pass=true;try{btn.click();}finally{pass=false;}

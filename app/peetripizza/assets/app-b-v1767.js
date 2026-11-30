@@ -1325,7 +1325,7 @@ accessible();
 const topbar=document.querySelector('.topbar'),warn=document.createElement('div');
 warn.className='pp164-connection-warning';warn.id='pp164-connection-warning';warn.dataset.active='false';warn.setAttribute('role','alert');
 const message=document.createElement('span'),retry=document.createElement('button');
-retry.type='button';retry.textContent='↻ Kontrolli';retry.setAttribute('aria-label','Proovi LIVE-tellimusi uuesti laadida');
+retry.type='button';retry.textContent='Proovi uuesti';retry.setAttribute('aria-label','Proovi LIVE-tellimusi uuesti laadida');
 warn.append(message,retry);if(topbar)topbar.after(warn);
 let received=false,last=0,failed=false,attempts=0;
 const isLive=()=>document.body.classList.contains('live-active');
@@ -1335,12 +1335,12 @@ const paint=()=>{
  warn.dataset.active=String(!!danger);
  if(!danger)return;
  const age=last?Math.max(0,Math.floor((Date.now()-last)/1000)):0;
- message.textContent=offline?'⚠ Võrguühendus puudub. Kontrolli internetti.':failed?'⚠ LIVE-ühendus katkes. Viimased tellimused võivad olla aegunud.':`⚠ LIVE-andmed pole ${age} sekundit uuenenud.`;
+ message.textContent=offline?'⚠ Võrguühendus puudub. Kontrolli internetti.':failed?'Tellimusi ei uuendata. Ekraanil on viimased tellimused.':`⚠ LIVE-andmed pole ${age} sekundit uuenenud.`;
  retry.disabled=offline;retry.title=offline?'Internet puudub':'Uuenda LIVE olemasoleva ühenduse kaudu';
 };
 retry.addEventListener('click',()=>{if(!isLive()||navigator.onLine===false)return;retry.disabled=true;retry.textContent='Kontrollin…';document.dispatchEvent(new Event('pp:refresh-live'));
  // A retry can be blocked by network/auth; never claim reconnection from clicking.
- setTimeout(()=>{retry.disabled=false;retry.textContent='↻ Kontrolli';paint()},6000)});
+ setTimeout(()=>{retry.disabled=false;retry.textContent='Proovi uuesti';paint()},6000)});
 window.addEventListener('pp150:live-synced',e=>{received=true;failed=false;attempts=0;last=Number(e.detail?.lastSuccess)||Date.now();paint()});
 window.addEventListener('pp150:live-failed',e=>{failed=true;attempts=Number(e.detail?.failures)||attempts+1;paint()});
 window.addEventListener('pp150:live-stopped',()=>{received=false;failed=false;last=0;attempts=0;paint()});
@@ -3046,7 +3046,14 @@ try{(function(){
  function close(){sheet.hidden=true;target=null;}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function choose(m){
-  const btn=target;close();if(!btn||!btn.isConnected)return;
+  let btn=target;
+  close();
+  if(!btn)return;
+  if(!btn.isConnected){
+   const field=btn.hasAttribute('data-kitchen-action')?'data-kitchen-action':'data-action';
+   btn=document.querySelector('#newOrders button['+field+'="'+CSS.escape(btn.getAttribute(field))+'"][data-id="'+CSS.escape(btn.dataset.id)+'"]');
+  }
+  if(!btn||btn.disabled)return;
   const id=btn.dataset.id;
   if(btn.dataset.kitchenAction==='active'){pending.set(id,m);}
   pass=true;try{btn.click();}finally{pass=false;}
@@ -3493,13 +3500,25 @@ try{(function(){
   other:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/></svg>'
  };
  function forgetList(o){
-  const out=[];
-  for(const it of (Array.isArray(o.items)?o.items:[])){
-   const [raw,q]=Array.isArray(it)?it:[it?.name,it?.quantity];const p=parse(raw);
-   if(p&&(p.size||p.code))continue;
-   const name=String((p&&p.name)||raw||'').split(' — ')[0].trim();if(!name)continue;
-   out.push([SAUCE.test(name)?'dip':DRINK.test(name)?'cup':'other',qty(q)+'× '+name]);
+  const counts=new Map();
+  function add(name, amount){
+   name=String(name||'').trim();
+   if(!name)return;
+   const key=name.toLocaleLowerCase('et');
+   const entry=counts.get(key)||{name,count:0};
+   entry.count+=qty(amount);
+   counts.set(key,entry);
   }
+  for(const it of (Array.isArray(o.items)?o.items:[])){
+   const [raw,q]=Array.isArray(it)?it:[it?.name,it?.quantity];
+   const p=parse(raw);
+   if(p&&(p.size||p.code)){
+    for(const side of p.extras||[])if(SAUCE.test(side)||DRINK.test(side))add(side,q);
+   }else add(p?.name||raw,q);
+  }
+  const out=Array.from(counts.values(),({name,count})=>[
+   SAUCE.test(name)?'dip':DRINK.test(name)?'cup':'other',count+'× '+name
+  ]);
   let boxes=null;try{boxes=window.PPOrderInfo?.boxes(o)}catch(_){}
   if(Array.isArray(boxes)&&boxes.length)out.push(['box',boxes.map(([k,n])=>n+'× '+k).join(' · ')]);
   return out;

@@ -11,9 +11,10 @@ if (PHP_SAPI === 'cli-server') {
         header('Content-Type: text/plain'); echo "reset\n"; exit;
     }
     session_name('PEETRI_STAFF');
-    session_id('peetridevtestsession01');
+    $second = ($_SERVER['HTTP_X_PP_TEST_LOCATION'] ?? '') === '100';
+    session_id($second ? 'peetridevtestsession02' : 'peetridevtestsession01');
     session_start();
-    $_SESSION['pp_pizzeria'] = ['id' => 99, 'name' => 'Test'];
+    $_SESSION['pp_pizzeria'] = ['id' => $second ? 100 : 99, 'name' => $second ? 'Test B' : 'Test'];
     $_SESSION['pp_staff'] = 'Test';
     $_SESSION['pp_logged_in'] = $_SESSION['pp_logged_in'] ?? time();
     $_SESSION['pp_last_seen'] = time();

@@ -255,7 +255,7 @@ function card(o){
  const phone=typeof o.customerPhone==='string'?o.customerPhone.replace(/[^0-9+ -]/g,'').trim().slice(0,20):'';
  const items=Array.isArray(o.items)?o.items:[];
  const dueTime=timeString(new Date(orderDeadline(o)));
- const dueCaption=o.deadlineSource==='official'?'API aeg':'Hinnanguline aeg';
+ const dueCaption=o.deadlineSource==='official'?'Valmimisaeg':'Hinnanguline aeg';
  const stage=o.status==='new'?'pp118-new':'pp118-active';
  const urgencyLabel=timer.late?'⏱ HILJA':urgency==='soon'?'⏱ KIIRE':'⏱ JÄÄNUD';
  return `<article class="ordercard card-v15 pp110-card pp117-ticket pp118-ticket ${stage} urgency-${urgency} ${o.status==='new'?'urgent':''}" data-order-id="${escapeHtml(o.id)}">
@@ -636,7 +636,7 @@ let liveMode=false,liveTimer=null,liveBusy=false,liveEpoch=0,liveFailures=0,live
 function pp168SchedulePoll(){clearTimeout(liveTimer);liveTimer=null;if(!liveMode||document.hidden)return;const ms=liveFailures?Math.min(30000,2000*Math.pow(2,Math.min(liveFailures-1,4))):10000;liveTimer=setTimeout(()=>refreshLive(),ms);}
 window.pp155LiveFreshAt=0;
 let liveSeen=new Set(),liveInitialized=false,lastLiveSync=0,liveSoundUnlocked=false;
-const liveCacheKey='pp154-live-cache-'+(document.querySelector('meta[name="pp-wait-csrf"]')?.content||'session').slice(0,24);
+const liveCacheKey='pp154-live-cache-'+document.querySelector('meta[name="pp-location-id"]').content+'-'+(document.querySelector('meta[name="pp-wait-csrf"]')?.content||'session').slice(0,24);
 const LIVE_CACHE_MAX_AGE=15*60*1000;
 function saveLiveCache(items){try{const safe=items.slice(0,160);const json=JSON.stringify({at:Date.now(),orders:safe});if(json.length<1200000)sessionStorage.setItem(liveCacheKey,json)}catch(_){}}
 function loadLiveCache(){try{const c=JSON.parse(sessionStorage.getItem(liveCacheKey)||'null');if(!c||!Number.isFinite(c.at)||Date.now()-c.at>LIVE_CACHE_MAX_AGE||Date.now()<c.at||!Array.isArray(c.orders)){sessionStorage.removeItem(liveCacheKey);return null}return c}catch(_){return null}}

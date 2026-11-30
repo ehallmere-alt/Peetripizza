@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.28.1 — login (owner 30.11): pizzeria list folds away, greeting instead of the feature list.
+/* Peetri Pizza v18.30.0 — login (owner 30.11): pizzeria list folds away, greeting instead of the feature list.
  * Only the look: the same radio inputs are posted, nothing else changes. */
 (function(){
  'use strict';
