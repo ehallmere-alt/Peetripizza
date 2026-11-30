@@ -83,18 +83,32 @@ function pp150_items(array $order):array {
             if(!isset($item[$key])||!is_array($item[$key]))continue;
             foreach(array_slice($item[$key],0,25) as $t)$addTop($t);
         }
+        // v18.35 real shape (order-shape.php, 30.11): pizzas[].toppings[] = {topping_id, name, isSauce, isOriginal}, no amount.
+        // isOriginal=false → the customer added it (the same one twice → "2x"); added on top of the pizza's own → "topelt".
+        // A sauce (isSauce) that is not the pizza's own → "Kaste: name" (swap or extra sauce); the pizza's own sauce is not shown.
+        $orig=[];$sauces=[];
         if(isset($item['toppings'])&&is_array($item['toppings'])){
             foreach(array_slice($item['toppings'],0,50) as $t){
                 if(!is_array($t))continue;
+                $v=pp150_label($t);if($v==='')continue;
+                $isOrig=array_key_exists('isOriginal',$t)?in_array($t['isOriginal'],[true,1,'1','true'],true):null;
+                $isSauce=in_array($t['isSauce']??false,[true,1,'1','true'],true);
                 $flag=$t['isExtra']??$t['is_extra']??$t['added']??$t['additional']??false;
-                $isAdded=in_array($flag,[true,1,'1','true'],true);
+                $isAdded=in_array($flag,[true,1,'1','true'],true)||$isOrig===false;
+                if($isOrig===true){$orig[$v]=true;}
+                if($isAdded&&$isSauce){$sauces[$v]=($sauces[$v]??0)+1;continue;}
                 $q=null;foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=(int)$t[$qk];break;}}
                 if($isAdded)$addTop($t);
                 elseif($q!==null&&$q>1)$addTop($t); // a pizza's own topping, double portion
             }
         }
+        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?$n.'x ':'').str_replace(';',',',$v);
         $added=[];
-        foreach(array_slice($addedN,0,15,true) as $v=>$n)$added[]=($n>1?$n.'x ':'').$v;
+        foreach(array_slice($addedN,0,15,true) as $v=>$n){
+            // extra on top of the pizza's own topping: 1 more = "topelt pepperoni" (2 in total, like the panel's "2x pepperoni")
+            if(isset($orig[$v]))$added[]=($n===1?'topelt ':($n+1).'x ').$v;
+            else $added[]=($n>1?$n.'x ':'').$v;
+        }
         // v17.54: toppings the customer does NOT want -> "Ilma: x" (red "−" chip on the card). Field names guessed, read-only.
         $removed=[];
         foreach(['removedToppings','removed_toppings','excludedToppings','excluded_toppings','withoutToppings','without_toppings','removed','excluded','without'] as $key){
