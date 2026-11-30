@@ -2,7 +2,7 @@
 /** Auto-generated 18.29.0 file checksum map; do not include this file itself. */
 return [
   'assets/card-v1834.js' => '1680a6ffeb16e482de9f10b8c3127f14ccb19724d7cf3308a0c66268d9a2320d',
-  'assets/card-v1834.css' => 'cda23583907c583b682992650eb99493adca352d85ffb4cb7ae6b259446af17b',
+  'assets/card-v1834.css' => '4bbc5040fa45b137993c6248fc9c2da10d2318ed78cc8738806d0c6e54a8e741',
   'juhend.php' => '50af85d89f9d15fc9f5f8d0c6a56bb9dcc98d95e0c03c365c583b3830cc11c4b',
   'assets/juhend-v1834.css' => 'd452ec47e3429f5268844236966ef4d2d9a2924f03c4478a74bf8ddb8490dde8',
   'assets/juhend-v1834.js' => '178d8fc6469efc4ab5ebe7015f9a32b973e1b28643ee10c4943215788c510455',
@@ -16,7 +16,7 @@ return [
   'assets/login-v1828.js' => '537a240e71417da398d742fc89bfb78135ea2d9e2af616b6b17e235dc9148f75',
   'assets/login-v1828.css' => '30fe85786f1a629bb87d51ae73f719fe4636bdee49f290d6b5fe12520d6db0ed',
     '.htaccess' => '936924d6dabd84aa512125704277a00f9466812cab512c185ee5bf0d54221e76',
-    'CHANGELOG.md' => '3d0894e77180210a196c39f8f0f747aba5a4de775d7adae3ae8d85e6099b808a',
+    'CHANGELOG.md' => '2a530ff6dbd83ddf1f9dad2cbc4d8d52cf6197ea03fb07b789bb6a245d2fce52',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',

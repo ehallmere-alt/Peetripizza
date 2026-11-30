@@ -3,6 +3,7 @@
 ## 18.34.0 — 2026-11-30 (staff sheet in the app)
 - Owner: "Памятку добавь в настройки и на страницу логина". The A4 staff sheet (Estonian) is now a page in the app: `juhend.php` (no login needed, no data; buttons "← Tagasi" and "⎙ Prindi", one A4 page when printed; `assets/juhend-v1834.css/.js`).
 - Owner (photo of a LIVE card): "Номер заказа сделай рядом с именем и поменьше". Order cards show the number right after the customer's name, 17 px grey ("#3"; another day "#261129-3"). The old number line is hidden on those cards, the element stays for other scripts (`assets/card-v1834.js/.css`).
+- Owner: "С кнопки Prindi убери текст, оставь только иконку": the card's Prindi button is a 56 px square printer icon (label kept for screen readers), the main button gets the space (`card-v1834.css`).
 - Seaded: a row "Köögi juhend · Ava juhend" under Töökoha seadistus. Login page: "Köögi juhend: kuidas töötada" under the login button (`assets/guide-v1834.css`). The main board is unchanged.
 
 ## 18.33.0 — 2026-11-30 (launch pack: 1, 2, 4, 6)
