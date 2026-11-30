@@ -1,7 +1,7 @@
 # Changelog
 
 ## 18.38.0 — 2026-11-30 (double topping)
-- Owner (photo, LIVE): "Пепперони так и не появилась". Pickles/olives (added) showed, the double pepperoni did not: a pizza's own topping listed twice (both `isOriginal`) was treated as plain recipe. Now the same topping more than once is "x2 pepperoni" whether it is the pizza's own or added (`api/live-normalize-v150.php`). No CSS was hiding it.
+- Owner (photo, LIVE): "Пепперони так и не появилась". Pickles/olives (added) showed, the double pepperoni did not: a pizza's own topping listed twice (both `isOriginal`) was treated as plain recipe. Now it is shown as an addition. Owner: "Если два раза добавка то 2x, если просто одна ещё тогда просто +": only the additions are counted, one addition = "+ pepperoni", two = "+ 2x pepperoni" (also on top of the pizza's own; own listed twice = one addition). Same for an extra sauce (`api/live-normalize-v150.php`). No CSS was hiding it.
 
 ## 18.37.0 — 2026-11-30 (dips and drinks apart)
 - Owner: "Dipsause и напитки отдельно в графе". On order and ready cards the extras are grouped: KASTMED (dips/sauces) first, then JOOGID (drinks), each under its own label; anything else keeps a LISAKS label. Only CSS order + labels, the items themselves are not moved (the old KOTTI label on ready cards is hidden, not removed).

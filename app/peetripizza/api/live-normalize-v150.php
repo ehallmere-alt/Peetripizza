@@ -105,13 +105,13 @@ function pp150_items(array $order):array {
         // v18.38 owner: "пепперони так и не появилась" — the pizza's own topping listed twice (both isOriginal) is a double
         // portion too: show it as "x2 pepperoni" like the panel does.
         foreach($origN as $v=>$n){if($n>1&&!isset($addedN[$v]))$addedN[$v]=$n-1;}
-        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?'x'.$n.' ':'').str_replace(';',',',$v);
+        foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?$n.'x ':'').str_replace(';',',',$v);
         $added=[];
         foreach(array_slice($addedN,0,15,true) as $v=>$n){
             // extra on top of the pizza's own topping counts the own one too: own + 1 added = "x2 pepperoni"
             // v18.36 owner: "Не topelt а x2" → "x2 pepperoni" (count in total, like the panel)
-            $total=isset($orig[$v])?$n+1:$n;
-            $added[]=($total>1?'x'.$total.' ':'').$v;
+            // v18.38 owner: "Если два раза добавка то 2x, если просто одна ещё тогда просто +" → count the additions only.
+            $added[]=($n>1?$n.'x ':'').$v;
         }
         // v17.54: toppings the customer does NOT want -> "Ilma: x" (red "−" chip on the card). Field names guessed, read-only.
         $removed=[];
