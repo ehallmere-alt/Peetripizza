@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.39.0 — 2026-11-30 (Toodete saadavus from the site)
+- Owner (photo of Toodete saadavus): "уберем Kõik". The Kõik tab is hidden (not removed), three tabs fill the row, the page opens on Pitsad (`assets/products-v1839.js/.css`).
+- Owner: "проверь добавки Kolde! У нас нету фанты, колы! У нас пепси!". The list was a fixed list from 14.0. Lisandid and Joogid now come from the logged-in pizzeria's own lists on peetripizza.ee (`api/products-v1839.php`, read-only GET toppings + simple-products via the 17.68 adapter; dips/sauces go to Lisandid, drinks to Joogid). Pizzas are unchanged. "Otsas" marks stay on the device as before (same category + name). If the site cannot be read, the old list stays; the last good list is kept per pizzeria. `api/products-v1839.php?view=html` shows the list and field names for checking (field names guessed: name/title, isSauce, category/type).
+
 ## 18.38.0 — 2026-11-30 (double topping)
 - Owner (photo, LIVE): "Пепперони так и не появилась". Pickles/olives (added) showed, the double pepperoni did not: a pizza's own topping listed twice (both `isOriginal`) was treated as plain recipe. Now it is shown as an addition. Owner: "Если два раза добавка то 2x, если просто одна ещё тогда просто +": only the additions are counted, one addition = "+ pepperoni", two = "+ 2x pepperoni" (also on top of the pizza's own; own listed twice = one addition). Same for an extra sauce (`api/live-normalize-v150.php`). No CSS was hiding it.
 
