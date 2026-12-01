@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v18.43 — owner: «надо сделать чтобы работало, тесто заказываем через приложение» + real bonuses.
+ * Peetri Pizza v18.44 — owner: «надо сделать чтобы работало, тесто заказываем через приложение» + real bonuses.
  * Shared helpers for the two things we now SEND to peetripizza.ee, each behind its own per-pizzeria switch
  * (OFF until the owner turns it on after one real test):
  *   dough → POST https://peetripizza.ee/api/internal-orders {items:[{product_id,quantity}]}   (official kitchen app, x-session-id)
