@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.44 — guarded bonus operations. Boonused QR page now does what the official bonus page does:
+/* Peetri Pizza v18.45 — guarded bonus operations. Boonused QR page now does what the official bonus page does:
  * scan the customer's QR (pp-customer:<id>) → name + balance → "Lisa lõigud" (pick a till receipt) / "Kasuta" (free pizzas on an open receipt).
  * Everything goes through api/bonus-v1843.php. Changes are OFF until switched on; every change asks first.
  * The old QR card (modules-v1769 / boonused-qr-v1776) is hidden, not removed. Nothing about the customer is saved on the tablet. */
@@ -42,7 +42,7 @@
  function found(raw){const v=String(raw||'').trim();if(!v.startsWith('pp-customer:')){msg(ERR.invalid_customer,true);return false;}stopCam();openCustomer(v.slice(12));return true;}
  async function startCam(){
   if(stream){stopCam();return;}
-  if(!('BarcodeDetector' in window)){msg('See brauser ei loe QR-koodi kaameraga. Kasuta „QR pildilt”.',true);return;}
+  if(!('BarcodeDetector' in window)){msg('Selles brauseris pole QR-kaamera tuge. Kasuta käsiskannerit või sisesta QR-kood käsitsi.',true);return;}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval.',true);return;}
   const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').textContent='Peata kaamera';msg('Suuna kaamera kliendi QR-koodile.');
   const det=new BarcodeDetector({formats:['qr_code']});
@@ -51,8 +51,9 @@
  $('pp1843b-cam').addEventListener('click',startCam);
  $('pp1843b-file').addEventListener('click',()=>$('pp1843b-fileinput').click());
  $('pp1843b-fileinput').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  if(!('BarcodeDetector' in window)){msg('See brauser ei loe QR-koodi.',true);return;}
+  if(!('BarcodeDetector' in window)){msg('QR-pildi lugemine pole selles brauseris toetatud. Sisesta QR-kood käsitsi või kasuta käsiskannerit.',true);return;}
   try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(await createImageBitmap(f));if(!(r[0]&&found(r[0].rawValue)))msg('QR-koodi ei leitud. Proovi selgemat pilti.',true);}catch(_){msg('Pilti ei saanud lugeda.',true);}});
+ $('pp1843b-manual').addEventListener('submit',e=>{e.preventDefault();const input=$('pp1843b-manual-id');const raw=input.value.trim();if(found(raw))input.value='';else input.focus();});
  new MutationObserver(()=>{if(!page.classList.contains('active'))stopCam();}).observe(page,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();});
 

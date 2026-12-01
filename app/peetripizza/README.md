@@ -1,8 +1,8 @@
-# Peetri Pizza Service App 18.44.0
+# Peetri Pizza Service App 18.45.0
 
 PHP + MySQL + vanilla JavaScript/CSS. Estonian kitchen interface; the agreed light kitchen layout is unchanged.
 
-## 18.44 safety changes
+## 18.45 technical hardening
 
 - LIVE remains read-only. Local kitchen status never updates official Peetri Pizza orders.
 - Dough sending persists a local sending marker before the official POST. Success is marked only after the final local write succeeds. Any timeout, non-2xx or uncertain persistence result is blocked from automatic retry and must be reconciled against the official supplier list.
@@ -15,6 +15,13 @@ PHP + MySQL + vanilla JavaScript/CSS. Estonian kitchen interface; the agreed lig
 ## Testing
 
 The release-check workflow runs tests/api/battery.py and tests/api/v1844.py against a copied app and a local fake upstream server. The harness rewrites the upstream origin inside the copy and enables its schedule bypass only under PHP's local loopback test server. It never contacts production.
+
+## 18.45 additional safeguards
+
+- Three-tablet switch writes are serialized; concurrent dough edits use revision checks and supplier sends/bonus writes are protected by per-pizzeria locks.
+- Older browsers can enter or keyboard-scan the customer QR if BarcodeDetector is unavailable.
+- Seaded → Toimingute kontroll is read-only and flags uncertain operations for manual reconciliation. It never retries or resets them.
+- API JSON writes are bounded and CSRF-protected; CI includes multi-session mock tests.
 
 ## Deployment safety
 

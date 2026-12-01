@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v18.44 — safely send a saved dough order to Peetri Pizza (the same request the official kitchen app makes):
+ * Peetri Pizza v18.45 — safely send a saved dough order to Peetri Pizza (the same request the official kitchen app makes):
  *   POST https://peetripizza.ee/api/internal-orders  {"items":[{"product_id":"kylmutatud","quantity":2}]}
  * GET                      → {ok, enabled}
  * POST {action:"switch",on} → turn sending on/off for this pizzeria (OFF by default)
@@ -28,6 +28,8 @@ if($id<1)pp1843d_reply(403,['ok'=>false,'error'=>'pizzeria_required']);
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if($method==='GET')pp1843d_reply(200,['ok'=>true,'enabled'=>pp1843_switches($id)['dough'],'order_day'=>in_array((int)(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('N'),[1,3,5],true),'order_days'=>'E, K, R']);
 if($method!=='POST')pp1843d_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
+if((int)($_SERVER['CONTENT_LENGTH']??0)>8192)pp1843d_reply(413,['ok'=>false,'error'=>'too_large']);
+if(!preg_match('~^application/json(?:\\s*;|\\s*$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))pp1843d_reply(415,['ok'=>false,'error'=>'json_required']);
 if(!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))pp1843d_reply(403,['ok'=>false,'error'=>'invalid_csrf']);
 $in=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($in))pp1843d_reply(422,['ok'=>false,'error'=>'invalid_request']);
@@ -64,7 +66,8 @@ $tz=new DateTimeZone('Europe/Tallinn');$now=new DateTimeImmutable('now',$tz);
 $testMode=PHP_SAPI==='cli-server'&&getenv('PP1843_TEST_MODE')==='1'&&in_array($_SERVER['REMOTE_ADDR']??'', ['127.0.0.1','::1'],true);
 try{$created=(new DateTimeImmutable((string)($row['created_at']??'')))->setTimezone($tz);}catch(Throwable $e){$created=null;}
 if(!$testMode&&!in_array((int)$now->format('N'),[1,3,5],true))pp1843d_reply(409,['ok'=>false,'error'=>'not_order_day']);
-if(!$created||(!$testMode&&$now->getTimestamp()-$created->getTimestamp()>900))pp1843d_reply(409,['ok'=>false,'error'=>'too_old']);
+$age=$created?$now->getTimestamp()-$created->getTimestamp():null;
+if(!$created||$age<0||(!$testMode&&$age>900))pp1843d_reply(409,['ok'=>false,'error'=>'too_old']);
 $items=[];
 foreach((array)($row['items']??[]) as $it){
     if(!is_array($it))continue;$k=(string)($it['key']??'');$q=(int)($it['packages']??0);

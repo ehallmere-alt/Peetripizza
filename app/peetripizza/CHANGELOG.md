@@ -1,5 +1,14 @@
 # Changelog
 
+## 18.45.0 — 2026-12-01 (technical hardening across kitchen tablets)
+- Supplier dough submission and bonus writes use durable pre-flight state, no automatic retries after ambiguous results, bounded JSON requests and CSRF validation. Failed browser network responses are shown as uncertain, not as confirmed failures.
+- Per-pizzeria integration switches use a lock around read-modify-write, preventing one tablet from overwriting the other switch changed by another tablet.
+- Boonused QR has a manual/keyboard-scanner fallback for browsers without BarcodeDetector; camera and image scanning remain optional.
+- Added a read-only operations check in Seaded. It shows sending/unknown dough and pending/unknown bonus operations by short internal/hash reference only; it never exposes customer IDs or raw invoice numbers and cannot reset/retry an operation.
+- Expanded isolated CI coverage for concurrent tablet sessions, duplicate submissions, uncertain outcomes, API request limits, CSRF, QR fallback and safe operations reporting. All tests use local mock services only.
+- The agreed kitchen screen, LIVE read-only behaviour, real bonus balances, supplier orders, POS-58 and SUNMI settings are not changed or tested against production.
+
+
 ## 18.44.0 — 2026-12-01 (safe official writes)
 - Dough sending now writes a durable sending marker before calling the official internal-orders API. A sent/uncertain result cannot be automatically retried; a final local write failure is reported as unknown rather than success. Only local Tellitud / Salvestatud orders can be sent.
 - Bonus QR customer lookup now uses a CSRF-protected POST body, keeping the QR identifier out of the URL. The server verifies closed/open invoice state, used flags and available slice balance before an operation.

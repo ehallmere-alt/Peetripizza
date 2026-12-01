@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v18.44 — guarded bonus operations through the official API.
+ * Peetri Pizza v18.45 — guarded bonus operations through the official API.
  *   GET  ?a=state                 → {enabled, connected}
  *   POST {action:"customer",id}  → {name, balance, pizzas} (QR id is never put in the URL)
  *   GET  ?a=invoices              → till receipts: closed (to add slices) + open (to spend)
@@ -17,6 +17,7 @@ pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
 header('Referrer-Policy: no-referrer');
 function pp1843b_reply(int $code,array $b): never {http_response_code($code);echo json_encode($b,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
 function pp1843b_save_ledger(string $file,array $operations): bool {
@@ -35,6 +36,8 @@ $sid=$_SESSION['pp_bonus_session']??'';$sid=is_string($sid)?$sid:'';
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 $in=[];
 if($method==='POST'){
+    if((int)($_SERVER['CONTENT_LENGTH']??0)>8192)pp1843b_reply(413,['ok'=>false,'error'=>'too_large']);
+    if(!preg_match('~^application/json(?:\\s*;|\\s*$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))pp1843b_reply(415,['ok'=>false,'error'=>'json_required']);
     if(!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))pp1843b_reply(403,['ok'=>false,'error'=>'invalid_csrf']);
     $in=json_decode((string)file_get_contents('php://input'),true);
     if(!is_array($in))pp1843b_reply(422,['ok'=>false,'error'=>'invalid_request']);

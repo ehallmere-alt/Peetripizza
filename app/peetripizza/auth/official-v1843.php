@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v18.44 — owner: «надо сделать чтобы работало, тесто заказываем через приложение» + real bonuses.
+ * Peetri Pizza v18.45 — owner: «надо сделать чтобы работало, тесто заказываем через приложение» + real bonuses.
  * Shared helpers for the two things we now SEND to peetripizza.ee, each behind its own per-pizzeria switch
  * (OFF until the owner turns it on after one real test):
  *   dough → POST https://peetripizza.ee/api/internal-orders {items:[{product_id,quantity}]}   (official kitchen app, x-session-id)
@@ -20,12 +20,31 @@ function pp1843_switches(int $loc): array {
     return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true];
 }
 function pp1843_set_switch(int $loc,string $what,bool $on): bool {
-    if(!in_array($what,['dough','bonus'],true))return false;
-    $dir=pp1843_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
-    $s=pp1843_switches($loc);$s[$what]=$on;$s['changed_at']=date(DATE_ATOM);
-    $f=$dir.'/official-switch-v1843-'.$loc.'.json';$tmp=$f.'.'.bin2hex(random_bytes(6)).'.tmp';
-    if(@file_put_contents($tmp,json_encode($s))===false||!@rename($tmp,$f)){@unlink($tmp);return false;}
-    @chmod($f,0600);return true;
+    if($loc<1||!in_array($what,['dough','bonus'],true))return false;
+    $dir=pp1843_dir();
+    if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
+    $lock=@fopen($dir.'/official-switch-v1843-'.$loc.'.lock','c');
+    if(!$lock||!flock($lock,LOCK_EX)){if(is_resource($lock))fclose($lock);return false;}
+    $tmp='';
+    try {
+        $s=pp1843_switches($loc);
+        $s[$what]=$on;
+        $s['changed_at']=date(DATE_ATOM);
+        $json=json_encode($s,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+        $f=$dir.'/official-switch-v1843-'.$loc.'.json';
+        $tmp=$f.'.'.bin2hex(random_bytes(8)).'.tmp';
+        $n=@file_put_contents($tmp,$json,LOCK_EX);
+        if($n!==strlen($json)||!@rename($tmp,$f)){@unlink($tmp);return false;}
+        @chmod($f,0600);
+        @chmod($dir.'/official-switch-v1843-'.$loc.'.lock',0600);
+        return true;
+    } catch(Throwable $e) {
+        if($tmp!=='')@unlink($tmp);
+        return false;
+    } finally {
+        flock($lock,LOCK_UN);
+        fclose($lock);
+    }
 }
 
 /** One HTTPS call to peetripizza.ee. Returns [httpCode, decodedJson|null, curlErrorNo]. */
@@ -34,7 +53,7 @@ function pp1843_call(string $method,string $path,array $headers=[],?array $body=
     $h=curl_init('https://peetripizza.ee'.$path);
     $hd=array_merge(['Accept: application/json'],$headers);
     $opt=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>12,
-          CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchen/18.43'];
+          CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchen/18.45'];
     if($method==='POST'){
         $opt[CURLOPT_POST]=true;
         if($body!==null){$opt[CURLOPT_POSTFIELDS]=json_encode($body,JSON_UNESCAPED_UNICODE);$hd[]='Content-Type: application/json';}
