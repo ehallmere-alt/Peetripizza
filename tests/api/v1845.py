@@ -6,8 +6,9 @@ WEB=A+'/web/d1/d2/peetripizza'
 PD=WEB+'/private_data'
 # The preceding legacy battery intentionally exercises failed logins; reset only its local test throttle before multi-session tests.
 login_guard=os.path.join(tempfile.gettempdir(),'pp-login-'+hashlib.sha256(b'peetri-login:127.0.0.1').hexdigest()+'.json')
-try:os.unlink(login_guard)
-except FileNotFoundError:pass
+for throttle in __import__('glob').glob(os.path.join(tempfile.gettempdir(),'pp-login-*.json')):
+    try:os.unlink(throttle)
+    except FileNotFoundError:pass
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 opener=urllib.request.build_opener(NoRedirect)
@@ -41,7 +42,7 @@ def login(jar):
     m=re.search(r'name="csrf" value="([^"]+)"',html or '')
     if not m:raise SystemExit('FAIL login CSRF missing')
     code,_=req('','POST',{'csrf':m.group(1),'pizzeria_id':'65','password':'right-pass'},ctype='form',raw=True,jar=jar)
-    if code!=303:raise SystemExit('FAIL pizzeria login '+str(code)+' '+str(html)[:240])
+    if code!=303:raise SystemExit('FAIL pizzeria login '+str(code)+' '+re.sub(r'<[^>]+>',' ',str(html))[:500])
     code,html=req('',raw=True,jar=jar)
     m=re.search(r'name="pp-wait-csrf" content="([^"]+)"',html or '')
     if not m:raise SystemExit('FAIL dashboard CSRF missing')
