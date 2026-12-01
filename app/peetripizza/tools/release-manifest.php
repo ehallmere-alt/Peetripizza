@@ -75,7 +75,7 @@ return [
     'assets/boonused-menu-v1775.js' => '1f10ec594de99d91ffe6d6e055b8ee33b11c4e2f13cd2bfb1b9e5f8994b7f7e0',
     'assets/boonused-qr-v1776.js' => '1156528852ded8bf34a51253bf258aaf77acf4b5a6bf0b9053abe8b5d2d5ed0b',
     'assets/boonused-v1843.css' => '6222365dd922dd01a44cb6fdc9170cf1468710b231dac6d7c51ce3786ce4f379',
-    'assets/boonused-v1843.js' => 'afdc256e279f214460c0f11e70d44e571da750e407b1f3b82228c85344f99abe',
+    'assets/boonused-v1843.js' => 'b0b90f1d4163fac592c8cad98de137c16f308035c57ef56d2eea10d6295b8635',
     'assets/boot-v170.js' => 'c9327bd31803a961a360b8dd9f7076b0988806334163128f40cbe0105ff77722',
     'assets/card-v177.css' => '063e0b207d9652408d5b08afaf89a032c6290cf5cf0ae709da5e764fa61c42f7',
     'assets/card-v1834.css' => '88cade00535142ec09d08b20bd308980f49bcd6ef90b10493e539892c44c010d',
