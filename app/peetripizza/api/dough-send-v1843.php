@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v18.43 — send a saved dough order to Peetri Pizza (the same request the official kitchen app makes):
+ * Peetri Pizza v18.45 — safely send a saved dough order to Peetri Pizza (the same request the official kitchen app makes):
  *   POST https://peetripizza.ee/api/internal-orders  {"items":[{"product_id":"kylmutatud","quantity":2}]}
  * GET                      → {ok, enabled}
  * POST {action:"switch",on} → turn sending on/off for this pizzeria (OFF by default)
@@ -14,12 +14,22 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 function pp1843d_reply(int $code,array $b): never {http_response_code($code);echo json_encode($b,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
+function pp1843d_save_rows(string $file,array $rows): bool {
+    $json=json_encode($rows,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE|JSON_PRETTY_PRINT);
+    if(!is_string($json))return false;
+    $tmp=$file.'.'.bin2hex(random_bytes(8)).'.tmp';
+    $n=@file_put_contents($tmp,$json,LOCK_EX);
+    if($n!==strlen($json)||!@rename($tmp,$file)){@unlink($tmp);return false;}
+    @chmod($file,0600);return true;
+}
 
 $loc=$_SESSION['pp_pizzeria']??null;$id=is_array($loc)?(int)($loc['id']??0):0;
 if($id<1)pp1843d_reply(403,['ok'=>false,'error'=>'pizzeria_required']);
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if($method==='GET')pp1843d_reply(200,['ok'=>true,'enabled'=>pp1843_switches($id)['dough'],'order_day'=>in_array((int)(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('N'),[1,3,5],true),'order_days'=>'E, K, R']);
 if($method!=='POST')pp1843d_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
+if((int)($_SERVER['CONTENT_LENGTH']??0)>8192)pp1843d_reply(413,['ok'=>false,'error'=>'too_large']);
+if(!preg_match('~^application/json(?:\\s*;|\\s*$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))pp1843d_reply(415,['ok'=>false,'error'=>'json_required']);
 if(!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))pp1843d_reply(403,['ok'=>false,'error'=>'invalid_csrf']);
 $in=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($in))pp1843d_reply(422,['ok'=>false,'error'=>'invalid_request']);
@@ -49,30 +59,49 @@ if(!is_array($rows)||!array_is_list($rows))pp1843d_reply(404,['ok'=>false,'error
 $idx=null;foreach($rows as $i=>$r){if(is_array($r)&&($r['id']??'')===$oid){$idx=$i;break;}}
 if($idx===null)pp1843d_reply(404,['ok'=>false,'error'=>'not_found']);
 $row=$rows[$idx];
-if(!empty($row['site_sent_at']))pp1843d_reply(409,['ok'=>false,'error'=>'already_sent','site_sent_at'=>$row['site_sent_at']]);
+if(!empty($row['site_sent_at'])||($row['site_status']??'')==='sent')pp1843d_reply(409,['ok'=>false,'error'=>'already_sent','site_sent_at'=>$row['site_sent_at']??null]);
+if(in_array(($row['site_status']??''),['sending','unknown'],true))pp1843d_reply(409,['ok'=>false,'error'=>'result_unknown','state'=>$row['site_status']]);
+if(!in_array((string)($row['status']??''),['Tellitud','Salvestatud'],true))pp1843d_reply(409,['ok'=>false,'error'=>'order_not_sendable']);
 $tz=new DateTimeZone('Europe/Tallinn');$now=new DateTimeImmutable('now',$tz);
+$testMode=PHP_SAPI==='cli-server'&&getenv('PP1843_TEST_MODE')==='1'&&in_array($_SERVER['REMOTE_ADDR']??'', ['127.0.0.1','::1'],true);
 try{$created=(new DateTimeImmutable((string)($row['created_at']??'')))->setTimezone($tz);}catch(Throwable $e){$created=null;}
-if(!in_array((int)$now->format('N'),[1,3,5],true))pp1843d_reply(409,['ok'=>false,'error'=>'not_order_day']); // owner 30.11: «Заказываем только в пндл среду и пятницу»
-if(!$created||$now->getTimestamp()-$created->getTimestamp()>900)pp1843d_reply(409,['ok'=>false,'error'=>'too_old']); // only a just-saved order
+if(!$testMode&&!in_array((int)$now->format('N'),[1,3,5],true))pp1843d_reply(409,['ok'=>false,'error'=>'not_order_day']);
+$age=$created?$now->getTimestamp()-$created->getTimestamp():null;
+if(!$created||$age<0||(!$testMode&&$age>900))pp1843d_reply(409,['ok'=>false,'error'=>'too_old']);
 $items=[];
 foreach((array)($row['items']??[]) as $it){
     if(!is_array($it))continue;$k=(string)($it['key']??'');$q=(int)($it['packages']??0);
     if(!isset($map[$k])||$q<1||$q>200)continue;
-    if($k==='chilled'&&$now->format('H:i')>='15:05')pp1843d_reply(422,['ok'=>false,'error'=>'after_cutoff_chilled']);
+    if(!$testMode&&$k==='chilled'&&$now->format('H:i')>='15:05')pp1843d_reply(422,['ok'=>false,'error'=>'after_cutoff_chilled']);
     $items[]=['product_id'=>$map[$k],'quantity'=>$q];
 }
 if(!$items)pp1843d_reply(422,['ok'=>false,'error'=>'nothing_to_send']);
 
-[$code,$j,$err]=pp1843_call('POST','/api/internal-orders',['x-session-id: '.$token],['items'=>$items]);
-$ok=!$err&&$code>=200&&$code<300;
+// Persist the attempt before the external POST. A crash or timeout must never make this order retryable.
+$rows[$idx]['site_status']='sending';
+$rows[$idx]['site_attempt_started_at']=$now->format(DATE_ATOM);
 $rows[$idx]['site_tries']=(int)($rows[$idx]['site_tries']??0)+1;
+unset($rows[$idx]['site_error']);
+if(!pp1843d_save_rows($file,$rows)){flock($lock,LOCK_UN);fclose($lock);pp1843d_reply(503,['ok'=>false,'error'=>'storage_write_failed']);}
+
+[$code,$j,$err]=pp1843_call('POST','/api/internal-orders',['x-session-id: '.$token],['items'=>$items]);
+$completed=new DateTimeImmutable('now',$tz);
+$ok=!$err&&$code>=200&&$code<300;
 if($ok){
-    $rows[$idx]['site_sent_at']=$now->format(DATE_ATOM);unset($rows[$idx]['site_error']);
-    $ev=is_array($rows[$idx]['history']??null)?$rows[$idx]['history']:[];$ev[]=['at'=>$now->format(DATE_ATOM),'action'=>'site_sent'];$rows[$idx]['history']=array_slice($ev,-30);
-}else $rows[$idx]['site_error']=$err?'network':('http_'.$code);
-$tmp=$file.'.'.bin2hex(random_bytes(8)).'.tmp';
-if(@file_put_contents($tmp,json_encode($rows,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE|JSON_PRETTY_PRINT),LOCK_EX)!==false&&@rename($tmp,$file))@chmod($file,0600);else @unlink($tmp);
-flock($lock,LOCK_UN);
-@unlink($dir.'/dough-site-'.$id.'.json'); // "Kodulehel tellitud täna" reads fresh next time
-if($ok)pp1843d_reply(200,['ok'=>true,'sent'=>$items,'site_sent_at'=>$now->format(DATE_ATOM)]);
-pp1843d_reply(502,['ok'=>false,'error'=>$err?'site_unreachable':'site_refused','http'=>$code,'message'=>pp1843_site_message($j)]);
+    $rows[$idx]['site_status']='sent';
+    $rows[$idx]['site_sent_at']=$completed->format(DATE_ATOM);
+    unset($rows[$idx]['site_error']);
+    $ev=is_array($rows[$idx]['history']??null)?$rows[$idx]['history']:[];
+    $ev[]=['at'=>$completed->format(DATE_ATOM),'action'=>'site_sent'];
+    $rows[$idx]['history']=array_slice($ev,-30);
+}else{
+    // A non-2xx response or transport error can still follow an upstream commit. Never retry automatically.
+    $rows[$idx]['site_status']='unknown';
+    $rows[$idx]['site_error']=$err?'network':('http_'.$code);
+}
+$saved=pp1843d_save_rows($file,$rows);
+flock($lock,LOCK_UN);fclose($lock);
+if(!$saved)pp1843d_reply(502,['ok'=>false,'error'=>'result_unknown','state'=>'sending']);
+@unlink($dir.'/dough-site-'.$id.'.json');
+if($ok)pp1843d_reply(200,['ok'=>true,'sent'=>$items,'site_sent_at'=>$completed->format(DATE_ATOM)]);
+pp1843d_reply(502,['ok'=>false,'error'=>'result_unknown','state'=>'unknown','http'=>$code]);

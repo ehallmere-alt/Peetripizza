@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.43 — owner: bonuses must WORK. Boonused QR page now does what the official bonus page does:
+/* Peetri Pizza v18.45 — guarded bonus operations. Boonused QR page now does what the official bonus page does:
  * scan the customer's QR (pp-customer:<id>) → name + balance → "Lisa lõigud" (pick a till receipt) / "Kasuta" (free pizzas on an open receipt).
  * Everything goes through api/bonus-v1843.php. Changes are OFF until switched on; every change asks first.
  * The old QR card (modules-v1769 / boonused-qr-v1776) is hidden, not removed. Nothing about the customer is saved on the tablet. */
@@ -9,9 +9,9 @@
  if(!box||!page)return;
  const API='api/bonus-v1843.php';
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
- const get=q=>fetch(API+'?'+q,{credentials:'same-origin',cache:'no-store'}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}});
- const post=b=>fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(b)}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}});
- const ERR={bonus_login_needed:'Boonuste konto pole ühendatud. Sisesta parool üleval.',not_found:'Klienti ei leitud.',invalid_customer:'See ei ole Peetri Pizza kliendi QR-kood.',changes_off:'Muutmine on välja lülitatud.',site_unreachable:'Peetri Pizza ei vasta.',site_refused:'Peetri Pizza ei võtnud vastu.',wrong_password:'Vale parool.',too_many_attempts:'Liiga palju katseid, proovi hiljem.'};
+ const get=q=>fetch(API+'?'+q,{credentials:'same-origin',cache:'no-store'}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}}).catch(()=>({ok:false,error:'site_unreachable'}));
+ const post=b=>fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(b)}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}}).catch(()=>({ok:false,error:b&&['earn','spend'].includes(b.action)?'operation_result_unknown':'site_unreachable'}));
+ const ERR={bonus_login_needed:'Boonuste konto pole ühendatud. Sisesta parool üleval.',not_found:'Klienti ei leitud.',invalid_customer:'See ei ole Peetri Pizza kliendi QR-kood.',changes_off:'Muutmine on välja lülitatud.',site_unreachable:'Peetri Pizza ei vasta.',site_refused:'Peetri Pizza ei võtnud vastu.',wrong_password:'Vale parool.',too_many_attempts:'Liiga palju katseid, proovi hiljem.',post_required:'Värskenda rakendust ja proovi uuesti.',invoice_state_mismatch:'Valitud tšekk ei ole selle toimingu jaoks õige staatusega.',invoice_already_used:'Seda tšekki on juba kasutatud.',insufficient_slices:'Kliendil pole nii palju lõike.',operation_already_recorded:'See toiming on juba registreeritud.',operation_result_unknown:'Toimingu tulemus pole kindel. Kontrolli Peetri Pizza boonussüsteemi enne uut katset.',operation_ledger_full:'Toimingute turvaline register on täis. Võta ühendust halduriga.'};
  const why=j=>(ERR[j&&j.error]||'Viga')+(j&&j.message?' ('+j.message+')':'');
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
  const money=v=>v==null?'':v.toFixed(2).replace('.',',')+' €';
@@ -22,6 +22,7 @@
   '<form id="pp1843b-login" hidden><input type="password" id="pp1843b-pw" autocomplete="current-password" placeholder="Pitsarestorani parool" maxlength="256"><button type="submit">Ühenda</button></form></div>'+
   '<div class="pp1843b-bar"><div><strong>Boonuste muutmine</strong><small id="pp1843b-swnote"></small></div><button type="button" id="pp1843b-sw" aria-pressed="false">Väljas</button></div>'+
   '<div class="pp1843b-scan"><button type="button" class="pp1843b-big" id="pp1843b-cam">◎ Skanni kliendi QR</button><button type="button" id="pp1843b-file">▣ QR pildilt</button><input type="file" id="pp1843b-fileinput" accept="image/*" hidden>'+
+  '<form id="pp1843b-manual" class="pp1843b-manual"><label for="pp1843b-manual-id">QR-kood või käsiskanner</label><input id="pp1843b-manual-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pp-customer:…" maxlength="160"><button type="submit">Leia klient</button></form>'+
   '<video id="pp1843b-video" playsinline muted hidden></video><p id="pp1843b-msg" role="status" aria-live="polite"></p></div>'+
   '<section id="pp1843b-customer" hidden></section>';
  box.prepend(root);
@@ -42,7 +43,7 @@
  function found(raw){const v=String(raw||'').trim();if(!v.startsWith('pp-customer:')){msg(ERR.invalid_customer,true);return false;}stopCam();openCustomer(v.slice(12));return true;}
  async function startCam(){
   if(stream){stopCam();return;}
-  if(!('BarcodeDetector' in window)){msg('See brauser ei loe QR-koodi kaameraga. Kasuta „QR pildilt”.',true);return;}
+  if(!('BarcodeDetector' in window)){msg('Selles brauseris pole QR-kaamera tuge. Kasuta käsiskannerit või sisesta QR-kood käsitsi.',true);return;}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval.',true);return;}
   const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').textContent='Peata kaamera';msg('Suuna kaamera kliendi QR-koodile.');
   const det=new BarcodeDetector({formats:['qr_code']});
@@ -51,14 +52,15 @@
  $('pp1843b-cam').addEventListener('click',startCam);
  $('pp1843b-file').addEventListener('click',()=>$('pp1843b-fileinput').click());
  $('pp1843b-fileinput').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  if(!('BarcodeDetector' in window)){msg('See brauser ei loe QR-koodi.',true);return;}
+  if(!('BarcodeDetector' in window)){msg('QR-pildi lugemine pole selles brauseris toetatud. Sisesta QR-kood käsitsi või kasuta käsiskannerit.',true);return;}
   try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(await createImageBitmap(f));if(!(r[0]&&found(r[0].rawValue)))msg('QR-koodi ei leitud. Proovi selgemat pilti.',true);}catch(_){msg('Pilti ei saanud lugeda.',true);}});
+ $('pp1843b-manual').addEventListener('submit',e=>{e.preventDefault();const input=$('pp1843b-manual-id');const raw=input.value.trim();if(found(raw))input.value='';else input.focus();});
  new MutationObserver(()=>{if(!page.classList.contains('active'))stopCam();}).observe(page,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();});
 
  /* ---------- customer ---------- */
  async function openCustomer(id){
-  msg('Laen kliendi andmeid…');const j=await get('a=customer&id='+encodeURIComponent(id));
+  msg('Laen kliendi andmeid…');const j=await post({action:'customer',id});
   if(!j||!j.ok){msg(why(j),true);if(j&&j.error==='bonus_login_needed'){connected=false;paintConn();}return;}
   cust={id,name:j.name,balance:j.balance,pizzas:j.pizzas,per:j.per_pizza||10};msg('');renderCustomer();loadInvoices();
  }

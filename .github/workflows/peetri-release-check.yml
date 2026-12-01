@@ -7,12 +7,14 @@ on:
       - 'app/peetripizza/**'
       - 'patches/**'
       - '.github/workflows/peetri-release-check.yml'
+      - 'tests/api/**'
   push:
     branches: [main]
     paths:
       - 'app/peetripizza/**'
       - 'patches/**'
       - '.github/workflows/peetri-release-check.yml'
+      - 'tests/api/**'
 
 permissions:
   contents: read
@@ -20,7 +22,7 @@ permissions:
 jobs:
   release-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -76,3 +78,21 @@ jobs:
           if errors:
               raise SystemExit(1)
           PY
+
+      - name: Run isolated API regression suites (mock upstream only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -m | grep -qi '^curl$'
+          bash -n tests/api/setup.sh
+          python3 -m py_compile tests/api/battery.py tests/api/v1844.py tests/api/v1845.py
+          php -l tests/api/switch-worker.php
+          php -l tests/api/session-worker.php
+          php -l tests/api/upstream.php
+          php -l tests/api/upstream-v1844.php
+          bash tests/api/setup.sh app/peetripizza
+          cleanup() { pkill -f '^php -S 127[.]0[.]0[.]1:809[789]' || true; }
+          trap cleanup EXIT
+          python3 tests/api/battery.py
+          python3 tests/api/v1844.py
+          python3 tests/api/v1845.py

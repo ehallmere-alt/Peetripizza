@@ -1,10 +1,20 @@
 #!/usr/bin/env bash
-# usage: setup.sh <release dir>  -> serves copy on :8097 (no fake session) with upstream faked on :8098
-set -e; A="$(cd "$(dirname "$0")" && pwd)"; SRC="$1"
-pkill -f "^php -S 127[.]0[.]0[.]1:809[78]" || true
-W="$A/web/d1/d2"; rm -rf "$A/web"; mkdir -p "$W"; cp -r "$SRC" "$W/peetripizza"; mkdir -p "$W/peetripizza/private_data"
-grep -rl "https://peetripizza.ee/api/" "$W/peetripizza/api" "$W/peetripizza/auth" | xargs sed -i 's#https://peetripizza.ee/api/#http://127.0.0.1:8098/api/#g'
+# usage: setup.sh <release dir> -> isolated app :8097, mock router :8098, legacy mock :8099
+set -euo pipefail
+A="$(cd "$(dirname "$0")" && pwd)"
+SRC="$1"
+pkill -f "^php -S 127[.]0[.]0[.]1:809[789]" || true
+W="$A/web/d1/d2"
+rm -rf "$A/web"
+rm -f "$A/internal-orders.json" "$A/bonus-ops.json"
+mkdir -p "$W"
+cp -r "$SRC" "$W/peetripizza"
+mkdir -p "$W/peetripizza/private_data"
+# Replace the entire upstream origin inside the copied app. No production host is contacted.
+grep -rl "https://peetripizza.ee" "$W/peetripizza/api" "$W/peetripizza/auth" | xargs -r sed -i 's#https://peetripizza.ee#http://127.0.0.1:8098#g'
 echo ok > "$A/mode.txt"
-(cd "$A" && nohup php -S 127.0.0.1:8098 upstream.php >"$A/up.log" 2>&1 &)
-(nohup php -S 127.0.0.1:8097 -t "$W" >"$A/web.log" 2>&1 &)
-sleep 1; echo "web=$W"
+(cd "$A" && nohup php -S 127.0.0.1:8099 upstream.php >"$A/legacy-up.log" 2>&1 &)
+(cd "$A" && nohup php -S 127.0.0.1:8098 upstream-v1844.php >"$A/up.log" 2>&1 &)
+(PHP_CLI_SERVER_WORKERS=4 PP1843_TEST_MODE=1 nohup php -S 127.0.0.1:8097 -t "$W" >"$A/web.log" 2>&1 &)
+sleep 1
+echo "web=$W"
