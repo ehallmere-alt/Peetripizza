@@ -22,6 +22,7 @@
   '<form id="pp1843b-login" hidden><input type="password" id="pp1843b-pw" autocomplete="current-password" placeholder="Pitsarestorani parool" maxlength="256"><button type="submit">Ühenda</button></form></div>'+
   '<div class="pp1843b-bar"><div><strong>Boonuste muutmine</strong><small id="pp1843b-swnote"></small></div><button type="button" id="pp1843b-sw" aria-pressed="false">Väljas</button></div>'+
   '<div class="pp1843b-scan"><button type="button" class="pp1843b-big" id="pp1843b-cam">◎ Skanni kliendi QR</button><button type="button" id="pp1843b-file">▣ QR pildilt</button><input type="file" id="pp1843b-fileinput" accept="image/*" hidden>'+
+  '<form id="pp1843b-manual" class="pp1843b-manual"><label for="pp1843b-manual-id">QR-kood või käsiskanner</label><input id="pp1843b-manual-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pp-customer:…" maxlength="160"><button type="submit">Leia klient</button></form>'+
   '<video id="pp1843b-video" playsinline muted hidden></video><p id="pp1843b-msg" role="status" aria-live="polite"></p></div>'+
   '<section id="pp1843b-customer" hidden></section>';
  box.prepend(root);
