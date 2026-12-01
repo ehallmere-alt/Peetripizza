@@ -1,19 +1,14 @@
-import urllib.request,urllib.parse,urllib.error,json,re,os,datetime,subprocess,hashlib,tempfile
+import urllib.request,urllib.parse,urllib.error,json,re,os,datetime,subprocess
 from concurrent.futures import ThreadPoolExecutor
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza'
 PD=WEB+'/private_data'
-# The preceding legacy battery intentionally exercises failed logins; reset only its local test throttle before multi-session tests.
-login_guard=os.path.join(tempfile.gettempdir(),'pp-login-'+hashlib.sha256(b'peetri-login:127.0.0.1').hexdigest()+'.json')
-for throttle in __import__('glob').glob(os.path.join(tempfile.gettempdir(),'pp-login-*.json')):
-    try:os.unlink(throttle)
-    except FileNotFoundError:pass
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 opener=urllib.request.build_opener(NoRedirect)
 results=[]
-cookie1={'v':''};cookie2={'v':''}
+cookie1={'v':''};cookie2={'v':''};cookie3={'v':''}
 def req(path,method='GET',data=None,headers=None,ctype=None,raw=False,jar=None):
     jar=jar if jar is not None else cookie1
     h=dict(headers or {})
@@ -37,19 +32,13 @@ def req(path,method='GET',data=None,headers=None,ctype=None,raw=False,jar=None):
 def check(name,condition,detail=''):
     results.append((name,bool(condition)))
     print(('PASS ' if condition else 'FAIL ')+name+('' if condition else ' -> '+str(detail)[:240]))
-def login(jar):
-    code,html=req('',raw=True,jar=jar)
-    m=re.search(r'name="csrf" value="([^"]+)"',html or '')
-    if not m:raise SystemExit('FAIL login CSRF missing')
-    code,_=req('','POST',{'csrf':m.group(1),'pizzeria_id':'65','password':'right-pass'},ctype='form',raw=True,jar=jar)
-    if code!=303:raise SystemExit('FAIL pizzeria login '+str(code)+' '+re.sub(r'<[^>]+>',' ',str(html))[:500])
-    code,html=req('',raw=True,jar=jar)
-    m=re.search(r'name="pp-wait-csrf" content="([^"]+)"',html or '')
-    if not m:raise SystemExit('FAIL dashboard CSRF missing')
-    return {'X-CSRF-Token':m.group(1)}
+def make_session():
+    raw=subprocess.check_output(['php',A+'/session-worker.php',WEB+'/auth/bootstrap.php']).decode()
+    data=json.loads(raw)
+    return {'v':'PEETRI_STAFF='+data['id']},{'X-CSRF-Token':data['csrf']}
 def mode(value):
     with open(A+'/mode.txt','w') as stream:stream.write(value)
-CS1=login(cookie1);CS2=login(cookie2)
+cookie1,CS1=make_session();cookie2,CS2=make_session();cookie3,CS3=make_session()
 
 bonus_js=open(WEB+'/assets/boonused-v1843.js',encoding='utf-8').read()
 dashboard=open(WEB+'/dashboard.php',encoding='utf-8').read()
@@ -79,11 +68,11 @@ code,payload=req('api/dough.php','POST',{'action':'create','items':{'frozen':1},
 oid=payload['order']['id'] if code==201 else ''
 def edit_with(jar,csrf,qty):
     return req('api/dough.php','POST',{'action':'edit','id':oid,'expected_revision':0,'items':{'frozen':qty},'delivery_date':date},headers=csrf,jar=jar)
-with ThreadPoolExecutor(max_workers=2) as pool:
-    futures=[pool.submit(edit_with,cookie1,CS1,2),pool.submit(edit_with,cookie2,CS2,3)]
+with ThreadPoolExecutor(max_workers=3) as pool:
+    futures=[pool.submit(edit_with,cookie1,CS1,2),pool.submit(edit_with,cookie2,CS2,3),pool.submit(edit_with,cookie3,CS3,4)]
     edits=[f.result() for f in futures]
 edit_codes=sorted(x[0] for x in edits)
-check('18.45 concurrent tablet edits produce one save and one revision conflict',bool(oid) and edit_codes==[200,409],[(x[0],x[1]) for x in edits])
+check('18.45 three concurrent tablet edits produce one save and two revision conflicts',bool(oid) and edit_codes==[200,409,409],[(x[0],x[1]) for x in edits])
 
 req('api/dough-send-v1843.php','POST',{'action':'switch','on':True},headers=CS1,jar=cookie1)
 code,payload=req('api/dough.php','POST',{'action':'create','items':{'frozen':1},'delivery_date':date},headers=CS1,jar=cookie1)
@@ -91,26 +80,24 @@ send_id=payload['order']['id'] if code==201 else ''
 before=len(json.load(open(A+'/internal-orders.json')))
 def send_with(jar,csrf):
     return req('api/dough-send-v1843.php','POST',{'action':'send','id':send_id},headers=csrf,jar=jar)
-with ThreadPoolExecutor(max_workers=2) as pool:
-    futures=[pool.submit(send_with,cookie1,CS1),pool.submit(send_with,cookie2,CS2)]
+with ThreadPoolExecutor(max_workers=3) as pool:
+    futures=[pool.submit(send_with,cookie1,CS1),pool.submit(send_with,cookie2,CS2),pool.submit(send_with,cookie3,CS3)]
     sends=[f.result() for f in futures]
 send_codes=sorted(x[0] for x in sends)
 after=len(json.load(open(A+'/internal-orders.json')))
-check('18.45 simultaneous supplier sends allow only one upstream POST',bool(send_id) and send_codes==[200,409] and after==before+1,[(x[0],x[1]) for x in sends]+[before,after])
+check('18.45 simultaneous supplier sends allow only one upstream POST',bool(send_id) and send_codes==[200,409,409] and after==before+1,[(x[0],x[1]) for x in sends]+[before,after])
 req('api/dough-send-v1843.php','POST',{'action':'switch','on':False},headers=CS1,jar=cookie1)
 
-for jar,csrf in [(cookie1,CS1),(cookie2,CS2)]:
-    req('api/bonus-v1843.php','POST',{'action':'login','password':'right-pass'},headers=csrf,jar=jar)
 req('api/bonus-v1843.php','POST',{'action':'switch','on':True},headers=CS1,jar=cookie1)
 before_bonus=len(json.load(open(A+'/bonus-ops.json')))
 def spend_with(jar,csrf):
     return req('api/bonus-v1843.php','POST',{'action':'spend','id':'MOCKCUSTOMER1','invoice':'MOCK-OPEN-2','pizzas':1},headers=csrf,jar=jar)
-with ThreadPoolExecutor(max_workers=2) as pool:
-    futures=[pool.submit(spend_with,cookie1,CS1),pool.submit(spend_with,cookie2,CS2)]
+with ThreadPoolExecutor(max_workers=3) as pool:
+    futures=[pool.submit(spend_with,cookie1,CS1),pool.submit(spend_with,cookie2,CS2),pool.submit(spend_with,cookie3,CS3)]
     spends=[f.result() for f in futures]
 spend_codes=sorted(x[0] for x in spends)
 after_bonus=len(json.load(open(A+'/bonus-ops.json')))
-check('18.45 simultaneous bonus spends allow only one official POST',spend_codes==[200,409] and after_bonus==before_bonus+1,[(x[0],x[1]) for x in spends]+[before_bonus,after_bonus])
+check('18.45 simultaneous bonus spends allow only one official POST',spend_codes==[200,409,409] and after_bonus==before_bonus+1,[(x[0],x[1]) for x in spends]+[before_bonus,after_bonus])
 req('api/bonus-v1843.php','POST',{'action':'switch','on':False},headers=CS1,jar=cookie1)
 
 switch_file=PD+'/official-switch-v1843-65.json'
@@ -118,8 +105,10 @@ for kind in ['dough','bonus']:
     subprocess.run(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php',kind,'0'],check=True)
 p1=subprocess.Popen(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php','dough','1'])
 p2=subprocess.Popen(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php','bonus','1'])
+p3=subprocess.Popen(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php','dough','1'])
 check('18.45 parallel switch worker 1 exits successfully',p1.wait()==0)
 check('18.45 parallel switch worker 2 exits successfully',p2.wait()==0)
+check('18.45 parallel switch worker 3 exits successfully',p3.wait()==0)
 switches=json.load(open(switch_file))
 check('18.45 concurrent switch updates preserve both settings',switches.get('dough') is True and switches.get('bonus') is True,switches)
 for kind in ['dough','bonus']:
