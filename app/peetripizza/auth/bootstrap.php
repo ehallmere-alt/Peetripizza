@@ -85,7 +85,8 @@ function pp_locations(): array {
         $name=$item['name']??null;
         if($id&&$id>0&&is_string($name)&&$name!==''&&(function_exists('mb_strlen')?mb_strlen($name,'UTF-8'):strlen($name))<100)$safe[]=['id'=>$id,'name'=>$name];
     }
-    return $safe;
+    // v18.46: pizzerias the owner added / hid / renamed in Omaniku keskus (private_data/owner-locations-v1847.json)
+    return function_exists('pp1847_apply_overrides')?pp1847_apply_overrides($safe):$safe;
 }
 function pp_upstream_login(int $id,string $password): ?string {
     // v17.5: remember WHY a login failed (wrong password vs. peetripizza.ee unreachable) for a clearer message.
@@ -103,3 +104,4 @@ function pp_upstream_login(int $id,string $password): ?string {
     return is_string($token)&&strlen($token)>=12&&strlen($token)<=512?$token:null;
 }
 require_once __DIR__.'/remember-v1846.php';
+require_once __DIR__.'/owner-v1847.php';
