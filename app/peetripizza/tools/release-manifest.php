@@ -2,7 +2,7 @@
 /** Auto-generated 18.46.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '120f512480a3c4fa53840ac749a4474f5f458f5b9a6cc1b1056d0d9a67845ea4',
-    'CHANGELOG.md' => '73969e849aff2aae871aaa4cbd8627a37296b5242e7d82fb057ff28cbf040dd4',
+    'CHANGELOG.md' => '2a2d702c4b8f1e6d082f2ac79925009d8f5359e7ce83f75931e1007f9bf18264',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -278,8 +278,8 @@ return [
     'assets/settings-cleanup-v1782.js' => 'd2cc4d40a81c193530400e44d1e88a5cc341f95969696910fa69d2bb86dd2256',
     'assets/settings-pro-v1795.css' => '1b302196718b3fa816335b077f8b69343f63353a9d7647e75bce02fd5aa923a4',
     'assets/settings-v169.css' => '8b2a876abc2495d06fc241190f1738ebddfb2381794debf480d3d45d8b972db2',
-    'assets/settings-v1846.css' => 'daee924ceb4b293e5fe7c16eb1143a8233dcc6fb101499e1294fd118454c1b12',
-    'assets/settings-v1846.js' => 'f3e1a76b13923733eab0e4dd98057521f86e261b0c660bd98dc0516cbc7cca21',
+    'assets/settings-v1846.css' => '71b67714cc1e43c00381f7387e5002de6a5b74dcbde3291b824445b3fd0a0ff7',
+    'assets/settings-v1846.js' => 'e6c89025c25dc47035327784c4e675a9c8d2b8953601cecde317802cd4066d75',
     'assets/shift-v1828.css' => 'c207dbba624f0f5ad08b2a66b7386a3fd7e72f75c163f18d7048e989d61ea620',
     'assets/shift-v1828.js' => '7cc4db29aa43429afe38c3ac625c67d37e257a90ae64ceb7ff3e381a5aa0b68d',
     'assets/site-sync-v1833.css' => '0f3d875e186a3b6435fe9d597bf47c7bd95d4587802dcc54f573b69bdeed3044',
@@ -317,7 +317,7 @@ return [
     'auth/remember-v1846.php' => '85beb68afd0205e7ad7db6342272b5630d9cdfbf0f15ac5315d4ed21d2b86e62',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
-    'dashboard.php' => '947e852f4aa53a3823adf2709459c89b628d4b10bfb4ce60e0053cabfe4a3d1c',
+    'dashboard.php' => '58422e2a3d2da16adfb3890bad717a7a8a673d2a7f5280726b0f22832eadf23b',
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
     'dough.php' => 'c70630050a75daa0cc53cce58b29283ae61f2004fefeeb95b8b066e67ae50bde',
     'health-v1795.php' => '8ec6ac7c7f2fdef52ecd42080bc8d4ab46dc37b9c853f9da568f896df6c6fc97',

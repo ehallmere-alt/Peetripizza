@@ -85,6 +85,16 @@
   sec.querySelector('input[name="csrf"]').value=csrf;
   panel.append(sec);
  }
+ /* ---------- Menu (owner 05.12): pizzeria name at the top, no footer, clear "Logi välja" button ---------- */
+ function drawer(){
+  const head=document.querySelector('#drawer .drawer-header');if(!head)return;
+  if(!$('pp1846-place')){
+   const name=(document.querySelector('meta[name="pp-location-name"]')?.content||document.querySelector('meta[name="pp-location-label"]')?.content||'').trim();
+   if(name){const d=document.createElement('div');d.id='pp1846-place';d.innerHTML='<small>Pitseeria</small><strong></strong>';d.querySelector('strong').textContent=name;const close=$('closeDrawer');close?close.before(d):head.append(d);}
+  }
+  const out=document.querySelector('#drawer .logout-form button');
+  if(out&&!out.dataset.pp1846){out.dataset.pp1846='1';out.classList.add('pp1846-logout');out.innerHTML=ICON.out+'<span>Logi välja</span>';}
+ }
  /* ---------- Same icons on Seaded buttons ---------- */
  function icons(root){
   for(const b of (root||document).querySelectorAll('#settingsPage button, #settingsPage a.secondary')){
@@ -96,10 +106,10 @@
   }
  }
  let busy=false,timer=0;
- function apply(){if(busy)return;busy=true;try{printerRole();exclusive();device();icons();paintRole();}catch(_){}finally{setTimeout(()=>{busy=false},0);}}
+ function apply(){if(busy)return;busy=true;try{drawer();printerRole();exclusive();device();icons();paintRole();}catch(_){}finally{setTimeout(()=>{busy=false},0);}}
  function start(){
   const page=$('settingsPage');if(!page){setTimeout(start,500);return;}
-  apply();
+  apply();setTimeout(apply,1500);
   new MutationObserver(()=>{if(busy)return;clearTimeout(timer);timer=setTimeout(apply,200);}).observe(page,{childList:true,subtree:true,characterData:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
