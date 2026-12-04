@@ -3,7 +3,7 @@ declare(strict_types=1);
 /*
  * Peetri Pizza v18.46 — Omaniku keskus helpers (owner 05.12: «как следить за пиццериями, добавлять новые»).
  * - Owner password: only a hash, in peetri_owner_auth.php OUTSIDE the web folder (next to peetri_staff_auth.php).
- *   Set it once over SSH: php tools/owner-password.php  (the password is asked, hidden).
+ *   Set it once over SSH: php tools/omanik-seadista.php  (the password is asked, hidden).
  * - Pizzeria list changes made by the owner (add / hide / rename) live in private_data/owner-locations-v1847.json and are
  *   applied on top of peetri_locations.php. Nothing here writes to peetripizza.ee.
  */

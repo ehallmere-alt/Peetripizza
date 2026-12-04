@@ -6,7 +6,7 @@ declare(strict_types=1);
  *  Kodulehel — what is switched off on peetripizza.ee for each pizzeria (public list, read-only).
  *  Aruanne   — last 7 days per pizzeria vs the 7 days before.
  *  Pitseeriad— add / hide / rename pizzerias on the login screen (private_data/owner-locations-v1847.json), no SSH.
- * Own owner password (tools/owner-password.php). Reads only files the kitchen tablets already write; no customer data.
+ * Own owner password (tools/omanik-seadista.php). Reads only files the kitchen tablets already write; no customer data.
  * Nothing is sent to peetripizza.ee.
  */
 require_once __DIR__.'/auth/bootstrap.php';
@@ -67,7 +67,7 @@ $eur=static fn(?int $c):string=>$c===null?'—':number_format($c/100,2,',',' ').
   <h1>Omaniku keskus</h1>
   <p>Kõik pitseeriad ühel lehel. Ainult omanikule.</p>
   <?php if(!$hasPassword): ?>
-   <div class="msg warn"><b>Parool on veel määramata.</b> Käivita serveris SSH-is üks kord:<br><code>cd peetripizza && php tools/owner-password.php</code></div>
+   <div class="msg warn"><b>Parool on veel määramata.</b> Käivita serveris SSH-is üks kord:<br><code>cd peetripizza && php tools/omanik-seadista.php</code></div>
   <?php else: ?>
    <?php if($msg): ?><div class="msg<?= $bad?' bad':'' ?>" role="alert"><?= $e($msg) ?></div><?php endif; ?>
    <form method="post" class="loginform"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-login">

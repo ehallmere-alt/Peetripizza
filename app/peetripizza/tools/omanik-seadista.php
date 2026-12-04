@@ -1,5 +1,5 @@
 <?php
-// v18.46 CLI only: set the Omaniku keskus password. Usage over SSH:  php tools/owner-password.php
+// v18.46 CLI only: set the Omaniku keskus password. Usage over SSH:  php tools/omanik-seadista.php
 // The password is asked (hidden) and only its hash is saved, outside the web folder (peetri_owner_auth.php).
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') {http_response_code(404);exit;}

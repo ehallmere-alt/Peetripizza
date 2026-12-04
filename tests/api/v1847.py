@@ -29,7 +29,7 @@ if os.path.exists(AUTH):os.remove(AUTH)
 for f in glob.glob(PD+'/owner-locations-v1847.json'):os.remove(f)
 jar={}
 c,html,_=req(jar,'omanik.php')
-check('no owner password yet -> says how to set it, no data',c==200 and 'owner-password.php' in html and 'Punktid' not in html,c)
+check('no owner password yet -> says how to set it, no data',c==200 and 'omanik-seadista.php' in html and 'Punktid' not in html,c)
 subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_export(["hash"=>password_hash("omanik-test-123",PASSWORD_DEFAULT)],true).";");',AUTH],check=True)
 c,html,_=req(jar,'omanik.php')
 check('owner page asks for the password',c==200 and 'name="password"' in html and 'Nädala aruanne' not in html,c)
