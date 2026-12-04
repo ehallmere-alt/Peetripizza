@@ -1,0 +1,37 @@
+/* Peetri Pizza v18.46 — Seaded in order + same icons everywhere. Hides only, nothing removed from the page. */
+
+/* 1. Short explanation under every setting again (17.54 hid all of them) */
+html body #settingsPage#settingsPage :is(.pp163-setting-row,.settingsrow,.pp164-flow-option) small{display:block!important;margin-top:3px;font-size:13px;line-height:1.35;font-weight:500;color:#5e6b63;max-width:56ch}
+
+/* 2. Printer: the role choice replaces the two old role switches (they stay in the page, hidden) */
+html body #settingsPage#settingsPage .settingsrow:has(#pp1822-station),
+html body #settingsPage#settingsPage .settingsrow:has(#pp1822-hub){display:none!important}
+html body #settingsPage .pp1846-role-row{flex-wrap:wrap;gap:12px}
+.pp1846-seg{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border:1px solid #d6e2da;border-radius:14px;background:#f4f8f5}
+.pp1846-seg button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:#28463a;font:inherit;font-weight:750;font-size:15px;cursor:pointer}
+.pp1846-seg button.on{background:#1d6b40;color:#fff}
+@media(max-width:700px){.pp1846-seg{width:100%}.pp1846-seg button{flex:1 1 100%;justify-content:flex-start}}
+
+/* 3. Töökoha seadistus: no duplicate sound switch (it lives in the Heli tab). "Tellimuse tekst" stays: it is the only visible place for it. */
+html body #shift-setup .shift-check{display:none!important}
+
+/* 4. Süsteem: Toimingute kontroll (18.45) was hidden by an old 17.19 rule; "See seade" card */
+html body #settingsPage#settingsPage #pp1845-operations:not(.pp1721-off){display:grid!important}
+html body #settingsPage .pp1846-card{margin:18px 0;padding:16px;border:1px solid #d9e1db;border-radius:14px;background:#fff;display:grid;gap:4px}
+html body #settingsPage .pp1846-card h3{font-size:19px;margin:0 0 4px}
+html body #settingsPage .pp1846-card.pp1721-off{display:none!important}
+html body #settingsPage .pp1846-card form{margin:0}
+
+/* 5. Icons: one size, one line style, vertically centred */
+.pp1846-ic{width:18px;height:18px;flex:none;display:inline-block;vertical-align:-3px}
+html body #settingsPage button.pp1846-has-ic,html body #settingsPage .pp1846-out,html body #pp1843b-cam,html body #pp1843b-file{display:inline-flex!important;align-items:center;justify-content:center;gap:8px}
+html body #pp1843b-cam .pp1846-ic{width:20px;height:20px}
+/* Menu: "Seaded" had its own bigger mask icon without the box (18.29); same box as the other items now */
+html body #drawer [data-page="settings"]>span:first-child{-webkit-mask:none!important;mask:none!important;font-size:inherit!important;width:30px!important;height:30px!important;flex:0 0 30px!important;background:#f1f5f2!important;color:inherit;border-radius:8px}
+html body #drawer [data-page="settings"].active>span:first-child{background:#d1ebdb!important}
+html body #drawer [data-page="settings"]>span:first-child svg{display:block!important;width:17px!important;height:17px!important}
+/* Seaded section titles: no glyph box on one title only */
+html body #settingsPage .pp163-pref-title .pp163-pref-symbol{display:none!important}
+html body #shift-setup .shift-controls{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:flex-end!important}
+html body #shift-setup .shift-controls>*{flex:1 1 200px!important;min-width:0!important;margin:0!important}
+html body #shift-setup .shift-controls select{width:100%!important;max-width:100%!important}
