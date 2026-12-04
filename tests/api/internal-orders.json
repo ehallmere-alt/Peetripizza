@@ -1,0 +1,26 @@
+[
+    {
+        "items": [
+            {
+                "product_id": "kylmutatud",
+                "quantity": 2
+            }
+        ]
+    },
+    {
+        "items": [
+            {
+                "product_id": "kylmutatud",
+                "quantity": 1
+            }
+        ]
+    },
+    {
+        "items": [
+            {
+                "product_id": "kylmutatud",
+                "quantity": 1
+            }
+        ]
+    }
+]

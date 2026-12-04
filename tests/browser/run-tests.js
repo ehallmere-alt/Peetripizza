@@ -631,7 +631,8 @@ await test('v17.17 allergy: "allergia", "ilma …" and gluteenivaba marked red o
  await p.evaluate(o=>window.PPPrint169.printManual({id:o.id,number:o.number,created:Date.now(),note:o.note,items:o.items}),o1);
  await p.waitForFunction(()=>window.__printed.length===1,null,{timeout:5000});
  const html=await p.evaluate(()=>window.__printed[0]);
- assert(/class="allergy"[^>]*>⚠[^<]*PÄHKLIALLERGIA|class="allergy"[^>]*>⚠[^<]*pähkliallergia/i.test(html)&&/ilma sibulata/i.test(html),'ticket has no allergy line');
+ // 18.32 ticket wording: "ALLERGIA: pähkliallergia, ilma sibulata" (was "⚠ PÄHKLIALLERGIA")
+ assert(/class="allergy"[^>]*>(?:⚠|ALLERGIA:)[^<]*pähkliallergia/i.test(html)&&/ilma sibulata/i.test(html),'ticket has no allergy line: '+(html.match(/class="allergy"[^<]*/)||['none'])[0]);
  // a kept card (unchanged data) keeps its marks after the next poll
  await p.waitForTimeout(11000);
  assert(await p.evaluate(()=>document.querySelectorAll('#ordersPage mark.pp1717').length>=3),'marks lost after poll');

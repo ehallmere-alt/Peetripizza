@@ -1,0 +1,22 @@
+[
+    {
+        "action": "earn",
+        "invoice": "MOCK-CLOSED-1",
+        "customer": "MOCKCUSTOMER1"
+    },
+    {
+        "action": "spend",
+        "invoice": "MOCK-OPEN-1",
+        "customer": "MOCKCUSTOMER1"
+    },
+    {
+        "action": "earn",
+        "invoice": "MOCK-CLOSED-AMBIG",
+        "customer": "MOCKCUSTOMER1"
+    },
+    {
+        "action": "spend",
+        "invoice": "MOCK-OPEN-2",
+        "customer": "MOCKCUSTOMER1"
+    }
+]

@@ -1,0 +1,19 @@
+/* Peetri Pizza v18.46 — Köögi juhend: language switch EST / РУС / ENG. */
+.pp1846-lang{display:inline-flex;padding:4px;gap:4px;border-radius:14px;background:rgba(255,255,255,.12)}
+.tools .pp1846-lang a{min-height:40px;padding:0 14px;border-radius:10px;background:transparent;color:#cfe5d8;font-size:15px;letter-spacing:.03em}
+.tools .pp1846-lang a[aria-current="true"]{background:#fff;color:#0f3d2a}
+@media print{.pp1846-lang{display:none}}
+@media(max-width:560px){.tools{width:100%}.tools .pp1846-lang{width:100%}.tools .pp1846-lang a{flex:1}}
+html body .fix th{white-space:normal;width:36%}
+/* RU/EN texts are longer: still one A4 page when printed */
+@media print{
+ html body{font-size:11px}
+ html body .oc .note,html body .legend dd,html body .fix td,html body .check li{font-size:11px;line-height:1.3}
+ html body .box{padding:8px 10px}
+ html body .box h3{font-size:13px;margin:0 0 4px}
+ html body .grid2{gap:8px;margin-top:10px}
+ html body .flow{margin-top:10px}
+ html body .check li{margin:2px 0}
+ html body .fix th,html body .fix td{padding:3px 4px}
+ html body .legend{row-gap:3px}
+}

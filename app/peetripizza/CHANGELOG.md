@@ -1,5 +1,14 @@
 # Changelog
 
+## 18.46.0 — 2026-12-04 (login remembered, login on every screen, Köögi juhend in 3 languages)
+- Owner: "Логин должен запоминаться! А то постоянно приходится переходить". Two causes fixed:
+  1. When the peetripizza.ee session expired, the red bar "Sessioon aegus → Logi sisse" opened `./?aegus=1`, but our own login was still alive, so the dashboard came back and the bar too: a loop, only "Logi välja" helped. Now `?aegus=1` really opens the login form (or logs in again quietly, see 2).
+  2. New "Jäta see seade meelde" on the login form (on by default). The pizzeria password is kept only encrypted (AES-256-GCM) in `private_data/remember/`; the key comes from a random token that lives only in this device's cookie `PEETRI_REMEMBER` (HttpOnly, Secure, SameSite=Strict, 90 days since last use). If our session ends, the device is logged in again on the next request; if peetripizza.ee says the session expired, `api/live.php` logs in again in the background and reads once more. At most one background login per 15 s (after a failure: per minute). A changed password forgets the device. "Logi välja" deletes the cookie and the server file. `auth/remember-v1846.php`, small hooks in `auth/bootstrap.php`, `index.php`, `api/live.php`.
+- Owner: "Логин экран супер чтобы все было на всех экранах". `assets/login-v1846.css`: big tappable remember row, bigger card on large screens (office computer), landscape phones get a compact header and the form starts at the top.
+- Owner: "Juhend сделаем на супер чтобы всем было понятно". Köögi juhend in Estonian, Russian and English (EST / РУС / ENG at the top, the device remembers the choice); button names stay Estonian like on the screen. New lines: allergy red frame, remember device, what to do on "Sessioon aegus". Still one A4 page in every language. `juhend-text-v1846.php`, `assets/juhend-v1846.js/.css`.
+- Tests: `tests/api/v1846.py` (18 checks, mock upstream only). Browser test for the allergy line on the ticket updated to the 18.32 wording "ALLERGIA: …" (the ticket itself was right).
+- Not changed: kitchen screen, LIVE read-only, timers, print, dough and bonus switches (still OFF).
+
 ## 18.45.0 — 2026-12-01 (technical hardening across kitchen tablets)
 - Supplier dough submission and bonus writes use durable pre-flight state, no automatic retries after ambiguous results, bounded JSON requests and CSRF validation. Failed browser network responses are shown as uncertain, not as confirmed failures.
 - Per-pizzeria integration switches use a lock around read-modify-write, preventing one tablet from overwriting the other switch changed by another tablet.
