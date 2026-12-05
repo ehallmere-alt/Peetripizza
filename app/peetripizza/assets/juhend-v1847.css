@@ -1,0 +1,28 @@
+/* Peetri Pizza v18.47 — Köögi juhend: pizza labels as they look on the card (owner: «добавь плашки»). */
+.pp1847-chips{margin-top:20px}
+.pp1847-chiplist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 14px}
+.pp1847-chiplist li{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;line-height:1.25}
+.pp1847-c{flex:0 0 auto;display:inline-grid;place-items:center;min-width:48px;min-height:28px;padding:3px 8px;border-radius:8px;font-weight:900;font-size:14px;letter-spacing:.02em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pp1847-c.g{background:var(--green,#17693a);color:#fff}
+.pp1847-c.fit{max-width:86px;font-size:10px;line-height:1.1;text-transform:uppercase;text-align:center;white-space:normal}
+.pp1847-c.a{background:var(--amber,#ffd35a);color:#3d2c00;font-size:11px}
+.pp1847-t{min-width:0;overflow-wrap:break-word;hyphens:auto}
+@media(max-width:1100px){.pp1847-chiplist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.pp1847-chiplist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ html body .pp1847-chips{margin-top:6px;padding:5px 9px}
+ html body .pp1847-chips h3{margin:0 0 3px}
+ html body .pp1847-chiplist{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 6px}
+ html body .pp1847-chiplist li{font-size:9px;line-height:1.15;gap:4px}
+ html body .pp1847-c{min-width:30px;min-height:15px;padding:1px 4px;font-size:9.5px;border-radius:5px}
+ html body .pp1847-c.fit{font-size:6.5px;max-width:52px}
+ html body .pp1847-c.a{font-size:7.5px}
+ /* make room for the labels row: tighter step cards and lists */
+ html body .flow .oc{padding:7px 9px}
+ html body .flow h2{margin-bottom:4px}
+ html body .grid2{margin-top:6px}
+ /* Russian text is the longest: a bit smaller so it stays on one A4 page */
+ html body[data-lang="ru"] .legend dd,html body[data-lang="ru"] .fix td,html body[data-lang="ru"] .fix th,html body[data-lang="ru"] .check li,html body[data-lang="ru"] .legend.menu dt{font-size:10px;line-height:1.22}
+ html body[data-lang="ru"] .check li{margin:1px 0}
+ html body[data-lang="ru"] .fix th,html body[data-lang="ru"] .fix td{padding:2px 4px}
+}

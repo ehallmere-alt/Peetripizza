@@ -65,6 +65,15 @@ check('hidden pizzeria can not log in',c==200 and 'Vali seadistatud pitseeria' i
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'show','id':'65'})
 c,html,_=req({},'')
 check('"Näita jälle" brings it back',re.search(r'value="65"',html),'')
+# 18.47: the message after a change comes from a fixed list, free text in the address is not shown
+c,html,_=req(jar,'omanik.php?v=pitseeriad&ok='+urllib.parse.quote('Helista kohe 5555 5555'))
+check('free text in ?ok= is not shown',c==200 and 'Helista kohe' not in html,c)
+c,html,_=req(jar,'omanik.php?v=pitseeriad&ok=hide')
+check('known ?ok= code shows its fixed message',c==200 and 'Peidetud sisselogimise nimekirjast.' in html,c)
+# 18.47: juhend shows the pizza labels in every language
+for lg,word in (('et','väike õhuke'),('ru','маленькая тонкая'),('en','small thin')):
+    c,html,_=req({},'juhend.php?lang='+lg)
+    check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'GLUTEENIVABA' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html,c)
 # lock
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
 c,html,_=req(jar,'omanik.php?v=aruanne')

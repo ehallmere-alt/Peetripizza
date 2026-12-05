@@ -74,6 +74,8 @@ function pp1846_remembered(): bool {return pp1846_token()!==null&&is_file(pp1846
 function pp1846_relogin(bool $fresh_session): ?string {
     $m=pp1846_load();if($m===null)return null;
     $now=time();$rec=$m['rec'];
+    // v18.47: the owner hid this pizzeria in Omaniku keskus -> a remembered tablet must not log in again either.
+    if(function_exists('pp1847_overrides')&&in_array($m['pid'],pp1847_overrides()['hidden'],true)){pp1846_forget();return null;}
     // Never hammer peetripizza.ee: after a failed try wait a minute, after a good one 15 s.
     if($now-(int)($rec['fail_at']??0)<PP1846_RELOGIN_GAP||$now-(int)($rec['ok_at']??0)<15)return null;
     $token=pp_upstream_login($m['pid'],$m['password']);

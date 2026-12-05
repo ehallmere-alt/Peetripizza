@@ -34,6 +34,7 @@ $hasPassword=pp1847_owner_hash()!==null;
 $view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','kodulehel','aruanne','pitseeriad'],true))$view='punktid';
 
 // Pizzerias tab: add / hide / show / rename
+const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Peidetud sisselogimise nimekirjast.','show'=>'Jälle nähtav.','renamed'=>'Nimi muudetud.','restored'=>'Algne nimi taastatud.'];
 if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['add','hide','show','rename'],true)){
     $o=pp1847_overrides();$id=(int)($_POST['id']??0);$a=(string)$_POST['action'];
     if($id>0){
@@ -43,9 +44,11 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['add','hide','show','r
         if($a==='rename'){$n=trim(preg_replace('/\s+/u',' ',(string)($_POST['name']??''))??'');if($n===''){unset($o['names'][$id]);$msg='Algne nimi taastatud.';}else{$o['names'][$id]=mb_substr($n,0,60,'UTF-8');$msg='Nimi muudetud.';}}
         if(!pp1847_save_overrides($o)){$msg='Ei saanud salvestada (private_data).';$bad=true;}
     }
-    header('Location: omanik.php?v=pitseeriad&ok='.rawurlencode($bad?'':$msg),true,303);exit;
+    // v18.47: only a fixed code goes in the address (no free text from the URL is shown on the page)
+    $code=$bad?'':array_search($msg,PP1847_OK,true);
+    header('Location: omanik.php?v=pitseeriad'.(is_string($code)?'&ok='.$code:''),true,303);exit;
 }
-if(isset($_GET['ok'])&&$_GET['ok']!=='')$msg=mb_substr((string)$_GET['ok'],0,80,'UTF-8');
+if(isset($_GET['ok'])&&is_string($_GET['ok'])&&isset(PP1847_OK[$_GET['ok']]))$msg=PP1847_OK[$_GET['ok']];
 
 $now=time();
 $ago=static function(?int $s):string{if($s===null)return '—';if($s<90)return 'just nüüd';if($s<3600)return round($s/60).' min tagasi';if($s<172800)return round($s/3600).' h tagasi';return round($s/86400).' p tagasi';};

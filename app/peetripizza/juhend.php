@@ -4,7 +4,8 @@ declare(strict_types=1);
    v18.43 owner: «Köögi juhend сделай информативнее и понятнее» → real button names (Alusta valmistamist, Valmis, Üle antud),
    shift-start checklist, how to read a card, menu pages, "if something is wrong" table. Still one A4 page.
    v18.46 owner: «Juhend сделаем на супер чтобы всем было понятно» → same sheet in Estonian, Russian and English
-   (?lang=et|ru|en, the device remembers the choice). Button names stay in Estonian, as on the screen. */
+   (?lang=et|ru|en, the device remembers the choice). Button names stay in Estonian, as on the screen.
+   v18.47 owner: «В juhend добавь плашки (võ, sõ, vp, sp, juustuäär, pere õ, pere panni, väike/suur täistera, gluteenivaba)». */
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
@@ -25,6 +26,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
 <title><?= $e('title') ?> · Peetri Pizza</title>
 <link rel="stylesheet" href="assets/juhend-v1834.css?v=18.43.0">
 <link rel="stylesheet" href="assets/juhend-v1846.css?v=18.46.0">
+<link rel="stylesheet" href="assets/juhend-v1847.css?v=18.46.0">
 <script src="assets/juhend-v1834.js?v=18.34.0" defer></script>
 <script src="assets/juhend-v1846.js?v=18.46.0" defer></script>
 </head>
@@ -70,6 +72,11 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <h2><i>✓</i> <?= $e('c4') ?></h2>
       <div class="oc ghost"><?= $e('undo') ?></div>
     </div>
+  </section>
+
+  <section class="box pp1847-chips" aria-labelledby="pp1847-chips-h">
+    <h3 id="pp1847-chips-h"><?= $e('h_chips') ?></h3>
+    <ul class="pp1847-chiplist"><?php foreach($t['chips'] as [$label,$kind,$text]): ?><li><span class="pp1847-c <?= $kind ?>"><?= $label ?></span><span class="pp1847-t"><?= $text ?></span></li><?php endforeach; ?></ul>
   </section>
 
   <div class="grid2">

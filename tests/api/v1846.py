@@ -95,4 +95,15 @@ jar5={'PEETRI_REMEMBER':jar4['PEETRI_REMEMBER']}
 c,html,_=req(jar5,'')
 check('site down -> login form, device still remembered',c==200 and 'name="password"' in html and glob.glob(PD+'/remember/*.json'),c)
 mode('ok')
+# 18.47: the owner hid the pizzeria -> a remembered tablet does not log in again and is forgotten
+for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
+mode('ok');jh={};before=set(glob.glob(PD+'/remember/*.json'))
+(c,_,_),_=login(jh,True);time_passes();mine=set(glob.glob(PD+'/remember/*.json'))-before
+OV=PD+'/owner-locations-v1847.json'
+json.dump({'added':[],'hidden':[65],'names':{}},open(OV,'w'))
+jh2={'PEETRI_REMEMBER':jh.get('PEETRI_REMEMBER','')}
+c,html,_=req(jh2,'')
+check('hidden pizzeria: remembered tablet gets the login form',c==200 and 'name="password"' in html,c)
+check('hidden pizzeria: its remember file deleted',len(mine)==1 and not any(os.path.exists(f) for f in mine),mine)
+os.remove(OV)
 print(f'\n{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)

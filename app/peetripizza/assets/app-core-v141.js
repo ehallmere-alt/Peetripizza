@@ -215,6 +215,7 @@ function pp178Parse(raw){
    if(/^(extra|double|topelt|lisa|more)$/.test(low)){mods.push(['JUUST','warn']);continue;}
    if(/^(light|less|vähe|vähem)$/.test(low)){mods.push(['VÄHEM JUUSTU','warn']);continue;}
   }
+  if(/^põhi$/i.test(label)&&/glut|gluteen/i.test(low)){mods.push(['GLUTEENIVABA','warn']);continue;} // v18.47 owner: gluten-free dough as its own yellow chip
   if(/^põhi$/i.test(label)){if(fit&&code)continue;mods.push([fit?'TÄISTERA':(words[low]||val)+' põhi','info']);continue;} // v17.55: whole grain is in the badge // v17.34: owner calls whole grain dough "Fitlap"
   if(/^äär$/i.test(label)){mods.push([/^(cheese|juust|juustu)\b/i.test(low)?'Juustuäär':val.charAt(0).toUpperCase()+val.slice(1),'warn']);continue;} // v18.20 owner: site sends "Äär: Cheese" = juustuäär // v17.35: "Äär: juustuäär" -> "Juustuäär"
   if(/^pakend$/i.test(label)){mods.push([/brand|bränd/i.test(val)?'Brändikarp':'Pakend: '+val,/brand|bränd/i.test(val)?'info pp1760-brand':'info']);continue;}

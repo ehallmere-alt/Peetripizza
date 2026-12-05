@@ -4,6 +4,8 @@ declare(strict_types=1);
    Fixed strings only; <b> and <span class="k"> are intended markup. */
 return [
 'et'=>[
+ 'h_chips'=>'Pitsa märgid kaardil',
+ 'chips'=>[['VÕ','g','väike õhuke'],['SÕ','g','suur õhuke'],['VP','g','väike panni'],['SP','g','suur panni'],['Pere Õ','g','pere õhuke'],['Pere P','g','pere panni'],['Väike täistera','g fit','väike täistera'],['Suur täistera','g fit','suur täistera'],['JUUSTUÄÄR','a','juustuga äär'],['GLUTEENIVABA','a','gluteenivaba põhi']],
  'title'=>'Köögi juhend',
  'lead'=>'Tellimus käib läbi kolme nupu: <b>Alusta valmistamist</b> → <b>Valmis</b> → <b>Üle antud</b>.',
  'back'=>'← Tagasi','print'=>'⎙ Prindi',
@@ -48,6 +50,8 @@ return [
  'foot'=>'<b>NB:</b> Valmis, Üle antud, Otsas ja ooteaeg jäävad meie köögirakendusse, Peetri Pizza saidil need ei muutu. Peetri Pizzale lähevad ainult taignatellimus ja boonused.',
 ],
 'ru'=>[
+ 'h_chips'=>'Плашки на карточке',
+ 'chips'=>[['VÕ','g','маленькая тонкая'],['SÕ','g','большая тонкая'],['VP','g','маленькая панни (толстая)'],['SP','g','большая панни (толстая)'],['Pere Õ','g','семейная тонкая'],['Pere P','g','семейная панни'],['Väike täistera','g fit','маленькая из цельного зерна'],['Suur täistera','g fit','большая из цельного зерна'],['JUUSTUÄÄR','a','сырный бортик'],['GLUTEENIVABA','a','тесто без глютена']],
  'title'=>'Памятка для кухни',
  'lead'=>'Каждый заказ проходит три кнопки: <b>Alusta valmistamist</b> (начать) → <b>Valmis</b> (готово) → <b>Üle antud</b> (выдан).',
  'back'=>'← Назад','print'=>'⎙ Печать',
@@ -92,6 +96,8 @@ return [
  'foot'=>'<b>Важно:</b> Valmis, Üle antud, Otsas и время ожидания хранятся в нашем кухонном приложении, на сайте Peetri Pizza они не меняются. В Peetri Pizza уходят только заказ теста и бонусы.',
 ],
 'en'=>[
+ 'h_chips'=>'Pizza labels on the card',
+ 'chips'=>[['VÕ','g','small thin'],['SÕ','g','large thin'],['VP','g','small pan (thick)'],['SP','g','large pan (thick)'],['Pere Õ','g','family thin'],['Pere P','g','family pan'],['Väike täistera','g fit','small whole grain'],['Suur täistera','g fit','large whole grain'],['JUUSTUÄÄR','a','cheese crust'],['GLUTEENIVABA','a','gluten-free base']],
  'title'=>'Kitchen guide',
  'lead'=>'Every order goes through three buttons: <b>Alusta valmistamist</b> (start) → <b>Valmis</b> (ready) → <b>Üle antud</b> (handed over).',
  'back'=>'← Back','print'=>'⎙ Print',
