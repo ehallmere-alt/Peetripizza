@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.46.2 — 2026-12-05 (no double ticket from the kitchen computer)
+- From old PR #53 (not merged, too old for the current code): when the kitchen computer printed a ticket but its "done" answer was lost (Wi-Fi blip), the queue sent the same ticket again after 90 s, up to 3 times. Now the kitchen computer repeats "done" every 5 s for about a minute, so the server hears it before 90 s. A ticket that really was not printed still comes again. `assets/print-hub-v1822.js` only, server queue unchanged.
+- Not changed: LIVE read-only, timers, tablet print, dough and bonus switches (still OFF).
+
 ## 18.46.1 — 2026-12-05 (fixes after 18.46.0)
 - Owner: "В настройках звук прыгает, кнопка не нажимается". Seaded and the 18.28 sound layer kept rewriting the "Proovi heli" button text (about 3 times a second), so the page jumped and taps were lost. `assets/settings-v1846.js` now leaves text that another script owns alone and writes the role hint only when it changed.
 - Owner: "Половину начинок на эстонском половина на англ". The site sends removed toppings in English ("Pineapple", "Sweet pepper"). `api/live-normalize-v150.php` turns topping names into Estonian: first the site's own topping catalog by id, then a fixed list (Pineapple → Ananass, Sweet pepper → Paprika, Onion → Sibul …). Removed toppings do show on the card as red "− Ananass" chips (the 18.46.0 note "site does not send removed toppings" was wrong).
