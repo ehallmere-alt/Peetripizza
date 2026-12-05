@@ -50,3 +50,7 @@
  html body .top{padding-top:8px;padding-bottom:8px}
  html body .pp1847-c.rim small{font-size:6px;padding:0 2px}
 }
+
+/* 18.46.1 owner «Тут добавь какую-нибудь пиццу»: a pizza line on the example cards (flow 1-2-3) */
+.oc .pp18461-pz{margin:8px 0 2px;padding:6px 0;border-top:1px solid #e3e9e5}
+@media print{html body .oc .pp18461-pz{margin:2px 0 0;padding:2px 0}html body .oc .pp18461-pz .q,html body .oc .pp18461-pz .n{font-size:10px}html body .oc .pp18461-pz .pp1847-c{font-size:9px;padding:1px 5px;min-width:0;min-height:0}}

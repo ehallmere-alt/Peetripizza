@@ -6,6 +6,7 @@
 - Owner: "gluteini vaba сделай без Suur". Card chip and column heads say just "Gluteenivaba"; Köögi juhend too.
 - Owner: "когда открываешь статистику цифры за день 0". Statistika loaded today's numbers only once when the app started; now it loads again when the page is opened (and at most once a minute while open). `assets/statistics-pro-v1800.js`.
 - Owner: "Вместо демо сделай offline". The visible word DEMO is OFFLINE now (OFFLINE | LIVE switch, Seaded, Statistika); the example orders lost "(DEMO)" and "DEMO-1" (new storage key `pp-demo-showcase-v18461`). Only text, the mode itself works as before. `assets/offline-v18461.js`.
+- Owner: "Тут добавь какую-нибудь пиццу". Köögi juhend: the example cards 1-2-3 (Mari #12) show a pizza line "1× SP Pepperoni" like on the real card. Still one A4 page in ET/RU/EN.
 - Owner: "А где главный центр". Omaniku keskus is now also its own line in the menu, under Halduskeskus.
 - Owner: "Сделай карточки ровнее, понятнее, компактнее, принт тоже как-то не на месте". `assets/card-v18461.css`: the customer name is never cut with "…" or broken inside a word, number and phone go under it; print button sits right next to Valmis in one row (also on the phone); phone: the timer stays top right, smaller, no empty gap (card about a quarter shorter). Delivery address without ", Эстония/Estonia/Eesti" at the end (`assets/card-v1834.js`).
 - Not changed: LIVE read-only, timers, print, dough and bonus switches (still OFF).

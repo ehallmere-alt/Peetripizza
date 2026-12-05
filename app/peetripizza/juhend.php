@@ -48,6 +48,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <h2><i>1</i> <?= $e('c1') ?></h2>
       <div class="oc new">
         <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer"><small>JÄÄNUD</small><strong>18 min</strong></div></div>
+        <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">▶ Alusta valmistamist</div>
         <div class="note"><?= $e('n1') ?></div>
       </div>
@@ -56,6 +57,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <h2><i>2</i> <?= $e('c2') ?></h2>
       <div class="oc">
         <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer"><small>JÄÄNUD</small><strong>9 min</strong></div></div>
+        <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">✓ Valmis</div>
         <div class="note"><?= $e('n2') ?></div>
       </div>
@@ -64,6 +66,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <h2><i>3</i> <?= $e('c3') ?></h2>
       <div class="oc">
         <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer ok"><small>VALMIS</small><strong>19:45</strong></div></div>
+        <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">✓ Üle antud</div>
         <div class="note"><?= $e('n3') ?></div>
       </div>
