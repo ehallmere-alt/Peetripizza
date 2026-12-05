@@ -4,6 +4,8 @@ declare(strict_types=1);
    Fixed strings only; <b> and <span class="k"> are intended markup. */
 return [
 'et'=>[
+ 'ex_h'=>'Näited',
+ 'ex'=>['kaks väikest panni Margheritat, peale lisajuust','suur õhuke Pepperoni, pepperoni kaks korda juurde','suur panni Peetri Pizza juustuäärega, ilma sibulata','pere õhuke Mafioso','suur täisterapõhjaga Fit Lap Kanaga','väike õhuke Margherita gluteenivabal põhjal'],
  'h_chips'=>'Pitsa märgid kaardil',
  'chips'=>[['VÕ','g','väike õhuke'],['SÕ','g','suur õhuke'],['VP','g','väike panni'],['SP','g','suur panni'],['Pere Õ','g','pere õhuke'],['Pere P','g','pere panni'],['Väike täistera','g fit','väike täistera'],['Suur täistera','g fit','suur täistera'],['JUUSTUÄÄR','a','juustuga äär'],['GLUTEENIVABA','a','gluteenivaba põhi']],
  'title'=>'Köögi juhend',
@@ -26,7 +28,7 @@ return [
  'h_card'=>'Kuidas kaarti lugeda',
  'l_size'=>'Pitsa suurus. Ees arv: mitu tükki (2×).',
  'l_plus'=>'Lisa peale. 2x = kaks korda.',
- 'l_minus'=>'Jäta ära.',
+ 'l_minus'=>'Jäta ära (ilma).',
  'l_amber'=>'Juustuäär, teine juust või kaste.',
  'l_allergy'=>'Punane raam: allergia või „ilma …” kommentaaris. <b>Loe kommentaar läbi!</b>',
  'l_bag'=>'Pane kotti enne Valmis.',
@@ -50,6 +52,8 @@ return [
  'foot'=>'<b>NB:</b> Valmis, Üle antud, Otsas ja ooteaeg jäävad meie köögirakendusse, Peetri Pizza saidil need ei muutu. Peetri Pizzale lähevad ainult taignatellimus ja boonused.',
 ],
 'ru'=>[
+ 'ex_h'=>'Примеры',
+ 'ex'=>['две маленькие панни Margherita, сверху ещё сыр','большая тонкая Pepperoni, пепперони добавить дважды','большая панни Peetri Pizza с сырным бортиком, без лука','семейная тонкая Mafioso','большая цельнозерновая Fit Lap Kanaga','маленькая тонкая Margherita на тесте без глютена'],
  'h_chips'=>'Плашки на карточке',
  'chips'=>[['VÕ','g','маленькая тонкая'],['SÕ','g','большая тонкая'],['VP','g','маленькая панни (толстая)'],['SP','g','большая панни (толстая)'],['Pere Õ','g','семейная тонкая'],['Pere P','g','семейная панни'],['Väike täistera','g fit','маленькая из цельного зерна'],['Suur täistera','g fit','большая из цельного зерна'],['JUUSTUÄÄR','a','сырный бортик'],['GLUTEENIVABA','a','тесто без глютена']],
  'title'=>'Памятка для кухни',
@@ -72,7 +76,7 @@ return [
  'h_card'=>'Как читать карточку',
  'l_size'=>'Размер пиццы. Число впереди: сколько штук (2×).',
  'l_plus'=>'Добавить сверху. 2x = двойная порция.',
- 'l_minus'=>'Убрать (ILMA = без).',
+ 'l_minus'=>'Убрать, без этого.',
  'l_amber'=>'Сырный бортик, другой сыр или другой соус.',
  'l_allergy'=>'Красная рамка: аллергия или «ilma …» (без …) в комментарии. <b>Прочитай комментарий!</b>',
  'l_bag'=>'Соусы и напитки — в пакет до нажатия Valmis.',
@@ -96,6 +100,8 @@ return [
  'foot'=>'<b>Важно:</b> Valmis, Üle antud, Otsas и время ожидания хранятся в нашем кухонном приложении, на сайте Peetri Pizza они не меняются. В Peetri Pizza уходят только заказ теста и бонусы.',
 ],
 'en'=>[
+ 'ex_h'=>'Examples',
+ 'ex'=>['two small pan Margheritas, extra cheese on top','large thin Pepperoni, pepperoni added twice','large pan Peetri Pizza with cheese crust, no onion','family thin Mafioso','large whole grain Fit Lap Kanaga','small thin Margherita on gluten-free base'],
  'h_chips'=>'Pizza labels on the card',
  'chips'=>[['VÕ','g','small thin'],['SÕ','g','large thin'],['VP','g','small pan (thick)'],['SP','g','large pan (thick)'],['Pere Õ','g','family thin'],['Pere P','g','family pan'],['Väike täistera','g fit','small whole grain'],['Suur täistera','g fit','large whole grain'],['JUUSTUÄÄR','a','cheese crust'],['GLUTEENIVABA','a','gluten-free base']],
  'title'=>'Kitchen guide',
@@ -118,7 +124,7 @@ return [
  'h_card'=>'How to read a card',
  'l_size'=>'Pizza size. Number in front: how many (2×).',
  'l_plus'=>'Add on top. 2x = double.',
- 'l_minus'=>'Leave out (ILMA = without).',
+ 'l_minus'=>'Leave out.',
  'l_amber'=>'Cheese crust, other cheese or other sauce.',
  'l_allergy'=>'Red frame: allergy or “ilma …” (without …) in the comment. <b>Read the comment!</b>',
  'l_bag'=>'Sauces and drinks go in the bag before Valmis.',

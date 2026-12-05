@@ -7,6 +7,17 @@
 .pp1847-c.fit{max-width:86px;font-size:10px;line-height:1.1;text-transform:uppercase;text-align:center;white-space:normal}
 .pp1847-c.a{background:var(--amber,#ffd35a);color:#3d2c00;font-size:11px}
 .pp1847-t{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.pp1847-exh{margin:12px 0 6px;font-size:15px}
+.pp1847-ex{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.pp1847-ex li{display:flex;flex-direction:column;gap:3px;background:#fff;border-radius:10px;padding:7px 9px;min-width:0}
+.pp1847-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.pp1847-line .q{font-size:15px}
+.pp1847-line .n{font-size:15px}
+.pp1847-ex .pp1847-t{font-size:12.5px;color:#4b5a51;line-height:1.25}
+.pp1847-c.rim{flex-direction:column;line-height:1.05}
+.pp1847-c.rim small{display:block;margin-top:2px;padding:1px 4px;border-radius:4px;background:var(--amber,#ffd35a);color:#3d2c00;font-size:8px;letter-spacing:.03em}
+.pp1847-ex .plus,.pp1847-ex .minus{font-size:12px}
+@media(max-width:760px){.pp1847-ex{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){.pp1847-chiplist{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.pp1847-chiplist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{
@@ -22,7 +33,20 @@
  html body .flow h2{margin-bottom:4px}
  html body .grid2{margin-top:6px}
  /* Russian text is the longest: a bit smaller so it stays on one A4 page */
- html body[data-lang="ru"] .legend dd,html body[data-lang="ru"] .fix td,html body[data-lang="ru"] .fix th,html body[data-lang="ru"] .check li,html body[data-lang="ru"] .legend.menu dt{font-size:10px;line-height:1.22}
+ html body[data-lang="ru"] .legend dd,html body[data-lang="ru"] .fix td,html body[data-lang="ru"] .fix th,html body[data-lang="ru"] .check li,html body[data-lang="ru"] .legend.menu dt{font-size:10px;line-height:1.16}
  html body[data-lang="ru"] .check li{margin:1px 0}
  html body[data-lang="ru"] .fix th,html body[data-lang="ru"] .fix td{padding:2px 4px}
+ html body .pp1847-exh{margin:4px 0 2px;font-size:10px}
+ html body .pp1847-ex{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px}
+ html body .pp1847-ex li{padding:2px 5px;gap:1px;border-radius:5px}
+ html body .pp1847-line{gap:3px}
+ html body .pp1847-line .q,html body .pp1847-line .n{font-size:9.5px}
+ html body .pp1847-ex .pp1847-t{font-size:8.5px;line-height:1.15}
+ html body .pp1847-ex .plus,html body .pp1847-ex .minus{font-size:8px;padding:0 4px}
+ /* the examples row needs room: all languages a bit tighter in print */
+ html body .legend dd,html body .fix td,html body .fix th,html body .check li,html body .legend.menu dt,html body .oc .note{font-size:10px;line-height:1.22}
+ html body .check li{margin:1px 0}
+ html body .fix th,html body .fix td{padding:2px 4px}
+ html body .top{padding-top:8px;padding-bottom:8px}
+ html body .pp1847-c.rim small{font-size:6px;padding:0 2px}
 }

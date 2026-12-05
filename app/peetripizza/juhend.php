@@ -77,6 +77,17 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
   <section class="box pp1847-chips" aria-labelledby="pp1847-chips-h">
     <h3 id="pp1847-chips-h"><?= $e('h_chips') ?></h3>
     <ul class="pp1847-chiplist"><?php foreach($t['chips'] as [$label,$kind,$text]): ?><li><span class="pp1847-c <?= $kind ?>"><?= $label ?></span><span class="pp1847-t"><?= $text ?></span></li><?php endforeach; ?></ul>
+    <?php // v18.46 owner: «Добавь примеры пицц тоже» — pizza lines as they look on the card (fixed strings, no input)
+    $EX=[
+      ['2×','VP','g','Margherita','<span class="plus">+ Juust</span>'],
+      ['1×','SÕ','g','Pepperoni','<span class="plus">+ 2x Pepperoni</span>'],
+      ['1×','SP<small>JUUSTUÄÄR</small>','g rim','Peetri Pizza','<span class="minus">− sibul</span>'],
+      ['1×','Pere Õ','g','Mafioso',''],
+      ['1×','Suur täistera','g fit','Fit Lap Kanaga',''],
+      ['1×','VÕ','g','Margherita','<span class="pp1847-c a">GLUTEENIVABA</span>'],
+    ]; ?>
+    <h4 class="pp1847-exh"><?= $e('ex_h') ?></h4>
+    <ul class="pp1847-ex"><?php foreach($EX as $i=>[$q,$code,$kind,$name,$more]): ?><li><div class="pp1847-line"><b class="q"><?= $q ?></b><span class="pp1847-c <?= $kind ?>"><?= $code ?></span><b class="n"><?= $name ?></b><?= $more ?></div><span class="pp1847-t"><?= $t['ex'][$i]??'' ?></span></li><?php endforeach; ?></ul>
   </section>
 
   <div class="grid2">
@@ -90,7 +101,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <dl class="legend">
         <dt><span class="chip">SÕ</span> <span class="chip">VP</span> <span class="chip">Pere P</span></dt><dd><?= $e('l_size') ?></dd>
         <dt><span class="plus">+ Juust</span> <span class="plus">+ 2x Pepperoni</span></dt><dd><?= $e('l_plus') ?></dd>
-        <dt><span class="minus">− ILMA sibul</span></dt><dd><?= $e('l_minus') ?></dd>
+        <dt><span class="minus">− sibul</span></dt><dd><?= $e('l_minus') ?></dd>
         <dt><span class="amber">JUUSTUÄÄR</span> <span class="amber">VAHETUS</span></dt><dd><?= $e('l_amber') ?></dd>
         <dt><span class="minus">⚠ ALLERGIA</span></dt><dd><?= $e('l_allergy') ?></dd>
         <dt><b>KASTMED · JOOGID</b></dt><dd><?= $e('l_bag') ?></dd>
