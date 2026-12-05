@@ -20,7 +20,7 @@
  }
  // v18.35 owner: "не вижу адреса доставки" → delivery address (LIVE courier orders) on its own line under the chips.
  function address(card,anchor){
-  const o=raw(cid(card));const a=o&&typeof o.customerAddress==='string'?o.customerAddress.trim():'';
+  const o=raw(cid(card));const a=o&&typeof o.customerAddress==='string'?o.customerAddress.trim().replace(/,\s*(Эстония|Estonia|Eesti|Estland)\s*$/i,''):''; // 18.46.1: no country at the end
   let el=card.querySelector('.pp1835-addr');
   if(!a||!anchor){if(el)el.remove();return;}
   if(!el){el=document.createElement('div');el.className='pp1835-addr';}

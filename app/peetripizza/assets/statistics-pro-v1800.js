@@ -204,6 +204,16 @@ function init(){
  });
 
  load('today');
+ // 18.46.1 owner: «когда открываешь статистику цифры за день 0» — the report was loaded only once, when the dashboard
+ // opened (often in the morning, before any order). Reload the chosen period every time the page is opened, and
+ // once a minute while it stays open.
+ let shown=false,lastAt=Date.now();
+ const current=()=>root.querySelector('[data-period][aria-pressed="true"]')?.dataset.period||'today';
+ setInterval(()=>{
+  const vis=!!root.offsetParent&&!document.hidden;
+  if(vis&&(!shown||Date.now()-lastAt>60000)){lastAt=Date.now();load(current());}
+  shown=vis;
+ },1000);
 }
 
 if(document.readyState==='loading'){

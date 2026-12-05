@@ -26,7 +26,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
 <title><?= $e('title') ?> · Peetri Pizza</title>
 <link rel="stylesheet" href="assets/juhend-v1834.css?v=18.43.0">
 <link rel="stylesheet" href="assets/juhend-v1846.css?v=18.46.0">
-<link rel="stylesheet" href="assets/juhend-v1847.css?v=18.46.0">
+<link rel="stylesheet" href="assets/juhend-v1847.css?v=18.46.1">
 <script src="assets/juhend-v1834.js?v=18.34.0" defer></script>
 <script src="assets/juhend-v1846.js?v=18.46.0" defer></script>
 </head>
@@ -48,6 +48,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <h2><i>1</i> <?= $e('c1') ?></h2>
       <div class="oc new">
         <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer"><small>JÄÄNUD</small><strong>18 min</strong></div></div>
+        <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">▶ Alusta valmistamist</div>
         <div class="note"><?= $e('n1') ?></div>
       </div>
@@ -56,6 +57,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <h2><i>2</i> <?= $e('c2') ?></h2>
       <div class="oc">
         <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer"><small>JÄÄNUD</small><strong>9 min</strong></div></div>
+        <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">✓ Valmis</div>
         <div class="note"><?= $e('n2') ?></div>
       </div>
@@ -64,6 +66,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       <h2><i>3</i> <?= $e('c3') ?></h2>
       <div class="oc">
         <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer ok"><small>VALMIS</small><strong>19:45</strong></div></div>
+        <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">✓ Üle antud</div>
         <div class="note"><?= $e('n3') ?></div>
       </div>
@@ -84,7 +87,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       ['1×','SP<small>JUUSTUÄÄR</small>','g rim','Peetri Pizza','<span class="minus">− sibul</span>'],
       ['1×','Pere Õ','g','Mafioso',''],
       ['1×','Suur täistera','g fit','Fit Lap Kanaga',''],
-      ['1×','Suur gluteenivaba','g fit','Margherita',''],
+      ['1×','Gluteenivaba','g fit','Margherita',''],
     ]; ?>
     <h4 class="pp1847-exh"><?= $e('ex_h') ?></h4>
     <ul class="pp1847-ex"><?php foreach($EX as $i=>[$q,$code,$kind,$name,$more]): ?><li><div class="pp1847-line"><b class="q"><?= $q ?></b><span class="pp1847-c <?= $kind ?>"><?= $code ?></span><b class="n"><?= $name ?></b><?= $more ?></div><span class="pp1847-t"><?= $t['ex'][$i]??'' ?></span></li><?php endforeach; ?></ul>

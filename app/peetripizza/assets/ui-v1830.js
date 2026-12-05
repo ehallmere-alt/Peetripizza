@@ -26,11 +26,11 @@
   return count;
  }
  // owner 22.11 22:58: "сколько пицц в общем sõ võ" — the chip and the column heads count by pizza code (2 SÕ · 1 VÕ), not by size word.
- const CODE_ORDER=['SÕ','SP','VÕ','VP','KÕ','KP','Pere Õ','Pere P','S täistera','V täistera','K täistera','Pere täistera','S gluteenivaba','V gluteenivaba','K gluteenivaba','Pere gluteenivaba'];
+ const CODE_ORDER=['SÕ','SP','VÕ','VP','KÕ','KP','Pere Õ','Pere P','S täistera','V täistera','K täistera','Pere täistera','Gluteenivaba'];
  function codeKey(code){
   const s={S:'S',V:'V',K:'K',P:'Pere'}[String(code.dataset.size||'').toUpperCase().charAt(0)];if(!s)return null;
   const d=String(code.dataset.dough||'').toUpperCase();
-  return d==='Õ'||d==='P'?(s==='Pere'?'Pere '+d:s+d):d==='G'?s+' gluteenivaba':s+' täistera'; // v18.46: G = gluten-free
+  return d==='Õ'||d==='P'?(s==='Pere'?'Pere '+d:s+d):d==='G'?'Gluteenivaba':s+' täistera'; // v18.46: G = gluten-free
  }
  function countCodes(card,done){
   const count={};
