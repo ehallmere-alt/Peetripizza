@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.46.3 — 2026-12-05 (Võta vastu / Valmis are saved again)
+- Owner: «Жмут но ничего не происходит». The server had only 12 saved presses since 12.11 (0 of 18 orders on 05.12). Cause: when the LIVE data on the tablet was a little older than 30 s (one slow poll), a tap was refused. The "LIVE andmed on aegunud" notice then closed itself as soon as the next poll arrived a second later, so the cook saw nothing and the press was lost. The status line that explained it sits in a hidden block.
+- Now a tap is never thrown away: the button shows "⌛ Ühendan…", the app fetches LIVE at once and saves as soon as the data is fresh (up to 14 s). Only if LIVE really stays down, a big red message says "EI SALVESTUNUD … Proovi uuesti". Buttons are no longer greyed out while connecting. The 30 s safety rule stays.
+- Each refused or failed press writes a short reason code (no order data) to the error journal `private_data/client-errors-<id>.log`, so the next problem can be found from SSH.
+- Files: `assets/live-status-v155.js`, `assets/ops-v174.js` (and their copies inside `app-a/app-b-v1767.js`), `assets/app-core-v141.js`, new `assets/press-v18463.css`.
+
 ## 18.46.2 — 2026-12-05 (no double ticket from the kitchen computer)
 - From old PR #53 (not merged, too old for the current code): when the kitchen computer printed a ticket but its "done" answer was lost (Wi-Fi blip), the queue sent the same ticket again after 90 s, up to 3 times. Now the kitchen computer repeats "done" every 5 s for about a minute, so the server hears it before 90 s. A ticket that really was not printed still comes again. `assets/print-hub-v1822.js` only, server queue unchanged.
 - Not changed: LIVE read-only, timers, tablet print, dough and bonus switches (still OFF).

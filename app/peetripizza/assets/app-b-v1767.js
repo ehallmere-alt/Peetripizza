@@ -1581,6 +1581,9 @@ try{(function(){
  window.addEventListener('click',e=>{
   const btn=e.target.closest&&e.target.closest('#ordersPage button[data-kitchen-action]');
   if(!btn||btn.disabled||!stale())return;
+  // 18.46.3: do not swallow the tap any more (when LIVE came back a second later the notice closed itself and the
+  // press was lost = «ничего не происходит»). live-status-v155 now waits for fresh LIVE and saves, or says why not.
+  if(window.PPKitchenStatus&&typeof window.PPKitchenStatus.ready==='function'){refreshLive();return;}
   e.preventDefault();e.stopImmediatePropagation();
   $('pp174-stale-text').textContent=ageText();
   dlg.hidden=false;dlg.querySelector('[data-pp174="retry"]').focus();

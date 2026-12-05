@@ -421,9 +421,22 @@ const hud=document.createElement('div');hud.className='pp153-hud';hud.innerHTML=
 document.getElementById('ordersPage')?.querySelector('.sourcebar')?.after(hud);
 const statusNode=document.getElementById('pp153-connection');
 function status(message,error=false){lastError=error?message:'';statusNode.textContent=message;statusNode.dataset.error=error?'yes':'no';}
+// 18.46.3 owner: «Жмут но ничего не происходит». The status line above lives in a hidden box, so a refused or failed
+// press looked like nothing. Now: a big message on screen + a technical reason code in the error journal (no order data).
+function tell(msg){try{typeof toast==='function'?toast(msg):null}catch(_){}
+ let b=document.getElementById('pp18463-msg');if(!b){b=document.createElement('div');b.id='pp18463-msg';b.setAttribute('role','alert');document.body.appendChild(b);}
+ b.textContent=msg;b.hidden=false;clearTimeout(tell.t);tell.t=setTimeout(()=>{b.hidden=true},6000);}
+function report(code){try{fetch('api/client-log.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({kind:'manual',message:'press:'+code,source:'live-status',line:0,release:document.querySelector('meta[name="peetri-release"]')?.content||'',mode:'live'})}).catch(()=>{})}catch(_){}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// Wait (max ~14 s) for fresh LIVE data and a server connection instead of refusing the press.
+async function waitReady(){const t0=Date.now();let asked=false;
+ while(Date.now()-t0<14000){if(writable()&&connected)return true;
+  if(!asked){asked=true;try{typeof refreshLive==='function'&&refreshLive()}catch(_){}}
+  if(!connected)await pull(false);await sleep(700);}
+ return writable()&&connected;}
 function overlay(o){
  const orig=o.status,rec=records[o.id],local=rec?.status;
- if(!local||!Object.hasOwn(stateRank,local)||!Object.hasOwn(stateRank,orig))return {...o,officialStatus:orig};
+ if(!local||!Object.prototype.hasOwnProperty.call(stateRank,local)||!Object.prototype.hasOwnProperty.call(stateRank,orig))return {...o,officialStatus:orig};
  const effective=stateRank[local]>stateRank[orig]?local:orig;
  const internal=effective!==orig;
  const prep=Number(rec.prep_until)>0&&effective!=='done'?{deadline:Number(rec.prep_until),minutes:Number(rec.prep_minutes)||o.minutes,deadlineSource:'kitchen'}:{}; // v17.37: time chosen at Võta vastu
@@ -443,23 +456,28 @@ async function pull(updateView=true){if(busy)return false;busy=true;
  finally{busy=false;}}
 const refreshBtn=document.getElementById('pp153-refresh');refreshBtn?.addEventListener('click',()=>pull());
 document.addEventListener('click',async e=>{
- const button=e.target.closest('button[data-kitchen-action]');if(!button)return;
+ let button=e.target.closest('button[data-kitchen-action]');if(!button)return;
  e.preventDefault();e.stopImmediatePropagation();
- if(!writable()){status('⚠ LIVE pole aktiivne või tellimuste andmed on aegunud. Muudatust ei salvestatud.',true);return;}
  const id=button.dataset.id,next=button.dataset.kitchenAction;
- if(!id||!/^live-[a-f0-9]{24}$/.test(id)||!['active','done'].includes(next))return;
- if(!connected){status('⚠ Ühendus puudub: muudatust ei salvestatud',true);return;}
+ if(!enabled()){tell('Lülita üleval LIVE sisse, siis saab tellimusi märkida.');report('not-live');return;}
+ if(!id||!/^live-[a-f0-9]{24}$/.test(id)||!['active','done'].includes(next)){report('bad-id');return;}
  if(outstanding.has(id))return;
  if(next==='done'&&!confirm('Kas tellimus on valmis? See muudab ainult KÖÖGI olekut, mitte kliendi tellimust.'))return;
  if(next==='active'&&records[id]?.status==='done'&&!confirm('Tühistada valmis märge? Ainult köögi olek muutub.'))return;
+ if(!writable()||!connected){
+  outstanding.add(id);const label=button.textContent;button.textContent='⌛ Ühendan…';report(!connected?'wait-server':'wait-live');
+  const ok=await waitReady();outstanding.delete(id);if(button.isConnected)button.textContent=label;
+  if(!ok){status('⚠ LIVE pole aktiivne või tellimuste andmed on aegunud. Muudatust ei salvestatud.',true);tell('EI SALVESTUNUD: internet või LIVE ühendus puudub. Proovi uuesti.');report('refused-stale');return;}
+  if(!button.isConnected){const again=document.querySelector('button[data-kitchen-action="'+next+'"][data-id="'+id+'"]');if(again)button=again;}
+ }
  const raw=window.pp153RawLiveOrders?.find(o=>o.id===id);
- if(!raw){status('⚠ Tellimust ei leitud',true);return;}
+ if(!raw){status('⚠ Tellimust ei leitud',true);tell('Tellimust ei leitud. Oota 10 sekundit ja proovi uuesti.');report('no-order');return;}
  outstanding.add(id);button.disabled=true;button.dataset.pp155Saving='yes';button.textContent='⌛ Salvestan…';
  try{const response=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({id,status:next,official_status:raw.status,expected_revision:records[id]?.revision||0,...(next==='active'&&Number.isInteger(window.PP1737?.take?.(id))?{prep_minutes:window.PP1737.last}:{})})});
   const data=await response.json();
   if(!response.ok){if(response.status===409&&data.records){records=data.records;window.pp153UpdateKitchenUI?.();throw new Error('Teine töötaja muutis tellimust. Andmed värskendatud.')}throw new Error(data.error||'HTTP '+response.status);}
   records=data.records;status('● Salvestatud köögi serverisse · kliendile EI SAADETA');window.pp153UpdateKitchenUI?.();window.dispatchEvent(new CustomEvent('pp155:status-saved',{detail:{id,status:next}}));
- }catch(error){await pull(false);status('⚠ Muudatuse vastus puudub või ebaõnnestus: '+error.message+'. Serveri olek kontrollitud; vajadusel vaata uuesti.',true);button.disabled=false;}
+ }catch(error){await pull(false);status('⚠ Muudatuse vastus puudub või ebaõnnestus: '+error.message+'. Serveri olek kontrollitud; vajadusel vaata uuesti.',true);tell('EI SALVESTUNUD: '+error.message+'. Proovi uuesti.');report('fail:'+String(error.message||'').slice(0,40));button.disabled=false;}
  finally{outstanding.delete(id);delete button.dataset.pp155Saving;window.pp153UpdateKitchenUI?.();}
 },true);
 window.addEventListener('pp150:live-stopped',()=>{hud.hidden=true});

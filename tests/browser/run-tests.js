@@ -305,19 +305,32 @@ await test('v17.4: session expiry (401) shows login banner, recovery hides it',a
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
-await test('v17.4: stale LIVE tap is refused with a visible notice, no write',async()=>{
+await test('v18.46.3: LIVE down — tap waits, then a big red message, no write',async()=>{
  const p=await page(browser);let calls=0;const posts=[];
- await p.route('**/api/live.php*',r=>{calls++;if(calls<=1)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})});return r.fulfill({status:500,body:'x'})});
+ await p.route('**/api/live.php*',r=>{calls++;if(calls<=1)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})});return r.fulfill({status:500,contentType:'application/json',body:'{"ok":false}'})});
  p.on('request',rq=>{if(rq.url().includes('kitchen-status.php')&&rq.method()==='POST')posts.push(1)});
  await p.goto(url);await p.waitForTimeout(1200);
  await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
  await p.waitForTimeout(12000);
  const err=await p.evaluate(()=>document.body.classList.contains('live-connection-error'));assert(err,'outage not detected');
- await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.waitForTimeout(500);
- assert(await visible(p,'#pp174-stale'),'stale notice not shown');
+ await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(800);
+ assert(/Ühendan/.test(await p.textContent('#ordersPage .ordercard button[data-kitchen-action]')),'button does not say Ühendan…');
+ await p.waitForTimeout(15000);
+ assert(await visible(p,'#pp18463-msg'),'red message not shown');
  assert(!posts.length,'kitchen status was written with stale data');
- await p.click('#pp174-stale [data-pp174="close"]');await p.waitForTimeout(200);
- assert(!(await visible(p,'#pp174-stale')),'notice did not close');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+
+await test('v18.46.3: slightly stale LIVE tap is not lost — saved after a fresh poll',async()=>{
+ const p=await page(browser);const posts=[];
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ p.on('request',rq=>{if(rq.url().includes('kitchen-status.php')&&rq.method()==='POST')posts.push(1)});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>{window.pp155LiveFreshAt=Date.now()-45000});
+ await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(4000);
+ assert(posts.length===1,'tap was lost, posts='+posts.length);
+ assert(!(await visible(p,'#pp18463-msg')),'false red message');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
