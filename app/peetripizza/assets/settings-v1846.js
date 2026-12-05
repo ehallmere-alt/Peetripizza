@@ -36,7 +36,8 @@
   const box=$('pp1846-role');if(!box)return;const r=role();
   for(const b of box.querySelectorAll('[data-role]')){const on=b.dataset.role===r;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));}
   const hint=$('pp1846-role-hint');
-  if(hint)hint.textContent=r==='station'?'See arvuti prindib ka tahvlite tšekid. Hoia rakendus siin lahti.':r==='hub'?'„Prindi” saadab tšeki köögi arvutisse. Köögi arvutis peab olema valitud „Köögi arvuti printeriga”.':'Tšekk prinditakse selle seadme printeris.';
+  const txt=r==='station'?'See arvuti prindib ka tahvlite tšekid. Hoia rakendus siin lahti.':r==='hub'?'„Prindi” saadab tšeki köögi arvutisse. Köögi arvutis peab olema valitud „Köögi arvuti printeriga”.':'Tšekk prinditakse selle seadme printeris.';
+  if(hint&&hint.textContent!==txt)hint.textContent=txt; // 18.46.1: write only when it changes (no endless mutations)
  }
  function printerRole(){
   const sec=document.querySelector('#settingsPage .pp169-print-settings');
@@ -99,10 +100,13 @@
  function icons(root){
   for(const b of (root||document).querySelectorAll('#settingsPage button, #settingsPage a.secondary')){
    if(b.closest('#pp1721-tabs'))continue;
+   // 18.46.1: ui-v1828.js keeps writing «♫ Proovi heli» into this button; swapping the glyph made the two scripts
+   // rewrite it 3× a second (owner: «звук прыгает, кнопка не нажимается»). Leave text that another script owns alone.
+   if(b.id==='pp141-test-sound'||(Number(b.dataset.pp1846Ic||0)>=2))continue;
    const n=b.firstChild;if(!n||n.nodeType!==3)continue;
    const t=n.nodeValue.replace(/^\s+/,'');const ch=[...t][0];const k=GLYPH[ch];if(!k)continue;
    n.nodeValue=t.slice(ch.length).replace(/^\s+/,'');
-   b.insertAdjacentHTML('afterbegin',ICON[k]);b.classList.add('pp1846-has-ic');
+   b.insertAdjacentHTML('afterbegin',ICON[k]);b.classList.add('pp1846-has-ic');b.dataset.pp1846Ic=String(Number(b.dataset.pp1846Ic||0)+1);
   }
  }
  let busy=false,timer=0;

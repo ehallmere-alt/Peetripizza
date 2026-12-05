@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.46.1 — 2026-12-05 (fixes after 18.46.0)
+- Owner: "В настройках звук прыгает, кнопка не нажимается". Seaded and the 18.28 sound layer kept rewriting the "Proovi heli" button text (about 3 times a second), so the page jumped and taps were lost. `assets/settings-v1846.js` now leaves text that another script owns alone and writes the role hint only when it changed.
+- Owner: "Половину начинок на эстонском половина на англ". The site sends removed toppings in English ("Pineapple", "Sweet pepper"). `api/live-normalize-v150.php` turns topping names into Estonian: first the site's own topping catalog by id, then a fixed list (Pineapple → Ananass, Sweet pepper → Paprika, Onion → Sibul …). Removed toppings do show on the card as red "− Ananass" chips (the 18.46.0 note "site does not send removed toppings" was wrong).
+- Owner: "gluteini vaba сделай без Suur". Card chip and column heads say just "Gluteenivaba"; Köögi juhend too.
+- Owner: "когда открываешь статистику цифры за день 0". Statistika loaded today's numbers only once when the app started; now it loads again when the page is opened (and at most once a minute while open). `assets/statistics-pro-v1800.js`.
+- Owner: "Вместо демо сделай offline". The visible word DEMO is OFFLINE now (OFFLINE | LIVE switch, Seaded, Statistika); the example orders lost "(DEMO)" and "DEMO-1" (new storage key `pp-demo-showcase-v18461`). Only text, the mode itself works as before. `assets/offline-v18461.js`.
+- Owner: "А где главный центр". Omaniku keskus is now also its own line in the menu, under Halduskeskus.
+- Owner: "Сделай карточки ровнее, понятнее, компактнее, принт тоже как-то не на месте". `assets/card-v18461.css`: the customer name is never cut with "…" or broken inside a word, number and phone go under it; print button sits right next to Valmis in one row (also on the phone); phone: the timer stays top right, smaller, no empty gap (card about a quarter shorter). Delivery address without ", Эстония/Estonia/Eesti" at the end (`assets/card-v1834.js`).
+- Not changed: LIVE read-only, timers, print, dough and bonus switches (still OFF).
+
 ## 18.46.0 — 2026-12-04 (login remembered, login on every screen, Köögi juhend in 3 languages)
 - Owner 05.12: "Gluteinivaba только большая", "И на примере заказов". Gluten-free dough shows like whole grain: a size chip "Suur gluteenivaba" (column heads count "S gluteenivaba"); without a size it stays the yellow GLUTEENIVABA chip. The three DEMO orders now show every label from the juhend (VP + Juust, SÕ, Suur täistera, SP + JUUSTUÄÄR, Pere Õ, Suur gluteenivaba, VÕ, Pere P); new storage key `pp-demo-showcase-v1846` so tablets get them. `assets/app-core-v141.js`, `assets/ui-v1830.js`, `assets/settings-v1846.css`.
 - Fix: before 15:05 the "Telli tainas!" bar covered the "Lülita heli sisse" button (found by the browser test at 14:20). The sound bar is now on top.

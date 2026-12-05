@@ -13,6 +13,30 @@ function pp150_label(mixed $v): string {
     }
     return pp150_text($v);
 }
+/** v18.46.1 owner: «Половину начинок на эстонском половина на англ» — the site sends removed toppings in English
+ *  (Pineapple, Sweet pepper) and added ones in Estonian (Rukola). One language on the card: the pizzeria's own
+ *  topping list (id → Estonian name, cached by api/site-status.php) first, then a fixed English → Estonian list. */
+function pp1846_et_name(mixed $t): string {
+    static $cat=null;
+    $v=pp150_label($t);
+    if(is_array($t)){
+        if($cat===null){$f=dirname(__DIR__).'/private_data/site-catalog-v1842.json';$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$cat=is_array($j)&&is_array($j['toppings']??null)?$j['toppings']:[];}
+        foreach(['topping_id','toppingId','id'] as $k){if(isset($t[$k])&&is_scalar($t[$k])&&isset($cat[(string)$t[$k]])&&is_string($cat[(string)$t[$k]])&&$cat[(string)$t[$k]]!==''){$v=pp150_text($cat[(string)$t[$k]]);break;}}
+    }
+    static $EN=['pineapple'=>'Ananass','sweet pepper'=>'Paprika','bell pepper'=>'Paprika','pepper'=>'Paprika','paprika'=>'Paprika','red pepper'=>'Punane paprika',
+      'onion'=>'Sibul','onions'=>'Sibul','red onion'=>'Punane sibul','fried onion'=>'Praetud sibul','spring onion'=>'Roheline sibul','green onion'=>'Roheline sibul',
+      'mushroom'=>'Šampinjonid','mushrooms'=>'Šampinjonid','champignons'=>'Šampinjonid','olives'=>'Oliivid','olive'=>'Oliivid','black olives'=>'Mustad oliivid','green olives'=>'Rohelised oliivid',
+      'ham'=>'Sink','bacon'=>'Peekon','salami'=>'Salaami','chicken'=>'Kana','grilled chicken'=>'Grillkana','beef'=>'Veiseliha','minced meat'=>'Hakkliha','ground beef'=>'Hakkliha','sausage'=>'Vorst','kebab'=>'Kebab',
+      'tomato'=>'Tomat','tomatoes'=>'Tomat','cherry tomatoes'=>'Kirsstomatid','sun-dried tomatoes'=>'Päikesekuivatatud tomatid','sundried tomatoes'=>'Päikesekuivatatud tomatid',
+      'garlic'=>'Küüslauk','cheese'=>'Juust','blue cheese'=>'Sinihallitusjuust','feta'=>'Fetajuust','feta cheese'=>'Fetajuust','parmesan'=>'Parmesan','cheddar'=>'Cheddar',
+      'arugula'=>'Rukola','rucola'=>'Rukola','rocket'=>'Rukola','spinach'=>'Spinat','basil'=>'Basiilik','oregano'=>'Pune','corn'=>'Mais','sweetcorn'=>'Mais',
+      'tuna'=>'Tuunikala','shrimp'=>'Krevetid','shrimps'=>'Krevetid','prawns'=>'Krevetid','seafood'=>'Mereannid','salmon'=>'Lõhe','anchovies'=>'Anšoovised',
+      'cucumber'=>'Kurk','pickles'=>'Hapukurk','pickled cucumber'=>'Hapukurk','jalapeno'=>'Jalapeño','jalapeño'=>'Jalapeño','chili'=>'Tšilli','chilli'=>'Tšilli','chili pepper'=>'Tšillipipar',
+      'egg'=>'Muna','capers'=>'Kappar','artichoke'=>'Artišokk','zucchini'=>'Suvikõrvits','broccoli'=>'Brokoli','eggplant'=>'Baklažaan','pear'=>'Pirn','honey'=>'Mesi','avocado'=>'Avokaado',
+      'tomato sauce'=>'Tomatikaste','cream sauce'=>'Koorekaste','garlic sauce'=>'Küüslaugukaste','bbq sauce'=>'BBQ kaste','pesto'=>'Pesto','sauce'=>'Kaste'];
+    $k=strtolower(trim($v));
+    return $EN[$k]??$v;
+}
 // v18.35: the base sauce / cheese every pizza has anyway (upstream codes guessed: "sauce", "regular", "tomato", plain "cheese"…).
 function pp150_is_default(string $v,string $label): bool {
     $x=strtolower(trim(preg_replace('/[\s_-]+/',' ',$v)??''));
@@ -73,7 +97,7 @@ function pp150_items(array $order):array {
         // with an amount above 1 (double portion) is shown too. Field names are guessed (read-only).
         $addedN=[];
         $addTop=static function(mixed $t,int $times=1)use(&$addedN):void{
-            $v=pp150_label($t);if($v==='')return;
+            $v=pp1846_et_name($t);if($v==='')return;
             $q=1;
             if(is_array($t))foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=max(1,min(9,(int)$t[$qk]));break;}}
             $addedN[$v]=($addedN[$v]??0)+$q*$times;
@@ -90,7 +114,7 @@ function pp150_items(array $order):array {
         if(isset($item['toppings'])&&is_array($item['toppings'])){
             foreach(array_slice($item['toppings'],0,50) as $t){
                 if(!is_array($t))continue;
-                $v=pp150_label($t);if($v==='')continue;
+                $v=pp1846_et_name($t);if($v==='')continue;
                 $isOrig=array_key_exists('isOriginal',$t)?in_array($t['isOriginal'],[true,1,'1','true'],true):null;
                 $isSauce=in_array($t['isSauce']??false,[true,1,'1','true'],true);
                 $flag=$t['isExtra']??$t['is_extra']??$t['added']??$t['additional']??false;
@@ -117,7 +141,7 @@ function pp150_items(array $order):array {
         $removed=[];
         foreach(['removedToppings','removed_toppings','excludedToppings','excluded_toppings','withoutToppings','without_toppings','removed','excluded','without'] as $key){
             if(!isset($item[$key])||!is_array($item[$key]))continue;
-            foreach(array_slice($item[$key],0,25) as $t){$v=pp150_label($t);if($v!=='')$removed[]=$v;}
+            foreach(array_slice($item[$key],0,25) as $t){$v=pp1846_et_name($t);if($v!=='')$removed[]=$v;}
         }
         if(isset($item['toppings'])&&is_array($item['toppings'])){
             foreach(array_slice($item['toppings'],0,50) as $t){
@@ -126,7 +150,7 @@ function pp150_items(array $order):array {
                 // v18.35: a topping of the pizza with amount 0 is left out too (guessed shape).
                 $zero=false;foreach(['quantity','qty','amount','count'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$zero=(int)$t[$qk]===0;break;}}
                 if(!in_array($flag,[true,1,'1','true'],true)&&!$zero)continue;
-                $v=pp150_label($t);if($v!=='')$removed[]=$v;
+                $v=pp1846_et_name($t);if($v!=='')$removed[]=$v;
             }
         }
         foreach(array_slice(array_unique($removed),0,15) as $v)$spec[]='Ilma: '.str_replace(';',',',$v);
