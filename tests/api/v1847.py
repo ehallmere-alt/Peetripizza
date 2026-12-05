@@ -73,7 +73,7 @@ check('known ?ok= code shows its fixed message',c==200 and 'Peidetud sisselogimi
 # 18.47: juhend shows the pizza labels in every language
 for lg,word in (('et','väike õhuke'),('ru','маленькая тонкая'),('en','small thin')):
     c,html,_=req({},'juhend.php?lang='+lg)
-    check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'GLUTEENIVABA' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html and '− sibul' in html and 'Fit Lap Kanaga' in html,c)
+    check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'Suur gluteenivaba' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html and '− sibul' in html and 'Fit Lap Kanaga' in html,c)
 # lock
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
 c,html,_=req(jar,'omanik.php?v=aruanne')

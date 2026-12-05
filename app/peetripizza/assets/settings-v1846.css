@@ -45,3 +45,8 @@ html body #drawer .drawer-bottom{display:none!important}
 html body #drawer .logout-form{padding:0 20px 20px!important;margin-top:auto}
 html body #drawer .logout-form button.pp1846-logout{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%!important;min-height:52px!important;padding:0 16px!important;border:1.5px solid #e4b4ad!important;border-radius:14px!important;background:#fff5f3!important;color:#a5281b!important;font:inherit!important;font-size:16px!important;font-weight:800!important;text-decoration:none!important;cursor:pointer}
 html body #drawer .logout-form button.pp1846-logout .pp1846-ic{width:20px;height:20px}
+
+/* v18.46 owner: "Gluteenivaba только большая" — the long word fits the pizza chip like "Suur täistera" */
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard.ordercard .product-line .pp119-code.pp1755-fit.pp1846-gf.pp1846-gf>b,html body #ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .carditems>.product-line .pp119-code.pp1755-fit.pp1846-gf b,html body .pp177-code.pp1755-fit.pp1846-gf.pp1846-gf>b{font-size:8.5px!important;letter-spacing:0!important}
+/* v18.46 tech check: before 15:05 the "Telli tainas!" bar (z 94) covered "Lülita heli sisse" (z 90). Sound first: without it new orders are missed. */
+html body #pp174-sound#pp174-sound{z-index:96!important}

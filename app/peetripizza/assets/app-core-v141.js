@@ -3,9 +3,10 @@ const $ = id => document.getElementById(id);
 const now = Date.now();
 const DEFAULT_ORDERS = [
  // v17.13: three demo orders that look like real LIVE ones (SÕ/VÕ codes, boxes): KAASA, KOHAPEAL, KULLERIGA.
- {id:'demo-201',number:'DEMO-1',status:'new',customerName:'Mari (DEMO)',customerPhone:'+372 5123 4567',items:[['Peetri Pizza (large) — Põhi: thin; Äär: regular; Juust: regular',1],['Margherita (small) — Põhi: thick; Äär: regular; Juust: extra',2],['Coca-Cola 0,5l',1]],amount:31.70,created:now-2*60000,minutes:20,serving:'takeAway',payment:'card'},
- {id:'demo-202',number:'DEMO-2',status:'active',customerName:'Jaan (DEMO)',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (family) — Põhi: thick; Äär: juustuäär; Juust: regular',1],['Küüslaugukaste',2]],amount:24.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
- {id:'demo-203',number:'DEMO-3',status:'done',customerName:'Liis (DEMO)',items:[['Kebab (small) — Põhi: thin',1],['Vesi',1]],amount:11.50,created:now-27*60000,completed:now-6*60000,minutes:20,serving:'takeAway',payment:'online'}
+ // v18.46 owner: «И на примере заказов» — the DEMO orders show every pizza label from the Köögi juhend
+ {id:'demo-201',number:'DEMO-1',status:'new',customerName:'Mari (DEMO)',customerPhone:'+372 5123 4567',items:[['Margherita (small) — Põhi: thick; Äär: regular; Juust: extra',2],['Peetri Pizza (large) — Põhi: thin; Äär: regular; Juust: regular',1],['Kana-pesto (large) — Põhi: whole grain',1],['Coca-Cola 0,5l',1]],amount:45.60,created:now-2*60000,minutes:20,serving:'takeAway',payment:'card'},
+ {id:'demo-202',number:'DEMO-2',status:'active',customerName:'Jaan (DEMO)',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (large) — Põhi: thick; Äär: juustuäär; Juust: regular',1],['Mafioso (family) — Põhi: thin',1],['Margherita (large) — Põhi: gluten free',1],['Küüslaugukaste',2]],amount:52.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
+ {id:'demo-203',number:'DEMO-3',status:'done',customerName:'Liis (DEMO)',items:[['Kebab (small) — Põhi: thin',1],['Pepperoni (family) — Põhi: thick',1],['Vesi',1]],amount:29.30,created:now-27*60000,completed:now-6*60000,minutes:20,serving:'takeAway',payment:'online'}
 ];
 const safeLoad=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
 let filter='all';
@@ -19,7 +20,7 @@ let historySort='newest';
 let overviewExpanded=!!safeLoad('pp-overview-expanded-v22',false);
 let focusMode=!!safeLoad('pp-focus-v15',false);
 // v18.18: exactly one DEMO order in each status, independent of LIVE/JSON.
-const demoKey='pp-demo-showcase-v1818';
+const demoKey='pp-demo-showcase-v1846'; // v18.46: new key so tablets get the new example orders
 let orders=safeLoad(demoKey,structuredClone(DEFAULT_ORDERS));
 // v18.20: cheese crust (juustuäär) exists only on thick dough — fix DEMO orders saved by 18.18/18.19.
 if(Array.isArray(orders))for(const o of orders)if(o&&Array.isArray(o.items))o.items=o.items.map(it=>Array.isArray(it)&&/juustuäär/i.test(String(it[0]))?[String(it[0]).replace(/Põhi:\s*(thin|whole grain)/i,'Põhi: thick'),it[1]]:it);
@@ -199,15 +200,16 @@ function pp178Parse(raw){
  const dough=base?base.replace(/^Põhi\s*:/i,'').trim().toLowerCase():null;
  const codes={large:{thin:'SÕ',thick:'SP'},small:{thin:'VÕ',thick:'VP'},family:{thin:'Pere Õ',thick:'Pere P'},medium:{thin:'KÕ',thick:'KP'}}; // v17.14/17.15: pere (family) = "Pere Õ" / "Pere P" (owner's wording), keskmine = KÕ/KP
  const fit=!!dough&&/whole[\s_-]*grain|wholegrain|täistera|fitlap/i.test(dough); // v17.34: whole grain = "Fitlap": size code only, FITLAP chip stays
- const code=(codes[size]&&codes[size][dough])||(fit&&size?{large:'S',small:'V',family:'Pere',medium:'K'}[size]||null:null);
+ const gf=!!dough&&/glut|gluteen/i.test(dough); // v18.46 owner: gluten-free is only large — shown like whole grain: "Suur gluteenivaba"
+ const code=(codes[size]&&codes[size][dough])||((fit||gf)&&size?{large:'S',small:'V',family:'Pere',medium:'K'}[size]||null:null);
  const name0=code?main.replace(/\s*\((large|small|family|medium)\)\s*$/i,'').trim():main;
  const name=/^kana[\s-]*pesto$/i.test(name0)?'Fit Lap Kanaga':name0; // v17.55: owner's name for Kana-pesto
- const badge=fit&&size?{large:'Suur täistera',small:'Väike täistera',family:'Pere täistera',medium:'Keskmine täistera'}[size]||null:null; // v17.55: card badge for whole grain
+ const badge=gf&&size?{large:'Suur gluteenivaba',small:'Väike gluteenivaba',family:'Pere gluteenivaba',medium:'Keskmine gluteenivaba'}[size]||null:fit&&size?{large:'Suur täistera',small:'Väike täistera',family:'Pere täistera',medium:'Keskmine täistera'}[size]||null:null; // v17.55: card badge for whole grain
  const words={large:'suur',small:'väike',family:'pere',medium:'keskmine',thin:'õhuke',thick:'panni'}; // v18.20 owner: thick dough is called "panni"
- const codeTitle=code?(fit?`${words[size]||size} · fitlap`:`${words[size]||size} · ${words[dough]||dough}`):'';
+ const codeTitle=code?(gf?`${words[size]||size} · gluteenivaba`:fit?`${words[size]||size} · fitlap`:`${words[size]||size} · ${words[dough]||dough}`):'';
  // Show only what differs from the standard pizza; "regular" adds nothing for the cook.
  const mods=[];
- for(const v of (code&&!fit?specs.filter(v=>!/^Põhi\s*:/i.test(v)):specs)){
+ for(const v of (code&&!fit&&!gf?specs.filter(v=>!/^Põhi\s*:/i.test(v)):specs)){
   const m=v.match(/^([^:]+):\s*(.*)$/);const label=m?m[1].trim():'';const val=(m?m[2]:v).trim();const low=val.toLowerCase();
   if(!val||/^(regular|tavaline|normal|standard|default)$/i.test(low))continue;
   if(/^juust$/i.test(label)){
@@ -215,7 +217,7 @@ function pp178Parse(raw){
    if(/^(extra|double|topelt|lisa|more)$/.test(low)){mods.push(['JUUST','warn']);continue;}
    if(/^(light|less|vähe|vähem)$/.test(low)){mods.push(['VÄHEM JUUSTU','warn']);continue;}
   }
-  if(/^põhi$/i.test(label)&&/glut|gluteen/i.test(low)){mods.push(['GLUTEENIVABA','warn']);continue;} // v18.47 owner: gluten-free dough as its own yellow chip
+  if(/^põhi$/i.test(label)&&/glut|gluteen/i.test(low)){if(!code)mods.push(['GLUTEENIVABA','warn']);continue;} // v18.47 owner: gluten-free dough as its own yellow chip
   if(/^põhi$/i.test(label)){if(fit&&code)continue;mods.push([fit?'TÄISTERA':(words[low]||val)+' põhi','info']);continue;} // v17.55: whole grain is in the badge // v17.34: owner calls whole grain dough "Fitlap"
   if(/^äär$/i.test(label)){mods.push([/^(cheese|juust|juustu)\b/i.test(low)?'Juustuäär':val.charAt(0).toUpperCase()+val.slice(1),'warn']);continue;} // v18.20 owner: site sends "Äär: Cheese" = juustuäär // v17.35: "Äär: juustuäär" -> "Juustuäär"
   if(/^pakend$/i.test(label)){mods.push([/brand|bränd/i.test(val)?'Brändikarp':'Pakend: '+val,/brand|bränd/i.test(val)?'info pp1760-brand':'info']);continue;}
@@ -224,7 +226,7 @@ function pp178Parse(raw){
  const pack=(text.match(/Pakend\s*:\s*([^;]+)/i)||[])[1]||'';
  const boxLabel={small:'VÄIKE',medium:'KESKMINE',large:'SUUR',family:'PERE'}[size]||null;
  const box=!boxLabel||/^(none|no|ilma|puudub|ei)$/i.test(pack.trim())?null:(/brand|bränd/i.test(pack)?'BRÄNDI '+boxLabel:boxLabel);
- return {name,code,codeTitle,mods,extras,size,box,badge};
+ return {name,code,codeTitle,mods,extras,size,box,badge,gf};
 }
 const PP178_BOX_ORDER=['VÄIKE','KESKMINE','SUUR','PERE','BRÄNDI VÄIKE','BRÄNDI KESKMINE','BRÄNDI SUUR','BRÄNDI PERE'];
 // [[label,count],...] sorted; [] when no pizza boxes; null when eaten in the pizzeria.
@@ -236,8 +238,8 @@ function pp178BoxCounts(o){
 }
 window.PPOrderInfo={parse:pp178Parse,boxes:pp178BoxCounts,boxOrder:PP178_BOX_ORDER};
 function kitchenProductLabel(raw){
- const {name,code,codeTitle,mods,extras,badge}=pp178Parse(raw);
- return `<strong class="pp94-pizza">${code?`<span class="pp119-code pp177-code${badge?' pp1755-fit':''}" data-size="${code[0]}" data-dough="${code.slice(-1)}" title="${escapeHtml(codeTitle+' põhi')}"><b>${escapeHtml(badge||code)}</b><small>${escapeHtml(codeTitle)}</small></span> `:''}<span class="pp177-name">${escapeHtml(name)}</span></strong>${mods.length?`<span class="pp94-specs pp177-mods">${mods.map(([t,k])=>`<em class="pp177-mod pp177-mod-${k}">${escapeHtml(t)}</em>`).join('')}</span>`:''}${extras.length?`<span class="pp94-extras pp177-extras"><b>+ LISA</b>${extras.map(x=>`<em>${escapeHtml(x)}</em>`).join('')}</span>`:''}`;
+ const {name,code,codeTitle,mods,extras,badge,gf}=pp178Parse(raw);
+ return `<strong class="pp94-pizza">${code?`<span class="pp119-code pp177-code${badge?' pp1755-fit':''}${gf?' pp1846-gf':''}" data-size="${code[0]}" data-dough="${gf?'G':code.slice(-1)}" title="${escapeHtml(codeTitle+' põhi')}"><b>${escapeHtml(badge||code)}</b><small>${escapeHtml(codeTitle)}</small></span> `:''}<span class="pp177-name">${escapeHtml(name)}</span></strong>${mods.length?`<span class="pp94-specs pp177-mods">${mods.map(([t,k])=>`<em class="pp177-mod pp177-mod-${k}">${escapeHtml(t)}</em>`).join('')}</span>`:''}${extras.length?`<span class="pp94-extras pp177-extras"><b>+ LISA</b>${extras.map(x=>`<em>${escapeHtml(x)}</em>`).join('')}</span>`:''}`;
 }
 // v17.7: which pizza boxes this order needs (from pizza size + "Pakend" in the order).
 function pp177Boxes(o,items){
