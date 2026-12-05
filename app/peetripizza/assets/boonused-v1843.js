@@ -21,12 +21,14 @@
   '<div class="pp1843b-bar"><div><strong>Boonuste konto</strong><small id="pp1843b-conn">Kontrollin…</small></div>'+
   '<form id="pp1843b-login" hidden><input type="password" id="pp1843b-pw" autocomplete="current-password" placeholder="Pitsarestorani parool" maxlength="256"><button type="submit">Ühenda</button></form></div>'+
   '<div class="pp1843b-bar"><div><strong>Boonuste muutmine</strong><small id="pp1843b-swnote"></small></div><button type="button" id="pp1843b-sw" aria-pressed="false">Väljas</button></div>'+
-  '<div class="pp1843b-scan"><button type="button" class="pp1843b-big" id="pp1843b-cam">◎ Skanni kliendi QR</button><button type="button" id="pp1843b-file">▣ QR pildilt</button><input type="file" id="pp1843b-fileinput" accept="image/*" hidden>'+
+  '<div class="pp1843b-scan"><button type="button" class="pp1843b-big" id="pp1843b-cam"><svg class="pp1846-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg><span>Skanni kliendi QR</span></button><button type="button" id="pp1843b-file"><svg class="pp1846-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>QR pildilt</span></button><input type="file" id="pp1843b-fileinput" accept="image/*" hidden>'+
   '<form id="pp1843b-manual" class="pp1843b-manual"><label for="pp1843b-manual-id">QR-kood või käsiskanner</label><input id="pp1843b-manual-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pp-customer:…" maxlength="160"><button type="submit">Leia klient</button></form>'+
   '<video id="pp1843b-video" playsinline muted hidden></video><p id="pp1843b-msg" role="status" aria-live="polite"></p></div>'+
   '<section id="pp1843b-customer" hidden></section>';
  box.prepend(root);
  const $=id=>root.querySelector('#'+id);
+ // v18.46: same line icons as the menu instead of ◎ / ▣ glyphs
+ const CAM_HTML='<svg class="pp1846-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg><span>Skanni kliendi QR</span>',STOP_HTML='<svg class="pp1846-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Peata kaamera</span>';
  const msg=(t,bad)=>{const m=$('pp1843b-msg');m.textContent=t||'';m.classList.toggle('bad',!!bad);};
  let enabled=false,connected=false,cust=null,stream=null,timer=0,busy=false;
 
@@ -39,13 +41,13 @@
  $('pp1843b-sw').addEventListener('click',async()=>{const want=!enabled;if(want&&!confirm('Lülitada boonuste muutmine sisse? Lõigud lisatakse ja kasutatakse päriselt Peetri Pizza süsteemis.'))return;const j=await post({action:'switch',on:want});if(j&&j.ok){enabled=!!j.enabled;paintSwitch();if(cust)renderCustomer();}});
 
  /* ---------- QR ---------- */
- function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const v=$('pp1843b-video');v.hidden=true;v.srcObject=null;$('pp1843b-cam').textContent='◎ Skanni kliendi QR';}
+ function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const v=$('pp1843b-video');v.hidden=true;v.srcObject=null;$('pp1843b-cam').innerHTML=CAM_HTML;}
  function found(raw){const v=String(raw||'').trim();if(!v.startsWith('pp-customer:')){msg(ERR.invalid_customer,true);return false;}stopCam();openCustomer(v.slice(12));return true;}
  async function startCam(){
   if(stream){stopCam();return;}
   if(!('BarcodeDetector' in window)){msg('Selles brauseris pole QR-kaamera tuge. Kasuta käsiskannerit või sisesta QR-kood käsitsi.',true);return;}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval.',true);return;}
-  const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').textContent='Peata kaamera';msg('Suuna kaamera kliendi QR-koodile.');
+  const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').innerHTML=STOP_HTML;msg('Suuna kaamera kliendi QR-koodile.');
   const det=new BarcodeDetector({formats:['qr_code']});
   const tick=async()=>{if(!stream)return;try{const r=await det.detect(v);if(r[0]&&r[0].rawValue&&found(r[0].rawValue))return;}catch(_){}timer=setTimeout(tick,250);};tick();
  }

@@ -59,10 +59,11 @@ function pp1815_locations(): array {
     $seen=[];$list=[];
     foreach($configured as $loc){$seen[$loc['id']]=true;$list[]=$loc+['region'=>'','configured'=>true];}
     $rest=[];
+    $hidden=function_exists('pp1847_overrides')?array_flip(pp1847_overrides()['hidden']):[]; // v18.46: hidden by the owner
     foreach(pp1815_upstream_list() as $loc){
         if(!is_array($loc))continue;
         $id=(int)($loc['id']??0);$name=(string)($loc['name']??'');
-        if($id<1||$name===''||isset($seen[$id]))continue;
+        if($id<1||$name===''||isset($seen[$id])||isset($hidden[$id]))continue;
         $seen[$id]=true;$rest[]=['id'=>$id,'name'=>$name,'region'=>(string)($loc['region']??''),'configured'=>false];
     }
     $coll=class_exists('Collator')?new Collator('et_EE'):null;

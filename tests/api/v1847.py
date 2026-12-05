@@ -1,0 +1,82 @@
+# 18.46: Omaniku keskus (omanik.php). Mock upstream only (run after tests/api/setup.sh).
+import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json
+BASE='http://127.0.0.1:8097/peetripizza/'
+A=os.path.dirname(os.path.abspath(__file__))
+WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
+AUTH=A+'/web/d1/peetri_owner_auth.php'
+class NR(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*a,**k):return None
+op=urllib.request.build_opener(NR)
+res=[]
+def check(name,cond,info=''):
+    res.append(bool(cond));print(('PASS ' if cond else 'FAIL ')+name+('' if cond else '  -> '+str(info)[:300]))
+def req(jar,path,data=None):
+    h={}
+    if jar.get('c'):h['Cookie']=jar['c']
+    body=urllib.parse.urlencode(data).encode() if data is not None else None
+    if body:h['Content-Type']='application/x-www-form-urlencoded'
+    r=urllib.request.Request(BASE+path,data=body,method='POST' if body else 'GET',headers=h)
+    try:resp=op.open(r);code=resp.status;txt=resp.read().decode();hd=resp.headers
+    except urllib.error.HTTPError as e:code=e.code;txt=e.read().decode();hd=e.headers
+    for v in hd.get_all('Set-Cookie') or []:
+        m=re.match(r'(PEETRI_STAFF=[^;]*)',v)
+        if m:jar['c']=m.group(1)
+    return code,txt,hd
+csrf=lambda html:re.search(r'name="csrf" value="([^"]+)"',html).group(1)
+for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
+open(A+'/mode.txt','w').write('ok')
+if os.path.exists(AUTH):os.remove(AUTH)
+for f in glob.glob(PD+'/owner-locations-v1847.json'):os.remove(f)
+jar={}
+c,html,_=req(jar,'omanik.php')
+check('no owner password yet -> says how to set it, no data',c==200 and 'omanik-seadista.php' in html and 'Punktid' not in html,c)
+subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_export(["hash"=>password_hash("omanik-test-123",PASSWORD_DEFAULT)],true).";");',AUTH],check=True)
+c,html,_=req(jar,'omanik.php')
+check('owner page asks for the password',c==200 and 'name="password"' in html and 'Nädala aruanne' not in html,c)
+c,html,_=req(jar,'omanik.php',{'csrf':csrf(html),'action':'owner-login','password':'wrong'})
+check('wrong owner password refused',c==200 and 'Vale parool' in html,c)
+c,html,_=req(jar,'omanik.php',{'csrf':'bad','action':'owner-login','password':'omanik-test-123'})
+check('owner login without CSRF refused',c==200 and 'Vigane päring' in html,c)
+c,html,_=req(jar,'omanik.php',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
+check('right owner password -> 303',c==303,c)
+for v in ['punktid','kodulehel','aruanne','pitseeriad']:
+    c,html,_=req(jar,'omanik.php?v='+v)
+    check('owner tab '+v+' opens',c==200 and 'aria-current="page"' in html and 'Fatal' not in html and 'Warning' not in html,(c,html[:300]))
+c,html,_=req(jar,'omanik.php?v=punktid')
+check('owner page shows no customer data',not re.search(r'Mari|Maasikas|5555|@',html),'leak')
+# 2. add / rename / hide
+c,html,_=req(jar,'omanik.php?v=pitseeriad');t=csrf(html)
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'add','id':'47'})
+c,html,_=req({}, '')
+check('added pizzeria is configured on the login screen',re.search(r'value="47" required checked',html) or re.search(r'value="47"',html),html[:200])
+ov=json.load(open(PD+'/owner-locations-v1847.json'))
+check('owner list saved in private_data',47 in ov['added'],ov)
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'rename','id':'47','name':'Kolde Selver'})
+c,html,_=req({},'')
+check('renamed pizzeria shows the new name on login',re.search(r'Kolde Selver',html),'')
+c,_,_=req(jar,'omanik.php',{'csrf':'bad','action':'hide','id':'65'})
+c,html,_=req({},'')
+check('hide without CSRF does nothing',re.search(r'value="65"',html),'')
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'hide','id':'65'})
+j={};c,html,_=req(j,'')
+check('hidden pizzeria gone from the login list',not re.search(r'value="65"',html),'')
+c,html,_=req(j,'',{'csrf':csrf(html),'pizzeria_id':'65','password':'right-pass'})
+check('hidden pizzeria can not log in',c==200 and 'Vali seadistatud pitseeria' in html,c)
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'show','id':'65'})
+c,html,_=req({},'')
+check('"Näita jälle" brings it back',re.search(r'value="65"',html),'')
+# 18.47: the message after a change comes from a fixed list, free text in the address is not shown
+c,html,_=req(jar,'omanik.php?v=pitseeriad&ok='+urllib.parse.quote('Helista kohe 5555 5555'))
+check('free text in ?ok= is not shown',c==200 and 'Helista kohe' not in html,c)
+c,html,_=req(jar,'omanik.php?v=pitseeriad&ok=hide')
+check('known ?ok= code shows its fixed message',c==200 and 'Peidetud sisselogimise nimekirjast.' in html,c)
+# 18.47: juhend shows the pizza labels in every language
+for lg,word in (('et','väike õhuke'),('ru','маленькая тонкая'),('en','small thin')):
+    c,html,_=req({},'juhend.php?lang='+lg)
+    check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'Suur gluteenivaba' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html and '− sibul' in html and 'Fit Lap Kanaga' in html,c)
+# lock
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
+c,html,_=req(jar,'omanik.php?v=aruanne')
+check('Lukusta -> password again',c==200 and 'name="password"' in html and 'Pitsasid' not in html,c)
+os.remove(AUTH);os.remove(PD+'/owner-locations-v1847.json')
+print(f'\n{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)

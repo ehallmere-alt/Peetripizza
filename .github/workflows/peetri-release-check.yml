@@ -85,7 +85,7 @@ jobs:
           set -euo pipefail
           php -m | grep -qi '^curl$'
           bash -n tests/api/setup.sh
-          python3 -m py_compile tests/api/battery.py tests/api/v1844.py tests/api/v1845.py
+          python3 -m py_compile tests/api/battery.py tests/api/v1844.py tests/api/v1845.py tests/api/v1846.py tests/api/v1847.py
           php -l tests/api/switch-worker.php
           php -l tests/api/session-worker.php
           php -l tests/api/upstream.php
@@ -96,3 +96,5 @@ jobs:
           python3 tests/api/battery.py
           python3 tests/api/v1844.py
           python3 tests/api/v1845.py
+          python3 tests/api/v1846.py
+          python3 tests/api/v1847.py

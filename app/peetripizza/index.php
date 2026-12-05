@@ -13,10 +13,16 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST' && ($_POST['action']??'')==='lo
     if (pp_csrf_valid((string)($_POST['csrf']??''))) {
         $_SESSION=[];
         session_regenerate_id(true);
+        pp1846_forget(); // v18.46: "Logi välja" also forgets this device
     }
     header('Location: /peetripizza/',true,303);exit;
 }
-if (pp_authenticated()) {require __DIR__.'/dashboard.php';exit;}
+// v18.46: "Sessioon aegus -> Logi sisse" used to land on the dashboard again (our own login was still alive), so the
+// cook was stuck. Now: a remembered device logs in to peetripizza.ee again; otherwise the login form really opens.
+if (isset($_GET['aegus']) && ($_SERVER['REQUEST_METHOD']??'GET')==='GET' && pp_authenticated()) {
+    if (!empty($GLOBALS['pp1846_just']) || pp1846_relogin(false)!==null) {header('Location: /peetripizza/',true,303);exit;}
+    unset($_SESSION['pp_staff'],$_SESSION['pp_pizzeria'],$_SESSION['pp_upstream_session'],$_SESSION['pp_bonus_session'],$_SESSION['pp_last_seen'],$_SESSION['pp_logged_in']);
+} elseif (pp_authenticated()) {require __DIR__.'/dashboard.php';exit;}
 $error='';$errorKind='';$chosen=0;
 if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
     $chosen=(int)filter_var($_POST['pizzeria_id']??0,FILTER_VALIDATE_INT);
@@ -38,6 +44,8 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
                 try{$bs=pp1843_bonus_login((int)$location['id'],$password);if($bs!==null)$_SESSION['pp_bonus_session']=$bs;else unset($_SESSION['pp_bonus_session']);}catch(Throwable $e){unset($_SESSION['pp_bonus_session']);}
                 $_SESSION['pp_logged_in']=time();
                 $_SESSION['pp_last_seen']=time();
+                // v18.46: "Jäta see seade meelde" (on by default on the form)
+                if(($_POST['remember']??'')==='1')pp1846_create((int)$location['id'],(string)$location['name'],$password);else pp1846_forget();
                 header('Location: /peetripizza/',true,303);exit;
             }
             $error=($GLOBALS['pp_login_fail']??'')==='denied'?'Vale parool. Kontrolli ja proovi uuesti.':'Peetri Pizza server ei vasta. Kontrolli internetti ja proovi mõne hetke pärast uuesti.';
@@ -62,7 +70,7 @@ $many=count($configured)>6;
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#00824a">
 <title>Peetri Pizza — Köögi sisselogimine</title>
 <link rel="stylesheet" href="assets/login-v175.css?v=17.5.0"><link rel="stylesheet" href="assets/login-v1720.css?v=17.20.0">
-<link rel="stylesheet" href="assets/login-v1740.css?v=17.40.0"><link rel="stylesheet" href="assets/guide-v1834.css?v=18.34.0"><link rel="manifest" href="assets/manifest-v1740.json"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="stylesheet" href="assets/login-v1815.css?v=18.15.0"><script src="assets/login-v175.js?v=17.20.0" defer></script><script src="assets/login-v1815.js?v=18.15.0" defer></script><link rel="stylesheet" href="assets/login-v1828.css?v=18.30.0"><script src="assets/login-v1828.js?v=18.30.0" defer></script>
+<link rel="stylesheet" href="assets/login-v1740.css?v=17.40.0"><link rel="stylesheet" href="assets/guide-v1834.css?v=18.34.0"><link rel="manifest" href="assets/manifest-v1740.json"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="stylesheet" href="assets/login-v1815.css?v=18.15.0"><script src="assets/login-v175.js?v=17.20.0" defer></script><script src="assets/login-v1815.js?v=18.15.0" defer></script><link rel="stylesheet" href="assets/login-v1828.css?v=18.30.0"><script src="assets/login-v1828.js?v=18.30.0" defer></script><link rel="stylesheet" href="assets/login-v1846.css?v=18.46.0">
 </head><body class="pl-body">
 <main class="pl-shell">
 <section class="pl-brand" aria-hidden="false">
@@ -106,8 +114,9 @@ $many=count($configured)>6;
    <div class="pl-pass"><input id="password" class="pl-input" name="password" type="password" autocomplete="current-password" placeholder="Sisesta parool" maxlength="256" required<?= $errorKind==='password'?' aria-invalid="true"':'' ?>><button type="button" class="pl-eye" id="pl-eye" aria-label="Näita parooli" aria-pressed="false">Näita</button></div>
    <p class="pl-caps" id="pl-caps" hidden>⇪ Caps Lock on sees</p>
   </div>
+  <?php if(pp1846_available()): ?><label class="pl1846-remember"><input type="checkbox" name="remember" value="1" checked><span><b>Jäta see seade meelde</b><small>Ei pea iga päev uuesti sisse logima. Ainult köögi seadmetes.</small></span></label><?php endif; ?>
   <button type="submit" class="pl-submit" id="pl-submit"><span class="pl-submit-text">Ava köögi töölaud</span><span class="pl-spin" aria-hidden="true"></span></button>
-  <p class="pl-foot">🔒 Iga pitseeria parool on eraldi. Parooli ei salvestata selles seadmes.</p>
+  <p class="pl-foot">🔒 Iga pitseeria parool on eraldi. Seadet meelde jättes hoitakse parool serveris krüpteeritult, võti on ainult selles seadmes. „Logi välja“ unustab seadme.</p>
   <a class="pl1834-guide" href="juhend.php">Köögi juhend: kuidas töötada</a>
  </form>
 </section>

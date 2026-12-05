@@ -43,7 +43,13 @@ require_once __DIR__.'/live-normalize-v150.php';
 require_once __DIR__.'/tracking-store.php';
 
 try {
- $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$token]);
+ try { $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$token]); }
+ catch(DomainException $e){
+  // v18.46: remembered device -> log in to peetripizza.ee again in the background and read once more.
+  $fresh=pp1846_refresh_upstream($token);
+  if($fresh===null)throw $e;
+  $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$fresh]);
+ }
  $list=orders_list($json);
  if(count($list)>3000)throw new RuntimeException('too_many_orders');
  $safe=[];$seen=[];$duplicates=0;

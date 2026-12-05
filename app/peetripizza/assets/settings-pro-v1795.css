@@ -49,3 +49,6 @@ a.card:hover{border-color:#70b18c;box-shadow:0 8px 24px #193d2b0b}
   .card{min-height:120px;padding:18px;gap:12px}
   .body small{line-height:1.6}
 }
+
+/* v18.46: line icons (SVG) instead of glyphs, same as the kitchen menu */
+.icon svg{width:24px;height:24px;display:block}.arrow svg{width:20px;height:20px;display:block}

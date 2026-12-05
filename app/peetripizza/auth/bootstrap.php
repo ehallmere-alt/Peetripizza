@@ -31,11 +31,12 @@ function pp_credentials(): array {
 }
 function pp_authenticated(): bool {
     pp_start();
-    if ((empty($_SESSION['pp_staff']) || !is_string($_SESSION['pp_staff'])) && (empty($_SESSION['pp_pizzeria']) || !is_array($_SESSION['pp_pizzeria']))) return false;
+    // v18.46: a remembered kitchen device logs in again quietly instead of showing the login page.
+    if ((empty($_SESSION['pp_staff']) || !is_string($_SESSION['pp_staff'])) && (empty($_SESSION['pp_pizzeria']) || !is_array($_SESSION['pp_pizzeria']))) return pp1846_restore();
     $now=time();
     if (($now - (int)($_SESSION['pp_last_seen'] ?? 0)) > PP_SESSION_IDLE || ($now - (int)($_SESSION['pp_logged_in'] ?? 0)) > PP_SESSION_MAX) {
         unset($_SESSION['pp_staff'],$_SESSION['pp_pizzeria'],$_SESSION['pp_upstream_session'],$_SESSION['pp_bonus_session'],$_SESSION['pp_last_seen'],$_SESSION['pp_logged_in']);
-        return false;
+        return pp1846_restore();
     }
     $_SESSION['pp_last_seen']=$now;
     return true;
@@ -84,7 +85,8 @@ function pp_locations(): array {
         $name=$item['name']??null;
         if($id&&$id>0&&is_string($name)&&$name!==''&&(function_exists('mb_strlen')?mb_strlen($name,'UTF-8'):strlen($name))<100)$safe[]=['id'=>$id,'name'=>$name];
     }
-    return $safe;
+    // v18.46: pizzerias the owner added / hid / renamed in Omaniku keskus (private_data/owner-locations-v1847.json)
+    return function_exists('pp1847_apply_overrides')?pp1847_apply_overrides($safe):$safe;
 }
 function pp_upstream_login(int $id,string $password): ?string {
     // v17.5: remember WHY a login failed (wrong password vs. peetripizza.ee unreachable) for a clearer message.
@@ -101,3 +103,5 @@ function pp_upstream_login(int $id,string $password): ?string {
     $token=$result['sessionId']??null;
     return is_string($token)&&strlen($token)>=12&&strlen($token)<=512?$token:null;
 }
+require_once __DIR__.'/remember-v1846.php';
+require_once __DIR__.'/owner-v1847.php';

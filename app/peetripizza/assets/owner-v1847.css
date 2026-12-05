@@ -1,0 +1,56 @@
+/* Peetri Pizza v18.46 — Omaniku keskus. Same look as Halduskeskus: white cards, green accents, line icons. */
+:root{--g:#18794b;--g2:#1d6b40;--ink:#16251d;--mut:#5e6b63;--line:#dfe8e1;--bg:#f3f6f4;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.top strong{font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:#edf5ef;color:var(--g2);font-weight:800;text-decoration:none}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{padding-top:24px!important;padding-bottom:48px!important}
+h1{font-size:32px;margin:6px 0 14px;letter-spacing:-.02em}
+.h2{font-size:20px;margin:26px 0 10px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:15px}
+.note{color:var(--mut);font-size:13px;margin:14px 0 0}
+button,.ghost{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #cfe0d5;background:#fff;color:var(--g2);cursor:pointer}
+button.primary{background:var(--g2);border-color:var(--g2);color:#fff}
+button.danger{color:#a5281b;border-color:#e4b4ad;background:#fff5f3}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid #cfe0d5;border-radius:12px;background:#fff;color:var(--ink)}
+.msg{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#eaf6ee;color:#14532f;font-weight:700}
+.msg.bad{background:#fdeceb;color:#9b1c13}.msg.warn{background:#fff6dd;color:#5b4300;font-weight:500}
+code{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:8px;background:#fff;border:1px solid #ecd9a0;font-size:13px;word-break:break-all}
+.login{max-width:460px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.login h1{margin-top:0}.login p{color:var(--mut)}
+.loginform{display:grid;gap:10px}.loginform label{font-weight:800;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px;margin:0 0 18px;border-radius:14px;background:#fff;border:1px solid var(--line);width:fit-content;max-width:100%}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;color:#28463a;font-weight:800;text-decoration:none}
+.tabs a[aria-current]{background:var(--g2);color:#fff}
+.points{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.point{background:#fff;border:1px solid var(--line);border-left:6px solid #9fb3a7;border-radius:16px;padding:16px 18px}
+.point.ok{border-left-color:#1d8a4f}.point.warn{border-left-color:#e2a400}.point.bad{border-left-color:#c62828}
+.point>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.point h2{font-size:19px;margin:0}
+.badge{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:#eef2ef;color:#3b5246;white-space:nowrap}
+.ok .badge{background:#e3f4e9;color:#14632f}.warn .badge{background:#fff3cc;color:#6b4f00}.bad .badge{background:#fde3e1;color:#9b1c13}
+.point dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.point dt{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.point dd{margin:2px 0 0;font-weight:700}.point dd small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.point footer{margin-top:12px;padding-top:10px;border-top:1px solid #eef2ef;color:var(--mut);font-size:13px}
+.point h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:10px 0 6px}
+.red{color:#b3261e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.chips span{padding:5px 10px;border-radius:999px;background:#fff3e6;border:1px solid #f1d2ad;color:#6e3d00;font-weight:700;font-size:14px}
+.chips .muted{background:#f1f4f2;border-color:#dfe6e1;color:var(--mut)}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+.report{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
+.report th,.report td{padding:12px 14px;text-align:right;border-bottom:1px solid #eef2ef;white-space:nowrap}
+.report th:first-child{text-align:left}
+.report thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.report tfoot th,.report tfoot td{font-weight:800;border-bottom:0;background:#f7faf8}
+.report small{font-weight:800;margin-left:4px}.up{color:#14632f}.down{color:#b3261e}
+.list{display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row>div{flex:1 1 220px;min-width:0}.row strong{display:block;font-size:17px}.row small{color:var(--mut)}
+.inline{display:flex;gap:8px;margin:0}.inline input{width:170px}
+.addform{display:flex;flex-wrap:wrap;gap:10px}.addform select{flex:1 1 280px}
+@media(max-width:640px){.points{grid-template-columns:1fr}.point dl{grid-template-columns:1fr 1fr}h1{font-size:26px}.inline input{width:120px}.top strong{display:none}}

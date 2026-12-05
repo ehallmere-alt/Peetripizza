@@ -1,0 +1,132 @@
+<?php
+declare(strict_types=1);
+/*
+ * Peetri Pizza v18.46 — Omaniku keskus helpers (owner 05.12: «как следить за пиццериями, добавлять новые»).
+ * - Owner password: only a hash, in peetri_owner_auth.php OUTSIDE the web folder (next to peetri_staff_auth.php).
+ *   Set it once over SSH: php tools/omanik-seadista.php  (the password is asked, hidden).
+ * - Pizzeria list changes made by the owner (add / hide / rename) live in private_data/owner-locations-v1847.json and are
+ *   applied on top of peetri_locations.php. Nothing here writes to peetripizza.ee.
+ */
+const PP1847_OWNER_IDLE=43200; // 12 h without use -> owner password again
+
+function pp1847_owner_file(): string {return dirname(__DIR__,3).'/peetri_owner_auth.php';}
+function pp1847_owner_hash(): ?string {
+    $f=pp1847_owner_file();
+    if(!is_file($f))return null;
+    $d=require $f;
+    $h=is_array($d)?($d['hash']??null):null;
+    return is_string($h)&&strlen($h)>20?$h:null;
+}
+function pp1847_owner_ok(): bool {
+    pp_start();
+    $t=(int)($_SESSION['pp_owner_at']??0);
+    if($t<1||time()-$t>PP1847_OWNER_IDLE){unset($_SESSION['pp_owner_at']);return false;}
+    $_SESSION['pp_owner_at']=time();
+    return true;
+}
+function pp1847_owner_login(string $password): bool {
+    $h=pp1847_owner_hash();
+    if($h===null||$password===''||strlen($password)>256||!password_verify($password,$h))return false;
+    session_regenerate_id(true);
+    $_SESSION['pp_owner_at']=time();
+    return true;
+}
+function pp1847_dir(): string {return dirname(__DIR__).'/private_data';}
+function pp1847_overrides(): array {
+    $f=pp1847_dir().'/owner-locations-v1847.json';
+    $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
+    $j=is_array($j)?$j:[];
+    $ids=static fn($v)=>is_array($v)?array_values(array_unique(array_filter(array_map('intval',$v),static fn($x)=>$x>0))):[];
+    $names=[];foreach((array)($j['names']??[]) as $k=>$v)if((int)$k>0&&is_string($v)&&trim($v)!=='')$names[(int)$k]=mb_substr(trim($v),0,60,'UTF-8');
+    return ['added'=>$ids($j['added']??[]),'hidden'=>$ids($j['hidden']??[]),'names'=>$names];
+}
+function pp1847_save_overrides(array $o): bool {
+    $dir=pp1847_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
+    $f=$dir.'/owner-locations-v1847.json';$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
+    $data=json_encode(['added'=>array_values($o['added']),'hidden'=>array_values($o['hidden']),'names'=>(object)$o['names'],'at'=>time()],JSON_UNESCAPED_UNICODE);
+    if(!is_string($data)||@file_put_contents($tmp,$data,LOCK_EX)===false)return false;
+    @chmod($tmp,0600);return @rename($tmp,$f);
+}
+/** Applied inside pp_locations(): server file + owner's added ones, minus hidden, with owner's names. */
+function pp1847_apply_overrides(array $base): array {
+    $o=pp1847_overrides();
+    $byId=[];foreach($base as $l)$byId[(int)$l['id']]=$l;
+    if($o['added']){
+        $names=[];
+        if(function_exists('pp1815_upstream_list'))foreach(pp1815_upstream_list() as $u)if(is_array($u))$names[(int)($u['id']??0)]=(string)($u['name']??'');
+        foreach($o['added'] as $id)if(!isset($byId[$id]))$byId[$id]=['id'=>$id,'name'=>$names[$id]??('Pitseeria '.$id)];
+    }
+    foreach($o['names'] as $id=>$n)if(isset($byId[$id]))$byId[$id]['name']=$n;
+    foreach($o['hidden'] as $id)unset($byId[$id]);
+    return array_values($byId);
+}
+/** Full public rows from peetripizza.ee/api/pizzeria-list (wait time, closed, hours, missing ids). Cached 5 min. */
+function pp1847_site_rows(): array {
+    $f=pp1847_dir().'/owner-site-v1847.json';
+    $old=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
+    if(is_array($old)&&time()-(int)($old['at']??0)<300&&is_array($old['rows']??null))return $old;
+    $rows=null;
+    if(function_exists('curl_init')){
+        $h=curl_init('https://peetripizza.ee/api/pizzeria-list');
+        curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>6,
+            CURLOPT_HTTPHEADER=>['Accept: application/json'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchenReadOnly/18.46']);
+        $body=curl_exec($h);$code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
+        $j=!$err&&$code===200&&is_string($body)&&strlen($body)<3000000?json_decode($body,true):null;
+        if(is_array($j)){
+            if(isset($j['data'])&&is_array($j['data']))$j=$j['data'];
+            $ints=static fn($v)=>is_array($v)?array_values(array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
+            $rows=[];
+            foreach($j as $r){
+                if(!is_array($r))continue;$id=(int)($r['id']??0);if($id<1)continue;
+                $rows[(string)$id]=['wait'=>isset($r['wait_time_minutes'])?(int)$r['wait_time_minutes']:null,'closed'=>!empty($r['is_temporarily_closed']),
+                    'hours'=>is_array($r['opening_hours']??null)?$r['opening_hours']:[],'toppings'=>$ints($r['missingToppingIds']??null),'products'=>$ints($r['missingSimpleProductIds']??null)];
+            }
+        }
+    }
+    if(is_array($rows)&&$rows){
+        $new=['at'=>time(),'rows'=>$rows];
+        $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
+        if(@file_put_contents($tmp,json_encode($new))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
+        return $new;
+    }
+    if(is_array($old)&&is_array($old['rows']??null))return $old+['stale'=>true];
+    return ['at'=>0,'rows'=>[],'stale'=>true];
+}
+function pp1847_today_hours(array $hours): ?string {
+    $dow=(int)(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('N');
+    foreach($hours as $h)if(is_array($h)&&in_array($dow,array_map('intval',(array)($h['days']??[])),true))
+        return ($h['mode']??'')==='range'?sprintf('%02d–%02d',(int)($h['fromHour']??0),(int)($h['toHour']??0)):'suletud';
+    return null;
+}
+function pp1847_json(string $file): ?array {
+    if(!is_file($file)||@filesize($file)>4000000)return null;
+    $j=json_decode((string)@file_get_contents($file),true);
+    return is_array($j)?$j:null;
+}
+/** Everything the owner page shows for one pizzeria, from files the kitchen tablets already write. No customer data. */
+function pp1847_point(int $id): array {
+    $d=pp1847_dir();$now=time();
+    $hb=pp1847_json($d.'/heartbeat-'.$id.'.json')??[];
+    $online=0;$total=0;$liveAt=0;$versions=[];$lastSeen=0;
+    foreach($hb as $dev){if(!is_array($dev))continue;$total++;$seen=(int)($dev['seen']??0);$lastSeen=max($lastSeen,$seen);
+        if($now-$seen<=180)$online++;if(($dev['mode']??'')==='live')$liveAt=max($liveAt,(int)($dev['live_at']??0));
+        $v=(string)($dev['version']??'');if($v!==''&&$now-$seen<=86400)$versions[$v]=true;}
+    $pq=pp1847_json($d.'/print-queue-'.$id.'.json');
+    $station=is_array($pq['station']??null)&&isset($pq['station']['seen'])?$now-(int)$pq['station']['seen']:null;
+    $waiting=0;foreach((array)($pq['jobs']??[]) as $j)if(is_array($j)&&($j['state']??'')==='queued')$waiting++;
+    $wait=pp1847_json($d.'/wait-'.$id.'.json');
+    $days=(pp1847_json($d.'/analytics-days-'.$id.'.json')['days']??[]);
+    $today=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');
+    $t=is_array($days[$today]??null)?$days[$today]:[];
+    return ['devices_online'=>$online,'devices'=>$total,'last_seen'=>$lastSeen,'live_at'=>$liveAt,'versions'=>array_keys($versions),
+        'station_ago'=>$station,'print_waiting'=>$waiting,'wait'=>is_array($wait)?(int)($wait['minutes']??0):null,
+        'today_orders'=>(int)($t['n']??0),'today_cents'=>(int)($t['m']??0),'days'=>is_array($days)?$days:[]];
+}
+/** Week report from the daily totals kept by kitchen-analytics.php (Tallinn days). */
+function pp1847_week(array $days,int $offsetDays=0): array {
+    $tz=new DateTimeZone('Europe/Tallinn');$end=(new DateTimeImmutable('now',$tz))->setTime(0,0)->modify('-'.$offsetDays.' days');
+    $T=['n'=>0,'m'=>0,'mn'=>0,'p'=>0,'late'=>0,'dl'=>0,'ps'=>0,'pn'=>0];
+    for($i=0;$i<7;$i++){$k=$end->modify('-'.$i.' days')->format('Y-m-d');$x=$days[$k]??null;if(!is_array($x))continue;foreach($T as $f=>$_)$T[$f]+=(float)($x[$f]??0);}
+    return ['orders'=>(int)$T['n'],'cents'=>(int)$T['m'],'avg_cents'=>$T['mn']?(int)round($T['m']/$T['mn']):null,'pizzas'=>(int)$T['p'],
+        'prep'=>$T['pn']?round($T['ps']/$T['pn'],1):null,'late'=>(int)$T['late'],'with_deadline'=>(int)$T['dl']];
+}
