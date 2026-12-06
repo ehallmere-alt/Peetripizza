@@ -6,7 +6,8 @@
  * The last good list is kept per pizzeria, so the page works offline too.
  * v18.48.1 owner: «В tooded дип соусы отдельно и fit lap вещи отдельно» → two more tabs: Kastmed (dips the site sells as
  * products; pizza base sauces stay in Lisandid) and Fit Lap (every product with "Fit Lap"/"Fitlap" in the name).
- * Only the grouping on this page changes; Otsas marks move with the product (looked up by name). */
+ * Then «пасты тоже отдельно, и сладкое» → Pastad and Magus too. Only the grouping on this page changes;
+ * Otsas marks move with the product (looked up by name). */
 (function(){
  'use strict';
  if(window.PP1839)return;
@@ -21,8 +22,17 @@
   const b=document.querySelector('#pp137-category-tabs [data-category="Kõik"]');if(b&&!b.hidden){b.hidden=true;b.style.setProperty('display','none','important');}
  }
 
+ // v18.48.1 owner: «пасты тоже отдельно, и сладкое». The site sends dips, pastas and sweets mixed into the toppings
+ // and products lists (e.g. "Dipikaste Küüslauk", "Bolognese (Nisupasta, …)"), so the tab is picked by the name.
  const FIT=/fit\s*-?\s*lap/i;
- const group=(category,name)=>FIT.test(name)?'Fit Lap':category;
+ const DIP=/\bdip/i;
+ const PASTA=/pasta/i;
+ const SWEET=/magus|dessert|tort\b|kook\b|kook\s|šokolaad|sokolaad|shokolaad|chocolate|brownie|tiramisu|jäätis|jaatis|muffin|küpsis|cheesecake|vahvl|nutella|donut|sõõrik|churros|panna\s*cotta|kringel|saiake/i;
+ const group=(category,name)=>{
+  if(FIT.test(name))return 'Fit Lap';
+  if(category==='Lisandid'||category==='Kastmed'){if(PASTA.test(name))return 'Pastad';if(SWEET.test(name))return 'Magus';if(DIP.test(name))return 'Kastmed';}
+  return category;
+ };
  const savedList=()=>{try{const a=JSON.parse(lsGet('pp-products-v1')||'[]');return Array.isArray(a)?a:[]}catch(_){return []}};
  // Built-in list (site not read yet): Fit Lap pizzas go to their own tab, keeping the mark saved under the new tab.
  function regroupBase(){

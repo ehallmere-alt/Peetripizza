@@ -48,8 +48,10 @@ body .page:not(.active){display:none!important}
         <button type="button" class="active" data-category="Kõik" aria-pressed="true"><span class="pp140-cat-icon">▦</span><span>Kõik</span><b data-category-count="Kõik">0</b></button>
         <button type="button" data-category="Pitsad" aria-pressed="false"><span class="pp140-cat-icon">◭</span><span>Pitsad</span><b data-category-count="Pitsad">0</b></button>
         <button type="button" data-category="Fit Lap" aria-pressed="false"><span class="pp140-cat-icon">❦</span><span>Fit Lap</span><b data-category-count="Fit Lap">0</b></button>
+        <button type="button" data-category="Pastad" aria-pressed="false"><span class="pp140-cat-icon">◠</span><span>Pastad</span><b data-category-count="Pastad">0</b></button>
         <button type="button" data-category="Lisandid" aria-pressed="false"><span class="pp140-cat-icon">✳</span><span>Lisandid</span><b data-category-count="Lisandid">0</b></button>
         <button type="button" data-category="Kastmed" aria-pressed="false"><span class="pp140-cat-icon">◡</span><span>Kastmed</span><b data-category-count="Kastmed">0</b></button>
+        <button type="button" data-category="Magus" aria-pressed="false"><span class="pp140-cat-icon">◇</span><span>Magus</span><b data-category-count="Magus">0</b></button>
         <button type="button" data-category="Joogid" aria-pressed="false"><span class="pp140-cat-icon">◉</span><span>Joogid</span><b data-category-count="Joogid">0</b></button>
       </nav>
       <div class="pp140-filters">

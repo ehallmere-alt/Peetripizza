@@ -25,12 +25,17 @@
  html body #pp1775-bonus-page .pp1843b-scan>button{font-size:15px;padding:0 8px;gap:6px;white-space:normal;line-height:1.15;text-align:center}
 }
 
-/* Tooted: two more tabs (Fit Lap, Kastmed) → five tabs in one row on tablet and computer; on a phone three per row,
+/* Tooted: four more tabs (Fit Lap, Pastad, Kastmed, Magus) → seven tabs in one row on tablet and computer; on a phone four per row,
    a little smaller, so «Fit Lap» and the red «N otsas» stay inside the tab. */
-html body #productsPage#productsPage #pp137-category-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body #productsPage#productsPage #pp137-category-tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+@media (max-width:1600px){
+ html body #productsPage#productsPage #pp137-category-tabs button{white-space:nowrap!important;padding-left:12px!important;padding-right:12px!important;justify-content:center!important;gap:6px!important}
+ html body #productsPage#productsPage #pp137-category-tabs button>b[data-category-count]{display:none!important}
+ html body #pp137-category-tabs [data-category] .pp1912-out{margin-left:4px}
+}
 @media (max-width:600px){
- html body #productsPage#productsPage #pp137-category-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- html body #productsPage#productsPage #pp137-category-tabs button{font-size:15px!important;padding:6px 6px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important;white-space:nowrap!important}
+ html body #productsPage#productsPage #pp137-category-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ html body #productsPage#productsPage #pp137-category-tabs button{font-size:14px!important;padding:6px 4px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important;white-space:nowrap!important}
  html body #productsPage#productsPage #pp137-category-tabs button>b[data-category-count]{display:none!important}
  html body #pp137-category-tabs [data-category] .pp1912-out{margin-left:0;height:20px;padding:0 6px;font-size:11.5px}
 }
