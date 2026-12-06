@@ -51,7 +51,7 @@
    `.c{text-align:center}.rule{border-top:1px dashed #000;margin:2mm 0}.r{display:flex;justify-content:space-between;gap:3mm;padding:.6mm 0}.r b{font-size:13px;white-space:nowrap}`+
    `.big b{font-size:16px}.s{font-size:10px;text-align:center;margin-top:2mm}.end{text-align:center;margin-top:2mm}`;
   return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Päeva kokkuvõte ${esc(s.date)}</title><style>${css}</style></head><body><main>`+
-   `<h1>PEETRI PIZZA</h1><h2>PÄEVA KOKKUVÕTE</h2>`+(s.label?`<div class="c">${esc(s.label)}</div>`:'')+
+   `<h1>${document.querySelector('meta[name="pp-brand"]')?.content==='pappa'?'PAPPA PIZZA':'PEETRI PIZZA'}</h1><h2>PÄEVA KOKKUVÕTE</h2>`+(s.label?`<div class="c">${esc(s.label)}</div>`:'')+
    `<div class="c">${esc(wd)} ${esc(d)}.${esc(m)}.${esc(y)} · prinditud ${esc(now)}</div><div class="rule"></div>`+
    `<div class="big">${row('Tellimusi',s.orders)}${row('Käive',eur(s.orders?s.amount_cents:null))}</div>`+
    row('Keskmine tšekk',eur(s.avg_check_cents))+row('Pitsasid',s.pizzas)+`<div class="rule"></div>`+

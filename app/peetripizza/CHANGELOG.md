@@ -1,5 +1,17 @@
 # Changelog
 
+## 18.48.0 — 2026-12-06 (Omaniku keskus simpler, Pappa Pizza brand per pizzeria)
+Owner took the whole Omaniku keskus pack (1–7, «делаем все»). Base: 18.47.0. The order board layout is not changed.
+- (1) Punktid: worst first (red, yellow, green, never used) and one line on top: "Kõik korras" or "Kose: ükski tahvel pole ühenduses".
+- (2) Point card without empty fields: no "—" or "pole seadistatud", printer only where a kitchen computer prints, site wait time only when it differs from ours, the version only when a tablet is behind the server ("Vana versioon tahvlis: 18.43.0").
+- (3) Three tabs: "Kodulehel otsas" is now a line inside each point card (old ?v=kodulehel links open Punktid).
+- (4) Aruanne: two numbers on top (Täna, Viimased 7 päeva with the change vs the week before), then one row per day for all pizzerias, tap a day to see each pizzeria; the 7-day table per pizzeria stays below.
+- (5) Pitseeriad: Peida needs a second tap ("Jah, peida"), rename opens on "Muuda nime", ids hidden.
+- (6) Phone: one column, tabs full width, tables turn into cards, the title is not shown twice.
+- (7) Brand per pizzeria: Pitseeriad → "Peetri Pizza / Pappa Pizza" (private_data/owner-locations-v1847.json, key `brands`; Peetri is the default). A Pappa Pizza point gets the Pappa logo and red frame in the kitchen (`assets/brand-pappa-v1848.css`, only loaded for that point: header, new-order bar, size codes, menu, start and night screens), the Pappa logo on its login tile and on the left of the login page when chosen (`assets/login-v1848.*`), and "PAPPA PIZZA" on the day summary ticket. Status colours stay: green = ready, orange/red = soon/late. Menu and toppings come from peetripizza.ee as before.
+- New files: assets/owner-v1848.css, assets/brand-pappa-v1848.css, assets/login-v1848.css, assets/login-v1848.js, assets/pappa-logo-v1848.png, assets/pappa-logo-96-v1848.png.
+- Not changed: LIVE read-only, Võta vastu/Valmis, timers, printing, dough, bonuses, ops-v1714/ops-v1719. Nothing is sent to peetripizza.ee.
+
 ## 18.47.0 — 2026-12-06 (one look for all screens, "Kui midagi ei tööta", grey printer bar, day summary)
 Owner picked 5, 6, 2, 1 from the "more professional" pack. Base: 18.46.6 (PR #84). The order board design is not changed.
 - (5) One look. New `assets/admin-v18470.css` on Halduskeskus, Seadmed, Süsteemi tervis, Statistika, Peetri Pizza sait and Omaniku keskus: same font as the board (Inter stack; buttons were Arial 13 px), the same white 72 px top bar with the back button in the same place, one 1140 px column, one title size (30 px, was 27–39 px), one green (#18704a, the board's button green; there were six), 16 px cards, 44 px buttons with 12 px corners. New `assets/pages-v18470.css` for Seaded, Toodete saadavus and Statistika inside the app: the page title used Manrope, which the tablet does not have (each screen fell back to a different font, 29–32 px) → Inter 30 px; the three tab rows (Köök/Heli/Printer/Süsteem, Pitsad/Lisandid/Joogid, Täna/Eile/…) look the same; Statistika uses the full width like the other pages and lost the orange/green strips on two numbers. Only overrides, nothing removed.

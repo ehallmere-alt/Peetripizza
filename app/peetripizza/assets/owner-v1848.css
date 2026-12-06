@@ -1,0 +1,81 @@
+/* Peetri Pizza v18.48 — Omaniku keskus, simpler (owner 06.12): summary line, short cards, Aruanne by day, safe Pitseeriad, phone, brand chip.
+   Loaded after owner-v1847.css and admin-v18470.css. No animation. */
+.pp1848-owner .sumline{margin:0 0 16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:16px;line-height:1.45;display:grid;gap:4px}
+.pp1848-owner .sumline.ok{background:#eaf6ee;border-color:#cbe6d4;color:#14532f}
+.pp1848-owner .sumline.warn{background:#fff6dd;border-color:#f0dc9c;color:#5b4300}
+.pp1848-owner .sumline.bad{background:#fdeceb;border-color:#f1c2bd;color:#8f1d14}
+.pp1848-owner .point h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pp1848-owner .brand{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.pp1848-owner .point h2 .brand{margin-left:0}
+.pp1848-owner .brand.pappa{background:#fde7e7;color:#b5121b;border:1px solid #f3b9bc}
+.pp1848-owner .point .off{margin-top:12px;padding-top:10px;border-top:1px solid #eef2ef}
+.pp1848-owner .lbl{display:block;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.pp1848-owner .point footer.old{color:#6b4f00;background:#fff6dd;border:0;border-radius:10px;padding:8px 10px;margin-top:12px;font-weight:700}
+/* Aruanne */
+.pp1848-owner .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 8px}
+.pp1848-owner .tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:2px}
+.pp1848-owner .tile b{font-size:26px;letter-spacing:-.01em}
+.pp1848-owner .tile>span:not(.lbl){font-size:18px;font-weight:700;color:#28463a}
+.pp1848-owner .tile small{font-weight:800;font-size:13px;margin-top:4px}
+.pp1848-owner .days{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pp1848-owner .dayrow{display:grid;grid-template-columns:1.4fr repeat(4,1fr);align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #eef2ef;font-size:15px}
+.pp1848-owner .dayrow>span:not(.d){text-align:right;font-variant-numeric:tabular-nums}
+.pp1848-owner .dayrow .d{font-weight:800}
+.pp1848-owner .dayrow.head{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding-top:10px;padding-bottom:10px}
+.pp1848-owner details.day>summary{list-style:none;cursor:pointer}
+.pp1848-owner details.day>summary::-webkit-details-marker{display:none}
+.pp1848-owner details.day>summary .d::after{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-right:2px solid #7c8a82;border-bottom:2px solid #7c8a82;transform:translateY(-3px) rotate(45deg)}
+.pp1848-owner details.day[open]>summary .d::after{transform:translateY(1px) rotate(-135deg)}
+.pp1848-owner details.day[open]>summary{background:#f7faf8}
+.pp1848-owner .dayrow.sub{background:#fbfcfb;color:#3b5246;font-size:14px}
+.pp1848-owner .dayrow.sub .d{font-weight:600;padding-left:14px}
+.pp1848-owner .day.empty .dayrow,.pp1848-owner .dayrow.day.empty{color:#9aa69f}
+.pp1848-owner .days>:last-child,.pp1848-owner .days>details:last-child>summary:last-child{border-bottom:0}
+/* Pitseeriad */
+.pp1848-owner .row{align-items:flex-start}
+.pp1848-owner .row .who{flex:1 1 200px;padding-top:10px}
+.pp1848-owner .seg{display:inline-flex;margin:0;border:1.5px solid #cfe0d5;border-radius:12px;overflow:hidden;background:#fff}
+.pp1848-owner .seg button{border:0;border-radius:0;min-height:42px;font-size:14px;color:#4b5b52;background:#fff}
+.pp1848-owner .seg button+button{border-left:1.5px solid #cfe0d5}
+.pp1848-owner .seg button.peetri[aria-pressed]{background:var(--g2);color:#fff}
+.pp1848-owner .seg button.pappa[aria-pressed]{background:#c8102e;color:#fff}
+.pp1848-owner details.act{position:relative}
+.pp1848-owner details.act>summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #cfe0d5;background:#fff;color:var(--g2);font-weight:800;font-size:15px;cursor:pointer}
+.pp1848-owner details.act>summary::-webkit-details-marker{display:none}
+.pp1848-owner details.act.danger>summary{color:#a5281b;border-color:#e4b4ad;background:#fff5f3}
+.pp1848-owner details.act[open]{flex-basis:100%;background:#f7faf8;border-radius:12px;padding:10px}
+.pp1848-owner details.act.danger[open]{background:#fff5f3}
+.pp1848-owner details.act[open]>summary{margin-bottom:10px}
+.pp1848-owner details.act p{margin:0 0 10px;color:#8f1d14;font-weight:700}
+.pp1848-owner details.act small{display:block;margin-top:6px;color:var(--mut)}
+.pp1848-owner details.act .inline input{width:240px}
+/* Phone (item 6): one column, tables become cards */
+@media(max-width:640px){
+ .pp1848-owner h1{font-size:24px;margin-top:0}
+ .pp1848-owner .tabs{width:100%}.pp1848-owner .tabs a{flex:1;justify-content:center;padding:0 8px}
+ .pp1848-owner .tiles{grid-template-columns:1fr 1fr;gap:10px}.pp1848-owner .tile{padding:12px}.pp1848-owner .tile b{font-size:20px}.pp1848-owner .tile>span:not(.lbl){font-size:15px}
+ .pp1848-owner .dayrow{grid-template-columns:1fr 1fr;gap:2px 10px;padding:12px 14px}
+ .pp1848-owner .dayrow.head{display:none}
+ .pp1848-owner .dayrow .d{grid-column:1/-1;margin-bottom:4px}
+ .pp1848-owner .dayrow>span:not(.d){text-align:left;font-size:14px}
+ .pp1848-owner .dayrow>span[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-weight:600;font-size:12px}
+ .pp1848-owner .dayrow>span[data-l="Keskmine"],.pp1848-owner .dayrow.sub>span[data-l="Hilinenud"]{display:none}
+ .pp1848-owner .tablewrap{background:transparent;border:0;overflow:visible}
+ .pp1848-owner .report{min-width:0}
+ .pp1848-owner .report thead{display:none}
+ .pp1848-owner .report,.pp1848-owner .report tbody,.pp1848-owner .report tr,.pp1848-owner .report th,.pp1848-owner .report td{display:block;width:auto}
+ .pp1848-owner .report tr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+ .pp1848-owner .report th,.pp1848-owner .report td{border:0;padding:3px 0;text-align:left;white-space:normal}
+ .pp1848-owner .report th{font-size:17px;padding-bottom:6px}
+ .pp1848-owner .report td{display:flex;align-items:baseline;gap:6px}
+ .pp1848-owner .report td::before{content:attr(data-l);color:var(--mut);font-weight:600;margin-right:auto}
+ .pp1848-owner .row .who{flex-basis:100%;padding-top:0}
+ .pp1848-owner details.act .inline{flex-wrap:wrap}.pp1848-owner details.act .inline input{width:100%}
+}
+/* admin-v18470.css paints every main button with !important: keep the brand switch readable */
+html body.pp1848-owner>main .seg button{border-radius:0!important;padding:0 14px!important;background:#fff!important;color:#4b5b52!important;border:0!important}
+html body.pp1848-owner>main .seg button+button{border-left:1.5px solid #cfe0d5!important}
+html body.pp1848-owner>main .seg button.peetri[aria-pressed="true"]{background:var(--pp-green,#18704a)!important;color:#fff!important}
+html body.pp1848-owner>main .seg button.pappa[aria-pressed="true"]{background:#c8102e!important;color:#fff!important}
+html body.pp1848-owner>main .days summary{border-radius:0!important}
+html body.pp1848-owner>main .row .act button.danger{background:#a3271c!important;color:#fff!important;border:0!important}
