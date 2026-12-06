@@ -40,6 +40,11 @@ function keepDemoThree(preferredId=''){
  try{localStorage.setItem('pp-demo-seq-v1818',JSON.stringify(demoSequence))}catch(_){}
 }
 keepDemoThree();
+// v18.46.5: example orders saved on an earlier day showed "HILJA +947 min" in OFFLINE. Orders older than 2 h move to now (same order, fresh times).
+{const t=Date.now(),off={new:2,active:10,done:18};
+ for(const o of orders){if(!o||!/^demo-/.test(String(o.id))||!(Number(o.created)<t-2*3600000))continue;
+  const d=(t-(off[o.status]||5)*60000)-Number(o.created);
+  for(const k of ['created','completed','deadline','due','readyAt','acceptedAt'])if(Number(o[k])>0)o[k]=Number(o[k])+d;}}
 try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}
 let previewOrders=null;
 const shownOrders=()=>previewOrders===null?orders:previewOrders;

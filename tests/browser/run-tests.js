@@ -746,6 +746,19 @@ await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when 
  assert(enq.length===1&&enq[0].kind==='auto','ticket not sent to the kitchen computer: '+JSON.stringify(enq.map(e=>e.kind)));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.5: OFFLINE example orders saved yesterday show fresh times (no HILJA +900 min); dough page has no sideways scroll',async()=>{
+ const p=await page(browser);
+ await p.addInitScript(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');const old=Date.now()-20*3600000;
+  localStorage.setItem('pp-demo-showcase-v18461',JSON.stringify([{id:'demo-201',number:'1',status:'new',customerName:'Mari',items:[['Margherita (small) — Põhi: thick',1]],amount:9,created:old,minutes:20,serving:'takeAway',payment:'card'},{id:'demo-202',number:'2',status:'active',customerName:'Jaan',items:[['Pepperoni (large) — Põhi: thick',1]],amount:12,created:old,minutes:20,serving:'takeAway',payment:'card'}]))});
+ await p.goto(url);await p.waitForTimeout(1500);
+ const txt=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard')].map(c=>c.textContent.replace(/\s+/g,' ')).join(' | '));
+ assert(txt.length>0,'no example cards');
+ assert(!/\+\s*\d{3,}\s*min/.test(txt),'example order still hundreds of minutes late: '+txt.slice(0,200));
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(1200);
+ const w=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
+ assert(w[0]<=w[1],'dough page wider than the window: '+w.join('>'));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
