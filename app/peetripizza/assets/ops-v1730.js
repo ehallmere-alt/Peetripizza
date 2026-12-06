@@ -57,6 +57,7 @@
    if(w){const m=at?Math.max(0,Math.floor((now-at)/60000)):null;const tx=m===null?'':m<1?'just valmis':'ootab '+m+' min';if(w.textContent!==tx)w.textContent=tx;w.classList.toggle('long',m!==null&&m>=15);}
   }
   try{window.PP1725?.icons()}catch(_){}
+  try{window.PP1914?.icons?.()}catch(_){}
  }
  function watch(){
   const box=document.getElementById('pp1711-pickup');if(!box)return false;

@@ -28,6 +28,7 @@
    t.innerHTML=ICON[kind]+'<span>'+txt.replace(/^[^\p{L}]+/u,'')+'</span>';
   }
  }
+ window.PP1914=Object.assign(window.PP1914||{},{icons}); // 18.46.4: ops-v1730 calls it right after adding the 🛍 label, so the emoji never shows
  // 4 — Väljastus window: short wait text, phone only after tapping the name, "Kullerile antud" for courier orders
  function station(){
   for(const a of document.querySelectorAll('.pp155-station-order')){
