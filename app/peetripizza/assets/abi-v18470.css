@@ -24,3 +24,6 @@ html body>main .step h2{margin:6px 0 4px;font-size:20px;font-weight:800;line-hei
  .step{box-shadow:none;break-inside:avoid;padding:14px}
  .step:target{box-shadow:none;border-color:var(--pp-line)}
 }
+/* v18.48.1 phone check: on a 375 px phone «Prindi A4» stuck out of the screen and «Tellimused» broke in two lines.
+   Printing an A4 sheet is done from the computer, so on a phone the button hides; the language switch stays. */
+@media (max-width:480px){header #abi-print{display:none}header .pp1828-back{white-space:nowrap}}
