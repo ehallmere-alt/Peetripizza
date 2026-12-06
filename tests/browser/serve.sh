@@ -5,4 +5,4 @@ set -euo pipefail
 SRC="$(cd "$1" && pwd)"; HERE="$(cd "$(dirname "$0")" && pwd)"
 WEB="$(mktemp -d)"; mkdir -p "$WEB/peetripizza"; cp -r "$SRC/." "$WEB/peetripizza/"; mkdir -p "$WEB/peetripizza/private_data"
 echo "Serving copy in $WEB on http://127.0.0.1:8099/peetripizza/dashboard.php"
-exec php -d auto_prepend_file="$HERE/fake-session.php" -S 127.0.0.1:8099 -t "$WEB"
+PP_DOUGH_ANYDAY=1 exec php -d auto_prepend_file="$HERE/fake-session.php" -S 127.0.0.1:8099 -t "$WEB"

@@ -1845,6 +1845,9 @@ try{(function(){
  }
  async function doughCheck(){
   const t=now();const snoozeUntil=Number(read('pp179-dough-snooze',0))||0;
+  // v18.46.5: dough is ordered only on Monday, Wednesday and Friday (owner) — no reminder on other days
+  const wd=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Tallinn',weekday:'short'}).format(new Date());
+  if(!/^(Mon|Wed|Fri)/.test(wd)){bar.hidden=true;return;}
   if(t.min<START||t.min>=CLOSE||read('pp179-dough-done',null)===t.date||Date.now()<snoozeUntil){bar.hidden=true;return;}
   if(await orderedToday(t.date)){save('pp179-dough-done',t.date);bar.hidden=true;return;}
   const left=CLOSE-t.min;const urgent=left<=20;

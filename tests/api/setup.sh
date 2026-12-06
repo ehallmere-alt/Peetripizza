@@ -15,6 +15,6 @@ grep -rl "https://peetripizza.ee" "$W/peetripizza/api" "$W/peetripizza/auth" | x
 echo ok > "$A/mode.txt"
 (cd "$A" && nohup php -S 127.0.0.1:8099 upstream.php >"$A/legacy-up.log" 2>&1 &)
 (cd "$A" && nohup php -S 127.0.0.1:8098 upstream-v1844.php >"$A/up.log" 2>&1 &)
-(PHP_CLI_SERVER_WORKERS=4 PP1843_TEST_MODE=1 nohup php -S 127.0.0.1:8097 -t "$W" >"$A/web.log" 2>&1 &)
+(PHP_CLI_SERVER_WORKERS=4 PP1843_TEST_MODE=1 PP_DOUGH_ANYDAY=1 nohup php -S 127.0.0.1:8097 -t "$W" >"$A/web.log" 2>&1 &)
 sleep 1
 echo "web=$W"

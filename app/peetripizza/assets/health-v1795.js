@@ -22,6 +22,15 @@ async function refresh() {
   if (!data.ok || !data.read_only || !Array.isArray(data.checks))
    throw Error('Ootamatu serverivastus');
 
+  // 18.46.5: the server cannot test its own HTTP rules, the browser can. If private_data is really closed, the warning goes green.
+  const prot = data.checks.find(c => c && c.key === 'http_protection' && c.state === 'warn');
+  if (prot) {
+   try {
+    const pr = await fetch('private_data/.htaccess?probe=' + Date.now(), {credentials:'omit',cache:'no-store',redirect:'manual'});
+    if ([401,403,404].includes(pr.status)) { prot.state = 'ok'; prot.message = 'Kontrollitud: private_data ei ole veebist loetav (HTTP ' + pr.status + ').'; }
+    else if (pr.status === 200) { prot.state = 'error'; prot.message = 'private_data on veebist loetav! Kontrolli .htaccess reegleid.'; }
+   } catch (_) { /* keep the server's note */ }
+  }
   const counts = {ok:0,warn:0,error:0,info:0};
   const list = $('checks');
   list.replaceChildren();

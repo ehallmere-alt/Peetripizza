@@ -759,6 +759,26 @@ await test('v18.46.5: OFFLINE example orders saved yesterday show fresh times (n
  assert(w[0]<=w[1],'dough page wider than the window: '+w.join('>'));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.5: Taigna tellimine on a closed day (not Mon/Wed/Fri) hides Tooted and says when the next day is',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/dough.php*',async r=>{if(r.request().method()!=='GET')return r.continue();const res=await r.fetch();const j=await res.json();j.order_day=false;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});});
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(1500);
+ assert(await visible(p,'#pp18465-closed'),'no closed-day message');
+ assert(/esmaspäeval|kolmapäeval|reedel/.test(await p.textContent('#pp18465-closed')),'next order day missing');
+ assert(!(await visible(p,'#save')),'save button still visible on a closed day');
+ assert(await p.evaluate(()=>{const h=document.querySelector('section.panel.history');return !!h&&!h.hidden&&!h.closest('[hidden]')}),'history panel hidden');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Süsteemi tervis turns the "Failide kaitse" note green when private_data is really closed',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/system-health.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,read_only:true,checked_at:Math.floor(Date.now()/1000),checks:[{key:'runtime',state:'ok',message:'ok'},{key:'http_protection',state:'warn',message:'Apache .htaccess kaitse on kirjas'}]})}));
+ await p.route('**/private_data/**',r=>r.fulfill({status:401,body:'no'}));
+ await p.goto(BASE+'health-v1795.php');await p.waitForTimeout(1500);
+ const r=await p.evaluate(()=>({warn:document.getElementById('warnCount')?.textContent,ok:document.getElementById('okCount')?.textContent,why:document.getElementById('pp1828-why')?.textContent||''}));
+ assert(r.warn==='0'&&r.ok==='2','protection note not green: '+JSON.stringify(r));
+ assert(!/Failide kaitse/.test(r.why),'top line still mentions Failide kaitse');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
