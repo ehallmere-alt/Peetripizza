@@ -69,6 +69,16 @@
    if(raw)found(raw);else msg('QR-koodi ei leitud. Pildista lähemalt ja teravalt, nii et QR oleks terve pildil.',true);}
   catch(_){msg('Pilti ei saanud lugeda. Proovi uuesti või sisesta QR-kood käsitsi.',true);}});
  $('pp1843b-manual').addEventListener('submit',e=>{e.preventDefault();const input=$('pp1843b-manual-id');const raw=input.value.trim();if(found(raw))input.value='';else input.focus();});
+ // 18.46.5: the manual code field is hidden (owner: no search). A USB/Bluetooth handheld scanner types the code like a keyboard
+ // and ends with Enter, so on this page the keys are collected without a field.
+ let scanBuf='',scanAt=0;
+ document.addEventListener('keydown',e=>{
+  if(!page.classList.contains('active')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  const now=Date.now();if(now-scanAt>300)scanBuf='';scanAt=now;
+  if(e.key==='Enter'){if(scanBuf.startsWith('pp-customer:')){e.preventDefault();found(scanBuf);}scanBuf='';return;}
+  if(e.key&&e.key.length===1&&scanBuf.length<160)scanBuf+=e.key;
+ });
  new MutationObserver(()=>{if(!page.classList.contains('active'))stopCam();}).observe(page,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();});
 

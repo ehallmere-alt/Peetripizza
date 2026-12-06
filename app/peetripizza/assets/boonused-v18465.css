@@ -53,3 +53,5 @@
 #pp1775-bonus-page .pp1843b-inv>div em{margin-left:auto}
 #pp1775-bonus-page .pp1843b-inv.used>div em{font-size:14px}
 #pp1775-bonus-page .pp1843b-head>div:first-child small{display:none}
+/* owner: «Вот этот поиск не надо» — manual code field hidden (not removed); a handheld scanner still works without it */
+#pp1775-bonus-page #pp1843b-manual{display:none!important}

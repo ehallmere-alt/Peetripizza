@@ -3,6 +3,7 @@
 ## 18.46.5 — 2026-12-06 (Boonused page tidier on the phone)
 - Owner (iPhone screenshots after 18.46.4): QR works, «Сделай по красивее». On the phone the camera picture made the page wider than the screen (the manual code field jumped to the right, text was cut).
 - New layer `assets/boonused-v18465.css` (nothing removed): "Skanni kliendi QR" and "QR pildilt" side by side; the camera is a square under them with a white aiming frame (no animation) and never wider than the screen; the hint under it; the manual code field and "Leia klient" in one row; status rows quieter; customer card with the name, big slice count, and a row of 10 boxes (how close to a free pizza), tabs on one line, receipts on one line with "+1 lõiku" on the right, big "Lisa lõigud" button.
+- Owner: «Вот этот поиск не надо». The manual code field ("QR-kood või käsiskanner" + "Leia klient") is hidden, not removed. A handheld scanner still works: on the Boonused page the app collects the typed `pp-customer:…` code and Enter without a field.
 - `assets/boonused-v1843.js`: the video sits in a wrapper with the aiming frame; the 10-box row. Bonus requests unchanged.
 
 ## 18.46.4 — 2026-12-06 (Boonused QR works on iPhone, ready cards stop flashing)
