@@ -58,6 +58,7 @@ $eur=static fn(?int $c):string=>$c===null?'—':number_format($c/100,2,',',' ').
 <meta name="robots" content="noindex,nofollow"><title>Omaniku keskus · Peetri Pizza</title>
 <?php if($owner&&$view==='punktid'): ?><meta http-equiv="refresh" content="60"><?php endif; ?>
 <link rel="stylesheet" href="assets/owner-v1847.css?v=18.46.0">
+<link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 </head><body>
 <header class="top"><div class="in">
  <a class="back" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tellimused</a>
@@ -88,7 +89,7 @@ $eur=static fn(?int $c):string=>$c===null?'—':number_format($c/100,2,',',' ').
  $site=pp1847_site_rows();$rows=$site['rows'];
 ?>
  <h1>Omaniku keskus</h1>
- <nav class="tabs"><?php foreach(['punktid'=>'Punktid','kodulehel'=>'Kodulehel otsas','aruanne'=>'Nädala aruanne','pitseeriad'=>'Pitseeriad'] as $k=>$v): ?><a href="?v=<?= $k ?>"<?= $k===$view?' aria-current="page"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>
+ <nav class="tabs"><?php foreach(['punktid'=>'Punktid','kodulehel'=>'Kodulehel otsas','aruanne'=>'Aruanne','pitseeriad'=>'Pitseeriad'] as $k=>$v): ?><a href="?v=<?= $k ?>"<?= $k===$view?' aria-current="page"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>
  <?php if($msg): ?><div class="msg<?= $bad?' bad':'' ?>" role="status"><?= $e($msg) ?></div><?php endif; ?>
 
  <?php if($view==='punktid'): ?>
@@ -141,10 +142,28 @@ $eur=static fn(?int $c):string=>$c===null?'—':number_format($c/100,2,',',' ').
  <?php elseif($view==='aruanne'):
   $sum=['orders'=>0,'cents'=>0,'pizzas'=>0,'late'=>0];
  ?>
+  <?php /* v18.47 owner pack item 1: day summary for the owner, the same numbers the kitchen prints with "Prindi päeva kokkuvõte". */
+   $tzT=new DateTimeZone('Europe/Tallinn');$d0=(new DateTimeImmutable('now',$tzT))->setTime(0,0);$wd=['P','E','T','K','N','R','L'];
+   $pts=[];foreach($ids as $id)$pts[$id]=pp1847_point($id); ?>
+  <h2 class="h2 pp18470-first">Päeva kokkuvõte</h2>
+  <p class="lead">Iga päev eraldi: tellimused, käive, keskmine valmistamine ja hilinenud. Köök saab sama kokkuvõtte printida (Statistika → Prindi päeva kokkuvõte).</p>
+  <div class="tablewrap"><table class="report">
+   <thead><tr><th>Päev</th><?php if(count($ids)>1): ?><th>Pitseeria</th><?php endif; ?><th>Tellimusi</th><th>Käive</th><th>Keskmine tšekk</th><th>Pitsasid</th><th>Valmistamine</th><th>Hilinenud</th></tr></thead><tbody>
+   <?php for($i=0;$i<7;$i++): $day=$d0->modify('-'.$i.' days');$key=$day->format('Y-m-d');
+     $label=$i===0?'Täna':($i===1?'Eile':$wd[(int)$day->format('w')].' '.$day->format('d.m'));
+     foreach($ids as $id): $x=$pts[$id]['days'][$key]??null;$x=is_array($x)?$x:[];
+      $n=(int)($x['n']??0);$m=(int)($x['m']??0);$mn=(int)($x['mn']??0);$pn=(int)($x['pn']??0);$dl=(int)($x['dl']??0); ?>
+    <tr<?= $n===0?' class="empty"':'' ?>><th><?= $e($label) ?></th><?php if(count($ids)>1): ?><td><?= $e($names[$id]??('Pitseeria '.$id)) ?></td><?php endif; ?>
+     <td><?= $n ?></td><td><?= $e($eur($n?$m:null)) ?></td><td><?= $e($eur($mn?(int)round($m/$mn):null)) ?></td><td><?= (int)($x['p']??0) ?></td>
+     <td><?= $pn?$e((string)round((float)($x['ps']??0)/$pn,1)).' min':'—' ?></td><td><?= $dl?(int)($x['late']??0).' / '.$dl:'—' ?></td></tr>
+   <?php endforeach; endfor; ?>
+   </tbody></table></div>
+
+  <h2 class="h2">Nädal</h2>
   <p class="lead">Viimased 7 päeva (täna kaasa arvatud) võrreldes eelmise 7 päevaga. Ainult meie köögirakenduse andmed.</p>
   <div class="tablewrap"><table class="report">
    <thead><tr><th>Pitseeria</th><th>Tellimusi</th><th>Käive</th><th>Keskmine tšekk</th><th>Pitsasid</th><th>Valmistamine</th><th>Hilinenud</th></tr></thead><tbody>
-   <?php foreach($ids as $id): $p=pp1847_point($id);$w=pp1847_week($p['days'],0);$pw=pp1847_week($p['days'],7);
+   <?php foreach($ids as $id): $p=$pts[$id];$w=pp1847_week($p['days'],0);$pw=pp1847_week($p['days'],7);
     foreach(['orders','cents','pizzas','late'] as $k)$sum[$k]+=$w[$k];
     $delta=static function(int $a,int $b):string{if($b===0)return '';$d=(int)round(($a-$b)*100/$b);return '<small class="'.($d>=0?'up':'down').'">'.($d>=0?'+':'').$d.'%</small>';}; ?>
     <tr><th><?= $e($names[$id]??('Pitseeria '.$id)) ?></th>

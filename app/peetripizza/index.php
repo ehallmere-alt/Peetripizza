@@ -118,6 +118,7 @@ $many=count($configured)>6;
   <button type="submit" class="pl-submit" id="pl-submit"><span class="pl-submit-text">Ava köögi töölaud</span><span class="pl-spin" aria-hidden="true"></span></button>
   <p class="pl-foot">🔒 Iga pitseeria parool on eraldi. Seadet meelde jättes hoitakse parool serveris krüpteeritult, võti on ainult selles seadmes. „Logi välja“ unustab seadme.</p>
   <a class="pl1834-guide" href="juhend.php">Köögi juhend: kuidas töötada</a>
+  <a class="pl1834-guide" href="abi.php">Kui midagi ei tööta</a>
  </form>
 </section>
 </main>

@@ -17,6 +17,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/settings-pro-v1795.css">
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
+<link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 </head>
 <body>
 <header>
@@ -65,7 +66,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
       <span class="body">
         <strong>Omaniku keskus</strong>
-        <small>Kõik pitseeriad ühel lehel, nädala aruanne, pitseeriate nimekiri (omaniku parool)</small>
+        <small>Kõik pitseeriad ühel lehel, päeva ja nädala aruanne, pitseeriate nimekiri (omaniku parool)</small>
       </span>
       <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>

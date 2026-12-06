@@ -449,7 +449,7 @@ await test('Statistika: server dashboard on top with Täna/Eile/7 päeva/Kuu, ti
  const p=await page(browser);await p.goto(url);await late(p);
  await p.evaluate(()=>document.querySelector('#drawer [data-page="statistics"]').click());
  await p.waitForFunction(()=>/Serveri andmed/.test(document.getElementById('sp-state')?.textContent||''),null,{timeout:8000});
- const r=await p.evaluate(()=>{const s=document.getElementById('pp1800-dashboard');const kids=[...document.querySelector('#statisticsPage .panel').children].filter(e=>e.getClientRects().length);
+ const r=await p.evaluate(()=>{const s=document.getElementById('pp1800-dashboard');const kids=[...document.querySelector('#statisticsPage .panel').children].filter(e=>e.getClientRects().length&&e.id!=='pp18470-day'); /* 18.47: the day summary line sits above it on purpose */
   return {tabs:[...s.querySelectorAll('[data-period]')].filter(b=>b.getClientRects().length).map(b=>b.textContent),first:kids.findIndex(e=>e.id==='pp1800-dashboard'),tiles:[...s.querySelectorAll('.sp-kpi small')].map(x=>x.textContent),bars:s.querySelectorAll('#sp-chart .sp-bar').length,chartTitle:s.querySelector('#sp-chart-title').textContent,txt:document.getElementById('statisticsPage').innerText}});
  assert(r.tabs.join('|')==='Täna|Eile|7 päeva|Kuu','tabs '+r.tabs);
  assert(r.first===0,'dashboard is not on top ('+r.first+')');
@@ -807,6 +807,67 @@ await test('v18.46.6: ready card in Klienti ootavad has Üle antud and it hands 
  assert(await p.evaluate(n=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length===n-1,cards),'order not handed over');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
+ const p=await page(browser,{viewport:{width:375,height:812}});
+ await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=1920;c.height=1080;return c.captureStream(5)}});
+ await p.route('**/api/bonus-v1843.php*',r=>{const u=r.request().url(),d=r.request().postData()||'';const J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+  if(/a=state/.test(u))return J({ok:true,enabled:false,connected:true});if(/a=invoices/.test(u))return J({ok:true,closed:[],open:[]});if(/customer/.test(d))return J({ok:true,name:'Test',balance:6,pizzas:0,per_pizza:10});return J({ok:true});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.querySelectorAll('.page.active').forEach(x=>x.classList.remove('active'));document.getElementById('pp1775-bonus-page').classList.add('active')});
+ await p.evaluate(()=>document.getElementById('pp1843b-cam').click());await p.waitForTimeout(1200);
+ assert(await visible(p,'#pp18464-camwrap'),'camera frame not shown');
+ const w=await p.evaluate(()=>document.documentElement.scrollWidth);assert(w<=375,'page wider than the phone: '+w);
+ await p.evaluate(()=>document.getElementById('pp1843b-cam').click());assert(!(await visible(p,'#pp18464-camwrap')),'camera frame stays after stop');
+ assert(!(await visible(p,'#pp1843b-manual')),'manual search field is visible');
+ await p.keyboard.type('pp-customer:abc',{delay:15});await p.keyboard.press('Enter');await p.waitForTimeout(1200);
+ assert(await p.evaluate(()=>document.querySelectorAll('.pp18464-meter span').length===10&&document.querySelectorAll('.pp18464-meter span.on').length===6),'10-box row wrong');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when it is online, with no tablet settings',async()=>{
+ const p=await page(browser);const enq=[];
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.route('**/api/print-queue-v1822.php*',r=>{const rq=r.request();if(rq.method()==='POST'){const b=rq.postDataJSON()||{};if(b.action==='enqueue')enq.push(b);return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,station_seen_ago:2,waiting:1})});}
+  return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting:0,station_seen_ago:2,station:'Koogi arvuti'})});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ assert(await p.evaluate(()=>!localStorage.getItem('pp1822-hub:'+(document.querySelector('meta[name="pp-location-id"]')?.content||'local'))),'test tablet already has the hub setting');
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(3000);
+ await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(3000);
+ assert(enq.length===1&&enq[0].kind==='auto','ticket not sent to the kitchen computer: '+JSON.stringify(enq.map(e=>e.kind)));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: OFFLINE example orders saved yesterday show fresh times (no HILJA +900 min); dough page has no sideways scroll',async()=>{
+ const p=await page(browser);
+ await p.addInitScript(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');const old=Date.now()-20*3600000;
+  localStorage.setItem('pp-demo-showcase-v18461',JSON.stringify([{id:'demo-201',number:'1',status:'new',customerName:'Mari',items:[['Margherita (small) — Põhi: thick',1]],amount:9,created:old,minutes:20,serving:'takeAway',payment:'card'},{id:'demo-202',number:'2',status:'active',customerName:'Jaan',items:[['Pepperoni (large) — Põhi: thick',1]],amount:12,created:old,minutes:20,serving:'takeAway',payment:'card'}]))});
+ await p.goto(url);await p.waitForTimeout(1500);
+ const txt=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard')].map(c=>c.textContent.replace(/\s+/g,' ')).join(' | '));
+ assert(txt.length>0,'no example cards');
+ assert(!/\+\s*\d{3,}\s*min/.test(txt),'example order still hundreds of minutes late: '+txt.slice(0,200));
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(1200);
+ const w=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
+ assert(w[0]<=w[1],'dough page wider than the window: '+w.join('>'));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Taigna tellimine on a closed day (not Mon/Wed/Fri) hides Tooted and says when the next day is',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/dough.php*',async r=>{if(r.request().method()!=='GET')return r.continue();const res=await r.fetch();const j=await res.json();j.order_day=false;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});});
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(1500);
+ assert(await visible(p,'#pp18465-closed'),'no closed-day message');
+ assert(/esmaspäeval|kolmapäeval|reedel/.test(await p.textContent('#pp18465-closed')),'next order day missing');
+ assert(!(await visible(p,'#save')),'save button still visible on a closed day');
+ assert(await p.evaluate(()=>{const h=document.querySelector('section.panel.history');return !!h&&!h.hidden&&!h.closest('[hidden]')}),'history panel hidden');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Süsteemi tervis turns the "Failide kaitse" note green when private_data is really closed',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/system-health.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,read_only:true,checked_at:Math.floor(Date.now()/1000),checks:[{key:'runtime',state:'ok',message:'ok'},{key:'http_protection',state:'warn',message:'Apache .htaccess kaitse on kirjas'}]})}));
+ await p.route('**/private_data/**',r=>r.fulfill({status:401,body:'no'}));
+ await p.goto(BASE+'health-v1795.php');await p.waitForTimeout(1500);
+ const r=await p.evaluate(()=>({warn:document.getElementById('warnCount')?.textContent,ok:document.getElementById('okCount')?.textContent,why:document.getElementById('pp1828-why')?.textContent||''}));
+ assert(r.warn==='0'&&r.ok==='2','protection note not green: '+JSON.stringify(r));
+ assert(!/Failide kaitse/.test(r.why),'top line still mentions Failide kaitse');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v18.46.7: phone — Alusta valmistamist is not cut, ready example time is not in the future',async()=>{
  const p=await page(browser,{viewport:{width:375,height:667}});
  await p.addInitScript(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');const old=Date.now()-20*3600000;
@@ -816,6 +877,77 @@ await test('v18.46.7: phone — Alusta valmistamist is not cut, ready example ti
  assert(b&&b[0]<=b[1]+1&&b[2]<=b[3]+1,'start button text cut: '+JSON.stringify(b));
  const at=await p.evaluate(()=>{const o=(typeof shownOrders==='function'?shownOrders():[]).find(x=>x.id==='demo-203');return o?Number(o.completed):0});
  assert(at>0&&at<=Date.now()-2*60000,'ready example time in the future: '+(at-Date.now()));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.47: grey printer bar shows only on a tablet that prints via the kitchen computer while it is silent, and goes away when it answers',async()=>{
+ const p=await page(browser);let age=null,waiting=0;
+ await p.route('**/api/print-queue-v1822.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting,station_seen_ago:age,station:''})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(async()=>{await PP18470Printer.check();await PP18470Printer.check();});
+ assert(!(await visible(p,'#pp18470-printer')),'bar shows on a tablet that does not use the kitchen computer');
+ waiting=2;await p.evaluate(async()=>{await PP18470Printer.check();});
+ assert(!(await visible(p,'#pp18470-printer')),'bar shows after one miss (should wait for two)');
+ await p.evaluate(async()=>{await PP18470Printer.check();});
+ assert(await visible(p,'#pp18470-printer'),'bar not shown with 2 tickets waiting and no kitchen computer');
+ assert(/Ootel 2 tšekki/.test(await p.textContent('#pp18470-printer')),'waiting count missing');
+ age=3;await p.evaluate(async()=>{await PP18470Printer.check();});
+ assert(!(await visible(p,'#pp18470-printer')),'bar stays after the kitchen computer answered');
+ waiting=0;age=null;await p.evaluate(()=>localStorage.setItem('pp1822-hub:'+document.querySelector('meta[name="pp-location-id"]').content,'1'));
+ await p.evaluate(async()=>{await PP18470Printer.check();await PP18470Printer.check();});
+ assert(await visible(p,'#pp18470-printer'),'bar not shown on a hub tablet when the kitchen computer is silent');
+ await p.click('#drawer [data-page="settings"]',{force:true}).catch(()=>p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click()));await p.waitForTimeout(400);
+ assert(!(await visible(p,'#pp18470-printer')),'bar shows outside the order board');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.47: Statistika day summary line and ticket; on a hub tablet it goes to the kitchen computer as kind "summary"',async()=>{
+ const p=await page(browser);const enq=[];
+ await p.route('**/api/kitchen-analytics.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,from:'2026-12-07',report:{orders:23,pizzas:31,amount_cents:41250,avg_check_cents:1793,prep_avg:13.6,late:1,with_deadline:20,service:{k:10,d:8,h:5}}})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>document.querySelector('#drawer [data-page="statistics"]').click());await p.waitForTimeout(1200);
+ assert(await visible(p,'#pp18470-day'),'day summary card not visible');
+ const line=await p.textContent('#pp18470-day-line');
+ assert(/23 tellimust/.test(line)&&/412,50/.test(line)&&/14 min/.test(line)&&/1 \/ 20/.test(line),'summary line wrong: '+line);
+ const html=await p.evaluate(async()=>PP18470Day.html(await PP18470Day.load()));
+ assert(/PÄEVA KOKKUVÕTE/.test(html)&&/412,50/.test(html)&&/Kohapeal/.test(html),'ticket text wrong');
+ await p.route('**/api/print-queue-v1822.php*',r=>{const rq=r.request();if(rq.method()==='POST'){enq.push(rq.postDataJSON());return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,job:'0123456789abcdef',station_seen_ago:2})});}return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting:0,station_seen_ago:2})});});
+ await p.evaluate(()=>localStorage.setItem('pp1822-hub:'+document.querySelector('meta[name="pp-location-id"]').content,'1'));
+ await p.click('#pp18470-day-print');await p.waitForTimeout(800);
+ assert(enq.length===1&&enq[0].kind==='summary'&&enq[0].details.id==='sum-20261207'&&enq[0].details.summary.orders===23,'summary not queued: '+JSON.stringify(enq));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.47: print queue accepts a day summary (numbers only) and the kitchen computer prints it with the summary ticket',async()=>{
+ const p=await page(browser);
+ await p.goto(url);await p.waitForTimeout(1000);
+ const r=await p.evaluate(async()=>{const csrf=document.querySelector('meta[name="pp-wait-csrf"]').content;
+  const post=b=>fetch('api/print-queue-v1822.php',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(b)}).then(r=>r.json());
+  const bad=await post({action:'enqueue',kind:'summary',details:{id:'live-0123',summary:{}}});
+  const ok=await post({action:'enqueue',kind:'summary',details:{id:'sum-20261207',summary:{date:'2026-12-07',orders:'5',amount_cents:1000,customerPhone:'555',prep_avg:12.34}}});
+  const next=await post({action:'next',station:'Test PC'});return {bad,ok,next};});
+ assert(r.bad.error==='invalid_order','bad summary id accepted: '+JSON.stringify(r.bad));
+ assert(r.ok.ok&&r.next.job&&r.next.job.kind==='summary','summary job not handed out: '+JSON.stringify(r.next));
+ const s=r.next.job.details.summary;
+ p.errors=p.errors.filter(e=>!/status of 422/.test(e)); // the refused bad id above
+ assert(s.orders===5&&s.prep_avg===12.3&&!('customerPhone' in s)&&!('items' in r.next.job.details),'summary not cleaned: '+JSON.stringify(r.next.job.details));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.47: Kui midagi ei tööta page has 5 steps in ET/RU/EN, opens from Seaded, and Halduskeskus pages share one look',async()=>{
+ const p=await page(browser);
+ for(const [l,word] of [['et','Pole internetti'],['ru','Нет интернета'],['en','No internet']]){
+  await p.goto(BASE+'abi.php?lang='+l);await p.waitForTimeout(300);
+  assert(await p.locator('.steps>li').count()===5,'not 5 steps in '+l);
+  assert((await p.textContent('#net h2')).includes(word),'wrong text in '+l);
+ }
+ await p.goto(BASE+'abi.php?lang=et');
+ await p.goto(url);await p.waitForTimeout(1000);await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(500);
+ assert(await visible(p,'#settingsPage .pp18470-help a[href="abi.php"]'),'Seaded has no "Kui midagi ei tööta" row');
+ const look=[];
+ for(const f of ['settings-pro-v1795.php','health-v1795.php','devices-v1795.php','analytics-pro-v1795.php','site-sync-v1833.php','abi.php']){
+  await p.goto(BASE+f);await p.waitForTimeout(300);
+  look.push(await p.evaluate(()=>{const h=document.querySelector('main h1'),b=document.querySelector('header a');const hs=getComputedStyle(h);
+   return [hs.fontSize,hs.fontWeight,Math.round(h.getBoundingClientRect().x),Math.round(b.getBoundingClientRect().x),Math.round(document.querySelector('body>header').getBoundingClientRect().height)].join(' ')}));
+ }
+ assert(new Set(look).size===1,'pages differ: '+look.join(' | '));
+ p.errors=p.errors.filter(e=>!/status of 404/.test(e)); // Süsteemi tervis probes private_data/ on purpose
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await browser.close();
