@@ -43,7 +43,9 @@ keepDemoThree();
 // v18.46.5: example orders saved on an earlier day showed "HILJA +947 min" in OFFLINE. Orders older than 25 min (would show HILJA) move to now (same order, fresh times).
 {const t=Date.now(),off={new:2,active:10,done:18};
  for(const o of orders){if(!o||!/^demo-/.test(String(o.id))||!(Number(o.created)<t-25*60000))continue;
-  const d=(t-(off[o.status]||5)*60000)-Number(o.created);
+  let d=(t-(off[o.status]||5)*60000)-Number(o.created);
+  // v18.46.7: a ready example must not get a ready time in the future (showed "VALMIS 15:37" at 15:34)
+  if(Number(o.completed)>0&&Number(o.completed)+d>t-3*60000)d-=Number(o.completed)+d-(t-3*60000);
   for(const k of ['created','completed','deadline','due','readyAt','acceptedAt'])if(Number(o[k])>0)o[k]=Number(o[k])+d;}}
 try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}
 let previewOrders=null;
