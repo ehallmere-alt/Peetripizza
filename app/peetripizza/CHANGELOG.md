@@ -8,6 +8,7 @@ Owner: «проверь все досконально, на компьютере
 - Boonused QR on a 375 px phone: «QR pildilt» no longer sticks out of the card.
 - Kui midagi ei tööta on a phone: «Prindi A4» stuck out of the screen → hidden on ≤480 px (print from the computer), «Tellimused» on one line.
 - Taigna tellimine (`assets/dough-v1849.css`): the inactive «Salvesta tellimus» was see-through and the cards showed through it → solid grey; a Pappa Pizza point sees the Pappa logo on top.
+- Tooted (owner: «дип соусы отдельно и fit lap вещи отдельно»): two new tabs. **Fit Lap** = every product with "Fit Lap"/"Fitlap" in the name (pizzas and other products); **Kastmed** = dips the site sells as products (Küüslaugukaste …); pizza base sauces stay in Lisandid. Tabs: Pitsad · Fit Lap · Lisandid · Kastmed · Joogid, one row on tablet/computer, three per row on a phone (no count, the red «N otsas» stays). An Otsas mark moves with the product. Also fixed: an Otsas mark on a product that only comes from the site (not in the built-in list) was lost after a reload. Files: `assets/products-v1839.js`, `assets/app-core-v141.js` (tab remembered, icons), `dashboard.php` (2 tab buttons), `assets/look-v1849.css`.
 - Not changed: LIVE read-only, Võta vastu/Valmis, timers, printing, dough logic, bonuses, ops-v1714/ops-v1719. Köögi juhend still shows Peetri pizzas for Pappa points.
 
 ## 18.48.0 — 2026-12-06 (Omaniku keskus simpler, Pappa Pizza brand per pizzeria)

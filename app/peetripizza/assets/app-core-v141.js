@@ -142,7 +142,7 @@ let products=PRODUCT_CATALOG.map(([category,name])=>{
  return {category,name,available:old?!!old.available:true};
 });
 // v18.2: Tooted opens on the last chosen category (first time: Pitsad), so the list is not 71 tiles long.
-let productCategory=(()=>{const v=safeLoad('pp-products-cat-v182','Pitsad');return ['Kõik','Pitsad','Lisandid','Joogid'].includes(v)?v:'Pitsad'})();
+let productCategory=(()=>{const v=safeLoad('pp-products-cat-v182','Pitsad');return ['Kõik','Pitsad','Fit Lap','Lisandid','Kastmed','Joogid'].includes(v)?v:'Pitsad'})();
 let productQuery='';
 let productStatus='Kõik';
 let productUndo=null;
@@ -441,7 +441,10 @@ function renderDailyReport(){
 const PRODUCT_CATEGORY_ICONS={
  Pitsad:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 11 2c4.8 1.4 8.2 4.8 10 9.5L3 21Z"/><circle cx="11" cy="12" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M7 17h4"/></svg>',
  Lisandid:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/><circle cx="12" cy="12" r="3"/></svg>',
- Joogid:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l-2 16H7L5 5ZM4 5h16M10 5V2h5"/><path d="M8 13h8"/></svg>'
+ Joogid:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l-2 16H7L5 5ZM4 5h16M10 5V2h5"/><path d="M8 13h8"/></svg>',
+ // v18.48.1: own tabs for dips and Fit Lap
+ Kastmed:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>',
+ 'Fit Lap':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15Z"/><path d="M5 19 13 11"/></svg>'
 };
 function renderProductsV140(){
  const box=$('productList');if(!box)return;
