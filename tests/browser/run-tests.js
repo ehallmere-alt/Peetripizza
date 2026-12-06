@@ -718,6 +718,21 @@ await test('v18.46.4: Valmis column keeps old ready cards when a new one arrives
  assert(!r.emoji,'old 🛍 emoji still on a ready card');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, customer card has the 10-box row',async()=>{
+ const p=await page(browser,{viewport:{width:375,height:812}});
+ await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=1920;c.height=1080;return c.captureStream(5)}});
+ await p.route('**/api/bonus-v1843.php*',r=>{const u=r.request().url(),d=r.request().postData()||'';const J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+  if(/a=state/.test(u))return J({ok:true,enabled:false,connected:true});if(/a=invoices/.test(u))return J({ok:true,closed:[],open:[]});if(/customer/.test(d))return J({ok:true,name:'Test',balance:6,pizzas:0,per_pizza:10});return J({ok:true});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.querySelectorAll('.page.active').forEach(x=>x.classList.remove('active'));document.getElementById('pp1775-bonus-page').classList.add('active')});
+ await p.evaluate(()=>document.getElementById('pp1843b-cam').click());await p.waitForTimeout(1200);
+ assert(await visible(p,'#pp18464-camwrap'),'camera frame not shown');
+ const w=await p.evaluate(()=>document.documentElement.scrollWidth);assert(w<=375,'page wider than the phone: '+w);
+ await p.evaluate(()=>document.getElementById('pp1843b-cam').click());assert(!(await visible(p,'#pp18464-camwrap')),'camera frame stays after stop');
+ await p.fill('#pp1843b-manual-id','pp-customer:abc');await p.evaluate(()=>document.querySelector('#pp1843b-manual button').click());await p.waitForTimeout(1200);
+ assert(await p.evaluate(()=>document.querySelectorAll('.pp18464-meter span').length===10&&document.querySelectorAll('.pp18464-meter span.on').length===6),'10-box row wrong');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

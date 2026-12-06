@@ -1,0 +1,55 @@
+/* Peetri Pizza 18.46.5 — Boonused page tidier, mostly for the phone. Layer over boonused-v1843.css (nothing removed). No animation. */
+#pp1775-bonus-page .pp1843b,#pp1775-bonus-page .pp1843b *{min-width:0;box-sizing:border-box}
+#pp1775-bonus-page .pp1843b{gap:10px;padding-bottom:120px;max-width:640px}
+/* status rows: quiet */
+#pp1775-bonus-page .pp1843b-bar{padding:10px 14px;border-radius:14px;flex-wrap:nowrap}
+#pp1775-bonus-page .pp1843b-bar strong{font-size:16px}
+#pp1775-bonus-page .pp1843b-bar small{font-size:13px}
+#pp1775-bonus-page .pp1843b-bar>div{flex:1 1 auto}
+#pp1775-bonus-page #pp1843b-sw{flex:0 0 auto;min-width:88px;min-height:44px}
+#pp1775-bonus-page .pp1843b-bar:has(#pp1843b-login:not([hidden])){flex-wrap:wrap}
+/* scan block: two buttons in one row, then camera, then message, then manual code */
+#pp1775-bonus-page .pp1843b-scan{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:stretch}
+#pp1775-bonus-page .pp1843b-scan>button{min-height:58px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;padding:0 10px;white-space:nowrap}
+#pp1775-bonus-page .pp1843b-scan>#pp18464-camwrap,#pp1775-bonus-page .pp1843b-scan>#pp1843b-msg,#pp1775-bonus-page .pp1843b-scan>#pp1843b-manual{grid-column:1/-1}
+#pp1775-bonus-page #pp18464-camwrap{order:1;position:relative;width:100%;aspect-ratio:1/1;max-height:62vh;border-radius:18px;overflow:hidden;background:#0e1a14}
+#pp1775-bonus-page #pp1843b-video{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
+#pp1775-bonus-page .pp18464-aim{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none;
+ background:linear-gradient(#fff,#fff) top left/34px 5px,linear-gradient(#fff,#fff) top left/5px 34px,linear-gradient(#fff,#fff) top right/34px 5px,linear-gradient(#fff,#fff) top right/5px 34px,
+ linear-gradient(#fff,#fff) bottom left/34px 5px,linear-gradient(#fff,#fff) bottom left/5px 34px,linear-gradient(#fff,#fff) bottom right/34px 5px,linear-gradient(#fff,#fff) bottom right/5px 34px;background-repeat:no-repeat}
+#pp1775-bonus-page #pp1843b-msg{order:2;font-size:16px;line-height:1.35}
+#pp1775-bonus-page #pp1843b-manual{order:3;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#pp1775-bonus-page #pp1843b-manual label{grid-column:1/-1;font-size:14px;font-weight:700;color:#4b5b52}
+#pp1775-bonus-page #pp1843b-manual input{min-width:0;width:100%;min-height:48px}
+#pp1775-bonus-page #pp1843b-manual button{min-height:48px}
+/* customer card */
+#pp1775-bonus-page #pp1843b-customer{position:relative;padding:16px;border-radius:20px}
+#pp1775-bonus-page .pp1843b-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;padding-right:52px}
+#pp1775-bonus-page .pp1843b-name{font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+#pp1775-bonus-page .pp1843b-head small{font-size:13px}
+#pp1775-bonus-page .pp1843b-bal{text-align:right}
+#pp1775-bonus-page .pp1843b-bal b{font-size:40px}
+#pp1775-bonus-page .pp1843b-bal small{font-size:13px}
+#pp1775-bonus-page .pp1843b-x{position:absolute;top:12px;right:12px;width:44px;height:44px}
+#pp1775-bonus-page .pp18464-meter{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0 4px}
+#pp1775-bonus-page .pp18464-meter span{height:12px;border-radius:4px;background:#e3ebe6}
+#pp1775-bonus-page .pp18464-meter span.on{background:#14683f}
+#pp1775-bonus-page .pp1843b-tabs{margin:12px 0 4px}
+#pp1775-bonus-page .pp1843b-tabs button{min-height:50px;font-size:16px}
+#pp1775-bonus-page .pp1843b-inv{padding:12px 14px}
+#pp1775-bonus-page .pp1843b-go{width:100%;min-height:56px;font-size:18px}
+@media(max-width:600px){
+ #pp1775-bonus-page .pp1843b-head{grid-template-columns:1fr;align-items:start}
+ #pp1775-bonus-page .pp1843b-bal{text-align:left}
+ #pp1775-bonus-page .pp1843b-scan>button{font-size:16px}
+}
+#pp1775-bonus-page .pp1843b-tabs button{white-space:nowrap;padding:0 8px}
+#pp1775-bonus-page .pp1843b-inv>div{flex-wrap:nowrap;gap:10px;white-space:nowrap}
+#pp1775-bonus-page .pp1843b-inv>div em{flex:0 0 auto}
+#pp1775-bonus-page .pp1843b-head small:empty{display:none}
+@media(max-width:600px){#pp1775-bonus-page .pp1843b-tabs button{font-size:15px}#pp1775-bonus-page .pp1843b-inv>div{font-size:15px;gap:8px}}
+#pp1775-bonus-page .pp1843b-inv>div{flex-wrap:wrap;row-gap:2px}
+#pp1775-bonus-page .pp1843b-inv>div>*{flex:0 0 auto}
+#pp1775-bonus-page .pp1843b-inv>div em{margin-left:auto}
+#pp1775-bonus-page .pp1843b-inv.used>div em{font-size:14px}
+#pp1775-bonus-page .pp1843b-head>div:first-child small{display:none}

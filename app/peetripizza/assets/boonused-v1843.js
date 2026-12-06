@@ -23,7 +23,7 @@
   '<div class="pp1843b-bar"><div><strong>Boonuste muutmine</strong><small id="pp1843b-swnote"></small></div><button type="button" id="pp1843b-sw" aria-pressed="false">Väljas</button></div>'+
   '<div class="pp1843b-scan"><button type="button" class="pp1843b-big" id="pp1843b-cam"><svg class="pp1846-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg><span>Skanni kliendi QR</span></button><button type="button" id="pp1843b-file"><svg class="pp1846-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>QR pildilt</span></button><input type="file" id="pp1843b-fileinput" accept="image/*" hidden>'+
   '<form id="pp1843b-manual" class="pp1843b-manual"><label for="pp1843b-manual-id">QR-kood või käsiskanner</label><input id="pp1843b-manual-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pp-customer:…" maxlength="160"><button type="submit">Leia klient</button></form>'+
-  '<video id="pp1843b-video" playsinline muted hidden></video><p id="pp1843b-msg" role="status" aria-live="polite"></p></div>'+
+  '<div id="pp18464-camwrap" class="pp18464-camwrap" hidden><video id="pp1843b-video" playsinline muted hidden></video><span class="pp18464-aim" aria-hidden="true"></span></div><p id="pp1843b-msg" role="status" aria-live="polite"></p></div>'+
   '<section id="pp1843b-customer" hidden></section>';
  box.prepend(root);
  const $=id=>root.querySelector('#'+id);
@@ -48,7 +48,7 @@
  const qrCanvas=document.createElement('canvas');
  function readCanvas(jsqr,src,w,h,max){if(!w||!h)return '';const k=Math.min(1,max/Math.max(w,h)),cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));qrCanvas.width=cw;qrCanvas.height=ch;const c=qrCanvas.getContext('2d',{willReadFrequently:true});c.drawImage(src,0,0,cw,ch);const d=c.getImageData(0,0,cw,ch);const r=jsqr(d.data,cw,ch,{inversionAttempts:'attemptBoth'});return r&&r.data||'';}
  function loadImage(f){return new Promise((ok,bad)=>{const rd=new FileReader();rd.onerror=()=>bad(new Error('read'));rd.onload=()=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>bad(new Error('img'));im.src=rd.result;};rd.readAsDataURL(f);});} // data: URL, because CSP img-src allows data: but not blob:
- function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const v=$('pp1843b-video');v.hidden=true;v.srcObject=null;$('pp1843b-cam').innerHTML=CAM_HTML;}
+ function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const v=$('pp1843b-video');v.hidden=true;v.srcObject=null;$('pp18464-camwrap').hidden=true;$('pp1843b-cam').innerHTML=CAM_HTML;}
  function found(raw){const v=String(raw||'').trim();if(!v.startsWith('pp-customer:')){msg(ERR.invalid_customer,true);return false;}stopCam();openCustomer(v.slice(12));return true;}
  async function startCam(){
   if(stream){stopCam();return;}
@@ -56,7 +56,7 @@
   if(!native){try{jsqr=await loadJsQR();}catch(_){msg('QR-lugeja ei laadinud. Kontrolli internetti või sisesta QR-kood käsitsi.',true);return;}}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('Kaamera pole selles brauseris saadaval. Kasuta nuppu „QR pildilt“.',true);return;}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval. Luba kaamera brauseri seadetes või kasuta nuppu „QR pildilt“.',true);return;}
-  const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').innerHTML=STOP_HTML;msg('Suuna kaamera kliendi QR-koodile.');
+  const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;$('pp18464-camwrap').hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').innerHTML=STOP_HTML;msg('Suuna kaamera kliendi QR-koodile.');
   const tick=async()=>{if(!stream)return;try{let raw='';if(native){const r=await native.detect(v);raw=r[0]&&r[0].rawValue;}else if(v.videoWidth){raw=readCanvas(jsqr,v,v.videoWidth,v.videoHeight,720);}if(raw&&found(raw))return;}catch(_){}timer=setTimeout(tick,native?250:200);};tick();
  }
  $('pp1843b-cam').addEventListener('click',startCam);
@@ -87,6 +87,9 @@
   const bal=el('div','pp1843b-bal');bal.append(el('b',null,String(cust.balance)),el('span',null,' lõiku'),el('small',null,cust.pizzas?('= '+cust.pizzas+' tasuta pitsa'+(cust.pizzas>1?'t':'')):('tasuta pitsani veel '+Math.max(0,cust.per-cust.balance))));
   const close=el('button','pp1843b-x','✕');close.type='button';close.setAttribute('aria-label','Sulge klient');close.onclick=()=>{cust=null;pick=null;renderCustomer();};
   head.append(who,bal,close);s.append(head);
+  { // 18.46.4: slices as a row of 10 boxes (how close to a free pizza)
+   const per=Math.max(1,Math.min(20,Number(cust.per)||10)),have=cust.pizzas?per:Math.max(0,Math.min(per,Number(cust.balance)||0));
+   const m=el('div','pp18464-meter');m.setAttribute('aria-hidden','true');for(let i=0;i<per;i++)m.append(el('span',i<have?'on':''));s.append(m);}
   const tabs=el('div','pp1843b-tabs');
   for(const [k,t] of [['earn','+ Lisa lõigud'],['spend','Kasuta pitsasid']]){const b=el('button',mode===k?'on':'',t);b.type='button';b.onclick=()=>{mode=k;pick=null;count=1;renderCustomer();};tabs.append(b);}
   s.append(tabs);
