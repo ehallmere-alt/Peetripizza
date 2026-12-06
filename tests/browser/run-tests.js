@@ -779,6 +779,20 @@ await test('v18.46.5: Süsteemi tervis turns the "Failide kaitse" note green whe
  assert(!/Failide kaitse/.test(r.why),'top line still mentions Failide kaitse');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.5: sound bar — a tap always hides it; if sound stays blocked it does not come back in this tab',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(1500);
+ await p.evaluate(()=>{const real=window.PPSound;window.PPSound=Object.assign({},real,{diagnostics:()=>({supported:true,enabled:true,state:'suspended',tone:'peetri',volume:80}),unlock:()=>Promise.resolve(false)});});
+ await p.waitForTimeout(2600);
+ assert(await visible(p,'#pp174-sound'),'sound bar not shown while blocked');
+ await p.click('#pp174-sound');await p.waitForTimeout(300);
+ assert(!(await visible(p,'#pp174-sound')),'sound bar did not hide after the tap');
+ await p.waitForTimeout(4500);
+ assert(!(await visible(p,'#pp174-sound')),'sound bar came back after the tap');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
