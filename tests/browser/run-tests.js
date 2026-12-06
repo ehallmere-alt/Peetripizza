@@ -716,6 +716,95 @@ await test('v18.46.4: Valmis column keeps old ready cards when a new one arrives
  assert(r.now===3,'new ready card missing: '+JSON.stringify(r));
  assert(r.kept===2,'old ready cards were rebuilt: '+JSON.stringify(r));
  assert(!r.emoji,'old 🛍 emoji still on a ready card');
+ assert(await p.evaluate(()=>[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')].every(c=>c.querySelector('button.pp154-handover'))),'a ready card has no Üle antud (18.46.6)');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
+ const p=await page(browser,{viewport:{width:375,height:812}});
+ await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=1920;c.height=1080;return c.captureStream(5)}});
+ await p.route('**/api/bonus-v1843.php*',r=>{const u=r.request().url(),d=r.request().postData()||'';const J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+  if(/a=state/.test(u))return J({ok:true,enabled:false,connected:true});if(/a=invoices/.test(u))return J({ok:true,closed:[],open:[]});if(/customer/.test(d))return J({ok:true,name:'Test',balance:6,pizzas:0,per_pizza:10});return J({ok:true});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.querySelectorAll('.page.active').forEach(x=>x.classList.remove('active'));document.getElementById('pp1775-bonus-page').classList.add('active')});
+ await p.evaluate(()=>document.getElementById('pp1843b-cam').click());await p.waitForTimeout(1200);
+ assert(await visible(p,'#pp18464-camwrap'),'camera frame not shown');
+ const w=await p.evaluate(()=>document.documentElement.scrollWidth);assert(w<=375,'page wider than the phone: '+w);
+ await p.evaluate(()=>document.getElementById('pp1843b-cam').click());assert(!(await visible(p,'#pp18464-camwrap')),'camera frame stays after stop');
+ assert(!(await visible(p,'#pp1843b-manual')),'manual search field is visible');
+ await p.keyboard.type('pp-customer:abc',{delay:15});await p.keyboard.press('Enter');await p.waitForTimeout(1200);
+ assert(await p.evaluate(()=>document.querySelectorAll('.pp18464-meter span').length===10&&document.querySelectorAll('.pp18464-meter span.on').length===6),'10-box row wrong');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when it is online, with no tablet settings',async()=>{
+ const p=await page(browser);const enq=[];
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.route('**/api/print-queue-v1822.php*',r=>{const rq=r.request();if(rq.method()==='POST'){const b=rq.postDataJSON()||{};if(b.action==='enqueue')enq.push(b);return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,station_seen_ago:2,waiting:1})});}
+  return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting:0,station_seen_ago:2,station:'Koogi arvuti'})});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ assert(await p.evaluate(()=>!localStorage.getItem('pp1822-hub:'+(document.querySelector('meta[name="pp-location-id"]')?.content||'local'))),'test tablet already has the hub setting');
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(3000);
+ await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(3000);
+ assert(enq.length===1&&enq[0].kind==='auto','ticket not sent to the kitchen computer: '+JSON.stringify(enq.map(e=>e.kind)));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: OFFLINE example orders saved yesterday show fresh times (no HILJA +900 min); dough page has no sideways scroll',async()=>{
+ const p=await page(browser);
+ await p.addInitScript(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');const old=Date.now()-20*3600000;
+  localStorage.setItem('pp-demo-showcase-v18461',JSON.stringify([{id:'demo-201',number:'1',status:'new',customerName:'Mari',items:[['Margherita (small) — Põhi: thick',1]],amount:9,created:old,minutes:20,serving:'takeAway',payment:'card'},{id:'demo-202',number:'2',status:'active',customerName:'Jaan',items:[['Pepperoni (large) — Põhi: thick',1]],amount:12,created:old,minutes:20,serving:'takeAway',payment:'card'}]))});
+ await p.goto(url);await p.waitForTimeout(1500);
+ const txt=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard')].map(c=>c.textContent.replace(/\s+/g,' ')).join(' | '));
+ assert(txt.length>0,'no example cards');
+ assert(!/\+\s*\d{3,}\s*min/.test(txt),'example order still hundreds of minutes late: '+txt.slice(0,200));
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(1200);
+ const w=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
+ assert(w[0]<=w[1],'dough page wider than the window: '+w.join('>'));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Taigna tellimine on a closed day (not Mon/Wed/Fri) hides Tooted and says when the next day is',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/dough.php*',async r=>{if(r.request().method()!=='GET')return r.continue();const res=await r.fetch();const j=await res.json();j.order_day=false;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});});
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(1500);
+ assert(await visible(p,'#pp18465-closed'),'no closed-day message');
+ assert(/esmaspäeval|kolmapäeval|reedel/.test(await p.textContent('#pp18465-closed')),'next order day missing');
+ assert(!(await visible(p,'#save')),'save button still visible on a closed day');
+ assert(await p.evaluate(()=>{const h=document.querySelector('section.panel.history');return !!h&&!h.hidden&&!h.closest('[hidden]')}),'history panel hidden');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Süsteemi tervis turns the "Failide kaitse" note green when private_data is really closed',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/system-health.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,read_only:true,checked_at:Math.floor(Date.now()/1000),checks:[{key:'runtime',state:'ok',message:'ok'},{key:'http_protection',state:'warn',message:'Apache .htaccess kaitse on kirjas'}]})}));
+ await p.route('**/private_data/**',r=>r.fulfill({status:401,body:'no'}));
+ await p.goto(BASE+'health-v1795.php');await p.waitForTimeout(1500);
+ const r=await p.evaluate(()=>({warn:document.getElementById('warnCount')?.textContent,ok:document.getElementById('okCount')?.textContent,why:document.getElementById('pp1828-why')?.textContent||''}));
+ assert(r.warn==='0'&&r.ok==='2','protection note not green: '+JSON.stringify(r));
+ assert(!/Failide kaitse/.test(r.why),'top line still mentions Failide kaitse');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: sound bar — a tap always hides it; if sound stays blocked it does not come back in this tab',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(1500);
+ await p.evaluate(()=>{const real=window.PPSound;window.PPSound=Object.assign({},real,{diagnostics:()=>({supported:true,enabled:true,state:'suspended',tone:'peetri',volume:80}),unlock:()=>Promise.resolve(false)});});
+ await p.waitForTimeout(2600);
+ assert(await visible(p,'#pp174-sound'),'sound bar not shown while blocked');
+ await p.click('#pp174-sound');await p.waitForTimeout(300);
+ assert(!(await visible(p,'#pp174-sound')),'sound bar did not hide after the tap');
+ await p.waitForTimeout(4500);
+ assert(!(await visible(p,'#pp174-sound')),'sound bar came back after the tap');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.6: ready card in Klienti ootavad has Üle antud and it hands the order over',async()=>{
+ const p=await page(browser);
+ await p.goto(url);await p.waitForTimeout(1500);
+ await p.click('#shift-later').catch(()=>{});
+ await p.locator('#ordersPage .ordercard .pp1741-start').first().click();await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(800);
+ await p.locator('#ordersPage .ordercard .pp1741-done').filter({visible:true}).first().click();await p.waitForTimeout(3000);
+ const n=await p.evaluate(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy button.pp154-handover').length);
+ const cards=await p.evaluate(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length);
+ assert(cards>0&&n===cards,'Üle antud missing on ready cards: '+n+'/'+cards);
+ await p.locator('#pp1711-pickup .pp1711-copy button.pp154-handover').first().click();await p.waitForTimeout(1500);
+ assert(await p.evaluate(n=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length===n-1,cards),'order not handed over');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
