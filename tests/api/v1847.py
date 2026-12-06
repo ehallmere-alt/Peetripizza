@@ -86,6 +86,11 @@ check('known ?ok= code shows its fixed message',c==200 and 'Peidetud sisselogimi
 for lg,word in (('et','väike õhuke'),('ru','маленькая тонкая'),('en','small thin')):
     c,html,_=req({},'juhend.php?lang='+lg)
     check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'Gluteenivaba' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html and '− sibul' in html and 'Fit Lap Kanaga' in html,c)
+# 18.49: owner phone remembered 30 days; Pappa juhend
+c,html,_=req({},'juhend.php?brand=pappa')
+check('Pappa juhend: Pappa logo, no Peetri pizza names',c==200 and 'pappa-logo-96-v1848.png' in html and 'Fit Lap Kanaga' not in html and 'Mafioso' not in html,c)
+c,html,_=req({},'juhend.php')
+check('Peetri juhend unchanged',c==200 and 'Fit Lap Kanaga' in html and 'pappa-logo' not in html,c)
 # lock
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
 c,html,_=req(jar,'omanik.php?v=aruanne')

@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.49.0 — 2026-12-06 (owner on the phone, Pappa juhend, totals per brand)
+Owner took the whole second Omaniku keskus pack (1–6, «Все»). Base: 18.48.0. The order board is not changed.
+- (1) Köögi juhend for a Pappa Pizza point: Pappa logo, red header, brown size codes, and the example pizzas without Peetri names (Peetri Pizza → Hawaii, Mafioso → Kana, Fit Lap Kanaga → Vegetariana). The brand comes from the logged-in tablet (no session is created on juhend) or from the login page link (`juhend.php?brand=pappa`, set by `assets/login-v1848.js` when a Pappa point is chosen; the language switch keeps it).
+- (2) Omaniku keskus: "Jäta see seade meelde 30 päevaks" on the owner password screen (ticked). The phone keeps a random token in an HttpOnly/Secure/SameSite=Strict cookie `PEETRI_OWNER`; the server keeps only its SHA-256, last use and a fingerprint of the owner password hash in `private_data/owner-devices-v18490.json` (max 10 devices, 30 days since last use). A new owner password unlocks no old phone. "Lukusta" forgets this device.
+- (3) Omaniku keskus is hidden in the kitchen menu (kept in the page, `hidden`); still reachable from Halduskeskus. The owner page has its own home-screen icon and name "Omanik" (`assets/owner-manifest-v18490.json`, owner icons): on the phone Chrome menu → "Lisa avaekraanile" (iPhone: Share → "Lisa Kodukuvale").
+- (4) Punktid: pizzerias that never had a tablet are one line at the bottom ("Tahvlit pole veel olnud: …") instead of a full card.
+- (5) Aruanne: when both brands are there, Peetri Pizza and Pappa Pizza side by side under the totals (today and 7 days: orders, sales).
+- (6) Punktid refreshes its numbers in place every minute (`assets/owner-v18490.js`, paused while hidden) instead of reloading the page; the phone no longer jumps to the top. Without JS the old 60 s reload stays.
+- Not changed: LIVE read-only, Võta vastu/Valmis, timers, printing, dough, bonuses, ops-v1714/ops-v1719. Nothing is sent to peetripizza.ee.
+
 ## 18.48.1 — 2026-12-06 (look check on computer, tablet and phone)
 Owner: «проверь все досконально, на компьютере, планшете и телефоне, чтобы было красиво, ровно, удобно и видно, лого красивые везде и на логине». Checked every screen at 1440×900, 1280×800, 1280×720, 375, 390 and 430 px for Peetri and Pappa Pizza points (login, OFFLINE/LIVE board, menu, Tooted, Statistika, Seaded, Boonused, Suletud, Taigna tellimine, Köögi juhend, Kui midagi ei tööta, Halduskeskus, Omaniku keskus). No sideways scroll anywhere, no JS errors. Fixed only what was crooked; the order board design is not changed. Pure CSS plus one class on dough.php.
 - Login (`assets/login-v1849.css`): a Pappa Pizza point turns the whole form red (field, checkbox, labels, links; was half green); the Peetri logo tile gets a thin light edge so it does not melt into the green panel; on a 1280×800 tablet the page fits without scrolling and the logo is not glued to the top; on a phone the chosen point name no longer runs under «Muuda» (long names end with «…»).

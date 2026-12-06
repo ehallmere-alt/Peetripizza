@@ -1,0 +1,22 @@
+/* Peetri Pizza v18.49 — Omaniku keskus → Punktid refreshes its numbers in place every minute (was a page reload that
+   jumped to the top on a phone). Same page, same server code; only #pp18490-live is swapped. Paused while the tab is
+   hidden. If the owner got locked meanwhile, the page reloads to the password screen. No animation. */
+(()=>{'use strict';
+ const box=document.getElementById('pp18490-live');if(!box||!window.fetch||!window.DOMParser)return;
+ let busy=false,last=Date.now();
+ async function tick(){
+  if(busy||document.hidden)return;busy=true;
+  try{
+   const r=await fetch('omanik.php?v=punktid',{credentials:'same-origin',cache:'no-store'});
+   if(!r.ok)return;
+   const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+   const fresh=doc.getElementById('pp18490-live');
+   if(!fresh){location.reload();return;}
+   box.replaceChildren(...Array.from(fresh.childNodes).map(n=>document.importNode(n,true)));
+   last=Date.now();
+  }catch(_){/* offline: keep the last numbers, try again next minute */}
+  finally{busy=false;}
+ }
+ setInterval(tick,60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000)tick();});
+})();
