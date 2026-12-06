@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.46.6 — 2026-12-06 (Üle antud is back on the home screen)
+- Found while rehearsing the meeting: since 18.46.4 the ready cards in "Klienti ootavad tellimused" had no "✓ Üle antud" button. 18.46.4 stopped rebuilding these copies unless the order data changed (to end the flashing), but the button is added to the hidden source card a moment after the first copy is made, so the copy never got it.
+- `assets/ops-v1711.js` (and its section in `assets/app-b-v1767.js`): a copy is now also rebuilt when the source card has a button the copy lacks (by class). Buttons that are only missing for a moment (the source is redrawn without them for a frame when the list changes) do not rebuild it, so old ready cards still do not flash. Checked: one rebuild when the button appears, none over the next 40 s; pressing it hands the order over with "↶ Tagasi" as before. Test added.
+
 ## 18.46.5 — 2026-12-06 (Boonused page tidier on the phone, ticket prints on Võta vastu)
 - Owner (iPhone screenshots after 18.46.4): QR works, «Сделай по красивее». On the phone the camera picture made the page wider than the screen (the manual code field jumped to the right, text was cut).
 - New layer `assets/boonused-v18465.css` (nothing removed): "Skanni kliendi QR" and "QR pildilt" side by side; the camera is a square under them with a white aiming frame (no animation) and never wider than the screen; the hint under it; the manual code field and "Leia klient" in one row; status rows quieter; customer card with the name, big slice count, and a row of 10 boxes (how close to a free pizza), tabs on one line, receipts on one line with "+1 lõiku" on the right, big "Lisa lõigud" button.

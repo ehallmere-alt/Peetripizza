@@ -716,6 +716,7 @@ await test('v18.46.4: Valmis column keeps old ready cards when a new one arrives
  assert(r.now===3,'new ready card missing: '+JSON.stringify(r));
  assert(r.kept===2,'old ready cards were rebuilt: '+JSON.stringify(r));
  assert(!r.emoji,'old 🛍 emoji still on a ready card');
+ assert(await p.evaluate(()=>[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')].every(c=>c.querySelector('button.pp154-handover'))),'a ready card has no Üle antud (18.46.6)');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
@@ -757,6 +758,19 @@ await test('v18.46.5: OFFLINE example orders saved yesterday show fresh times (n
  await p.goto(BASE+'dough.php');await p.waitForTimeout(1200);
  const w=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
  assert(w[0]<=w[1],'dough page wider than the window: '+w.join('>'));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.6: ready card in Klienti ootavad has Üle antud and it hands the order over',async()=>{
+ const p=await page(browser);
+ await p.goto(url);await p.waitForTimeout(1500);
+ await p.click('#shift-later').catch(()=>{});
+ await p.locator('#ordersPage .ordercard .pp1741-start').first().click();await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(800);
+ await p.locator('#ordersPage .ordercard .pp1741-done').filter({visible:true}).first().click();await p.waitForTimeout(3000);
+ const n=await p.evaluate(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy button.pp154-handover').length);
+ const cards=await p.evaluate(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length);
+ assert(cards>0&&n===cards,'Üle antud missing on ready cards: '+n+'/'+cards);
+ await p.locator('#pp1711-pickup .pp1711-copy button.pp154-handover').first().click();await p.waitForTimeout(1500);
+ assert(await p.evaluate(n=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length===n-1,cards),'order not handed over');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await browser.close();
