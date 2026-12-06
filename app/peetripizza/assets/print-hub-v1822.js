@@ -58,7 +58,7 @@
    const j=await api({action:'next',station:dev()});lastSeen=Date.now();
    if(j.job&&j.job.details){
     const d=Object.assign({},j.job.details,{viaHub:true});
-    let ok=false;try{ok=P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false}
+    let ok=false;try{ok=j.job.kind==='summary'?!!(window.PP18470Day&&window.PP18470Day.printLocal(d.summary)):P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false} // 18.47: day summary
     lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
     // 18.46.2: if "done" is lost (Wi-Fi blip) the server re-sends the ticket after 90 s = double ticket.
     // Retry "done" every 5 s for about 60 s, so the server hears it before 90 s. A job that was never printed still comes again.

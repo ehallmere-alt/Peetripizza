@@ -1,0 +1,26 @@
+/* Peetri Pizza v18.47 — "Kui midagi ei tööta" (abi.php). Uses admin-v18470.css for the bar, column and title. */
+header .tools{display:flex;align-items:center;gap:10px}
+header .lang{display:flex;gap:4px;padding:4px;border:1px solid var(--pp-line);border-radius:12px;background:#fff}
+header .lang a{min-height:36px;min-width:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;color:var(--pp-green-ink);font-weight:800;font-size:14px;text-decoration:none}
+header .lang a[aria-current="true"]{background:var(--pp-green);color:#fff}
+header #abi-print{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--pp-soft);color:var(--pp-green-ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.step{display:flex;gap:16px;padding:20px;background:#fff;border:1px solid var(--pp-line);border-radius:16px;box-shadow:var(--pp-shadow)}
+.step:last-child{grid-column:1/-1}
+.step:target{border-color:var(--pp-green);box-shadow:0 0 0 2px var(--pp-green)}
+.step .n{flex:0 0 40px;height:40px;border-radius:12px;background:var(--pp-green);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .body{min-width:0}
+html body>main .step h2{margin:6px 0 4px;font-size:20px;font-weight:800;line-height:1.2}
+.step .sign{margin:0 0 10px;color:var(--pp-muted);font-size:15px;line-height:1.4}
+.step ul{margin:0;padding:0 0 0 18px;font-size:16px;line-height:1.45}
+.step li+li{margin-top:6px}
+.step b{font-weight:800}
+@media (max-width:760px){.steps{grid-template-columns:1fr}header .lang a{min-width:44px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ html body{background:#fff!important}
+ html body>header{display:none!important}
+ html body>main{padding:0!important;max-width:none!important}
+ .step{box-shadow:none;break-inside:avoid;padding:14px}
+ .step:target{box-shadow:none;border-color:var(--pp-line)}
+}

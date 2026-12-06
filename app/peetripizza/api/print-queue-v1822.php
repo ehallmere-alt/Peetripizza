@@ -73,8 +73,21 @@ $action=$in['action']??'';
 if($action==='enqueue'){
  $d=$in['details']??null;$kind=$in['kind']??'manual';
  if(!is_array($d))pp1822_reply(422,['ok'=>false,'error'=>'invalid_details']);
- if(!in_array($kind,['manual','copy','retry','test','auto'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
+ if(!in_array($kind,['manual','copy','retry','test','auto','summary'],true))pp1822_reply(422,['ok'=>false,'error'=>'invalid_kind']);
  $oid=$d['id']??'';
+ if($kind==='summary'){
+  // v18.47: day summary (Statistika → Prindi päeva kokkuvõte) printed on the kitchen computer. Numbers only, no customer data.
+  if(!is_string($oid)||!preg_match('/^sum-\d{8}$/D',$oid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_order']);
+  $s=is_array($d['summary']??null)?$d['summary']:[];
+  $int=static fn($v,int $max):int=>is_numeric($v)?max(0,min($max,(int)$v)):0;
+  $one=static fn($v):?float=>is_numeric($v)?round(max(0,min(999,(float)$v)),1):null;
+  $date=is_string($s['date']??null)&&preg_match('/^\d{4}-\d{2}-\d{2}$/D',$s['date'])?$s['date']:'';
+  $clean=['id'=>$oid,'number'=>'Päev','summary'=>['date'=>$date,'label'=>pp1822_str($s['label']??'',60),
+   'orders'=>$int($s['orders']??0,100000),'pizzas'=>$int($s['pizzas']??0,100000),'amount_cents'=>$int($s['amount_cents']??0,1000000000),
+   'avg_check_cents'=>isset($s['avg_check_cents'])&&is_numeric($s['avg_check_cents'])?$int($s['avg_check_cents'],100000000):null,
+   'prep_avg'=>$one($s['prep_avg']??null),'late'=>$int($s['late']??0,100000),'with_deadline'=>$int($s['with_deadline']??0,100000),
+   'k'=>$int($s['k']??0,100000),'d'=>$int($s['d']??0,100000),'h'=>$int($s['h']??0,100000)]];
+ }else{
  if(!is_string($oid)||!preg_match('/^(?:live-[a-f0-9]{24}|demo-[a-z0-9-]{1,24})$/D',$oid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_order']);
  $items=[];
  foreach(array_slice(is_array($d['items']??null)?$d['items']:[],0,80) as $it){
@@ -88,6 +101,7 @@ if($action==='enqueue'){
   'dineIn'=>!empty($d['dineIn']),'serving'=>pp1822_str($d['serving']??'',20,'/^[A-Za-z_-]*$/'),
   'payment'=>pp1822_str($d['payment']??'',40),'note'=>pp1822_str($d['note']??'',500,'/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$/u'),
   'created'=>max(0,(int)($d['created']??0)),'deadline'=>max(0,(int)($d['deadline']??0))];
+ }
  $active=array_filter($state['jobs'],static fn($j)=>in_array($j['state']??'',['queued','sent'],true));
  if(count($active)>=30)pp1822_reply(429,['ok'=>false,'error'=>'queue_full']);
  // v18.33: the "Võta vastu" ticket ('auto') goes to the queue once per order, ever (while the job is remembered).
