@@ -1,0 +1,46 @@
+/* Peetri Pizza v18.48.1 — login look check on computer, tablet and phone (owner 06.12: «ровно, видно, лого красивые»).
+ * Pure CSS, loaded after login-v1848.css. Nothing about how login works changes. No animation. */
+
+/* 1. Peetri logo: green tile on the green panel had no edge. A thin light ring + soft shadow, like the Pappa tile. */
+html body .pl-brand .pl-logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.28)!important}
+
+/* 2. Chosen point name no longer runs under «Muuda» (v1815 made the name a flex box, so the «…» never showed). */
+html body .pl1828-pick-main{flex:1 1 auto;min-width:0}
+html body .pl1828-pick-main .pl-place-name{display:block!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 3. Pappa Pizza point chosen: the whole form is Pappa red, not half green (field, checkbox, links, labels). */
+html.pl1848-pappa{--g900:#4a0a10;--g800:#6b0d16;--g700:#8f101d;--g600:#a8121f;--g500:#c8102e;--g100:#fbe9eb;--g50:#fdf5f6;--line:#ecd6d9}
+html.pl1848-pappa body .pl-field legend,html.pl1848-pappa body .pl-field>label,html.pl1848-pappa body .pl-card label.pl-label{color:#8f101d!important}
+html.pl1848-pappa body .pl1828-pick{border-color:#c8102e!important;background:#fdf5f6!important;color:#3a0a0f!important}
+html.pl1848-pappa body .pl1828-pick-act{border-color:#ecd6d9!important;color:#8f101d!important}
+html.pl1848-pappa body #password{border-color:#c8102e!important}
+html.pl1848-pappa body #password:focus{box-shadow:0 0 0 4px rgba(200,16,46,.14)!important}
+html.pl1848-pappa body .pl-card button.pl-eye,html.pl1848-pappa body .pl-card .pl-show{background:#fbe9eb!important;color:#8f101d!important}
+html.pl1848-pappa .pl1846-remember{border-color:#ecd6d9;background:#fdf7f8}
+html.pl1848-pappa .pl1846-remember:has(input:checked){border-color:#c8102e;background:#fdf1f3}
+html.pl1848-pappa .pl1846-remember input{accent-color:#c8102e}
+html.pl1848-pappa .pl1846-remember b{color:#3a0a0f}
+html.pl1848-pappa body .pl-card a,html.pl1848-pappa body .pl-card .pl1834-guide a{color:#8f101d!important;border-color:#ecd6d9!important}
+
+/* 4. Tablet in landscape (1280×800, Chrome bars take ~80 px): everything fits without scrolling,
+ *    the logo is not glued to the top edge. Only short landscape screens; big screens and phones unchanged. */
+@media (min-width:900px) and (min-height:561px) and (max-height:860px){
+ html body .pl-brand{padding-top:32px!important;padding-bottom:28px!important}
+ html body .pl-brand .pl-logo,html body .pl-logo,html body .pl-brand .pl-logo img,html body .pl-logo img{width:150px!important;height:150px!important;border-radius:30px!important}
+ html body .pl-clock{font-size:84px!important;line-height:1!important}
+ html body .pl-panel{padding-top:20px!important;padding-bottom:20px!important}
+ html body .pl-card{padding-top:26px!important;padding-bottom:20px!important}
+ html body .pl-card h1{font-size:28px!important;margin-bottom:2px!important}
+ html body .pl-card .pl-lead{margin-bottom:12px!important}
+ html body .pl-card .pl-msg{margin-bottom:12px!important;padding-top:9px!important;padding-bottom:9px!important}
+ html body .pl-card .pl-field{margin-bottom:12px!important}
+ html body .pl1846-remember{margin:2px 0 12px;padding:10px 14px}
+ html body .pl-card .pl-foot{margin-top:8px}
+}
+
+/* 5. Phone: a bit more room for the chosen point name next to «Muuda» (long names still end with «…»). */
+@media (max-width:420px){
+ html body .pl1828-pick{padding:8px 10px!important;gap:8px!important}
+ html body .pl1828-pick-main{gap:10px!important;font-size:17px!important}
+ html body .pl1828-pick-act{padding:0 10px!important;font-size:14px!important}
+}

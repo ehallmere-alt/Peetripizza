@@ -1,0 +1,26 @@
+/* Peetri Pizza v18.48.1 — look check on phones (owner 06.12: «ровно, удобно, видно»).
+ * LIVE cards have one more icon in the bottom row (ⓘ Detailid), so on a 360–390 px phone the main button was cut:
+ * «Alusta valmistami». Same row as the owner picked in 18.46.1 (sum + print + button), only tighter on phones.
+ * Pure CSS, no animation. */
+@media (max-width:600px){
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>button.details{width:32px!important;min-width:32px!important;flex:0 0 32px!important;margin-right:0!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1917-print{width:48px!important;min-width:48px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-start,
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-done,
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{font-size:16px!important;padding:0 6px!important;gap:6px!important}
+}
+/* 360–389 px: the ▶ in front of «Alusta valmistamist» takes the last free room, so it goes; the green button stays. */
+@media (max-width:389px){
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>button.pp1741-start::before{display:none!important}
+}
+
+/* LIVE / OFFLINE pill on a phone: the status dot was glued to the word («◯LIVE»). */
+@media (max-width:600px){
+ html body #pp172-mode button[data-mode]>i{margin-right:6px!important}
+}
+
+/* Boonused QR on a 360–375 px phone: «QR pildilt» stuck out of the card. Both buttons fit, text may wrap. */
+@media (max-width:420px){
+ html body #pp1775-bonus-page .pp1843b-scan{gap:8px}
+ html body #pp1775-bonus-page .pp1843b-scan>button{font-size:15px;padding:0 8px;gap:6px;white-space:normal;line-height:1.15;text-align:center}
+}

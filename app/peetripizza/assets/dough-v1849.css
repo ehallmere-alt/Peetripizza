@@ -1,0 +1,6 @@
+/* Peetri Pizza v18.48.1 — Taigna tellimine look check (owner 06.12).
+ * 1. «Salvesta tellimus» while nothing is chosen was a see-through button: the product cards behind the bottom bar
+ *    showed through it on a phone («0 … +5» inside the button). Now a solid grey button, clearly not active yet.
+ * 2. A Pappa Pizza point sees the Pappa logo at the top (was Peetri). Nothing else changes. */
+html body .save:disabled{opacity:1!important;background:#dfe7e2!important;border-color:#dfe7e2!important;color:#5b6b61!important;box-shadow:none!important}
+html.pp-brand-pappa body .pp1739-brand img[src]{content:url("pappa-logo-96-v1848.png");background:#fff;border:1px solid #f0d5d7;box-sizing:border-box}

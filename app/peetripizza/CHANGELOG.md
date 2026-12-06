@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.48.1 — 2026-12-06 (look check on computer, tablet and phone)
+Owner: «проверь все досконально, на компьютере, планшете и телефоне, чтобы было красиво, ровно, удобно и видно, лого красивые везде и на логине». Checked every screen at 1440×900, 1280×800, 1280×720, 375, 390 and 430 px for Peetri and Pappa Pizza points (login, OFFLINE/LIVE board, menu, Tooted, Statistika, Seaded, Boonused, Suletud, Taigna tellimine, Köögi juhend, Kui midagi ei tööta, Halduskeskus, Omaniku keskus). No sideways scroll anywhere, no JS errors. Fixed only what was crooked; the order board design is not changed. Pure CSS plus one class on dough.php.
+- Login (`assets/login-v1849.css`): a Pappa Pizza point turns the whole form red (field, checkbox, labels, links; was half green); the Peetri logo tile gets a thin light edge so it does not melt into the green panel; on a 1280×800 tablet the page fits without scrolling and the logo is not glued to the top; on a phone the chosen point name no longer runs under «Muuda» (long names end with «…»).
+- Order cards on a phone (`assets/look-v1849.css`): in LIVE the ⓘ icon left too little room and «Alusta valmistamist» was cut («Alusta valmistami»). On ≤600 px the print and ⓘ buttons are a bit narrower and the button text is 16 px; on ≤389 px the ▶ in front of it goes. Same row as before (sum + print + button).
+- LIVE/OFFLINE pill on a phone: the dot no longer touches the word.
+- Boonused QR on a 375 px phone: «QR pildilt» no longer sticks out of the card.
+- Kui midagi ei tööta on a phone: «Prindi A4» stuck out of the screen → hidden on ≤480 px (print from the computer), «Tellimused» on one line.
+- Taigna tellimine (`assets/dough-v1849.css`): the inactive «Salvesta tellimus» was see-through and the cards showed through it → solid grey; a Pappa Pizza point sees the Pappa logo on top.
+- Not changed: LIVE read-only, Võta vastu/Valmis, timers, printing, dough logic, bonuses, ops-v1714/ops-v1719. Köögi juhend still shows Peetri pizzas for Pappa points.
+
 ## 18.48.0 — 2026-12-06 (Omaniku keskus simpler, Pappa Pizza brand per pizzeria)
 Owner took the whole Omaniku keskus pack (1–7, «делаем все»). Base: 18.47.0. The order board layout is not changed.
 - (1) Punktid: worst first (red, yellow, green, never used) and one line on top: "Kõik korras" or "Kose: ükski tahvel pole ühenduses".

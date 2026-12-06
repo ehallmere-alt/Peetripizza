@@ -103,7 +103,7 @@ $t=$T[$lang];
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $t['title'] ?> · Peetri Pizza</title>
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
-<link rel="stylesheet" href="assets/abi-v18470.css?v=18.47.0">
+<link rel="stylesheet" href="assets/abi-v18470.css?v=18.48.1">
 <script src="assets/abi-v18470.js?v=18.47.0" defer></script>
 </head>
 <body data-lang="<?= $lang ?>">
