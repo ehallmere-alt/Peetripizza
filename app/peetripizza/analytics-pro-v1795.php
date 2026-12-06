@@ -18,6 +18,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <script src="assets/analytics-pro-v1795.js" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
+<link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 </head>
 <body>
 <header>

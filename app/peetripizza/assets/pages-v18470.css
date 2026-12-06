@@ -1,0 +1,61 @@
+/* Peetri Pizza v18.47 — one look for Seaded, Toodete saadavus and Statistika inside the app (owner pack item 5).
+ * The order board (Tellimused) is NOT touched: every rule here is scoped to a page section or to body without .pp-orders-view.
+ * Same font as the board, one title size, one green (the board's button green), 16 px cards, 12 px buttons and tabs. */
+html body{--pp-green:#18704a;--pp-green-ink:#14532f;--pp-soft:#f1f6f2;--pp-line:#dfe8e2;--pp-ink:#14281e;--pp-muted:#4f5f56;
+ --pp-font:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;--pp-shadow:0 1px 3px rgba(20,40,30,.06)}
+
+/* page title: was Manrope (not installed on the tablet → a different font on every screen), 29–32 px */
+html body:not(.pp-orders-view) #pageTitle#pageTitle{font-family:var(--pp-font)!important;font-size:30px!important;font-weight:800!important;
+ letter-spacing:-.02em!important;line-height:1.15!important;color:var(--pp-ink)!important}
+
+/* cards */
+html body #settingsPage#settingsPage #shift-setup,html body #settingsPage#settingsPage .pp1834-guide,html body #settingsPage#settingsPage .pp18470-help,
+html body #productsPage#productsPage .pp140-toolbar,html body #productsPage#productsPage #pp1913-allok,
+html body #statisticsPage#statisticsPage .sp-kpi,html body #statisticsPage#statisticsPage .sp-panel,html body #statisticsPage#statisticsPage .pp18470-day{
+ border-radius:16px!important;border:1px solid var(--pp-line)!important;box-shadow:var(--pp-shadow)!important}
+html body #productsPage#productsPage .pp140-card{border-radius:12px!important}
+/* Statistika: same width as the other pages, no coloured strips on the first two numbers */
+html body #statisticsPage#statisticsPage .panel{max-width:none!important}
+html body #statisticsPage#statisticsPage .sp-kpi:first-child,html body #statisticsPage#statisticsPage .sp-kpi:nth-child(2){border-top:1px solid var(--pp-line)!important}
+html body #statisticsPage#statisticsPage .sp-kpi::before,html body #statisticsPage#statisticsPage .sp-kpi::after{display:none!important}
+
+/* tabs: Seaded (Köök/Heli/Printer/Süsteem), Tooted (Pitsad/Lisandid/Joogid), Statistika (Täna/Eile/...) look the same */
+html body #settingsPage#settingsPage #pp1721-tabs,html body #productsPage#productsPage .pp140-toolbar{border-radius:16px!important;padding:8px!important;background:#fff!important}
+html body #settingsPage#settingsPage #pp1721-tabs button,html body #productsPage#productsPage #pp137-category-tabs button,
+html body #statisticsPage#statisticsPage .sp-periods button{border-radius:12px!important;border:0!important;box-shadow:none!important;
+ background:var(--pp-soft)!important;color:var(--pp-green-ink)!important;font-family:var(--pp-font)!important;font-weight:800!important}
+html body #settingsPage#settingsPage #pp1721-tabs button{min-height:52px!important;font-size:17px!important}
+html body #productsPage#productsPage #pp137-category-tabs button{min-height:52px!important;font-size:17px!important}
+html body #settingsPage#settingsPage #pp1721-tabs button.on,html body #productsPage#productsPage #pp137-category-tabs button.active,
+html body #statisticsPage#statisticsPage .sp-periods button.active,html body #statisticsPage#statisticsPage .sp-periods button[aria-pressed="true"],
+html body #statisticsPage#statisticsPage .sp-periods button.on,html body #statisticsPage#statisticsPage .sp-periods button.is-active{background:var(--pp-green)!important;color:#fff!important}
+html body #statisticsPage#statisticsPage .sp-periods{gap:6px!important;background:#fff!important;border:1px solid var(--pp-line)!important;border-radius:16px!important;padding:6px!important}
+
+/* buttons inside the pages: 12 px corners, one green */
+html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a,html body #settingsPage#settingsPage .pp1763-seg button.on,
+html body #settingsPage#settingsPage .pp1763-seg button[aria-pressed="true"],html body #settingsPage#settingsPage #shift-done{border-radius:12px!important}
+html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a{background:var(--pp-green)!important;color:#fff!important;min-height:44px!important;
+ display:inline-flex!important;align-items:center;padding:0 18px!important;font-weight:800!important;text-decoration:none!important}
+html body #settingsPage#settingsPage #shift-setup button,html body #settingsPage#settingsPage .stepper button,html body #settingsPage#settingsPage #pp1738 button{border-radius:12px!important}
+html body #settingsPage#settingsPage .switch input:checked+span{background:var(--pp-green)!important}
+
+/* "Kui midagi ei tööta" row in Seaded (18.47), the same as the Köögi juhend row */
+#settingsPage .pp18470-help{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 10px 10px 15px;background:#fff;color:#173629}
+#settingsPage .pp18470-help strong{display:block;font-weight:750}
+#settingsPage .pp18470-help small{display:block;color:var(--pp-muted);font-size:14px}
+
+/* (2) grey bar: kitchen computer / printer does not answer. Calm, grey, no animation. Board only. */
+.pp18470-printer{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 12px 10px 16px;background:#eceeed;border:1px solid #d5dad7;border-radius:12px;color:#36423b;font-size:15px;line-height:1.35}
+.pp18470-printer[hidden],html body:not(.pp-orders-view) .pp18470-printer{display:none!important}
+.pp18470-printer svg{flex:0 0 auto;color:#5b665f}
+.pp18470-printer .t{flex:1 1 auto;min-width:0}
+.pp18470-printer strong{font-weight:800;color:#26302a}
+.pp18470-printer a{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#fff;border:1px solid #d5dad7;color:#26302a;font-weight:800;font-size:14px;text-decoration:none}
+
+/* (1) Statistika: day summary line + print button */
+html body #statisticsPage#statisticsPage .panel #pp18470-day#pp18470-day{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 12px 12px 18px;background:#fff}
+#statisticsPage .pp18470-day .t{min-width:0}
+#statisticsPage .pp18470-day strong{display:block;font-size:16px;font-weight:800;color:var(--pp-ink)}
+#statisticsPage .pp18470-day span{display:block;font-size:15px;color:var(--pp-muted);margin-top:2px}
+html body #statisticsPage#statisticsPage .pp18470-day button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--pp-green);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+html body #statisticsPage#statisticsPage .pp18470-day button:disabled{opacity:.6}
