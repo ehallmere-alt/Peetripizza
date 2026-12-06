@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.46.4 — 2026-12-06 (Boonused QR works on iPhone)
+- Owner: «Не читает qr код и через фото тоже не как» (iPhone, Chrome). iPhone browsers (Safari and Chrome on iOS) have no built-in QR reader (`BarcodeDetector`), so both "Skanni kliendi QR" and "QR pildilt" stopped with "pole selles brauseris toetatud". Now, when the built-in reader is missing, the app loads its own reader `assets/jsqr-v1.4.0.js` (jsQR 1.4.0, Apache-2.0, unmodified, 250 KB, loaded only on the Boonused page when needed, never on the board). Camera: frames are read about 5 times a second. Photo: tried at several sizes, so a big phone photo with a small QR also works.
+- The photo is read through a `data:` URL, because the page's security rule (CSP `img-src 'self' data:`) blocks `blob:` pictures.
+- Android tablet keeps using the built-in reader as before. Bonus requests themselves are unchanged.
+- Files: `assets/boonused-v1843.js`, new `assets/jsqr-v1.4.0.js`. Test: browser test with BarcodeDetector removed (clean QR + 12 MP-like photo), fixtures in `tests/browser/fixtures/`.
+
 ## 18.46.3 — 2026-12-05 (Võta vastu / Valmis are saved again)
 - Owner: «Жмут но ничего не происходит». The server had only 12 saved presses since 12.11 (0 of 18 orders on 05.12). Cause: when the LIVE data on the tablet was a little older than 30 s (one slow poll), a tap was refused. The "LIVE andmed on aegunud" notice then closed itself as soon as the next poll arrived a second later, so the cook saw nothing and the press was lost. The status line that explained it sits in a hidden block.
 - Now a tap is never thrown away: the button shows "⌛ Ühendan…", the app fetches LIVE at once and saves as soon as the data is fresh (up to 14 s). Only if LIVE really stays down, a big red message says "EI SALVESTUNUD … Proovi uuesti". Buttons are no longer greyed out while connecting. The 30 s safety rule stays.

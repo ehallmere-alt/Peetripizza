@@ -41,21 +41,33 @@
  $('pp1843b-sw').addEventListener('click',async()=>{const want=!enabled;if(want&&!confirm('Lülitada boonuste muutmine sisse? Lõigud lisatakse ja kasutatakse päriselt Peetri Pizza süsteemis.'))return;const j=await post({action:'switch',on:want});if(j&&j.ok){enabled=!!j.enabled;paintSwitch();if(cust)renderCustomer();}});
 
  /* ---------- QR ---------- */
+ /* 18.46.4: iPhone (Safari and Chrome on iOS) has no BarcodeDetector. Then jsQR (assets/jsqr-v1.4.0.js) is loaded on demand. */
+ let nativeP=null,jsqrP=null;
+ function nativeQR(){if(!nativeP)nativeP=(async()=>{try{if(!('BarcodeDetector' in window))return null;if(BarcodeDetector.getSupportedFormats){const f=await BarcodeDetector.getSupportedFormats();if(!f.includes('qr_code'))return null;}return new BarcodeDetector({formats:['qr_code']});}catch(_){return null;}})();return nativeP;}
+ function loadJsQR(){if(window.jsQR)return Promise.resolve(window.jsQR);if(!jsqrP)jsqrP=new Promise((ok,bad)=>{const sc=document.createElement('script');sc.src='assets/jsqr-v1.4.0.js?v=18.46.4';sc.async=true;sc.onload=()=>window.jsQR?ok(window.jsQR):bad(new Error('jsqr'));sc.onerror=()=>{jsqrP=null;bad(new Error('jsqr'));};document.head.appendChild(sc);});return jsqrP;}
+ const qrCanvas=document.createElement('canvas');
+ function readCanvas(jsqr,src,w,h,max){if(!w||!h)return '';const k=Math.min(1,max/Math.max(w,h)),cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));qrCanvas.width=cw;qrCanvas.height=ch;const c=qrCanvas.getContext('2d',{willReadFrequently:true});c.drawImage(src,0,0,cw,ch);const d=c.getImageData(0,0,cw,ch);const r=jsqr(d.data,cw,ch,{inversionAttempts:'attemptBoth'});return r&&r.data||'';}
+ function loadImage(f){return new Promise((ok,bad)=>{const rd=new FileReader();rd.onerror=()=>bad(new Error('read'));rd.onload=()=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>bad(new Error('img'));im.src=rd.result;};rd.readAsDataURL(f);});} // data: URL, because CSP img-src allows data: but not blob:
  function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const v=$('pp1843b-video');v.hidden=true;v.srcObject=null;$('pp1843b-cam').innerHTML=CAM_HTML;}
  function found(raw){const v=String(raw||'').trim();if(!v.startsWith('pp-customer:')){msg(ERR.invalid_customer,true);return false;}stopCam();openCustomer(v.slice(12));return true;}
  async function startCam(){
   if(stream){stopCam();return;}
-  if(!('BarcodeDetector' in window)){msg('Selles brauseris pole QR-kaamera tuge. Kasuta käsiskannerit või sisesta QR-kood käsitsi.',true);return;}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval.',true);return;}
+  const native=await nativeQR();let jsqr=null;
+  if(!native){try{jsqr=await loadJsQR();}catch(_){msg('QR-lugeja ei laadinud. Kontrolli internetti või sisesta QR-kood käsitsi.',true);return;}}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('Kaamera pole selles brauseris saadaval. Kasuta nuppu „QR pildilt“.',true);return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval. Luba kaamera brauseri seadetes või kasuta nuppu „QR pildilt“.',true);return;}
   const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').innerHTML=STOP_HTML;msg('Suuna kaamera kliendi QR-koodile.');
-  const det=new BarcodeDetector({formats:['qr_code']});
-  const tick=async()=>{if(!stream)return;try{const r=await det.detect(v);if(r[0]&&r[0].rawValue&&found(r[0].rawValue))return;}catch(_){}timer=setTimeout(tick,250);};tick();
+  const tick=async()=>{if(!stream)return;try{let raw='';if(native){const r=await native.detect(v);raw=r[0]&&r[0].rawValue;}else if(v.videoWidth){raw=readCanvas(jsqr,v,v.videoWidth,v.videoHeight,720);}if(raw&&found(raw))return;}catch(_){}timer=setTimeout(tick,native?250:200);};tick();
  }
  $('pp1843b-cam').addEventListener('click',startCam);
  $('pp1843b-file').addEventListener('click',()=>$('pp1843b-fileinput').click());
  $('pp1843b-fileinput').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  if(!('BarcodeDetector' in window)){msg('QR-pildi lugemine pole selles brauseris toetatud. Sisesta QR-kood käsitsi või kasuta käsiskannerit.',true);return;}
-  try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(await createImageBitmap(f));if(!(r[0]&&found(r[0].rawValue)))msg('QR-koodi ei leitud. Proovi selgemat pilti.',true);}catch(_){msg('Pilti ei saanud lugeda.',true);}});
+  msg('Loen pilti…');
+  try{const img=await loadImage(f);const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;let raw='';
+   const native=await nativeQR();if(native){try{const r=await native.detect(img);raw=r[0]&&r[0].rawValue;}catch(_){}}
+   if(!raw){const jsqr=await loadJsQR();for(const max of [1000,1600,600,2400]){raw=readCanvas(jsqr,img,w,h,max);if(raw)break;}}
+   if(raw)found(raw);else msg('QR-koodi ei leitud. Pildista lähemalt ja teravalt, nii et QR oleks terve pildil.',true);}
+  catch(_){msg('Pilti ei saanud lugeda. Proovi uuesti või sisesta QR-kood käsitsi.',true);}});
  $('pp1843b-manual').addEventListener('submit',e=>{e.preventDefault();const input=$('pp1843b-manual-id');const raw=input.value.trim();if(found(raw))input.value='';else input.focus();});
  new MutationObserver(()=>{if(!page.classList.contains('active'))stopCam();}).observe(page,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();});

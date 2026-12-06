@@ -690,6 +690,19 @@ await test('v17.18 Ooteaeg hint: 6+ orders in work → orange + "Tõsta 30 min?"
  assert(await p.evaluate(()=>window.PP1718.suggestion(10,30)===45&&window.PP1718.suggestion(12,45)===0&&window.PP1718.suggestion(6,30)===0),'suggestion rules');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.4: Boonused QR reads a photo without BarcodeDetector (iPhone) — clean QR and a big phone photo',async()=>{
+ const p=await page(browser);const ids=[];
+ await p.addInitScript(()=>{delete window.BarcodeDetector});
+ await p.route('**/api/bonus-v1843.php*',r=>{const d=r.request().postData()||'';if(/"customer"/.test(d)){ids.push(JSON.parse(d).id);return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:false,error:'test'})})}return r.continue()});
+ await p.goto(url);await p.waitForTimeout(1200);
+ assert(await p.evaluate(()=>!('BarcodeDetector' in window)),'BarcodeDetector not removed');
+ const fx=require('path').join(__dirname,'fixtures');
+ await p.setInputFiles('#pp1843b-fileinput',require('path').join(fx,'qr-customer.png'));await p.waitForTimeout(2500);
+ await p.setInputFiles('#pp1843b-fileinput',require('path').join(fx,'qr-photo.jpg'));await p.waitForTimeout(3000);
+ assert(ids.length===2&&ids.every(x=>x==='abc123XYZ'),'QR not read: '+JSON.stringify(ids)+' msg='+await p.textContent('#pp1843b-msg'));
+ assert(!/pole selles brauseris/.test(await p.textContent('#pp1843b-msg')),'old "not supported" message');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

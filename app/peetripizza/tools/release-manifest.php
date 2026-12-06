@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.46.3 file checksum map; do not include this file itself. */
+/** Auto-generated 18.46.4 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '120f512480a3c4fa53840ac749a4474f5f458f5b9a6cc1b1056d0d9a67845ea4',
-    'CHANGELOG.md' => '47e1c6576320f86b90ed5b68b151c78d6fa34da99a8711b264dd9623ab6ea8e8',
+    'CHANGELOG.md' => '5068eeb7471773e084aa8867317386c2128bec379a99b71708aade89944fb8d2',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -75,7 +75,7 @@ return [
     'assets/boonused-menu-v1775.js' => '1f10ec594de99d91ffe6d6e055b8ee33b11c4e2f13cd2bfb1b9e5f8994b7f7e0',
     'assets/boonused-qr-v1776.js' => '1156528852ded8bf34a51253bf258aaf77acf4b5a6bf0b9053abe8b5d2d5ed0b',
     'assets/boonused-v1843.css' => '6222365dd922dd01a44cb6fdc9170cf1468710b231dac6d7c51ce3786ce4f379',
-    'assets/boonused-v1843.js' => 'dbd3eaa83c1abb0de0e4b0f08859192a1104a8bf5d4b836a028f551b9a63b2ef',
+    'assets/boonused-v1843.js' => 'b80fbfb4c07c7366dc0acd41e496e1aeed989bb071857eda064db123905cd08a',
     'assets/boot-v170.js' => 'c9327bd31803a961a360b8dd9f7076b0988806334163128f40cbe0105ff77722',
     'assets/card-v177.css' => '063e0b207d9652408d5b08afaf89a032c6290cf5cf0ae709da5e764fa61c42f7',
     'assets/card-v1834.css' => '88cade00535142ec09d08b20bd308980f49bcd6ef90b10493e539892c44c010d',
@@ -130,6 +130,7 @@ return [
     'assets/icon-192.png' => '6ad86cf0afe3373cc95b7099cceb5433db852c7e9e634e0454b23edc28913977',
     'assets/icon-512.png' => '51ac59eece85049ea64f3e3d2618fb32090e8dafef3743b3759e9a6769a3a4ad',
     'assets/icon-maskable-512.png' => 'c474e3dc5d76b858f8a326b13a5808b69a984021e7526cd8e74b78ac6d5da8fc',
+    'assets/jsqr-v1.4.0.js' => '63f983d4f558d6ef204c7a963dcb84f6243087c75775a505805c80ec9ff45649',
     'assets/juhend-v1834.css' => '5cfeb780d3ed29dfceacdba81c61aea6283c11589908c365c6c1f40f7735ec03',
     'assets/juhend-v1834.js' => '178d8fc6469efc4ab5ebe7015f9a32b973e1b28643ee10c4943215788c510455',
     'assets/juhend-v1846.css' => '6c624ad4a275071a9300373b866b7475c48f56490dfcea482ce80e716918cd4e',
@@ -323,7 +324,7 @@ return [
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
-    'dashboard.php' => '138aa2a364d632438d8198f9d977bbb3c322f1b1a9e3d12fd76e03df6d3f364d',
+    'dashboard.php' => 'f825d8c807908dc59b2d714b97fd4d5677dac846d4925014098e4576c877da2d',
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
     'dough.php' => 'c70630050a75daa0cc53cce58b29283ae61f2004fefeeb95b8b066e67ae50bde',
     'health-v1795.php' => '8ec6ac7c7f2fdef52ecd42080bc8d4ab46dc37b9c853f9da568f896df6c6fc97',
