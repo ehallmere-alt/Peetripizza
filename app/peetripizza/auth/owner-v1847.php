@@ -9,6 +9,12 @@ declare(strict_types=1);
  */
 const PP1847_OWNER_IDLE=43200; // 12 h without use -> owner password again
 
+const PP1848_BRANDS=['peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'];
+/** v18.48: 'peetri' or 'pappa' for a pizzeria id (owner picks it in Omaniku keskus → Pitseeriad). */
+function pp1848_brand(int $id): string {
+    static $b=null;if($b===null)$b=pp1847_overrides()['brands'];
+    return ($b[$id]??'peetri')==='pappa'?'pappa':'peetri';
+}
 function pp1847_owner_file(): string {return dirname(__DIR__,3).'/peetri_owner_auth.php';}
 function pp1847_owner_hash(): ?string {
     $f=pp1847_owner_file();
@@ -38,12 +44,14 @@ function pp1847_overrides(): array {
     $j=is_array($j)?$j:[];
     $ids=static fn($v)=>is_array($v)?array_values(array_unique(array_filter(array_map('intval',$v),static fn($x)=>$x>0))):[];
     $names=[];foreach((array)($j['names']??[]) as $k=>$v)if((int)$k>0&&is_string($v)&&trim($v)!=='')$names[(int)$k]=mb_substr(trim($v),0,60,'UTF-8');
-    return ['added'=>$ids($j['added']??[]),'hidden'=>$ids($j['hidden']??[]),'names'=>$names];
+    // v18.48: brand per pizzeria (Peetri Pizza is the default, only Pappa Pizza points are stored)
+    $brands=[];foreach((array)($j['brands']??[]) as $k=>$v)if((int)$k>0&&isset(PP1848_BRANDS[$v])&&$v!=='peetri')$brands[(int)$k]=$v;
+    return ['added'=>$ids($j['added']??[]),'hidden'=>$ids($j['hidden']??[]),'names'=>$names,'brands'=>$brands];
 }
 function pp1847_save_overrides(array $o): bool {
     $dir=pp1847_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $f=$dir.'/owner-locations-v1847.json';$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
-    $data=json_encode(['added'=>array_values($o['added']),'hidden'=>array_values($o['hidden']),'names'=>(object)$o['names'],'at'=>time()],JSON_UNESCAPED_UNICODE);
+    $data=json_encode(['added'=>array_values($o['added']),'hidden'=>array_values($o['hidden']),'names'=>(object)$o['names'],'brands'=>(object)($o['brands']??[]),'at'=>time()],JSON_UNESCAPED_UNICODE);
     if(!is_string($data)||@file_put_contents($tmp,$data,LOCK_EX)===false)return false;
     @chmod($tmp,0600);return @rename($tmp,$f);
 }

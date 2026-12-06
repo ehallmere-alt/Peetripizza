@@ -1,0 +1,15 @@
+/* Peetri Pizza v18.48 — Pappa Pizza points (owner 06.12: «несколько точек называются Pappa Pizza, красная тема»).
+   Loaded by dashboard.php ONLY when Omaniku keskus → Pitseeriad marks this pizzeria as Pappa Pizza. Overrides only, nothing removed.
+   Brand colours go on the frame (header, new-order bar, size codes, menu, start and night screens).
+   Kitchen status colours stay as they are: green = ready/go, orange/red = soon/late. No animation. */
+html.pp-brand-pappa{--pp1848-red:#c8102e;--pp1848-red-dark:#8c0f1c;--pp1848-brown:#4a1d14}
+/* ui-v1830.css paints the bar with html body:not(.pp-design-two) .shell>header.topbar x4 */
+html.pp-brand-pappa body .shell>header.topbar.topbar.topbar.topbar.topbar.topbar{background:linear-gradient(#9b1220 0%,#6e0b15 100%)!important;background-image:linear-gradient(#9b1220 0%,#6e0b15 100%)!important;border-bottom-color:#5a0911!important}
+html.pp-brand-pappa body header.topbar .pp185-logo.pp1848-logo{background:#fff!important;object-fit:cover!important}
+html.pp-brand-pappa body .pp179-new-box,html.pp-brand-pappa body #pp179-new .pp179-new-box{background:var(--pp1848-red)!important;border-color:var(--pp1848-red-dark)!important}
+html.pp-brand-pappa body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code.pp177-code,html.pp-brand-pappa body #ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp119-code.pp177-code.pp177-code.pp177-code{background:var(--pp1848-brown)!important;border-color:var(--pp1848-brown)!important}
+html.pp-brand-pappa body #drawer img.pp1848-logo{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:cover!important;border-radius:12px!important;padding:0!important;background:#fff!important;border:1px solid #f0d5d7!important}
+html.pp-brand-pappa body #drawer .navitem.active{background:#fdecee!important;color:var(--pp1848-red-dark)!important}
+html.pp-brand-pappa body #drawer .drawer-bottom span{color:var(--pp1848-red)!important}
+html.pp-brand-pappa:not(.pp1714-lite) body::before{background:var(--pp1848-red) url("pappa-logo-v1848.png") center/200px 200px no-repeat!important}
+html.pp-brand-pappa body #pp1718-night .pp1750-logo b{background:#fff url("pappa-logo-v1848.png") center/cover no-repeat!important}
