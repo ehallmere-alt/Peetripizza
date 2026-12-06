@@ -29,7 +29,7 @@ if(is_file($file)){
 $today=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');
 $sum=['total'=>count($rows),'would_send'=>0,'problems'=>0,'today'=>0];
 foreach($rows as $r){
- if($r['result']==='would_send')$sum['would_send']++;else $sum['problems']++;
+ if($r['result']==='would_send'||$r['result']==='sent')$sum['would_send']++;else $sum['problems']++;
  try{if((new DateTimeImmutable($r['at']))->setTimezone(new DateTimeZone('Europe/Tallinn'))->format('Y-m-d')===$today)$sum['today']++;}catch(Throwable $e){}
 }
 pp1833_reply(200,['ok'=>true,'writes_enabled'=>false,'pizzeria'=>(string)($loc['name']??''),'summary'=>$sum,'rows'=>array_slice($rows,0,60)]);

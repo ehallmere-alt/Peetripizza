@@ -13,9 +13,10 @@ const REASON={
  kitchen_session_required:'Köögi sisselogimine on aegunud',
  official_action_unavailable:'Peetri Pizza sait ei vastanud',
  invalid_wait_time:'Ooteaeg puudub või on vale',
- curl_unavailable:'Serveris puudub ühendus veebiga (cURL)'
+ curl_unavailable:'Serveris puudub ühendus veebiga (cURL)',
+ rejected:'Peetri Pizza sait keeldus'
 };
-const ACT={confirm:'Võta vastu',ready:'Valmis'};
+const ACT={confirm:'Võta vastu',ready:'Valmis',wait:'Ooteaeg'};
 const hm=s=>{const d=new Date(s);return isNaN(d)?'—':new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(d);};
 const day=s=>{const d=new Date(s);return isNaN(d)?'':new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit'}).format(d);};
 let busy=false;
@@ -28,7 +29,7 @@ async function load(){
   const s=j.summary||{};
   $('pp1833-today').textContent=String(s.today||0);$('pp1833-ok').textContent=String(s.would_send||0);$('pp1833-bad').textContent=String(s.problems||0);
   $('pp1833-state').textContent='Saatmine on VÄLJAS';
-  $('pp1833-why').textContent=!s.total?'Proove veel pole. Need tekivad, kui LIVE-tellimusel vajutatakse „Võta vastu” või „Valmis”.'
+  $('pp1833-why').textContent=!s.total?'Proove veel pole. Need tekivad, kui LIVE-tellimusel vajutatakse „Võta vastu” või „Valmis” või muudetakse ooteaega.'
    :(s.problems?'Osa proove ei sobiks. Vaata allpool põhjust.':'Kõik proovid sobiksid. Järgmine samm: üks testtellimus koos omanikuga.');
   const list=$('pp1833-list');list.replaceChildren();
   if(!Array.isArray(j.rows)||!j.rows.length){const e=document.createElement('div');e.className='pp1833-empty';e.textContent='Siia ilmub iga „Võta vastu” ja „Valmis” LIVE-tellimusel.';list.append(e);return;}
@@ -43,8 +44,8 @@ async function load(){
    const code=document.createElement('code');code.textContent=row.request||'';
    body.append(title,code);
    if(row.site_status||row.proposed){const sm=document.createElement('small');sm.textContent='Saidil: '+(row.site_status||'?')+(row.proposed?' → '+row.proposed:'')+(row.serving?' · '+row.serving:'');body.append(sm);}
-   const ok=row.result==='would_send';
-   const tag=document.createElement('span');tag.className='pp1833-tag '+(ok?'ok':'bad');tag.textContent=ok?'✓ Saaks saata':(REASON[row.result]||row.result||'Viga');
+   const ok=row.result==='would_send'||row.result==='sent';
+   const tag=document.createElement('span');tag.className='pp1833-tag '+(ok?'ok':'bad');tag.textContent=ok?(row.result==='sent'?'✓ Saadetud':'✓ Saaks saata'):(REASON[row.result]||row.result||'Viga');
    el.append(t,body,tag);list.append(el);
   }
  }catch(e){$('problem').textContent='Ei saanud laadida: '+(e&&e.message||'viga');$('pp1833-state').textContent='Saatmine on VÄLJAS';}
