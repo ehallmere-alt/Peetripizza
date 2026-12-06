@@ -1,0 +1,9 @@
+/* Peetri Pizza v18.49 — Köögi juhend for a Pappa Pizza point: Pappa logo and red header. Loaded only for Pappa. */
+body.pp18490-pappa{--deep:#7a0b14}
+/* size codes brown as on the Pappa kitchen board */
+body.pp18490-pappa .pp1847-c.g,body.pp18490-pappa .chip{background:#4a1d14!important}
+body.pp18490-pappa .top{background:linear-gradient(160deg,#9b1220 0%,#6e0b15 100%)!important}
+body.pp18490-pappa .top p{color:#ffd6d9!important}
+body.pp18490-pappa .top>div{align-items:center}
+body.pp18490-pappa .pp18490-logo{width:72px;height:72px;border-radius:16px;background:#fff;flex:none}
+@media print{body.pp18490-pappa .pp18490-logo{width:48px;height:48px;border-radius:10px}}

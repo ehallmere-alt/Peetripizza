@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.49.0 — 2026-12-06 (owner on the phone, Pappa juhend, totals per brand)
+Owner took the whole second Omaniku keskus pack (1–6, «Все»). Base: 18.48.0. The order board is not changed.
+- (1) Köögi juhend for a Pappa Pizza point: Pappa logo, red header, brown size codes, and the example pizzas without Peetri names (Peetri Pizza → Hawaii, Mafioso → Kana, Fit Lap Kanaga → Vegetariana). The brand comes from the logged-in tablet (no session is created on juhend) or from the login page link (`juhend.php?brand=pappa`, set by `assets/login-v1848.js` when a Pappa point is chosen; the language switch keeps it).
+- (2) Omaniku keskus: "Jäta see seade meelde 30 päevaks" on the owner password screen (ticked). The phone keeps a random token in an HttpOnly/Secure/SameSite=Strict cookie `PEETRI_OWNER`; the server keeps only its SHA-256, last use and a fingerprint of the owner password hash in `private_data/owner-devices-v18490.json` (max 10 devices, 30 days since last use). A new owner password unlocks no old phone. "Lukusta" forgets this device.
+- (3) Omaniku keskus is hidden in the kitchen menu (kept in the page, `hidden`); still reachable from Halduskeskus. The owner page has its own home-screen icon and name "Omanik" (`assets/owner-manifest-v18490.json`, owner icons): on the phone Chrome menu → "Lisa avaekraanile" (iPhone: Share → "Lisa Kodukuvale").
+- (4) Punktid: pizzerias that never had a tablet are one line at the bottom ("Tahvlit pole veel olnud: …") instead of a full card.
+- (5) Aruanne: when both brands are there, Peetri Pizza and Pappa Pizza side by side under the totals (today and 7 days: orders, sales).
+- (6) Punktid refreshes its numbers in place every minute (`assets/owner-v18490.js`, paused while hidden) instead of reloading the page; the phone no longer jumps to the top. Without JS the old 60 s reload stays.
+- Not changed: LIVE read-only, Võta vastu/Valmis, timers, printing, dough, bonuses, ops-v1714/ops-v1719. Nothing is sent to peetripizza.ee.
+
 ## 18.48.0 — 2026-12-06 (Omaniku keskus simpler, Pappa Pizza brand per pizzeria)
 Owner took the whole Omaniku keskus pack (1–7, «делаем все»). Base: 18.47.0. The order board layout is not changed.
 - (1) Punktid: worst first (red, yellow, green, never used) and one line on top: "Kõik korras" or "Kose: ükski tahvel pole ühenduses".

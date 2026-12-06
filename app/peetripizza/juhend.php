@@ -17,27 +17,40 @@ $T=require __DIR__.'/juhend-text-v1846.php';
 $t=$T[$lang];
 // Texts are fixed strings from juhend-text-v1846.php (no user input); <b>/<span class="k"> markup is intended.
 $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
+// v18.49: a Pappa Pizza point sees its own logo and no Peetri pizza names in the examples. Brand from the logged-in
+// tablet (only if it already has a kitchen session; no session is created here) or from the login page link (?brand=pappa).
+$pp18490_pappa=($_GET['brand']??'')==='pappa';
+if(!$pp18490_pappa&&isset($_COOKIE['PEETRI_STAFF'])){
+    require_once __DIR__.'/auth/bootstrap.php';pp_start();
+    $pp18490_pid=(int)($_SESSION['pp_pizzeria']['id']??0);session_write_close();
+    $pp18490_pappa=$pp18490_pid>0&&function_exists('pp1848_brand')&&pp1848_brand($pp18490_pid)==='pappa';
+}
+$pp18490_names=$pp18490_pappa?['Peetri Pizza'=>'Hawaii','Mafioso'=>'Kana','Fit Lap Kanaga'=>'Vegetariana']:[];
+if($pp18490_names)$t['ex']=array_map(static fn($x)=>strtr((string)$x,$pp18490_names),(array)($t['ex']??$T['et']['ex']));
+$pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 ?>
 <!doctype html>
 <html lang="<?= $lang ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?= $e('title') ?> · Peetri Pizza</title>
+<title><?= $e('title') ?> · <?= $pp18490_pappa?'Pappa Pizza':'Peetri Pizza' ?></title>
 <link rel="stylesheet" href="assets/juhend-v1834.css?v=18.43.0">
 <link rel="stylesheet" href="assets/juhend-v1846.css?v=18.46.0">
 <link rel="stylesheet" href="assets/juhend-v1847.css?v=18.46.1">
 <script src="assets/juhend-v1834.js?v=18.34.0" defer></script>
-<script src="assets/juhend-v1846.js?v=18.46.0" defer></script>
+<script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
+<?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><?php endif; ?>
 </head>
-<body data-lang="<?= $lang ?>">
+<body data-lang="<?= $lang ?>"<?= $pp18490_pappa?' class="pp18490-pappa"':'' ?>>
 <header class="top"><div>
+  <?php if($pp18490_pappa): ?><img class="pp18490-logo" src="assets/pappa-logo-96-v1848.png" alt="Pappa Pizza" width="72" height="72"><?php endif; ?>
   <div>
     <h1><?= $e('title') ?></h1>
     <p><?= $e('lead') ?></p>
   </div>
   <div class="tools">
-    <nav class="pp1846-lang" aria-label="Keel / Язык / Language"><?php foreach(['et'=>'EST','ru'=>'РУС','en'=>'ENG'] as $k=>$v): ?><a href="?lang=<?= $k ?>" data-lang="<?= $k ?>"<?= $k===$lang?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>
+    <nav class="pp1846-lang" aria-label="Keel / Язык / Language"><?php foreach(['et'=>'EST','ru'=>'РУС','en'=>'ENG'] as $k=>$v): ?><a href="?lang=<?= $k ?><?= $pp18490_q ?>" data-lang="<?= $k ?>"<?= $k===$lang?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>
     <a href="./" id="pp1834-back"><?= $e('back') ?></a><button type="button" id="pp1834-print"><?= $e('print') ?></button>
   </div>
 </div></header>
@@ -90,7 +103,7 @@ $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
       ['1×','Gluteenivaba','g fit','Margherita',''],
     ]; ?>
     <h4 class="pp1847-exh"><?= $e('ex_h') ?></h4>
-    <ul class="pp1847-ex"><?php foreach($EX as $i=>[$q,$code,$kind,$name,$more]): ?><li><div class="pp1847-line"><b class="q"><?= $q ?></b><span class="pp1847-c <?= $kind ?>"><?= $code ?></span><b class="n"><?= $name ?></b><?= $more ?></div><span class="pp1847-t"><?= $t['ex'][$i]??'' ?></span></li><?php endforeach; ?></ul>
+    <ul class="pp1847-ex"><?php foreach($EX as $i=>[$q,$code,$kind,$name,$more]): ?><li><div class="pp1847-line"><b class="q"><?= $q ?></b><span class="pp1847-c <?= $kind ?>"><?= $code ?></span><b class="n"><?= strtr($name,$pp18490_names) ?></b><?= $more ?></div><span class="pp1847-t"><?= $t['ex'][$i]??'' ?></span></li><?php endforeach; ?></ul>
   </section>
 
   <div class="grid2">
