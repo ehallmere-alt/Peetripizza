@@ -2,7 +2,7 @@
 /** Auto-generated 18.46.5 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '120f512480a3c4fa53840ac749a4474f5f458f5b9a6cc1b1056d0d9a67845ea4',
-    'CHANGELOG.md' => 'b39deffe2fee1c5abac6f7cea9c80c075dc747f15b4349b17b12f673a843417c',
+    'CHANGELOG.md' => 'cbd9ff3f07ffbc7eb04419a15c140796cd30248c643a4973a639a3091187a59a',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -145,7 +145,7 @@ return [
     'assets/kitchen-v155.js' => 'a735994d7d3074ba1b566629d9cf69ae25a0bb38b139ccab206f56af76bc83b5',
     'assets/kitchen-v156.js' => 'c72fd4e1d4ad534e84551b32359111baf05c6b4b07beed89a5b3fd845f2eb590',
     'assets/late-v1714.js' => 'db7a3000db4a248069571138e2a6c8bc6b25c0e8c5beb3a9e32aab016b91640a',
-    'assets/launch-v1833.js' => 'febf93a366cc451236a01779b2800ea0577d260fc954457816b1ed1d9eac8c27',
+    'assets/launch-v1833.js' => '6a0a0e69be28880be295d6480a418e439bec22873fcb5de43b1f4bc1c05e59ef',
     'assets/live-event-bridge-v1768.js' => '32093683b0f3d7a01aeef9017047e1b4f48b2712a0d840cbf6e3cac187262fbd',
     'assets/live-status-v155.js' => '54ab93519651d5167172fcdfd32dc2fd868a576f2d87f8db77590046c1f15535',
     'assets/live-v149.js' => '507be9164f2133e8f7b70cd454909f4ef53c5126b491fd0e0a706e6d0b99db20',
@@ -325,7 +325,7 @@ return [
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '4506bb1ffd36f6afe62bac7f6afad061f482081408940b4cfef6c92ea5f63567',
-    'dashboard.php' => 'cf67ded86b17d399f90d85ae109ff0af628c61d112454fc3ab359f3be894f926',
+    'dashboard.php' => '8c3eeb7a76a6265edc62682e882dab58b5edfded25c54388f6da864f61533cc1',
     'devices-v1795.php' => '8be3637062370a042c95202b62741d38ea2c21c599ee9a9c3cb2344ea5403cc3',
     'dough.php' => 'c70630050a75daa0cc53cce58b29283ae61f2004fefeeb95b8b066e67ae50bde',
     'health-v1795.php' => '8ec6ac7c7f2fdef52ecd42080bc8d4ab46dc37b9c853f9da568f896df6c6fc97',

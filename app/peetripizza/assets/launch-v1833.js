@@ -23,7 +23,17 @@
  function routeHub(){return lsGet('pp1822-hub:'+loc)==='1'&&lsGet('pp1822-station:'+loc)!=='1';}
  function isStation(){return lsGet('pp1822-station:'+loc)==='1';}
  // Not chosen yet: on where printing is set up (tablet → kitchen PC, or the kitchen PC), off elsewhere.
- function acceptPrint(){const v=lsGet(KA);if(v==='1')return true;if(v==='0')return false;return routeHub()||isStation();}
+ // 18.46.5 (owner: «чек должен печататься автоматически»): a tablet where nobody switched on "Prindi köögi arvutis"
+ // never printed. Now, when the kitchen computer of this pizzeria is online (seen by the print queue), the ticket goes there.
+ let stationOnline=false;
+ async function checkStation(){
+  if(isStation()||document.hidden)return;
+  try{const r=await fetch('api/print-queue-v1822.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();
+   const age=j&&j.ok?j.station_seen_ago:null;stationOnline=typeof age==='number'&&age>=0&&age<=90;}catch(_){/* keep the last answer */}
+ }
+ setTimeout(checkStation,2500);setInterval(checkStation,60000);
+ function toKitchenPc(){return routeHub()||(!isStation()&&stationOnline);}
+ function acceptPrint(){const v=lsGet(KA);if(v==='1')return true;if(v==='0')return false;return routeHub()||isStation()||stationOnline;}
 
  /* ---------- what the kitchen knows about each order (to tell accept from undo) ---------- */
  const known=new Map();
@@ -41,6 +51,7 @@
  /* ---------- 1. ticket on "Võta vastu" ---------- */
  const tried=new Set();
  async function printOnAccept(id){
+  if(lsGet(KA)===null&&!isStation()&&!routeHub()&&!stationOnline)await checkStation();
   if(!acceptPrint()||tried.has(id))return;
   tried.add(id);
   const d=details(id);
@@ -49,7 +60,7 @@
   let go=true;
   if(mon&&typeof mon.claimAuto==='function'){try{go=await mon.claimAuto({id,number:d.number});}catch(_){go=true;}}
   if(!go)return; // printed already (this or another tablet, or "Prindi" was pressed before)
-  if(routeHub()&&window.PP1822&&typeof window.PP1822.send==='function'){window.PP1822.send(d,'auto');return;}
+  if(toKitchenPc()&&window.PP1822&&typeof window.PP1822.send==='function'){window.PP1822.send(d,'auto');return;}
   const P=window.PPPrint169;
   try{if(!P||P.print(d,'auto')===false)say('Tšekki ei saanud printida. Vajuta kaardil „Prindi”.');}
   catch(_){say('Tšekki ei saanud printida. Vajuta kaardil „Prindi”.');}

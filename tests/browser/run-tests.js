@@ -734,6 +734,18 @@ await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera
  assert(await p.evaluate(()=>document.querySelectorAll('.pp18464-meter span').length===10&&document.querySelectorAll('.pp18464-meter span.on').length===6),'10-box row wrong');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when it is online, with no tablet settings',async()=>{
+ const p=await page(browser);const enq=[];
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.route('**/api/print-queue-v1822.php*',r=>{const rq=r.request();if(rq.method()==='POST'){const b=rq.postDataJSON()||{};if(b.action==='enqueue')enq.push(b);return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,station_seen_ago:2,waiting:1})});}
+  return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting:0,station_seen_ago:2,station:'Koogi arvuti'})});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ assert(await p.evaluate(()=>!localStorage.getItem('pp1822-hub:'+(document.querySelector('meta[name="pp-location-id"]')?.content||'local'))),'test tablet already has the hub setting');
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(3000);
+ await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(3000);
+ assert(enq.length===1&&enq[0].kind==='auto','ticket not sent to the kitchen computer: '+JSON.stringify(enq.map(e=>e.kind)));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
