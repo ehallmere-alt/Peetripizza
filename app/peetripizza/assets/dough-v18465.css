@@ -1,0 +1,4 @@
+/* Peetri Pizza 18.46.5 — dough closed on days other than Mon / Wed / Fri */
+#pp18465-closed{display:grid;gap:4px;margin:0 0 16px;padding:16px 18px;border-radius:16px;background:#f4f7f5;border:2px solid #14683f;color:#13241b;font-size:16px}
+#pp18465-closed strong{font-size:20px}
+html.pp18465-closed #cutoff,html.pp18465-closed #pp1914-close,html.pp18465-closed .pp1843ds,html.pp18465-closed [class*="pp1913-today"]{display:none!important}

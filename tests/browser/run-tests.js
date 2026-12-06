@@ -760,6 +760,40 @@ await test('v18.46.5: OFFLINE example orders saved yesterday show fresh times (n
  assert(w[0]<=w[1],'dough page wider than the window: '+w.join('>'));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.5: Taigna tellimine on a closed day (not Mon/Wed/Fri) hides Tooted and says when the next day is',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/dough.php*',async r=>{if(r.request().method()!=='GET')return r.continue();const res=await r.fetch();const j=await res.json();j.order_day=false;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});});
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(1500);
+ assert(await visible(p,'#pp18465-closed'),'no closed-day message');
+ assert(/esmaspäeval|kolmapäeval|reedel/.test(await p.textContent('#pp18465-closed')),'next order day missing');
+ assert(!(await visible(p,'#save')),'save button still visible on a closed day');
+ assert(await p.evaluate(()=>{const h=document.querySelector('section.panel.history');return !!h&&!h.hidden&&!h.closest('[hidden]')}),'history panel hidden');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: Süsteemi tervis turns the "Failide kaitse" note green when private_data is really closed',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/system-health.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,read_only:true,checked_at:Math.floor(Date.now()/1000),checks:[{key:'runtime',state:'ok',message:'ok'},{key:'http_protection',state:'warn',message:'Apache .htaccess kaitse on kirjas'}]})}));
+ await p.route('**/private_data/**',r=>r.fulfill({status:401,body:'no'}));
+ await p.goto(BASE+'health-v1795.php');await p.waitForTimeout(1500);
+ const r=await p.evaluate(()=>({warn:document.getElementById('warnCount')?.textContent,ok:document.getElementById('okCount')?.textContent,why:document.getElementById('pp1828-why')?.textContent||''}));
+ assert(r.warn==='0'&&r.ok==='2','protection note not green: '+JSON.stringify(r));
+ assert(!/Failide kaitse/.test(r.why),'top line still mentions Failide kaitse');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.46.5: sound bar — a tap always hides it; if sound stays blocked it does not come back in this tab',async()=>{
+ const p=await page(browser);
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(1500);
+ await p.evaluate(()=>{const real=window.PPSound;window.PPSound=Object.assign({},real,{diagnostics:()=>({supported:true,enabled:true,state:'suspended',tone:'peetri',volume:80}),unlock:()=>Promise.resolve(false)});});
+ await p.waitForTimeout(2600);
+ assert(await visible(p,'#pp174-sound'),'sound bar not shown while blocked');
+ await p.click('#pp174-sound');await p.waitForTimeout(300);
+ assert(!(await visible(p,'#pp174-sound')),'sound bar did not hide after the tap');
+ await p.waitForTimeout(4500);
+ assert(!(await visible(p,'#pp174-sound')),'sound bar came back after the tap');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v18.46.6: ready card in Klienti ootavad has Üle antud and it hands the order over',async()=>{
  const p=await page(browser);
  await p.goto(url);await p.waitForTimeout(1500);

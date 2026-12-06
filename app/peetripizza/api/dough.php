@@ -66,13 +66,18 @@ if($method==='GET'){
  $list=array_slice(array_reverse($rows),0,100);
  foreach($list as &$row){if(is_array($row)){$row['editable_until']=pp_dough_edit_until($row);$row['editable']=pp_dough_editable($row,$nowG);}}
  unset($row);
- pp_dough_reply(200,['ok'=>true,'orders'=>$list,'edit_cutoff'=>PP_DOUGH_EDIT_CUTOFF,'server_time'=>$nowG->format(DATE_ATOM),'catalog'=>$catalog,'status_flow'=>['Tellitud','Kinnitatud','Tarnitud'],'scope'=>'internal_only']);
+ $ppAnyDayG=PHP_SAPI==='cli-server'&&getenv('PP_DOUGH_ANYDAY')==='1'&&in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true);
+ pp_dough_reply(200,['ok'=>true,'order_day'=>$ppAnyDayG||in_array((int)$nowG->format('N'),[1,3,5],true),'order_days'=>[1,3,5],'orders'=>$list,'edit_cutoff'=>PP_DOUGH_EDIT_CUTOFF,'server_time'=>$nowG->format(DATE_ATOM),'catalog'=>$catalog,'status_flow'=>['Tellitud','Kinnitatud','Tarnitud'],'scope'=>'internal_only']);
 }
 $input=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($input))pp_dough_reply(422,['ok'=>false,'error'=>'invalid_request']);
 $action=$input['action']??'create';
 if(!is_string($action)||!in_array($action,['create','edit','status'],true))pp_dough_reply(422,['ok'=>false,'error'=>'invalid_action']);
 $now=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));
+// v18.46.5 (owner): dough is ordered only on Monday, Wednesday and Friday. A NEW order on another day is refused
+// (status and edits of earlier orders still work). Local test servers may allow any day with PP_DOUGH_ANYDAY=1.
+$ppAnyDay=PHP_SAPI==='cli-server'&&getenv('PP_DOUGH_ANYDAY')==='1'&&in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true);
+if($action==='create'&&!$ppAnyDay&&!in_array((int)$now->format('N'),[1,3,5],true))pp_dough_reply(409,['ok'=>false,'error'=>'not_order_day']);
 $oid=$input['id']??'';
 if($action!=='create'&&(!is_string($oid)||!preg_match('/^[a-f0-9]{16}$/D',$oid)))pp_dough_reply(422,['ok'=>false,'error'=>'invalid_id']);
 $expected=$input['expected_revision']??null;
