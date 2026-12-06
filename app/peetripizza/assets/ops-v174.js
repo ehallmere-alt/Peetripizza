@@ -72,11 +72,16 @@
  /* ---------- 3. Sound needs a tap ---------- */
  const soundBar=bar('pp174-sound','pp174-bar-warn','<strong>🔔 Heli on vaigistatud</strong><span>Puuduta siin, et uute tellimuste heli sisse lülitada.</span><button type="button" class="pp174-bar-btn">Lülita heli sisse</button>');
  soundBar.setAttribute('role','status');
- soundBar.addEventListener('click',async()=>{try{const d=window.PPSound?.diagnostics?.();if(d&&!d.enabled)$('soundBtn')?.click();const p=window.PPSound?.unlock?.();if(p)await p;}catch(_){}soundCheck();});
+ // v18.46.5: a tap always hides the bar; if the phone still blocks sound, it stays hidden for this tab (no nagging every 2 s).
+ const SNOOZE='pp18465-sound-bar-off';
+ const snoozed=()=>{try{return sessionStorage.getItem(SNOOZE)==='1'}catch(_){return false}};
+ soundBar.addEventListener('click',async()=>{show(soundBar,false);let ok=false;try{const d=window.PPSound?.diagnostics?.();if(d&&!d.enabled)$('soundBtn')?.click();const p=window.PPSound?.unlock?.();ok=p?await p:false;}catch(_){}
+  const d2=window.PPSound?.diagnostics?.();if(!(ok||d2?.state==='running')){try{sessionStorage.setItem(SNOOZE,'1')}catch(_){}try{typeof toast==='function'&&toast('Heli ei käivitunud. Kontrolli, et telefon pole hääletu režiimil. Heli saab sisse lülitada Seadetes.')}catch(_){}}
+  soundCheck();});
  function soundCheck(){
   const d=window.PPSound?.diagnostics?.();
   const blocked=!!d&&d.supported&&d.enabled&&d.state!=='running';
-  show(soundBar,blocked&&liveOn()&&sessionBar.hidden);
+  show(soundBar,blocked&&liveOn()&&sessionBar.hidden&&!snoozed());
  }
 
  /* ---------- 4. Stale LIVE data: explain clearly why a tap is not saved ---------- */

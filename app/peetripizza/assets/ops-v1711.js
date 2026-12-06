@@ -35,8 +35,11 @@
   rows.insertAdjacentElement('afterend',wrap);document.body.classList.add('pp1711-cards');
   return wrap;
  }
+ // 18.46.6: Üle antud is added to the source a moment after the first copy is made, and the source is redrawn without buttons
+ // for a frame when the list changes. So a copy is also rebuilt when the source has a button the copy lacks, but not when buttons are only missing.
  // 18.46.4: a copy is rebuilt only when its order data changed (the hidden source card is redrawn and re-decorated often, so its HTML is no signal)
  function sigOf(card){let o=null;try{o=typeof shownOrders==='function'?shownOrders().find(x=>String(x.id)===String(card.dataset.orderId)):null}catch(_){}return (o?JSON.stringify(o):card.outerHTML)+'|'+(card.dataset.readyAt||'')+'|'+(card.dataset.phone||'')+'|'+(card.dataset.boxes||'');}
+ const btnsOf=card=>[...card.querySelectorAll('button')].map(b=>b.className);
  function renderCards(){
   queued=false;const box=ensureWrap();if(!box)return;
   const cards=waitingCards();
@@ -50,9 +53,10 @@
   for(const card of cards){
    const src=sigOf(card),old=prev.get(card.dataset.orderId);
    let copy;
-   if(old&&old.__pp1711src===src){copy=old;prev.delete(card.dataset.orderId);}
+   const btns=btnsOf(card);
+   if(old&&old.__pp1711src===src&&btns.every(x=>old.__pp1711btns.includes(x))){copy=old;prev.delete(card.dataset.orderId);}
    else{
-    copy=card.cloneNode(true);copy.__pp1711src=src;
+    copy=card.cloneNode(true);copy.__pp1711src=src;copy.__pp1711btns=btns;
     copy.dataset.pp1711Id=card.dataset.orderId;copy.removeAttribute('data-order-id');copy.classList.add('pp1711-copy');
     copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
    }
