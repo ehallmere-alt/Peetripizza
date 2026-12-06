@@ -1,9 +1,10 @@
 # Changelog
 
-## 18.46.4 — 2026-12-06 (Boonused QR works on iPhone)
+## 18.46.4 — 2026-12-06 (Boonused QR works on iPhone, ready cards stop flashing)
 - Owner: «Не читает qr код и через фото тоже не как» (iPhone, Chrome). iPhone browsers (Safari and Chrome on iOS) have no built-in QR reader (`BarcodeDetector`), so both "Skanni kliendi QR" and "QR pildilt" stopped with "pole selles brauseris toetatud". Now, when the built-in reader is missing, the app loads its own reader `assets/jsqr-v1.4.0.js` (jsQR 1.4.0, Apache-2.0, unmodified, 250 KB, loaded only on the Boonused page when needed, never on the board). Camera: frames are read about 5 times a second. Photo: tried at several sizes, so a big phone photo with a small QR also works.
 - The photo is read through a `data:` URL, because the page's security rule (CSP `img-src 'self' data:`) blocks `blob:` pictures.
-- Android tablet keeps using the built-in reader as before. Bonus requests themselves are unchanged.
+- Android tablet keeps using the built-in reader as before.
+- Owner: «В карточках прыгают старые стили» (screen video from iPhone, Valmis column). The ready column (`#pp1711-pickup`) threw away and re-cloned EVERY ready card whenever anything changed in the hidden source list, so for a moment all cards showed their undecorated look (🛍 emoji instead of the bag icon, plain layout) until the design layers ran again. Now a ready card is rebuilt only when its own order data changed; the others stay the same element. And the KAASA/KULLERIGA label gets its line icon in the same step it is added (`ops-v1730` calls `PP1914.icons()`), so the emoji never shows. Files: `assets/ops-v1711.js`, `assets/ops-v1730.js` (and their copies in `app-b-v1767.js`), `assets/ui-v1914.js`. Test: a new ready card arrives, the 2 old ones stay the same element. Bonus requests themselves are unchanged.
 - Files: `assets/boonused-v1843.js`, new `assets/jsqr-v1.4.0.js`. Test: browser test with BarcodeDetector removed (clean QR + 12 MP-like photo), fixtures in `tests/browser/fixtures/`.
 
 ## 18.46.3 — 2026-12-05 (Võta vastu / Valmis are saved again)

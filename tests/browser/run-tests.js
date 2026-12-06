@@ -703,6 +703,21 @@ await test('v18.46.4: Boonused QR reads a photo without BarcodeDetector (iPhone)
  assert(!/pole selles brauseris/.test(await p.textContent('#pp1843b-msg')),'old "not supported" message');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.4: Valmis column keeps old ready cards when a new one arrives (no flash of old look)',async()=>{
+ const p=await page(browser);let st='active';
+ const ord=(i,s)=>Object.assign(liveOrder(i,s),{completed:s==='done'?now-600000-i*60000:0});
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[ord(1,'done'),ord(2,'done'),ord(3,st)],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(3000);
+ const n0=await p.evaluate(()=>{window.__keep=[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')];return window.__keep.length});
+ assert(n0===2,'expected 2 ready cards, got '+n0);
+ st='done';await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));await p.waitForTimeout(2500);
+ const r=await p.evaluate(()=>{const now=[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')];return {now:now.length,kept:window.__keep.filter(e=>now.includes(e)).length,emoji:now.some(c=>/🛍/.test((c.querySelector('.pp1730-type')||{}).textContent||''))}});
+ assert(r.now===3,'new ready card missing: '+JSON.stringify(r));
+ assert(r.kept===2,'old ready cards were rebuilt: '+JSON.stringify(r));
+ assert(!r.emoji,'old 🛍 emoji still on a ready card');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

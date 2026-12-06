@@ -35,21 +35,32 @@
   rows.insertAdjacentElement('afterend',wrap);document.body.classList.add('pp1711-cards');
   return wrap;
  }
+ // 18.46.4: a copy is rebuilt only when its order data changed (the hidden source card is redrawn and re-decorated often, so its HTML is no signal)
+ function sigOf(card){let o=null;try{o=typeof shownOrders==='function'?shownOrders().find(x=>String(x.id)===String(card.dataset.orderId)):null}catch(_){}return (o?JSON.stringify(o):card.outerHTML)+'|'+(card.dataset.readyAt||'')+'|'+(card.dataset.phone||'')+'|'+(card.dataset.boxes||'');}
  function renderCards(){
   queued=false;const box=ensureWrap();if(!box)return;
   const cards=waitingCards();
   const sig=cards.map(c=>c.outerHTML).join('')+'|'+pickupConnected;
   if(sig===lastSig&&box.childElementCount)return;lastSig=sig;
   if(!cards.length){box.innerHTML='<p class="pp1711-empty">'+(pickupConnected?'Kõik valmis tellimused on väljastatud.':'Valmis tellimusi pole.')+'</p>';return;}
-  const frag=document.createDocumentFragment();
+  // 18.46.4: keep the copy of a card whose source did not change. Rebuilding every copy made all ready cards
+  // flash their old look (🛍 emoji, plain layout) for a moment until the decorating layers ran again.
+  const prev=new Map();for(const el of box.children)if(el.__pp1711src!==undefined&&el.dataset.pp1711Id)prev.set(el.dataset.pp1711Id,el);
+  const list=[];
   for(const card of cards){
-   const copy=card.cloneNode(true);
-   copy.dataset.pp1711Id=card.dataset.orderId;copy.removeAttribute('data-order-id');copy.classList.add('pp1711-copy');
-   copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+   const src=sigOf(card),old=prev.get(card.dataset.orderId);
+   let copy;
+   if(old&&old.__pp1711src===src){copy=old;prev.delete(card.dataset.orderId);}
+   else{
+    copy=card.cloneNode(true);copy.__pp1711src=src;
+    copy.dataset.pp1711Id=card.dataset.orderId;copy.removeAttribute('data-order-id');copy.classList.add('pp1711-copy');
+    copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+   }
    const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',at>0&&Date.now()-at>=15*60000);
-   frag.appendChild(copy);
+   list.push(copy);
   }
-  box.replaceChildren(frag);
+  for(const el of [...box.children])if(!list.includes(el))el.remove();
+  list.forEach((el,i)=>{const at=box.children[i];if(at!==el)box.insertBefore(el,at||null);});
  }
  const scheduleCards=()=>{if(queued)return;queued=true;requestAnimationFrame(renderCards);};
  if(done)new MutationObserver(scheduleCards).observe(done,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','class','data-ready-at']});
