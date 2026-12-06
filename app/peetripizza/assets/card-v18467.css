@@ -1,0 +1,8 @@
+/* Peetri Pizza v18.46.7 — phone pass (owner: «убрать всё, что вылезает за экран»).
+ * On a phone the new-order button was cut: «Alusta valmistamis». The row stays as the owner picked in 18.46.1
+ * (sum + print + button in one row); the button text may now take two lines inside the same 54 px button. */
+@media (max-width:600px){
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-start,
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-done,
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{white-space:normal!important;line-height:1.1!important;text-align:center!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+}

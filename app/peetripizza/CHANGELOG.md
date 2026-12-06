@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.46.7 — 2026-12-06 (meeting rehearsal and phone pass)
+- Phone (owner: «убрать всё, что вылезает за экран»): on a phone the new-order button was cut («Alusta valmistamis»). The row stays as picked in 18.46.1 (sum + print + button), the button text may now take two lines inside the same button. New layer `assets/card-v18467.css` (only ≤600 px, tablet unchanged). Checked at 375, 390 and 430 px: board, Tooted, Statistika, Seaded, Boonused, Taigna tellimine, Juhend and Omaniku keskus have no sideways scroll.
+- OFFLINE examples: the ready example (Liis) got a ready time a few minutes in the future after the 18.46.5 fresh-times shift («VALMIS 15:37» at 15:34). Now a ready time is never later than 3 minutes ago (`assets/app-core-v141.js`).
+
 ## 18.46.6 — 2026-12-06 (Üle antud is back on the home screen)
 - Found while rehearsing the meeting: since 18.46.4 the ready cards in "Klienti ootavad tellimused" had no "✓ Üle antud" button. 18.46.4 stopped rebuilding these copies unless the order data changed (to end the flashing), but the button is added to the hidden source card a moment after the first copy is made, so the copy never got it.
 - `assets/ops-v1711.js` (and its section in `assets/app-b-v1767.js`): a copy is now also rebuilt when the source card has a button the copy lacks (by class). Buttons that are only missing for a moment (the source is redrawn without them for a frame when the list changes) do not rebuild it, so old ready cards still do not flash. Checked: one rebuild when the button appears, none over the next 40 s; pressing it hands the order over with "↶ Tagasi" as before. Test added.

@@ -807,6 +807,17 @@ await test('v18.46.6: ready card in Klienti ootavad has Üle antud and it hands 
  assert(await p.evaluate(n=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length===n-1,cards),'order not handed over');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.46.7: phone — Alusta valmistamist is not cut, ready example time is not in the future',async()=>{
+ const p=await page(browser,{viewport:{width:375,height:667}});
+ await p.addInitScript(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');const old=Date.now()-20*3600000;
+  localStorage.setItem('pp-demo-showcase-v18461',JSON.stringify([{id:'demo-201',number:'1',status:'new',customerName:'Mari',items:[['Margherita (small) — Põhi: thick',1]],amount:9,created:Date.now()-60000,minutes:20,serving:'takeAway',payment:'card'},{id:'demo-203',number:'3',status:'done',customerName:'Liis',items:[['Pepperoni (large) — Põhi: thick',1]],amount:12,created:old,completed:old+21*60000,minutes:20,serving:'takeAway',payment:'online'}]))});
+ await p.goto(url);await p.waitForTimeout(1500);
+ const b=await p.evaluate(()=>{const e=[...document.querySelectorAll('#ordersPage .cardfoot .pp1741-start')].find(x=>x.getClientRects().length);return e?[e.scrollWidth,e.clientWidth,e.scrollHeight,e.clientHeight]:null});
+ assert(b&&b[0]<=b[1]+1&&b[2]<=b[3]+1,'start button text cut: '+JSON.stringify(b));
+ const at=await p.evaluate(()=>{const o=(typeof shownOrders==='function'?shownOrders():[]).find(x=>x.id==='demo-203');return o?Number(o.completed):0});
+ assert(at>0&&at<=Date.now()-2*60000,'ready example time in the future: '+(at-Date.now()));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
