@@ -3,7 +3,7 @@
  *    the tablet shows a dark screen with a big clock. A new order wakes it at once; a tap hides it for 15 min.
  *    A web page cannot change the backlight, so the screen is only made dark (less glare, no burn-in).
  * 6: Ooteaeg hint. With 6+ orders in work the Ooteaeg box in the header turns orange and offers "Tõsta 30 min?"
- *    (10+ orders: 45 min). Nothing changes until someone taps; then the normal Ooteaeg save is used.
+ *    (10+ orders: 40 min; 45 is not on the Peetri site, 18.52.1). Nothing changes until someone taps; then the normal Ooteaeg save is used.
  * Nothing is sent to peetripizza.ee.
  */
 (function(){
@@ -64,7 +64,7 @@
  const hint=document.createElement('div');hint.id='pp1718-wait-hint';hint.hidden=true;hint.setAttribute('role','status');
  hint.innerHTML='<span id="pp1718-wait-text"></span><button type="button" id="pp1718-wait-yes"></button><button type="button" id="pp1718-wait-no" aria-label="Mitte praegu">✕</button>';
  function place(){const s=waitSel();const box=s&&(s.closest('.pp158-wait')||s.parentElement);if(box&&hint.parentElement!==box){box.style.position=box.style.position||'relative';box.appendChild(hint);}return box;}
- function suggestion(n,current){if(n>=10&&current<45)return 45;if(n>=6&&current<30)return 30;return 0;}
+ function suggestion(n,current){if(n>=10&&current<40)return 40;if(n>=6&&current<30)return 30;return 0;}
  function waitTick(){
   const s=waitSel();const box=place();if(!s||!box)return 0;
   const n=working(),cur=Number(s.value)||0,want=Date.now()>=hintSnooze?suggestion(n,cur):0;
