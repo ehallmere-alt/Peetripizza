@@ -1,0 +1,5 @@
+/* 18.56.0 — pre-order: Valmis locked until the start time; «ALUSTA NÜÜD» line. No animation. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard button[data-pp1856][data-pp1856]{position:relative!important;background:#e3e7e4!important;font-size:0!important;border-color:#cfd6d1!important;color:transparent!important;box-shadow:none!important;cursor:not-allowed!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard button[data-pp1856][data-pp1856] *{visibility:hidden!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard button[data-pp1856][data-pp1856]::after{content:attr(data-pp1856);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#55615a;font-size:18px;font-weight:800;visibility:visible}
+html body #ordersPage#ordersPage .ordercard.ordercard>.pp1856-go{display:block;margin:4px 0 0;padding:4px 10px;border-radius:8px;background:#fde7c8;color:#7a4200;border:1px solid #f2c47f;font-weight:900;font-size:14px;letter-spacing:.04em;animation:none!important}

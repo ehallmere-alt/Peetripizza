@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.55.1 file checksum map; do not include this file itself. */
+/** Auto-generated 18.56.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'd161ffa8ace2b2fec59921536019e214475e310e5a498f9217b823dd0667cb7e',
+    'CHANGELOG.md' => '251784a2c706ff10e8b280074cd4d8c20f71ab812c9119e9679ceccfb3d9a918',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -364,7 +364,7 @@ return [
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '5bc80b38f94b5da218411a49b4c0f093f8bc85ab12fec1adee7365ee13c7b875',
+    'dashboard.php' => '31a452f8a6f3457eb7b27600129cbc1180c461cb978cf0341a8bddf3f288e1b7',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '50de342449ce68d29f17dbc745e2cc3e7a5bc52a29c463e3b0c756a2f8fd9c5b',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
@@ -397,4 +397,6 @@ return [
     'api/official-wait-v1852.php' => '807dc18240b2b47987111351e0248632b40c197507fd02bcc4a898076da63afd',
     'api/official-wait-switch-v1852.php' => '85ec23ca4f4e0b4c2704c671ada5e5411a782e7fcb03d707d264cc0cc41fd804',
     'assets/tooted-v1854.css' => 'b806ffc71c54c62ed57d601ccae278d28d4ee5263d60de696f4dada21c2a7a17',
+    'assets/preorder-v1856.css' => '17b21c4ccc80739efff9ab227841002979a1286d354f847f623d5dd3c043bc02',
+    'assets/preorder-v1856.js' => '828a2d216e087644162103f5723635573e4001e41a56b45155df2a97c99a42dc',
 ];
