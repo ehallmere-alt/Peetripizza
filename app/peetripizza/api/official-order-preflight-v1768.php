@@ -44,7 +44,7 @@ final class PP1768OfficialPreflight
 
         if (!in_array(
             $action,
-            ['confirm', 'ready'],
+            ['confirm', 'ready', 'complete'],
             true
         )) {
             return self::deny('unsupported_action');
@@ -102,6 +102,11 @@ final class PP1768OfficialPreflight
             'ready' => [
                 'expected' => 'confirmed',
                 'next' => 'ready'
+            ],
+            // v18.53: «Üle antud» = official markOrderCompleted, PUT /api/orders/{id}/completed (seen live 07.12).
+            'complete' => [
+                'expected' => 'ready',
+                'next' => 'completed'
             ]
         ];
 

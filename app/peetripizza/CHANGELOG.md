@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.53.0 — 2026-12-07 (Võta vastu / Valmis → peetripizza.ee, kaasa only, behind a switch)
+Owner: «Пришел заказ нажал но на сайт не отправило». Base: 18.52.2.
+- Requests confirmed from the official kitchen app's script (www.peetripizza.ee/app, `setConfirmed`/`setReady`): `PUT /api/orders/{secure_id}/confirmed {"waitTime":N}` and `PUT /api/orders/{secure_id}/ready` with `X-Session-Id` — the same shapes the 17.68 gateway already prepared. For kuller orders the panel also sends `courierId`/`deliveryTime` (or a Wolt promise), which we do not have → kuller orders are NOT sent, the kitchen confirms them in the Peetri panel as before.
+- New per-pizzeria switch `status` (`auth/official-v1843.php`, OFF by default). `api/official-status-gateway-v1768.php` writes for real only when it is ON (or the old constant PP1768_OFFICIAL_WRITES, still false) AND the order is takeaway; it keeps every preflight (pizzeria match, order found once, site status sent→confirmed / confirmed→ready, one lock per order) and re-reads the site after the write. Answers carry `site_sending`.
+- «Üle antud» (Väljastus, `api/pickup.php` action handed) → `PUT /api/orders/{secure_id}/completed` — seen live in the owner's Chrome 07.12 16:57 (official «markOrderCompleted», 200). Site status ready→completed, same switch, kaasa only.
+- Kitchen (launch-v1833): with the switch ON, a short message if the site did not get it («Peetri saidile ei läinud #N. Tee see Peetri paneelis.») or for kuller orders («Kulleriga tellimus #N: kinnita ka Peetri paneelis.»). With the switch OFF nothing changes for the kitchen.
+- Halduskeskus → Peetri Pizza sait: card «Tellimused saidile · ainult kaasa» with one button; the journal shows «✓ Saadetud» and new reasons. Switch API `api/official-wait-switch-v1852.php` now also takes `what:"status"`.
+
 ## 18.52.2 — 2026-12-07 (Boonused QR: camera on the kitchen tablet)
 Owner: photo of the kitchen tablet, «Камеру не открывает» (Boonused QR → Skanni kliendi QR → «Kaamera pole saadaval»). Base: 18.52.1. Board, cards and printing not changed.
 - `assets/boonused-v1843.js`: camera asks for the back camera, and if that fails for any camera (not on a permission block). The message now says what exactly is wrong: Chrome blocked the camera (steps: lock icon → Load → Kaamera → Luba; Android Seaded → Rakendused → Chrome → Load → Kaamera), camera busy in another app, no camera, or not https.

@@ -75,11 +75,20 @@
   // Quiet: the kitchen never waits for this and never sees an error from it.
   setTimeout(()=>{
    try{fetch('api/official-status-gateway-v1768.php',{method:'POST',credentials:'same-origin',cache:'no-store',
-    headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)}).catch(()=>{});}catch(_){}
+    headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)})
+     // v18.53: when "Tellimused saidile" is ON, tell the kitchen if the site did NOT get it (never when OFF).
+     .then(r=>r.json()).then(j=>{
+      if(!j||!j.site_sending||j.ok)return;
+      const n=number?' #'+number:'';
+      if(j.error==='delivery_manual')say('Kulleriga tellimus'+n+': kinnita ka Peetri paneelis.');
+      else if(j.error==='status_conflict')return;
+      else say('Peetri saidile ei läinud'+n+'. Tee see Peetri paneelis.');
+     }).catch(()=>{});}catch(_){}
   },400);
  }
 
  /* ---------- fetch hook: api/kitchen-status.php ---------- */
+ const isPickupUrl=u=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/\/api\/pickup\.php$/.test(x.pathname)}catch(_){return false}};
  const isStatusUrl=u=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/\/api\/kitchen-status\.php$/.test(x.pathname)}catch(_){return false}};
  const nativeFetch=window.fetch;
  if(typeof nativeFetch==='function'){
@@ -105,6 +114,16 @@
        dryRun(body.id,'ready',null);
       }
      })).catch(()=>{});
+    }
+    // v18.53: «Üle antud» (api/pickup.php action handed) → official «completed» (sent only with the switch ON, kaasa only).
+    else if(isPickupUrl(url)){
+     const method=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
+     let b=null;
+     if(method==='POST'&&init&&typeof init.body==='string'){try{b=JSON.parse(init.body)}catch(_){b=null}}
+     const key=b&&typeof b.key==='string'?b.key:'';
+     if(b&&b.action==='handed'&&key.startsWith('live:')&&ID.test(key.slice(5))){
+      p.then(r=>{if(r.ok)dryRun(key.slice(5),'complete',null);}).catch(()=>{});
+     }
     }
    }catch(_){}
    return p;
