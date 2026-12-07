@@ -1,0 +1,14 @@
+/* Peetri Pizza v18.62 — Seaded → Printer → "Printimine ilma Chrome'ita" (print-agent-v1862.js) */
+#settingsPage .pp1862{border:1px solid #dfe5df;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+#settingsPage .pp1862-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+#settingsPage .pp1862-head strong{display:block;font-size:15px}
+#settingsPage .pp1862-head small{display:block;color:#5d665f;margin-top:2px;max-width:520px}
+#settingsPage .pp1862-btns{display:flex;gap:8px;flex-wrap:wrap}
+#settingsPage .pp1862-status{margin:8px 0 0;font-weight:700;color:#5d665f}
+#settingsPage .pp1862-status[data-state="on"]{color:#1d7a3a}
+#settingsPage .pp1862-status[data-state="down"]{color:#b4231a}
+#settingsPage .pp1862-steps{margin-top:10px}
+#settingsPage .pp1862-steps ol{margin:0 0 8px;padding-left:20px;line-height:1.5}
+#settingsPage .pp1862-steps textarea{width:100%;box-sizing:border-box;font:12px/1.35 ui-monospace,Consolas,monospace;padding:8px;border:1px solid #cfd6cf;border-radius:8px;background:#f6f8f6;resize:vertical;word-break:break-all}
+#settingsPage .pp1862-steps button{margin:8px 0 4px}
+#settingsPage .pp1862-steps small{display:block;color:#8a3b12}

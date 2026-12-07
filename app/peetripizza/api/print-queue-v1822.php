@@ -24,7 +24,7 @@ $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','POST'],true))pp1822_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
 if($method==='POST'){
  if(!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))pp1822_reply(403,['ok'=>false,'error'=>'invalid_csrf']);
- if((int)($_SERVER['CONTENT_LENGTH']??0)>32768)pp1822_reply(413,['ok'=>false,'error'=>'too_large']);
+ if((int)($_SERVER['CONTENT_LENGTH']??0)>131072)pp1822_reply(413,['ok'=>false,'error'=>'too_large']);
  if(!preg_match('~^application/json(?:\s*;|\s*$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))pp1822_reply(415,['ok'=>false,'error'=>'json_required']);
 }
 $dir=dirname(__DIR__).'/private_data';
@@ -32,11 +32,11 @@ if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1822_reply(503,['ok'=>false,'error'=
 $file=$dir.'/print-queue-'.$pid.'.json';
 $lock=@fopen($dir.'/print-queue-'.$pid.'.lock','c');
 if(!$lock||!flock($lock,LOCK_EX))pp1822_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
-$state=['jobs'=>[],'station'=>null];
+$state=['jobs'=>[],'station'=>null,'agent'=>null]; // v18.62: 'agent' = the Windows print agent (api/print-agent-v1862.php)
 if(is_file($file)){
  $raw=@file_get_contents($file);
- $json=is_string($raw)&&strlen($raw)<3000000?json_decode($raw,true):null;
- if(is_array($json)){if(is_array($json['jobs']??null))$state['jobs']=$json['jobs'];if(is_array($json['station']??null))$state['station']=$json['station'];}
+ $json=is_string($raw)&&strlen($raw)<8000000?json_decode($raw,true):null;
+ if(is_array($json)){foreach(['jobs','station','agent'] as $k)if(is_array($json[$k]??null))$state[$k]=$json[$k];}
 }
 $now=time();
 // Forget ticket data after 30 min, forget the job after 40 min, printed jobs lose their data at once.
@@ -45,7 +45,7 @@ foreach($state['jobs'] as $j){
  if(!is_array($j)||!is_string($j['id']??null))continue;
  $age=$now-(int)($j['at']??0);
  if($age>2400)continue;
- if($age>1800||in_array($j['state']??'',['printed','failed'],true))unset($j['details']);
+ if($age>1800||in_array($j['state']??'',['printed','failed'],true))unset($j['details'],$j['html']);
  if(($j['state']??'')==='queued'&&$age>1800)$j['state']='expired';
  $jobs[]=$j;
 }
@@ -56,7 +56,10 @@ function pp1822_save(string $file,array $state): void {
  if(!is_string($data)||file_put_contents($tmp,$data,LOCK_EX)===false||!rename($tmp,$file)){@unlink($tmp);error_log('[Peetri print-queue v18.22] save_failure');pp1822_reply(503,['ok'=>false,'error'=>'storage_write_failed']);}
  @chmod($file,0600);
 }
-function pp1822_station_age(?array $st,int $now): ?int {return is_array($st)&&isset($st['seen'])?max(0,$now-(int)$st['seen']):null;}
+function pp1822_age(?array $st,int $now): ?int {return is_array($st)&&isset($st['seen'])?max(0,$now-(int)$st['seen']):null;}
+// v18.62: "the kitchen computer answers" = the Chrome kitchen page or the Windows print agent, whichever was seen last.
+function pp1822_station_age(?array $st,int $now): ?int {global $state;$a=pp1822_age($st,$now);$b=pp1822_age(is_array($state['agent']??null)?$state['agent']:null,$now);return $a===null?$b:($b===null?$a:min($a,$b));}
+function pp1822_agent_alive(array $state,int $now): bool {$a=pp1822_age(is_array($state['agent']??null)?$state['agent']:null,$now);return $a!==null&&$a<=20;}
 function pp1822_waiting(array $jobs): int {return count(array_filter($jobs,static fn($j)=>in_array($j['state']??'',['queued','sent'],true)));}
 function pp1822_str($v,int $max,string $re='/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$/u'): string {
  if(!is_string($v)&&!is_int($v)&&!is_float($v))return '';
@@ -65,7 +68,9 @@ function pp1822_str($v,int $max,string $re='/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*
  return mb_substr($s,0,$max);
 }
 if($method==='GET'){
- pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'']);
+ $ag=is_array($state['agent'])?$state['agent']:null;
+ pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'',
+  'agent_seen_ago'=>pp1822_age($ag,$now),'agent_printer'=>$ag?(string)($ag['printer']??''):'','agent_error'=>$ag?(string)($ag['error']??''):'','agent_version'=>$ag?(string)($ag['ver']??''):'']);
 }
 $in=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($in))pp1822_reply(422,['ok'=>false,'error'=>'invalid_json']);
@@ -116,17 +121,23 @@ if($action==='enqueue'){
  // The same order sent twice within 5 s is one press, not two tickets.
  foreach($active as $j){if(($j['order']??'')===$oid&&($j['kind']??'')===$kind&&$now-(int)($j['at']??0)<5)pp1822_reply(200,['ok'=>true,'job'=>$j['id'],'duplicate'=>true,'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);}
  $id=bin2hex(random_bytes(8));
- $state['jobs'][]=['id'=>$id,'order'=>$oid,'number'=>$clean['number'],'kind'=>$kind,'at'=>$now,'state'=>'queued','tries'=>0,'details'=>$clean];
+ $job=['id'=>$id,'order'=>$oid,'number'=>$clean['number'],'kind'=>$kind,'at'=>$now,'state'=>'queued','tries'=>0,'details'=>$clean];
+ // v18.62: the finished ticket (same HTML Chrome prints) for the Windows print agent. Kept only as long as the details.
+ $h=$in['html']??null;
+ if(is_string($h)&&strlen($h)<=100000&&preg_match('/^<!doctype html>/i',$h)&&mb_check_encoding($h,'UTF-8'))$job['html']=$h;
+ $state['jobs'][]=$job;
  pp1822_save($file,$state);
  pp1822_reply(200,['ok'=>true,'job'=>$id,'waiting'=>pp1822_waiting($state['jobs']),'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);
 }
 if($action==='next'){
  $name=pp1822_str($in['station']??'',24,'/^[A-Za-z0-9 ._-]*$/');
  $state['station']=['seen'=>$now,'name'=>$name];
- $pick=null;
+ $pick=null;$agentOn=pp1822_agent_alive($state,$now);
  foreach($state['jobs'] as $i=>$j){
   $st=$j['state']??'';
   if(!isset($j['details']))continue;
+  // v18.62: while the Windows print agent answers, it prints the tickets that have HTML; Chrome takes the rest (fallback).
+  if($agentOn&&isset($j['html'])&&empty($j['agent_failed']))continue;
   // A job handed out but not reported back in 90 s goes out again (at most 3 times).
   if($st==='queued'||($st==='sent'&&$now-(int)($j['sent_at']??0)>90&&(int)($j['tries']??0)<3)){$pick=$i;break;}
  }
@@ -142,7 +153,7 @@ if($action==='done'){
  $jid=$in['job']??'';
  if(!is_string($jid)||!preg_match('/^[a-f0-9]{16}$/D',$jid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_job']);
  $found=false;
- foreach($state['jobs'] as $i=>$j){if(($j['id']??'')===$jid){$state['jobs'][$i]['state']=!empty($in['printed'])?'printed':'failed';$state['jobs'][$i]['done_at']=$now;unset($state['jobs'][$i]['details']);$found=true;break;}}
+ foreach($state['jobs'] as $i=>$j){if(($j['id']??'')===$jid){$state['jobs'][$i]['state']=!empty($in['printed'])?'printed':'failed';$state['jobs'][$i]['done_at']=$now;unset($state['jobs'][$i]['details'],$state['jobs'][$i]['html']);$found=true;break;}}
  if(!$found)pp1822_reply(404,['ok'=>false,'error'=>'not_found']);
  pp1822_save($file,$state);
  pp1822_reply(200,['ok'=>true]);

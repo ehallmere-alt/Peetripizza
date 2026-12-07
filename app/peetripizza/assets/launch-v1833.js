@@ -32,7 +32,7 @@
    const age=j&&j.ok?j.station_seen_ago:null;stationOnline=typeof age==='number'&&age>=0&&age<=90;}catch(_){/* keep the last answer */}
  }
  setTimeout(checkStation,2500);setInterval(checkStation,60000);
- function toKitchenPc(){return routeHub()||(!isStation()&&stationOnline);}
+ function toKitchenPc(){return routeHub()||(!isStation()&&stationOnline)||!!(window.PP1862&&window.PP1862.on());} // v18.62: print agent
  function acceptPrint(){const v=lsGet(KA);if(v==='1')return true;if(v==='0')return false;return routeHub()||isStation()||stationOnline;}
 
  /* ---------- what the kitchen knows about each order (to tell accept from undo) ---------- */
