@@ -7,7 +7,10 @@
  * v18.48.1 owner: «В tooded дип соусы отдельно и fit lap вещи отдельно» → two more tabs: Kastmed (dips the site sells as
  * products; pizza base sauces stay in Lisandid) and Fit Lap (every product with "Fit Lap"/"Fitlap" in the name).
  * Then «пасты тоже отдельно, и сладкое» → Pastad and Magus too. Only the grouping on this page changes;
- * Otsas marks move with the product (looked up by name). */
+ * Otsas marks move with the product (looked up by name).
+ * v18.54 owner: «Если в tooded пусто не показывать раздел (kebabirull, kebabi tasku отдельно)» → Kebabirull and
+ * Kebabitasku get their own tabs (they came in with the dips as kind sauce), and a tab with no products is hidden
+ * (the button stays in the page, only hidden). If the open tab goes empty, the page opens Pitsad. */
 (function(){
  'use strict';
  if(window.PP1839)return;
@@ -28,12 +31,34 @@
  const DIP=/\bdip/i;
  const PASTA=/pasta/i;
  const SWEET=/magus|dessert|tort\b|kook\b|kook\s|šokolaad|sokolaad|shokolaad|chocolate|brownie|tiramisu|jäätis|jaatis|muffin|küpsis|cheesecake|vahvl|nutella|donut|sõõrik|churros|panna\s*cotta|kringel|saiake/i;
+ const ROLL=/kebab\w*\s*-?\s*rull/i;
+ const POCKET=/kebab\w*\s*-?\s*tasku/i;
  const group=(category,name)=>{
   if(FIT.test(name))return 'Fit Lap';
+  if(category!=='Pitsad'&&category!=='Joogid'){if(ROLL.test(name))return 'Kebabirull';if(POCKET.test(name))return 'Kebabitasku';}
   if(category==='Lisandid'||category==='Kastmed'){if(PASTA.test(name))return 'Pastad';if(SWEET.test(name))return 'Magus';if(DIP.test(name))return 'Kastmed';}
   return category;
  };
  const savedList=()=>{try{const a=JSON.parse(lsGet('pp-products-v1')||'[]');return Array.isArray(a)?a:[]}catch(_){return []}};
+ // v18.54: a tab with nothing in it is hidden; Kõik stays hidden as before.
+ function hideEmpty(){
+  let list;try{list=products;}catch(_){return;}
+  if(!Array.isArray(list)||!list.length)return;
+  const has=new Set(list.map(p=>p&&p.category));
+  let cur;try{cur=productCategory;}catch(_){}
+  document.querySelectorAll('#pp137-category-tabs [data-category]').forEach(b=>{
+   const c=b.dataset.category;if(c==='Kõik')return;
+   const empty=!has.has(c);
+   if(empty&&!b.hidden){b.hidden=true;b.style.setProperty('display','none','important');}
+   else if(!empty&&b.hidden){b.hidden=false;b.style.removeProperty('display');}
+  });
+  if(cur&&cur!=='Kõik'&&!has.has(cur)&&has.has('Pitsad')){
+   try{productCategory='Pitsad';lsSet('pp-products-cat-v182',JSON.stringify('Pitsad'));
+    document.querySelectorAll('#pp137-category-tabs [data-category]').forEach(x=>{const on=x.dataset.category==='Pitsad';x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});
+    renderAux();}catch(_){}
+  }
+ }
+
  // Built-in list (site not read yet): Fit Lap pizzas go to their own tab, keeping the mark saved under the new tab.
  function regroupBase(){
   let list;try{list=products;}catch(_){return;}
@@ -42,6 +67,7 @@
   for(const p of list){const g=group(p.category,p.name);if(g===p.category)continue;
    const old=saved.find(x=>x&&x.category===g&&x.name===p.name);if(old)p.available=!!old.available;p.category=g;moved=true;}
   if(moved){try{renderAux();}catch(_){try{renderProductsV140();}catch(__){}}}
+  hideEmpty();
  }
 
  function apply(cat){
@@ -63,9 +89,10 @@
   const dips=Array.isArray(cat.kastmed)?uniq(cat.kastmed):[];
   const next=[...pizzas,...uniq(cat.lisandid).map(n=>mk('Lisandid',n)),...dips.map(n=>mk('Kastmed',n)),...uniq(cat.joogid).map(n=>mk('Joogid',n))];
   const same=next.length===list.length&&next.every((p,i)=>p.category===list[i].category&&p.name===list[i].name);
-  if(same)return true;
+  if(same){hideEmpty();return true;}
   try{products=next;saveProducts();}catch(_){return false;}
   try{renderAux();}catch(_){try{renderProductsV140();}catch(__){}}
+  hideEmpty();
   return true;
  }
 
@@ -89,7 +116,7 @@
   }catch(_){}
  }
 
- function start(){noKoik();regroupBase();load();setInterval(noKoik,2000);setInterval(load,30*60*1000);}
+ function start(){noKoik();regroupBase();load();setInterval(()=>{noKoik();hideEmpty();},2000);setInterval(load,30*60*1000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
- window.PP1839={load,apply};
+ window.PP1839={load,apply,hideEmpty};
 })();

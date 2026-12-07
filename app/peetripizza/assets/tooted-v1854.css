@@ -1,0 +1,11 @@
+/* 18.54: Tooted tabs. Empty tabs are hidden (products-v1839.js), Kebabirull and Kebabitasku are new,
+   so the tab row is no longer a fixed 7: on tablet/computer all visible tabs share one row, on a phone four per row. */
+@media (min-width:601px){
+ html body #productsPage#productsPage #pp137-category-tabs{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}
+ html body #productsPage#productsPage #pp137-category-tabs button>span:not(.pp140-cat-icon){overflow:hidden;text-overflow:ellipsis}
+}
+html body #productsPage#productsPage #pp137-category-tabs [data-category][hidden]{display:none!important}
+@media (max-width:600px){
+ html body #productsPage#productsPage #pp137-category-tabs button[data-category="Kebabitasku"],
+ html body #productsPage#productsPage #pp137-category-tabs button[data-category="Kebabirull"]{font-size:12.5px!important;letter-spacing:-.01em}
+}
