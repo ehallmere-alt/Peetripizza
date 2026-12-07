@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.56.1 — 2026-12-07 (Võta vastu 25 min was refused by the site)
+Owner: «Нажал не официальный не пошло». Journal: order 261207-3 (kaasa) Võta vastu with 25 min → `write_rejected`; the same order's Valmis went through. The Peetri site only accepts the official panel's times 10, 15, 20, 30, 40, 50, 60, 70, 80, 90.
+- `api/official-status-gateway-v1768.php`: before sending Võta vastu, the time is rounded UP to the next official time (25 → 30), never shorter; the journal shows the time actually sent.
+- `api/official-dryrun-v1833.php` also returns the site's HTTP code per journal row (for diagnosis).
+
 ## 18.56.0 — 2026-12-07 (Ettetellimus: Valmis locked until start, signal at start)
 Owner: «Делаем» (signal when it is time to start) + photo of the pre-order card: «на ettetellimus кнопку было не нажать». Base: 18.55.1.
 - New `assets/preorder-v1856.js` + `.css` (loaded with the other late layers, for Peetri and Pappa). Uses `preorder`/`startAt` from 18.55.0.
