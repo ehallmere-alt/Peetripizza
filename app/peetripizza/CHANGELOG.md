@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.56.2 — 2026-12-07 (kuller: kitchen time = ready time, not delivery time)
+Owner: «Нажал 20 минут но на нашем вышло 35, это вместе с кулером?». Yes: for kuller orders Peetri's `time_expected` is when the customer gets the pizza (cooking + `estimated_delivery_minutes`). Order 261207-4: accepted 19:44 with 20 min, time_expected 20:19, the official panel shows ready 20:04.
+- `api/live-normalize-v150.php`: for delivery orders with `estimated_delivery_minutes` (1–240) the kitchen deadline is `time_expected − estimated_delivery_minutes`, the same «ready by» as the official panel. Kaasa orders unchanged. Pre-orders with kuller use the same ready time.
+
 ## 18.56.1 — 2026-12-07 (Võta vastu 25 min was refused by the site)
 Owner: «Нажал не официальный не пошло». Journal: order 261207-3 (kaasa) Võta vastu with 25 min → `write_rejected`; the same order's Valmis went through. The Peetri site only accepts the official panel's times 10, 15, 20, 30, 40, 50, 60, 70, 80, 90.
 - `api/official-status-gateway-v1768.php`: before sending Võta vastu, the time is rounded UP to the next official time (25 → 30), never shorter; the journal shows the time actually sent.
