@@ -4,7 +4,7 @@
 # Edge/Chrome in headless mode (hidden, own profile) and sends the picture to the Windows printer.
 # Ticket files are deleted right after printing. The log never contains ticket content. ASCII only (PowerShell 5.1).
 $ErrorActionPreference = 'Stop'
-$AgentVersion = '18.62.0'
+$AgentVersion = '18.64.0'
 $Dir = Join-Path $env:LOCALAPPDATA 'PeetriPrint'
 $LogFile = Join-Path $Dir 'agent.log'
 $Work = Join-Path $Dir 'work'
