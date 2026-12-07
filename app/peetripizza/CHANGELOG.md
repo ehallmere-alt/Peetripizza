@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.56.0 — 2026-12-07 (Ettetellimus: Valmis locked until start, signal at start)
+Owner: «Делаем» (signal when it is time to start) + photo of the pre-order card: «на ettetellimus кнопку было не нажать». Base: 18.55.1.
+- New `assets/preorder-v1856.js` + `.css` (loaded with the other late layers, for Peetri and Pappa). Uses `preorder`/`startAt` from 18.55.0.
+- Before the start time (e.g. 18:55) the card's «Valmis» is grey, reads «Alusta 18:55» and a tap only shows a short message. From the start time it works as usual. Stopped on window capture (live-status-v155 listens on document capture). «Võta vastu» is not locked.
+- At the start time: one sound (the normal new-order sound) + message «Ettetellimus #N: alusta nüüd», once per order per tablet (remembered in localStorage, no repeat on reload; nothing if the tablet opens more than 10 min late). A still orange line «ALUSTA NÜÜD · valmis 19:15» stays on the card until Valmis. No blinking.
+
 ## 18.55.1 — 2026-12-07 (receipt: ETTETELLIMUS, no MAKSE)
 Owner (photo of the 261207-2 ticket): «На чеке тоже сделай ettetellimus, и убери makse». Base: 18.55.0.
 - Real cause of «MAKSE: MAKSTUD» still printing: `assets/late-v1714.js` loaded `print-v169.js` (and the other late modules) with a frozen `?v=18.22.0`, so tablets and the kitchen PC kept the old cached receipt from before 18.32. The late modules now load with the current release from `<meta name="peetri-release">` (same line in `app-b-v1767.js`).
