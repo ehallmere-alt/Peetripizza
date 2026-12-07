@@ -21,6 +21,8 @@ require_once __DIR__.'/auth/bootstrap.php';
 require_once __DIR__.'/auth/pizzeria-list-v1815.php';
 require_once __DIR__.'/auth/official-v1843.php';
 require_once __DIR__.'/auth/owner-v1861.php';
+require_once __DIR__.'/auth/setup-v1865.php';
+require_once __DIR__.'/auth/qr-v1865.php';
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -99,6 +101,7 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
 <?php if($owner&&$view==='punktid'): ?><script src="assets/owner-v18490.js?v=18.49.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
 <?php if($owner): ?><script src="assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0">
+<?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="assets/owner-setup-v1865.css?v=18.65.0"><script src="assets/owner-setup-v1865.js?v=18.65.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner<?= $owner?'':' locked' ?>">
 <header class="band"><div class="in">
  <div class="bar">
@@ -344,6 +347,22 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
      </li>
     <?php endforeach; ?>
     </ul>
+    <?php $su=pp1865_status($id);$lk=pp1865_link($id);$labels=['tablet'=>'Tahvel','home'=>'Avakuval','printer'=>$su['noprinter']?'Printerit pole':'Printer','test'=>'Proovitšekk','sound'=>'Heli']; ?>
+    <div class="pp1865-own<?= $su['done']?' done':'' ?>">
+     <div class="sh"><b>Seadistus</b><span class="cnt"><?= $su['done']?'Valmis'.($su['done_at']?' '.$e((new DateTimeImmutable('@'.$su['done_at']))->setTimezone($tz)->format('j.n')):''):$su['count'].' / '.$su['of'] ?></span></div>
+     <ul class="chips"><?php foreach($labels as $k=>$v): ?><li class="<?= $su['steps'][$k]?'on':'' ?>"><span class="tk" aria-hidden="true"><?= $su['steps'][$k]?'✓':'' ?></span><?= $e($v) ?><span class="sr"><?= $su['steps'][$k]?' tehtud':' veel mitte' ?></span></li><?php endforeach; ?></ul>
+     <details class="send"><summary>Saada punktile link või QR</summary>
+      <div class="sendbox">
+       <?= pp1865_qr_svg($lk,'QR: '.$l['name'].' seadistus') ?>
+       <div>
+        <p>Punkt avab selle tahvlis ja teeb 4 sammu ise: sisselogimine, printer, proovitšekk ja heli. Linnukesed tulevad siia ise.</p>
+        <input class="lnk" type="text" readonly value="<?= $e($lk) ?>" aria-label="Seadistuse link">
+        <p class="btns"><button type="button" class="primary" data-pp1865-copy="<?= $e($lk) ?>">Kopeeri link</button><button type="button" data-pp1865-share="<?= $e($lk) ?>" data-title="<?= $e($l['name']) ?>" hidden>Saada…</button></p>
+        <p class="langs">Teises keeles: <a href="<?= $e(pp1865_link($id,'ru')) ?>" target="_blank" rel="noopener">RU</a> · <a href="<?= $e(pp1865_link($id,'en')) ?>" target="_blank" rel="noopener">EN</a></p>
+       </div>
+      </div>
+     </details>
+    </div>
     <footer class="acts">
      <details class="act"><summary>Muuda nime</summary><form method="post" class="inline"><?= $hid('rename',$id) ?><input name="name" placeholder="<?= $e($l['name']) ?>" maxlength="60" aria-label="Uus nimi"><button type="submit" class="primary">Salvesta</button></form><small>Tühi = algne nimi.</small></details>
      <details class="act danger"><summary>Peida</summary><p>Peidetud pitseeria ei saa sisse logida.</p><form method="post"><?= $hid('hide',$id) ?><button type="submit" class="danger">Jah, peida</button></form></details>
@@ -353,7 +372,7 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
   </div>
 
   <section class="panel wide">
-   <header><h2>Lisa pitseeria</h2><p>Uus pitseeria logib sisse oma Peetri Pizza parooliga. Tema andmed on teistest eraldi.</p></header>
+   <header><h2>Lisa pitseeria</h2><p>Uus pitseeria logib sisse oma Peetri Pizza parooliga. Tema andmed on teistest eraldi. Pärast lisamist vali bränd ja saada punktile „Seadistus” link või QR: kõik saab teha kaugelt.</p></header>
    <form method="post" class="addform"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add">
     <select name="id" required aria-label="Pitseeria"><option value="">Vali Peetri Pizza nimekirjast…</option>
     <?php foreach($site_names as $id=>$n): if(isset($conf[$id]))continue; ?><option value="<?= $id ?>"><?= $e($n) ?><?= isset($hidden[$id])?' (peidetud)':'' ?></option><?php endforeach; ?>

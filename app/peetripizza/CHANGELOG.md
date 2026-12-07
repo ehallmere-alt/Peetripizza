@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.65.0 — 2026-12-07 (Uue punkti seadistus: a new point sets itself up remotely)
+Owner: points are in other cities, «максимально все делать удаленно, чтобы никуда не ездить». Said «Да» to the setup page. Base: 18.63.0 (18.64.0 = print agent, PR #112).
+- New `seadistus.php` (ET/RU/EN, Peetri green or Pappa red by the pizzeria's brand): four steps the point does alone — 1 Tahvel (log in, tablet online, add to home screen with Android/iPhone/PC hints), 2 Printer (kitchen PC: «Paigalda arvutisse» agent or «See arvuti on köögi printer»; or «Printerit pole»), 3 Proovi (TESTPRINT through the normal print queue + test sound «Kuulsin»), 4 Valmis. Ticks appear by themselves (polls every 5 s while visible), progress 0–4 in the band. No blinking.
+- New `auth/setup-v1865.php` + `api/setup-v1865.php`: readiness from files the app already writes (heartbeat, print-queue station/agent, printed test job) plus our own times in `private_data/setup-<id>.json`. Times only, no order or customer data, nothing to peetripizza.ee.
+- New `assets/setup-mark-v1865.js` in `dashboard.php`: opened from the home-screen icon → «Avakuval» tick once per device; while a setup is open on this device a small bar «Seadistus pooleli · Jätka» (✕ hides it, gone when done). Nothing else on the kitchen screen changes.
+- Robinsoni OS → Seaded: each pizzeria has «Seadistus» (Tahvel, Avakuval, Printer, Proovitšekk, Heli ✓, or «Valmis <date>») and «Saada punktile link või QR» — QR drawn on the server (`auth/qr-v1865.php`, no library), copy link, phone share sheet, RU/EN links.
+
 ## 18.63.0 — 2026-12-07 (no more «only in the kitchen» reminders when statuses go to the site)
 Owner picked «4» (and: «Wolt доставка является основной, и только в некоторых точках есть свой курьер, и это они выбирают сами»). With «Tellimused saidile» ON, Võta vastu / Valmis / Üle antud really reach peetripizza.ee, so the old reminders were false.
 - `dashboard.php` adds `html.pp1862-site` only when this pizzeria's `status` switch is ON (read server-side, no flash). New `assets/site-notes-v1862.css` then hides the card chip «KÖÖGI OLEK · EI JÕUA KLIENDINI», «Valmis ainult köögis» on ready cards and the Väljastus note «Kliendi Peetri Pizza staatus ei muutu». Hidden, not removed. Switch OFF = as before.
