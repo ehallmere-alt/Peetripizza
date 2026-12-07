@@ -14,7 +14,8 @@ const REASON={
  official_action_unavailable:'Peetri Pizza sait ei vastanud',
  invalid_wait_time:'Ooteaeg puudub või on vale',
  curl_unavailable:'Serveris puudub ühendus veebiga (cURL)',
- rejected:'Peetri Pizza sait keeldus'
+ rejected:'Peetri Pizza sait keeldus',
+ not_on_site:'Saidil sellist aega pole (ainult 10, 15, 20, 30, 40 … 90)'
 };
 const ACT={confirm:'Võta vastu',ready:'Valmis',wait:'Ooteaeg'};
 const hm=s=>{const d=new Date(s);return isNaN(d)?'—':new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(d);};
@@ -51,5 +52,17 @@ async function load(){
  }catch(e){$('problem').textContent='Ei saanud laadida: '+(e&&e.message||'viga');$('pp1833-state').textContent='Saatmine on VÄLJAS';}
  finally{busy=false;$('refresh').disabled=false;}
 }
-document.addEventListener('DOMContentLoaded',()=>{$('refresh').addEventListener('click',load);load();setInterval(load,60000);});
+// v18.52: switch "Ooteaeg saidile" (api/official-wait-switch-v1852.php). OFF by default.
+let waitOn=null,waitBusy=false;
+function paintWait(msg){const b=$('pp1852-toggle'),h=$('pp1852-title');if(!b||!h)return;
+ h.textContent=waitOn===null?'Ei saanud laadida':(waitOn?'SEES — ooteaeg läheb saidile':'VÄLJAS — ooteaeg ainult köögis');
+ b.textContent=waitOn?'Lülita välja':'Lülita sisse';b.classList.toggle('on',!!waitOn);b.disabled=waitBusy||waitOn===null;
+ if(msg)$('problem').textContent=msg;}
+async function loadWait(){try{const r=await fetch('api/official-wait-switch-v1852.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.ok)throw Error();waitOn=!!j.on;}catch(_){waitOn=null;}paintWait();}
+async function toggleWait(){if(waitBusy||waitOn===null)return;waitBusy=true;paintWait();
+ try{const csrf=document.querySelector('meta[name="pp-csrf"]')?.content||'';
+  const r=await fetch('api/official-wait-switch-v1852.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,Accept:'application/json'},body:JSON.stringify({on:!waitOn})});
+  const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));waitOn=!!j.on;waitBusy=false;paintWait();}
+ catch(e){waitBusy=false;paintWait('Lülitit ei saanud muuta: '+(e&&e.message||'viga'));}}
+document.addEventListener('DOMContentLoaded',()=>{$('refresh').addEventListener('click',load);load();setInterval(load,60000);const b=$('pp1852-toggle');if(b){b.addEventListener('click',toggleWait);loadWait();}});
 })();

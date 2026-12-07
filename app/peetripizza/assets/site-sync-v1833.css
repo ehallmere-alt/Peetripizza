@@ -10,3 +10,12 @@
 .pp1833-tag.bad{background:#fdeceb;color:#8a1f17}
 .pp1833-empty{background:#fff;border:1px dashed #cfdcd4;border-radius:14px;padding:22px;color:#4f5f56;font-size:16px}
 @media (max-width:560px){.pp1833-row{grid-template-columns:52px 1fr}.pp1833-tag{grid-column:2;justify-self:start}}
+/* v18.52 — Ooteaeg saidile switch */
+.pp1852-wait{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e1e9e4;border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.pp1852-wait small{font-weight:800;letter-spacing:.06em;color:#4f5f56}
+.pp1852-wait h2{margin:4px 0 6px;font-size:20px}
+.pp1852-wait p{margin:0;color:#4f5f56;font-size:14px;max-width:560px}
+.pp1852-wait button{min-width:150px;min-height:48px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid #1b3026;background:#1b3026;color:#fff;cursor:pointer}
+.pp1852-wait button.on{background:#fff;color:#8a1f17;border-color:#8a1f17}
+.pp1852-wait button:disabled{opacity:.55;cursor:default}
+@media (max-width:560px){.pp1852-wait{flex-direction:column;align-items:stretch}}

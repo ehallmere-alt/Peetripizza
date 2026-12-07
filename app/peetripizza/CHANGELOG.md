@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.52.0 — 2026-12-07 (Ooteaeg → peetripizza.ee, behind a switch)
+Owner: «Ooteaeg на сайт Peetri». Base: 18.50.0 (18.51.0 = app icon, separate PR). Board, cards and printing not changed.
+- Request captured 07.12 in the owner's Chrome from the official kitchen app (www.peetripizza.ee/app): `PUT /api/pizzeria {"wait_time_minutes":N}` with `X-Session-Id`, 20 → 30 → 20 both 200. The official app only offers 10, 15, 20, 30, 40, 50, 60, 70, 80, 90.
+- `api/wait-time.php` saves locally as before, then `api/official-wait-v1852.php` sends the same request ONLY when this pizzeria's new switch `wait` is ON (`auth/official-v1843.php`, same switch file as dough/bonus, OFF by default). 45 min (not on the site) stays local. A failed send never undoes the local save.
+- Every change writes one line to the Peetri Pizza sait journal (action `wait`, result would_send / sent / rejected / not_on_site, no tokens, no customer data).
+- Halduskeskus → Peetri Pizza sait: new card «Ooteaeg saidile» with one button (Lülita sisse / välja), `api/official-wait-switch-v1852.php` (CSRF). Võta vastu / Valmis stay dry-run (PP1768_OFFICIAL_WRITES=false).
+
 ## 18.50.0 — 2026-12-07 (Päeva kokkuvõte ticket: logo, clearer, what was sold)
 Owner: «Päeva kokkuvõte чек сделай понятнее, что было, и лого добавь». Base: 18.49.2. Board and order tickets not changed.
 - Logo on top: Peetri Pizza wordmark, or the Pappa Pizza logo for a Pappa point (`pp-brand`). Prepared black-and-white for the POS-58 thermal printer: `assets/receipt-logo-peetri-v1850.png`, `assets/receipt-logo-pappa-v1850.png`. The ticket waits for the logo (max 3 s) before printing; without it it still prints.
