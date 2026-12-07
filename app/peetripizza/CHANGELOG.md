@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.56.3 — 2026-12-07 (kuller orders: Valmis and «Üle antud» go to peetripizza.ee too)
+Owner: «Сделай чтобы уже все уходило». From the official kitchen app's script: kuller Võta vastu needs a courier step (own courier `courierId` + `deliveryTime`, or Wolt Drive `woltShipmentPromiseId`) — asked the owner which one they use; until then kuller Võta vastu stays in the Peetri panel.
+- With «Tellimused saidile» ON, kuller **Valmis** → `PUT /api/orders/{id}/ready` and kuller **«Üle antud»** (handed to the courier) → `PUT /api/orders/{id}/inDelivery` (official markOrderInDelivery). Kaasa unchanged (`completed`).
+- The exact "with courier" status name is not seen yet: after inDelivery any move away from `ready` counts as confirmed.
+- Kitchen message for kuller Võta vastu: «vali kuller Peetri paneelis». Halduskeskus card text updated.
+
 ## 18.56.2 — 2026-12-07 (kuller: kitchen time = ready time, not delivery time)
 Owner: «Нажал 20 минут но на нашем вышло 35, это вместе с кулером?». Yes: for kuller orders Peetri's `time_expected` is when the customer gets the pizza (cooking + `estimated_delivery_minutes`). Order 261207-4: accepted 19:44 with 20 min, time_expected 20:19, the official panel shows ready 20:04.
 - `api/live-normalize-v150.php`: for delivery orders with `estimated_delivery_minutes` (1–240) the kitchen deadline is `time_expected − estimated_delivery_minutes`, the same «ready by» as the official panel. Kaasa orders unchanged. Pre-orders with kuller use the same ready time.

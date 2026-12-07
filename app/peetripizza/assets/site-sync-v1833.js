@@ -15,7 +15,7 @@ const REASON={
  invalid_wait_time:'Ooteaeg puudub või on vale',
  curl_unavailable:'Serveris puudub ühendus veebiga (cURL)',
  rejected:'Peetri Pizza sait keeldus',
- delivery_manual:'Kulleriga tellimus: ainult Peetri paneelis',
+ delivery_manual:'Kulleriga Võta vastu: kuller valitakse Peetri paneelis',
  not_verified:'Saadetud, aga sait ei näidanud uut olekut',
  write_rejected:'Peetri Pizza sait keeldus',
  write_unknown:'Vastust ei tulnud: kontrolli Peetri paneelis',
@@ -34,7 +34,7 @@ async function load(){
   const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));
   const s=j.summary||{};
   $('pp1833-today').textContent=String(s.today||0);$('pp1833-ok').textContent=String(s.would_send||0);$('pp1833-bad').textContent=String(s.problems||0);
-  $('pp1833-state').textContent=statusOn?'Tellimused: SEES (kaasa)':'Tellimused: VÄLJAS';
+  $('pp1833-state').textContent=statusOn?'Tellimused: SEES':'Tellimused: VÄLJAS';
   $('pp1833-why').textContent=!s.total?'Proove veel pole. Need tekivad, kui LIVE-tellimusel vajutatakse „Võta vastu” või „Valmis” või muudetakse ooteaega.'
    :(s.problems?'Osa proove ei sobiks. Vaata allpool põhjust.':'Kõik proovid sobiksid. Järgmine samm: üks testtellimus koos omanikuga.');
   const list=$('pp1833-list');list.replaceChildren();
@@ -66,7 +66,7 @@ function paintWait(msg){const b=$('pp1852-toggle'),h=$('pp1852-title');if(!b||!h
 async function loadWait(){try{const r=await fetch('api/official-wait-switch-v1852.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.ok)throw Error();waitOn=!!j.on;statusOn=!!j.status;}catch(_){waitOn=null;statusOn=null;}paintWait();paintStatus();}
 // v18.53: switch "Tellimused saidile" (Võta vastu / Valmis, kaasa only)
 function paintStatus(msg){const b=$('pp1853-toggle'),h=$('pp1853-title');if(!b||!h)return;
- h.textContent=statusOn===null?'Ei saanud laadida':(statusOn?'SEES — kaasa-tellimused lähevad saidile':'VÄLJAS — ainult proov');
+ h.textContent=statusOn===null?'Ei saanud laadida':(statusOn?'SEES — tellimused lähevad saidile':'VÄLJAS — ainult proov');
  b.textContent=statusOn?'Lülita välja':'Lülita sisse';b.classList.toggle('on',!!statusOn);b.disabled=statusBusy||statusOn===null;
  if(msg)$('problem').textContent=msg;}
 async function toggleStatus(){if(statusBusy||statusOn===null)return;statusBusy=true;paintStatus();

@@ -19,7 +19,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/site-sync-v1833.css?v=18.52.0">
-<script src="assets/site-sync-v1833.js?v=18.53.0" defer></script>
+<script src="assets/site-sync-v1833.js?v=18.56.3" defer></script>
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 </head>
 <body>
@@ -30,9 +30,9 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <p class="sub">Siin on näha, mida rakendus saadab või saadaks peetripizza.ee lehele. Iga asi on eraldi lülitiga, algselt VÄLJAS.</p>
 <section class="pp1852-wait" aria-labelledby="pp1853-title">
 <div>
-<small>TELLIMUSED SAIDILE · AINULT KAASA</small>
+<small>TELLIMUSED SAIDILE</small>
 <h2 id="pp1853-title">Laen…</h2>
-<p>Kui see on sees, läheb „Võta vastu” (koos ooteajaga), „Valmis” ja „Üle antud” ka peetripizza.ee lehele. Ainult kaasa-tellimused. Kulleriga tellimus kinnita Peetri paneelis nagu enne.</p>
+<p>Kui see on sees, läheb „Võta vastu” (koos ooteajaga), „Valmis” ja „Üle antud” ka peetripizza.ee lehele. Kulleriga tellimusel lähevad „Valmis” ja „Üle antud” (kullerile); „Võta vastu” tee Peetri paneelis, seal valitakse kuller.</p>
 </div>
 <button type="button" id="pp1853-toggle" disabled>…</button>
 </section>

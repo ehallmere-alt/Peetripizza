@@ -110,6 +110,10 @@ final class PP1768OfficialPreflight
             ]
         ];
 
+        // v18.56.3: kuller «Üle antud» = handed to the courier = official markOrderInDelivery, PUT /api/orders/{id}/inDelivery.
+        if ($action === 'complete' && $serving === 'delivery') {
+            $transitions['complete'] = ['expected' => 'ready', 'next' => 'inDelivery'];
+        }
         $rule = $transitions[$action];
 
         if ($status !== $rule['expected']) {

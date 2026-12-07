@@ -52,7 +52,9 @@ function pp1833_journal(array $ctx,int $code,array $data): void {
         'wait'=>is_int($wait)?$wait:null,
         'request'=>$action==='confirm'
             ? 'PUT /api/orders/{secure_id}/confirmed'.(is_int($wait)?' {"waitTime":'.$wait.'}':'')
-            : ($action==='complete'?'PUT /api/orders/{secure_id}/completed':'PUT /api/orders/{secure_id}/ready'),
+            : ($action==='complete'
+                ?((isset($GLOBALS['pp1833_serving'])&&stripos((string)$GLOBALS['pp1833_serving'],'deliver')!==false)?'PUT /api/orders/{secure_id}/inDelivery':'PUT /api/orders/{secure_id}/completed')
+                :'PUT /api/orders/{secure_id}/ready'),
         'site_status'=>isset($GLOBALS['pp1833_site_status'])?substr((string)$GLOBALS['pp1833_site_status'],0,24):null,
         'serving'=>isset($GLOBALS['pp1833_serving'])?substr((string)$GLOBALS['pp1833_serving'],0,16):null,
         'http'=>$code,
@@ -254,7 +256,8 @@ function officialPut68(
     string $action,
     ?int $waitTime,
     string $token,
-    bool $allowed=false
+    bool $allowed=false,
+    bool $inDelivery=false
 ): array {
     if (!$allowed) {
         throw new RuntimeException('writes_disabled');
@@ -268,7 +271,7 @@ function officialPut68(
 
     $endpoint=$action==='confirm'
         ? 'confirmed'
-        : ($action==='complete'?'completed':'ready');
+        : ($action==='complete'?($inDelivery?'inDelivery':'completed'):'ready');
 
     $url='https://peetripizza.ee/api/orders/'.
         rawurlencode($secureId).'/'.$endpoint;
@@ -484,7 +487,8 @@ try {
         $secure,$action,
         $action==='confirm'?$waitTime:null,
         $token,
-        $pp1853_live
+        $pp1853_live,
+        ($preflight['proposed_status']??'')==='inDelivery'
     );
 
     if (!$write['accepted']) {
@@ -506,8 +510,9 @@ try {
             if (
                 is_array($order) &&
                 ($order['secure_id']??null)===$secure &&
-                ($order['status']??null)
-                    ===$preflight['proposed_status']
+                (($order['status']??null)===$preflight['proposed_status']
+                 // v18.56.3: exact name of the "with courier" status is not seen yet → any move away from ready counts.
+                 || ($preflight['proposed_status']==='inDelivery' && is_string($order['status']??null) && $order['status']!=='ready'))
             ) {
                 $verified=true;
                 break;

@@ -80,7 +80,7 @@
      .then(r=>r.json()).then(j=>{
       if(!j||!j.site_sending||j.ok)return;
       const n=number?' #'+number:'';
-      if(j.error==='delivery_manual')say('Kulleriga tellimus'+n+': kinnita ka Peetri paneelis.');
+      if(j.error==='delivery_manual')say('Kulleriga tellimus'+n+': vali kuller Peetri paneelis (Võta vastu).');
       else if(j.error==='status_conflict')return;
       else say('Peetri saidile ei läinud'+n+'. Tee see Peetri paneelis.');
      }).catch(()=>{});}catch(_){}
