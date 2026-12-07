@@ -1,11 +1,11 @@
 {
- "name": "Omaniku keskus · Peetri Pizza",
- "short_name": "Omanik",
+ "name": "Robinsoni Restoranid OS",
+ "short_name": "Robinsoni OS",
  "start_url": "../omanik.php",
  "scope": "../omanik.php",
  "display": "standalone",
  "background_color": "#f3f6f4",
- "theme_color": "#18704a",
+ "theme_color": "#0f3d2a",
  "icons": [
   {"src": "owner-icon-192-v18490.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
   {"src": "owner-icon-512-v18490.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
