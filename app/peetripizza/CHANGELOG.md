@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.58.1 — 2026-12-07 (handed-over orders stay in Valmis for 30 min)
+Owner: «Готовые заказы пусть остаются не исчезают». LIVE check 07.12 (Kolde): peetripizza.ee keeps ready/completed orders in `/api/orders`; today's 4 orders left the screen because «Üle antud» was pressed 12–30 s after Valmis, and a handed-over card was hidden at once.
+- `assets/ops-v1711.js` (and the same lines in `assets/app-b-v1767.js`, no rebundle): the Valmis column keeps a handed-over order for 30 minutes after «Üle antud», under the waiting ones, newest first. The copy is reused (no rebuild, no flashing); only a data label is set.
+- New `assets/valmis-v18581.css`: such a card is grey with «ÜLE ANTUD · HH:MM» on top and has no buttons (no accidental undo; the 10 s «↶ Tagasi» stays). The counter «Valmis · ootab klienti» still counts only waiting orders. Nothing extra goes to the site.
+
 ## 18.58.0 — 2026-12-07 (Ettetellimus: start window instead of the orange line)
 Owner: «спокойную оранжевую не надо, когда всплывает там надо нажать начать делать». Base: 18.57.0.
 - `assets/preorder-v1856.js/.css`: the orange «ALUSTA NÜÜD» line on the card is gone. At the start time a window appears over the board: «ETTETELLIMUS · name · #N · Aeg alustada · valmis 19:15» with one big button «Alusta valmistamist». Sound when it appears and again every 30 s until the button is pressed (quiet on the night screen). Pressed = remembered per tablet (localStorage `pp1856-ack`), it does not come back after a reload. Several pre-orders: one window after another, earliest first. No animation.

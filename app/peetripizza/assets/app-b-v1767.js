@@ -1895,9 +1895,13 @@ try{(function(){
   return [...done.querySelectorAll('.pp112-done-card')].filter(card=>{
    const id=card.dataset.orderId||'';
    if(live()?!/^live-[a-f0-9]{24}$/.test(id):!/^demo-[a-zA-Z0-9-]{1,80}$/.test(id))return false;
-   return !pickupRecords[scopeKey(id)]?.handed_at;
-  }).sort((a,b)=>{const x=Number(a.dataset.readyAt)||Number.MAX_SAFE_INTEGER,y=Number(b.dataset.readyAt)||Number.MAX_SAFE_INTEGER;return x-y;});
+   // 18.58.1 owner: «Готовые заказы пусть остаются». A handed-over order stays in Valmis (grey) for 30 min, then goes.
+   const h=pickupRecords[scopeKey(id)]?.handed_at;if(!h)return true;const t=Date.parse(h);return t>0&&Date.now()-t<PP18581_KEEP;
+  }).sort((a,b)=>{const ha=pp18581Handed(a),hb=pp18581Handed(b);if(ha||hb)return ha&&hb?hb-ha:(ha?1:-1);
+   const x=Number(a.dataset.readyAt)||Number.MAX_SAFE_INTEGER,y=Number(b.dataset.readyAt)||Number.MAX_SAFE_INTEGER;return x-y;});
  }
+ const PP18581_KEEP=30*60000;
+ function pp18581Handed(card){const h=pickupRecords[scopeKey(card.dataset.orderId||'')]?.handed_at;const t=h?Date.parse(h):0;return t>0?t:0;}
  function ensureWrap(){
   if(wrap&&wrap.isConnected)return wrap;
   const rows=$('pp158-pickup-rows');if(!rows)return null;
@@ -1913,7 +1917,7 @@ try{(function(){
  function renderCards(){
   queued=false;const box=ensureWrap();if(!box)return;
   const cards=waitingCards();
-  const sig=cards.map(c=>c.outerHTML).join('')+'|'+pickupConnected;
+  const sig=cards.map(c=>c.outerHTML).join('')+'|'+pickupConnected+'|'+cards.map(pp18581Handed).join(',');
   if(sig===lastSig&&box.childElementCount)return;lastSig=sig;
   if(!cards.length){box.innerHTML='<p class="pp1711-empty">'+(pickupConnected?'Kõik valmis tellimused on väljastatud.':'Valmis tellimusi pole.')+'</p>';return;}
   // 18.46.4: keep the copy of a card whose source did not change. Rebuilding every copy made all ready cards
@@ -1930,7 +1934,10 @@ try{(function(){
     copy.dataset.pp1711Id=card.dataset.orderId;copy.removeAttribute('data-order-id');copy.classList.add('pp1711-copy');
     copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
    }
-   const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',at>0&&Date.now()-at>=15*60000);
+   const ht=pp18581Handed(card);copy.hidden=false;
+   if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
+   else if(copy.dataset.pp18581Handed!==undefined)delete copy.dataset.pp18581Handed;
+   const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',!ht&&at>0&&Date.now()-at>=15*60000);
    list.push(copy);
   }
   for(const el of [...box.children])if(!list.includes(el))el.remove();
