@@ -49,7 +49,7 @@ return [
   ['Sessioon aegus','Vajuta punasel ribal <span class="k">Logi sisse</span>. Meelde jäetud seade logib ise uuesti sisse.'],
   ['Ekraan liiga väike/suur','Seaded → ekraani suurus (A− / A+).'],
  ],
- 'foot'=>'<b>NB:</b> Valmis, Üle antud, Otsas ja ooteaeg jäävad meie köögirakendusse, Peetri Pizza saidil need ei muutu. Peetri Pizzale lähevad ainult taignatellimus ja boonused.',
+ 'foot'=>'<b>NB:</b> Võta vastu, Valmis, Üle antud ja ooteaeg lähevad ise Peetri Pizza saidile, kui Halduskeskuses on „Tellimused saidile” ja „Ooteaeg saidile” sees. Kulleriga tellimuse Võta vastu kutsub Wolt kulleri; kus on oma kuller ja Wolt on väljas, võta see vastu Peetri paneelis. Otsas jääb meie rakendusse.',
 ],
 'ru'=>[
  'ex_h'=>'Примеры',
@@ -97,7 +97,7 @@ return [
   ['Sessioon aegus','Нажми <span class="k">Logi sisse</span> на красной полосе. Запомненный планшет войдёт сам.'],
   ['Экран слишком мелкий/крупный','Seaded → размер экрана (A− / A+).'],
  ],
- 'foot'=>'<b>Важно:</b> Valmis, Üle antud, Otsas и время ожидания хранятся в нашем кухонном приложении, на сайте Peetri Pizza они не меняются. В Peetri Pizza уходят только заказ теста и бонусы.',
+ 'foot'=>'<b>Важно:</b> Võta vastu, Valmis, Üle antud и время ожидания сами уходят на сайт Peetri Pizza, если в Halduskeskus включены «Tellimused saidile» и «Ooteaeg saidile». Võta vastu у курьерского заказа вызывает курьера Wolt; где свой курьер и Wolt выключен, принимай такой заказ в панели Peetri. Otsas остаётся в нашем приложении.',
 ],
 'en'=>[
  'ex_h'=>'Examples',
@@ -145,6 +145,6 @@ return [
   ['Sessioon aegus','Tap <span class="k">Logi sisse</span> on the red bar. A remembered tablet logs in by itself.'],
   ['Screen too small/big','Seaded → screen size (A− / A+).'],
  ],
- 'foot'=>'<b>Note:</b> Valmis, Üle antud, Otsas and waiting time stay in our kitchen app, they do not change on the Peetri Pizza site. Only the dough order and bonuses go to Peetri Pizza.',
+ 'foot'=>'<b>Note:</b> Võta vastu, Valmis, Üle antud and waiting time go to the Peetri Pizza site by themselves when „Tellimused saidile” and „Ooteaeg saidile” are on in Halduskeskus. Võta vastu on a courier order calls a Wolt courier; where the pizzeria has its own courier and Wolt is off, accept that order in the Peetri panel. Otsas stays in our app.',
 ],
 ];

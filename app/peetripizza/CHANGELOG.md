@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.62.0 — 2026-12-07 (no more «only in the kitchen» reminders when statuses go to the site)
+Owner picked «4» (and: «Wolt доставка является основной, и только в некоторых точках есть свой курьер, и это они выбирают сами»). With «Tellimused saidile» ON, Võta vastu / Valmis / Üle antud really reach peetripizza.ee, so the old reminders were false.
+- `dashboard.php` adds `html.pp1862-site` only when this pizzeria's `status` switch is ON (read server-side, no flash). New `assets/site-notes-v1862.css` then hides the card chip «KÖÖGI OLEK · EI JÕUA KLIENDINI», «Valmis ainult köögis» on ready cards and the Väljastus note «Kliendi Peetri Pizza staatus ei muutu». Hidden, not removed. Switch OFF = as before.
+- Köögi juhend footnote (ET/RU/EN) now says what really goes to the site, and that a courier order is accepted in the Peetri panel only where the pizzeria has its own courier and Wolt is off. Seaded → «Peetri Pizza sait» subtitle no longer says «proovirežiim».
+- Unchanged: the toasts that say «tee see Peetri paneelis» appear only when the site really did not take it (incl. own-courier points with Wolt OFF).
+
 ## 18.61.0 — 2026-12-07 (Omaniku keskus «вау»: more information, all settings, new look)
 Owner: «Omaniku keskus сделай вау … Больше настроек больше информации и дизайн». Base: 18.60.0.
 - `omanik.php` rewritten view by view (same login, same 30-day phone, same actions, same `?v=` keys). Tabs: **Täna** (was Punktid), **Aruanne**, **Seaded** (was Pitseeriad).

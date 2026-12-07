@@ -75,7 +75,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span>
       <span class="body">
         <strong>Peetri Pizza sait</strong>
-        <small>Mida „Võta vastu” ja „Valmis” saidile saadaks (proovirežiim)</small>
+        <small>Mis läks Peetri saidile ja lülitid</small>
       </span>
       <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
