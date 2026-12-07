@@ -7,6 +7,13 @@ Owner picked «3» (печать без Chrome): Chrome updated, restarted witho
 - Same ticket as before: whoever sends a ticket to the queue (tablet «Prindi», «Võta vastu» auto ticket, test print, Päeva kokkuvõte) now also sends the finished HTML (`PPPrint169.html` / `PP18470Day.html`), max 100 kB, kept only as long as the ticket data (printed or 30 min). `print-queue-v1822.php` POST limit 32 → 128 kB.
 - Chrome stays as the fallback: while the agent answers (seen ≤ 20 s), the Chrome kitchen page («See arvuti on köögi printer») only takes tickets without HTML or tickets the agent failed on (agent reports failure → back to the queue, marked `agent_failed`). If the agent is silent, Chrome prints everything as before. «Köögi arvuti on ühenduses» / printer bar count the agent as the kitchen computer (`station_seen_ago` = the newer of both). While the agent answers, every device — also the kitchen PC page — sends its tickets to the queue instead of opening the print dialog (`window.PP1862.on()`, checked every 30 s).
 - Nothing is sent to peetripizza.ee. Tests not run (owner's standing rule).
+## 18.62.0 — 2026-12-07 (Köögi juhend for Pappa Pizza with Pappa's own pizzas)
+Owner picked «5»: the staff sheet of a Pappa Pizza point still showed Peetri pizza names (18.49 used placeholder names Hawaii/Kana/Vegetariana). Base: 18.61.0.
+- New `juhend-pappa-v1862.php` (fixed strings): pizza examples use pizzas from the Pappa menu on pappapizza.ee — Margherita, Pepperoni, Quattro Stagioni (− šampinjonid), Mexicana, Fitlap Pizza kanaga, Gluteenivaba Margherita — with matching ET/RU/EN explanations.
+- For Pappa the help table and footer say «official order panel» / «site» instead of «Peetri Pizza». The dough line keeps «Saada Peetri Pizzale» (that is the real button, dough comes from Peetri).
+- Footer (both brands) was outdated since 18.57: it said statuses never reach the site. Now: whether Võta vastu, Valmis, Üle antud and waiting time go to the site is set by the owner switches (Robinsoni OS → Seaded).
+- Owner: «Papa pizza основные цвета красные не зеленые» → new `assets/juhend-pappa-v1862.css` (Pappa only): buttons, step numbers, frames, block backgrounds, VALMIS time, Prindi/language text in Pappa red and warm neutrals. «+ Juust» stays green as on the kitchen card.
+- Logo, red header and `?brand=pappa` from 18.49 unchanged. Peetri pizza examples unchanged.
 
 ## 18.61.0 — 2026-12-07 (Omaniku keskus «вау»: more information, all settings, new look)
 Owner: «Omaniku keskus сделай вау … Больше настроек больше информации и дизайн». Base: 18.60.0.
