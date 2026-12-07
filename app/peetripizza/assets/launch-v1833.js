@@ -75,7 +75,15 @@
   // Quiet: the kitchen never waits for this and never sees an error from it.
   setTimeout(()=>{
    try{fetch('api/official-status-gateway-v1768.php',{method:'POST',credentials:'same-origin',cache:'no-store',
-    headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)}).catch(()=>{});}catch(_){}
+    headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)})
+     // v18.53: when "Tellimused saidile" is ON, tell the kitchen if the site did NOT get it (never when OFF).
+     .then(r=>r.json()).then(j=>{
+      if(!j||!j.site_sending||j.ok)return;
+      const n=number?' #'+number:'';
+      if(j.error==='delivery_manual')say('Kulleriga tellimus'+n+': kinnita ka Peetri paneelis.');
+      else if(j.error==='status_conflict')return;
+      else say('Peetri saidile ei läinud'+n+'. Tee see Peetri paneelis.');
+     }).catch(()=>{});}catch(_){}
   },400);
  }
 

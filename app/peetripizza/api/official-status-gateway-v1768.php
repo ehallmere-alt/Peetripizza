@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__).'/auth/bootstrap.php';
 require_once __DIR__.'/official-order-preflight-v1768.php';
+require_once dirname(__DIR__).'/auth/official-v1843.php';
 
 const PP1768_OFFICIAL_WRITES = false;
 
@@ -24,6 +25,7 @@ function respond68(int $code,array $data): never {
         pp1833_journal($GLOBALS['pp1833_ctx'],$code,$data);
         unset($GLOBALS['pp1833_ctx']);
     }
+    if (array_key_exists('pp1853_switch',$GLOBALS)) $data['site_sending']=(bool)$GLOBALS['pp1853_switch'];
     http_response_code($code);
     echo json_encode(
         $data,
@@ -170,6 +172,9 @@ $branchId=is_array($branch)
 
 session_write_close();
 
+// v18.53: per-pizzeria switch 'status' (Halduskeskus → Peetri Pizza sait). OFF by default.
+$GLOBALS['pp1853_switch']=$branchId>0 && pp1843_switches($branchId)['status'];
+
 if ($branchId>0 && is_string($localId) && in_array($action,['confirm','ready'],true)) {
     $GLOBALS['pp1833_ctx']=['branch'=>$branchId,'action'=>$action,'number'=>$number,'wait'=>is_int($waitTime)?$waitTime:null];
 }
@@ -248,9 +253,10 @@ function officialPut68(
     string $secureId,
     string $action,
     ?int $waitTime,
-    string $token
+    string $token,
+    bool $allowed=false
 ): array {
-    if (!PP1768_OFFICIAL_WRITES) {
+    if (!$allowed) {
         throw new RuntimeException('writes_disabled');
     }
 
@@ -413,7 +419,25 @@ try {
         throw new RuntimeException('secure_id_missing');
     }
 
-    if (!PP1768_OFFICIAL_WRITES) {
+    // v18.53: real write only when the 'status' switch is ON and the order is kaasa (takeaway).
+    // Kuller orders: the official panel also sends courier and delivery time, which we do not know → panel by hand.
+    $pp1853_live=PP1768_OFFICIAL_WRITES || !empty($GLOBALS['pp1853_switch']);
+    if ($pp1853_live && ($preflight['serving']??'')!=='takeaway') {
+        respond68(409,[
+            'ok'=>false,
+            'error'=>'delivery_manual',
+            'official_write'=>false
+        ]);
+    }
+    if ($pp1853_live && $action==='confirm' && (!is_int($waitTime) || $waitTime<5 || $waitTime>180)) {
+        respond68(422,[
+            'ok'=>false,
+            'error'=>'invalid_wait_time',
+            'official_write'=>false
+        ]);
+    }
+
+    if (!$pp1853_live) {
         // PP1768_GATEWAY_AUDIT_V1
         // No order IDs, secure IDs or customer data.
         $log=dirname(__DIR__).
@@ -450,7 +474,8 @@ try {
     $write=officialPut68(
         $secure,$action,
         $action==='confirm'?$waitTime:null,
-        $token
+        $token,
+        $pp1853_live
     );
 
     if (!$write['accepted']) {
@@ -483,6 +508,7 @@ try {
 
     respond68($verified?200:202,[
         'ok'=>$verified,
+        'error'=>$verified?null:'not_verified',
         'mode'=>'LIVE',
         'official_write'=>true,
         'verified'=>$verified,
