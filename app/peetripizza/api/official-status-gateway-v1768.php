@@ -52,7 +52,9 @@ function pp1833_journal(array $ctx,int $code,array $data): void {
         'wait'=>is_int($wait)?$wait:null,
         'request'=>$action==='confirm'
             ? 'PUT /api/orders/{secure_id}/confirmed'.(is_int($wait)?' {"waitTime":'.$wait.'}':'')
-            : ($action==='complete'?'PUT /api/orders/{secure_id}/completed':'PUT /api/orders/{secure_id}/ready'),
+            : ($action==='complete'
+                ?((isset($GLOBALS['pp1833_serving'])&&stripos((string)$GLOBALS['pp1833_serving'],'deliver')!==false)?'PUT /api/orders/{secure_id}/inDelivery':'PUT /api/orders/{secure_id}/completed')
+                :'PUT /api/orders/{secure_id}/ready'),
         'site_status'=>isset($GLOBALS['pp1833_site_status'])?substr((string)$GLOBALS['pp1833_site_status'],0,24):null,
         'serving'=>isset($GLOBALS['pp1833_serving'])?substr((string)$GLOBALS['pp1833_serving'],0,16):null,
         'http'=>$code,
@@ -254,7 +256,9 @@ function officialPut68(
     string $action,
     ?int $waitTime,
     string $token,
-    bool $allowed=false
+    bool $allowed=false,
+    bool $inDelivery=false,
+    ?string $woltPromiseId=null
 ): array {
     if (!$allowed) {
         throw new RuntimeException('writes_disabled');
@@ -268,7 +272,7 @@ function officialPut68(
 
     $endpoint=$action==='confirm'
         ? 'confirmed'
-        : ($action==='complete'?'completed':'ready');
+        : ($action==='complete'?($inDelivery?'inDelivery':'completed'):'ready');
 
     $url='https://peetripizza.ee/api/orders/'.
         rawurlencode($secureId).'/'.$endpoint;
@@ -282,7 +286,10 @@ function officialPut68(
 
     if ($action==='confirm') {
         $headers[]='Content-Type: application/json';
-        $payload=json_encode(['waitTime'=>$waitTime]);
+        $body57=['waitTime'=>$waitTime];
+        // v18.57: kuller via Wolt Drive, same body as the official panel's confirmOrder.
+        if ($woltPromiseId!==null) $body57['woltShipmentPromiseId']=ctype_digit($woltPromiseId)?(int)$woltPromiseId:$woltPromiseId;
+        $payload=json_encode($body57);
     }
 
     $ch=curl_init($url);
@@ -327,6 +334,38 @@ function officialPut68(
             ? 'acknowledged'
             : 'rejected'
     ];
+}
+
+/*
+ * v18.57: Wolt Drive shipment promise, exactly like the official panel (getWoltShipmentPromise):
+ *   POST https://peetripizza.ee/api/orders/{secure_id}/wolt-shipment-promise {"cookingTime":N}  → {id, pickup, dropOff:{…}}
+ * Returns the promise id or null. Never logged (no ids, no addresses).
+ */
+function officialWoltPromise57(string $secureId,int $cookingTime,string $token): ?string {
+    if (!preg_match('/^[A-Za-z0-9_-]{1,256}$/D',$secureId)) return null;
+    $ch=curl_init('https://peetripizza.ee/api/orders/'.rawurlencode($secureId).'/wolt-shipment-promise');
+    curl_setopt_array($ch,[
+        CURLOPT_RETURNTRANSFER=>true,
+        CURLOPT_POST=>true,
+        CURLOPT_POSTFIELDS=>json_encode(['cookingTime'=>$cookingTime]),
+        CURLOPT_FOLLOWLOCATION=>false,
+        CURLOPT_CONNECTTIMEOUT=>5,
+        CURLOPT_TIMEOUT=>15,
+        CURLOPT_SSL_VERIFYPEER=>true,
+        CURLOPT_SSL_VERIFYHOST=>2,
+        CURLOPT_HTTPHEADER=>['Accept: application/json','Content-Type: application/json','X-Session-Id: '.$token],
+    ]);
+    $raw=curl_exec($ch);
+    $http=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);
+    $err=curl_errno($ch);
+    curl_close($ch);
+    if ($err||$http<200||$http>=300||!is_string($raw)||strlen($raw)>200000) return null;
+    $j=json_decode($raw,true);
+    if (!is_array($j)) return null;
+    $id=$j['id']??($j['data']['id']??null);
+    if (!is_scalar($id)) return null;
+    $id=(string)$id;
+    return preg_match('/^[A-Za-z0-9_-]{1,128}$/D',$id)?$id:null;
 }
 
 $lock=null;
@@ -420,9 +459,16 @@ try {
     }
 
     // v18.53: real write only when the 'status' switch is ON and the order is kaasa (takeaway).
-    // Kuller orders: the official panel also sends courier and delivery time, which we do not know → panel by hand.
+    // Kuller Võta vastu needs a courier: v18.57 Wolt Drive (switch 'wolt'), otherwise the Peetri panel by hand.
+    // v18.56.3: kuller Valmis (ready) and Üle antud (inDelivery) need no courier and are sent too.
     $pp1853_live=PP1768_OFFICIAL_WRITES || !empty($GLOBALS['pp1853_switch']);
-    if ($pp1853_live && ($preflight['serving']??'')!=='takeaway') {
+    // v18.57: kuller Võta vastu through Wolt Drive when the separate switch 'wolt' is ON and the pizzeria has Wolt Drive.
+    $pp1857_wolt=$pp1853_live && ($preflight['serving']??'')!=='takeaway' && $action==='confirm'
+        && $branchId>0 && pp1843_switches($branchId)['wolt'] && !empty($officialBranch['wolt_drive_available']);
+    if ($pp1857_wolt && is_int($waitTime) && $waitTime>60) {
+        respond68(409,['ok'=>false,'error'=>'wolt_over_60','official_write'=>false]);
+    }
+    if ($pp1853_live && ($preflight['serving']??'')!=='takeaway' && $action==='confirm' && !$pp1857_wolt) {
         respond68(409,[
             'ok'=>false,
             'error'=>'delivery_manual',
@@ -480,11 +526,21 @@ try {
         ]);
     }
 
+    $pp1857_promise=null;
+    if (!empty($pp1857_wolt)) {
+        $pp1857_promise=officialWoltPromise57($secure,(int)$waitTime,$token);
+        if ($pp1857_promise===null) {
+            respond68(409,['ok'=>false,'error'=>'wolt_unavailable','official_write'=>false]);
+        }
+    }
+
     $write=officialPut68(
         $secure,$action,
         $action==='confirm'?$waitTime:null,
         $token,
-        $pp1853_live
+        $pp1853_live,
+        ($preflight['proposed_status']??'')==='inDelivery',
+        $pp1857_promise
     );
 
     if (!$write['accepted']) {
@@ -506,8 +562,9 @@ try {
             if (
                 is_array($order) &&
                 ($order['secure_id']??null)===$secure &&
-                ($order['status']??null)
-                    ===$preflight['proposed_status']
+                (($order['status']??null)===$preflight['proposed_status']
+                 // v18.56.3: exact name of the "with courier" status is not seen yet → any move away from ready counts.
+                 || ($preflight['proposed_status']==='inDelivery' && is_string($order['status']??null) && $order['status']!=='ready'))
             ) {
                 $verified=true;
                 break;
