@@ -1,0 +1,14 @@
+/* Peetri Pizza v18.60 — «Keeldu tellimusest» */
+#orderDialog .pp1860-open{margin-left:8px;color:#8a1f17;border-color:#e9b8b3}
+#pp1860-decline{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 32px)}
+#pp1860-decline::backdrop{background:rgba(15,25,20,.45)}
+.pp1860-box{padding:20px 22px;display:grid;gap:10px}
+.pp1860-box h2{margin:0;font-size:20px}
+.pp1860-box label{font-weight:800;font-size:14px}
+.pp1860-box textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #cfdcd4;border-radius:12px;padding:10px}
+.pp1860-warn{margin:0;font-size:14px;color:#4f5f56}
+#pp1860-msg{margin:0;min-height:1.2em;color:#8a1f17;font-weight:700;font-size:14px}
+.pp1860-actions{display:flex;gap:10px;justify-content:flex-end}
+.pp1860-actions button{min-height:46px;padding:0 16px;border-radius:12px;font-weight:800;font-size:16px}
+.pp1860-go{background:#8a1f17;color:#fff;border:1px solid #8a1f17}
+.pp1860-go:disabled{opacity:.55}

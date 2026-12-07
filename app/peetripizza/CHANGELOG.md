@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.60.0 — 2026-12-07 (Keeldu tellimusest — refuse/cancel an order from our app)
+Owner picked «3» (cancel/refuse from our app, like the Peetri panel). From the official kitchen app's script: Refuse (new order) and Cancel (accepted) both call `PUT /api/orders/{secure_id}/cancelled {"comment":"…"}`; the reason is required, «the customer won't see this text — call them»; 409 = can no longer be cancelled.
+- Order details window (LIVE only): button «✕ Keeldu tellimusest» → small window with the reason (required, max 300) and the reminder to call the customer → `api/official-status-gateway-v1768.php` action `cancel` (site status sent / confirmed / ready → cancelled). The card disappears with the next LIVE update (cancelled orders are not shown).
+- Only when «Tellimused saidile» is ON; otherwise the window says to refuse in the Peetri panel (no dry run for a refusal). The reason is never written to our logs or the journal.
+- New files `assets/decline-v1860.js/.css`.
+
 ## 18.59.0 — 2026-12-07 (customer stars on finished cards)
 Owner: «Ещё клиенты могут ставить оценки» (photo of the official panel: Taste, Customer service, Ordering process). peetripizza.ee sends them in the order's `feedback` object (keys `taste`, `service`, `process`).
 - `api/live-normalize-v150.php`: new field `rating` = only the 1–5 numbers of `feedback` (no text), null when the customer did not rate.
