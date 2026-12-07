@@ -2669,11 +2669,11 @@ try{(function(){
    const dl=deadline(o),min=Math.ceil((dl-now)/60000);
    const late=dl<now;
    // v17.41: pre-order far ahead shows the day ("Täna"/"Homme") over the time; state for colours
-   const cr=Number(o.created),pre=!late&&o.deadlineSource==='official'&&cr>0&&dl-cr>=90*60000&&dl-now>=60*60000;
+   const cr=Number(o.created),sa=Number(o.startAt),pre=!late&&(o.preorder&&sa>0?now<sa:o.deadlineSource==='official'&&cr>0&&dl-cr>=90*60000&&dl-now>=60*60000); // v18.55: preorder waits for its start time
    const day=()=>{const a=new Date(dl),t=new Date(now);const d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime();const dd=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate()).getTime()-d0)/86400000);return dd<=0?'Täna':dd===1?'Homme':pad(a.getDate())+'.'+pad(a.getMonth()+1);};
    // v17.44 (owner): big = minutes left, small = ready time
    const l=late?'HILJA':pre?day():'JÄÄNUD';const a=late?'+'+Math.max(1,Math.floor((now-dl)/60000))+' min':pre?hm(dl):Math.max(1,min)+' min';
-   const b=late?'pidi '+hm(dl):pre?'':'valmis '+hm(dl);
+   const b=late?'pidi '+hm(dl):pre?(o.preorder&&sa>0?'alusta '+hm(sa):''):'valmis '+hm(dl);
    const st=late?'late':pre?'pre':min<=5?'soon':'ok';if(d.dataset.s!==st)d.dataset.s=st;
    const [L,B,S]=d.children;if(L.textContent!==l)L.textContent=l;if(B.textContent!==a)B.textContent=a;if(S.textContent!==b)S.textContent=b;
   }
@@ -2736,10 +2736,10 @@ try{(function(){
    if(card.classList.contains('pp1729-folded')!==folded.has(id))card.classList.toggle('pp1729-folded',folded.has(id));
    // 4
    const dl=Number(o.deadline),cr=Number(o.created);
-   const pre=o.deadlineSource==='official'&&dl>0&&cr>0&&dl-cr>=PRE&&o.status!=='done';
+   const pre=o.status!=='done'&&(o.preorder?dl>0:o.deadlineSource==='official'&&dl>0&&cr>0&&dl-cr>=PRE); // v18.55: timing=preorder from peetripizza.ee
    let p=card.querySelector(':scope>.pp1729-pre');
    if(pre&&!p){p=document.createElement('div');p.className='pp1729-pre';card.prepend(p);}
-   if(p){if(!pre)p.remove();else{const tx='ETTETELLIMUS';if(p.textContent!==tx)p.textContent=tx;}}
+   if(p){if(!pre)p.remove();else{const tx='ETTETELLIMUS · '+hm(dl);if(p.textContent!==tx)p.textContent=tx;}}
    // 2
    if(pm&&typeof pm.record==='function'){
     const foot=card.querySelector('.cardfoot');if(!foot)continue;
@@ -3368,7 +3368,7 @@ try{(function(){
    let prep=0;try{if(typeof minutes!=='undefined')prep=Number(minutes);}catch(_){} // Seaded → Valmistamisaeg
    if(!(prep>0))prep=Number(o.minutes);
    if(!(prep>0))prep=20;
-   const st=new Date(deadline(o)-prep*60000),hm=String(st.getHours()).padStart(2,'0')+':'+String(st.getMinutes()).padStart(2,'0');
+   const st=new Date(o.preorder&&Number(o.startAt)>0?Number(o.startAt):deadline(o)-prep*60000),hm=String(st.getHours()).padStart(2,'0')+':'+String(st.getMinutes()).padStart(2,'0');
    const name=(card.querySelector('.pp1733-name')||card.querySelector('.pp92-customer'))?.textContent?.trim()||'';
    const [L,B]=[due.children[0]?.textContent||'',due.children[1]?.textContent||''];
    const t=(L+' '+B).trim();

@@ -187,6 +187,10 @@ function pp150_clean_order(array $order): array {
     $minutes=$expected!==null?max(1,min(1440,(int)round(($expected-$created)/60000))):$estimated;
     $due=$expected??($created+$minutes*60000);
     $completed=pp150_epoch($order['time_completed']??$order['time_ready']??null);
+    // v18.55: pre-order (peetripizza.ee "timing":"preorder"). time_expected = when the customer comes;
+    // the official panel shows "start - ready" = time_expected minus estimated_minutes (e.g. 18:55 - 19:15).
+    $preorder=strtolower(trim((string)($order['timing']??'')))==='preorder'&&$expected!==null;
+    $startAt=$preorder?$expected-$estimated*60000:null;
     // v17.7: same number as the Peetri Pizza panel: YYMMDD-<daily number>, e.g. 261111-2.
     if(preg_match('/^\d{1,5}$/',$public)){$d=(new DateTimeImmutable('@'.intdiv((int)$created,1000)))->setTimezone(new DateTimeZone('Europe/Tallinn'));$number=$d->format('ymd').'-'.$public;}
     $comments='';
@@ -195,7 +199,7 @@ function pp150_clean_order(array $order): array {
     }
     return ['id'=>$id,'number'=>substr($number,0,24),'status'=>$status,
         'items'=>pp150_items($order),'amount'=>max(0,(float)($order['total_amount']??$order['amount']??0)),
-        'created'=>$created,'minutes'=>$minutes,'deadline'=>$due,'deadlineSource'=>$expected!==null?'official':'estimated',
+        'created'=>$created,'minutes'=>$minutes,'deadline'=>$due,'deadlineSource'=>$expected!==null?'official':'estimated','preorder'=>$preorder,'startAt'=>$startAt,
         'serving'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')?'delivery':'takeAway',
         // v17.7: eaten in the pizzeria -> no box needed.
         'dineIn'=>(bool)preg_match('/dine|eat.?in|here|kohapeal|restaurant|table|in.?house|on.?site/i',pp150_text($order['serving']??$order['delivery_type']??'',60)),

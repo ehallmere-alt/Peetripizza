@@ -41,7 +41,7 @@
    let prep=0;try{if(typeof minutes!=='undefined')prep=Number(minutes);}catch(_){} // Seaded → Valmistamisaeg
    if(!(prep>0))prep=Number(o.minutes);
    if(!(prep>0))prep=20;
-   const st=new Date(deadline(o)-prep*60000),hm=String(st.getHours()).padStart(2,'0')+':'+String(st.getMinutes()).padStart(2,'0');
+   const st=new Date(o.preorder&&Number(o.startAt)>0?Number(o.startAt):deadline(o)-prep*60000),hm=String(st.getHours()).padStart(2,'0')+':'+String(st.getMinutes()).padStart(2,'0');
    const name=(card.querySelector('.pp1733-name')||card.querySelector('.pp92-customer'))?.textContent?.trim()||'';
    const [L,B]=[due.children[0]?.textContent||'',due.children[1]?.textContent||''];
    const t=(L+' '+B).trim();
