@@ -17,10 +17,10 @@ function pp1843_dir(): string {return dirname(__DIR__).'/private_data';}
 function pp1843_switches(int $loc): array {
     $f=pp1843_dir().'/official-switch-v1843-'.$loc.'.json';
     $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
-    return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true,'wait'=>is_array($j)&&($j['wait']??false)===true,'status'=>is_array($j)&&($j['status']??false)===true];
+    return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true,'wait'=>is_array($j)&&($j['wait']??false)===true,'status'=>is_array($j)&&($j['status']??false)===true,'wolt'=>is_array($j)&&($j['wolt']??false)===true];
 }
 function pp1843_set_switch(int $loc,string $what,bool $on): bool {
-    if($loc<1||!in_array($what,['dough','bonus','wait','status'],true))return false;
+    if($loc<1||!in_array($what,['dough','bonus','wait','status','wolt'],true))return false;
     $dir=pp1843_dir();
     if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $lock=@fopen($dir.'/official-switch-v1843-'.$loc.'.lock','c');
