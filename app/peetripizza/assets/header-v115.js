@@ -2,7 +2,7 @@
 (()=>{'use strict';
  const select=document.getElementById('pp114-wait-select');if(!select)return;
  const csrf=document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
- const values=['15','20','30','45','60'];let latest=null, saving=false;
+ const values=['15','20','30','40','50','60'];let latest=null, saving=false;
  const label=document.createElement('span');label.id='pp115-wait-status';label.setAttribute('role','status');label.style.cssText='font-size:11px;color:#54715c;margin-left:4px';select.parentElement.appendChild(label);
  function update(value){if(!values.includes(String(value)))return;latest=String(value);if(!saving)select.value=latest;document.dispatchEvent(new CustomEvent('peetri:wait-time-change',{detail:{minutes:Number(latest),scope:'pizzeria'}}));}
  async function load(){if(saving)return;try{const r=await fetch('api/wait-time.php',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(!r.ok||!d.ok)throw Error('server');update(d.minutes);label.textContent='';}catch(_){label.textContent='Ühendus puudub';}}

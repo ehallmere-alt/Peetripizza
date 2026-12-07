@@ -17,7 +17,7 @@ $file=$dir.'/wait-'.$id.'.json';
 $record=['minutes'=>20,'updated_at'=>null];
 if(is_file($file)){
  $json=json_decode((string)@file_get_contents($file),true);
- if(is_array($json)&&in_array($json['minutes']??null,[15,20,30,45,60],true))$record=$json;
+ if(is_array($json)&&in_array($json['minutes']??null,[15,20,30,40,50,60],true))$record=$json;
 }
 if($_SERVER['REQUEST_METHOD']==='GET')out(200,['ok'=>true]+$record);
 if($_SERVER['REQUEST_METHOD']!=='POST')out(405,['ok'=>false,'error'=>'method_not_allowed']);
@@ -25,7 +25,7 @@ if(!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))out(403,['ok'=>fa
 if((int)($_SERVER['CONTENT_LENGTH']??0)>1024)out(413,['ok'=>false,'error'=>'too_large']);
 $input=json_decode((string)file_get_contents('php://input'),true);
 $minutes=$input['minutes']??null;
-if(!is_int($minutes)||!in_array($minutes,[15,20,30,45,60],true))out(422,['ok'=>false,'error'=>'invalid_minutes']);
+if(!is_int($minutes)||!in_array($minutes,[15,20,30,40,50,60],true))out(422,['ok'=>false,'error'=>'invalid_minutes']);
 $record=['minutes'=>$minutes,'updated_at'=>date(DATE_ATOM)];
 $tmp=@tempnam($dir,'wait-tmp-');
 if(!$tmp||@file_put_contents($tmp,json_encode($record,JSON_UNESCAPED_UNICODE))===false||!@rename($tmp,$file)){

@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.52.1 — 2026-12-07 (Ooteaeg choices = Peetri site choices)
+Owner after turning «Ooteaeg saidile» on: «На 40 и 50 не меняет». The journal showed 30/60/20 «sent» (site answered 2xx), 45 «not_on_site»: our header had 15/20/30/45/60, the site has 10/15/20/30/40/50/60/70/80/90.
+- Ooteaeg in the header is now 15, 20, 30, 40, 50, 60 (45 removed, 40 and 50 added) — every choice also exists on peetripizza.ee. Same list in `dashboard.php` (#pp114-wait-select), `assets/header-v115.js`, `assets/app-b-v1767.js` (same section), `api/wait-time.php`. A saved 45 falls back to 20.
+- Busy hint (ops-v1718) suggests 40 instead of 45 at 10+ orders.
+
 ## 18.52.0 — 2026-12-07 (Ooteaeg → peetripizza.ee, behind a switch)
 Owner: «Ooteaeg на сайт Peetri». Base: 18.51.0. Board, cards and printing not changed.
 - Request captured 07.12 in the owner's Chrome from the official kitchen app (www.peetripizza.ee/app): `PUT /api/pizzeria {"wait_time_minutes":N}` with `X-Session-Id`, 20 → 30 → 20 both 200. The official app only offers 10, 15, 20, 30, 40, 50, 60, 70, 80, 90.
