@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.58.0 — 2026-12-07 (Ettetellimus: start window instead of the orange line)
+Owner: «спокойную оранжевую не надо, когда всплывает там надо нажать начать делать». Base: 18.57.0.
+- `assets/preorder-v1856.js/.css`: the orange «ALUSTA NÜÜD» line on the card is gone. At the start time a window appears over the board: «ETTETELLIMUS · name · #N · Aeg alustada · valmis 19:15» with one big button «Alusta valmistamist». Sound when it appears and again every 30 s until the button is pressed (quiet on the night screen). Pressed = remembered per tablet (localStorage `pp1856-ack`), it does not come back after a reload. Several pre-orders: one window after another, earliest first. No animation.
+- Valmis stays locked until the start time (18.56.0), unchanged.
+
 ## 18.57.0 — 2026-12-07 (kuller orders to peetripizza.ee: Valmis, «Üle antud», Võta vastu with Wolt Drive)
 Owner: «Сделай чтобы уже все уходило», then «Пока только Wolt». From the official kitchen app's script: kuller Võta vastu = getWoltShipmentPromise `POST /api/orders/{id}/wolt-shipment-promise {"cookingTime":N}` → `PUT /api/orders/{id}/confirmed {"waitTime":N,"woltShipmentPromiseId":…}` (own couriers would need `courierId` + `deliveryTime`, not used by Kolde).
 - With «Tellimused saidile» ON: kuller **Valmis** → `ready`; kuller **«Üle antud»** (handed to the courier) → `PUT /api/orders/{id}/inDelivery` (official markOrderInDelivery). Kaasa unchanged (`completed`). After inDelivery any move away from `ready` counts as confirmed (exact status name not seen yet).
