@@ -218,10 +218,12 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
 
  <?php elseif($view==='aruanne'):
   $pk=(string)($_GET['p']??'7');[$from,$to,$pfrom,$pto,$plabel,$pk]=pp1861_period($pk);
-  $S=pp1861_empty();$P=pp1861_empty();$perPt=[];$brandDays=[];$R=[];$Rp=[];
+  $S=pp1861_empty();$P=pp1861_empty();$perPt=[];$brandDays=[];$R=[];$RR=[];$REV=[];
   foreach($pts as $id=>$p){$x=pp1861_sum($p['days'],$from,$to);$y=pp1861_sum($p['days'],$pfrom,$pto);$S=pp1861_merge($S,$x);$P=pp1861_merge($P,$y);$perPt[$id]=[$x,$y];
    $br=pp1848_brand($id);foreach($x['days'] as $d=>$v)$brandDays[$br][$d]=($brandDays[$br][$d]??0)+$v['m'];
-   $R=array_merge($R,array_values(pp1861_ratings($id)));}
+   $Ri=pp1861_ratings($id);$RR[$id]=$Ri;$R=array_merge($R,array_values($Ri));
+   foreach(pp1861_reviews($Ri,$from,$to,12) as $rv){$rv['id']=$id;$REV[]=$rv;}}
+  usort($REV,static fn($a,$b)=>[$b['d'],$b['at']]<=>[$a['d'],$a['at']]);$REV=array_slice($REV,0,12);
   $stars=pp1861_stars($R,$from,$to);$starsP=pp1861_stars($R,$pfrom,$pto);
   $daysList=[];for($d=new DateTimeImmutable($from,$tz);$d->format('Y-m-d')<$to&&$d<=$nowT;$d=$d->modify('+1 day'))$daysList[]=$d->format('Y-m-d');
   $series=[];foreach(PP1848_BRANDS as $bk=>$_)if(isset($brandDays[$bk]))$series[$bk]=$brandDays[$bk];if(!$series)$series=['peetri'=>[]];
@@ -265,8 +267,20 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
      <dl class="stars3"><div><dt>Maitse</dt><dd><?= $stars['taste']!==null?$e(number_format($stars['taste'],1,',','')):'—' ?></dd></div><div><dt>Teenindus</dt><dd><?= $stars['service']!==null?$e(number_format($stars['service'],1,',','')):'—' ?></dd></div><div><dt>Tellimine</dt><dd><?= $stars['process']!==null?$e(number_format($stars['process'],1,',','')):'—' ?></dd></div></dl>
      <ul class="dist"><?php for($s5=5;$s5>=1;$s5--): ?><li><span><?= $s5 ?> ★</span><?= pp1861_hbar($stars['dist'][$s5]*100/$mx,'gold') ?><b><?= $stars['dist'][$s5] ?></b></li><?php endfor; ?></ul>
     <?php else: ?><p class="empty">Hindeid pole veel. Need tulevad peetripizza.ee lehelt, kui klient annab tärnid. Kogume alates versioonist 18.61.</p><?php endif; ?>
+    <?php if(count($RR)>1&&$stars): ?><ul class="perpt"><?php foreach($RR as $rid=>$Ri): $sx=pp1861_stars($Ri,$from,$to); ?><li><span><?= $e($nameOf($rid)) ?><?= $brandChip($rid) ?></span><b><?= $sx?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($sx['avg'],1,',','')):'—' ?></b><small><?= $sx?$sx['n'].' hinnangut':'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>
    </section>
   </div>
+
+  <?php if($REV): ?>
+  <section class="panel wide">
+   <header><h2>Viimased hinnangud</h2><p>Kliendi enda sõnad, kui ta kirjutas</p></header>
+   <ul class="reviews"><?php foreach($REV as $rv): $dt=new DateTimeImmutable($rv['d'].' 12:00',$tz);$tm=$rv['at']?(new DateTimeImmutable('@'.intdiv($rv['at'],1000)))->setTimezone($tz)->format('H:i'):''; ?>
+    <li><div class="rh"><span class="star big" aria-hidden="true"><?= str_repeat('★',(int)round($rv['avg'])) ?><i><?= str_repeat('★',max(0,5-(int)round($rv['avg']))) ?></i></span><b><?= $e(number_format($rv['avg'],1,',','')) ?></b><span class="who"><?= $e($nameOf($rv['id'])) ?></span><span class="when"><?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n').($tm?' '.$tm:'').($rv['n']!==''?', #'.$rv['n']:'')) ?></span></div>
+     <?php if($rv['c']!==''): ?><p class="rc">„<?= $e($rv['c']) ?>”</p><?php endif; ?>
+     <small><?= $e(implode(', ',array_filter([$rv['t']!==null?'Maitse '.number_format((float)$rv['t'],1,',',''):'',$rv['s']!==null?'Teenindus '.number_format((float)$rv['s'],1,',',''):'',$rv['p']!==null?'Tellimine '.number_format((float)$rv['p'],1,',',''):'']))) ?></small></li>
+   <?php endforeach; ?></ul>
+  </section>
+  <?php endif; ?>
 
   <section class="panel wide">
    <header><h2>Mida müüdi</h2><p>Kõige rohkem tellitud tooted, tükki</p></header>
@@ -279,14 +293,15 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
   <section class="panel wide">
    <header><h2>Pitseeriad</h2><p><?= $e($plabel) ?></p></header>
    <div class="tablewrap"><table class="report">
-    <thead><tr><th>Pitseeria</th><th>Käive</th><th>Tellimusi</th><th>Keskmine</th><th>Valmistamine</th><th>Hilinenud</th></tr></thead><tbody>
+    <thead><tr><th>Pitseeria</th><th>Käive</th><th>Tellimusi</th><th>Keskmine</th><th>Valmistamine</th><th>Hilinenud</th><th>Hinne</th></tr></thead><tbody>
     <?php uasort($perPt,static fn($a,$b)=>$b[0]['m']<=>$a[0]['m']);foreach($perPt as $id=>[$x,$y]): ?>
      <tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></th>
       <td data-l="Käive"><?= $e(pp1861_eur($x['m'])) ?> <?= pp1861_delta($x['m'],$y['m']) ?></td>
       <td data-l="Tellimusi"><?= (int)$x['n'] ?></td>
       <td data-l="Keskmine"><?= $x['mn']?$e(pp1861_eur((int)round($x['m']/$x['mn']))):'—' ?></td>
       <td data-l="Valmistamine"><?= $x['pn']?$e(number_format($x['ps']/$x['pn'],1,',','')).' min':'—' ?></td>
-      <td data-l="Hilinenud"><?= $x['dl']?(int)$x['late'].' / '.(int)$x['dl']:'—' ?></td></tr>
+      <td data-l="Hilinenud"><?= $x['dl']?(int)$x['late'].' / '.(int)$x['dl']:'—' ?></td>
+      <?php $sx=pp1861_stars($RR[$id]??[],$from,$to); ?><td data-l="Hinne"><?= $sx?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($sx['avg'],1,',','')).' <small class="muted">('.$sx['n'].')</small>':'—' ?></td></tr>
     <?php endforeach; ?>
     </tbody></table></div>
   </section>

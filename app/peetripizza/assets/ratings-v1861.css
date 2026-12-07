@@ -1,0 +1,28 @@
+/* Peetri Pizza v18.61 — Statistika: «Klientide hinded» block (assets/ratings-v1861.js). Inside #pp1800-dashboard only. No animation. */
+#pp1800-dashboard #pp1861-ratings{margin-top:16px}
+#pp1800-dashboard #pp1861-ratings h5{font-size:15px;font-weight:800;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--sp-line)}
+#pp1800-dashboard #pp1861-ratings .r-empty{color:var(--sp-muted);margin:0}
+#pp1800-dashboard #pp1861-ratings .r-top{display:grid;grid-template-columns:auto 1fr 1.1fr;gap:18px;align-items:center}
+#pp1800-dashboard #pp1861-ratings .r-big{display:flex;flex-direction:column;gap:2px;min-width:120px}
+#pp1800-dashboard #pp1861-ratings .r-big>b{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.02em}
+#pp1800-dashboard #pp1861-ratings .r-big small{color:var(--sp-muted)}
+#pp1800-dashboard #pp1861-ratings .r-st{color:#c98a12;font-size:17px;letter-spacing:1px}
+#pp1800-dashboard #pp1861-ratings .r-st i{font-style:normal;color:#dfe5e0}
+#pp1800-dashboard #pp1861-ratings .r-three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pp1800-dashboard #pp1861-ratings .r-three div{background:var(--sp-bg);border-radius:12px;padding:10px 12px}
+#pp1800-dashboard #pp1861-ratings .r-three small{display:block;color:var(--sp-muted);font-size:13px}
+#pp1800-dashboard #pp1861-ratings .r-three b{font-size:22px;font-weight:900}
+#pp1800-dashboard #pp1861-ratings .r-dist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#pp1800-dashboard #pp1861-ratings .r-dist li{display:grid;grid-template-columns:34px 1fr 30px;gap:8px;align-items:center;font-size:13px}
+#pp1800-dashboard #pp1861-ratings .r-dist i{display:block;height:10px;background:#f0f3f1;border-radius:0 4px 4px 0}
+#pp1800-dashboard #pp1861-ratings .r-dist em{display:block;height:100%;background:#c98a12;border-radius:0 4px 4px 0}
+#pp1800-dashboard #pp1861-ratings .r-dist b{text-align:right}
+#pp1800-dashboard #pp1861-ratings .r-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#pp1800-dashboard #pp1861-ratings .r-list li{padding:10px 0;border-top:1px solid var(--sp-line)}
+#pp1800-dashboard #pp1861-ratings .r-list li:first-child{border-top:0}
+#pp1800-dashboard #pp1861-ratings .r-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pp1800-dashboard #pp1861-ratings .r-h b{font-weight:900}
+#pp1800-dashboard #pp1861-ratings .r-h span:not(.r-st){color:var(--sp-muted);font-size:13px}
+#pp1800-dashboard #pp1861-ratings .r-c{margin:4px 0 2px;font-size:15px;line-height:1.4}
+#pp1800-dashboard #pp1861-ratings .r-list small{color:var(--sp-muted);font-size:12.5px}
+@media(max-width:760px){#pp1800-dashboard #pp1861-ratings .r-top{grid-template-columns:1fr}}

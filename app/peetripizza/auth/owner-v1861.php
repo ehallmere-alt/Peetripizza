@@ -24,9 +24,10 @@ function pp1861_ratings_capture(int $id,array $orders): void {
     foreach($orders as $o){
         if(!is_array($o)||!is_array($o['rating']??null))continue;
         $oid=(string)($o['id']??'');if(!preg_match('/^live-[a-f0-9]{24}$/D',$oid))continue;
-        $row=['d'=>(new DateTimeImmutable('@'.intdiv((int)($o['created']??time()*1000),1000)))->setTimezone($tz)->format('Y-m-d')];
+        $row=['d'=>(new DateTimeImmutable('@'.intdiv((int)($o['created']??time()*1000),1000)))->setTimezone($tz)->format('Y-m-d'),'at'=>(int)($o['created']??0),'n'=>substr((string)($o['number']??''),0,24)];
+        $txt=trim((string)($o['ratingText']??''));if($txt!=='')$row['c']=mb_substr($txt,0,400,'UTF-8');
         foreach(['taste'=>'t','service'=>'s','process'=>'p'] as $k=>$s){$v=$o['rating'][$k]??null;if(is_numeric($v)&&$v>=1&&$v<=5)$row[$s]=round((float)$v,1);}
-        if(count($row)>1)$new[$oid]=$row;
+        if(isset($row['t'])||isset($row['s'])||isset($row['p']))$new[$oid]=$row;
     }
     if(!$new)return;
     $have=pp1861_ratings($id);$changed=false;
@@ -221,4 +222,11 @@ function pp1861_split_svg(array $parts): string {
     foreach($parts as $c=>[$n,$lab]){if($n<=0)continue;$w=$avail*$n/$tot;
         $o.='<rect class="'.$c.'" x="'.round($x,1).'" width="'.round($w,1).'" height="22" data-tip="'.pp1861_e($lab.': '.$n.' tellimust').'"/>';$x+=$w+$gap;}
     return $o.'</svg>';
+}
+/** Newest reviews in [from,to): [{d,at,n,avg,t,s,p,c}], those with words first in time order. */
+function pp1861_reviews(array $ratings,string $from,string $to,int $max=10): array {
+    $o=[];foreach($ratings as $r){$d=(string)($r['d']??'');if($d<$from||$d>=$to)continue;$v=[];foreach(['t','s','p'] as $k)if(isset($r[$k]))$v[]=(float)$r[$k];if(!$v)continue;
+        $o[]=['d'=>$d,'at'=>(int)($r['at']??0),'n'=>(string)($r['n']??''),'avg'=>round(array_sum($v)/count($v),1),'t'=>$r['t']??null,'s'=>$r['s']??null,'p'=>$r['p']??null,'c'=>(string)($r['c']??'')];}
+    usort($o,static fn($a,$b)=>[$b['d'],$b['at']]<=>[$a['d'],$a['at']]);
+    return array_slice($o,0,$max);
 }

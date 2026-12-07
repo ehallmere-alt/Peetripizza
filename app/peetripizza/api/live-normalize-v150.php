@@ -216,7 +216,16 @@ function pp150_clean_order(array $order): array {
         'customerAddress'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')&&function_exists('pp_kitchen_customer_address')?pp_kitchen_customer_address($order):'',
         // v18.59: customer's stars from peetripizza.ee (feedback {taste,service,process}, 1-5). Numbers only, no text.
         'rating'=>pp1859_rating($order['feedback']??null),
+        // v18.61 (owner «добавь отзывы и оценки в статистику»): the customer's own review words, if the site sends any. Max 400 chars.
+        'ratingText'=>pp1861_feedback_text($order),
         'note'=>$comments,'preview'=>true];
+}
+function pp1861_feedback_text(array $order): string {
+    $f=$order['feedback']??null;$cands=[];
+    if(is_array($f))foreach(['comment','text','message','review','feedback','note','description'] as $k)$cands[]=$f[$k]??null;
+    foreach(['feedback_comment','feedbackComment','review_comment','review'] as $k)$cands[]=$order[$k]??null;
+    foreach($cands as $c)if(is_string($c)){$t=pp150_text($c,400);if($t!=='')return $t;}
+    return '';
 }
 function pp1859_rating(mixed $f): ?array {
     if(!is_array($f))return null;
