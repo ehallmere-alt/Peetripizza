@@ -64,6 +64,8 @@ try {
  // First occurrence wins; never merge conflicting rows for the same vendor identifier.
  // Dedup occurs before arrival notifications, internal status overlays and tracking snapshots.
  try { pp155_capture_live($id,$safe); } catch (Throwable $e) { /* Staff LIVE GET still works if tracking storage fails; share-link creation fails closed. */ }
+ // v18.61: keep customer stars (numbers only) for Omaniku keskus. Never breaks LIVE.
+ try { require_once dirname(__DIR__).'/auth/owner-v1861.php'; pp1861_ratings_capture((int)$id,$safe); } catch (Throwable $e) { /* owner stats only */ }
  echo json_encode(['ok'=>true,'mode'=>'live','read_only'=>true,'pizzeria'=>['id'=>$id,'name'=>(string)($loc['name']??'')],'orders'=>$safe,'duplicates_ignored'=>$duplicates,'updated_at'=>time()],JSON_UNESCAPED_UNICODE);
 
 } catch(DomainException $e){fail(401,'upstream_session_expired');
