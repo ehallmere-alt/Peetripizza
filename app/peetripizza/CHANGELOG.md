@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.52.0 — 2026-12-07 (Ooteaeg → peetripizza.ee, behind a switch)
+Owner: «Ooteaeg на сайт Peetri». Base: 18.51.0. Board, cards and printing not changed.
+- Request captured 07.12 in the owner's Chrome from the official kitchen app (www.peetripizza.ee/app): `PUT /api/pizzeria {"wait_time_minutes":N}` with `X-Session-Id`, 20 → 30 → 20 both 200. The official app only offers 10, 15, 20, 30, 40, 50, 60, 70, 80, 90.
+- `api/wait-time.php` saves locally as before, then `api/official-wait-v1852.php` sends the same request ONLY when this pizzeria's new switch `wait` is ON (`auth/official-v1843.php`, same switch file as dough/bonus, OFF by default). 45 min (not on the site) stays local. A failed send never undoes the local save.
+- Every change writes one line to the Peetri Pizza sait journal (action `wait`, result would_send / sent / rejected / not_on_site, no tokens, no customer data).
+- Halduskeskus → Peetri Pizza sait: new card «Ooteaeg saidile» with one button (Lülita sisse / välja), `api/official-wait-switch-v1852.php` (CSRF). Võta vastu / Valmis stay dry-run (PP1768_OFFICIAL_WRITES=false).
+
 ## 18.51.0 — 2026-12-07 (App icon 3.0)
 Owner: «сделаем иконку 3.0» (home-screen icon of the kitchen app). Board design not changed.
 - New icon: white Peetri Pizza wordmark, a short line and KÖÖK on the brand green (`assets/icon30-peetri-*-v1851.png`: 180 for iPhone/iPad, 192, 512, maskable 512 with the safe zone for round Android icons).
