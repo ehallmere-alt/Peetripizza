@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.47 — owner pack item 1: day summary.
+/* Peetri Pizza v18.47 — owner pack item 1: day summary. v18.50: logo (Peetri/Pappa), clearer sections, list of what was sold.
  * Statistika gets one line on top: today's orders, sales, average cooking time and late orders, and "Prindi päeva kokkuvõte"
  * which prints a short 58/80 mm ticket. On a tablet set to "Prindi köögi arvutis" the ticket goes to the kitchen computer
  * (print queue kind 'summary'); otherwise it prints here, the same silent way as order tickets.
@@ -16,6 +16,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const eur=c=>c===null||c===undefined?'—':(Number(c)/100).toLocaleString('et-EE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
  const tz={timeZone:'Europe/Tallinn'};
+ const brand=()=>document.querySelector('meta[name="pp-brand"]')?.content==='pappa'?'pappa':'peetri';
  let last=null,busy=false;
 
  function todayKey(){return new Intl.DateTimeFormat('en-CA',{...tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
@@ -23,7 +24,8 @@
   const r=j&&j.report||{};
   return {date:j&&j.from||todayKey(),label:label(),orders:Number(r.orders)||0,pizzas:Number(r.pizzas)||0,amount_cents:Number(r.amount_cents)||0,
    avg_check_cents:r.avg_check_cents==null?null:Number(r.avg_check_cents),prep_avg:r.prep_avg==null?null:Number(r.prep_avg),
-   late:Number(r.late)||0,with_deadline:Number(r.with_deadline)||0,k:Number(r.service?.k)||0,d:Number(r.service?.d)||0,h:Number(r.service?.h)||0};
+   late:Number(r.late)||0,with_deadline:Number(r.with_deadline)||0,k:Number(r.service?.k)||0,d:Number(r.service?.d)||0,h:Number(r.service?.h)||0,
+   brand:brand(),items:Object.entries(r.items||r.top||{}).map(([n,q])=>[String(n),Number(q)||0]).filter(x=>x[0]&&x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'et')).slice(0,40)};
  }
  async function load(){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
@@ -38,25 +40,36 @@
    'hilinenud '+(s.with_deadline?s.late+' / '+s.with_deadline:'—')].join(' · ');
  }
 
- /* the ticket */
+ /* the ticket (v18.50: logo, plain sections, what was sold) */
+ const logoUrl=b=>new URL('assets/receipt-logo-'+(b==='pappa'?'pappa':'peetri')+'-v1850.png?v=18.50.0',document.baseURI).href;
  function html(s){
   let width=80;try{const p=JSON.parse(localStorage.getItem('pp169-print-prefs:'+loc)||'{}');if(Number(p.width)===58)width=58;}catch(_){}
   const w=width===58?52:74;
+  const pappa=s.brand==='pappa';
   const [y,m,d]=String(s.date||todayKey()).split('-');
-  const wd=['pühapäev','esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev'][new Date(Number(y),Number(m)-1,Number(d)).getDay()]||'';
+  const wd=['Pühapäev','Esmaspäev','Teisipäev','Kolmapäev','Neljapäev','Reede','Laupäev'][new Date(Number(y),Number(m)-1,Number(d)).getDay()]||'';
   const now=new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date());
-  const row=(a,b)=>`<div class="r"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+  const row=(a,b,cls)=>`<div class="r${cls?' '+cls:''}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+  const head=t=>`<h3>${esc(t)}</h3>`;
+  const n=(v,one,many)=>v+' '+(v===1?one:many);
+  const items=Array.isArray(s.items)?s.items:[];
+  const sold=items.length?items.map(([nm,q])=>`<div class="i"><b>${esc(q)}×</b><span>${esc(nm)}</span></div>`).join(''):'<div class="c">Müüke pole.</div>';
+  const late=s.with_deadline?(s.late?n(s.late,'tellimus','tellimust')+' '+s.with_deadline+'-st':'Ei ühtegi'):'—';
   const css=`@page{margin:1mm 2mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:12px/1.3 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}`+
-   `main{width:${w}mm;margin:0 auto;padding:1mm 0}h1{font-size:15px;margin:0;text-align:center;letter-spacing:.04em}h2{font-size:13px;margin:1mm 0 0;text-align:center;font-weight:800}`+
-   `.c{text-align:center}.rule{border-top:1px dashed #000;margin:2mm 0}.r{display:flex;justify-content:space-between;gap:3mm;padding:.6mm 0}.r b{font-size:13px;white-space:nowrap}`+
-   `.big b{font-size:16px}.s{font-size:10px;text-align:center;margin-top:2mm}.end{text-align:center;margin-top:2mm}`;
+   `main{width:${w}mm;margin:0 auto;padding:1mm 0}.logo{display:block;margin:0 auto 1.5mm;width:${pappa?'20mm':'40mm'};height:auto}`+
+   `h1{font-size:16px;margin:0;text-align:center;letter-spacing:.05em;font-weight:900}h3{font-size:12px;margin:3mm 0 1mm;padding-bottom:.6mm;border-bottom:1.5px solid #000;letter-spacing:.06em;font-weight:900}`+
+   `.c{text-align:center}.pl{font-size:14px;font-weight:800;text-align:center;margin-top:.6mm}.r{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;padding:.5mm 0}.r b{font-size:13px;white-space:nowrap}`+
+   `.big b{font-size:17px}.i{display:flex;gap:2mm;padding:.4mm 0;align-items:baseline}.i b{flex:0 0 9mm;text-align:right;font-size:13px}.i span{flex:1;min-width:0;overflow-wrap:anywhere}`+
+   `.note{font-size:10px;margin-top:.4mm}.s{font-size:10px;text-align:center;margin-top:3mm}.end{text-align:center;margin-top:1.5mm}`;
   return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Päeva kokkuvõte ${esc(s.date)}</title><style>${css}</style></head><body><main>`+
-   `<h1>${document.querySelector('meta[name="pp-brand"]')?.content==='pappa'?'PAPPA PIZZA':'PEETRI PIZZA'}</h1><h2>PÄEVA KOKKUVÕTE</h2>`+(s.label?`<div class="c">${esc(s.label)}</div>`:'')+
-   `<div class="c">${esc(wd)} ${esc(d)}.${esc(m)}.${esc(y)} · prinditud ${esc(now)}</div><div class="rule"></div>`+
-   `<div class="big">${row('Tellimusi',s.orders)}${row('Käive',eur(s.orders?s.amount_cents:null))}</div>`+
-   row('Keskmine tšekk',eur(s.avg_check_cents))+row('Pitsasid',s.pizzas)+`<div class="rule"></div>`+
-   row('Kaasa',s.k)+row('Kuller',s.d)+row('Kohapeal',s.h)+`<div class="rule"></div>`+
-   row('Valmistamine (keskm.)',min(s.prep_avg))+row('Hilinenud',s.with_deadline?s.late+' / '+s.with_deadline:'—')+
+   `<img class="logo" src="${esc(logoUrl(s.brand))}" alt="${pappa?'Pappa Pizza':'Peetri Pizza'}">`+
+   `<h1>PÄEVA KOKKUVÕTE</h1>`+(s.label?`<div class="pl">${esc(s.label)}</div>`:'')+
+   `<div class="c">${esc(wd)} ${esc(d)}.${esc(m)}.${esc(y)}</div><div class="c note">Prinditud kell ${esc(now)}</div>`+
+   head('RAHA')+`<div class="big">${row('Käive',eur(s.orders?s.amount_cents:null))}</div>`+row('Tellimusi',s.orders)+row('Keskmine tellimus',eur(s.avg_check_cents))+
+   head('MIDA MÜÜDI')+row('Pitsasid kokku',s.pizzas)+sold+
+   head('KUIDAS TELLITI')+row('Kaasa',s.k)+row('Kuller',s.d)+row('Kohapeal',s.h)+
+   head('KÖÖK')+row('Valmimine keskmiselt',min(s.prep_avg))+row('Hiljaks jäi',late)+
+   `<div class="note">Valmimine = „Võta vastu“ kuni „Valmis“.</div>`+
    `<div class="s">Ainult meie köögirakenduse andmed.</div><div class="end">* * *</div></main></body></html>`;
  }
  function printLocal(s){
@@ -68,7 +81,11 @@
   const drop=()=>{try{frame.remove()}catch(_){}};
   try{w.document.open();w.document.write(html(s));w.document.close();
    try{w.addEventListener('afterprint',()=>setTimeout(drop,1500));}catch(_){}setTimeout(drop,120000);
-   setTimeout(()=>{try{w.focus();w.print()}catch(_){}},350);return true;}
+   // v18.50: print after the logo has loaded (max 3 s), so the ticket never comes out without it
+   let done=false;const go=()=>{if(done)return;done=true;setTimeout(()=>{try{w.focus();w.print()}catch(_){}},150);};
+   const img=w.document.querySelector('img.logo');
+   if(!img||img.complete)setTimeout(go,200);else{img.addEventListener('load',go,{once:true});img.addEventListener('error',()=>{try{img.remove()}catch(_){}go();},{once:true});setTimeout(go,3000);}
+   return true;}
   catch(_){drop();return false;}
  }
  async function sendToKitchenPc(s){

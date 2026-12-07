@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.50.0 — 2026-12-07 (Päeva kokkuvõte ticket: logo, clearer, what was sold)
+Owner: «Päeva kokkuvõte чек сделай понятнее, что было, и лого добавь». Base: 18.49.1. Board and order tickets not changed.
+- Logo on top: Peetri Pizza wordmark, or the Pappa Pizza logo for a Pappa point (`pp-brand`). Prepared black-and-white for the POS-58 thermal printer: `assets/receipt-logo-peetri-v1850.png`, `assets/receipt-logo-pappa-v1850.png`. The ticket waits for the logo (max 3 s) before printing; without it it still prints.
+- Plain sections: RAHA (Käive, Tellimusi, Keskmine tellimus), MIDA MÜÜDI (pizzas in total + every product with its count, most sold first, up to 40), KUIDAS TELLITI (Kaasa/Kuller/Kohapeal), KÖÖK (average Võta vastu→Valmis, «Hiljaks jäi 1 tellimus 20-st» instead of «1 / 20»).
+- `api/kitchen-analytics.php` also returns `items` (up to 40 products of the period; `top` stays 10 for Statistika). Product names are the ones the kitchen already syncs (no customer data).
+- Kitchen PC printing (print queue kind `summary`) carries the product list and the brand too (`api/print-queue-v1822.php`, names max 60 chars).
+
 ## 18.49.1 — 2026-12-07 (Gluteenivaba chip, Statistika icon)
 Owner: «плашка gluten vaba вылезает и кнопка статистики кривая». Base: 18.49.0. Board design not changed, no animations.
 - Gluteenivaba pizza chip: the word is in two lines ("GLUTEENI- / VABA", like "SUUR / TÄISTERA") at 10–10.5 px instead of 8.5 px on one line (`app-core-v141.js` card(), the summary pill still says "Gluteenivaba").
