@@ -39,10 +39,21 @@
        try{const comp=ctx.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=4;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
          const g=ctx.createGain();g.gain.value=1.9;comp.connect(g);g.connect(ctx.destination);bus=comp;}catch(_){bus=null;}}
      if(ctx.state==='running'){needsGesture=false;failed=false;update();return Promise.resolve(true)}
-     // Always call resume directly from gesture event when possible.
-     if(!activePromise){activePromise=ctx.resume().then(()=>{
-       needsGesture=ctx.state!=='running';failed=needsGesture;update();return !needsGesture;
-     }).catch(()=>{failed=true;needsGesture=true;update();return false}).finally(()=>{activePromise=null});}
+     // v18.46.5 (owner, iPhone: «звук … не нажимается»): call resume() on EVERY tap. Before, a resume() started outside a tap
+     // could stay pending forever on iOS, and every later tap just waited on it. Also play one silent sample inside the tap
+     // (iOS unlock) and, if the context stays "interrupted"/suspended, build a fresh one inside the same tap.
+     const kick=c=>{try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);}catch(_){}};
+     kick(ctx);
+     const first=ctx.resume();
+     activePromise=Promise.race([first.then(()=>ctx.state==='running'),new Promise(r=>setTimeout(()=>r(false),900))]).then(ok=>{
+       if(ok||ctx.state==='running')return true;
+       // still blocked: a fresh context (the tap is still the latest user action, iOS usually accepts it)
+       try{const old=ctx;ctx=new AudioCtor();ctx.onstatechange=()=>{needsGesture=ctx.state!=='running';update()};
+        try{const comp=ctx.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=4;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
+         const g=ctx.createGain();g.gain.value=1.9;comp.connect(g);g.connect(ctx.destination);bus=comp;}catch(_){bus=null;}
+        kick(ctx);try{old.close();}catch(_){}
+        return ctx.resume().then(()=>ctx.state==='running').catch(()=>false);}catch(_){return false}
+     }).then(ok=>{needsGesture=!ok;failed=!ok;update();return ok;}).catch(()=>{failed=true;needsGesture=true;update();return false}).finally(()=>{activePromise=null});
      update();return activePromise;
    }catch(_){failed=true;needsGesture=true;update();return Promise.resolve(false)}
  }

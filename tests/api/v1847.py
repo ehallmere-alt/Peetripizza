@@ -65,6 +65,18 @@ check('hidden pizzeria can not log in',c==200 and 'Vali seadistatud pitseeria' i
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'show','id':'65'})
 c,html,_=req({},'')
 check('"Näita jälle" brings it back',re.search(r'value="65"',html),'')
+# 18.48: brand per pizzeria (Peetri default, Pappa stored)
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'brand','id':'47','brand':'pappa'})
+ov=json.load(open(PD+'/owner-locations-v1847.json'))
+check('Pappa Pizza brand saved',ov.get('brands',{}).get('47')=='pappa',ov)
+c,html,_=req({},'')
+check('login tile of a Pappa point has its logo',re.search(r'data-brand="pappa"',html) and 'pappa-logo-96-v1848.png' in html,'')
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'brand','id':'47','brand':'nonsense'})
+ov=json.load(open(PD+'/owner-locations-v1847.json'))
+check('unknown brand ignored',ov.get('brands',{}).get('47')=='pappa',ov)
+c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'brand','id':'47','brand':'peetri'})
+ov=json.load(open(PD+'/owner-locations-v1847.json'))
+check('back to Peetri removes the brand',not ov.get('brands',{}),ov)
 # 18.47: the message after a change comes from a fixed list, free text in the address is not shown
 c,html,_=req(jar,'omanik.php?v=pitseeriad&ok='+urllib.parse.quote('Helista kohe 5555 5555'))
 check('free text in ?ok= is not shown',c==200 and 'Helista kohe' not in html,c)
@@ -74,6 +86,11 @@ check('known ?ok= code shows its fixed message',c==200 and 'Peidetud sisselogimi
 for lg,word in (('et','väike õhuke'),('ru','маленькая тонкая'),('en','small thin')):
     c,html,_=req({},'juhend.php?lang='+lg)
     check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'Gluteenivaba' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html and '− sibul' in html and 'Fit Lap Kanaga' in html,c)
+# 18.49: owner phone remembered 30 days; Pappa juhend
+c,html,_=req({},'juhend.php?brand=pappa')
+check('Pappa juhend: Pappa logo, no Peetri pizza names',c==200 and 'pappa-logo-96-v1848.png' in html and 'Fit Lap Kanaga' not in html and 'Mafioso' not in html,c)
+c,html,_=req({},'juhend.php')
+check('Peetri juhend unchanged',c==200 and 'Fit Lap Kanaga' in html and 'pappa-logo' not in html,c)
 # lock
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
 c,html,_=req(jar,'omanik.php?v=aruanne')

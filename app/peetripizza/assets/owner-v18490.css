@@ -1,0 +1,13 @@
+/* Peetri Pizza v18.49 — Omaniku keskus: remember-this-phone box, never-used pizzerias in one line, totals per brand. */
+.pp1848-owner .loginform .remember{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;font-weight:700;font-size:15px;margin:4px 0;cursor:pointer}
+.pp1848-owner .loginform .remember input{width:22px;height:22px;min-height:0!important;accent-color:var(--g2)}
+.pp1848-owner .loginform .remember small{grid-column:2;font-weight:500;color:var(--mut);font-size:13px}
+.pp1848-owner .idle{margin:14px 0 0;color:var(--mut);font-size:14px}
+.pp1848-owner .idle b{color:#3b5246}
+.pp1848-owner .tiles.brands{margin-top:-2px}
+.pp1848-owner .tiles.brands .tile{gap:4px;padding:12px 16px}
+.pp1848-owner .tiles.brands .tile>span:not(.lbl){font-size:15px;font-weight:600}
+.pp1848-owner .tiles.brands .tile b{font-size:15px}
+.pp1848-owner .tiles.brands .tile.pappa{border-left:4px solid #c8102e}
+.pp1848-owner .tiles.brands .tile.peetri{border-left:4px solid var(--g2)}
+@media(max-width:640px){.pp1848-owner .tiles.brands{grid-template-columns:1fr}}

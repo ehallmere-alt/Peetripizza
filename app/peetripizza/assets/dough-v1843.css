@@ -8,3 +8,6 @@ html.pp1843-embed .wrap{padding-top:14px!important;max-width:none!important}
 .pp1843-send button{min-width:96px;min-height:44px;border-radius:12px;border:2px solid #b9c9be;background:#f2f5f3;color:#13241b;font:inherit;font-weight:800;cursor:pointer}
 .pp1843-send.on{border-color:#14683f;background:#eef6f1}.pp1843-send.on button{background:#14683f;border-color:#14683f;color:#fff}
 .pp1843-sent{margin-top:6px;font-weight:700}.pp1843-sent.ok{color:#14683f}.pp1843-sent.bad{color:#9a5b00}
+
+/* 18.46.5: the full-width header (margin calc(50% - 50vw)) made the page 10 px wider than the window where the scrollbar takes space (desktop) */
+html,body{overflow-x:clip}

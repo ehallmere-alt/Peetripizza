@@ -9,6 +9,12 @@ declare(strict_types=1);
  */
 const PP1847_OWNER_IDLE=43200; // 12 h without use -> owner password again
 
+const PP1848_BRANDS=['peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'];
+/** v18.48: 'peetri' or 'pappa' for a pizzeria id (owner picks it in Omaniku keskus → Pitseeriad). */
+function pp1848_brand(int $id): string {
+    static $b=null;if($b===null)$b=pp1847_overrides()['brands'];
+    return ($b[$id]??'peetri')==='pappa'?'pappa':'peetri';
+}
 function pp1847_owner_file(): string {return dirname(__DIR__,3).'/peetri_owner_auth.php';}
 function pp1847_owner_hash(): ?string {
     $f=pp1847_owner_file();
@@ -20,16 +26,70 @@ function pp1847_owner_hash(): ?string {
 function pp1847_owner_ok(): bool {
     pp_start();
     $t=(int)($_SESSION['pp_owner_at']??0);
-    if($t<1||time()-$t>PP1847_OWNER_IDLE){unset($_SESSION['pp_owner_at']);return false;}
+    if($t<1||time()-$t>PP1847_OWNER_IDLE){
+        unset($_SESSION['pp_owner_at']);
+        // v18.49: the owner's own phone stays unlocked for 30 days (sliding) when "Jäta see seade meelde" was ticked.
+        if(!pp18490_owner_device_ok())return false;
+        session_regenerate_id(true);
+    }
     $_SESSION['pp_owner_at']=time();
     return true;
 }
-function pp1847_owner_login(string $password): bool {
+function pp1847_owner_login(string $password,bool $remember=false): bool {
     $h=pp1847_owner_hash();
     if($h===null||$password===''||strlen($password)>256||!password_verify($password,$h))return false;
     session_regenerate_id(true);
     $_SESSION['pp_owner_at']=time();
+    if($remember)pp18490_owner_device_add();
     return true;
+}
+/*
+ * v18.49 (owner 06.12): "вход владельца на 30 дней". A random 32-byte token lives only in this device's cookie
+ * (HttpOnly, Secure, SameSite=Strict, path /peetripizza/). The server keeps only sha256(token), the last use time and a
+ * fingerprint of the owner password hash: a new owner password (tools/omanik-seadista.php) unlocks no old phone.
+ * "Lukusta" forgets this device. File: private_data/owner-devices-v18490.json (outside git, like all private_data).
+ */
+const PP18490_OWNER_COOKIE='PEETRI_OWNER';
+const PP18490_OWNER_TTL=2592000; // 30 days since last use
+function pp18490_owner_devices_file(): string {return pp1847_dir().'/owner-devices-v18490.json';}
+function pp18490_owner_fp(): string {$h=pp1847_owner_hash();return $h===null?'':hash('sha256','pp18490-owner:'.$h);}
+function pp18490_owner_devices(): array {
+    $j=pp1847_json(pp18490_owner_devices_file());$now=time();$out=[];
+    foreach((array)($j['devices']??[]) as $k=>$d)if(is_string($k)&&preg_match('/^[a-f0-9]{64}$/D',$k)&&is_array($d)&&$now-(int)($d['used']??0)<=PP18490_OWNER_TTL)$out[$k]=['used'=>(int)$d['used'],'fp'=>(string)($d['fp']??'')];
+    return $out;
+}
+function pp18490_owner_devices_save(array $devices): bool {
+    $dir=pp1847_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
+    $f=pp18490_owner_devices_file();$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
+    if(@file_put_contents($tmp,json_encode(['devices'=>(object)$devices]),LOCK_EX)===false)return false;
+    @chmod($tmp,0600);return @rename($tmp,$f);
+}
+function pp18490_owner_cookie(string $v,int $exp): void {
+    if(headers_sent())return;
+    setcookie(PP18490_OWNER_COOKIE,$v,['expires'=>$exp,'path'=>'/peetripizza/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+}
+function pp18490_owner_token_id(): ?string {
+    $raw=$_COOKIE[PP18490_OWNER_COOKIE]??null;
+    if(!is_string($raw)||!preg_match('/^[A-Za-z0-9_-]{43}$/D',$raw))return null;
+    return hash('sha256','pp18490-dev:'.$raw);
+}
+function pp18490_owner_device_add(): void {
+    $raw=rtrim(strtr(base64_encode(random_bytes(32)),'+/','-_'),'=');
+    $d=pp18490_owner_devices();$d[hash('sha256','pp18490-dev:'.$raw)]=['used'=>time(),'fp'=>pp18490_owner_fp()];
+    if(count($d)>10){uasort($d,static fn($a,$b)=>$b['used']<=>$a['used']);$d=array_slice($d,0,10,true);}
+    if(pp18490_owner_devices_save($d))pp18490_owner_cookie($raw,time()+PP18490_OWNER_TTL);
+}
+function pp18490_owner_device_ok(): bool {
+    $id=pp18490_owner_token_id();if($id===null)return false;
+    $d=pp18490_owner_devices();$fp=pp18490_owner_fp();
+    if($fp===''||!isset($d[$id])||!hash_equals($d[$id]['fp'],$fp)){pp18490_owner_cookie('',1);return false;}
+    if(time()-$d[$id]['used']>3600){$d[$id]['used']=time();pp18490_owner_devices_save($d);pp18490_owner_cookie((string)$_COOKIE[PP18490_OWNER_COOKIE],time()+PP18490_OWNER_TTL);}
+    return true;
+}
+function pp18490_owner_device_forget(): void {
+    $id=pp18490_owner_token_id();
+    if($id!==null){$d=pp18490_owner_devices();if(isset($d[$id])){unset($d[$id]);pp18490_owner_devices_save($d);}}
+    pp18490_owner_cookie('',1);
 }
 function pp1847_dir(): string {return dirname(__DIR__).'/private_data';}
 function pp1847_overrides(): array {
@@ -38,12 +98,14 @@ function pp1847_overrides(): array {
     $j=is_array($j)?$j:[];
     $ids=static fn($v)=>is_array($v)?array_values(array_unique(array_filter(array_map('intval',$v),static fn($x)=>$x>0))):[];
     $names=[];foreach((array)($j['names']??[]) as $k=>$v)if((int)$k>0&&is_string($v)&&trim($v)!=='')$names[(int)$k]=mb_substr(trim($v),0,60,'UTF-8');
-    return ['added'=>$ids($j['added']??[]),'hidden'=>$ids($j['hidden']??[]),'names'=>$names];
+    // v18.48: brand per pizzeria (Peetri Pizza is the default, only Pappa Pizza points are stored)
+    $brands=[];foreach((array)($j['brands']??[]) as $k=>$v)if((int)$k>0&&isset(PP1848_BRANDS[$v])&&$v!=='peetri')$brands[(int)$k]=$v;
+    return ['added'=>$ids($j['added']??[]),'hidden'=>$ids($j['hidden']??[]),'names'=>$names,'brands'=>$brands];
 }
 function pp1847_save_overrides(array $o): bool {
     $dir=pp1847_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $f=$dir.'/owner-locations-v1847.json';$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
-    $data=json_encode(['added'=>array_values($o['added']),'hidden'=>array_values($o['hidden']),'names'=>(object)$o['names'],'at'=>time()],JSON_UNESCAPED_UNICODE);
+    $data=json_encode(['added'=>array_values($o['added']),'hidden'=>array_values($o['hidden']),'names'=>(object)$o['names'],'brands'=>(object)($o['brands']??[]),'at'=>time()],JSON_UNESCAPED_UNICODE);
     if(!is_string($data)||@file_put_contents($tmp,$data,LOCK_EX)===false)return false;
     @chmod($tmp,0600);return @rename($tmp,$f);
 }

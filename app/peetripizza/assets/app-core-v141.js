@@ -40,6 +40,13 @@ function keepDemoThree(preferredId=''){
  try{localStorage.setItem('pp-demo-seq-v1818',JSON.stringify(demoSequence))}catch(_){}
 }
 keepDemoThree();
+// v18.46.5: example orders saved on an earlier day showed "HILJA +947 min" in OFFLINE. Orders older than 25 min (would show HILJA) move to now (same order, fresh times).
+{const t=Date.now(),off={new:2,active:10,done:18};
+ for(const o of orders){if(!o||!/^demo-/.test(String(o.id))||!(Number(o.created)<t-25*60000))continue;
+  let d=(t-(off[o.status]||5)*60000)-Number(o.created);
+  // v18.46.7: a ready example must not get a ready time in the future (showed "VALMIS 15:37" at 15:34)
+  if(Number(o.completed)>0&&Number(o.completed)+d>t-3*60000)d-=Number(o.completed)+d-(t-3*60000);
+  for(const k of ['created','completed','deadline','due','readyAt','acceptedAt'])if(Number(o[k])>0)o[k]=Number(o[k])+d;}}
 try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}
 let previewOrders=null;
 const shownOrders=()=>previewOrders===null?orders:previewOrders;
@@ -135,7 +142,7 @@ let products=PRODUCT_CATALOG.map(([category,name])=>{
  return {category,name,available:old?!!old.available:true};
 });
 // v18.2: Tooted opens on the last chosen category (first time: Pitsad), so the list is not 71 tiles long.
-let productCategory=(()=>{const v=safeLoad('pp-products-cat-v182','Pitsad');return ['Kõik','Pitsad','Lisandid','Joogid'].includes(v)?v:'Pitsad'})();
+let productCategory=(()=>{const v=safeLoad('pp-products-cat-v182','Pitsad');return ['Kõik','Pitsad','Fit Lap','Pastad','Lisandid','Kastmed','Magus','Joogid'].includes(v)?v:'Pitsad'})();
 let productQuery='';
 let productStatus='Kõik';
 let productUndo=null;
@@ -239,7 +246,7 @@ function pp178BoxCounts(o){
 window.PPOrderInfo={parse:pp178Parse,boxes:pp178BoxCounts,boxOrder:PP178_BOX_ORDER};
 function kitchenProductLabel(raw){
  const {name,code,codeTitle,mods,extras,badge,gf}=pp178Parse(raw);
- return `<strong class="pp94-pizza">${code?`<span class="pp119-code pp177-code${badge?' pp1755-fit':''}${gf?' pp1846-gf':''}" data-size="${code[0]}" data-dough="${gf?'G':code.slice(-1)}" title="${escapeHtml(codeTitle+' põhi')}"><b>${escapeHtml(badge||code)}</b><small>${escapeHtml(codeTitle)}</small></span> `:''}<span class="pp177-name">${escapeHtml(name)}</span></strong>${mods.length?`<span class="pp94-specs pp177-mods">${mods.map(([t,k])=>`<em class="pp177-mod pp177-mod-${k}">${escapeHtml(t)}</em>`).join('')}</span>`:''}${extras.length?`<span class="pp94-extras pp177-extras"><b>+ LISA</b>${extras.map(x=>`<em>${escapeHtml(x)}</em>`).join('')}</span>`:''}`;
+ return `<strong class="pp94-pizza">${code?`<span class="pp119-code pp177-code${badge?' pp1755-fit':''}${gf?' pp1846-gf':''}" data-size="${code[0]}" data-dough="${gf?'G':code.slice(-1)}" title="${escapeHtml(codeTitle+' põhi')}"><b>${gf&&badge?'Gluteeni-<br>vaba':escapeHtml(badge||code)}</b><small>${escapeHtml(codeTitle)}</small></span> `:''}<span class="pp177-name">${escapeHtml(name)}</span></strong>${mods.length?`<span class="pp94-specs pp177-mods">${mods.map(([t,k])=>`<em class="pp177-mod pp177-mod-${k}">${escapeHtml(t)}</em>`).join('')}</span>`:''}${extras.length?`<span class="pp94-extras pp177-extras"><b>+ LISA</b>${extras.map(x=>`<em>${escapeHtml(x)}</em>`).join('')}</span>`:''}`;
 }
 // v17.7: which pizza boxes this order needs (from pizza size + "Pakend" in the order).
 function pp177Boxes(o,items){
@@ -434,7 +441,12 @@ function renderDailyReport(){
 const PRODUCT_CATEGORY_ICONS={
  Pitsad:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 11 2c4.8 1.4 8.2 4.8 10 9.5L3 21Z"/><circle cx="11" cy="12" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M7 17h4"/></svg>',
  Lisandid:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/><circle cx="12" cy="12" r="3"/></svg>',
- Joogid:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l-2 16H7L5 5ZM4 5h16M10 5V2h5"/><path d="M8 13h8"/></svg>'
+ Joogid:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l-2 16H7L5 5ZM4 5h16M10 5V2h5"/><path d="M8 13h8"/></svg>',
+ // v18.48.1: own tabs for dips and Fit Lap
+ Kastmed:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>',
+ Pastad:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M8 12c0-4 3-4 3-8M12 12c0-4 3-4 3-8"/></svg>',
+ Magus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16l-2-9H6l-2 9Z"/><path d="M7 11a5 5 0 0 1 10 0M12 3v3"/></svg>',
+ 'Fit Lap':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15Z"/><path d="M5 19 13 11"/></svg>'
 };
 function renderProductsV140(){
  const box=$('productList');if(!box)return;

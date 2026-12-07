@@ -70,7 +70,7 @@ $many=count($configured)>6;
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#00824a">
 <title>Peetri Pizza — Köögi sisselogimine</title>
 <link rel="stylesheet" href="assets/login-v175.css?v=17.5.0"><link rel="stylesheet" href="assets/login-v1720.css?v=17.20.0">
-<link rel="stylesheet" href="assets/login-v1740.css?v=17.40.0"><link rel="stylesheet" href="assets/guide-v1834.css?v=18.34.0"><link rel="manifest" href="assets/manifest-v1740.json"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="stylesheet" href="assets/login-v1815.css?v=18.15.0"><script src="assets/login-v175.js?v=17.20.0" defer></script><script src="assets/login-v1815.js?v=18.15.0" defer></script><link rel="stylesheet" href="assets/login-v1828.css?v=18.30.0"><script src="assets/login-v1828.js?v=18.30.0" defer></script><link rel="stylesheet" href="assets/login-v1846.css?v=18.46.0">
+<link rel="stylesheet" href="assets/login-v1740.css?v=17.40.0"><link rel="stylesheet" href="assets/guide-v1834.css?v=18.34.0"><link rel="manifest" href="assets/manifest-v1740.json"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="stylesheet" href="assets/login-v1815.css?v=18.15.0"><script src="assets/login-v175.js?v=17.20.0" defer></script><script src="assets/login-v1815.js?v=18.15.0" defer></script><link rel="stylesheet" href="assets/login-v1828.css?v=18.30.0"><script src="assets/login-v1828.js?v=18.30.0" defer></script><link rel="stylesheet" href="assets/login-v1846.css?v=18.46.0"><link rel="stylesheet" href="assets/login-v1848.css?v=18.48.0"><link rel="stylesheet" href="assets/login-v1849.css?v=18.48.1"><script src="assets/login-v1848.js?v=18.49.0" defer></script>
 </head><body class="pl-body">
 <main class="pl-shell">
 <section class="pl-brand" aria-hidden="false">
@@ -102,8 +102,8 @@ $many=count($configured)>6;
    <div class="pl-msg pl-msg-error">Ühtegi pitseeriat pole serveris seadistatud. Võta ühendust administraatoriga.</div>
    <?php else: ?>
    <div class="pl-places<?= $many?' pl-places-many':'' ?>" id="pl-places" role="radiogroup" aria-label="Töökoht">
-   <?php foreach($configured as $loc): $lid=(int)$loc['id']; ?>
-    <label class="pl-place" data-name="<?= pp_e(pp_norm_name($loc['name'])) ?>"><input type="radio" name="pizzeria_id" value="<?= $lid ?>" required<?= $lid===$chosen?' checked':'' ?>><span class="pl-place-box"><span class="pl-place-icon" aria-hidden="true"><?= pp_e(function_exists('mb_substr')?mb_strtoupper(mb_substr($loc['name'],0,1,'UTF-8'),'UTF-8'):strtoupper(substr($loc['name'],0,1))) ?></span><span class="pl-place-name"><?= pp_e($loc['name']) ?><?php $town=(string)($loc['region']??''); if($town!==''&&pp_norm_name($town)!==pp_norm_name($loc['name'])): ?><small class="pl-place-town"><?= pp_e($town) ?></small><?php endif; ?></span><span class="pl-place-last" hidden>Viimati</span></span></label>
+   <?php foreach($configured as $loc): $lid=(int)$loc['id']; $pappa=function_exists('pp1848_brand')&&pp1848_brand($lid)==='pappa'; ?>
+    <label class="pl-place<?= $pappa?' pl1848-pappa':'' ?>" data-brand="<?= $pappa?'pappa':'peetri' ?>" data-name="<?= pp_e(pp_norm_name($loc['name'])) ?>"><input type="radio" name="pizzeria_id" value="<?= $lid ?>" required<?= $lid===$chosen?' checked':'' ?>><span class="pl-place-box"><span class="pl-place-icon" aria-hidden="true"><?php if($pappa): ?><img src="assets/pappa-logo-96-v1848.png" alt="" width="40" height="40"><?php else: ?><?= pp_e(function_exists('mb_substr')?mb_strtoupper(mb_substr($loc['name'],0,1,'UTF-8'),'UTF-8'):strtoupper(substr($loc['name'],0,1))) ?><?php endif; ?></span><span class="pl-place-name"><?= pp_e($loc['name']) ?><?php $town=(string)($loc['region']??''); if($town!==''&&pp_norm_name($town)!==pp_norm_name($loc['name'])): ?><small class="pl-place-town"><?= pp_e($town) ?></small><?php endif; ?></span><span class="pl-place-last" hidden>Viimati</span></span></label>
    <?php endforeach; ?>
    </div>
    <p class="pl-empty" id="pl-empty" hidden>Sellise nimega pitseeriat ei leitud.</p>
@@ -118,6 +118,7 @@ $many=count($configured)>6;
   <button type="submit" class="pl-submit" id="pl-submit"><span class="pl-submit-text">Ava köögi töölaud</span><span class="pl-spin" aria-hidden="true"></span></button>
   <p class="pl-foot">🔒 Iga pitseeria parool on eraldi. Seadet meelde jättes hoitakse parool serveris krüpteeritult, võti on ainult selles seadmes. „Logi välja“ unustab seadme.</p>
   <a class="pl1834-guide" href="juhend.php">Köögi juhend: kuidas töötada</a>
+  <a class="pl1834-guide" href="abi.php">Kui midagi ei tööta</a>
  </form>
 </section>
 </main>

@@ -1381,7 +1381,7 @@ const navStats=document.querySelector('#drawer [data-page="statistics"]');
 const navOrders=document.querySelector('#drawer [data-page="orders"]');
 const history=$('toggleHistory'),doneCount=$('doneCount');
 const icon={
- stats:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ stats:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-6M12 19V5M18 19v-9"/></svg>',
  check:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
 };
 const mk=(id,html,label)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='pp171-head-btn';b.innerHTML=html;b.setAttribute('aria-label',label);return b};
@@ -1551,11 +1551,16 @@ try{(function(){
  /* ---------- 3. Sound needs a tap ---------- */
  const soundBar=bar('pp174-sound','pp174-bar-warn','<strong>🔔 Heli on vaigistatud</strong><span>Puuduta siin, et uute tellimuste heli sisse lülitada.</span><button type="button" class="pp174-bar-btn">Lülita heli sisse</button>');
  soundBar.setAttribute('role','status');
- soundBar.addEventListener('click',async()=>{try{const d=window.PPSound?.diagnostics?.();if(d&&!d.enabled)$('soundBtn')?.click();const p=window.PPSound?.unlock?.();if(p)await p;}catch(_){}soundCheck();});
+ // v18.46.5: a tap always hides the bar; if the phone still blocks sound, it stays hidden for this tab (no nagging every 2 s).
+ const SNOOZE='pp18465-sound-bar-off';
+ const snoozed=()=>{try{return sessionStorage.getItem(SNOOZE)==='1'}catch(_){return false}};
+ soundBar.addEventListener('click',async()=>{show(soundBar,false);let ok=false;try{const d=window.PPSound?.diagnostics?.();if(d&&!d.enabled)$('soundBtn')?.click();const p=window.PPSound?.unlock?.();ok=p?await p:false;}catch(_){}
+  const d2=window.PPSound?.diagnostics?.();if(!(ok||d2?.state==='running')){try{sessionStorage.setItem(SNOOZE,'1')}catch(_){}try{typeof toast==='function'&&toast('Heli ei käivitunud. Kontrolli, et telefon pole hääletu režiimil. Heli saab sisse lülitada Seadetes.')}catch(_){}}
+  soundCheck();});
  function soundCheck(){
   const d=window.PPSound?.diagnostics?.();
   const blocked=!!d&&d.supported&&d.enabled&&d.state!=='running';
-  show(soundBar,blocked&&liveOn()&&sessionBar.hidden);
+  show(soundBar,blocked&&liveOn()&&sessionBar.hidden&&!snoozed());
  }
 
  /* ---------- 4. Stale LIVE data: explain clearly why a tap is not saved ---------- */
@@ -1845,6 +1850,9 @@ try{(function(){
  }
  async function doughCheck(){
   const t=now();const snoozeUntil=Number(read('pp179-dough-snooze',0))||0;
+  // v18.46.5: dough is ordered only on Monday, Wednesday and Friday (owner) — no reminder on other days
+  const wd=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Tallinn',weekday:'short'}).format(new Date());
+  if(!/^(Mon|Wed|Fri)/.test(wd)){bar.hidden=true;return;}
   if(t.min<START||t.min>=CLOSE||read('pp179-dough-done',null)===t.date||Date.now()<snoozeUntil){bar.hidden=true;return;}
   if(await orderedToday(t.date)){save('pp179-dough-done',t.date);bar.hidden=true;return;}
   const left=CLOSE-t.min;const urgent=left<=20;
@@ -1897,8 +1905,11 @@ try{(function(){
   rows.insertAdjacentElement('afterend',wrap);document.body.classList.add('pp1711-cards');
   return wrap;
  }
+ // 18.46.6: Üle antud is added to the source a moment after the first copy is made, and the source is redrawn without buttons
+ // for a frame when the list changes. So a copy is also rebuilt when the source has a button the copy lacks, but not when buttons are only missing.
  // 18.46.4: a copy is rebuilt only when its order data changed (the hidden source card is redrawn and re-decorated often, so its HTML is no signal)
  function sigOf(card){let o=null;try{o=typeof shownOrders==='function'?shownOrders().find(x=>String(x.id)===String(card.dataset.orderId)):null}catch(_){}return (o?JSON.stringify(o):card.outerHTML)+'|'+(card.dataset.readyAt||'')+'|'+(card.dataset.phone||'')+'|'+(card.dataset.boxes||'');}
+ const btnsOf=card=>[...card.querySelectorAll('button')].map(b=>b.className);
  function renderCards(){
   queued=false;const box=ensureWrap();if(!box)return;
   const cards=waitingCards();
@@ -1912,9 +1923,10 @@ try{(function(){
   for(const card of cards){
    const src=sigOf(card),old=prev.get(card.dataset.orderId);
    let copy;
-   if(old&&old.__pp1711src===src){copy=old;prev.delete(card.dataset.orderId);}
+   const btns=btnsOf(card);
+   if(old&&old.__pp1711src===src&&btns.every(x=>old.__pp1711btns.includes(x))){copy=old;prev.delete(card.dataset.orderId);}
    else{
-    copy=card.cloneNode(true);copy.__pp1711src=src;
+    copy=card.cloneNode(true);copy.__pp1711src=src;copy.__pp1711btns=btns;
     copy.dataset.pp1711Id=card.dataset.orderId;copy.removeAttribute('data-order-id');copy.classList.add('pp1711-copy');
     copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
    }
