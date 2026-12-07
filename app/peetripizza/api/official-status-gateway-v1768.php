@@ -52,9 +52,9 @@ function pp1833_journal(array $ctx,int $code,array $data): void {
         'wait'=>is_int($wait)?$wait:null,
         'request'=>$action==='confirm'
             ? 'PUT /api/orders/{secure_id}/confirmed'.(is_int($wait)?' {"waitTime":'.$wait.'}':'')
-            : ($action==='complete'
+            : ($action==='cancel'?'PUT /api/orders/{secure_id}/cancelled {"comment":"…"}':($action==='complete'
                 ?((isset($GLOBALS['pp1833_serving'])&&stripos((string)$GLOBALS['pp1833_serving'],'deliver')!==false)?'PUT /api/orders/{secure_id}/inDelivery':'PUT /api/orders/{secure_id}/completed')
-                :'PUT /api/orders/{secure_id}/ready'),
+                :'PUT /api/orders/{secure_id}/ready')),
         'site_status'=>isset($GLOBALS['pp1833_site_status'])?substr((string)$GLOBALS['pp1833_site_status'],0,24):null,
         'serving'=>isset($GLOBALS['pp1833_serving'])?substr((string)$GLOBALS['pp1833_serving'],0,16):null,
         'http'=>$code,
@@ -137,7 +137,7 @@ if (
     !is_string($localId) ||
     !preg_match('/^live-[a-f0-9]{24}$/D',$localId) ||
     !is_string($action) ||
-    !in_array($action,['confirm','ready','complete'],true)
+    !in_array($action,['confirm','ready','complete','cancel'],true)
 ) {
     respond68(422,[
         'ok'=>false,
@@ -154,6 +154,17 @@ if ($action==='confirm' &&
         'ok'=>false,
         'error'=>'invalid_wait_time'
     ]);
+}
+
+// v18.60: refusal reason for «Keeldu tellimusest» (required, like the official panel). Never written to any log.
+$pp1860_comment=null;
+if ($action==='cancel') {
+    $c60=$body['comment']??null;
+    $c60=is_string($c60)?trim(preg_replace('/[\x00-\x1F\x7F]+/u',' ',$c60)??''):'';
+    if ($c60==='' || (function_exists('mb_strlen')?mb_strlen($c60,'UTF-8'):strlen($c60))>300) {
+        respond68(422,['ok'=>false,'error'=>'comment_required']);
+    }
+    $pp1860_comment=$c60;
 }
 
 if ($action!=='confirm' && $waitTime!==null) {
@@ -177,7 +188,7 @@ session_write_close();
 // v18.53: per-pizzeria switch 'status' (Halduskeskus → Peetri Pizza sait). OFF by default.
 $GLOBALS['pp1853_switch']=$branchId>0 && pp1843_switches($branchId)['status'];
 
-if ($branchId>0 && is_string($localId) && in_array($action,['confirm','ready','complete'],true)) {
+if ($branchId>0 && is_string($localId) && in_array($action,['confirm','ready','complete','cancel'],true)) {
     $GLOBALS['pp1833_ctx']=['branch'=>$branchId,'action'=>$action,'number'=>$number,'wait'=>is_int($waitTime)?$waitTime:null];
 }
 
@@ -258,7 +269,8 @@ function officialPut68(
     string $token,
     bool $allowed=false,
     bool $inDelivery=false,
-    ?string $woltPromiseId=null
+    ?string $woltPromiseId=null,
+    ?string $comment=null
 ): array {
     if (!$allowed) {
         throw new RuntimeException('writes_disabled');
@@ -272,7 +284,7 @@ function officialPut68(
 
     $endpoint=$action==='confirm'
         ? 'confirmed'
-        : ($action==='complete'?($inDelivery?'inDelivery':'completed'):'ready');
+        : ($action==='cancel'?'cancelled':($action==='complete'?($inDelivery?'inDelivery':'completed'):'ready'));
 
     $url='https://peetripizza.ee/api/orders/'.
         rawurlencode($secureId).'/'.$endpoint;
@@ -283,6 +295,11 @@ function officialPut68(
     ];
 
     $payload=null;
+
+    if ($action==='cancel') {
+        $headers[]='Content-Type: application/json';
+        $payload=json_encode(['comment'=>(string)$comment],JSON_UNESCAPED_UNICODE);
+    }
 
     if ($action==='confirm') {
         $headers[]='Content-Type: application/json';
@@ -492,6 +509,10 @@ try {
         if (isset($GLOBALS['pp1833_ctx']) && is_array($GLOBALS['pp1833_ctx'])) $GLOBALS['pp1833_ctx']['wait']=$waitTime;
     }
 
+    if (!$pp1853_live && $action==='cancel') {
+        respond68(409,['ok'=>false,'error'=>'sending_off','official_write'=>false]);
+    }
+
     if (!$pp1853_live) {
         // PP1768_GATEWAY_AUDIT_V1
         // No order IDs, secure IDs or customer data.
@@ -540,7 +561,8 @@ try {
         $token,
         $pp1853_live,
         ($preflight['proposed_status']??'')==='inDelivery',
-        $pp1857_promise
+        $pp1857_promise,
+        $pp1860_comment
     );
 
     if (!$write['accepted']) {
@@ -556,6 +578,11 @@ try {
     $freshOrders=$fresh['orders']??$fresh['data']??$fresh;
 
     $verified=false;
+    if ($action==='cancel' && is_array($freshOrders)) {
+        $seen60=false;
+        foreach ($freshOrders as $o60) { if (is_array($o60) && ($o60['secure_id']??null)===$secure) { $seen60=true; break; } }
+        if (!$seen60) $verified=true;
+    }
 
     if (is_array($freshOrders)) {
         foreach ($freshOrders as $order) {
