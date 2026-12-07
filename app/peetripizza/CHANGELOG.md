@@ -1,12 +1,19 @@
 # Changelog
 
 ## 18.55.0 — 2026-12-07 (Ettetellimus: pre-orders wait for their time)
-Owner: «Пришел предзаказ на 19:15, а на новом уже сразу делай». Base: 18.53.0 (independent of 18.54.0 / PR #98).
+Owner: «Пришел предзаказ на 19:15, а на новом уже сразу делай». Base: 18.54.0.
 - Seen live in the owner's Chrome (official /api/orders, order 261207-2): pre-orders carry `"timing":"preorder"`; `time_expected` = when the customer comes (19:15), and the official panel shows «18:55 - 19:15» = `time_expected` − `estimated_minutes`. Normal orders have `"timing":"asap"`.
 - `api/live-normalize-v150.php`: new fields `preorder` (true/false) and `startAt` (ms, start time) for every LIVE order.
 - Real cause of «make now»: after «Võta vastu» the kitchen timer was reset to now + prep minutes (17.37, `prep_until`). For pre-orders that is skipped now (`assets/live-status-v155.js`, same line in `app-a-v1767.js`), the official 19:15 stays.
 - Card (`ops-v1728/1729/1745.js`, same lines in `app-b-v1767.js`): a pre-order gets «ETTETELLIMUS · 19:15» on top; until the start time the timer shows «Täna 19:15 / alusta 18:55» (grey «pre» state, no countdown); from 18:55 the normal «JÄÄNUD N min · valmis 19:15». In «Uued» the folded line shows «Alusta 18:55» from the site. Old 90-minute rule kept for orders without `timing`.
 - No blinking, no layout change.
+
+## 18.54.0 — 2026-12-07 (Tooted: empty tabs hidden, Kebabirull and Kebabitasku own tabs)
+Owner (iPhone screenshot of Tooted → Kastmed): «Если в tooded пусто не показывать раздел (kebabirull, kebabi tasku отдельно)». Base: 18.53.0. Board, cards, printing not changed.
+- `assets/products-v1839.js`: products named «Kebabirull …» go to a new tab Kebabirull, «Kebabitasku …» to Kebabitasku (the site sends them with the dips, kind sauce). Kastmed keeps only dips. Otsas marks move with the product (by name).
+- A tab with no products is hidden (button kept, `hidden`); if the open tab goes empty, Pitsad opens. Checked after every list load and every 2 s.
+- `dashboard.php`: two tab buttons; `assets/app-core-v141.js`: the two names are allowed as the remembered tab, two small icons.
+- `assets/tooted-v1854.css`: on tablet/computer the visible tabs share one row (was fixed 7 columns); phone stays four per row.
 
 ## 18.53.0 — 2026-12-07 (Võta vastu / Valmis → peetripizza.ee, kaasa only, behind a switch)
 Owner: «Пришел заказ нажал но на сайт не отправило». Base: 18.52.2.
