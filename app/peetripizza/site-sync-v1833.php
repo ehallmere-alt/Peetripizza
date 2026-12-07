@@ -32,7 +32,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <div>
 <small>OOTEAEG SAIDILE</small>
 <h2 id="pp1852-title">Laen…</h2>
-<p id="pp1852-why">Kui see on sees, muudab Ooteaeg köögi päises ka aega peetripizza.ee lehel. Saidil on valikud 10, 15, 20, 30, 40, 50, 60 … 90 min; 45 min jääb ainult kööki.</p>
+<p id="pp1852-why">Kui see on sees, muudab Ooteaeg köögi päises ka aega peetripizza.ee lehel. Köögi valikud 15–60 min on kõik ka saidil olemas.</p>
 </div>
 <button type="button" id="pp1852-toggle" disabled>…</button>
 </section>
