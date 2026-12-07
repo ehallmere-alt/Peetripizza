@@ -22,6 +22,9 @@ function html(details,kind){
  const time=Number(details.created)>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(details.created)):'';
  // v18.20: the ready time is the one the card shows (accept time + chosen minutes, Ooteaeg), not the raw site value.
  const dueAt=(()=>{try{const o=typeof shownOrders==='function'&&shownOrders().find(x=>String(x.id)===String(details.id));if(o&&typeof orderDeadline==='function'){const d=Number(orderDeadline(o));if(d>0)return d}}catch(_){}return Number(details.deadline)||0})();
+ // v18.55.1: pre-order (timing=preorder from peetripizza.ee) → "ETTETELLIMUS 19:15" + "Alusta 18:55" on the ticket.
+ const preO=(()=>{try{const o=typeof shownOrders==='function'&&shownOrders().find(x=>String(x.id)===String(details.id));if(o&&o.preorder)return o}catch(_){}return details.preorder?details:null})();
+ const startTx=preO&&Number(preO.startAt)>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(Number(preO.startAt))):'';
  const due=dueAt>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(dueAt)):'';
  const width=prefs.width===58?52:74;
  const info=window.PPOrderInfo;
@@ -78,6 +81,8 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0 0 2mm}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0}
 .type{background:#000;color:#fff;font-weight:900;font-size:11px;letter-spacing:.04em;padding:1px 5px;border-radius:3px;white-space:nowrap}
 .due{font-size:11px;white-space:nowrap}.due b{font-size:15px}
+.due.pre{font-weight:900}
+.start{text-align:right;font-size:11px;font-weight:700;margin:1px 0 0}
 .allergy{margin:4px 0 0;padding:2px 4px;border:2px solid #000;font-size:12px;font-weight:900;text-transform:uppercase}
 .sec{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:5px 0 0}
 .sec::before,.sec::after{content:"";flex:1;border-top:1.5px solid #000}
@@ -104,7 +109,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0 0 2mm}
   `<div class="num">${num}</div>`+
   (name?`<div class="name">${esc(name)}</div>`:'')+
   (phone?`<div class="phone">${esc(phone)}</div>`:'')+
-  `<div class="meta"><span class="type">${type}</span>${due?`<span class="due">Valmis <b>${esc(due)}</b></span>`:''}</div>`+
+  `<div class="meta"><span class="type">${type}</span>${due?`<span class="due${preO?' pre':''}">${preO?'ETTETELLIMUS':'Valmis'} <b>${esc(due)}</b></span>`:''}</div>`+(preO&&startTx?`<div class="start">Alusta ${esc(startTx)}</div>`:'')+
   allergy+
   `<div class="sec">TELLIMUS</div>`+
   (entries||'<p>Kontrolli tooteid originaaltellimusest.</p>')+
@@ -126,7 +131,7 @@ function print(details,automatic,kind){kind=kind||(automatic?'auto':'manual');co
  addJournal(details,'dialog');msg(automatic?'Printimisdialoog käivitatud. Kontrolli printerit.':'Printimisdialoog avatud. Kontrolli printerit.');return true;
  }catch(_){drop();addJournal(details,'error');try{mon?.failed(details,kind,'failed')}catch(__){}msg('Printimist ei saanud käivitada.');return false;}
 }
-function fromRaw(id){const raw=(window.pp153RawLiveOrders||[]).find(o=>o?.id===id);if(raw)return {id:raw.id,number:raw.number,status:raw.status,created:raw.created,customerName:raw.customerName||'',customerPhone:raw.customerPhone||'',dineIn:!!raw.dineIn,deadline:raw.deadline||0,payment:raw.payment||'',serving:raw.serving||'',note:raw.note||raw.notes||'',items:raw.items||[]};const snap=window.pp145LatestSnapshot?.orders?.find(o=>o.id===id);return snap?{...snap,customerName:'',serving:'',note:''}:null;}
+function fromRaw(id){const raw=(window.pp153RawLiveOrders||[]).find(o=>o?.id===id);if(raw)return {id:raw.id,number:raw.number,status:raw.status,created:raw.created,customerName:raw.customerName||'',customerPhone:raw.customerPhone||'',dineIn:!!raw.dineIn,deadline:raw.deadline||0,preorder:!!raw.preorder,startAt:Number(raw.startAt)||0,payment:raw.payment||'',serving:raw.serving||'',note:raw.note||raw.notes||'',items:raw.items||[]};const snap=window.pp145LatestSnapshot?.orders?.find(o=>o.id===id);return snap?{...snap,customerName:'',serving:'',note:''}:null;}
 function enqueue(o){if(!queue.some(q=>q.id===o.id)){queue.push({id:o.id,number:String(o.number||'')});queue=queue.slice(-50);write(queueKey,queue);}renderJournal();}
 // v17.14: Smart Print Monitor (print-monitor-v1714.js) asks before a duplicate and keeps the shared log.
 window.PPPrint169={printManual(details){const mon=window.PPPrintMonitor;if(mon&&details&&details.id){mon.manual(details,kind=>print(details,false,kind));return;}print(details,false)},print(details,kind){return print(details,false,kind)},html,fromRaw:id=>fromRaw(id),pendingCount(){return queue.length},queue(){return queue.slice()},printQueued(){$('pp169-print-queue')?.click()}};

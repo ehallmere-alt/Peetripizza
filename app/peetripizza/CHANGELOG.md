@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.55.1 — 2026-12-07 (receipt: ETTETELLIMUS, no MAKSE)
+Owner (photo of the 261207-2 ticket): «На чеке тоже сделай ettetellimus, и убери makse». Base: 18.55.0.
+- Real cause of «MAKSE: MAKSTUD» still printing: `assets/late-v1714.js` loaded `print-v169.js` (and the other late modules) with a frozen `?v=18.22.0`, so tablets and the kitchen PC kept the old cached receipt from before 18.32. The late modules now load with the current release from `<meta name="peetri-release">` (same line in `app-b-v1767.js`).
+- `assets/print-v169.js`: a pre-order prints «ETTETELLIMUS 19:15» (bold) instead of «Valmis 19:15», and «Alusta 18:55» under it. Data from the LIVE order (`preorder`, `startAt`, 18.55.0); also passed through the kitchen-PC queue (`api/print-queue-v1822.php` keeps `preorder`, `startAt`).
+
 ## 18.55.0 — 2026-12-07 (Ettetellimus: pre-orders wait for their time)
 Owner: «Пришел предзаказ на 19:15, а на новом уже сразу делай». Base: 18.54.0.
 - Seen live in the owner's Chrome (official /api/orders, order 261207-2): pre-orders carry `"timing":"preorder"`; `time_expected` = when the customer comes (19:15), and the official panel shows «18:55 - 19:15» = `time_expected` − `estimated_minutes`. Normal orders have `"timing":"asap"`.
