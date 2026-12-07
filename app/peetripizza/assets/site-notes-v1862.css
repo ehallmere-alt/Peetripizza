@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.62 — owner picked «4»: when «Tellimused saidile» is ON for this pizzeria,
+/* Peetri Pizza v18.63 — owner picked «4»: when «Tellimused saidile» is ON for this pizzeria,
    Võta vastu / Valmis / Üle antud really go to peetripizza.ee, so the old «only in the kitchen»
    reminders are false. dashboard.php adds html.pp1862-site only then; OFF = everything as before.
    Hidden, not removed (other scripts may look for these nodes). */
