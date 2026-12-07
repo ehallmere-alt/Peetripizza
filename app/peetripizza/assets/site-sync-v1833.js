@@ -20,6 +20,8 @@ const REASON={
  write_rejected:'Peetri Pizza sait keeldus',
  write_unknown:'Vastust ei tulnud: kontrolli Peetri paneelis',
  action_in_progress:'Topeltvajutus',
+ wolt_unavailable:'Wolt Drive ei andnud kullerit',
+ wolt_over_60:'Wolt Drive: valmistusaeg üle 60 min',
  not_on_site:'Saidil sellist aega pole (ainult 10, 15, 20, 30, 40 … 90)'
 };
 const ACT={confirm:'Võta vastu',ready:'Valmis',complete:'Üle antud',wait:'Ooteaeg'};
@@ -58,12 +60,21 @@ async function load(){
  finally{busy=false;$('refresh').disabled=false;}
 }
 // v18.52: switch "Ooteaeg saidile" (api/official-wait-switch-v1852.php). OFF by default.
-let waitOn=null,waitBusy=false,statusOn=null,statusBusy=false;
+let waitOn=null,waitBusy=false,statusOn=null,statusBusy=false,woltOn=null,woltBusy=false;
 function paintWait(msg){const b=$('pp1852-toggle'),h=$('pp1852-title');if(!b||!h)return;
  h.textContent=waitOn===null?'Ei saanud laadida':(waitOn?'SEES — ooteaeg läheb saidile':'VÄLJAS — ooteaeg ainult köögis');
  b.textContent=waitOn?'Lülita välja':'Lülita sisse';b.classList.toggle('on',!!waitOn);b.disabled=waitBusy||waitOn===null;
  if(msg)$('problem').textContent=msg;}
-async function loadWait(){try{const r=await fetch('api/official-wait-switch-v1852.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.ok)throw Error();waitOn=!!j.on;statusOn=!!j.status;}catch(_){waitOn=null;statusOn=null;}paintWait();paintStatus();}
+async function loadWait(){try{const r=await fetch('api/official-wait-switch-v1852.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.ok)throw Error();waitOn=!!j.on;statusOn=!!j.status;woltOn=!!j.wolt;}catch(_){waitOn=null;statusOn=null;woltOn=null;}paintWait();paintStatus();paintWolt();}
+function paintWolt(msg){const b=$('pp1857-toggle'),h=$('pp1857-title');if(!b||!h)return;
+ h.textContent=woltOn===null?'Ei saanud laadida':(woltOn?'SEES — kulleriga Võta vastu tellib Wolti':'VÄLJAS — kulleriga Võta vastu Peetri paneelis');
+ b.textContent=woltOn?'Lülita välja':'Lülita sisse';b.classList.toggle('on',!!woltOn);b.disabled=woltBusy||woltOn===null;
+ if(msg)$('problem').textContent=msg;}
+async function toggleWolt(){if(woltBusy||woltOn===null)return;woltBusy=true;paintWolt();
+ try{const csrf=document.querySelector('meta[name="pp-csrf"]')?.content||'';
+  const r=await fetch('api/official-wait-switch-v1852.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,Accept:'application/json'},body:JSON.stringify({what:'wolt',on:!woltOn})});
+  const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));woltOn=!!j.wolt;woltBusy=false;paintWolt();}
+ catch(e){woltBusy=false;paintWolt('Lülitit ei saanud muuta: '+(e&&e.message||'viga'));}}
 // v18.53: switch "Tellimused saidile" (Võta vastu / Valmis, kaasa only)
 function paintStatus(msg){const b=$('pp1853-toggle'),h=$('pp1853-title');if(!b||!h)return;
  h.textContent=statusOn===null?'Ei saanud laadida':(statusOn?'SEES — tellimused lähevad saidile':'VÄLJAS — ainult proov');
@@ -79,5 +90,5 @@ async function toggleWait(){if(waitBusy||waitOn===null)return;waitBusy=true;pain
   const r=await fetch('api/official-wait-switch-v1852.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,Accept:'application/json'},body:JSON.stringify({on:!waitOn})});
   const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));waitOn=!!j.on;waitBusy=false;paintWait();}
  catch(e){waitBusy=false;paintWait('Lülitit ei saanud muuta: '+(e&&e.message||'viga'));}}
-document.addEventListener('DOMContentLoaded',()=>{$('refresh').addEventListener('click',load);load();setInterval(load,60000);const b=$('pp1852-toggle');if(b){b.addEventListener('click',toggleWait);loadWait();}const b2=$('pp1853-toggle');if(b2)b2.addEventListener('click',toggleStatus);});
+document.addEventListener('DOMContentLoaded',()=>{$('refresh').addEventListener('click',load);load();setInterval(load,60000);const b=$('pp1852-toggle');if(b){b.addEventListener('click',toggleWait);loadWait();}const b2=$('pp1853-toggle');if(b2)b2.addEventListener('click',toggleStatus);const b3=$('pp1857-toggle');if(b3)b3.addEventListener('click',toggleWolt);});
 })();

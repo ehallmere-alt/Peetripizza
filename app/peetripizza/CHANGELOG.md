@@ -1,10 +1,10 @@
 # Changelog
 
-## 18.56.3 — 2026-12-07 (kuller orders: Valmis and «Üle antud» go to peetripizza.ee too)
-Owner: «Сделай чтобы уже все уходило». From the official kitchen app's script: kuller Võta vastu needs a courier step (own courier `courierId` + `deliveryTime`, or Wolt Drive `woltShipmentPromiseId`) — asked the owner which one they use; until then kuller Võta vastu stays in the Peetri panel.
-- With «Tellimused saidile» ON, kuller **Valmis** → `PUT /api/orders/{id}/ready` and kuller **«Üle antud»** (handed to the courier) → `PUT /api/orders/{id}/inDelivery` (official markOrderInDelivery). Kaasa unchanged (`completed`).
-- The exact "with courier" status name is not seen yet: after inDelivery any move away from `ready` counts as confirmed.
-- Kitchen message for kuller Võta vastu: «vali kuller Peetri paneelis». Halduskeskus card text updated.
+## 18.57.0 — 2026-12-07 (kuller orders to peetripizza.ee: Valmis, «Üle antud», Võta vastu with Wolt Drive)
+Owner: «Сделай чтобы уже все уходило», then «Пока только Wolt». From the official kitchen app's script: kuller Võta vastu = getWoltShipmentPromise `POST /api/orders/{id}/wolt-shipment-promise {"cookingTime":N}` → `PUT /api/orders/{id}/confirmed {"waitTime":N,"woltShipmentPromiseId":…}` (own couriers would need `courierId` + `deliveryTime`, not used by Kolde).
+- With «Tellimused saidile» ON: kuller **Valmis** → `ready`; kuller **«Üle antud»** (handed to the courier) → `PUT /api/orders/{id}/inDelivery` (official markOrderInDelivery). Kaasa unchanged (`completed`). After inDelivery any move away from `ready` counts as confirmed (exact status name not seen yet).
+- New separate switch **«Kuller · Wolt Drive»** (`wolt`, OFF by default, Halduskeskus → Peetri Pizza sait). When ON (and the pizzeria has `wolt_drive_available`), kuller **Võta vastu** asks Wolt for a shipment promise with the chosen time and confirms with it — the same as pressing Courier → Wolt Drive → Confirm in the panel. Times over 60 min: not sent (Wolt limit), kitchen told to use the panel. No promise from Wolt: not confirmed, kitchen told to use the panel.
+- When the Wolt switch is OFF, kuller Võta vastu stays in the panel («vali kuller Peetri paneelis»).
 
 ## 18.56.2 — 2026-12-07 (kuller: kitchen time = ready time, not delivery time)
 Owner: «Нажал 20 минут но на нашем вышло 35, это вместе с кулером?». Yes: for kuller orders Peetri's `time_expected` is when the customer gets the pizza (cooking + `estimated_delivery_minutes`). Order 261207-4: accepted 19:44 with 20 min, time_expected 20:19, the official panel shows ready 20:04.

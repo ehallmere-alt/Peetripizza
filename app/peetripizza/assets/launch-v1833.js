@@ -81,6 +81,8 @@
       if(!j||!j.site_sending||j.ok)return;
       const n=number?' #'+number:'';
       if(j.error==='delivery_manual')say('Kulleriga tellimus'+n+': vali kuller Peetri paneelis (Võta vastu).');
+      else if(j.error==='wolt_over_60')say('Wolt Drive: aeg üle 60 min'+n+'. Võta vastu Peetri paneelis.');
+      else if(j.error==='wolt_unavailable')say('Wolt ei andnud kullerit'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='status_conflict')return;
       else say('Peetri saidile ei läinud'+n+'. Tee see Peetri paneelis.');
      }).catch(()=>{});}catch(_){}
