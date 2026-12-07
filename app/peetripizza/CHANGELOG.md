@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.63.0 — 2026-12-07 (no more «only in the kitchen» reminders when statuses go to the site)
+Owner picked «4» (and: «Wolt доставка является основной, и только в некоторых точках есть свой курьер, и это они выбирают сами»). With «Tellimused saidile» ON, Võta vastu / Valmis / Üle antud really reach peetripizza.ee, so the old reminders were false.
+- `dashboard.php` adds `html.pp1862-site` only when this pizzeria's `status` switch is ON (read server-side, no flash). New `assets/site-notes-v1862.css` then hides the card chip «KÖÖGI OLEK · EI JÕUA KLIENDINI», «Valmis ainult köögis» on ready cards and the Väljastus note «Kliendi Peetri Pizza staatus ei muutu». Hidden, not removed. Switch OFF = as before.
+- Seaded → «Peetri Pizza sait» subtitle no longer says «proovirežiim».
+- Unchanged: the toasts that say «tee see Peetri paneelis» appear only when the site really did not take it (incl. own-courier points with Wolt OFF).
+
 ## 18.62.0 — 2026-12-07 (Köögi juhend for Pappa Pizza with Pappa's own pizzas)
 Owner picked «5»: the staff sheet of a Pappa Pizza point still showed Peetri pizza names (18.49 used placeholder names Hawaii/Kana/Vegetariana). Base: 18.61.0.
 - New `juhend-pappa-v1862.php` (fixed strings): pizza examples use pizzas from the Pappa menu on pappapizza.ee — Margherita, Pepperoni, Quattro Stagioni (− šampinjonid), Mexicana, Fitlap Pizza kanaga, Gluteenivaba Margherita — with matching ET/RU/EN explanations.
