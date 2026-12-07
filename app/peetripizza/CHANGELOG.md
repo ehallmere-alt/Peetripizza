@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.49.1 — 2026-12-07 (Gluteenivaba chip, Statistika icon)
+Owner: «плашка gluten vaba вылезает и кнопка статистики кривая». Base: 18.49.0. Board design not changed, no animations.
+- Gluteenivaba pizza chip: the word is in two lines ("GLUTEENI- / VABA", like "SUUR / TÄISTERA") at 10–10.5 px instead of 8.5 px on one line (`app-core-v141.js` card(), the summary pill still says "Gluteenivaba").
+- The yellow JUUSTUÄÄR plate under a pizza code is never wider than the code (on the phone it stuck out on both sides, on the tablet by 1 px).
+- Statistika header icon: bars centred over a symmetric base line, 18 px (`header-v171.js` and the same line in the `app-b-v1767.js` bundle).
+- New `assets/look-v18491.css`. Checked at 1280×800 (Chrome zoom 80% like the kitchen PC), 1180, 1024, 375 and 430 px, Peetri and Pappa.
+
 ## 18.49.0 — 2026-12-06 (owner on the phone, Pappa juhend, totals per brand)
 Owner took the whole second Omaniku keskus pack (1–6, «Все»). Base: 18.48.0. The order board is not changed.
 - (1) Köögi juhend for a Pappa Pizza point: Pappa logo, red header, brown size codes, and the example pizzas without Peetri names (Peetri Pizza → Hawaii, Mafioso → Kana, Fit Lap Kanaga → Vegetariana). The brand comes from the logged-in tablet (no session is created on juhend) or from the login page link (`juhend.php?brand=pappa`, set by `assets/login-v1848.js` when a Pappa point is chosen; the language switch keeps it).
