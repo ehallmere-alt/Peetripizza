@@ -10,7 +10,7 @@ const navStats=document.querySelector('#drawer [data-page="statistics"]');
 const navOrders=document.querySelector('#drawer [data-page="orders"]');
 const history=$('toggleHistory'),doneCount=$('doneCount');
 const icon={
- stats:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ stats:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M7 17v-5M12 17V6M17 17v-8"/></svg>',
  check:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
 };
 const mk=(id,html,label)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='pp171-head-btn';b.innerHTML=html;b.setAttribute('aria-label',label);return b};
