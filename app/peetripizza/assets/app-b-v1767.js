@@ -3052,7 +3052,7 @@ try{(function(){
 (function(){
  'use strict';
  if(window.PP1737)return;
- const TIMES=[10,15,20,25,30,40,50,60];
+ const TIMES=[10,15,20,30,40,50,60]; // v18.56.1: no 25, the Peetri site refuses it
  const pending=new Map();let pass=false,target=null;
  const api={last:null,take(id){const v=pending.get(id);pending.delete(id);api.last=Number.isInteger(v)?v:null;return api.last;}};
  window.PP1737=api;
@@ -3066,7 +3066,7 @@ try{(function(){
   const d=defMin();
   sheet.innerHTML='<div class="pp1737-box"><div class="pp1737-head"><div><small>VALMISTUSAEG</small><strong>'+esc(name)+' <span>'+esc(num)+'</span></strong></div><button type="button" class="pp1737-x" aria-label="Sulge">✕</button></div>'+
    '<div class="pp1737-grid">'+TIMES.map(t=>'<button type="button" data-min="'+t+'"'+(t===d?' class="on"':'')+'><b>'+t+'</b><small>min</small></button>').join('')+'</div>'+
-   '<p>Kell valmis: <b class="pp1737-at"></b> · ainult köögis, kliendile ei saadeta</p></div>';
+   '<p>Kell valmis: <b class="pp1737-at"></b></p></div>';
   sheet.hidden=false;hover(d);
  }
  function hover(m){const at=sheet.querySelector('.pp1737-at');if(at){const x=new Date(Date.now()+m*60000);at.textContent=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');}}
