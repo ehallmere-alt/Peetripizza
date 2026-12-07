@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.52.1 — 2026-12-07 (Boonused QR: camera on the kitchen tablet)
+Owner: photo of the kitchen tablet, «Камеру не открывает» (Boonused QR → Skanni kliendi QR → «Kaamera pole saadaval»). Base: 18.52.0. Board, cards and printing not changed.
+- `assets/boonused-v1843.js`: camera asks for the back camera, and if that fails for any camera (not on a permission block). The message now says what exactly is wrong: Chrome blocked the camera (steps: lock icon → Load → Kaamera → Luba; Android Seaded → Rakendused → Chrome → Load → Kaamera), camera busy in another app, no camera, or not https.
+- After a camera failure «QR pildilt» opens the tablet's own camera app (`capture="environment"`), so a customer QR can still be read by photo.
+- `assets/boonused-v18465.css`: the message keeps its line breaks.
+
 ## 18.52.0 — 2026-12-07 (Ooteaeg → peetripizza.ee, behind a switch)
 Owner: «Ooteaeg на сайт Peetri». Base: 18.51.0. Board, cards and printing not changed.
 - Request captured 07.12 in the owner's Chrome from the official kitchen app (www.peetripizza.ee/app): `PUT /api/pizzeria {"wait_time_minutes":N}` with `X-Session-Id`, 20 → 30 → 20 both 200. The official app only offers 10, 15, 20, 30, 40, 50, 60, 70, 80, 90.

@@ -55,3 +55,6 @@
 #pp1775-bonus-page .pp1843b-head>div:first-child small{display:none}
 /* owner: «Вот этот поиск не надо» — manual code field hidden (not removed); a handheld scanner still works without it */
 #pp1775-bonus-page #pp1843b-manual{display:none!important}
+
+/* 18.52.1: camera help in several lines */
+#pp1775-bonus-page #pp1843b-msg{white-space:pre-line}
