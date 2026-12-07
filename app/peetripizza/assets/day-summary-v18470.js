@@ -91,7 +91,7 @@
  async function sendToKitchenPc(s){
   const r=await fetch('api/print-queue-v1822.php',{method:'POST',credentials:'same-origin',cache:'no-store',
    headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},
-   body:JSON.stringify({action:'enqueue',kind:'summary',details:{id:'sum-'+String(s.date).replace(/-/g,''),number:'Päev',summary:s}})});
+   body:JSON.stringify({action:'enqueue',kind:'summary',details:{id:'sum-'+String(s.date).replace(/-/g,''),number:'Päev',summary:s},html:(()=>{try{return html(s)}catch(_){return ''}})()})}); // v18.62: html for the print agent
   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||'queue');
   const age=j.station_seen_ago;
   say(age===null||age===undefined||age>30?'Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.':'Kokkuvõte saadetud köögi printerisse');
@@ -100,7 +100,7 @@
   if(busy)return;busy=true;const b=$('pp18470-day-print');if(b)b.disabled=true;
   try{
    const s=await load();last=s;paint(s);
-   const hub=flag('pp1822-hub:'+loc)&&!flag('pp1822-station:'+loc);
+   const hub=(flag('pp1822-hub:'+loc)&&!flag('pp1822-station:'+loc))||!!(window.PP1862&&window.PP1862.on()); // v18.62: print agent
    if(hub)await sendToKitchenPc(s);
    else say(printLocal(s)?'Päeva kokkuvõte läks printerisse':'Printimist ei saanud käivitada.');
   }catch(_){say('Kokkuvõtet ei saanud laadida. Proovi uuesti.');}

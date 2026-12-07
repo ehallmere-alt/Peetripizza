@@ -29,7 +29,9 @@
  /* Tablet: send instead of printing here */
  async function send(details,kind){
   try{
-   const j=await api({action:'enqueue',kind:kind||'manual',details});
+   // v18.62: the finished ticket goes along, so the Windows print agent prints the same ticket with no Chrome dialog.
+   let html='';try{const P=window.PPPrint169;html=P&&typeof P.html==='function'?String(P.html(details,kind||'manual')||''):''}catch(_){html=''}
+   const j=await api({action:'enqueue',kind:kind||'manual',details,html:html.length<=100000?html:''});
    const age=j.station_seen_ago;
    if(age===null||age===undefined||age>30)say('Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.');
    else say('Saadetud köögi printerisse');
@@ -40,7 +42,9 @@
   const P=window.PPPrint169;if(!P||P.__pp1822)return !!P;
   const orig=P.printManual.bind(P);
   P.printManual=function(details){
-   if(!hub||!details||!Array.isArray(details.items))return orig(details);
+   // v18.62: while the Windows print agent answers, this device (also the kitchen PC) sends the ticket to it.
+   const agent=!!(window.PP1862&&window.PP1862.on());
+   if(!(hub||agent)||!details||!Array.isArray(details.items))return orig(details);
    const mon=window.PPPrintMonitor;
    if(mon&&details.id){mon.manual(details,kind=>send(details,kind));return;}
    send(details,'manual');
