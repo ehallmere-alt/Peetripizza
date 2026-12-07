@@ -55,7 +55,7 @@
   byId('shift-sound').onclick = () => byId('pp141-test-sound').click();
   byId('shift-print').onclick = () => {
     const sample = {id:'demo-setup',number:'TEST',created:Date.now(),items:[['Printeri test',1]],note:'Töökoha seadistus'};
-    if (window.PP1822.state().hub) window.PP1822.send(sample,'test');
+    if (window.PP1822.state().hub || (window.PP1862 && window.PP1862.on())) window.PP1822.send(sample,'test'); // v18.62: print agent
     else window.PPPrint169.print(sample,'test');
   };
   // The existing print module mounts after first paint.
