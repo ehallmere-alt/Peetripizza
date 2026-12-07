@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.51.0 — 2026-12-07 (App icon 3.0)
+Owner: «сделаем иконку 3.0» (home-screen icon of the kitchen app). Board design not changed.
+- New icon: white Peetri Pizza wordmark, a short line and KÖÖK on the brand green (`assets/icon30-peetri-*-v1851.png`: 180 for iPhone/iPad, 192, 512, maskable 512 with the safe zone for round Android icons).
+- Pappa Pizza points get their own red icon «PAPPA PIZZA / KÖÖK» and the home-screen name «Pappa Köök» (`assets/manifest-pappa-v1851.json`, `assets/icon30-pappa-*-v1851.png`). dashboard.php and dough.php pick the manifest and icons by the point brand (`pp1848_brand`); the login page and check.php use the Peetri icon.
+- `assets/manifest-v1740.json` keeps its file name (so installed Android icons can update) and only points to the new icons. Old icon files stay on the server. Omaniku keskus icon not changed.
+- An icon already on an iPhone/iPad home screen does not change by itself: remove it and add again («Lisa avaekraanile»). Android Chrome usually updates within a day; if not, remove and add again.
+
 ## 18.50.0 — 2026-12-07 (Päeva kokkuvõte ticket: logo, clearer, what was sold)
 Owner: «Päeva kokkuvõte чек сделай понятнее, что было, и лого добавь». Base: 18.49.2. Board and order tickets not changed.
 - Logo on top: Peetri Pizza wordmark, or the Pappa Pizza logo for a Pappa point (`pp-brand`). Prepared black-and-white for the POS-58 thermal printer: `assets/receipt-logo-peetri-v1850.png`, `assets/receipt-logo-pappa-v1850.png`. The ticket waits for the logo (max 3 s) before printing; without it it still prints.
