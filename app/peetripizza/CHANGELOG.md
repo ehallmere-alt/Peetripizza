@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.54.0 — 2026-12-07 (Tooted: empty tabs hidden, Kebabirull and Kebabitasku own tabs)
+Owner (iPhone screenshot of Tooted → Kastmed): «Если в tooded пусто не показывать раздел (kebabirull, kebabi tasku отдельно)». Base: 18.53.0. Board, cards, printing not changed.
+- `assets/products-v1839.js`: products named «Kebabirull …» go to a new tab Kebabirull, «Kebabitasku …» to Kebabitasku (the site sends them with the dips, kind sauce). Kastmed keeps only dips. Otsas marks move with the product (by name).
+- A tab with no products is hidden (button kept, `hidden`); if the open tab goes empty, Pitsad opens. Checked after every list load and every 2 s.
+- `dashboard.php`: two tab buttons; `assets/app-core-v141.js`: the two names are allowed as the remembered tab, two small icons.
+- `assets/tooted-v1854.css`: on tablet/computer the visible tabs share one row (was fixed 7 columns); phone stays four per row.
+
 ## 18.53.0 — 2026-12-07 (Võta vastu / Valmis → peetripizza.ee, kaasa only, behind a switch)
 Owner: «Пришел заказ нажал но на сайт не отправило». Base: 18.52.2.
 - Requests confirmed from the official kitchen app's script (www.peetripizza.ee/app, `setConfirmed`/`setReady`): `PUT /api/orders/{secure_id}/confirmed {"waitTime":N}` and `PUT /api/orders/{secure_id}/ready` with `X-Session-Id` — the same shapes the 17.68 gateway already prepared. For kuller orders the panel also sends `courierId`/`deliveryTime` (or a Wolt promise), which we do not have → kuller orders are NOT sent, the kitchen confirms them in the Peetri panel as before.
