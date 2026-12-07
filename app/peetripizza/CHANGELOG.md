@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.49.2 — 2026-12-07 (Statistika icon centred)
+Owner screenshot (icon-only button): the 18.49.1 icon still looked pushed down and to the left.
+- The icon-only Statistika button had `justify-content:normal`, so the 18 px icon sat 3 px left of centre. Now centred (`look-v18491.css`).
+- New icon: three rounded bars without a base line, centred in the 24 box (`header-v171.js` and the same line in `app-b-v1767.js`).
+
 ## 18.49.1 — 2026-12-07 (Gluteenivaba chip, Statistika icon)
 Owner: «плашка gluten vaba вылезает и кнопка статистики кривая». Base: 18.49.0. Board design not changed, no animations.
 - Gluteenivaba pizza chip: the word is in two lines ("GLUTEENI- / VABA", like "SUUR / TÄISTERA") at 10–10.5 px instead of 8.5 px on one line (`app-core-v141.js` card(), the summary pill still says "Gluteenivaba").

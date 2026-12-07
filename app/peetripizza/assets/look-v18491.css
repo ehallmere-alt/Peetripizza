@@ -14,3 +14,6 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp1755-fit.pp1846-gf.pp1846-gf>b{font-size:10px!important}
 }
 html body .shell>header.topbar.topbar.topbar.topbar #pp171-stats svg{width:18px!important;height:18px!important;flex:0 0 18px!important;display:block!important}
+/* 18.49.2 owner (screenshot 07.12): icon still looked pushed down/left. Centre it in the button; bars without a base line, centred in the 24 box. */
+html body .shell>header.topbar.topbar.topbar.topbar #pp171-stats{justify-content:center!important;align-items:center!important}
+html body .shell>header.topbar.topbar.topbar.topbar #pp171-stats svg path{stroke-width:2.6px!important}
