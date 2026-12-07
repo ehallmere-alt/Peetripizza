@@ -367,7 +367,7 @@ return [
     'auth/bootstrap.php' => '27dbed6e53e8f13e4fc05868de06ea3fb28c1a8b9dc191e0f80f66df83969564',
     'auth/official-v1843.php' => '022915e243c2b4a8f4c96fecd631063d0fad5688e12f75af14387cce2e09afef',
     'auth/owner-v1847.php' => '37635f48519ee1db3c6dfda5686cbf5277c2736032089f3423dd6ebccad01ef2',
-    'auth/owner-v1861.php' => '007e0df9a7ca7a0f9c9f2bbd9c0ec184bdc2589ecb69552b742c455332537bb4',
+    'auth/owner-v1861.php' => 'beb86867d7de1ea68b01a1f4938fc489d080132423970ceefba28377492ebeed',
     'auth/pizzeria-list-v1815.php' => '241cbe8c15d46f5208bb366a8f3688fad1f8c7a868a446ecb17140d5fb33870e',
     'auth/public-catalog.php' => '80ccdf011ec8816d1e020a5c0afc05cdd52c15f755b26410ca9470157482329d',
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',

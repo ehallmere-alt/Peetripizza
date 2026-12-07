@@ -152,7 +152,7 @@ function pp1861_race_svg(array $today,array $before,int $nowHour,string $beforeL
         $o.='<path class="area" d="'.$area.' L'.round($x($endToday),1).' '.round($y(0),1).' L'.round($x($from),1).' '.round($y(0),1).' Z"/>';
         $o.='<path class="today" d="'.$area.'"/>';
         $o.='<circle class="dot" cx="'.$cx.'" cy="'.$cy.'" r="5"/>';
-        $o.='<text class="lbl today-l" x="'.($endToday>=$to?$W-$r+8:$cx+10).'" y="'.round($yT,1).'">Täna '.$v.'</text>';
+        if($endToday>$from)$o.='<text class="lbl today-l" x="'.($endToday>=$to?$W-$r+8:$cx+10).'" y="'.round($yT,1).'">Täna '.$v.'</text>';
     }
     // invisible hour columns with a tooltip (tap or hover)
     for($h=$from;$h<$to;$h++){$x0=round($x($h),1);$w=round($pw/max(1,$to-$from),1);
