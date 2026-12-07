@@ -32,7 +32,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <div>
 <small>TELLIMUSED SAIDILE · AINULT KAASA</small>
 <h2 id="pp1853-title">Laen…</h2>
-<p>Kui see on sees, läheb „Võta vastu” (koos ooteajaga) ja „Valmis” ka peetripizza.ee lehele. Ainult kaasa-tellimused. Kulleriga tellimus kinnita Peetri paneelis nagu enne.</p>
+<p>Kui see on sees, läheb „Võta vastu” (koos ooteajaga), „Valmis” ja „Üle antud” ka peetripizza.ee lehele. Ainult kaasa-tellimused. Kulleriga tellimus kinnita Peetri paneelis nagu enne.</p>
 </div>
 <button type="button" id="pp1853-toggle" disabled>…</button>
 </section>

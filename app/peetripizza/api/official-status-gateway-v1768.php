@@ -52,7 +52,7 @@ function pp1833_journal(array $ctx,int $code,array $data): void {
         'wait'=>is_int($wait)?$wait:null,
         'request'=>$action==='confirm'
             ? 'PUT /api/orders/{secure_id}/confirmed'.(is_int($wait)?' {"waitTime":'.$wait.'}':'')
-            : 'PUT /api/orders/{secure_id}/ready',
+            : ($action==='complete'?'PUT /api/orders/{secure_id}/completed':'PUT /api/orders/{secure_id}/ready'),
         'site_status'=>isset($GLOBALS['pp1833_site_status'])?substr((string)$GLOBALS['pp1833_site_status'],0,24):null,
         'serving'=>isset($GLOBALS['pp1833_serving'])?substr((string)$GLOBALS['pp1833_serving'],0,16):null,
         'http'=>$code,
@@ -135,7 +135,7 @@ if (
     !is_string($localId) ||
     !preg_match('/^live-[a-f0-9]{24}$/D',$localId) ||
     !is_string($action) ||
-    !in_array($action,['confirm','ready'],true)
+    !in_array($action,['confirm','ready','complete'],true)
 ) {
     respond68(422,[
         'ok'=>false,
@@ -154,7 +154,7 @@ if ($action==='confirm' &&
     ]);
 }
 
-if ($action==='ready' && $waitTime!==null) {
+if ($action!=='confirm' && $waitTime!==null) {
     respond68(422,[
         'ok'=>false,
         'error'=>'unexpected_wait_time'
@@ -175,7 +175,7 @@ session_write_close();
 // v18.53: per-pizzeria switch 'status' (Halduskeskus → Peetri Pizza sait). OFF by default.
 $GLOBALS['pp1853_switch']=$branchId>0 && pp1843_switches($branchId)['status'];
 
-if ($branchId>0 && is_string($localId) && in_array($action,['confirm','ready'],true)) {
+if ($branchId>0 && is_string($localId) && in_array($action,['confirm','ready','complete'],true)) {
     $GLOBALS['pp1833_ctx']=['branch'=>$branchId,'action'=>$action,'number'=>$number,'wait'=>is_int($waitTime)?$waitTime:null];
 }
 
@@ -268,7 +268,7 @@ function officialPut68(
 
     $endpoint=$action==='confirm'
         ? 'confirmed'
-        : 'ready';
+        : ($action==='complete'?'completed':'ready');
 
     $url='https://peetripizza.ee/api/orders/'.
         rawurlencode($secureId).'/'.$endpoint;

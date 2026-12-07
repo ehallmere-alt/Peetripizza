@@ -88,6 +88,7 @@
  }
 
  /* ---------- fetch hook: api/kitchen-status.php ---------- */
+ const isPickupUrl=u=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/\/api\/pickup\.php$/.test(x.pathname)}catch(_){return false}};
  const isStatusUrl=u=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/\/api\/kitchen-status\.php$/.test(x.pathname)}catch(_){return false}};
  const nativeFetch=window.fetch;
  if(typeof nativeFetch==='function'){
@@ -113,6 +114,16 @@
        dryRun(body.id,'ready',null);
       }
      })).catch(()=>{});
+    }
+    // v18.53: «Üle antud» (api/pickup.php action handed) → official «completed» (sent only with the switch ON, kaasa only).
+    else if(isPickupUrl(url)){
+     const method=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
+     let b=null;
+     if(method==='POST'&&init&&typeof init.body==='string'){try{b=JSON.parse(init.body)}catch(_){b=null}}
+     const key=b&&typeof b.key==='string'?b.key:'';
+     if(b&&b.action==='handed'&&key.startsWith('live:')&&ID.test(key.slice(5))){
+      p.then(r=>{if(r.ok)dryRun(key.slice(5),'complete',null);}).catch(()=>{});
+     }
     }
    }catch(_){}
    return p;
