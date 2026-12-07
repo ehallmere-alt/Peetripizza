@@ -23,7 +23,7 @@ if(is_file($file)){
   $j=json_decode($l,true);if(!is_array($j))continue;
   $rows[]=['at'=>(string)($j['at']??''),'action'=>(string)($j['action']??''),'number'=>(string)($j['number']??''),'wait'=>is_int($j['wait']??null)?$j['wait']:null,
    'request'=>(string)($j['request']??''),'site_status'=>isset($j['site_status'])?(string)$j['site_status']:null,'serving'=>isset($j['serving'])?(string)$j['serving']:null,
-   'result'=>(string)($j['result']??''),'proposed'=>isset($j['proposed'])?(string)$j['proposed']:null];
+   'result'=>(string)($j['result']??''),'http'=>is_int($j['http']??null)?$j['http']:null,'proposed'=>isset($j['proposed'])?(string)$j['proposed']:null];
  }
 }
 $today=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');

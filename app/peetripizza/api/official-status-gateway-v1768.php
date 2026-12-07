@@ -437,6 +437,15 @@ try {
         ]);
     }
 
+    // v18.56.1: the site only accepts the official panel's times (10,15,20,30,40,50,60,70,80,90).
+    // 25 was refused on 07.12 (order 261207-3) → round UP to the next official time, never shorter.
+    if ($action==='confirm' && is_int($waitTime)) {
+        $pp18561_snap=null;
+        foreach ([10,15,20,30,40,50,60,70,80,90] as $pp18561_t) { if ($pp18561_t>=$waitTime) { $pp18561_snap=$pp18561_t; break; } }
+        $waitTime=$pp18561_snap??90;
+        if (isset($GLOBALS['pp1833_ctx']) && is_array($GLOBALS['pp1833_ctx'])) $GLOBALS['pp1833_ctx']['wait']=$waitTime;
+    }
+
     if (!$pp1853_live) {
         // PP1768_GATEWAY_AUDIT_V1
         // No order IDs, secure IDs or customer data.
