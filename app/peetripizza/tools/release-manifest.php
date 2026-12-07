@@ -79,7 +79,7 @@ return [
     'assets/boonused-menu-v1775.js' => '1f10ec594de99d91ffe6d6e055b8ee33b11c4e2f13cd2bfb1b9e5f8994b7f7e0',
     'assets/boonused-qr-v1776.js' => '1156528852ded8bf34a51253bf258aaf77acf4b5a6bf0b9053abe8b5d2d5ed0b',
     'assets/boonused-v1843.css' => '6222365dd922dd01a44cb6fdc9170cf1468710b231dac6d7c51ce3786ce4f379',
-    'assets/boonused-v1843.js' => '2d16f131cc9fe5c7eba709155b7d7444dbb942d5d456ee2e7ca9a8a06dd8070c',
+    'assets/boonused-v1843.js' => 'bb8bd4b7b80e879b0fd27a0f7c741aca3e64f66eb20c558914b3f10267618819',
     'assets/boonused-v18465.css' => '9fed343130510cbad10d66ac9e7a2614117bc28254878c0bdae11fd71e6df776',
     'assets/boot-v170.js' => 'c9327bd31803a961a360b8dd9f7076b0988806334163128f40cbe0105ff77722',
     'assets/brand-pappa-v1848.css' => '0deca234d1bee64d9ea3af4a5517e386cf71fa7abc1402f20c959425bd400a85',

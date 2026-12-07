@@ -64,7 +64,9 @@
   const n=String(e&&e.name||'');
   try{$('pp1843b-fileinput').setAttribute('capture','environment');}catch(_){}
   const photo='\nSeni vajuta „QR pildilt“: avaneb tahvli kaamera, pildista kliendi QR.';
-  if(!window.isSecureContext)msg('Kaamera töötab ainult https-aadressil. Ava rakendus aadressiga https://…'+photo,true);
+  let pol=null;try{const fp=document.permissionsPolicy||document.featurePolicy;if(fp&&fp.allowsFeature)pol=fp.allowsFeature('camera');}catch(_){}
+  if(pol===false)msg('Server keelab kaamera (Permissions-Policy). Uuenda rakendus serveris (.htaccess 18.52.2).'+photo,true);
+  else if(!window.isSecureContext)msg('Kaamera töötab ainult https-aadressil. Ava rakendus aadressiga https://…'+photo,true);
   else if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')msg('Chrome ei luba kaamerat.\n1) Vajuta aadressiribal ikooni vasakul (lukk / seaded) → Load → Kaamera → Luba. Laadi leht uuesti.\n2) Kui ei aita: Androidi Seaded → Rakendused → Chrome → Load → Kaamera → Luba.'+photo,true);
   else if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')msg('Kaamera on teise rakenduse kasutuses. Sulge teised kaamerat kasutavad rakendused ja proovi uuesti.'+photo,true);
   else if(n==='NotFoundError'||n==='DevicesNotFoundError'||n==='OverconstrainedError')msg('Tahvlis ei leitud kaamerat.'+photo,true);
