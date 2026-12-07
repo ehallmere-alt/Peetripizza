@@ -183,6 +183,13 @@ function pp150_clean_order(array $order): array {
         ??pp150_epoch($order['created_at']??$order['created']??null)
         ??time()*1000;
     $expected=pp150_epoch($order['time_expected']??$order['expected_at']??null);
+    // v18.56.2: for kuller orders time_expected is when the CUSTOMER gets the pizza (cooking + estimated_delivery_minutes).
+    // The official panel shows the kitchen "ready by" = time_expected minus estimated_delivery_minutes
+    // (07.12 order 261207-4: accepted 19:44 with 20 min, time_expected 20:19, panel ready 20:04). Use the same for the kitchen.
+    $pp18562_deliv=$order['estimated_delivery_minutes']??null;
+    if($expected!==null&&str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')&&is_numeric($pp18562_deliv)&&(int)$pp18562_deliv>0&&(int)$pp18562_deliv<=240){
+        $expected-= (int)$pp18562_deliv*60000;
+    }
     $estimated=max(1,min(240,(int)($order['estimated_minutes']??20)));
     $minutes=$expected!==null?max(1,min(1440,(int)round(($expected-$created)/60000))):$estimated;
     $due=$expected??($created+$minutes*60000);

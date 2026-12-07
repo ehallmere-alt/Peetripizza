@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.56.1 file checksum map; do not include this file itself. */
+/** Auto-generated 18.56.2 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '5f67d0e2b92c885b3408bf57298ce223bee389eef6264f760cd55902895e4c2e',
+    'CHANGELOG.md' => '92aa22902db0cd599d3a3ff2e4cf4d5c19bd2a492d19eb762feacf009a44aea7',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -32,7 +32,7 @@ return [
     'api/kitchen-status.php' => '555c61c2ddd5d066ec11f89f7709e51a96a7c031eb13232a1df2d247feca1dc3',
     'api/live-health-v1774.php' => '06598ec360e951c09649606a36d9ca9afc7ce319097a50e460b7d7ae9df5c1ee',
     'api/live-health.php' => '271e09373d9c94edffd58801d20171ed70adfe9198a08ed7c8d52f90e857f861',
-    'api/live-normalize-v150.php' => '59faacda7c349d5b42559beede7aebc91a3e65a0ae1370f57c1aabaaffabe145',
+    'api/live-normalize-v150.php' => 'e1d44be8c941f65dd35b0104e555cdc9c7a855027ef764f968d861c32bceb09e',
     'api/live.php' => '29feca7f75723c10032c5c668d88b71861ffbc7b8206e046348282965c8f44ae',
     'api/official-dryrun-v1833.php' => '734508854c01e19b7514070c7b60e8bf82211ac806e6ec54ecae538c4b1d81ae',
     'api/official-order-check-v1768.php' => '47698b5adac1595314e35df2918fc1c71bddd5f6665a2f7f7c9101a1460c7e71',
@@ -364,7 +364,7 @@ return [
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'd092489cc6bd3a6d10feae3bca168107fcaf715602f6d727b2acf26450eed3c9',
+    'dashboard.php' => '3a5b2cb0631d71ebcbeac0d5d8db44fec23987f9df10465ba6d8a1c9183ff023',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '50de342449ce68d29f17dbc745e2cc3e7a5bc52a29c463e3b0c756a2f8fd9c5b',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
