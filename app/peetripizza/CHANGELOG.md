@@ -1,8 +1,8 @@
 # Changelog
 
-## 18.58.1 — 2026-12-07 (handed-over orders stay in Valmis for 30 min)
+## 18.58.1 — 2026-12-07 (handed-over orders stay in Valmis until the end of the day)
 Owner: «Готовые заказы пусть остаются не исчезают». LIVE check 07.12 (Kolde): peetripizza.ee keeps ready/completed orders in `/api/orders`; today's 4 orders left the screen because «Üle antud» was pressed 12–30 s after Valmis, and a handed-over card was hidden at once.
-- `assets/ops-v1711.js` (and the same lines in `assets/app-b-v1767.js`, no rebundle): the Valmis column keeps a handed-over order for 30 minutes after «Üle antud», under the waiting ones, newest first. The copy is reused (no rebuild, no flashing); only a data label is set.
+- `assets/ops-v1711.js` (and the same lines in `assets/app-b-v1767.js`, no rebundle): the Valmis column keeps a handed-over order until the end of the day (owner first said «на месяц»; a month of cards would bury the board, and the site only returns the last ~65 orders), under the waiting ones, newest first. Older days stay in «Vaata kõiki» / Väljastus history. The copy is reused (no rebuild, no flashing); only a data label is set.
 - New `assets/valmis-v18581.css`: such a card is grey with «ÜLE ANTUD · HH:MM» on top and has no buttons (no accidental undo; the 10 s «↶ Tagasi» stays). The counter «Valmis · ootab klienti» still counts only waiting orders. Nothing extra goes to the site.
 
 ## 18.58.0 — 2026-12-07 (Ettetellimus: start window instead of the orange line)

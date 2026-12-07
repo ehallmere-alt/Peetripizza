@@ -2,7 +2,7 @@
 /** Auto-generated 18.58.1 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '5ee917a90043ccc2bb11998479e81b6e42c81e7ccd839ff96162aaab7ad571b0',
+    'CHANGELOG.md' => 'caf088eee51f8a53339261b0eace2c9a8a650514d7db8a5dfb9dfbc387a78e33',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -71,7 +71,7 @@ return [
     'assets/analytics-pro-v1795.css' => '02250a3c8e98331413b87f512e79c4f05431913023d82f6710a50de0c6b81b3a',
     'assets/analytics-pro-v1795.js' => 'e301063dce17840b2b978c94696c42b3b5ff6f1f207d48ecdb474ecaaf02b6c4',
     'assets/app-a-v1767.js' => '0123f0b4e1b68fa7f34ece00b99d84d3df69f348e7e5d1dec4bc4180f37bc330',
-    'assets/app-b-v1767.js' => 'd332b3d67fed85d4c1e13a78be868d0609251bee1f01848e101c28b4e29602b0',
+    'assets/app-b-v1767.js' => 'f18cd7e75ef017f2c5f30237dd7768f1058ea9d776b1a1dcbfc74ffbe7e7469a',
     'assets/app-core-v141.js' => 'ce2fc1bb7da45159ef354422b45a9c8c5e56034b60d6f334982fad4fec123b31',
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
@@ -198,7 +198,7 @@ return [
     'assets/ops-v1710.css' => 'd9347e6b9c285c78b017832985094eeff516468f0cc1a26584e3fcafb09918bd',
     'assets/ops-v1710.js' => '7edcb701b7355b66297471e4c98464a9ccc6d58f9b0051dbaae5110dec820c35',
     'assets/ops-v1711.css' => '70960a48865f135098d4d30f60d36e3322d24df204b59a07e7fe8a6428b3c314',
-    'assets/ops-v1711.js' => '61542cb98ffdd24bc70bcc994ed90895a1fcc8534e8937e94191083d1a2eec26',
+    'assets/ops-v1711.js' => 'b48aa998b292d444c89849556fa949584dd4fcacb769fdaa90a820bfdbf22462',
     'assets/ops-v1712.css' => 'f099701be49389f1bf9a6b462f84e916ce3f58615d44845ae40c497ccaabe692',
     'assets/ops-v1712.js' => '557973939ff1eb6d096457a3c6895389443fd8f3b8779a6195d635435b59fbdc',
     'assets/ops-v1714.css' => 'c771f5f43a25808617b396f477281f8f05a6eec81729bfa100495ccca41b8957',
@@ -399,5 +399,5 @@ return [
     'assets/tooted-v1854.css' => 'b806ffc71c54c62ed57d601ccae278d28d4ee5263d60de696f4dada21c2a7a17',
     'assets/preorder-v1856.css' => '2d151bcf88ffc2002fb40a6b0f11be32ac1e5dfaf06ec32c3e499bf36b2b8732',
     'assets/preorder-v1856.js' => 'be99c17329040e25e5425cea25296caf9d6c2ca5c589fd83cbf999962223d1e1',
-    'assets/valmis-v18581.css' => '32a7cedb37acbe2afb2818f4eaeaeb7b012c33eb31e0fe30e10014b0fa58faf6',
+    'assets/valmis-v18581.css' => '2894e12f18ae7dc45ecb86202df0260b9c00d9dbd9063430b72886664bc293f0',
 ];

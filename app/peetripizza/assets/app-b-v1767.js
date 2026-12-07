@@ -1895,12 +1895,12 @@ try{(function(){
   return [...done.querySelectorAll('.pp112-done-card')].filter(card=>{
    const id=card.dataset.orderId||'';
    if(live()?!/^live-[a-f0-9]{24}$/.test(id):!/^demo-[a-zA-Z0-9-]{1,80}$/.test(id))return false;
-   // 18.58.1 owner: «Готовые заказы пусть остаются». A handed-over order stays in Valmis (grey) for 30 min, then goes.
-   const h=pickupRecords[scopeKey(id)]?.handed_at;if(!h)return true;const t=Date.parse(h);return t>0&&Date.now()-t<PP18581_KEEP;
+   // 18.58.1 owner: «Готовые заказы пусть остаются». A handed-over order stays in Valmis (grey) until the end of the day.
+   // Older days: «Vaata kõiki» / Väljastus history, not on the main screen (hundreds of cards would bury the board).
+   const h=pickupRecords[scopeKey(id)]?.handed_at;if(!h)return true;const t=Date.parse(h);return t>0&&new Date(t).toDateString()===new Date().toDateString();
   }).sort((a,b)=>{const ha=pp18581Handed(a),hb=pp18581Handed(b);if(ha||hb)return ha&&hb?hb-ha:(ha?1:-1);
    const x=Number(a.dataset.readyAt)||Number.MAX_SAFE_INTEGER,y=Number(b.dataset.readyAt)||Number.MAX_SAFE_INTEGER;return x-y;});
  }
- const PP18581_KEEP=30*60000;
  function pp18581Handed(card){const h=pickupRecords[scopeKey(card.dataset.orderId||'')]?.handed_at;const t=h?Date.parse(h):0;return t>0?t:0;}
  function ensureWrap(){
   if(wrap&&wrap.isConnected)return wrap;

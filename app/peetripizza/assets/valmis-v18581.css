@@ -1,5 +1,5 @@
 /* 18.58.1 owner: «Готовые заказы пусть остаются не исчезают».
-   A handed-over order stays in the Valmis column for 30 minutes: grey, label «ÜLE ANTUD · HH:MM», no buttons
+   A handed-over order stays in the Valmis column until the end of the day: grey, label «ÜLE ANTUD · HH:MM», no buttons
    (so nobody undoes it by accident). Waiting orders stay on top. Static, no animation. */
 html body #pp1711-pickup .pp1711-copy[data-pp18581-handed]{opacity:.55!important;filter:grayscale(1)!important;box-shadow:none!important;border-color:#d6dbd8!important;animation:none!important;transition:none!important}
 html body #pp1711-pickup .pp1711-copy[data-pp18581-handed]::before{content:attr(data-pp18581-handed);display:block;margin:0 0 6px;padding:4px 8px;border-radius:6px;background:#e4e8e6;color:#3d4a43;font-weight:900;font-size:12px;letter-spacing:.04em;text-align:center}
