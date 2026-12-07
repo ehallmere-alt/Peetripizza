@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.57.0 — 2026-12-07 (Ettetellimus: start window instead of the orange line)
+Owner: «спокойную оранжевую не надо, когда всплывает там надо нажать начать делать». Base: 18.56.2.
+- `assets/preorder-v1856.js/.css`: the orange «ALUSTA NÜÜD» line on the card is gone. At the start time a window appears over the board: «ETTETELLIMUS · name · #N · Aeg alustada · valmis 19:15» with one big button «Alusta valmistamist». Sound when it appears and again every 30 s until the button is pressed (quiet on the night screen). Pressed = remembered per tablet (localStorage `pp1856-ack`), it does not come back after a reload. Several pre-orders: one window after another, earliest first. No animation.
+- Valmis stays locked until the start time (18.56.0), unchanged.
+
 ## 18.56.2 — 2026-12-07 (kuller: kitchen time = ready time, not delivery time)
 Owner: «Нажал 20 минут но на нашем вышло 35, это вместе с кулером?». Yes: for kuller orders Peetri's `time_expected` is when the customer gets the pizza (cooking + `estimated_delivery_minutes`). Order 261207-4: accepted 19:44 with 20 min, time_expected 20:19, the official panel shows ready 20:04.
 - `api/live-normalize-v150.php`: for delivery orders with `estimated_delivery_minutes` (1–240) the kitchen deadline is `time_expected − estimated_delivery_minutes`, the same «ready by» as the official panel. Kaasa orders unchanged. Pre-orders with kuller use the same ready time.
