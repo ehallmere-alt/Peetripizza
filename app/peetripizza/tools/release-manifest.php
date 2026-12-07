@@ -2,7 +2,7 @@
 /** Auto-generated 18.62.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '6ff53a3c887a33a099244fad212821297d2454ab229a4ecdae5002b12f04e94e',
+    'CHANGELOG.md' => '3f8a6f8c800d998f82a91dcddca907e3d7667e08e4fe0562e2928dc440ec1bb7',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -384,7 +384,7 @@ return [
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
     'index.php' => '9a556e0d0defde0350422720fc312f395cef9401ef13cf0d257d02ffcf713262',
     'juhend-pappa-v1862.php' => '809239567eb51ce677431ff691615fb43611d6f9c67dc9d0db944368185cfcf8',
-    'juhend-text-v1846.php' => '870b4b2028d3e8432ff649f1e1ecadd3645152721ec0f89f263aa3d7d3d39980',
+    'juhend-text-v1846.php' => '3c6791ec1ae3577e443b7c387ac5142f5e530649a5e6cc78d34d7260d6a6aec6',
     'juhend.php' => 'eb81233b7569b4298e3c6ccb04769a33a063541248e286c5c7debac6342f6862',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
