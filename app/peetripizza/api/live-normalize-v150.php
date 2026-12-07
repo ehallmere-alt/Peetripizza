@@ -214,5 +214,14 @@ function pp150_clean_order(array $order): array {
         'completed'=>$completed??0,'customerName'=>pp_kitchen_customer_name($order),'customerPhone'=>pp_kitchen_customer_phone($order),
         // v18.35: delivery address for the kitchen card (delivery orders only, kitchen session only, never logged).
         'customerAddress'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')&&function_exists('pp_kitchen_customer_address')?pp_kitchen_customer_address($order):'',
+        // v18.59: customer's stars from peetripizza.ee (feedback {taste,service,process}, 1-5). Numbers only, no text.
+        'rating'=>pp1859_rating($order['feedback']??null),
         'note'=>$comments,'preview'=>true];
+}
+function pp1859_rating(mixed $f): ?array {
+    if(!is_array($f))return null;
+    $out=[];
+    foreach(['taste','service','process'] as $k){$v=$f[$k]??null;if(is_array($v))$v=$v['value']??$v['rating']??$v['score']??null;
+        if(is_numeric($v)&&(float)$v>=1&&(float)$v<=5)$out[$k]=round((float)$v,1);}
+    return $out?$out:null;
 }

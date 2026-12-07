@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.58.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.59.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '772573c638300d0388e2b986e2fb94990f0ad1d13bac3d0172853f448bebed27',
+    'CHANGELOG.md' => '7789846748e7d3ab9c82138552f1b011ae9d6a819dc51d081922fe336c6a113e',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -32,7 +32,7 @@ return [
     'api/kitchen-status.php' => '555c61c2ddd5d066ec11f89f7709e51a96a7c031eb13232a1df2d247feca1dc3',
     'api/live-health-v1774.php' => '06598ec360e951c09649606a36d9ca9afc7ce319097a50e460b7d7ae9df5c1ee',
     'api/live-health.php' => '271e09373d9c94edffd58801d20171ed70adfe9198a08ed7c8d52f90e857f861',
-    'api/live-normalize-v150.php' => 'e1d44be8c941f65dd35b0104e555cdc9c7a855027ef764f968d861c32bceb09e',
+    'api/live-normalize-v150.php' => 'ffd0b519b75e1ec0ddf2d90f03f1e41259b1047e31734672022762b48bcbabe7',
     'api/live.php' => '29feca7f75723c10032c5c668d88b71861ffbc7b8206e046348282965c8f44ae',
     'api/official-dryrun-v1833.php' => '734508854c01e19b7514070c7b60e8bf82211ac806e6ec54ecae538c4b1d81ae',
     'api/official-order-check-v1768.php' => '47698b5adac1595314e35df2918fc1c71bddd5f6665a2f7f7c9101a1460c7e71',
@@ -71,8 +71,8 @@ return [
     'assets/analytics-pro-v1795.css' => '02250a3c8e98331413b87f512e79c4f05431913023d82f6710a50de0c6b81b3a',
     'assets/analytics-pro-v1795.js' => 'e301063dce17840b2b978c94696c42b3b5ff6f1f207d48ecdb474ecaaf02b6c4',
     'assets/app-a-v1767.js' => '0123f0b4e1b68fa7f34ece00b99d84d3df69f348e7e5d1dec4bc4180f37bc330',
-    'assets/app-b-v1767.js' => '1814e127c4a1fb8b245659902d7a6335b287cfb60c2638a32906f4e65b0915b9',
-    'assets/app-core-v141.js' => 'ce2fc1bb7da45159ef354422b45a9c8c5e56034b60d6f334982fad4fec123b31',
+    'assets/app-b-v1767.js' => 'f18cd7e75ef017f2c5f30237dd7768f1058ea9d776b1a1dcbfc74ffbe7e7469a',
+    'assets/app-core-v141.js' => 'c474c121b0ae2f6220d87af82ae5ece5dfafca2cbadcedaa44caf59c0256bb0b',
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
@@ -198,7 +198,7 @@ return [
     'assets/ops-v1710.css' => 'd9347e6b9c285c78b017832985094eeff516468f0cc1a26584e3fcafb09918bd',
     'assets/ops-v1710.js' => '7edcb701b7355b66297471e4c98464a9ccc6d58f9b0051dbaae5110dec820c35',
     'assets/ops-v1711.css' => '70960a48865f135098d4d30f60d36e3322d24df204b59a07e7fe8a6428b3c314',
-    'assets/ops-v1711.js' => '3a72b3ac364e5e868f4b5168f573070b707ef220cc42c85668c9f00d4a360c7d',
+    'assets/ops-v1711.js' => 'b48aa998b292d444c89849556fa949584dd4fcacb769fdaa90a820bfdbf22462',
     'assets/ops-v1712.css' => 'f099701be49389f1bf9a6b462f84e916ce3f58615d44845ae40c497ccaabe692',
     'assets/ops-v1712.js' => '557973939ff1eb6d096457a3c6895389443fd8f3b8779a6195d635435b59fbdc',
     'assets/ops-v1714.css' => 'c771f5f43a25808617b396f477281f8f05a6eec81729bfa100495ccca41b8957',
@@ -364,7 +364,7 @@ return [
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '5dd65df098d113f695581fd8326275f3764f4521f8c6895eedd43ae5635d78d3',
+    'dashboard.php' => 'b6fef21c5db9525ef1efb4fcebe192c23a4956782c7bb44c789c9c43594bc7f2',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '50de342449ce68d29f17dbc745e2cc3e7a5bc52a29c463e3b0c756a2f8fd9c5b',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
@@ -399,4 +399,5 @@ return [
     'assets/tooted-v1854.css' => 'b806ffc71c54c62ed57d601ccae278d28d4ee5263d60de696f4dada21c2a7a17',
     'assets/preorder-v1856.css' => '2d151bcf88ffc2002fb40a6b0f11be32ac1e5dfaf06ec32c3e499bf36b2b8732',
     'assets/preorder-v1856.js' => 'be99c17329040e25e5425cea25296caf9d6c2ca5c589fd83cbf999962223d1e1',
+    'assets/valmis-v18581.css' => '9ddc9a3185c32c7a85b9f1729dd37755b4cfd43b47729515d1f20b7b31ef86d6',
 ];
