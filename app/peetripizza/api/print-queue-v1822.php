@@ -86,7 +86,13 @@ if($action==='enqueue'){
    'orders'=>$int($s['orders']??0,100000),'pizzas'=>$int($s['pizzas']??0,100000),'amount_cents'=>$int($s['amount_cents']??0,1000000000),
    'avg_check_cents'=>isset($s['avg_check_cents'])&&is_numeric($s['avg_check_cents'])?$int($s['avg_check_cents'],100000000):null,
    'prep_avg'=>$one($s['prep_avg']??null),'late'=>$int($s['late']??0,100000),'with_deadline'=>$int($s['with_deadline']??0,100000),
-   'k'=>$int($s['k']??0,100000),'d'=>$int($s['d']??0,100000),'h'=>$int($s['h']??0,100000)]];
+   'k'=>$int($s['k']??0,100000),'d'=>$int($s['d']??0,100000),'h'=>$int($s['h']??0,100000),'items'=>[],
+   'brand'=>($s['brand']??'')==='pappa'?'pappa':'peetri']];
+  // v18.50: what was sold today, product name → count (no customer data)
+  foreach(array_slice(is_array($s['items']??null)?$s['items']:[],0,40) as $it){
+   if(!is_array($it))continue;$nm=pp1822_str($it[0]??'',60);$q=$int($it[1]??0,100000);
+   if($nm!==''&&$q>0)$clean['summary']['items'][]=[$nm,$q];
+  }
  }else{
  if(!is_string($oid)||!preg_match('/^(?:live-[a-f0-9]{24}|demo-[a-z0-9-]{1,24})$/D',$oid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_order']);
  $items=[];

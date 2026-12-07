@@ -156,7 +156,7 @@ foreach($dayTotals as $d=>$x){if($d<$fd||$d>$td||!is_array($x))continue;
 arsort($Tz);
 $report=['orders'=>$T['n'],'amount_cents'=>$T['m'],'amount_orders'=>$T['mn'],'avg_check_cents'=>$T['mn']?(int)round($T['m']/$T['mn']):null,
  'pizzas'=>$T['p'],'prep_avg'=>$T['pn']?round($T['ps']/$T['pn'],1):null,'total_avg'=>$T['tn']?round($T['ts']/$T['tn'],1):null,
- 'late'=>$T['late'],'with_deadline'=>$T['dl'],'service'=>$T['s'],'hours'=>$Th,'top'=>(object)array_slice($Tz,0,10,true),'days'=>(object)$Td,'first_day'=>$dayTotals?array_key_first($dayTotals):null];
+ 'late'=>$T['late'],'with_deadline'=>$T['dl'],'service'=>$T['s'],'hours'=>$Th,'top'=>(object)array_slice($Tz,0,10,true),'items'=>(object)array_slice($Tz,0,40,true),'days'=>(object)$Td,'first_day'=>$dayTotals?array_key_first($dayTotals):null];
 pp1714a_reply(200,['ok'=>true,'period'=>$period,'report'=>$report,'from'=>$from->format('Y-m-d'),'to'=>$to->modify('-1 day')->format('Y-m-d'),
  'orders'=>$count,'prep_avg'=>$avg($prep),'prep_median'=>$median($prep),'prep_count'=>count($prep),
  'total_avg'=>$avg($total),'total_count'=>count($total),
