@@ -25,8 +25,15 @@ if(!$pp18490_pappa&&isset($_COOKIE['PEETRI_STAFF'])){
     $pp18490_pid=(int)($_SESSION['pp_pizzeria']['id']??0);session_write_close();
     $pp18490_pappa=$pp18490_pid>0&&function_exists('pp1848_brand')&&pp1848_brand($pp18490_pid)==='pappa';
 }
-$pp18490_names=$pp18490_pappa?['Peetri Pizza'=>'Hawaii','Mafioso'=>'Kana','Fit Lap Kanaga'=>'Vegetariana']:[];
-if($pp18490_names)$t['ex']=array_map(static fn($x)=>strtr((string)$x,$pp18490_names),(array)($t['ex']??$T['et']['ex']));
+// v18.62: real Pappa pizzas (juhend-pappa-v1862.php) instead of the 18.49 placeholder names.
+$pp1862=$pp18490_pappa?require __DIR__.'/juhend-pappa-v1862.php':null;
+if($pp1862){
+    $t['ex']=$pp1862[$lang]['ex'];
+    $sw=$pp1862[$lang]['swap'];
+    $t['fix']=array_map(static fn($r)=>array_map(static fn($x)=>strtr((string)$x,$sw),$r),(array)($t['fix']??$T['et']['fix']));
+    if(isset($t['foot']))$t['foot']=strtr($t['foot'],$sw);
+    $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??''; // arrow fn captured the old $t
+}
 $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 ?>
 <!doctype html>
@@ -101,9 +108,10 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
       ['1×','Pere Õ','g','Mafioso',''],
       ['1×','Suur täistera','g fit','Fit Lap Kanaga',''],
       ['1×','Gluteenivaba','g fit','Margherita',''],
-    ]; ?>
+    ];
+    if($pp1862)foreach($pp1862['rows'] as $i=>[$n,$m]){$EX[$i][3]=$n;$EX[$i][4]=$m;} ?>
     <h4 class="pp1847-exh"><?= $e('ex_h') ?></h4>
-    <ul class="pp1847-ex"><?php foreach($EX as $i=>[$q,$code,$kind,$name,$more]): ?><li><div class="pp1847-line"><b class="q"><?= $q ?></b><span class="pp1847-c <?= $kind ?>"><?= $code ?></span><b class="n"><?= strtr($name,$pp18490_names) ?></b><?= $more ?></div><span class="pp1847-t"><?= $t['ex'][$i]??'' ?></span></li><?php endforeach; ?></ul>
+    <ul class="pp1847-ex"><?php foreach($EX as $i=>[$q,$code,$kind,$name,$more]): ?><li><div class="pp1847-line"><b class="q"><?= $q ?></b><span class="pp1847-c <?= $kind ?>"><?= $code ?></span><b class="n"><?= $name ?></b><?= $more ?></div><span class="pp1847-t"><?= $t['ex'][$i]??'' ?></span></li><?php endforeach; ?></ul>
   </section>
 
   <div class="grid2">

@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.61.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.62.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'ec434894645a8eb5d1a1d5cec2510a0188053845ebd2957ea9d5c1fd7a03857a',
+    'CHANGELOG.md' => '6ff53a3c887a33a099244fad212821297d2454ab229a4ecdae5002b12f04e94e',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -378,13 +378,14 @@ return [
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'dfe7d574e30fe13b31a83eedf7d536461101f40c57d48aa355d0ab625b1a6eca',
+    'dashboard.php' => '0ebce287377390cc0bed7504784a111e7e05a205865e3bff0a8fda4027fcb27e',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '50de342449ce68d29f17dbc745e2cc3e7a5bc52a29c463e3b0c756a2f8fd9c5b',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
     'index.php' => '9a556e0d0defde0350422720fc312f395cef9401ef13cf0d257d02ffcf713262',
+    'juhend-pappa-v1862.php' => '809239567eb51ce677431ff691615fb43611d6f9c67dc9d0db944368185cfcf8',
     'juhend-text-v1846.php' => '870b4b2028d3e8432ff649f1e1ecadd3645152721ec0f89f263aa3d7d3d39980',
-    'juhend.php' => '7e4e42f455706bee1f54c1ddc769aba94dd62dd5d90a9ce9f180b33598276b09',
+    'juhend.php' => 'eb81233b7569b4298e3c6ccb04769a33a063541248e286c5c7debac6342f6862',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'omanik.php' => '6027e022cca55cf0bc3b7e70bb32fbdacd4e983298f9a4f789918fdf0fe7b092',

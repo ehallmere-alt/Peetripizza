@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.62.0 — 2026-12-07 (Köögi juhend for Pappa Pizza with Pappa's own pizzas)
+Owner picked «5»: the staff sheet of a Pappa Pizza point still showed Peetri pizza names (18.49 used placeholder names Hawaii/Kana/Vegetariana). Base: 18.61.0.
+- New `juhend-pappa-v1862.php` (fixed strings): pizza examples use pizzas from the Pappa menu on pappapizza.ee — Margherita, Pepperoni, Quattro Stagioni (− šampinjonid), Mexicana, Fitlap Pizza kanaga, Gluteenivaba Margherita — with matching ET/RU/EN explanations.
+- For Pappa the help table and footer say «official order panel» / «site» instead of «Peetri Pizza». The dough line keeps «Saada Peetri Pizzale» (that is the real button, dough comes from Peetri).
+- Logo, red header and `?brand=pappa` from 18.49 unchanged. Peetri sheet unchanged.
+
 ## 18.61.0 — 2026-12-07 (Omaniku keskus «вау»: more information, all settings, new look)
 Owner: «Omaniku keskus сделай вау … Больше настроек больше информации и дизайн». Base: 18.60.0.
 - `omanik.php` rewritten view by view (same login, same 30-day phone, same actions, same `?v=` keys). Tabs: **Täna** (was Punktid), **Aruanne**, **Seaded** (was Pitseeriad).
