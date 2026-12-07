@@ -1,8 +1,8 @@
 <?php
 /** Auto-generated 18.52.2 file checksum map; do not include this file itself. */
 return [
-    '.htaccess' => '120f512480a3c4fa53840ac749a4474f5f458f5b9a6cc1b1056d0d9a67845ea4',
-    'CHANGELOG.md' => '7a50ac97322ea4da8a9205fc63287169d5a7f5e9ef6a4fffaaa2d0837cd346b9',
+    '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
+    'CHANGELOG.md' => '5646af5f264f3c46b871497468f29f3d388deae3712b1b5f0dc95f726e2a6d1e',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
