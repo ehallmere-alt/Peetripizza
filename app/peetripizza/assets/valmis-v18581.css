@@ -4,3 +4,7 @@
 html body #pp1711-pickup .pp1711-copy[data-pp18581-handed]{opacity:.55!important;filter:grayscale(1)!important;box-shadow:none!important;border-color:#d6dbd8!important;animation:none!important;transition:none!important}
 html body #pp1711-pickup .pp1711-copy[data-pp18581-handed]::before{content:attr(data-pp18581-handed);display:block;margin:0 0 6px;padding:4px 8px;border-radius:6px;background:#e4e8e6;color:#3d4a43;font-weight:900;font-size:12px;letter-spacing:.04em;text-align:center}
 html body #pp1711-pickup .pp1711-copy[data-pp18581-handed] button{display:none!important}
+/* 18.59.0 owner: «Ещё клиенты могут ставить оценки». Customer's stars from peetripizza.ee on a finished card. */
+html body .pp1859-rating{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 0;padding:5px 8px;border-radius:7px;background:#f3f7f4;color:#3d4a43;font-size:12px;line-height:1.3}
+html body .pp1859-rating strong{color:#18834a;font-weight:900;font-size:14px;white-space:nowrap}
+html body .pp1859-rating span{font-weight:700}
