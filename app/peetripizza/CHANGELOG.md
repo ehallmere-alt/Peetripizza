@@ -5,6 +5,7 @@ Owner picked «5»: the staff sheet of a Pappa Pizza point still showed Peetri p
 - New `juhend-pappa-v1862.php` (fixed strings): pizza examples use pizzas from the Pappa menu on pappapizza.ee — Margherita, Pepperoni, Quattro Stagioni (− šampinjonid), Mexicana, Fitlap Pizza kanaga, Gluteenivaba Margherita — with matching ET/RU/EN explanations.
 - For Pappa the help table and footer say «official order panel» / «site» instead of «Peetri Pizza». The dough line keeps «Saada Peetri Pizzale» (that is the real button, dough comes from Peetri).
 - Footer (both brands) was outdated since 18.57: it said statuses never reach the site. Now: whether Võta vastu, Valmis, Üle antud and waiting time go to the site is set by the owner switches (Robinsoni OS → Seaded).
+- Owner: «Papa pizza основные цвета красные не зеленые» → new `assets/juhend-pappa-v1862.css` (Pappa only): buttons, step numbers, frames, block backgrounds, VALMIS time, Prindi/language text in Pappa red and warm neutrals. «+ Juust» stays green as on the kitchen card.
 - Logo, red header and `?brand=pappa` from 18.49 unchanged. Peetri pizza examples unchanged.
 
 ## 18.61.0 — 2026-12-07 (Omaniku keskus «вау»: more information, all settings, new look)

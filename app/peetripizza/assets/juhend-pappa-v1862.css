@@ -1,0 +1,12 @@
+/* Peetri Pizza v18.62 — owner: «Papa pizza основные цвета красные не зеленые». Köögi juhend for a Pappa point:
+   every green of the Peetri sheet becomes Pappa red / warm neutral. Loaded only for Pappa, after juhend-pappa-v18490.css.
+   + additions stay green like on the kitchen card (meaning: added), − stays red. */
+body.pp18490-pappa{--green:#c8102e;--deep:#8c0f1c;--ink:#241414;--soft:#5e4a48;--line:#ecdcda;--tint:#fbf1f0;--card:#fff}
+body.pp18490-pappa .tools button,body.pp18490-pappa .tools .pp1846-lang a[aria-current="true"]{color:#8c0f1c}
+body.pp18490-pappa .tools .pp1846-lang a{color:#ffd6d9}
+body.pp18490-pappa .badge{border-color:#ffd6d9;color:#ffd6d9}
+body.pp18490-pappa .pp1847-c.g,body.pp18490-pappa .chip{background:#4a1d14!important}
+body.pp18490-pappa .pp1847-ex .pp1847-t{color:#5e4a48}
+body.pp18490-pappa .oc .pp18461-pz{border-top-color:#f0e2e0}
+body.pp18490-pappa .timer.ok{background:#fbe3e3;color:#8c0f1c}body.pp18490-pappa .timer.ok small{color:#8c0f1c}
+@media print{body.pp18490-pappa{color:#241414}}
