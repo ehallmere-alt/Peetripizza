@@ -450,7 +450,7 @@ function overlay(o){
  if(!local||!Object.prototype.hasOwnProperty.call(stateRank,local)||!Object.prototype.hasOwnProperty.call(stateRank,orig))return {...o,officialStatus:orig};
  const effective=stateRank[local]>stateRank[orig]?local:orig;
  const internal=effective!==orig;
- const prep=Number(rec.prep_until)>0&&effective!=='done'?{deadline:Number(rec.prep_until),minutes:Number(rec.prep_minutes)||o.minutes,deadlineSource:'kitchen'}:{}; // v17.37: time chosen at Võta vastu
+ const prep=!o.preorder&&Number(rec.prep_until)>0&&effective!=='done'?{deadline:Number(rec.prep_until),minutes:Number(rec.prep_minutes)||o.minutes,deadlineSource:'kitchen'}:{}; // v17.37: time chosen at Võta vastu
  return {...o,...prep,officialStatus:orig,status:effective,internalStatus:internal,
   completed:internal&&effective==='done'&&rec.ready_at?Date.parse(rec.ready_at)||o.completed:o.completed};
 }

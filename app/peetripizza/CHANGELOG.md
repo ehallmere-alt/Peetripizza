@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.55.0 — 2026-12-07 (Ettetellimus: pre-orders wait for their time)
+Owner: «Пришел предзаказ на 19:15, а на новом уже сразу делай». Base: 18.53.0 (independent of 18.54.0 / PR #98).
+- Seen live in the owner's Chrome (official /api/orders, order 261207-2): pre-orders carry `"timing":"preorder"`; `time_expected` = when the customer comes (19:15), and the official panel shows «18:55 - 19:15» = `time_expected` − `estimated_minutes`. Normal orders have `"timing":"asap"`.
+- `api/live-normalize-v150.php`: new fields `preorder` (true/false) and `startAt` (ms, start time) for every LIVE order.
+- Real cause of «make now»: after «Võta vastu» the kitchen timer was reset to now + prep minutes (17.37, `prep_until`). For pre-orders that is skipped now (`assets/live-status-v155.js`, same line in `app-a-v1767.js`), the official 19:15 stays.
+- Card (`ops-v1728/1729/1745.js`, same lines in `app-b-v1767.js`): a pre-order gets «ETTETELLIMUS · 19:15» on top; until the start time the timer shows «Täna 19:15 / alusta 18:55» (grey «pre» state, no countdown); from 18:55 the normal «JÄÄNUD N min · valmis 19:15». In «Uued» the folded line shows «Alusta 18:55» from the site. Old 90-minute rule kept for orders without `timing`.
+- No blinking, no layout change.
+
 ## 18.53.0 — 2026-12-07 (Võta vastu / Valmis → peetripizza.ee, kaasa only, behind a switch)
 Owner: «Пришел заказ нажал но на сайт не отправило». Base: 18.52.2.
 - Requests confirmed from the official kitchen app's script (www.peetripizza.ee/app, `setConfirmed`/`setReady`): `PUT /api/orders/{secure_id}/confirmed {"waitTime":N}` and `PUT /api/orders/{secure_id}/ready` with `X-Session-Id` — the same shapes the 17.68 gateway already prepared. For kuller orders the panel also sends `courierId`/`deliveryTime` (or a Wolt promise), which we do not have → kuller orders are NOT sent, the kitchen confirms them in the Peetri panel as before.
