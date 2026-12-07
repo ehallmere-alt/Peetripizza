@@ -44,7 +44,7 @@ final class PP1768OfficialPreflight
 
         if (!in_array(
             $action,
-            ['confirm', 'ready', 'complete'],
+            ['confirm', 'ready', 'complete', 'cancel'],
             true
         )) {
             return self::deny('unsupported_action');
@@ -114,9 +114,12 @@ final class PP1768OfficialPreflight
         if ($action === 'complete' && $serving === 'delivery') {
             $transitions['complete'] = ['expected' => 'ready', 'next' => 'inDelivery'];
         }
+        // v18.60: «Keeldu tellimusest» = official decline/cancel, PUT /api/orders/{id}/cancelled {"comment":…}.
+        // Allowed while the order is new, accepted or ready (the site answers 409 if it can no longer be cancelled).
+        $transitions['cancel'] = ['expected' => ['sent', 'confirmed', 'ready'], 'next' => 'cancelled'];
         $rule = $transitions[$action];
 
-        if ($status !== $rule['expected']) {
+        if (is_array($rule['expected']) ? !in_array($status, $rule['expected'], true) : $status !== $rule['expected']) {
             return self::deny('status_conflict');
         }
 
