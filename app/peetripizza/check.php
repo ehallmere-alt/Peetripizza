@@ -7,7 +7,7 @@ header('Cache-Control: no-store');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
 $loc=$_SESSION['pp_pizzeria']??null;
 $name=htmlspecialchars((string)(is_array($loc)?($loc['name']??''):''),ENT_QUOTES,'UTF-8');
-?><!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#00824a"><title>Köögi kontroll — Peetri Pizza</title><link rel="stylesheet" href="assets/check-v1749.css?v=17.49.0"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"></head>
+?><!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#00824a"><title>Köögi kontroll — Peetri Pizza</title><link rel="stylesheet" href="assets/check-v1749.css?v=17.49.0"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon30-peetri-192-v1851.png"></head>
 <body><main class="pp1749-check">
 <header><a href="dashboard.php" class="pp1749-back">← Tellimused</a><div><small>Peetri Pizza · <?= $name ?></small><h1>Köögi kontroll</h1></div></header>
 <section class="pp1749-sum" id="sum" aria-live="polite"><p>Laen…</p></section>

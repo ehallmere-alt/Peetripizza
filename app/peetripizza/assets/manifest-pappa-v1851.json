@@ -1,0 +1,30 @@
+{
+ "name": "Pappa Pizza · Köök",
+ "short_name": "Pappa Köök",
+ "start_url": "../dashboard.php",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#c8102e",
+ "theme_color": "#c8102e",
+ "icons": [
+  {
+   "src": "icon30-pappa-192-v1851.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon30-pappa-512-v1851.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon30-pappa-maskable-512-v1851.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
