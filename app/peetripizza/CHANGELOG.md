@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.52.2 — 2026-12-07 (Boonused QR: camera on the kitchen tablet)
+Owner: photo of the kitchen tablet, «Камеру не открывает» (Boonused QR → Skanni kliendi QR → «Kaamera pole saadaval»). Base: 18.52.1. Board, cards and printing not changed.
+- `assets/boonused-v1843.js`: camera asks for the back camera, and if that fails for any camera (not on a permission block). The message now says what exactly is wrong: Chrome blocked the camera (steps: lock icon → Load → Kaamera → Luba; Android Seaded → Rakendused → Chrome → Load → Kaamera), camera busy in another app, no camera, or not https.
+- After a camera failure «QR pildilt» opens the tablet's own camera app (`capture="environment"`), so a customer QR can still be read by photo.
+- `assets/boonused-v18465.css`: the message keeps its line breaks.
+- Real cause found in the owner's Chrome: crestudio.ee sends `Permissions-Policy: camera=(), microphone=(), geolocation=()` for the whole domain, so Chrome refuses the camera without asking. `.htaccess` now replaces it for the app with `camera=(self)` (microphone and location stay off). Checked on Apache 2.4 with the host header set in server config and in a parent .htaccess (set / always set / always add): only `camera=(self)` is sent.
+
 ## 18.52.1 — 2026-12-07 (Ooteaeg choices = Peetri site choices)
 Owner after turning «Ooteaeg saidile» on: «На 40 и 50 не меняет». The journal showed 30/60/20 «sent» (site answered 2xx), 45 «not_on_site»: our header had 15/20/30/45/60, the site has 10/15/20/30/40/50/60/70/80/90.
 - Ooteaeg in the header is now 15, 20, 30, 40, 50, 60 (45 removed, 40 and 50 added) — every choice also exists on peetripizza.ee. Same list in `dashboard.php` (#pp114-wait-select), `assets/header-v115.js`, `assets/app-b-v1767.js` (same section), `api/wait-time.php`. A saved 45 falls back to 20.

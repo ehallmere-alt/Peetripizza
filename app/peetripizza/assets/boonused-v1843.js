@@ -50,12 +50,34 @@
  function loadImage(f){return new Promise((ok,bad)=>{const rd=new FileReader();rd.onerror=()=>bad(new Error('read'));rd.onload=()=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>bad(new Error('img'));im.src=rd.result;};rd.readAsDataURL(f);});} // data: URL, because CSP img-src allows data: but not blob:
  function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const v=$('pp1843b-video');v.hidden=true;v.srcObject=null;$('pp18464-camwrap').hidden=true;$('pp1843b-cam').innerHTML=CAM_HTML;}
  function found(raw){const v=String(raw||'').trim();if(!v.startsWith('pp-customer:')){msg(ERR.invalid_customer,true);return false;}stopCam();openCustomer(v.slice(12));return true;}
+ /* 18.52.1: the kitchen tablet (Android Chrome) said only "Kaamera pole saadaval". Now: back camera first, any camera second,
+    and the message says what exactly is wrong (blocked in Chrome / busy / no camera / not https). After a failure
+    „QR pildilt“ opens the tablet's own camera app (capture), which works even when the live camera is blocked. */
+ async function openStream(){
+  let last=null;
+  for(const c of [{video:{facingMode:{ideal:'environment'}},audio:false},{video:true,audio:false}]){
+   try{return await navigator.mediaDevices.getUserMedia(c);}catch(e){last=e;const n=e&&e.name;if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')break;}
+  }
+  throw last||new Error('camera');
+ }
+ function camFail(e){
+  const n=String(e&&e.name||'');
+  try{$('pp1843b-fileinput').setAttribute('capture','environment');}catch(_){}
+  const photo='\nSeni vajuta „QR pildilt“: avaneb tahvli kaamera, pildista kliendi QR.';
+  let pol=null;try{const fp=document.permissionsPolicy||document.featurePolicy;if(fp&&fp.allowsFeature)pol=fp.allowsFeature('camera');}catch(_){}
+  if(pol===false)msg('Server keelab kaamera (Permissions-Policy). Uuenda rakendus serveris (.htaccess 18.52.2).'+photo,true);
+  else if(!window.isSecureContext)msg('Kaamera töötab ainult https-aadressil. Ava rakendus aadressiga https://…'+photo,true);
+  else if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')msg('Chrome ei luba kaamerat.\n1) Vajuta aadressiribal ikooni vasakul (lukk / seaded) → Load → Kaamera → Luba. Laadi leht uuesti.\n2) Kui ei aita: Androidi Seaded → Rakendused → Chrome → Load → Kaamera → Luba.'+photo,true);
+  else if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')msg('Kaamera on teise rakenduse kasutuses. Sulge teised kaamerat kasutavad rakendused ja proovi uuesti.'+photo,true);
+  else if(n==='NotFoundError'||n==='DevicesNotFoundError'||n==='OverconstrainedError')msg('Tahvlis ei leitud kaamerat.'+photo,true);
+  else msg('Kaamera pole saadaval ('+(n||'viga')+').'+photo,true);
+ }
  async function startCam(){
   if(stream){stopCam();return;}
   const native=await nativeQR();let jsqr=null;
   if(!native){try{jsqr=await loadJsQR();}catch(_){msg('QR-lugeja ei laadinud. Kontrolli internetti või sisesta QR-kood käsitsi.',true);return;}}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('Kaamera pole selles brauseris saadaval. Kasuta nuppu „QR pildilt“.',true);return;}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}catch(_){msg('Kaamera pole saadaval. Luba kaamera brauseri seadetes või kasuta nuppu „QR pildilt“.',true);return;}
+  try{stream=await openStream();}catch(e){camFail(e);return;}
   const v=$('pp1843b-video');v.srcObject=stream;v.hidden=false;$('pp18464-camwrap').hidden=false;await v.play().catch(()=>{});$('pp1843b-cam').innerHTML=STOP_HTML;msg('Suuna kaamera kliendi QR-koodile.');
   const tick=async()=>{if(!stream)return;try{let raw='';if(native){const r=await native.detect(v);raw=r[0]&&r[0].rawValue;}else if(v.videoWidth){raw=readCanvas(jsqr,v,v.videoWidth,v.videoHeight,720);}if(raw&&found(raw))return;}catch(_){}timer=setTimeout(tick,native?250:200);};tick();
  }

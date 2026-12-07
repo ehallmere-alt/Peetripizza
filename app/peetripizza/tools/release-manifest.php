@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.52.1 file checksum map; do not include this file itself. */
+/** Auto-generated 18.52.2 file checksum map; do not include this file itself. */
 return [
-    '.htaccess' => '120f512480a3c4fa53840ac749a4474f5f458f5b9a6cc1b1056d0d9a67845ea4',
-    'CHANGELOG.md' => '2193dc7d7dcd52d048ec96b9ec5cc06078d895270c4f70b41b5bee2042272d14',
+    '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
+    'CHANGELOG.md' => '5646af5f264f3c46b871497468f29f3d388deae3712b1b5f0dc95f726e2a6d1e',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -79,8 +79,8 @@ return [
     'assets/boonused-menu-v1775.js' => '1f10ec594de99d91ffe6d6e055b8ee33b11c4e2f13cd2bfb1b9e5f8994b7f7e0',
     'assets/boonused-qr-v1776.js' => '1156528852ded8bf34a51253bf258aaf77acf4b5a6bf0b9053abe8b5d2d5ed0b',
     'assets/boonused-v1843.css' => '6222365dd922dd01a44cb6fdc9170cf1468710b231dac6d7c51ce3786ce4f379',
-    'assets/boonused-v1843.js' => 'c7b8f231959531fbded44ec66f2e04b02e8a26fc0a91c2cd21274adee3f8a60d',
-    'assets/boonused-v18465.css' => 'e32b64be9256f4471cc3bb75906e46072fdcba22c39700881ce0d58a937b1ee3',
+    'assets/boonused-v1843.js' => 'bb8bd4b7b80e879b0fd27a0f7c741aca3e64f66eb20c558914b3f10267618819',
+    'assets/boonused-v18465.css' => '9fed343130510cbad10d66ac9e7a2614117bc28254878c0bdae11fd71e6df776',
     'assets/boot-v170.js' => 'c9327bd31803a961a360b8dd9f7076b0988806334163128f40cbe0105ff77722',
     'assets/brand-pappa-v1848.css' => '0deca234d1bee64d9ea3af4a5517e386cf71fa7abc1402f20c959425bd400a85',
     'assets/card-v177.css' => '063e0b207d9652408d5b08afaf89a032c6290cf5cf0ae709da5e764fa61c42f7',
@@ -364,7 +364,7 @@ return [
     'auth/remember-v1846.php' => '53174bc5fe3351fc0a3213d57d9f1983353d05f09d6858dd10f63e9ed89258d7',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '76b905ca6a050e4313ce22c91e42f52f26be20b80320315e706ea12a15f370ae',
+    'dashboard.php' => '98874e6d1cfd61185a25fbac79ddb22a2c997aca4faeece9a8dc278650be0729',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '50de342449ce68d29f17dbc745e2cc3e7a5bc52a29c463e3b0c756a2f8fd9c5b',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
