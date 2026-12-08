@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Peetri Pizza — run every test suite, each on its own clean copy of the app (18.65, owner 08.12:
+# «сделаем тесты, чтобы все работало и не мешало друг другу»). Development only, never on the server.
+#   tests/run-all.sh                  # all suites
+#   tests/run-all.sh api              # only the API suites
+#   tests/run-all.sh browser          # only the browser suite
+# Needs PHP 8.1+ (with gd), Python 3, Node 18+ with playwright. QR decode check also wants: pip install zxing-cpp pillow
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"; APP="$HERE/../app/peetripizza"; WHAT="${1:-all}"
+FAILED=(); PASSED=()
+run(){ local name="$1"; shift; echo; echo "=== $name"; if "$@"; then PASSED+=("$name"); else FAILED+=("$name"); fi; }
+fresh_api(){ bash "$HERE/api/setup.sh" "$APP" >/dev/null; }
+stop_servers(){ pkill -f "php -S 127.0.0.1:809[789]" 2>/dev/null || true; sleep 0.5; }
+
+if [[ "$WHAT" == all || "$WHAT" == api ]]; then
+  # source contracts (no server)
+  for t in "$APP"/tools/test-*.py; do run "tools/$(basename "$t")" python3 "$t"; done
+  run "api/v18461.py" python3 "$HERE/api/v18461.py"
+  # each server suite gets a clean copy; v1845 builds on v1844's leftovers on purpose, so they share one copy
+  fresh_api; run "api/battery.py" python3 "$HERE/api/battery.py"
+  fresh_api; run "api/v1844.py" python3 "$HERE/api/v1844.py"; run "api/v1845.py" python3 "$HERE/api/v1845.py"
+  for t in v1846 v1847 v1865; do fresh_api; run "api/$t.py" python3 "$HERE/api/$t.py"; done
+  stop_servers
+fi
+if [[ "$WHAT" == all || "$WHAT" == browser ]]; then
+  stop_servers
+  VER=$(grep -o 'name="peetri-release" content="[0-9.]*"' "$APP/dashboard.php" | grep -o '[0-9][0-9.]*')
+  (bash "$HERE/browser/serve.sh" "$APP" >/tmp/pp-browser-serve.log 2>&1 &); sleep 2
+  run "browser/run-tests.js" env NODE_PATH="$(npm root -g 2>/dev/null)" node "$HERE/browser/run-tests.js" http://127.0.0.1:8099/peetripizza/ "$VER"
+  stop_servers
+fi
+echo; echo "=== Summary: ${#PASSED[@]} suites passed, ${#FAILED[@]} failed"
+for f in "${FAILED[@]}"; do echo "FAILED: $f"; done
+[[ ${#FAILED[@]} -eq 0 ]]
