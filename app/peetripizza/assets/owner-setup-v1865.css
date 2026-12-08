@@ -1,0 +1,28 @@
+/* Peetri Pizza v18.65 — Robinsoni OS → Seaded: «Seadistus» block per pizzeria (which setup steps the point has done,
+   link + QR to send). Calm: tick + word, no blinking. Pappa points use red, never green. */
+.pp1861-owner .pp1865-own{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.pp1861-owner .pp1865-own .sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pp1861-owner .pp1865-own .cnt{font-weight:700;color:var(--mut)}
+.pp1861-owner .pp1865-own.done .cnt{color:var(--g1)}
+.pp1861-owner .b-pappa .pp1865-own.done .cnt{color:var(--pappa)}
+.pp1861-owner .pp1865-own .chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pp1861-owner .pp1865-own .chips li{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.pp1861-owner .pp1865-own .chips .tk{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:12px;line-height:1;font-weight:800;color:#fff}
+.pp1861-owner .pp1865-own .chips li.on{color:var(--ink);font-weight:600}
+.pp1861-owner .pp1865-own .chips li.on .tk{background:var(--g1);border-color:var(--g1)}
+.pp1861-owner .b-pappa .pp1865-own .chips li.on .tk{background:var(--pappa);border-color:var(--pappa)}
+.pp1861-owner .pp1865-own .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pp1861-owner .pp1865-own .send{margin-top:10px}
+.pp1861-owner .pp1865-own .send summary{cursor:pointer;font-weight:700;color:var(--g);min-height:44px;display:flex;align-items:center}
+.pp1861-owner .b-pappa .pp1865-own .send summary{color:var(--pappa)}
+.pp1861-owner .pp1865-own .sendbox{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.pp1861-owner .pp1865-own .qr{width:180px;height:180px;flex:none;border-radius:8px;border:1px solid var(--line);background:#fff}
+.pp1861-owner .pp1865-own .sendbox>div{flex:1;min-width:220px}
+.pp1861-owner .pp1865-own .sendbox p{margin:0 0 8px}
+.pp1861-owner .pp1865-own .lnk{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+.pp1861-owner .pp1865-own .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pp1861-owner .pp1865-own .btns button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.pp1861-owner .pp1865-own .btns .primary{background:var(--g1);border-color:var(--g1);color:#fff}
+.pp1861-owner .b-pappa .pp1865-own .btns .primary{background:var(--pappa);border-color:var(--pappa)}
+.pp1861-owner .pp1865-own .langs{font-size:14px;color:var(--mut)}
+@media print{.pp1861-owner .pp1865-own .qr{width:60mm;height:60mm}}
