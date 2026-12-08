@@ -1,0 +1,88 @@
+# Peetri: ищу папку приложения (можно задать вручную: PP_APP=/путь/к/peetripizza)
+PP_APP="${PP_APP:-}"
+if [ -z "$PP_APP" ]; then for d in /www/apache/domains/www.crestudio.ee/htdocs/peetripizza "$HOME/htdocs/peetripizza" "$HOME/peetripizza" "$PWD"; do if [ -f "$d/dashboard.php" ] && [ -f "$d/auth/bootstrap.php" ]; then PP_APP="$d"; break; fi; done; fi
+if [ -z "$PP_APP" ]; then PP_FOUND=$(find "$HOME" /www /var/www /data01 -maxdepth 8 -type f -path '*/peetripizza/auth/bootstrap.php' 2>/dev/null | head -n 5); if [ "$(printf '%s\n' "$PP_FOUND" | grep -c .)" = "1" ]; then PP_APP=$(dirname "$(dirname "$PP_FOUND")"); fi; fi
+rm -f /tmp/pp-patch.php
+[ -n "$PP_APP" ] || echo "ОШИБКА: не нашёл папку приложения (peetripizza). Пришли разработчику вывод: find / -name dashboard.php -path '*peetripizza*' 2>/dev/null"
+[ -n "$PP_APP" ] && echo "Папка приложения: $PP_APP" && cd "$PP_APP" && cat > /tmp/pp-patch.php <<'PEETRI_PATCH_END'
+<?php
+// Peetri Pizza patch 18.66.0 -> 18.67.0. Verifies every file by SHA-256 before writing anything.
+declare(strict_types=1);
+$root=getcwd();$P=json_decode(base64_decode(preg_replace('/\s+/','',file_get_contents(__FILE__,false,null,__COMPILER_HALT_OFFSET__))),true);
+function out($m){fwrite(STDOUT,$m."\n");}
+function fail($m){fwrite(STDERR,"ОШИБКА: $m\n");exit(1);}
+if(!is_array($P))fail('патч повреждён при вставке, скопируй команду целиком ещё раз');
+if(!is_file("$root/dashboard.php"))fail("здесь нет dashboard.php: $root");
+preg_match('/name="peetri-release" content="([^"]+)"/',(string)file_get_contents("$root/dashboard.php"),$m);$cur=$m[1]??'?';
+if(version_compare($cur,$P['to'],'>=')){out("Стоит версия $cur (не ниже {$P['to']}) — пропускаю этот шаг.");exit(0);}
+if($cur!==$P['from'])fail("ожидалась версия {$P['from']}, а стоит $cur — патч не подходит");
+$result=[];
+foreach($P['ops'] as $op){$f=$op['f'];$path="$root/$f";
+ if($op['new']){$t=!empty($op['b64'])?base64_decode($op['c'],true):$op['c'];if($t===false)fail("патч повреждён ($f)");}
+ else{ if(!is_file($path))fail("нет файла $f");$t=file_get_contents($path);
+  if(hash('sha256',$t)!==$op['h0'])fail("файл $f на сервере отличается от $P[from] — патч не применён, ничего не изменено");
+  foreach($op['p'] as [$o,$n]){if(substr_count($t,$o)!==1)fail("не найдено место правки в $f");$t=str_replace($o,$n,$t);} }
+ if(hash('sha256',$t)!==$op['h'])fail("контрольная сумма $f не совпала — ничего не изменено");
+ $result[$f]=$t;}
+// manifest: set expected hashes for touched files
+$mf="$root/tools/release-manifest.php";$man=require $mf;foreach($P['ops'] as $op)$man[$op['f']]=$op['h'];ksort($man,SORT_STRING);
+$code="<?php\n/** Auto-generated {$P['to']} file checksum map; do not include this file itself. */\nreturn [\n";foreach($man as $k=>$v)$code.="    '".$k."' => '".$v."',\n";$code.="];\n";
+$result['tools/release-manifest.php']=$code;
+$bdir=(is_writable(dirname($root,2))?dirname($root,2):dirname($root)).'/peetri-backups/patch-'.$P['from'].'-to-'.$P['to'].'-'.date('Ymd-His');if(file_exists($bdir))$bdir.='-'.bin2hex(random_bytes(2));
+if(!@mkdir($bdir,0700,true))fail("не удалось создать папку бэкапа $bdir");
+foreach(array_keys($result) as $f){if(is_file("$root/$f")){@mkdir(dirname("$bdir/$f"),0700,true);copy("$root/$f","$bdir/$f");}}
+out("Бэкап изменяемых файлов: $bdir");
+$written=[];
+$restore=function()use(&$written,$bdir,$root){foreach($written as $f){if(is_file("$bdir/$f"))copy("$bdir/$f","$root/$f");else @unlink("$root/$f");}};
+foreach($result as $f=>$t){$path="$root/$f";@mkdir(dirname($path),0755,true);$tmp="$path.pp-tmp";
+ if(file_put_contents($tmp,$t)===false||!rename($tmp,$path)){$restore();fail("не удалось записать $f — всё возвращено");}
+ if(str_ends_with($f,'.sh'))@chmod($path,0755);$written[]=$f;out("  ✓ $f");}
+$php=escapeshellarg(PHP_BINARY?:'php');$rc=0;
+passthru("$php ".escapeshellarg("$root/tools/release-check.php")." | grep -v '^  - '",$a);$rc|=$a;
+passthru("$php ".escapeshellarg("$root/tools/v17-smoke-check.php"),$b);$rc|=$b;
+if($rc){$restore();fail("проверка не прошла — прежние файлы восстановлены");}
+out("\nГОТОВО: версия {$P['to']}. Обнови страницу на планшетах без кеша.");
+out("Откат: cp -r $bdir/. $root/");
+__halt_compiler();
+eyJmcm9tIjogIjE4LjY2LjAiLCAidG8iOiAiMTguNjcuMCIsICJvcHMiOiBbeyJmIjogImFwaS9w
+cmludC1hZ2VudC12MTg2Mi5waHAiLCAibmV3IjogZmFsc2UsICJwIjogW1siTlRfVkVSU0lPTj0n
+MTguNjYuMCc7XG5oZWFkZXIoJ0NhYyIsICJOVF9WRVJTSU9OPScxOC42Ny4wJztcbmhlYWRlcign
+Q2FjIl1dLCAiaCI6ICJlNGRiYmU4NDNjNTQ4NWI3MTYyNjNkYTJhMWEwNzQwNzA4MDg3YmU1NmZm
+MjVjN2I2MTU2ZjRiNmYzYmE2NDMwIiwgImgwIjogIjVkZTM2ODA0MTEwYTEyMDMyNTI1NTRlYmNk
+N2ZhYjc1ODI0OTE5M2NiZWMwYzUyNTc1MTMyNWY4MWQzNTJkNmMifSwgeyJmIjogImRhc2hib2Fy
+ZC5waHAiLCAibmV3IjogZmFsc2UsICJwIjogW1siZVwiIGNvbnRlbnQ9XCIxOC42Ni4wXCI+PG1l
+dGEgbmFtZT1cIiIsICJlXCIgY29udGVudD1cIjE4LjY3LjBcIj48bWV0YSBuYW1lPVwiIl1dLCAi
+aCI6ICJiMDc5ZjJiMzUxMTIyY2E1Yzc2YTU2MGU4ODU1ZmExNDI3MzY0Y2YxMzE2ZGMwNzRhOTg5
+MzY5Yjg0NGVjMDNkIiwgImgwIjogIjgxMTU4MzA5M2MwYjhlZDk0YTY5MTQ3NDJiNzZmMjZmMTk5
+ZDcyMDA2NWUwZWNiMWIzNTE0YWY3MWZhZTY5YjAifSwgeyJmIjogInByaW50LWFnZW50L2FnZW50
+LnBzMSIsICJuZXciOiBmYWxzZSwgInAiOiBbWyJ0VmVyc2lvbiA9ICcxOC42Ni4wJ1xuJERpciA9
+IEpvaW4tIiwgInRWZXJzaW9uID0gJzE4LjY3LjAnXG4kRGlyID0gSm9pbi0iXSwgWyJMb2FkKHN0
+cmluZyBwYXRoKSB7XG4gICAgdXNpbmcgKHZhciBzcmMgPSBuZXcgQml0bWFwKHBhdGgpKSB7XG4g
+ICAgICBpbnQgdyA9IHNyYy5XaWR0aCwgaCA9ICIsICJMb2FkKHN0cmluZyBwYXRoLCBpbnQgbWF4
+Vykge1xuICAgIHVzaW5nICh2YXIgc3JjID0gbmV3IEJpdG1hcChwYXRoKSkge1xuICAgICAgaW50
+IHcgPSAobWF4VyA+IDAgJiYgbWF4VyA8IHNyYy5XaWR0aCkgPyBtYXhXIDogc3JjLldpZHRoLCBo
+ID0gIl0sIFsiLCBzdHJpbmcgZG9jTmFtZSkge1xuICAgIEJpdG1hcCBpbWcgPSBMb2FkKHBuZ1Bh
+dGgpO1xuICAgIHRyeSB7XG4gICAiLCAiLCBzdHJpbmcgZG9jTmFtZSwgaW50IGNyb3BQeCkge1xu
+ICAgIEJpdG1hcCBpbWcgPSBMb2FkKHBuZ1BhdGgsIGNyb3BQeCk7XG4gICAgdHJ5IHtcbiAgICJd
+LCBbImVdJHdpZHRoTW0pIHtcbiAgJG92ZXJyaWRlID0gJzxzdCIsICJlXSR3aWR0aE1tKSB7XG4g
+ICMgdjE4LjY3OiB0aGUgYnJvd3NlciB3aW5kb3cgaXMgd2lkZSAoRWRnZSBrZWVwcyBhIG1pbmlt
+dW0gd2luZG93IHdpZHRoLCBhIDE4MSBweCB3aW5kb3cgd2FzIGxhaWQgb3V0IH41MDAgcHggd2lk
+ZSBhbmQgdGhlXG4gICMgdGlja2V0IGNhbWUgb3V0IGN1dCBvbiB0aGUgcmlnaHQpOyB0aGUgcGFn
+ZSBpdHNlbGYgaXMgbWFkZSBleGFjdGx5IGFzIHdpZGUgYXMgdGhlIHBhcGVyIGFuZCB0aGUgcGlj
+dHVyZSBpcyBjcm9wcGVkIHRvIGl0LlxuICAkY3NzUHggPSBbaW50XVtNYXRoXTo6Um91bmQoJHdp
+ZHRoTW0gLyAyNS40ICogOTYpXG4gICRvdmVycmlkZSA9ICc8c3QiXSwgWyI7YmFja2dyb3VuZDoj
+ZmZmIWltcG9ydGFudH1tYWlueyIsICI7YmFja2dyb3VuZDojZmZmIWltcG9ydGFudDt3aWR0aDon
+ICsgJGNzc1B4ICsgJ3B4IWltcG9ydGFudDttaW4td2lkdGg6MCFpbXBvcnRhbnQ7b3ZlcmZsb3c6
+aGlkZGVuIWltcG9ydGFudH1tYWlueyJdLCBbIm5nKCRmYWxzZSkpKVxuICAkY3NzUHggPSBbaW50
+XVtNYXRoXTo6Um91bmQoJHdpZHRoTW0gLyAyNS40ICogOTYpXG4gICRwcm9mID0gSm9pbi1QYXRo
+IiwgIm5nKCRmYWxzZSkpKVxuICAkcHJvZiA9IEpvaW4tUGF0aCJdLCBbIjAgLS13aW5kb3ctc2l6
+ZT0nICsgJGNzc1B4ICsgJywyNTAwICcgK1xuICAgICAgIiwgIjAgLS13aW5kb3ctc2l6ZT05MDAs
+MjUwMCAnICtcbiAgICAgICJdLCBbIi5odG1sKSAkd2lkdGhcbiAgdHJ5IHsgW1BlZXRyaVByaSIs
+ICIuaHRtbCkgJHdpZHRoXG4gICRjcm9wID0gW2ludF1bTWF0aF06OlJvdW5kKCR3aWR0aCAvIDI1
+LjQgKiA5NikgKiAzXG4gIHRyeSB7IFtQZWV0cmlQcmkiXSwgWyJyaW5nXSRqb2IubnVtYmVyKSB8
+IE91dC1OdWxsIH1cbiAiLCAicmluZ10kam9iLm51bWJlciwgJGNyb3ApIHwgT3V0LU51bGwgfVxu
+ICJdXSwgImgiOiAiNDhjMjhlZjRhNGE0ODkzOTI1NmYzMDQyMGFiNTE4NjkzZjVhZGI0Njg5MzU0
+NWM0ODJkYmU1OTliY2QwNWVmYyIsICJoMCI6ICJmNmNmMjVlNzRmY2E3MmRiZTQxY2VlNDI2YTVm
+ZDRiZTM1ZTUxMzhiZjNlOWZjOWIwYWRmOGQ5NzU0OWVkMzAzIn1dfQ==
+PEETRI_PATCH_END
+[ -f /tmp/pp-patch.php ] && php /tmp/pp-patch.php; rm -f /tmp/pp-patch.php
