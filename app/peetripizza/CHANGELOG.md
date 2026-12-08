@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.67.0 — 2026-12-08 (agent ticket cut on the right)
+Owner 08.12 photo «Че с чеками»: the agent's ticket showed only the left part — logo stub on the right, empty number box, no name/time, long names cut («with chicke»). Cause: Edge on Windows keeps a minimum window width, so the 181 px headless window was laid out ~500 px wide and only its left 181 px were printed. Base: 18.66.0.
+- `print-agent/agent.ps1` 18.67.0: headless window 900 px wide; the page itself is set to the paper width (html/body width = printable mm at 96 dpi) and the picture is cropped to that width before printing. Same full ticket as Chrome. Agents 18.64–18.66 update themselves within a minute after the server update (server `PP1862_AGENT_VERSION` = 18.67.0), no reinstall.
+- Tests not run (owner's standing rule).
+
 ## 18.66.0 — 2026-12-08 (печать без Chrome: окно больше не вылезает, пока агент работает)
 Owner 08.12: «Установим в powershell script всеравно диалоговое окно вылезает». Base: 18.65.0.
 - `print-v169.js` `print()`: while the Windows print agent answers (`PP1862.on()`), no device opens the Chrome print dialog for a ticket — old auto print (Seaded «Automaatne printimine»), monitor «Prindi kohe», the queue button and test prints now go to the agent (`PP1822.send`). Only the kitchen page's own fallback jobs (`viaHub`) still print in Chrome.
