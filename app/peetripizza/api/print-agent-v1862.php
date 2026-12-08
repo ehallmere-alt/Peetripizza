@@ -18,7 +18,7 @@
  */
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
-const PP1862_AGENT_VERSION='18.66.0';
+const PP1862_AGENT_VERSION='18.67.0';
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');

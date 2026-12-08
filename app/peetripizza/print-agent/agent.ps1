@@ -4,7 +4,7 @@
 # Edge/Chrome in headless mode (hidden, own profile) and sends the picture to the Windows printer.
 # Ticket files are deleted right after printing. The log never contains ticket content. ASCII only (PowerShell 5.1).
 $ErrorActionPreference = 'Stop'
-$AgentVersion = '18.66.0'
+$AgentVersion = '18.67.0'
 $Dir = Join-Path $env:LOCALAPPDATA 'PeetriPrint'
 $LogFile = Join-Path $Dir 'agent.log'
 $Work = Join-Path $Dir 'work'
@@ -45,9 +45,9 @@ public static class PeetriPrint1862 {
     if (!ps.IsValid) throw new Exception("printer not found: " + printer);
     return ps.DefaultPageSettings.PrintableArea.Width / 100.0 * 25.4;
   }
-  static Bitmap Load(string path) {
+  static Bitmap Load(string path, int maxW) {
     using (var src = new Bitmap(path)) {
-      int w = src.Width, h = src.Height;
+      int w = (maxW > 0 && maxW < src.Width) ? maxW : src.Width, h = src.Height;
       var bd = src.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
       int stride = bd.Stride; byte[] buf = new byte[stride * h];
       Marshal.Copy(bd.Scan0, buf, 0, buf.Length); src.UnlockBits(bd);
@@ -67,8 +67,8 @@ public static class PeetriPrint1862 {
     for (int i = 0; i + 3 < n; i += 4) { byte v = (byte)((buf[i] * 114 + buf[i + 1] * 587 + buf[i + 2] * 299) / 1000 < 165 ? 0 : 255); buf[i] = v; buf[i + 1] = v; buf[i + 2] = v; buf[i + 3] = 255; }
     Marshal.Copy(buf, 0, bd.Scan0, n); b.UnlockBits(bd);
   }
-  public static string Print(string pngPath, string printer, double widthMm, string docName) {
-    Bitmap img = Load(pngPath);
+  public static string Print(string pngPath, string printer, double widthMm, string docName, int cropPx) {
+    Bitmap img = Load(pngPath, cropPx);
     try {
       var doc = new PrintDocument();
       doc.DocumentName = docName;
@@ -148,16 +148,18 @@ function Call($body) {
 }
 
 function Render([string]$html, [double]$widthMm) {
-  $override = '<style>html,body{margin:0!important;padding:0!important;background:#fff!important}main{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 2mm!important;box-shadow:none!important;background:#fff!important}</style>'
+  # v18.67: the browser window is wide (Edge keeps a minimum window width, a 181 px window was laid out ~500 px wide and the
+  # ticket came out cut on the right); the page itself is made exactly as wide as the paper and the picture is cropped to it.
+  $cssPx = [int][Math]::Round($widthMm / 25.4 * 96)
+  $override = '<style>html,body{margin:0!important;padding:0!important;background:#fff!important;width:' + $cssPx + 'px!important;min-width:0!important;overflow:hidden!important}main{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 2mm!important;box-shadow:none!important;background:#fff!important}</style>'
   $html = ([regex]'(?i)<head>').Replace($html, '<head><base href="' + $Base + '">', 1)
   $html = ([regex]'(?i)</head>').Replace($html, $override + '</head>', 1)
   $id = [guid]::NewGuid().ToString('N')
   $htmlPath = Join-Path $Work ($id + '.html'); $png = Join-Path $Work ($id + '.png')
   [IO.File]::WriteAllText($htmlPath, $html, (New-Object Text.UTF8Encoding($false)))
-  $cssPx = [int][Math]::Round($widthMm / 25.4 * 96)
   $prof = Join-Path $Dir 'browser'
   $bargs = '--headless=new --disable-gpu --hide-scrollbars --no-first-run --no-default-browser-check --disable-extensions --disable-sync ' +
-          '--force-device-scale-factor=3 --virtual-time-budget=4000 --window-size=' + $cssPx + ',2500 ' +
+          '--force-device-scale-factor=3 --virtual-time-budget=4000 --window-size=900,2500 ' +
           '"--user-data-dir=' + $prof + '" "--screenshot=' + $png + '" "' + ([Uri]$htmlPath).AbsoluteUri + '"'
   $psi = New-Object Diagnostics.ProcessStartInfo
   $psi.FileName = $script:Browser; $psi.Arguments = $bargs; $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
@@ -174,7 +176,8 @@ function Print-Job($job) {
   $width = if ($cfg.widthMm -and [double]$cfg.widthMm -gt 0) { [double]$cfg.widthMm } else { [PeetriPrint1862]::PrintableMm($script:Printer) }
   if ($width -lt 30 -or $width -gt 90) { $width = 48 }
   $png = Render ([string]$job.html) $width
-  try { [PeetriPrint1862]::Print($png, $script:Printer, $(if ($cfg.widthMm) { [double]$cfg.widthMm } else { 0 }), 'Peetri ' + [string]$job.number) | Out-Null }
+  $crop = [int][Math]::Round($width / 25.4 * 96) * 3
+  try { [PeetriPrint1862]::Print($png, $script:Printer, $(if ($cfg.widthMm) { [double]$cfg.widthMm } else { 0 }), 'Peetri ' + [string]$job.number, $crop) | Out-Null }
   finally { Remove-Item $png -Force -ErrorAction SilentlyContinue }
 }
 
