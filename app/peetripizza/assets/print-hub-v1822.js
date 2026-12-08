@@ -57,10 +57,18 @@
  async function poll(){
   if(!station||busy)return;
   const P=window.PPPrint169;if(!P||typeof P.print!=='function')return;
+  // v18.65: first know whether the Windows print agent runs (print-agent-v1862.js), at most 10 s after the page opened.
+  if(window.PP1862&&typeof window.PP1862.ready==='function'?!window.PP1862.ready():performance.now()<10000)return;
   busy=true;
   try{
    const j=await api({action:'next',station:dev()});lastSeen=Date.now();
    if(j.job&&j.job.details){
+    // v18.65: the agent answers but this ticket came without HTML (a tablet with the old page): make the HTML here and
+    // give the ticket back to the agent — no Chrome dialog. A ticket the agent failed on is printed here (fallback).
+    if(!j.job.agent_failed&&window.PP1862&&typeof window.PP1862.on==='function'&&window.PP1862.on()){
+     let html='';try{html=j.job.kind==='summary'?String(window.PP18470Day&&window.PP18470Day.html?window.PP18470Day.html(j.job.details.summary):''):String(P.html(j.job.details,j.job.kind||'manual')||'')}catch(_){html=''}
+     if(html&&html.length<=100000){try{await api({action:'attach',job:j.job.id,html});busy=false;setTimeout(poll,500);status();return;}catch(_){/* print here below */}}
+    }
     const d=Object.assign({},j.job.details,{viaHub:true});
     let ok=false;try{ok=j.job.kind==='summary'?!!(window.PP18470Day&&window.PP18470Day.printLocal(d.summary)):P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false} // 18.47: day summary
     lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});

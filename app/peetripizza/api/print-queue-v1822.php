@@ -144,10 +144,24 @@ if($action==='next'){
  $out=null;
  if($pick!==null){
   $state['jobs'][$pick]['state']='sent';$state['jobs'][$pick]['sent_at']=$now;$state['jobs'][$pick]['tries']=(int)($state['jobs'][$pick]['tries']??0)+1;
-  $j=$state['jobs'][$pick];$out=['id'=>$j['id'],'kind'=>$j['kind'],'details'=>$j['details']];
+  $j=$state['jobs'][$pick];$out=['id'=>$j['id'],'kind'=>$j['kind'],'details'=>$j['details'],'agent_failed'=>!empty($j['agent_failed'])];
  }
  pp1822_save($file,$state);
  pp1822_reply(200,['ok'=>true,'job'=>$out,'waiting'=>pp1822_waiting($state['jobs'])]);
+}
+// v18.65: the kitchen page made the HTML for a ticket that came without it (old tablet page) → back to the queue for the agent.
+if($action==='attach'){
+ $jid=$in['job']??'';$h=$in['html']??null;
+ if(!is_string($jid)||!preg_match('/^[a-f0-9]{16}$/D',$jid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_job']);
+ if(!is_string($h)||strlen($h)>100000||!preg_match('/^<!doctype html>/i',$h)||!mb_check_encoding($h,'UTF-8'))pp1822_reply(422,['ok'=>false,'error'=>'invalid_html']);
+ foreach($state['jobs'] as $i=>$j){
+  if(($j['id']??'')!==$jid)continue;
+  if(!isset($j['details']))pp1822_reply(409,['ok'=>false,'error'=>'gone']);
+  $state['jobs'][$i]['html']=$h;$state['jobs'][$i]['state']='queued';unset($state['jobs'][$i]['sent_at']);
+  $state['jobs'][$i]['tries']=max(0,(int)($j['tries']??1)-1);
+  pp1822_save($file,$state);pp1822_reply(200,['ok'=>true]);
+ }
+ pp1822_reply(404,['ok'=>false,'error'=>'not_found']);
 }
 if($action==='done'){
  $jid=$in['job']??'';

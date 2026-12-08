@@ -12,7 +12,7 @@
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const say=m=>{try{typeof toast==='function'?toast(m):0}catch(_){}};
  const base=()=>new URL('./',document.baseURI).href;
- let info=null,checked=0,installed=null,busy=false;
+ let info=null,checked=0,installed=null,busy=false;const born=Date.now();
 
  async function check(){
   try{
@@ -92,8 +92,9 @@
   paint();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui,{once:true});else ui();
- setTimeout(check,1500);
- setInterval(()=>{ui();if(!document.hidden)check();},30000);
+ check(); // v18.65: at once, so the kitchen page knows about the agent before it prints anything
+ setInterval(()=>{ui();check();},30000); // v18.65: also when the tab is in the background (kitchen PC)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
- window.PP1862={on,check,state:()=>({info,installed})};
+ // ready: the agent state is known (or 10 s passed without an answer → old way)
+ window.PP1862={on,check,ready:()=>checked>0||Date.now()-born>10000,state:()=>({info,installed})};
 })();

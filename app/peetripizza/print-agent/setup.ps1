@@ -76,7 +76,21 @@ try {
   $l.TargetPath = (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe')
   $l.Arguments = $args1; $l.WindowStyle = 7; $l.WorkingDirectory = $Dir; $l.Description = 'Peetri Pizza printer'
   $l.Save()
+  $log = Join-Path $Dir 'agent.log'
+  Remove-Item $log -Force -ErrorAction SilentlyContinue
   Start-Process -FilePath 'powershell.exe' -ArgumentList $args1 -WindowStyle Hidden
+
+  # v18.65: wait and check that the agent really runs and talks to the kitchen app.
+  Say 'Kontrollin (15 s)...' 'Cyan'
+  Start-Sleep -Seconds 15
+  $alive = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like '*PeetriPrint*agent.ps1*' }).Count -gt 0
+  $tail = if (Test-Path $log) { @(Get-Content $log -Tail 6) } else { @() }
+  if (-not $alive -or ($tail -match 'fatal|not ready|error:')) {
+    Say 'VIGA / ERROR: abiprogramm ei toota. Saada see tekst Claude-ile:' 'Red'
+    Say ('PowerShell ' + $PSVersionTable.PSVersion + ', alive=' + $alive) 'Yellow'
+    foreach ($t in $tail) { Say $t 'Yellow' }
+    return
+  }
 
   Say ''
   Say ('VALMIS / DONE.  Pitseeria: ' + [string]$hello.pizzeria) 'Green'
