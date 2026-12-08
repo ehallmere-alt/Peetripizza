@@ -4,7 +4,7 @@
 # Edge/Chrome in headless mode (hidden, own profile) and sends the picture to the Windows printer.
 # Ticket files are deleted right after printing. The log never contains ticket content. ASCII only (PowerShell 5.1).
 $ErrorActionPreference = 'Stop'
-$AgentVersion = '18.64.0'
+$AgentVersion = '18.66.0'
 $Dir = Join-Path $env:LOCALAPPDATA 'PeetriPrint'
 $LogFile = Join-Path $Dir 'agent.log'
 $Work = Join-Path $Dir 'work'
@@ -16,6 +16,8 @@ function Log([string]$m) {
   } catch {}
 }
 
+# v18.65: anything that stops the agent is written to agent.log (setup shows it).
+trap { Log ('fatal: ' + $_.Exception.Message + ' @' + $_.InvocationInfo.ScriptLineNumber); break }
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $mutex = New-Object System.Threading.Mutex($false, 'Local\PeetriPrintAgent')
 $got = $false

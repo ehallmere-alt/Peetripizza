@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.66.0 — 2026-12-08 (печать без Chrome: окно больше не вылезает, пока агент работает)
+Owner 08.12: «Установим в powershell script всеравно диалоговое окно вылезает». Base: 18.65.0.
+- `print-v169.js` `print()`: while the Windows print agent answers (`PP1862.on()`), no device opens the Chrome print dialog for a ticket — old auto print (Seaded «Automaatne printimine»), monitor «Prindi kohe», the queue button and test prints now go to the agent (`PP1822.send`). Only the kitchen page's own fallback jobs (`viaHub`) still print in Chrome.
+- Kitchen page (station): a ticket that came without HTML (tablet still on the old page) is no longer printed in Chrome while the agent answers — the page makes the HTML and gives it back to the agent (`print-queue-v1822.php` new action `attach`; `next` tells `agent_failed`). The station waits until it knows whether the agent runs (max 10 s after the page opens), so a reload cannot print a waiting ticket with the dialog.
+- `print-agent-v1862.js` checks the agent at once and also when the tab is in the background.
+- Agent 18.66.0 (self-updates from 18.64.0): any stop reason goes to `agent.log` («fatal: …»). Setup waits 15 s and checks that the agent runs; if not, it shows the last log lines to send to Claude.
+- Tests not run (owner's standing rule).
+
 ## 18.65.0 — 2026-12-07 (Uue punkti seadistus: a new point sets itself up remotely)
 Owner: points are in other cities, «максимально все делать удаленно, чтобы никуда не ездить». Said «Да» to the setup page. Base: 18.64.0 (print agent, PR #112).
 - New `seadistus.php` (ET/RU/EN, Peetri green or Pappa red by the pizzeria's brand): four steps the point does alone — 1 Tahvel (log in, tablet online, add to home screen with Android/iPhone/PC hints), 2 Printer (kitchen PC: «Paigalda arvutisse» agent or «See arvuti on köögi printer»; or «Printerit pole»), 3 Proovi (TESTPRINT through the normal print queue + test sound «Kuulsin»), 4 Valmis. Ticks appear by themselves (polls every 5 s while visible), progress 0–4 in the band. No blinking.
