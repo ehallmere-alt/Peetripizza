@@ -687,7 +687,7 @@ await test('v17.18 Ooteaeg hint: 6+ orders in work → orange + "Tõsta 30 min?"
  await p.click('#pp1718-wait-yes');await p.waitForTimeout(1200);
  assert(posted&&String(posted.minutes)==='30','Ooteaeg not saved through wait-time.php: '+JSON.stringify(posted));
  assert(!(await visible(p,'#pp1718-wait-hint')),'hint stays after raising');
- assert(await p.evaluate(()=>window.PP1718.suggestion(10,30)===45&&window.PP1718.suggestion(12,45)===0&&window.PP1718.suggestion(6,30)===0),'suggestion rules');
+ assert(await p.evaluate(()=>window.PP1718.suggestion(10,30)===40&&window.PP1718.suggestion(12,40)===0&&window.PP1718.suggestion(6,30)===0),'suggestion rules');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.4: Boonused QR reads a photo without BarcodeDetector (iPhone) — clean QR and a big phone photo',async()=>{
@@ -804,7 +804,8 @@ await test('v18.46.6: ready card in Klienti ootavad has Üle antud and it hands 
  const cards=await p.evaluate(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length);
  assert(cards>0&&n===cards,'Üle antud missing on ready cards: '+n+'/'+cards);
  await p.locator('#pp1711-pickup .pp1711-copy button.pp154-handover').first().click();await p.waitForTimeout(1500);
- assert(await p.evaluate(n=>document.querySelectorAll('#pp1711-pickup .pp1711-copy').length===n-1,cards),'order not handed over');
+ // 18.58.1: a handed-over order stays in Valmis, grey, «ÜLE ANTUD · HH:MM», no buttons
+ assert(await p.evaluate(n=>document.querySelectorAll('#pp1711-pickup .pp1711-copy:not([data-pp18581-handed])').length===n-1&&[...document.querySelectorAll('#pp1711-pickup .pp1711-copy[data-pp18581-handed] button.pp154-handover')].every(b=>!b.getClientRects().length),cards),'order not handed over');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
@@ -948,6 +949,31 @@ await test('v18.47: Kui midagi ei tööta page has 5 steps in ET/RU/EN, opens fr
  }
  assert(new Set(look).size===1,'pages differ: '+look.join(' | '));
  p.errors=p.errors.filter(e=>!/status of 404/.test(e)); // Süsteemi tervis probes private_data/ on purpose
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.65: Uue punkti seadistus — ticks on tap and by itself, Jätka bar on the kitchen screen, no JS errors',async()=>{
+ const p=await page(browser);
+ await p.goto(BASE+'seadistus.php?lang=en');await p.waitForTimeout(600);
+ assert(await p.evaluate(()=>document.documentElement.lang==='en'&&document.querySelectorAll('section.step').length===4),'4 steps in EN');
+ assert(/seadistus\.php/.test(await p.evaluate(()=>localStorage.getItem('pp1865-setup')||'')),'open setup not remembered');
+ await p.click('[data-act="home"]');await p.waitForTimeout(700);
+ assert(await p.evaluate(()=>document.querySelector('li[data-k="home"]').classList.contains('on')),'Lisasin did not tick');
+ await p.click('[data-act="play"]');await p.waitForTimeout(300);
+ assert(await visible(p,'li[data-k="sound"] .ask'),'Kuulsin not offered after the sound');
+ await p.click('[data-act="sound"]');await p.waitForTimeout(700);
+ assert(await p.evaluate(()=>document.querySelector('li[data-k="sound"]').classList.contains('on')),'Kuulsin did not tick');
+ assert(await p.evaluate(()=>document.querySelector('[data-act="test"]').disabled),'test ticket possible without a printer');
+ // the kitchen PC asks the queue → the printer step ticks by itself (poll every 5 s)
+ await p.evaluate(()=>fetch('api/print-queue-v1822.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},body:JSON.stringify({action:'next',station:'PC'})}));
+ await p.waitForTimeout(5800);
+ assert(await p.evaluate(()=>document.getElementById('st2').classList.contains('ok')&&!document.querySelector('[data-act="test"]').disabled),'printer did not tick by itself');
+ await p.goto(url);await p.waitForTimeout(1500);
+ assert(await visible(p,'#pp1865-bar'),'Jätka bar missing while setup is open');
+ assert(/seadistus\.php/.test(await p.getAttribute('#pp1865-bar a','href')),'Jätka link wrong');
+ await p.click('#pp1865-bar button');
+ assert(!(await visible(p,'#pp1865-bar')),'✕ did not hide the bar');
+ await p.reload();await p.waitForTimeout(1500);
+ assert(!(await visible(p,'#pp1865-bar')),'bar came back after ✕');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await browser.close();

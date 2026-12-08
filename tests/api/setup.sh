@@ -8,6 +8,9 @@ W="$A/web/d1/d2"
 rm -rf "$A/web"
 rm -f "$A/internal-orders.json" "$A/bonus-ops.json"
 mkdir -p "$W"
+# 18.65: the login limit lives in the system temp folder (pp-login-*.json), outside this copy. Clear it, so the
+# logins of one suite never make the next one get 429.
+rm -f "$(php -r 'echo sys_get_temp_dir();')"/pp-login-*.json
 cp -r "$SRC" "$W/peetripizza"
 mkdir -p "$W/peetripizza/private_data"
 # Replace the entire upstream origin inside the copied app. No production host is contacted.
