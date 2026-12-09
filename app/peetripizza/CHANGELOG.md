@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.68.0 — 2026-12-09 (Valmis за месяц, неотданные в работе, цвета рамок, без сигнала за 5 мин)
+Owner 09.12: «там где уже заказы готовые — все заказы за месяц, а те которые ещё не отдали клиенту или курьеру оставляй в делающихся; предупредительный сигнал за 5 минут уберем (можно просто подсветить оранжевым); рамки: новый зелёная, делающийся синий, готовые жёлтые; имя клиента заметнее». Base: 18.67.0.
+- New `assets/valmis-v1868.js/.css`. Ready but not handed over («Üle antud» not pressed) stays in «Valmistamisel», under the cooking orders, yellow frame, label «VALMIS · OOTAB KLIENTI VÕI KULLERIT», header «+ N valmis». It is the same `#pp1711-pickup` block as before (ops-v1711 copies, Üle antud forwards to the real card), only moved.
+- The Valmis block now lists handed-over orders for 31 days: «Täna» open, older days folded with count and sum (tap to open), one short row per order (time, name #number, products, KAASA/KULLER, ★, sum). No buttons there. «Kolmas veerg» mode shows it as the third column.
+- New `api/handed-v1868.php` keeps those rows on our server (`private_data/handed-<id>.json`, 31 days, max 9000): number, name, products, sum, serving, payment, times, stars. No phone, address or email. Every tablet sends a handed-over order it still sees once; «↶ Tagasi» removes it. The month fills from the day of install (plus whatever the site still returns, ~65 latest).
+- Frames: new green, cooking blue, ready waiting yellow, 5 min left orange frame + light orange background (no blinking), late red.
+- `ops-v179.js` (same line in `app-b-v1767.js`, no rebundle): no sound and no pulse when an order reaches 5 min left (KIIRE); the late signal stays.
+- Customer name 36px/900 on the tablet (was 28px), 28px ≤760px, 25px on the phone.
+- Nothing is sent to peetripizza.ee. Browser tests 58/58.
+
 ## 18.67.0 — 2026-12-08 (agent ticket cut on the right)
 Owner 08.12 photo «Че с чеками»: the agent's ticket showed only the left part — logo stub on the right, empty number box, no name/time, long names cut («with chicke»). Cause: Edge on Windows keeps a minimum window width, so the 181 px headless window was laid out ~500 px wide and only its left 181 px were printed. Base: 18.66.0.
 - `print-agent/agent.ps1` 18.67.0: headless window 900 px wide; the page itself is set to the paper width (html/body width = printable mm at 96 dpi) and the picture is cropped to that width before printing. Same full ticket as Chrome. Agents 18.64–18.66 update themselves within a minute after the server update (server `PP1862_AGENT_VERSION` = 18.67.0), no reinstall.
