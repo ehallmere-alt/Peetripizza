@@ -46,7 +46,7 @@
     c.classList.toggle('pp179-top',late||soon);
     const id=c.dataset.orderId;if(!id||!(late||soon))continue;
     const key=id+(late?':late':':soon');
-    if(!signalled.has(key)){signalled.add(key);if(!document.hidden)play('urgent');c.classList.add('pp179-pulse');setTimeout(()=>c.classList.remove('pp179-pulse'),4000);}
+    if(!signalled.has(key)){signalled.add(key);if(late&&!document.hidden)play('urgent');} // 18.68 owner: no signal 5 min before (KIIRE), only orange; no pulse
    }}
   if(signalled.size>400)signalled=new Set([...signalled].slice(-200));save(URG_KEY,[...signalled]);
  }

@@ -1,0 +1,75 @@
+/* Peetri Pizza 18.68 — owner 09.12 (design change agreed in the same message):
+   frames: new = green, cooking = blue, ready (waiting for client/courier) = yellow; 5 min before = orange, no sound, no blinking;
+   customer name bigger; ready-but-not-handed stay in the work column; Valmis block = handed over, 31 days. Static, no animation. */
+
+/* ---- frames ---- */
+html body #ordersPage#ordersPage #newOrders .ordercard.ordercard{border:3px solid #1f9d55!important;box-shadow:0 1px 3px rgba(16,40,28,.08)!important}
+html body #ordersPage#ordersPage #activeOrders .ordercard.ordercard{border:3px solid #2f6fd6!important;box-shadow:0 1px 3px rgba(16,40,28,.08)!important}
+html body #ordersPage#ordersPage :is(#newOrders,#activeOrders) .ordercard.ordercard.urgency-soon{border-color:#f08a00!important;background:#fff6ea!important}
+html body #ordersPage#ordersPage :is(#newOrders,#activeOrders) .ordercard.ordercard.urgency-late{border-color:#d93025!important}
+html body #ordersPage#ordersPage :is(#newOrders,#activeOrders) .ordercard.ordercard:is(.pp179-pulse,.urgency-soon,.urgency-late){animation:none!important}
+html body #ordersPage#ordersPage#ordersPage #pp1711-pickup#pp1711-pickup#pp1711-pickup .pp1711-copy.pp1711-copy.pp112-done-card:not([data-pp18581-handed]){border:3px solid #e0a800!important;background:#fffdf2!important;box-shadow:0 1px 3px rgba(16,40,28,.08)!important;animation:none!important}
+
+/* ---- customer name: bigger and heavier (was 28px / 800 on the tablet, 21px on the phone) ---- */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name,
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer,
+html body #pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup .pp112-done-card .pp112-customer.pp112-customer{font-size:36px!important;font-weight:900!important;line-height:1.08!important;color:#08140d!important;letter-spacing:-.015em!important}
+@media (max-width:760px){
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name,
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer,
+html body #pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup .pp112-done-card .pp112-customer.pp112-customer{font-size:28px!important}
+}
+@media (max-width:480px){
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name,
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer,
+html body #pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup .pp112-done-card .pp112-customer.pp112-customer{font-size:25px!important}
+}
+
+/* ---- ready, not handed: inside «Valmistamisel», under the cooking ones ---- */
+html body #ordersPage #pp1711-pickup.pp1868-in-work{display:grid!important;gap:14px!important;margin:14px 0 0!important;padding:0!important;grid-template-columns:minmax(0,1fr)!important}
+html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work[data-pp1868-waiting="0"]{display:none!important}
+html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work:not(:has(> .pp1711-copy:not([data-pp18581-handed]))){display:none!important}
+html body #ordersPage #pp1711-pickup.pp1868-in-work::before{content:"VALMIS · OOTAB KLIENTI VÕI KULLERIT";display:block;padding:2px 2px 0;color:#8a6400;font-weight:900;font-size:13px;letter-spacing:.05em}
+html body #ordersPage #pp1711-pickup.pp1868-in-work > .pp1711-copy[data-pp18581-handed],
+html body #ordersPage #pp1711-pickup.pp1868-in-work > .pp1711-empty{display:none!important}
+html body #ordersPage .pp1723-col-work.pp1868-has-ready .pp1723-empty{display:none!important}
+html body #ordersPage .pp1868-ready-n{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#fff1c2;color:#7a5600;font-size:13px;font-weight:900;vertical-align:middle}
+
+/* ---- Valmis block: handed over, 31 days ---- */
+html body #ordersPage #pp157-ready-section.pp1868-host #pp158-pickup-quick{display:none!important}
+html body #ordersPage .pp1868-month{display:block;margin:18px 0 0;padding:14px 16px;border:1px solid #e3e8e5;border-radius:16px;background:#fff;color:#16241c}
+html body #ordersPage .pp1868-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+html body #ordersPage .pp1868-head strong{font-size:20px;font-weight:900}
+html body #ordersPage .pp1868-head small{color:#68756e;font-size:13px;font-weight:700}
+html body #ordersPage .pp1868-day{border-top:1px solid #edf0ee}
+html body #ordersPage .pp1868-dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 2px;cursor:pointer;list-style:none}
+html body #ordersPage .pp1868-dayhead::-webkit-details-marker{display:none}
+html body #ordersPage details.pp1868-day > .pp1868-dayhead b::before{content:"▸ ";color:#8a958f}
+html body #ordersPage details.pp1868-day[open] > .pp1868-dayhead b::before{content:"▾ "}
+html body #ordersPage .pp1868-dayhead b{font-size:16px;font-weight:900}
+html body #ordersPage .pp1868-dayhead span{color:#5d6b63;font-size:14px;font-weight:700}
+html body #ordersPage .pp1868-day ul{list-style:none;margin:0 0 8px;padding:0}
+html body #ordersPage .pp1868-row{display:grid;grid-template-columns:52px minmax(0,1.2fr) minmax(0,2fr) auto auto auto;align-items:center;gap:10px;min-height:44px;padding:6px 8px;border-left:4px solid #e0a800;border-radius:6px;background:#fbfbf7;margin:4px 0;font-size:14px}
+html body #ordersPage .pp1868-time{font-weight:900;color:#3d4a43;font-variant-numeric:tabular-nums}
+html body #ordersPage .pp1868-who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #ordersPage .pp1868-who b{font-size:16px;font-weight:900;color:#0d1a13}
+html body #ordersPage .pp1868-who i{font-style:normal;color:#68756e;font-weight:700;font-size:13px}
+html body #ordersPage .pp1868-items{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d4a43}
+html body #ordersPage .pp1868-tag{padding:2px 7px;border-radius:6px;background:#eef1ef;color:#3d4a43;font-size:11px;font-weight:900;letter-spacing:.04em}
+html body #ordersPage .pp1868-star{color:#18834a;font-weight:900;white-space:nowrap}
+html body #ordersPage .pp1868-sum{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body #ordersPage .pp1868-wait{margin:6px 2px 10px;color:#68756e;font-size:14px}
+@media (max-width:760px){
+ html body #ordersPage .pp1868-row{grid-template-columns:46px minmax(0,1fr) auto;grid-template-areas:"t w s" "t i i";row-gap:2px}
+ html body #ordersPage .pp1868-time{grid-area:t}html body #ordersPage .pp1868-who{grid-area:w}html body #ordersPage .pp1868-sum{grid-area:s}
+ html body #ordersPage .pp1868-items{grid-area:i;font-size:13px}
+ html body #ordersPage .pp1868-tag,html body #ordersPage .pp1868-star{display:none}
+}
+/* third-column mode: the block is the column itself */
+html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-month{margin:0}
+html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-row{grid-template-columns:46px minmax(0,1fr) auto;grid-template-areas:"t w s" "t i i";row-gap:2px}
+html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-time{grid-area:t}
+html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-who{grid-area:w}
+html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-sum{grid-area:s}
+html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-items{grid-area:i;font-size:13px}
+html.pp1763-col body #ordersPage .pp1763-col-ready :is(.pp1868-tag,.pp1868-star){display:none}
