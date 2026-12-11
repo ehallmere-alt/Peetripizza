@@ -22,7 +22,7 @@ if(!$id||$id<1)pp1868_reply(403,['ok'=>false,'error'=>'pizzeria_required']);
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','POST'],true))pp1868_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
 if($method==='POST'&&!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))pp1868_reply(403,['ok'=>false,'error'=>'invalid_csrf']);
-if($method==='POST'&&(int)($_SERVER['CONTENT_LENGTH']??0)>16384)pp1868_reply(413,['ok'=>false,'error'=>'body_too_large']);
+if($method==='POST'&&(int)($_SERVER['CONTENT_LENGTH']??0)>32768)pp1868_reply(413,['ok'=>false,'error'=>'body_too_large']);
 $dir=dirname(__DIR__).'/private_data';
 if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1868_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 $file=$dir.'/handed-'.$id.'.json';
@@ -64,7 +64,7 @@ else{
  $str=static fn($v,int $n):string=>mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u',' ',is_scalar($v)?(string)$v:'')??''),0,$n);
  $iso=static function($v):?string{if(!is_string($v)||strlen($v)>35)return null;try{return (new DateTimeImmutable($v))->format(DATE_ATOM);}catch(Throwable $e){return null;}};
  $handed=$iso($payload['handed_at']??null);if($handed===null)pp1868_reply(422,['ok'=>false,'error'=>'invalid_handed_at']);
- $items=[];foreach(array_slice(is_array($o['items']??null)?$o['items']:[],0,40) as $it){if(!is_array($it))continue;$name=$str($it[0]??'',160);if($name==='')continue;$items[]=[$name,max(0,min(99,(int)($it[1]??1)))];}
+ $items=[];foreach(array_slice(is_array($o['items']??null)?$o['items']:[],0,40) as $it){if(!is_array($it))continue;$name=$str($it[0]??'',400);if($name==='')continue;$items[]=[$name,max(0,min(99,(int)($it[1]??1)))];}
  $rating=null;if(is_array($o['rating']??null)){foreach(['taste','service','process'] as $k){$v=$o['rating'][$k]??null;if(is_numeric($v)&&$v>=1&&$v<=5)$rating[$k]=(float)$v;}}
  $records[$key]=[
   'number'=>$str($o['number']??'',20),

@@ -52,7 +52,7 @@
  function snapshot(o){return {number:o.number,customerName:o.customerName,items:(o.items||[]).map(x=>[String(x[0]),Number(x[1])||1]),amount:Number(o.amount)||0,
   serving:o.serving,dineIn:!!o.dineIn,payment:o.payment,created_at:iso(o.created),ready_at:iso(o.completed),rating:o.rating&&typeof o.rating==='object'?o.rating:null};}
  function rowFromOrder(key,o,handed){const s=snapshot(o);return {key,number:s.number,name:s.customerName,items:s.items,amount:s.amount,
-  serving:s.serving==='delivery'?'delivery':(s.dineIn?'dinein':'takeaway'),handed_at:handed,rating:s.rating};}
+  serving:s.serving==='delivery'?'delivery':(s.dineIn?'dinein':'takeaway'),payment:s.payment,created_at:s.created_at,ready_at:s.ready_at,handed_at:handed,rating:s.rating};}
 
  async function getJSON(q){const r=await fetch('api/handed-v1868.php?'+q,{credentials:'same-origin',cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function post(body){const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},body:JSON.stringify(body)});
@@ -104,13 +104,46 @@
  }
  function stars(r){if(!r||typeof r!=='object')return '';const v=['taste','service','process'].map(k=>Number(r[k])).filter(x=>x>=1&&x<=5);if(!v.length)return '';
   return '<span class="pp1868-star">★ '+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1).replace('.',',')+'</span>';}
- function label(name){const s=String(name||'');try{if(typeof kitchenProductLabel==='function'){const d=document.createElement('div');d.innerHTML=kitchenProductLabel(s);const code=d.querySelector('.pp177-code b')?.textContent||'',nm=d.querySelector('.pp177-name')?.textContent||d.textContent;return ((code?code+' ':'')+nm).replace(/\s+/g,' ').trim();}}catch(_){}
-  return s.replace(/\s+—.*$/,'').trim();}
+ // 18.70 owner 11.12: «Карточки уже готовых заказов можно сделать побольше и по информативнее?»
+ // One bigger card per handed-over order: every product on its own line with the code chip and the changes
+ // (+ X / + 2x X green, − sibul red, Juustuäär / Kaste yellow), KAASA/KULLER/KOHAPEAL, how it was paid,
+ // and when it came in / was ready / was handed over. No lateness (removed everywhere in 18.69), no animation.
+ function payLabel(p){const v=String(p||'').trim().toLowerCase();if(!v||v==='—'||v==='-')return '';
+  if(/online|paid|makstud|stripe|montonio|bank|link|prepaid|internet/.test(v))return 'MAKSTUD';
+  if(/cash|sula/.test(v))return 'SULARAHA';if(/card|kaart|terminal/.test(v))return 'KAART';return v.toUpperCase().slice(0,14);}
+ function itemParts(raw){
+  const s=String(raw||'');
+  try{if(typeof pp178Parse==='function'){const p=pp178Parse(s);
+   const chips=[];
+   for(const x of p.extras||[])chips.push(['plus','+ '+x]);
+   for(const [t,k] of p.mods||[]){const m=String(t).match(/^Ilma\s*:\s*(.+)$/i);
+    if(m)m[1].split(',').map(v=>v.trim()).filter(Boolean).forEach(v=>chips.push(['minus','− '+v.toLowerCase()]));
+    else if(/^ILMA JUUSTUTA$/i.test(t))chips.push(['minus','− juust']);
+    else chips.push([String(k).includes('info')?'info':'mod',String(t)]);}
+   chips.sort((a,b)=>({minus:0,plus:1,mod:2,info:3}[a[0]]-{minus:0,plus:1,mod:2,info:3}[b[0]]));
+   return {code:p.gf&&p.code?'GV':(p.code||''),title:p.codeTitle||'',name:p.name||s,chips};}}catch(_){}
+  return {code:'',title:'',name:s.replace(/\s+—.*$/,'').trim(),chips:[]};
+ }
+ function itemHtml([n,q]){
+  const it=itemParts(n),qty=Math.max(1,Number(q)||1);
+  return '<div class="pp1870-item'+(qty>1?' pp1870-multi':'')+'"><b class="pp1870-qty">'+qty+'×</b>'
+   +(it.code?'<span class="pp1870-code" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
+   +'<span class="pp1870-name">'+esc(it.name)+'</span>'
+   +it.chips.map(([k,t])=>'<em class="pp1870-chip pp1870-'+k+'">'+esc(t)+'</em>').join('')+'</div>';
+ }
  function rowHtml(r){
-  const items=(r.items||[]).map(([n,q])=>(Number(q)>1?q+'× ':'')+label(n)).join(', ');
-  const tag=r.serving==='delivery'?'KULLER':r.serving==='dinein'?'KOHAPEAL':'KAASA';
-  return '<li class="pp1868-row"><span class="pp1868-time">'+esc(hm(r.handed_at))+'</span><span class="pp1868-who"><b>'+esc(r.name||'Nimi puudub')+'</b> <i>#'+esc(r.number)+'</i></span>'
-   +'<span class="pp1868-items">'+esc(items||'—')+'</span><span class="pp1868-tag">'+tag+'</span>'+stars(r.rating)+'<span class="pp1868-sum">'+money(r.amount)+'</span></li>';
+  const items=Array.isArray(r.items)?r.items:[];
+  const tag=r.serving==='delivery'?'🚗 KULLER':r.serving==='dinein'?'🍽 KOHAPEAL':'🛍 KAASA';
+  const pay=payLabel(r.payment),n=items.reduce((a,[,q])=>a+Math.max(1,Number(q)||1),0);
+  const times=[['Saabus',r.created_at],['Valmis',r.ready_at],['Üle antud',r.handed_at]].map(([k,t])=>[k,t?hm(t):'']).filter(([,t])=>t);
+  return '<li class="pp1868-row pp1870-card pp1870-'+(r.serving==='delivery'?'delivery':r.serving==='dinein'?'dinein':'takeaway')+'">'
+   +'<div class="pp1870-top"><span class="pp1868-time">'+esc(hm(r.handed_at))+'</span>'
+   +'<span class="pp1868-who"><b>'+esc(r.name||'Nimi puudub')+'</b> <i>#'+esc(r.number)+'</i></span>'
+   +'<span class="pp1868-tag">'+tag+'</span>'+stars(r.rating)
+   +'<span class="pp1868-sum">'+money(r.amount)+(pay?'<small>'+esc(pay)+'</small>':'')+'</span></div>'
+   +'<div class="pp1870-items">'+(items.length?items.map(itemHtml).join(''):'<div class="pp1870-item"><span class="pp1870-name">—</span></div>')+'</div>'
+   +'<div class="pp1870-foot">'+times.map(([k,t])=>'<span>'+k+' <b>'+esc(t)+'</b></span>').join('')+'<span class="pp1870-count">'+n+' toodet</span></div>'
+   +'</li>';
  }
  function ensureBox(){
   let box=$('pp1868-month');const host=$('pp157-ready-section');if(!host)return null;
@@ -155,5 +188,5 @@
  window.addEventListener('pp150:live-synced',()=>{placeWaiting();schedule();});
  window.addEventListener('pp150:live-stopped',()=>{lastHtml='';schedule();});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{placeWaiting();init();});else{placeWaiting();init();}
- window.PP1868Valmis={version:'18.68.0',render:()=>{lastHtml='';schedule();}};
+ window.PP1868Valmis={version:'18.70.0',render:()=>{lastHtml='';schedule();}};
 })();

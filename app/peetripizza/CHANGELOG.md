@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.70.0 — 2026-12-11 (Valmis · üle antud: карточки крупнее и информативнее)
+Owner 11.12 (photo of the tablet): «Карточки уже готовых заказов можно сделать побольше и по информативнее?». Base: 18.69.0.
+- `assets/valmis-v1868.js` rowHtml: one bigger card per handed-over order. Top: handed time, name #number, 🛍 KAASA / 🚗 KULLER / 🍽 KOHAPEAL, ★, sum with how it was paid (MAKSTUD / KAART / SULARAHA). Middle: every product on its own line with qty, code chip (SÕ/SP/…), and its changes: «− sibul» red, «+ 2x pepperoni» green, Juustuäär / Kaste yellow (parsed with pp178Parse, same as the kitchen card). Bottom: Saabus / Valmis / Üle antud times and «N toodet». No lateness, no animation, no buttons.
+- New `assets/valmis-v1870.css` (bigger fonts: name 24px, products 19px; courier cards blue left edge, others yellow; phone layout).
+- `api/handed-v1868.php`: product line kept up to 400 chars (was 160, changes were cut), body limit 32 KB. Old rows already stored show with what they have.
+- Tests: new browser test v18.70.
+
 ## 18.69.0 — 2026-12-11 (Robinsoni OS: точки рядом, стрелки к прошлой неделе, плохие оценки, здоровье, месяц на A4; опоздания убраны везде)
 Owner 11.12: picked 1, 2, 4, 5, 6 of the owner-page pack, not 3 («опоздания»): «Опаздания уберем вообще везде! Остальное делаем».
 - Lateness is gone from every screen and paper. Kitchen: the timer stops at 00:00 / «JÄÄNUD 0 min» instead of «HILJA +3 min» (`app-core-v141.js` remaining(), `ops-v1728.js`); no red late frame, no «● HILINENUD» badge, the header «Hilinenud N» never shows (`urgency-late` is not set any more; past the time the card stays orange «KIIRE»); no late sound (`live-v154.js`, the «Üle aja läinud tellimuse heli» switch and «♫ Hilinenud» test are hidden); no red/orange «waited too long» on ready cards (`ops-v1711.js`, `home-v158.js`, `kitchen-v155.js`); the old urgency panels say «Jäänud 0 min» (`features-v147/148.js`). Statistika «Täna köögis» tile, the shift summary (screen + print) and «Päeva kokkuvõte» (line + ticket «Hiljaks jäi») no longer have it (`ops-v176.js`, `ops-v1711.js`, `day-summary-v18470.js`). Bundled files changed in `app-b-v1767.js` block by block (bundle-drift PASS). `ops-v1714/1719` not touched: their blocks with the old number are hidden by Statistika (18.0) and keep syncing analytics. Server still stores the order times (needed for cooking time); `late` stays in the API for old clients, nothing shows it.

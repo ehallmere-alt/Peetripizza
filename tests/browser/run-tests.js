@@ -966,6 +966,28 @@ await test('v18.69: no lateness anywhere — an order 2 h past its time shows 00
  assert(r.late===0&&!r.txt.length&&r.badge,'lateness still shown: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.70: Valmis · üle antud — bigger card: each product on its own line with + / − / changes, KULLER, how paid, times',async()=>{
+ const p=await page(browser);
+ await p.goto(url);await p.waitForTimeout(2000);await p.click('#shift-later').catch(()=>{});
+ const ok=await p.evaluate(async()=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
+  const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
+   body:JSON.stringify({key:'demo:demo-1870',handed_at:iso(t-60e3),order:{number:'261211-7',customerName:'Test Klient',amount:24.5,serving:'delivery',payment:'online',
+    created_at:iso(t-40*60e3),ready_at:iso(t-10*60e3),items:[['Peetri Pepperone (large) — Põhi: thin; Ilma: sibul; Äär: cheese; Lisandid: 2x pepperoni, jalapeno',2],['Coca-Cola 0,5l',1]]}})});
+  return (await r.json()).ok;});
+ assert(ok,'could not save a handed-over order');
+ await p.reload();await p.waitForTimeout(3000);
+ const r=await p.evaluate(()=>{const c=document.querySelector('#pp1868-month .pp1870-card');if(!c)return null;
+  return {text:c.innerText.replace(/\s+/g,' '),items:c.querySelectorAll('.pp1870-item').length,code:c.querySelector('.pp1870-code')?.textContent,
+   plus:[...c.querySelectorAll('.pp1870-plus')].map(x=>x.textContent),minus:[...c.querySelectorAll('.pp1870-minus')].map(x=>x.textContent),
+   name:parseFloat(getComputedStyle(c.querySelector('.pp1868-who b')).fontSize),item:parseFloat(getComputedStyle(c.querySelector('.pp1870-item')).fontSize),visible:!!c.getClientRects().length};});
+ assert(r,'no bigger card in Valmis · üle antud');
+ assert(r.items===2&&r.code==='SÕ','products not one per line / no code: '+JSON.stringify(r));
+ assert(r.plus.join('|')==='+ 2x pepperoni|+ jalapeno'&&r.minus.join('|')==='− sibul','changes wrong: '+JSON.stringify(r));
+ assert(/Test Klient/.test(r.text)&&/#261211-7/.test(r.text)&&/KULLER/.test(r.text)&&/MAKSTUD/.test(r.text)&&/Juustuäär/.test(r.text)&&/Saabus \d\d:\d\d/.test(r.text)&&/Üle antud \d\d:\d\d/.test(r.text)&&/3 toodet/.test(r.text),'card text: '+r.text);
+ assert(!/hilin|hilja/i.test(r.text),'lateness on the card: '+r.text);
+ assert(r.name>=21&&r.item>=17,'not bigger: '+JSON.stringify(r));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v18.65: Uue punkti seadistus — ticks on tap and by itself, Jätka bar on the kitchen screen, no JS errors',async()=>{
  const p=await page(browser);
  await p.goto(BASE+'seadistus.php?lang=en');await p.waitForTimeout(600);
