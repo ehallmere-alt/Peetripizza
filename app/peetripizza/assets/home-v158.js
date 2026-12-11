@@ -81,7 +81,7 @@ function renderPickup(){
  for(const card of top){const row=[...rowsEl.querySelectorAll('.pp158-pickup-row')].find(r=>r.dataset.orderId===card.dataset.orderId);if(!row)continue;
   const stamp=Number(card.dataset.readyAt),ago=stamp>0&&Number.isFinite(stamp)?Date.now()-stamp:null;
   const age=row.querySelector('.pp158-pickup-age');age.textContent=ago===null?'Aeg teadmata':'Ootab '+showWait(Math.max(0,ago));
-  row.classList.toggle('pp158-pickup-late',ago!==null&&ago>=15*60000);
+  row.classList.toggle('pp158-pickup-late',false); // v18.69: no «waited too long» colour
   const action=row.querySelector('button'),native=card.querySelector('.pp154-handover');action.disabled=!connected||!native||native.disabled;
  }
 }
@@ -92,7 +92,7 @@ function renderUrgency(){const cards=[...newList.querySelectorAll('.ordercard'),
  const total=cards.length;autoRush=total>=6;
  home.classList.toggle('pp158-rush',autoRush);
  home.dataset.urgency=late?'late':soon?'soon':'normal';
- const msg=late?late+' hilinenud'+(soon?' · '+soon+' kiiret':''):soon?soon+' kiiret · jälgi taimerit':total>=6?'Tihe töörežiim · '+total+' aktiivset tellimust':'Ajad kontrolli all';
+ const msg=soon||late?(soon+late)+' kiiret · jälgi taimerit':false?soon+' kiiret · jälgi taimerit':total>=6?'Tihe töörežiim · '+total+' aktiivset tellimust':'Ajad kontrolli all';
  const el=$('pp158-timer-message');if(el.textContent!==msg)el.textContent=msg;
 }
 function paint(){scheduled=false;renderUrgency();renderPickup()}

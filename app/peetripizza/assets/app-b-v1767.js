@@ -159,7 +159,7 @@ try{(function(){
    widget.classList.toggle('pp131-alert',urgentCount>0);
    widget.classList.toggle('pp132-calm',urgentCount===0);
    widget.classList.toggle('pp131-critical',lateCount>0);
-   const aria=`Kiired tellimused: ${urgentCount}; hilinenud tellimused: ${lateCount}`;if(widget.getAttribute('aria-label')!==aria)widget.setAttribute('aria-label',aria);
+   const aria=`Kiired tellimused: ${urgentCount}`; // v18.69: no latenessif(widget.getAttribute('aria-label')!==aria)widget.setAttribute('aria-label',aria);
  };
  const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(update);};
  const observer=new MutationObserver(schedule);
@@ -425,7 +425,7 @@ const head=document.createElement('div');head.className='pp147-status-strip';hea
 page?.querySelector('.pp146-kitchen-strip')?.after(head);
 const minutesLeft=o=>{const created=Number(o.created),mins=Number(o.minutes);if(!(created>0)||!(mins>0))return null;return Math.ceil(((Number(o.deadline)>0?Number(o.deadline):created+mins*60000)-Date.now())/60000)};
 function refreshSummary(){const pending=orders.filter(o=>o.status==='new'||o.status==='active');const urgent=pending.filter(o=>{const m=minutesLeft(o);return m!==null&&m<=5});if($('pp147-new')){$('pp147-new').textContent=orders.filter(o=>o.status==='new').length;$('pp147-active').textContent=orders.filter(o=>o.status==='active').length;$('pp147-urgent').textContent=urgent.length;$('pp147-summary-source').textContent=source+' · '+(lastChanged?new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(lastChanged):'—');}
- const n=$('pp147-deadlines');if(!n)return;n.innerHTML=urgent.length?urgent.slice(0,6).map(o=>{const m=minutesLeft(o);return '<span class="'+(m<=0?'pp147-late':'pp147-soon')+'">#'+escape(o.id)+' · '+(m<=0?'Hilinenud '+Math.abs(m)+' min':'Jäänud '+m+' min')+'</span>'}).join(''):'<span class="pp147-on-time">Kiireloomulisi tellimusi pole</span>';
+ const n=$('pp147-deadlines');if(!n)return;n.innerHTML=urgent.length?urgent.slice(0,6).map(o=>{const m=minutesLeft(o);return '<span class="pp147-soon">#'+escape(o.id)+' · Jäänud '+Math.max(0,m)+' min</span>'}).join(''):'<span class="pp147-on-time">Kiireloomulisi tellimusi pole</span>';
 }
 const deadline=document.createElement('div');deadline.id='pp147-deadlines';deadline.className='pp147-deadlines';deadline.setAttribute('aria-label','Kiireloomuliste tellimuste tähtajad');head.after(deadline);
 window.addEventListener('pp145:orders',e=>{const d=e.detail||{};orders=Array.isArray(d.orders)?d.orders:[];source=d.source||'DEMO';lastChanged=Date.now();refreshSummary()});
@@ -471,12 +471,12 @@ const clean=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':
 const ordersPage=$('ordersPage');let snapshot=[],origin='DEMO';
 /* 1+2: operational urgency panel, derived from order-specific time limits */
 const panel=document.createElement('section');panel.className='pp148-urgency-panel';
-panel.innerHTML='<div class="pp148-urgency-head"><strong>Tellimuste tähtajad</strong><span id="pp148-overdue-count">0 hilinenud</span></div><div id="pp148-urgency-list" class="pp148-urgency-list"><span class="pp148-ok">Kõik graafikus</span></div>';
+panel.innerHTML='<div class="pp148-urgency-head"><strong>Tellimuste tähtajad</strong><span id="pp148-overdue-count"></span></div><div id="pp148-urgency-list" class="pp148-urgency-list"><span class="pp148-ok">Kõik graafikus</span></div>';
 ordersPage?.querySelector('.pp147-deadlines')?.after(panel);
 const remaining=o=>{const c=Number(o.created),m=Number(o.minutes);return c>0&&m>0?Math.ceil(((Number(o.deadline)>0?Number(o.deadline):c+m*60000)-Date.now())/60000):null};
 function refresh(){const active=snapshot.filter(o=>['new','active'].includes(o.status));const urgent=active.map(o=>({...o,left:remaining(o)})).filter(o=>o.left!==null&&o.left<=5).sort((a,b)=>a.left-b.left);
-$('pp148-overdue-count').textContent=urgent.filter(o=>o.left<=0).length+' hilinenud';
-$('pp148-urgency-list').innerHTML=urgent.length?urgent.slice(0,8).map(o=>'<span class="'+(o.left<=0?'pp148-overdue':'pp148-soon')+'">#'+clean(o.id)+' · '+(o.left<=0?'Hilinenud '+Math.abs(o.left)+' min':'Jäänud '+o.left+' min')+'</span>').join(''):'<span class="pp148-ok">Kiireloomulisi tellimusi pole</span>';
+$('pp148-overdue-count').textContent=''; // v18.69: no lateness
+$('pp148-urgency-list').innerHTML=urgent.length?urgent.slice(0,8).map(o=>'<span class="pp148-soon">#'+clean(o.id)+' · Jäänud '+Math.max(0,o.left)+' min</span>').join(''):'<span class="pp148-ok">Kiireloomulisi tellimusi pole</span>';
 }
 window.addEventListener('pp145:orders',e=>{snapshot=Array.isArray(e.detail?.orders)?e.detail.orders:[];origin=e.detail?.source||'DEMO';refresh()});setInterval(refresh,30000);
 /* 3: sound studio preview. Does not replace or modify live notification logic. */
@@ -582,7 +582,7 @@ function repaint(){const live=isLive(),stale=live&&(down||age()>30000);
 const sound=k=>{if(document.hidden)return false;return !!window.PPSound?.play(k)};
 $('pp154-refresh').addEventListener('click',()=>document.dispatchEvent(new Event('pp:refresh-live')));
 $('pp154-alert-toggle').addEventListener('click',()=>{const panel=$('pp154-alert-settings');panel.hidden=!panel.hidden;$('pp154-alert-toggle').setAttribute('aria-expanded',String(!panel.hidden))});
-$('pp154-overdue-alert').checked=prefs.overdue!==false;
+$('pp154-overdue-alert').checked=prefs.overdue!==false;{const l=$('pp154-overdue-alert').closest('label');if(l){l.hidden=true;l.style.display='none';}} // v18.69
 $('pp154-offline-alert').checked=prefs.offline!==false;
 for(const [id,field] of [['pp154-overdue-alert','overdue'],['pp154-offline-alert','offline']]){
  $(id).addEventListener('change',e=>{prefs[field]=e.target.checked;set('pp154-alert-prefs',prefs)});
@@ -602,7 +602,8 @@ window.addEventListener('pp145:orders',e=>{if(e.detail?.source!=='LIVE'||documen
  }
  state=next;
  if(!baseline){baseline=true;return}
- if(crossed&&prefs.overdue&&now-lastUrgentSound>30000){sound('urgent');lastUrgentSound=now}
+ if(false&&crossed&&prefs.overdue&&now-lastUrgentSound>30000) // v18.69 owner: no late sound
+ {sound('urgent');lastUrgentSound=now}
 });
 window.addEventListener('offline',()=>{if(isLive()){down=true;repaint()}});
 window.addEventListener('online',()=>{if(isLive())document.dispatchEvent(new Event('pp:refresh-live'))});
@@ -730,7 +731,7 @@ function renderStation(){if(!stationOpen)return;const done=$('doneOrders');if(!d
   waiting++;
   const at=Number(card.dataset.readyAt),age=at>0?Math.max(0,Math.floor((Date.now()-at)/60000)):null;
   const native=card.querySelector('.pp154-handover');const canGive=pickupConnected&&!native?.disabled&&!!native;
-  const late=age!==null&&age>=15;
+  const late=false; // v18.69: no lateness colour
   const phone=card.dataset.phone||'',boxes=card.dataset.boxes||'';
   return '<article class="pp155-station-order'+(late?' late':'')+'"><div class="pp178-who"><strong>'+esc(number)+'</strong><b class="pp178-name">'+esc(customer)+'</b>'+(phone?'<a class="pp178-phone" href="tel:'+esc(phone.replace(/ /g,''))+'">📞 '+esc(phone)+'</a>':'')+(boxes?'<span class="pp178-boxes">'+(boxes==='KOHAPEAL'?'🍽 KOHAPEAL':'📦 '+esc(boxes))+'</span>':'')+'</div><span class="pp155-age">'+(age===null?'Valmis':'Ootab '+age+' min')+'</span><button type="button" data-pp155-pickup="'+esc(id)+'" '+(canGive?'':'disabled')+'>✓ Üle antud</button>'+(live()?'<button type="button" class="pp155-station-link" data-pp155-station-share="'+esc(id)+'">🔗</button>':'')+'</article>';
  }).filter(Boolean);
@@ -977,7 +978,7 @@ function renderPickup(){
  for(const card of top){const row=[...rowsEl.querySelectorAll('.pp158-pickup-row')].find(r=>r.dataset.orderId===card.dataset.orderId);if(!row)continue;
   const stamp=Number(card.dataset.readyAt),ago=stamp>0&&Number.isFinite(stamp)?Date.now()-stamp:null;
   const age=row.querySelector('.pp158-pickup-age');age.textContent=ago===null?'Aeg teadmata':'Ootab '+showWait(Math.max(0,ago));
-  row.classList.toggle('pp158-pickup-late',ago!==null&&ago>=15*60000);
+  row.classList.toggle('pp158-pickup-late',false); // v18.69: no «waited too long» colour
   const action=row.querySelector('button'),native=card.querySelector('.pp154-handover');action.disabled=!connected||!native||native.disabled;
  }
 }
@@ -988,7 +989,7 @@ function renderUrgency(){const cards=[...newList.querySelectorAll('.ordercard'),
  const total=cards.length;autoRush=total>=6;
  home.classList.toggle('pp158-rush',autoRush);
  home.dataset.urgency=late?'late':soon?'soon':'normal';
- const msg=late?late+' hilinenud'+(soon?' · '+soon+' kiiret':''):soon?soon+' kiiret · jälgi taimerit':total>=6?'Tihe töörežiim · '+total+' aktiivset tellimust':'Ajad kontrolli all';
+ const msg=soon||late?(soon+late)+' kiiret · jälgi taimerit':false?soon+' kiiret · jälgi taimerit':total>=6?'Tihe töörežiim · '+total+' aktiivset tellimust':'Ajad kontrolli all';
  const el=$('pp158-timer-message');if(el.textContent!==msg)el.textContent=msg;
 }
 function paint(){scheduled=false;renderUrgency();renderPickup()}
@@ -1284,7 +1285,7 @@ if(audio){
  // Reuse existing new/urgent test button instances so their registered event handlers remain intact.
  const newTest=id('pp141-test-sound'),urgentTest=id('pp145-test-urgent');
  if(newTest){newTest.textContent='♫ Uus tellimus';row.append(newTest)}
- if(urgentTest){urgentTest.textContent='♫ Hilinenud';row.append(urgentTest)}
+ if(urgentTest){urgentTest.hidden=true;urgentTest.style.display='none'} // v18.69 owner: no lateness, so no «Hilinenud» sound
  const offlineTest=document.createElement('button');offlineTest.type='button';offlineTest.textContent='♫ Ühenduse viga';
  offlineTest.addEventListener('click',()=>window.PPSound?.preview('offline'));row.append(offlineTest);
  const note=document.createElement('p');note.className='pp164-sound-note';note.textContent='Helitugevus ja uue tellimuse toon kasutavad olemasolevaid seadeid. Signaalid töötavad ainult aktiveeritud heliga ja avatud vaates.';
@@ -1744,7 +1745,6 @@ try{(function(){
   const now=Date.now(),tk=todayKey(now);
   const snap=window.pp145LatestSnapshot;const orders=Array.isArray(snap?.orders)?snap.orders:[];
   const todays=orders.filter(o=>o.created&&todayKey(o.created)===tk);
-  const late=todays.filter(o=>o.status==='done'&&o.completed&&o.deadline&&o.completed>o.deadline).length;
   let avg=null,accepted=0,done=0,src='DEMO';
   if(liveOn()||String(snap?.source||'').startsWith('LIVE')){
    src='LIVE';
@@ -1761,7 +1761,7 @@ try{(function(){
   const tile=(label,val,hint)=>'<div class="pp176-tile"><small>'+esc(label)+'</small><strong>'+esc(val)+'</strong>'+(hint?'<span>'+esc(hint)+'</span>':'')+'</div>';
   const html='<div class="pp176-today-head"><strong>Täna köögis</strong><span>'+esc(src)+'</span></div><div class="pp176-tiles">'+
    tile('Tellimusi täna',todays.length,'ekraanil olevad')+tile('Vastu võetud',accepted,'')+tile('Valmis',done,'')+
-   tile('Keskmine valmimisaeg',avg==null?'—':avg+' min',src==='LIVE'?'Võta vastu → Valmis':'arvutatakse LIVE režiimis')+tile('Hilinenud',late,'valmis pärast tähtaega')+'</div>'+boxesHtml(todays);
+   tile('Keskmine valmimisaeg',avg==null?'—':avg+' min',src==='LIVE'?'Võta vastu → Valmis':'arvutatakse LIVE režiimis')+'</div>'+boxesHtml(todays);
   if(box.innerHTML!==html)box.innerHTML=html;
   return true;
  }
@@ -1937,7 +1937,7 @@ try{(function(){
    const ht=pp18581Handed(card);copy.hidden=false;
    if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
    else if(copy.dataset.pp18581Handed!==undefined)delete copy.dataset.pp18581Handed;
-   const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',!ht&&at>0&&Date.now()-at>=15*60000);
+   const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',false); // v18.69 owner: no lateness anywhere (was red frame after 15 min)
    list.push(copy);
   }
   for(const el of [...box.children])if(!list.includes(el))el.remove();
@@ -2069,7 +2069,7 @@ try{(function(){
   const tile=(l,v,h)=>'<div class="pp1711-tile"><small>'+esc(l)+'</small><strong>'+esc(v)+'</strong>'+(h?'<span>'+esc(h)+'</span>':'')+'</div>';
   return '<p class="pp1711-shift-when">'+esc(d.date)+' · '+esc(d.from)+'–'+esc(d.to)+' · '+esc(d.src)+'</p>'+
    '<div class="pp1711-tiles">'+tile('Tellimusi',d.count,d.open?d.open+' veel pooleli':'kõik valmis')+tile('Tellimuste summa',money(d.sum),'')+
-   tile('Valmis',d.doneN,d.late?d.late+' hilinenud':'hilinenuid pole')+tile('Keskmine valmimisaeg',d.avg==null?'—':d.avg+' min',d.src==='LIVE'?'Võta vastu → Valmis':'ainult LIVE')+
+   tile('Valmis',d.doneN,'')+tile('Keskmine valmimisaeg',d.avg==null?'—':d.avg+' min',d.src==='LIVE'?'Võta vastu → Valmis':'ainult LIVE')+
    tile('Üle antud',d.handed,'')+tile('Ootas leti ääres',d.pickupAvg==null?'—':d.pickupAvg+' min','keskmiselt')+'</div>'+
    '<h3>📦 Karbid · '+esc(d.boxTotal)+'</h3>'+(d.boxRows.length?'<div class="pp1711-list">'+d.boxRows.map(([k,n])=>'<div><span>'+esc(k)+'</span><b>'+esc(n)+'</b></div>').join('')+'</div>':'<p class="pp1711-none">Karpe ei läinud.</p>')+(d.dine?'<p class="pp1711-none">Kohapeal: '+esc(d.dine)+' tellimust</p>':'')+
    '<h3>🍕 Enim tellitud</h3>'+(d.topRows.length?'<div class="pp1711-list">'+d.topRows.map(([k,n])=>'<div><span>'+esc(k)+'</span><b>'+esc(n)+'×</b></div>').join('')+'</div>':'<p class="pp1711-none">Tellimusi pole.</p>');
@@ -2084,7 +2084,7 @@ try{(function(){
   const line=(l,v)=>'<div class="r"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>';
   const page='<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Vahetuse kokkuvõte</title><style>@page{size:80mm auto;margin:3mm}body{margin:0;font:13px/1.35 Arial,sans-serif;color:#000}main{max-width:74mm;margin:0 auto}h1{font-size:18px;text-align:center;margin:4px 0}p{text-align:center;margin:0 0 6px;font-size:12px}h2{font-size:14px;border-top:1.5px dashed #000;padding-top:5px;margin:8px 0 3px}.r{display:flex;justify-content:space-between;gap:6px}.r b{white-space:nowrap}</style></head><body><main>'+
    '<h1>VAHETUSE KOKKUVÕTE</h1><p>'+esc(d.date)+'<br>'+esc(d.from)+'–'+esc(d.to)+' · '+esc(d.src)+'</p>'+
-   line('Tellimusi',d.count)+line('Tellimuste summa',money(d.sum))+line('Valmis',d.doneN)+line('Pooleli',d.open)+line('Hilinenud',d.late)+line('Keskm. valmimisaeg',d.avg==null?'—':d.avg+' min')+line('Üle antud',d.handed)+line('Ootas leti ääres',d.pickupAvg==null?'—':d.pickupAvg+' min')+
+   line('Tellimusi',d.count)+line('Tellimuste summa',money(d.sum))+line('Valmis',d.doneN)+line('Pooleli',d.open)+line('Keskm. valmimisaeg',d.avg==null?'—':d.avg+' min')+line('Üle antud',d.handed)+line('Ootas leti ääres',d.pickupAvg==null?'—':d.pickupAvg+' min')+
    '<h2>Karbid ('+esc(d.boxTotal)+')</h2>'+(d.boxRows.map(([k,n])=>line(k,n)).join('')||'<div>—</div>')+(d.dine?line('Kohapeal',d.dine):'')+
    '<h2>Enim tellitud</h2>'+(d.topRows.map(([k,n])=>line(k,n+'×')).join('')||'<div>—</div>')+'<p style="margin-top:10px">Prinditud '+esc(tzTime.format(new Date()))+'</p></main></body></html>';
   let w=null;try{w=window.open('','_blank','width=460,height=700');}catch(_){}
@@ -2674,12 +2674,12 @@ try{(function(){
   for(const card of document.querySelectorAll('#ordersPage .ordercard[data-pp1728]')){
    const o=byId.get(card.dataset.orderId);const d=card.querySelector('.pp1728-due');if(!o||!d)continue;
    const dl=deadline(o),min=Math.ceil((dl-now)/60000);
-   const late=dl<now;
+   const late=false; // v18.69 owner: no lateness anywhere; past the time it shows JÄÄNUD 0 min
    // v17.41: pre-order far ahead shows the day ("Täna"/"Homme") over the time; state for colours
    const cr=Number(o.created),sa=Number(o.startAt),pre=!late&&(o.preorder&&sa>0?now<sa:o.deadlineSource==='official'&&cr>0&&dl-cr>=90*60000&&dl-now>=60*60000); // v18.55: preorder waits for its start time
    const day=()=>{const a=new Date(dl),t=new Date(now);const d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime();const dd=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate()).getTime()-d0)/86400000);return dd<=0?'Täna':dd===1?'Homme':pad(a.getDate())+'.'+pad(a.getMonth()+1);};
    // v17.44 (owner): big = minutes left, small = ready time
-   const l=late?'HILJA':pre?day():'JÄÄNUD';const a=late?'+'+Math.max(1,Math.floor((now-dl)/60000))+' min':pre?hm(dl):Math.max(1,min)+' min';
+   const l=late?'HILJA':pre?day():'JÄÄNUD';const a=late?'+'+Math.max(1,Math.floor((now-dl)/60000))+' min':pre?hm(dl):(dl<now?0:Math.max(1,min))+' min';
    const b=late?'pidi '+hm(dl):pre?(o.preorder&&sa>0?'alusta '+hm(sa):''):'valmis '+hm(dl);
    const st=late?'late':pre?'pre':min<=5?'soon':'ok';if(d.dataset.s!==st)d.dataset.s=st;
    const [L,B,S]=d.children;if(L.textContent!==l)L.textContent=l;if(B.textContent!==a)B.textContent=a;if(S.textContent!==b)S.textContent=b;

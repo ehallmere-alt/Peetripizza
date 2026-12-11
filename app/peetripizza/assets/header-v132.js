@@ -26,7 +26,7 @@
    widget.classList.toggle('pp131-alert',urgentCount>0);
    widget.classList.toggle('pp132-calm',urgentCount===0);
    widget.classList.toggle('pp131-critical',lateCount>0);
-   const aria=`Kiired tellimused: ${urgentCount}; hilinenud tellimused: ${lateCount}`;if(widget.getAttribute('aria-label')!==aria)widget.setAttribute('aria-label',aria);
+   const aria=`Kiired tellimused: ${urgentCount}`; // v18.69: no latenessif(widget.getAttribute('aria-label')!==aria)widget.setAttribute('aria-label',aria);
  };
  const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(update);};
  const observer=new MutationObserver(schedule);

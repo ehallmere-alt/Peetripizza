@@ -27,7 +27,7 @@ if(audio){
  // Reuse existing new/urgent test button instances so their registered event handlers remain intact.
  const newTest=id('pp141-test-sound'),urgentTest=id('pp145-test-urgent');
  if(newTest){newTest.textContent='♫ Uus tellimus';row.append(newTest)}
- if(urgentTest){urgentTest.textContent='♫ Hilinenud';row.append(urgentTest)}
+ if(urgentTest){urgentTest.hidden=true;urgentTest.style.display='none'} // v18.69 owner: no lateness, so no «Hilinenud» sound
  const offlineTest=document.createElement('button');offlineTest.type='button';offlineTest.textContent='♫ Ühenduse viga';
  offlineTest.addEventListener('click',()=>window.PPSound?.preview('offline'));row.append(offlineTest);
  const note=document.createElement('p');note.className='pp164-sound-note';note.textContent='Helitugevus ja uue tellimuse toon kasutavad olemasolevaid seadeid. Signaalid töötavad ainult aktiveeritud heliga ja avatud vaates.';

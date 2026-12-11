@@ -184,7 +184,8 @@ function updateLateNotice(){const late=shownOrders().filter(o=>(o.status==='new'
 const pending=()=>shownOrders().filter(o=>o.status==='new');const active=()=>shownOrders().filter(o=>o.status==='active');
 function countMetrics(){const n=pending().length,a=active().length,done=shownOrders().filter(o=>o.status==='done').length;$('metricNew').textContent=n;$('metricActive').textContent=a;$('metricDone').textContent=done;$('metricAvg').innerHTML=`${minutes} <em>min</em>`;$('newCount').textContent=n;$('activeCount').textContent=a;$('navCount').textContent=n;}
 function orderDeadline(o){const exact=Number(o.deadline);return Number.isFinite(exact)&&exact>0?exact:(o.created+o.minutes*60000);}
-function remaining(o){const target=orderDeadline(o);const delta=Math.ceil((target-Date.now())/1000),abs=Math.abs(delta);return {text:`${delta<0?'+':''}${pad(Math.floor(abs/60))}:${pad(abs%60)}`,late:delta<0}}
+function remaining(o){const target=orderDeadline(o);const delta=Math.max(0,Math.ceil((target-Date.now())/1000)); // v18.69 owner: no lateness anywhere; past the time the timer stays at 00:00
+ return {text:`${pad(Math.floor(delta/60))}:${pad(delta%60)}`,late:false}}
 // Safe kitchen presentation: notes are displayed as text, never executable HTML.
 function kitchenNote(o){
  const value=o.note??o.notes??o.comment??o.customerNote??'';
@@ -611,8 +612,8 @@ function renderRush(){
   const o=shownOrders().find(x=>String(x.id)===timer.dataset.timer);
   if(!o)return;
   const ms=orderDeadline(o)-Date.now();
-  card.classList.toggle('urgency-late',ms<0);
-  card.classList.toggle('urgency-soon',ms>=0&&ms<5*60000);
+  card.classList.toggle('urgency-late',false); // v18.69: no late state
+  card.classList.toggle('urgency-soon',ms<5*60000);
  });
 }
 const oldRenderOrders=renderOrders;

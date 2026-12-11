@@ -105,7 +105,6 @@
   const now=Date.now(),tk=todayKey(now);
   const snap=window.pp145LatestSnapshot;const orders=Array.isArray(snap?.orders)?snap.orders:[];
   const todays=orders.filter(o=>o.created&&todayKey(o.created)===tk);
-  const late=todays.filter(o=>o.status==='done'&&o.completed&&o.deadline&&o.completed>o.deadline).length;
   let avg=null,accepted=0,done=0,src='DEMO';
   if(liveOn()||String(snap?.source||'').startsWith('LIVE')){
    src='LIVE';
@@ -122,7 +121,7 @@
   const tile=(label,val,hint)=>'<div class="pp176-tile"><small>'+esc(label)+'</small><strong>'+esc(val)+'</strong>'+(hint?'<span>'+esc(hint)+'</span>':'')+'</div>';
   const html='<div class="pp176-today-head"><strong>Täna köögis</strong><span>'+esc(src)+'</span></div><div class="pp176-tiles">'+
    tile('Tellimusi täna',todays.length,'ekraanil olevad')+tile('Vastu võetud',accepted,'')+tile('Valmis',done,'')+
-   tile('Keskmine valmimisaeg',avg==null?'—':avg+' min',src==='LIVE'?'Võta vastu → Valmis':'arvutatakse LIVE režiimis')+tile('Hilinenud',late,'valmis pärast tähtaega')+'</div>'+boxesHtml(todays);
+   tile('Keskmine valmimisaeg',avg==null?'—':avg+' min',src==='LIVE'?'Võta vastu → Valmis':'arvutatakse LIVE režiimis')+'</div>'+boxesHtml(todays);
   if(box.innerHTML!==html)box.innerHTML=html;
   return true;
  }

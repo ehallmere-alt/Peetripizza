@@ -907,9 +907,9 @@ await test('v18.47: Statistika day summary line and ticket; on a hub tablet it g
  await p.evaluate(()=>document.querySelector('#drawer [data-page="statistics"]').click());await p.waitForTimeout(1200);
  assert(await visible(p,'#pp18470-day'),'day summary card not visible');
  const line=await p.textContent('#pp18470-day-line');
- assert(/23 tellimust/.test(line)&&/412,50/.test(line)&&/14 min/.test(line)&&/1 \/ 20/.test(line),'summary line wrong: '+line);
+ assert(/23 tellimust/.test(line)&&/412,50/.test(line)&&/14 min/.test(line)&&!/hilin|1 \/ 20/i.test(line),'summary line wrong (18.69: no lateness): '+line);
  const html=await p.evaluate(async()=>PP18470Day.html(await PP18470Day.load()));
- assert(/PÄEVA KOKKUVÕTE/.test(html)&&/412,50/.test(html)&&/Kohapeal/.test(html),'ticket text wrong');
+ assert(/PÄEVA KOKKUVÕTE/.test(html)&&/412,50/.test(html)&&/Kohapeal/.test(html)&&!/Hiljaks|hilin/i.test(html),'ticket text wrong');
  await p.route('**/api/print-queue-v1822.php*',r=>{const rq=r.request();if(rq.method()==='POST'){enq.push(rq.postDataJSON());return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,job:'0123456789abcdef',station_seen_ago:2})});}return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting:0,station_seen_ago:2})});});
  await p.evaluate(()=>localStorage.setItem('pp1822-hub:'+document.querySelector('meta[name="pp-location-id"]').content,'1'));
  await p.click('#pp18470-day-print');await p.waitForTimeout(800);
@@ -949,6 +949,21 @@ await test('v18.47: Kui midagi ei tööta page has 5 steps in ET/RU/EN, opens fr
  }
  assert(new Set(look).size===1,'pages differ: '+look.join(' | '));
  p.errors=p.errors.filter(e=>!/status of 404/.test(e)); // Süsteemi tervis probes private_data/ on purpose
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v18.69: no lateness anywhere — an order 2 h past its time shows 00:00 / JÄÄNUD 0 min, no HILJA, no Hilinenud, no red late frame',async()=>{
+ const p=await page(browser);
+ await p.goto(url);await p.waitForTimeout(2500);await p.click('#shift-later').catch(()=>{});
+ await p.evaluate(()=>{const t=Date.now();for(const o of orders)if(o.status==='new'||o.status==='active'){o.created=t-3*3600e3;o.deadline=t-2*3600e3;}
+  try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}renderOrders();window.dispatchEvent(new Event('pp145:orders'));});
+ await p.waitForTimeout(3500);
+ const r=await p.evaluate(()=>{const cards=[...document.querySelectorAll('#newOrders .ordercard,#activeOrders .ordercard')];
+  const txt=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const el=x.parentElement;if(el&&el.getClientRects().length&&/hilin|hilja|\+\s*\d+\s*min/i.test(x.textContent))txt.push(x.textContent.trim().slice(0,60));}
+  const o=orders.find(o=>o.status==='new'||o.status==='active');
+  return {n:cards.length,late:cards.filter(c=>c.classList.contains('urgency-late')).length,txt,badge:document.getElementById('pp131-overdue').hidden,rem:o&&remaining(o)};});
+ assert(r.n>0,'no example cards');
+ assert(r.rem&&r.rem.late===false&&r.rem.text==='00:00','timer: '+JSON.stringify(r.rem));
+ assert(r.late===0&&!r.txt.length&&r.badge,'lateness still shown: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.65: Uue punkti seadistus — ticks on tap and by itself, Jätka bar on the kitchen screen, no JS errors',async()=>{

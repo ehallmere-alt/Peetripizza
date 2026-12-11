@@ -28,7 +28,7 @@ function repaint(){const live=isLive(),stale=live&&(down||age()>30000);
 const sound=k=>{if(document.hidden)return false;return !!window.PPSound?.play(k)};
 $('pp154-refresh').addEventListener('click',()=>document.dispatchEvent(new Event('pp:refresh-live')));
 $('pp154-alert-toggle').addEventListener('click',()=>{const panel=$('pp154-alert-settings');panel.hidden=!panel.hidden;$('pp154-alert-toggle').setAttribute('aria-expanded',String(!panel.hidden))});
-$('pp154-overdue-alert').checked=prefs.overdue!==false;
+$('pp154-overdue-alert').checked=prefs.overdue!==false;{const l=$('pp154-overdue-alert').closest('label');if(l){l.hidden=true;l.style.display='none';}} // v18.69
 $('pp154-offline-alert').checked=prefs.offline!==false;
 for(const [id,field] of [['pp154-overdue-alert','overdue'],['pp154-offline-alert','offline']]){
  $(id).addEventListener('change',e=>{prefs[field]=e.target.checked;set('pp154-alert-prefs',prefs)});
@@ -48,7 +48,8 @@ window.addEventListener('pp145:orders',e=>{if(e.detail?.source!=='LIVE'||documen
  }
  state=next;
  if(!baseline){baseline=true;return}
- if(crossed&&prefs.overdue&&now-lastUrgentSound>30000){sound('urgent');lastUrgentSound=now}
+ if(false&&crossed&&prefs.overdue&&now-lastUrgentSound>30000) // v18.69 owner: no late sound
+ {sound('urgent');lastUrgentSound=now}
 });
 window.addEventListener('offline',()=>{if(isLive()){down=true;repaint()}});
 window.addEventListener('online',()=>{if(isLive())document.dispatchEvent(new Event('pp:refresh-live'))});

@@ -1,0 +1,108 @@
+/* Peetri Pizza v18.69 — Robinsoni Restoranid OS (owner 11.12, picked 1, 2, 4, 5, 6). Loaded after owner-v1861.css.
+   Arrows vs last week, health rows, pizzerias side by side, low ratings, month report on A4. No blinking, no pulsing. */
+
+/* ---------- arrows ▲▼ (2) ---------- */
+.pp1861-owner .d69{display:inline-block;font-size:13px;font-weight:750;white-space:nowrap;vertical-align:middle;letter-spacing:0}
+.pp1861-owner .d69.up{color:var(--ok)}
+.pp1861-owner .d69.down{color:var(--bad)}
+.pp1861-owner .d69.flat{color:var(--mut);font-weight:650}
+.pp1861-owner .hero .d69{font-size:14px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08)}
+.pp1861-owner .hero .d69.up{color:var(--mint)}
+.pp1861-owner .hero .d69.down{color:#ffb4a8}
+.pp1861-owner .hero .d69.flat{color:#cfe5d7}
+.pp1861-owner .hero .vs69{display:block;color:#cfe5d7;font-size:15px;max-width:40ch}
+.pp1861-owner .hero .vs69 .d69{font-size:16px;margin-right:4px}
+.pp1861-owner .hero .facts dd .d69{margin-left:4px;font-size:13px}
+.pp1861-owner .point .today b .d69{font-size:14px;margin-left:4px}
+
+/* ---------- health (5) ---------- */
+.pp1861-owner .h69{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pp1861-owner .h69 i{width:11px;height:11px;border-radius:50%;background:#b9c4bd;flex:0 0 11px}
+.pp1861-owner .h69.ok i{background:var(--ok)}
+.pp1861-owner .h69.bad i{background:var(--bad)}
+.pp1861-owner .h69.bad{color:var(--bad);font-weight:700}
+.pp1861-owner .hl69 tbody th .h69{margin-right:9px}
+.pp1861-owner .hl69 tr.bad th{color:var(--bad)}
+.pp1861-owner .hl69 tr.idle{color:#8b978f}
+
+/* ---------- side by side (1) ---------- */
+.pp1861-owner .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pp1861-owner .seg69{display:inline-flex;background:#dfe8e1;border-radius:12px;padding:3px;gap:2px}
+.pp1861-owner .seg69 a{text-decoration:none;color:#2c4337;font-weight:650;font-size:14px;padding:7px 14px;border-radius:9px;min-height:38px;display:inline-flex;align-items:center}
+.pp1861-owner .seg69 a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 0 #c9d5cc}
+.pp1861-owner .cmp69 td.w69{background:#fdecea;color:#9f2a1e;font-weight:700}
+.pp1861-owner .cmp69 tr.weak69 th{color:#9f2a1e}
+.pp1861-owner .tag69{display:inline-flex;font-size:12px;font-weight:750;padding:2px 8px;border-radius:999px;background:#fdecea;color:#9f2a1e;border:1px solid #f2c0bc;margin-left:8px;vertical-align:middle}
+.pp1861-owner .cmp69 td .d69{margin-left:6px}
+
+/* ---------- low ratings (4) ---------- */
+.pp1861-owner .lowlink69{margin:14px 2px 0}
+.pp1861-owner .lowlink69 a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;background:#fdecea;color:#9f2a1e;border:1px solid #f2c0bc;border-radius:12px;padding:10px 14px;font-weight:650;min-height:44px}
+.pp1861-owner .low69 .av69{color:#9f2a1e;font-size:17px;white-space:nowrap}
+.pp1861-owner .low69 .num69{font-weight:750;font-variant-numeric:tabular-nums}
+.pp1861-owner .low69 .rh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pp1861-owner .low69 .who .brand{margin-left:6px}
+
+/* ---------- Aruanne bar + A4 button (6) ---------- */
+.pp1861-owner .pbar69{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;justify-content:space-between}
+.pp1861-owner .a4btn69{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
+.pp1861-owner .a4btn69 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- month report (6) ---------- */
+.pp1861-owner .kuubar69{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px}
+.pp1861-owner .kback69{text-decoration:none;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+.pp1861-owner .kmonths69{display:flex;align-items:center;gap:14px;font-size:16px}
+.pp1861-owner .kmonths69 a{text-decoration:none;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+.pp1861-owner .kuubar69 .primary{background:var(--g);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;min-height:44px;cursor:pointer}
+.pp1861-owner .a4{background:#fff;color:#111;max-width:210mm;margin:0 auto 30px;padding:14mm 13mm;border:1px solid var(--line);border-radius:6px;font-size:12.5px;line-height:1.4}
+.a4 .a4h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
+.a4 .a4h h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.a4 .a4h p{margin:2px 0 0;font-size:14px}
+.a4 .a4when{color:#555;font-size:11.5px!important;white-space:nowrap}
+.a4 .a4kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.a4 .a4kpis div{border:1px solid #d6dcd8;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column}
+.a4 .a4kpis span{font-size:11.5px;color:#555}
+.a4 .a4kpis b{font-size:19px;font-weight:800;margin:1px 0}
+.a4 .a4kpis small{font-size:11.5px;color:#555}
+.a4 .a4kpis .d69{font-size:12px}
+.a4 .a4note{font-size:11.5px;color:#555;margin:6px 0 0}
+.a4 h3{font-size:13px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.a4 .a4t{width:100%;border-collapse:collapse;font-size:12px}
+.a4 .a4t th,.a4 .a4t td{text-align:left;padding:3px 6px;border-bottom:1px solid #e3e7e4;white-space:nowrap}
+.a4 .a4t td{text-align:right}
+.a4 .a4t thead th{font-size:11px;color:#555;font-weight:650;text-align:right}
+.a4 .a4t thead th:first-child{text-align:left}
+.a4 .a4t tbody th{font-weight:650;white-space:normal}
+.a4 .a4t tfoot th,.a4 .a4t tfoot td{font-weight:800;border-top:1.5px solid #111;border-bottom:0}
+.a4 .a4t tr.empty{color:#999}
+.a4 .a4cols{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.a4 .a4t.days{font-size:11px}
+.a4 .a4t.days th,.a4 .a4t.days td{padding:1.5px 6px}
+.a4 .a4f{margin-top:14px;padding-top:6px;border-top:1px solid #d6dcd8;font-size:10.5px;color:#555}
+.a4 .empty{color:#777}
+@media (max-width:700px){
+ .pp1861-owner .a4{padding:16px 12px;font-size:12px}
+ .a4 .a4kpis{grid-template-columns:1fr 1fr}
+ .a4 .a4cols{grid-template-columns:1fr}
+ .a4 .tablewrap,.a4 .a4t{display:block;overflow-x:auto}
+}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body.kuu69{background:#fff}
+ body.kuu69 .band,body.kuu69 .noprint,body.kuu69 #pp1861-tip,body.kuu69 .msg{display:none!important}
+ body.kuu69 .in{max-width:none;padding:0}
+ body.kuu69 .a4{border:0;border-radius:0;padding:0;margin:0;max-width:none}
+ .a4 .d69.up{color:#0b6b3a!important}.a4 .d69.down{color:#a3271b!important}
+ .a4 table{break-inside:auto}.a4 tr{break-inside:avoid}
+ /* one A4 page: a full month of days fits */
+ body.kuu69 .a4{font-size:10.5px;line-height:1.3}
+ .a4 .a4h{padding-bottom:5px;margin-bottom:8px}.a4 .a4h h2{font-size:18px}.a4 .a4h p{font-size:12px}
+ .a4 .a4kpis{grid-template-columns:repeat(6,1fr);gap:5px}.a4 .a4kpis div{padding:5px 6px}.a4 .a4kpis b{font-size:14px}.a4 .a4kpis span,.a4 .a4kpis small,.a4 .a4kpis .d69{font-size:9.5px}
+ .a4 h3{font-size:10.5px;margin:9px 0 2px}
+ .a4 .a4t{font-size:10px}.a4 .a4t th,.a4 .a4t td{padding:1.5px 5px}
+ .a4 .a4t.days{font-size:9px}.a4 .a4t.days th,.a4 .a4t.days td{padding:.6px 5px}
+ .a4 .a4f{margin-top:8px;font-size:8.5px}
+}
+.pp1861-owner .point .today b .d69.up{color:var(--ok)}
+.pp1861-owner .point .today b .d69.down{color:var(--bad)}
+.pp1861-owner .point .today b .d69.flat{color:var(--mut)}

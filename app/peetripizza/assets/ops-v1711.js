@@ -67,7 +67,7 @@
    const ht=pp18581Handed(card);copy.hidden=false;
    if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
    else if(copy.dataset.pp18581Handed!==undefined)delete copy.dataset.pp18581Handed;
-   const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',!ht&&at>0&&Date.now()-at>=15*60000);
+   const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',false); // v18.69 owner: no lateness anywhere (was red frame after 15 min)
    list.push(copy);
   }
   for(const el of [...box.children])if(!list.includes(el))el.remove();
@@ -199,7 +199,7 @@
   const tile=(l,v,h)=>'<div class="pp1711-tile"><small>'+esc(l)+'</small><strong>'+esc(v)+'</strong>'+(h?'<span>'+esc(h)+'</span>':'')+'</div>';
   return '<p class="pp1711-shift-when">'+esc(d.date)+' · '+esc(d.from)+'–'+esc(d.to)+' · '+esc(d.src)+'</p>'+
    '<div class="pp1711-tiles">'+tile('Tellimusi',d.count,d.open?d.open+' veel pooleli':'kõik valmis')+tile('Tellimuste summa',money(d.sum),'')+
-   tile('Valmis',d.doneN,d.late?d.late+' hilinenud':'hilinenuid pole')+tile('Keskmine valmimisaeg',d.avg==null?'—':d.avg+' min',d.src==='LIVE'?'Võta vastu → Valmis':'ainult LIVE')+
+   tile('Valmis',d.doneN,'')+tile('Keskmine valmimisaeg',d.avg==null?'—':d.avg+' min',d.src==='LIVE'?'Võta vastu → Valmis':'ainult LIVE')+
    tile('Üle antud',d.handed,'')+tile('Ootas leti ääres',d.pickupAvg==null?'—':d.pickupAvg+' min','keskmiselt')+'</div>'+
    '<h3>📦 Karbid · '+esc(d.boxTotal)+'</h3>'+(d.boxRows.length?'<div class="pp1711-list">'+d.boxRows.map(([k,n])=>'<div><span>'+esc(k)+'</span><b>'+esc(n)+'</b></div>').join('')+'</div>':'<p class="pp1711-none">Karpe ei läinud.</p>')+(d.dine?'<p class="pp1711-none">Kohapeal: '+esc(d.dine)+' tellimust</p>':'')+
    '<h3>🍕 Enim tellitud</h3>'+(d.topRows.length?'<div class="pp1711-list">'+d.topRows.map(([k,n])=>'<div><span>'+esc(k)+'</span><b>'+esc(n)+'×</b></div>').join('')+'</div>':'<p class="pp1711-none">Tellimusi pole.</p>');
@@ -214,7 +214,7 @@
   const line=(l,v)=>'<div class="r"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>';
   const page='<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Vahetuse kokkuvõte</title><style>@page{size:80mm auto;margin:3mm}body{margin:0;font:13px/1.35 Arial,sans-serif;color:#000}main{max-width:74mm;margin:0 auto}h1{font-size:18px;text-align:center;margin:4px 0}p{text-align:center;margin:0 0 6px;font-size:12px}h2{font-size:14px;border-top:1.5px dashed #000;padding-top:5px;margin:8px 0 3px}.r{display:flex;justify-content:space-between;gap:6px}.r b{white-space:nowrap}</style></head><body><main>'+
    '<h1>VAHETUSE KOKKUVÕTE</h1><p>'+esc(d.date)+'<br>'+esc(d.from)+'–'+esc(d.to)+' · '+esc(d.src)+'</p>'+
-   line('Tellimusi',d.count)+line('Tellimuste summa',money(d.sum))+line('Valmis',d.doneN)+line('Pooleli',d.open)+line('Hilinenud',d.late)+line('Keskm. valmimisaeg',d.avg==null?'—':d.avg+' min')+line('Üle antud',d.handed)+line('Ootas leti ääres',d.pickupAvg==null?'—':d.pickupAvg+' min')+
+   line('Tellimusi',d.count)+line('Tellimuste summa',money(d.sum))+line('Valmis',d.doneN)+line('Pooleli',d.open)+line('Keskm. valmimisaeg',d.avg==null?'—':d.avg+' min')+line('Üle antud',d.handed)+line('Ootas leti ääres',d.pickupAvg==null?'—':d.pickupAvg+' min')+
    '<h2>Karbid ('+esc(d.boxTotal)+')</h2>'+(d.boxRows.map(([k,n])=>line(k,n)).join('')||'<div>—</div>')+(d.dine?line('Kohapeal',d.dine):'')+
    '<h2>Enim tellitud</h2>'+(d.topRows.map(([k,n])=>line(k,n+'×')).join('')||'<div>—</div>')+'<p style="margin-top:10px">Prinditud '+esc(tzTime.format(new Date()))+'</p></main></body></html>';
   let w=null;try{w=window.open('','_blank','width=460,height=700');}catch(_){}
