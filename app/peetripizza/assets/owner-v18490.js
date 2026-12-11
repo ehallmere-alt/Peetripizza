@@ -7,7 +7,8 @@
  async function tick(){
   if(busy||document.hidden)return;busy=true;
   try{
-   const r=await fetch('omanik.php?v=punktid',{credentials:'same-origin',cache:'no-store'});
+   const r=await fetch('omanik.php?v=punktid'+(new URLSearchParams(location.search).get('c')==='7'?'&c=7':''),{ // v18.69: keep «7 päeva» in Pitseeriad kõrvuti
+    credentials:'same-origin',cache:'no-store'});
    if(!r.ok)return;
    const doc=new DOMParser().parseFromString(await r.text(),'text/html');
    const fresh=doc.getElementById('pp18490-live');

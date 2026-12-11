@@ -7,12 +7,12 @@ const clean=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':
 const ordersPage=$('ordersPage');let snapshot=[],origin='DEMO';
 /* 1+2: operational urgency panel, derived from order-specific time limits */
 const panel=document.createElement('section');panel.className='pp148-urgency-panel';
-panel.innerHTML='<div class="pp148-urgency-head"><strong>Tellimuste tähtajad</strong><span id="pp148-overdue-count">0 hilinenud</span></div><div id="pp148-urgency-list" class="pp148-urgency-list"><span class="pp148-ok">Kõik graafikus</span></div>';
+panel.innerHTML='<div class="pp148-urgency-head"><strong>Tellimuste tähtajad</strong><span id="pp148-overdue-count"></span></div><div id="pp148-urgency-list" class="pp148-urgency-list"><span class="pp148-ok">Kõik graafikus</span></div>';
 ordersPage?.querySelector('.pp147-deadlines')?.after(panel);
 const remaining=o=>{const c=Number(o.created),m=Number(o.minutes);return c>0&&m>0?Math.ceil(((Number(o.deadline)>0?Number(o.deadline):c+m*60000)-Date.now())/60000):null};
 function refresh(){const active=snapshot.filter(o=>['new','active'].includes(o.status));const urgent=active.map(o=>({...o,left:remaining(o)})).filter(o=>o.left!==null&&o.left<=5).sort((a,b)=>a.left-b.left);
-$('pp148-overdue-count').textContent=urgent.filter(o=>o.left<=0).length+' hilinenud';
-$('pp148-urgency-list').innerHTML=urgent.length?urgent.slice(0,8).map(o=>'<span class="'+(o.left<=0?'pp148-overdue':'pp148-soon')+'">#'+clean(o.id)+' · '+(o.left<=0?'Hilinenud '+Math.abs(o.left)+' min':'Jäänud '+o.left+' min')+'</span>').join(''):'<span class="pp148-ok">Kiireloomulisi tellimusi pole</span>';
+$('pp148-overdue-count').textContent=''; // v18.69: no lateness
+$('pp148-urgency-list').innerHTML=urgent.length?urgent.slice(0,8).map(o=>'<span class="pp148-soon">#'+clean(o.id)+' · Jäänud '+Math.max(0,o.left)+' min</span>').join(''):'<span class="pp148-ok">Kiireloomulisi tellimusi pole</span>';
 }
 window.addEventListener('pp145:orders',e=>{snapshot=Array.isArray(e.detail?.orders)?e.detail.orders:[];origin=e.detail?.source||'DEMO';refresh()});setInterval(refresh,30000);
 /* 3: sound studio preview. Does not replace or modify live notification logic. */

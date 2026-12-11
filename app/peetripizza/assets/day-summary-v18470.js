@@ -1,5 +1,5 @@
 /* Peetri Pizza v18.47 — owner pack item 1: day summary. v18.50: logo (Peetri/Pappa), clearer sections, list of what was sold.
- * Statistika gets one line on top: today's orders, sales, average cooking time and late orders, and "Prindi päeva kokkuvõte"
+ * Statistika gets one line on top: today's orders, sales, average cooking time (v18.69: late orders removed), and "Prindi päeva kokkuvõte"
  * which prints a short 58/80 mm ticket. On a tablet set to "Prindi köögi arvutis" the ticket goes to the kitchen computer
  * (print queue kind 'summary'); otherwise it prints here, the same silent way as order tickets.
  * The owner sees the same numbers per day in Omaniku keskus → Aruanne. Numbers come from api/kitchen-analytics.php
@@ -36,8 +36,7 @@
  const min=v=>v===null||v===undefined?'—':String(Math.round(v))+' min';
  function line(s){
   if(!s.orders)return 'Täna tellimusi veel pole.';
-  return [s.orders+(s.orders===1?' tellimus':' tellimust'),eur(s.orders?s.amount_cents:null),'valmistamine keskmiselt '+min(s.prep_avg),
-   'hilinenud '+(s.with_deadline?s.late+' / '+s.with_deadline:'—')].join(' · ');
+  return [s.orders+(s.orders===1?' tellimus':' tellimust'),eur(s.orders?s.amount_cents:null),'valmistamine keskmiselt '+min(s.prep_avg)].join(' · '); // v18.69 owner: no lateness anywhere
  }
 
  /* the ticket (v18.50: logo, plain sections, what was sold) */
@@ -54,7 +53,6 @@
   const n=(v,one,many)=>v+' '+(v===1?one:many);
   const items=Array.isArray(s.items)?s.items:[];
   const sold=items.length?items.map(([nm,q])=>`<div class="i"><b>${esc(q)}×</b><span>${esc(nm)}</span></div>`).join(''):'<div class="c">Müüke pole.</div>';
-  const late=s.with_deadline?(s.late?n(s.late,'tellimus','tellimust')+' '+s.with_deadline+'-st':'Ei ühtegi'):'—';
   const css=`@page{margin:1mm 2mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:12px/1.3 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}`+
    `main{width:${w}mm;margin:0 auto;padding:1mm 0}.logo{display:block;margin:0 auto 1.5mm;width:${pappa?'20mm':'40mm'};height:auto}`+
    `h1{font-size:16px;margin:0;text-align:center;letter-spacing:.05em;font-weight:900}h3{font-size:12px;margin:3mm 0 1mm;padding-bottom:.6mm;border-bottom:1.5px solid #000;letter-spacing:.06em;font-weight:900}`+
@@ -68,7 +66,7 @@
    head('RAHA')+`<div class="big">${row('Käive',eur(s.orders?s.amount_cents:null))}</div>`+row('Tellimusi',s.orders)+row('Keskmine tellimus',eur(s.avg_check_cents))+
    head('MIDA MÜÜDI')+row('Pitsasid kokku',s.pizzas)+sold+
    head('KUIDAS TELLITI')+row('Kaasa',s.k)+row('Kuller',s.d)+row('Kohapeal',s.h)+
-   head('KÖÖK')+row('Valmimine keskmiselt',min(s.prep_avg))+row('Hiljaks jäi',late)+
+   head('KÖÖK')+row('Valmimine keskmiselt',min(s.prep_avg))+
    `<div class="note">Valmimine = „Võta vastu“ kuni „Valmis“.</div>`+
    `<div class="s">Ainult meie köögirakenduse andmed.</div><div class="end">* * *</div></main></body></html>`;
  }
