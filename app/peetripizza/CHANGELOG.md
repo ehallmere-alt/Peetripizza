@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.73.0 — 2026-12-12 (проверка всех стилей и скриптов: ничего не мешает, всё ровно)
+Owner 12.12: «проверь весь код все стили и скрипты чтобы все работало, ничего друг другу не мешало, все ровно чтоб было и естетично». Base: 18.70.0 (18.71 = PR #120, 18.72 = PR #121 in parallel; this touches none of their files except dashboard.php/CHANGELOG/manifest).
+Audit (tablet 1180, phone 390, kitchen PC 1280; all screens + abi, dough, juhend): no JS errors, no duplicate ids, nothing sticks out sideways, no clipped text, load has no flash. Found and fixed:
+- Old look flashed on every Võta vastu / Valmis / LIVE change. A redrawn card was painted 4–5 times in a row half-decorated (raw phone number, no handset, «VALMIS · OOTAB…» strip, height jumping) while it slid to its column: ~10 layers each decorate in their own requestAnimationFrame after noticing the previous layer, plus 6 layers on 0–60 ms timers. New `assets/settle-v1873.js` (first script in head): a rAF asked for by a watcher inside a frame (or right after a redraw) runs in the same frame before paint; the timer layers (PP1734/1736/1740/1722/1723/1745) are run once at the end of that chain. Animation loops and timers are untouched (rAF from inside a rAF callback still waits for the next frame), max 8 rounds per frame, kill switch `localStorage pp1873-off=1`. Measured: the card now gets its final look in the first painted frame.
+- Blinking/pulsing still left in rare states (owner rule: no blinking): LIVE dot «bad», LIVE button while connecting, Ooteaeg «hot», site danger badge, «heli vaigistatud» bar, late timer. `assets/look-v1873.css` stops the motion, colours stay.
+- Phone header: OOTEAEG label sat on the top edge and «20 min» was wider than its box (look-v1873.css).
+- Taigna tellimine: the sticky «Kokku pakendeid» bar let products show through. New `assets/dough-v1873.css` (solid white).
+
 ## 18.70.0 — 2026-12-11 (Valmis · üle antud: карточки крупнее и информативнее)
 Owner 11.12 (photo of the tablet): «Карточки уже готовых заказов можно сделать побольше и по информативнее?». Base: 18.69.0.
 - `assets/valmis-v1868.js` rowHtml: one bigger card per handed-over order. Top: handed time, name #number, 🛍 KAASA / 🚗 KULLER / 🍽 KOHAPEAL, ★, sum with how it was paid (MAKSTUD / KAART / SULARAHA). Middle: every product on its own line with qty, code chip (SÕ/SP/…), and its changes: «− sibul» red, «+ 2x pepperoni» green, Juustuäär / Kaste yellow (parsed with pp178Parse, same as the kitchen card). Bottom: Saabus / Valmis / Üle antud times and «N toodet». No lateness, no animation, no buttons.

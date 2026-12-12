@@ -1,0 +1,2 @@
+/* Peetri Pizza 18.73 — audit: the sticky «Kokku pakendeid» bar was 96% white, so the products under it showed through. Now solid. */
+html body .panel>.footer.footer{background:#fff!important}

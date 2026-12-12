@@ -1013,6 +1013,26 @@ await test('v18.65: Uue punkti seadistus — ticks on tap and by itself, Jätka 
  assert(!(await visible(p,'#pp1865-bar')),'bar came back after ✕');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.73: a card gets its final look in the first painted frame after Võta vastu; nothing blinks or pulses',async()=>{
+ const p=await page(browser);await p.goto(url);await p.waitForSelector('#newOrders [data-action="accept"]');await p.waitForTimeout(1500);
+ assert(await p.evaluate(()=>!!window.PP1873),'settle-v1873 not loaded');
+ const id=await p.locator('#newOrders [data-action="accept"]').first().getAttribute('data-id');
+ await p.click('#newOrders [data-action="accept"]');
+ // a plain rAF loop (asked for from inside its own callback = once per painted frame) records the card every frame
+ await p.evaluate(id=>{window.__f=[];const tick=()=>{const c=document.querySelector('#activeOrders [data-order-id="'+id+'"]');if(c)window.__f.push(c.querySelectorAll('*').length+'|'+(c.querySelector('.pp1736-call')?1:0)+'|'+(c.querySelector('a.pp177-phone')&&getComputedStyle(c.querySelector('a.pp177-phone')).display!=='none'&&!c.querySelector('.pp1736-open')?'rawphone':''));if(window.__f.length<40)requestAnimationFrame(tick)};requestAnimationFrame(tick)},id);
+ await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(1500);
+ const f=await p.evaluate(()=>window.__f);assert(f.length>5,'card never showed in Valmistamisel');
+ const last=f[f.length-1];assert(f[0]===last,'card changed after its first frame: '+f.slice(0,8).join(' → ')+' … '+last);
+ assert(/\|1\|/.test(f[0]),'first frame had no handset button');
+ const anim=await p.evaluate(()=>{const o=[];const n=e=>e&&getComputedStyle(e).animationName;
+  const live=document.getElementById('pp1722-live');if(live){live.dataset.state='bad';o.push(n(live.querySelector('i')))}
+  const w=document.getElementById('pp1722-wait');w.classList.add('hot');o.push(n(w));
+  const m=document.getElementById('pp172-mode');m.dataset.state='pending';o.push(n(m.querySelector('button[data-mode=live] i')));
+  const s=document.getElementById('pp176-site');if(s){s.dataset.kind='danger';o.push(n(s))}
+  return o.filter(x=>x&&x!=='none')});
+ assert(!anim.length,'still animated: '+anim.join(', '));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

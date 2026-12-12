@@ -1,0 +1,25 @@
+/* Peetri Pizza 18.73 — audit «все ровно, ничего не мешает» (owner 12.12). Loaded last; only fixes what the audit found.
+ * 1) No blinking or pulsing anywhere (owner rule). Old layers still pulsed in rare states: LIVE dot when the
+ *    connection is bad, LIVE button while connecting, Ooteaeg «hot», peetripizza.ee danger badge, «heli vaigistatud»
+ *    bar, late timer. The colours stay, only the motion goes.
+ * 2) Phone header: OOTEAEG label sat on the top edge and «20 min» was wider than its box. */
+
+/* 1 */
+html body #pp1722-live[data-state] i,
+html body #pp172-mode i,
+html body #pp1722-wait.hot,
+html body #pp176-site[data-kind],
+html body #pp1716-silent,
+html body #ordersPage .ordercard .prep-meter.pp117-countdown,
+html body #ordersPage .ordercard.urgency-late{animation:none!important}
+
+/* 2 */
+@media (max-width:760px){
+ html body header.topbar #pp1722-wait.pp1754-wmid{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:76px!important;padding:0 4px!important}
+ html body header.topbar #pp1722-wait.pp1754-wmid small{margin:0!important;font-size:9.5px!important;line-height:1!important;letter-spacing:.08em!important}
+ html body header.topbar #pp1722-wait.pp1754-wmid b{font-size:18px!important;line-height:1!important}
+}
+@media (max-width:360px){
+ html body header.topbar #pp1722-wait.pp1754-wmid{min-width:66px!important}
+ html body header.topbar #pp1722-wait.pp1754-wmid b{font-size:16px!important}
+}
