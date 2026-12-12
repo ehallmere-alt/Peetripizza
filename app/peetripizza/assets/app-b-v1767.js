@@ -2619,6 +2619,7 @@ try{(function(){
  function deadline(o){try{if(typeof orderDeadline==='function')return orderDeadline(o)}catch(_){}const d=Number(o.deadline);return d>0?d:(Number(o.created)||0)+(Number(o.minutes)||20)*60000;}
  const qty=q=>{const n=Number(q);return Number.isFinite(n)&&n>0?n:1;};
  function isPizza(raw){try{const p=window.PPOrderInfo?.parse(raw);return !!(p&&(p.size||p.code));}catch(_){return false}}
+ function foodCode(raw){try{const f=window.PPOrderInfo?.food?.(raw);return f?f.code:null;}catch(_){return null}} // v18.76: kebab/pasta stay a line like a pizza
 
  function payChip(p){
   const v=String(p||'').trim().toLowerCase();if(!v||v==='—'||v==='-')return null;
@@ -2632,23 +2633,26 @@ try{(function(){
   const items=Array.isArray(o.items)?o.items:[];
   const lines=[...card.querySelectorAll('.pp117-ticket-items>.product-line')];
   // 1 + 3
-  let pz=0,other=0;const extra=[],sizes=new Map();
+  let pz=0,other=0;const extra=[],sizes=new Map(),food=new Map();
   if(lines.length===items.length){
-   items.forEach((it,i)=>{const [raw,q]=Array.isArray(it)?it:[it?.name,it?.quantity];if(isPizza(raw)){pz+=qty(q);let c='pitsa';try{c=window.PPOrderInfo.parse(raw).code||'pitsa'}catch(_){}sizes.set(c,(sizes.get(c)||0)+qty(q));}else{other+=qty(q);extra.push(i);}});
-   if(pz&&extra.length){
+   items.forEach((it,i)=>{const [raw,q]=Array.isArray(it)?it:[it?.name,it?.quantity];if(isPizza(raw)){pz+=qty(q);let c='pitsa';try{c=window.PPOrderInfo.parse(raw).code||'pitsa'}catch(_){}sizes.set(c,(sizes.get(c)||0)+qty(q));}else if(foodCode(raw)){const c=foodCode(raw);food.set(c,(food.get(c)||0)+qty(q));}else{other+=qty(q);extra.push(i);}});
+   if((pz||food.size)&&extra.length){
     const box=card.querySelector('.pp117-ticket-items');
     const row=document.createElement('div');row.className='pp1728-lisaks';
-    row.innerHTML='<b>Lisaks</b>'+extra.map(i=>{const l=lines[i];l.classList.add('pp1728-moved');
+    // v18.76: lines are not always in the order of items (kebab stays, drink goes) → move the lines without a code chip
+    const bare=lines.filter(l=>!l.querySelector('.pp119-code,.pp1876-code'));
+    const pick=bare.length===extra.length?bare:extra.map(i=>lines[i]);
+    row.innerHTML='<b>Lisaks</b>'+pick.map(l=>{l.classList.add('pp1728-moved');
      const n=l.querySelector('.product-name');const name=(n?.querySelector('.pp177-name')||n)?.textContent?.trim()||'';
      return '<span><strong>'+esc(l.querySelector('.product-qty')?.textContent?.trim()||'')+'</strong> '+esc(name)+'</span>';}).join('');
     box.append(row);
    }
   }
   const line=card.querySelector('.pp117-identity-line');
-  if(line&&(pz||other)){
+  if(line&&(pz||other||food.size)){
    const s=document.createElement('span');s.className='pp1728-sum';
    // v17.29: pizzas by size code ("2× SÕ · 1× VP"), then the other products
-   s.textContent=[...[...sizes].map(([c,n])=>n+'× '+c),other?other+' lisa':''].filter(Boolean).join(' · ')||(pz?pz+' pitsa':'');
+   s.textContent=[...[...sizes].map(([c,n])=>n+'× '+c),...[...food].map(([c,n])=>n+'× '+c),other?other+' lisa':''].filter(Boolean).join(' · ')||(pz?pz+' pitsa':'');
    const t=line.querySelector('.pp118-order-time');t?line.insertBefore(s,t):line.append(s);
   }
   // 4

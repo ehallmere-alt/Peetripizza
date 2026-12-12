@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.76.0 — 2026-12-12 (готовые уходят из Valmistamisel; кебабирулл строкой как пицца)
+Owner 12.12: «Когда заказ нажали готов он почему-то не уходит, так и висит!» + «есть готово, и есть отдали, это все надо»; «Кебаби руль тоже сделай как пиццы». Base: 18.75.0.
+- Not a bug: since 18.68 ready-but-not-handed cards stayed in «Valmistamisel». Now `valmis-v1868.js` puts #pp1711-pickup at the top of the Valmis block (#pp157-ready-section, above «Valmis · üle antud») under «Valmis · ootab üleandmist N»; the «+ N valmis» badge at Valmistamisel is gone. Two steps stay (Valmis, then Üle antud / Kullerile antud); nothing new goes to peetripizza.ee. New `assets/valmis-v1876.css`. Falls back to the old place when the Valmis block is missing.
+- Kebabirull / Kebabitasku / pasta: `pp1876Food()` in app-core (also `PPOrderInfo.food`) → a product line with a brown code chip RULL / TASKU / PASTA (size word SUUR/VÄIKE under it), not a «Lisaks» pill. Header chip «1 SP · 1 RULL». Not counted as pizza, no box. `ops-v1728` (+ same lines in app-b-v1767) keeps those lines and now moves the lines WITHOUT a code chip (DOM order ≠ items order); `ui-v1830` lays them out like a pizza on ready cards; `valmis-v1868` cards show the chip too. New `assets/food-v1876.css`. Print ticket unchanged.
+
 ## 18.75.0 — 2026-12-12 (SMS клиенту: принят + время, готов — даже когда страница Peetri закрыта)
 Owner 12.12: «клиент должен знать, что заказ принят, когда будет готов и что готов — надо чтоб работало даже когда закрыто». Base: 18.74.0.
 - peetripizza.ee has no push to the phone (its «Tellimuse staatus» page updates only while open), so OUR server tells the customer. New `auth/notify-v1875.php`, hooked into `api/official-status-gateway-v1768.php` (every tablet already calls it on Võta vastu / Valmis). Runs after the kitchen got its answer (FastCGI), never blocks or breaks a tap.

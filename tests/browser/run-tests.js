@@ -1033,6 +1033,30 @@ await test('v18.73: a card gets its final look in the first painted frame after 
  assert(!anim.length,'still animated: '+anim.join(', '));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.76: ready order leaves Valmistamisel and waits in the Valmis block; kebab roll is a line with a RULL chip like a pizza',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:900}});
+ await p.addInitScript(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');const t=Date.now();
+  localStorage.setItem('pp-demo-showcase-v18461',JSON.stringify([
+   {id:'demo-301',number:'261212-3',status:'active',customerName:'Mari',items:[['Margherita (large) — Põhi: thin',1],['Kebabirull veisega suur',1],['Coca-Cola 0.5L',1]],amount:29,created:t-5*60000,minutes:20,serving:'takeAway',payment:'online'},
+   {id:'demo-303',number:'261212-4',status:'done',customerName:'Erik',items:[['Romana (large) — Põhi: thick',1],['Kebabirull veisega suur',1]],amount:20.19,created:t-20*60000,completed:t-4*60000,minutes:20,serving:'takeAway',payment:'online'}]))});
+ await p.goto(url);await p.waitForTimeout(2500);
+ const r=await p.evaluate(()=>{const box=document.getElementById('pp1711-pickup');const work=document.getElementById('activeOrders')?.closest('.ordercol');
+  const mari=[...document.querySelectorAll('#activeOrders .ordercard')].find(c=>/Mari/.test(c.textContent));
+  const line=mari&&[...mari.querySelectorAll('.product-line')].find(l=>l.querySelector('.pp1876-code'));
+  const copy=box&&[...box.querySelectorAll('.pp1711-copy')].find(c=>/Erik/.test(c.textContent)&&c.getClientRects().length);
+  return {inValmis:!!box&&!!box.closest('#pp157-ready-section'),inWork:!!(work&&box&&work.contains(box)),badge:!!document.querySelector('.pp1868-ready-n'),copy:!!copy,
+   handover:!!copy?.querySelector('button.pp154-handover'),chip:line?.querySelector('.pp1876-code')?.textContent||'',moved:line?.classList.contains('pp1728-moved'),
+   lineVisible:!!line?.getClientRects().length,drinkMoved:!!mari?.querySelector('.pp1728-lisaks')&&/Coca/.test(mari.querySelector('.pp1728-lisaks').textContent),
+   sizes:mari?.querySelector('.pp1830-sizes')?.textContent||'',copyChip:copy?.querySelector('.pp1876-code')?.textContent||''};});
+ assert(r.inValmis&&!r.inWork,'ready card is not in the Valmis block: '+JSON.stringify(r));
+ assert(!r.badge,'«+ N valmis» badge still at Valmistamisel');
+ assert(r.copy&&r.handover,'ready card without Üle antud: '+JSON.stringify(r));
+ assert(/RULL/.test(r.chip)&&/SUUR/.test(r.chip)&&!r.moved&&r.lineVisible,'kebab roll is not a line with a RULL chip: '+JSON.stringify(r));
+ assert(r.drinkMoved,'drink did not go to its own group: '+JSON.stringify(r));
+ assert(/RULL/.test(r.sizes)&&!/pitsa/i.test(r.sizes),'header chip does not say RULL: '+r.sizes);
+ assert(/RULL/.test(r.copyChip),'ready card has no RULL chip');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

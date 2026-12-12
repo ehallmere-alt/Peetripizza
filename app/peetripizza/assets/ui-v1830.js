@@ -8,6 +8,7 @@
  function tag(){
   for(const li of document.querySelectorAll('#ordersPage .pp112-done-card .pp112-product:not([data-pp1830])')){
    if(li.querySelector('.pp119-code')){li.dataset.pp1830='pizza';continue;}
+   if(li.querySelector('.pp1876-code')){li.dataset.pp1830='pizza';li.dataset.pp1876='food';continue;} // v18.76: kebab/pasta laid out like a pizza line
    const t=li.querySelector('.pp112-product-text')?.textContent||'';
    li.dataset.pp1830=SAUCE.test(t)?'sauce':DRINK.test(t)?'drink':'other';
   }
@@ -61,6 +62,10 @@
    if(done){for(const li of card.querySelectorAll('.pp112-product[data-pp1830]:not([data-pp1830=pizza])'))extra+=num(li.querySelector('.pp112-qty')?.textContent);}
    else{for(const l of card.querySelectorAll('.product-line.pp1728-moved'))extra+=num(l.querySelector('.product-qty')?.textContent);}
    let html=codeHtml(countCodes(card,done));
+   // v18.76: kebab roll / pocket / pasta by their own code ("1 SP · 1 RULL"), not as "+1 lisa"
+   const food={};for(const f of card.querySelectorAll('.pp1876-code[data-food]')){const row=f.closest(done?'.pp112-product':'.product-line');if(!row||row.classList.contains('pp1728-moved'))continue;food[f.dataset.food]=(food[f.dataset.food]||0)+num(row.querySelector(done?'.pp112-qty':'.product-qty')?.textContent);}
+   const fh=Object.keys(food).map(k=>'<span><b>'+food[k]+'</b> '+k+'</span>').join('<i aria-hidden="true">·</i>');
+   if(fh)html=html?html+'<i aria-hidden="true">·</i>'+fh:fh;
    if(html&&extra)html+='<i aria-hidden="true">·</i><span class="pp1830-extra">+'+extra+' lisa</span>';
    put(line,'pp1830-sizes',html);
    card.classList.toggle('pp1830-has-sizes',!!html);

@@ -1,0 +1,10 @@
+/* Peetri Pizza 18.76 — owner 12.12: ready orders leave «Valmistamisel» and wait for Üle antud at the top of the Valmis block.
+ * Two steps stay (Valmis, then Üle antud). Static, no animation. */
+html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work.pp1876-in-valmis{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(380px,1fr))!important;gap:14px!important;margin:18px 0 0!important;padding:14px 16px 16px!important;border:1px solid #f0dc9a!important;border-radius:16px!important;background:#fffbea!important;align-items:start!important}
+html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work.pp1876-in-valmis::before{content:"Valmis · ootab üleandmist  " attr(data-pp1868-waiting);grid-column:1/-1;display:block;padding:0 2px;color:#6b4e00;font-size:22px;font-weight:900;letter-spacing:0;text-transform:none}
+html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work.pp1876-in-valmis[data-pp1868-waiting="0"],
+html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work.pp1876-in-valmis:not(:has(> .pp1711-copy:not([data-pp18581-handed]))){display:none!important}
+@media (max-width:700px){
+ html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work.pp1876-in-valmis{grid-template-columns:minmax(0,1fr)!important;padding:12px 10px 12px!important}
+ html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work.pp1876-in-valmis::before{font-size:19px}
+}

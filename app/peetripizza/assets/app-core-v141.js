@@ -244,9 +244,25 @@ function pp178BoxCounts(o){
  for(const it of (Array.isArray(o?.items)?o.items:[])){const [raw,qty]=Array.isArray(it)?it:[it?.name,it?.quantity];const b=pp178Parse(raw).box;if(b)count.set(b,(count.get(b)||0)+kitchenQty(qty??1));}
  return [...count].sort((a,b)=>PP178_BOX_ORDER.indexOf(a[0])-PP178_BOX_ORDER.indexOf(b[0]));
 }
-window.PPOrderInfo={parse:pp178Parse,boxes:pp178BoxCounts,boxOrder:PP178_BOX_ORDER};
+// v18.76 owner 12.12: «Кебаби руль тоже сделай как пиццы» — kebab roll / kebab pocket / pasta get a short code chip
+// (RULL / TASKU / PASTA, size word under it) and stay a product line like a pizza. Not a pizza: no pizza count, no box.
+function pp1876Food(raw){
+ const main=String(raw||'').split(' — ')[0].trim();
+ if(!main||pp178Parse(raw).code)return null;
+ if(/dip|kaste|sauce|cola|pepsi|vesi|water|mahl|juice|jook/i.test(main))return null;
+ const code=/kebab\w*\s*-?\s*rull/i.test(main)?'RULL':/kebab\w*\s*-?\s*tasku/i.test(main)?'TASKU':/pasta/i.test(main)?'PASTA':null;
+ if(!code)return null;
+ const sz=main.match(/\b(suur|väike|vaike|large|small)\b/i);
+ const title=sz?(/^(suur|large)$/i.test(sz[1])?'SUUR':'VÄIKE'):'';
+ let name=sz?main.replace(sz[0],''):main; // the size is in the chip; the name stays as the site writes it
+ name=name.replace(/\s{2,}/g,' ').replace(/^[\s,–-]+|[\s,–-]+$/g,'')||main;
+ return {code,title,name};
+}
+window.PPOrderInfo={parse:pp178Parse,boxes:pp178BoxCounts,boxOrder:PP178_BOX_ORDER,food:pp1876Food};
 function kitchenProductLabel(raw){
  const {name,code,codeTitle,mods,extras,badge,gf}=pp178Parse(raw);
+ const food=code?null:pp1876Food(raw);
+ if(food)return `<strong class="pp94-pizza"><span class="pp1876-code" data-food="${food.code}"${food.title?'':' data-one="1"'}><b>${escapeHtml(food.code)}</b>${food.title?`<small>${escapeHtml(food.title)}</small>`:''}</span> <span class="pp177-name">${escapeHtml(food.name)}</span></strong>`;
  return `<strong class="pp94-pizza">${code?`<span class="pp119-code pp177-code${badge?' pp1755-fit':''}${gf?' pp1846-gf':''}" data-size="${code[0]}" data-dough="${gf?'G':code.slice(-1)}" title="${escapeHtml(codeTitle+' põhi')}"><b>${gf&&badge?'Gluteeni-<br>vaba':escapeHtml(badge||code)}</b><small>${escapeHtml(codeTitle)}</small></span> `:''}<span class="pp177-name">${escapeHtml(name)}</span></strong>${mods.length?`<span class="pp94-specs pp177-mods">${mods.map(([t,k])=>`<em class="pp177-mod pp177-mod-${k}">${escapeHtml(t)}</em>`).join('')}</span>`:''}${extras.length?`<span class="pp94-extras pp177-extras"><b>+ LISA</b>${extras.map(x=>`<em>${escapeHtml(x)}</em>`).join('')}</span>`:''}`;
 }
 // v17.7: which pizza boxes this order needs (from pizza size + "Pakend" in the order).
