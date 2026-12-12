@@ -34,8 +34,13 @@ if($action==='handed'&&isset($payload['ready_at'])&&is_string($payload['ready_at
 }
 $now=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format(DATE_ATOM);
 $actor=is_string($_SESSION['pp_staff']??null)?substr($_SESSION['pp_staff'],0,60):'Köök';
-if($action==='handed'&&($payload['source']??null)==='site')$actor='Peetri paneel'; // v18.76: handed over in the official Peetri panel
-$records[$key]=['revision'=>$revision+1,'handed_at'=>$action==='handed'?$now:null,'ready_at'=>$action==='handed'?$readyAt:($old['ready_at']??null),'actor'=>$actor,'changed_at'=>$now];
+$auto=$action==='handed'&&in_array($payload['source']??null,['site','old'],true)?$payload['source']:null;
+if($auto==='site')$actor='Peetri paneel'; // v18.76: handed over in the official Peetri panel
+if($auto==='old')$actor='Automaatselt'; // v18.77: ready on an earlier day, nobody pressed Üle antud
+// v18.77: an automatic handover is dated at the ready time (so yesterday's order lands on yesterday in Valmis · üle antud)
+$handedAt=$now;
+if($auto&&$readyAt!==null&&strtotime($readyAt)<time())$handedAt=(new DateTimeImmutable($readyAt))->setTimezone(new DateTimeZone('Europe/Tallinn'))->format(DATE_ATOM);
+$records[$key]=['revision'=>$revision+1,'handed_at'=>$action==='handed'?$handedAt:null,'ready_at'=>$action==='handed'?$readyAt:($old['ready_at']??null),'actor'=>$actor,'changed_at'=>$now];
 if(count($records)>2500){uasort($records,static fn($a,$b)=>strcmp((string)($a['changed_at']??$a['handed_at']??''),(string)($b['changed_at']??$b['handed_at']??'')));$records=array_slice($records,-2000,null,true);}
 $json=json_encode($records,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
 if($json===false)pp154_pickup_reply(503,['ok'=>false,'error'=>'encode_failed']);

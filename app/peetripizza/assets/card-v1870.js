@@ -42,7 +42,7 @@
    if(!ph){if(a)a.remove();continue;}
    if(!a){a=document.createElement('a');a.className='pp1880-phone';a.hidden=true;box.append(a);}
    c.classList.add('pp1880-has-phone');
-   if(a.dataset.ph!==ph){a.dataset.ph=ph;a.href='tel:'+ph.replace(/ /g,'');a.textContent='📞 '+ph;}
+   if(a.dataset.ph!==ph){a.dataset.ph=ph;a.href='tel:'+ph.replace(/ /g,'');a.textContent=ph;} // v18.77: line phone icon from look-v1877.css, no 📞 emoji
   }
  }
  // owner 23:34 pack 2/3/5:
@@ -64,7 +64,7 @@
  // 3 — not paid yet: big red "MAKSA KOHAL · KAART / SULARAHA" on ready cards
  function pay(){
   for(const b of document.querySelectorAll('#ordersPage .pp112-done-card :is(.pp1728-pay-cash,.pp1728-pay-card):not([data-pp1880])')){
-   b.dataset.pp1880='1';b.textContent='MAKSA KOHAL · '+(b.classList.contains('pp1728-pay-cash')?'SULARAHA':'KAART');b.classList.add('pp1880-due');
+   b.dataset.pp1880='1'; // v18.77 owner: «Макса кохал не надо» — the chip stays a small KAART / SULARAHA like MAKSTUD
   }
   for(const t of document.querySelectorAll('#ordersPage .pp112-done-card .pp1730-type'))t.classList.toggle('pp1880-courier',/KULLER/i.test(t.textContent||''));
  }
@@ -94,7 +94,7 @@
    c.classList.toggle('pp1900-old',n>=120);
    // only shorten the text pickup itself wrote ("⏱ Ootab 9 h 44 min"); its 10-minute threshold and time source stay
    const tag=c.querySelector('.pp154-pickup-tag');
-   if(tag&&n>=120&&/^⏱\s*Ootab\s+\d+\s*h/i.test(tag.textContent||''))tag.textContent='⏱ Ootab üle 2 h';
+   if(tag&&n>=120&&/^(⏱\s*)?Ootab\s+\d+\s*h/i.test(tag.textContent||''))tag.textContent='Ootab üle 2 h'; // v18.77: clock is a line icon (CSS), no ⏱ emoji
   }
  }
  // 18.10 pack 2: 4 — Halduskeskus in the menu gets a line icon like the other items (was the ▦ glyph, off-line)

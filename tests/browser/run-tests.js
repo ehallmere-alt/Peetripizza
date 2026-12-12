@@ -1076,6 +1076,26 @@ await test('v18.76: order handed over in the Peetri panel (site status completed
  await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.77: one icon style (no 📞 / ⏱ emoji), no MAKSA KOHAL, small payment chip, names break only between words; yesterday\'s ready order counts as handed',async()=>{
+ const p=await page(browser,{viewport:{width:1024,height:768}});const posts=[];
+ const y=Date.now()-26*3600000;
+ const cash={...liveOrder(8,'done'),customerName:'Raili Riisenberg',customerPhone:'+372 5555 1234',payment:'cash',completed:Date.now()-30*60000};
+ const old={...liveOrder(9,'done'),customerName:'Aleksandr',created:y,completed:y+20*60000,deadline:y+1200000};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[cash,old],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.route('**/api/pickup.php*',r=>{if(r.request().method()==='POST')posts.push(JSON.parse(r.request().postData()||'{}'));return r.continue();});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(8000);
+ assert(posts.some(b=>b.key==='live:'+old.id&&b.source==='old')&&!posts.some(b=>b.key==='live:'+cash.id),'yesterday\'s order not auto-handed (or today\'s was): '+JSON.stringify(posts));
+ const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')].find(x=>/Riisenberg/.test(x.textContent));if(!c)return null;
+  const n=c.querySelector('.pp112-customer');const after=getComputedStyle(n,'::after').content;const pay=[...c.querySelectorAll('.pp1728-pay,.pp1835-pay')].filter(x=>x.getClientRects().length);
+  return {text:c.innerText,after,wrap:getComputedStyle(n).overflowWrap,wb:getComputedStyle(n).wordBreak,pay:pay.map(x=>[x.textContent,parseFloat(getComputedStyle(x).fontSize)])};});
+ assert(r,'ready card missing');
+ assert(!/📞|⏱|MAKSA KOHAL/.test(r.text+r.after),'emoji or MAKSA KOHAL still on the card: '+JSON.stringify(r));
+ assert(r.wrap==='normal'&&r.wb==='normal','name can still break inside a word: '+JSON.stringify(r));
+ assert(r.pay.length&&r.pay.every(([t,f])=>/SULARAHA/.test(t)&&f<=12),'payment chip not small SULARAHA: '+JSON.stringify(r.pay));
+ await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

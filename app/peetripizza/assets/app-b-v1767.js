@@ -633,7 +633,7 @@ function render(){let waiting=0,handed=0;const now=Date.now();
   const ts=Number(c.dataset.readyAt);const ready=ts>0?new Date(ts):null;
   const elapsed=ready&&Number.isFinite(ready.getTime())?Math.max(0,Math.floor((now-ready.getTime())/60000)):null;
   c.classList.toggle('pp154-wait-long',!done&&elapsed!==null&&elapsed>=15);
-  tag.textContent=done?'ÜLE ANTUD · '+fmt(rec.handed_at):elapsed!==null&&elapsed>=10?'⏱ Ootab '+(elapsed>=60?Math.floor(elapsed/60)+' h '+(elapsed%60)+' min':elapsed+' min'):'';
+  tag.classList.toggle('pp1877-wait',!done&&elapsed!==null&&elapsed>=10);tag.textContent=done?'ÜLE ANTUD · '+fmt(rec.handed_at):elapsed!==null&&elapsed>=10?'Ootab '+(elapsed>=60?Math.floor(elapsed/60)+' h '+(elapsed%60)+' min':elapsed+' min'):'';
   action.textContent=done?'↶ Tühista':'✓ Üle antud';action.disabled=!connected||pending.has(k)||!valid(k);
  }
  $('pp154-pickup-wait').textContent=waiting+' ootab';$('pp154-pickup-handed').textContent=handed+' üle antud';
@@ -3029,7 +3029,7 @@ try{(function(){
  'use strict';
  if(window.PP1736)return;
  const open=new Set();
- const SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+ const SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'; // v18.77 owner: one icon style — line icon like KAASA / KULLER
  function tick(){
   for(const ph of document.querySelectorAll('#ordersPage .ordercard .pp1734-namerow>a.pp177-phone:not([data-pp1736])')){
    ph.dataset.pp1736='1';
