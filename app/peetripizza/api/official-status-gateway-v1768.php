@@ -475,6 +475,11 @@ try {
         throw new RuntimeException('secure_id_missing');
     }
 
+    // v18.75: tell the customer by SMS / e-mail (switch 'notify', OFF by default). Runs after the answer, never blocks.
+    if (in_array($action,['confirm','ready'],true)) {
+        try { require_once dirname(__DIR__).'/auth/notify-v1875.php'; pp1875_after_response($branchId,$action,$matched,is_int($waitTime)?$waitTime:null); } catch (Throwable $e75) {}
+    }
+
     // v18.53: real write only when the 'status' switch is ON and the order is kaasa (takeaway).
     // Kuller Võta vastu needs a courier: v18.57 Wolt Drive (switch 'wolt'), otherwise the Peetri panel by hand.
     // v18.56.3: kuller Valmis (ready) and Üle antud (inDelivery) need no courier and are sent too.

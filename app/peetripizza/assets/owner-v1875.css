@@ -1,0 +1,17 @@
+/* v18.75: Omaniku keskus → Seaded → «SMS kliendile» */
+.sms75 .sms75f{display:grid;gap:10px;max-width:520px;margin-top:10px}
+.sms75 .sms75f label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.sms75 .sms75f label small{font-weight:400;color:#5b6b63}
+.sms75 .sms75f input:not([type=checkbox]){font:inherit;padding:10px 12px;border:1px solid #cfd8d3;border-radius:10px;background:#fff}
+.sms75 .sms75f .chk{display:flex;align-items:center;gap:8px;font-weight:500}
+.sms75 .sms75f .chk input{width:20px;height:20px}
+.sms75 .hint{margin:0;color:#5b6b63;font-size:14px}
+.sms75 .sms75t{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sms75 .sms75t input{font:inherit;padding:10px 12px;border:1px solid #cfd8d3;border-radius:10px;min-width:180px}
+.sms75 .sms75j{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.sms75 .sms75j li{display:grid;grid-template-columns:84px 1fr auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#f4f7f5;font-size:14px}
+.sms75 .sms75j li .t{color:#5b6b63;font-variant-numeric:tabular-nums}
+.sms75 .sms75j li.r-sent b{color:#17803d}
+.sms75 .sms75j li.r-fail b{color:#b42318}
+.sms75 .sms75j li.r-skip b{color:#7a6a00;font-weight:600}
+@media (max-width:640px){.sms75 .sms75j li{grid-template-columns:70px 1fr}.sms75 .sms75j li b{grid-column:1/-1}}

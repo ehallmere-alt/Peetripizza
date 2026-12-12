@@ -13,14 +13,14 @@ declare(strict_types=1);
 
 function pp1843_dir(): string {return dirname(__DIR__).'/private_data';}
 
-/** Per-pizzeria switches: ['dough'=>bool,'bonus'=>bool,'wait'=>bool]. Missing file = everything OFF. 'wait' (v18.52) = Ooteaeg → peetripizza.ee. 'status' (v18.53) = Võta vastu / Valmis → peetripizza.ee (kaasa only). */
+/** Per-pizzeria switches: ['dough'=>bool,'bonus'=>bool,'wait'=>bool]. Missing file = everything OFF. 'wait' (v18.52) = Ooteaeg → peetripizza.ee. 'status' (v18.53) = Võta vastu / Valmis → peetripizza.ee (kaasa only). 'notify' (v18.75) = SMS/e-mail to the customer (auth/notify-v1875.php). */
 function pp1843_switches(int $loc): array {
     $f=pp1843_dir().'/official-switch-v1843-'.$loc.'.json';
     $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
-    return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true,'wait'=>is_array($j)&&($j['wait']??false)===true,'status'=>is_array($j)&&($j['status']??false)===true,'wolt'=>is_array($j)&&($j['wolt']??false)===true];
+    return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true,'wait'=>is_array($j)&&($j['wait']??false)===true,'status'=>is_array($j)&&($j['status']??false)===true,'wolt'=>is_array($j)&&($j['wolt']??false)===true,'notify'=>is_array($j)&&($j['notify']??false)===true];
 }
 function pp1843_set_switch(int $loc,string $what,bool $on): bool {
-    if($loc<1||!in_array($what,['dough','bonus','wait','status','wolt'],true))return false;
+    if($loc<1||!in_array($what,['dough','bonus','wait','status','wolt','notify'],true))return false;
     $dir=pp1843_dir();
     if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $lock=@fopen($dir.'/official-switch-v1843-'.$loc.'.lock','c');
