@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.77.0 — 2026-12-12 (карточки: иконки одного типа, имена по словам, без MAKSA KOHAL; вчерашние готовые не висят)
+Owner 12.12 (photo): «Иконки на карточках сделай одного типа, имена переносятся не красиво, Макса кохал не надо, только оставь Макстуд маленькими». Base: 18.76.0.
+- Icons: phone button line icon (ops-v1736 + same line in app-b-v1767); grey 📞 after the name on ready cards / Väljastus and in the shown number → the same line phone (CSS mask); «⏱ Ootab …» → line clock (pickup-v155 + app-b: no emoji, class pp1877-wait; card-v1870 «Ootab üle 2 h» without ⏱).
+- Names: overflow-wrap/word-break normal on the customer name (was overflow-wrap:anywhere → «Riisenber/g»); the order number goes to the next line instead.
+- Payment: no red «MAKSA KOHAL · …» (card-v1870 pay()); every payment chip is small and quiet (MAKSTUD / KAART / SULARAHA). Köögi juhend text updated.
+- Ready orders from an earlier day (photo: 261211-4/-5 still waiting next evening): handed-site-v1876 has no 12 h limit for site-handed orders and also marks a ready order from an earlier day as handed (source "old", actor «Automaatselt»). pickup.php dates an automatic handover at its ready time, so it lands on the right day in «Valmis · üle antud». Nothing goes to peetripizza.ee.
+- New `assets/look-v1877.css`; waiting cards in the Valmis block min 440 px wide on the tablet.
+
 ## 18.76.0 — 2026-12-12 (готовые уходят из Valmistamisel; кебабирулл строкой как пицца)
 Owner 12.12: «Когда заказ нажали готов он почему-то не уходит, так и висит!» + «есть готово, и есть отдали, это все надо»; «Кебаби руль тоже сделай как пиццы». Base: 18.75.0.
 - Not a bug: since 18.68 ready-but-not-handed cards stayed in «Valmistamisel». Now `valmis-v1868.js` puts #pp1711-pickup at the top of the Valmis block (#pp157-ready-section, above «Valmis · üle antud») under «Valmis · ootab üleandmist N»; the «+ N valmis» badge at Valmistamisel is gone. Two steps stay (Valmis, then Üle antud / Kullerile antud); nothing new goes to peetripizza.ee. New `assets/valmis-v1876.css`. Falls back to the old place when the Valmis block is missing.

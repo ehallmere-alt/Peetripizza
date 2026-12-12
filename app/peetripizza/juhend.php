@@ -129,7 +129,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
         <dt><span class="amber">JUUSTUÄÄR</span> <span class="amber">VAHETUS</span></dt><dd><?= $e('l_amber') ?></dd>
         <dt><span class="minus">⚠ ALLERGIA</span></dt><dd><?= $e('l_allergy') ?></dd>
         <dt><b>KASTMED · JOOGID</b></dt><dd><?= $e('l_bag') ?></dd>
-        <dt><b>MAKSTUD · MAKSA KOHAL</b></dt><dd><?= $e('l_paid') ?></dd>
+        <dt><b>MAKSTUD · KAART · SULARAHA</b></dt><dd><?= $e('l_paid') ?></dd>
         <dt><b>☎ · aadress</b></dt><dd><?= $e('l_phone') ?></dd>
       </dl>
     </section>
