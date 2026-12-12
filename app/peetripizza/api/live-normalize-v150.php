@@ -220,6 +220,9 @@ function pp150_clean_order(array $order): array {
         // v17.7: eaten in the pizzeria -> no box needed.
         'dineIn'=>(bool)preg_match('/dine|eat.?in|here|kohapeal|restaurant|table|in.?house|on.?site/i',pp150_text($order['serving']??$order['delivery_type']??'',60)),
         'payment'=>pp150_text($order['payment_type']??'—',24),
+        // v18.76 owner 12.12: orders handed over in the official Peetri panel (site status completed / picked_up / delivered)
+        // count as handed over here too, so they don't wait in «Valmis · ootab üleandmist».
+        'siteHanded'=>in_array($rawStatus,['completed','picked_up','delivered'],true),
         'completed'=>$completed??0,'customerName'=>pp_kitchen_customer_name($order),'customerPhone'=>pp_kitchen_customer_phone($order),
         // v18.35: delivery address for the kitchen card (delivery orders only, kitchen session only, never logged).
         'customerAddress'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')&&function_exists('pp_kitchen_customer_address')?pp_kitchen_customer_address($order):'',

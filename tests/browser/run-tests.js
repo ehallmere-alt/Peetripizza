@@ -1057,6 +1057,25 @@ await test('v18.76: ready order leaves Valmistamisel and waits in the Valmis blo
  assert(/RULL/.test(r.copyChip),'ready card has no RULL chip');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.76: order handed over in the Peetri panel (site status completed) is marked Üle antud here once, nothing goes back to the site',async()=>{
+ const p=await page(browser);const posts=[];const gw=[];
+ const done=(i,handed)=>({...liveOrder(i,'done'),completed:Date.now()-5*60000,siteHanded:handed});
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[done(5,true),done(6,false),liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.route('**/api/pickup.php*',r=>{if(r.request().method()==='POST')posts.push(JSON.parse(r.request().postData()||'{}'));return r.continue();});
+ await p.route('**/api/official-status-gateway-v1768.php*',r=>{gw.push(r.request().postData()||'');return r.continue();});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(9000);
+ const k5='live:'+liveOrder(5,'done').id,k6='live:'+liveOrder(6,'done').id;
+ const mine=posts.filter(b=>b.key===k5);
+ assert(mine.length===1&&mine[0].source==='site'&&mine[0].action==='handed','site-handed order not marked once: '+JSON.stringify(posts));
+ assert(!posts.some(b=>b.key===k6),'order still ready on the site was marked handed');
+ assert(!gw.some(b=>/complete/.test(b)&&b.includes(liveOrder(5,'done').id)),'completed sent back to the site');
+ const r=await p.evaluate(([a,b])=>{const c=[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')];const t=c.map(x=>[x.textContent,x.hasAttribute('data-pp18581-handed')]);
+  return {h5:t.some(([s,h])=>/Klient 5/.test(s)&&h),w6:t.some(([s,h])=>/Klient 6/.test(s)&&!h)};},[k5,k6]);
+ assert(r.h5&&r.w6,'cards not split into handed / waiting: '+JSON.stringify(r));
+ await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

@@ -123,7 +123,7 @@
      let b=null;
      if(method==='POST'&&init&&typeof init.body==='string'){try{b=JSON.parse(init.body)}catch(_){b=null}}
      const key=b&&typeof b.key==='string'?b.key:'';
-     if(b&&b.action==='handed'&&key.startsWith('live:')&&ID.test(key.slice(5))){
+     if(b&&b.action==='handed'&&b.source!=='site'&&key.startsWith('live:')&&ID.test(key.slice(5))){ // v18.76: handed in the Peetri panel → already completed there
       p.then(r=>{if(r.ok)dryRun(key.slice(5),'complete',null);}).catch(()=>{});
      }
     }
