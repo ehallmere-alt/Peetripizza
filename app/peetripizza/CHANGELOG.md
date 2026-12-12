@@ -1,5 +1,14 @@
 # Changelog
 
+## 18.71.0 — 2026-12-12 (Robinsoni OS: много точек сразу, выключатели всем, тесто, «Kodulehel otsas», «Eile», цель месяца)
+Owner 12.12 picked «Сделать массовое подключение», then «Все» for the rest of the pack.
+- Seaded per pizzeria: «Kopeeri need lülitid teistele» (two taps) gives every other pizzeria the same Tellimused saidile / Ooteaeg saidile / Taigen Peetrile / Boonused. Wolt kuller is never copied (it calls a real courier; some points have their own). «Kuu eesmärk» € per pizzeria (`private_data/owner-goals-v1871.json`, cents only).
+- Täna: «Eile» line (revenue, orders, best and weakest pizzeria); «Kuu eesmärk» bars with the share done vs the share of the month gone (behind = amber); «Tainas» for the next two delivery days (Mon/Wed/Fri) per pizzeria, «pole tellitud» in red; «Kodulehel otsas» = everything switched off on peetripizza.ee in one list with the pizzerias (or «kõigis»).
+- New `auth/owner-v1871.php`. API test v1847 38/38.
+- Robinsoni OS → Seaded → «Lisa pitseeriad»: every pizzeria from the Peetri list that is not added yet, grouped by region, with a checkbox and a Peetri / Pappa switch per row (Pappa preselected when the name says Pappa). «Vali kõik», «N valitud», one «Lisa valitud» button. Hidden ones show «(peidetud)» and come back when picked.
+- Server: `action=add-many` (CSRF, only ids from the Peetri list, max 100), same `owner-locations-v1847.json` as before; the old one-by-one `action=add` still works.
+- New `assets/owner-v1871.css/.js`. Nothing is sent to peetripizza.ee. API test v1847 +4 checks.
+
 ## 18.70.0 — 2026-12-11 (Valmis · üle antud: карточки крупнее и информативнее)
 Owner 11.12 (photo of the tablet): «Карточки уже готовых заказов можно сделать побольше и по информативнее?». Base: 18.69.0.
 - `assets/valmis-v1868.js` rowHtml: one bigger card per handed-over order. Top: handed time, name #number, 🛍 KAASA / 🚗 KULLER / 🍽 KOHAPEAL, ★, sum with how it was paid (MAKSTUD / KAART / SULARAHA). Middle: every product on its own line with qty, code chip (SÕ/SP/…), and its changes: «− sibul» red, «+ 2x pepperoni» green, Juustuäär / Kaste yellow (parsed with pp178Parse, same as the kitchen card). Bottom: Saabus / Valmis / Üle antud times and «N toodet». No lateness, no animation, no buttons.
