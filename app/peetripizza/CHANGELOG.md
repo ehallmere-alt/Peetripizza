@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.71.0 — 2026-12-12 (Robinsoni OS: подключить много точек сразу)
+Owner 12.12 picked «Сделать массовое подключение».
+- Robinsoni OS → Seaded → «Lisa pitseeriad»: every pizzeria from the Peetri list that is not added yet, grouped by region, with a checkbox and a Peetri / Pappa switch per row (Pappa preselected when the name says Pappa). «Vali kõik», «N valitud», one «Lisa valitud» button. Hidden ones show «(peidetud)» and come back when picked.
+- Server: `action=add-many` (CSRF, only ids from the Peetri list, max 100), same `owner-locations-v1847.json` as before; the old one-by-one `action=add` still works.
+- New `assets/owner-v1871.css/.js`. Nothing is sent to peetripizza.ee. API test v1847 +4 checks.
+
 ## 18.70.0 — 2026-12-11 (Valmis · üle antud: карточки крупнее и информативнее)
 Owner 11.12 (photo of the tablet): «Карточки уже готовых заказов можно сделать побольше и по информативнее?». Base: 18.69.0.
 - `assets/valmis-v1868.js` rowHtml: one bigger card per handed-over order. Top: handed time, name #number, 🛍 KAASA / 🚗 KULLER / 🍽 KOHAPEAL, ★, sum with how it was paid (MAKSTUD / KAART / SULARAHA). Middle: every product on its own line with qty, code chip (SÕ/SP/…), and its changes: «− sibul» red, «+ 2x pepperoni» green, Juustuäär / Kaste yellow (parsed with pp178Parse, same as the kitchen card). Bottom: Saabus / Valmis / Üle antud times and «N toodet». No lateness, no animation, no buttons.

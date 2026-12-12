@@ -91,9 +91,26 @@ c,html,_=req({},'juhend.php?brand=pappa')
 check('Pappa juhend: Pappa logo, no Peetri pizza names',c==200 and 'pappa-logo-96-v1848.png' in html and 'Fit Lap Kanaga' not in html and 'Mafioso' not in html,c)
 c,html,_=req({},'juhend.php')
 check('Peetri juhend unchanged',c==200 and 'Fit Lap Kanaga' in html and 'pappa-logo' not in html,c)
+# 18.71: add many pizzerias at once from the Peetri list, brand per row
+import time as _t
+json.dump({'at':int(_t.time()),'items':[{'id':47,'name':'Kolde','region':'Tallinn'},{'id':9201,'name':'Peetri Test A','region':'Tartu'},{'id':9202,'name':'Pappa Test B','region':'Tallinn'},{'id':9203,'name':'Peetri Test C','region':'Pärnu'}]},open(PD+'/pizzeria-list.json','w'))
+c,html,_=req(jar,'omanik.php?v=pitseeriad');t=csrf(html)
+free=re.findall(r'name="ids\[\]" value="(\d+)"',html)
+check('18.71 Lisa pitseeriad lists the Peetri pizzerias with checkboxes',c==200 and len(free)>=2 and 'Vali kõik' in html,len(free))
+if len(free)>=2:
+    a,b=free[0],free[1]
+    c,_,hd=req(jar,'omanik.php',[('csrf',t),('action','add-many'),('ids[]',a),('ids[]',b),('ids[]','999999'),('brand['+a+']','peetri'),('brand['+b+']','pappa')])
+    ov=json.load(open(PD+'/owner-locations-v1847.json'))
+    check('18.71 add-many saves the picked ones, brand per row, ignores unknown ids',c==303 and int(a) in ov['added'] and int(b) in ov['added'] and 999999 not in ov['added'] and ov['brands'].get(b)=='pappa' and a not in ov['brands'],ov)
+    c,_,_=req(jar,'omanik.php',[('csrf','bad'),('action','add-many'),('ids[]',free[2] if len(free)>2 else a)])
+    ov2=json.load(open(PD+'/owner-locations-v1847.json'))
+    check('18.71 add-many without CSRF does nothing',ov2['added']==ov['added'],ov2)
+    c,html,_=req(jar,'omanik.php?v=pitseeriad')
+    check('18.71 added ones leave the list',f'name="ids[]" value="{a}"' not in html and c==200,c)
 # lock
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
 c,html,_=req(jar,'omanik.php?v=aruanne')
 check('Lukusta -> password again',c==200 and 'name="password"' in html and 'Pitsasid' not in html,c)
 os.remove(AUTH);os.remove(PD+'/owner-locations-v1847.json')
+if os.path.exists(PD+'/pizzeria-list.json'):os.remove(PD+'/pizzeria-list.json')
 print(f'\n{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)

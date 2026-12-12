@@ -32,3 +32,4 @@ node_modules/
 **/*-backup-*.tar.gz
 **/runtime/
 **/sessions/
+__pycache__/

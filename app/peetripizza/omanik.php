@@ -10,6 +10,7 @@ declare(strict_types=1);
  * Nothing is sent to peetripizza.ee.
  * v18.69 (owner 11.12, picked 1, 2, 4, 5, 6): pizzerias side by side, arrows vs last week in «Täna», low ratings list,
  *  one health row per pizzeria, month report on A4 (?v=kuu). Lateness removed from every view.
+ * v18.71 (owner 12.12 «массовое подключение»): Seaded → «Lisa pitseeriad» = the whole Peetri list with checkboxes and a brand per row.
  * v18.48 (owner 06.12, «делаем все»): problems first + one summary line, no empty fields, version only when a tablet is behind,
  *  «Kodulehel otsas» inside the point card (3 tabs), short Aruanne (Täna/Nädal + one row per day, pizzerias on tap),
  *  Peida in two taps, rename behind a button, phone layout, brand per pizzeria (Peetri Pizza / Pappa Pizza).
@@ -51,6 +52,7 @@ $view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','p
 
 // Pizzerias tab: add / hide / show / rename
 const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Peidetud sisselogimise nimekirjast.','show'=>'Jälle nähtav.','renamed'=>'Nimi muudetud.','restored'=>'Algne nimi taastatud.','brand'=>'Bränd muudetud. Köögi tahvel näeb seda pärast lehe värskendamist.',
+ 'many'=>'Valitud pitseeriad on lisatud. Nad on nüüd nimekirjas üleval: saada igaühele „Seadistus” link või QR.','many0'=>'Midagi ei valitud.',
  'son'=>'Lüliti on sees. Köök kasutab seda kohe.','soff'=>'Lüliti on väljas.','forgot'=>'Teised seadmed unustatud. See seade jääb meelde.'];
 // v18.61: the five per-pizzeria site switches (same private_data files the kitchen's Halduskeskus uses)
 const PP1861_SWITCHES=[
@@ -60,6 +62,17 @@ const PP1861_SWITCHES=[
  'dough'=>['Taigen Peetrile','Taignatellimus läheb ka Peetri Pizza süsteemi, mitte ainult meie nimekirja.'],
  'bonus'=>['Boonused','Kliendi QR ja pitsatükid töötavad päriselt Peetri Pizza boonussüsteemis.'],
 ];
+// v18.71 (owner 12.12 «массовое подключение»): add many pizzerias from the Peetri list at once, each with its brand
+if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
+    $site=[];foreach(pp1815_upstream_list() as $u)if(is_array($u))$site[(int)$u['id']]=true;
+    $pick=array_slice(array_values(array_unique(array_filter(array_map('intval',(array)($_POST['ids']??[])),static fn($x)=>$x>0&&isset($site[$x])))),0,100);
+    $code='many0';
+    if($pick){$o=pp1847_overrides();$br=(array)($_POST['brand']??[]);
+        foreach($pick as $id){$o['hidden']=array_values(array_diff($o['hidden'],[$id]));if(!in_array($id,$o['added'],true))$o['added'][]=$id;
+            $b=(string)($br[$id]??'peetri');if($b==='pappa')$o['brands'][$id]='pappa';else unset($o['brands'][$id]);}
+        $code=pp1847_save_overrides($o)?'many':'';}
+    header('Location: omanik.php?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
+}
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='switch'){
     $id=(int)($_POST['id']??0);$what=(string)($_POST['what']??'');$on=($_POST['on']??'')==='1';
     $ok=$id>0&&isset(PP1861_SWITCHES[$what])&&in_array($id,array_map(static fn($l)=>(int)$l['id'],pp_locations()),true)&&pp1843_set_switch($id,$what,$on);
@@ -105,7 +118,7 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
 <?php if($owner): ?><script src="assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0">
 <?php if($owner): ?><script src="assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
-<?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="assets/owner-setup-v1865.css?v=18.65.0"><script src="assets/owner-setup-v1865.js?v=18.65.0" defer></script><?php endif; ?>
+<?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="assets/owner-setup-v1865.css?v=18.65.0"><script src="assets/owner-setup-v1865.js?v=18.65.0" defer></script><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0"><script src="assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner<?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <header class="band"><div class="in">
  <div class="bar">
@@ -467,12 +480,23 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
   <?php endforeach; ?>
   </div>
 
-  <section class="panel wide">
-   <header><h2>Lisa pitseeria</h2><p>Uus pitseeria logib sisse oma Peetri Pizza parooliga. Tema andmed on teistest eraldi. Pärast lisamist vali bränd ja saada punktile „Seadistus” link või QR: kõik saab teha kaugelt.</p></header>
-   <form method="post" class="addform"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add">
-    <select name="id" required aria-label="Pitseeria"><option value="">Vali Peetri Pizza nimekirjast…</option>
-    <?php foreach($site_names as $id=>$n): if(isset($conf[$id]))continue; ?><option value="<?= $id ?>"><?= $e($n) ?><?= isset($hidden[$id])?' (peidetud)':'' ?></option><?php endforeach; ?>
-    </select><button type="submit" class="primary">Lisa</button></form>
+  <section class="panel wide add71" id="lisa">
+   <header><h2>Lisa pitseeriad</h2><p>Märgi kõik vajalikud korraga ja vali igaühele bränd. Uus pitseeria logib sisse oma Peetri Pizza parooliga, tema andmed on teistest eraldi. Pärast lisamist saada punktile „Seadistus” link või QR.</p></header>
+   <?php $free=[];foreach(pp1815_upstream_list() as $u){if(!is_array($u))continue;$uid=(int)$u['id'];if($uid<1||isset($conf[$uid]))continue;$free[]=['id'=>$uid,'name'=>(string)$u['name'],'region'=>(string)($u['region']??'')];}
+    usort($free,static fn($a,$b)=>[mb_strtolower($a['region'],'UTF-8'),mb_strtolower($a['name'],'UTF-8')]<=>[mb_strtolower($b['region'],'UTF-8'),mb_strtolower($b['name'],'UTF-8')]); ?>
+   <?php if(!$free): ?><p class="empty">Kõik Peetri Pizza nimekirja pitseeriad on juba lisatud.</p>
+   <?php else: ?>
+   <form method="post" class="many71"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add-many">
+    <div class="mtop71"><label class="all71"><input type="checkbox" data-pp1871-all> Vali kõik (<?= count($free) ?>)</label><span class="cnt71" data-pp1871-count>0 valitud</span></div>
+    <ul class="mlist71">
+    <?php $lastR=null;foreach($free as $f): if($f['region']!==$lastR): $lastR=$f['region']; ?><li class="reg71"><?= $e($lastR!==''?$lastR:'Muu') ?></li><?php endif; $pap=stripos($f['name'],'pappa')!==false; ?>
+     <li><label class="pick71"><input type="checkbox" name="ids[]" value="<?= $f['id'] ?>"><span><?= $e($f['name']) ?><?= isset($hidden[$f['id']])?' <small>(peidetud)</small>':'' ?></span></label>
+      <span class="seg seg71" role="radiogroup" aria-label="Bränd: <?= $e($f['name']) ?>"><?php foreach(PP1848_BRANDS as $bk=>$bn): ?><label class="<?= $bk ?>"><input type="radio" name="brand[<?= $f['id'] ?>]" value="<?= $bk ?>"<?= ($bk==='pappa')===$pap?' checked':'' ?>><span><?= $bk==='pappa'?'Pappa':'Peetri' ?></span></label><?php endforeach; ?></span></li>
+    <?php endforeach; ?>
+    </ul>
+    <p class="mbtn71"><button type="submit" class="primary">Lisa valitud</button></p>
+   </form>
+   <?php endif; ?>
    <?php if($o['hidden']): ?>
     <h3 class="h3">Peidetud</h3><ul class="hiddenlist">
     <?php foreach($o['hidden'] as $id): ?><li><span><?= $e($site_names[$id]??('Pitseeria '.$id)) ?></span><form method="post"><?= $hid('show',$id) ?><button type="submit">Näita jälle</button></form></li><?php endforeach; ?></ul>
