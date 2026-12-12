@@ -28,6 +28,7 @@ require_once __DIR__.'/auth/owner-v1869.php';
 require_once __DIR__.'/auth/owner-v1871.php';
 require_once __DIR__.'/auth/setup-v1865.php';
 require_once __DIR__.'/auth/qr-v1865.php';
+require_once __DIR__.'/auth/notify-v1875.php';
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -55,7 +56,7 @@ $view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','p
 const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Peidetud sisselogimise nimekirjast.','show'=>'Jälle nähtav.','renamed'=>'Nimi muudetud.','restored'=>'Algne nimi taastatud.','brand'=>'Bränd muudetud. Köögi tahvel näeb seda pärast lehe värskendamist.',
  'copied'=>'Lülitid kopeeritud teistele pitseeriatele (Wolt kuller jäi igaühel endiseks).','goal'=>'Kuu eesmärk salvestatud.','goalbad'=>'Eesmärk peab olema summa eurodes, näiteks 15000.',
  'many'=>'Valitud pitseeriad on lisatud. Nad on nüüd nimekirjas üleval: saada igaühele „Seadistus” link või QR.','many0'=>'Midagi ei valitud.',
- 'son'=>'Lüliti on sees. Köök kasutab seda kohe.','soff'=>'Lüliti on väljas.','forgot'=>'Teised seadmed unustatud. See seade jääb meelde.'];
+ 'son'=>'Lüliti on sees. Köök kasutab seda kohe.','sms'=>'SMS-i seaded salvestatud.','smsbad'=>'Ei saanud salvestada.','smstest'=>'Proov-SMS saadetud. Vaata telefoni.','smstestbad'=>'Proov-SMS ei läinud. Vaata allpool viga.','smsnum'=>'Telefoninumber pole õige (nt 5123 4567 või +372 5123 4567).','soff'=>'Lüliti on väljas.','forgot'=>'Teised seadmed unustatud. See seade jääb meelde.'];
 // v18.61: the five per-pizzeria site switches (same private_data files the kitchen's Halduskeskus uses)
 const PP1861_SWITCHES=[
  'status'=>['Tellimused saidile','„Võta vastu”, „Valmis” ja „Üle antud” lähevad ka peetripizza.ee lehele. Klient näeb oma tellimuse seisu.'],
@@ -63,6 +64,7 @@ const PP1861_SWITCHES=[
  'wolt'=>['Wolt kuller','Kulleriga tellimusel kutsub „Võta vastu” Wolt Drive kulleri. Töötab koos „Tellimused saidile”. Kus on oma kuller, jäta välja.'],
  'dough'=>['Taigen Peetrile','Taignatellimus läheb ka Peetri Pizza süsteemi, mitte ainult meie nimekirja.'],
  'bonus'=>['Boonused','Kliendi QR ja pitsatükid töötavad päriselt Peetri Pizza boonussüsteemis.'],
+ 'notify'=>['SMS kliendile','„Võta vastu” ja „Valmis” saadavad kliendile SMS-i: kinnitatud + kellaaeg, siis valmis. Töötab ka siis, kui kliendil on Peetri leht kinni. SMS maksab (vt „SMS kliendile” allpool).'],
 ];
 // v18.71 (owner 12.12 «массовое подключение»): add many pizzerias from the Peetri list at once, each with its brand
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
@@ -89,6 +91,31 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='switch'){
     $id=(int)($_POST['id']??0);$what=(string)($_POST['what']??'');$on=($_POST['on']??'')==='1';
     $ok=$id>0&&isset(PP1861_SWITCHES[$what])&&in_array($id,array_map(static fn($l)=>(int)$l['id'],pp_locations()),true)&&pp1843_set_switch($id,$what,$on);
     header('Location: omanik.php?v=pitseeriad'.($ok?'&ok='.($on?'son':'soff'):'').'#p'.$id,true,303);exit;
+}
+// v18.75: «SMS kliendile» — Messente account, what to send, test number (secret file outside the site folder when possible)
+if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['sms-save','sms-test'],true)){
+    $s=pp1875_settings();$code='smsbad';
+    if($_POST['action']==='sms-save'){
+        $u=trim((string)($_POST['sms_user']??''));$pw=(string)($_POST['sms_pass']??'');
+        if($u!==''||!empty($_POST['sms_clear']))$s['sms_user']=substr($u,0,120);
+        if($pw!=='')$s['sms_pass']=substr($pw,0,200);
+        if(!empty($_POST['sms_clear'])){$s['sms_user']='';$s['sms_pass']='';}
+        $s['sender']=substr(preg_replace('/[^A-Za-z0-9 ._-]/','',(string)($_POST['sender']??''))??'',0,11);
+        $s['accept']=!empty($_POST['accept']);$s['ready']=!empty($_POST['ready']);
+        $tp=trim((string)($_POST['test_phone']??''));
+        if($tp!==''&&pp1875_phone($tp)===null){$code='smsnum';}
+        else{$s['test_phone']=$tp===''?'':(string)pp1875_phone($tp);
+            $s['email_on']=!empty($_POST['email_on']);$ef=trim((string)($_POST['email_from']??''));$s['email_from']=filter_var($ef,FILTER_VALIDATE_EMAIL)?$ef:'';
+            $code=pp1875_save_settings($s)?'sms':'smsbad';}
+    }else{
+        $to=pp1875_phone((string)($_POST['to']??''));
+        if($to===null)$code='smsnum';
+        elseif(!pp1875_sms_ready($s))$code='smstestbad';
+        else{$r=pp1875_send_sms($s,$to,'Peetri Pizza: proov-SMS. Kui see tuli, siis klientide SMS töötab.');
+            pp1875_journal(0,['n'=>'proov','a'=>'test','ch'=>'sms','to'=>pp1875_mask($to),'r'=>$r['ok']?'sent':'fail','e'=>$r['err']]);
+            $code=$r['ok']?'smstest':'smstestbad';}
+    }
+    header('Location: omanik.php?v=pitseeriad&ok='.$code.'#sms',true,303);exit;
 }
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='forget-others'){
     $mine=pp18490_owner_token_id();$d=pp18490_owner_devices();
@@ -128,7 +155,7 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
 <meta name="theme-color" content="#0f3d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robinsoni OS">
 <?php if($owner&&$view==='punktid'): ?><script src="assets/owner-v18490.js?v=18.69.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
 <?php if($owner): ?><script src="assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0">
+<link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="assets/owner-v1875.css?v=18.75.0">
 <?php if($owner): ?><script src="assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="assets/owner-setup-v1865.css?v=18.65.0"><script src="assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner<?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
@@ -488,6 +515,7 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
   $hidden=array_flip($o['hidden']);
   $site_names=[];foreach(pp1815_upstream_list() as $u)if(is_array($u))$site_names[(int)$u['id']]=(string)$u['name'];
   $hid=static fn(string $a,int $id):string=>'<input type="hidden" name="csrf" value="'.$e(pp_csrf()).'"><input type="hidden" name="action" value="'.$a.'"><input type="hidden" name="id" value="'.$id.'">';
+  $smsS=pp1875_settings();
   $devs=pp18490_owner_devices();$mine=pp18490_owner_token_id();$others=count(array_filter(array_keys($devs),static fn($k)=>$k!==$mine));
  ?>
   <p class="lead">Iga pitseeria seaded ühes kohas. Lülitid on samad mis köögi Halduskeskuses: muudad siin, köök näeb kohe.</p>
@@ -501,9 +529,9 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
     <ul class="switches">
     <?php foreach(PP1861_SWITCHES as $k=>[$title,$txt]): $on=$sw[$k]; ?>
      <li class="<?= $on?'on':'' ?>">
-      <div><b><?= $e($title) ?></b><p><?= $e($txt) ?></p><?php if($k==='wolt'&&$on&&!$sw['status']): ?><p class="warn">Ei tööta, sest „Tellimused saidile” on väljas.</p><?php endif; ?></div>
-      <?php if($k==='wolt'&&!$on): ?>
-       <details class="confirm"><summary class="tog" role="button" aria-label="<?= $e($title) ?>: väljas. Lülita sisse"><span class="knob"></span><span class="t">Väljas</span></summary><form method="post"><?= $hid('switch',$id) ?><input type="hidden" name="what" value="<?= $k ?>"><input type="hidden" name="on" value="1"><p>Pärast seda kutsub köök päris Wolt kulleri.</p><button type="submit" class="primary">Jah, lülita sisse</button></form></details>
+      <div><b><?= $e($title) ?></b><p><?= $e($txt) ?></p><?php if($k==='wolt'&&$on&&!$sw['status']): ?><p class="warn">Ei tööta, sest „Tellimused saidile” on väljas.</p><?php endif; ?><?php if($k==='notify'&&$on&&!pp1875_sms_ready($smsS)&&!pp1875_email_ready($smsS)): ?><p class="warn">Ei saada veel midagi: SMS konto on seadistamata (allpool).</p><?php elseif($k==='notify'&&$on&&$smsS['test_phone']!==''): ?><p class="warn">Proovirežiim: ainult <?= $e($smsS['test_phone']) ?>.</p><?php endif; ?></div>
+      <?php if(in_array($k,['wolt','notify'],true)&&!$on): ?>
+       <details class="confirm"><summary class="tog" role="button" aria-label="<?= $e($title) ?>: väljas. Lülita sisse"><span class="knob"></span><span class="t">Väljas</span></summary><form method="post"><?= $hid('switch',$id) ?><input type="hidden" name="what" value="<?= $k ?>"><input type="hidden" name="on" value="1"><p><?= $k==='wolt'?'Pärast seda kutsub köök päris Wolt kulleri.':($smsS['test_phone']!==''?'Proovirežiim: SMS läheb ainult numbrile '.$e($smsS['test_phone']).'.':'Pärast seda saavad KÕIK selle pitseeria kliendid SMS-i.') ?></p><button type="submit" class="primary">Jah, lülita sisse</button></form></details>
       <?php else: ?>
        <form method="post"><?= $hid('switch',$id) ?><input type="hidden" name="what" value="<?= $k ?>"><input type="hidden" name="on" value="<?= $on?'0':'1' ?>"><button type="submit" class="tog" role="switch" aria-checked="<?= $on?'true':'false' ?>" aria-label="<?= $e($title) ?>"><span class="knob"></span><span class="t"><?= $on?'Sees':'Väljas' ?></span></button></form>
       <?php endif; ?>
@@ -558,6 +586,47 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
    <?php if($o['hidden']): ?>
     <h3 class="h3">Peidetud</h3><ul class="hiddenlist">
     <?php foreach($o['hidden'] as $id): ?><li><span><?= $e($site_names[$id]??('Pitseeria '.$id)) ?></span><form method="post"><?= $hid('show',$id) ?><button type="submit">Näita jälle</button></form></li><?php endforeach; ?></ul>
+   <?php endif; ?>
+  </section>
+
+  <?php // v18.75: SMS kliendile
+   $smsRows=[];foreach(array_merge([0],array_keys($conf)) as $jid)foreach(pp1875_journal_read((int)$jid,40) as $r){$r['loc']=(int)$jid;$smsRows[]=$r;}
+   usort($smsRows,static fn($a,$b)=>strcmp((string)($b['at']??''),(string)($a['at']??'')));
+   $seen=array_filter($smsRows,static fn($r)=>in_array($r['a']??'',['confirm','ready'],true));
+   $seenPh=count(array_filter($seen,static fn($r)=>!empty($r['ph'])));$seenEm=count(array_filter($seen,static fn($r)=>!empty($r['em'])));
+   $resTxt=['sent'=>'saadetud','fail'=>'ei läinud','skip'=>'jäeti vahele'];$actTxt=['confirm'=>'Võta vastu','ready'=>'Valmis','test'=>'Proov'];
+   $onCount=count(array_filter(array_keys($conf),static fn($i)=>pp1843_switches((int)$i)['notify'])); ?>
+  <section class="panel wide sms75" id="sms">
+   <header><h2>SMS kliendile</h2><p>Klient saab telefoni: „tellimus on kinnitatud, valmib umbes kell 19:40” ja siis „tellimus on valmis”. Töötab ka siis, kui Peetri leht on kinni. Kulleriga tellimusel ainult kinnitus (kuller/Wolt teatab ise). Iga samm läheb kliendile üks kord.</p></header>
+   <dl class="sys">
+    <div><dt>SMS konto</dt><dd><?= pp1875_sms_ready($smsS)?'Messente, seadistatud':'seadistamata' ?></dd></div>
+    <div><dt>Sees</dt><dd><?= $onCount ?> / <?= count($conf) ?> pitseeriat</dd></div>
+    <div><dt>Hind</dt><dd>Messente u 4–6 senti SMS, 2 SMS-i tellimuse kohta</dd></div>
+    <?php if($seen): ?><div><dt>Viimased <?= count($seen) ?> sammu</dt><dd>telefon olemas <?= $seenPh ?>, e-post olemas <?= $seenEm ?></dd></div><?php endif; ?>
+   </dl>
+   <details class="act"<?= pp1875_sms_ready($smsS)?'':' open' ?>><summary>Seaded</summary>
+    <form method="post" class="sms75f" autocomplete="off"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="sms-save">
+     <p class="hint">Konto tee <a href="https://messente.com" target="_blank" rel="noopener">messente.com</a> → API → „API username” ja „API password”. Parooli ei näidata siin enam kunagi.</p>
+     <label>API kasutaja<input name="sms_user" maxlength="120" value="<?= $e($smsS['sms_user']) ?>"></label>
+     <label>API parool<input name="sms_pass" type="password" maxlength="200" placeholder="<?= $smsS['sms_pass']!==''?'salvestatud — tühi = jääb samaks':'' ?>"></label>
+     <label>Saatja nimi (max 11, Messentes kinnitatud)<input name="sender" maxlength="11" placeholder="PeetriPizza" value="<?= $e($smsS['sender']) ?>"></label>
+     <label>Proovinumber<input name="test_phone" inputmode="tel" maxlength="20" placeholder="tühi = kõik kliendid" value="<?= $e($smsS['test_phone']) ?>"><small>Kui täidetud, saab SMS-i AINULT see number (sinu oma tellimus). Teised jäetakse vahele.</small></label>
+     <label class="chk"><input type="checkbox" name="accept" value="1"<?= $smsS['accept']?' checked':'' ?>> „Võta vastu”: kinnitatud + kellaaeg</label>
+     <label class="chk"><input type="checkbox" name="ready" value="1"<?= $smsS['ready']?' checked':'' ?>> „Valmis”: tellimus on valmis</label>
+     <label class="chk"><input type="checkbox" name="email_on" value="1"<?= $smsS['email_on']?' checked':'' ?>> E-kiri (tasuta), kui telefoni pole ja tellimusel on e-post</label>
+     <label>E-kirja saatja aadress<input name="email_from" type="email" maxlength="120" placeholder="tellimus@…" value="<?= $e($smsS['email_from']) ?>"></label>
+     <?php if(pp1875_sms_ready($smsS)): ?><label class="chk"><input type="checkbox" name="sms_clear" value="1"> Kustuta SMS konto</label><?php endif; ?>
+     <p><button type="submit" class="primary">Salvesta</button></p>
+    </form>
+   </details>
+   <?php if(pp1875_sms_ready($smsS)): ?>
+   <form method="post" class="inline sms75t"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="sms-test"><input name="to" inputmode="tel" maxlength="20" placeholder="Sinu telefon" aria-label="Proov-SMS number" value="<?= $e($smsS['test_phone']) ?>"><button type="submit">Saada proov-SMS</button></form>
+   <?php endif; ?>
+   <h3 class="h3">Viimased</h3>
+   <?php if(!$smsRows): ?><p class="empty">Veel midagi pole saadetud.</p><?php else: ?>
+   <ul class="sms75j"><?php foreach(array_slice($smsRows,0,25) as $r): $t=strtotime((string)($r['at']??''));$res=(string)($r['r']??''); ?>
+    <li class="r-<?= $e($res) ?>"><span class="t"><?= $t?$e((new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('j.n H:i')):'' ?></span><span><?= $r['loc']?$e($nameOf($r['loc'])):'—' ?> <?= ($r['n']??'')!==''&&($r['n']??'')!=='proov'?'#'.$e($r['n']):'' ?> · <?= $e($actTxt[$r['a']??'']??'') ?></span><span><?= $e(strtoupper((string)($r['ch']??''))) ?> <?= $e((string)($r['to']??'')) ?></span><b><?= $e($resTxt[$res]??$res) ?><?= ($r['e']??'')!==''?' · '.$e($r['e']):'' ?></b></li>
+   <?php endforeach; ?></ul>
    <?php endif; ?>
   </section>
 
