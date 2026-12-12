@@ -91,9 +91,46 @@ c,html,_=req({},'juhend.php?brand=pappa')
 check('Pappa juhend: Pappa logo, no Peetri pizza names',c==200 and 'pappa-logo-96-v1848.png' in html and 'Fit Lap Kanaga' not in html and 'Mafioso' not in html,c)
 c,html,_=req({},'juhend.php')
 check('Peetri juhend unchanged',c==200 and 'Fit Lap Kanaga' in html and 'pappa-logo' not in html,c)
+# 18.71: add many pizzerias at once from the Peetri list, brand per row
+import time as _t
+json.dump({'at':int(_t.time()),'items':[{'id':47,'name':'Kolde','region':'Tallinn'},{'id':9201,'name':'Peetri Test A','region':'Tartu'},{'id':9202,'name':'Pappa Test B','region':'Tallinn'},{'id':9203,'name':'Peetri Test C','region':'Pärnu'}]},open(PD+'/pizzeria-list.json','w'))
+c,html,_=req(jar,'omanik.php?v=pitseeriad');t=csrf(html)
+free=re.findall(r'name="ids\[\]" value="(\d+)"',html)
+check('18.71 Lisa pitseeriad lists the Peetri pizzerias with checkboxes',c==200 and len(free)>=2 and 'Vali kõik' in html,len(free))
+if len(free)>=2:
+    a,b=free[0],free[1]
+    c,_,hd=req(jar,'omanik.php',[('csrf',t),('action','add-many'),('ids[]',a),('ids[]',b),('ids[]','999999'),('brand['+a+']','peetri'),('brand['+b+']','pappa')])
+    ov=json.load(open(PD+'/owner-locations-v1847.json'))
+    check('18.71 add-many saves the picked ones, brand per row, ignores unknown ids',c==303 and int(a) in ov['added'] and int(b) in ov['added'] and 999999 not in ov['added'] and ov['brands'].get(b)=='pappa' and a not in ov['brands'],ov)
+    c,_,_=req(jar,'omanik.php',[('csrf','bad'),('action','add-many'),('ids[]',free[2] if len(free)>2 else a)])
+    ov2=json.load(open(PD+'/owner-locations-v1847.json'))
+    check('18.71 add-many without CSRF does nothing',ov2['added']==ov['added'],ov2)
+    c,html,_=req(jar,'omanik.php?v=pitseeriad')
+    check('18.71 added ones leave the list',f'name="ids[]" value="{a}"' not in html and c==200,c)
+# 18.71 «Все»: copy switches (never Wolt), month goal, Täna sections
+c,html,_=req(jar,'omanik.php?v=pitseeriad');t=csrf(html)
+ids=re.findall(r'<section class="set[^"]*" id="p(\d+)"',html)
+check('18.71 Seaded has «Kopeeri need lülitid teistele» and «Kuu eesmärk»',c==200 and 'Kopeeri need lülitid teistele' in html and 'name="goal"' in html and len(ids)>=2,len(ids))
+if len(ids)>=2:
+    src,dst=ids[0],ids[1]
+    json.dump({'status':True,'wait':True,'dough':False,'bonus':True,'wolt':True},open(PD+'/official-switch-v1843-'+src+'.json','w'))
+    if os.path.exists(PD+'/official-switch-v1843-'+dst+'.json'):os.remove(PD+'/official-switch-v1843-'+dst+'.json')
+    c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'copy-switches','id':src})
+    d=json.load(open(PD+'/official-switch-v1843-'+dst+'.json'))
+    check('18.71 copy-switches copies status/wait/bonus, never Wolt kuller',c==303 and d.get('status') is True and d.get('wait') is True and d.get('bonus') is True and not d.get('wolt'),d)
+    c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'goal','id':src,'goal':'15 000'})
+    g=json.load(open(PD+'/owner-goals-v1871.json'))
+    check('18.71 month goal saved in cents',c==303 and g['g'].get(src)==1500000,g)
+    c,_,hd=req(jar,'omanik.php',{'csrf':t,'action':'goal','id':src,'goal':'abc'})
+    check('18.71 bad goal is refused and keeps the old one',c==303 and 'goalbad' in (hd.get('Location') or '') and json.load(open(PD+'/owner-goals-v1871.json'))['g'].get(src)==1500000,hd.get('Location'))
+    c,html,_=req(jar,'omanik.php?v=punktid')
+    check('18.71 Täna shows Eile, Kuu eesmärk and Tainas',c==200 and 'class="eile71"' in html and 'Kuu eesmärk' in html and 'Tainas' in html and 'Warning' not in html,c)
+    for f in [PD+'/owner-goals-v1871.json',PD+'/official-switch-v1843-'+src+'.json',PD+'/official-switch-v1843-'+dst+'.json']:
+        if os.path.exists(f):os.remove(f)
 # lock
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
 c,html,_=req(jar,'omanik.php?v=aruanne')
 check('Lukusta -> password again',c==200 and 'name="password"' in html and 'Pitsasid' not in html,c)
 os.remove(AUTH);os.remove(PD+'/owner-locations-v1847.json')
+if os.path.exists(PD+'/pizzeria-list.json'):os.remove(PD+'/pizzeria-list.json')
 print(f'\n{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)

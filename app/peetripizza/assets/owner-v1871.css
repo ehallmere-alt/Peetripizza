@@ -1,0 +1,49 @@
+/* Peetri Pizza v18.71 — Robinsoni OS → Seaded → «Lisa pitseeriad» (many at once, brand per row). No blinking. */
+.pp1861-owner .add71 .mtop71{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.pp1861-owner .add71 .all71{display:inline-flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.pp1861-owner .add71 .cnt71{color:var(--mut);font-weight:650;font-size:14px}
+.pp1861-owner .add71 input[type=checkbox]{width:22px;height:22px;accent-color:var(--g);flex:0 0 22px}
+.pp1861-owner .mlist71{list-style:none;margin:0;padding:0;max-height:520px;overflow-y:auto;border-bottom:1px solid var(--line)}
+.pp1861-owner .mlist71 li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px;border-bottom:1px solid #edf1ee}
+.pp1861-owner .mlist71 li.on71{background:#f0f7f2}
+.pp1861-owner .mlist71 li.reg71{display:block;font-size:12.5px;font-weight:750;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;padding:14px 2px 4px;background:none;position:sticky;top:0;background:#fff;z-index:1}
+.pp1861-owner .pick71{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px;cursor:pointer}
+.pp1861-owner .pick71 span{overflow-wrap:anywhere}
+.pp1861-owner .pick71 small{color:var(--mut)}
+.pp1861-owner .seg71{display:inline-flex;background:#eef2ee;border-radius:10px;padding:3px;gap:2px;flex:0 0 auto}
+.pp1861-owner .seg71 label{position:relative;cursor:pointer}
+.pp1861-owner .seg71 input{position:absolute;opacity:0;width:1px;height:1px}
+.pp1861-owner .seg71 span{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:8px;font-weight:650;font-size:14px;color:#3b5246}
+.pp1861-owner .seg71 input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 0 #c9d5cc}
+.pp1861-owner .seg71 .pappa input:checked+span{color:#b3261e}
+.pp1861-owner .seg71 input:focus-visible+span{outline:3px solid #f0b429;outline-offset:1px}
+.pp1861-owner .mbtn71{margin:14px 0 0}
+.pp1861-owner .mbtn71 .primary{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;min-height:46px;cursor:pointer}
+
+/* ---------- v18.71 «Все»: Eile, month goals, dough, Kodulehel otsas, Seaded tools ---------- */
+.pp1861-owner .eile71{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;margin:0 0 6px;font-size:15px}
+.pp1861-owner .eile71 .d{color:var(--mut)}
+.pp1861-owner .gl71{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pp1861-owner .gl71 li{display:grid;grid-template-columns:minmax(140px,1.2fr) 2fr 52px minmax(110px,auto);gap:12px;align-items:center;min-height:34px}
+.pp1861-owner .gl71 .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp1861-owner .gl71 .nm .brand{margin-left:6px}
+.pp1861-owner .gl71 b{text-align:right}
+.pp1861-owner .gl71 small{color:var(--mut);white-space:nowrap}
+.pp1861-owner .gl71 li.behind b{color:var(--warn)}
+.pp1861-owner svg.hb.warn .fl{fill:#d39b2a}
+.pp1861-owner .dt71 .no71{color:var(--bad);font-weight:700}
+.pp1861-owner .ol71{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.pp1861-owner .ol71 li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #edf1ee}
+.pp1861-owner .ol71 li span{color:var(--mut);text-align:right}
+.pp1861-owner .tools71{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px 0 4px;border-top:1px solid #edf1ee;margin-top:6px}
+.pp1861-owner .copy71 p{color:var(--mut);font-size:14px;max-width:60ch}
+.pp1861-owner .goal71{display:flex;align-items:center;gap:8px;margin:0}
+.pp1861-owner .goal71 label{font-weight:650}
+.pp1861-owner .goal71 input{width:110px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;text-align:right}
+.pp1861-owner .goal71 button{min-height:42px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;font-weight:650;cursor:pointer}
+@media (max-width:700px){
+ .pp1861-owner .gl71 li{grid-template-columns:1fr 52px;row-gap:4px}
+ .pp1861-owner .gl71 svg.hb{grid-column:1/-1;grid-row:2}
+ .pp1861-owner .gl71 small{grid-column:1/-1}
+ .pp1861-owner .ol71{grid-template-columns:1fr}
+}

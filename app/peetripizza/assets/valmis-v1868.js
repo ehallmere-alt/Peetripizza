@@ -114,22 +114,41 @@
  function itemParts(raw){
   const s=String(raw||'');
   try{if(typeof pp178Parse==='function'){const p=pp178Parse(s);
-   const chips=[];
-   for(const x of p.extras||[])chips.push(['plus','+ '+x]);
+   const chips=[],dips=[];
+   for(const x of p.extras||[])(DIP.test(x)?dips:chips).push(DIP.test(x)?x:['plus','+ '+x]); // 18.72: an old row's dip goes to KASTMED
    for(const [t,k] of p.mods||[]){const m=String(t).match(/^Ilma\s*:\s*(.+)$/i);
     if(m)m[1].split(',').map(v=>v.trim()).filter(Boolean).forEach(v=>chips.push(['minus','− '+v.toLowerCase()]));
     else if(/^ILMA JUUSTUTA$/i.test(t))chips.push(['minus','− juust']);
     else chips.push([String(k).includes('info')?'info':'mod',String(t)]);}
    chips.sort((a,b)=>({minus:0,plus:1,mod:2,info:3}[a[0]]-{minus:0,plus:1,mod:2,info:3}[b[0]]));
-   return {code:p.gf&&p.code?'GV':(p.code||''),title:p.codeTitle||'',name:p.name||s,chips};}}catch(_){}
-  return {code:'',title:'',name:s.replace(/\s+—.*$/,'').trim(),chips:[]};
+   return {code:p.gf&&p.code?'GV':(p.code||''),title:p.codeTitle||'',name:p.name||s,chips,dips};}}catch(_){}
+  return {code:'',title:'',name:s.replace(/\s+—.*$/,'').trim(),chips:[],dips:[]};
  }
- function itemHtml([n,q]){
-  const it=itemParts(n),qty=Math.max(1,Number(q)||1);
-  return '<div class="pp1870-item'+(qty>1?' pp1870-multi':'')+'"><b class="pp1870-qty">'+qty+'×</b>'
+ function itemHtml([n,q],kind){
+  const it=itemParts(n),qty=Math.max(1,Number(q)||1);it.kind=kind||'';
+  return '<div class="pp1870-item'+(it.kind?' pp1872-'+it.kind:'')+(qty>1?' pp1870-multi':'')+'"><b class="pp1870-qty">'+qty+'×</b>'
    +(it.code?'<span class="pp1870-code" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
    +'<span class="pp1870-name">'+esc(it.name)+'</span>'
    +it.chips.map(([k,t])=>'<em class="pp1870-chip pp1870-'+k+'">'+esc(t)+'</em>').join('')+'</div>';
+ }
+ // 18.72 owner 12.12: «дип соуса и напитки сделай отдельной строкой, чтобы не путались с начинками».
+ // Pizzas (and kebab etc.) first; then KASTMED (dips) and JOOGID (drinks), each under its own label, like the active card.
+ const DIP=/dip/i;
+ const SAUCE=/kaste|dip|sauce|ketšup|ketchup|majonees|aioli|salsa/i;
+ const DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|jook|\d+[.,]\d+\s*l\b/i;
+ function groupsHtml(items){
+  const main=[],dips=new Map(),drinks=[];
+  for(const [n,q] of items){
+   const it=itemParts(n),qty=Math.max(1,Number(q)||1);
+   if(it.code){main.push([n,q]);for(const d of it.dips||[]){const m=String(d).match(/^(\d+)x\s+(.+)$/i);const k=m?m[2]:d;dips.set(k,(dips.get(k)||0)+(m?Number(m[1]):1)*qty);}continue;}
+   if(SAUCE.test(it.name))dips.set(it.name,(dips.get(it.name)||0)+qty);
+   else if(DRINK.test(it.name))drinks.push([n,q]);
+   else main.push([n,q]);
+  }
+  let h=main.map(itemHtml).join('');
+  if(dips.size)h+='<div class="pp1872-grp pp1872-grp-sauce">KASTMED</div>'+[...dips].map(([k,q])=>itemHtml([k,q],'sauce')).join('');
+  if(drinks.length)h+='<div class="pp1872-grp pp1872-grp-drink">JOOGID</div>'+drinks.map(x=>itemHtml(x,'drink')).join('');
+  return h;
  }
  function rowHtml(r){
   const items=Array.isArray(r.items)?r.items:[];
@@ -141,7 +160,7 @@
    +'<span class="pp1868-who"><b>'+esc(r.name||'Nimi puudub')+'</b> <i>#'+esc(r.number)+'</i></span>'
    +'<span class="pp1868-tag">'+tag+'</span>'+stars(r.rating)
    +'<span class="pp1868-sum">'+money(r.amount)+(pay?'<small>'+esc(pay)+'</small>':'')+'</span></div>'
-   +'<div class="pp1870-items">'+(items.length?items.map(itemHtml).join(''):'<div class="pp1870-item"><span class="pp1870-name">—</span></div>')+'</div>'
+   +'<div class="pp1870-items">'+(items.length?groupsHtml(items):'<div class="pp1870-item"><span class="pp1870-name">—</span></div>')+'</div>'
    +'<div class="pp1870-foot">'+times.map(([k,t])=>'<span>'+k+' <b>'+esc(t)+'</b></span>').join('')+'<span class="pp1870-count">'+n+' toodet</span></div>'
    +'</li>';
  }

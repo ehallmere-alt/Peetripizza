@@ -1,12 +1,28 @@
 # Changelog
 
 ## 18.73.0 — 2026-12-12 (проверка всех стилей и скриптов: ничего не мешает, всё ровно)
-Owner 12.12: «проверь весь код все стили и скрипты чтобы все работало, ничего друг другу не мешало, все ровно чтоб было и естетично». Base: 18.70.0 (18.71 = PR #120, 18.72 = PR #121 in parallel; this touches none of their files except dashboard.php/CHANGELOG/manifest).
+Owner 12.12: «проверь весь код все стили и скрипты чтобы все работало, ничего друг другу не мешало, все ровно чтоб было и естетично». Base: 18.72.0 (on top of #120 = 18.71 and #121 = 18.72).
 Audit (tablet 1180, phone 390, kitchen PC 1280; all screens + abi, dough, juhend): no JS errors, no duplicate ids, nothing sticks out sideways, no clipped text, load has no flash. Found and fixed:
 - Old look flashed on every Võta vastu / Valmis / LIVE change. A redrawn card was painted 4–5 times in a row half-decorated (raw phone number, no handset, «VALMIS · OOTAB…» strip, height jumping) while it slid to its column: ~10 layers each decorate in their own requestAnimationFrame after noticing the previous layer, plus 6 layers on 0–60 ms timers. New `assets/settle-v1873.js` (first script in head): a rAF asked for by a watcher inside a frame (or right after a redraw) runs in the same frame before paint; the timer layers (PP1734/1736/1740/1722/1723/1745) are run once at the end of that chain. Animation loops and timers are untouched (rAF from inside a rAF callback still waits for the next frame), max 8 rounds per frame, kill switch `localStorage pp1873-off=1`. Measured: the card now gets its final look in the first painted frame.
 - Blinking/pulsing still left in rare states (owner rule: no blinking): LIVE dot «bad», LIVE button while connecting, Ooteaeg «hot», site danger badge, «heli vaigistatud» bar, late timer. `assets/look-v1873.css` stops the motion, colours stay.
 - Phone header: OOTEAEG label sat on the top edge and «20 min» was wider than its box (look-v1873.css).
 - Taigna tellimine: the sticky «Kokku pakendeid» bar let products show through. New `assets/dough-v1873.css` (solid white).
+
+## 18.72.0 — 2026-12-12 (дип-соусы и напитки отдельно от начинок; без коробок в ÄRA UNUSTA)
+Owner 12.12: «На карточках дип соуса и напитки сделай отдельной строкой, чтобы не путались с начинками, и когда нажимаешь готово в напоминании что положить коробки не надо». Base: 18.70.0 (18.71 = PR #120, other files).
+- Found on the live site (products-v1839): dips (Dipikaste Küüslauk / Ranch, Chipotle Dip, Wings Dip) are TOPPINGS of the pizza on peetripizza.ee, so the card showed them as «+ Dipikaste Küüslauk» next to jalapeño. `api/live-normalize-v150.php`: a topping whose name has «dip» (added, not the pizza's own) leaves the topping list and becomes its own product line after the pizza, count × pizza quantity. The card's KASTMED group (18.37), ÄRA UNUSTA, the ticket and Valmis now treat it as a dip.
+- Valmis · üle antud cards (`assets/valmis-v1868.js`, new `assets/valmis-v1872.css`): pizzas/other first, then KASTMED and JOOGID under their own labels, tinted like the active card. Old stored rows with a dip inside the pizza line also move it to KASTMED.
+- ÄRA UNUSTA after Valmis (`ops-v1747.js`, same block in `app-b-v1767.js`): no box line any more. The unused Valmis-sheet reminder (`ops-v1729.js`) drops «karp» too. Drinks regex also knows «jook».
+- Source checks 4/4 PASS (bundle-drift too). Full suites not run (owner: tests skipped).
+
+## 18.71.0 — 2026-12-12 (Robinsoni OS: много точек сразу, выключатели всем, тесто, «Kodulehel otsas», «Eile», цель месяца)
+Owner 12.12 picked «Сделать массовое подключение», then «Все» for the rest of the pack.
+- Seaded per pizzeria: «Kopeeri need lülitid teistele» (two taps) gives every other pizzeria the same Tellimused saidile / Ooteaeg saidile / Taigen Peetrile / Boonused. Wolt kuller is never copied (it calls a real courier; some points have their own). «Kuu eesmärk» € per pizzeria (`private_data/owner-goals-v1871.json`, cents only).
+- Täna: «Eile» line (revenue, orders, best and weakest pizzeria); «Kuu eesmärk» bars with the share done vs the share of the month gone (behind = amber); «Tainas» for the next two delivery days (Mon/Wed/Fri) per pizzeria, «pole tellitud» in red; «Kodulehel otsas» = everything switched off on peetripizza.ee in one list with the pizzerias (or «kõigis»).
+- New `auth/owner-v1871.php`. API test v1847 38/38.
+- Robinsoni OS → Seaded → «Lisa pitseeriad»: every pizzeria from the Peetri list that is not added yet, grouped by region, with a checkbox and a Peetri / Pappa switch per row (Pappa preselected when the name says Pappa). «Vali kõik», «N valitud», one «Lisa valitud» button. Hidden ones show «(peidetud)» and come back when picked.
+- Server: `action=add-many` (CSRF, only ids from the Peetri list, max 100), same `owner-locations-v1847.json` as before; the old one-by-one `action=add` still works.
+- New `assets/owner-v1871.css/.js`. Nothing is sent to peetripizza.ee. API test v1847 +4 checks.
 
 ## 18.70.0 — 2026-12-11 (Valmis · üle antud: карточки крупнее и информативнее)
 Owner 11.12 (photo of the tablet): «Карточки уже готовых заказов можно сделать побольше и по информативнее?». Base: 18.69.0.

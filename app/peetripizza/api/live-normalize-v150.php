@@ -96,10 +96,17 @@ function pp150_items(array $order):array {
         // or the same topping listed twice), so "pepperoni" ×2 shows as "2x pepperoni". A topping of the pizza itself
         // with an amount above 1 (double portion) is shown too. Field names are guessed (read-only).
         $addedN=[];
-        $addTop=static function(mixed $t,int $times=1)use(&$addedN):void{
+        // v18.72 owner 12.12: «дип соуса и напитки сделай отдельной строкой, чтобы не путались с начинками».
+        // On peetripizza.ee a dip (Dipikaste Küüslauk / Ranch, Chipotle Dip, Wings Dip) is added to the pizza as a topping.
+        // It is not put on the pizza, so it leaves the topping list and becomes its own product line after the pizza
+        // ("2× Dipikaste Küüslauk"); the card, ÄRA UNUSTA, the ticket and Valmis then show it under KASTMED.
+        $dipN=[];
+        $isDip=static fn(string $v):bool=>(bool)preg_match('/dip/iu',$v);
+        $addTop=static function(mixed $t,int $times=1)use(&$addedN,&$dipN,$isDip):void{
             $v=pp1846_et_name($t);if($v==='')return;
             $q=1;
             if(is_array($t))foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=max(1,min(9,(int)$t[$qk]));break;}}
+            if($isDip($v)){$dipN[$v]=($dipN[$v]??0)+$q*$times;return;}
             $addedN[$v]=($addedN[$v]??0)+$q*$times;
         };
         $addedKeys=['addedToppings','additionalToppings','extraToppings','extras','additions','added_toppings','additional_toppings','extra_toppings','toppingsAdded','addons','addOns'];
@@ -119,6 +126,7 @@ function pp150_items(array $order):array {
                 $isSauce=in_array($t['isSauce']??false,[true,1,'1','true'],true);
                 $flag=$t['isExtra']??$t['is_extra']??$t['added']??$t['additional']??false;
                 $isAdded=in_array($flag,[true,1,'1','true'],true)||$isOrig===false;
+                if($isOrig!==true&&$isDip($v)){$dipN[$v]=($dipN[$v]??0)+1;continue;} // v18.72: a dip is its own line
                 if($isOrig===true){$orig[$v]=true;$origN[$v]=($origN[$v]??0)+1;}
                 if($isAdded&&$isSauce){$sauces[$v]=($sauces[$v]??0)+1;continue;}
                 $q=null;foreach(['quantity','qty','amount','count','times','multiplier','portions'] as $qk){if(isset($t[$qk])&&is_numeric($t[$qk])){$q=(int)$t[$qk];break;}}
@@ -159,6 +167,7 @@ function pp150_items(array $order):array {
         $quantity=$item['quantity']??$item['qty']??1;
         $quantity=is_numeric($quantity)?(int)$quantity:1;
         $result[]=[pp150_text($name,400),max(1,min(99,$quantity))];
+        foreach(array_slice($dipN,0,10,true) as $v=>$n)$result[]=[pp150_text($v,400),max(1,min(99,$n*max(1,$quantity)))];
     }
     return $result;
 }
