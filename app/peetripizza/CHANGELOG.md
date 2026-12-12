@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.72.0 — 2026-12-12 (дип-соусы и напитки отдельно от начинок; без коробок в ÄRA UNUSTA)
+Owner 12.12: «На карточках дип соуса и напитки сделай отдельной строкой, чтобы не путались с начинками, и когда нажимаешь готово в напоминании что положить коробки не надо». Base: 18.70.0 (18.71 = PR #120, other files).
+- Found on the live site (products-v1839): dips (Dipikaste Küüslauk / Ranch, Chipotle Dip, Wings Dip) are TOPPINGS of the pizza on peetripizza.ee, so the card showed them as «+ Dipikaste Küüslauk» next to jalapeño. `api/live-normalize-v150.php`: a topping whose name has «dip» (added, not the pizza's own) leaves the topping list and becomes its own product line after the pizza, count × pizza quantity. The card's KASTMED group (18.37), ÄRA UNUSTA, the ticket and Valmis now treat it as a dip.
+- Valmis · üle antud cards (`assets/valmis-v1868.js`, new `assets/valmis-v1872.css`): pizzas/other first, then KASTMED and JOOGID under their own labels, tinted like the active card. Old stored rows with a dip inside the pizza line also move it to KASTMED.
+- ÄRA UNUSTA after Valmis (`ops-v1747.js`, same block in `app-b-v1767.js`): no box line any more. The unused Valmis-sheet reminder (`ops-v1729.js`) drops «karp» too. Drinks regex also knows «jook».
+- Source checks 4/4 PASS (bundle-drift too). Full suites not run (owner: tests skipped).
+
 ## 18.70.0 — 2026-12-11 (Valmis · üle antud: карточки крупнее и информативнее)
 Owner 11.12 (photo of the tablet): «Карточки уже готовых заказов можно сделать побольше и по информативнее?». Base: 18.69.0.
 - `assets/valmis-v1868.js` rowHtml: one bigger card per handed-over order. Top: handed time, name #number, 🛍 KAASA / 🚗 KULLER / 🍽 KOHAPEAL, ★, sum with how it was paid (MAKSTUD / KAART / SULARAHA). Middle: every product on its own line with qty, code chip (SÕ/SP/…), and its changes: «− sibul» red, «+ 2x pepperoni» green, Juustuäär / Kaste yellow (parsed with pp178Parse, same as the kitchen card). Bottom: Saabus / Valmis / Üle antud times and «N toodet». No lateness, no animation, no buttons.
