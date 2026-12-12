@@ -19,3 +19,31 @@
 .pp1861-owner .seg71 input:focus-visible+span{outline:3px solid #f0b429;outline-offset:1px}
 .pp1861-owner .mbtn71{margin:14px 0 0}
 .pp1861-owner .mbtn71 .primary{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;min-height:46px;cursor:pointer}
+
+/* ---------- v18.71 «Все»: Eile, month goals, dough, Kodulehel otsas, Seaded tools ---------- */
+.pp1861-owner .eile71{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;margin:0 0 6px;font-size:15px}
+.pp1861-owner .eile71 .d{color:var(--mut)}
+.pp1861-owner .gl71{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pp1861-owner .gl71 li{display:grid;grid-template-columns:minmax(140px,1.2fr) 2fr 52px minmax(110px,auto);gap:12px;align-items:center;min-height:34px}
+.pp1861-owner .gl71 .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp1861-owner .gl71 .nm .brand{margin-left:6px}
+.pp1861-owner .gl71 b{text-align:right}
+.pp1861-owner .gl71 small{color:var(--mut);white-space:nowrap}
+.pp1861-owner .gl71 li.behind b{color:var(--warn)}
+.pp1861-owner svg.hb.warn .fl{fill:#d39b2a}
+.pp1861-owner .dt71 .no71{color:var(--bad);font-weight:700}
+.pp1861-owner .ol71{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.pp1861-owner .ol71 li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #edf1ee}
+.pp1861-owner .ol71 li span{color:var(--mut);text-align:right}
+.pp1861-owner .tools71{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px 0 4px;border-top:1px solid #edf1ee;margin-top:6px}
+.pp1861-owner .copy71 p{color:var(--mut);font-size:14px;max-width:60ch}
+.pp1861-owner .goal71{display:flex;align-items:center;gap:8px;margin:0}
+.pp1861-owner .goal71 label{font-weight:650}
+.pp1861-owner .goal71 input{width:110px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;text-align:right}
+.pp1861-owner .goal71 button{min-height:42px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;font-weight:650;cursor:pointer}
+@media (max-width:700px){
+ .pp1861-owner .gl71 li{grid-template-columns:1fr 52px;row-gap:4px}
+ .pp1861-owner .gl71 svg.hb{grid-column:1/-1;grid-row:2}
+ .pp1861-owner .gl71 small{grid-column:1/-1}
+ .pp1861-owner .ol71{grid-template-columns:1fr}
+}

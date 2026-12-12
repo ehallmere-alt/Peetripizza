@@ -107,6 +107,26 @@ if len(free)>=2:
     check('18.71 add-many without CSRF does nothing',ov2['added']==ov['added'],ov2)
     c,html,_=req(jar,'omanik.php?v=pitseeriad')
     check('18.71 added ones leave the list',f'name="ids[]" value="{a}"' not in html and c==200,c)
+# 18.71 «Все»: copy switches (never Wolt), month goal, Täna sections
+c,html,_=req(jar,'omanik.php?v=pitseeriad');t=csrf(html)
+ids=re.findall(r'<section class="set[^"]*" id="p(\d+)"',html)
+check('18.71 Seaded has «Kopeeri need lülitid teistele» and «Kuu eesmärk»',c==200 and 'Kopeeri need lülitid teistele' in html and 'name="goal"' in html and len(ids)>=2,len(ids))
+if len(ids)>=2:
+    src,dst=ids[0],ids[1]
+    json.dump({'status':True,'wait':True,'dough':False,'bonus':True,'wolt':True},open(PD+'/official-switch-v1843-'+src+'.json','w'))
+    if os.path.exists(PD+'/official-switch-v1843-'+dst+'.json'):os.remove(PD+'/official-switch-v1843-'+dst+'.json')
+    c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'copy-switches','id':src})
+    d=json.load(open(PD+'/official-switch-v1843-'+dst+'.json'))
+    check('18.71 copy-switches copies status/wait/bonus, never Wolt kuller',c==303 and d.get('status') is True and d.get('wait') is True and d.get('bonus') is True and not d.get('wolt'),d)
+    c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'goal','id':src,'goal':'15 000'})
+    g=json.load(open(PD+'/owner-goals-v1871.json'))
+    check('18.71 month goal saved in cents',c==303 and g['g'].get(src)==1500000,g)
+    c,_,hd=req(jar,'omanik.php',{'csrf':t,'action':'goal','id':src,'goal':'abc'})
+    check('18.71 bad goal is refused and keeps the old one',c==303 and 'goalbad' in (hd.get('Location') or '') and json.load(open(PD+'/owner-goals-v1871.json'))['g'].get(src)==1500000,hd.get('Location'))
+    c,html,_=req(jar,'omanik.php?v=punktid')
+    check('18.71 Täna shows Eile, Kuu eesmärk and Tainas',c==200 and 'class="eile71"' in html and 'Kuu eesmärk' in html and 'Tainas' in html and 'Warning' not in html,c)
+    for f in [PD+'/owner-goals-v1871.json',PD+'/official-switch-v1843-'+src+'.json',PD+'/official-switch-v1843-'+dst+'.json']:
+        if os.path.exists(f):os.remove(f)
 # lock
 c,_,_=req(jar,'omanik.php',{'csrf':t,'action':'owner-logout'})
 c,html,_=req(jar,'omanik.php?v=aruanne')
