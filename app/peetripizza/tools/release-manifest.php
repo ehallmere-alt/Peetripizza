@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.72.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.73.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'c3ba734c1cb8de4b088f72641fd9434d8efd7f9bf50814c812a6d55144880124',
+    'CHANGELOG.md' => '843f2c07ef6941e3791a46f3f05e98fbdfee9cd24fbe2031374d652ac116e49c',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -126,6 +126,7 @@ return [
     'assets/dough-v18465.js' => 'e37682a1b151c1bea490632de0fc979965aaff4e4e8c1891e143d34e2b1c61b3',
     'assets/dough-v1849.css' => 'ef50983ab6813660dde16df6de3d61351412e712f7ecff6aa65f6c0d523caa9d',
     'assets/dough-v1870.css' => 'a68834a8eee24956dc45c619a980487cffac0809fadc9427c96abfba79743a4c',
+    'assets/dough-v1873.css' => '2b6f29937210174d8f5b69f3ed2e4cbf451dd59edc60e3757416e6b0c4298a7b',
     'assets/dough-v1913.js' => 'adac137fd55db0e01e32a739ab110e8c611473d16680e314a6ed6c0b492d9c62',
     'assets/dough-v1914.js' => 'd3272fa6187aaeec10f96124cc885f366cf486e3e7fb1f44f7dc3fbd9ce0be5f',
     'assets/dough-v1916.js' => '0c1bc7d409c51338eb2a9bf08f2be0dc9b361538db26dd6e5c4fc21a64a9ddd7',
@@ -195,6 +196,7 @@ return [
     'assets/logo-fallback-v1795.js' => '7926e6f41708686c4c12fe06fc5f773c14a27da2c6eecee652a5fe7171a02910',
     'assets/look-v1849.css' => '612b28a8df84b725e6b457777b679b0c2e9f55b9a250ce0136674ea0d47c3ab9',
     'assets/look-v18491.css' => '46c86d173dfcfd8e41cdca5f141c6305f30878e6f2dbfd453b0e7d643b2f5a79',
+    'assets/look-v1873.css' => '7df703c5df13666619c8f06e1ee49a813c1a3e82d5af1b1b054a25f991ca3876',
     'assets/manifest-pappa-v1851.json' => 'b252aea233623b3066416e4b4bc8ce1b78fea077bbfbecc7af343e53fd189a5d',
     'assets/manifest-v1740.json' => '446fde85b4942dcffa4d08fdc8ee306776e4332bdf08314297808c834ed47869',
     'assets/menu-live-v1692.js' => 'ff17e37140a315b77a5624030f14510cbc2773d2f04214a7e4149dd4f0b0f9a5',
@@ -349,6 +351,7 @@ return [
     'assets/settings-v169.css' => '8b2a876abc2495d06fc241190f1738ebddfb2381794debf480d3d45d8b972db2',
     'assets/settings-v1846.css' => '56a563052efd77713060f3797bde78645046d137c5aa9e0f76a9d5c3efc30968',
     'assets/settings-v1846.js' => '8ab9e39ceeff76fe15d44944c0de68881b77ba7ea45468e43ad8ef79e0b4e92b',
+    'assets/settle-v1873.js' => 'f192df60814087aa39b0ee0089275a8e15a5ed842273224459e317c3f504af02',
     'assets/setup-mark-v1865.js' => '75c2d0742e341f5df53341e2d652186559c0df7ed5fcaef360f00e56e11c125f',
     'assets/setup-v1865.css' => 'eb82e4cf35e165f7aa0b09571764f7f40915eb1ae4c8bde18ad29e48a0595060',
     'assets/setup-v1865.js' => '32b03b19b4f65ac3482336dd83a64464334ff6f09d90af5185dde515ec3fd968',
@@ -402,9 +405,9 @@ return [
     'auth/setup-v1865.php' => 'f3925d35a9fd96eb6a2684ddf910a2541c87e8895b4a437463be8ecec1fcf068',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'e0ceabedf8f8adbb1f5f32f478a71cbd2e3d19b7d739b7316e396ff46100256c',
+    'dashboard.php' => '92aedbdd4c71a26f905e341cc5833760074884115c8584f863eca189053a0c29',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
-    'dough.php' => '50de342449ce68d29f17dbc745e2cc3e7a5bc52a29c463e3b0c756a2f8fd9c5b',
+    'dough.php' => '3b088579ef905085ec21a51ac434029a2ba03e335ab08bc356ca692cc23c1632',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
     'index.php' => '9a556e0d0defde0350422720fc312f395cef9401ef13cf0d257d02ffcf713262',
     'juhend-pappa-v1862.php' => '809239567eb51ce677431ff691615fb43611d6f9c67dc9d0db944368185cfcf8',
