@@ -227,7 +227,19 @@ function pp150_clean_order(array $order): array {
         'rating'=>pp1859_rating($order['feedback']??null),
         // v18.61 (owner «добавь отзывы и оценки в статистику»): the customer's own review words, if the site sends any. Max 400 chars.
         'ratingText'=>pp1861_feedback_text($order),
+        // v18.74 (owner: «видеть как далеко курьер»): Wolt Drive times from the order's woltShipmentPromise, exactly what the
+        // official panel shows (pickup HH:mm, dropOff.scheduledTime HH:mm). Times only: no promise id, no courier data.
+        'wolt'=>pp1874_wolt($order),
         'note'=>$comments,'preview'=>true];
+}
+function pp1874_wolt(array $order): ?array {
+    $w=$order['woltShipmentPromise']??null;if(!is_array($w))return null;
+    $drop=is_array($w['dropOff']??null)?$w['dropOff']:[];
+    $pickup=pp150_epoch($w['pickup']??null);
+    $at=pp150_epoch($drop['scheduledTime']??null);
+    $eta=$drop['etaMinutes']??null;
+    if($pickup===null&&$at===null)return null;
+    return ['pickup'=>$pickup,'drop'=>$at,'eta'=>is_numeric($eta)&&(int)$eta>0&&(int)$eta<=600?(int)$eta:null];
 }
 function pp1861_feedback_text(array $order): string {
     $f=$order['feedback']??null;$cands=[];

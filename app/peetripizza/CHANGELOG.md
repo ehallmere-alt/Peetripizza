@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.74.0 — 2026-12-12 (Wolt times on courier cards)
+Owner: «надо сделать чтобы мы видели тоже как далеко кулер и его номер для связи» → picked «Время + попросить Peetri». peetripizza.ee sends no Wolt courier phone or position (checked /api/orders and the official kitchen script), only `woltShipmentPromise` {pickup, dropOff{etaMinutes, scheduledTime}}, which the official panel shows as two HH:mm times.
+- `api/live-normalize-v150.php`: new field `wolt` = {pickup, drop, eta} (epoch ms / minutes) from `woltShipmentPromise`; no promise id, nothing logged.
+- New `assets/wolt-v1874.js/.css`: on a kuller card (Valmistamisel, and the ready copy) a quiet line «Wolt · kuller 16:25 · kliendil 16:43». Hidden 45 min after the drop time. Screen only.
+- Courier phone / tracking link: written request for the Peetri developers (project file), nothing in the app until they send it.
+
 ## 18.73.0 — 2026-12-12 (проверка всех стилей и скриптов: ничего не мешает, всё ровно)
 Owner 12.12: «проверь весь код все стили и скрипты чтобы все работало, ничего друг другу не мешало, все ровно чтоб было и естетично». Base: 18.72.0 (on top of #120 = 18.71 and #121 = 18.72).
 Audit (tablet 1180, phone 390, kitchen PC 1280; all screens + abi, dough, juhend): no JS errors, no duplicate ids, nothing sticks out sideways, no clipped text, load has no flash. Found and fixed:
