@@ -9,6 +9,9 @@
  function start(){
   for(const c of document.querySelectorAll('#ordersPage .ordercard.pp1880-later')){
    const due=c.querySelector('.pp1728-due');if(!due)continue;
+   // v18.78 owner: «Зачем там две alusta» — a pre-order with its own start time already says «alusta HH:MM» (ops-v1728,
+   // from the order); then this guess (due time − Valmistamisaeg) is not shown.
+   if(/alusta/i.test(due.querySelector(':scope>small')?.textContent||'')){due.querySelector(':scope>.pp1912-start')?.remove();continue;}
    const m=(due.textContent||'').match(/(\d{1,2}):(\d{2})/);if(!m)continue;
    const d=new Date();d.setHours(+m[1],+m[2]-prep(),0,0);
    const txt='Alusta '+hm(d);

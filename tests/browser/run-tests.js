@@ -1096,6 +1096,18 @@ await test('v18.77: one icon style (no 📞 / ⏱ emoji), no MAKSA KOHAL, small 
  await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.78: pre-order card says «alusta HH:MM» once (the order\'s start time), no second «Alusta» guess',async()=>{
+ const p=await page(browser);const t0=Date.now();
+ const pre={...liveOrder(10,'active'),preorder:true,deadline:t0+5*3600000,startAt:t0+4*3600000,deadlineSource:'official',minutes:60,customerName:'Margo'};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[pre],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(4000);
+ const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#ordersPage .ordercard')].find(x=>/Margo/.test(x.textContent));if(!c)return null;
+  const d=c.querySelector('.pp1728-due');return {text:d?.innerText||'',n:((d?.innerText||'').match(/alusta/gi)||[]).length};});
+ assert(r&&r.n===1,'expected one «alusta» on the pre-order card: '+JSON.stringify(r));
+ await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

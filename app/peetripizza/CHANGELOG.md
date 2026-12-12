@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.78.0 — 2026-12-13 (предзаказ: одна строка «alusta»)
+Owner (photo of a pre-order card: «alusta 12:45» and «Alusta 13:25»): «Зачем там две alusta». Base: 18.77.0.
+- `ui-v1912.js` (18.12) guessed the start as due time − current Valmistamisaeg (13:45 − 20 min = 13:25). Pre-orders since 18.55 carry their own start time and ops-v1728 already shows «alusta 12:45». ui-v1912 now skips (and removes) its guess when the card already says «alusta»; it still helps old pre-orders without a start time.
+- ops-v1728 (+ same line in app-b-v1767): a day label in the past says «Eile» / date, not «Täna» (dd<=0 was «Täna»). The photo's «Täna» was right: order 261211-1 is for today 13:45 (made on 11.12).
+- handed-site-v1876: a ready order from an earlier day is auto-handed only when it was ready at least 3 h ago (an order ready at 23:58 is not «yesterday's» at 00:30).
+
 ## 18.77.0 — 2026-12-12 (карточки: иконки одного типа, имена по словам, без MAKSA KOHAL; вчерашние готовые не висят)
 Owner 12.12 (photo): «Иконки на карточках сделай одного типа, имена переносятся не красиво, Макса кохал не надо, только оставь Макстуд маленькими». Base: 18.76.0.
 - Icons: phone button line icon (ops-v1736 + same line in app-b-v1767); grey 📞 after the name on ready cards / Väljastus and in the shown number → the same line phone (CSS mask); «⏱ Ootab …» → line clock (pickup-v155 + app-b: no emoji, class pp1877-wait; card-v1870 «Ootab üle 2 h» without ⏱).

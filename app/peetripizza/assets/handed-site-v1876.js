@@ -18,7 +18,7 @@
   // v18.77 owner 12.12 (photo: yesterday's 261211-4/-5 still waiting): no 12 h limit for site-handed orders, and a ready
   // order from an earlier day (Tallinn) counts as handed over too — nobody waits for a pizza overnight.
   const today=dayFmt.format(new Date());
-  const oldDay=o=>{const t=Number(o.completed)>0?Number(o.completed):Number(o.created);return t>0&&dayFmt.format(new Date(t))<today;};
+  const oldDay=o=>{const t=Number(o.completed)>0?Number(o.completed):Number(o.created);return t>0&&dayFmt.format(new Date(t))<today&&Date.now()-t>3*3600000;}; // v18.78: and at least 3 h ago (an order ready at 23:58 is not «yesterday's» at 00:30)
   const due=list.filter(o=>o&&ID.test(String(o.id))&&!records['live:'+o.id]&&!tried.has(String(o.id))
    &&(o.siteHanded===true||(o.status==='done'&&oldDay(o)))).slice(0,20);
   if(!due.length)return;
