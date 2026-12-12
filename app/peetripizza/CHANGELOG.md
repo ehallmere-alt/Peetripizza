@@ -1,12 +1,18 @@
 # Changelog
 
 ## 18.75.0 — 2026-12-12 (SMS клиенту: принят + время, готов — даже когда страница Peetri закрыта)
-Owner 12.12: «клиент должен знать, что заказ принят, когда будет готов и что готов — надо чтоб работало даже когда закрыто». Base: 18.73.0 (18.74.0 = PR #124, other files).
+Owner 12.12: «клиент должен знать, что заказ принят, когда будет готов и что готов — надо чтоб работало даже когда закрыто». Base: 18.74.0.
 - peetripizza.ee has no push to the phone (its «Tellimuse staatus» page updates only while open), so OUR server tells the customer. New `auth/notify-v1875.php`, hooked into `api/official-status-gateway-v1768.php` (every tablet already calls it on Võta vastu / Valmis). Runs after the kitchen got its answer (FastCGI), never blocks or breaks a tap.
 - «Võta vastu» → «Peetri Pizza: tellimus #261212-5 on kinnitatud. Valmib umbes kell 19:50. Anname teada, kui on valmis.» (time = the site's rounded wait; pre-order = its time; kuller = «Kuller toob selle umbes kell …» when the site gives delivery minutes). «Valmis» → «… on valmis! Ootame sind.» (kaasa only). Pappa points sign «Pappa Pizza». GSM-7 text (õ→o), one SMS each.
 - SMS through Messente (POST api.messente.com/v1/omnimessage, Basic auth with the owner's API user). Optional free e-mail (PHP mail()) when there is no phone and the order carries an e-mail (not seen in Peetri data yet; the journal counts it).
 - New per-pizzeria switch 'notify' «SMS kliendile» (OFF, two taps to turn on, never copied to others). Omaniku keskus → Seaded → «SMS kliendile»: API user/password (password never shown again; stored OUTSIDE the site folder in `peetri_notify_auth.json` when the server allows, else private_data), sender name, which steps, «Proovinumber» (only that number gets SMS, everyone else is skipped), «Saada proov-SMS», last 25 rows. Each order+step is sent once. Journal keeps only the last 2 phone digits.
 - Not verified against Messente from the cloud (host closed here); first real SMS = the owner's own order in test mode.
+
+## 18.74.0 — 2026-12-12 (Wolt times on courier cards)
+Owner: «надо сделать чтобы мы видели тоже как далеко кулер и его номер для связи» → picked «Время + попросить Peetri». peetripizza.ee sends no Wolt courier phone or position (checked /api/orders and the official kitchen script), only `woltShipmentPromise` {pickup, dropOff{etaMinutes, scheduledTime}}, which the official panel shows as two HH:mm times.
+- `api/live-normalize-v150.php`: new field `wolt` = {pickup, drop, eta} (epoch ms / minutes) from `woltShipmentPromise`; no promise id, nothing logged.
+- New `assets/wolt-v1874.js/.css`: on a kuller card (Valmistamisel, and the ready copy) a quiet line «Wolt · kuller 16:25 · kliendil 16:43». Hidden 45 min after the drop time. Screen only.
+- Courier phone / tracking link: written request for the Peetri developers (project file), nothing in the app until they send it.
 
 ## 18.73.0 — 2026-12-12 (проверка всех стилей и скриптов: ничего не мешает, всё ровно)
 Owner 12.12: «проверь весь код все стили и скрипты чтобы все работало, ничего друг другу не мешало, все ровно чтоб было и естетично». Base: 18.72.0 (on top of #120 = 18.71 and #121 = 18.72).
