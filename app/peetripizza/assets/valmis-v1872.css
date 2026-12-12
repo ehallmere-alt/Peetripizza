@@ -1,0 +1,10 @@
+/* Peetri Pizza 18.72 — owner 12.12: «дип соуса и напитки сделай отдельной строкой, чтобы не путались с начинками».
+   Valmis · üle antud cards: after the pizzas, KASTMED (dips) and JOOGID (drinks) under their own labels,
+   tinted like on the active card (dips warm, drinks blue). Static, no animation. Overrides valmis-v1870.css. */
+html body #ordersPage#ordersPage .pp1870-card .pp1872-grp{margin:6px 0 0;padding-top:8px;border-top:1px dashed #e3dcc0;font:900 12px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.08em;color:#5b6a61}
+html body #ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-sauce,
+html body #ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-drink{justify-self:start;padding:3px 10px;border-radius:8px;font-size:17px}
+html body #ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-sauce{background:#fff1dc;border:1px solid #f3cf9c;color:#6b3d00}
+html body #ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-drink{background:#e8f0fc;border:1px solid #bcd2f3;color:#1d4f9c}
+html body #ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-sauce .pp1870-qty,
+html body #ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-drink .pp1870-qty{min-width:0;color:inherit}

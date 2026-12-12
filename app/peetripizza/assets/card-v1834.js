@@ -95,7 +95,7 @@
  }
  // v18.37 owner: "Dipsause и напитки отдельно в графе" → after the pizzas: KASTMED (dips), then JOOGID (drinks), each with its own label.
  // Only CSS order + two label elements; the item lines are not moved (other scripts own their order).
- const DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|\d+[.,]\d+\s*l\b/i;
+ const DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|jook|\d+[.,]\d+\s*l\b/i;
  const SAUCE=/kaste|dip|sauce|ketšup|ketchup|majonees|aioli|salsa/i;
  function groups(card){
   // ready card: li[data-pp1830=sauce|drink] in .pp112-products (column); active card: chips (span) in .pp1728-lisaks.

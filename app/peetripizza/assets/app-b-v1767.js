@@ -2775,7 +2775,7 @@ try{(function(){
    parts.push(qty(q)+'× '+String((p&&p.name)||raw||'').split(' — ')[0]);
   }
   let boxes=null;try{boxes=window.PPOrderInfo?.boxes(o)}catch(_){}
-  if(Array.isArray(boxes))for(const [k,n] of boxes)parts.push(n+' karp '+k);
+  // 18.72 owner: no boxes in the reminder (was: n+' karp '+k)
   return parts;
  }
  new MutationObserver(ms=>{
@@ -3525,7 +3525,7 @@ try{(function(){
  const DONE='#ordersPage .ordercard button[data-action="done"],#ordersPage .ordercard button[data-kitchen-action="done"]';
 
  // 1 + 2
- const DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|\d+[.,]\d+\s*l\b/i;
+ const DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|jook|\d+[.,]\d+\s*l\b/i;
  const SAUCE=/kaste|dip|sauce|ketšup|ketchup|majonees|aioli|salsa/i;
  const IC={
   cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.4 13.2a1 1 0 0 1-1 .8H8.4a1 1 0 0 1-1-.8z"/><path d="M5 7h14"/><path d="M12 7l2-4h3"/></svg>',
@@ -3553,8 +3553,7 @@ try{(function(){
   const out=Array.from(counts.values(),({name,count})=>[
    SAUCE.test(name)?'dip':DRINK.test(name)?'cup':'other',count+'× '+name
   ]);
-  let boxes=null;try{boxes=window.PPOrderInfo?.boxes(o)}catch(_){}
-  if(Array.isArray(boxes)&&boxes.length)out.push(['box',boxes.map(([k,n])=>n+'× '+k).join(' · ')]);
+  // 18.72 owner 12.12: «в напоминании что положить коробки не надо» → boxes are no longer in ÄRA UNUSTA.
   return out;
  }
  const panel=document.createElement('div');panel.id='pp1747-forget';panel.hidden=true;panel.setAttribute('role','status');

@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.72.0 — 2026-12-12 (дип-соусы и напитки отдельно от начинок; без коробок в ÄRA UNUSTA)
+Owner 12.12: «На карточках дип соуса и напитки сделай отдельной строкой, чтобы не путались с начинками, и когда нажимаешь готово в напоминании что положить коробки не надо». Base: 18.70.0 (18.71 = PR #120, other files).
+- Found on the live site (products-v1839): dips (Dipikaste Küüslauk / Ranch, Chipotle Dip, Wings Dip) are TOPPINGS of the pizza on peetripizza.ee, so the card showed them as «+ Dipikaste Küüslauk» next to jalapeño. `api/live-normalize-v150.php`: a topping whose name has «dip» (added, not the pizza's own) leaves the topping list and becomes its own product line after the pizza, count × pizza quantity. The card's KASTMED group (18.37), ÄRA UNUSTA, the ticket and Valmis now treat it as a dip.
+- Valmis · üle antud cards (`assets/valmis-v1868.js`, new `assets/valmis-v1872.css`): pizzas/other first, then KASTMED and JOOGID under their own labels, tinted like the active card. Old stored rows with a dip inside the pizza line also move it to KASTMED.
+- ÄRA UNUSTA after Valmis (`ops-v1747.js`, same block in `app-b-v1767.js`): no box line any more. The unused Valmis-sheet reminder (`ops-v1729.js`) drops «karp» too. Drinks regex also knows «jook».
+- Source checks 4/4 PASS (bundle-drift too). Full suites not run (owner: tests skipped).
+
 ## 18.71.0 — 2026-12-12 (Robinsoni OS: много точек сразу, выключатели всем, тесто, «Kodulehel otsas», «Eile», цель месяца)
 Owner 12.12 picked «Сделать массовое подключение», then «Все» for the rest of the pack.
 - Seaded per pizzeria: «Kopeeri need lülitid teistele» (two taps) gives every other pizzeria the same Tellimused saidile / Ooteaeg saidile / Taigen Peetrile / Boonused. Wolt kuller is never copied (it calls a real courier; some points have their own). «Kuu eesmärk» € per pizzeria (`private_data/owner-goals-v1871.json`, cents only).

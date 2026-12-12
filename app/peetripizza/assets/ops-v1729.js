@@ -68,7 +68,7 @@
    parts.push(qty(q)+'× '+String((p&&p.name)||raw||'').split(' — ')[0]);
   }
   let boxes=null;try{boxes=window.PPOrderInfo?.boxes(o)}catch(_){}
-  if(Array.isArray(boxes))for(const [k,n] of boxes)parts.push(n+' karp '+k);
+  // 18.72 owner: no boxes in the reminder (was: n+' karp '+k)
   return parts;
  }
  new MutationObserver(ms=>{
