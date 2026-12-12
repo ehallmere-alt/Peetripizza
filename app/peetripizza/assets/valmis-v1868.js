@@ -30,16 +30,21 @@
  let placing=false;
  function placeWaiting(){
   const box=$('pp1711-pickup'),work=$('activeOrders');if(!box||!work)return;
-  if(box.previousElementSibling!==work)work.after(box);
+  // 18.76 owner 12.12: «Когда заказ нажали готов он почему-то не уходит» + «есть готово, и есть отдали, это все надо» →
+  // a ready card leaves «Valmistamisel» and waits for Üle antud at the top of the Valmis block (above Valmis · üle antud).
+  const host=$('pp157-ready-section');
+  if(host){const month=$('pp1868-month');
+   if(month&&month.parentElement===host){if(box.nextElementSibling!==month)host.insertBefore(box,month);}
+   else if(host.firstElementChild!==box)host.prepend(box);
+   box.classList.add('pp1876-in-valmis');}
+  else if(box.previousElementSibling!==work){work.after(box);box.classList.remove('pp1876-in-valmis');}
   if(!box.classList.contains('pp1868-in-work')){box.classList.add('pp1868-in-work');new MutationObserver(()=>{if(!placing)queueMicrotask(placeWaiting);}).observe(box,{childList:true,attributes:true,subtree:true,attributeFilter:['data-pp18581-handed']});}
   placing=true;queueMicrotask(()=>{placing=false;});
   const waiting=[...box.querySelectorAll(':scope > .pp1711-copy')].filter(c=>!c.dataset.pp18581Handed).length;
-  const col=work.closest('.ordercol');col?.classList.toggle('pp1868-has-ready',waiting>0);
+  const col=work.closest('.ordercol');col?.classList.toggle('pp1868-has-ready',waiting>0&&!box.classList.contains('pp1876-in-valmis'));
   box.dataset.pp1868Waiting=String(waiting);
-  const ac=$('activeCount');
-  if(ac){let b=ac.parentElement.querySelector('.pp1868-ready-n');
-   if(waiting){if(!b){b=document.createElement('span');b.className='pp1868-ready-n';ac.after(b);}const t='+ '+waiting+' valmis';if(b.textContent!==t)b.textContent=t;}
-   else b?.remove();}
+  // 18.76: the «+ N valmis» badge at Valmistamisel is gone (those cards are no longer in that column)
+  $('activeCount')?.parentElement?.querySelector('.pp1868-ready-n')?.remove();
  }
 
  /* ---------- 2: month of handed-over orders ---------- */
@@ -121,13 +126,15 @@
     else if(/^ILMA JUUSTUTA$/i.test(t))chips.push(['minus','− juust']);
     else chips.push([String(k).includes('info')?'info':'mod',String(t)]);}
    chips.sort((a,b)=>({minus:0,plus:1,mod:2,info:3}[a[0]]-{minus:0,plus:1,mod:2,info:3}[b[0]]));
+   const f=!p.code&&typeof pp1876Food==='function'?pp1876Food(s):null; // v18.76: RULL / TASKU / PASTA chip like a pizza code
+   if(f)return {code:f.code,title:f.title,name:f.name,chips:[],dips:[],food:true};
    return {code:p.gf&&p.code?'GV':(p.code||''),title:p.codeTitle||'',name:p.name||s,chips,dips};}}catch(_){}
   return {code:'',title:'',name:s.replace(/\s+—.*$/,'').trim(),chips:[],dips:[]};
  }
  function itemHtml([n,q],kind){
   const it=itemParts(n),qty=Math.max(1,Number(q)||1);it.kind=kind||'';
   return '<div class="pp1870-item'+(it.kind?' pp1872-'+it.kind:'')+(qty>1?' pp1870-multi':'')+'"><b class="pp1870-qty">'+qty+'×</b>'
-   +(it.code?'<span class="pp1870-code" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
+   +(it.code?'<span class="pp1870-code'+(it.food?' pp1876-vcode':'')+'" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
    +'<span class="pp1870-name">'+esc(it.name)+'</span>'
    +it.chips.map(([k,t])=>'<em class="pp1870-chip pp1870-'+k+'">'+esc(t)+'</em>').join('')+'</div>';
  }
@@ -168,7 +175,7 @@
   let box=$('pp1868-month');const host=$('pp157-ready-section');if(!host)return null;
   if(!box){box=document.createElement('section');box.id='pp1868-month';box.className='pp1868-month';box.setAttribute('aria-label','Üle antud tellimused, 31 päeva');
    box.addEventListener('toggle',onToggle,true);}
-  if(box.parentElement!==host)host.prepend(box);
+  if(box.parentElement!==host){const w=$('pp1711-pickup');w&&w.parentElement===host?w.after(box):host.prepend(box);}
   host.classList.add('pp1868-host');
   return box;
  }
@@ -207,5 +214,5 @@
  window.addEventListener('pp150:live-synced',()=>{placeWaiting();schedule();});
  window.addEventListener('pp150:live-stopped',()=>{lastHtml='';schedule();});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{placeWaiting();init();});else{placeWaiting();init();}
- window.PP1868Valmis={version:'18.70.0',render:()=>{lastHtml='';schedule();}};
+ window.PP1868Valmis={version:'18.76.0',render:()=>{lastHtml='';schedule();}};
 })();

@@ -1,0 +1,26 @@
+/* Peetri Pizza 18.76 — owner 12.12: «Кебаби руль тоже сделай как пиццы а то как-то по разному».
+ * Kebab roll / kebab pocket / pasta: a product line like a pizza, with its own code chip (RULL / TASKU / PASTA,
+ * size word under it). Same size and place as the pizza chip, warm brown so it is not read as a pizza. No animation. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:76px!important;min-width:76px!important;min-height:38px!important;padding:3px 4px!important;margin:0!important;border-radius:10px!important;line-height:1!important;background:#8a4b1c!important;color:#fff!important;border:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code b{font-size:19px!important;font-weight:950!important;letter-spacing:.02em!important;color:inherit!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code:is([data-food="TASKU"],[data-food="PASTA"]) b{font-size:16px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code small{display:block!important;margin-top:2px!important;font-size:10px!important;font-weight:850!important;letter-spacing:.06em!important;color:inherit!important;opacity:.9!important}
+/* active card: qty | chip | name on one row, like :has(.pp119-code) in card-v1870 */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code){row-gap:4px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code) .product-qty{grid-column:1!important;grid-row:1!important;align-self:center!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code) .product-name{display:contents!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code) .pp94-pizza{display:contents!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code) .pp1876-code{grid-column:2!important;grid-row:1!important;align-self:center!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code) .pp177-name{grid-column:3!important;grid-row:1!important;align-self:center!important}
+/* ready card (waiting for Üle antud): same grid as a pizza line */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card .pp112-product[data-pp1876=food] .pp1876-code{grid-column:1!important;grid-row:1!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card .pp112-product[data-pp1876=food] .pp112-product-text .pp177-name{grid-column:2!important;grid-row:1!important}
+/* Valmis · üle antud card */
+html body #ordersPage#ordersPage .pp1870-card .pp1870-code.pp1876-vcode{background:#8a4b1c!important}
+@media (max-width:700px){
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code{width:68px!important;min-width:68px!important;min-height:36px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code b{font-size:17px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code:is([data-food="TASKU"],[data-food="PASTA"]) b{font-size:14.5px!important}
+ /* ready cards keep the 76px pizza chip on the phone too */
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card .pp1876-code{width:76px!important;min-width:76px!important;min-height:38px!important}
+}
