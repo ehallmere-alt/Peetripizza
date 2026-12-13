@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.84.0 — 2026-12-13 (Чек: пакет из шести от 30.11)
+Owner 13.12 picked «Чек» (the six-item receipt pack offered 30.11 with 18.32). Only `assets/print-v169.js` (`html()`), the same HTML goes to Chrome, the print hub and the Windows agent.
+- (1) Plain cheese is not printed: already true since 18.35 (`pp178Parse` skips regular/tavaline), only real swaps (mozzarella, vegan…) stay under VAHETUS. No change.
+- (2) Order number: the full number stays (owner 18.35 «номер полным»), the date part `261213-` small, the order number 22 px (was 15 px).
+- (3) Phone 10 px regular under the name (was 12 px bold), the name stays the main line.
+- (4) «Valmis 18:25» / «ETTETELLIMUS 18:20» in a 2 px frame like the number; the row wraps on 58 mm so a pre-order frame never runs off the paper.
+- (5) Boxes on the pizza line: an outlined chip after «SUUR · ÕHUKE» — «2 KARPI», «BRÄNDIKARP», «2 BRÄNDIKARPI» (one plain box for one pizza is not printed; eat-in: none). The KARBID line at the bottom is gone.
+- (6) No «* * *» at the end and no empty bottom margin (`@page` bottom 0, no padding): the ticket ends with the last line.
+- Static print only, no animation. MAKSE stays off.
+
 ## 18.83.0 — 2026-12-13 (Robinsoni OS: päevapakkumise video)
 Owner 13.12 «Добавим это в omaniku keskus» (the offer clips made for Facebook in the project thread). Base: 18.81.0 (18.82.0 = PR #132, other thread; whichever merges second bumps version/CHANGELOG/manifest).
 - Robinsoni OS → new tab «Video» (`?v=video`, 4th tab, bottom bar on a phone now has 4 columns): a 9:16 offer clip 1080×1920 for Facebook / Instagram.
