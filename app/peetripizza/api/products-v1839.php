@@ -79,7 +79,10 @@ $id=(int)$loc['id'];$p=pp1839_get('pizzeria',$token);
 if(!is_array($p)||(int)($p['id']??0)!==$id){$p=null;$all=pp1839_get('pizzeria-list','');if(is_array($all))foreach(pp1839_list($all) as $row)if((int)($row['id']??0)===$id){$p=$row;break;}}
 $ints=static fn($v)=>is_array($v)?array_map('strval',array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
 $miss=['toppings'=>$ints($p['missingToppingIds']??null),'products'=>$ints($p['missingSimpleProductIds']??null)];
-foreach(['toppings','products'] as $k)foreach($out[$k] as &$it){$it['missing']=$it['id']!==''&&in_array($it['id'],$miss[$k],true);}unset($it);
+// v18.84: what OUR kitchen switched off on the site (Tooted «Otsas» → site) stays in the list as Otsas, so it can be switched back on.
+$pp1884_o=is_file(dirname(__DIR__).'/private_data/site-otsas-'.$id.'.json')?json_decode((string)@file_get_contents(dirname(__DIR__).'/private_data/site-otsas-'.$id.'.json'),true):null;
+$pp1884_ours=['toppings'=>is_array($pp1884_o)?$ints($pp1884_o['toppings']??null):[],'products'=>is_array($pp1884_o)?$ints($pp1884_o['products']??null):[]];
+foreach(['toppings','products'] as $k)foreach($out[$k] as &$it){$it['missing']=$it['id']!==''&&in_array($it['id'],$miss[$k],true);$it['ours']=$it['missing']&&in_array($it['id'],$pp1884_ours[$k],true);}unset($it);
 // v18.41 owner: "и так понимаю пицц?" — try the site's pizza list (read-only GET; the path is guessed, nothing breaks if it is not there).
 $pizzas=[];$pizzaFrom='';
 foreach(['pizzas','pizza','menu'] as $path){

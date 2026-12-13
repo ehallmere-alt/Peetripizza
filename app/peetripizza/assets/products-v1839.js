@@ -13,7 +13,8 @@
  * (the button stays in the page, only hidden). If the open tab goes empty, the page opens Pitsad. */
 (function(){
  'use strict';
- if(window.PP1839)return;
+ if(window.PP1839&&window.PP1839.load)return;
+ window.PP1839=window.PP1839||{};
  const meta=n=>document.querySelector('meta[name="'+n+'"]')?.content||'';
  const loc=meta('pp-location-id')||'0';
  const KEY='pp1839-catalog:'+loc;
@@ -105,7 +106,11 @@
    const j=await r.json();
    if(!j||!j.ok)return;
    // v18.41: what this pizzeria switched off on the site (missing) is not shown at all — "у нас нету колы, фанты".
-   const t=(Array.isArray(j.toppings)?j.toppings:[]).filter(x=>!x.missing),p=(Array.isArray(j.products)?j.products:[]).filter(x=>!x.missing);
+   // v18.84: what our kitchen switched off on the site (x.ours) stays in the list as Otsas, so it can be switched back on.
+   const t=(Array.isArray(j.toppings)?j.toppings:[]).filter(x=>!x.missing||x.ours),p=(Array.isArray(j.products)?j.products:[]).filter(x=>!x.missing||x.ours);
+   // v18.84: name → site id, for «Otsas kodulehele» (assets/site-v1884.js)
+   const ids=new Map();for(const [arr,type] of [[t,'topping'],[p,'product']])for(const x of arr){const n=String(x.name||'').trim(),i=parseInt(x.id,10);if(n&&i>0&&!ids.has(n))ids.set(n,{type,id:i,missing:!!x.missing});}
+   window.PP1839.siteIds=ids;
    // v18.48.1: dips sold as products (kind sauce) get their own tab Kastmed; pizza base sauces stay in Lisandid.
    const cat={lisandid:[...t.filter(x=>x.kind!=='sauce').map(x=>x.name),...t.filter(x=>x.kind==='sauce').map(x=>x.name),...p.filter(x=>x.kind==='other').map(x=>x.name)],
               kastmed:p.filter(x=>x.kind==='sauce').map(x=>x.name),
@@ -113,10 +118,13 @@
    // v18.41: pizzas from the site only when it really gave a list; otherwise the old list stays.
    const pz=(Array.isArray(j.pizzas)?j.pizzas:[]).map(x=>x&&x.name).filter(Boolean);if(pz.length>=5)cat.pitsad=pz;
    if(apply(cat))lsSet(KEY,JSON.stringify(cat));
+   // v18.84: switched off on the site by our kitchen (maybe from another device) → Otsas here too
+   try{let ch=false;for(const it of products){const s=ids.get(it.name);if(s&&s.missing&&it.available&&it.category!=='Pitsad'){it.available=false;ch=true;}}if(ch){saveProducts();renderAux();}}catch(_){}
+   document.dispatchEvent(new CustomEvent('pp1839:ids'));
   }catch(_){}
  }
 
  function start(){noKoik();regroupBase();load();setInterval(()=>{noKoik();hideEmpty();},2000);setInterval(load,30*60*1000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
- window.PP1839={load,apply,hideEmpty};
+ window.PP1839=Object.assign(window.PP1839||{},{load,apply,hideEmpty});
 })();
