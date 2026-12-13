@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.78.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.79.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'f140fe6611dcf74ab6c73506a86eda381161b6bcb6faa6ff032f396d7c7409c1',
+    'CHANGELOG.md' => 'a442aa21c8a4d76de312f7e87703fa4db25f6f683d4e0ff720994cef6c53b118',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -195,6 +195,7 @@ return [
     'assets/login-v1848.css' => '36bfa7f163a6a9f726811f0256d0c5c988f376d148a6968c24d1946fd27a0b12',
     'assets/login-v1848.js' => 'c12e67b103bd37d3eef08cc701a3bc25dcc15b222971c400818fd4676f9e1d12',
     'assets/login-v1849.css' => 'db27d9e54fea26e6f912f0fc6e9cc6d8a95b5bbfb65ff1c529df3c222e7ed465',
+    'assets/login-v1879.css' => 'd45ab066a6127bf39e1e54fb769128333805719efe600bec32fcf83f903a0e5c',
     'assets/logo-fallback-v1795.js' => '7926e6f41708686c4c12fe06fc5f773c14a27da2c6eecee652a5fe7171a02910',
     'assets/look-v1849.css' => '612b28a8df84b725e6b457777b679b0c2e9f55b9a250ce0136674ea0d47c3ab9',
     'assets/look-v18491.css' => '46c86d173dfcfd8e41cdca5f141c6305f30878e6f2dbfd453b0e7d643b2f5a79',
@@ -413,11 +414,11 @@ return [
     'auth/setup-v1865.php' => 'f3925d35a9fd96eb6a2684ddf910a2541c87e8895b4a437463be8ecec1fcf068',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '10d210e5e1f5c781062fa71eb880df3a98c63c9dfa1d633d9a97d6ebcc96aa68',
+    'dashboard.php' => '8c51d678db06bf290f76ec325683e3464a7945fc03134a1c7f1372803f248031',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '3b088579ef905085ec21a51ac434029a2ba03e335ab08bc356ca692cc23c1632',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
-    'index.php' => '9a556e0d0defde0350422720fc312f395cef9401ef13cf0d257d02ffcf713262',
+    'index.php' => '317170cf727a4634ee1cfb214449c2ae4e9374670659bdf597d56734682b0b37',
     'juhend-pappa-v1862.php' => '809239567eb51ce677431ff691615fb43611d6f9c67dc9d0db944368185cfcf8',
     'juhend-text-v1846.php' => '6dc49513445afcba9a9646b0cc45a8eb1f82645ca5945439eefaad6fad1383b7',
     'juhend.php' => 'a89be595529535c0804ace6f9610842964276757aa5b2246271efdd0c58a5bc7',
