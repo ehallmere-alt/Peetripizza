@@ -1,7 +1,7 @@
 # Changelog
 
-## 18.79.0 — 2026-12-13 (вход: левая половина по центру)
-Owner 13.12: «Давай лого по центру и весь текст по центру с лева». Base: 18.78.0.
+## 18.80.0 — 2026-12-13 (вход: левая половина по центру)
+Owner 13.12: «Давай лого по центру и весь текст по центру с лева». Base: 18.78.0 (18.79.0 = PR #129).
 - New `assets/login-v1879.css` (loaded last in index.php): on the wide two-column login (≥900 px: tablet landscape, PC) the logo, clock, date, «Köögi töölaud» and the greeting stand in one centred column in the middle of the left half. Phone header row unchanged. Only the look; the form, login, remember-device and brand switch are untouched.
 
 ## 18.78.0 — 2026-12-13 (предзаказ: одна строка «alusta»)

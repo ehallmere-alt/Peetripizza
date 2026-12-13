@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.79 — login (owner 13.12): on the wide two-column login (tablet / PC) the left half is centred:
+/* Peetri Pizza v18.80 — login (owner 13.12): on the wide two-column login (tablet / PC) the left half is centred:
  * logo, clock, date and greeting in one column in the middle. Phone header row is not touched. Only the look. */
 @media (min-width:900px){
  html body .pl-brand{align-items:center!important;justify-content:center!important;text-align:center!important;gap:36px!important}
