@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.81.0 — 2026-12-13 (Robinsoni OS: tühistatud, Excel raamatupidajale, kodulehel kinni)
+Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.79.0 (PR #129); 18.80.0 = PR #130 (login), merge either first and bump/rebase the other.
+- New `auth/owner-v1881.php` + `assets/owner-v1881.css`. Nothing is sent to peetripizza.ee. No customer name, phone, address or email is stored.
+- (3) «Tühistatud tellimused» in Aruanne (+ one line on the A4 month): `api/live.php` passes every normalized order (cancelled too) to `pp1881_capture` → `private_data/orders-v1881-<id>.json` (day, time, number, amount, payment type, cancelled, 70 days; a `.sig` file skips the work when the LIVE list did not change). `official-status-gateway-v1768.php`: a verified «Keeldu tellimusest» marks the order «Köök keeldus» with the kitchen's reason (owner only, 120 chars). Others = «Saidil» (Peetri panel / customer). Orders that vanish from the site list without a cancelled status are not seen.
+- `api/kitchen-analytics.php`: cancelled / refused orders are no longer counted as sales (they were synced while still new). Applies to the last 35 days that are recomputed; older days stay as they were.
+- (5) «Excel raamatupidajale» (Aruanne bar + A4 month bar): `omanik.php?v=excel&m=YYYY-MM` → CSV with «;», decimal comma, UTF-8 BOM: one row per day per pizzeria (orders, revenue, average, pizzas, kaasa/kuller/kohapeal, revenue per payment type, cancelled), totals per pizzeria and all. Payment types counted from 18.81 on.
+- (6) «Kodulehel kinni või otsas» in Aruanne: `api/site-status.php` (≈1×/min while a tablet is open) calls `pp1881_siteoff_sample` → `private_data/siteoff-v1881-<id>.json` spans for «temporarily closed» and each missing topping/product, only inside the site's opening hours; a gap > 10 min closes open spans. Names from the catalog the kitchen already loads. «Umbes kaotatud» = closed hours × usual orders in that weekday+hour (previous 4 weeks) × average check.
+
 ## 18.79.0 — 2026-12-13 (Robinsoni OS без «Kuu eesmärk»)
 Owner 13.12: «Kuu eesmark не надо». Base: 18.78.0.
 - `omanik.php`: the «Kuu eesmärk» panel on Täna and the per-pizzeria «Kuu eesmärk … €» field in Seaded are gone, the save action too. Saved goals file (`private_data/owner-goals-v1871.json`) is left alone and simply not read; helpers in `auth/owner-v1871.php` stay (unused).

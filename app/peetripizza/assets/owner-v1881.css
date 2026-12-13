@@ -1,0 +1,23 @@
+/* Peetri Pizza v18.81 — Robinsoni OS: «Tühistatud tellimused», «Kodulehel kinni või otsas», «Excel raamatupidajale».
+   Same quiet panels as v18.61/18.69. No blinking, no animation. */
+.pbtn81{display:flex;flex-wrap:wrap;gap:10px}
+.xlbtn81{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
+.kpis81{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.kpis81>div{background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.kpis81 span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.kpis81 b{display:block;font-size:22px;font-weight:800;line-height:1.2;margin:2px 0}
+.kpis81 small{display:block;font-size:12px;color:var(--mut)}
+.x81 .kpis81>div:nth-child(2) b{color:var(--bad)}
+.xl81list{list-style:none;margin:12px 0 0;padding:0}
+.xl81list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-top:1px solid #edf1ee}
+.xl81list .when{color:var(--mut);min-width:86px}
+.xl81list .who{color:var(--mut)}
+.xl81list .r81{margin-left:auto;display:inline-flex;align-items:baseline;gap:10px}
+.xl81list b{font-weight:750}
+.xl81list .w81{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eef2ee;color:var(--mut)}
+.xl81list .w81.k{background:#fbeceb;color:var(--bad)}
+.xl81list .rc{flex:1 0 100%;order:9;margin:2px 0 0;color:var(--ink)}
+.off81i{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.off81i small{color:var(--mut)}
+@media (max-width:720px){.kpis81{grid-template-columns:repeat(2,minmax(0,1fr))}.xl81list .r81{margin-left:0}}
+@media print{.xl81,.xlbtn81{display:none}}

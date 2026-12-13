@@ -604,6 +604,11 @@ try {
         }
     }
 
+    // v18.81: Robinsoni OS «Tühistatud» — the kitchen refused and the site confirmed it (reason kept for the owner only).
+    if ($verified && $action==='cancel') {
+        try { require_once dirname(__DIR__).'/auth/owner-v1881.php'; pp1881_mark_refused($branchId,(string)$localId,(string)$number,(string)$pp1860_comment); } catch (Throwable $e81) {}
+    }
+
     respond68($verified?200:202,[
         'ok'=>$verified,
         'error'=>$verified?null:'not_verified',
