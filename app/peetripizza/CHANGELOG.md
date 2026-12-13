@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.82.0 — 2026-12-13 (Valmis: те же иконки и зелёные коды, что в Valmistamisel)
+Owner 13.12: «Иконки сделай в valmis как в valmistamisel».
+- `assets/valmis-v1868.js` (rowHtml/itemHtml): Valmis · üle antud cards use the same line SVG icons as the cards in work instead of 🛍 / 🚗 / 🍽 emoji: KAASA bag, KOHAPEAL fork, KULLERIGA car (label now KULLERIGA like the active card); KASTMED lines get the orange dip bowl, JOOGID lines the blue cup (same paths as ops-v1725 / ops-v1746).
+- New `assets/valmis-v1882.css` (loaded after look-v1877): the type chip looks like the active card (grey with border; KULLERIGA solid blue, white text). Owner «Go»: pizza code chips (SÕ/VP/GV…) green #1b6b45 like the active card (Pappa: its brown); RULL/TASKU/PASTA stay brown. Look only, static, no animation; nothing else changes.
+
 ## 18.81.0 — 2026-12-13 (Robinsoni OS: tühistatud, Excel raamatupidajale, kodulehel kinni)
 Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.80.0 (18.79.0 = PR #129, 18.80.0 = PR #130 login).
 - Functions, owner «Можно все» (all six), new `auth/owner-more-v1881.php`:
