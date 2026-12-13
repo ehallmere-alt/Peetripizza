@@ -2,7 +2,7 @@
 /** Auto-generated 18.80.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'ad35d328651636fa8376d8186afca5120441824d0e6fe4e26b12c3ae17a4b979',
+    'CHANGELOG.md' => '5300a9ee5e4501d944f67c404a7e475b5592d131b5c7f0cb4fafe8a365270405',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -424,7 +424,7 @@ return [
     'juhend.php' => 'a89be595529535c0804ace6f9610842964276757aa5b2246271efdd0c58a5bc7',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'omanik.php' => '766508ee2eb9d8bc222a938c82ed9d181b2eb73fdb1544fe045881528b3711e0',
+    'omanik.php' => 'a9a3b0e84070834414f612c8d9a2610e15b3b52d15c0797dca3aee638be33ff8',
     'print-agent/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
     'print-agent/agent.ps1' => '48c28ef4a4a48939256f30420ab518693f5adb46893545c482dbe599bcd05efc',
     'print-agent/setup.ps1' => '444387618b82fc7d99a23f2324255d542a31a8e1c7e186866eecc1ffd327c945',
