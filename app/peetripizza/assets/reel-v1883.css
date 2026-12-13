@@ -1,0 +1,39 @@
+/* v18.83 Robinsoni OS → «Video»: form on the left, live 9:16 preview on the right (on a phone the preview comes first). */
+@font-face{font-family:PPReel83;font-weight:800;font-display:block;src:url(reel-v1883/montserrat-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:PPReel83;font-weight:900;font-display:block;src:url(reel-v1883/montserrat-latin-900-normal.woff2) format("woff2")}
+.reel83{margin:18px 0 30px}
+.reel83-head h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.reel83-head p{margin:6px 0 0;color:var(--mut);max-width:720px}
+.reel83-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;margin-top:16px}
+.reel83-side{position:sticky;top:12px}
+.reel83-frame{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.reel83-frame canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;background:#ffd200}
+.reel83-actions{display:flex;gap:10px;margin-top:12px}
+.reel83-actions button{flex:1;min-height:48px;border-radius:12px;font-weight:700;cursor:pointer}
+.reel83-actions button:not(.primary){background:#fff;border:1px solid var(--line)}
+.reel83-actions button:disabled{opacity:.55;cursor:default}
+.reel83-status{min-height:1.4em;margin:10px 2px 0;font-weight:600}
+.rec83 .reel83-frame{border-color:var(--g);box-shadow:0 0 0 3px rgba(24,112,74,.25)}
+.reel83-form{display:flex;flex-direction:column;gap:14px;min-width:0}
+.reel83-form>.f83{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card83{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;min-width:0}
+.card83 legend{font-weight:800;font-size:17px;padding:0 6px}
+.f83{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f83>span{font-size:13px;font-weight:700;color:var(--mut)}
+.f83.wide{grid-column:1/-1}
+.f83 input,.f83 select,.f83 textarea{width:100%;min-height:46px;border:1px solid #c9d4cb;border-radius:10px;padding:10px 12px;background:#fff;font:inherit;font-size:16px}
+.f83 textarea{resize:vertical;min-height:70px}
+.prices83{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 2fr 1fr;gap:10px 12px}
+.pz83{display:flex;flex-wrap:wrap;gap:8px}
+.pzb83{display:flex;flex-direction:column;align-items:center;gap:4px;width:86px;padding:6px 4px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;line-height:1.2;text-align:center}
+.pzb83 img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.pzb83.on{border-color:var(--g);background:#eef8f1}
+.hide83{display:none}
+.add83{min-height:50px;border:2px dashed #b9c8bd;border-radius:var(--r);background:transparent;font-weight:700;cursor:pointer;color:var(--g)}
+.rm83{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--bad);font-weight:700;cursor:pointer;padding:6px 0}
+@media (max-width:860px){
+ .reel83-grid{grid-template-columns:1fr}
+ .reel83-side{position:static;order:-1;max-width:260px;margin:0 auto;width:100%}
+ .card83{grid-template-columns:1fr}
+ .prices83{grid-template-columns:2fr 1fr}
+}
