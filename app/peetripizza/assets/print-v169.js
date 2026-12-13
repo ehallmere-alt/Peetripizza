@@ -49,8 +49,11 @@ function html(details,kind){
    if(/^(juust|cheese|kaste|sauce|tomatikaste|põhjakaste)$/i.test(lab)){rows.VAHETUS.push(`${/^(juust|cheese)$/.test(lab)?'juust':'kaste'}: ${low(val)}`);continue;}
    rows.MUU.push(t);}
   for(const x of p.extras)rows.LISA.push(low(text(x)));
+  // v18.84 owner pack (5): the box goes on the pizza line ("2 KARPI", "BRÄNDIKARP"), the KARBID line at the bottom is gone.
+  // One plain box for one pizza says nothing new, so it is not printed; eat-in orders get no box chip.
+  const kN=q*(details.dineIn?0:1),kBr=/^BRÄNDI/.test(String(p.box||'')),karp=p.box&&kN>0&&(kN>1||kBr)?`${kN>1?kN+' ':''}${kBr?'BRÄNDI':''}${kBr?(kN>1?'KARPI':'KARP'):'KARPI'}`:'';
   const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
-  return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${p.code&&p.codeTitle?`<small>${esc(p.codeTitle)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`];
+  return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${(p.code&&p.codeTitle)||karp?`<small>${p.code&&p.codeTitle?esc(p.codeTitle):''}${karp?`<i class="karp${p.code&&p.codeTitle?'':' solo'}">${esc(karp)}</i>`:''}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`];
  });
  // pizzas first, the rest under "LISAKS" (same order as the card on screen).
  const pz=entryList.filter(x=>x[0]).map(x=>x[1]).join(''),rest=entryList.filter(x=>!x[0]).map(x=>x[1]).join('')+sides.join('');
@@ -68,39 +71,40 @@ function html(details,kind){
  const allergy=(()=>{try{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' ; ')+' ; '+String(details.note||'')):[];return f.length?`<div class="allergy">ALLERGIA: ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
  // v18.32: items joined with ' ; ' so "Sibul: ilma" + next item "Garlic dip" no longer reads as allergy "ILMA GARLIC".
  // v18.32 owner: no "MAKSE" line on the receipt.
- const info2=boxTx?`<div class="kv"><span>KARBID</span><b>${boxTx}</b></div>`:'';
- const css=`@page{margin:1mm 2mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:12px/1.25 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:break-word;word-break:normal;hyphens:manual}
-main{width:100%;max-width:${width}mm;margin:0 auto;padding:0 0 2mm}
+ // v18.84 (5): boxes are printed on each pizza line now; boxTx is kept only for other callers.
+ const info2='';void boxTx;
+ const css=`@page{margin:1mm 2mm 0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:12px/1.25 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:break-word;word-break:normal;hyphens:manual}
+main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .logo{display:block;width:62%;max-width:42mm;height:auto;margin:0 auto}
 .sub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:10px;font-weight:700;letter-spacing:.04em;margin:2px 0 0}
 .banner{text-align:center;font-size:12px;font-weight:900;letter-spacing:.15em;border:1.5px solid #000;margin:4px 0 0}
-.num{font-size:15px;line-height:1.2;font-weight:900;text-align:center;margin:4px 0 0;border:1.5px solid #000;border-radius:4px;padding:1px 0}
-.num small{font-size:9px;font-weight:700;vertical-align:middle}
+.num{font-size:22px;line-height:1.15;font-weight:900;text-align:center;margin:4px 0 0;border:1.5px solid #000;border-radius:4px;padding:1px 0}
+.num small{font-size:10px;font-weight:700;vertical-align:4px}
 .name{font-size:17px;line-height:1.15;font-weight:900;text-align:center;margin:3px 0 0}
-.phone{font-size:12px;font-weight:700;text-align:center}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0}
+.phone{font-size:10px;font-weight:400;text-align:center;margin:1px 0 0}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0}
 .type{background:#000;color:#fff;font-weight:900;font-size:11px;letter-spacing:.04em;padding:1px 5px;border-radius:3px;white-space:nowrap}
-.due{font-size:11px;white-space:nowrap}.due b{font-size:15px}
-.due.pre{font-weight:900}
+.due{font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #000;border-radius:4px;padding:0 5px}.due b{font-size:17px;font-weight:900}
+.due.pre{font-weight:900;margin-left:auto}
 .start{text-align:right;font-size:11px;font-weight:700;margin:1px 0 0}
 .allergy{margin:4px 0 0;padding:2px 4px;border:2px solid #000;font-size:12px;font-weight:900;text-transform:uppercase}
 .sec{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:5px 0 0}
 .sec::before,.sec::after{content:"";flex:1;border-top:1.5px solid #000}
 .line{display:flex;gap:4px;padding:3px 0;border-bottom:1px dashed #000}
-.line:last-child,.line:has(+.sec),.line:has(+.rule){border-bottom:0}
+.line:last-child,.line:has(+.sec),.line:has(+.rule),.line:has(+.note){border-bottom:0}
 .q{flex:none;min-width:20px;font-size:13px;line-height:17px}
 .multi .q{background:#000;color:#fff;text-align:center;border-radius:3px;height:17px;padding:0 2px}
 .what{flex:1;min-width:0}.nm{line-height:17px}
 .what strong{font-size:13px}
 .code{display:inline-block;font-weight:900;font-size:10px;border:1.5px solid #000;border-radius:3px;padding:0 2px;line-height:12px;margin-right:3px;vertical-align:1px}
 .what small{display:block;font-size:9px;font-weight:700;text-transform:uppercase}
+.karp{font-style:normal;display:inline-block;border:1.5px solid #000;border-radius:3px;padding:0 3px;line-height:12px;margin-left:4px;font-size:9px;font-weight:900;letter-spacing:.04em}.karp.solo{margin-left:0}
 .mods{margin:3px 0 0}.mod{display:flex;gap:4px;align-items:flex-start;margin:0 0 2px;font-size:12px;line-height:15px;font-weight:700}
 .mod b{flex:none;width:15mm;background:#000;color:#fff;font-size:9px;letter-spacing:.06em;text-align:center;border-radius:2px;line-height:15px}.mod span{flex:1;min-width:0}
 .rule{border-top:1.5px solid #000;margin:4px 0 3px}
 .kv{font-size:11px;margin:1px 0}.kv span{font-weight:700}.kv span::after{content:": "}.kv b{text-transform:uppercase}
 .note{margin:4px 0 0;padding:2px 4px;border:1.5px solid #000;border-radius:4px}.note span{display:block;font-size:9px;font-weight:900;letter-spacing:.1em}
 .note p{margin:0;white-space:pre-wrap;font-size:12px;font-weight:700}
-.end{text-align:center;font-size:10px;letter-spacing:.3em;margin:5px 0 0}
 @media screen{body{padding:10px;background:#eee}main{background:#fff;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,.2)}}`;
  return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Peetri Pizza ${esc(rawNum)}</title><style>${css}</style></head><body><main>`+
   `<img class="logo" src="${LOGO}" alt="Peetri Pizza">`+
@@ -115,7 +119,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0 0 2mm}
   (entries||'<p>Kontrolli tooteid originaaltellimusest.</p>')+
   (info2?`<div class="rule"></div>${info2}`:'')+
   (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(text(details.note))}</p></div>`:'')+
-  `<div class="end">* * *</div></main></body></html>`;
+  `</main></body></html>`; // v18.84 (6): no "* * *" tail, the ticket ends with the last line
 }
 function print(details,automatic,kind){kind=kind||(automatic?'auto':'manual');const mon=window.PPPrintMonitor;if(!details||!Array.isArray(details.items)){msg('Tellimuse andmed pole saadaval.');return false;}
  // v18.65 owner: «всеравно диалоговое окно вылезает». While the Windows print agent answers, no device opens the Chrome

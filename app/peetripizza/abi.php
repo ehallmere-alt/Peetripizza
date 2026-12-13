@@ -37,7 +37,7 @@ $T=[
      'Ütle, mis ekraanil on kirjas ja mis kell see juhtus.',
      'Kui saad, tee ekraanist pilt.']],
   ],
-  'foot'=>'Peetri Pizza köögirakendus. See leht ei muuda midagi.'],
+  'foot'=>'Peetri Pizza köögirakendus. See leht ei muuda midagi. Iga pitseeria parool on eraldi. „Jäta see seade meelde” hoiab parooli serveris krüpteeritult, võti on ainult selles seadmes. „Logi välja” unustab seadme.'],
  'ru'=>[
   'title'=>'Если что-то не работает',
   'lead'=>'Пять шагов. Найди свою проблему и делай по порядку. Заказы и отметки (Võta vastu, Valmis) хранятся на сервере, ничего не пропадёт.',
@@ -64,7 +64,7 @@ $T=[
      'Скажи, что написано на экране и во сколько это случилось.',
      'Если можешь, сфотографируй экран.']],
   ],
-  'foot'=>'Кухонное приложение Peetri Pizza. Эта страница ничего не меняет.'],
+  'foot'=>'Кухонное приложение Peetri Pizza. Эта страница ничего не меняет. У каждой пиццерии свой пароль. «Jäta see seade meelde» хранит пароль на сервере зашифрованным, ключ есть только на этом устройстве. «Logi välja» забывает устройство.'],
  'en'=>[
   'title'=>'If something does not work',
   'lead'=>'Five steps. Find your problem and go in order. Orders and marks (Võta vastu, Valmis) are kept on the server, nothing is lost.',
@@ -91,7 +91,7 @@ $T=[
      'Say what the screen shows and what time it happened.',
      'If you can, take a photo of the screen.']],
   ],
-  'foot'=>'Peetri Pizza kitchen app. This page changes nothing.'],
+  'foot'=>'Peetri Pizza kitchen app. This page changes nothing. Each pizzeria has its own password. „Jäta see seade meelde” keeps the password encrypted on the server; the key is only on this device. „Logi välja” forgets the device.'],
 ];
 $t=$T[$lang];
 // All texts above are fixed strings (no user input); <b> markup is intended.

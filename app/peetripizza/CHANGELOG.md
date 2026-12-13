@@ -1,12 +1,28 @@
 # Changelog
 
-## 18.84.0 — 2026-12-13 (Kodulehel: Ooteaeg AUTO, Paus kodulehel, Otsas kodulehele)
+## 18.86.0 — 2026-12-13 (Kodulehel: Ooteaeg AUTO, Paus kodulehel, Otsas kodulehele)
 Owner 13.12 picked the «Сайт» pack (our three from the peetripizza.ee review). Requests read from the official kitchen panel script (www.peetripizza.ee/app, kitchen.*.js): PUT /api/pizzeria {is_temporarily_closed} / {delivery_available}, PUT /api/missing-toppings {missingToppingIds}, PUT /api/missing-simple-products {missingSimpleProductIds}. Not yet tried on the real site: first use together with the owner.
 - Ooteaeg AUTO (Ooteaeg window → «AUTO»): the kitchen picks Ooteaeg from the products in work (Uued + Valmistamisel, pre-orders from their start; drinks, dips, boxes not counted): ≤5 → 20, ≤10 → 30, ≤15 → 40, ≤20 → 50, more → 60 min. Up after 1 min, down after 5 calm min (and ≥3 min after the last auto step). Choosing a value by hand turns AUTO off. Stored per pizzeria in `api/wait-time.php` (`auto`; `{auto:bool}` / `{minutes,auto:true}`), so all devices agree; same value is never sent twice. Reaches the site only with the existing «Ooteaeg saidile» switch. Header caption shows «Auto».
 - Paus kodulehel (switch `pause`, OFF by default, Omaniku keskus): in the Ooteaeg window «Kuller välja» / «Kodulehel kinni» for 15 / 30 / 60 min (confirm sheet), orange chip next to Ooteaeg (phone: thin bar under the header) with minutes left, «Lõpeta paus». Ends by itself: every kitchen poll of `api/site-control-v1884.php` reopens what we closed when the time is over (needs one kitchen screen open). Never reopens what the Peetri panel closed; refuses a pause when the site is already closed / courier already off. `private_data/site-pause-<id>.json`.
 - Otsas kodulehele (switch `otsas`, OFF by default): two taps on a topping / dip / drink in Tooted (hint «… · ka kodulehel») also put it into the site's missing list (current list read first, only one id changed); «Saadaval» and «Võta tagasi» put it back. Only for what our kitchen switched off (`private_data/site-otsas-<id>.json`); products the pizzeria never sells (missing before) stay hidden and are never switched on. `api/products-v1839.php` marks `ours`; `assets/products-v1839.js` keeps those in the list as Otsas and exposes name → site id.
 - Every attempt goes to the site journal (Halduskeskus → Peetri Pizza sait: «Paus kodulehel», «Paus läbi», «Otsas kodulehel»). «Kopeeri need lülitid teistele» also copies `pause` and `otsas`.
 - New: `api/site-control-v1884.php`, `assets/site-v1884.js`, `assets/site-v1884.css`. Changed: `auth/official-v1843.php` (switches), `api/wait-time.php`, `api/products-v1839.php`, `assets/products-v1839.js`, `assets/site-sync-v1833.js` (labels), `auth/owner-v1871.php`, `omanik.php`, `dashboard.php`, `site-sync-v1833.php`.
+## 18.85.0 — 2026-12-13 (вход: свои точки сверху, кнопка всегда видна, Pappa до конца, форма короче)
+Owner 13.12 picked login items 1–4. Base: 18.83.0 (18.84.0 = PR #134, чек). New `assets/login-v1884.css` + `login-v1884.js`, loaded last in index.php.
+- 1. Own points first: the points set up on this server (`data-own`) are shown; the site's other pizzerias wait behind «Näita kõiki pitseeriaid (N)». The chosen point and the one used last on this device always stay visible. No own points → the whole list as before.
+- 2. Even list: one column of equal 60 px rows, scrolling stops on whole rows (scroll-snap), no tile is cut. The login button is sticky at the bottom of the screen on tablet/PC when the page is taller than the screen.
+- 3. Pappa: date and clock white (were mint green), red button shadow and red hover (hover was green), tab title «Pappa Pizza — …», tab icon, home-screen icon/manifest and browser bar colour follow the chosen Pappa point.
+- 4. Shorter form: the 🔒 text moved to the foot of abi.php (ET/RU/EN), «Jäta see seade meelde» is one plain tick line (still on by default), the two help buttons are two plain links in one row («Köögi juhend», «Kui midagi ei tööta»).
+- Login itself, passwords, remember-device and the posted fields are unchanged.
+## 18.84.0 — 2026-12-13 (Чек: пакет из шести от 30.11)
+Owner 13.12 picked «Чек» (the six-item receipt pack offered 30.11 with 18.32). Only `assets/print-v169.js` (`html()`), the same HTML goes to Chrome, the print hub and the Windows agent.
+- (1) Plain cheese is not printed: already true since 18.35 (`pp178Parse` skips regular/tavaline), only real swaps (mozzarella, vegan…) stay under VAHETUS. No change.
+- (2) Order number: the full number stays (owner 18.35 «номер полным»), the date part `261213-` small, the order number 22 px (was 15 px).
+- (3) Phone 10 px regular under the name (was 12 px bold), the name stays the main line.
+- (4) «Valmis 18:25» / «ETTETELLIMUS 18:20» in a 2 px frame like the number; the row wraps on 58 mm so a pre-order frame never runs off the paper.
+- (5) Boxes on the pizza line: an outlined chip after «SUUR · ÕHUKE» — «2 KARPI», «BRÄNDIKARP», «2 BRÄNDIKARPI» (one plain box for one pizza is not printed; eat-in: none). The KARBID line at the bottom is gone.
+- (6) No «* * *» at the end and no empty bottom margin (`@page` bottom 0, no padding): the ticket ends with the last line.
+- Static print only, no animation. MAKSE stays off.
 
 ## 18.83.0 — 2026-12-13 (Robinsoni OS: päevapakkumise video)
 Owner 13.12 «Добавим это в omaniku keskus» (the offer clips made for Facebook in the project thread). Base: 18.81.0 (18.82.0 = PR #132, other thread; whichever merges second bumps version/CHANGELOG/manifest).
