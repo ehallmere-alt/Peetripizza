@@ -12,3 +12,6 @@ html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item .pp1882-ic
 html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-sauce .pp1882-ic{color:#c06a12}
 html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item.pp1872-drink .pp1882-ic{color:#2366ad}
 html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item:is(.pp1872-sauce,.pp1872-drink){gap:6px!important}
+/* owner 13.12 «Go»: pizza code chips green like the cards in work (Pappa: its brown, like brand-pappa-v1848); RULL/TASKU/PASTA stay brown */
+html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-code:not(.pp1876-vcode){background:#1b6b45!important;color:#fff!important;border-radius:8px!important;min-width:44px!important;padding:4px 9px!important}
+html.pp-brand-pappa body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-code:not(.pp1876-vcode){background:var(--pp1848-brown)!important}

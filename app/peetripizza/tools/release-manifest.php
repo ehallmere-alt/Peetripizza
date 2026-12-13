@@ -2,7 +2,7 @@
 /** Auto-generated 18.82.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '2f09cd930051688048578b4cd1130fc8a921e01d44c9f299880d912e8f8858e8',
+    'CHANGELOG.md' => '87cde32a5d4c107ed4d03061947a5bbefd4ff7684342e356fb104a57327159d0',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -403,7 +403,7 @@ return [
     'assets/valmis-v1870.css' => '1e243434bf0ecc13d07a435d046e4b44d8de888cfadf74a15be5914f14053f00',
     'assets/valmis-v1872.css' => '62a5b0598e1ef0d20bc3c882b39011187dbba3387d97e5125c38fd529a0182c0',
     'assets/valmis-v1876.css' => 'd148a03721b57ea11df6f96d75e5ab1c05265d5de151fb95f23b8f3b9329b547',
-    'assets/valmis-v1882.css' => 'f38d20fbf9d4f311f2ba6cd2e3f7359b47ee6a7df74f1b2096fed297891a6afb',
+    'assets/valmis-v1882.css' => '79dff66baab905279882d7c330cecd446177b2352ccbb214d78aba9ba4fcc4ee',
     'assets/wolt-v1874.css' => '73c2234f949868bfb88f0346c07504e6712a9a760957125a2a389b5a32dbfce8',
     'assets/wolt-v1874.js' => 'e320c8edb407056c0fa7b83ecee24c4afd6e4892af3074ebaf91b01171556e78',
     'auth/bootstrap.php' => '27dbed6e53e8f13e4fc05868de06ea3fb28c1a8b9dc191e0f80f66df83969564',
