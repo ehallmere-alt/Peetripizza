@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.84.0 — 2026-12-13 (вход: свои точки сверху, кнопка всегда видна, Pappa до конца, форма короче)
+Owner 13.12 picked login items 1–4. Base: 18.81.0 (18.82.0 = PR #132, 18.83.0 = PR #133). New `assets/login-v1884.css` + `login-v1884.js`, loaded last in index.php.
+- 1. Own points first: the points set up on this server (`data-own`) are shown; the site's other pizzerias wait behind «Näita kõiki pitseeriaid (N)». The chosen point and the one used last on this device always stay visible. No own points → the whole list as before.
+- 2. Even list: one column of equal 60 px rows, scrolling stops on whole rows (scroll-snap), no tile is cut. The login button is sticky at the bottom of the screen on tablet/PC when the page is taller than the screen.
+- 3. Pappa: date and clock white (were mint green), red button shadow and red hover (hover was green), tab title «Pappa Pizza — …», tab icon, home-screen icon/manifest and browser bar colour follow the chosen Pappa point.
+- 4. Shorter form: the 🔒 text moved to the foot of abi.php (ET/RU/EN), «Jäta see seade meelde» is one plain tick line (still on by default), the two help buttons are two plain links in one row («Köögi juhend», «Kui midagi ei tööta»).
+- Login itself, passwords, remember-device and the posted fields are unchanged.
+
 ## 18.81.0 — 2026-12-13 (Robinsoni OS: tühistatud, Excel raamatupidajale, kodulehel kinni)
 Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.80.0 (18.79.0 = PR #129, 18.80.0 = PR #130 login).
 - Functions, owner «Можно все» (all six), new `auth/owner-more-v1881.php`:
