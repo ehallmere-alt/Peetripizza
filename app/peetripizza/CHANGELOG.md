@@ -1,7 +1,7 @@
 # Changelog
 
 ## 18.81.0 — 2026-12-13 (Robinsoni OS: tühistatud, Excel raamatupidajale, kodulehel kinni)
-Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.79.0 (PR #129); 18.80.0 = PR #130 (login), merge either first and bump/rebase the other.
+Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.80.0 (18.79.0 = PR #129, 18.80.0 = PR #130 login).
 - Functions, owner «Можно все» (all six), new `auth/owner-more-v1881.php`:
   1) Teadaanne (Seaded → «Köögile»): one line for all or chosen pizzerias, 1/3/7 days, `private_data/owner-notice-v1881.json`; the kitchen shows it in a quiet strip at the top of `<main>` (`assets/kitchen-msg-v1881.js/.css`, loaded last in dashboard.php), «Selge» hides it for that pizzeria, the owner sees who saw it.
   2) Ülesanded: text + optional due date + pizzerias, `owner-tasks-v1881.json` (45 days); kitchen «Tehtud» → done with time and the tablet's staff name. Kitchen API `api/owner-msg-v1881.php` (GET; POST seen/done with X-CSRF-Token). «Hiljem» hides the strip on that tablet for 2 h.
@@ -16,6 +16,10 @@ Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.79.0 (PR #129); 18.80.0 =
 - `api/kitchen-analytics.php`: cancelled / refused orders are no longer counted as sales (they were synced while still new). Applies to the last 35 days that are recomputed; older days stay as they were.
 - (5) «Excel raamatupidajale» (Aruanne bar + A4 month bar): `omanik.php?v=excel&m=YYYY-MM` → CSV with «;», decimal comma, UTF-8 BOM: one row per day per pizzeria (orders, revenue, average, pizzas, kaasa/kuller/kohapeal, revenue per payment type, cancelled), totals per pizzeria and all. Payment types counted from 18.81 on.
 - (6) «Kodulehel kinni või otsas» in Aruanne: `api/site-status.php` (≈1×/min while a tablet is open) calls `pp1881_siteoff_sample` → `private_data/siteoff-v1881-<id>.json` spans for «temporarily closed» and each missing topping/product, only inside the site's opening hours; a gap > 10 min closes open spans. Names from the catalog the kitchen already loads. «Umbes kaotatud» = closed hours × usual orders in that weekday+hour (previous 4 weeks) × average check.
+
+## 18.80.0 — 2026-12-13 (вход: левая половина по центру)
+Owner 13.12: «Давай лого по центру и весь текст по центру с лева». Base: 18.78.0 (18.79.0 = PR #129).
+- New `assets/login-v1879.css` (loaded last in index.php): on the wide two-column login (≥900 px: tablet landscape, PC) the logo, clock, date, «Köögi töölaud» and the greeting stand in one centred column in the middle of the left half. Phone header row unchanged. Only the look; the form, login, remember-device and brand switch are untouched.
 
 ## 18.79.0 — 2026-12-13 (Robinsoni OS без «Kuu eesmärk»)
 Owner 13.12: «Kuu eesmark не надо». Base: 18.78.0.
