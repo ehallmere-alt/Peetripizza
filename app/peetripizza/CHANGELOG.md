@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.85.0 — 2026-12-13 (вход: свои точки сверху, кнопка всегда видна, Pappa до конца, форма короче)
+Owner 13.12 picked login items 1–4. Base: 18.83.0 (18.84.0 = PR #134, чек). New `assets/login-v1884.css` + `login-v1884.js`, loaded last in index.php.
+- 1. Own points first: the points set up on this server (`data-own`) are shown; the site's other pizzerias wait behind «Näita kõiki pitseeriaid (N)». The chosen point and the one used last on this device always stay visible. No own points → the whole list as before.
+- 2. Even list: one column of equal 60 px rows, scrolling stops on whole rows (scroll-snap), no tile is cut. The login button is sticky at the bottom of the screen on tablet/PC when the page is taller than the screen.
+- 3. Pappa: date and clock white (were mint green), red button shadow and red hover (hover was green), tab title «Pappa Pizza — …», tab icon, home-screen icon/manifest and browser bar colour follow the chosen Pappa point.
+- 4. Shorter form: the 🔒 text moved to the foot of abi.php (ET/RU/EN), «Jäta see seade meelde» is one plain tick line (still on by default), the two help buttons are two plain links in one row («Köögi juhend», «Kui midagi ei tööta»).
+- Login itself, passwords, remember-device and the posted fields are unchanged.
 ## 18.84.0 — 2026-12-13 (Чек: пакет из шести от 30.11)
 Owner 13.12 picked «Чек» (the six-item receipt pack offered 30.11 with 18.32). Only `assets/print-v169.js` (`html()`), the same HTML goes to Chrome, the print hub and the Windows agent.
 - (1) Plain cheese is not printed: already true since 18.35 (`pp178Parse` skips regular/tavaline), only real swaps (mozzarella, vegan…) stay under VAHETUS. No change.
