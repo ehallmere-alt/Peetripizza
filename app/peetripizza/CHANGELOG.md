@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.79.0 — 2026-12-13 (Robinsoni OS без «Kuu eesmärk»)
+Owner 13.12: «Kuu eesmark не надо». Base: 18.78.0.
+- `omanik.php`: the «Kuu eesmärk» panel on Täna and the per-pizzeria «Kuu eesmärk … €» field in Seaded are gone, the save action too. Saved goals file (`private_data/owner-goals-v1871.json`) is left alone and simply not read; helpers in `auth/owner-v1871.php` stay (unused).
+
 ## 18.78.0 — 2026-12-13 (предзаказ: одна строка «alusta»)
 Owner (photo of a pre-order card: «alusta 12:45» and «Alusta 13:25»): «Зачем там две alusta». Base: 18.77.0.
 - `ui-v1912.js` (18.12) guessed the start as due time − current Valmistamisaeg (13:45 − 20 min = 13:25). Pre-orders since 18.55 carry their own start time and ops-v1728 already shows «alusta 12:45». ui-v1912 now skips (and removes) its guess when the card already says «alusta»; it still helps old pre-orders without a start time.

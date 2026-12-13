@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.78.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.79.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'f140fe6611dcf74ab6c73506a86eda381161b6bcb6faa6ff032f396d7c7409c1',
+    'CHANGELOG.md' => '271e5c19f4453df62fb16983db8a3f11c5c78a1e2ce97535b01c0c95013cc9f1',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -413,7 +413,7 @@ return [
     'auth/setup-v1865.php' => 'f3925d35a9fd96eb6a2684ddf910a2541c87e8895b4a437463be8ecec1fcf068',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '10d210e5e1f5c781062fa71eb880df3a98c63c9dfa1d633d9a97d6ebcc96aa68',
+    'dashboard.php' => '8c51d678db06bf290f76ec325683e3464a7945fc03134a1c7f1372803f248031',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '3b088579ef905085ec21a51ac434029a2ba03e335ab08bc356ca692cc23c1632',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
@@ -423,7 +423,7 @@ return [
     'juhend.php' => 'a89be595529535c0804ace6f9610842964276757aa5b2246271efdd0c58a5bc7',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'omanik.php' => '766508ee2eb9d8bc222a938c82ed9d181b2eb73fdb1544fe045881528b3711e0',
+    'omanik.php' => 'a9a3b0e84070834414f612c8d9a2610e15b3b52d15c0797dca3aee638be33ff8',
     'print-agent/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
     'print-agent/agent.ps1' => '48c28ef4a4a48939256f30420ab518693f5adb46893545c482dbe599bcd05efc',
     'print-agent/setup.ps1' => '444387618b82fc7d99a23f2324255d542a31a8e1c7e186866eecc1ffd327c945',

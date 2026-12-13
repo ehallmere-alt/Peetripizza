@@ -77,13 +77,11 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
         $code=pp1847_save_overrides($o)?'many':'';}
     header('Location: omanik.php?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
 }
-// v18.71 (2): one pizzeria's site switches to all others (never Wolt kuller); (6): month goal per pizzeria
-if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['copy-switches','goal'],true)){
+// v18.71 (2): one pizzeria's site switches to all others (never Wolt kuller). v18.79: month goal removed (owner).
+if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='copy-switches'){
     $id=(int)($_POST['id']??0);$all=array_map(static fn($l)=>(int)$l['id'],pp_locations());$code='';
     if($id>0&&in_array($id,$all,true)){
-        if($_POST['action']==='copy-switches'){pp1871_copy_switches($id,$all);$code='copied';}
-        else{$c=pp1871_parse_eur((string)($_POST['goal']??''));
-            if($c===null)$code='goalbad';else{$g=pp1871_goals();if($c>0)$g[$id]=$c;else unset($g[$id]);$code=pp1871_goals_save($g)?'goal':'';}}
+        pp1871_copy_switches($id,$all);$code='copied';
     }
     header('Location: omanik.php?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#p'.$id,true,303);exit;
 }
@@ -280,17 +278,7 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
   <?php $low7=[];foreach($ids as $id)$low7[$id]=pp1861_ratings($id);$low7=pp1869_low_ratings($low7,$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK);
   if($low7): ?><p class="lowlink69"><a href="?v=aruanne#halvad"><b><?= count($low7) ?></b> <?= count($low7)===1?'halb hinne':'halba hinnet' ?> 7 päevaga (alla 4 ★). Vaata →</a></p><?php endif; ?>
 
-  <?php // v18.71 (6): month goals
-   $goals=pp1871_goals();$mFrom=$nowT->format('Y-m-01');$dim=(int)$nowT->format('t');$dom=(int)$nowT->format('j');$pace=(int)round($dom*100/$dim);
-   $gRows=[];foreach($ids as $id)if(isset($goals[$id])){$m=pp1861_sum($pts[$id]['days'],$mFrom,$tomorrowK)['m'];$gRows[$id]=[$m,$goals[$id]];}
-   if($gRows): ?>
-  <section class="panel wide goals71" aria-label="Kuu eesmärgid">
-   <header><h2>Kuu eesmärk</h2><p><?= $e(ucfirst($months[(int)$nowT->format('n')])) ?>: täna peaks olema tehtud umbes <?= $pace ?>%</p></header>
-   <ul class="gl71"><?php foreach($gRows as $id=>[$m,$g]): $pc=(int)floor($m*100/$g); ?>
-    <li class="<?= $pc>=$pace?'ok':'behind' ?>"><span class="nm"><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></span><?= pp1861_hbar(min(100,$pc),$pc>=$pace?'':'warn') ?><b><?= $pc ?>%</b><small><?= $e(pp1861_eur($m,true)) ?> / <?= $e(pp1861_eur($g,true)) ?></small></li>
-   <?php endforeach; ?></ul>
-  </section>
-  <?php endif; ?>
+  <?php // v18.79 owner 13.12: «Kuu eesmärk не надо» — month goal removed (Täna and Seaded) ?>
 
   <?php // v18.71 (3): dough for the next two delivery days
    $dDays=pp1871_dough_days($nowT,2); ?>
@@ -540,7 +528,6 @@ $tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','pitseeriad'=>'Seaded'];
     </ul>
     <div class="tools71">
      <?php if(count($conf)>1): ?><details class="act copy71"><summary>Kopeeri need lülitid teistele</summary><p>Teised pitseeriad saavad samad 4 lülitit (Tellimused saidile, Ooteaeg saidile, Taigen Peetrile, Boonused). Wolt kuller jääb igaühel endiseks, sest see kutsub päris kulleri.</p><form method="post"><?= $hid('copy-switches',$id) ?><button type="submit" class="primary">Jah, kopeeri <?= count($conf)-1 ?> pitseeriale</button></form></details><?php endif; ?>
-     <?php $gl=pp1871_goals()[$id]??0; ?><form method="post" class="goal71"><?= $hid('goal',$id) ?><label for="g<?= $id ?>">Kuu eesmärk</label><input id="g<?= $id ?>" name="goal" inputmode="decimal" maxlength="12" placeholder="nt 15000" value="<?= $gl?$e(number_format($gl/100,0,',',' ')):'' ?>"><span>€</span><button type="submit">Salvesta</button></form>
     </div>
     <?php $su=pp1865_status($id);$lk=pp1865_link($id);$labels=['tablet'=>'Tahvel','home'=>'Avakuval','printer'=>$su['noprinter']?'Printerit pole':'Printer','test'=>'Proovitšekk','sound'=>'Heli']; ?>
     <div class="pp1865-own<?= $su['done']?' done':'' ?>">
