@@ -98,8 +98,10 @@ if($changed){
 $tz=new DateTimeZone('Europe/Tallinn');
 $dayOf=static fn(int $ms)=>(new DateTimeImmutable('@'.intdiv($ms,1000)))->setTimezone($tz)->format('Y-m-d');
 $fresh=[];
-foreach($orders as $r){
- if(!is_array($r))continue;$start=(int)($r['c']??$r['a']??0);if($start<=0)continue;
+// v18.81: orders cancelled on the site or refused by the kitchen are not sales (they were synced while still new).
+$pp1881_x=[];try{require_once dirname(__DIR__).'/auth/owner-v1881.php';$pp1881_x=pp1881_cancelled_ids($id);}catch(Throwable $e){$pp1881_x=[];}
+foreach($orders as $pp1881_oid=>$r){
+ if(!is_array($r)||isset($pp1881_x[$pp1881_oid]))continue;$start=(int)($r['c']??$r['a']??0);if($start<=0)continue;
  $d=$dayOf($start);$x=$fresh[$d]??['n'=>0,'m'=>0,'mn'=>0,'p'=>0,'late'=>0,'dl'=>0,'ps'=>0,'pn'=>0,'ts'=>0,'tn'=>0,'h'=>array_fill(0,24,0),'s'=>['k'=>0,'d'=>0,'h'=>0],'z'=>[]];
  $x['n']++;$x['h'][(int)(new DateTimeImmutable('@'.intdiv($start,1000)))->setTimezone($tz)->format('G')]++;
  if(isset($r['m'])){$x['m']+=(int)$r['m'];$x['mn']++;}

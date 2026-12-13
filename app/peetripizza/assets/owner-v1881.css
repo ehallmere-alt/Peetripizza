@@ -1,0 +1,124 @@
+/* Peetri Pizza v18.81 — Robinsoni OS: «Tühistatud tellimused», «Kodulehel kinni või otsas», «Excel raamatupidajale».
+   Same quiet panels as v18.61/18.69. No blinking, no animation. */
+.pbtn81{display:flex;flex-wrap:wrap;gap:10px}
+.xlbtn81{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
+.kpis81{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.kpis81>div{background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.kpis81 span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.kpis81 b{display:block;font-size:22px;font-weight:800;line-height:1.2;margin:2px 0}
+.kpis81 small{display:block;font-size:12px;color:var(--mut)}
+.x81 .kpis81>div:nth-child(2) b{color:var(--bad)}
+.xl81list{list-style:none;margin:12px 0 0;padding:0}
+.xl81list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-top:1px solid #edf1ee}
+.xl81list .when{color:var(--mut);min-width:86px}
+.xl81list .who{color:var(--mut)}
+.xl81list .r81{margin-left:auto;display:inline-flex;align-items:baseline;gap:10px}
+.xl81list b{font-weight:750}
+.xl81list .w81{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eef2ee;color:var(--mut)}
+.xl81list .w81.k{background:#fbeceb;color:var(--bad)}
+.xl81list .rc{flex:1 0 100%;order:9;margin:2px 0 0;color:var(--ink)}
+.off81i{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.off81i small{color:var(--mut)}
+@media (max-width:720px){.kpis81{grid-template-columns:repeat(2,minmax(0,1fr))}.xl81list .r81{margin-left:0}}
+@media print{.xl81,.xlbtn81{display:none}}
+
+/* ---------- v18.81 design (owner «Го все») ---------- */
+/* tabs: icon + word; on a phone they sit at the bottom under the thumb */
+.pp1861-owner .tabs a{gap:8px}
+.pp1861-owner .tabs a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:720px){
+ body.pp1861-owner:not(.locked){padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .pp1861-owner .band .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--forest);border-top:1px solid #0a2c1e;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .pp1861-owner .band .tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;border-radius:12px;font-size:13px}
+ .pp1861-owner .band .tabs a svg{width:24px;height:24px}
+ .pp1861-owner .band .tabs a[aria-current]{background:var(--forest2);color:#fff}
+ .pp1861-owner .band .title{padding-bottom:14px}
+}
+@media print{.pp1861-owner .band .tabs{display:none}}
+
+/* Täna: folded parts under «Veel» */
+.pp1861-owner .sect.more81{margin-top:26px}
+.pp1861-owner details.fold81>summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.pp1861-owner details.fold81>summary h2{margin:0}
+.pp1861-owner details.fold81>summary span{color:var(--mut);font-size:14px}
+.pp1861-owner details.fold81 .seg69{margin:0 0 12px}
+
+/* Aruanne: Raha / Kliendid / Köök */
+.sub81{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.sub81 a{padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.sub81 a[aria-current]{color:var(--ink);border-bottom-color:var(--g)}
+
+/* Seaded: one row per pizzeria, opens on tap */
+.pp1861-owner .setlist{grid-template-columns:1fr;gap:10px}
+.set.s81{padding:0;border-top-width:0;border-left:6px solid var(--g1)}
+.set.s81.b-pappa{border-left-color:var(--pappa)}
+.set.s81>details>summary.row81{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 18px;min-height:60px}
+.set.s81>details>summary.row81::-webkit-details-marker{display:none}
+.row81 .nm81{display:flex;align-items:center;gap:10px;font-size:19px;min-width:0}
+.row81 .st81{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;font-size:13.5px}
+.row81 .st81 span{background:#f1f4f1;color:var(--mut);border-radius:999px;padding:3px 10px;font-weight:650}
+.row81 .st81 span.on{background:#e3f3ea;color:var(--ok)}
+.row81 .chev81{width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 4px;flex:none}
+.set.s81>details[open]>summary .chev81{transform:rotate(-135deg);margin-bottom:-4px}
+.set.s81>details[open]>summary{border-bottom:1px solid #edf1ee}
+.set.s81>details>*:not(summary){margin-left:18px;margin-right:18px}
+.set.s81>details>header{margin-top:12px}
+.set.s81>details>header .who{display:none}
+.set.s81>details>footer.acts{padding-bottom:16px}
+@media (max-width:560px){.row81 .st81{margin-left:0}.set.s81>details>*:not(summary){margin-left:12px;margin-right:12px}}
+.pp1861-owner .hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp1861-owner .hero .facts dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+@media (max-width:560px){
+ .pp1861-owner .pbar69 .periods{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ .pp1861-owner .pbar69 .periods a{padding:8px 2px;font-size:13.5px;text-align:center;justify-content:center;min-height:44px}
+ .pbtn81{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px;margin-bottom:14px}
+ .pp1861-owner .pbar69 .periods{margin-bottom:10px}
+ .pbtn81 a{font-size:13.5px;padding:8px 10px;justify-content:center;text-align:center}
+ .pbtn81 a svg{display:none}
+ .sub81{display:grid;grid-template-columns:repeat(3,1fr)}
+ .sub81 a{justify-content:center}
+}
+
+/* ---------- v18.81 functions (owner «Можно все») ---------- */
+.k81 .grid81{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.k81 .h3{margin:0 0 8px;font-size:17px}
+.f81{display:grid;gap:6px;margin-top:10px}
+.f81 label{font-weight:650;font-size:14px;color:var(--mut)}
+.f81 textarea,.f81 input,.f81 select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:#fff;width:100%}
+.f81 .primary{justify-self:start;margin-top:4px}
+.to81{border:0;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.to81 legend{font-weight:650;font-size:14px;color:var(--mut);padding:0;margin-bottom:4px}
+.to81 label{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;min-height:40px}
+.f81 .to81 input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--g)}
+.cur81{background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cur81>p,.cur81t{margin:0 0 6px;font-weight:700;font-size:16px}
+.cur81t small{font-weight:500;color:var(--mut)}
+.ghost81{background:transparent;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;color:var(--mut);font-weight:650;cursor:pointer}
+.who81{list-style:none;margin:6px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.who81 li{background:#fbf0dc;color:#8a5a12;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:650}
+.who81 li.on{background:#e3f3ea;color:var(--ok)}
+.who81 small{font-weight:500;margin-left:6px}
+.tasks81{list-style:none;margin:0;padding:0}
+.tasks81>li{padding:10px 0;border-top:1px solid #edf1ee}
+.tt81{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tt81 form{margin-left:auto}
+.due81{font-size:13px;font-weight:700;background:#eef2ee;border-radius:999px;padding:2px 9px;color:var(--mut)}
+.hrs81 .today81{background:#eef7f1;font-weight:750}
+.hrs81 .off81h{color:var(--bad)}
+.dn81{color:var(--mut);font-style:italic}
+.dn81list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.dn81list .when{color:var(--mut);margin-right:6px}
+.dnf81{margin-top:10px}
+.dnf81 form{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.dnf81 input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.dnf81 input[name="text"]{flex:1;min-width:200px}
+.dnf81 small{color:var(--mut)}
+svg.cols .note81{fill:#c08a2e}
+.dn81a4{font-weight:500;color:#555}
+.slowgrid81{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px 24px}
+.slowgrid81 h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center}
+.low81{margin:0;padding-left:22px}
+.low81 li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.low81 b{font-weight:750}
+.miss81{margin:8px 0 0;font-size:14px;color:var(--mut)}
+@media (max-width:720px){.k81 .grid81{grid-template-columns:1fr}}

@@ -1,0 +1,14 @@
+/* Peetri Pizza v18.81 — owner notice / tasks strip on the kitchen screen: first thing in <main>, in the page flow (never over
+   an order button). Fallback when <main> is missing: fixed at the bottom. Quiet, no motion. */
+.pp1881-msg{position:relative;margin:12px 0 4px;background:#fff;color:#13241b;border:1px solid #cfdad2;border-left:6px solid #1f7a4f;border-radius:14px;padding:10px 14px 12px;font:15px/1.4 Inter,"Segoe UI",Roboto,system-ui,sans-serif}
+.pp1881-msg.float{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9000;width:min(560px,calc(100vw - 24px));margin:0}
+.pp1881-msg .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pp1881-msg .h b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#1f7a4f}
+.pp1881-msg .n,.pp1881-msg .t{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #edf1ee}
+.pp1881-msg .h+.n,.pp1881-msg .h+.t{border-top:0}
+.pp1881-msg p{margin:0;flex:1;font-size:17px;font-weight:650}
+.pp1881-msg .k{font-size:12px;font-weight:800;color:#8a5a12;background:#fbf0dc;border-radius:999px;padding:2px 8px;vertical-align:2px}
+.pp1881-msg button{font:inherit;font-weight:750;border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer}
+.pp1881-msg .ok{background:#1f7a4f;color:#fff;border:0}
+.pp1881-msg .later{background:transparent;border:0;color:#5b6b61;min-height:36px;padding:4px 8px}
+@media print{.pp1881-msg{display:none}}

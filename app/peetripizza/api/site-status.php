@@ -64,6 +64,8 @@ $status=pp176_cache($dir.'/site-status-'.$id.'.json',60,static function()use($id
     }
     if(!is_array($p))return null;
     $ints=static fn($v)=>is_array($v)?array_values(array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
+    // v18.81: Robinsoni OS counts how long the pizzeria / a product was off on the site. Never breaks this view.
+    try { require_once dirname(__DIR__).'/auth/owner-v1881.php'; pp1881_siteoff_sample($id,!empty($p['is_temporarily_closed']),$ints($p['missingToppingIds']??null),$ints($p['missingSimpleProductIds']??null),is_array($p['opening_hours']??null)?$p['opening_hours']:[]); } catch (Throwable $e) {}
     return ['wait'=>isset($p['wait_time_minutes'])?(int)$p['wait_time_minutes']:null,'closed'=>!empty($p['is_temporarily_closed']),
         'hours'=>is_array($p['opening_hours']??null)?$p['opening_hours']:[],'toppings'=>$ints($p['missingToppingIds']??null),'products'=>$ints($p['missingSimpleProductIds']??null),
         'name'=>is_string($p['name']??null)?substr($p['name'],0,80):''];
@@ -100,10 +102,12 @@ $named=static function(array $ids,string $key)use($catalog):array{
     $out=[];foreach($ids as $i){$n=$catalog[$key][(string)$i]??'';if($n==='')continue;$out[]=['id'=>$i,'name'=>$n];} // v18.42 owner: "добавки под номерами" → an item without a name is not shown
     usort($out,static fn($a,$b)=>strcmp($a['name'],$b['name']));return $out;
 };
+$pp1881_mt=$named($status['toppings']??[],'toppings');$pp1881_mp=$named($status['products']??[],'products');
+try { if($pp1881_mt||$pp1881_mp){require_once dirname(__DIR__).'/auth/owner-v1881.php'; pp1881_siteoff_names($id,$pp1881_mt,$pp1881_mp);} } catch (Throwable $e) {}
 // Today's opening hours (1 = Monday ... 7 = Sunday, as the site uses).
 $dow=(int)(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('N');$today=null;
 foreach(($status['hours']??[]) as $h){if(is_array($h)&&in_array($dow,array_map('intval',(array)($h['days']??[])),true)){
     $today=($h['mode']??'')==='range'?sprintf('%02d:00–%02d:00',(int)($h['fromHour']??0),(int)($h['toHour']??0)):'suletud';break;}}
 pp176_reply(200,['ok'=>true,'read_only'=>true,'stale'=>!empty($status['_stale']),'checked_at'=>(int)($status['_at']??time()),
     'wait_time_minutes'=>$status['wait']??null,'temporarily_closed'=>!empty($status['closed']),'today_hours'=>$today,
-    'missing_toppings'=>$named($status['toppings']??[],'toppings'),'missing_products'=>$named($status['products']??[],'products')]);
+    'missing_toppings'=>$pp1881_mt,'missing_products'=>$pp1881_mp]);

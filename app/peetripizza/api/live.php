@@ -52,9 +52,10 @@ try {
  }
  $list=orders_list($json);
  if(count($list)>3000)throw new RuntimeException('too_many_orders');
- $safe=[];$seen=[];$duplicates=0;
+ $safe=[];$seen=[];$duplicates=0;$pp1881_all=[];
  foreach($list as $o)if(is_array($o)){
   $clean=pp150_clean_order($o);
+  $pp1881_all[]=$clean; // v18.81: owner sees cancelled orders and payment types (no customer data)
   if($clean['status']==='cancelled')continue;
   $key=(string)($clean['id']??'');
   if(!preg_match('/^live-[a-f0-9]{24}$/D',$key))continue;
@@ -66,6 +67,8 @@ try {
  try { pp155_capture_live($id,$safe); } catch (Throwable $e) { /* Staff LIVE GET still works if tracking storage fails; share-link creation fails closed. */ }
  // v18.61: keep customer stars (numbers only) for Omaniku keskus. Never breaks LIVE.
  try { require_once dirname(__DIR__).'/auth/owner-v1861.php'; pp1861_ratings_capture((int)$id,$safe); } catch (Throwable $e) { /* owner stats only */ }
+ // v18.81: cancelled orders + payment type per order for Robinsoni OS. Never breaks LIVE.
+ try { require_once dirname(__DIR__).'/auth/owner-v1881.php'; pp1881_capture((int)$id,$pp1881_all); } catch (Throwable $e) { /* owner stats only */ }
  echo json_encode(['ok'=>true,'mode'=>'live','read_only'=>true,'pizzeria'=>['id'=>$id,'name'=>(string)($loc['name']??'')],'orders'=>$safe,'duplicates_ignored'=>$duplicates,'updated_at'=>time()],JSON_UNESCAPED_UNICODE);
 
 } catch(DomainException $e){fail(401,'upstream_session_expired');
