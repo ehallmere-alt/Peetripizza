@@ -10,6 +10,14 @@ Owner 13.12 picked «Чек» (the six-item receipt pack offered 30.11 with 18.3
 - (6) No «* * *» at the end and no empty bottom margin (`@page` bottom 0, no padding): the ticket ends with the last line.
 - Static print only, no animation. MAKSE stays off.
 
+## 18.83.0 — 2026-12-13 (Robinsoni OS: päevapakkumise video)
+Owner 13.12 «Добавим это в omaniku keskus» (the offer clips made for Facebook in the project thread). Base: 18.81.0 (18.82.0 = PR #132, other thread; whichever merges second bumps version/CHANGELOG/manifest).
+- Robinsoni OS → new tab «Video» (`?v=video`, 4th tab, bottom bar on a phone now has 4 columns): a 9:16 offer clip 1080×1920 for Facebook / Instagram.
+  The form: Pealkiri (Lõuna / Nädala / Päeva pakkumine or Lõuna + Nädala), one or more pizzerias (name in the video, address, phone filled from the public peetripizza.ee list, editable), days and time, offer in big letters, up to 2 lines of text, 1–2 prices with SÕ/SP marks, an extra line, pizza photo (7 Peetri photos from peetripizza.ee, own photo from the phone, or none).
+  Live preview on a canvas; «Salvesta video» records it in the browser (MediaRecorder, MP4 where the browser can, else WebM), «Salvesta pilt» saves one PNG frame. 1 pizzeria = 10 s, more = 3 s each + intro and end.
+  Look of the Peetri Facebook posts: yellow, green logo, Montserrat, price in a green pill, phone of the pizzeria in the green band, end card «Telli KOHE» with the phone. Pappa points get the red Pappa look and logo. Motion: short slide-in, slow turn of the pizza; no blinking.
+  The form is kept in the owner's browser (localStorage), so next week only prices change. Nothing is sent anywhere; the server only reads address + phone from peetripizza.ee/api/pizzeria-list (6 h cache `private_data/owner-video-v1883.json`).
+- New files: `auth/owner-video-v1883.php`, `assets/reel-v1883.js`, `assets/reel-v1883.css`, `assets/reel-v1883/` (Montserrat 800/900, green logo, Pappa logo, pizza photos).
 ## 18.82.0 — 2026-12-13 (Valmis: те же иконки и зелёные коды, что в Valmistamisel)
 Owner 13.12: «Иконки сделай в valmis как в valmistamisel».
 - `assets/valmis-v1868.js` (rowHtml/itemHtml): Valmis · üle antud cards use the same line SVG icons as the cards in work instead of 🛍 / 🚗 / 🍽 emoji: KAASA bag, KOHAPEAL fork, KULLERIGA car (label now KULLERIGA like the active card); KASTMED lines get the orange dip bowl, JOOGID lines the blue cup (same paths as ops-v1725 / ops-v1746).

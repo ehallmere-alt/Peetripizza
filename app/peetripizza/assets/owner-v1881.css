@@ -28,7 +28,7 @@
 .pp1861-owner .tabs a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (max-width:720px){
  body.pp1861-owner:not(.locked){padding-bottom:calc(70px + env(safe-area-inset-bottom))}
- .pp1861-owner .band .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--forest);border-top:1px solid #0a2c1e;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .pp1861-owner .band .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--forest);border-top:1px solid #0a2c1e;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
  .pp1861-owner .band .tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;border-radius:12px;font-size:13px}
  .pp1861-owner .band .tabs a svg{width:24px;height:24px}
  .pp1861-owner .band .tabs a[aria-current]{background:var(--forest2);color:#fff}
