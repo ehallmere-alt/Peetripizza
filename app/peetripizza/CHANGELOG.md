@@ -8,6 +8,10 @@ Owner 13.12 «Добавим это в omaniku keskus» (the offer clips made fo
   Look of the Peetri Facebook posts: yellow, green logo, Montserrat, price in a green pill, phone of the pizzeria in the green band, end card «Telli KOHE» with the phone. Pappa points get the red Pappa look and logo. Motion: short slide-in, slow turn of the pizza; no blinking.
   The form is kept in the owner's browser (localStorage), so next week only prices change. Nothing is sent anywhere; the server only reads address + phone from peetripizza.ee/api/pizzeria-list (6 h cache `private_data/owner-video-v1883.json`).
 - New files: `auth/owner-video-v1883.php`, `assets/reel-v1883.js`, `assets/reel-v1883.css`, `assets/reel-v1883/` (Montserrat 800/900, green logo, Pappa logo, pizza photos).
+## 18.82.0 — 2026-12-13 (Valmis: те же иконки и зелёные коды, что в Valmistamisel)
+Owner 13.12: «Иконки сделай в valmis как в valmistamisel».
+- `assets/valmis-v1868.js` (rowHtml/itemHtml): Valmis · üle antud cards use the same line SVG icons as the cards in work instead of 🛍 / 🚗 / 🍽 emoji: KAASA bag, KOHAPEAL fork, KULLERIGA car (label now KULLERIGA like the active card); KASTMED lines get the orange dip bowl, JOOGID lines the blue cup (same paths as ops-v1725 / ops-v1746).
+- New `assets/valmis-v1882.css` (loaded after look-v1877): the type chip looks like the active card (grey with border; KULLERIGA solid blue, white text). Owner «Go»: pizza code chips (SÕ/VP/GV…) green #1b6b45 like the active card (Pappa: its brown); RULL/TASKU/PASTA stay brown. Look only, static, no animation; nothing else changes.
 
 ## 18.81.0 — 2026-12-13 (Robinsoni OS: tühistatud, Excel raamatupidajale, kodulehel kinni)
 Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.80.0 (18.79.0 = PR #129, 18.80.0 = PR #130 login).
