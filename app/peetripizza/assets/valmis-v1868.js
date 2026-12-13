@@ -131,9 +131,19 @@
    return {code:p.gf&&p.code?'GV':(p.code||''),title:p.codeTitle||'',name:p.name||s,chips,dips};}}catch(_){}
   return {code:'',title:'',name:s.replace(/\s+—.*$/,'').trim(),chips:[],dips:[]};
  }
+ // 18.82 owner 13.12: «Иконки сделай в valmis как в valmistamisel» — the same line icons as the cards in work
+ // (bag / car / fork from ops-v1725, dip bowl / cup from ops-v1746) instead of 🛍 🚗 🍽 emoji.
+ const SV='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+ const ICO={bag:SV+'<path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  car:SV+'<path d="M4 16v-5l2-5h12l2 5v5"/><path d="M3 16h18M5 11h14"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>',
+  dine:SV+'<path d="M7 3v18M5 3v5a2 2 0 0 0 4 0V3"/><path d="M17 21V3c-2 1-3 4-3 8h3"/></svg>',
+  dip:SV+'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1.5 1.5-1.5 1.5-3M13 7c0-1.5 1.5-1.5 1.5-3"/></svg>',
+  cup:SV+'<path d="M6 7h12l-1.4 13.2a1 1 0 0 1-1 .8H8.4a1 1 0 0 1-1-.8z"/><path d="M5 7h14"/><path d="M12 7l2-4h3"/></svg>'};
  function itemHtml([n,q],kind){
   const it=itemParts(n),qty=Math.max(1,Number(q)||1);it.kind=kind||'';
-  return '<div class="pp1870-item'+(it.kind?' pp1872-'+it.kind:'')+(qty>1?' pp1870-multi':'')+'"><b class="pp1870-qty">'+qty+'×</b>'
+  return '<div class="pp1870-item'+(it.kind?' pp1872-'+it.kind:'')+(qty>1?' pp1870-multi':'')+'">'
+   +(it.kind==='sauce'||it.kind==='drink'?'<i class="pp1882-ic">'+ICO[it.kind==='sauce'?'dip':'cup']+'</i>':'')
+   +'<b class="pp1870-qty">'+qty+'×</b>'
    +(it.code?'<span class="pp1870-code'+(it.food?' pp1876-vcode':'')+'" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
    +'<span class="pp1870-name">'+esc(it.name)+'</span>'
    +it.chips.map(([k,t])=>'<em class="pp1870-chip pp1870-'+k+'">'+esc(t)+'</em>').join('')+'</div>';
@@ -159,13 +169,14 @@
  }
  function rowHtml(r){
   const items=Array.isArray(r.items)?r.items:[];
-  const tag=r.serving==='delivery'?'🚗 KULLER':r.serving==='dinein'?'🍽 KOHAPEAL':'🛍 KAASA';
+  const sv=r.serving==='delivery'?'car':r.serving==='dinein'?'dine':'bag';
+  const tag=ICO[sv]+'<span>'+(sv==='car'?'KULLERIGA':sv==='dine'?'KOHAPEAL':'KAASA')+'</span>';
   const pay=payLabel(r.payment),n=items.reduce((a,[,q])=>a+Math.max(1,Number(q)||1),0);
   const times=[['Saabus',r.created_at],['Valmis',r.ready_at],['Üle antud',r.handed_at]].map(([k,t])=>[k,t?hm(t):'']).filter(([,t])=>t);
   return '<li class="pp1868-row pp1870-card pp1870-'+(r.serving==='delivery'?'delivery':r.serving==='dinein'?'dinein':'takeaway')+'">'
    +'<div class="pp1870-top"><span class="pp1868-time">'+esc(hm(r.handed_at))+'</span>'
    +'<span class="pp1868-who"><b>'+esc(r.name||'Nimi puudub')+'</b> <i>#'+esc(r.number)+'</i></span>'
-   +'<span class="pp1868-tag">'+tag+'</span>'+stars(r.rating)
+   +'<span class="pp1868-tag pp1882-'+sv+'">'+tag+'</span>'+stars(r.rating)
    +'<span class="pp1868-sum">'+money(r.amount)+(pay?'<small>'+esc(pay)+'</small>':'')+'</span></div>'
    +'<div class="pp1870-items">'+(items.length?groupsHtml(items):'<div class="pp1870-item"><span class="pp1870-name">—</span></div>')+'</div>'
    +'<div class="pp1870-foot">'+times.map(([k,t])=>'<span>'+k+' <b>'+esc(t)+'</b></span>').join('')+'<span class="pp1870-count">'+n+' toodet</span></div>'

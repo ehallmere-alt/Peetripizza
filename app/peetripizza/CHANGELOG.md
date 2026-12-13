@@ -1,12 +1,24 @@
 # Changelog
 
-## 18.84.0 — 2026-12-13 (вход: свои точки сверху, кнопка всегда видна, Pappa до конца, форма короче)
-Owner 13.12 picked login items 1–4. Base: 18.81.0 (18.82.0 = PR #132, 18.83.0 = PR #133). New `assets/login-v1884.css` + `login-v1884.js`, loaded last in index.php.
+## 18.85.0 — 2026-12-13 (вход: свои точки сверху, кнопка всегда видна, Pappa до конца, форма короче)
+Owner 13.12 picked login items 1–4. Base: 18.83.0 (18.84.0 = PR #134, чек). New `assets/login-v1884.css` + `login-v1884.js`, loaded last in index.php.
 - 1. Own points first: the points set up on this server (`data-own`) are shown; the site's other pizzerias wait behind «Näita kõiki pitseeriaid (N)». The chosen point and the one used last on this device always stay visible. No own points → the whole list as before.
 - 2. Even list: one column of equal 60 px rows, scrolling stops on whole rows (scroll-snap), no tile is cut. The login button is sticky at the bottom of the screen on tablet/PC when the page is taller than the screen.
 - 3. Pappa: date and clock white (were mint green), red button shadow and red hover (hover was green), tab title «Pappa Pizza — …», tab icon, home-screen icon/manifest and browser bar colour follow the chosen Pappa point.
 - 4. Shorter form: the 🔒 text moved to the foot of abi.php (ET/RU/EN), «Jäta see seade meelde» is one plain tick line (still on by default), the two help buttons are two plain links in one row («Köögi juhend», «Kui midagi ei tööta»).
 - Login itself, passwords, remember-device and the posted fields are unchanged.
+## 18.83.0 — 2026-12-13 (Robinsoni OS: päevapakkumise video)
+Owner 13.12 «Добавим это в omaniku keskus» (the offer clips made for Facebook in the project thread). Base: 18.81.0 (18.82.0 = PR #132, other thread; whichever merges second bumps version/CHANGELOG/manifest).
+- Robinsoni OS → new tab «Video» (`?v=video`, 4th tab, bottom bar on a phone now has 4 columns): a 9:16 offer clip 1080×1920 for Facebook / Instagram.
+  The form: Pealkiri (Lõuna / Nädala / Päeva pakkumine or Lõuna + Nädala), one or more pizzerias (name in the video, address, phone filled from the public peetripizza.ee list, editable), days and time, offer in big letters, up to 2 lines of text, 1–2 prices with SÕ/SP marks, an extra line, pizza photo (7 Peetri photos from peetripizza.ee, own photo from the phone, or none).
+  Live preview on a canvas; «Salvesta video» records it in the browser (MediaRecorder, MP4 where the browser can, else WebM), «Salvesta pilt» saves one PNG frame. 1 pizzeria = 10 s, more = 3 s each + intro and end.
+  Look of the Peetri Facebook posts: yellow, green logo, Montserrat, price in a green pill, phone of the pizzeria in the green band, end card «Telli KOHE» with the phone. Pappa points get the red Pappa look and logo. Motion: short slide-in, slow turn of the pizza; no blinking.
+  The form is kept in the owner's browser (localStorage), so next week only prices change. Nothing is sent anywhere; the server only reads address + phone from peetripizza.ee/api/pizzeria-list (6 h cache `private_data/owner-video-v1883.json`).
+- New files: `auth/owner-video-v1883.php`, `assets/reel-v1883.js`, `assets/reel-v1883.css`, `assets/reel-v1883/` (Montserrat 800/900, green logo, Pappa logo, pizza photos).
+## 18.82.0 — 2026-12-13 (Valmis: те же иконки и зелёные коды, что в Valmistamisel)
+Owner 13.12: «Иконки сделай в valmis как в valmistamisel».
+- `assets/valmis-v1868.js` (rowHtml/itemHtml): Valmis · üle antud cards use the same line SVG icons as the cards in work instead of 🛍 / 🚗 / 🍽 emoji: KAASA bag, KOHAPEAL fork, KULLERIGA car (label now KULLERIGA like the active card); KASTMED lines get the orange dip bowl, JOOGID lines the blue cup (same paths as ops-v1725 / ops-v1746).
+- New `assets/valmis-v1882.css` (loaded after look-v1877): the type chip looks like the active card (grey with border; KULLERIGA solid blue, white text). Owner «Go»: pizza code chips (SÕ/VP/GV…) green #1b6b45 like the active card (Pappa: its brown); RULL/TASKU/PASTA stay brown. Look only, static, no animation; nothing else changes.
 
 ## 18.81.0 — 2026-12-13 (Robinsoni OS: tühistatud, Excel raamatupidajale, kodulehel kinni)
 Owner 13.12 picked 3, 5, 6 of the owner pack. Base: 18.80.0 (18.79.0 = PR #129, 18.80.0 = PR #130 login).

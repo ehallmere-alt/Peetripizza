@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.84 — login (owner 13.12, items 1 and 3). Only the look; nothing is sent anywhere.
+/* Peetri Pizza v18.85 — login (owner 13.12, items 1 and 3). Only the look; nothing is sent anywhere.
  * 1. The points set up on this server come first; the site's other pizzerias wait behind «Näita kõiki pitseeriaid».
  *    The chosen point and the one used last on this device always stay visible.
  * 3. A Pappa Pizza point chosen: tab title, tab icon, home-screen icon and the browser bar colour are Pappa's too. */
