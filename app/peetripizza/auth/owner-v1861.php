@@ -164,7 +164,8 @@ function pp1861_race_svg(array $today,array $before,int $nowHour,string $beforeL
 /**
  * Revenue per day as columns. $series = ['peetri'=>[day=>cents], 'pappa'=>[...]] stacked in fixed order with a 2px gap.
  */
-function pp1861_days_svg(array $daysList,array $series,array $names): string {
+/** v18.81: $notes = [Y-m-d => owner's day note] → a small marker over that day and the note in the tooltip. */
+function pp1861_days_svg(array $daysList,array $series,array $names,array $notes=[]): string {
     $n=count($daysList);if(!$n)return '';
     $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
     $max=pp1861_nice(max(1,max($tot))/100)*100;
@@ -185,6 +186,7 @@ function pp1861_days_svg(array $daysList,array $series,array $names): string {
         if($i%$step===0||$i===$n-1)$o.='<text class="tick" x="'.round($cx,1).'" y="'.($H-8).'" text-anchor="middle">'.($n<=8?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
         if($d===$best&&$tot[$d]>0)$o.='<text class="lbl" x="'.round($cx,1).'" y="'.round($y($tot[$d])-6,1).'" text-anchor="middle">'.pp1861_e(pp1861_eur($tot[$d],true)).'</text>';
         $tip=PP1861_WD_LONG[(int)$dt->format('N')].' '.$dt->format('j.n').': '.pp1861_eur($tot[$d]);
+        if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.round($cx-6,1).' '.($t-14).' h12 l-6 8 z"/>';$tip.=' · „'.$notes[$d].'”';}
         if(count($series)>1)foreach($series as $k=>$v)$tip.=', '.($names[$k]??$k).' '.pp1861_eur((int)($v[$d]??0));
         $o.='<rect class="hit" x="'.round($l+$slot*$i,1).'" y="'.$t.'" width="'.round($slot,1).'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';
     }
