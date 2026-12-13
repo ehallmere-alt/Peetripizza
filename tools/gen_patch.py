@@ -5,7 +5,7 @@ Modified files -> unique (old,new) replacement pairs; new files -> full content.
 Every result is verified by sha256 before anything is written; backup + checks + auto-restore."""
 import sys,os,hashlib,base64,difflib,json
 base,new,fv,tv,out=sys.argv[1:6];files=sys.argv[6:]
-BIN=('.png','.ico','.jpg','.jpeg','.webp')
+BIN=('.png','.ico','.jpg','.jpeg','.webp','.gif','.woff2','.woff','.ttf','.otf','.mp4','.webm','.mp3','.wav','.pdf')
 def rd(p):
     if not os.path.exists(p):return None
     raw=open(p,'rb').read()
