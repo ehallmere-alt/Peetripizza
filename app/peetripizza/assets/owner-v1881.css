@@ -21,3 +21,60 @@
 .off81i small{color:var(--mut)}
 @media (max-width:720px){.kpis81{grid-template-columns:repeat(2,minmax(0,1fr))}.xl81list .r81{margin-left:0}}
 @media print{.xl81,.xlbtn81{display:none}}
+
+/* ---------- v18.81 design (owner «Го все») ---------- */
+/* tabs: icon + word; on a phone they sit at the bottom under the thumb */
+.pp1861-owner .tabs a{gap:8px}
+.pp1861-owner .tabs a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:720px){
+ body.pp1861-owner:not(.locked){padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .pp1861-owner .band .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--forest);border-top:1px solid #0a2c1e;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .pp1861-owner .band .tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;border-radius:12px;font-size:13px}
+ .pp1861-owner .band .tabs a svg{width:24px;height:24px}
+ .pp1861-owner .band .tabs a[aria-current]{background:var(--forest2);color:#fff}
+ .pp1861-owner .band .title{padding-bottom:14px}
+}
+@media print{.pp1861-owner .band .tabs{display:none}}
+
+/* Täna: folded parts under «Veel» */
+.pp1861-owner .sect.more81{margin-top:26px}
+.pp1861-owner details.fold81>summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.pp1861-owner details.fold81>summary h2{margin:0}
+.pp1861-owner details.fold81>summary span{color:var(--mut);font-size:14px}
+.pp1861-owner details.fold81 .seg69{margin:0 0 12px}
+
+/* Aruanne: Raha / Kliendid / Köök */
+.sub81{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.sub81 a{padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.sub81 a[aria-current]{color:var(--ink);border-bottom-color:var(--g)}
+
+/* Seaded: one row per pizzeria, opens on tap */
+.pp1861-owner .setlist{grid-template-columns:1fr;gap:10px}
+.set.s81{padding:0;border-top-width:0;border-left:6px solid var(--g1)}
+.set.s81.b-pappa{border-left-color:var(--pappa)}
+.set.s81>details>summary.row81{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 18px;min-height:60px}
+.set.s81>details>summary.row81::-webkit-details-marker{display:none}
+.row81 .nm81{display:flex;align-items:center;gap:10px;font-size:19px;min-width:0}
+.row81 .st81{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;font-size:13.5px}
+.row81 .st81 span{background:#f1f4f1;color:var(--mut);border-radius:999px;padding:3px 10px;font-weight:650}
+.row81 .st81 span.on{background:#e3f3ea;color:var(--ok)}
+.row81 .chev81{width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 4px;flex:none}
+.set.s81>details[open]>summary .chev81{transform:rotate(-135deg);margin-bottom:-4px}
+.set.s81>details[open]>summary{border-bottom:1px solid #edf1ee}
+.set.s81>details>*:not(summary){margin-left:18px;margin-right:18px}
+.set.s81>details>header{margin-top:12px}
+.set.s81>details>header .who{display:none}
+.set.s81>details>footer.acts{padding-bottom:16px}
+@media (max-width:560px){.row81 .st81{margin-left:0}.set.s81>details>*:not(summary){margin-left:12px;margin-right:12px}}
+.pp1861-owner .hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp1861-owner .hero .facts dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+@media (max-width:560px){
+ .pp1861-owner .pbar69 .periods{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ .pp1861-owner .pbar69 .periods a{padding:8px 2px;font-size:13.5px;text-align:center;justify-content:center;min-height:44px}
+ .pbtn81{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px;margin-bottom:14px}
+ .pp1861-owner .pbar69 .periods{margin-bottom:10px}
+ .pbtn81 a{font-size:13.5px;padding:8px 10px;justify-content:center;text-align:center}
+ .pbtn81 a svg{display:none}
+ .sub81{display:grid;grid-template-columns:repeat(3,1fr)}
+ .sub81 a{justify-content:center}
+}

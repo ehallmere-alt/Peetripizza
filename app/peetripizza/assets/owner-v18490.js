@@ -13,7 +13,11 @@
    const doc=new DOMParser().parseFromString(await r.text(),'text/html');
    const fresh=doc.getElementById('pp18490-live');
    if(!fresh){location.reload();return;}
+   // v18.81: folded parts (Pitseeriad kõrvuti, Tainas, Kodulehel otsas) stay open/closed as the owner left them
+   const opened=new Set(Array.from(box.querySelectorAll('details[id]')).filter(d=>d.open).map(d=>d.id));
+   const closed=new Set(Array.from(box.querySelectorAll('details[id]')).filter(d=>!d.open).map(d=>d.id));
    box.replaceChildren(...Array.from(fresh.childNodes).map(n=>document.importNode(n,true)));
+   box.querySelectorAll('details[id]').forEach(d=>{if(opened.has(d.id))d.open=true;else if(closed.has(d.id))d.open=false;});
    last=Date.now();
   }catch(_){/* offline: keep the last numbers, try again next minute */}
   finally{busy=false;}

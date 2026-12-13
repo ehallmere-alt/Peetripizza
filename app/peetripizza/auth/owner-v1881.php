@@ -284,3 +284,13 @@ function pp1881_csv(array $pts,callable $nameOf,string $mFrom,string $mTo): stri
     }
     return $out;
 }
+
+/* ---------- v18.81 design ---------- */
+/** Whole euros for overviews: 38 329 € (cents stay in tables, A4 month and Excel). */
+function pp1881_eur0(int|float $cents): string {return number_format(round($cents/100),0,',',' ').' €';}
+/** Line icons for the three tabs (bottom bar on a phone). Plain SVG, no inline style (page CSP). */
+const PP1881_TAB_ICONS=[
+ 'punktid'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>',
+ 'aruanne'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
+ 'pitseeriad'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+];
