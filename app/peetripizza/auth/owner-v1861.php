@@ -11,6 +11,11 @@ declare(strict_types=1);
  * LIVE (api/live.php) already gets {taste,service,process} 1–5 on finished orders (v18.59). We keep only the numbers per
  * order id and the day: private_data/ratings-<id>.json = {"r":{"live-…":{"d":"2026-12-07","t":5,"s":4,"p":5}}}.
  * No text, no name, no phone. Kept 120 days, max 5000 rows. Written only when something new arrived. */
+/** First word of the customer's name only (owner 14.12 «не видно кто написал»), max 20 letters. Never phone/address/email. */
+function pp1895_first_name(string $full): string {
+    $full=trim(preg_replace('/\s+/u',' ',$full)??'');if($full===''||str_contains($full,'@')||preg_match('/\d{3}/',$full))return '';
+    $w=explode(' ',$full)[0];return mb_substr(preg_replace('/[^\p{L}\-\']/u','',$w)??'',0,20,'UTF-8');
+}
 function pp1861_ratings_file(int $id): string {return dirname(__DIR__).'/private_data/ratings-'.$id.'.json';}
 function pp1861_ratings(int $id): array {
     $f=pp1861_ratings_file($id);
@@ -26,6 +31,8 @@ function pp1861_ratings_capture(int $id,array $orders): void {
         $oid=(string)($o['id']??'');if(!preg_match('/^live-[a-f0-9]{24}$/D',$oid))continue;
         $row=['d'=>(new DateTimeImmutable('@'.intdiv((int)($o['created']??time()*1000),1000)))->setTimezone($tz)->format('Y-m-d'),'at'=>(int)($o['created']??0),'n'=>substr((string)($o['number']??''),0,24)];
         $txt=trim((string)($o['ratingText']??''));if($txt!=='')$row['c']=mb_substr($txt,0,400,'UTF-8');
+        // v18.95 (owner «не видно кто написал»): first name only, nothing else about the customer
+        $w=pp1895_first_name((string)($o['customerName']??''));if($w!=='')$row['w']=$w;
         foreach(['taste'=>'t','service'=>'s','process'=>'p'] as $k=>$s){$v=$o['rating'][$k]??null;if(is_numeric($v)&&$v>=1&&$v<=5)$row[$s]=round((float)$v,1);}
         if(isset($row['t'])||isset($row['s'])||isset($row['p']))$new[$oid]=$row;
     }
@@ -170,7 +177,7 @@ function pp1861_days_svg(array $daysList,array $series,array $names,array $notes
     $n=count($daysList);if(!$n)return '';
     $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
     $max=pp1861_nice(max(1,max($tot))/100)*100;
-    $W=900;$H=300;$l=70;$r=10;$t=26;$b=34;$pw=$W-$l-$r;$ph=$H-$t-$b;$slot=$pw/$n;$bw=min(24,max(4,$slot*.62));
+    $W=900;$H=300;$l=70;$r=10;$t=26;$b=34;$pw=$W-$l-$r;$ph=$H-$t-$b;$slot=$pw/$n;$bw=min(64,max(4,$slot*.62)); // v18.95: wider columns when there are few days
     $y=static fn(float $v)=>$t+$ph-$v*$ph/$max;
     $o='<svg class="cols" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive päevade kaupa">';
     for($i=0;$i<=4;$i++){$v=$max*$i/4;$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.pp1861_e(pp1861_eur($v,true)).'</text>';}
@@ -215,7 +222,7 @@ function pp1861_heat_html(array $wh,array $dayCountByWd): string {
 /** A horizontal bar as tiny SVG (the page CSP allows no inline style attributes). $pct 0–100. */
 function pp1861_hbar(float $pct,string $class=''): string {
     $w=max(0.0,min(100.0,$pct));
-    return '<svg class="hb '.$class.'" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="tr" width="100" height="12"/>'.($w>0?'<rect class="fl" width="'.round(max(1.2,$w),1).'" height="12"/>':'').'</svg>';
+    return '<svg class="hb '.$class.'" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="tr" width="100" height="12" rx="6"/>'.($w>0?'<rect class="fl" width="'.round(max(1.2,$w),1).'" height="12" rx="6"/>':'').'</svg>';
 }
 /** 100% split bar (kaasa / kuller / kohapeal) as SVG with a 2px gap. $parts = [class=>[count,label]]. */
 function pp1861_split_svg(array $parts): string {
@@ -229,7 +236,7 @@ function pp1861_split_svg(array $parts): string {
 /** Newest reviews in [from,to): [{d,at,n,avg,t,s,p,c}], those with words first in time order. */
 function pp1861_reviews(array $ratings,string $from,string $to,int $max=10): array {
     $o=[];foreach($ratings as $r){$d=(string)($r['d']??'');if($d<$from||$d>=$to)continue;$v=[];foreach(['t','s','p'] as $k)if(isset($r[$k]))$v[]=(float)$r[$k];if(!$v)continue;
-        $o[]=['d'=>$d,'at'=>(int)($r['at']??0),'n'=>(string)($r['n']??''),'avg'=>round(array_sum($v)/count($v),1),'t'=>$r['t']??null,'s'=>$r['s']??null,'p'=>$r['p']??null,'c'=>(string)($r['c']??'')];}
+        $o[]=['d'=>$d,'at'=>(int)($r['at']??0),'n'=>(string)($r['n']??''),'avg'=>round(array_sum($v)/count($v),1),'t'=>$r['t']??null,'s'=>$r['s']??null,'p'=>$r['p']??null,'c'=>(string)($r['c']??''),'w'=>(string)($r['w']??'')];}
     usort($o,static fn($a,$b)=>[$b['d'],$b['at']]<=>[$a['d'],$a['at']]);
     return array_slice($o,0,$max);
 }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 18.95.0 — 2026-12-14 (Robinsoni OS: профессиональный вид, кто оценил, почему старые данные)
+Owner 14.12 after 18.94 (phone screenshot of «Kodulehel kinni või otsas»): «красиво графики, компактнее текст, kodulehel kinni otsas и Taignas ja pitsad компактнее красивее, иконки, профессионально; на главной старые данные; отметь Peetri и Pappa лого маленькими; оценки — не видно кто написал и что».
+- Old numbers on Täna: the live server showed Kolde Selver 0/6 tablets online, LIVE 5 h old, last order 21 h ago — the kitchen tablet is the only source. Täna now says so on top: «Tänased numbrid pole täielikud. Köögi tahvel pole ühenduses: Kolde Selver (5 h)» while a pizzeria is open and its tablet has not sent for 15 min (`pp1895_stale`).
+- Small Peetri / Pappa logo next to every pizzeria name (rank, compare, cards, reviews, tables): `assets/brand-{peetri,pappa}-v1895.png` instead of the «Pappa» text chip.
+- Line icons in every section title on Täna and Aruanne (`pp1895_ico`, inline SVG).
+- Less text: explanations under titles and footnotes hidden on Täna and Aruanne (data, buttons and forms stay).
+- «Kodulehel kinni või otsas»: only pizzerias that had something, one line each: logo, name, red «Kinni 1 h · ~45 €», yellow «Otsas 61 toodet»; the product list folded behind «Mis oli otsas» as chips.
+- «Tainas ja pitsad»: a card per pizzeria — big «32,9 pitsat / pakk», bar, packages and pizzas with icons; red when clearly below the others.
+- Reviews (Halvad hinded, Viimased hinnangud): score + stars, the customer's first name and order number, pizzeria logo + name + time, the customer's words (or «only stars»), Maitse / Teenindus / Tellimine as chips (low ones red). First name only is now kept with new ratings (`pp1895_first_name`, no phone/address/email); older ratings show «Klient». Feedback text: any text inside the site's `feedback` is taken (exact key still unknown).
+- Charts: wider day columns when there are few days, dashed light grid, rounded bars in lists.
+- Phone top line: logo + «Online · time» only.
+- New `auth/os-v1895.php`, `assets/os-v1895.css`, brand PNGs. Changed: `omanik.php`, `auth/owner-v1861.php`, `api/live-normalize-v150.php`.
+
 ## 18.94.0 — 2026-12-14 (Robinsoni OS — отдельная платформа)
 Owner 14.12: «Robinsoni Restoranid сделать отдельной платформой для главных, для статистики и настройки всех точек». Six options offered, owner: «Делаем все».
 - 1 Own address `https://www.crestudio.ee/peetripizza/os/` (new `os/index.php` runs `omanik.php`). Same server, same `private_data`, same one-command update. A direct visit to `omanik.php` (old phone icon, bookmarks, the hidden kitchen menu link) is forwarded to `os/` with its query.
