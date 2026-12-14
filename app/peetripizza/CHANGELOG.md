@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.0.1 — 2026-12-14 (OFFLINE-näidistellimused nagu päris LIVE, juust eesti keeles)
+Owner 14.12: «Демо данные устарели» (kitchen tablet, for showing the app) + «видел soft mozzarella, переведи все начинки и где-то плашки вылезают с текстом».
+- OFFLINE example orders rewritten in today's LIVE shape: full number YYMMDD-N with today's date (old ones showed «1 2 3»), kuller with address and customer note, «− SIBUL», «2X PEPPERONI», «+ JALAPENO», juustuäär, cheese swap «Pehme mozzarella», gluteenivaba, dip and drinks as own lines, Kebabirull (RULL) and Kebabitasku (TASKU). New storage key `pp-demo-showcase-v1901`, so tablets drop the old examples. The kuller example shows its address (card-v1834 reads the OFFLINE example too). Still local only, nothing goes to the site.
+- live-normalize: cheese/sauce values and more toppings English → Estonian (soft mozzarella → Pehme mozzarella, grated → Riivitud mozzarella, vegan → Vegan juust, …).
+- `assets/look-v1901.css`: «Alusta valmistamist» may wrap to two lines in narrow columns (was cut on an upright tablet); chips stay inside the card; 601–900 px the pizzeria name in the header no longer runs under the Ooteaeg button.
+
 ## 18.99.0 — 2026-12-14 (Boonused удобнее: всё в нашем приложении)
 Owner 14.12: bonuses now go through scanapp.org (a free browser QR reader) + the Peetri bonus page; «У нас свой и огонь модифицируем его для удобства» → six options → «Го» (all six).
 - 1: the newest closed till receipt that still has slices to add is picked itself; one big button «Lisa 2 lõiku». No browser confirm window: the first tap turns the button orange «Kinnita: lisa 2 lõiku · tšekk #4811» (5 s), the second tap sends. Right after a change nothing is pre-picked.
