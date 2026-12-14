@@ -146,7 +146,8 @@
    +'<b class="pp1870-qty">'+qty+'×</b>'
    +(it.code?'<span class="pp1870-code'+(it.food?' pp1876-vcode':'')+'" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
    +'<span class="pp1870-name">'+esc(it.name)+'</span>'
-   +it.chips.map(([k,t])=>'<em class="pp1870-chip pp1870-'+k+'">'+esc(t)+'</em>').join('')+'</div>';
+   // 18.88 owner 14.12: «текст выровняй» — the changes sit on their own line, indented under the product name
+   +(it.chips.length?'<span class="pp1888-mods">'+it.chips.map(([k,t])=>'<em class="pp1870-chip pp1870-'+k+'">'+esc(t)+'</em>').join('')+'</span>':'')+'</div>';
  }
  // 18.72 owner 12.12: «дип соуса и напитки сделай отдельной строкой, чтобы не путались с начинками».
  // Pizzas (and kebab etc.) first; then KASTMED (dips) and JOOGID (drinks), each under its own label, like the active card.
@@ -174,12 +175,15 @@
   const pay=payLabel(r.payment),n=items.reduce((a,[,q])=>a+Math.max(1,Number(q)||1),0);
   const times=[['Saabus',r.created_at],['Valmis',r.ready_at],['Üle antud',r.handed_at]].map(([k,t])=>[k,t?hm(t):'']).filter(([,t])=>t);
   return '<li class="pp1868-row pp1870-card pp1870-'+(r.serving==='delivery'?'delivery':r.serving==='dinein'?'dinein':'takeaway')+'">'
-   +'<div class="pp1870-top"><span class="pp1868-time">'+esc(hm(r.handed_at))+'</span>'
-   +'<span class="pp1868-who"><b>'+esc(r.name||'Nimi puudub')+'</b> <i>#'+esc(r.number)+'</i></span>'
-   +'<span class="pp1868-tag pp1882-'+sv+'">'+tag+'</span>'+stars(r.rating)
-   +'<span class="pp1868-sum">'+money(r.amount)+(pay?'<small>'+esc(pay)+'</small>':'')+'</span></div>'
+   // 18.88 owner 14.12: «Организуй текст чтобы понятно было, текст выровняй». Head: time + KAASA/KULLERIGA on the left,
+   // sum + how paid on the right, name #number (★) on its own line. Foot: four even columns, label over value.
+   +'<div class="pp1870-top pp1888-top"><span class="pp1868-time">'+esc(hm(r.handed_at))+'</span>'
+   +'<span class="pp1868-tag pp1882-'+sv+'">'+tag+'</span>'
+   +'<span class="pp1868-sum">'+money(r.amount)+(pay?'<small>'+esc(pay)+'</small>':'')+'</span>'
+   +'<span class="pp1868-who"><b>'+esc(r.name||'Nimi puudub')+'</b> <i>#'+esc(r.number)+'</i>'+stars(r.rating)+'</span></div>'
    +'<div class="pp1870-items">'+(items.length?groupsHtml(items):'<div class="pp1870-item"><span class="pp1870-name">—</span></div>')+'</div>'
-   +'<div class="pp1870-foot">'+times.map(([k,t])=>'<span>'+k+' <b>'+esc(t)+'</b></span>').join('')+'<span class="pp1870-count">'+n+' toodet</span></div>'
+   +'<div class="pp1870-foot pp1888-foot">'+times.map(([k,t])=>'<span><small>'+k+'</small> <b>'+esc(t)+'</b></span>').join('')
+   +'<span class="pp1870-count"><small>Kokku</small> <b>'+n+' toodet</b></span></div>'
    +'</li>';
  }
  function ensureBox(){
@@ -225,5 +229,5 @@
  window.addEventListener('pp150:live-synced',()=>{placeWaiting();schedule();});
  window.addEventListener('pp150:live-stopped',()=>{lastHtml='';schedule();});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{placeWaiting();init();});else{placeWaiting();init();}
- window.PP1868Valmis={version:'18.76.0',render:()=>{lastHtml='';schedule();}};
+ window.PP1868Valmis={version:'18.88.0',render:()=>{lastHtml='';schedule();}};
 })();

@@ -8,6 +8,12 @@ Owner 14.12: «настройки тоже организуй, тумблеры 
 - Hidden: the lateness sound checkbox (does nothing since 18.69), the «Testi kiiret heli» button (hidden since 18.69, came back inside Lisaks) and two long notes.
 - New `assets/settings-v1889.css` + `assets/settings-v1889.js` (loaded last). Same inputs, ids and saving; nothing removed. Rows hidden by older layers stay hidden (no `display` override).
 
+## 18.88.0 — 2026-12-14 (Valmis · üle antud: ровная сетка карточки)
+Owner 14.12 (phone photo): «Организуй текст чтобы понятно было, текст выровняй, сделай по красоте». Base 18.87.0 (PR #138, Alusta text).
+- Head: time + KAASA/KULLERIGA left, sum + MAKSTUD right; name #number (★) on its own full line under them.
+- Products: qty | code | name in fixed columns, so every name starts at the same place; the changes (− red, + green, Juust/Kaste yellow) sit on their own line indented under the name instead of wrapping under «1×».
+- Foot: Saabus / Valmis / Üle antud / Kokku as even columns, small label over the bold time (phone: four equal columns; tablet/PC: times left, Kokku right).
+- New `assets/valmis-v1888.css` (loaded after valmis-v1882). Changed: `assets/valmis-v1868.js` (rowHtml/itemHtml markup only: `.pp1888-mods`, `.pp1888-top`, `.pp1888-foot`), `dashboard.php`. Static, no animation; nothing sent to peetripizza.ee.
 ## 18.87.0 — 2026-12-14 (Alusta valmistamist: просто текст, без треугольника)
 Owner 14.12: «на кнопочке Alusta valmistamist иконку треугольника изменить на что-то красивенькое». Four icon variants shown (fire, pizza slice, chef hat, play in a circle); owner chose «Давай просто текстом».
 - The white ▶ in front of «Alusta valmistamist» on the order card (CSS border triangle from ops-v1741) is removed on every screen size (before only ≤389 px, look-v1849). Plain centred text; button size, colour and click handling unchanged. The pre-order start window button already had no icon.
