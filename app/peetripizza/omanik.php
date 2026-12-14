@@ -47,6 +47,7 @@ require_once __DIR__.'/auth/notify-v1875.php';
 require_once __DIR__.'/auth/owner-video-v1883.php';
 require_once __DIR__.'/auth/os-v1894.php';
 require_once __DIR__.'/auth/os-v1895.php';
+require_once __DIR__.'/auth/os-v1896.php';
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
 header('Content-Type: text/html; charset=utf-8');
@@ -333,8 +334,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    </div>
    <figure class="chart chart90">
     <?php if($g90===''): ?>
-    <figcaption><span>Tellimusi kella kaupa</span></figcaption>
-    <?= pp1861_race_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')]) ?>
+    <?php $fc96=pp1896_forecast($T['h'],$B['h'],$hNow); // v18.96 owner 14.12 chose «C»: growing line + forecast ?>
+    <figcaption><span>Tellimusi päeva jooksul</span><?php if($fc96!==null): ?><span class="fc96c">prognoos <b>~<?= $fc96 ?></b> õhtuks</span><?php endif; ?></figcaption>
+    <?= pp1896_cum_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')]) ?>
+    <ul class="leg96"><li class="t"><i></i>Täna</li><?php if($fc96!==null): ?><li class="f"><i></i>Prognoos</li><?php endif; ?><li class="b"><i></i>Eelmine <?= $e(PP1861_WD_LONG[(int)$nowT->format('N')]) ?></li></ul>
     <?php else:
      $gList=[];for($i=$gDaysN-1;$i>=0;$i--)$gList[]=$nowT->modify('-'.$i.' days')->format('Y-m-d');
      $gWeek=count($gList)>90; // long «Kogu aeg»: one column per week (Monday)

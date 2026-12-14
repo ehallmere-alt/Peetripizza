@@ -10,3 +10,15 @@
  .os93 .band .tabs a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 }
 .os93.v-tooted .ol71,.os93.v-tainas .dg95{margin-top:4px}
+/* v18.96 Täna chart «C»: today line, dashed forecast, grey last week */
+.os93 svg.cum96 .fc96{fill:none;stroke:var(--mint);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:round;opacity:.9}
+.os93 svg.cum96 .fc-l{fill:var(--mint)}
+.os93 svg.cum96 .now96{fill:#fff;font-size:13px;font-weight:800}
+.os93 .chart90 .fc96c{color:#bcd8c7;font-size:14px}
+.os93 .chart90 .fc96c b{color:var(--mint);font-size:16px}
+.os93 .leg96{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#9db7a8}
+.os93 .leg96 li{display:flex;align-items:center;gap:6px}
+.os93 .leg96 i{display:inline-block;width:18px;height:0;border-top:3px solid var(--mint)}
+.os93 .leg96 .f i{border-top:3px dashed var(--mint)}
+.os93 .leg96 .b i{border-top-color:#9db7a8;opacity:.8}
+@media (max-width:520px){.os93 svg.cum96 .now96{font-size:20px}}

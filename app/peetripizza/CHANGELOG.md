@@ -6,6 +6,7 @@ Owner 14.12: «Tooded и tainas сделай отдельными менюшка
 - Täna: «Tänased numbrid pole täielikud» banner removed; «Viimane … tagasi» and «Vana versioon» chips removed from pizzeria cards; the «Otsas N» chip opens Tooted.
 - Version numbers removed everywhere in OS (Pitseeriad rows, tablet list, server line, Seaded → Süsteem).
 - Aruanne: «Mida vähe müüakse» removed; «Päevade tabel» open by default.
+- Täna chart (owner picked «C» of 4 drawn variants): orders growing through the day (green line + area), last same weekday grey, dashed forecast to closing time with «prognoos ~N õhtuks» (today so far + rest of last week's curve × today/last-week-so-far, clamped 0.3–3×). `auth/os-v1896.php` `pp1896_forecast`, `pp1896_cum_svg`; legend under the chart.
 
 ## 18.95.0 — 2026-12-14 (Robinsoni OS: профессиональный вид, кто оценил, почему старые данные)
 Owner 14.12 after 18.94 (phone screenshot of «Kodulehel kinni või otsas»): «красиво графики, компактнее текст, kodulehel kinni otsas и Taignas ja pitsad компактнее красивее, иконки, профессионально; на главной старые данные; отметь Peetri и Pappa лого маленькими; оценки — не видно кто написал и что».
