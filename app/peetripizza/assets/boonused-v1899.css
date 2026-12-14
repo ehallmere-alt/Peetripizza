@@ -1,0 +1,24 @@
+/* Peetri Pizza 18.99 — Boonused easier (owner «Го»): switch row only in Robinsoni OS, big balance, confirm in the button, today line. */
+/* #5: the kitchen Sees/Väljas row is hidden, not removed (boonused-v1843.js still paints it) */
+html body #pp1775-bonus-page .pp1843b .pp1843b-bar:nth-child(2){display:none!important}
+/* #4: name and balance big */
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-name{font-size:30px;line-height:1.1;font-weight:900;overflow-wrap:anywhere}
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+html body #pp1775-bonus-page #pp1843b-customer .pp1899b-num{white-space:nowrap;line-height:1}
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal b{font-size:52px;font-weight:900}
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal span{font-size:24px;font-weight:800;color:#4b5b52}
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal small{font-size:16px;margin-top:4px}
+html body #pp1775-bonus-page #pp1843b-customer .pp1899b-free{display:inline-block!important;margin-top:4px!important;padding:4px 10px;border-radius:10px;background:#14683f;color:#fff!important}
+html body #pp1775-bonus-page #pp1843b-customer .pp18464-meter{margin:12px 0 4px}
+html body #pp1775-bonus-page #pp1843b-customer .pp18464-meter span{height:22px}
+.pp1899b-off{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#f4f7f5;border:1px solid #dbe6df;color:#4b5b52;font-weight:700}
+/* #1: one big button; the second tap confirms (orange) */
+html body #pp1775-bonus-page .pp1843b-act .pp1843b-go{min-height:60px;font-size:20px;flex:1 1 260px}
+html body #pp1775-bonus-page .pp1843b-act .pp1843b-go.pp1899b-armed{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important}
+/* #3: with a customer open the scan buttons step back */
+html body #pp1775-bonus-page .pp1843b.pp1899b-has .pp1843b-scan>button{display:none!important}
+/* #6 */
+.pp1899b-today{margin:0;padding:10px 14px;border-radius:12px;background:#f4f7f5;border:1px solid #dbe6df;font-weight:800;color:#13241b;text-align:center}
+@media (max-width:600px){html body #pp1775-bonus-page #pp1843b-customer .pp1843b-name{font-size:24px}html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+html body #pp1775-bonus-page #pp1843b-customer .pp1899b-num{white-space:nowrap;line-height:1}
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal b{font-size:40px}}

@@ -719,6 +719,36 @@ await test('v18.46.4: Valmis column keeps old ready cards when a new one arrives
  assert(await p.evaluate(()=>[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')].every(c=>c.querySelector('button.pp154-handover'))),'a ready card has no Üle antud (18.46.6)');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v18.99: Boonused easier — newest receipt picked itself, mode by balance, confirm in the button, next customer, switch only in OS, today line',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:800}});
+ await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=640;c.height=480;return c.captureStream(5)}});
+ let bal=7;const posts=[];
+ await p.route('**/api/bonus-v1843.php*',r=>{const u=r.request().url(),d=r.request().postData()||'';const J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+  if(/a=state/.test(u))return J({ok:true,enabled:true,connected:true});if(/a=today/.test(u))return J({ok:true,earn:3,slices:9,spend:0,pizzas:1});
+  if(/a=invoices/.test(u))return J({ok:true,closed:[{number:'10',total:9,closed:'2026-12-14 20:00:00',rows:[],slices:1,earned:false},{number:'11',total:9,closed:'2026-12-14 21:00:00',rows:[],slices:2,earned:false},{number:'12',total:9,closed:'2026-12-14 21:30:00',rows:[],slices:2,earned:true}],open:[{number:'20',total:9,opened:'2026-12-14 21:31:00',rows:[],spent:false}]});
+  if(/"customer"/.test(d))return J({ok:true,name:'Test',balance:bal,pizzas:Math.floor(bal/10),per_pizza:10});
+  if(/"earn"|"spend"/.test(d)){posts.push(JSON.parse(d));return J({ok:true});}return J({ok:true});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.querySelectorAll('.page.active').forEach(x=>x.classList.remove('active'));document.getElementById('pp1775-bonus-page').classList.add('active')});
+ await p.waitForTimeout(1500);
+ assert(await visible(p,'#pp18464-camwrap'),'camera did not open by itself');
+ assert(!(await visible(p,'#pp1843b-sw')),'kitchen switch is visible');
+ assert(/Täna: 3 klienti · \+9 lõiku · 1 tasuta pitsa/.test(await p.textContent('#pp1899b-today')),'today line');
+ await p.evaluate(()=>window.PP1843Bonus.open('abc123XYZ'));await p.waitForTimeout(1000);
+ assert(!(await visible(p,'#pp18464-camwrap')),'camera stays open with a customer');
+ let r=await p.evaluate(()=>({sel:document.querySelector('.pp1843b-inv.sel b')?.textContent,go:document.querySelector('.pp1843b-go').textContent,tab:document.querySelector('.pp1843b-tabs .on').textContent}));
+ assert(r.sel==='#11'&&r.go==='Lisa 2 lõiku'&&/Lisa/.test(r.tab),'auto pick wrong: '+JSON.stringify(r));
+ await p.click('.pp1843b-go');assert(!posts.length,'sent on the first tap');assert(/^Kinnita/.test(await p.textContent('.pp1843b-go')),'no confirm text');
+ await p.click('.pp1843b-go');await p.waitForTimeout(800);
+ assert(posts.length===1&&posts[0].action==='earn'&&posts[0].invoice==='11','earn not sent: '+JSON.stringify(posts));
+ assert(!(await p.$('.pp1843b-inv.sel')),'something pre-picked right after the change');
+ await p.waitForTimeout(3600);
+ assert(!(await visible(p,'#pp1843b-customer'))&&await visible(p,'#pp18464-camwrap'),'did not go back to the camera');
+ bal=23;await p.evaluate(()=>window.PP1843Bonus.open('abc123XYZ'));await p.waitForTimeout(1000);
+ r=await p.evaluate(()=>({sel:document.querySelector('.pp1843b-inv.sel b')?.textContent,tab:document.querySelector('.pp1843b-tabs .on').textContent,free:document.querySelector('.pp1899b-free')?.textContent}));
+ assert(r.sel==='#20'&&/Kasuta/.test(r.tab)&&/2 tasuta pitsat/.test(r.free||''),'spend mode wrong: '+JSON.stringify(r));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
  const p=await page(browser,{viewport:{width:375,height:812}});
  await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=1920;c.height=1080;return c.captureStream(5)}});
