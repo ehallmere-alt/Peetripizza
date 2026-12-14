@@ -24,7 +24,7 @@ const REASON={
  wolt_over_60:'Wolt Drive: valmistusaeg üle 60 min',
  not_on_site:'Saidil sellist aega pole (ainult 10, 15, 20, 30, 40 … 90)'
 };
-const ACT={confirm:'Võta vastu',ready:'Valmis',complete:'Üle antud',wait:'Ooteaeg'};
+const ACT={confirm:'Võta vastu',ready:'Valmis',complete:'Üle antud',wait:'Ooteaeg',open:'Kodulehel avatud',close:'Kodulehel kinni',otsas:'Otsas kodulehel'};
 const hm=s=>{const d=new Date(s);return isNaN(d)?'—':new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(d);};
 const day=s=>{const d=new Date(s);return isNaN(d)?'':new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit'}).format(d);};
 let busy=false;

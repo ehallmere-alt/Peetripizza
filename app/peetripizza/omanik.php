@@ -77,6 +77,8 @@ const PP1861_SWITCHES=[
  'wolt'=>['Wolt kuller','Kulleriga tellimusel kutsub „Võta vastu” Wolt Drive kulleri. Töötab koos „Tellimused saidile”. Kus on oma kuller, jäta välja.'],
  'dough'=>['Taigen Peetrile','Taignatellimus läheb ka Peetri Pizza süsteemi, mitte ainult meie nimekirja.'],
  'bonus'=>['Boonused','Kliendi QR ja pitsatükid töötavad päriselt Peetri Pizza boonussüsteemis.'],
+ 'pause'=>['Pitseeria kodulehel sisse/välja','Köögi ooteaja aknas on lüliti: pitseeria kodulehel avatud või kinni. Kinni ajal ei saa kliendid tellida ja köögi päises on punane „Kodulehel KINNI”.'],
+ 'otsas'=>['Otsas kodulehele','Kui köök märgib Tooted lehel lisandi, dipi või joogi „Otsas”, ei saa klient seda kodulehel tellida. „Saadaval” lubab jälle.'],
  'notify'=>['SMS kliendile','„Võta vastu” ja „Valmis” saadavad kliendile SMS-i: kinnitatud + kellaaeg, siis valmis. Töötab ka siis, kui kliendil on Peetri leht kinni. SMS maksab (vt „SMS kliendile” allpool).'],
 ];
 // v18.71 (owner 12.12 «массовое подключение»): add many pizzerias from the Peetri list at once, each with its brand
@@ -738,7 +740,7 @@ if($owner&&$view==='excel'){
     <?php endforeach; ?>
     </ul>
     <div class="tools71">
-     <?php if(count($conf)>1): ?><details class="act copy71"><summary>Kopeeri need lülitid teistele</summary><p>Teised pitseeriad saavad samad 4 lülitit (Tellimused saidile, Ooteaeg saidile, Taigen Peetrile, Boonused). Wolt kuller jääb igaühel endiseks, sest see kutsub päris kulleri.</p><form method="post"><?= $hid('copy-switches',$id) ?><button type="submit" class="primary">Jah, kopeeri <?= count($conf)-1 ?> pitseeriale</button></form></details><?php endif; ?>
+     <?php if(count($conf)>1): ?><details class="act copy71"><summary>Kopeeri need lülitid teistele</summary><p>Teised pitseeriad saavad samad lülitid (Tellimused saidile, Ooteaeg saidile, Pitseeria kodulehel sisse/välja, Otsas kodulehele, Taigen Peetrile, Boonused). Wolt kuller jääb igaühel endiseks, sest see kutsub päris kulleri.</p><form method="post"><?= $hid('copy-switches',$id) ?><button type="submit" class="primary">Jah, kopeeri <?= count($conf)-1 ?> pitseeriale</button></form></details><?php endif; ?>
     </div>
     <?php $su=pp1865_status($id);$lk=pp1865_link($id);$labels=['tablet'=>'Tahvel','home'=>'Avakuval','printer'=>$su['noprinter']?'Printerit pole':'Printer','test'=>'Proovitšekk','sound'=>'Heli']; ?>
     <div class="pp1865-own<?= $su['done']?' done':'' ?>">
