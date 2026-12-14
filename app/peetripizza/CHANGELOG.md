@@ -10,6 +10,7 @@ Owner 14.12 (iPhone screenshot): «Пиццерии сделай в ряд, те
 - Owner «очеловечь везде текст»: plain words instead of jargon — «Tahvel pole võrgus», «Tahvel ei näe uusi tellimusi», «Viimati võrgus 5 h tagasi», «3 toodet otsas», «2 tšekki ootab printerit»; working pizzerias show only «Töötab»; «nõrgim» tag dropped; no ▲▼ when the period has 0.
 - Tooted: «Kodulehel otsas» → «Klient ei saa praegu tellida», one row per pizzeria with the product names, what is off everywhere on one line on top, how to bring it back.
 - Aruanne: «Populaarsemad pitsad» top 10 of the period (drinks, dips, desserts left out), link to all products.
+- Pappa list from the owner (pappapizza.ee: Järveküla, Mere pst, Nõmme Pärnu mnt 326, Puru tee 1, Randvere, Riia 7, Riia mnt 35, Tallinna 8, Veskimöldre): «Lisa pitseeriad» preselects Pappa for them; Seaded shows «Need on Pappa Pizza pitseeriad? … Jah, märgi Pappaks» for already added ones (owner only, nothing changes without the tap). `pp1921_pappa_guess` in `auth/os-v1900.php`.
 - File: `assets/os-v1921.css` (+ small markup changes in `omanik.php`, `auth/os-v1900.php`).
 
 ## 19.2.0 — 2026-12-14 (Robinsoni OS «люкс» + Brand book)

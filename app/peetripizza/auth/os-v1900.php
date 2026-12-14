@@ -98,3 +98,18 @@ function pp1900_brandbook(string $asset): string {
         .'</ul></div></div>';
     return $o.'</section>';
 }
+
+/** v19.2.1: owner 14.12 sent the Pappa Pizza list from pappapizza.ee (choose your pizzeria).
+ *  Only used to SUGGEST the brand (Lisa pitseeriad preselect + one-tap card in Seaded); nothing changes without the owner's tap. */
+const PP1921_PAPPA_PLACES=['järveküla','mere pst','pärnu mnt 326','pärnu mnt. 326','puru tee','randvere','schüdlöffeli','riia 7','riia mnt 35','riia mnt. 35','tallinna 8','veskimöldre'];
+function pp1921_pappa_guess(string $name): bool {
+    $n=mb_strtolower(preg_replace('/\s+/u',' ',$name)??'','UTF-8');
+    if($n==='')return false;
+    if(str_contains($n,'pappa'))return true;
+    foreach(PP1921_PAPPA_PLACES as $p){
+        $i=mb_strpos($n,$p,0,'UTF-8');if($i===false)continue;
+        $after=mb_substr($n,$i+mb_strlen($p,'UTF-8'),1,'UTF-8');
+        if($after===''||!preg_match('/\d/u',$after))return true; // «riia 7» must not match «riia 71»
+    }
+    return false;
+}

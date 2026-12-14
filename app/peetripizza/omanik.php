@@ -115,6 +115,13 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
         $code=pp1847_save_overrides($o)?'many':'';}
     header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
 }
+// v19.2.1: owner's Pappa list → one tap marks the suggested pizzerias as Pappa Pizza (only ids the form showed, only peetri → pappa)
+if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='pappa-guess'){
+    $o=pp1847_overrides();$n21=0;
+    foreach(array_slice(array_map('intval',(array)($_POST['ids']??[])),0,100) as $id)if($id>0&&($o['brands'][$id]??'peetri')!=='pappa'){$o['brands'][$id]='pappa';$n21++;}
+    $code=$n21&&pp1847_save_overrides($o)?'brand':'';
+    header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:''),true,303);exit;
+}
 // v18.71 (2): one pizzeria's site switches to all others (never Wolt kuller). v18.79: month goal removed (owner).
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='copy-switches'){
     $id=(int)($_POST['id']??0);$all=array_map(static fn($l)=>(int)$l['id'],pp_locations());$code='';
@@ -874,6 +881,14 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   $smsS=pp1875_settings();
   $devs=pp18490_owner_devices();$mine=pp18490_owner_token_id();$others=count(array_filter(array_keys($devs),static fn($k)=>$k!==$mine));
  ?>
+  <?php $g21=[];foreach($ids as $id)if(pp1848_brand($id)!=='pappa'&&pp1921_pappa_guess($nameOf($id)))$g21[]=$id; ?>
+  <?php if($g21&&$boss): ?>
+  <form method="post" class="panel wide guess21"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="pappa-guess">
+   <?php foreach($g21 as $id): ?><input type="hidden" name="ids[]" value="<?= (int)$id ?>"><?php endforeach; ?>
+   <p><b>Need on Pappa Pizza pitseeriad?</b> <?= $e(implode(', ',array_map($nameOf,$g21))) ?></p>
+   <button type="submit">Jah, märgi Pappaks</button>
+  </form>
+  <?php endif; ?>
   <p class="lead">Iga pitseeria seaded ühes kohas. Lülitid on samad mis köögi Halduskeskuses: muudad siin, köök näeb kohe.</p>
   <?php // v18.81: Köögile — one notice on the tablets + tasks with «Tehtud»
    $N81=pp1881m_notice();$TK81=pp1881m_tasks();$allIds81=array_keys($conf);$csrf81=$e(pp_csrf());
@@ -1000,7 +1015,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <form method="post" class="many71"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add-many">
     <div class="mtop71"><label class="all71"><input type="checkbox" data-pp1871-all> Vali kõik (<?= count($free) ?>)</label><span class="cnt71" data-pp1871-count>0 valitud</span></div>
     <ul class="mlist71">
-    <?php $lastR=null;foreach($free as $f): if($f['region']!==$lastR): $lastR=$f['region']; ?><li class="reg71"><?= $e($lastR!==''?$lastR:'Muu') ?></li><?php endif; $pap=stripos($f['name'],'pappa')!==false; ?>
+    <?php $lastR=null;foreach($free as $f): if($f['region']!==$lastR): $lastR=$f['region']; ?><li class="reg71"><?= $e($lastR!==''?$lastR:'Muu') ?></li><?php endif; $pap=pp1921_pappa_guess((string)$f['name']); // v19.2.1 owner's Pappa list ?>
      <li><label class="pick71"><input type="checkbox" name="ids[]" value="<?= $f['id'] ?>"><span><?= $e($f['name']) ?><?= isset($hidden[$f['id']])?' <small>(peidetud)</small>':'' ?></span></label>
       <span class="seg seg71" role="radiogroup" aria-label="Bränd: <?= $e($f['name']) ?>"><?php foreach(PP1848_BRANDS as $bk=>$bn): ?><label class="<?= $bk ?>"><input type="radio" name="brand[<?= $f['id'] ?>]" value="<?= $bk ?>"<?= ($bk==='pappa')===$pap?' checked':'' ?>><span><?= $bk==='pappa'?'Pappa':'Peetri' ?></span></label><?php endforeach; ?></span></li>
     <?php endforeach; ?>

@@ -148,3 +148,8 @@
 @media(max-width:640px){.os93 .pop21l li{grid-template-columns:20px minmax(0,1fr) 56px auto;gap:8px}}
 .os93 .f90l a{text-decoration:none}
 @media(min-width:641px){.os93 .r21 .t93:not([open]){grid-column:3;grid-row:1;justify-self:end}}
+
+/* v19.2.1: one-tap Pappa suggestion in Seaded */
+html body.os93 form.guess21{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-left:4px solid #c8102e!important}
+.os93 .guess21 p{margin:0;flex:1 1 260px;font-size:15px;line-height:1.45}
+html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!important;border:0!important;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
