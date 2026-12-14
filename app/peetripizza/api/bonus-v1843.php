@@ -7,6 +7,7 @@ declare(strict_types=1);
  *   GET  ?a=invoices              → till receipts: closed (to add slices) + open (to spend)
  *   POST {action:"login",password}→ open the bonus session again (password is NOT stored)
  *   POST {action:"switch",on}     → allow changes for this pizzeria (OFF by default)
+ *   GET  ?a=today                 → 18.99: today's totals {earn, slices, spend, pizzas} (numbers only, private_data/bonus-day-<id>.json)
  *   POST {action:"earn",id,invoice}         → POST /api/bonus/customers/<id>/slices/earn  {ccInvoiceNumber}
  *   POST {action:"spend",id,invoice,pizzas} → POST /api/bonus/customers/<id>/slices/spend {ccInvoiceNumber,pizzaCount}
  * The operation ledger stores only one-way operation hashes and states, never customer identifiers.
@@ -26,6 +27,22 @@ function pp1843b_save_ledger(string $file,array $operations): bool {
     $n=@file_put_contents($tmp,$json,LOCK_EX);
     if($n!==strlen($json)||!@rename($tmp,$file)){@unlink($tmp);return false;}
     @chmod($file,0600);return true;
+}
+/** 18.99: today's bonus numbers for the pizzeria. Only counts, no customer, receipt or name. */
+function pp1899b_day_file(int $pid): string {return pp1843_dir().'/bonus-day-'.$pid.'.json';}
+function pp1899b_today(): string {return (new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');}
+function pp1899b_day_read(int $pid): array {
+    $z=['date'=>pp1899b_today(),'earn'=>0,'slices'=>0,'spend'=>0,'pizzas'=>0];
+    $f=pp1899b_day_file($pid);$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
+    if(!is_array($j)||($j['date']??'')!==$z['date'])return $z;
+    foreach(['earn','slices','spend','pizzas'] as $k)$z[$k]=max(0,(int)($j[$k]??0));
+    return $z;
+}
+function pp1899b_day_add(int $pid,string $a,int $n): void {
+    $d=pp1899b_day_read($pid);
+    if($a==='earn'){$d['earn']++;$d['slices']+=max(0,$n);}else{$d['spend']++;$d['pizzas']+=max(0,$n);}
+    $f=pp1899b_day_file($pid);$tmp=$f.'.'.bin2hex(random_bytes(6)).'.tmp';
+    if(@file_put_contents($tmp,json_encode($d),LOCK_EX)!==false&&@rename($tmp,$f))@chmod($f,0600);else @unlink($tmp);
 }
 function pp1843b_str($v,int $max=80): string {if(!is_scalar($v))return '';$v=trim(preg_replace('/\s+/u',' ',(string)$v)??'');return function_exists('mb_substr')?mb_substr($v,0,$max,'UTF-8'):substr($v,0,$max);}
 
@@ -73,6 +90,7 @@ if($a==='state'){
     }
     pp1843b_reply(200,['ok'=>true,'enabled'=>$enabled,'connected'=>$connected]);
 }
+if($a==='today')pp1843b_reply(200,['ok'=>true]+pp1899b_day_read($pid));
 if($sid==='')pp1843b_reply(409,['ok'=>false,'error'=>'bonus_login_needed']);
 $H=['X-Session-Id: '.$sid];
 $fail=function(int $c,?array $j,int $err): never {
@@ -173,6 +191,8 @@ if($a==='earn'||$a==='spend'){
     if($c>=200&&$c<300&&!$e){
         $operations[$opKey]=['state'=>'complete','at'=>date(DATE_ATOM)];
         $saved=pp1843b_save_ledger($ledgerFile,$operations);
+        if($a==='earn'){$sl=0;foreach((is_array($matched['rows']??null)?$matched['rows']:[]) as $r){if(is_array($r)&&is_numeric($r['totalSlices']??null))$sl+=(int)$r['totalSlices'];}pp1899b_day_add($pid,'earn',$sl);}
+        else pp1899b_day_add($pid,'spend',(int)$body['pizzaCount']);
         flock($lock,LOCK_UN);fclose($lock);
         if(!$saved)pp1843b_reply(502,['ok'=>false,'error'=>'operation_result_unknown']);
         pp1843b_reply(200,['ok'=>true]);
