@@ -15,4 +15,4 @@ $file=pp1847_owner_file();
 $data="<?php\nreturn ".var_export(['hash'=>password_hash($pw,PASSWORD_DEFAULT),'set_at'=>date(DATE_ATOM)],true).";\n";
 if (file_put_contents($file,$data,LOCK_EX)===false) {fwrite(STDERR,"Ei saa kirjutada: $file\n");exit(1);}
 chmod($file,0600);
-fwrite(STDOUT,"Valmis. Omaniku keskus: https://www.crestudio.ee/peetripizza/omanik.php\n");
+fwrite(STDOUT,"Valmis. Omaniku keskus: https://www.crestudio.ee/peetripizza/os/\n");

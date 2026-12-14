@@ -76,12 +76,13 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
         <span class="st"><span class="<?= $siteOn?'ok':'' ?>"><?= $e($siteTxt) ?></span><span data-pp1890-closed hidden></span></span></span>
       <?= $arrow ?>
     </a>
-    <a class="card" href="omanik.php">
+    <?php /* v18.94: Robinsoni OS is its own platform (/peetripizza/os/), the kitchen no longer shows it. Card kept, hidden. */ if(false): ?>
+    <a class="card" href="os/">
       <?= $ico('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>') ?>
       <span class="body"><strong>Robinsoni Restoranid OS</strong>
         <span class="st"><span>Kõik pitseeriad, raha ja seaded · omaniku parool</span></span></span>
       <?= $arrow ?>
-    </a>
+    </a><?php endif; ?>
   </div>
 
   <h2 class="pp1890-h">Minu pitseeria</h2>

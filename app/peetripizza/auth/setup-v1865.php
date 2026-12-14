@@ -84,5 +84,6 @@ function pp1865_link(int $id,string $lang='et'): string {
     if(!preg_match('/^[A-Za-z0-9.-]+(?::\d{1,5})?$/D',$host))$host='www.crestudio.ee';
     $dir=rtrim(str_replace('\\','/',dirname((string)($_SERVER['SCRIPT_NAME']??'/peetripizza/x.php'))),'/');
     if(str_ends_with($dir,'/api'))$dir=substr($dir,0,-4);
+    if(str_ends_with($dir,'/os'))$dir=substr($dir,0,-3); // v18.94: Robinsoni OS lives in os/
     return ($https||$host==='www.crestudio.ee'?'https':'http').'://'.$host.$dir.'/seadistus.php?p='.$id.($lang!=='et'?'&lang='.$lang:'');
 }

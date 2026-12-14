@@ -1,5 +1,16 @@
 # Changelog
 
+## 18.94.0 — 2026-12-14 (Robinsoni OS — отдельная платформа)
+Owner 14.12: «Robinsoni Restoranid сделать отдельной платформой для главных, для статистики и настройки всех точек». Six options offered, owner: «Делаем все».
+- 1 Own address `https://www.crestudio.ee/peetripizza/os/` (new `os/index.php` runs `omanik.php`). Same server, same `private_data`, same one-command update. A direct visit to `omanik.php` (old phone icon, bookmarks, the hidden kitchen menu link) is forwarded to `os/` with its query.
+- 2 Own session: cookie `PEETRI_OS` (path `/peetripizza/os/`, `auth/bootstrap.php` when `PP1894_OS` is defined). The kitchen session `PEETRI_STAFF` never carries owner rights any more; logging out of one does not log out of the other. The owner's 30-day device cookie `PEETRI_OWNER` is unchanged, remembered phones stay unlocked.
+- 3 Own menu: Täna · Aruanne · Pitseeriad · Seaded; Video moved into Seaded («Video päevapakkumisele»). Top line = «Robinsoni Restoranid» mark instead of the kitchen's «Tellimused» link; no link to Halduskeskus. The Halduskeskus card «Robinsoni Restoranid OS» is hidden in the kitchen (`if(false)`, kept).
+- 4 Own home-screen icon «Robinsoni OS» (R + OS, forest green): `os/manifest.php` (PHP, because the site denies `*.json`), `assets/os-icon-{192,512,maskable-512}-v1894.png`, `assets/os-apple-icon-v1894.png`.
+- 5 New tab «Pitseeriad» (`?v=kohad`): every pizzeria as a card — tablets online / total, LIVE age, printer (PC agent or Chrome station, waiting tickets, error), old tablet versions; problems first; «Seadmed (N)» lists each device with last seen and version.
+- 6 «Juhataja» passwords (Seaded → Juhatajad): name, password (8+), which pizzerias (none = all). A manager logs in on the same page with own password, sees Täna / Aruanne / Pitseeriad for own pizzerias only, cannot change anything (every POST except logout is refused), stays in 14 days. Deleting a manager ends their session at once. File `private_data/os-managers-v1894.json` (password_hash only).
+- Paths: `omanik.php` redirects go to `./`, assets load from `../assets/`; `assets/owner-v18490.js` refreshes `./?v=punktid`; `assets/reel-v1883.js` finds its pictures next to the script; «Seadistus» links (`auth/setup-v1865.php`) drop `/os`. Tests: `omanik.php` → `os/`.
+- New `auth/os-v1894.php`, `os/index.php`, `os/manifest.php`, `assets/os-v1894.css`, icons. Changed: `omanik.php`, `auth/bootstrap.php`, `auth/setup-v1865.php`, `settings-pro-v1795.php`, `assets/owner-v18490.js`, `assets/reel-v1883.js`, `tools/omanik-seadista.php`, `dashboard.php` (version). LIVE, orders, timers, printing, dough untouched. Nothing new goes to peetripizza.ee.
+
 ## 18.92.0 — 2026-12-14 (Robinsoni OS Täna: ещё компактнее)
 Owner 14.12 after installing 18.91 (phone screenshots): «Все также» — every pizzeria card still carried a 30–40 chip «Kodulehel otsas» list and the red alert repeated one line per pizzeria.
 - Pizzeria card: «Kodulehel otsas» list → one chip «Otsas 34» in the facts line; tap opens «Veel → Kodulehel otsas» (full list, which pizzeria). «Vana versioon tahvlis …» footer → chip «Vana versioon 18.86.0».

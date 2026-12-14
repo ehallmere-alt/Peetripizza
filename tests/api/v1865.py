@@ -161,9 +161,9 @@ check('18.65 kitchen screen loads only the small setup-mark layer', 'assets/setu
 
 # Robinsoni OS → Seaded: readiness + QR for every pizzeria (Kose 65 in the test config)
 O = session(65, 'Kose', owner=True)
-code, html_out = req('omanik.php?v=pitseeriad', headers=O, raw=True)
+code, html_out = req('os/?v=pitseeriad', headers=O, raw=True)
 check('18.65 Robinsoni OS Seaded shows Seadistus + QR + link per pizzeria', code == 200 and 'pp1865-own' in html_out and '<svg class="qr"' in html_out and 'seadistus.php?p=65' in html_out, code)
-code, html_out = req('omanik.php?v=pitseeriad', raw=True)
+code, html_out = req('os/?v=pitseeriad', raw=True)
 check('18.65 Seadistus block is hidden without the owner login', 'pp1865-own' not in html_out)
 
 # server QR decodes back to the same link (needs the zxing-cpp + pillow Python packages; skipped when missing)
