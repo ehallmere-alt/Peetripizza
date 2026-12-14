@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 18.86.0 file checksum map; do not include this file itself. */
+/** Auto-generated 18.88.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '9b594d953266174ad2566a3f9561aa61558de55d88107d6d2256d43319c031ca',
+    'CHANGELOG.md' => '0160f3e1e963dccb0ffe220997f5e6dcfe8f2a64d219b345d606eaedebd89320',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -417,11 +417,12 @@ return [
     'assets/valmis-v134.js' => 'fb6296506ef9c5bacc2ab77a7dabf2089a064491b27b835fbfb2d71c0a111258',
     'assets/valmis-v18581.css' => '9ddc9a3185c32c7a85b9f1729dd37755b4cfd43b47729515d1f20b7b31ef86d6',
     'assets/valmis-v1868.css' => '600cb7e961c84c08f706f8d5d5500aee2b842ad7983a39a97e0cce686a79725f',
-    'assets/valmis-v1868.js' => '45b6fca32bade533bdbe4344e911d25fd1105f4adcbd452242b95eca82f8fbbd',
+    'assets/valmis-v1868.js' => '6d62fe52237f98dc41846de6237456a31d3f7afd7d69daec5b5d9986e52cfc11',
     'assets/valmis-v1870.css' => '1e243434bf0ecc13d07a435d046e4b44d8de888cfadf74a15be5914f14053f00',
     'assets/valmis-v1872.css' => '62a5b0598e1ef0d20bc3c882b39011187dbba3387d97e5125c38fd529a0182c0',
     'assets/valmis-v1876.css' => 'd148a03721b57ea11df6f96d75e5ab1c05265d5de151fb95f23b8f3b9329b547',
     'assets/valmis-v1882.css' => '79dff66baab905279882d7c330cecd446177b2352ccbb214d78aba9ba4fcc4ee',
+    'assets/valmis-v1888.css' => 'd59c7911a1efc1b82a068281911a6398f3a55ebf70ea6878b64594265ebdfa8b',
     'assets/wolt-v1874.css' => '73c2234f949868bfb88f0346c07504e6712a9a760957125a2a389b5a32dbfce8',
     'assets/wolt-v1874.js' => 'e320c8edb407056c0fa7b83ecee24c4afd6e4892af3074ebaf91b01171556e78',
     'auth/bootstrap.php' => '27dbed6e53e8f13e4fc05868de06ea3fb28c1a8b9dc191e0f80f66df83969564',
@@ -441,7 +442,7 @@ return [
     'auth/setup-v1865.php' => 'f3925d35a9fd96eb6a2684ddf910a2541c87e8895b4a437463be8ecec1fcf068',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '6f5ccd7f38289d01ebf5e887904b36ac2c7e5503cd41a8a447d65681cdda7b7c',
+    'dashboard.php' => '802c13096d82a55a318afc93bb71bee4a01711e4b3ba360aab89ac1cf3e05eb7',
     'devices-v1795.php' => '35106e3b2cb297b0a0ed6593593573040f895ad2a99e178f7319d1622be03795',
     'dough.php' => '3b088579ef905085ec21a51ac434029a2ba03e335ab08bc356ca692cc23c1632',
     'health-v1795.php' => 'cfb55c4cfc20074994a0652fd04f87571a674d252c44397509db44f6882f8958',
