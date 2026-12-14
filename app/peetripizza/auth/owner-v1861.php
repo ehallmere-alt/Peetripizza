@@ -173,7 +173,7 @@ function pp1861_days_svg(array $daysList,array $series,array $names,array $notes
     $y=static fn(float $v)=>$t+$ph-$v*$ph/$max;
     $o='<svg class="cols" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive päevade kaupa">';
     for($i=0;$i<=4;$i++){$v=$max*$i/4;$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.pp1861_e(pp1861_eur($v,true)).'</text>';}
-    $best=$tot?array_search(max($tot),$tot,true):null;$step=max(1,(int)ceil($n/10));
+    $best=$tot?array_search(max($tot),$tot,true):null;$step=max(1,(int)ceil($n/7)); // v18.92: fewer date labels, they overlapped on the phone
     foreach($daysList as $i=>$d){
         $cx=$l+$slot*$i+$slot/2;$x0=round($cx-$bw/2,1);$base=$y(0);$acc=0;$keys=array_keys($series);$lastK=null;
         foreach($keys as $k)if((int)($series[$k][$d]??0)>0)$lastK=$k;
@@ -183,7 +183,7 @@ function pp1861_days_svg(array $daysList,array $series,array $names,array $notes
                 :'<rect class="bar '.$k.'" x="'.$x0.'" y="'.round($y1,1).'" width="'.round($bw,1).'" height="'.round($h,1).'"/>';
             $acc+=$v;}
         $dt=new DateTimeImmutable($d.' 12:00',new DateTimeZone('Europe/Tallinn'));
-        if($i%$step===0||$i===$n-1)$o.='<text class="tick" x="'.round($cx,1).'" y="'.($H-8).'" text-anchor="middle">'.($n<=8?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
+        if($i%$step===0||($i===$n-1&&($n-1)%$step>=(int)ceil($step*0.8)))$o.='<text class="tick" x="'.round($cx,1).'" y="'.($H-8).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.($n<=8?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
         if($d===$best&&$tot[$d]>0)$o.='<text class="lbl" x="'.round($cx,1).'" y="'.round($y($tot[$d])-6,1).'" text-anchor="middle">'.pp1861_e(pp1861_eur($tot[$d],true)).'</text>';
         $tip=PP1861_WD_LONG[(int)$dt->format('N')].' '.$dt->format('j.n').': '.pp1861_eur($tot[$d]);
         if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.round($cx-6,1).' '.($t-14).' h12 l-6 8 z"/>';$tip.=' · „'.$notes[$d].'”';}

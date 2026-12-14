@@ -61,3 +61,21 @@
 .pp1861-owner .f90l li a{color:inherit;text-decoration:none}
 .pp1861-owner .f90l li a b{text-decoration:underline;text-underline-offset:2px}
 .pp1861-owner .alert92 p{margin:2px 0;font-size:14px;line-height:1.45}
+
+/* v18.92: 10 colours (9 pizzerias + «Teised»); phone: the whole 30 days fit, no sideways scroll, no € axis (best day and tap show €) */
+.pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#e6d3a8;background:#e6d3a8}
+.pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#f5a3d0;background:#f5a3d0}
+.pp1861-owner .hero svg.cols .bar.p7,.pp1861-owner .leg90 .p7 i{fill:#9fe0e0;background:#9fe0e0}
+.pp1861-owner .hero svg.cols .bar.p8,.pp1861-owner .leg90 .p8 i{fill:#d6e88a;background:#d6e88a}
+.pp1861-owner .hero svg.cols .bar.p9,.pp1861-owner .leg90 .p9 i{fill:#b9c6be;background:#b9c6be}
+@media(max-width:640px){
+ .pp1861-owner .chartwrap90{overflow:visible;margin:0}
+ .pp1861-owner .hero svg.cols{min-width:0}
+ .pp1861-owner .hero svg.cols .tick[text-anchor="end"]{display:none}
+ .pp1861-owner .hero svg.cols .tick{font-size:30px}
+ .pp1861-owner .hero svg.cols .lbl{font-size:32px}
+}
+/* v18.92: period switch on its own row above the big number */
+.pp1861-owner .hero .money .seg90{display:flex;width:max-content;max-width:100%;margin:0 0 12px}
+.pp1861-owner .hero .money .seg90+.k{display:block}
+@media (max-width:640px){.pp1861-owner .seg90 a{padding:6px 10px}}

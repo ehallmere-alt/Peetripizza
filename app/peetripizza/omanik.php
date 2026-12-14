@@ -269,38 +269,59 @@ if($owner&&$view==='excel'){
   $idle=array_values(array_filter($cards,static fn($c)=>$c['state']==='idle'));$cards=array_values(array_filter($cards,static fn($c)=>$c['state']!=='idle'));
  ?>
   <div id="pp18490-live"><?php $DN81=pp1881m_daynotes(); ?>
-  <section class="hero" aria-label="Täna kokku">
+  <?php // v18.92 (owner 14.12 «тут тоже не только за сегодня: сегодня, неделя, месяц и всё время»): the period drives the whole hero
+   $g90=in_array($_GET['g']??'',['7','30','all'],true)?(string)$_GET['g']:'';
+   $segL90=[''=>'Täna','7'=>'Nädal','30'=>'Kuu','all'=>'Kogu aeg'];
+   $seg90='<nav class="seg90" aria-label="Periood">';foreach($segL90 as $gk=>$gl)$seg90.='<a href="?v=punktid'.($gk!==''?'&amp;g='.$gk:'').'"'.($g90===(string)$gk?' aria-current="true"':'').'>'.$gl.'</a>';$seg90.='</nav>';
+   if($g90!==''){
+    if($g90==='all'){$first=$todayK;foreach($ids as $id)foreach($pts[$id]['days'] as $d=>$x)if(is_array($x)&&(int)($x['n']??0)>0&&$d<$first)$first=$d;
+     $gDaysN=max(1,min(730,(int)(new DateTimeImmutable($first,$tz))->diff(new DateTimeImmutable($todayK,$tz))->days+1));}
+    else $gDaysN=(int)$g90;
+    $gFrom=$nowT->modify('-'.($gDaysN-1).' days')->format('Y-m-d');$gPrevFrom=$nowT->modify('-'.(2*$gDaysN-1).' days')->format('Y-m-d');
+    $HT=pp1861_empty();$HP=pp1861_empty();$hBrand=[];
+    foreach($ids as $id){$x=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);$HT=pp1861_merge($HT,$x);
+     if($g90!=='all')$HP=pp1861_merge($HP,pp1861_sum($pts[$id]['days'],$gPrevFrom,$gFrom));
+     $br=pp1848_brand($id);$hBrand[$br]=['m'=>($hBrand[$br]['m']??0)+$x['m'],'n'=>($hBrand[$br]['n']??0)+$x['n']];}
+    $hK=['7'=>'Käive · 7 päeva','30'=>'Käive · 30 päeva','all'=>'Käive · kogu aeg'][$g90];
+    $hVs=$g90==='all'?'alates '.(new DateTimeImmutable($gFrom,$tz))->format('j.n.Y'):'vs eelmised '.$gDaysN.' päeva';
+   }else{$HT=$T;$HP=$L;$hBrand=$byBrand;$hK='Käive täna';$hVs=null;}
+  ?>
+  <section class="hero" aria-label="<?= $e($hK) ?>">
    <div class="money">
-    <span class="k">Käive täna</span>
-    <b class="big"><?= $e(pp1881_eur0($T['m'])) ?></b>
-    <span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php else: ?>Eelmisel <?= $e($wdGen) ?>l selleks ajaks tellimusi polnud<?php endif; ?></span>
+    <?= $seg90 ?>
+    <span class="k"><?= $e($hK) ?></span>
+    <b class="big"><?= $e(pp1881_eur0($HT['m'])) ?></b>
+    <?php if($g90===''): ?><span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php else: ?>Eelmisel <?= $e($wdGen) ?>l selleks ajaks tellimusi polnud<?php endif; ?></span>
+    <?php else: ?><span class="vs69"><?= $g90!=='all'?pp1869_delta($HT['m'],$HP['m']).' ':'' ?><?= $e($hVs) ?></span><?php endif; ?>
     <dl class="facts">
-     <div><dt>Tellimusi</dt><dd><?= (int)$T['n'] ?> <?= pp1869_delta($T['n'],$L['n']) ?></dd></div>
-     <div><dt>Keskmine tšekk</dt><dd><?= $T['mn']?$e(pp1861_eur((int)round($T['m']/$T['mn']))):'—' ?> <?= $T['mn']&&$B['mn']?pp1869_delta($T['m']/$T['mn'],$B['m']/$B['mn']):'' ?></dd></div>
-     <div><dt>Pitsasid</dt><dd><?= (int)$T['p'] ?> <?= pp1869_delta($T['p'],$L['p']) ?></dd></div>
-    </dl><?php // v18.81 design (1): one big number + three small; Valmistamine stays in Aruanne → Köök ?>
-    <?php if($twoBrands): ?><div class="brandsplit"><?php foreach(PP1848_BRANDS as $bk=>$bn): if(!isset($byBrand[$bk]))continue; ?><span class="bs <?= $bk ?>"><i></i><?= $e($bn) ?> <b><?= $e(pp1881_eur0($byBrand[$bk]['m'])) ?></b> <small><?= (int)$byBrand[$bk]['n'] ?> tell.</small></span><?php endforeach; ?></div><?php endif; ?>
+     <div><dt>Tellimusi</dt><dd><?= $e(number_format((int)$HT['n'],0,',',' ')) ?> <?= pp1869_delta($HT['n'],$HP['n']) ?></dd></div>
+     <div><dt>Keskmine tšekk</dt><dd><?= $HT['mn']?$e(pp1861_eur((int)round($HT['m']/$HT['mn']))):'—' ?> <?= $g90===''?($T['mn']&&$B['mn']?pp1869_delta($T['m']/$T['mn'],$B['m']/$B['mn']):''):($HT['mn']&&$HP['mn']?pp1869_delta($HT['m']/$HT['mn'],$HP['m']/$HP['mn']):'') ?></dd></div>
+     <div><dt>Pitsasid</dt><dd><?= $e(number_format((int)$HT['p'],0,',',' ')) ?> <?= pp1869_delta($HT['p'],$HP['p']) ?></dd></div>
+    </dl>
+    <?php if($twoBrands): ?><div class="brandsplit"><?php foreach(PP1848_BRANDS as $bk=>$bn): if(!isset($hBrand[$bk]))continue; ?><span class="bs <?= $bk ?>"><i></i><?= $e($bn) ?> <b><?= $e(pp1881_eur0($hBrand[$bk]['m'])) ?></b> <small><?= (int)$hBrand[$bk]['n'] ?> tell.</small></span><?php endforeach; ?></div><?php endif; ?>
    </div>
-   <?php // v18.90 (owner 14.12 «график только за сегодня»): Täna / 7 päeva / 30 päeva; days = revenue per pizzeria, stacked
-    $g90=in_array($_GET['g']??'',['7','30'],true)?(string)$_GET['g']:'';
-    $seg90='<nav class="seg90" aria-label="Graafiku periood"><a href="?v=punktid"'.($g90===''?' aria-current="true"':'').'>Täna</a><a href="?v=punktid&amp;g=7"'.($g90==='7'?' aria-current="true"':'').'>7 päeva</a><a href="?v=punktid&amp;g=30"'.($g90==='30'?' aria-current="true"':'').'>30 päeva</a></nav>'; ?>
    <figure class="chart chart90">
     <?php if($g90===''): ?>
-    <figcaption><span>Tellimusi kella kaupa</span><?= $seg90 ?></figcaption>
+    <figcaption><span>Tellimusi kella kaupa</span></figcaption>
     <?= pp1861_race_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')]) ?>
     <?php else:
-     $gFrom=$nowT->modify('-'.((int)$g90-1).' days')->format('Y-m-d');$gList=[];for($i=(int)$g90-1;$i>=0;$i--)$gList[]=$nowT->modify('-'.$i.' days')->format('Y-m-d');
+     $gList=[];for($i=$gDaysN-1;$i>=0;$i--)$gList[]=$nowT->modify('-'.$i.' days')->format('Y-m-d');
+     $gWeek=count($gList)>90; // long «Kogu aeg»: one column per week (Monday)
+     $wk=static fn(string $d):string=>$d===''?$d:(new DateTimeImmutable($d.' 12:00',new DateTimeZone('Europe/Tallinn')))->modify('monday this week')->format('Y-m-d');
+     if($gWeek)$gList=array_values(array_unique(array_map($wk,$gList)));
      $gSer=[];$gNames=[];$gTot=[];$gi=0;
-     foreach($ids as $id){$k='p'.min($gi,6);$gi++;$sx=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);
-      foreach($sx['days'] as $d=>$x)$gSer[$k][$d]=($gSer[$k][$d]??0)+(int)$x['m'];
+     $gSx=[];foreach($ids as $id)$gSx[$id]=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);
+     uasort($gSx,static fn($a,$b)=>$b['m']<=>$a['m']); // v18.92: biggest first, 9 own colours, the rest «Teised»
+     foreach($gSx as $id=>$sx){if($sx['m']<=0)continue;$k='p'.min($gi,9);$gi++;
+      foreach($sx['days'] as $d=>$x){$dk=$gWeek?$wk($d):$d;$gSer[$k][$dk]=($gSer[$k][$dk]??0)+(int)$x['m'];}
       $gNames[$k]=isset($gNames[$k])?'Teised':$nameOf($id);$gTot[$k]=($gTot[$k]??0)+(int)$sx['m'];}
      $gSum=array_sum($gTot);$gDays=0;$gBest=null;$gBestV=0;foreach($gList as $d){$v=0;foreach($gSer as $x)$v+=(int)($x[$d]??0);if($v>0)$gDays++;if($v>$gBestV){$gBestV=$v;$gBest=$d;}}
      $gBestDt=$gBest?new DateTimeImmutable($gBest.' 12:00',$tz):null; ?>
-    <figcaption><span>Käive päevade kaupa</span><?= $seg90 ?></figcaption>
+    <figcaption><span><?= $gWeek?'Käive nädalate kaupa':'Käive päevade kaupa' ?></span></figcaption>
     <?php if($gSum>0): ?>
      <div class="chartwrap90"><?= pp1861_days_svg($gList,$gSer,$gNames,$DN81) ?></div>
-     <p class="sum90"><span>Kokku <b><?= $e(pp1881_eur0($gSum)) ?></b></span><span>keskmiselt <b><?= $e(pp1881_eur0((int)round($gSum/max(1,$gDays)))) ?></b> päevas</span><?php if($gBestDt): ?><span>parim <b><?= $e(PP1861_WD[(int)$gBestDt->format('N')].' '.$gBestDt->format('j.n')) ?></b></span><?php endif; ?></p>
-     <?php if(count($gSer)>1): ?><ul class="leg90"><?php foreach($gTot as $k=>$v): ?><li class="<?= $k ?>"><i></i><?= $e($gNames[$k]) ?> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
+     <p class="sum90"><span>Kokku <b><?= $e(pp1881_eur0($gSum)) ?></b></span><span>keskmiselt <b><?= $e(pp1881_eur0((int)round($gSum/max(1,$gDays)))) ?></b> <?= $gWeek?'nädalas':'päevas' ?></span><?php if($gBestDt): ?><span>parim <b><?= $e(PP1861_WD[(int)$gBestDt->format('N')].' '.$gBestDt->format('j.n')) ?></b></span><?php endif; ?></p>
+     <?php if(count($gSer)>1): ?><ul class="leg90"><?php foreach($gTot as $k=>$v): if($v<=0)continue; ?><li class="<?= $k ?>"><i></i><?= $e($gNames[$k]) ?> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
     <?php else: ?><p class="empty90">Selles perioodis pole veel tellimusi.</p><?php endif; ?>
     <?php endif; ?>
    </figure>
@@ -309,14 +330,10 @@ if($owner&&$view==='excel'){
   <?php // v18.71 (5): yesterday in one line
    $yK=$nowT->modify('-1 day')->format('Y-m-d');$Y=pp1861_empty();$yPer=[];foreach($ids as $id){$y=pp1861_sum($pts[$id]['days'],$yK,$todayK);$Y=pp1861_merge($Y,$y);if($y['n']>0)$yPer[$id]=$y['m'];}
    arsort($yPer);$yDt=$nowT->modify('-1 day'); ?>
-  <p class="eile71"><b>Eile</b> <span class="d"><?= $e(PP1861_WD[(int)$yDt->format('N')].' '.$yDt->format('j.n')) ?></span><?php if(isset($DN81[$yK])): ?><span class="dn81">„<?= $e($DN81[$yK]) ?>”</span><?php endif; ?>
-   <?php if($Y['n']>0): ?><span><b><?= $e(pp1881_eur0($Y['m'])) ?></b></span><span><?= (int)$Y['n'] ?> tellimust</span><?php if(count($yPer)>1): ?><span>parim <b><?= $e($nameOf((int)array_key_first($yPer))) ?></b></span><span>nõrgim <b><?= $e($nameOf((int)array_key_last($yPer))) ?></b></span><?php endif; ?>
-   <?php else: ?><span>tellimusi polnud</span><?php endif; ?></p>
+  <?php // v18.92: owner 14.12 «это не надо» — the «Eile» line and the tablet alert are not shown any more ?>
 
   <?php if(!$ids): ?><div class="msg">Ühtegi pitseeriat pole veel. Lisa need vahekaardil „Seaded”.</div>
-  <?php elseif($problems): // v18.92: one short line instead of one line per pizzeria
-   $bad92=array_map(static fn($c)=>$nameOf($c['id']),array_filter($problems,static fn($c)=>$c['state']==='bad'));
-   $warn92=array_map(static fn($c)=>$nameOf($c['id']),array_filter($problems,static fn($c)=>$c['state']==='warn')); ?><div class="alert <?= $problems[0]['state'] ?> alert92" role="status"><?php if($bad92): ?><p><b>Tahvel pole ühenduses (<?= count($bad92) ?>):</b> <?= $e(implode(', ',$bad92)) ?></p><?php endif; ?><?php if($warn92): ?><p><b>LIVE vana (<?= count($warn92) ?>):</b> <?= $e(implode(', ',$warn92)) ?></p><?php endif; ?></div><?php endif; ?>
+  <?php endif; ?>
 
   <?php // v18.81 design (2): «Tervis» table merged into the pizzeria tiles below (printer, tablets, version, last order) ?>
 

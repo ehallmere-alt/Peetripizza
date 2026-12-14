@@ -7,7 +7,7 @@
  async function tick(){
   if(busy||document.hidden)return;busy=true;
   try{
-   const q=new URLSearchParams(location.search);const r=await fetch('omanik.php?v=punktid'+(q.get('c')==='7'?'&c=7':'')+(['7','30'].includes(q.get('g'))?'&g='+q.get('g'):''),{ // v18.69: keep «7 päeva» in Pitseeriad kõrvuti; v18.90: keep the chart period
+   const q=new URLSearchParams(location.search);const r=await fetch('omanik.php?v=punktid'+(q.get('c')==='7'?'&c=7':'')+(['7','30','all'].includes(q.get('g'))?'&g='+q.get('g'):''),{ // v18.69: keep «7 päeva» in Pitseeriad kõrvuti; v18.90: keep the chart period
     credentials:'same-origin',cache:'no-store'});
    if(!r.ok)return;
    const doc=new DOMParser().parseFromString(await r.text(),'text/html');

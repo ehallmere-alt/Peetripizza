@@ -4,8 +4,10 @@
 Owner 14.12 after installing 18.91 (phone screenshots): «Все также» — every pizzeria card still carried a 30–40 chip «Kodulehel otsas» list and the red alert repeated one line per pizzeria.
 - Pizzeria card: «Kodulehel otsas» list → one chip «Otsas 34» in the facts line; tap opens «Veel → Kodulehel otsas» (full list, which pizzeria). «Vana versioon tahvlis …» footer → chip «Vana versioon 18.86.0».
 - State text shorter: «Pole ühenduses», «LIVE vana».
-- Red alert: one line per kind, «Tahvel pole ühenduses (6): Aardla, Haabersti, …» instead of one line per pizzeria.
-- New `assets/owner-v1892.js` (opens the fold on the chip tap). Changed: `omanik.php`, `assets/owner-v1890.css`.
+- Red tablet alert and the «Eile …» line are not shown any more (owner 14.12 screenshot: «Это не надо»). Tablet state stays as a chip on each pizzeria card.
+- Period switch Täna / Nädal / Kuu / Kogu aeg (`?g=7|30|all`) now drives the whole top block: Käive, Tellimusi, Keskmine tšekk, Pitsasid and the brand split for the period, deltas vs the previous equal period (none for «Kogu aeg», shows «alates <first day>»). «Kogu aeg» chart: daily columns, weekly when longer than 90 days. Minute refresh keeps `g=all`.
+- Days chart on the phone: fits the width (no clipping), no empty «Teised 0 €», pizzerias sorted by total, fewer date labels (shared `pp1861_days_svg`: one label per n/7 columns, last label not glued to the previous one).
+- New `assets/owner-v1892.js` (opens the fold on the chip tap). Changed: `omanik.php`, `assets/owner-v1890.css`, `assets/owner-v18490.js`, `auth/owner-v1861.php`.
 
 ## 18.91.0 — 2026-12-14 (Halduskeskus: порядок и наполнение; Robinsoni OS компактнее)
 Owner 14.12: «Организуй админку и как-то маловато всего». Six options offered, owner picked «Без 4» = 1, 2, 3, 5, 6 (not: site switches read-only in the kitchen).
