@@ -1,0 +1,15 @@
+/* v18.98 Robinsoni OS → Seaded: own opening hours per pizzeria */
+.os93 .sched98{margin:10px 0}
+.os93 .sched98>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.os93 .sched98 .no71{font-size:13px}
+.os93 .sched98 .on98{font-size:13px;font-weight:700;color:#1d6b46;background:#e3f3ea;border-radius:999px;padding:2px 10px}
+.os93 .sched98 .hint98{font-size:14px;color:#56695e;margin:8px 0 10px}
+.os93 .sched98f{display:grid;gap:6px}
+.os93 .r98{display:grid;grid-template-columns:28px minmax(0,120px) 12px minmax(0,120px) auto 1fr;align-items:center;gap:8px}
+.os93 .r98 input[type=time]{min-height:42px;padding:6px 8px;font-size:16px;border:1px solid #cfdcd4;border-radius:10px;background:#fff;width:100%}
+.os93 .r98 .k98{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.os93 .r98 .k98 input{width:20px;height:20px}
+.os93 .r98 small{color:#7a8b81;font-size:13px}
+.os93 .sched98f .primary{justify-self:start;margin-top:6px}
+.os93 .hrs81 .os98{display:block;font-size:12px;font-weight:700;color:#1d6b46}
+@media (max-width:520px){.os93 .r98{grid-template-columns:22px minmax(0,1fr) 10px minmax(0,1fr);row-gap:2px;padding:4px 0;border-bottom:1px solid #e6eee9}.os93 .r98 .k98{grid-column:2/3}.os93 .r98 small{grid-column:3/-1;text-align:right}.os93 .r98 input[type=time]{font-size:15px;padding:6px}}
