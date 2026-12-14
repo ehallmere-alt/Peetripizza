@@ -149,3 +149,8 @@
 .pp1861-owner .setlist>.set{min-width:0;max-width:100%}
 .pp1861-owner .row81 .nm81{flex:1 1 0;min-width:0}
 @media(max-width:400px){.pp1861-owner .row81 .nm81{font-size:16px}.pp1861-owner .row81 .st81 span{padding:3px 7px}}
+/* v18.93 Aruanne on one page (owner 14.12 «все в ряд, не по разным окнам») */
+.pp1861-owner .kpis92.t-all{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pp1861-owner .kpis92.t-all .kpi.main{grid-column:span 2}
+@media(max-width:640px){.pp1861-owner .kpis92.t-all{grid-template-columns:repeat(2,minmax(0,1fr))}.pp1861-owner .kpis92.t-all .kpi.main{grid-column:1/-1}}
+@media(max-width:640px){.pp1861-owner .pbar69{display:block}.pp1861-owner .pbar69 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px}.pp1861-owner .pbar69 .periods a{white-space:normal;text-align:center;justify-content:center;padding:6px 4px;font-size:13px;line-height:1.15;min-width:0}}

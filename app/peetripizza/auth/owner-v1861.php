@@ -54,7 +54,7 @@ function pp1861_stars(array $ratings,string $from,string $to): ?array {
 }
 
 /* ---------- periods and totals ---------- */
-const PP1861_PERIODS=['7'=>'7 päeva','30'=>'30 päeva','kuu'=>'See kuu','eelmine'=>'Eelmine kuu'];
+const PP1861_PERIODS=['7'=>'7 päeva','30'=>'30 päeva','kuu'=>'See kuu','eelmine'=>'Eelmine kuu','koik'=>'Kogu aeg'];
 /** [from Y-m-d, to Y-m-d exclusive, prevFrom, prevTo, label] in Tallinn days. */
 function pp1861_period(string $p): array {
     $tz=new DateTimeZone('Europe/Tallinn');$t=(new DateTimeImmutable('now',$tz))->setTime(0,0);$f='Y-m-d';
@@ -62,6 +62,7 @@ function pp1861_period(string $p): array {
         case '30': $a=$t->modify('-29 days');$b=$t->modify('+1 day');$pa=$a->modify('-30 days');$pb=$a;break;
         case 'kuu': $a=$t->modify('first day of this month');$b=$t->modify('+1 day');$len=(int)$a->diff($b)->days;$pa=$a->modify('first day of last month');$pb=$pa->modify('+'.$len.' days');break;
         case 'eelmine': $a=$t->modify('first day of last month');$b=$t->modify('first day of this month');$pa=$a->modify('first day of last month');$pb=$a;break;
+        case 'koik': $a=$t->modify('-729 days');$b=$t->modify('+1 day');$pa=$a;$pb=$a;break; // v18.93: from the first day with data (omanik.php narrows it), nothing to compare with
         default: $p='7';$a=$t->modify('-6 days');$b=$t->modify('+1 day');$pa=$a->modify('-7 days');$pb=$a;
     }
     return [$a->format($f),$b->format($f),$pa->format($f),$pb->format($f),PP1861_PERIODS[$p],$p];
