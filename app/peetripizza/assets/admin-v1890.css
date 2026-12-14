@@ -1,0 +1,63 @@
+/* Peetri Pizza v18.90 — Halduskeskus: state on the tiles, Minu pitseeria, Teated ja kontaktid; Pappa colours on all side pages.
+ * Loaded after admin-v18470.css. No animation. */
+html.pp-brand-pappa{--pp-green:#b3132a;--pp-green-ink:#8c0f1c;--pp-soft:#fbeef0;--pp-soft-press:#f5dde1;--pp-line:#efe0e2;--pp-bg:#f8f4f4}
+html.pp-brand-pappa body .eyebrow,html.pp-brand-pappa body main>small,html.pp-brand-pappa body .brand b,html.pp-brand-pappa body .arrow,
+html.pp-brand-pappa body .back,html.pp-brand-pappa body a.pp1828-back{color:var(--pp-green)!important}
+html.pp-brand-pappa body .pp1828-back,html.pp-brand-pappa body a.back{background:var(--pp-soft)!important;color:var(--pp-green-ink)!important}
+html.pp-brand-pappa body>main .hero{background:linear-gradient(120deg,#5a0911,#9b1220)!important}
+html.pp-brand-pappa body>main .hero button,html.pp-brand-pappa body>main .hero #refresh{color:var(--pp-green-ink)!important}
+html.pp-brand-pappa body .tag{background:var(--pp-soft)!important;color:var(--pp-green-ink)!important}
+html.pp-brand-pappa body a.card:hover{border-color:#e3a3ad!important}
+
+/* tiles: the state is a quiet line under the title */
+.pp1890-cards .card{align-items:flex-start}
+.pp1890-cards .card .icon,.pp1890-cards .card .arrow{margin-top:2px}
+.pp1890-cards .st{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4;color:var(--pp-muted)}
+.pp1890-cards .st>span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#c9d3cd;margin-right:7px;vertical-align:1px}
+.pp1890-cards .st>span.ok::before{background:#1e9e5a}
+.pp1890-cards .st>span.warn::before{background:#d99a1e}
+.pp1890-cards .st>span.bad::before{background:#c8343a}
+.pp1890-cards .st>span.bad{color:#9e2a2f;font-weight:600}
+.pp1890-cards .st>span[hidden]{display:none}
+
+/* sections */
+.pp1890-h{font-size:19px!important;margin:34px 0 12px!important;letter-spacing:-.2px}
+.pp1890-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pp1890-box{background:#fff;padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pp1890-box h3{margin:0 0 4px;font-size:15px}
+.pp1890-box p{margin:0;font-size:14px;line-height:1.5;color:var(--pp-ink)}
+.pp1890-box p.big{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.pp1890-box p.big small{display:block;font-size:13px;font-weight:500;color:var(--pp-muted);letter-spacing:0;margin-top:2px}
+.pp1890-box .muted{color:var(--pp-muted);font-size:13px}
+.pp1890-box .lbl{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--pp-muted)}
+.pp1890-box .btn{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--pp-btn-r);
+ background:var(--pp-green);color:#fff!important;font-weight:700;font-size:14px}
+.pp1890-box .btn.ghost{background:var(--pp-soft);color:var(--pp-green-ink)!important}
+.pp1890-box>.btn{margin-top:12px}
+.list90,.otsas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.list90 li{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid var(--pp-line);font-size:14px}
+.list90 li:first-child{border-top:0}
+.list90 li small{color:var(--pp-muted);font-size:12px}
+.list90 li.cur b{color:var(--pp-green-ink)}
+.list90.done b{font-weight:500;color:var(--pp-muted);text-decoration:line-through}
+.list90.tel li{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}
+.list90.tel a{font-weight:700;font-size:16px;color:var(--pp-green-ink);white-space:nowrap;padding:6px 0}
+.otsas li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--pp-line);font-size:14px}
+.otsas li:first-child{border-top:0}
+.otsas li.none{color:var(--pp-muted)}
+.otsas button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--pp-soft);color:var(--pp-green-ink);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.otsas button[disabled]{opacity:.55;cursor:default}
+[data-pp1890-closed]{color:#9e2a2f!important;font-weight:700}
+
+/* Tahvlid ja server: the server line on top of the tablets page */
+.pp1890-server{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--pp-line);border-radius:var(--pp-card-r);
+ padding:14px 18px;margin:14px 0 4px;font-size:14px}
+.pp1890-server a{font-weight:700;color:var(--pp-green-ink);white-space:nowrap}
+
+@media(max-width:700px){
+ .pp1890-grid{grid-template-columns:1fr;gap:10px}
+ .pp1890-box{padding:16px}
+ .pp1890-box p.big{font-size:19px}
+}
+.pp1890-box .muted{background:none!important;padding:0!important;margin-left:0!important;border-radius:0!important}
+.pp1890-server .bad{color:#9e2a2f;font-weight:700}.pp1890-server .ok{color:#14683f;font-weight:600}

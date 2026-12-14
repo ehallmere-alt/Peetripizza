@@ -1,0 +1,58 @@
+/* Peetri Pizza v18.90 — Robinsoni OS → Seaded → Köögi kontaktid (shown in every kitchen's Halduskeskus). */
+.f90{display:grid;gap:8px;margin-top:10px}
+.f90 .row90{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.f90 label{display:grid;gap:4px;font-weight:650;font-size:13px;color:var(--mut)}
+.f90 input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:#fff;width:100%;font:inherit;color:inherit}
+.f90 .primary{justify-self:start;margin-top:6px}
+@media(max-width:640px){.f90 .row90{grid-template-columns:1fr 1fr;gap:6px}}
+
+/* v18.90 Täna: chart Täna / 7 päeva / 30 päeva in the green hero */
+.pp1861-owner .hero .chart90 figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.pp1861-owner .seg90{display:inline-flex;background:rgba(255,255,255,.08);border-radius:11px;padding:3px;gap:2px}
+.pp1861-owner .seg90 a{color:#cfe5d7;text-decoration:none;font-size:13px;font-weight:650;padding:6px 12px;border-radius:8px;min-height:34px;display:inline-flex;align-items:center}
+.pp1861-owner .seg90 a[aria-current]{background:#fff;color:var(--forest)}
+.pp1861-owner .chartwrap90{overflow:hidden}
+.pp1861-owner .hero svg.cols{min-width:0}
+.pp1861-owner .hero svg.cols .grid{stroke:#24563f}
+.pp1861-owner .hero svg.cols .tick{fill:#8fb7a0;font-size:16px}
+.pp1861-owner .hero svg.cols .lbl{fill:#fff;font-size:17px}
+.pp1861-owner .hero svg.cols .hit:hover{fill:rgba(255,255,255,.06)}
+.pp1861-owner .hero svg.cols .bar.p0,.pp1861-owner .leg90 .p0 i{fill:#86dcaa;background:#86dcaa}
+.pp1861-owner .hero svg.cols .bar.p1,.pp1861-owner .leg90 .p1 i{fill:#f2c14e;background:#f2c14e}
+.pp1861-owner .hero svg.cols .bar.p2,.pp1861-owner .leg90 .p2 i{fill:#7cc4f2;background:#7cc4f2}
+.pp1861-owner .hero svg.cols .bar.p3,.pp1861-owner .leg90 .p3 i{fill:#f28b82;background:#f28b82}
+.pp1861-owner .hero svg.cols .bar.p4,.pp1861-owner .leg90 .p4 i{fill:#c9a7f2;background:#c9a7f2}
+.pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#e6d3a8;background:#e6d3a8}
+.pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#b9c6be;background:#b9c6be}
+.pp1861-owner .sum90{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:13px;color:#a9c9b6}
+.pp1861-owner .sum90 b{color:#fff}
+.pp1861-owner .leg90{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;padding:0;font-size:13px;color:#cfe5d7}
+.pp1861-owner .leg90 li{display:inline-flex;align-items:center;gap:6px}
+.pp1861-owner .leg90 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pp1861-owner .leg90 b{color:#fff}
+.pp1861-owner .empty90{color:#a9c9b6;margin:30px 0}
+
+/* v18.90 Täna: compact pizzeria rows — one line of facts instead of 8 boxes */
+.pp1861-owner .point{padding:12px 16px 12px 20px}
+.pp1861-owner .point .today b{font-size:22px}
+.pp1861-owner .point .today span{font-size:13px}
+.pp1861-owner .points{gap:8px}
+.pp1861-owner .f90l{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}
+.pp1861-owner .f90l li{background:#f1f5f2;border-radius:8px;padding:4px 9px;font-size:13px;color:var(--mut);white-space:nowrap}
+.pp1861-owner .f90l li b{color:var(--ink);font-weight:700}
+.pp1861-owner .f90l li.warn{background:#fbf1dc}.pp1861-owner .f90l li.warn b{color:#8a5a00}
+.pp1861-owner .f90l li.bad{background:#fbe3e4}.pp1861-owner .f90l li.bad b{color:#a4262c}
+@media(max-width:640px){
+ .pp1861-owner .chartwrap90{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+ .pp1861-owner .hero svg.cols{min-width:620px}
+ .pp1861-owner .hero svg.cols .tick{font-size:17px}
+ .pp1861-owner .hero svg.cols .lbl{font-size:18px}
+ .pp1861-owner .f90l li{font-size:12px}
+}
+
+/* v18.90 owner 14.12 «слишком много текста»: explanations hidden (data, buttons and forms stay) */
+.pp1861-owner main .note,
+.pp1861-owner main>.lead,
+.pp1861-owner main .panel>header>p{display:none!important}
+.pp1861-owner main .panel>header{margin-bottom:8px}
+.pp1861-owner main .panel{padding-top:16px;padding-bottom:16px}
