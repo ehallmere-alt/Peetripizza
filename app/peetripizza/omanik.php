@@ -115,6 +115,13 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
         $code=pp1847_save_overrides($o)?'many':'';}
     header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
 }
+// v19.2.1: owner's Pappa list → one tap marks the suggested pizzerias as Pappa Pizza (only ids the form showed, only peetri → pappa)
+if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='pappa-guess'){
+    $o=pp1847_overrides();$n21=0;
+    foreach(array_slice(array_map('intval',(array)($_POST['ids']??[])),0,100) as $id)if($id>0&&($o['brands'][$id]??'peetri')!=='pappa'){$o['brands'][$id]='pappa';$n21++;}
+    $code=$n21&&pp1847_save_overrides($o)?'brand':'';
+    header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:''),true,303);exit;
+}
 // v18.71 (2): one pizzeria's site switches to all others (never Wolt kuller). v18.79: month goal removed (owner).
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='copy-switches'){
     $id=(int)($_POST['id']??0);$all=array_map(static fn($l)=>(int)$l['id'],pp_locations());$code='';
@@ -248,7 +255,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.0"><script src="../assets/os-v1900.js?v=19.2.0" defer></script>
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><script src="../assets/os-v1900.js?v=19.2.1" defer></script>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -307,10 +314,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $liveAgo=$p['live_at']?$now-$p['live_at']:null;
    $state=$p['devices_online']===0?'bad':(($liveAgo===null||$liveAgo>300)?'warn':'ok');
    if($p['devices']===0)$state='idle';
-   $why=$state==='bad'?'Pole ühenduses':($state==='warn'?'LIVE vana':($state==='idle'?'Tahvlit pole veel olnud':'Töötab'));
+   $why=$state==='bad'?'Tahvel pole võrgus':($state==='warn'?'Tahvel ei näe uusi tellimusi':($state==='idle'?'Pole veel alustanud':'Töötab')); // v19.2.1 human words
    // v19.1: tablet closed, but the server itself read the site in the last 3 min -> the numbers are live anyway
    $fd01=function_exists('pp1901_state')?pp1901_state($id):['at'=>0,'dead'=>false,'has'=>false];
-   if($state!=='ok'&&$fd01['at']&&$now-$fd01['at']<=180){$state='ok';$why='Tahvel kinni · andmed saidilt';}
+   if($state!=='ok'&&$fd01['at']&&$now-$fd01['at']<=180){$state='ok';$why='Töötab · andmed kodulehelt';}
    elseif($state!=='ok'&&$state!=='idle'&&$fd01['dead'])$why.=' · saidi sisselogimine aegunud';
    $cards[]=['id'=>$id,'p'=>$p,'state'=>$state,'why'=>$why,'liveAgo'=>$liveAgo];}
   usort($cards,static fn($a,$b)=>[$order[$a['state']],mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$order[$b['state']],mb_strtolower($nameOf($b['id']),'UTF-8')]);
@@ -368,6 +375,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      foreach($gSx as $id=>$sx){if($sx['m']<=0)continue;$k='p'.min($gi,9);$gi++;
       foreach($sx['days'] as $d=>$x){$dk=$gWeek?$wk($d):$d;$gSer[$k][$dk]=($gSer[$k][$dk]??0)+(int)$x['m'];}
       $gNames[$k]=isset($gNames[$k])?'Teised':$nameOf($id);$gTot[$k]=($gTot[$k]??0)+(int)$sx['m'];}
+     if($gi>4){$gSer=[];$gNames=[];$gTot=[]; // v19.2.1: many pizzerias → one colour per brand
+      foreach($gSx as $id=>$sx){if($sx['m']<=0)continue;$k=pp1848_brand($id)==='pappa'?'bq':'bp';
+       foreach($sx['days'] as $d=>$x){$dk=$gWeek?$wk($d):$d;$gSer[$k][$dk]=($gSer[$k][$dk]??0)+(int)$x['m'];}
+       $gNames[$k]=$k==='bq'?'Pappa Pizza':'Peetri Pizza';$gTot[$k]=($gTot[$k]??0)+(int)$sx['m'];}}
      $gSum=array_sum($gTot);$gDays=0;$gBest=null;$gBestV=0;foreach($gList as $d){$v=0;foreach($gSer as $x)$v+=(int)($x[$d]??0);if($v>0)$gDays++;if($v>$gBestV){$gBestV=$v;$gBest=$d;}}
      $gBestDt=$gBest?new DateTimeImmutable($gBest.' 12:00',$tz):null; ?>
     <figcaption><span><?= $gWeek?'Käive nädalate kaupa':'Käive päevade kaupa' ?></span></figcaption>
@@ -393,7 +404,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <h2 class="sect">Pitseeriad <span><?= count($cards) ?></span></h2>
   <?php // v19.0 (5): 1 / 2 / 3 by today's money (only pizzerias that sold something)
    $m99=[];foreach($cards as $c){$x=pp1861_sum($pts[$c['id']]['days'],$todayK,$tomorrowK)['m'];if($x>0)$m99[$c['id']]=$x;}
-   arsort($m99);$rank99=[];$i99=0;if(count($m99)>1)foreach($m99 as $k99=>$_){$rank99[$k99]=++$i99;} ?>
+   arsort($m99);$rank99=[];$i99=0;if(count($m99)>1)foreach($m99 as $k99=>$_){$rank99[$k99]=++$i99;}
+   // v19.2.1: biggest money first, the rest (0 €) by name
+   usort($cards,static fn($a,$b)=>[-($m99[$a['id']]??0),mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[-($m99[$b['id']]??0),mb_strtolower($nameOf($b['id']),'UTF-8')]); ?>
   <div class="points">
   <?php foreach($cards as $c): $id=$c['id'];$p=$c['p'];$r=$rows[(string)$id]??null;$br=pp1848_brand($id);
    $seenAgo=$p['last_seen']?$now-$p['last_seen']:null;$hours=$r?pp1847_today_hours($r['hours']):null;
@@ -404,30 +417,25 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $st=pp1861_stars(pp1861_ratings($id),$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK);
    $dg=pp1861_dough_last($id);$sw=pp1843_switches($id);
   ?>
-   <article class="point <?= $c['state'] ?> b-<?= $br ?>"><?= pp1900_medal($rank99[$id]??0) ?>
-    <header>
-     <div class="nm"><h3><?= $e($nameOf($id)) ?></h3><?= $brandChip($id) ?><span class="state"><i aria-hidden="true"></i><?= $e($c['why']) ?></span></div>
-     <div class="today"><b><?= $e(pp1881_eur0($pt['m'])) ?> <?= pp1869_delta($pt['m'],$pl['m']) ?></b><span><?= (int)$pt['n'] ?> tell.</span></div>
-    </header>
-    <?php // v18.90 (owner 14.12 «компактнее, слишком много текста»): one line of facts, empty ones («—») are not shown, problems in red
+   <article class="point r02 <?= $c['state'] ?> b-<?= $br ?><?= $pt['m']>0?'':' zero02' ?>">
+    <span class="rk02"><?= isset($rank99[$id])?pp1900_medal($rank99[$id]):'' ?></span>
+    <div class="nm"><?= $brandChip($id) ?><div><h3><?= $e($nameOf($id)) ?></h3><span class="state"><i aria-hidden="true"></i><?= $e($c['why']) ?></span></div></div>
+    <?= pp1900_spark($pt['h'],$hNow,$br)?:'<i class="sp02"></i>' // v19.0 (5): today's line; empty cell keeps the row in line ?>
+    <?php // v19.2.1 owner 14.12 «пиццерии в ряд … зачем этот текст»: one row, only facts that need attention (+ stars, otsas)
      $f90=[];
-     $f90[]=['Tahvlid',$p['devices_online'].' / '.$p['devices'],$p['devices_online']<$p['devices']?'warn':''];
-     if($c['state']==='warn')$f90[]=['LIVE',$ago($c['liveAgo']),'warn'];
-     if($r&&$r['closed'])$f90[]=['Kodulehel','KINNI','bad'];elseif($hours)$f90[]=['Avatud',$hours,''];
-     if($ourWait!==null||$siteWait!==null)$f90[]=['Ooteaeg',($ourWait??$siteWait).' min',''];
-     if($p['station_ago']!==null||$p['print_waiting']){$okP=$p['station_ago']!==null&&$p['station_ago']<=60;$f90[]=['Printer',$okP?($p['print_waiting']?'ootel '.$p['print_waiting']:'korras'):'ei vasta',$okP?'':'bad'];}
-     if($st)$f90[]=['★',number_format($st['avg'],1,',','').' ('.$st['n'].')',$st['avg']<4?'warn':''];
-     if($dg&&$dg['delivery']!==''){$dd=DateTimeImmutable::createFromFormat('Y-m-d',$dg['delivery'],$tz);if($dd)$f90[]=['Tainas',PP1861_WD[(int)$dd->format('N')].' '.$dd->format('j.n').', '.$dg['packages'].' pk',''];}
-     $onN=0;foreach(PP1861_SWITCHES as $k=>$_)if($sw[$k])$onN++;if($onN)$f90[]=['Saidile',$onN.' lülitit',''];
-     if($off||$offUnknown)$f90[]=['Otsas',(string)(count($off)+$offUnknown),'warn','?v=tooted'];
+     if($p['devices_online']>0&&$p['devices_online']<$p['devices'])$f90[]=['',$p['devices_online'].' tahvlit '.$p['devices'].'-st võrgus','warn'];
+     if($c['state']==='warn')$f90[]=['Viimati nägi tellimusi',$ago($c['liveAgo']),'warn'];
+     if($r&&$r['closed'])$f90[]=['','Kodulehel kinni','bad'];
+     if($p['station_ago']!==null||$p['print_waiting']){$okP=$p['station_ago']!==null&&$p['station_ago']<=60;if(!$okP||$p['print_waiting'])$f90[]=['',$okP?$p['print_waiting'].' tšekki ootab printerit':'Printer ei vasta','bad'];}
+     if($st)$f90[]=['★',number_format($st['avg'],1,',',''),$st['avg']<4?'warn':''];
+     if($off||$offUnknown)$n21=count($off)+$offUnknown;$f90[]=['',$n21.($n21===1?' toode':' toodet').' otsas','warn','?v=tooted'];
     ?>
-    <?= pp1900_spark($pt['h'],$hNow,$br) // v19.0 (5): today's line ?>
-    <ul class="f90l"><?php foreach($f90 as $f): [$k,$v,$cl]=$f;$href=$f[3]??''; ?><li class="<?= $cl ?>"><?php if($href!==''): ?><a href="<?= $e($href) ?>"><?php endif; ?><span><?= $e($k) ?></span> <b><?= $e($v) ?></b><?php if($href!==''): ?></a><?php endif; ?></li><?php endforeach; ?></ul>
-    <?php // v18.92: otsas list and old version are chips in the facts line (full list: Veel → Kodulehel otsas) ?>
+    <ul class="f90l"><?php foreach($f90 as $f): [$k,$v,$cl]=$f;$href=$f[3]??''; ?><li class="<?= $cl ?>"><?php if($href!==''): ?><a href="<?= $e($href) ?>"><?php endif; ?><?php if($k!==""): ?><span><?= $e($k) ?></span> <?php endif; ?><b><?= $e($v) ?></b><?php if($href!==''): ?></a><?php endif; ?></li><?php endforeach; ?></ul>
+    <div class="today"><b><?= $e(pp1881_eur0($pt['m'])) ?></b><?= $pt['m']>0?pp1869_delta($pt['m'],$pl['m']):'' ?><span><?= (int)$pt['n'] ?> tell.</span></div>
    </article>
   <?php endforeach; ?>
   </div>
-  <?php if($idle): ?><p class="idle"><b>Tahvlit pole veel olnud:</b> <?= $e(implode(', ',array_map(static fn($c)=>$nameOf($c['id']),$idle))) ?></p><?php endif; ?>
+  <?php // v19.2.1 owner 14.12: pizzerias without a tablet yet are not listed here (they are in Pitseeriad) ?>
 
   <h2 class="sect more81">Veel</h2>
   <?php if(count($ids)>1): // v18.69 (1): pizzerias side by side, today or 7 days
@@ -521,6 +529,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    foreach($aSorted as $id=>[$x,$y]){if($x['m']<=0)continue;$k='p'.min($ai,9);$ai++;$aCol[$id]=$k;
     foreach($x['days'] as $d=>$v){$dk=$aWeek?$aWk($d):$d;$aSer[$k][$dk]=($aSer[$k][$dk]??0)+(int)$v['m'];}
     $aNames[$k]=isset($aNames[$k])?'Teised':$nameOf($id);$aTot[$k]=($aTot[$k]??0)+(int)$x['m'];}
+   // v19.2.1 owner 14.12 «проверь всё»: with many pizzerias ten colours were a rainbow — then one colour per brand
+   if($ai>4){$aSer=[];$aNames=[];$aTot=[];$aCol=[];
+    foreach($aSorted as $id=>[$x,$y]){if($x['m']<=0)continue;$k=pp1848_brand($id)==='pappa'?'bq':'bp';$aCol[$id]=$k;
+     foreach($x['days'] as $d=>$v){$dk=$aWeek?$aWk($d):$d;$aSer[$k][$dk]=($aSer[$k][$dk]??0)+(int)$v['m'];}
+     $aNames[$k]=$k==='bq'?'Pappa Pizza':'Peetri Pizza';$aTot[$k]=($aTot[$k]??0)+(int)$x['m'];}}
    $aDays=0;foreach($daysList as $d)if((int)($S['days'][$d]['m']??0)>0)$aDays++;
    $aBest=null;$aBestV=0;foreach($aList as $d){$v=0;foreach($aSer as $sx)$v+=(int)($sx[$d]??0);if($v>$aBestV){$aBestV=$v;$aBest=$d;}}
    $DN81=pp1881m_daynotes();$dnP81=array_filter($DN81,static fn($v,$k)=>$k>=$from&&$k<$to,ARRAY_FILTER_USE_BOTH); ?>
@@ -546,6 +559,18 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
   <?php endif; ?>
 
+  <?php // v19.2.1 owner 14.12 «популярные пиццы в aruanne»: top 10 pizzas of the period (drinks, dips and desserts left out by the site catalogue + volume)
+   $cat21=pp1847_json(pp1847_dir().'/site-catalog-v1842.json')??[];$simple21=[];foreach((array)($cat21['products']??[]) as $n21)if(is_string($n21))$simple21[mb_strtolower(trim($n21),'UTF-8')]=true;
+   $pz21=[];foreach($S['z'] as $n21=>$q21){$l21=mb_strtolower(trim((string)$n21),'UTF-8');
+    if(isset($simple21[$l21])||preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|vesi|mahl|limonaad|kaste|dip|tiramisu|kook|friikart|jook/u',$l21))continue;$pz21[(string)$n21]=(int)$q21;}
+   $pz21=array_slice($pz21,0,10,true);$pzSum21=array_sum($S['z'])?:1;$pzMx21=$pz21?max($pz21):1; ?>
+  <section class="panel wide pop21">
+   <header><h2><?= pp1895_ico('pizza') ?>Populaarsemad pitsad</h2></header>
+   <?php if($pz21): ?><ol class="pop21l"><?php $i21=0;foreach($pz21 as $n21=>$q21): $i21++; ?><li><span class="n21"><?= $i21 ?></span><span class="nm21"><?= $e($n21) ?></span><?= pp1861_hbar($q21*100/$pzMx21) ?><b><?= $q21 ?> tk</b></li><?php endforeach; ?></ol>
+   <p class="more21"><a href="?v=tooted&amp;p=<?= $e($pk) ?>">Kõik tooted, ka joogid ja kastmed →</a></p>
+   <?php else: ?><p class="empty">Selles perioodis pole veel pitsasid müüdud.</p><?php endif; ?>
+  </section>
+
   <?php // v18.81 (3) cancelled / refused, (6) off on the site
    $fromMs81=(new DateTimeImmutable($from.' 00:00',$tz))->getTimestamp()*1000;$toMs81=min((new DateTimeImmutable($to.' 00:00',$tz))->getTimestamp()*1000,$now*1000);
    $X=['n'=>0,'m'=>0,'k'=>0,'s'=>0,'list'=>[]];$XP=[];$OFF=[];
@@ -555,7 +580,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $allN81=$S['n']+$X['n'];
   ?>
   <?php $anyOff=false;foreach($OFF as $o81)if($o81['c']>0||$o81['items'])$anyOff=true; ?>
-  <?php if(!$X['n']&&!$anyOff): ?><p class="ok92">✓ Tühistatud tellimusi ega kodulehel kinni/otsas aegu selles perioodis pole.</p><?php endif; ?>
+  <?php if(!$X['n']&&!$anyOff): ?><p class="ok92">✓ Selles perioodis ühtegi tellimust ei tühistatud ja koduleht oli kogu aeg avatud.</p><?php endif; ?>
   <?php if($X['n']): ?>
   <section class="panel wide x81" id="tuhistatud">
    <header><h2><?= pp1895_ico('x') ?>Tühistatud tellimused</h2><p><?= $e($plabel) ?>. Need ei ole käibes.</p></header>
@@ -573,7 +598,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 
   <?php if($anyOff): ?>
   <section class="panel wide off81" id="kinni">
-   <header><h2><?= pp1895_ico('shop') ?>Kodulehel kinni või otsas</h2><p>Kui kaua oli pitseeria peetripizza.ee lehel ajutiselt suletud või toode „otsas”. Ainult lahtiolekuajal.</p></header>
+   <header><h2><?= pp1895_ico('shop') ?>Millal klient tellida ei saanud</h2><p>Kui kaua oli pitseeria peetripizza.ee lehel ajutiselt suletud või toode „otsas”. Ainult lahtiolekuajal.</p></header>
    <?php if($anyOff): ?>
     <?php // v18.95 (owner «компактнее»): one row per pizzeria that had something; products folded behind «Otsas N»
      $offRows=array_filter($OFF,static fn($o)=>$o['seen']&&($o['c']>0||$o['items'])); ?>
@@ -662,13 +687,20 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php // v18.71 (4): what is switched off on peetripizza.ee, all pizzerias in one list
    $offAll=[];$offUnk=0;foreach($ids as $id){$r=$rows[(string)$id]??null;if(!$r)continue;[$t1,$u1]=$nm($r['toppings'],$tn);[$t2,$u2]=$nm($r['products'],$pn);$offUnk+=$u1+$u2;foreach(array_merge($t1,$t2) as $t)$offAll[$t][]=$id;}
    uksort($offAll,static fn($a,$b)=>[count($offAll[$b]),$a]<=>[count($offAll[$a]),$b]); ?>
-  <?php if($offAll||$offUnk): ?>
-  <details class="panel wide off71 daystable fold81" id="otsas81" open>
-   <summary><h2><?= pp1895_ico('shop') ?>Kodulehel otsas</h2><span><?= count($offAll)+$offUnk ?> toodet peetripizza.ee lehel välja lülitatud</span></summary>
-   <ul class="ol71"><?php foreach($offAll as $t=>$where): ?><li><b><?= $e($t) ?></b><span><?= count($where)===count($ids)&&count($ids)>1?'kõigis':$e(implode(', ',array_map($nameOf,$where))) ?></span></li><?php endforeach; ?>
-   <?php if($offUnk): ?><li class="muted"><b>+<?= $offUnk ?></b><span>ilma nimeta (kataloog uueneb köögi tahvlist)</span></li><?php endif; ?></ul>
-  </details>
-  <?php else: ?><p class="ok92">✓ Kodulehel on praegu kõik tooted saadaval.</p><?php endif; ?>
+  <?php // v19.2.1 owner 14.12 «koduleh otsas придумай по цивильнее»: one row per pizzeria in plain words; what is off everywhere on one line on top
+   $offPt=[];$offUnkPt=[];foreach($ids as $id){$r=$rows[(string)$id]??null;if(!$r)continue;[$t1,$u1]=$nm($r['toppings'],$tn);[$t2,$u2]=$nm($r['products'],$pn);$l=array_values(array_unique(array_merge($t1,$t2)));sort($l);if($l||$u1+$u2){$offPt[$id]=$l;$offUnkPt[$id]=$u1+$u2;}}
+   $offEvery=[];if(count($ids)>1)foreach($offAll as $t=>$where)if(count($where)===count($ids))$offEvery[]=$t;
+   uksort($offPt,static fn($a,$b)=>[count($offPt[$b])+$offUnkPt[$b],mb_strtolower($nameOf($a),'UTF-8')]<=>[count($offPt[$a])+$offUnkPt[$a],mb_strtolower($nameOf($b),'UTF-8')]); ?>
+  <?php if($offPt): ?>
+  <section class="panel wide off21" id="otsas81">
+   <header><h2><?= pp1895_ico('shop') ?>Klient ei saa praegu tellida</h2><p>Need tooted on peetripizza.ee lehel välja lülitatud. Tagasi müüki paneb köök: Tooted → „Saadaval”.</p></header>
+   <?php if($offEvery): ?><p class="every21"><b>Kõigis pitseeriades:</b> <?= $e(implode(', ',$offEvery)) ?></p><?php endif; ?>
+   <ul class="ol21"><?php foreach($offPt as $id=>$l): $own=array_values(array_diff($l,$offEvery));$cnt=count($own)+$offUnkPt[$id];if(!$cnt)continue; ?>
+    <li><div class="h21"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b><span><?= $cnt===1?'1 toode':$cnt.' toodet' ?></span></div>
+     <p><?= $e(implode(', ',$own)) ?><?php if($offUnkPt[$id]): ?><?= $own?' ja ':'' ?><span class="muted"><?= (int)$offUnkPt[$id] ?> nimeta (nimi tuleb, kui köögi tahvel on võrgus)</span><?php endif; ?></p></li>
+   <?php endforeach; ?></ul>
+  </section>
+  <?php else: ?><p class="ok92">✓ Kodulehel saab praegu kõike tellida.</p><?php endif; ?>
 
   <?php if(true): ?>
   <section class="panel wide">
@@ -687,10 +719,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php if($ids&&$dDays): ?>
   <?php $dMiss81=0;foreach($ids as $id){$dg81=pp1871_dough_for($id,$dDays);foreach($dDays as $d)if(empty($dg81[$d]))$dMiss81++;} ?>
   <details class="panel wide dough71 daystable fold81" id="tainas81" open>
-   <summary><h2><?= pp1895_ico('dough') ?>Järgmised tarned</h2><span><?= $dMiss81?'<b class="no71">'.$dMiss81.' tellimata</b>':'Kõik tellitud' ?> · tarne E, K ja R</span></summary>
+   <summary><h2><?= pp1895_ico('dough') ?>Järgmised tarned</h2><span><?= $dMiss81?'<b>'.$dMiss81.' korda veel tellimata</b>':'Kõik tellitud' ?> · tainas tuleb E, K ja R</span></summary>
    <div class="tablewrap"><table class="report dt71"><thead><tr><th>Pitseeria</th><?php foreach($dDays as $d): $dt=new DateTimeImmutable($d.' 12:00',$tz); ?><th><?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?><?= $d===$todayK96?' · täna':'' ?></th><?php endforeach; ?></tr></thead><tbody>
-   <?php foreach($ids as $id): $dg=pp1871_dough_for($id,$dDays); ?><tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></th>
-    <?php foreach($dDays as $d): $x=$dg[$d]??null;$dt=new DateTimeImmutable($d.' 12:00',$tz); ?><td data-l="<?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?>"><?= $x?'<b>'.(int)$x['p'].' pakki</b> <small class="muted">'.$e(mb_strtolower($x['s'],'UTF-8')).'</small>':'<span class="no71">pole tellitud</span>' ?></td><?php endforeach; ?></tr>
+   <?php foreach($ids as $id): $dg=pp1871_dough_for($id,$dDays); ?><tr><th><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></th>
+    <?php foreach($dDays as $d): $x=$dg[$d]??null;$dt=new DateTimeImmutable($d.' 12:00',$tz); ?><td data-l="<?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?>"><?= $x?'<b>'.(int)$x['p'].' pakki</b> <small class="muted">'.$e(mb_strtolower($x['s'],'UTF-8')).'</small>':'<span class="none21">—</span>' ?></td><?php endforeach; ?></tr>
    <?php endforeach; ?></tbody></table></div>
   </details>
   <?php endif; ?>
@@ -723,33 +755,34 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $pOk=$dv['printer']&&$dv['printer']['ago']<=60&&$dv['printer']['err']==='';
    $old93=[];if($release!=='')foreach($dv['tabs'] as $t)if($t['ago']<=86400&&$t['version']!==''&&version_compare($t['version'],$release,'<'))$old93[$t['version']]=true;
    $st='ok';$why=[];
-   if(!$dv['tabs']){$st='idle';$why[]='Tahvlit pole veel olnud';}
-   else{if($tabsOn===0){$st='bad';$why[]='Ükski tahvel pole ühenduses';}
-    elseif($dv['live_ago']===null||$dv['live_ago']>300){$st='warn';$why[]='LIVE vana';}
+   if(!$dv['tabs']){$st='idle';$why[]='Pole veel alustanud';}
+   else{if($tabsOn===0){$st='bad';$why[]='Tahvel pole võrgus';}
+    elseif($dv['live_ago']===null||$dv['live_ago']>300){$st='warn';$why[]='Tahvel ei näe uusi tellimusi';}
     if($dv['printer']&&!$pOk){if($st==='ok')$st='warn';$why[]='Printer ei vasta';}
-    if($dv['waiting']>0){if($st==='ok')$st='warn';$why[]='Prindijärjekorras '.$dv['waiting'];}
+    if($dv['waiting']>0){if($st==='ok')$st='warn';$why[]=$dv['waiting'].' tšekki ootab printerit';}
     } // v18.96 owner 14.12 «номера версий убери»
    $K93[]=['id'=>$id,'dv'=>$dv,'on'=>$tabsOn,'pOk'=>$pOk,'old'=>array_keys($old93),'st'=>$st,'why'=>$why];}
-  $ord93=['bad'=>0,'warn'=>1,'ok'=>2,'idle'=>3];
+  $ord93=['warn'=>0,'ok'=>1,'bad'=>2,'idle'=>3]; // v19.2.1: working first, offline ones not highlighted
   usort($K93,static fn($a,$b)=>[$ord93[$a['st']],mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$ord93[$b['st']],mb_strtolower($nameOf($b['id']),'UTF-8')]);
   $cnt93=['ok'=>0,'warn'=>0,'bad'=>0,'idle'=>0];$tabT93=0;$tabOn93=0;foreach($K93 as $k){$cnt93[$k['st']]++;$tabT93+=count($k['dv']['tabs']);$tabOn93+=$k['on'];}
-  $stW93=['ok'=>'Töötab','warn'=>'Vaata üle','bad'=>'Pole ühenduses','idle'=>'Pole alustanud'];
+  $stW93=['ok'=>'Töötab','warn'=>'Vaata üle','bad'=>'Tahvel pole võrgus','idle'=>'Pole veel alustanud'];
  ?>
   <section class="k93sum" aria-label="Kokkuvõte">
-   <p><b><?= count($K93) ?></b> pitseeriat · <b><?= $tabOn93 ?></b> / <?= $tabT93 ?> tahvlit ühenduses<?php if($cnt93['bad']+$cnt93['warn']): ?> · <span class="w93"><?= $cnt93['bad']+$cnt93['warn'] ?> vajab pilku</span><?php else: ?> · <span class="ok93">kõik korras</span><?php endif; ?></p>
+   <p><b><?= count($K93) ?></b> pitseeriat · <b><?= $tabOn93 ?></b> / <?= $tabT93 ?> tahvlit võrgus<?php if($cnt93['warn']): ?> · <span class="w93"><?= $cnt93['warn'] ?> vajab pilku</span><?php elseif(!$cnt93['bad']): ?> · <span class="ok93">kõik korras</span><?php endif; ?></p>
   </section>
-  <div class="k93grid">
+  <div class="k93grid r21"><?php // v19.2.1: one row per pizzeria, no duplicate text, offline = grey ?>
   <?php foreach($K93 as $k): $dv=$k['dv'];$id=$k['id']; ?>
    <article class="k93 <?= $k['st'] ?>">
-    <header><h2><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></h2><span class="st93"><?= $e($stW93[$k['st']]) ?></span></header>
-    <?php if($k['why']&&$k['st']!=='idle'): ?><p class="why93"><?= $e(implode(' · ',$k['why'])) ?></p><?php endif; ?>
+    <header><h2><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></h2><span class="st93"><i></i><?= $e($k['st']==='warn'&&$k['why']?implode(' · ',$k['why']):$stW93[$k['st']]) ?></span></header>
+    <?php if($dv['tabs']&&$k['st']!=='ok'): // v19.2.1: «Töötab» says it all; details only when something is off ?>
     <dl class="f93">
-     <div><dt>Tahvlid</dt><dd class="<?= $dv['tabs']&&$k['on']===0?'bad':'' ?>"><?= $k['on'] ?> / <?= count($dv['tabs']) ?> ühenduses</dd></div>
-     <?php if($dv['tabs']): ?><div><dt>LIVE</dt><dd class="<?= $dv['live_ago']===null||$dv['live_ago']>300?'warn':'' ?>"><?= $e($dv['live_ago']===null?'pole':$ago($dv['live_ago'])) ?></dd></div><?php endif; ?>
-     <div><dt>Printer</dt><dd class="<?= $dv['printer']&&!$k['pOk']?'bad':'' ?>"><?php if(!$dv['printer']): ?>pole näinud<?php else: $pr=$dv['printer']; ?><?= $e($pr['how']) ?> · <?= $e($k['pOk']?'korras':($pr['err']!==''?'viga':$ago($pr['ago']))) ?><?php endif; ?><?= $dv['waiting']?' · ootel '.(int)$dv['waiting']:'' ?></dd></div>
+     <?php if($k['on']>0): ?><div><dt>Tahvleid võrgus</dt><dd><?= $k['on'] ?> / <?= count($dv['tabs']) ?></dd></div><?php endif; ?>
+     <div><dt><?= $k['st']==='bad'?'Viimati võrgus':'Viimati nägi tellimusi' ?></dt><dd class="<?= $k['st']!=='bad'&&($dv['live_ago']===null||$dv['live_ago']>300)?'warn':'' ?>"><?= $e($dv['live_ago']===null?'—':$ago($dv['live_ago'])) ?></dd></div>
+     <?php if($dv['printer']): $pr=$dv['printer']; ?><div><dt>Printer</dt><dd class="<?= $k['pOk']||$k['st']==='bad'?'':'warn' ?>"><?= $e($k['pOk']?'korras':($pr['err']!==''?'viga':$ago($pr['ago']))) ?><?= $dv['waiting']?' · ootel '.(int)$dv['waiting']:'' ?></dd></div><?php endif; ?>
     </dl>
+    <?php endif; ?>
     <?php if($dv['tabs']): ?>
-    <details class="t93"><summary>Seadmed (<?= count($dv['tabs']) ?>)</summary>
+    <details class="t93"><summary>Seadmed</summary>
      <ul><?php foreach($dv['tabs'] as $t): ?><li class="<?= $t['ago']<=180?'on':'' ?>"><span><?= $e($t['name']!==''?$t['name']:($t['kind']!==''&&$t['kind']!=='muu'?$t['kind']:'Seade')) ?></span><small><?= $e($t['ago']<=180?'ühenduses':$ago($t['ago'])) ?></small></li><?php endforeach; ?></ul>
     </details>
     <?php endif; ?>
@@ -848,6 +881,14 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   $smsS=pp1875_settings();
   $devs=pp18490_owner_devices();$mine=pp18490_owner_token_id();$others=count(array_filter(array_keys($devs),static fn($k)=>$k!==$mine));
  ?>
+  <?php $g21=[];foreach($ids as $id)if(pp1848_brand($id)!=='pappa'&&pp1921_pappa_guess($nameOf($id)))$g21[]=$id; ?>
+  <?php if($g21&&$boss): ?>
+  <form method="post" class="panel wide guess21"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="pappa-guess">
+   <?php foreach($g21 as $id): ?><input type="hidden" name="ids[]" value="<?= (int)$id ?>"><?php endforeach; ?>
+   <p><b>Need on Pappa Pizza pitseeriad?</b> <?= $e(implode(', ',array_map($nameOf,$g21))) ?></p>
+   <button type="submit">Jah, märgi Pappaks</button>
+  </form>
+  <?php endif; ?>
   <p class="lead">Iga pitseeria seaded ühes kohas. Lülitid on samad mis köögi Halduskeskuses: muudad siin, köök näeb kohe.</p>
   <?php // v18.81: Köögile — one notice on the tablets + tasks with «Tehtud»
    $N81=pp1881m_notice();$TK81=pp1881m_tasks();$allIds81=array_keys($conf);$csrf81=$e(pp_csrf());
@@ -905,7 +946,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php $SW92=PP1861_SWITCHES;if(!$sw['notify'])unset($SW92['notify']); // v18.92: SMS hidden while off (owner 14.12 «смс пока уберем»)
    $onN81=0;foreach($SW92 as $k=>$_)if($sw[$k])$onN81++;$su81=pp1865_status($id); ?>
    <section class="set b-<?= $br ?> s81" id="p<?= $id ?>"><details class="d81"<?= count($conf)===1?' open':'' ?>>
-    <summary class="row81"><span class="nm81"><b><?= $e($l['name']) ?></b><?= $brandChip($id) ?></span><span class="st81"><span class="<?= $onN81?'on':'' ?>">Lülitid <?= $onN81 ?>/<?= count($SW92) ?></span><span class="<?= $su81['done']?'on':'' ?>">Seadistus <?= $su81['done']?'✓':$su81['count'].'/'.$su81['of'] ?></span></span><span class="chev81" aria-hidden="true"></span></summary>
+    <summary class="row81"><span class="nm81"><?= $brandChip($id) ?><b><?= $e($l['name']) ?></b></span><span class="st81"><span class="<?= $onN81?'on':'' ?>">Lülitid <?= $onN81 ?>/<?= count($SW92) ?></span><span class="<?= $su81['done']?'on':'' ?>">Seadistus <?= $su81['done']?'✓':$su81['count'].'/'.$su81['of'] ?></span></span><span class="chev81" aria-hidden="true"></span></summary>
     <header>
      <div class="who"><h2><?= $e($l['name']) ?></h2><?php if(isset($site_names[$id])&&$site_names[$id]!==$l['name']): ?><small>kodulehel „<?= $e($site_names[$id]) ?>”</small><?php endif; ?></div>
      <form method="post" class="seg" aria-label="Bränd"><?= $hid('brand',$id) ?><?php foreach(PP1848_BRANDS as $k=>$v): ?><button type="submit" name="brand" value="<?= $k ?>" class="<?= $k ?>"<?= $k===$br?' aria-pressed="true"':' aria-pressed="false"' ?>><?= $e($v) ?></button><?php endforeach; ?></form>
@@ -974,7 +1015,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <form method="post" class="many71"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add-many">
     <div class="mtop71"><label class="all71"><input type="checkbox" data-pp1871-all> Vali kõik (<?= count($free) ?>)</label><span class="cnt71" data-pp1871-count>0 valitud</span></div>
     <ul class="mlist71">
-    <?php $lastR=null;foreach($free as $f): if($f['region']!==$lastR): $lastR=$f['region']; ?><li class="reg71"><?= $e($lastR!==''?$lastR:'Muu') ?></li><?php endif; $pap=stripos($f['name'],'pappa')!==false; ?>
+    <?php $lastR=null;foreach($free as $f): if($f['region']!==$lastR): $lastR=$f['region']; ?><li class="reg71"><?= $e($lastR!==''?$lastR:'Muu') ?></li><?php endif; $pap=pp1921_pappa_guess((string)$f['name']); // v19.2.1 owner's Pappa list ?>
      <li><label class="pick71"><input type="checkbox" name="ids[]" value="<?= $f['id'] ?>"><span><?= $e($f['name']) ?><?= isset($hidden[$f['id']])?' <small>(peidetud)</small>':'' ?></span></label>
       <span class="seg seg71" role="radiogroup" aria-label="Bränd: <?= $e($f['name']) ?>"><?php foreach(PP1848_BRANDS as $bk=>$bn): ?><label class="<?= $bk ?>"><input type="radio" name="brand[<?= $f['id'] ?>]" value="<?= $bk ?>"<?= ($bk==='pappa')===$pap?' checked':'' ?>><span><?= $bk==='pappa'?'Pappa':'Peetri' ?></span></label><?php endforeach; ?></span></li>
     <?php endforeach; ?>
