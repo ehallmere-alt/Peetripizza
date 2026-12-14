@@ -52,3 +52,8 @@
 @media (max-width:720px){.os93.mgr93 .band .tabs{grid-template-columns:repeat(3,1fr)}}
 .os93 .lock{white-space:nowrap}
 .os93 .k93grid{align-items:start}
+/* v18.94 live line: a static dot, no blinking */
+.os93 .os94-live{display:inline-flex;align-items:center;gap:6px;margin-left:4px;font-size:12px;font-weight:650;color:#a9e6c3;white-space:nowrap}
+.os93 .os94-live i{width:8px;height:8px;border-radius:50%;background:#4fd18b;flex:none}
+.os93 .os94-live.off{color:#f3c27a}
+.os93 .os94-live.off i{background:#e0a03a}

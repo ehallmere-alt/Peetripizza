@@ -227,7 +227,8 @@ if($owner&&$view==='excel'){
 <meta name="robots" content="noindex,nofollow"><title>Robinsoni Restoranid OS</title>
 <link rel="manifest" href="manifest.php"><link rel="apple-touch-icon" href="../assets/os-apple-icon-v1894.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/os-icon-192-v1894.png">
 <meta name="theme-color" content="#0f3d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robinsoni OS">
-<?php if($owner&&$view==='punktid'): ?><script src="../assets/owner-v18490.js?v=18.94.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
+<?php $live94=$owner&&in_array($view,['punktid','aruanne','kohad'],true); // v18.94: live every 20 s (os-live-v1894.js replaces owner-v18490.js here)
+if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
 <?php if($owner): ?><script src="../assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="../assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="../assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="../assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="../assets/owner-v1875.css?v=18.75.0"><link rel="stylesheet" href="../assets/owner-v1881.css?v=18.83.0"><link rel="stylesheet" href="../assets/owner-v1890.css?v=18.93.0">
 <?php if($owner): ?><script src="../assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
@@ -238,7 +239,7 @@ if($owner&&$view==='excel'){
 </head><body class="pp1861-owner os93<?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <header class="band"><div class="in">
  <div class="bar">
-  <span class="os93-mark"><img src="../assets/os-icon-192-v1894.png" alt="" width="28" height="28">Robinsoni Restoranid<?php if($mgr): ?><small><?= $e($mgr['name']) ?> · juhataja</small><?php endif; ?></span>
+  <span class="os93-mark"><img src="../assets/os-icon-192-v1894.png" alt="" width="28" height="28">Robinsoni Restoranid<?php if($live94): ?><b class="os94-live" id="os94-live"><i aria-hidden="true"></i><span>Online</span></b><?php endif; ?><?php if($mgr): ?><small><?= $e($mgr['name']) ?> · juhataja</small><?php endif; ?></span>
   <?php if($owner): ?><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-logout"><?php if($mgr): ?><input type="hidden" name="mgr" value="1"><?php endif; ?><button class="lock" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><?= $mgr?'Logi välja':'Lukusta' ?></button></form><?php endif; ?>
  </div>
  <div class="title"><h1>Robinsoni OS</h1><p><?= $e($dateLine) ?></p></div>
