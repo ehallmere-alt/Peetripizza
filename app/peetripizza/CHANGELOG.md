@@ -1,6 +1,6 @@
 # Changelog
 
-## 18.90.0 — 2026-12-14 (Halduskeskus: порядок и наполнение)
+## 18.91.0 — 2026-12-14 (Halduskeskus: порядок и наполнение; Robinsoni OS компактнее)
 Owner 14.12: «Организуй админку и как-то маловато всего». Six options offered, owner picked «Без 4» = 1, 2, 3, 5, 6 (not: site switches read-only in the kitchen).
 - 1 One Statistika: the Halduskeskus tile opens the kitchen's own Statistika (`dashboard.php#statistika`, new `assets/stats-link-v1890.js`). `analytics-pro-v1795.php` stays (not linked, tests use it).
 - 2 State on the tiles: tablets online / total, printer PC, server (api/system-health.php), what goes to the site, «Pitseeria kodulehel KINNI», orders and € today.
@@ -9,6 +9,12 @@ Owner 14.12: «Организуй админку и как-то маловато
 - 6 «Teated ja kontaktid»: open tasks, the owner's notices for 30 days (new log `private_data/owner-notice-log-v1890.json`, written by `pp1881m_notice_set`), tasks done (who/when); «Kellele helistada» with tap-to-call numbers, the owner fills them in Robinsoni OS → Seaded → «Köögi kontaktid» (`private_data/owner-contacts-v1890.json`, up to 6).
 - Robinsoni OS (owner 14.12 «компактнее, слишком много текста, график только за сегодня»): the Täna chart has «Täna / 7 päeva / 30 päeva» (`?g=7|30`): days = revenue per pizzeria stacked in own colours, legend with each pizzeria's total, «Kokku · keskmiselt päevas · parim päev», day notes and tooltips as in Aruanne; the minute refresh keeps the period (`assets/owner-v18490.js`). Pizzeria cards: one line of small facts instead of 8 boxes, empty «—» facts not shown, problems yellow/red. Shorter «▲ 35% vs eelmine E samal ajal». Explanation lines (notes, panel descriptions, «Loeme alates versioonist 18.81») hidden or removed; data, buttons and forms unchanged (`assets/owner-v1890.css`).
 - New `auth/admin-v1890.php`, `assets/admin-v1890.css/.js`, `assets/owner-v1890.css`, `assets/stats-link-v1890.js`. Changed: `assets/owner-v18490.js`, `settings-pro-v1795.php`, `devices-v1795.php`, `health-v1795.php`, `analytics-pro-v1795.php`, `site-sync-v1833.php`, `omanik.php`, `auth/owner-more-v1881.php`, `dashboard.php`. Nothing removed. No customer data. Nothing new goes to peetripizza.ee.
+## 18.90.0 — 2026-12-14 (Taigna tellimine: без «Sama mis eelmine», без «Kokku pakendeid», понятная история)
+Owner 14.12: «Taigna tellimine (sama mis eile уберем), kokku pakkendeid тоже, и историю заказов исправь».
+- The «↺ Sama mis eelmine» button is gone: `assets/dough-v1916.js` is no longer loaded (file kept). The «Eelmine: N» hint under products stays.
+- «Kokku pakendeid» total is hidden; Salvesta fills the bottom bar. `#total` stays in the page (dough-v169 writes into it).
+- Tellimuste ajalugu: newest first; «K, 16.12» instead of 2026-12-16; «Tellitud 14.12 kell 10:20» instead of the date + hash id; product and amount in two columns (no bullets, no «pakendit»); cancelled greyed and crossed out; «Muudatuste ajalugu» only on really edited orders; 7-day summary without the package total.
+- Changes in `assets/dough-v169.js` (renderHistory) + new `assets/dough-v1890.css`. Saving, editing, status buttons, 15:05 rules and Mon/Wed/Fri lock unchanged.
 
 ## 18.89.0 — 2026-12-14 (Seaded: тумблеры ровно, звук не спрятан)
 Owner 14.12: «настройки тоже организуй, тумблеры и текст выровняй, звук там спрятан в Lisaks».

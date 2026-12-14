@@ -1,0 +1,22 @@
+/* Peetri Pizza 18.90 — Taigna tellimine (owner 14.12: «sama mis eile уберем, kokku pakendeid тоже, историю заказов исправь»).
+ * 1) «Kokku pakendeid» total is hidden (the #total element stays: dough-v169 still writes into it). Salvesta fills the bar.
+ * 2) «Sama mis eelmine» button: its script (dough-v1916.js) is no longer loaded; this hides a leftover button from cache.
+ * 3) History cards: product + amount in two columns, cancelled greyed, quiet "made" line. No animation. */
+html body .panel>.footer.footer>div:first-child{display:none!important}
+html body .panel>.footer.footer{justify-content:flex-end!important}
+html body .panel>.footer.footer>.save{flex:1 1 auto!important;max-width:420px!important;margin-left:auto!important}
+@media (max-width:690px){html body .panel>.footer.footer>.save{max-width:none!important;width:100%!important}}
+#pp1916-same{display:none!important}
+
+#history .pp1890-order .pp169-history-top strong{font-size:19px!important;font-weight:900!important;letter-spacing:.01em}
+#history .pp1890-order .pp1890-made{display:block;margin:2px 0 6px;font-size:13px!important;color:#5d6b63}
+#history .pp1890-order .pp1890-site{display:block;margin:2px 0 6px;font-size:13px;font-weight:700;color:#1e6b43}
+#history .pp1890-order .pp1890-site.warn{color:#9a5a00}
+#history .pp1890-order ul.pp1890-items{list-style:none!important;margin:8px 0 4px!important;padding:0!important;font-size:15px!important;max-width:460px}
+#history .pp1890-order ul.pp1890-items li{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #eef2ef}
+#history .pp1890-order ul.pp1890-items li:last-child{border-bottom:0}
+#history .pp1890-order ul.pp1890-items b{font-weight:900;min-width:2ch;text-align:right}
+#history .pp1890-order.pp1890-st-cancel{border-left-color:#b9c2bd!important;background:#f7f8f7!important}
+#history .pp1890-order.pp1890-st-cancel :is(.pp169-history-top strong,ul.pp1890-items){color:#8a948e!important;text-decoration:line-through}
+#history .pp1890-order.pp1890-st-done{border-left-color:#8fb7a0!important}
+#history .pp1890-order .history-actions:empty{display:none}
