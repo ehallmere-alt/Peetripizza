@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.96.0 — 2026-12-14 (Robinsoni OS: вкладки Tooted и Tainas, меньше лишнего)
+Owner 14.12: «Tooded и tainas сделай отдельными менюшками чтобы не занимали место! Сверху уведомление о цифрах убери, номера версий убери, viimane 22h тоже убери, Mida vähe müüakse тоже убери! Päevade tabel оставь открытой».
+- New tabs Tooted (`?v=tooted`: what is off on peetripizza.ee now + «Mida müüdi» top 40 for the period) and Tainas (`?v=tainas`: next two deliveries per pizzeria + «Tainas ja pitsad» for the period). Both have the period bar and refresh every 20 s. Moved out of Täna «Veel» and Aruanne. Phone bar: 6 tabs (5 for Juhataja), `assets/os-v1896.css`.
+- Täna: «Tänased numbrid pole täielikud» banner removed; «Viimane … tagasi» and «Vana versioon» chips removed from pizzeria cards; the «Otsas N» chip opens Tooted.
+- Version numbers removed everywhere in OS (Pitseeriad rows, tablet list, server line, Seaded → Süsteem).
+- Aruanne: «Mida vähe müüakse» removed; «Päevade tabel» open by default.
+- Täna chart (owner picked «C» of 4 drawn variants): orders growing through the day (green line + area), last same weekday grey, dashed forecast to closing time with «prognoos ~N õhtuks» (today so far + rest of last week's curve × today/last-week-so-far, clamped 0.3–3×). `auth/os-v1896.php` `pp1896_forecast`, `pp1896_cum_svg`; legend under the chart.
+
 ## 18.95.0 — 2026-12-14 (Robinsoni OS: профессиональный вид, кто оценил, почему старые данные)
 Owner 14.12 after 18.94 (phone screenshot of «Kodulehel kinni või otsas»): «красиво графики, компактнее текст, kodulehel kinni otsas и Taignas ja pitsad компактнее красивее, иконки, профессионально; на главной старые данные; отметь Peetri и Pappa лого маленькими; оценки — не видно кто написал и что».
 - Old numbers on Täna: the live server showed Kolde Selver 0/6 tablets online, LIVE 5 h old, last order 21 h ago — the kitchen tablet is the only source. Täna now says so on top: «Tänased numbrid pole täielikud. Köögi tahvel pole ühenduses: Kolde Selver (5 h)» while a pizzeria is open and its tablet has not sent for 15 min (`pp1895_stale`).

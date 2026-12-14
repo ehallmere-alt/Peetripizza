@@ -12,7 +12,10 @@ declare(strict_types=1);
  */
 
 const PP1894_MGR_IDLE=1209600; // 14 days since the last visit
-const PP1894_TAB_ICONS=['kohad'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'];
+const PP1894_TAB_ICONS=[
+ 'tooted'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><circle cx="10" cy="13" r="1.2"/><circle cx="14" cy="15" r="1.2"/><circle cx="12" cy="9.5" r="1"/></svg>', // v18.96
+ 'tainas'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="8" ry="5"/><path d="M8 13c1-1 2-1 3 0M13 15c1-1 2-1 3 0"/></svg>', // v18.96
+ 'kohad'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'];
 
 function pp1894_mgr_file(): string {return pp1847_dir().'/os-managers-v1894.json';}
 /** @return array<string,array{name:string,hash:string,ids:int[],at:int}> */
