@@ -34,7 +34,7 @@
 
  function paintSwitch(){const b=$('pp1843b-sw');b.textContent=enabled?'Sees':'Väljas';b.setAttribute('aria-pressed',String(enabled));b.closest('.pp1843b-bar').classList.toggle('on',enabled);
   $('pp1843b-swnote').textContent=enabled?'Lõike saab lisada ja kasutada (iga kord küsitakse üle).':'Näed klienti ja saldot. Lõikude lisamiseks lülita sisse.';}
- function paintConn(){$('pp1843b-conn').textContent=connected?'✓ Ühendatud Peetri Pizza boonussüsteemiga':'Pole ühendatud. Sisesta pitsarestorani parool (sama mis sisselogimisel).';$('pp1843b-login').hidden=connected;}
+ function paintConn(){$('pp1843b-conn').textContent=connected?'✓ Ühendatud Peetri Pizza boonussüsteemiga':'Pole ühendatud. Parool sama mis sisselogimisel.';$('pp1843b-login').hidden=connected;root.classList.toggle('pp1897-ok',connected);} // 18.97: connected → the row is hidden (zoom-v1897.css)
  async function state(){const j=await get('a=state');if(j&&j.ok){enabled=!!j.enabled;connected=!!j.connected;}paintSwitch();paintConn();}
 
  $('pp1843b-login').addEventListener('submit',async e=>{e.preventDefault();const pw=$('pp1843b-pw').value;if(!pw)return;const j=await post({action:'login',password:pw});$('pp1843b-pw').value='';if(j&&j.ok){connected=true;paintConn();msg('');}else msg(why(j),true);});
@@ -107,7 +107,7 @@
  /* ---------- customer ---------- */
  async function openCustomer(id){
   msg('Laen kliendi andmeid…');const j=await post({action:'customer',id});
-  if(!j||!j.ok){msg(why(j),true);if(j&&j.error==='bonus_login_needed'){connected=false;paintConn();}return;}
+  if(!j||!j.ok){msg(why(j),true);if(j&&j.error==='bonus_login_needed'){connected=false;paintConn();state();}return;}
   cust={id,name:j.name,balance:j.balance,pizzas:j.pizzas,per:j.per_pizza||10};msg('');renderCustomer();loadInvoices();
  }
  let inv={closed:[],open:[]},mode='earn',pick=null,count=1;
