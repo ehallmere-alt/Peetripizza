@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.1.0 — 2026-12-14 (Robinsoni OS живая без планшета)
+Owner 14.12: Robinsoni OS numbers froze whenever the kitchen tablet was closed (OS was fed only by the tablet's sync). Now OS reads the pizzerias' orders from peetripizza.ee itself. Only reading.
+- When a tablet reads LIVE, the peetripizza.ee login it uses is kept for that pizzeria in `private_data/os-feed/<id>.json` (0600, folder closed to the web; PHP session files already held the same value). No password is stored.
+- While Robinsoni OS is open (its page refreshes every 20 s), the server does `GET /api/orders` with that login at most once a minute per pizzeria, all pizzerias in parallel (≤ 8 s), and writes the same numbers the tablet writes: sums, kaasa/kuller/kohapeal, pizzas, products, stars, cancelled/payment. Same order id from tablet and server = one order.
+- A pizzeria whose tablet LIVE is fresh (≤ 90 s) is not read in addition. Login expired on the site (401/403) → not used again until the tablet logs in; the card says «saidi sisselogimine aegunud». Hidden pizzeria or 3 days without a good read → the kept login is deleted.
+- Täna card: tablet closed but the site read in the last 3 min → green «Tahvel kinni · andmed saidilt» instead of «Pole ühenduses».
+- Optional, so the numbers move even when nobody has OS open: cron every minute `php …/peetripizza/tools/os-feed.php -q`. Without `-q` it prints what it read.
+- The analytics store of `api/kitchen-analytics.php` moved unchanged into `auth/analytics-store-v1901.php` (one function used by the tablet and the server). Kitchen screens unchanged.
+- Files: `auth/os-feed-v1901.php`, `auth/analytics-store-v1901.php`, `tools/os-feed.php`, `api/live.php` (+2 lines), `api/kitchen-analytics.php`, `omanik.php`. Tests: `tests/api/v1901.py` (19/19, mock site only).
+
 ## 18.99.0 — 2026-12-14 (Boonused удобнее: всё в нашем приложении)
 Owner 14.12: bonuses now go through scanapp.org (a free browser QR reader) + the Peetri bonus page; «У нас свой и огонь модифицируем его для удобства» → six options → «Го» (all six).
 - 1: the newest closed till receipt that still has slices to add is picked itself; one big button «Lisa 2 lõiku». No browser confirm window: the first tap turns the button orange «Kinnita: lisa 2 lõiku · tšekk #4811» (5 s), the second tap sends. Right after a change nothing is pre-picked.
