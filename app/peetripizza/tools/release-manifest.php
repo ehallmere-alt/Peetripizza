@@ -2,7 +2,7 @@
 /** Auto-generated 18.87.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '4ab691567e72bcecc1974d61da4b18149a3153582f34480aa54b8228ab661694',
+    'CHANGELOG.md' => 'b0112a5c845630b924825c9bbd05644fb8cd876a2f4a1a0f47d69a33e3a6122c',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -76,7 +76,7 @@ return [
     'assets/abi-v18470.js' => 'ab2c856543a3e46b75906f6bc1eb30ee4b4f4dab959631086484146a07d02de8',
     'assets/admin-v1828.css' => '5e3d343652cf6a3abb439daf15dd71851768bce873121303a2c464a15bea6c49',
     'assets/admin-v18470.css' => 'fe5cfe6d0de024ff448cb537da4b34ae66440c72a363a7961aef33fec747c091',
-    'assets/alusta-v1887.css' => 'fb5c061e63160ca3488329e8a4c134363acdd03d91a3f80426d9b04fa6ac9b8d',
+    'assets/alusta-v1887.css' => '7ea43b8ca30293dbb5421930ac36a3db9f9fba26930e5483323be9255626eee2',
     'assets/analytics-pro-v1795.css' => '02250a3c8e98331413b87f512e79c4f05431913023d82f6710a50de0c6b81b3a',
     'assets/analytics-pro-v1795.js' => 'e301063dce17840b2b978c94696c42b3b5ff6f1f207d48ecdb474ecaaf02b6c4',
     'assets/app-a-v1767.js' => '0123f0b4e1b68fa7f34ece00b99d84d3df69f348e7e5d1dec4bc4180f37bc330',
