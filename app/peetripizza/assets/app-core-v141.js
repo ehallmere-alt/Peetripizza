@@ -1,12 +1,15 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const now = Date.now();
+// v19.0.1 owner 14.12: «Демо данные устарели» — the OFFLINE example orders look like today's LIVE ones:
+// full number YYMMDD-N (today), kuller with address and note, «+ X» / «2x X» / «− sibul», dip and drinks as own lines,
+// kebabirull / kebabitasku (RULL/TASKU), gluteenivaba, juustuäär. Same item text format as api/live-normalize-v150.php.
+const pp1901Day=()=>{const d=new Date();return String(d.getFullYear()%100).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');};
+const pp1901Num=n=>pp1901Day()+'-'+n;
 const DEFAULT_ORDERS = [
- // v17.13: three demo orders that look like real LIVE ones (SÕ/VÕ codes, boxes): KAASA, KOHAPEAL, KULLERIGA.
- // v18.46 owner: «И на примере заказов» — the DEMO orders show every pizza label from the Köögi juhend
- {id:'demo-201',number:'1',status:'new',customerName:'Mari',customerPhone:'+372 5123 4567',items:[['Margherita (small) — Põhi: thick; Äär: regular; Juust: extra',2],['Peetri Pizza (large) — Põhi: thin; Äär: regular; Juust: regular',1],['Kana-pesto (large) — Põhi: whole grain',1],['Coca-Cola 0,5l',1]],amount:45.60,created:now-2*60000,minutes:20,serving:'takeAway',payment:'card'},
- {id:'demo-202',number:'2',status:'active',customerName:'Jaan',customerPhone:'+372 5555 0101',dineIn:true,items:[['Pepperoni (large) — Põhi: thick; Äär: juustuäär; Juust: regular',1],['Mafioso (family) — Põhi: thin',1],['Margherita (large) — Põhi: gluten free',1],['Küüslaugukaste',2]],amount:52.40,created:now-14*60000,minutes:20,serving:'takeAway',payment:'card'},
- {id:'demo-203',number:'3',status:'done',customerName:'Liis',items:[['Kebab (small) — Põhi: thin',1],['Pepperoni (family) — Põhi: thick',1],['Vesi',1]],amount:29.30,created:now-27*60000,completed:now-6*60000,minutes:20,serving:'takeAway',payment:'online'}
+ {id:'demo-201',number:pp1901Num(14),status:'new',customerName:'Mari Tamm',customerPhone:'+372 5123 4567',customerAddress:'Sõle 25-12, Tallinn',note:'Uksekell ei tööta, palun helistage',items:[['Peetri Pepperone (large) — Põhi: thin; Ilma: sibul; Lisandid: 2x pepperoni, jalapeno',1],['Margherita (small) — Põhi: thick; Äär: juustuäär',1],['Dipikaste Küüslauk',2],['Coca-Cola 0,5l',2]],amount:38.80,created:now-2*60000,minutes:20,serving:'delivery',payment:'card'},
+ {id:'demo-202',number:pp1901Num(13),status:'active',customerName:'Jaan',customerPhone:'+372 5555 0101',items:[['Mafioso (family) — Põhi: thin; Juust: Pehme mozzarella; Lisandid: Šampinjonid',1],['Margherita (large) — Põhi: gluten free',1],['Kebabirull veisega suur',1],['Fanta 0,5l',1]],amount:41.70,created:now-10*60000,minutes:20,serving:'takeAway',payment:'card'},
+ {id:'demo-203',number:pp1901Num(12),status:'done',customerName:'Liis',customerPhone:'+372 5333 2211',items:[['Pepperoni (large) — Põhi: thick',1],['Kebabitasku kanaga',1],['Dipikaste Ranch',1],['Vesi 0,5l',1]],amount:27.40,created:now-18*60000,completed:now-3*60000,minutes:20,serving:'takeAway',payment:'online'}
 ];
 const safeLoad=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
 let filter='all';
@@ -20,7 +23,7 @@ let historySort='newest';
 let overviewExpanded=!!safeLoad('pp-overview-expanded-v22',false);
 let focusMode=!!safeLoad('pp-focus-v15',false);
 // v18.18: exactly one DEMO order in each status, independent of LIVE/JSON.
-const demoKey='pp-demo-showcase-v18461'; // v18.46.1: example names without the DEMO tag (owner: offline). v18.46: new key so tablets get the new example orders
+const demoKey='pp-demo-showcase-v1901'; // v19.0.1: new key so tablets drop the old example orders. Before: v18.46.1: example names without the DEMO tag (owner: offline). v18.46: new key so tablets get the new example orders
 let orders=safeLoad(demoKey,structuredClone(DEFAULT_ORDERS));
 // v18.20: cheese crust (juustuäär) exists only on thick dough — fix DEMO orders saved by 18.18/18.19.
 if(Array.isArray(orders))for(const o of orders)if(o&&Array.isArray(o.items))o.items=o.items.map(it=>Array.isArray(it)&&/juustuäär/i.test(String(it[0]))?[String(it[0]).replace(/Põhi:\s*(thin|whole grain)/i,'Põhi: thick'),it[1]]:it);
@@ -34,7 +37,7 @@ function keepDemoThree(preferredId=''){
   const base=DEFAULT_ORDERS.find(o=>o.status===status);
   const serial=++demoSequence;
   const offset=status==='new'?2:status==='active'?10:18;
-  chosen.push({...structuredClone(base),id:'demo-show-'+serial,number:String(serial+3),created:Date.now()-offset*60000,...(status==='done'?{completed:Date.now()-3*60000}:{})});
+  chosen.push({...structuredClone(base),id:'demo-show-'+serial,number:pp1901Num(serial+14),created:Date.now()-offset*60000,...(status==='done'?{completed:Date.now()-3*60000}:{})});
  }
  orders=chosen;
  try{localStorage.setItem('pp-demo-seq-v1818',JSON.stringify(demoSequence))}catch(_){}
@@ -47,6 +50,8 @@ keepDemoThree();
   // v18.46.7: a ready example must not get a ready time in the future (showed "VALMIS 15:37" at 15:34)
   if(Number(o.completed)>0&&Number(o.completed)+d>t-3*60000)d-=Number(o.completed)+d-(t-3*60000);
   for(const k of ['created','completed','deadline','due','readyAt','acceptedAt'])if(Number(o[k])>0)o[k]=Number(o[k])+d;}}
+// v19.0.1: an example number from an earlier day gets today's date (261213-14 → 261214-14).
+for(const o of orders)if(o&&/^demo-/.test(String(o.id))&&/^\d{6}-\d+$/.test(String(o.number)))o.number=pp1901Day()+String(o.number).slice(6);
 try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}
 let previewOrders=null;
 const shownOrders=()=>previewOrders===null?orders:previewOrders;

@@ -33,6 +33,14 @@ function pp1846_et_name(mixed $t): string {
       'tuna'=>'Tuunikala','shrimp'=>'Krevetid','shrimps'=>'Krevetid','prawns'=>'Krevetid','seafood'=>'Mereannid','salmon'=>'Lõhe','anchovies'=>'Anšoovised',
       'cucumber'=>'Kurk','pickles'=>'Hapukurk','pickled cucumber'=>'Hapukurk','jalapeno'=>'Jalapeño','jalapeño'=>'Jalapeño','chili'=>'Tšilli','chilli'=>'Tšilli','chili pepper'=>'Tšillipipar',
       'egg'=>'Muna','capers'=>'Kappar','artichoke'=>'Artišokk','zucchini'=>'Suvikõrvits','broccoli'=>'Brokoli','eggplant'=>'Baklažaan','pear'=>'Pirn','honey'=>'Mesi','avocado'=>'Avokaado',
+      // v19.0.1 owner 14.12: «видел soft mozzarella, переведи все начинки» — cheese swaps and a few more toppings in Estonian.
+      'soft mozzarella'=>'Pehme mozzarella','fresh mozzarella'=>'Pehme mozzarella','mozzarella'=>'Mozzarella','grated mozzarella'=>'Riivitud mozzarella','shredded mozzarella'=>'Riivitud mozzarella',
+      'vegan'=>'Vegan juust','vegan cheese'=>'Vegan juust','vegan mozzarella'=>'Vegan juust','extra cheese'=>'Lisajuust','double cheese'=>'Lisajuust',
+      'goat cheese'=>'Kitsejuust','cream cheese'=>'Toorjuust','gorgonzola'=>'Gorgonzola','pepperoni'=>'Pepperoni','chorizo'=>'Chorizo','prosciutto'=>'Prosciutto','meatballs'=>'Lihapallid',
+      'pulled pork'=>'Sealiha','pork'=>'Sealiha','turkey'=>'Kalkun','hot dog'=>'Viiner','wiener'=>'Viiner','sausages'=>'Vorst','ham and cheese'=>'Sink ja juust',
+      'red onions'=>'Punane sibul','caramelized onion'=>'Karamelliseeritud sibul','leek'=>'Porrulauk','peppers'=>'Paprika','hot peppers'=>'Tšillipipar','peperoncini'=>'Peperoncini',
+      'banana'=>'Banaan','peach'=>'Virsik','fig'=>'Viigimari','walnuts'=>'Kreeka pähklid','nuts'=>'Pähklid','dill'=>'Till','parsley'=>'Petersell','herbs'=>'Ürdid','lettuce'=>'Salat',
+      'hollandaise'=>'Hollandaise kaste','bbq'=>'BBQ kaste','barbecue sauce'=>'BBQ kaste','sweet chili sauce'=>'Magus tšillikaste','sweet chili'=>'Magus tšillikaste','curry sauce'=>'Karrikaste','sour cream'=>'Hapukoor','white sauce'=>'Valge kaste','mayo'=>'Majonees','mayonnaise'=>'Majonees',
       'tomato sauce'=>'Tomatikaste','cream sauce'=>'Koorekaste','garlic sauce'=>'Küüslaugukaste','bbq sauce'=>'BBQ kaste','pesto'=>'Pesto','sauce'=>'Kaste'];
     $k=strtolower(trim($v));
     return $EN[$k]??$v;
@@ -89,6 +97,7 @@ function pp150_items(array $order):array {
             // v18.35 owner: "Касте можно убрать, ставить если только есть замена или дополнительный соус".
             // The pizza's usual sauce / cheese is not a change, so it is not shown (card and ticket).
             if(($label==='Kaste'||$label==='Juust')&&pp150_is_default($v,$label))continue;
+            if($label==='Kaste'||$label==='Juust')$v=pp1846_et_name($v); // v19.0.1: «soft mozzarella» → «Pehme mozzarella»
             if(($label==='Põhi'||$label==='Kaste') && count(array_filter($spec,fn($s)=>str_starts_with($s,$label.':'))))continue;
             $spec[]=$label.': '.$v;
         }
