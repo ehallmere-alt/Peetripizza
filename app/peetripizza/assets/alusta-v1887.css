@@ -1,0 +1,4 @@
+/* Peetri Pizza v18.87.0 — «Alusta valmistamist» without an icon (owner 14.12: «Давай просто текстом»).
+ * The white ▶ in front of the text (CSS border triangle from ops-v1741 / app-v1748) is gone on every screen size;
+ * the button keeps its size, colour and click handling, the text stays centred. Static, no animation. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>button.pp1741-start::before{content:none!important;display:none!important}
