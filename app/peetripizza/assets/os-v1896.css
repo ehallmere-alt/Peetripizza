@@ -1,0 +1,12 @@
+/* v18.96 Robinsoni OS: Tooted and Tainas tabs (owner 14.12 «отдельными менюшками»), less text */
+.os93.v-tooted main .panel>header>p,.os93.v-tainas main .panel>header>p,.os93.v-tooted main .note,.os93.v-tainas main .note{display:none}
+.os93 .band .tabs{flex-wrap:wrap}
+@media (max-width:1000px) and (min-width:721px){.os93 .band .tabs a{padding:10px 10px 12px;font-size:14px}}
+@media (max-width:720px){
+ .os93 .band .tabs{grid-template-columns:repeat(6,1fr);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ .os93.mgr93 .band .tabs{grid-template-columns:repeat(5,1fr)}
+ .os93 .band .tabs a{font-size:11px;padding:6px 1px;min-height:56px;letter-spacing:-.01em}
+ .os93 .band .tabs a svg{width:22px;height:22px}
+ .os93 .band .tabs a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+.os93.v-tooted .ol71,.os93.v-tainas .dg95{margin-top:4px}
