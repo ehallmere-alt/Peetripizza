@@ -1,0 +1,81 @@
+/* Peetri Pizza v18.95 — Robinsoni OS «профессионально» (owner 14.12): icons in titles, small Peetri/Pappa logos, less text,
+   compact «Kodulehel kinni või otsas» and «Tainas ja pitsad», reviews with who/what, calmer charts, stale-data line on Täna.
+   No blinking, no animations. */
+.os93 .i95{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:8px;color:var(--g)}
+.os93 main h2{display:inline-flex;align-items:center}
+.os93 .bl95{width:20px;height:20px;border-radius:6px;flex:none;vertical-align:-4px;margin:0 6px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.06);background:#fff}
+.os93 th .bl95,.os93 h2 .bl95,.os93 h3 .bl95{margin:0 0 0 8px}
+.os93 .off95h .bl95,.os93 .dg95h .bl95,.os93 .rv95m .bl95{margin:0}
+
+/* less text: explanations under titles and footnotes are hidden (data, buttons and forms stay) */
+.os93.v-aruanne main .panel>header>p,.os93.v-aruanne main .note,.os93.v-punktid main .panel>header>p{display:none}
+.os93 main .panel>header{margin-bottom:10px}
+
+/* top line on a phone: logo + Online only */
+@media (max-width:520px){
+ .os93 .os93-mark{font-size:0;gap:8px}
+ .os93 .os93-mark small,.os93 .os93-mark .os94-live{font-size:12px}
+}
+
+/* charts: lighter grid, clearer numbers */
+.os93 svg.cols .grid{stroke:#edf1ee;stroke-dasharray:3 4}
+.os93 svg.cols .tick{fill:#8a978f}
+.os93 svg.race .grid{stroke:#1f5039;stroke-dasharray:3 5}
+.os93 svg.hb .tr{fill:#eef2ef}
+.os93 svg.hb.red .fl{fill:var(--bad)}
+.os93 .heat .c{border-radius:4px}
+
+/* Täna: why the numbers may be old */
+.os93 .stale95{display:flex;gap:10px;align-items:flex-start;background:#fff8e8;border:1px solid #f0d9a4;border-radius:14px;padding:12px 14px;margin:14px 0 0;font-size:14px;line-height:1.4;color:#5a4410}
+.os93 .stale95 .i95{color:#b7791f;margin:1px 0 0}
+
+/* pills + chips */
+.os93 .pill95{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px;background:#eef4f0;color:var(--ink);white-space:nowrap}
+.os93 .pill95 .i95{width:15px;height:15px;margin:0;color:currentColor}
+.os93 .pill95.bad{background:#fdecea;color:#a8271b}
+.os93 .pill95.warn{background:#fff3dc;color:#8a5a00}
+.os93 .chips95{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.os93 .chips95 li{font-size:13px;background:#f3f6f4;border-radius:8px;padding:3px 8px}
+.os93 .chips95 small{color:var(--mut)}
+
+/* Kodulehel kinni või otsas */
+.os93 .off95{list-style:none;margin:0;padding:0}
+.os93 .off95>li{padding:10px 0;border-top:1px solid #eef2ee}
+.os93 .off95>li:first-child{border-top:0;padding-top:2px}
+.os93 .off95h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.os93 .off95h>b{font-size:15px;margin-right:auto}
+.os93 .off95d>summary{cursor:pointer;color:var(--g);font-weight:650;font-size:14px;margin-top:6px;min-height:32px;display:inline-flex;align-items:center}
+
+/* Tainas ja pitsad */
+.os93 .dg95{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.os93 .dg95>li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.os93 .dg95>li.low{border-color:#f2c0bc;background:#fffafa}
+.os93 .dg95h{display:flex;align-items:center;gap:8px}
+.os93 .dg95h>b{margin-right:auto}
+.os93 .dg95r{font-size:20px;font-weight:800}
+.os93 .dg95r small{font-size:12px;font-weight:600;color:var(--mut)}
+.os93 .dg95f{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.os93 .dg95f span{display:inline-flex;align-items:center}
+.os93 .dg95f .i95{width:16px;height:16px;margin-right:4px;color:var(--mut)}
+
+/* reviews: who, what, where */
+.os93 .rv95l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.os93 .rv95{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:10px 12px;background:#fff}
+.os93 .rv95.warn{border-left-color:var(--warn)}
+.os93 .rv95.bad{border-left-color:var(--bad)}
+.os93 .rv95h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.os93 .sc95{font-size:18px;font-weight:800}
+.os93 .sc95 i{font-style:normal;color:#e3a008;margin-left:2px}
+.os93 .st95{color:#e3a008;letter-spacing:1px;font-size:14px}
+.os93 .st95 s{text-decoration:none;color:#dfe5e1}
+.os93 .who95{font-size:14px;color:var(--mut)}
+.os93 .who95 b{color:var(--ink)}
+.os93 .rv95m{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:4px}
+.os93 .rc95{margin:8px 0 0;font-size:15px;line-height:1.45}
+.os93 .rc95.none{font-size:13px;color:#9aa69e}
+.os93 .ch95{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.os93 .ch95 span{font-size:12px;background:#f3f6f4;border-radius:999px;padding:2px 9px;color:var(--mut)}
+.os93 .ch95 span b{color:var(--ink)}
+.os93 .ch95 span.lo{background:#fdecea;color:#a8271b}
+.os93 .ch95 span.lo b{color:#a8271b}
+.os93 .bl95:not(:first-child){margin-left:6px}

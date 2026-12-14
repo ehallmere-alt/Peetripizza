@@ -249,6 +249,8 @@ function pp1861_feedback_text(array $order): string {
     if(is_array($f))foreach(['comment','text','message','review','feedback','note','description'] as $k)$cands[]=$f[$k]??null;
     foreach(['feedback_comment','feedbackComment','review_comment','review'] as $k)$cands[]=$order[$k]??null;
     foreach($cands as $c)if(is_string($c)){$t=pp150_text($c,400);if($t!=='')return $t;}
+    // v18.95: the site's own key for the words is not known yet; take any text in feedback that is not a number
+    if(is_array($f))foreach($f as $k=>$v)if(is_string($v)&&!is_numeric($v)&&!preg_match('/^(\d{4}-\d\d-\d\d|[a-f0-9]{24})/',$v)&&!in_array($k,['id','order_id','created_at','updated_at','type'],true)){$t=pp150_text($v,400);if(mb_strlen($t,'UTF-8')>=2)return $t;}
     return '';
 }
 function pp1859_rating(mixed $f): ?array {
