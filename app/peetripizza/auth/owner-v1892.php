@@ -17,7 +17,7 @@ function pp1892_rank(array $rows, callable $nameOf, callable $brandChip, array $
         if($x['mn'])$facts[]='keskm. '.pp1861_eur((int)round($x['m']/$x['mn']));
         if(!empty($x['pn']))$facts[]=number_format($x['ps']/$x['pn'],0,',','').' min';
         if($st)$facts[]='★ '.number_format((float)$st['avg'],1,',','');
-        $o.='<li><span class="n92">'.$i.'</span><div class="b92"><div class="t92"><b class="nm">'.$e($nameOf((int)$id)).'</b>'.$brandChip((int)$id)
+        $o.='<li><span class="n92">'.$i.'</span><div class="b92"><div class="t92">'.$brandChip((int)$id).'<b class="nm">'.$e($nameOf((int)$id)).'</b>'
            .'<span class="m92">'.$e(pp1881_eur0((int)$x['m'])).'</span>'.($y?pp1869_delta((float)$x['m'],(float)$y['m']):'').'</div>'
            .'<svg class="bar92" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="'.$e($colour[$id]??'').'" width="'.max(1,(int)round($x['m']*100/$max)).'" height="6"/></svg>' // CSP: no inline style
            .'<small>'.$e(implode(' · ',$facts)).' · '.(int)round($x['m']*100/$sum).'% käibest</small></div></li>';

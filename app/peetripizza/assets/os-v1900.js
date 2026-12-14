@@ -12,7 +12,7 @@
  const main=document.querySelector('main.in');
  const calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const tabs=document.querySelector('.band .tabs');
- const links=tabs?Array.from(tabs.querySelectorAll('a[href]')):[];
+ const links=tabs?Array.from(tabs.querySelectorAll('a[href]')).filter(a=>getComputedStyle(a).display!=='none'):[]; // v19.3: phone hides Tainas/Bränd behind Veel
  const curIdx=links.findIndex(a=>a.getAttribute('aria-current')==='page');
  const KEY='os99-tab';
 

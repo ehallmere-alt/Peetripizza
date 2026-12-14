@@ -1,0 +1,86 @@
+/* v19.3 Robinsoni OS — design pack of six (owner 14.12 «давай еще 6»). Only looks; data and links unchanged. */
+
+/* (6) strict grid: one heading size, one panel padding, one gap, numbers in even columns */
+.os93 main .panel{border-radius:22px}
+.os93 main .panel>header h2,.os93 main details.panel>summary h2,.os93 main h2.sect{font-size:18px!important;line-height:1.25;letter-spacing:-.01em;font-weight:750}
+.os93 main .panel>header,.os93 main details.panel>summary{margin-bottom:10px}
+.os93 main .panel+.panel,.os93 main .panel+details.panel,.os93 main details.panel+.panel{margin-top:16px}
+.os93 main b,.os93 main dd,.os93 main td,.os93 .today b,.os93 .rank92 .m92{font-variant-numeric:tabular-nums}
+.os93 main .panel>header h2 svg,.os93 main details.panel>summary h2 svg{width:20px;height:20px;flex:none}
+
+/* (1) Täna shorter on the phone */
+@media(max-width:640px){
+ html body.os93.v-punktid .hero{padding:16px 16px 12px!important;margin-top:10px!important;border-radius:22px!important}
+ html body.os93.v-punktid .hero .money .k{font-size:11px;margin-top:8px}
+ html body.os93.v-punktid .hero .money .big{font-size:40px!important;line-height:1.05;margin:2px 0 4px}
+ html body.os93.v-punktid .hero .vs69{font-size:13px}
+ html body.os93.v-punktid .hero .facts{margin-top:10px!important;gap:6px!important}
+ html body.os93.v-punktid .hero .facts>div{padding:8px 9px!important;border-radius:12px!important}
+ html body.os93.v-punktid .hero .facts dt{font-size:11px!important}
+ html body.os93.v-punktid .hero .facts dd{font-size:17px!important}
+ html body.os93.v-punktid .hero .brandsplit{display:flex!important;flex-wrap:nowrap;gap:6px;margin-top:8px!important}
+ html body.os93.v-punktid .hero .brandsplit .bs{padding:5px 9px!important;font-size:12px!important;white-space:nowrap;min-width:0}
+ html body.os93.v-punktid .hero .brandsplit .bs small{display:none}
+ html body.os93.v-punktid .hero .money .seg90,html body.os93.v-punktid .hero .money>nav{margin-bottom:4px}
+ html body.os93.v-punktid .hero .chart90{margin-top:10px!important}
+ html body.os93.v-punktid .hero .chart90 figcaption{font-size:13px;margin-bottom:2px}
+ html body.os93.v-punktid .hero svg.cum96{height:130px!important;width:100%}
+ html body.os93.v-punktid .hero .leg96{margin-top:2px!important;font-size:12px}
+ html body.os93.v-punktid h2.sect{margin-top:18px!important}
+}
+
+/* (2) Päevade tabel: one line per day on the phone («E 14.12 · 20 289 € · 622 tell.») */
+@media(max-width:640px){
+ html body.os93 .daystable .report tbody tr{display:grid!important;grid-template-columns:62px minmax(0,1fr) auto;align-items:baseline;gap:4px 10px;padding:9px 2px!important}
+ html body.os93 .daystable .report tbody th{grid-column:1!important;padding:0!important;font-size:14px}
+ html body.os93 .daystable .report tbody td{padding:0!important;border:0}
+ html body.os93 .daystable .report tbody td::before{display:none!important}
+ html body.os93 .daystable .report tbody td[data-l="Käive"]{font-weight:750;font-size:15px}
+ html body.os93 .daystable .report tbody td[data-l="Tellimusi"]{text-align:right;color:var(--mut);font-size:13px}
+ html body.os93 .daystable .report tbody td[data-l="Tellimusi"]::after{content:" tell."}
+ html body.os93 .daystable .report tbody td[data-l="Keskmine"]{display:none}
+ html body.os93 .daystable .report tbody td[data-l="Märge"]{grid-column:1/-1;font-size:13px;color:var(--mut)}
+ html body.os93 .daystable .report tbody td[data-l="Märge"]:empty{display:none}
+}
+
+/* (3) Aruanne ranking = the same rows as Täna: place, logo, name, money ▲▼, small facts; no bars */
+.os93 .rank92{list-style:none;margin:0;padding:0}
+.os93 .rank92>li{display:grid!important;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:12px;padding:11px 0!important;border-top:1px solid #eef2ee;margin:0!important;background:none!important;box-shadow:none!important}
+.os93 .rank92>li:first-child{border-top:0}
+.os93 .rank92 .n92{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eef2ee;color:#5b6b61;font-size:13px;font-weight:750}
+.os93 .rank92>li:nth-child(1) .n92{background:linear-gradient(145deg,#f3dc9b,#c9a45c);color:#3b2b06}
+.os93 .rank92>li:nth-child(2) .n92{background:linear-gradient(145deg,#eef1f3,#b9c1c7);color:#2f363b}
+.os93 .rank92>li:nth-child(3) .n92{background:linear-gradient(145deg,#f0c39a,#b8774a);color:#3b1d06}
+.os93 .rank92 .t92{display:flex!important;align-items:center;gap:8px;flex-wrap:nowrap}
+.os93 .rank92 .t92 .nm{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os93 .rank92 .t92 .m92{margin-left:auto;font-size:16px;font-weight:750;white-space:nowrap}
+.os93 .rank92 .t92 .d69{white-space:nowrap;font-size:12px}
+.os93 .rank92 .bar92{display:none!important}
+.os93 .rank92 small{display:block;margin-top:2px;font-size:12.5px;color:var(--mut)}
+
+/* (4) phone menu: Täna, Aruanne, Tooted, Pitseeriad, Seaded + Veel (Tainas, Bränd, Kuu aruanne, Video) */
+@media(min-width:721px){.os93 .band .tabs a.tab-veel{display:none!important}}
+@media(max-width:720px){
+ html body.os93 .band .tabs a.tab-tainas,html body.os93 .band .tabs a.tab-brand{display:none!important}
+ html body.os93 .band .tabs{grid-template-columns:repeat(6,1fr)!important}
+ html body.os93 .band .tabs a.tab-veel svg circle{fill:currentColor;stroke:none}
+}
+.os93 .veel22{list-style:none;margin:16px 0 0;padding:0;background:#fff;border:1px solid #e4ebe6;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(10,40,25,.06),0 10px 28px -14px rgba(10,40,25,.28)}
+.os93 .veel22 li+li{border-top:1px solid #eef2ee}
+.os93 .veel22 a{display:flex;align-items:center;gap:14px;padding:16px 18px;color:inherit;text-decoration:none;min-height:64px}
+.os93 .veel22 a:active{background:#f4f7f5}
+.os93 .veel22 svg{width:24px;height:24px;flex:none;color:#1f7a4f;fill:none;stroke:currentColor;stroke-width:1.8}
+.os93 .veel22 b{display:block;font-size:16px}
+.os93 .veel22 small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.os93 .veel22 a::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid #9aa79f;border-top:2px solid #9aa79f;transform:rotate(45deg);flex:none}
+
+/* (5) Kuidas telliti: one calm line, zeros hidden */
+.os93 .svc22{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.os93 .svc22 li{display:flex;align-items:baseline;gap:6px;background:#f4f7f5;border-radius:999px;padding:7px 14px;font-size:14px}
+.os93 .svc22 li i{width:8px;height:8px;border-radius:50%;align-self:center;background:#1f7a4f}
+.os93 .svc22 li.s-d i{background:#2f6fd0}
+.os93 .svc22 li.s-h i{background:#c9a45c}
+.os93 .svc22 small{color:var(--mut);font-size:12.5px}
+.os93 .rank92 .b92{min-width:0;width:100%;display:block!important;padding:0!important;margin:0!important}
+.os93 .rank92 .t92{width:100%;margin:0!important}
+.os93 .rank92 small{padding-left:28px}

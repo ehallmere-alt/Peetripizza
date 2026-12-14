@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.3.0 — 2026-12-15 (Robinsoni OS: дизайн-пакет из 6)
+Owner 14.12 «давай еще 6» → the six from the offered pack. Looks only, kitchen not touched.
+1. Täna shorter on the phone: tighter hero, smaller tiles, brands in one row, lower chart — the pizzeria list starts on the first screen.
+2. Päevade tabel on the phone: one line per day «E 14.12 · 33 687 € · 1024 tell.».
+3. Aruanne ranking = the same rows as Täna (place medal, logo, name, money ▲▼, small facts), no bars.
+4. Phone menu: Täna, Aruanne, Tooted, Pitseeriad, Seaded + «Veel» (Tainas, Bränd, Kuu aruanne, Päevapakkumise video). Computer keeps all tabs.
+5. Kuidas telliti: one calm line, only the ways that were used.
+6. One heading size, one panel padding and gap, even number columns on all tabs.
+- File: `assets/os-v1922.css`; small markup in `omanik.php` (?v=veel, tab classes, svc22), `auth/owner-v1892.php` (logo before name), `assets/os-v1900.js` (swipe/pill only over visible tabs).
+
 ## 19.2.1 — 2026-12-14 (Robinsoni OS: пиццерии в ряд, без лишнего)
 Owner 14.12 (iPhone screenshot): «Пиццерии сделай в ряд, те что не были ещё в сети не выделяй, зачем этот текст, проверь всё». Kitchen not touched.
 - Täna → Pitseeriad: one white list, one row per pizzeria (medal/place, name, small day line, only facts that need attention, today's money with ▲▼), biggest money first. No coloured bars; offline = grey dot. «Tahvlit pole veel olnud…» line removed. ▲▼ hidden when today is 0 €.
