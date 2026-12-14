@@ -19,7 +19,7 @@
   let POINTS = [], PIZZAS = {};
   try { POINTS = JSON.parse(root.dataset.points || '[]'); } catch (_) {}
   try { PIZZAS = JSON.parse(root.dataset.pizzas || '{}'); } catch (_) {}
-  const A = 'assets/reel-v1883/';
+  const A = new URL('reel-v1883/', (document.currentScript && document.currentScript.src) || location.href).href; // v18.94: page lives in os/
   const FONT = 'PPReel83';
 
   const THEMES = {

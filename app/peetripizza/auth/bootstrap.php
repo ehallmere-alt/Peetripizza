@@ -11,14 +11,17 @@ function pp_start(): void {
         ini_set('session.cookie_httponly', '1');
         ini_set('session.cookie_secure', '1');
         ini_set('session.cookie_samesite', 'Strict');
-        session_name('PEETRI_STAFF');
+        // v18.94: Robinsoni OS (os/index.php defines PP1894_OS) has its own session cookie, so the kitchen session
+        // never carries owner rights and logging out of one never logs out of the other.
+        $os=defined('PP1894_OS');
+        session_name($os?'PEETRI_OS':'PEETRI_STAFF');
         // v17.48 (owner): the kitchen tablet stays logged in for days. Own session folder, so the hosting's
         // shared 24-minute session cleanup cannot log the tablet out; falls back to the default folder.
         $sd=dirname(__DIR__).'/private_data/sessions';
         if(!is_dir($sd)&&@mkdir($sd,0700,true))@file_put_contents($sd.'/.htaccess',"Require all denied\n");
         if(is_dir($sd)&&is_writable($sd))session_save_path($sd);
         ini_set('session.gc_maxlifetime', (string)PP_SESSION_MAX);
-        session_set_cookie_params(['lifetime'=>PP_SESSION_MAX,'path'=>'/peetripizza/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+        session_set_cookie_params(['lifetime'=>PP_SESSION_MAX,'path'=>$os?'/peetripizza/os/':'/peetripizza/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
     }
     session_start();
 }

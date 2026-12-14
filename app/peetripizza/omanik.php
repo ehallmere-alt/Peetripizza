@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 /*
+ * v18.94 (owner 14.12 «Делаем все»): Robinsoni Restoranid OS is its own platform at /peetripizza/os/ (os/index.php runs this file;
+ *  a direct visit here is forwarded there). Own session cookie, own menu Täna · Aruanne · Pitseeriad · Seaded (Video in Seaded),
+ *  own icon, «Pitseeriad» = tablets/printer/versions of every pizzeria, «Juhataja» passwords (see auth/os-v1894.php).
  * Peetri Pizza v18.46 — Omaniku keskus (owner 05.12, picked 1, 2, 5, 6):
  *  Punktid   — every pizzeria on one page: tablets online, last LIVE data, kitchen printer PC, orders today, wait time (ours and site).
  *  Kodulehel — what is switched off on peetripizza.ee for each pizzeria (public list, read-only).
@@ -42,6 +45,9 @@ require_once __DIR__.'/auth/setup-v1865.php';
 require_once __DIR__.'/auth/qr-v1865.php';
 require_once __DIR__.'/auth/notify-v1875.php';
 require_once __DIR__.'/auth/owner-video-v1883.php';
+require_once __DIR__.'/auth/os-v1894.php';
+// v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
+if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -53,17 +59,25 @@ $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'
 $post=($_SERVER['REQUEST_METHOD']??'GET')==='POST';
 $csrfOk=$post&&pp_csrf_valid((string)($_POST['csrf']??''));
 $msg='';$bad=false;
-if($post&&($_POST['action']??'')==='owner-logout'&&$csrfOk){unset($_SESSION['pp_owner_at']);pp18490_owner_device_forget();header('Location: omanik.php',true,303);exit;}
+if($post&&($_POST['action']??'')==='owner-logout'&&$csrfOk){unset($_SESSION['pp_owner_at']);pp1894_manager_logout();if(!isset($_POST['mgr']))pp18490_owner_device_forget();header('Location: ./',true,303);exit;}
 if($post&&($_POST['action']??'')==='owner-login'){
     if(!$csrfOk){$msg='Vigane päring. Proovi uuesti.';$bad=true;}
     elseif(!pp_limit_attempts()){http_response_code(429);$msg='Liiga palju katseid. Proovi 15 minuti pärast.';$bad=true;}
-    elseif(pp1847_owner_login((string)($_POST['password']??''),!empty($_POST['remember']))){header('Location: omanik.php',true,303);exit;}
+    elseif(pp1847_owner_login((string)($_POST['password']??''),!empty($_POST['remember']))){pp1894_manager_logout();header('Location: ./',true,303);exit;}
+    elseif(pp1894_manager_login((string)($_POST['password']??''))){header('Location: ./',true,303);exit;} // v18.94 (6): Juhataja
     else{$msg='Vale parool.';$bad=true;}
 }
-$owner=pp1847_owner_ok();
+// v18.94 (6): $boss = the owner (everything), $mgr = a Juhataja (sees own pizzerias, changes nothing). $owner = may look.
+$boss=pp1847_owner_ok();
+$mgr=$boss?null:pp1894_manager();
+if($boss)pp1894_manager_logout();
+$owner=$boss||$mgr!==null;
+$GLOBALS['pp1894_only']=$mgr?$mgr['ids']:null;
 $hasPassword=pp1847_owner_hash()!==null;
+if($post&&!$boss&&$csrfOk&&$mgr!==null){header('Location: ./',true,303);exit;} // a manager never changes anything
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
-$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','pitseeriad','kuu','excel','video'],true))$view='punktid';
+$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','kohad','pitseeriad','kuu','excel','video'],true))$view='punktid';
+if($mgr&&in_array($view,['pitseeriad','video'],true))$view='punktid';
 if($view==='excel'&&!$owner)$view='punktid';
 
 // Pizzerias tab: add / hide / show / rename
@@ -71,7 +85,9 @@ const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Pe
  'copied'=>'Lülitid kopeeritud teistele pitseeriatele (Wolt kuller jäi igaühel endiseks).','goal'=>'Kuu eesmärk salvestatud.','goalbad'=>'Eesmärk peab olema summa eurodes, näiteks 15000.',
  'many'=>'Valitud pitseeriad on lisatud. Nad on nüüd nimekirjas üleval: saada igaühele „Seadistus” link või QR.','many0'=>'Midagi ei valitud.',
  'son'=>'Lüliti on sees. Köök kasutab seda kohe.','sms'=>'SMS-i seaded salvestatud.','smsbad'=>'Ei saanud salvestada.','smstest'=>'Proov-SMS saadetud. Vaata telefoni.','smstestbad'=>'Proov-SMS ei läinud. Vaata allpool viga.','smsnum'=>'Telefoninumber pole õige (nt 5123 4567 või +372 5123 4567).','soff'=>'Lüliti on väljas.','forgot'=>'Teised seadmed unustatud. See seade jääb meelde.',
- 'notice'=>'Teadaanne saadetud. Köögi tahvlid näevad seda 2 minuti jooksul.','notice0'=>'Teadaanne eemaldatud.','task'=>'Ülesanne lisatud. Köök näeb seda 2 minuti jooksul.','taskbad'=>'Kirjuta ülesanne.','taskdel'=>'Ülesanne kustutatud.','note'=>'Päeva märge salvestatud.','notebad'=>'Vali päev.','contacts'=>'Kontaktid salvestatud. Köök näeb neid Halduskeskuses.','contactsbad'=>'Ei saanud salvestada (private_data).'];
+ 'notice'=>'Teadaanne saadetud. Köögi tahvlid näevad seda 2 minuti jooksul.','notice0'=>'Teadaanne eemaldatud.','task'=>'Ülesanne lisatud. Köök näeb seda 2 minuti jooksul.','taskbad'=>'Kirjuta ülesanne.','taskdel'=>'Ülesanne kustutatud.','note'=>'Päeva märge salvestatud.','notebad'=>'Vali päev.','contacts'=>'Kontaktid salvestatud. Köök näeb neid Halduskeskuses.','contactsbad'=>'Ei saanud salvestada (private_data).',
+ 'mgr'=>'Juhataja lisatud. Ta avab sama aadressi oma parooliga.','mgrdel'=>'Juhataja kustutatud. Tema sisselogimine lõppes.','mgrname'=>'Kirjuta juhataja nimi.',
+ 'mgrpw'=>'Parool peab olema vähemalt 8 märki.','mgrsame'=>'See parool on juba kasutusel. Vali teine.','mgrmany'=>'Juhatajaid on juba 20.','mgrbad'=>'Ei saanud salvestada (private_data).'];
 // v18.61: the five per-pizzeria site switches (same private_data files the kitchen's Halduskeskus uses)
 const PP1861_SWITCHES=[
  'status'=>['Tellimused saidile','„Võta vastu”, „Valmis” ja „Üle antud” lähevad ka peetripizza.ee lehele. Klient näeb oma tellimuse seisu.'],
@@ -92,7 +108,7 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
         foreach($pick as $id){$o['hidden']=array_values(array_diff($o['hidden'],[$id]));if(!in_array($id,$o['added'],true))$o['added'][]=$id;
             $b=(string)($br[$id]??'peetri');if($b==='pappa')$o['brands'][$id]='pappa';else unset($o['brands'][$id]);}
         $code=pp1847_save_overrides($o)?'many':'';}
-    header('Location: omanik.php?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
+    header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
 }
 // v18.71 (2): one pizzeria's site switches to all others (never Wolt kuller). v18.79: month goal removed (owner).
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='copy-switches'){
@@ -100,12 +116,12 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='copy-switches'){
     if($id>0&&in_array($id,$all,true)){
         pp1871_copy_switches($id,$all);$code='copied';
     }
-    header('Location: omanik.php?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#p'.$id,true,303);exit;
+    header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#p'.$id,true,303);exit;
 }
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='switch'){
     $id=(int)($_POST['id']??0);$what=(string)($_POST['what']??'');$on=($_POST['on']??'')==='1';
     $ok=$id>0&&isset(PP1861_SWITCHES[$what])&&in_array($id,array_map(static fn($l)=>(int)$l['id'],pp_locations()),true)&&pp1843_set_switch($id,$what,$on);
-    header('Location: omanik.php?v=pitseeriad'.($ok?'&ok='.($on?'son':'soff'):'').'#p'.$id,true,303);exit;
+    header('Location: ./?v=pitseeriad'.($ok?'&ok='.($on?'son':'soff'):'').'#p'.$id,true,303);exit;
 }
 // v18.75: «SMS kliendile» — Messente account, what to send, test number (secret file outside the site folder when possible)
 if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['sms-save','sms-test'],true)){
@@ -130,12 +146,19 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['sms-save','sms-test']
             pp1875_journal(0,['n'=>'proov','a'=>'test','ch'=>'sms','to'=>pp1875_mask($to),'r'=>$r['ok']?'sent':'fail','e'=>$r['err']]);
             $code=$r['ok']?'smstest':'smstestbad';}
     }
-    header('Location: omanik.php?v=pitseeriad&ok='.$code.'#sms',true,303);exit;
+    header('Location: ./?v=pitseeriad&ok='.$code.'#sms',true,303);exit;
 }
 // v18.90: Köögi kontaktid (shown in every kitchen's Halduskeskus)
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='contacts-save'){
     $ok90=pp1890_contacts_save((array)($_POST['cn']??[]),(array)($_POST['cp']??[]));
-    header('Location: omanik.php?v=pitseeriad&ok='.($ok90?'contacts':'contactsbad').'#kontaktid',true,303);exit;
+    header('Location: ./?v=pitseeriad&ok='.($ok90?'contacts':'contactsbad').'#kontaktid',true,303);exit;
+}
+// v18.94 (6): Juhatajad — a password per manager, which pizzerias they see (none ticked = all)
+if($boss&&$post&&$csrfOk&&in_array($_POST['action']??'',['mgr-add','mgr-del'],true)){
+    if($_POST['action']==='mgr-add'){$all93=array_map(static fn($l)=>(int)$l['id'],pp_locations());
+        $code=pp1894_manager_add((string)($_POST['name']??''),(string)($_POST['password']??''),array_intersect(array_map('intval',(array)($_POST['mgr_ids']??[])),$all93));}
+    else $code=pp1894_manager_del((string)($_POST['key']??''))?'mgrdel':'mgrbad';
+    header('Location: ./?v=pitseeriad&ok='.$code.'#juhatajad',true,303);exit;
 }
 // v18.81: Köögile — notice, tasks; Aruanne — day notes
 if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['notice-set','notice-clear','task-add','task-del','daynote'],true)){
@@ -148,13 +171,13 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['notice-set','notice-c
     if($a==='task-del'){$code=pp1881m_task_del((string)($_POST['tid']??''))?'taskdel':'';}
     if($a==='daynote'){$d=(string)($_POST['day']??'');$code=pp1881m_daynote_set($d,(string)($_POST['text']??''))?'note':'notebad';
         $pp=(string)($_POST['p']??'7');$back='?v=aruanne&p='.(isset(PP1861_PERIODS[$pp])?$pp:'7');$hash='#paevad';}
-    header('Location: omanik.php'.$back.($code!==''?'&ok='.$code:'').$hash,true,303);exit;
+    header('Location: ./'.$back.($code!==''?'&ok='.$code:'').$hash,true,303);exit;
 }
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='forget-others'){
     $mine=pp18490_owner_token_id();$d=pp18490_owner_devices();
     foreach(array_keys($d) as $k)if($k!==$mine)unset($d[$k]);
     pp18490_owner_devices_save($d);
-    header('Location: omanik.php?v=pitseeriad&ok=forgot#seadmed',true,303);exit;
+    header('Location: ./?v=pitseeriad&ok=forgot#seadmed',true,303);exit;
 }
 if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['add','hide','show','rename','brand'],true)){
     $o=pp1847_overrides();$id=(int)($_POST['id']??0);$a=(string)$_POST['action'];
@@ -168,9 +191,10 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['add','hide','show','r
     }
     // v18.47: only a fixed code goes in the address (no free text from the URL is shown on the page)
     $code=$bad?'':array_search($msg,PP1847_OK,true);
-    header('Location: omanik.php?v=pitseeriad'.(is_string($code)?'&ok='.$code:''),true,303);exit;
+    header('Location: ./?v=pitseeriad'.(is_string($code)?'&ok='.$code:''),true,303);exit;
 }
 if(isset($_GET['ok'])&&is_string($_GET['ok'])&&isset(PP1847_OK[$_GET['ok']]))$msg=PP1847_OK[$_GET['ok']];
+if(in_array($_GET['ok']??'',['mgrname','mgrpw','mgrsame','mgrmany','mgrbad'],true))$bad=true;
 
 $now=time();
 $ago=static function(?int $s):string{if($s===null)return '—';if($s<90)return 'just nüüd';if($s<3600)return round($s/60).' min tagasi';if($s<172800)return round($s/3600).' h tagasi';return round($s/86400).' p tagasi';};
@@ -180,14 +204,15 @@ $release='';$dsrc=@file_get_contents(__DIR__.'/dashboard.php');if(is_string($dsr
 $tz=new DateTimeZone('Europe/Tallinn');$nowT=new DateTimeImmutable('now',$tz);
 $months=[1=>'jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
 $dateLine=ucfirst(PP1861_WD_LONG[(int)$nowT->format('N')]).', '.$nowT->format('j').'. '.$months[(int)$nowT->format('n')];
-$tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','video'=>'Video','pitseeriad'=>'Seaded'];
+$tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded']; // v18.94 (3): Video lives in Seaded
+if($mgr)unset($tabs['pitseeriad']);
 // v18.81 (5): one month for the accountant as a file Excel opens (CSV with «;» and decimal comma, UTF-8 BOM)
 if($owner&&$view==='excel'){
     $xn=[];foreach(pp1815_locations() as $l)$xn[(int)$l['id']]=(string)$l['name'];
     $xi=[];foreach(pp_locations() as $l){$xi[(int)$l['id']]=true;$xn[(int)$l['id']]=(string)$l['name'];}
     foreach(glob(pp1847_dir().'/heartbeat-*.json')?:[] as $f)if(preg_match('/heartbeat-(\d+)\.json$/',$f,$m))$xi[(int)$m[1]]=true;
     foreach(pp1847_overrides()['hidden'] as $h)unset($xi[$h]);
-    $xi=array_keys($xi);usort($xi,static fn($a,$b)=>strcasecmp($xn[$a]??'',$xn[$b]??''));
+    $xi=pp1894_scope(array_keys($xi));usort($xi,static fn($a,$b)=>strcasecmp($xn[$a]??'',$xn[$b]??''));
     $xp=[];foreach($xi as $id)$xp[$id]=pp1847_point($id);
     $mList=pp1869_months($xp,$nowT);$mk=(string)($_GET['m']??'');if(!in_array($mk,$mList,true))$mk=$mList[0];
     $mA=new DateTimeImmutable($mk.'-01',$tz);
@@ -200,35 +225,37 @@ if($owner&&$view==='excel'){
 ?><!doctype html>
 <html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>Robinsoni Restoranid OS</title>
-<link rel="manifest" href="assets/owner-manifest-v18490.json"><link rel="apple-touch-icon" href="assets/owner-apple-icon-v18490.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/owner-icon-192-v18490.png">
+<link rel="manifest" href="manifest.php"><link rel="apple-touch-icon" href="../assets/os-apple-icon-v1894.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/os-icon-192-v1894.png">
 <meta name="theme-color" content="#0f3d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robinsoni OS">
-<?php if($owner&&$view==='punktid'): ?><script src="assets/owner-v18490.js?v=18.90.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
-<?php if($owner): ?><script src="assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="assets/owner-v1875.css?v=18.75.0"><link rel="stylesheet" href="assets/owner-v1881.css?v=18.83.0"><link rel="stylesheet" href="assets/owner-v1890.css?v=18.93.0">
-<?php if($owner): ?><script src="assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
-<?php if($owner): ?><script src="assets/owner-v1881.js?v=18.81.0" defer></script><script src="assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
-<?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="assets/reel-v1883.css?v=18.83.0"><script src="assets/reel-v1883.js?v=18.83.0" defer></script><?php endif; ?>
-<?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="assets/owner-setup-v1865.css?v=18.65.0"><script src="assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-</head><body class="pp1861-owner<?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
+<?php $live94=$owner&&in_array($view,['punktid','aruanne','kohad'],true); // v18.94: live every 20 s (os-live-v1894.js replaces owner-v18490.js here)
+if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
+<?php if($owner): ?><script src="../assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
+<link rel="stylesheet" href="../assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="../assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="../assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="../assets/owner-v1875.css?v=18.75.0"><link rel="stylesheet" href="../assets/owner-v1881.css?v=18.83.0"><link rel="stylesheet" href="../assets/owner-v1890.css?v=18.93.0">
+<?php if($owner): ?><script src="../assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
+<?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
+<?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
+<?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.94.0">
+</head><body class="pp1861-owner os93<?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <header class="band"><div class="in">
  <div class="bar">
-  <a class="back" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Tellimused</a>
-  <?php if($owner): ?><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-logout"><button class="lock" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lukusta</button></form><?php endif; ?>
+  <span class="os93-mark"><img src="../assets/os-icon-192-v1894.png" alt="" width="28" height="28">Robinsoni Restoranid<?php if($live94): ?><b class="os94-live" id="os94-live"><i aria-hidden="true"></i><span>Online</span></b><?php endif; ?><?php if($mgr): ?><small><?= $e($mgr['name']) ?> · juhataja</small><?php endif; ?></span>
+  <?php if($owner): ?><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-logout"><?php if($mgr): ?><input type="hidden" name="mgr" value="1"><?php endif; ?><button class="lock" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><?= $mgr?'Logi välja':'Lukusta' ?></button></form><?php endif; ?>
  </div>
- <div class="title"><h1>Robinsoni Restoranid OS</h1><p><?= $e($dateLine) ?></p></div>
- <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>"<?= $k===$view||($k==='aruanne'&&$view==='kuu')?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1883_TAB_ICONS[$k]??'' ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
+ <div class="title"><h1>Robinsoni OS</h1><p><?= $e($dateLine) ?></p></div>
+ <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>"<?= $k===$view||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??'' ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
 </div></header>
 <main class="in">
 <?php if(!$owner): ?>
  <section class="login">
-  <p class="lead">Kõik pitseeriad, raha ja seaded ühel lehel. Ainult omanikule.</p>
+  <p class="lead">Kõik pitseeriad, raha ja seaded ühel lehel. Omaniku või juhataja parooliga.</p>
   <?php if(!$hasPassword): ?>
    <div class="msg warn"><b>Parool on veel määramata.</b> Käivita serveris SSH-is üks kord:<br><code>cd peetripizza && php tools/omanik-seadista.php</code></div>
   <?php else: ?>
    <?php if($msg): ?><div class="msg<?= $bad?' bad':'' ?>" role="alert"><?= $e($msg) ?></div><?php endif; ?>
    <form method="post" class="loginform"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-login">
-    <label for="opw">Omaniku parool</label><input id="opw" name="password" type="password" autocomplete="current-password" required maxlength="256">
-    <label class="remember"><input type="checkbox" name="remember" value="1" checked><span>Jäta see seade meelde 30 päevaks<small>Ainult oma telefonis. „Lukusta” unustab seadme.</small></span></label>
+    <label for="opw">Parool</label><input id="opw" name="password" type="password" autocomplete="current-password" required maxlength="256">
+    <label class="remember"><input type="checkbox" name="remember" value="1" checked><span>Jäta see seade meelde 30 päevaks<small>Ainult oma telefonis. „Lukusta” unustab seadme. Juhataja jääb sisse 14 päevaks.</small></span></label>
     <button type="submit" class="primary">Ava</button></form>
   <?php endif; ?>
  </section>
@@ -237,7 +264,7 @@ if($owner&&$view==='excel'){
  $ids=[];foreach(pp_locations() as $l){$ids[(int)$l['id']]=true;$names[(int)$l['id']]=(string)$l['name'];}
  foreach(glob(pp1847_dir().'/heartbeat-*.json')?:[] as $f)if(preg_match('/heartbeat-(\d+)\.json$/',$f,$m))$ids[(int)$m[1]]=true;
  foreach(pp1847_overrides()['hidden'] as $h)unset($ids[$h]);
- $ids=array_keys($ids);
+ $ids=pp1894_scope(array_keys($ids));
  usort($ids,static fn($a,$b)=>strcasecmp($names[$a]??'',$names[$b]??''));
  $nameOf=static fn(int $id):string=>$names[$id]??('Pitseeria '.$id);
  $pts=[];foreach($ids as $id)$pts[$id]=pp1847_point($id);
@@ -421,12 +448,12 @@ if($owner&&$view==='excel'){
 
   <?php // v18.81: Köögile status (tasks / notice), read only here; writing is in Seaded (this block refreshes every minute)
    $TK81=array_filter(pp1881m_tasks(),'is_array');$N81=pp1881m_notice();$openT81=0;$wait81=0;
-   foreach($TK81 as $x){$tg=array_map('intval',(array)($x['to']??[]))?:$ids;$dn=(array)($x['done']??[]);$w=0;foreach($tg as $i)if(!isset($dn[(string)$i]))$w++;if($w){$openT81++;$wait81+=$w;}} ?>
+   foreach($TK81 as $x){$tg=pp1894_scope(array_map('intval',(array)($x['to']??[]))?:$ids);$dn=(array)($x['done']??[]);$w=0;foreach($tg as $i)if(!isset($dn[(string)$i]))$w++;if($w){$openT81++;$wait81+=$w;}} ?>
   <?php if($TK81||$N81): ?>
   <details class="panel wide daystable fold81" id="koogile81">
    <summary><h2>Köögile</h2><span><?= $openT81?'<b class="no71">'.$openT81.' ülesannet ootab</b>':'Kõik ülesanded tehtud' ?><?= $N81?' · teadaanne üleval':'' ?></span></summary>
    <?php if($N81): ?><p class="cur81t">„<?= $e($N81['t']) ?>” <small><?= count($N81['seen']) ?> / <?= count($N81['to']?:$ids) ?> kööki nägi</small></p><?php endif; ?>
-   <ul class="tasks81"><?php foreach(array_slice($TK81,0,8,true) as $x): $tg=array_map('intval',(array)($x['to']??[]))?:$ids;$dn=(array)($x['done']??[]); ?>
+   <ul class="tasks81"><?php foreach(array_slice($TK81,0,8,true) as $x): $tg=pp1894_scope(array_map('intval',(array)($x['to']??[]))?:$ids);$dn=(array)($x['done']??[]); ?>
     <li><div class="tt81"><b><?= $e($x['t']) ?></b></div><ul class="who81"><?php foreach($tg as $i): ?><li class="<?= isset($dn[(string)$i])?'on':'' ?>"><?= $e($nameOf($i)) ?></li><?php endforeach; ?></ul></li>
    <?php endforeach; ?></ul>
    <p class="note"><a href="?v=pitseeriad#koogile">Uus teade või ülesanne →</a></p>
@@ -655,6 +682,49 @@ if($owner&&$view==='excel'){
   <?php endif; ?>
   <div class="dl92"><span>Lae alla</span><span class="pbtn81"><a class="a4btn69" href="?v=kuu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Kuu aruanne A4</a><a class="a4btn69 xl81" href="?v=excel<?= $pk==='eelmine'?'&amp;m='.$e($nowT->modify('first day of last month')->format('Y-m')):'' ?>" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Excel raamatupidajale</a></span></div>
   <p class="note">Ainult meie köögirakenduse andmed (tellimused, mis tahvel nägi LIVE-is). Valmistamine = „Võta vastu” kuni „Valmis”. Köök prindib päeva kokkuvõtte: Statistika → Prindi päeva kokkuvõte.</p>
+
+ <?php elseif($view==='kohad'): // v18.94 (5): tablets, printer, versions and LIVE of every pizzeria on one page
+  $K93=[];foreach($ids as $id){$dv=pp1894_devices($id,$pts[$id],$now);
+   $tabsOn=0;foreach($dv['tabs'] as $t)if($t['ago']<=180)$tabsOn++;
+   $pOk=$dv['printer']&&$dv['printer']['ago']<=60&&$dv['printer']['err']==='';
+   $old93=[];if($release!=='')foreach($dv['tabs'] as $t)if($t['ago']<=86400&&$t['version']!==''&&version_compare($t['version'],$release,'<'))$old93[$t['version']]=true;
+   $st='ok';$why=[];
+   if(!$dv['tabs']){$st='idle';$why[]='Tahvlit pole veel olnud';}
+   else{if($tabsOn===0){$st='bad';$why[]='Ükski tahvel pole ühenduses';}
+    elseif($dv['live_ago']===null||$dv['live_ago']>300){$st='warn';$why[]='LIVE vana';}
+    if($dv['printer']&&!$pOk){if($st==='ok')$st='warn';$why[]='Printer ei vasta';}
+    if($dv['waiting']>0){if($st==='ok')$st='warn';$why[]='Prindijärjekorras '.$dv['waiting'];}
+    if($old93){if($st==='ok')$st='warn';$why[]='Vana versioon';}}
+   $K93[]=['id'=>$id,'dv'=>$dv,'on'=>$tabsOn,'pOk'=>$pOk,'old'=>array_keys($old93),'st'=>$st,'why'=>$why];}
+  $ord93=['bad'=>0,'warn'=>1,'ok'=>2,'idle'=>3];
+  usort($K93,static fn($a,$b)=>[$ord93[$a['st']],mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$ord93[$b['st']],mb_strtolower($nameOf($b['id']),'UTF-8')]);
+  $cnt93=['ok'=>0,'warn'=>0,'bad'=>0,'idle'=>0];$tabT93=0;$tabOn93=0;foreach($K93 as $k){$cnt93[$k['st']]++;$tabT93+=count($k['dv']['tabs']);$tabOn93+=$k['on'];}
+  $stW93=['ok'=>'Töötab','warn'=>'Vaata üle','bad'=>'Pole ühenduses','idle'=>'Pole alustanud'];
+ ?>
+  <section class="k93sum" aria-label="Kokkuvõte">
+   <p><b><?= count($K93) ?></b> pitseeriat · <b><?= $tabOn93 ?></b> / <?= $tabT93 ?> tahvlit ühenduses<?php if($cnt93['bad']+$cnt93['warn']): ?> · <span class="w93"><?= $cnt93['bad']+$cnt93['warn'] ?> vajab pilku</span><?php else: ?> · <span class="ok93">kõik korras</span><?php endif; ?></p>
+   <?php if($release!==''): ?><p class="mut93">Serveri versioon <?= $e($release) ?></p><?php endif; ?>
+  </section>
+  <div class="k93grid">
+  <?php foreach($K93 as $k): $dv=$k['dv'];$id=$k['id']; ?>
+   <article class="k93 <?= $k['st'] ?>">
+    <header><h2><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></h2><span class="st93"><?= $e($stW93[$k['st']]) ?></span></header>
+    <?php if($k['why']&&$k['st']!=='idle'): ?><p class="why93"><?= $e(implode(' · ',$k['why'])) ?></p><?php endif; ?>
+    <dl class="f93">
+     <div><dt>Tahvlid</dt><dd class="<?= $dv['tabs']&&$k['on']===0?'bad':'' ?>"><?= $k['on'] ?> / <?= count($dv['tabs']) ?> ühenduses</dd></div>
+     <?php if($dv['tabs']): ?><div><dt>LIVE</dt><dd class="<?= $dv['live_ago']===null||$dv['live_ago']>300?'warn':'' ?>"><?= $e($dv['live_ago']===null?'pole':$ago($dv['live_ago'])) ?></dd></div><?php endif; ?>
+     <div><dt>Printer</dt><dd class="<?= $dv['printer']&&!$k['pOk']?'bad':'' ?>"><?php if(!$dv['printer']): ?>pole näinud<?php else: $pr=$dv['printer']; ?><?= $e($pr['how']) ?> · <?= $e($k['pOk']?'korras':($pr['err']!==''?'viga':$ago($pr['ago']))) ?><?php endif; ?><?= $dv['waiting']?' · ootel '.(int)$dv['waiting']:'' ?></dd></div>
+     <?php if($k['old']): ?><div><dt>Versioon</dt><dd class="warn"><?= $e(implode(', ',$k['old'])) ?> → <?= $e($release) ?></dd></div><?php endif; ?>
+    </dl>
+    <?php if($dv['tabs']): ?>
+    <details class="t93"><summary>Seadmed (<?= count($dv['tabs']) ?>)</summary>
+     <ul><?php foreach($dv['tabs'] as $t): ?><li class="<?= $t['ago']<=180?'on':'' ?>"><span><?= $e($t['name']!==''?$t['name']:($t['kind']!==''&&$t['kind']!=='muu'?$t['kind']:'Seade')) ?></span><small><?= $e($t['ago']<=180?'ühenduses':$ago($t['ago'])) ?><?= $t['version']!==''?' · '.$e($t['version']):'' ?></small></li><?php endforeach; ?></ul>
+    </details>
+    <?php endif; ?>
+   </article>
+  <?php endforeach; ?>
+  <?php if(!$K93): ?><p class="empty90">Pitseeriaid pole veel. Lisa need Seadetes.</p><?php endif; ?>
+  </div>
 
  <?php elseif($view==='video'): // v18.83: offer clip for Facebook / Instagram, drawn and recorded in this browser
   $vp=pp1883_points(); ?>
@@ -912,6 +982,25 @@ if($owner&&$view==='excel'){
   </section>
   <?php endif; ?>
 
+  <?php // v18.94 (6): Juhatajad
+   $M93=pp1894_managers();$csrf93=$e(pp_csrf());$ok93=(string)($_GET['ok']??''); ?>
+  <section class="panel wide j93" id="juhatajad">
+   <header><h2>Juhatajad</h2><p>Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.</p></header>
+   <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
+    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
+     <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
+   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
+   <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
+    <form method="post" class="j93form"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-add">
+     <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
+     <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 8 märki">
+     <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(midagi valimata = kõiki)</small></legend>
+      <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="mgr_ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
+     <button type="submit" class="primary">Lisa</button>
+    </form>
+   </details>
+  </section>
+
   <div class="grid2">
    <section class="panel" id="seadmed">
     <header><h2>Omaniku seadmed</h2><p>Telefonid, kus Omaniku keskus avaneb ilma paroolita (30 päeva).</p></header>
@@ -925,7 +1014,7 @@ if($owner&&$view==='excel'){
      <div><dt>Pitseeriaid</dt><dd><?= count($conf) ?><?= $o['hidden']?', peidetud '.count($o['hidden']):'' ?></dd></div>
      <div><dt>Parool</dt><dd>muuda SSH-is: <code>php tools/omanik-seadista.php</code></dd></div>
     </dl>
-    <p class="links"><a href="settings-pro-v1795.php">Köögi Halduskeskus</a><a href="abi.php">Kui midagi ei tööta</a></p>
+    <p class="links"><a href="?v=video">Video päevapakkumisele</a><a href="../abi.php">Kui midagi ei tööta</a></p>
    </section>
   </div>
  <?php endif; ?>
