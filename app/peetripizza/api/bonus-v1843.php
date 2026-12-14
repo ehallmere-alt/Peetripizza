@@ -62,6 +62,15 @@ session_write_close();
 if($a==='state'){
     $connected=false;
     if($sid!==''){[$c,$j]=pp1843_call('GET','/api/bonus/session',['X-Session-Id: '.$sid]);$connected=$c===200&&is_array($j)&&($j['isLoggedIn']??false)===true;}
+    // 18.97: «логин там нужен?» — a remembered kitchen tablet opens the bonus account itself with the kitchen password
+    // (bonus password = panel password). The password stays encrypted in remember-v1846; nothing new is stored.
+    if(!$connected&&function_exists('pp1846_load')&&!headers_sent()){
+        $m=pp1846_load();
+        if(is_array($m)&&(int)$m['pid']===$pid){
+            $new=pp1843_bonus_login($pid,$m['password']);
+            if($new!==null&&@session_start()){$_SESSION['pp_bonus_session']=$new;session_write_close();$connected=true;}
+        }
+    }
     pp1843b_reply(200,['ok'=>true,'enabled'=>$enabled,'connected'=>$connected]);
 }
 if($sid==='')pp1843b_reply(409,['ok'=>false,'error'=>'bonus_login_needed']);

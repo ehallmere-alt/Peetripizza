@@ -1,0 +1,23 @@
+/* Peetri Pizza 18.97 — tablet: smaller screen that fits, menu full height, Boonused centred and compact. No animation. */
+
+/* CSS zoom fallback (computer / browsers without viewport meta): 100dvh inside a zoomed <html> is only z·screen high,
+   so the side menu stopped at 80 % of the screen. Stretch it back to the full screen. */
+html.pp1897-cz body #drawer.drawer{height:calc(100dvh * var(--pp1897-iz,1))!important;max-height:calc(100dvh * var(--pp1897-iz,1))!important}
+html.pp1897-cz body .shell{min-height:calc(100vh * var(--pp1897-iz,1))}
+
+/* Boonused: one centred column; the second title inside the panel repeated the page title */
+html body #pp1775-bonus-page.page>.panel{max-width:680px!important;margin-left:auto!important;margin-right:auto!important}
+html body #pp1775-bonus-page.page>.panel>.section-tag,
+html body #pp1775-bonus-page.page>.panel>h2{display:none!important}
+html body #pp1775-bonus-page.page>.panel>p{margin:0 0 4px!important;text-align:center}
+html body #pp1775-bonus-page .pp1843b{max-width:none!important;padding-bottom:24px!important}
+html body:has(#pp1775-bonus-page.page.active) main>.hero{max-width:680px;margin-left:auto!important;margin-right:auto!important;width:100%}
+
+/* Account: connected → no row at all (the kitchen login already opened the bonus account).
+   Not connected → one short row: status + password + Ühenda. */
+html body #pp1775-bonus-page .pp1843b.pp1897-ok .pp1843b-bar:first-child{display:none!important}
+html body #pp1775-bonus-page .pp1843b-bar:first-child{flex-wrap:wrap!important;padding:8px 12px!important;gap:6px 10px!important}
+html body #pp1775-bonus-page .pp1843b-bar:first-child>div{flex:1 1 200px}
+html body #pp1775-bonus-page #pp1843b-login{flex:1 1 300px;flex-wrap:nowrap!important}
+html body #pp1775-bonus-page #pp1843b-login input{flex:1 1 auto;min-width:0!important;min-height:40px}
+html body #pp1775-bonus-page #pp1843b-login button{min-height:40px}
