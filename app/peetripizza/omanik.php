@@ -203,9 +203,9 @@ if($owner&&$view==='excel'){
 <meta name="theme-color" content="#0f3d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robinsoni OS">
 <?php if($owner&&$view==='punktid'): ?><script src="assets/owner-v18490.js?v=18.90.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
 <?php if($owner): ?><script src="assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="assets/owner-v1875.css?v=18.75.0"><link rel="stylesheet" href="assets/owner-v1881.css?v=18.83.0"><link rel="stylesheet" href="assets/owner-v1890.css?v=18.90.1">
+<link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="assets/owner-v1875.css?v=18.75.0"><link rel="stylesheet" href="assets/owner-v1881.css?v=18.83.0"><link rel="stylesheet" href="assets/owner-v1890.css?v=18.92.0">
 <?php if($owner): ?><script src="assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
-<?php if($owner): ?><script src="assets/owner-v1881.js?v=18.81.0" defer></script><?php endif; ?>
+<?php if($owner): ?><script src="assets/owner-v1881.js?v=18.81.0" defer></script><script src="assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="assets/reel-v1883.css?v=18.83.0"><script src="assets/reel-v1883.js?v=18.83.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="assets/owner-setup-v1865.css?v=18.65.0"><script src="assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner<?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
@@ -262,7 +262,7 @@ if($owner&&$view==='excel'){
    $liveAgo=$p['live_at']?$now-$p['live_at']:null;
    $state=$p['devices_online']===0?'bad':(($liveAgo===null||$liveAgo>300)?'warn':'ok');
    if($p['devices']===0)$state='idle';
-   $why=$state==='bad'?'Ükski tahvel pole ühenduses':($state==='warn'?'LIVE andmed pole värsked':($state==='idle'?'Tahvlit pole veel olnud':'Töötab'));
+   $why=$state==='bad'?'Pole ühenduses':($state==='warn'?'LIVE vana':($state==='idle'?'Tahvlit pole veel olnud':'Töötab'));
    $cards[]=['id'=>$id,'p'=>$p,'state'=>$state,'why'=>$why,'liveAgo'=>$liveAgo];}
   usort($cards,static fn($a,$b)=>[$order[$a['state']],mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$order[$b['state']],mb_strtolower($nameOf($b['id']),'UTF-8')]);
   $problems=array_values(array_filter($cards,static fn($c)=>$c['state']==='bad'||$c['state']==='warn'));
@@ -314,7 +314,9 @@ if($owner&&$view==='excel'){
    <?php else: ?><span>tellimusi polnud</span><?php endif; ?></p>
 
   <?php if(!$ids): ?><div class="msg">Ühtegi pitseeriat pole veel. Lisa need vahekaardil „Seaded”.</div>
-  <?php elseif($problems): ?><div class="alert <?= $problems[0]['state'] ?>" role="status"><?php foreach($problems as $c): ?><p><b><?= $e($nameOf($c['id'])) ?>:</b> <?= $e(mb_strtolower($c['why'],'UTF-8')) ?></p><?php endforeach; ?></div><?php endif; ?>
+  <?php elseif($problems): // v18.92: one short line instead of one line per pizzeria
+   $bad92=array_map(static fn($c)=>$nameOf($c['id']),array_filter($problems,static fn($c)=>$c['state']==='bad'));
+   $warn92=array_map(static fn($c)=>$nameOf($c['id']),array_filter($problems,static fn($c)=>$c['state']==='warn')); ?><div class="alert <?= $problems[0]['state'] ?> alert92" role="status"><?php if($bad92): ?><p><b>Tahvel pole ühenduses (<?= count($bad92) ?>):</b> <?= $e(implode(', ',$bad92)) ?></p><?php endif; ?><?php if($warn92): ?><p><b>LIVE vana (<?= count($warn92) ?>):</b> <?= $e(implode(', ',$warn92)) ?></p><?php endif; ?></div><?php endif; ?>
 
   <?php // v18.81 design (2): «Tervis» table merged into the pizzeria tiles below (printer, tablets, version, last order) ?>
 
@@ -345,10 +347,11 @@ if($owner&&$view==='excel'){
      if($st)$f90[]=['★',number_format($st['avg'],1,',','').' ('.$st['n'].')',$st['avg']<4?'warn':''];
      if($dg&&$dg['delivery']!==''){$dd=DateTimeImmutable::createFromFormat('Y-m-d',$dg['delivery'],$tz);if($dd)$f90[]=['Tainas',PP1861_WD[(int)$dd->format('N')].' '.$dd->format('j.n').', '.$dg['packages'].' pk',''];}
      $onN=0;foreach(PP1861_SWITCHES as $k=>$_)if($sw[$k])$onN++;if($onN)$f90[]=['Saidile',$onN.' lülitit',''];
+     if($off||$offUnknown)$f90[]=['Otsas',(string)(count($off)+$offUnknown),'warn','#otsas81'];
+     if($old)$f90[]=['Vana versioon',implode(', ',$old),'warn'];
     ?>
-    <ul class="f90l"><?php foreach($f90 as [$k,$v,$cl]): ?><li class="<?= $cl ?>"><span><?= $e($k) ?></span> <b><?= $e($v) ?></b></li><?php endforeach; ?></ul>
-    <?php if($off||$offUnknown): ?><div class="off"><span class="lbl">Kodulehel otsas</span><p class="chips"><?php foreach($off as $t): ?><span><?= $e($t) ?></span><?php endforeach; ?><?= $offUnknown?'<span class="muted">+'.$offUnknown.' ilma nimeta</span>':'' ?></p></div><?php endif; ?>
-    <?php if($old): ?><footer class="old">Vana versioon tahvlis: <?= $e(implode(', ',$old)) ?>. Värskenda tahvlis lehte.</footer><?php endif; ?>
+    <ul class="f90l"><?php foreach($f90 as $f): [$k,$v,$cl]=$f;$href=$f[3]??''; ?><li class="<?= $cl ?>"><?php if($href!==''): ?><a href="<?= $e($href) ?>"><?php endif; ?><span><?= $e($k) ?></span> <b><?= $e($v) ?></b><?php if($href!==''): ?></a><?php endif; ?></li><?php endforeach; ?></ul>
+    <?php // v18.92: otsas list and old version are chips in the facts line (full list: Veel → Kodulehel otsas) ?>
    </article>
   <?php endforeach; ?>
   </div>

@@ -56,3 +56,8 @@
 .pp1861-owner main .panel>header>p{display:none!important}
 .pp1861-owner main .panel>header{margin-bottom:8px}
 .pp1861-owner main .panel{padding-top:16px;padding-bottom:16px}
+
+/* v18.92: «Otsas N» chip is a link; one short alert line per problem kind */
+.pp1861-owner .f90l li a{color:inherit;text-decoration:none}
+.pp1861-owner .f90l li a b{text-decoration:underline;text-underline-offset:2px}
+.pp1861-owner .alert92 p{margin:2px 0;font-size:14px;line-height:1.45}
