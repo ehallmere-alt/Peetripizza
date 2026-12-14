@@ -48,6 +48,7 @@ require_once __DIR__.'/auth/owner-video-v1883.php';
 require_once __DIR__.'/auth/os-v1894.php';
 require_once __DIR__.'/auth/os-v1895.php';
 require_once __DIR__.'/auth/os-v1896.php';
+require_once __DIR__.'/auth/os-v1900.php'; // v19.0: luxe look, Bränd tab
 require_once __DIR__.'/auth/schedule-v1898.php';
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
@@ -79,7 +80,7 @@ $GLOBALS['pp1894_only']=$mgr?$mgr['ids']:null;
 $hasPassword=pp1847_owner_hash()!==null;
 if($post&&!$boss&&$csrfOk&&$mgr!==null){header('Location: ./',true,303);exit;} // a manager never changes anything
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
-$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video'],true))$view='punktid';
+$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand'],true))$view='punktid';
 if($mgr&&in_array($view,['pitseeriad','video'],true))$view='punktid';
 if($view==='excel'&&!$owner)$view='punktid';
 
@@ -216,7 +217,7 @@ $release='';$dsrc=@file_get_contents(__DIR__.'/dashboard.php');if(is_string($dsr
 $tz=new DateTimeZone('Europe/Tallinn');$nowT=new DateTimeImmutable('now',$tz);
 $months=[1=>'jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
 $dateLine=ucfirst(PP1861_WD_LONG[(int)$nowT->format('N')]).', '.$nowT->format('j').'. '.$months[(int)$nowT->format('n')];
-$tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','tooted'=>'Tooted','tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded']; // v18.96 owner 14.12: Tooted and Tainas own tabs // v18.94 (3): Video lives in Seaded
+$tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','tooted'=>'Tooted','tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded','brand'=>'Bränd']; // v19.0 owner 14.12 «добавим brand book» // v18.96 owner 14.12: Tooted and Tainas own tabs // v18.94 (3): Video lives in Seaded
 if($mgr)unset($tabs['pitseeriad']);
 // v18.81 (5): one month for the accountant as a file Excel opens (CSV with «;» and decimal comma, UTF-8 BOM)
 if($owner&&$view==='excel'){
@@ -247,15 +248,16 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0">
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.0"><script src="../assets/os-v1900.js?v=19.2.0" defer></script>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
+<?= pp1900_defs() ?>
 <header class="band"><div class="in">
  <div class="bar">
   <span class="os93-mark"><img src="../assets/os-icon-192-v1894.png" alt="" width="28" height="28">Robinsoni Restoranid<?php if($live94): ?><b class="os94-live" id="os94-live"><i aria-hidden="true"></i><span>Online</span></b><?php endif; ?><?php if($mgr): ?><small><?= $e($mgr['name']) ?> · juhataja</small><?php endif; ?></span>
   <?php if($owner): ?><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-logout"><?php if($mgr): ?><input type="hidden" name="mgr" value="1"><?php endif; ?><button class="lock" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><?= $mgr?'Logi välja':'Lukusta' ?></button></form><?php endif; ?>
  </div>
  <div class="title"><h1>Robinsoni OS</h1><p><?= $e($dateLine) ?></p></div>
- <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>"<?= $k===$view||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??'' ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
+ <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>"<?= $k===$view||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??($k==='brand'?PP1900_TAB_ICON:'') ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
 </div></header>
 <main class="in">
 <?php if(!$owner): ?>
@@ -389,6 +391,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php // v18.81 design (2): «Tervis» table merged into the pizzeria tiles below (printer, tablets, version, last order) ?>
 
   <h2 class="sect">Pitseeriad <span><?= count($cards) ?></span></h2>
+  <?php // v19.0 (5): 1 / 2 / 3 by today's money (only pizzerias that sold something)
+   $m99=[];foreach($cards as $c){$x=pp1861_sum($pts[$c['id']]['days'],$todayK,$tomorrowK)['m'];if($x>0)$m99[$c['id']]=$x;}
+   arsort($m99);$rank99=[];$i99=0;if(count($m99)>1)foreach($m99 as $k99=>$_){$rank99[$k99]=++$i99;} ?>
   <div class="points">
   <?php foreach($cards as $c): $id=$c['id'];$p=$c['p'];$r=$rows[(string)$id]??null;$br=pp1848_brand($id);
    $seenAgo=$p['last_seen']?$now-$p['last_seen']:null;$hours=$r?pp1847_today_hours($r['hours']):null;
@@ -399,7 +404,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $st=pp1861_stars(pp1861_ratings($id),$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK);
    $dg=pp1861_dough_last($id);$sw=pp1843_switches($id);
   ?>
-   <article class="point <?= $c['state'] ?> b-<?= $br ?>">
+   <article class="point <?= $c['state'] ?> b-<?= $br ?>"><?= pp1900_medal($rank99[$id]??0) ?>
     <header>
      <div class="nm"><h3><?= $e($nameOf($id)) ?></h3><?= $brandChip($id) ?><span class="state"><i aria-hidden="true"></i><?= $e($c['why']) ?></span></div>
      <div class="today"><b><?= $e(pp1881_eur0($pt['m'])) ?> <?= pp1869_delta($pt['m'],$pl['m']) ?></b><span><?= (int)$pt['n'] ?> tell.</span></div>
@@ -416,6 +421,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      $onN=0;foreach(PP1861_SWITCHES as $k=>$_)if($sw[$k])$onN++;if($onN)$f90[]=['Saidile',$onN.' lülitit',''];
      if($off||$offUnknown)$f90[]=['Otsas',(string)(count($off)+$offUnknown),'warn','?v=tooted'];
     ?>
+    <?= pp1900_spark($pt['h'],$hNow,$br) // v19.0 (5): today's line ?>
     <ul class="f90l"><?php foreach($f90 as $f): [$k,$v,$cl]=$f;$href=$f[3]??''; ?><li class="<?= $cl ?>"><?php if($href!==''): ?><a href="<?= $e($href) ?>"><?php endif; ?><span><?= $e($k) ?></span> <b><?= $e($v) ?></b><?php if($href!==''): ?></a><?php endif; ?></li><?php endforeach; ?></ul>
     <?php // v18.92: otsas list and old version are chips in the facts line (full list: Veel → Kodulehel otsas) ?>
    </article>
@@ -707,6 +713,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
 
   <?php endif; // tainas ?>
+
+ <?php elseif($view==='brand'): // v19.0 (6): brand book ?>
+  <?= pp1900_brandbook('../assets/') ?>
 
  <?php elseif($view==='kohad'): // v18.94 (5): tablets, printer, versions and LIVE of every pizzeria on one page
   $K93=[];foreach($ids as $id){$dv=pp1894_devices($id,$pts[$id],$now);

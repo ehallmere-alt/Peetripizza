@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.2.0 — 2026-12-14 (Robinsoni OS «люкс» + Brand book)
+Owner 14.12: «сделай все супер люкс, эффекты слайды графики, дорого и лучше всех» + «добавим brand book». Six options with pictures, owner picked all six. Kitchen (LIVE, orders, print) not touched.
+1. Täna hero «private bank»: deep emerald with soft light, gold hairline, numbers in glass tiles, Inter font served from our server (`assets/os-v1900/`, SIL OFL).
+2. Money and counts run up to their value once on open (0.8 s); on the 20 s live refresh a changed number glides to the new one (0.5 s). No blinking.
+3. Charts draw once on open (day line left→right with gradient underneath, Aruanne columns grow from the bottom); a gold ruler + white tooltip follow the mouse / finger on the day chart.
+4. Tabs: one pill slides to the pressed tab, the page comes in from that side, calm grey blocks if the next page takes longer than 0.25 s; on the phone a sideways swipe opens the next / previous tab.
+5. Täna → Pitseeriad as a showcase: cards in a grid (phone: sideways strip that keeps its place on refresh), medal 1/2/3 by today's money, small line of today's orders in the brand colour.
+6. New tab «Bränd» (brand book): logos to download, colours with codes (tap = copy), font, rules, «Prindi / salvesta PDF». Robinsoni OS login and kitchen Halduskeskus (`assets/admin-v1900.css`) in the same style; Pappa points get it in deep red.
+- Effects run only once when a page opens (body.intro99) and are switched off when the phone asks for less motion. After the intro <main> is left exactly as the server sent it, so the live refresh still swaps only when data changed.
+- Files: `auth/os-v1900.php`, `assets/os-v1900.css`, `assets/os-v1900.js`, `assets/admin-v1900.css`, `assets/os-v1900/` (Inter woff2 + licence).
 ## 19.1.0 — 2026-12-14 (Robinsoni OS живая без планшета)
 Owner 14.12: Robinsoni OS numbers froze whenever the kitchen tablet was closed (OS was fed only by the tablet's sync). Now OS reads the pizzerias' orders from peetripizza.ee itself. Only reading.
 - When a tablet reads LIVE, the peetripizza.ee login it uses is kept for that pizzeria in `private_data/os-feed/<id>.json` (0600, folder closed to the web; PHP session files already held the same value). No password is stored.

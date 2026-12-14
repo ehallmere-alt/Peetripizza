@@ -1,0 +1,99 @@
+<?php
+declare(strict_types=1);
+/**
+ * v19.0 Robinsoni OS «люкс» (owner 14.12 «сделай все супер люкс, эффекты слайды графики, дорого» + «добавим brand book»):
+ *  - pp1900_spark(): small line of today's orders for every pizzeria card (Täna).
+ *  - pp1900_medal(): 1 / 2 / 3 by today's money.
+ *  - pp1900_brandbook(): the «Bränd» tab — logos to download, colours with codes, font, rules, print to PDF.
+ * Only reads files that already exist; writes nothing.
+ */
+
+const PP1900_TAB_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.6z"/></svg>';
+
+/** Today's orders as a growing line (10:00 → closing), up to the current hour. */
+function pp1900_spark(array $hours,int $nowHour,string $brand): string {
+    $from=10;$to=23;
+    for($h=0;$h<24;$h++)if((int)($hours[$h]??0)>0){$from=min($from,$h);$to=max($to,$h+1);}
+    $to=min(24,$to);$end=min($to,max($from,$nowHour+1));
+    $s=0;for($h=0;$h<$from;$h++)$s+=(int)($hours[$h]??0);
+    $pts=[$from=>$s];for($h=$from;$h<$end;$h++){$s+=(int)($hours[$h]??0);$pts[$h+1]=$s;}
+    if($s<=0||count($pts)<2)return '';
+    $W=300;$H=56;$pad=4;
+    $x=static fn(float $h)=>round($pad+($h-$from)*($W-2*$pad)/max(1,$to-$from),1);
+    $y=static fn(float $v)=>round($H-$pad-$v*($H-2*$pad)/max(1,$s),1);
+    $d='';foreach($pts as $h=>$v)$d.=($d===''?'M':'L').$x($h).' '.$y($v).' ';
+    $d=trim($d);$lx=$x($end);$ly=$y($s);
+    return '<svg class="spark99 '.($brand==='pappa'?'pappa':'peetri').'" viewBox="0 0 '.$W.' '.$H.'" preserveAspectRatio="none" aria-hidden="true">'
+        .'<path class="a" d="'.$d.' L'.$lx.' '.($H-$pad).' L'.$x($from).' '.($H-$pad).' Z"/>'
+        .'<path class="l" d="'.$d.'"/><circle cx="'.$lx.'" cy="'.$ly.'" r="3.5"/></svg>';
+}
+
+function pp1900_medal(int $place): string {
+    if($place<1||$place>3)return '';
+    return '<span class="medal99 m'.$place.'" title="'.$place.'. koht täna">'.$place.'</span>';
+}
+
+/** Hidden SVG gradients used by the charts (kept outside <main>, so the 20 s live refresh never removes them). */
+function pp1900_defs(): string {
+    return '<svg class="defs99" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
+        .'<linearGradient id="g99area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#86dcaa" stop-opacity=".55"/><stop offset="1" stop-color="#86dcaa" stop-opacity="0"/></linearGradient>'
+        .'<linearGradient id="g99peetri" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f7a4f" stop-opacity=".28"/><stop offset="1" stop-color="#1f7a4f" stop-opacity="0"/></linearGradient>'
+        .'<linearGradient id="g99pappa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8102e" stop-opacity=".22"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></linearGradient>'
+        .'</defs></svg>';
+}
+
+/** «Bränd» tab. $asset = path prefix to assets ('../assets/'). */
+function pp1900_brandbook(string $asset): string {
+    $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+    $logos=[
+        ['Peetri Pizza','icon30-peetri-512-v1851.png','Ruut, värviline','light'],
+        ['Peetri Pizza','peetri-pizza-logo.png','Lai logo','light'],
+        ['Peetri Pizza','receipt-logo-peetri-v1850.png','Must-valge (tšekk)','light'],
+        ['Pappa Pizza','icon30-pappa-512-v1851.png','Ruut, värviline','light'],
+        ['Pappa Pizza','pappa-logo-v1848.png','Logo','light'],
+        ['Pappa Pizza','receipt-logo-pappa-v1850.png','Must-valge (tšekk)','light'],
+        ['Robinsoni OS','os-icon-512-v1894.png','Rakenduse ikoon','dark'],
+    ];
+    $colors=[
+        ['Smaragd','#0F3D2A','Päis, tumedad paneelid','dark'],
+        ['Peetri roheline','#1F7A4F','Peetri Pizza, nupud','dark'],
+        ['Münt','#86DCAA','Graafikud tumedal','light'],
+        ['Pappa punane','#C8102E','Ainult Pappa Pizza','dark'],
+        ['Kuld','#C9A45C','Väike detail: joon, medal, täht','light'],
+        ['Tint','#13241B','Tekst','dark'],
+        ['Paber','#EEF2EE','Lehe taust','light'],
+        ['Valge','#FFFFFF','Kaardid','light'],
+    ];
+    $o='<section class="bb99" aria-label="Brand book">';
+    $o.='<header class="bb99-head"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Brand book</h2><p>Peetri Pizza ja Pappa Pizza: logod, värvid, kiri ja reeglid. Üks stiil igal pool.</p></div>'
+        .'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi / salvesta PDF</button></header>';
+    // logos
+    $o.='<div class="bb99-panel"><h3><span class="gold99"></span>Logod</h3><div class="bb99-logos">';
+    foreach($logos as [$brand,$file,$label,$bg]){
+        $src=$asset.$file;
+        $o.='<figure class="bb99-logo '.$bg.'"><div class="pic"><img src="'.$e($src).'" alt="'.$e($brand.' — '.$label).'" loading="lazy"></div>'
+            .'<figcaption><b>'.$e($brand).'</b><span>'.$e($label).'</span><a href="'.$e($src).'" download>PNG ↓</a></figcaption></figure>';
+    }
+    $o.='</div></div>';
+    // colours
+    $o.='<div class="bb99-panel"><h3><span class="gold99"></span>Värvid</h3><div class="bb99-colors">';
+    foreach($colors as $ci=>[$n,$hex,$use,$tone]){ // colour by class: the page's CSP forbids style="" attributes
+        $o.='<button type="button" class="bb99-color" data-bb99-copy="'.$e($hex).'"><i class="'.$tone.' c'.($ci+1).'"></i><b>'.$e($n).'</b><code>'.$e($hex).'</code><span>'.$e($use).'</span><em>Kopeeritud</em></button>';
+    }
+    $o.='</div></div>';
+    // type + rules
+    $o.='<div class="bb99-two"><div class="bb99-panel bb99-type"><h3><span class="gold99"></span>Kiri</h3>'
+        .'<p class="t1">Inter</p><p class="t2">5 409 €</p><p class="note">Pealkirjad ja numbrid: Inter, paks (800). Numbrid alati ühe laiusega, siis need ei hüppa.</p>'
+        .'<p class="t3">Tavaline tekst on lihtne ja lühike.</p><p class="note">Tekst: Inter, tavaline (400–600).</p>'
+        .'<p class="note">Fail: <a href="'.$e($asset.'os-v1900/inter-latin.woff2').'" download>Inter (woff2) ↓</a> · vaba litsents SIL OFL</p></div>'
+        .'<div class="bb99-panel bb99-rules"><h3><span class="gold99"></span>Reeglid</h3><ul>'
+        .'<li class="y">Logo ümber jäta alati vaba ruumi, vähemalt logo kõrguse pool.</li>'
+        .'<li class="y">Peetri Pizza on roheline, Pappa Pizza on punane. Kumbki oma värvis.</li>'
+        .'<li class="y">Kuld on ainult väike detail: joon, medal, täht. Mitte taust.</li>'
+        .'<li class="y">Tekst lühike ja lihtne. Üks mõte reas.</li>'
+        .'<li class="n">Ära venita ega keera logo, ära värvi seda ümber.</li>'
+        .'<li class="n">Pappa punast ei kasuta Peetri juures ja vastupidi.</li>'
+        .'<li class="n">Ei vilkuvaid ega pulseerivaid efekte.</li>'
+        .'</ul></div></div>';
+    return $o.'</section>';
+}
