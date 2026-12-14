@@ -7,6 +7,9 @@ Owner 14.12 (iPhone screenshot): «Пиццерии сделай в ряд, те
 - iPhone: page no longer slides under the status bar (safe-area strip); period buttons stay in one line; 3 KPI tiles in a row.
 - Pitseeriad tab: rows instead of red cards, working ones first, offline not highlighted, no duplicate text («Pole ühenduses» once), «vajab pilku» only for real warnings.
 - Seaded: full pizzeria name on the phone, chips under it. Tainas: «pole tellitud» wall → calm grey dash, one line per pizzeria.
+- Owner «очеловечь везде текст»: plain words instead of jargon — «Tahvel pole võrgus», «Tahvel ei näe uusi tellimusi», «Viimati võrgus 5 h tagasi», «3 toodet otsas», «2 tšekki ootab printerit»; working pizzerias show only «Töötab»; «nõrgim» tag dropped; no ▲▼ when the period has 0.
+- Tooted: «Kodulehel otsas» → «Klient ei saa praegu tellida», one row per pizzeria with the product names, what is off everywhere on one line on top, how to bring it back.
+- Aruanne: «Populaarsemad pitsad» top 10 of the period (drinks, dips, desserts left out), link to all products.
 - File: `assets/os-v1921.css` (+ small markup changes in `omanik.php`, `auth/os-v1900.php`).
 
 ## 19.2.0 — 2026-12-14 (Robinsoni OS «люкс» + Brand book)

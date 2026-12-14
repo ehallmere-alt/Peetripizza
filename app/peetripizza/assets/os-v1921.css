@@ -125,3 +125,26 @@
  html body.os93 .dt71 tbody td::before{display:block;font-size:11px;color:var(--mut);font-weight:500}
 }
 .os93 .dt71 tbody th>:first-child{margin:0 8px 0 0!important;vertical-align:middle}
+
+/* v19.2.1: «Klient ei saa praegu tellida» — one row per pizzeria in plain words */
+.os93 .off21 .every21{margin:4px 0 10px;padding:10px 14px;background:#f6f8f6;border-radius:12px;font-size:14px;color:#3d4a42}
+.os93 .ol21{list-style:none;margin:0;padding:0}
+.os93 .ol21 li{padding:11px 0;border-top:1px solid #eef2ee}
+.os93 .ol21 li:first-child{border-top:0}
+.os93 .ol21 .h21{display:flex;align-items:center;gap:8px;font-size:15px}
+.os93 .ol21 .h21 span{margin-left:auto;font-size:13px;font-weight:700;color:var(--warn);white-space:nowrap}
+.os93 .ol21 p{margin:4px 0 0 32px;font-size:14px;line-height:1.45;color:#3d4a42}
+.os93 .off21>header p{display:block!important;margin:4px 0 0;font-size:14px;color:var(--mut)}
+
+/* v19.2.1: Aruanne «Populaarsemad pitsad» */
+.os93 .pop21l{list-style:none;margin:0;padding:0}
+.os93 .pop21l li{display:grid;grid-template-columns:26px minmax(0,1.2fr) minmax(60px,1fr) 64px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eef2ee}
+.os93 .pop21l li:first-child{border-top:0}
+.os93 .pop21l .n21{font-size:13px;font-weight:700;color:var(--mut);text-align:center}
+.os93 .pop21l .nm21{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os93 .pop21l b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.os93 .pop21 .more21{margin:10px 0 0;font-size:14px}
+.os93 .pop21 .more21 a{color:var(--ok);font-weight:650;text-decoration:none}
+@media(max-width:640px){.os93 .pop21l li{grid-template-columns:20px minmax(0,1fr) 56px auto;gap:8px}}
+.os93 .f90l a{text-decoration:none}
+@media(min-width:641px){.os93 .r21 .t93:not([open]){grid-column:3;grid-row:1;justify-self:end}}

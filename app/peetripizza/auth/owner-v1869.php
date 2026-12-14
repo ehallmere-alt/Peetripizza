@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 /** Arrow + percent vs before. Green = better, red = worse. Empty when there is nothing to compare with. */
 function pp1869_delta(float $now,float $before,bool $lowerIsBetter=false): string {
-    if($before<=0)return '';
+    if($before<=0||$now<=0)return ''; // v19.2.1: 0 today = no data yet, not «▼100%»
     $d=(int)round(($now-$before)*100/$before);
     if($d===0)return '<span class="d69 flat" title="Sama kui eelmisel nädalal">= 0%</span>';
     $good=$lowerIsBetter?$d<0:$d>0;
@@ -81,7 +81,7 @@ function pp1869_compare(array $rows,callable $nameOf,callable $brandChip,string 
     $td=static function(string $label,string $html,bool $bad): string {return '<td data-l="'.$label.'"'.($bad?' class="w69"':'').'>'.$html.'</td>';};
     $o='<div class="tablewrap"><table class="report cmp69"><caption class="sr">'.$e($caption).'</caption><thead><tr><th>Pitseeria</th><th>Käive</th><th>Tellimusi</th><th>Keskmine tšekk</th><th>Valmistamine</th><th>Hinne</th></tr></thead><tbody>';
     foreach($rows as $id=>$r){$x=$r['x'];$y=$r['y'];$m=$mark[$id]??[];$avg=$val($r,'avg');$prep=$val($r,'prep');$st=$r['st'];
-        $o.='<tr'.($id===$weakest?' class="weak69"':'').($x['n']?'':' class="empty"').'><th>'.$e($nameOf($id)).$brandChip($id).($id===$weakest?' <span class="tag69">nõrgim</span>':'').'</th>';
+        $o.='<tr'.($id===$weakest?' class="weak69"':'').($x['n']?'':' class="empty"').'><th>'.$e($nameOf($id)).$brandChip($id).'</th>';
         $o.=$td('Käive',$e(pp1861_eur($x['m'])).($y?' '.pp1869_delta($x['m'],$y['m']):''),!empty($m['m']));
         $o.=$td('Tellimusi',(string)(int)$x['n'].($y?' '.pp1869_delta($x['n'],$y['n']):''),!empty($m['n']));
         $o.=$td('Keskmine tšekk',$avg!==null?$e(pp1861_eur((int)round($avg))):'—',!empty($m['avg']));
@@ -89,7 +89,7 @@ function pp1869_compare(array $rows,callable $nameOf,callable $brandChip,string 
         $o.=$td('Hinne',$st?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($st['avg'],1,',','')).' <small class="muted">('.(int)$st['n'].')</small>':'—',!empty($m['st']));
         $o.='</tr>';}
     $o.='</tbody></table></div>';
-    if($mark)$o.='<p class="note">Punane = selle veeru nõrgim. Valmistamine: mida vähem, seda parem.</p>';
+    if($mark)$o.='<p class="note">Punane = selles veerus kõige nõrgem. Valmistamise aeg: mida vähem, seda parem.</p>';
     return $o;
 }
 
