@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.90.0 — 2026-12-14 (Taigna tellimine: без «Sama mis eelmine», без «Kokku pakendeid», понятная история)
+Owner 14.12: «Taigna tellimine (sama mis eile уберем), kokku pakkendeid тоже, и историю заказов исправь».
+- The «↺ Sama mis eelmine» button is gone: `assets/dough-v1916.js` is no longer loaded (file kept). The «Eelmine: N» hint under products stays.
+- «Kokku pakendeid» total is hidden; Salvesta fills the bottom bar. `#total` stays in the page (dough-v169 writes into it).
+- Tellimuste ajalugu: newest first; «K, 16.12» instead of 2026-12-16; «Tellitud 14.12 kell 10:20» instead of the date + hash id; product and amount in two columns (no bullets, no «pakendit»); cancelled greyed and crossed out; «Muudatuste ajalugu» only on really edited orders; 7-day summary without the package total.
+- Changes in `assets/dough-v169.js` (renderHistory) + new `assets/dough-v1890.css`. Saving, editing, status buttons, 15:05 rules and Mon/Wed/Fri lock unchanged.
+
 ## 18.89.0 — 2026-12-14 (Seaded: тумблеры ровно, звук не спрятан)
 Owner 14.12: «настройки тоже организуй, тумблеры и текст выровняй, звук там спрятан в Lisaks».
 - Every switch row in Seaded: text left, switch right, on the phone too (before the switch fell under the text on narrow screens).
