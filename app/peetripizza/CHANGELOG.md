@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.87.0 — 2026-12-14 (Alusta valmistamist: огонь вместо треугольника)
+Owner 14.12: «на кнопочке Alusta valmistamist иконку треугольника изменить на что-то красивенькое». Four variants shown (fire, pizza slice, chef hat, play in a circle).
+- The white ▶ in front of «Alusta valmistamist» on the order card (CSS border triangle from ops-v1741) is now a line flame in the ops-v1725 icon style (stroke 2.2, round ends), 30 px on tablet/PC, 22 px on a phone; ≤389 px it stays hidden like before (look-v1849).
+- The big button in the pre-order start window (`#pp1857-start .pp1857-go`) gets the same flame.
+- New `assets/alusta-v1887.css` (loaded last in dashboard.php). Pure CSS, static, no animation; button size, text and click handling unchanged.
 ## 18.86.0 — 2026-12-14 (Kodulehel: Ooteaeg AUTO, pitseeria sisse/välja, Otsas kodulehele)
 Owner 13.12 picked the «Сайт» pack (our three from the peetripizza.ee review). Requests read from the official kitchen panel script (www.peetripizza.ee/app, kitchen.*.js): PUT /api/pizzeria {is_temporarily_closed}, PUT /api/missing-toppings {missingToppingIds}, PUT /api/missing-simple-products {missingSimpleProductIds}. Not yet tried on the real site: first use together with the owner.
 - Ooteaeg AUTO (Ooteaeg window → «AUTO»): the kitchen picks Ooteaeg from the products in work (Uued + Valmistamisel, pre-orders from their start; drinks, dips, boxes not counted): ≤5 → 20, ≤10 → 30, ≤15 → 40, ≤20 → 50, more → 60 min. Up after 1 min, down after 5 calm min (and ≥3 min after the last auto step). Choosing a value by hand turns AUTO off. Stored per pizzeria in `api/wait-time.php` (`auto`; `{auto:bool}` / `{minutes,auto:true}`), so all devices agree; same value is never sent twice. Reaches the site only with the existing «Ooteaeg saidile» switch. Header caption shows «Auto».
