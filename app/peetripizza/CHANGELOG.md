@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.1.0 — 2026-12-14 (Robinsoni OS «люкс» + Brand book)
+## 19.2.0 — 2026-12-14 (Robinsoni OS «люкс» + Brand book)
 Owner 14.12: «сделай все супер люкс, эффекты слайды графики, дорого и лучше всех» + «добавим brand book». Six options with pictures, owner picked all six. Kitchen (LIVE, orders, print) not touched.
 1. Täna hero «private bank»: deep emerald with soft light, gold hairline, numbers in glass tiles, Inter font served from our server (`assets/os-v1900/`, SIL OFL).
 2. Money and counts run up to their value once on open (0.8 s); on the 20 s live refresh a changed number glides to the new one (0.5 s). No blinking.
