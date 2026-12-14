@@ -281,6 +281,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
  $ids=pp1894_scope(array_keys($ids));
  usort($ids,static fn($a,$b)=>strcasecmp($names[$a]??'',$names[$b]??''));
  $nameOf=static fn(int $id):string=>$names[$id]??('Pitseeria '.$id);
+ // v19.1 (owner 14.12): OS reads the orders from peetripizza.ee itself (≤ 1×/min per pizzeria, read-only), so the numbers
+ // keep moving when the kitchen tablet is closed. Never breaks the page.
+ try{require_once __DIR__.'/auth/os-feed-v1901.php';pp1901_poll($ids);}catch(Throwable $e){}
  $pts=[];foreach($ids as $id)$pts[$id]=pp1847_point($id);
  $brandsUsed=[];foreach($ids as $id)$brandsUsed[pp1848_brand($id)]=true;$twoBrands=count($brandsUsed)>1;
 ?>
@@ -305,6 +308,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $state=$p['devices_online']===0?'bad':(($liveAgo===null||$liveAgo>300)?'warn':'ok');
    if($p['devices']===0)$state='idle';
    $why=$state==='bad'?'Pole ühenduses':($state==='warn'?'LIVE vana':($state==='idle'?'Tahvlit pole veel olnud':'Töötab'));
+   // v19.1: tablet closed, but the server itself read the site in the last 3 min -> the numbers are live anyway
+   $fd01=function_exists('pp1901_state')?pp1901_state($id):['at'=>0,'dead'=>false,'has'=>false];
+   if($state!=='ok'&&$fd01['at']&&$now-$fd01['at']<=180){$state='ok';$why='Tahvel kinni · andmed saidilt';}
+   elseif($state!=='ok'&&$state!=='idle'&&$fd01['dead'])$why.=' · saidi sisselogimine aegunud';
    $cards[]=['id'=>$id,'p'=>$p,'state'=>$state,'why'=>$why,'liveAgo'=>$liveAgo];}
   usort($cards,static fn($a,$b)=>[$order[$a['state']],mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$order[$b['state']],mb_strtolower($nameOf($b['id']),'UTF-8')]);
   $problems=array_values(array_filter($cards,static fn($c)=>$c['state']==='bad'||$c['state']==='warn'));

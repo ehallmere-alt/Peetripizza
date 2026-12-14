@@ -49,6 +49,7 @@ try {
   $fresh=pp1846_refresh_upstream($token);
   if($fresh===null)throw $e;
   $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$fresh]);
+  $token=$fresh;
  }
  $list=orders_list($json);
  if(count($list)>3000)throw new RuntimeException('too_many_orders');
@@ -69,6 +70,8 @@ try {
  try { require_once dirname(__DIR__).'/auth/owner-v1861.php'; pp1861_ratings_capture((int)$id,$safe); } catch (Throwable $e) { /* owner stats only */ }
  // v18.81: cancelled orders + payment type per order for Robinsoni OS. Never breaks LIVE.
  try { require_once dirname(__DIR__).'/auth/owner-v1881.php'; pp1881_capture((int)$id,$pp1881_all); } catch (Throwable $e) { /* owner stats only */ }
+ // v19.1: Robinsoni OS keeps reading this pizzeria's orders when the tablet is closed (read-only, auth/os-feed-v1901.php).
+ try { require_once dirname(__DIR__).'/auth/os-feed-v1901.php'; pp1901_remember((int)$id,$token); } catch (Throwable $e) { /* owner stats only */ }
  echo json_encode(['ok'=>true,'mode'=>'live','read_only'=>true,'pizzeria'=>['id'=>$id,'name'=>(string)($loc['name']??'')],'orders'=>$safe,'duplicates_ignored'=>$duplicates,'updated_at'=>time()],JSON_UNESCAPED_UNICODE);
 
 } catch(DomainException $e){fail(401,'upstream_session_expired');
