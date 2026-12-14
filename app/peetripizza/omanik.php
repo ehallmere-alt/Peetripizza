@@ -48,6 +48,7 @@ require_once __DIR__.'/auth/owner-video-v1883.php';
 require_once __DIR__.'/auth/os-v1894.php';
 require_once __DIR__.'/auth/os-v1895.php';
 require_once __DIR__.'/auth/os-v1896.php';
+require_once __DIR__.'/auth/schedule-v1898.php';
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
 header('Content-Type: text/html; charset=utf-8');
@@ -89,6 +90,7 @@ const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Pe
  'son'=>'Lüliti on sees. Köök kasutab seda kohe.','sms'=>'SMS-i seaded salvestatud.','smsbad'=>'Ei saanud salvestada.','smstest'=>'Proov-SMS saadetud. Vaata telefoni.','smstestbad'=>'Proov-SMS ei läinud. Vaata allpool viga.','smsnum'=>'Telefoninumber pole õige (nt 5123 4567 või +372 5123 4567).','soff'=>'Lüliti on väljas.','forgot'=>'Teised seadmed unustatud. See seade jääb meelde.',
  'notice'=>'Teadaanne saadetud. Köögi tahvlid näevad seda 2 minuti jooksul.','notice0'=>'Teadaanne eemaldatud.','task'=>'Ülesanne lisatud. Köök näeb seda 2 minuti jooksul.','taskbad'=>'Kirjuta ülesanne.','taskdel'=>'Ülesanne kustutatud.','note'=>'Päeva märge salvestatud.','notebad'=>'Vali päev.','contacts'=>'Kontaktid salvestatud. Köök näeb neid Halduskeskuses.','contactsbad'=>'Ei saanud salvestada (private_data).',
  'mgr'=>'Juhataja lisatud. Ta avab sama aadressi oma parooliga.','mgrdel'=>'Juhataja kustutatud. Tema sisselogimine lõppes.','mgrname'=>'Kirjuta juhataja nimi.',
+ 'sched'=>'Lahtiolekuaeg salvestatud. Köögi tahvel paneb pitseeria kodulehel KINNI väljaspool seda aega.','sched0'=>'Lahtiolekuaeg eemaldatud: kodulehe ajad kehtivad.','schedtime'=>'Kontrolli kellaaegu: „kuni” peab olema hiljem kui „alates”, näiteks 11:00 ja 21:00.','schedbad'=>'Ei saanud salvestada (private_data).',
  'mgrpw'=>'Parool peab olema vähemalt 8 märki.','mgrsame'=>'See parool on juba kasutusel. Vali teine.','mgrmany'=>'Juhatajaid on juba 20.','mgrbad'=>'Ei saanud salvestada (private_data).'];
 // v18.61: the five per-pizzeria site switches (same private_data files the kitchen's Halduskeskus uses)
 const PP1861_SWITCHES=[
@@ -149,6 +151,14 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['sms-save','sms-test']
             $code=$r['ok']?'smstest':'smstestbad';}
     }
     header('Location: ./?v=pitseeriad&ok='.$code.'#sms',true,303);exit;
+}
+// v18.98 (owner 14.12 «из ОС менять время открытия точек»): own opening hours per pizzeria → kitchen puts it KINNI on the site outside them
+if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='sched-save'){
+    $id=(int)($_POST['id']??0);$code='schedbad';
+    if($id>0&&in_array($id,array_map(static fn($l)=>(int)$l['id'],pp_locations()),true)){
+        $code=pp1898_save($id,(array)($_POST['sf']??[]),(array)($_POST['st']??[]),(array)($_POST['sk']??[]));
+        if($code==='')$code=pp1898_point($id)?'sched':'sched0';}
+    header('Location: ./?v=pitseeriad&ok='.$code.'#p'.$id,true,303);exit;
 }
 // v18.90: Köögi kontaktid (shown in every kitchen's Halduskeskus)
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='contacts-save'){
@@ -237,7 +247,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0">
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0">
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <header class="band"><div class="in">
  <div class="bar">
@@ -449,7 +459,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <details class="panel wide daystable fold81" id="ajad81">
    <summary><h2><?= pp1895_ico('clock') ?>Lahtiolekuajad</h2><span><?= $closedToday81?'<b class="no71">täna '.$closedToday81.' kinni</b>':'täna kõik lahti' ?> · peetripizza.ee lehelt</span></summary>
    <div class="tablewrap"><table class="report hrs81"><thead><tr><th>Pitseeria</th><?php for($d=1;$d<=7;$d++): ?><th class="<?= $d===$todayN81?'today81':'' ?>"><?= PP1861_WD[$d] ?></th><?php endfor; ?></tr></thead><tbody>
-   <?php foreach($hrs81 as $id=>$h): ?><tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?><?= $h['closed']?' <b class="no71">ajutiselt suletud</b>':'' ?></th><?php for($d=1;$d<=7;$d++): $v=$h['w'][$d]; ?><td data-l="<?= PP1861_WD[$d] ?>" class="<?= $d===$todayN81?'today81':'' ?><?= $v==='kinni'?' off81h':'' ?>"><?= $v===null?'—':$e($v) ?></td><?php endfor; ?></tr><?php endforeach; ?>
+   <?php foreach($hrs81 as $id=>$h): ?><tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?><?= $h['closed']?' <b class="no71">ajutiselt suletud</b>':'' ?></th><?php for($d=1;$d<=7;$d++): $v=$h['w'][$d]; ?><?php $o98=pp1898_label(pp1898_point($id)[$d]??null); ?><td data-l="<?= PP1861_WD[$d] ?>" class="<?= $d===$todayN81?'today81':'' ?><?= $v==='kinni'||$o98==='kinni'?' off81h':'' ?>"><?= $v===null?'—':$e($v) ?><?= $o98!==null?'<small class="os98">OS '.$e($o98).'</small>':'' ?></td><?php endfor; ?></tr><?php endforeach; ?>
    </tbody></table></div>
   </details>
   <?php endif; ?>
@@ -816,6 +826,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
  <?php else:
   $o=pp1847_overrides();$conf=[];foreach(pp_locations() as $l)$conf[(int)$l['id']]=$l;
   $hidden=array_flip($o['hidden']);
+  $siteRows98=pp1847_site_rows()['rows']??[]; // v18.98: site hours next to our own
   $site_names=[];foreach(pp1815_upstream_list() as $u)if(is_array($u))$site_names[(int)$u['id']]=(string)$u['name'];
   $hid=static fn(string $a,int $id):string=>'<input type="hidden" name="csrf" value="'.$e(pp_csrf()).'"><input type="hidden" name="action" value="'.$a.'"><input type="hidden" name="id" value="'.$id.'">';
   $smsS=pp1875_settings();
@@ -895,6 +906,22 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      </li>
     <?php endforeach; ?>
     </ul>
+    <?php // v18.98: own opening hours (site has no request to change hours; we can only close earlier / open later)
+     $S98=pp1898_point($id);$sr98=$siteRows98[(string)$id]??null;$wk98=$sr98?pp1881m_week_hours((array)$sr98['hours']):array_fill(1,7,null); ?>
+    <details class="act sched98" id="aeg<?= $id ?>"<?= isset($_GET['ok'])&&str_starts_with((string)$_GET['ok'],'sched')&&$S98?' open':'' ?>>
+     <summary><?= pp1895_ico('clock') ?>Lahtiolekuaeg<?= $S98?' <span class="on98">'.count($S98).' päeva oma aeg</span>':'' ?><?= $S98&&!$sw['pause']?' <span class="no71">lüliti väljas</span>':'' ?></summary>
+     <p class="hint98">Väljaspool seda aega paneb köögi tahvel pitseeria kodulehel KINNI ja avab hiljem uuesti. Kodulehe aegadest kauem lahti hoida ei saa. Tühi rida = nagu kodulehel.<?= !$sw['pause']?' <b>Töötab, kui „Pitseeria kodulehel sisse/välja” on sees.</b>':'' ?></p>
+     <form method="post" class="sched98f"><?= $hid('sched-save',$id) ?>
+      <?php for($d=1;$d<=7;$d++): $r=$S98[$d]??null; ?>
+      <div class="r98"><b><?= PP1861_WD[$d] ?></b>
+       <input type="time" name="sf[<?= $d ?>]" value="<?= $e($r['f']??'') ?>" aria-label="<?= PP1861_WD[$d] ?> alates" step="900">
+       <span>–</span>
+       <input type="time" name="st[<?= $d ?>]" value="<?= $e($r['t']??'') ?>" aria-label="<?= PP1861_WD[$d] ?> kuni" step="900">
+       <label class="k98"><input type="checkbox" name="sk[<?= $d ?>]" value="1"<?= !empty($r['k'])?' checked':'' ?>>Kinni</label>
+       <small><?= $wk98[$d]!==null?'kodulehel '.$e($wk98[$d]):'' ?></small></div>
+      <?php endfor; ?>
+      <button type="submit" class="primary">Salvesta aeg</button></form>
+    </details>
     <div class="tools71">
      <?php if(count($conf)>1): ?><details class="act copy71"><summary>Kopeeri need lülitid teistele</summary><p>Teised pitseeriad saavad samad lülitid (Tellimused saidile, Ooteaeg saidile, Pitseeria kodulehel sisse/välja, Otsas kodulehele, Taigen Peetrile, Boonused). Wolt kuller jääb igaühel endiseks, sest see kutsub päris kulleri.</p><form method="post"><?= $hid('copy-switches',$id) ?><button type="submit" class="primary">Jah, kopeeri <?= count($conf)-1 ?> pitseeriale</button></form></details><?php endif; ?>
     </div>

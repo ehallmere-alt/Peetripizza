@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.98.0 — 2026-12-14 (Robinsoni OS: своё время работы точек)
+Owner 14.12: «из ОС чтобы можно было менять время открытия точек» → after «the site has no request for hours, our own schedule that closes the pizzeria on the site?» — «Да делаем».
+- peetripizza.ee has no request to change opening hours (its own kitchen panel only shows them). OS → Seaded → each pizzeria → «Lahtiolekuaeg»: per weekday from–to or «Kinni»; empty = as on the site; the site's hours shown next to each day.
+- The kitchen tablet asks our server once a minute (`assets/schedule-v1898.js` → `api/schedule-v1898.php`); outside the schedule the pizzeria is put KINNI on peetripizza.ee with the same request as the «Pitseeria kodulehel» toggle (PUT /api/pizzeria is_temporarily_closed) and opened again when the time comes.
+- Acts only when the wanted state changes, reopens only what the schedule itself closed (a manual KINNI in the kitchen is kept), only while «Pitseeria kodulehel sisse/välja» is ON; several tablets — one acts (lock). Every real attempt goes into the site journal. Cannot keep a pizzeria open beyond the site's own hours.
+- Täna → Lahtiolekuajad shows «OS 11:00–21:00» under the site hours where our own time is set.
+- Files: `auth/schedule-v1898.php` (private_data/os-schedule-v1898.json, os-schedule-state-<id>.json), `assets/os-v1898.css`.
+
 ## 18.97.0 — 2026-12-14 (кухонный планшет: экран влезает, меню целиком, Boonused по центру)
 Owner 14.12 (photos of the Kolde Huawei tablet, Android Chrome, landscape): «Экран слишком большой на планшете, хоть и стоит в настройках самый маленький! Левое меню на планшете обрезается! Бонусы как-то влево всё сдвинуто, сделай по центру, и логин там нужен? А то пол экрана закрывает».
 - Ekraani suurus: the minimum was 80 % and the tablet sat on it. Now 50–130 %. With no saved value a tablet picks the size itself: about the width of a 1440 px screen (1067 px Huawei → 70 %, 1280 px → 85 %). Phone and computer: 100 % as before. A tablet that had the old minimum (80) gets the new auto size (70). The «70%» button = back to auto.
