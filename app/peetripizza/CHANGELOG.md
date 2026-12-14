@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.89.0 — 2026-12-14 (Seaded: тумблеры ровно, звук не спрятан)
+Owner 14.12: «настройки тоже организуй, тумблеры и текст выровняй, звук там спрятан в Lisaks».
+- Every switch row in Seaded: text left, switch right, on the phone too (before the switch fell under the text on narrow screens).
+- Heli: no «Lisaks» fold. Its contents are always visible under a plain heading «Muud helid».
+- The extra sound checkboxes are switch rows with a title and one short line: Kiire tellimuse heli, Korda heli iga 30 s, Ühenduse katkemise heli.
+- Hidden: the lateness sound checkbox (does nothing since 18.69), the «Testi kiiret heli» button (hidden since 18.69, came back inside Lisaks) and two long notes.
+- New `assets/settings-v1889.css` + `assets/settings-v1889.js` (loaded last). Same inputs, ids and saving; nothing removed. Rows hidden by older layers stay hidden (no `display` override).
+
 ## 18.87.0 — 2026-12-14 (Alusta valmistamist: просто текст, без треугольника)
 Owner 14.12: «на кнопочке Alusta valmistamist иконку треугольника изменить на что-то красивенькое». Four icon variants shown (fire, pizza slice, chef hat, play in a circle); owner chose «Давай просто текстом».
 - The white ▶ in front of «Alusta valmistamist» on the order card (CSS border triangle from ops-v1741) is removed on every screen size (before only ≤389 px, look-v1849). Plain centred text; button size, colour and click handling unchanged. The pre-order start window button already had no icon.
