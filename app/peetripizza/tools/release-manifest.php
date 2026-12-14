@@ -469,7 +469,7 @@ return [
     'juhend.php' => 'a89be595529535c0804ace6f9610842964276757aa5b2246271efdd0c58a5bc7',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'omanik.php' => '5afe6fffbdba84854123f1713e99fb17ce23d689541c7cc8bcecbc91f10274d3',
+    'omanik.php' => '13c57be0d29625a07e00584ec4cc7f721557fd17ef81854cd8af85a1c6db2e3a',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'print-agent/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',

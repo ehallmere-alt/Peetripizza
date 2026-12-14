@@ -156,7 +156,7 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='contacts-save'){
 // v18.94 (6): Juhatajad — a password per manager, which pizzerias they see (none ticked = all)
 if($boss&&$post&&$csrfOk&&in_array($_POST['action']??'',['mgr-add','mgr-del'],true)){
     if($_POST['action']==='mgr-add'){$all93=array_map(static fn($l)=>(int)$l['id'],pp_locations());
-        $code=pp1894_manager_add((string)($_POST['name']??''),(string)($_POST['password']??''),array_intersect(array_map('intval',(array)($_POST['ids']??[])),$all93));}
+        $code=pp1894_manager_add((string)($_POST['name']??''),(string)($_POST['password']??''),array_intersect(array_map('intval',(array)($_POST['mgr_ids']??[])),$all93));}
     else $code=pp1894_manager_del((string)($_POST['key']??''))?'mgrdel':'mgrbad';
     header('Location: ./?v=pitseeriad&ok='.$code.'#juhatajad',true,303);exit;
 }
@@ -999,7 +999,7 @@ if($owner&&$view==='excel'){
      <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
      <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 8 märki">
      <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(midagi valimata = kõiki)</small></legend>
-      <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
+      <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="mgr_ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
      <button type="submit" class="primary">Lisa</button>
     </form>
    </details>

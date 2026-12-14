@@ -19,7 +19,7 @@ def req(jar,path,data=None):
     try:resp=op.open(r);code=resp.status;txt=resp.read().decode();hd=resp.headers
     except urllib.error.HTTPError as e:code=e.code;txt=e.read().decode();hd=e.headers
     for v in hd.get_all('Set-Cookie') or []:
-        m=re.match(r'(PEETRI_STAFF=[^;]*)',v)
+        m=re.match(r'(PEETRI_(?:STAFF|OS)=[^;]*)',v) # 18.94: Robinsoni OS has its own session cookie PEETRI_OS
         if m:jar['c']=m.group(1)
     return code,txt,hd
 csrf=lambda html:re.search(r'name="csrf" value="([^"]+)"',html).group(1)

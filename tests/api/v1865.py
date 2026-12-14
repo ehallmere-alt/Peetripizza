@@ -27,7 +27,8 @@ def check(name, cond, info=''):
 def session(pid, name, owner=False):
     args = ['php', A + '/session-worker-v1865.php', WEB + '/auth/bootstrap.php', str(pid), name] + (['owner'] if owner else [])
     d = json.loads(subprocess.check_output(args).decode())
-    return {'Cookie': 'PEETRI_STAFF=' + d['id'], 'X-CSRF-Token': d['csrf']}
+    # 18.94: Robinsoni OS (os/) reads its own cookie PEETRI_OS; same session file
+    return {'Cookie': 'PEETRI_STAFF=' + d['id'] + '; PEETRI_OS=' + d['id'], 'X-CSRF-Token': d['csrf']}
 
 
 def req(path, method='GET', data=None, headers=None, raw=False):
