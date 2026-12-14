@@ -7,6 +7,13 @@ Owner 14.12 (photos of the Kolde Huawei tablet, Android Chrome, landscape): «Э
 - Side menu cut: with CSS zoom 80 % the menu was 100dvh·0.8 high, ending at 80 % of the screen. With the viewport meta it is full height; in the CSS-zoom fallback `zoom-v1897.css` stretches it by 1/zoom.
 - Boonused QR: one centred column (680 px), the second «KLIENDIBOONUSED / Boonused QR» title inside the panel is hidden. «Boonuste konto» row is hidden when the bonus account is connected. A remembered kitchen tablet now reconnects the bonus account itself with the kitchen password (bonus password = panel password, kept encrypted by remember-v1846, nothing new stored) — the password form shows only when that fails, as one short row. «Boonuste muutmine» switch and all bonus operations unchanged.
 - Changed: `dashboard.php`, `assets/ops-v1738.js`, `assets/app-b-v1767.js`, `assets/boonused-v1843.js`, `api/bonus-v1843.php`. New: `assets/zoom-v1897.js`, `assets/zoom-v1897.css`.
+## 18.96.0 — 2026-12-14 (Robinsoni OS: вкладки Tooted и Tainas, меньше лишнего)
+Owner 14.12: «Tooded и tainas сделай отдельными менюшками чтобы не занимали место! Сверху уведомление о цифрах убери, номера версий убери, viimane 22h тоже убери, Mida vähe müüakse тоже убери! Päevade tabel оставь открытой».
+- New tabs Tooted (`?v=tooted`: what is off on peetripizza.ee now + «Mida müüdi» top 40 for the period) and Tainas (`?v=tainas`: next two deliveries per pizzeria + «Tainas ja pitsad» for the period). Both have the period bar and refresh every 20 s. Moved out of Täna «Veel» and Aruanne. Phone bar: 6 tabs (5 for Juhataja), `assets/os-v1896.css`.
+- Täna: «Tänased numbrid pole täielikud» banner removed; «Viimane … tagasi» and «Vana versioon» chips removed from pizzeria cards; the «Otsas N» chip opens Tooted.
+- Version numbers removed everywhere in OS (Pitseeriad rows, tablet list, server line, Seaded → Süsteem).
+- Aruanne: «Mida vähe müüakse» removed; «Päevade tabel» open by default.
+- Täna chart (owner picked «C» of 4 drawn variants): orders growing through the day (green line + area), last same weekday grey, dashed forecast to closing time with «prognoos ~N õhtuks» (today so far + rest of last week's curve × today/last-week-so-far, clamped 0.3–3×). `auth/os-v1896.php` `pp1896_forecast`, `pp1896_cum_svg`; legend under the chart.
 
 ## 18.95.0 — 2026-12-14 (Robinsoni OS: профессиональный вид, кто оценил, почему старые данные)
 Owner 14.12 after 18.94 (phone screenshot of «Kodulehel kinni või otsas»): «красиво графики, компактнее текст, kodulehel kinni otsas и Taignas ja pitsad компактнее красивее, иконки, профессионально; на главной старые данные; отметь Peetri и Pappa лого маленькими; оценки — не видно кто написал и что».

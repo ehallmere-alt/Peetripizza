@@ -1,0 +1,55 @@
+<?php
+declare(strict_types=1);
+/**
+ * v18.96 Robinsoni OS (owner 14.12 picked chart «C»): Täna chart = orders growing through the day,
+ * last same weekday as a grey line, and a dashed forecast to closing time.
+ * Forecast = today so far + the rest of last week's curve, scaled by today / last week so far.
+ */
+
+/** Forecast of today's total orders, or null when there is nothing to base it on. */
+function pp1896_forecast(array $today,array $before,int $nowHour): ?int {
+    $a=0;$b=0;$bAll=0;
+    for($h=0;$h<24;$h++){$bAll+=(int)($before[$h]??0);if($h<=$nowHour){$a+=(int)($today[$h]??0);$b+=(int)($before[$h]??0);}}
+    if($bAll<=0||$b>=$bAll)return null; // no curve left to follow
+    $k=$b>0?max(0.3,min(3.0,$a/$b)):1.0;
+    return (int)round($a+($bAll-$b)*$k);
+}
+
+function pp1896_cum_svg(array $today,array $before,int $nowHour,string $beforeLabel): string {
+    $from=10;$to=23;
+    for($h=0;$h<24;$h++)if(($today[$h]??0)+($before[$h]??0)>0){$from=min($from,$h);$to=max($to,$h+1);}
+    $to=min(24,$to);
+    $cum=static function(array $a,int $from,int $to):array{$o=[];$s=0;for($h=0;$h<$from;$h++)$s+=(int)($a[$h]??0);$o[$from]=$s;for($h=$from;$h<$to;$h++){$s+=(int)($a[$h]??0);$o[$h+1]=$s;}return $o;};
+    $A=$cum($today,$from,$to);$B=$cum($before,$from,$to);
+    $endToday=min($to,max($from,$nowHour+1));
+    $aNow=(int)($A[$endToday]??0);$bNow=(int)($B[$endToday]??0);
+    $k=$bNow>0?max(0.3,min(3.0,$aNow/$bNow)):1.0;
+    $F=[];if($endToday<$to&&$B[$to]>$bNow)for($h=$endToday;$h<=$to;$h++)$F[$h]=$aNow+($B[$h]-$bNow)*$k;
+    $fEnd=$F?(int)round($F[$to]):null;
+    $max=pp1861_nice(max(4,max($B),$aNow,$fEnd??0));
+    $W=640;$H=220;$l=34;$r=112;$t=14;$b=28;$pw=$W-$l-$r;$ph=$H-$t-$b;
+    $x=static fn(float $h)=>$l+($h-$from)*$pw/max(1,$to-$from);$y=static fn(float $v)=>$t+$ph-$v*$ph/$max;
+    $o='<svg class="race cum96" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Tellimusi täna kella kaupa, prognoos ja '.pp1861_e($beforeLabel).'">';
+    for($i=0;$i<=4;$i++){$v=$max*$i/4;$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.(int)round($v).'</text>';}
+    for($h=$from;$h<=$to;$h+=2)$o.='<text class="tick" x="'.round($x($h),1).'" y="'.($H-8).'" text-anchor="middle">'.sprintf('%02d',$h%24).'</text>';
+    $path=static function(array $C)use($x,$y):string{$p='';foreach($C as $h=>$v)$p.=($p===''?'M':'L').round($x($h),1).' '.round($y($v),1).' ';return trim($p);};
+    $o.='<path class="before" d="'.$path($B).'"/>';
+    // labels at the right edge, kept apart
+    $lab=[];$lab[]=['before-l',$beforeLabel.' '.$B[$to],$y($B[$to])+4];
+    $Aup=[];foreach($A as $h=>$v)if($h<=$endToday)$Aup[$h]=$v;
+    if($endToday>$from){
+        $o.='<path class="area" d="'.$path($Aup).' L'.round($x($endToday),1).' '.round($y(0),1).' L'.round($x($from),1).' '.round($y(0),1).' Z"/>';
+        $o.='<path class="today" d="'.$path($Aup).'"/>';
+    }
+    if($F){$o.='<path class="fc96" d="'.$path($F).'"/>';$lab[]=['fc-l','~'.$fEnd.' õhtuks',$y($fEnd)+4];}
+    elseif($endToday>=$to)$lab[]=['today-l','Täna '.$aNow,$y($aNow)+4];
+    if(count($lab)===2&&abs($lab[0][2]-$lab[1][2])<24){$mid=($lab[0][2]+$lab[1][2])/2;$up=$lab[1][2]<$lab[0][2];$lab[1][2]=$mid+($up?-12:12);$lab[0][2]=$mid+($up?12:-12);}
+    foreach($lab as [$c,$tx,$yy])$o.='<text class="lbl '.$c.'" x="'.($W-$r+8).'" y="'.round($yy,1).'">'.pp1861_e($tx).'</text>';
+    $cx=round($x($endToday),1);$cy=round($y($aNow),1);
+    $o.='<circle class="dot" cx="'.$cx.'" cy="'.$cy.'" r="5"/>';
+    if($endToday<$to)$o.='<text class="lbl now96" x="'.$cx.'" y="'.round(max($t+12,$cy-12),1).'" text-anchor="middle">'.$aNow.'</text>';
+    for($h=$from;$h<$to;$h++){$x0=round($x($h),1);$w=round($pw/max(1,$to-$from),1);
+        $tip=sprintf('%02d–%02d',$h%24,($h+1)%24).': täna '.(int)($today[$h]??0).', '.$beforeLabel.' '.(int)($before[$h]??0);
+        $o.='<rect class="hit" x="'.$x0.'" y="'.$t.'" width="'.$w.'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';}
+    return $o.'</svg>';
+}
