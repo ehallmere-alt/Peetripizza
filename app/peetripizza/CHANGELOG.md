@@ -1,5 +1,16 @@
 # Changelog
 
+## 18.92.0 — 2026-12-14 (Robinsoni OS Täna: ещё компактнее)
+Owner 14.12 after installing 18.91 (phone screenshots): «Все также» — every pizzeria card still carried a 30–40 chip «Kodulehel otsas» list and the red alert repeated one line per pizzeria.
+- Pizzeria card: «Kodulehel otsas» list → one chip «Otsas 34» in the facts line; tap opens «Veel → Kodulehel otsas» (full list, which pizzeria). «Vana versioon tahvlis …» footer → chip «Vana versioon 18.86.0».
+- State text shorter: «Pole ühenduses», «LIVE vana».
+- Red tablet alert and the «Eile …» line are not shown any more (owner 14.12 screenshot: «Это не надо»). Tablet state stays as a chip on each pizzeria card.
+- Period switch Täna / Nädal / Kuu / Kogu aeg (`?g=7|30|all`) now drives the whole top block: Käive, Tellimusi, Keskmine tšekk, Pitsasid and the brand split for the period, deltas vs the previous equal period (none for «Kogu aeg», shows «alates <first day>»). «Kogu aeg» chart: daily columns, weekly when longer than 90 days. Minute refresh keeps `g=all`.
+- Days chart on the phone: fits the width (no clipping), no empty «Teised 0 €», pizzerias sorted by total, fewer date labels (shared `pp1861_days_svg`: one label per n/7 columns, last label not glued to the previous one).
+- Aruanne (owner 14.12 «логичнее, не понятно что где»): one order on every part — period, the part's own numbers (Raha: Käive/Tellimusi/Keskmine tšekk/Pitsasid; Kliendid: hinne, only when there are ratings; Köök: Pitsasid/Tellimusi/Valmistamine), the comparison line «7 päeva · ▲▼ võrreldes …» visible again. Raha: chart by pizzeria in the same colours as Täna → «Pitseeriad» ranked list (new `auth/owner-v1892.php` pp1892_rank: €, ▲▼, orders, average, share, coloured bar) instead of the 6-column table → losses (Tühistatud / Kodulehel kinni only when there is something, else one ✓ line) → Päevade tabel → «Lae alla» (Kuu aruanne A4, Excel) at the bottom. Empty «Andmeid pole veel» panels hidden; phone tables three values per row; Tainas ja pitsad hidden when no dough was ordered through the app.
+- Seaded (owner 14.12 «компактнее, смс пока уберем»): «SMS kliendile» panel and the per-pizzeria SMS switch hidden while SMS is off (module kept; shown again if a pizzeria still has it on). Köögile and Köögi kontaktid folded into one line each (opens itself after saving), contacts show filled rows + one empty. Pizzeria rows one line: name, «Lülitid 0/7», «Seadistus 1/5».
+- New `assets/owner-v1892.js` (opens the fold on the chip tap). Changed: `omanik.php`, `assets/owner-v1890.css`, `assets/owner-v18490.js`, `auth/owner-v1861.php`; new `auth/owner-v1892.php`.
+
 ## 18.91.0 — 2026-12-14 (Halduskeskus: порядок и наполнение; Robinsoni OS компактнее)
 Owner 14.12: «Организуй админку и как-то маловато всего». Six options offered, owner picked «Без 4» = 1, 2, 3, 5, 6 (not: site switches read-only in the kitchen).
 - 1 One Statistika: the Halduskeskus tile opens the kitchen's own Statistika (`dashboard.php#statistika`, new `assets/stats-link-v1890.js`). `analytics-pro-v1795.php` stays (not linked, tests use it).

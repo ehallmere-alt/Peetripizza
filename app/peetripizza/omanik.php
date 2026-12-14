@@ -37,6 +37,7 @@ require_once __DIR__.'/auth/owner-v1871.php';
 require_once __DIR__.'/auth/owner-v1881.php';
 require_once __DIR__.'/auth/owner-more-v1881.php';
 require_once __DIR__.'/auth/admin-v1890.php';
+require_once __DIR__.'/auth/owner-v1892.php';
 require_once __DIR__.'/auth/setup-v1865.php';
 require_once __DIR__.'/auth/qr-v1865.php';
 require_once __DIR__.'/auth/notify-v1875.php';
@@ -203,9 +204,9 @@ if($owner&&$view==='excel'){
 <meta name="theme-color" content="#0f3d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robinsoni OS">
 <?php if($owner&&$view==='punktid'): ?><script src="assets/owner-v18490.js?v=18.90.0" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
 <?php if($owner): ?><script src="assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="assets/owner-v1875.css?v=18.75.0"><link rel="stylesheet" href="assets/owner-v1881.css?v=18.83.0"><link rel="stylesheet" href="assets/owner-v1890.css?v=18.90.1">
+<link rel="stylesheet" href="assets/owner-v1861.css?v=18.61.0"><link rel="stylesheet" href="assets/owner-v1869.css?v=18.69.0"><link rel="stylesheet" href="assets/owner-v1871.css?v=18.71.0"><link rel="stylesheet" href="assets/owner-v1875.css?v=18.75.0"><link rel="stylesheet" href="assets/owner-v1881.css?v=18.83.0"><link rel="stylesheet" href="assets/owner-v1890.css?v=18.92.0">
 <?php if($owner): ?><script src="assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
-<?php if($owner): ?><script src="assets/owner-v1881.js?v=18.81.0" defer></script><?php endif; ?>
+<?php if($owner): ?><script src="assets/owner-v1881.js?v=18.81.0" defer></script><script src="assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="assets/reel-v1883.css?v=18.83.0"><script src="assets/reel-v1883.js?v=18.83.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="assets/owner-setup-v1865.css?v=18.65.0"><script src="assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner<?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
@@ -262,45 +263,66 @@ if($owner&&$view==='excel'){
    $liveAgo=$p['live_at']?$now-$p['live_at']:null;
    $state=$p['devices_online']===0?'bad':(($liveAgo===null||$liveAgo>300)?'warn':'ok');
    if($p['devices']===0)$state='idle';
-   $why=$state==='bad'?'Ükski tahvel pole ühenduses':($state==='warn'?'LIVE andmed pole värsked':($state==='idle'?'Tahvlit pole veel olnud':'Töötab'));
+   $why=$state==='bad'?'Pole ühenduses':($state==='warn'?'LIVE vana':($state==='idle'?'Tahvlit pole veel olnud':'Töötab'));
    $cards[]=['id'=>$id,'p'=>$p,'state'=>$state,'why'=>$why,'liveAgo'=>$liveAgo];}
   usort($cards,static fn($a,$b)=>[$order[$a['state']],mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$order[$b['state']],mb_strtolower($nameOf($b['id']),'UTF-8')]);
   $problems=array_values(array_filter($cards,static fn($c)=>$c['state']==='bad'||$c['state']==='warn'));
   $idle=array_values(array_filter($cards,static fn($c)=>$c['state']==='idle'));$cards=array_values(array_filter($cards,static fn($c)=>$c['state']!=='idle'));
  ?>
   <div id="pp18490-live"><?php $DN81=pp1881m_daynotes(); ?>
-  <section class="hero" aria-label="Täna kokku">
+  <?php // v18.92 (owner 14.12 «тут тоже не только за сегодня: сегодня, неделя, месяц и всё время»): the period drives the whole hero
+   $g90=in_array($_GET['g']??'',['7','30','all'],true)?(string)$_GET['g']:'';
+   $segL90=[''=>'Täna','7'=>'Nädal','30'=>'Kuu','all'=>'Kogu aeg'];
+   $seg90='<nav class="seg90" aria-label="Periood">';foreach($segL90 as $gk=>$gl)$seg90.='<a href="?v=punktid'.($gk!==''?'&amp;g='.$gk:'').'"'.($g90===(string)$gk?' aria-current="true"':'').'>'.$gl.'</a>';$seg90.='</nav>';
+   if($g90!==''){
+    if($g90==='all'){$first=$todayK;foreach($ids as $id)foreach($pts[$id]['days'] as $d=>$x)if(is_array($x)&&(int)($x['n']??0)>0&&$d<$first)$first=$d;
+     $gDaysN=max(1,min(730,(int)(new DateTimeImmutable($first,$tz))->diff(new DateTimeImmutable($todayK,$tz))->days+1));}
+    else $gDaysN=(int)$g90;
+    $gFrom=$nowT->modify('-'.($gDaysN-1).' days')->format('Y-m-d');$gPrevFrom=$nowT->modify('-'.(2*$gDaysN-1).' days')->format('Y-m-d');
+    $HT=pp1861_empty();$HP=pp1861_empty();$hBrand=[];
+    foreach($ids as $id){$x=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);$HT=pp1861_merge($HT,$x);
+     if($g90!=='all')$HP=pp1861_merge($HP,pp1861_sum($pts[$id]['days'],$gPrevFrom,$gFrom));
+     $br=pp1848_brand($id);$hBrand[$br]=['m'=>($hBrand[$br]['m']??0)+$x['m'],'n'=>($hBrand[$br]['n']??0)+$x['n']];}
+    $hK=['7'=>'Käive · 7 päeva','30'=>'Käive · 30 päeva','all'=>'Käive · kogu aeg'][$g90];
+    $hVs=$g90==='all'?'alates '.(new DateTimeImmutable($gFrom,$tz))->format('j.n.Y'):'vs eelmised '.$gDaysN.' päeva';
+   }else{$HT=$T;$HP=$L;$hBrand=$byBrand;$hK='Käive täna';$hVs=null;}
+  ?>
+  <section class="hero" aria-label="<?= $e($hK) ?>">
    <div class="money">
-    <span class="k">Käive täna</span>
-    <b class="big"><?= $e(pp1881_eur0($T['m'])) ?></b>
-    <span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php else: ?>Eelmisel <?= $e($wdGen) ?>l selleks ajaks tellimusi polnud<?php endif; ?></span>
+    <?= $seg90 ?>
+    <span class="k"><?= $e($hK) ?></span>
+    <b class="big"><?= $e(pp1881_eur0($HT['m'])) ?></b>
+    <?php if($g90===''): ?><span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php else: ?>Eelmisel <?= $e($wdGen) ?>l selleks ajaks tellimusi polnud<?php endif; ?></span>
+    <?php else: ?><span class="vs69"><?= $g90!=='all'?pp1869_delta($HT['m'],$HP['m']).' ':'' ?><?= $e($hVs) ?></span><?php endif; ?>
     <dl class="facts">
-     <div><dt>Tellimusi</dt><dd><?= (int)$T['n'] ?> <?= pp1869_delta($T['n'],$L['n']) ?></dd></div>
-     <div><dt>Keskmine tšekk</dt><dd><?= $T['mn']?$e(pp1861_eur((int)round($T['m']/$T['mn']))):'—' ?> <?= $T['mn']&&$B['mn']?pp1869_delta($T['m']/$T['mn'],$B['m']/$B['mn']):'' ?></dd></div>
-     <div><dt>Pitsasid</dt><dd><?= (int)$T['p'] ?> <?= pp1869_delta($T['p'],$L['p']) ?></dd></div>
-    </dl><?php // v18.81 design (1): one big number + three small; Valmistamine stays in Aruanne → Köök ?>
-    <?php if($twoBrands): ?><div class="brandsplit"><?php foreach(PP1848_BRANDS as $bk=>$bn): if(!isset($byBrand[$bk]))continue; ?><span class="bs <?= $bk ?>"><i></i><?= $e($bn) ?> <b><?= $e(pp1881_eur0($byBrand[$bk]['m'])) ?></b> <small><?= (int)$byBrand[$bk]['n'] ?> tell.</small></span><?php endforeach; ?></div><?php endif; ?>
+     <div><dt>Tellimusi</dt><dd><?= $e(number_format((int)$HT['n'],0,',',' ')) ?> <?= pp1869_delta($HT['n'],$HP['n']) ?></dd></div>
+     <div><dt>Keskmine tšekk</dt><dd><?= $HT['mn']?$e(pp1861_eur((int)round($HT['m']/$HT['mn']))):'—' ?> <?= $g90===''?($T['mn']&&$B['mn']?pp1869_delta($T['m']/$T['mn'],$B['m']/$B['mn']):''):($HT['mn']&&$HP['mn']?pp1869_delta($HT['m']/$HT['mn'],$HP['m']/$HP['mn']):'') ?></dd></div>
+     <div><dt>Pitsasid</dt><dd><?= $e(number_format((int)$HT['p'],0,',',' ')) ?> <?= pp1869_delta($HT['p'],$HP['p']) ?></dd></div>
+    </dl>
+    <?php if($twoBrands): ?><div class="brandsplit"><?php foreach(PP1848_BRANDS as $bk=>$bn): if(!isset($hBrand[$bk]))continue; ?><span class="bs <?= $bk ?>"><i></i><?= $e($bn) ?> <b><?= $e(pp1881_eur0($hBrand[$bk]['m'])) ?></b> <small><?= (int)$hBrand[$bk]['n'] ?> tell.</small></span><?php endforeach; ?></div><?php endif; ?>
    </div>
-   <?php // v18.90 (owner 14.12 «график только за сегодня»): Täna / 7 päeva / 30 päeva; days = revenue per pizzeria, stacked
-    $g90=in_array($_GET['g']??'',['7','30'],true)?(string)$_GET['g']:'';
-    $seg90='<nav class="seg90" aria-label="Graafiku periood"><a href="?v=punktid"'.($g90===''?' aria-current="true"':'').'>Täna</a><a href="?v=punktid&amp;g=7"'.($g90==='7'?' aria-current="true"':'').'>7 päeva</a><a href="?v=punktid&amp;g=30"'.($g90==='30'?' aria-current="true"':'').'>30 päeva</a></nav>'; ?>
    <figure class="chart chart90">
     <?php if($g90===''): ?>
-    <figcaption><span>Tellimusi kella kaupa</span><?= $seg90 ?></figcaption>
+    <figcaption><span>Tellimusi kella kaupa</span></figcaption>
     <?= pp1861_race_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')]) ?>
     <?php else:
-     $gFrom=$nowT->modify('-'.((int)$g90-1).' days')->format('Y-m-d');$gList=[];for($i=(int)$g90-1;$i>=0;$i--)$gList[]=$nowT->modify('-'.$i.' days')->format('Y-m-d');
+     $gList=[];for($i=$gDaysN-1;$i>=0;$i--)$gList[]=$nowT->modify('-'.$i.' days')->format('Y-m-d');
+     $gWeek=count($gList)>90; // long «Kogu aeg»: one column per week (Monday)
+     $wk=static fn(string $d):string=>$d===''?$d:(new DateTimeImmutable($d.' 12:00',new DateTimeZone('Europe/Tallinn')))->modify('monday this week')->format('Y-m-d');
+     if($gWeek)$gList=array_values(array_unique(array_map($wk,$gList)));
      $gSer=[];$gNames=[];$gTot=[];$gi=0;
-     foreach($ids as $id){$k='p'.min($gi,6);$gi++;$sx=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);
-      foreach($sx['days'] as $d=>$x)$gSer[$k][$d]=($gSer[$k][$d]??0)+(int)$x['m'];
+     $gSx=[];foreach($ids as $id)$gSx[$id]=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);
+     uasort($gSx,static fn($a,$b)=>$b['m']<=>$a['m']); // v18.92: biggest first, 9 own colours, the rest «Teised»
+     foreach($gSx as $id=>$sx){if($sx['m']<=0)continue;$k='p'.min($gi,9);$gi++;
+      foreach($sx['days'] as $d=>$x){$dk=$gWeek?$wk($d):$d;$gSer[$k][$dk]=($gSer[$k][$dk]??0)+(int)$x['m'];}
       $gNames[$k]=isset($gNames[$k])?'Teised':$nameOf($id);$gTot[$k]=($gTot[$k]??0)+(int)$sx['m'];}
      $gSum=array_sum($gTot);$gDays=0;$gBest=null;$gBestV=0;foreach($gList as $d){$v=0;foreach($gSer as $x)$v+=(int)($x[$d]??0);if($v>0)$gDays++;if($v>$gBestV){$gBestV=$v;$gBest=$d;}}
      $gBestDt=$gBest?new DateTimeImmutable($gBest.' 12:00',$tz):null; ?>
-    <figcaption><span>Käive päevade kaupa</span><?= $seg90 ?></figcaption>
+    <figcaption><span><?= $gWeek?'Käive nädalate kaupa':'Käive päevade kaupa' ?></span></figcaption>
     <?php if($gSum>0): ?>
      <div class="chartwrap90"><?= pp1861_days_svg($gList,$gSer,$gNames,$DN81) ?></div>
-     <p class="sum90"><span>Kokku <b><?= $e(pp1881_eur0($gSum)) ?></b></span><span>keskmiselt <b><?= $e(pp1881_eur0((int)round($gSum/max(1,$gDays)))) ?></b> päevas</span><?php if($gBestDt): ?><span>parim <b><?= $e(PP1861_WD[(int)$gBestDt->format('N')].' '.$gBestDt->format('j.n')) ?></b></span><?php endif; ?></p>
-     <?php if(count($gSer)>1): ?><ul class="leg90"><?php foreach($gTot as $k=>$v): ?><li class="<?= $k ?>"><i></i><?= $e($gNames[$k]) ?> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
+     <p class="sum90"><span>Kokku <b><?= $e(pp1881_eur0($gSum)) ?></b></span><span>keskmiselt <b><?= $e(pp1881_eur0((int)round($gSum/max(1,$gDays)))) ?></b> <?= $gWeek?'nädalas':'päevas' ?></span><?php if($gBestDt): ?><span>parim <b><?= $e(PP1861_WD[(int)$gBestDt->format('N')].' '.$gBestDt->format('j.n')) ?></b></span><?php endif; ?></p>
+     <?php if(count($gSer)>1): ?><ul class="leg90"><?php foreach($gTot as $k=>$v): if($v<=0)continue; ?><li class="<?= $k ?>"><i></i><?= $e($gNames[$k]) ?> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
     <?php else: ?><p class="empty90">Selles perioodis pole veel tellimusi.</p><?php endif; ?>
     <?php endif; ?>
    </figure>
@@ -309,12 +331,10 @@ if($owner&&$view==='excel'){
   <?php // v18.71 (5): yesterday in one line
    $yK=$nowT->modify('-1 day')->format('Y-m-d');$Y=pp1861_empty();$yPer=[];foreach($ids as $id){$y=pp1861_sum($pts[$id]['days'],$yK,$todayK);$Y=pp1861_merge($Y,$y);if($y['n']>0)$yPer[$id]=$y['m'];}
    arsort($yPer);$yDt=$nowT->modify('-1 day'); ?>
-  <p class="eile71"><b>Eile</b> <span class="d"><?= $e(PP1861_WD[(int)$yDt->format('N')].' '.$yDt->format('j.n')) ?></span><?php if(isset($DN81[$yK])): ?><span class="dn81">„<?= $e($DN81[$yK]) ?>”</span><?php endif; ?>
-   <?php if($Y['n']>0): ?><span><b><?= $e(pp1881_eur0($Y['m'])) ?></b></span><span><?= (int)$Y['n'] ?> tellimust</span><?php if(count($yPer)>1): ?><span>parim <b><?= $e($nameOf((int)array_key_first($yPer))) ?></b></span><span>nõrgim <b><?= $e($nameOf((int)array_key_last($yPer))) ?></b></span><?php endif; ?>
-   <?php else: ?><span>tellimusi polnud</span><?php endif; ?></p>
+  <?php // v18.92: owner 14.12 «это не надо» — the «Eile» line and the tablet alert are not shown any more ?>
 
   <?php if(!$ids): ?><div class="msg">Ühtegi pitseeriat pole veel. Lisa need vahekaardil „Seaded”.</div>
-  <?php elseif($problems): ?><div class="alert <?= $problems[0]['state'] ?>" role="status"><?php foreach($problems as $c): ?><p><b><?= $e($nameOf($c['id'])) ?>:</b> <?= $e(mb_strtolower($c['why'],'UTF-8')) ?></p><?php endforeach; ?></div><?php endif; ?>
+  <?php endif; ?>
 
   <?php // v18.81 design (2): «Tervis» table merged into the pizzeria tiles below (printer, tablets, version, last order) ?>
 
@@ -345,10 +365,11 @@ if($owner&&$view==='excel'){
      if($st)$f90[]=['★',number_format($st['avg'],1,',','').' ('.$st['n'].')',$st['avg']<4?'warn':''];
      if($dg&&$dg['delivery']!==''){$dd=DateTimeImmutable::createFromFormat('Y-m-d',$dg['delivery'],$tz);if($dd)$f90[]=['Tainas',PP1861_WD[(int)$dd->format('N')].' '.$dd->format('j.n').', '.$dg['packages'].' pk',''];}
      $onN=0;foreach(PP1861_SWITCHES as $k=>$_)if($sw[$k])$onN++;if($onN)$f90[]=['Saidile',$onN.' lülitit',''];
+     if($off||$offUnknown)$f90[]=['Otsas',(string)(count($off)+$offUnknown),'warn','#otsas81'];
+     if($old)$f90[]=['Vana versioon',implode(', ',$old),'warn'];
     ?>
-    <ul class="f90l"><?php foreach($f90 as [$k,$v,$cl]): ?><li class="<?= $cl ?>"><span><?= $e($k) ?></span> <b><?= $e($v) ?></b></li><?php endforeach; ?></ul>
-    <?php if($off||$offUnknown): ?><div class="off"><span class="lbl">Kodulehel otsas</span><p class="chips"><?php foreach($off as $t): ?><span><?= $e($t) ?></span><?php endforeach; ?><?= $offUnknown?'<span class="muted">+'.$offUnknown.' ilma nimeta</span>':'' ?></p></div><?php endif; ?>
-    <?php if($old): ?><footer class="old">Vana versioon tahvlis: <?= $e(implode(', ',$old)) ?>. Värskenda tahvlis lehte.</footer><?php endif; ?>
+    <ul class="f90l"><?php foreach($f90 as $f): [$k,$v,$cl]=$f;$href=$f[3]??''; ?><li class="<?= $cl ?>"><?php if($href!==''): ?><a href="<?= $e($href) ?>"><?php endif; ?><span><?= $e($k) ?></span> <b><?= $e($v) ?></b><?php if($href!==''): ?></a><?php endif; ?></li><?php endforeach; ?></ul>
+    <?php // v18.92: otsas list and old version are chips in the facts line (full list: Veel → Kodulehel otsas) ?>
    </article>
   <?php endforeach; ?>
   </div>
@@ -447,39 +468,55 @@ if($owner&&$view==='excel'){
   $tabs81=['raha'=>'Raha','kliendid'=>'Kliendid','kook'=>'Köök'];$at=(string)($_GET['t']??'raha');if(!isset($tabs81[$at]))$at='raha';
  ?>
   <nav class="sub81" aria-label="Aruande osa"><?php foreach($tabs81 as $k=>$v): ?><a href="?v=aruanne&amp;p=<?= $e($pk) ?>&amp;t=<?= $k ?>"<?= $k===$at?' aria-current="page"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>
-  <div class="pbar69"><nav class="periods" aria-label="Periood"><?php foreach(PP1861_PERIODS as $k=>$v): ?><a href="?v=aruanne&amp;p=<?= $k ?>&amp;t=<?= $at ?>"<?= (string)$k===$pk?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav><span class="pbtn81"><a class="a4btn69" href="?v=kuu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Kuu aruanne A4</a><a class="a4btn69 xl81" href="?v=excel<?= $pk==='eelmine'?'&amp;m='.$e($nowT->modify('first day of last month')->format('Y-m')):'' ?>" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Excel raamatupidajale</a></span></div>
-  <section class="kpis" aria-label="<?= $e($plabel) ?>">
+  <div class="pbar69"><nav class="periods" aria-label="Periood"><?php foreach(PP1861_PERIODS as $k=>$v): ?><a href="?v=aruanne&amp;p=<?= $k ?>&amp;t=<?= $at ?>"<?= (string)$k===$pk?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav></div>
+  <?php // v18.92: each part shows only its own numbers; «—» tiles are not shown ?>
+  <section class="kpis kpis92 t-<?= $at ?>" aria-label="<?= $e($plabel) ?>">
+   <?php if($at==='raha'): ?>
    <div class="kpi main"><span class="k">Käive</span><b><?= $e(pp1881_eur0($S['m'])) ?></b><?= pp1861_delta($S['m'],$P['m']) ?></div>
    <div class="kpi"><span class="k">Tellimusi</span><b><?= (int)$S['n'] ?></b><?= pp1861_delta($S['n'],$P['n']) ?></div>
    <div class="kpi"><span class="k">Keskmine tšekk</span><b><?= $avgC?$e(pp1861_eur((int)round($avgC))):'—' ?></b><?= pp1861_delta($avgC,$avgP) ?></div>
    <div class="kpi"><span class="k">Pitsasid</span><b><?= (int)$S['p'] ?></b><?= pp1861_delta($S['p'],$P['p']) ?></div>
-   <div class="kpi"><span class="k">Valmistamine</span><b><?= $prep?$e(number_format($prep,1,',','')).' min':'—' ?></b><?= pp1861_delta($prep,$prepP,true) ?></div>
-   <div class="kpi"><span class="k">Klientide hinne</span><b><?= $stars?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($stars['avg'],1,',','')):'—' ?></b><?= $stars&&$starsP?pp1861_delta($stars['avg'],$starsP['avg']):($stars?'<span class="dl flat">'.$stars['n'].' hinnangut</span>':'') ?></div>
+   <?php elseif($at==='kliendid'&&$stars): ?>
+   <div class="kpi main"><span class="k">Klientide hinne</span><b><?= $stars?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($stars['avg'],1,',','')):'—' ?></b><?= $stars&&$starsP?pp1861_delta($stars['avg'],$starsP['avg']):'' ?></div>
+   <div class="kpi"><span class="k">Hinnanguid</span><b><?= $stars?(int)$stars['n']:0 ?></b></div>
+   <div class="kpi"><span class="k">Tellimusi</span><b><?= (int)$S['n'] ?></b><?= pp1861_delta($S['n'],$P['n']) ?></div>
+   <?php elseif($at==='kook'): ?>
+   <div class="kpi main"><span class="k">Pitsasid</span><b><?= (int)$S['p'] ?></b><?= pp1861_delta($S['p'],$P['p']) ?></div>
+   <div class="kpi"><span class="k">Tellimusi</span><b><?= (int)$S['n'] ?></b><?= pp1861_delta($S['n'],$P['n']) ?></div>
+   <?php if($prep): ?><div class="kpi"><span class="k">Valmistamine</span><b><?= $e(number_format($prep,1,',','')) ?> min</b><?= pp1861_delta($prep,$prepP,true) ?></div><?php endif; ?>
+   <?php endif; ?>
   </section>
-  <p class="note">Võrdlus <?= $e($prevName) ?>. Roheline on parem, punane halvem.</p>
+  <?php if($at!=='kliendid'||$stars): ?><p class="cmp92"><?= $e($plabel) ?> · ▲▼ võrreldes <?= $e($prevName) ?></p><?php else: ?><p class="ok92 none92">Klientide hindeid selles perioodis pole.</p><?php endif; ?>
 
   <?php if($at==='raha'): ?>
-  <?php if(count($ids)>1): // v18.69 (1): same side-by-side table as «Täna», for the period
-   $cmp=[];foreach($perPt as $id=>[$x,$y])$cmp[$id]=['x'=>$x,'y'=>$y,'st'=>pp1861_stars($RR[$id]??[],$from,$to)]; ?>
-  <section class="panel wide">
-   <header><h2>Pitseeriad kõrvuti</h2><p><?= $e($plabel) ?>, ▲▼ <?= $e($prevName) ?></p></header>
-   <?= pp1869_compare($cmp,$nameOf,$brandChip,$plabel) ?>
-  </section>
-  <?php endif; ?>
-
-  <section class="panel wide">
-   <header><h2>Käive päevade kaupa</h2><?php if(count($series)>1): ?><p class="legend"><?php foreach($series as $k=>$_): ?><span class="lg <?= $k ?>"><i></i><?= $e(PP1848_BRANDS[$k]) ?></span><?php endforeach; ?></p><?php endif; ?></header>
-   <?php $DN81=pp1881m_daynotes();$dnP81=array_filter($DN81,static fn($v,$k)=>$k>=$from&&$k<$to,ARRAY_FILTER_USE_BOTH); ?>
-   <?= $S['m']>0?'<div class="chartwrap">'.pp1861_days_svg($daysList,$series,PP1848_BRANDS,$DN81).'</div>':'<p class="empty">Selles perioodis pole veel tellimusi.</p>' ?>
+  <?php // v18.92: chart by pizzeria (same colours as «Täna»), then the ranking, then losses
+   $aSer=[];$aNames=[];$aTot=[];$aCol=[];$ai=0;$aSorted=$perPt;uasort($aSorted,static fn($a,$b)=>$b[0]['m']<=>$a[0]['m']);
+   foreach($aSorted as $id=>[$x,$y]){if($x['m']<=0)continue;$k='p'.min($ai,9);$ai++;$aCol[$id]=$k;
+    foreach($x['days'] as $d=>$v)$aSer[$k][$d]=($aSer[$k][$d]??0)+(int)$v['m'];
+    $aNames[$k]=isset($aNames[$k])?'Teised':$nameOf($id);$aTot[$k]=($aTot[$k]??0)+(int)$x['m'];}
+   $aDays=0;$aBest=null;$aBestV=0;foreach($daysList as $d){$v=(int)($S['days'][$d]['m']??0);if($v>0)$aDays++;if($v>$aBestV){$aBestV=$v;$aBest=$d;}}
+   $DN81=pp1881m_daynotes();$dnP81=array_filter($DN81,static fn($v,$k)=>$k>=$from&&$k<$to,ARRAY_FILTER_USE_BOTH); ?>
+  <section class="panel wide pz92">
+   <header><h2>Käive päevade kaupa</h2></header>
+   <?php if($S['m']>0): ?>
+    <div class="chartwrap90"><?= pp1861_days_svg($daysList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$DN81) ?></div>
+    <p class="sum90"><span>keskmiselt <b><?= $e(pp1881_eur0((int)round($S['m']/max(1,$aDays)))) ?></b> päevas</span><?php if($aBest): $bd=new DateTimeImmutable($aBest.' 12:00',$tz); ?><span>parim <b><?= $e(PP1861_WD[(int)$bd->format('N')].' '.$bd->format('j.n')) ?></b> <?= $e(pp1881_eur0($aBestV)) ?></span><?php endif; ?></p>
+   <?php else: ?><p class="empty">Selles perioodis pole veel tellimusi.</p><?php endif; ?>
    <?php if($dnP81): ?><ul class="dn81list"><?php foreach(array_reverse($dnP81,true) as $d=>$t): $dt=new DateTimeImmutable($d.' 12:00',$tz); ?><li><span class="when"><?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?></span><?= $e($t) ?></li><?php endforeach; ?></ul><?php endif; ?>
    <details class="act dnf81" id="paevad"><summary>Lisa päevale märge</summary>
     <form method="post" class="inline"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="daynote"><input type="hidden" name="p" value="<?= $e($pk) ?>">
      <input type="date" name="day" value="<?= $e($nowT->format('Y-m-d')) ?>" max="<?= $e($nowT->modify('+60 days')->format('Y-m-d')) ?>" aria-label="Päev" required>
      <input name="text" maxlength="80" placeholder="Nt: kampaania 2 pitsat, jõulud, lumi" aria-label="Märge">
      <button type="submit" class="primary">Salvesta</button></form>
-    <small>Tühi märge kustutab selle päeva märke. Märge on näha graafikul ▼, päevade tabelis ja kuu aruandes.</small>
    </details>
   </section>
+
+  <?php if(count($ids)>1): $cmp=[];foreach($perPt as $id=>[$x,$y])$cmp[$id]=['x'=>$x,'y'=>$y,'st'=>pp1861_stars($RR[$id]??[],$from,$to)]; ?>
+  <section class="panel wide pz92">
+   <header><h2>Pitseeriad</h2></header>
+   <?= pp1892_rank($cmp,$nameOf,$brandChip,$aCol) ?>
+  </section>
+  <?php endif; ?>
 
   <?php // v18.81 (3) cancelled / refused, (6) off on the site
    $fromMs81=(new DateTimeImmutable($from.' 00:00',$tz))->getTimestamp()*1000;$toMs81=min((new DateTimeImmutable($to.' 00:00',$tz))->getTimestamp()*1000,$now*1000);
@@ -489,6 +526,9 @@ if($owner&&$view==='excel'){
    usort($X['list'],static fn($a,$b)=>$b['at']<=>$a['at']);
    $allN81=$S['n']+$X['n'];
   ?>
+  <?php $anyOff=false;foreach($OFF as $o81)if($o81['c']>0||$o81['items'])$anyOff=true; ?>
+  <?php if(!$X['n']&&!$anyOff): ?><p class="ok92">✓ Tühistatud tellimusi ega kodulehel kinni/otsas aegu selles perioodis pole.</p><?php endif; ?>
+  <?php if($X['n']): ?>
   <section class="panel wide x81" id="tuhistatud">
    <header><h2>Tühistatud tellimused</h2><p><?= $e($plabel) ?>. Need ei ole käibes.</p></header>
    <?php if($X['n']): ?>
@@ -499,12 +539,13 @@ if($owner&&$view==='excel'){
     <ul class="xl81list"><?php foreach(array_slice($X['list'],0,12) as $r): $tm=$r['at']?(new DateTimeImmutable('@'.intdiv($r['at'],1000)))->setTimezone($tz):new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
      <li><span class="when"><?= $e(PP1861_WD[(int)$tm->format('N')].' '.$tm->format('j.n'.($r['at']?' H:i':''))) ?></span><span class="num69"><?= $r['n']!==''?'#'.$e($r['n']):'—' ?></span><?php if(count($ids)>1): ?><span class="who"><?= $e($nameOf($r['id'])) ?></span><?php endif; ?><span class="r81"><b><?= $r['m']!==null?$e(pp1861_eur((int)$r['m'])):'—' ?></b><span class="w81 <?= $r['w']==='k'?'k':'s' ?>"><?= $r['w']==='k'?'Köök keeldus':'Saidil' ?></span></span><?php if($r['r']!==''): ?><p class="rc">„<?= $e($r['r']) ?>”</p><?php endif; ?></li>
     <?php endforeach; ?></ul>
-   <?php else: ?><p class="empty">Selles perioodis tühistatud tellimusi pole.</p><?php endif; ?>
+   <?php endif; ?>
   </section>
+  <?php endif; ?>
 
+  <?php if($anyOff): ?>
   <section class="panel wide off81" id="kinni">
    <header><h2>Kodulehel kinni või otsas</h2><p>Kui kaua oli pitseeria peetripizza.ee lehel ajutiselt suletud või toode „otsas”. Ainult lahtiolekuajal.</p></header>
-   <?php $anyOff=false;foreach($OFF as $o81)if($o81['c']>0||$o81['items'])$anyOff=true; ?>
    <?php if($anyOff): ?>
     <div class="tablewrap"><table class="report"><thead><tr><th>Pitseeria</th><th>Suletud</th><th>Umbes kaotatud</th><th>Otsas olnud</th></tr></thead><tbody>
     <?php foreach($OFF as $id=>$o81): if(!$o81['seen'])continue; ?><tr<?= $o81['c']>0||$o81['items']?'':' class="empty"' ?>><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></th>
@@ -513,8 +554,9 @@ if($owner&&$view==='excel'){
      <td data-l="Otsas olnud"><?php if($o81['items']): ?><ul class="off81i"><?php foreach(array_slice($o81['items'],0,6,true) as [$nm81,$mi81]): ?><li><?= $e($nm81) ?> <small><?= $e(pp1881_hm($mi81)) ?></small></li><?php endforeach; ?><?= count($o81['items'])>6?'<li><small>+ '.(count($o81['items'])-6).' veel</small></li>':'' ?></ul><?php else: ?>—<?php endif; ?></td></tr>
     <?php endforeach; ?></tbody></table></div>
     <p class="note">„Umbes kaotatud” = mitu tellimust selles pitseerias sel nädalapäeval ja kellaajal tavaliselt tuleb (eelmised 4 nädalat) × keskmine tšekk. Ainult hinnang.</p>
-   <?php else: ?><p class="empty"><?= array_filter($OFF,static fn($o)=>$o['seen'])?'Selles perioodis polnud midagi välja lülitatud.':'Andmeid pole veel.' ?></p><?php endif; ?>
+   <?php endif; ?>
   </section>
+  <?php endif; ?>
 
   <?php endif; // raha ?>
 
@@ -581,6 +623,7 @@ if($owner&&$view==='excel'){
    $ratios=[];foreach($dg81 as $id=>[$a,$b])if($a>0&&$b>0)$ratios[$id]=$b/$a;$avgR=$ratios?array_sum($ratios)/count($ratios):0; ?>
   <section class="panel wide dg81">
    <header><h2>Tainas ja pitsad</h2><p>Mitu pakki tarniti (<?= $e(mb_strtolower($plabel,'UTF-8')) ?>) ja mitu pitsat müüdi. Vähem pitsasid paki kohta = rohkem jääb üle.</p></header>
+   <?php $dgAny=false;foreach($dg81 as [$a92,$b92])if($a92>0)$dgAny=true;if(!$dgAny)$dg81=[]; ?>
    <?php if($dg81): ?><div class="tablewrap"><table class="report"><thead><tr><th>Pitseeria</th><th>Pakke tarniti</th><th>Pitsasid müüdi</th><th>Pitsat paki kohta</th></tr></thead><tbody>
     <?php foreach($dg81 as $id=>[$a,$b]): $r=$ratios[$id]??null; ?><tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></th><td data-l="Pakke"><?= $a?:'—' ?></td><td data-l="Pitsasid"><?= $b ?></td><td data-l="Paki kohta"><?= $r!==null?'<b class="'.(count($ratios)>1&&$r<$avgR*0.85?'no71':'').'">'.$e(number_format($r,1,',','')).'</b>':'—' ?></td></tr><?php endforeach; ?>
    </tbody></table></div>
@@ -615,6 +658,7 @@ if($owner&&$view==='excel'){
     </tbody></table></div>
   </details>
   <?php endif; ?>
+  <div class="dl92"><span>Lae alla</span><span class="pbtn81"><a class="a4btn69" href="?v=kuu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Kuu aruanne A4</a><a class="a4btn69 xl81" href="?v=excel<?= $pk==='eelmine'?'&amp;m='.$e($nowT->modify('first day of last month')->format('Y-m')):'' ?>" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Excel raamatupidajale</a></span></div>
   <p class="note">Ainult meie köögirakenduse andmed (tellimused, mis tahvel nägi LIVE-is). Valmistamine = „Võta vastu” kuni „Valmis”. Köök prindib päeva kokkuvõtte: Statistika → Prindi päeva kokkuvõte.</p>
 
  <?php elseif($view==='video'): // v18.83: offer clip for Facebook / Instagram, drawn and recorded in this browser
@@ -712,8 +756,10 @@ if($owner&&$view==='excel'){
    $pick81=static function(string $name)use($conf,$e):string{if(count($conf)<2)return '';$o='<fieldset class="to81"><legend>Kellele</legend>';
     foreach($conf as $id=>$l)$o.='<label><input type="checkbox" name="'.$name.'[]" value="'.$id.'" checked> '.$e($l['name']).'</label>';return $o.'</fieldset>';};
    $wd81=static fn(string $d):string=>($dt=DateTimeImmutable::createFromFormat('Y-m-d',$d))?PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n'):''; ?>
-  <section class="panel wide k81" id="koogile">
-   <header><h2>Köögile</h2><p>Teade ja ülesanded tulevad köögi tahvlile väikese kaardina ekraani alla. Köök vajutab „Selge” või „Tehtud”, siin näed, kes ja millal.</p></header>
+  <?php $openN92=count(array_filter($TK81,static fn($x)=>is_array($x))); ?>
+  <details class="panel wide k81 fold92" id="koogile"<?= ($_GET['ok']??'')!==''&&in_array($_GET['ok'],['notice','notice0','task','taskbad','taskdel'],true)?' open':'' ?>>
+   <summary><h2>Köögile</h2><span><?= $N81?'teadaanne üleval':'teadaannet pole' ?> · <?= $openN92 ?> ülesannet</span></summary>
+   <header hidden><h2>Köögile</h2><p>Teade ja ülesanded tulevad köögi tahvlile väikese kaardina ekraani alla. Köök vajutab „Selge” või „Tehtud”, siin näed, kes ja millal.</p></header>
    <div class="grid81">
     <div>
      <h3 class="h3">Teadaanne</h3>
@@ -743,29 +789,31 @@ if($owner&&$view==='excel'){
       <button type="submit" class="primary">Lisa ülesanne</button></form>
     </div>
    </div>
-  </section>
+  </details>
 
   <?php $C90=pp1890_contacts(); ?>
-  <section class="panel wide k81" id="kontaktid">
-   <header><h2>Köögi kontaktid</h2><p>Kellele köök helistab, kui midagi juhtub. Näha iga köögi Halduskeskuses, numbrile saab vajutada.</p></header>
+  <details class="panel wide k81 fold92" id="kontaktid"<?= in_array($_GET['ok']??'',['contacts','contactsbad'],true)?' open':'' ?>>
+   <summary><h2>Köögi kontaktid</h2><span><?= $C90?count($C90).' numbrit':'numbreid pole' ?></span></summary>
+   <header hidden><h2>Köögi kontaktid</h2><p>Kellele köök helistab, kui midagi juhtub. Näha iga köögi Halduskeskuses, numbrile saab vajutada.</p></header>
    <form method="post" class="f90"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="contacts-save">
-    <?php for($i=0;$i<PP1890_CONTACTS_MAX;$i++): $c=$C90[$i]??['n'=>'','p'=>'']; ?>
+    <?php for($i=0;$i<min(PP1890_CONTACTS_MAX,max(3,count($C90)+1));$i++): $c=$C90[$i]??['n'=>'','p'=>'']; ?>
     <div class="row90"><label>Kes<input name="cn[]" maxlength="60" value="<?= $e($c['n']) ?>" placeholder="<?= $i===0?'Nt: Omanik':($i===1?'Nt: Taigna tarnija':($i===2?'Nt: Printer / IT':'')) ?>"></label><label>Telefon<input name="cp[]" maxlength="20" inputmode="tel" value="<?= $e($c['p']) ?>" placeholder="+372"></label></div>
     <?php endfor; ?>
     <button type="submit" class="primary">Salvesta kontaktid</button></form>
-  </section>
+  </details>
 
   <div class="setlist">
   <?php foreach($conf as $id=>$l): $br=pp1848_brand($id);$sw=pp1843_switches($id); ?>
-   <?php $onN81=0;foreach(PP1861_SWITCHES as $k=>$_)if($sw[$k])$onN81++;$su81=pp1865_status($id); ?>
+   <?php $SW92=PP1861_SWITCHES;if(!$sw['notify'])unset($SW92['notify']); // v18.92: SMS hidden while off (owner 14.12 «смс пока уберем»)
+   $onN81=0;foreach($SW92 as $k=>$_)if($sw[$k])$onN81++;$su81=pp1865_status($id); ?>
    <section class="set b-<?= $br ?> s81" id="p<?= $id ?>"><details class="d81"<?= count($conf)===1?' open':'' ?>>
-    <summary class="row81"><span class="nm81"><b><?= $e($l['name']) ?></b><?= $brandChip($id) ?></span><span class="st81"><span class="<?= $onN81?'on':'' ?>"><?= $onN81 ?> / <?= count(PP1861_SWITCHES) ?> lülitit sees</span><span class="<?= $su81['done']?'on':'' ?>">Seadistus <?= $su81['done']?'valmis':$su81['count'].' / '.$su81['of'] ?></span></span><span class="chev81" aria-hidden="true"></span></summary>
+    <summary class="row81"><span class="nm81"><b><?= $e($l['name']) ?></b><?= $brandChip($id) ?></span><span class="st81"><span class="<?= $onN81?'on':'' ?>">Lülitid <?= $onN81 ?>/<?= count($SW92) ?></span><span class="<?= $su81['done']?'on':'' ?>">Seadistus <?= $su81['done']?'✓':$su81['count'].'/'.$su81['of'] ?></span></span><span class="chev81" aria-hidden="true"></span></summary>
     <header>
      <div class="who"><h2><?= $e($l['name']) ?></h2><?php if(isset($site_names[$id])&&$site_names[$id]!==$l['name']): ?><small>kodulehel „<?= $e($site_names[$id]) ?>”</small><?php endif; ?></div>
      <form method="post" class="seg" aria-label="Bränd"><?= $hid('brand',$id) ?><?php foreach(PP1848_BRANDS as $k=>$v): ?><button type="submit" name="brand" value="<?= $k ?>" class="<?= $k ?>"<?= $k===$br?' aria-pressed="true"':' aria-pressed="false"' ?>><?= $e($v) ?></button><?php endforeach; ?></form>
     </header>
     <ul class="switches">
-    <?php foreach(PP1861_SWITCHES as $k=>[$title,$txt]): $on=$sw[$k]; ?>
+    <?php foreach($SW92 as $k=>[$title,$txt]): $on=$sw[$k]; ?>
      <li class="<?= $on?'on':'' ?>">
       <div><b><?= $e($title) ?></b><p><?= $e($txt) ?></p><?php if($k==='wolt'&&$on&&!$sw['status']): ?><p class="warn">Ei tööta, sest „Tellimused saidile” on väljas.</p><?php endif; ?><?php if($k==='notify'&&$on&&!pp1875_sms_ready($smsS)&&!pp1875_email_ready($smsS)): ?><p class="warn">Ei saada veel midagi: SMS konto on seadistamata (allpool).</p><?php elseif($k==='notify'&&$on&&$smsS['test_phone']!==''): ?><p class="warn">Proovirežiim: ainult <?= $e($smsS['test_phone']) ?>.</p><?php endif; ?></div>
       <?php if(in_array($k,['wolt','notify'],true)&&!$on): ?>
@@ -833,6 +881,7 @@ if($owner&&$view==='excel'){
    $seenPh=count(array_filter($seen,static fn($r)=>!empty($r['ph'])));$seenEm=count(array_filter($seen,static fn($r)=>!empty($r['em'])));
    $resTxt=['sent'=>'saadetud','fail'=>'ei läinud','skip'=>'jäeti vahele'];$actTxt=['confirm'=>'Võta vastu','ready'=>'Valmis','test'=>'Proov'];
    $onCount=count(array_filter(array_keys($conf),static fn($i)=>pp1843_switches((int)$i)['notify'])); ?>
+  <?php if($onCount>0): // v18.92: «SMS kliendile» only while some pizzeria still has it on ?>
   <section class="panel wide sms75" id="sms">
    <header><h2>SMS kliendile</h2><p>Klient saab telefoni: „tellimus on kinnitatud, valmib umbes kell 19:40” ja siis „tellimus on valmis”. Töötab ka siis, kui Peetri leht on kinni. Kulleriga tellimusel ainult kinnitus (kuller/Wolt teatab ise). Iga samm läheb kliendile üks kord.</p></header>
    <dl class="sys">
@@ -866,6 +915,7 @@ if($owner&&$view==='excel'){
    <?php endforeach; ?></ul>
    <?php endif; ?>
   </section>
+  <?php endif; ?>
 
   <div class="grid2">
    <section class="panel" id="seadmed">

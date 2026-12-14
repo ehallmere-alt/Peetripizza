@@ -56,3 +56,96 @@
 .pp1861-owner main .panel>header>p{display:none!important}
 .pp1861-owner main .panel>header{margin-bottom:8px}
 .pp1861-owner main .panel{padding-top:16px;padding-bottom:16px}
+
+/* v18.92: «Otsas N» chip is a link; one short alert line per problem kind */
+.pp1861-owner .f90l li a{color:inherit;text-decoration:none}
+.pp1861-owner .f90l li a b{text-decoration:underline;text-underline-offset:2px}
+.pp1861-owner .alert92 p{margin:2px 0;font-size:14px;line-height:1.45}
+
+/* v18.92: 10 colours (9 pizzerias + «Teised»); phone: the whole 30 days fit, no sideways scroll, no € axis (best day and tap show €) */
+.pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#e6d3a8;background:#e6d3a8}
+.pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#f5a3d0;background:#f5a3d0}
+.pp1861-owner .hero svg.cols .bar.p7,.pp1861-owner .leg90 .p7 i{fill:#9fe0e0;background:#9fe0e0}
+.pp1861-owner .hero svg.cols .bar.p8,.pp1861-owner .leg90 .p8 i{fill:#d6e88a;background:#d6e88a}
+.pp1861-owner .hero svg.cols .bar.p9,.pp1861-owner .leg90 .p9 i{fill:#b9c6be;background:#b9c6be}
+@media(max-width:640px){
+ .pp1861-owner .chartwrap90{overflow:visible;margin:0}
+ .pp1861-owner .hero svg.cols{min-width:0}
+ .pp1861-owner .hero svg.cols .tick[text-anchor="end"]{display:none}
+ .pp1861-owner .hero svg.cols .tick{font-size:30px}
+ .pp1861-owner .hero svg.cols .lbl{font-size:32px}
+}
+/* v18.92: period switch on its own row above the big number */
+.pp1861-owner .hero .money .seg90{display:flex;width:max-content;max-width:100%;margin:0 0 12px}
+.pp1861-owner .hero .money .seg90+.k{display:block}
+@media (max-width:640px){.pp1861-owner .seg90 a{padding:6px 10px}}
+
+/* v18.92 Aruanne (owner 14.12 «логичнее, не понятно что где»): one order — numbers, chart, pizzerias, losses, downloads */
+.pp1861-owner .kpis92{grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}
+.pp1861-owner .kpis92.t-kliendid,.pp1861-owner .kpis92.t-kook{grid-template-columns:1.4fr repeat(2,minmax(0,1fr))}
+.pp1861-owner .cmp92{margin:6px 2px 14px;font-size:12.5px;color:var(--mut)}
+.pp1861-owner .pz92 svg.cols .bar.p0,.pp1861-owner .rank92 rect.p0{fill:#3fae6f;background:#3fae6f}
+.pp1861-owner .pz92 svg.cols .bar.p1,.pp1861-owner .rank92 rect.p1{fill:#e0a92a;background:#e0a92a}
+.pp1861-owner .pz92 svg.cols .bar.p2,.pp1861-owner .rank92 rect.p2{fill:#4aa3df;background:#4aa3df}
+.pp1861-owner .pz92 svg.cols .bar.p3,.pp1861-owner .rank92 rect.p3{fill:#e26b60;background:#e26b60}
+.pp1861-owner .pz92 svg.cols .bar.p4,.pp1861-owner .rank92 rect.p4{fill:#9b7ad8;background:#9b7ad8}
+.pp1861-owner .pz92 svg.cols .bar.p5,.pp1861-owner .rank92 rect.p5{fill:#e27fb5;background:#e27fb5}
+.pp1861-owner .pz92 svg.cols .bar.p6,.pp1861-owner .rank92 rect.p6{fill:#c4a774;background:#c4a774}
+.pp1861-owner .pz92 svg.cols .bar.p7,.pp1861-owner .rank92 rect.p7{fill:#4cbcbc;background:#4cbcbc}
+.pp1861-owner .pz92 svg.cols .bar.p8,.pp1861-owner .rank92 rect.p8{fill:#a6b94a;background:#a6b94a}
+.pp1861-owner .pz92 svg.cols .bar.p9,.pp1861-owner .rank92 rect.p9{fill:#93a39a;background:#93a39a}
+.pp1861-owner .pz92 .sum90{color:var(--mut)}.pp1861-owner .pz92 .sum90 b{color:var(--ink)}
+.pp1861-owner .rank92{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pp1861-owner .rank92 li{display:flex;gap:10px;align-items:flex-start}
+.pp1861-owner .rank92 .n92{flex:0 0 24px;height:24px;border-radius:50%;background:#eef3ef;color:var(--mut);font-size:12px;font-weight:700;display:grid;place-items:center}
+.pp1861-owner .rank92 .b92{flex:1;min-width:0}
+.pp1861-owner .rank92 .t92{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pp1861-owner .rank92 .nm{font-weight:700}
+.pp1861-owner .rank92 .m92{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.pp1861-owner .rank92 .bar92{display:block;width:100%;height:6px;background:#eef3ef;border-radius:3px;margin:5px 0 4px;overflow:hidden}
+.pp1861-owner .bar92 rect{fill:var(--forest)}
+.pp1861-owner .rank92 small{font-size:12.5px;color:var(--mut)}
+.pp1861-owner .ok92{margin:4px 2px 16px;font-size:14px;color:#2f7a4b;font-weight:600}
+.pp1861-owner .dl92{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 8px}
+.pp1861-owner .dl92>span:first-child{font-size:13px;font-weight:700;color:var(--mut)}
+.pp1861-owner .dl92 .pbtn81{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){
+ .pp1861-owner .kpis92{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .pp1861-owner .kpis92.t-kliendid,.pp1861-owner .kpis92.t-kook{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pp1861-owner .kpis92 .kpi{padding:10px 10px 9px}
+ .pp1861-owner .kpis92 .kpi:not(.main) b{font-size:17px}
+ .pp1861-owner .pz92 svg.cols{min-width:0!important;width:100%}
+ .pp1861-owner .kpis92 .kpi.main{grid-column:1/-1}
+ .pp1861-owner .pz92 svg.cols .tick[text-anchor="end"]{display:none}
+ .pp1861-owner .pz92 svg.cols .tick{font-size:26px!important}
+ .pp1861-owner .pz92 svg.cols .lbl{font-size:32px}
+}
+/* v18.92: tables on the phone: name + values in one row of three, no empty panels («Andmeid pole veel») */
+@media(max-width:640px){
+ .pp1861-owner main .report tr{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 0}
+ .pp1861-owner main .report td{padding:2px 4px;font-size:14px}
+ .pp1861-owner main .report td::before{font-size:11px}
+}
+.pp1861-owner main .panel:has(>p.empty):not(:has(>:not(header):not(p.empty))){display:none}
+.pp1861-owner main .grid2:not(:has(>.panel:not(:has(>p.empty)))){display:none}
+.pp1861-owner .none92{color:var(--mut);font-weight:500}
+/* v18.92 Seaded (owner 14.12 «в настройках тоже компактнее»): Köögile and contacts folded, one line each */
+.pp1861-owner details.fold92>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pp1861-owner details.fold92>summary::-webkit-details-marker{display:none}
+.pp1861-owner details.fold92>summary h2{margin:0}
+.pp1861-owner details.fold92>summary h2::after{content:" +";color:var(--mut)}
+.pp1861-owner details.fold92[open]>summary h2::after{content:" −"}
+.pp1861-owner details.fold92>summary span{font-size:13px;color:var(--mut)}
+.pp1861-owner details.fold92[open]>summary{margin-bottom:12px}
+.pp1861-owner details.fold92 .f90 .row90+.row90 label{font-size:0}
+.pp1861-owner details.fold92 .f90 .row90+.row90 label input{font-size:15px;margin-top:0}
+/* v18.92 Seaded: one pizzeria = one short line (name, switches, setup, arrow) */
+.pp1861-owner .setlist{margin-top:14px}
+.pp1861-owner .set.s81>details>summary.row81{flex-wrap:nowrap;padding:12px 14px;min-height:52px}
+.pp1861-owner .row81 .nm81{flex:1;font-size:17px;overflow:hidden}
+.pp1861-owner .row81 .nm81 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp1861-owner .row81 .st81{flex-wrap:nowrap;margin-left:auto!important;font-size:12px;gap:6px}
+.pp1861-owner .row81 .st81 span{padding:3px 8px;white-space:nowrap}
+.pp1861-owner .setlist>.set{min-width:0;max-width:100%}
+.pp1861-owner .row81 .nm81{flex:1 1 0;min-width:0}
+@media(max-width:400px){.pp1861-owner .row81 .nm81{font-size:16px}.pp1861-owner .row81 .st81 span{padding:3px 7px}}
