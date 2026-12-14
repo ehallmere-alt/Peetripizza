@@ -7,7 +7,7 @@
  if(window.PP1834)return;
  // v18.35 owner: "номер заказа сделай полным как в оригинале" → always the full number, "261130-3" (no #).
  function label(raw){return String(raw||'').trim().replace(/^#+/,'');}
- function raw(id){try{return (window.pp153RawLiveOrders||[]).find(o=>o&&o.id===id)||null}catch(_){return null}}
+ function raw(id){try{return (window.pp153RawLiveOrders||[]).find(o=>o&&o.id===id)||(/^demo-/.test(String(id))&&window.PP1825GetDemo?.(id))||null}catch(_){return null}} // v19.0.1: OFFLINE example kuller shows its address too
  const cid=card=>card.dataset.orderId||card.dataset.pp1711Id||'';
  function putNum(card,name,num){
   if(!name||!num)return;
