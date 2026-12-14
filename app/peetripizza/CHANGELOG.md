@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.89.0 — 2026-12-14 (Seaded: тумблеры ровно, звук не спрятан)
+Owner 14.12: «настройки тоже организуй, тумблеры и текст выровняй, звук там спрятан в Lisaks».
+- Every switch row in Seaded: text left, switch right, on the phone too (before the switch fell under the text on narrow screens).
+- Heli: no «Lisaks» fold. Its contents are always visible under a plain heading «Muud helid».
+- The extra sound checkboxes are switch rows with a title and one short line: Kiire tellimuse heli, Korda heli iga 30 s, Ühenduse katkemise heli.
+- Hidden: the lateness sound checkbox (does nothing since 18.69), the «Testi kiiret heli» button (hidden since 18.69, came back inside Lisaks) and two long notes.
+- New `assets/settings-v1889.css` + `assets/settings-v1889.js` (loaded last). Same inputs, ids and saving; nothing removed. Rows hidden by older layers stay hidden (no `display` override).
+
 ## 18.88.0 — 2026-12-14 (Valmis · üle antud: ровная сетка карточки)
 Owner 14.12 (phone photo): «Организуй текст чтобы понятно было, текст выровняй, сделай по красоте». Base 18.87.0 (PR #138, Alusta text).
 - Head: time + KAASA/KULLERIGA left, sum + MAKSTUD right; name #number (★) on its own full line under them.

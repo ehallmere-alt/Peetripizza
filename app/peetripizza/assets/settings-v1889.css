@@ -1,0 +1,51 @@
+/* Peetri Pizza v18.89 — Seaded in order (owner 14.12). Static, no animation. Loaded last. */
+
+/* 1. Every switch row: text left, switch right, on the phone too (before: the switch fell under the text). */
+html body #settingsPage#settingsPage .settingsrow:has(>label.switch),
+html body #settingsPage#settingsPage .pp163-setting-row:has(>label>input[type=checkbox]){
+ flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:16px!important}
+/* (no display here: rows hidden on purpose by older layers must stay hidden) */
+html body #settingsPage#settingsPage .settingsrow:has(>label.switch)>div:first-child,
+html body #settingsPage#settingsPage .pp163-setting-row:has(>label>input[type=checkbox])>div:first-child{flex:1 1 auto!important;min-width:0!important}
+html body #settingsPage#settingsPage .settingsrow>label.switch,
+html body #settingsPage#settingsPage .pp163-setting-row>label:has(>input[type=checkbox]){
+ flex:0 0 auto!important;margin:0 0 0 auto!important;align-self:center!important}
+
+/* 2. Heli: no fold. "Lisaks" is a plain heading «Muud helid», everything under it is visible. */
+html body #settingsPage#settingsPage details.pp1828-more{margin-top:8px!important;border-top:0!important;padding-top:0!important}
+html body #settingsPage#settingsPage details.pp1828-more>summary{
+ cursor:default!important;pointer-events:none!important;min-height:0!important;margin:14px 4px 2px!important;padding:0!important;
+ font-size:15px!important;font-weight:800!important;color:#15392a!important}
+html body #settingsPage#settingsPage details.pp1828-more>summary::after{content:none!important}
+html body #settingsPage#settingsPage .pp1828-more-body>*{margin-top:0!important}
+
+/* 3. The extra sound options as the same rows as above: title + one line left, switch right. */
+html body #settingsPage#settingsPage label.pp1889-row{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;
+ min-height:76px!important;padding:14px 4px!important;margin:0!important;border-bottom:1px solid #edf2ee!important;cursor:pointer;
+ font-weight:400!important}
+html body #settingsPage#settingsPage label.pp1889-row>.pp1889-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+html body #settingsPage#settingsPage label.pp1889-row>.pp1889-txt>strong{font-size:17px;font-weight:700;color:#15392a;line-height:1.25}
+html body #settingsPage#settingsPage label.pp1889-row>.pp1889-txt>small{font-size:13px;color:#6a7a71;line-height:1.35}
+html body #settingsPage#settingsPage input.pp1889-switch{
+ -webkit-appearance:none!important;appearance:none!important;flex:0 0 auto!important;position:relative!important;
+ width:56px!important;height:32px!important;min-width:56px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:16px!important;background:#c9d4ca!important;cursor:pointer;transition:none!important;box-shadow:none!important;outline-offset:3px}
+html body #settingsPage#settingsPage input.pp1889-switch::before{
+ content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+html body #settingsPage#settingsPage input.pp1889-switch:checked{background:#18704a!important}
+html body #settingsPage#settingsPage input.pp1889-switch:checked::before{left:27px}
+
+/* 4. Heli: no long notes and no switch that does nothing (lateness sound is off since 18.69). */
+html body #settingsPage#settingsPage label:has(>#pp154-overdue-alert),
+html body #settingsPage#settingsPage #pp145-test-urgent,
+html body #settingsPage#settingsPage .pp145-smart-audio>p,
+html body #settingsPage#settingsPage #pp154-alert-settings>p,
+html body #settingsPage#settingsPage .pp164-sound-note{display:none!important}
+html body #settingsPage#settingsPage .pp145-smart-audio,
+html body #settingsPage#settingsPage #pp154-alert-settings{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+html body #settingsPage#settingsPage .pp164-audio-tests{display:flex!important;flex-wrap:wrap;gap:10px;margin:16px 0 0!important;padding:0!important;border:0!important}
+html body #settingsPage#settingsPage .pp1828-more-body>#pp154-alert-settings+*{border-top:0!important}
+html body #settingsPage#settingsPage .pp1828-more-body hr{display:none!important}
+html body #settingsPage#settingsPage .pp141-sound-help{margin:12px 4px 0!important;font-size:13px!important;color:#6a7a71!important;line-height:1.4}
