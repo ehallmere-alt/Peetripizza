@@ -10,6 +10,15 @@ Owner 14.12: «сделай все супер люкс, эффекты слай�
 6. New tab «Bränd» (brand book): logos to download, colours with codes (tap = copy), font, rules, «Prindi / salvesta PDF». Robinsoni OS login and kitchen Halduskeskus (`assets/admin-v1900.css`) in the same style; Pappa points get it in deep red.
 - Effects run only once when a page opens (body.intro99) and are switched off when the phone asks for less motion. After the intro <main> is left exactly as the server sent it, so the live refresh still swaps only when data changed.
 - Files: `auth/os-v1900.php`, `assets/os-v1900.css`, `assets/os-v1900.js`, `assets/admin-v1900.css`, `assets/os-v1900/` (Inter woff2 + licence).
+## 18.99.0 — 2026-12-14 (Boonused удобнее: всё в нашем приложении)
+Owner 14.12: bonuses now go through scanapp.org (a free browser QR reader) + the Peetri bonus page; «У нас свой и огонь модифицируем его для удобства» → six options → «Го» (all six).
+- 1: the newest closed till receipt that still has slices to add is picked itself; one big button «Lisa 2 lõiku». No browser confirm window: the first tap turns the button orange «Kinnita: lisa 2 lõiku · tšekk #4811» (5 s), the second tap sends. Right after a change nothing is pre-picked.
+- 2: a customer with a free pizza opens on «Kasuta pitsasid» with the open receipt picked; otherwise «+ Lisa lõigud».
+- 3: the camera opens by itself on the Boonused page (silent if it cannot; the button stays). After a change «✓ … Järgmine klient 3 sekundi pärast…», then back to the camera. A camera start that finishes after the customer opened is released.
+- 4: name and balance big: «7 / 10 · veel 3 lõiku tasuta pitsani», or «23 lõiku» + green «🍕 2 tasuta pitsat valmis»; bigger 10-box row.
+- 5: the kitchen Sees/Väljas row is hidden (not removed). Switched only in Robinsoni OS → Seaded → pitseeria → Boonused (was already there); when off the customer card says so.
+- 6: «Täna: 12 klienti · +35 lõiku · 2 tasuta pitsat» under Boonused and a BOONUSED part in Päeva kokkuvõte (only when there is something). `api/bonus-v1843.php?a=today`, counts only in private_data/bonus-day-<id>.json (no customer, receipt or name).
+- Files: `assets/boonused-v1843.js`, new `assets/boonused-v1899.css`, `api/bonus-v1843.php`, `assets/day-summary-v18470.js`. Bonus requests to Peetri unchanged; the switch stays OFF until the first real test together.
 
 ## 18.98.0 — 2026-12-14 (Robinsoni OS: своё время работы точек)
 Owner 14.12: «из ОС чтобы можно было менять время открытия точек» → after «the site has no request for hours, our own schedule that closes the pizzeria on the site?» — «Да делаем».

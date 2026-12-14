@@ -30,7 +30,10 @@
  async function load(){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
   try{const r=await fetch('api/kitchen-analytics.php?period=today',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:c.signal});
-   const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.ok)throw Error('analytics');return pick(j);}
+   const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.ok)throw Error('analytics');const s=pick(j);
+   // 18.99: today's bonus numbers (Boonused); a failure here never blocks the summary
+   try{const b=await fetch('api/bonus-v1843.php?a=today',{credentials:'same-origin',cache:'no-store',signal:c.signal}).then(x=>x.json());if(b&&b.ok)s.bonus={earn:Number(b.earn)||0,slices:Number(b.slices)||0,pizzas:Number(b.pizzas)||0};}catch(_){}
+   return s;}
   finally{clearTimeout(t)}
  }
  const min=v=>v===null||v===undefined?'—':String(Math.round(v))+' min';
@@ -66,6 +69,7 @@
    head('RAHA')+`<div class="big">${row('Käive',eur(s.orders?s.amount_cents:null))}</div>`+row('Tellimusi',s.orders)+row('Keskmine tellimus',eur(s.avg_check_cents))+
    head('MIDA MÜÜDI')+row('Pitsasid kokku',s.pizzas)+sold+
    head('KUIDAS TELLITI')+row('Kaasa',s.k)+row('Kuller',s.d)+row('Kohapeal',s.h)+
+   (s.bonus&&(s.bonus.earn||s.bonus.pizzas)?head('BOONUSED')+row('Kliente lõikudega',s.bonus.earn)+row('Lõike lisatud','+'+s.bonus.slices)+row('Tasuta pitsasid',s.bonus.pizzas):'')+
    head('KÖÖK')+row('Valmimine keskmiselt',min(s.prep_avg))+
    `<div class="note">Valmimine = „Võta vastu“ kuni „Valmis“.</div>`+
    `<div class="s">Ainult meie köögirakenduse andmed.</div><div class="end">* * *</div></main></body></html>`;
