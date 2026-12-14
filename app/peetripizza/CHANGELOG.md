@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.93.0 — 2026-12-14 (Robinsoni OS Aruanne: одна страница, «Kogu aeg»)
+Owner 14.12: «Aruanne ты так и не организовал, сделай все в ряд не по разным окнам. Отчет за все время тоже добавь на график».
+- No Raha / Kliendid / Köök tabs any more: one page in order — numbers (Käive, Tellimusi, Keskmine tšekk, Pitsasid, plus Klientide hinne / Valmistamine when there is data), chart by pizzeria, Pitseeriad ranking, losses, busy hours, client ratings, products and dough (each panel only when it has data), Päevade tabel, Lae alla. Old `&t=` links simply show the whole page.
+- New period «Kogu aeg» (`p=koik`): from the first day with orders, no ▲▼ (shows «alates …»), chart per week when longer than 90 days.
+- Changed: `omanik.php`, `auth/owner-v1861.php` (PP1861_PERIODS + pp1861_period 'koik'), `assets/owner-v1890.css`.
+
 ## 18.92.0 — 2026-12-14 (Robinsoni OS Täna: ещё компактнее)
 Owner 14.12 after installing 18.91 (phone screenshots): «Все также» — every pizzeria card still carried a 30–40 chip «Kodulehel otsas» list and the red alert repeated one line per pizzeria.
 - Pizzeria card: «Kodulehel otsas» list → one chip «Otsas 34» in the facts line; tap opens «Veel → Kodulehel otsas» (full list, which pizzeria). «Vana versioon tahvlis …» footer → chip «Vana versioon 18.86.0».
