@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
+require_once __DIR__.'/auth/admin-v1890.php'; // v18.90: brand + one look
 pp_require_login(false);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -9,7 +10,7 @@ header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'");
 ?>
 <!doctype html>
-<html lang="et">
+<html lang="et"<?= pp1890_html_class() ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,11 +22,12 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/site-sync-v1833.css?v=18.52.0">
 <script src="assets/site-sync-v1833.js?v=18.84.0" defer></script>
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
+<link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
 </head>
 <body>
 <header><a class="pp1828-back" href="settings-pro-v1795.php">← Halduskeskus</a></header>
 <main>
-<div class="eyebrow">PEETRI PIZZA · HALDUSKESKUS</div>
+<div class="eyebrow"><?= pp1890_eyebrow('HALDUSKESKUS') ?></div>
 <h1>Peetri Pizza sait</h1>
 <p class="sub">Siin on näha, mida rakendus saadab või saadaks peetripizza.ee lehele. Iga asi on eraldi lülitiga, algselt VÄLJAS.</p>
 <section class="pp1852-wait" aria-labelledby="pp1853-title">

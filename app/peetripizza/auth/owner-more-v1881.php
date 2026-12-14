@@ -40,7 +40,10 @@ function pp1881m_notice(): ?array {
 function pp1881m_notice_set(string $text,array $to,int $days): bool {
     $text=pp1881m_text($text,200);if($text==='')return pp1881m_write('owner-notice-v1881.json',[]);
     $days=max(1,min(14,$days));
-    return pp1881m_write('owner-notice-v1881.json',['id'=>bin2hex(random_bytes(6)),'t'=>$text,'at'=>time(),'to'=>array_values(array_map('intval',$to)),'until'=>time()+$days*86400,'seen'=>(object)[]]);
+    $nid=bin2hex(random_bytes(6));$at=time();
+    $ok=pp1881m_write('owner-notice-v1881.json',['id'=>$nid,'t'=>$text,'at'=>$at,'to'=>array_values(array_map('intval',$to)),'until'=>$at+$days*86400,'seen'=>(object)[]]);
+    if($ok&&function_exists('pp1890_notice_log_add'))pp1890_notice_log_add($nid,$text,$to,$at); // v18.90: kitchen sees older notices in Halduskeskus
+    return $ok;
 }
 function pp1881m_notice_seen(int $id,string $nid): void {
     $n=pp1881m_read('owner-notice-v1881.json');if(($n['id']??'')!==$nid||$nid==='')return;

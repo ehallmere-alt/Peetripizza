@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.90.0 — 2026-12-14 (Halduskeskus: порядок и наполнение)
+Owner 14.12: «Организуй админку и как-то маловато всего». Six options offered, owner picked «Без 4» = 1, 2, 3, 5, 6 (not: site switches read-only in the kitchen).
+- 1 One Statistika: the Halduskeskus tile opens the kitchen's own Statistika (`dashboard.php#statistika`, new `assets/stats-link-v1890.js`). `analytics-pro-v1795.php` stays (not linked, tests use it).
+- 2 State on the tiles: tablets online / total, printer PC, server (api/system-health.php), what goes to the site, «Pitseeria kodulehel KINNI», orders and € today.
+- 3 Order: Pappa points get «PAPPA PIZZA» and red on every side page (Halduskeskus, Tahvlid ja server, Süsteemi tervis, Statistika, Peetri Pizza sait); every side page goes back «← Halduskeskus»; Seadmed + Süsteemi tervis = one tile «Tahvlid ja server» (server line on top of the tablets page, details link).
+- 5 «Minu pitseeria»: dough (next delivery, packages, status, next order day Mon/Wed/Fri, last delivery, button to Taigna tellimine); «Kodulehel»: today's hours / KINNI and what is off on the site (api/site-status.php), «Tagasi müüki» only for what this kitchen switched off itself and only with the owner's «Otsas» switch on (same api/site-control-v1884.php call as Tooted).
+- 6 «Teated ja kontaktid»: open tasks, the owner's notices for 30 days (new log `private_data/owner-notice-log-v1890.json`, written by `pp1881m_notice_set`), tasks done (who/when); «Kellele helistada» with tap-to-call numbers, the owner fills them in Robinsoni OS → Seaded → «Köögi kontaktid» (`private_data/owner-contacts-v1890.json`, up to 6).
+- Robinsoni OS (owner 14.12 «компактнее, слишком много текста, график только за сегодня»): the Täna chart has «Täna / 7 päeva / 30 päeva» (`?g=7|30`): days = revenue per pizzeria stacked in own colours, legend with each pizzeria's total, «Kokku · keskmiselt päevas · parim päev», day notes and tooltips as in Aruanne; the minute refresh keeps the period (`assets/owner-v18490.js`). Pizzeria cards: one line of small facts instead of 8 boxes, empty «—» facts not shown, problems yellow/red. Shorter «▲ 35% vs eelmine E samal ajal». Explanation lines (notes, panel descriptions, «Loeme alates versioonist 18.81») hidden or removed; data, buttons and forms unchanged (`assets/owner-v1890.css`).
+- New `auth/admin-v1890.php`, `assets/admin-v1890.css/.js`, `assets/owner-v1890.css`, `assets/stats-link-v1890.js`. Changed: `assets/owner-v18490.js`, `settings-pro-v1795.php`, `devices-v1795.php`, `health-v1795.php`, `analytics-pro-v1795.php`, `site-sync-v1833.php`, `omanik.php`, `auth/owner-more-v1881.php`, `dashboard.php`. Nothing removed. No customer data. Nothing new goes to peetripizza.ee.
+
 ## 18.89.0 — 2026-12-14 (Seaded: тумблеры ровно, звук не спрятан)
 Owner 14.12: «настройки тоже организуй, тумблеры и текст выровняй, звук там спрятан в Lisaks».
 - Every switch row in Seaded: text left, switch right, on the phone too (before the switch fell under the text on narrow screens).

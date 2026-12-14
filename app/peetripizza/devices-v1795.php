@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
+require_once __DIR__.'/auth/admin-v1890.php'; // v18.90: brand + one look
 pp_require_login(false); // 18.28: expired session → login page, not JSON
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -9,11 +10,11 @@ header('Referrer-Policy: no-referrer');
 header('Content-Security-Policy: default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; connect-src \'self\'; object-src \'none\'; base-uri \'none\'');
 ?>
 <!doctype html>
-<html lang="et">
+<html lang="et"<?= pp1890_html_class() ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seadmed · Peetri Pizza</title>
+<title>Tahvlid ja server · <?= pp1890_brand_title() ?></title>
 <style>
 :root{font-family:Arial,sans-serif;color:#182b24;background:#f3f6f4}
 *{box-sizing:border-box}
@@ -43,15 +44,18 @@ main{padding:16px 12px}
 }
 </style>
 <script src="assets/devices-v1795.js" defer></script>
+<script src="assets/admin-v1890.js?v=18.90.0" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
+<link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
 </head>
 <body>
-<header><a class="pp1828-back" href="dashboard.php">← Tellimused</a></header>
+<header><a class="pp1828-back" href="settings-pro-v1795.php">← Halduskeskus</a></header>
 <main>
-<small>PEETRI PIZZA · HALDUSKESKUS</small>
-<h1>Seadmed</h1>
+<small><?= pp1890_eyebrow('HALDUSKESKUS') ?></small>
+<h1>Tahvlid ja server</h1>
+<div class="pp1890-server"><span data-pp1890-health>Server: kontrollin…</span><a href="health-v1795.php">Serveri üksikasjad →</a></div>
 <div class="toolbar">
 <span id="updated">Andmeid laaditakse…</span>
 <button id="refresh" type="button">↻ Uuenda</button>
