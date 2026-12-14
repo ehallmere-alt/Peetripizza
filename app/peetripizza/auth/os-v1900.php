@@ -29,7 +29,8 @@ function pp1900_spark(array $hours,int $nowHour,string $brand): string {
 }
 
 function pp1900_medal(int $place): string {
-    if($place<1||$place>3)return '';
+    if($place<1)return '';
+    if($place>3)return '<span class="medal99 mn">'.$place.'</span>'; // v19.2.1: plain place number after the top three
     return '<span class="medal99 m'.$place.'" title="'.$place.'. koht täna">'.$place.'</span>';
 }
 

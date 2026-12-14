@@ -48,7 +48,7 @@ body.intro99 svg.cum96 .fc96,body.intro99 svg.cum96 .lbl,body.intro99 svg.cum96 
 body.intro99 svg.cum96 .before{animation:os99fade .7s ease .1s both}
 body.intro99 svg.cols .bar{transform-box:fill-box;transform-origin:50% 100%;animation:os99grow .8s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i99,0)*45ms)}
 body.intro99 svg.cols .lbl{animation:os99fade .5s ease .7s both}
-body.intro99 .points>.point,body.intro99 .kpis92>.kpi{animation:os99rise .55s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i99,0)*60ms)}
+body.intro99 .kpis92>.kpi{animation:os99rise .55s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i99,0)*60ms)}
 body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
 
 /* (4) tabs: one pill slides to the tab you pressed */
@@ -62,16 +62,7 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
 .os93 main.in.wait99::before{content:"";display:block;height:220px;border-radius:24px;background:#e3e9e4;margin:0 0 14px}
 .os93 main.in.wait99::after{content:"";display:block;height:340px;border-radius:24px;background:linear-gradient(#e7ece8 0 30%,transparent 30% 36%,#e7ece8 36% 64%,transparent 64% 70%,#e7ece8 70%)}
 
-/* (5) pizzerias as a showcase */
-.os93.v-punktid .points{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-.os93.v-punktid .point{border:1px solid #e4ebe6;border-radius:24px;padding:20px 22px 16px!important;box-shadow:var(--sh1);background:#fff;display:flex;flex-direction:column;transition:box-shadow .25s ease,transform .25s ease}
-.os93.v-punktid .point:hover{box-shadow:0 1px 2px rgba(10,40,25,.06),0 22px 40px -18px rgba(10,40,25,.35);transform:translateY(-2px)}
-.os93.v-punktid .point::before{left:22px;right:22px;top:0;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
-.os93.v-punktid .point>header{flex-direction:column;align-items:flex-start;gap:10px;padding-right:44px}
-.os93.v-punktid .point .today{text-align:left!important}
-.os93.v-punktid .point .today b{font-size:36px;letter-spacing:-.035em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.os93.v-punktid .point .today span{font-size:14px}
-.os93.v-punktid .point .f90l{margin-top:auto}
+/* (5) pizzerias: rows since 19.2.1 (os-v1921.css); medal and spark styles below */
 .os93 .medal99{position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:15px;color:#4d3a0e;
  background:radial-gradient(circle at 32% 28%,#fbeac0,#d4ac57 60%,#a9832f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px -3px rgba(120,90,20,.5)}
 .os93 .medal99.m2{color:#3b4046;background:radial-gradient(circle at 32% 28%,#fbfbfb,#c4c9ce 60%,#959ba1);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 10px -3px rgba(60,60,70,.4)}
@@ -81,12 +72,6 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
 .os93 svg.spark99 .a{fill:url(#g99peetri)}
 .os93 svg.spark99 circle{fill:#1f7a4f;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
 .os93 svg.spark99.pappa .l{stroke:#c8102e}.os93 svg.spark99.pappa .a{fill:url(#g99pappa)}.os93 svg.spark99.pappa circle{fill:#c8102e}
-@media (max-width:720px){
- .os93.v-punktid .points{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- .os93.v-punktid .points::-webkit-scrollbar{display:none}
- .os93.v-punktid .point{flex:0 0 86%;scroll-snap-align:center}
- .os93.v-punktid .points>.point:only-child{flex-basis:100%}
-}
 
 /* (6) one style everywhere: soft cards, gold detail in headings */
 .os93 main .panel,.os93 main details.panel,.os93 main .kpis92 .kpi{border-radius:20px;box-shadow:var(--sh1);border-color:#e4ebe6}

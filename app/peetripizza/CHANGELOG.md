@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.2.1 — 2026-12-14 (Robinsoni OS: пиццерии в ряд, без лишнего)
+Owner 14.12 (iPhone screenshot): «Пиццерии сделай в ряд, те что не были ещё в сети не выделяй, зачем этот текст, проверь всё». Kitchen not touched.
+- Täna → Pitseeriad: one white list, one row per pizzeria (medal/place, name, small day line, only facts that need attention, today's money with ▲▼), biggest money first. No coloured bars; offline = grey dot. «Tahvlit pole veel olnud…» line removed. ▲▼ hidden when today is 0 €.
+- Charts with more than 4 pizzerias are drawn per brand (Peetri green / Pappa red) instead of 15 colours.
+- iPhone: page no longer slides under the status bar (safe-area strip); period buttons stay in one line; 3 KPI tiles in a row.
+- Pitseeriad tab: rows instead of red cards, working ones first, offline not highlighted, no duplicate text («Pole ühenduses» once), «vajab pilku» only for real warnings.
+- Seaded: full pizzeria name on the phone, chips under it. Tainas: «pole tellitud» wall → calm grey dash, one line per pizzeria.
+- File: `assets/os-v1921.css` (+ small markup changes in `omanik.php`, `auth/os-v1900.php`).
+
 ## 19.2.0 — 2026-12-14 (Robinsoni OS «люкс» + Brand book)
 Owner 14.12: «сделай все супер люкс, эффекты слайды графики, дорого и лучше всех» + «добавим brand book». Six options with pictures, owner picked all six. Kitchen (LIVE, orders, print) not touched.
 1. Täna hero «private bank»: deep emerald with soft light, gold hairline, numbers in glass tiles, Inter font served from our server (`assets/os-v1900/`, SIL OFL).
