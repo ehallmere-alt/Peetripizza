@@ -3,8 +3,8 @@
  *    Goes up after 1 minute, down only after 5 calm minutes. Choosing a value by hand (tiles, − / +) turns AUTO off.
  *    Saved per pizzeria in api/wait-time.php, so every device of the pizzeria shows the same; it reaches the site
  *    through the existing «Ooteaeg saidile» switch.
- * 2. Paus kodulehel: in the Ooteaeg window — courier off or pizzeria closed on the site for 15 / 30 / 60 min, opens
- *    again by itself (api/site-control-v1884.php, switch 'pause' in Omaniku keskus). Orange chip in the header while it lasts.
+ * 2. Pitseeria kodulehel: in the Ooteaeg window one toggle — the pizzeria open / closed on the site (owner 14.12: no timers,
+ *    no courier pause). api/site-control-v1884.php, switch 'pause' in Omaniku keskus. While closed: a red chip in the header.
  * 3. Otsas kodulehele: «Otsas» / «Saadaval» on a topping, dip or drink in Tooted also changes the site (switch 'otsas').
  * Clicks are caught on window in capture (live-status-v155 stops document-capture clicks). No blinking. */
 (function(){
@@ -21,11 +21,11 @@
  }
  const ERR={switch_off:'Omaniku keskuses on see lüliti väljas',kitchen_session_required:'Peetri Pizza sessioon aegus: logi välja ja uuesti sisse',
   site_unavailable:'Peetri Pizza sait ei vastanud',site_refused:'Peetri Pizza sait ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
-  courier_already_off:'Kuller on kodulehel juba väljas',already_paused:'Paus juba käib',not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)'};
+  not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)'};
  const errText=e=>ERR[e]||'Ei õnnestunud';
 
  /* ---------- state ---------- */
- const st={auto:false,minutes:null,pauseOn:false,otsasOn:false,pause:null,site:null,skew:0};
+ const st={auto:false,minutes:null,pauseOn:false,otsasOn:false,site:null,busy:false};
  async function loadWait(){
   try{const r=await fetch('api/wait-time.php',{credentials:'same-origin',cache:'no-store'});const j=await r.json();
    if(r.ok&&j.ok){st.auto=!!j.auto;st.minutes=Number(j.minutes)||null;}}catch(_){}
@@ -33,12 +33,10 @@
  }
  async function loadSite(){
   try{const r=await fetch('api/site-control-v1884.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();
-   if(r.ok&&j.ok){st.pauseOn=!!j.pause_on;st.otsasOn=!!j.otsas_on;st.pause=j.pause||null;st.site=j.site||null;st.skew=(Number(j.now)||0)*1000-Date.now();
-    if(j.ended==='ok')say('Paus läbi: kodulehel jälle avatud');}}catch(_){}
+   if(r.ok&&j.ok){st.pauseOn=!!j.pause_on;st.otsasOn=!!j.otsas_on;if(!st.busy)st.site=j.site||null;}}catch(_){}
   paint();
  }
- const nowS=()=>Math.floor((Date.now()+st.skew)/1000);
- const left=()=>st.pause?Math.max(0,Math.ceil((st.pause.until-nowS())/60)):0;
+
 
  /* ---------- 1. AUTO ---------- */
  // Drinks, dips and boxes do not load the oven.
@@ -69,6 +67,7 @@
   try{const r=await post('api/wait-time.php',{minutes:want,auto:true});
    if(r.ok){st.minutes=Number(r.j.minutes)||want;lastAuto=Date.now();upSince=0;downSince=0;
     const s=$('pp114-wait-select');if(s&&s.value!==String(st.minutes)){s.value=String(st.minutes);const v=$('pp1722-wait-v');if(v)v.textContent=st.minutes+' min';}
+    document.querySelectorAll('#pp1722-wait-pop [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===String(st.minutes)));
     if(!r.j.unchanged)say('Ooteaeg AUTO: '+st.minutes+' min ('+n+' toodet töös)');}
    else if(r.j.error==='auto_off'){st.auto=false;}
   }catch(_){}finally{autoBusy=false;paint();}
@@ -80,34 +79,33 @@
   paint();
  }
 
- /* ---------- 2. pause ---------- */
- async function pause(kind,minutes){
-  const what=kind==='closed'?'Pitseeria on kodulehel '+minutes+' min KINNI: kliendid ei saa üldse tellida.':'Kodulehel on '+minutes+' min kuller VÄLJAS: kliendid saavad tellida ainult kaasa.';
-  if(!confirm(what+' Pärast avab ise. Jätkan?'))return;
-  const r=await post('api/site-control-v1884.php',{action:'pause',kind,minutes});
-  if(r.ok){st.pause=r.j.pause;st.skew=(Number(r.j.now)||0)*1000-Date.now();say(kind==='closed'?'Kodulehel kinni '+minutes+' min':'Kuller pausil '+minutes+' min');}
+ /* ---------- 2. pizzeria open / closed on the site ---------- */
+ const closedNow=()=>!!(st.site&&st.site.closed);
+ async function toggleOpen(){
+  if(st.busy||!st.site)return;
+  const close=!closedNow();
+  if(!confirm(close?'Panna pitseeria kodulehel KINNI? Kliendid ei saa tellida, kuni lülitad tagasi.':'Avada pitseeria kodulehel? Kliendid saavad jälle tellida.'))return;
+  st.busy=true;paint();
+  const r=await post('api/site-control-v1884.php',{action:'closed',closed:close});
+  st.busy=false;
+  if(r.ok){st.site={...st.site,closed:!!r.j.closed};say(r.j.closed?'Pitseeria on kodulehel KINNI':'Pitseeria on kodulehel avatud');}
   else say(errText(r.j.error));
-  closePop();loadSite();
- }
- async function resume(){
-  const r=await post('api/site-control-v1884.php',{action:'resume'});
-  if(r.ok){st.pause=null;say('Paus lõpetatud: kodulehel jälle avatud');}else say(errText(r.j.error));
-  closePop();loadSite();
+  paint();loadSite();
  }
 
- /* ---------- header: AUTO mark + pause chip ---------- */
+ /* ---------- header: AUTO mark + «Kodulehel kinni» chip ---------- */
  function paint(){
   const w=$('pp1722-wait');
   if(w){
    w.classList.toggle('pp1884-auto',st.auto);
    const cap=w.querySelector('small');if(cap){const t=st.auto?'Auto':'Ooteaeg';if(cap.textContent!==t)cap.textContent=t;}
    let chip=$('pp1884-chip');
-   if(st.pause){
+   if(st.pauseOn&&closedNow()){
     if(!chip){chip=document.createElement('button');chip.type='button';chip.id='pp1884-chip';}
     const anchor=$('pp1754-wplus')||w;if(anchor.nextElementSibling!==chip)anchor.after(chip);
-    const txt=(st.pause.stuck?'⚠ ':'')+(st.pause.kind==='closed'?'Kodulehel kinni':'Kuller pausil')+' · '+(st.pause.stuck?'ava käsitsi':left()+' min');
+    const txt='Kodulehel KINNI';
     if(chip.textContent!==txt)chip.textContent=txt;
-    chip.classList.toggle('stuck',!!st.pause.stuck);
+    chip.classList.add('stuck');
     chip.setAttribute('aria-label',txt+'. Ava ooteaja aken');
     place(chip);
    }else if(chip)chip.remove();
@@ -132,16 +130,11 @@
   if(!box){box=document.createElement('div');box.id='pp1884-pop';pop.appendChild(box);}
   // tiles: highlight follows the select
   let h='<button type="button" class="pp1884-auto'+(st.auto?' on':'')+'" data-pp1884="auto" aria-pressed="'+st.auto+'"><b>AUTO</b><small>'+(st.auto?'Sees · valib ise järjekorra järgi':'Vali ise järjekorra järgi')+'</small></button>';
-  if(st.pauseOn||st.pause){
-   h+='<strong class="pp1884-h">Paus kodulehel</strong>';
-   if(st.pause){
-    h+='<p class="pp1884-now'+(st.pause.stuck?' stuck':'')+'">'+esc(st.pause.kind==='closed'?'Pitseeria on kodulehel kinni':'Kuller on kodulehel väljas')+(st.pause.stuck?' · ei saanud ise avada':' · veel '+left()+' min')+'</p>'+
-       '<button type="button" class="pp1884-end" data-pp1884="resume">Lõpeta paus, ava kodulehel</button>';
-   }else{
-    const row=(kind,label)=>'<div class="pp1884-row"><span>'+label+'</span>'+[15,30,60].map(m=>'<button type="button" data-pp1884="pause" data-kind="'+kind+'" data-min="'+m+'">'+m+'<small>min</small></button>').join('')+'</div>';
-    if(!st.site||st.site.delivery)h+=row('courier','Kuller välja');
-    h+=row('closed','Kodulehel kinni');
-   }
+  if(st.pauseOn){
+   h+='<strong class="pp1884-h">Pitseeria kodulehel</strong>';
+   if(!st.site)h+='<p class="pp1884-now">Kodulehelt ei saanud lugeda. Proovi hiljem.</p>';
+   else{const open=!closedNow();
+    h+='<button type="button" class="pp1884-open'+(open?' on':' off')+'" data-pp1884="open" role="switch" aria-checked="'+open+'"'+(st.busy?' disabled':'')+'><span><b>'+(open?'Avatud':'KINNI')+'</b><small>'+(open?'Kliendid saavad tellida':'Kliendid ei saa tellida')+'</small></span><i class="knob" aria-hidden="true"></i></button>';}
   }
   if(box.innerHTML!==h)box.innerHTML=h;
  }
@@ -158,8 +151,7 @@
   e.preventDefault();e.stopPropagation();
   const a=b.dataset.pp1884;
   if(a==='auto')setAuto(!st.auto);
-  else if(a==='pause')pause(b.dataset.kind,Number(b.dataset.min));
-  else if(a==='resume')resume();
+  else if(a==='open')toggleOpen();
  },true);
  // a value chosen by hand → the server turns AUTO off; show it at once
  document.addEventListener('change',e=>{if(e.target&&e.target.id==='pp114-wait-select'&&st.auto&&!autoBusy){st.auto=false;setTimeout(()=>{loadWait();},1500);paint();}},true);
@@ -217,5 +209,5 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadWait();loadSite();}});
  }
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start,{once:true}):start();
- window.PP1884={state:st,inWork,target,autoTick,loadSite,loadWait};
+ window.PP1884={state:st,inWork,target,autoTick,loadSite,loadWait,toggleOpen};
 })();

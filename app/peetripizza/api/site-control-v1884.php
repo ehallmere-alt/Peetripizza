@@ -2,8 +2,8 @@
 declare(strict_types=1);
 /*
  * Peetri Pizza v18.84 — owner 13.12 picked from the peetripizza.ee review:
- *   «Paus kodulehel»  — the kitchen pauses the courier or closes the pizzeria on the site for 15 / 30 / 60 min,
- *                       and it opens again by itself when the time is over (or with «Lõpeta paus»).
+ *   «Pitseeria kodulehel» — one toggle: the kitchen opens / closes the pizzeria on the site (owner 14.12: «Paus kodulehel
+ *                       уберем, сделаем там тумблер включение и отключение пиццерии» — no timers, no courier pause).
  *   «Otsas kodulehele» — a topping, dip or drink marked «Otsas» in Tooted cannot be ordered on the site.
  *
  * Requests read on 13.12.2026 from the official kitchen panel's own script (www.peetripizza.ee/app, kitchen.*.js):
@@ -14,13 +14,12 @@ declare(strict_types=1);
  * (header X-Session-Id = the pizzeria's panel session we already hold). The missing lists are replaced as a whole,
  * so we always read the current list from GET /api/pizzeria first and change only the one id.
  *
- * Each part works only when its per-pizzeria switch is ON (auth/official-v1843.php: 'pause', 'otsas'; Omaniku keskus).
+ * Each part works only when its per-pizzeria switch is ON (auth/official-v1843.php: 'pause' = the toggle, 'otsas'; Omaniku keskus).
  * OFF by default. Every attempt writes one line to the site journal private_data/official-dryrun-<id>.jsonl
- * (no tokens, no customer data). We never reopen something we did not close ourselves.
+ * (no tokens, no customer data).
  *
- * GET                                  → state for the kitchen (and ends an expired pause)
- * POST {action:'pause', kind:'courier'|'closed', minutes:15|30|60}
- * POST {action:'resume'}
+ * GET                                  → state for the kitchen
+ * POST {action:'closed', closed:bool}  → PUT /api/pizzeria {is_temporarily_closed}
  * POST {action:'otsas', type:'topping'|'product', id:int, missing:bool}
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
@@ -47,7 +46,6 @@ session_write_close();
 
 $dir=dirname(__DIR__).'/private_data';
 if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1884_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
-const PP1884_PAUSE_MINUTES=[15,30,60];
 
 /** One call to peetripizza.ee with the panel session. [http, json|null, curlErr] */
 function pp1884_call(string $method,string $path,string $token,?array $body=null): array {
@@ -106,38 +104,15 @@ function pp1884_save_file(string $f,array $data): bool {
     if(!@rename($tmp,$f)){@unlink($tmp);return false;}
     @chmod($f,0600);return true;
 }
-$pauseFile=$dir.'/site-pause-'.$id.'.json';
 $oursFile=$dir.'/site-otsas-'.$id.'.json';
-
-/** Undo our own pause. Returns 'ok' | 'failed' | 'none'. */
-function pp1884_resume(int $id,string $token,string $pauseFile,string $why): string {
-    $p=pp1884_json_file($pauseFile);if(!$p){return 'none';}
-    $kind=(string)($p['kind']??'');
-    $body=$kind==='closed'?['is_temporarily_closed'=>false]:['delivery_available'=>true];
-    $req='PUT /api/pizzeria '.json_encode($body);
-    [$code,,$err]=pp1884_call('PUT','pizzeria',$token,$body);
-    $ok=!$err&&$code>=200&&$code<300;
-    pp1884_journal($id,'resume',$req,$ok?'sent':($code===401||$token===''?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null);
-    if($ok){@unlink($pauseFile);pp1884_forget($id);return 'ok';}
-    $p['resume_failed_at']=time();$p['resume_why']=$why;pp1884_save_file($pauseFile,$p);
-    return 'failed';
-}
 
 $sw=pp1843_switches($id);
 
 /* ---------- GET: state for the kitchen ---------- */
 if($method==='GET'){
-    $pause=pp1884_json_file($pauseFile);$ended=null;
-    // the time is over → open again (only what we closed). Runs on every kitchen poll.
-    if($pause&&(int)($pause['until']??0)<=time()){
-        $failedRecently=time()-(int)($pause['resume_failed_at']??0)<60;
-        if(!$failedRecently){$ended=pp1884_resume($id,$token,$pauseFile,'time');$pause=pp1884_json_file($pauseFile);}
-    }
-    $site=($sw['pause']||$sw['otsas']||$pause)?pp1884_site($id,$token):null;
+    $site=($sw['pause']||$sw['otsas'])?pp1884_site($id,$token):null;
     $ours=pp1884_json_file($oursFile)??[];
     pp1884_reply(200,['ok'=>true,'pause_on'=>$sw['pause'],'otsas_on'=>$sw['otsas'],
-        'pause'=>$pause?['kind'=>(string)($pause['kind']??''),'until'=>(int)($pause['until']??0),'stuck'=>isset($pause['resume_failed_at'])]:null,
-        'ended'=>$ended,
         'site'=>$site?['closed'=>$site['closed'],'delivery'=>$site['delivery']]:null,
         'ours'=>['toppings'=>pp1884_ints($ours['toppings']??null),'products'=>pp1884_ints($ours['products']??null)],
         'now'=>time()]);
@@ -145,34 +120,23 @@ if($method==='GET'){
 
 $action=(string)($in['action']??'');
 
-/* ---------- pause ---------- */
-if($action==='pause'){
-    $kind=(string)($in['kind']??'');$min=$in['minutes']??null;
-    if(!in_array($kind,['courier','closed'],true)||!is_int($min)||!in_array($min,PP1884_PAUSE_MINUTES,true))pp1884_reply(422,['ok'=>false,'error'=>'invalid_pause']);
-    $body=$kind==='closed'?['is_temporarily_closed'=>true]:['delivery_available'=>false];
+/* ---------- open / close on the site (toggle) ---------- */
+if($action==='closed'){
+    $closed=$in['closed']??null;
+    if(!is_bool($closed))pp1884_reply(422,['ok'=>false,'error'=>'invalid_closed']);
+    $body=['is_temporarily_closed'=>$closed];
     $req='PUT /api/pizzeria '.json_encode($body);
-    if(!$sw['pause']){pp1884_journal($id,'pause',$req,'would_send',null,$min);pp1884_reply(409,['ok'=>false,'error'=>'switch_off']);}
-    if(pp1884_json_file($pauseFile))pp1884_reply(409,['ok'=>false,'error'=>'already_paused']);
+    $act=$closed?'close':'open';
+    if(!$sw['pause']){pp1884_journal($id,$act,$req,'would_send');pp1884_reply(409,['ok'=>false,'error'=>'switch_off']);}
     $site=pp1884_site($id,$token,true);
-    if(!$site){pp1884_journal($id,'pause',$req,$token===''?'kitchen_session_required':'official_action_unavailable',null,$min);pp1884_reply(502,['ok'=>false,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);}
-    if($site['closed'])pp1884_reply(409,['ok'=>false,'error'=>'already_closed']);
-    if($kind==='courier'&&!$site['delivery'])pp1884_reply(409,['ok'=>false,'error'=>'courier_already_off']);
+    if(!$site){pp1884_journal($id,$act,$req,$token===''?'kitchen_session_required':'official_action_unavailable');pp1884_reply(502,['ok'=>false,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);}
+    if($site['closed']===$closed)pp1884_reply(200,['ok'=>true,'closed'=>$closed,'unchanged'=>true]);
     [$code,$j,$err]=pp1884_call('PUT','pizzeria',$token,$body);
     $ok=!$err&&$code>=200&&$code<300;
-    pp1884_journal($id,'pause',$req,$ok?'sent':($code===401?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null,$min);
+    pp1884_journal($id,$act,$req,$ok?'sent':($code===401?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null);
     if(!$ok)pp1884_reply(502,['ok'=>false,'error'=>$code===401?'kitchen_session_required':'site_refused','http'=>$code,'message'=>pp1843_site_message($j)]);
-    $until=time()+$min*60;
-    pp1884_save_file($pauseFile,['kind'=>$kind,'minutes'=>$min,'started'=>time(),'until'=>$until]);
     pp1884_forget($id);
-    pp1884_reply(200,['ok'=>true,'pause'=>['kind'=>$kind,'until'=>$until,'stuck'=>false],'now'=>time()]);
-}
-
-/* ---------- resume (button «Lõpeta paus») ---------- */
-if($action==='resume'){
-    $r=pp1884_resume($id,$token,$pauseFile,'button');
-    if($r==='none')pp1884_reply(200,['ok'=>true,'pause'=>null]);
-    if($r==='failed')pp1884_reply(502,['ok'=>false,'error'=>$token===''?'kitchen_session_required':'site_refused']);
-    pp1884_reply(200,['ok'=>true,'pause'=>null]);
+    pp1884_reply(200,['ok'=>true,'closed'=>$closed]);
 }
 
 /* ---------- otsas ---------- */

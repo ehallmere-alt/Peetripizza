@@ -1,18 +1,23 @@
-/* Peetri Pizza v18.84 — Ooteaeg AUTO, Paus kodulehel (assets/site-v1884.js). Calm colours, no blinking. */
+/* Peetri Pizza v18.86 — Ooteaeg AUTO, Pitseeria kodulehel avatud/kinni (assets/site-v1884.js). Calm colours, no blinking. */
 html body #pp1722-wait-pop #pp1884-pop{display:block!important;margin-top:16px;padding-top:14px;border-top:1px solid #e3ece6}
 html body #pp1722-wait-pop #pp1884-pop button{width:auto;height:auto;font-size:15px;font-weight:800;line-height:1.15;gap:2px;border-radius:14px}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-auto{width:100%;min-height:58px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-auto b{font-size:17px;letter-spacing:.04em}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-auto small{font-size:13px;font-weight:700}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-h{margin:18px 2px 8px}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-row{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;margin:0 0 8px}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-row>span{flex:1 1 auto;font-size:15px;font-weight:800;color:#173d27}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-row button{width:72px;height:52px;flex:0 0 auto;font-size:20px;font-weight:900;flex-direction:row;gap:3px;align-items:center;justify-content:center}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-row button small{font-size:11px}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open{width:100%;min-height:64px;flex-direction:row;justify-content:space-between;align-items:center;padding:10px 16px;text-align:left;background:#e9f6ee;border-color:#9fd3b2;color:#14532d}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open b{font-size:19px;letter-spacing:.02em}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open small{font-size:13px;font-weight:700;color:inherit;opacity:.85}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open .knob{position:relative;flex:0 0 auto;width:64px;height:36px;border-radius:18px;background:#1f8a4c}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open .knob::after{content:"";position:absolute;top:4px;left:32px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open.off{background:#fdeceb;border-color:#e8a19b;color:#9b1c14}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open.off .knob{background:#b8c2bc}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open.off .knob::after{left:4px}
+html body #pp1722-wait-pop #pp1884-pop .pp1884-open[disabled]{opacity:.6}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-now{margin:0 2px 10px;font-size:16px;font-weight:800;color:#8a4a00}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-now.stuck{color:#b3261e}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-end{width:100%;min-height:54px;background:#1f6b3a;border-color:#1f6b3a;color:#fff}
-/* header: AUTO caption green, pause chip orange (plain, no animation) */
+/* header: AUTO caption green, «Kodulehel KINNI» chip red (plain, no animation) */
 html body header.topbar #pp1722-wait.pp1884-auto small{color:#8fe3ad!important}
 html body header.topbar #pp1884-chip{position:absolute;z-index:5;display:inline-flex;align-items:center;height:44px;margin:0;padding:0 14px;border-radius:12px;border:1px solid #f0b35a;background:#fff4e0;color:#7a4100;font:800 14px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
 html body header.topbar #pp1884-chip.stuck{border-color:#e08a84;background:#fdeceb;color:#9b1c14}

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 function pp1843_dir(): string {return dirname(__DIR__).'/private_data';}
 
-/** Per-pizzeria switches: ['dough'=>bool,'bonus'=>bool,'wait'=>bool]. Missing file = everything OFF. 'wait' (v18.52) = Ooteaeg → peetripizza.ee. 'status' (v18.53) = Võta vastu / Valmis → peetripizza.ee (kaasa only). 'notify' (v18.75) = SMS/e-mail to the customer (auth/notify-v1875.php). 'pause' (v18.84) = kitchen may pause courier / close temporarily on the site for 15-60 min, 'otsas' (v18.84) = Tooted «Otsas» → missing lists on the site (api/site-control-v1884.php). */
+/** Per-pizzeria switches: ['dough'=>bool,'bonus'=>bool,'wait'=>bool]. Missing file = everything OFF. 'wait' (v18.52) = Ooteaeg → peetripizza.ee. 'status' (v18.53) = Võta vastu / Valmis → peetripizza.ee (kaasa only). 'notify' (v18.75) = SMS/e-mail to the customer (auth/notify-v1875.php). 'pause' (v18.86) = kitchen toggle: pizzeria open / closed on the site, 'otsas' (v18.84) = Tooted «Otsas» → missing lists on the site (api/site-control-v1884.php). */
 function pp1843_switches(int $loc): array {
     $f=pp1843_dir().'/official-switch-v1843-'.$loc.'.json';
     $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
