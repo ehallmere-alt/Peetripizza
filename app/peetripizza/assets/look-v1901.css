@@ -1,0 +1,10 @@
+/* Peetri Pizza v19.0.1 — owner 14.12: «где-то плашки вылезают с текстом».
+ * 1) In two narrow columns (tablet upright, ~800 px) «Alusta valmistamist» was cut («usta valmistami»).
+ *    Same rule as card-v18467 for phones, now at every width: the text may take two lines inside the same button.
+ * 2) Long chip text (cheese swap, toppings, drinks) wraps inside the chip instead of running out of the card.
+ * 3) 601–900 px: the pizzeria name in the header ran under the Ooteaeg − button; hidden there (kept in the DOM). */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-start,
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-done,
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{white-space:normal!important;line-height:1.1!important;text-align:center!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+html body #ordersPage .ordercard :is(span,small,b,strong,em)[class]{max-width:100%;min-width:0}
+@media (min-width:601px) and (max-width:900px){html body .shell>header.topbar.topbar.topbar.topbar.topbar .brandgroup.brandgroup.brandgroup .pp114-location{display:none!important}}
