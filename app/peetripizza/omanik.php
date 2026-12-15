@@ -766,6 +766,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   $kDays=[];for($i=6;$i>=0;$i--)$kDays[]=$nowT->modify('-'.$i.' days')->format('Y-m-d'); ?>
   <p class="back22"><a href="?v=punktid">← Täna</a></p>
   <section class="kh22 <?= $kState ?>">
+   <?php if($boss): // v19.4 (5) owner 15.12: straight to this pizzeria's switches ?><a class="set22" href="?v=pitseeriad&amp;open=<?= (int)$kid ?>#p<?= (int)$kid ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Seaded</a><?php endif; ?>
    <div class="kt22"><?= $brandChip($kid) ?><div><h2><?= $e($nameOf($kid)) ?></h2><span class="state"><i aria-hidden="true"></i><?= $e($kWhy) ?><?= $kState==='bad'||$kState==='warn'?' · viimati '.$e($ago($kDv['live_ago'])):'' ?></span></div></div>
    <div class="kn22">
     <div><span>Täna</span><b><?= $e(pp1881_eur0($kT['m'])) ?></b><?= $kT['m']>0?pp1869_delta($kT['m'],$kL['m']):'' ?></div>
@@ -790,6 +791,14 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <header><h2><?= pp1895_ico('pizza') ?>Populaarsemad pitsad · 7 päeva</h2></header>
    <?php if($kPz): ?><ol class="pop21l"><?php $i=0;foreach($kPz as $n=>$q): $i++; ?><li><span class="n21"><?= $i ?></span><span class="nm21"><?= $e($n) ?></span><?= pp1861_hbar($q*100/$kMx) ?><b><?= (int)$q ?> tk</b></li><?php endforeach; ?></ol>
    <?php else: ?><p class="empty22"><?= pp1895_ico('pizza') ?><span>Pitsade müüki pole veel näha. See tuleb köögi tahvlist.</span></p><?php endif; ?>
+  </section>
+  <?php // v19.4 (3) owner 15.12: this pizzeria's customers, last 30 days
+   $k30=$nowT->modify('-29 days')->format('Y-m-d');$kRat=pp1861_ratings($kid);$kS30=pp1861_stars($kRat,$k30,$tomorrowK);$kRev=pp1861_reviews($kRat,$k30,$tomorrowK,8);
+   usort($kRev,static fn($a,$b)=>[$b['d'],$b['at']]<=>[$a['d'],$a['at']]); ?>
+  <section class="panel wide rv22">
+   <header><h2><?= pp1895_ico('star') ?>Kliendid · 30 päeva</h2><?php if($kS30): ?><span class="st22"><b>★ <?= $e(number_format($kS30['avg'],1,',','')) ?></b> <small><?= (int)$kS30['n'] ?> hinnet</small></span><?php endif; ?></header>
+   <?php if($kRev): ?><ul class="reviews rv95l"><?php foreach($kRev as $rv): $rv['id']=$kid; ?><?= pp1895_review($rv,$nameOf,$tz) ?><?php endforeach; ?></ul>
+   <?php else: ?><p class="empty22"><?= pp1895_ico('star') ?><span>Selle pitseeria kohta pole veel hinnanguid. Need tulevad peetripizza.ee lehelt, kui klient paneb tärnid.</span></p><?php endif; ?>
   </section>
   <section class="panel wide off21">
    <header><h2><?= pp1895_ico('shop') ?>Klient ei saa praegu tellida</h2></header>
@@ -1009,7 +1018,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php foreach($conf as $id=>$l): $br=pp1848_brand($id);$sw=pp1843_switches($id); ?>
    <?php $SW92=PP1861_SWITCHES;if(!$sw['notify'])unset($SW92['notify']); // v18.92: SMS hidden while off (owner 14.12 «смс пока уберем»)
    $onN81=0;foreach($SW92 as $k=>$_)if($sw[$k])$onN81++;$su81=pp1865_status($id); ?>
-   <section class="set b-<?= $br ?> s81" id="p<?= $id ?>"><details class="d81"<?= count($conf)===1?' open':'' ?>>
+   <section class="set b-<?= $br ?> s81" id="p<?= $id ?>"><details class="d81"<?= count($conf)===1||(int)($_GET['open']??0)===$id?' open':'' ?>>
     <summary class="row81"><span class="nm81"><?= $brandChip($id) ?><b><?= $e($l['name']) ?></b></span><span class="st81"><span class="<?= $onN81?'on':'' ?>">Lülitid <?= $onN81 ?>/<?= count($SW92) ?></span><span class="<?= $su81['done']?'on':'' ?>">Seadistus <?= $su81['done']?'✓':$su81['count'].'/'.$su81['of'] ?></span></span><span class="chev81" aria-hidden="true"></span></summary>
     <header>
      <div class="who"><h2><?= $e($l['name']) ?></h2><?php if(isset($site_names[$id])&&$site_names[$id]!==$l['name']): ?><small>kodulehel „<?= $e($site_names[$id]) ?>”</small><?php endif; ?></div>
