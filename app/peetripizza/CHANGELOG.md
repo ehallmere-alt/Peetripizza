@@ -12,6 +12,12 @@ Owner 15.12 «Pitseeriad посмотри там ничего нельзя ме�
 - New: auth/os-remote-v1970.php (private_data/os-remote-<id>.json, os-phones-v1970.json), api/os-remote-v1970.php + assets/os-remote-v1970.js (tablet, every 30 s), assets/os-v1970.css.
 - FIX: since 18.94/18.98 the kitchen tags for live-push-v1894.js and schedule-v1898.js sat inside the HTML comment in dashboard.php and never ran: OS Lahtiolekuaeg never closed anything and OS live numbers came only every 5 min. Now they run.
 - Tests: tests/api/v1970.py (mock /api/pizzeria only while it runs), v1847 looks for the settings in Pitseeriad.
+## 19.6.1 — 2026-12-15 (печать: «Prindi» с планшета снова до кухонного принтера)
+Owner 15.12: «чеки почему-то не печатает» (с планшета). Агент и принтер работали: тестовый чек через очередь вышел за 3 с.
+- Cause: the tablet decides «agent alive» from its last answer (checked every 30 s). After the tablet slept or the tab was in the background the answer was old, so «Prindi» went to the tablet's own Chrome print window instead of the kitchen printer.
+- Now: when unsure, the tablet asks the server again (at most 4 s) before printing; an agent seen in the last 15 min counts. The kitchen computer (station) still prints itself as before.
+- print-hub waits up to 10 min (was 60 s) for the late-loaded print-v169.js on a slow tablet.
+- Files: assets/print-agent-v1862.js (recent(), fresh()), assets/print-hub-v1822.js, assets/print-v169.js.
 
 ## 19.6.0 — 2026-12-15 (Robinsoni OS: полоса периодов только в Aruanne)
 Owner 15.12 (iPhone screenshot): «полоса на всех страницах почему-то».
