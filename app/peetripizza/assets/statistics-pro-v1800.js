@@ -21,8 +21,8 @@ function init(){
    <div class="sp-periods" role="group" aria-label="Periood">
     <button type="button" data-period="today" aria-pressed="true">Täna</button>
     <button type="button" data-period="yesterday" aria-pressed="false">Eile</button>
-    <button type="button" data-period="7d" aria-pressed="false">7 päeva</button>
-    <button type="button" data-period="month" aria-pressed="false">Kuu</button>
+    <button type="button" data-period="month" aria-pressed="false">See kuu</button>
+    <button type="button" data-period="lastmonth" aria-pressed="false">Eelmine kuu</button>
    </div>
   </div>
   <div class="sp-kpis">
@@ -35,6 +35,7 @@ function init(){
    <section class="sp-panel">
     <h4 id="sp-chart-title">Tellimused tundide järgi</h4>
     <div id="sp-chart" class="sp-bars" role="img" aria-label="Tellimuste graafik"></div>
+    <p id="sp-peak" class="sp-peak"></p>
    </section>
    <section class="sp-panel">
     <h4>Populaarsemad pitsad</h4>
@@ -57,23 +58,29 @@ function init(){
  let revision=0;
  let controller=null;
 
- function bars(values,labels){
+ // v19.5 (owner 15.12): the value sits on top of each bar (hours), the busiest bar is darker, empty bars are a thin line.
+ function bars(values,labels,opts){
   const box=$('sp-chart');
   box.replaceChildren();
+  box.className='sp-bars '+(opts&&opts.kind==='days'?'sp-days':'sp-hours');
   const max=Math.max(1,...values);
+  const top=Math.max(...values);
   values.forEach((raw,index)=>{
    const v=integer(raw);
    const item=document.createElement('div');
-   item.className='sp-bar';
-   item.title=labels[index]+' · '+v+' tellimust';
+   item.className='sp-bar'+(v&&v===top?' sp-top':'')+(v?'':' sp-zero');
+   item.title=(opts&&opts.titles?opts.titles[index]:labels[index])+' · '+v+' tellimust';
+
+   const val=document.createElement('u');
+   val.textContent=v?String(v):'';
 
    const bar=document.createElement('i');
-   bar.style.height=(v?Math.max(3,Math.round(v/max*145)):2)+'px';
+   bar.style.height=(v?Math.max(6,Math.round(v/max*150)):2)+'px';
 
    const label=document.createElement('b');
    label.textContent=labels[index];
 
-   item.append(bar,label);
+   item.append(val,bar,label);
    box.append(item);
   });
   box.setAttribute('aria-label',
@@ -87,7 +94,7 @@ function init(){
   const entries=Object.entries(
    data && typeof data==='object' ? data : {}
   ).filter(([name,value])=>name && integer(value)>0)
-   .sort((a,b)=>integer(b[1])-integer(a[1])).slice(0,5);
+   .sort((a,b)=>integer(b[1])-integer(a[1])).slice(0,6);
 
   if(!entries.length){
    box.textContent='Pitsade andmed puuduvad.';
@@ -151,25 +158,36 @@ function init(){
    $('sp-average').textContent=moneyOrders && r.avg_check_cents!=null
     ?euro(r.avg_check_cents):'—';
 
+   const peak=$('sp-peak');peak.textContent='';
    if(period==='today' || period==='yesterday'){
+    // v19.5 owner 15.12: «пиццерия работает в среднем с 9 до 23» — only 9:00–23:00, wider only if orders came outside
     const hours=Array.isArray(r.hours)?r.hours:[];
-    const values=Array.from({length:24},(_,i)=>integer(hours[i]));
-    const label=Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
+    const all=Array.from({length:24},(_,i)=>integer(hours[i]));
+    let a=9,b=22;
+    all.forEach((v,i)=>{if(v){a=Math.min(a,i);b=Math.max(b,i);}});
+    const idx=Array.from({length:b-a+1},(_,i)=>a+i);
     $('sp-chart-title').textContent='Tellimused tundide järgi';
-    bars(values,label);
+    bars(idx.map(i=>all[i]),idx.map(i=>String(i)),{kind:'hours',titles:idx.map(i=>i+':00–'+(i+1)+':00')});
+    const best=idx.reduce((m,i)=>all[i]>all[m]?i:m,idx[0]);
+    if(all[best])peak.textContent='Kõige kiirem tund: '+best+':00–'+(best+1)+':00 · '+all[best]+' '+(all[best]===1?'tellimus':'tellimust');
    }else{
+    // v19.5: every day of the month on its own bar (days without orders stay as a thin line), labels 1, 5, 10…
     const days=r.days && typeof r.days==='object'?r.days:{};
-    const entries=Object.entries(days).sort((a,b)=>a[0].localeCompare(b[0]));
-    const recent=entries.slice(-31);
+    const from=String(data.from||''),to=String(data.to||'');
+    const list=[];
+    if(/^\d{4}-\d\d-\d\d$/.test(from)&&/^\d{4}-\d\d-\d\d$/.test(to)){
+     for(let d=new Date(from+'T12:00:00Z');d.toISOString().slice(0,10)<=to&&list.length<62;d.setUTCDate(d.getUTCDate()+1))list.push(d.toISOString().slice(0,10));
+    }else list.push(...Object.keys(days).sort());
 
     $('sp-chart-title').textContent='Tellimused päevade järgi';
-    if(recent.length){
-     bars(
-      recent.map(([,v])=>integer(v?.n)),
-      recent.map(([date],i)=>(
-       recent.length>14 && i%3!==0 ? '' : date.slice(5)
-      ))
-     );
+    if(list.length&&Object.keys(days).length){
+     const vals=list.map(k=>integer(days[k]?.n));
+     const dn=k=>Number(k.slice(8));
+     bars(vals,list.map(k=>{const n=dn(k);return n===1||n%5===0?String(n):'';}),
+      {kind:'days',titles:list.map(k=>dn(k)+'.'+Number(k.slice(5,7)))});
+     const bi=vals.reduce((m,v,i)=>v>vals[m]?i:m,0);
+     const MON=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'];
+     if(vals[bi])peak.textContent='Parim päev: '+dn(list[bi])+'. '+MON[Number(list[bi].slice(5,7))-1]+' · '+vals[bi]+' '+(vals[bi]===1?'tellimus':'tellimust');
     }else{
      $('sp-chart').replaceChildren();
      $('sp-chart').textContent='Andmed puuduvad.';

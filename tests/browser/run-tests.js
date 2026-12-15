@@ -445,16 +445,16 @@ await test('v17.19 Seaded: System Health, Köögitoimingute ajalugu, Ühendus ja
 // 18.0+: Statistika is the server dashboard #pp1800-dashboard (statistics-pro-v1800.js). The 17.19 report
 // (#pp1719-stats) stays in the DOM, hidden: ops-v1719.js still syncs orders to kitchen-analytics.php.
 const fakeReport={orders:120,amount_cents:250000,amount_orders:120,avg_check_cents:2083,pizzas:180,prep_avg:14.5,total_avg:22,late:6,with_deadline:100,service:{k:70,d:40,h:10},hours:Array.from({length:24},(_,h)=>h>=11&&h<=22?10:0),top:{'Margherita':40,'Pepperoni':30},days:{'2026-11-01':{n:10,m:20000},'2026-11-02':{n:12,m:25000}},first_day:'2026-11-01'};
-await test('Statistika: server dashboard on top with Täna/Eile/7 päeva/Kuu, tiles, chart, top pizzas; old blocks hidden',async()=>{
+await test('Statistika: server dashboard on top with Täna/Eile/See kuu/Eelmine kuu, tiles, chart, top pizzas; old blocks hidden',async()=>{
  const p=await page(browser);await p.goto(url);await late(p);
  await p.evaluate(()=>document.querySelector('#drawer [data-page="statistics"]').click());
  await p.waitForFunction(()=>/Serveri andmed/.test(document.getElementById('sp-state')?.textContent||''),null,{timeout:8000});
  const r=await p.evaluate(()=>{const s=document.getElementById('pp1800-dashboard');const kids=[...document.querySelector('#statisticsPage .panel').children].filter(e=>e.getClientRects().length&&e.id!=='pp18470-day'); /* 18.47: the day summary line sits above it on purpose */
   return {tabs:[...s.querySelectorAll('[data-period]')].filter(b=>b.getClientRects().length).map(b=>b.textContent),first:kids.findIndex(e=>e.id==='pp1800-dashboard'),tiles:[...s.querySelectorAll('.sp-kpi small')].map(x=>x.textContent),bars:s.querySelectorAll('#sp-chart .sp-bar').length,chartTitle:s.querySelector('#sp-chart-title').textContent,txt:document.getElementById('statisticsPage').innerText}});
- assert(r.tabs.join('|')==='Täna|Eile|7 päeva|Kuu','tabs '+r.tabs);
+ assert(r.tabs.join('|')==='Täna|Eile|See kuu|Eelmine kuu','tabs '+r.tabs); // 19.5 owner 15.12
  assert(r.first===0,'dashboard is not on top ('+r.first+')');
  for(const t of ['Tellimusi','Pitsasid','Käive*','Keskmine ost*'])assert(r.tiles.includes(t),'tile '+t+' missing: '+r.tiles);
- assert(r.bars===24&&/tundide järgi/.test(r.chartTitle),'today chart '+r.bars+' '+r.chartTitle);
+ assert(r.bars===14&&/tundide järgi/.test(r.chartTitle),'today chart 9–22 '+r.bars+' '+r.chartTitle); // 19.5: hours 9–23 only
  assert(/Populaarsemad pitsad/.test(r.txt),'top pizzas missing');
  assert(!/Karbid täna|Täna köögis|Köögi analüütika|Lõpeta vahetus|Tellimuste näitajad|Päevaaruanne/.test(r.txt),'old block text visible');
  for(const sel of ['#pp1719-stats','#pp176-today','#pp1714-analytics','#pp143-report','#pp1711-shift-open','#statsData','#performanceStats'])assert(!(await visible(p,sel)),sel+' visible');
@@ -478,7 +478,7 @@ await test('Statistika LIVE: Kuu shows the server month (money, days chart, top)
  const r=await p.evaluate(()=>({txt:document.getElementById('pp1800-dashboard').innerText,rev:document.getElementById('sp-revenue').textContent,avg:document.getElementById('sp-average').textContent,orders:document.getElementById('sp-orders').textContent,days:document.querySelectorAll('#sp-chart .sp-bar').length,pressed:document.querySelector('#pp1800-dashboard [data-period="month"]').getAttribute('aria-pressed')}));
  assert(asked.includes('month'),'month not asked from the server: '+asked);
  assert(r.orders==='120'&&/2\s?500,00\s?€/.test(r.rev)&&/20,83\s?€/.test(r.avg),'numbers '+JSON.stringify(r).slice(0,300));
- assert(r.days===2&&/Margherita/.test(r.txt)&&r.pressed==='true','chart/top '+JSON.stringify(r).slice(0,300));
+ assert(r.days===12&&/Margherita/.test(r.txt)&&/Parim päev: 2\. nov · 12 tellimust/.test(r.txt)&&r.pressed==='true','chart/top '+JSON.stringify(r).slice(0,300));
  for(let i=0;i<40&&!synced;i++)await p.waitForTimeout(250);
  assert(synced&&synced.orders[0].m===1250&&synced.orders[0].s==='k'&&synced.orders[0].z&&!('customerName' in synced.orders[0])&&!JSON.stringify(synced).includes('Klient'),'sync payload '+JSON.stringify(synced));
  await p.click('#pp1800-dashboard [data-period="today"]');
