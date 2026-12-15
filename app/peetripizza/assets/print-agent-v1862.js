@@ -25,6 +25,18 @@
   if(!info||typeof info.agent_seen_ago!=='number')return false;
   return info.agent_seen_ago+(Date.now()-checked)/1000<=45;
  }
+ // v19.6.1 owner 15.12 «чеки не печатает» (Prindi on the tablet): a tablet that slept has an old answer, on() says "no agent"
+ // and the ticket went to the Chrome print window of the tablet = nothing printed. recent() = the agent answered in the
+ // last 15 min; fresh() asks the server again right now (at most 4 s) before deciding.
+ function recent(){
+  if(!info||typeof info.agent_seen_ago!=='number')return false;
+  return info.agent_seen_ago+(Date.now()-checked)/1000<=900;
+ }
+ async function fresh(){
+  if(on())return true;
+  await Promise.race([check(),new Promise(r=>setTimeout(r,4000))]);
+  return on()||recent();
+ }
  async function post(action){
   const r=await fetch('api/print-agent-v1862.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},body:JSON.stringify({action})});
   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));return j;
@@ -96,5 +108,5 @@
  setInterval(()=>{ui();check();},30000); // v18.65: also when the tab is in the background (kitchen PC)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
  // ready: the agent state is known (or 10 s passed without an answer → old way)
- window.PP1862={on,check,ready:()=>checked>0||Date.now()-born>10000,state:()=>({info,installed})};
+ window.PP1862={on,recent,fresh,check,ready:()=>checked>0||Date.now()-born>10000,state:()=>({info,installed})};
 })();
