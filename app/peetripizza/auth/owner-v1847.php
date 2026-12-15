@@ -13,7 +13,16 @@ const PP1848_BRANDS=['peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'];
 /** v18.48: 'peetri' or 'pappa' for a pizzeria id (owner picks it in Omaniku keskus → Pitseeriad). */
 function pp1848_brand(int $id): string {
     static $b=null;if($b===null)$b=pp1847_overrides()['brands'];
-    return ($b[$id]??'peetri')==='pappa'?'pappa':'peetri';
+    if(isset($b[$id]))return $b[$id]==='pappa'?'pappa':'peetri';
+    // v19.4.1 (owner 15.12 «не видно папа пиццерий»): in Robinsoni OS a pizzeria the owner never set gets Pappa from his
+    // pappapizza.ee list (pp1941_brand_names). The kitchen never registers names, so it keeps the stored brand only.
+    return isset($GLOBALS['pp1941_pappa_auto'][$id])?'pappa':'peetri';
+}
+function pp1941_brand_names(array $names): void {
+    if(!function_exists('pp1921_pappa_guess'))return;
+    $b=pp1847_overrides()['brands'];$g=[];
+    foreach($names as $id=>$n)if(!isset($b[(int)$id])&&pp1921_pappa_guess((string)$n))$g[(int)$id]=true;
+    $GLOBALS['pp1941_pappa_auto']=$g;
 }
 function pp1847_owner_file(): string {return dirname(__DIR__,3).'/peetri_owner_auth.php';}
 function pp1847_owner_hash(): ?string {
@@ -99,7 +108,7 @@ function pp1847_overrides(): array {
     $ids=static fn($v)=>is_array($v)?array_values(array_unique(array_filter(array_map('intval',$v),static fn($x)=>$x>0))):[];
     $names=[];foreach((array)($j['names']??[]) as $k=>$v)if((int)$k>0&&is_string($v)&&trim($v)!=='')$names[(int)$k]=mb_substr(trim($v),0,60,'UTF-8');
     // v18.48: brand per pizzeria (Peetri Pizza is the default, only Pappa Pizza points are stored)
-    $brands=[];foreach((array)($j['brands']??[]) as $k=>$v)if((int)$k>0&&isset(PP1848_BRANDS[$v])&&$v!=='peetri')$brands[(int)$k]=$v;
+    $brands=[];foreach((array)($j['brands']??[]) as $k=>$v)if((int)$k>0&&isset(PP1848_BRANDS[$v]))$brands[(int)$k]=$v; // v19.4.1: «peetri» kept too = the owner said so (no Pappa guess)
     return ['added'=>$ids($j['added']??[]),'hidden'=>$ids($j['hidden']??[]),'names'=>$names,'brands'=>$brands];
 }
 function pp1847_save_overrides(array $o): bool {

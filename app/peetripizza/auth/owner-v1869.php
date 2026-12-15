@@ -81,7 +81,7 @@ function pp1869_compare(array $rows,callable $nameOf,callable $brandChip,string 
     $td=static function(string $label,string $html,bool $bad): string {return '<td data-l="'.$label.'"'.($bad?' class="w69"':'').'>'.$html.'</td>';};
     $o='<div class="tablewrap"><table class="report cmp69"><caption class="sr">'.$e($caption).'</caption><thead><tr><th>Pitseeria</th><th>Käive</th><th>Tellimusi</th><th>Keskmine tšekk</th><th>Valmistamine</th><th>Hinne</th></tr></thead><tbody>';
     foreach($rows as $id=>$r){$x=$r['x'];$y=$r['y'];$m=$mark[$id]??[];$avg=$val($r,'avg');$prep=$val($r,'prep');$st=$r['st'];
-        $o.='<tr'.($id===$weakest?' class="weak69"':'').($x['n']?'':' class="empty"').'><th>'.$e($nameOf($id)).$brandChip($id).'</th>';
+        $o.='<tr'.($id===$weakest?' class="weak69"':'').($x['n']?'':' class="empty"').'><th>'.$brandChip($id).$e($nameOf($id)).'</th>';
         $o.=$td('Käive',$e(pp1861_eur($x['m'])).($y?' '.pp1869_delta($x['m'],$y['m']):''),!empty($m['m']));
         $o.=$td('Tellimusi',(string)(int)$x['n'].($y?' '.pp1869_delta($x['n'],$y['n']):''),!empty($m['n']));
         $o.=$td('Keskmine tšekk',$avg!==null?$e(pp1861_eur((int)round($avg))):'—',!empty($m['avg']));

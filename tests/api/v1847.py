@@ -76,7 +76,7 @@ ov=json.load(open(PD+'/owner-locations-v1847.json'))
 check('unknown brand ignored',ov.get('brands',{}).get('47')=='pappa',ov)
 c,_,_=req(jar,'os/',{'csrf':t,'action':'brand','id':'47','brand':'peetri'})
 ov=json.load(open(PD+'/owner-locations-v1847.json'))
-check('back to Peetri removes the brand',not ov.get('brands',{}),ov)
+check('back to Peetri: no Pappa (19.4.1 keeps «peetri» = owner chose it)',ov.get('brands',{}).get('47','peetri')=='peetri',ov)
 # 18.47: the message after a change comes from a fixed list, free text in the address is not shown
 c,html,_=req(jar,'os/?v=pitseeriad&ok='+urllib.parse.quote('Helista kohe 5555 5555'))
 check('free text in ?ok= is not shown',c==200 and 'Helista kohe' not in html,c)
@@ -101,7 +101,7 @@ if len(free)>=2:
     a,b=free[0],free[1]
     c,_,hd=req(jar,'os/',[('csrf',t),('action','add-many'),('ids[]',a),('ids[]',b),('ids[]','999999'),('brand['+a+']','peetri'),('brand['+b+']','pappa')])
     ov=json.load(open(PD+'/owner-locations-v1847.json'))
-    check('18.71 add-many saves the picked ones, brand per row, ignores unknown ids',c==303 and int(a) in ov['added'] and int(b) in ov['added'] and 999999 not in ov['added'] and ov['brands'].get(b)=='pappa' and a not in ov['brands'],ov)
+    check('18.71 add-many saves the picked ones, brand per row, ignores unknown ids',c==303 and int(a) in ov['added'] and int(b) in ov['added'] and 999999 not in ov['added'] and ov['brands'].get(b)=='pappa' and ov['brands'].get(a,'peetri')=='peetri',ov)
     c,_,_=req(jar,'os/',[('csrf','bad'),('action','add-many'),('ids[]',free[2] if len(free)>2 else a)])
     ov2=json.load(open(PD+'/owner-locations-v1847.json'))
     check('18.71 add-many without CSRF does nothing',ov2['added']==ov['added'],ov2)

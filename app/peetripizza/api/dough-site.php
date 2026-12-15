@@ -57,4 +57,5 @@ foreach((array_is_list($j)?$j:[]) as $row){
 $save=['day'=>$today,'orders'=>$orders,'_at'=>time()];
 $tmp=$file.'.'.bin2hex(random_bytes(6)).'.tmp';
 if(@file_put_contents($tmp,json_encode($save,JSON_UNESCAPED_UNICODE))!==false){@rename($tmp,$file);@chmod($file,0600);}
+try{require_once dirname(__DIR__).'/auth/os-v1941.php';pp1941_days_save($id,$today,$orders);}catch(Throwable $e){} // v19.4.1: Robinsoni OS Tainas per day
 pp1748_reply(200,['ok'=>true,'orders'=>$orders]);
