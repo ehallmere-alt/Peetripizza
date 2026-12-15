@@ -108,9 +108,9 @@ if len(free)>=2:
     c,html,_=req(jar,'os/?v=pitseeriad')
     check('18.71 added ones leave the list',f'name="ids[]" value="{a}"' not in html and c==200,c)
 # 18.71 «Все»: copy switches (never Wolt), month goal, Täna sections
-c,html,_=req(jar,'os/?v=pitseeriad');t=csrf(html)
-ids=re.findall(r'<section class="set[^"]*" id="p(\d+)"',html)
-check('18.71 Seaded has «Kopeeri need lülitid teistele», 18.79 no «Kuu eesmärk»',c==200 and 'Kopeeri need lülitid teistele' in html and 'name="goal"' not in html and 'eesmärk' not in html and len(ids)>=2,len(ids))
+c,html,_=req(jar,'os/?v=kohad');t=csrf(html) # 19.7: each pizzeria's settings live in Pitseeriad
+ids=re.findall(r'<details class="b70 set70[^"]*" id="s70(\d+)"',html)
+check('18.71 Pitseeriad has «Kopeeri need lülitid teistele», 18.79 no «Kuu eesmärk»',c==200 and 'Kopeeri need lülitid teistele' in html and 'name="goal"' not in html and 'eesmärk' not in html and len(ids)>=2,len(ids))
 if len(ids)>=2:
     src,dst=ids[0],ids[1]
     json.dump({'status':True,'wait':True,'dough':False,'bonus':True,'wolt':True},open(PD+'/official-switch-v1843-'+src+'.json','w'))

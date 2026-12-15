@@ -10,6 +10,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
 require_once dirname(__DIR__).'/auth/official-v1843.php';
 require_once dirname(__DIR__).'/auth/schedule-v1898.php';
+require_once dirname(__DIR__).'/auth/os-remote-v1970.php';
 pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -27,6 +28,10 @@ session_write_close();
 $days=pp1898_point($id);
 $now=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));
 $want=pp1898_want($days,$now);
+// v19.7: Robinsoni OS → Pitseeriad «KINNI 30 min / 1 h / täna» wins over the schedule while it runs; «Ava» is one-shot (below)
+$schedNow=$want==='closed'?'closed':'open';
+$ov=pp1970_get($id);$ovw=pp1970_want($ov,time());
+if($ovw==='closed')$want='closed';
 $sw=pp1843_switches($id);
 if(!$sw['pause'])pp1898_reply(200,['ok'=>true,'want'=>$want,'active'=>false]);
 
@@ -38,7 +43,11 @@ $state=json_decode((string)stream_get_contents($h),true);$state=is_array($state)
 $save=static function(array $s)use($h,$sf):void{$s['at']=time();rewind($h);ftruncate($h,0);fwrite($h,(string)json_encode($s));fflush($h);flock($h,LOCK_UN);fclose($h);@chmod($sf,0600);};
 
 $nowState=$want==='closed'?'closed':'open';
-if(($state['last']??null)===$nowState){$save($state);pp1898_reply(200,['ok'=>true,'want'=>$want,'action'=>null]);}
+$mark=static function(string $k,string $res)use($id):void{pp1970_update($id,static function(array $j)use($k,$res){
+    if($k==='open')unset($j['open']);$j['done'][$k]=time();$j['res'][$k]=$res;return $j;});};
+if($ovw!=='open'&&($state['last']??null)===$nowState){
+    if($ovw==='closed'&&empty($ov['done']['close'])||$ovw==='closed'&&(int)($ov['done']['close']??0)<(int)($ov['close']['at']??0))$mark('close','sent');
+    $save($state);pp1898_reply(200,['ok'=>true,'want'=>$want,'action'=>null]);}
 
 /** One call to peetripizza.ee with the kitchen's panel session. [http, json|null, curlErr] */
 $call=static function(string $method,array|null $body)use($token):array{
@@ -64,17 +73,25 @@ $journal=static function(string $act,string $result,?int $http)use($id,$dir):voi
     fclose($fh);@chmod($file,0600);
 };
 
+$fail=static function(string $err)use($id,$ovw):void{if($ovw!==null)pp1970_update($id,static function(array $j)use($ovw,$err){$j['res'][$ovw==='open'?'open':'close']=$err;$j['res_at']=time();return $j;});};
 [$code,$p]=$call('GET',null);
 if($code!==200||!is_array($p)||(int)($p['id']??0)!==$id){ // try again next minute, the edge is not used up
+    $fail($token===''||$code===401?'kitchen_session_required':'site_unavailable');
     fclose($h);pp1898_reply(200,['ok'=>false,'want'=>$want,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);
 }
-[$act,$next]=pp1898_decide($want,$state,!empty($p['is_temporarily_closed']));
+$siteClosed=!empty($p['is_temporarily_closed']);
+if($ovw==='open'){ // v19.7: the owner said «Ava»: open the site if it is KINNI, whoever closed it; the schedule waits for its next edge
+    $act=$siteClosed?'open':null;$next=['last'=>$schedNow,'by_us'=>false];
+}else [$act,$next]=pp1898_decide($want,$state,$siteClosed);
 if($act!==null){
     [$c2,,$e2]=$call('PUT',['is_temporarily_closed'=>$act==='close']);
     $ok=!$e2&&$c2>=200&&$c2<300;
     $journal('schedule-'.$act,$ok?'sent':($c2===401?'kitchen_session_required':($e2?'official_action_unavailable':'rejected')),$c2?:null);
-    if(!$ok){fclose($h);pp1898_reply(200,['ok'=>false,'want'=>$want,'error'=>'site_refused','http'=>$c2]);}
+    if(!$ok){$fail($c2===401?'kitchen_session_required':'rejected');fclose($h);pp1898_reply(200,['ok'=>false,'want'=>$want,'error'=>'site_refused','http'=>$c2]);}
     foreach(['site-control-'.$id.'.json','site-status-'.$id.'.json'] as $n)if(is_file($dir.'/'.$n))@unlink($dir.'/'.$n);
+    @unlink($dir.'/owner-site-v1847.json'); // v19.7: OS shows the new state at once
 }
+if($ovw==='open')$mark('open','sent');
+elseif($ovw==='closed'&&(int)($ov['done']['close']??0)<(int)($ov['close']['at']??0)&&($act==='close'||$siteClosed))$mark('close','sent');
 $save($next);
 pp1898_reply(200,['ok'=>true,'want'=>$want,'action'=>$act]);

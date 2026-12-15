@@ -6,6 +6,14 @@ function mock_reply(int $status,array $body): never {http_response_code($status)
 function mock_read(string $name,array $fallback=[]): array {$v=@json_decode((string)@file_get_contents(__DIR__.'/'.$name),true);return is_array($v)?$v:$fallback;}
 function mock_write(string $name,array $value): bool {return @file_put_contents(__DIR__.'/'.$name,json_encode($value,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)!==false;}
 
+// 19.7: GET/PUT /api/pizzeria for the kitchen's own pizzeria (KINNI / Ooteaeg from Robinsoni OS through the tablet)
+if($path==='/api/pizzeria'&&is_file(__DIR__.'/pizzeria-v1970.json')){ // only while tests/api/v1970.py runs
+    if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
+    $pz=mock_read('pizzeria-v1970.json',['id'=>65,'is_temporarily_closed'=>false,'wait_time_minutes'=>20,'puts'=>[]]);
+    if(($_SERVER['REQUEST_METHOD']??'GET')==='PUT'){$b=json_decode((string)file_get_contents('php://input'),true);if(!is_array($b))mock_reply(422,['error'=>'json']);
+        foreach(['is_temporarily_closed','wait_time_minutes'] as $k)if(array_key_exists($k,$b))$pz[$k]=$b[$k];$pz['puts'][]=$b;mock_write('pizzeria-v1970.json',$pz);}
+    $o=$pz;unset($o['puts']);mock_reply(200,$o);
+}
 if($path==='/api/simple-products')mock_reply(200,[
     ['id'=>11,'name'=>'Coca-Cola 0,5l'],
     ['id'=>99,'name'=>'#99']
