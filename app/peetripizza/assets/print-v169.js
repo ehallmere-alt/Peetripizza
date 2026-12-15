@@ -132,7 +132,7 @@ function print(details,automatic,kind){kind=kind||(automatic?'auto':'manual');co
  // v18.65 owner: «всеравно диалоговое окно вылезает». While the Windows print agent answers, no device opens the Chrome
  // print dialog for a ticket (auto print, monitor "print now", queue button, test): the ticket goes to the agent instead.
  // Only the kitchen page's own fallback jobs (viaHub = taken from the queue for Chrome) still print here.
- if(!details.viaHub&&window.PP1862&&typeof window.PP1862.on==='function'&&window.PP1862.on()&&window.PP1822&&typeof window.PP1822.send==='function'){try{window.PP1822.send(details,kind);msg('Tšekk saadeti köögi printerisse.');return true;}catch(_){/* fall through to the old way */}}
+ if(!details.viaHub&&window.PP1862&&typeof window.PP1862.on==='function'&&(window.PP1862.on()||(typeof window.PP1862.recent==='function'&&window.PP1862.recent()&&!(window.PP1822&&window.PP1822.state&&window.PP1822.state().station)))&&window.PP1822&&typeof window.PP1822.send==='function'){try{window.PP1822.send(details,kind);msg('Tšekk saadeti köögi printerisse.');return true;}catch(_){/* fall through to the old way */}}
  // v18.21 owner: "окно вылезло всеравно" — print from a hidden frame inside the page, so no extra window stays open
  // (with Chrome --kiosk-printing the ticket now prints with no window at all). The old pop-up stays as a fallback.
  let w=null,frame=null;

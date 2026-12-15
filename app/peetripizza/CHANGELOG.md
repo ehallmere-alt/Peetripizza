@@ -7,6 +7,13 @@ Owner 15.12 (photo of two tickets): «номер заказа менее зам�
 - Kebabirull / Kebabitasku (and pasta, like on the card) print with the pizzas with a RULL / TASKU / PASTA chip and the size under the name, not under LISAKS.
 - Only assets/print-v169.js changed (Chrome, print hub and the Windows agent all use its html()).
 
+## 19.6.1 — 2026-12-15 (печать: «Prindi» с планшета снова до кухонного принтера)
+Owner 15.12: «чеки почему-то не печатает» (с планшета). Агент и принтер работали: тестовый чек через очередь вышел за 3 с.
+- Cause: the tablet decides «agent alive» from its last answer (checked every 30 s). After the tablet slept or the tab was in the background the answer was old, so «Prindi» went to the tablet's own Chrome print window instead of the kitchen printer.
+- Now: when unsure, the tablet asks the server again (at most 4 s) before printing; an agent seen in the last 15 min counts. The kitchen computer (station) still prints itself as before.
+- print-hub waits up to 10 min (was 60 s) for the late-loaded print-v169.js on a slow tablet.
+- Files: assets/print-agent-v1862.js (recent(), fresh()), assets/print-hub-v1822.js, assets/print-v169.js.
+
 ## 19.6.0 — 2026-12-15 (Robinsoni OS: полоса периодов только в Aruanne)
 Owner 15.12 (iPhone screenshot): «полоса на всех страницах почему-то».
 - The big period bar (7 päeva · 30 päeva · See kuu · Eelmine kuu · Kogu aeg) is shown only on Aruanne.
