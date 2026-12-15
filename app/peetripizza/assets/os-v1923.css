@@ -75,3 +75,12 @@ html body.os93 li.rv95 .who95{grid-column:2;grid-row:1;align-self:center;font-si
 html body.os93 li.rv95 .rv95m{grid-column:2;grid-row:2;margin:0;font-size:12.5px}
 html body.os93 li.rv95 .rc95{grid-column:2;grid-row:3;margin:6px 0 0;padding:0}
 html body.os93 li.rv95 .ch95{grid-column:2;grid-row:4;margin:8px 0 0}
+
+/* v19.4.1 owner 15.12: logos glued to names → logo first with a gap; long «otsas» lists folded */
+.os93 .perpt li>span>.bl95,.os93 table.report tbody th>.bl95{display:inline-block;vertical-align:middle;margin:0 8px 0 0!important}
+.os93 details.more21d{margin:4px 0 0 32px}
+.os93 details.more21d>summary{display:inline-block;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#1f7a4f;background:#eef6f1;border-radius:999px;padding:3px 10px}
+.os93 details.more21d>summary::-webkit-details-marker{display:none}
+.os93 details.more21d[open]>summary{margin-bottom:4px}
+.os93 details.more21d p{margin:0;font-size:13.5px;color:#56615b;line-height:1.45}
+.os93 .k22off+details.more21d{margin-left:0}

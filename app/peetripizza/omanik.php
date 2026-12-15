@@ -486,7 +486,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <details class="panel wide daystable fold81" id="ajad81">
    <summary><h2><?= pp1895_ico('clock') ?>Lahtiolekuajad</h2><span><?= $closedToday81?'<b class="no71">täna '.$closedToday81.' kinni</b>':'' ?></span></summary>
    <div class="tablewrap"><table class="report hrs81"><thead><tr><th>Pitseeria</th><?php for($d=1;$d<=7;$d++): ?><th class="<?= $d===$todayN81?'today81':'' ?>"><?= PP1861_WD[$d] ?></th><?php endfor; ?></tr></thead><tbody>
-   <?php foreach($hrs81 as $id=>$h): ?><tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?><?= $h['closed']?' <b class="no71">ajutiselt suletud</b>':'' ?></th><?php for($d=1;$d<=7;$d++): $v=$h['w'][$d]; ?><?php $o98=pp1898_label(pp1898_point($id)[$d]??null); ?><td data-l="<?= PP1861_WD[$d] ?>" class="<?= $d===$todayN81?'today81':'' ?><?= $v==='kinni'||$o98==='kinni'?' off81h':'' ?>"><?= $v===null?'—':$e($v) ?><?= $o98!==null?'<small class="os98">OS '.$e($o98).'</small>':'' ?></td><?php endfor; ?></tr><?php endforeach; ?>
+   <?php foreach($hrs81 as $id=>$h): ?><tr><th><?= $brandChip($id) ?><?= $e($nameOf($id)) ?><?= $h['closed']?' <b class="no71">ajutiselt suletud</b>':'' ?></th><?php for($d=1;$d<=7;$d++): $v=$h['w'][$d]; ?><?php $o98=pp1898_label(pp1898_point($id)[$d]??null); ?><td data-l="<?= PP1861_WD[$d] ?>" class="<?= $d===$todayN81?'today81':'' ?><?= $v==='kinni'||$o98==='kinni'?' off81h':'' ?>"><?= $v===null?'—':$e($v) ?><?= $o98!==null?'<small class="os98">OS '.$e($o98).'</small>':'' ?></td><?php endfor; ?></tr><?php endforeach; ?>
    </tbody></table></div>
   </details>
   <?php endif; ?>
@@ -591,7 +591,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php if($X['n']): ?>
     <div class="kpis81"><div><span>Tühistatud</span><b><?= (int)$X['n'] ?></b><small><?= $allN81?$e(number_format($X['n']*100/$allN81,1,',','')).'% tellimustest':'' ?></small></div><div><span>Summa</span><b><?= $e(pp1881_eur0($X['m'])) ?></b><small>mis jäi saamata</small></div><div><span>Köök keeldus</span><b><?= (int)$X['k'] ?></b><small>„Keeldu tellimusest”</small></div><div><span>Saidil tühistati</span><b><?= (int)$X['s'] ?></b><small>Peetri paneel või klient</small></div></div>
     <?php if(count($ids)>1): ?><div class="tablewrap"><table class="report"><thead><tr><th>Pitseeria</th><th>Tühistatud</th><th>Summa</th><th>Tellimustest</th></tr></thead><tbody>
-     <?php uasort($XP,static fn($a,$b)=>$b['m']<=>$a['m']);foreach($XP as $id=>$c): if(!$c['n'])continue;$tot81=pp1861_sum($pts[$id]['days'],$from,$to)['n']+$c['n']; ?><tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?></th><td data-l="Tühistatud"><?= (int)$c['n'] ?></td><td data-l="Summa"><?= $e(pp1861_eur($c['m'])) ?></td><td data-l="Tellimustest"><?= $tot81?$e(number_format($c['n']*100/$tot81,1,',','')).'%':'—' ?></td></tr><?php endforeach; ?>
+     <?php uasort($XP,static fn($a,$b)=>$b['m']<=>$a['m']);foreach($XP as $id=>$c): if(!$c['n'])continue;$tot81=pp1861_sum($pts[$id]['days'],$from,$to)['n']+$c['n']; ?><tr><th><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></th><td data-l="Tühistatud"><?= (int)$c['n'] ?></td><td data-l="Summa"><?= $e(pp1861_eur($c['m'])) ?></td><td data-l="Tellimustest"><?= $tot81?$e(number_format($c['n']*100/$tot81,1,',','')).'%':'—' ?></td></tr><?php endforeach; ?>
     </tbody></table></div><?php endif; ?>
     <ul class="xl81list"><?php foreach(array_slice($X['list'],0,12) as $r): $tm=$r['at']?(new DateTimeImmutable('@'.intdiv($r['at'],1000)))->setTimezone($tz):new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
      <li><span class="when"><?= $e(PP1861_WD[(int)$tm->format('N')].' '.$tm->format('j.n'.($r['at']?' H:i':''))) ?></span><span class="num69"><?= $r['n']!==''?'#'.$e($r['n']):'—' ?></span><?php if(count($ids)>1): ?><span class="who"><?= $e($nameOf($r['id'])) ?></span><?php endif; ?><span class="r81"><b><?= $r['m']!==null?$e(pp1861_eur((int)$r['m'])):'—' ?></b><span class="w81 <?= $r['w']==='k'?'k':'s' ?>"><?= $r['w']==='k'?'Köök keeldus':'Saidil' ?></span></span><?php if($r['r']!==''): ?><p class="rc">„<?= $e($r['r']) ?>”</p><?php endif; ?></li>
@@ -643,7 +643,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      <dl class="stars3"><div><dt>Maitse</dt><dd><?= $stars['taste']!==null?$e(number_format($stars['taste'],1,',','')):'—' ?></dd></div><div><dt>Teenindus</dt><dd><?= $stars['service']!==null?$e(number_format($stars['service'],1,',','')):'—' ?></dd></div><div><dt>Tellimine</dt><dd><?= $stars['process']!==null?$e(number_format($stars['process'],1,',','')):'—' ?></dd></div></dl>
      <ul class="dist"><?php for($s5=5;$s5>=1;$s5--): ?><li><span><?= $s5 ?> ★</span><?= pp1861_hbar($stars['dist'][$s5]*100/$mx,'gold') ?><b><?= $stars['dist'][$s5] ?></b></li><?php endfor; ?></ul>
     <?php else: ?><p class="empty">Hindeid pole veel. Need tulevad peetripizza.ee lehelt, kui klient annab tärnid. </p><?php endif; ?>
-    <?php if(count($RR)>1&&$stars): ?><ul class="perpt"><?php foreach($RR as $rid=>$Ri): $sx=pp1861_stars($Ri,$from,$to); ?><li><span><?= $e($nameOf($rid)) ?><?= $brandChip($rid) ?></span><b><?= $sx?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($sx['avg'],1,',','')):'—' ?></b><small><?= $sx?$sx['n'].' hinnangut':'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>
+    <?php if(count($RR)>1&&$stars): ?><ul class="perpt"><?php foreach($RR as $rid=>$Ri): $sx=pp1861_stars($Ri,$from,$to); ?><li><span><?= $brandChip($rid) ?><?= $e($nameOf($rid)) ?></span><b><?= $sx?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($sx['avg'],1,',','')):'—' ?></b><small><?= $sx?$sx['n'].' hinnangut':'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>
    </section>
   </div>
 
@@ -701,7 +701,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php if($offEvery): ?><p class="every21"><b>Kõigis pitseeriades:</b> <?= $e(implode(', ',$offEvery)) ?></p><?php endif; ?>
    <ul class="ol21"><?php foreach($offPt as $id=>$l): $own=array_values(array_diff($l,$offEvery));$cnt=count($own)+$offUnkPt[$id];if(!$cnt)continue; ?>
     <li><div class="h21"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b><span><?= $cnt===1?'1 toode':$cnt.' toodet' ?></span></div>
-     <p><?= $e(implode(', ',$own)) ?><?php if($offUnkPt[$id]): ?><?= $own?' ':'' ?><span class="muted">+<?= (int)$offUnkPt[$id] ?></span><?php endif; ?></p></li>
+     <?php // v19.4.1 owner 15.12 (Tähesaju COOP had 155): first 5 names, the rest folded
+      $show21=array_slice($own,0,5);$rest21=array_slice($own,5);$more21=count($rest21)+$offUnkPt[$id]; ?>
+     <p><?= $e(implode(', ',$show21)) ?></p>
+     <?php if($more21): ?><details class="more21d" id="off-<?= (int)$id ?>"><summary>+<?= $more21 ?></summary><p><?= $e(implode(', ',$rest21)) ?><?= $offUnkPt[$id]?($rest21?' · ':'').(int)$offUnkPt[$id].' nimeta':'' ?></p></details><?php endif; ?></li>
    <?php endforeach; ?></ul>
   </section>
   <?php else: ?><p class="ok92">✓ Kodulehel saab praegu kõike tellida.</p><?php endif; ?>
@@ -802,7 +805,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
   <section class="panel wide off21">
    <header><h2><?= pp1895_ico('shop') ?>Klient ei saa praegu tellida</h2></header>
-   <?php if($kOff||$kOffU): ?><p class="k22off"><?= $e(implode(', ',$kOff)) ?><?= $kOffU?($kOff?' ja ':'').'<span class="muted">'.(int)$kOffU.' nimeta</span>':'' ?></p>
+   <?php if($kOff||$kOffU): $kRest=array_slice($kOff,5);$kMore=count($kRest)+$kOffU; ?><p class="k22off"><?= $e(implode(', ',array_slice($kOff,0,5))) ?></p><?php if($kMore): ?><details class="more21d" id="koff-<?= (int)$id ?>"><summary>+<?= $kMore ?></summary><p><?= $e(implode(', ',$kRest)) ?><?= $kOffU?($kRest?' · ':'').(int)$kOffU.' nimeta':'' ?></p></details><?php endif; ?>
    <?php else: ?><p class="empty22 ok"><?= pp1895_ico('shop') ?><span>Kodulehel saab kõike tellida.</span></p><?php endif; ?>
   </section>
   <section class="panel wide">

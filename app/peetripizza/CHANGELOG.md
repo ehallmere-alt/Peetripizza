@@ -6,6 +6,7 @@ Owner 15.12 «посмотри что еще лишнего, много текс
 - Aruanne: no «7 päeva · ▲▼ võrreldes …» line, ranking keeps only «N tell. · min · ★», no «✓ … ei tühistatud …» sentence, «Kõik tooted →», reviews without «Kirjutatud teksti pole, ainult tärnid».
 - Tooted: «+1» instead of «1 nimeta (nimi tuleb, kui …)». Tainas: «N tellimata» only.
 - Veel: links without subtitles. Seaded: «Köögile» empty status hidden, the «Parool … SSH» row removed.
+- Owner 15.12 «иконки пиццерий склеились, tooted много текста»: brand logo now before the name with an 8 px gap (Klientide hinded, Lahtiolekuajad, Tühistatud, kõrvuti tables); «Klient ei saa praegu tellida» shows 5 names per pizzeria and folds the rest under «+N» (Tooted and the pizzeria page).
 
 ## 19.4.0 — 2026-12-15 (Robinsoni OS: страница пиццерии, офлайн свёрнуты, человеческие пустые экраны)
 Owner 15.12 picked 6, 4, 2 from the next pack. Kitchen not touched.
