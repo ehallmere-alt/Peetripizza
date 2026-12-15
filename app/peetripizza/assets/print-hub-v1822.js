@@ -44,14 +44,18 @@
   P.printManual=function(details){
    // v18.62: while the Windows print agent answers, this device (also the kitchen PC) sends the ticket to it.
    const agent=!!(window.PP1862&&window.PP1862.on());
-   if(!(hub||agent)||!details||!Array.isArray(details.items))return orig(details);
-   const mon=window.PPPrintMonitor;
-   if(mon&&details.id){mon.manual(details,kind=>send(details,kind));return;}
-   send(details,'manual');
+   if(!details||!Array.isArray(details.items))return orig(details);
+   const go=()=>{const mon=window.PPPrintMonitor;
+    if(mon&&details.id){mon.manual(details,kind=>send(details,kind));return;}
+    send(details,'manual');};
+   if(hub||agent)return go();
+   // v19.6.1: not sure about the agent (tablet woke up, old answer) → ask the server once more before the Chrome window.
+   if(!station&&window.PP1862&&typeof window.PP1862.fresh==='function'){window.PP1862.fresh().then(ok=>ok?go():orig(details),()=>orig(details));return;}
+   return orig(details);
   };
   P.__pp1822=true;return true;
  }
- (function tryWrap(n){if(!wrap()&&n<120)setTimeout(()=>tryWrap(n+1),500);})(0);
+ (function tryWrap(n){if(!wrap()&&n<1200)setTimeout(()=>tryWrap(n+1),500);})(0);
 
  /* Kitchen computer: take tickets from the queue and print them */
  async function poll(){
