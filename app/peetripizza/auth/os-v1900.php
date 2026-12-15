@@ -113,3 +113,16 @@ function pp1921_pappa_guess(string $name): bool {
     }
     return false;
 }
+
+/** v19.4: pizzas only (drinks, dips and desserts left out by the site catalogue + by volume/name), biggest first. */
+function pp1922_pizzas(array $z,int $limit=10): array {
+    static $simple=null;
+    if($simple===null){$simple=[];$cat=function_exists('pp1847_json')?(pp1847_json(pp1847_dir().'/site-catalog-v1842.json')??[]):[];
+        foreach((array)($cat['products']??[]) as $n)if(is_string($n))$simple[mb_strtolower(trim($n),'UTF-8')]=true;}
+    $o=[];
+    foreach($z as $n=>$q){$l=mb_strtolower(trim((string)$n),'UTF-8');
+        if($l===''||isset($simple[$l])||preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|vesi|mahl|limonaad|kaste|dip|tiramisu|kook|friikart|jook/u',$l))continue;
+        $o[(string)$n]=($o[(string)$n]??0)+(int)$q;}
+    arsort($o);
+    return array_slice($o,0,$limit,true);
+}

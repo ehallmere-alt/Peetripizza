@@ -1,0 +1,77 @@
+/* v19.4 Robinsoni OS (owner 15.12 picked 6, 4, 2) */
+
+/* (2) offline pizzerias with nothing sold today: one quiet line, opens on tap */
+.os93 details.fold22{margin-top:12px}
+.os93 details.fold22>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;border:1px solid #e4ebe6;border-radius:18px;color:#56615b;font-weight:650;font-size:15px}
+.os93 details.fold22>summary::-webkit-details-marker{display:none}
+.os93 details.fold22>summary i{width:8px;height:8px;border-radius:50%;background:#c9cfcb;flex:none}
+.os93 details.fold22>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid #9aa79f;border-bottom:2px solid #9aa79f;transform:rotate(45deg);transition:transform .2s}
+.os93 details.fold22[open]>summary{border-radius:18px 18px 0 0;border-bottom-color:transparent}
+.os93 details.fold22[open]>summary::after{transform:rotate(-135deg)}
+.os93 details.fold22>.points{border-radius:0 0 22px 22px!important;border-top:0!important;margin-top:0!important;box-shadow:none!important}
+
+/* (4) the whole row opens the pizzeria page; links inside stay on top */
+.os93.v-punktid .point.r02{position:relative;cursor:pointer}
+.os93 .point .go22{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.os93 .point .f90l a{position:relative;z-index:2}
+.os93 .point .go22:focus-visible{outline:3px solid #86dcaa;outline-offset:-3px}
+
+/* (4) pizzeria page */
+.os93 .back22{margin:14px 0 0}
+.os93 .back22 a{color:#1f7a4f;font-weight:650;text-decoration:none;font-size:15px}
+.os93 .kh22{margin-top:10px;padding:18px;border-radius:22px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#1d5a3f 0%,#0f3d2a 55%,#0b2e20 100%);box-shadow:0 18px 40px -22px rgba(6,30,20,.7)}
+.os93 .kh22 .kt22{display:flex;align-items:center;gap:12px}
+.os93 .kh22 .kt22 h2{margin:0;font-size:24px;line-height:1.15;color:#fff}
+.os93 .kh22 .state{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#cfe7da;margin-top:3px}
+.os93 .kh22 .state i{width:8px;height:8px;border-radius:50%;background:#86dcaa}
+.os93 .kh22.warn .state i{background:#f0b54a}
+.os93 .kh22.bad .state i,.os93 .kh22.idle .state i{background:#9fb3a8}
+.os93 .kh22 .kn22{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
+.os93 .kh22 .kn22>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+.os93 .kh22 .kn22 span{display:block;font-size:12px;color:#b9d6c6;letter-spacing:.02em}
+.os93 .kh22 .kn22 b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.os93 .kh22 .kn22 .d69{margin-left:6px;font-size:12px}
+.os93 .k22c svg.cum96{width:100%;height:auto}
+.os93 .k22c svg.cum96 .area,.os93 .k22c svg.cum96 .today{stroke:#1f7a4f}
+.os93 .d22{list-style:none;margin:0;padding:0}
+.os93 .d22 li{display:grid;grid-template-columns:72px 1fr auto;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid #eef2ee}
+.os93 .d22 li:first-child{border-top:0}
+.os93 .d22 span{font-weight:750;font-variant-numeric:tabular-nums}
+.os93 .d22 small{color:var(--mut);font-size:13px}
+.os93 .d22 li.z22{color:#9aa79f}
+.os93 .k22off{margin:0;font-size:15px;line-height:1.5}
+.os93 .t22{list-style:none;margin:0;padding:0}
+.os93 .t22 li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef2ee;font-size:15px}
+.os93 .t22 li:first-child{border-top:0}
+.os93 .t22 li i{width:8px;height:8px;border-radius:50%;background:#c9cfcb;flex:none}
+.os93 .t22 li.on i{background:#1f9d5b}
+.os93 .t22 small{margin-left:auto;color:var(--mut);font-size:13px}
+
+/* (6) human empty states: icon + one plain sentence */
+.os93 .empty22{display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;background:#f4f7f5;border-radius:16px;color:#3d4a42;font-size:14.5px;line-height:1.45}
+.os93 .empty22 svg{width:26px;height:26px;flex:none;color:#1f7a4f;fill:none;stroke:currentColor;stroke-width:1.7}
+.os93 .empty22 b{display:block;font-size:16px;color:#16221b}
+.os93 .empty22.big{margin-top:14px;padding:18px 18px;background:#fff;border:1px solid #e4ebe6;box-shadow:0 1px 2px rgba(10,40,25,.06)}
+.os93 .empty22.ok svg{color:#1f9d5b}
+.os93 main p.empty,.os93 main p.empty90{margin:0;padding:12px 16px;background:#f4f7f5;border-radius:14px;color:#3d4a42;font-size:14.5px}
+
+/* v19.4 (5) Seaded button on the pizzeria page, (3) its customers */
+.os93 .kh22{position:relative}
+.os93 .kh22 .set22{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:650;font-size:14px;text-decoration:none;min-height:40px}
+.os93 .kh22 .set22 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.os93 .kh22 .kt22{padding-right:110px}
+.os93 .rv22>header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.os93 .rv22 .st22 b{font-size:18px;color:#b8860b}
+.os93 .rv22 .st22 small{color:var(--mut)}
+.os93 .rv22 .rv95m>img,.os93 .rv22 .rv95m>span:nth-of-type(1){display:none}
+
+/* v19.4 owner 15.12 «оценки выровняй»: score column on the left, everything else in one straight column */
+html body.os93 li.rv95{display:grid!important;grid-template-columns:58px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:start;padding:12px 14px 12px 12px!important;border-radius:14px!important}
+html body.os93 li.rv95 .rv95h{display:contents!important}
+html body.os93 li.rv95 .sc95{grid-column:1;grid-row:1;font-size:22px;line-height:1.1;text-align:center}
+html body.os93 li.rv95 .sc95 i{display:none}
+html body.os93 li.rv95 .st95{grid-column:1;grid-row:2;font-size:10px;letter-spacing:0;text-align:center;white-space:nowrap}
+html body.os93 li.rv95 .who95{grid-column:2;grid-row:1;align-self:center;font-size:14px;line-height:1.3;margin:0}
+html body.os93 li.rv95 .rv95m{grid-column:2;grid-row:2;margin:0;font-size:12.5px}
+html body.os93 li.rv95 .rc95{grid-column:2;grid-row:3;margin:6px 0 0;padding:0}
+html body.os93 li.rv95 .ch95{grid-column:2;grid-row:4;margin:8px 0 0}
