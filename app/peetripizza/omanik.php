@@ -49,6 +49,7 @@ require_once __DIR__.'/auth/os-v1894.php';
 require_once __DIR__.'/auth/os-v1895.php';
 require_once __DIR__.'/auth/os-v1896.php';
 require_once __DIR__.'/auth/os-v1900.php'; // v19.0: luxe look, Bränd tab
+require_once __DIR__.'/auth/os-v1941.php'; // v19.4.1: dough ordered on the Peetri site, per pizzeria
 require_once __DIR__.'/auth/schedule-v1898.php';
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
@@ -111,7 +112,7 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
     $code='many0';
     if($pick){$o=pp1847_overrides();$br=(array)($_POST['brand']??[]);
         foreach($pick as $id){$o['hidden']=array_values(array_diff($o['hidden'],[$id]));if(!in_array($id,$o['added'],true))$o['added'][]=$id;
-            $b=(string)($br[$id]??'peetri');if($b==='pappa')$o['brands'][$id]='pappa';else unset($o['brands'][$id]);}
+            $b=(string)($br[$id]??'peetri');$o['brands'][$id]=$b==='pappa'?'pappa':'peetri';}
         $code=pp1847_save_overrides($o)?'many':'';}
     header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
 }
@@ -206,7 +207,7 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['add','hide','show','r
         if($a==='hide'){$o['added']=array_values(array_diff($o['added'],[$id]));if(!in_array($id,$o['hidden'],true))$o['hidden'][]=$id;$msg='Peidetud sisselogimise nimekirjast.';}
         if($a==='show'){$o['hidden']=array_values(array_diff($o['hidden'],[$id]));$msg='Jälle nähtav.';}
         if($a==='rename'){$n=trim(preg_replace('/\s+/u',' ',(string)($_POST['name']??''))??'');if($n===''){unset($o['names'][$id]);$msg='Algne nimi taastatud.';}else{$o['names'][$id]=mb_substr($n,0,60,'UTF-8');$msg='Nimi muudetud.';}}
-        if($a==='brand'){$b=(string)($_POST['brand']??'');if(isset(PP1848_BRANDS[$b])){if($b==='peetri')unset($o['brands'][$id]);else $o['brands'][$id]=$b;$msg=PP1847_OK['brand'];}}
+        if($a==='brand'){$b=(string)($_POST['brand']??'');if(isset(PP1848_BRANDS[$b])){$o['brands'][$id]=$b;$msg=PP1847_OK['brand'];}}
         if(!pp1847_save_overrides($o)){$msg='Ei saanud salvestada (private_data).';$bad=true;}
     }
     // v18.47: only a fixed code goes in the address (no free text from the URL is shown on the page)
@@ -284,6 +285,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
  $all=pp1815_locations();$names=[];foreach($all as $l)$names[(int)$l['id']]=(string)$l['name'];
  $ids=[];foreach(pp_locations() as $l){$ids[(int)$l['id']]=true;$names[(int)$l['id']]=(string)$l['name'];}
  foreach(glob(pp1847_dir().'/heartbeat-*.json')?:[] as $f)if(preg_match('/heartbeat-(\d+)\.json$/',$f,$m))$ids[(int)$m[1]]=true;
+ // v19.4.1 owner 15.12 «не видно папа пиццерий»: Pappa points from his list show here even before their tablet ever logged in
+ pp1941_brand_names($names);foreach(array_keys($GLOBALS['pp1941_pappa_auto']??[]) as $g)$ids[$g]=true;
+ foreach(pp1847_overrides()['brands'] as $g=>$bv)if($bv==='pappa'&&isset($names[$g]))$ids[$g]=true;
  foreach(pp1847_overrides()['hidden'] as $h)unset($ids[$h]);
  $ids=pp1894_scope(array_keys($ids));
  usort($ids,static fn($a,$b)=>strcasecmp($names[$a]??'',$names[$b]??''));
@@ -350,6 +354,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <span class="k"><?= $e($hK) ?></span>
     <b class="big"><?= $e(pp1881_eur0($HT['m'])) ?></b>
     <?php if($g90===''): ?><span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php endif; // v19.4.1 owner «много текста не хочу» ?></span>
+    <?php $yK41=$nowT->modify('-1 day')->format('Y-m-d');$yM41=0;foreach($ids as $id)$yM41+=pp1861_sum($pts[$id]['days'],$yK41,$todayK)['m']; // v19.4.1 owner 15.12: yesterday, small ?>
+    <span class="eile41">Eile <?= $e(pp1881_eur0($yM41)) ?></span>
     <?php else: ?><span class="vs69"><?= $g90!=='all'?pp1869_delta($HT['m'],$HP['m']).' ':'' ?><?= $e($hVs) ?></span><?php endif; ?>
     <dl class="facts">
      <div><dt>Tellimusi</dt><dd><?= $e(number_format((int)$HT['n'],0,',',' ')) ?> <?= pp1869_delta($HT['n'],$HP['n']) ?></dd></div>
@@ -458,8 +464,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </details>
   <?php endif; ?>
 
-  <?php $low7=[];foreach($ids as $id)$low7[$id]=pp1861_ratings($id);$low7=pp1869_low_ratings($low7,$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK);
-  if($low7): ?><p class="lowlink69"><a href="?v=aruanne&amp;t=kliendid#halvad"><b><?= count($low7) ?></b> <?= count($low7)===1?'halb hinne':'halba hinnet' ?> →</a></p><?php endif; ?>
+  <?php // v19.4.1 owner 15.12: the «N halb hinne →» line on Täna removed (bad reviews stay in Aruanne → Klientide hinded) ?>
 
   <?php // v18.79 owner 13.12: «Kuu eesmärk не надо» — month goal removed (Täna and Seaded) ?>
 
@@ -721,6 +726,24 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php endif; // tooted ?>
 
   <?php if($view==='tainas'): $todayK96=$nowT->format('Y-m-d'); // v18.96: dough tab ?>
+  <?php // v19.4.1 owner 15.12 «не видно кто сколько теста заказал»: dough ordered on the Peetri site, per pizzeria, for the period
+   if($boss||$mgr)pp1941_dough_poll($ids);
+   $dq41=[];foreach($ids as $id){$dd=pp1941_days($id,$from,$to);if(!$dd)continue;$it=[];$on=0;$lt='';$ld='';
+    foreach($dd as $d=>$v){foreach((array)($v['i']??[]) as $pn=>$q)$it[(string)$pn]=($it[(string)$pn]??0)+(int)$q;$on+=(int)($v['n']??0);if($d>=$ld){$ld=$d;$lt=(string)($v['t']??'');}}
+    if(array_sum($it)>0)$dq41[$id]=['i'=>$it,'n'=>$on,'d'=>$ld,'t'=>$lt,'s'=>array_sum($it)];}
+   uasort($dq41,static fn($a,$b)=>$b['s']<=>$a['s']); ?>
+  <section class="panel wide dq41">
+   <header><h2><?= pp1895_ico('dough') ?>Kes kui palju tellis</h2><span class="muted"><?= $e($plabel) ?></span></header>
+   <?php if($dq41): $mx41=max(array_column($dq41,'s')); ?>
+   <ul class="dq41l">
+    <?php foreach($dq41 as $id=>$r): arsort($r['i']);$dt41=new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
+    <li><a href="?v=koht&amp;id=<?= (int)$id ?>"><span class="n"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b></span><b class="q"><?= (int)$r['s'] ?></b>
+     <span class="bar"><i class="w<?= (int)max(1,min(20,round($r['s']*20/$mx41))) ?>"></i></span>
+     <small><?= $e(implode(' · ',array_map(static fn($k,$v)=>$v.' '.mb_strtolower(str_replace('_',' ',$k),'UTF-8'),array_keys($r['i']),$r['i']))) ?> · <?= $r['d']===$todayK96?'täna':$e(PP1861_WD[(int)$dt41->format('N')].' '.$dt41->format('j.n')) ?><?= $r['t']!==''?' '.$e($r['t']):'' ?></small></a></li>
+    <?php endforeach; ?>
+   </ul>
+   <?php else: ?><p class="empty">Selles perioodis pole Peetri lehelt taignatellimusi näha.</p><?php endif; ?>
+  </section>
   <?php // v18.71 (3): dough for the next two delivery days
    $dDays=pp1871_dough_days($nowT,2); ?>
   <?php if($ids&&$dDays): ?>
@@ -735,7 +758,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php endif; ?>
 
   <?php // v18.81 (3): dough ordered vs pizzas sold
-   $dg81=[];foreach($ids as $id){$pk81=pp1881m_dough_packages($id,$from,$to);$pz=(int)($perPt[$id][0]['p']??0);if($pk81||$pz)$dg81[$id]=[$pk81,$pz];}
+   $dg81=[];foreach($ids as $id){$pk81=max(pp1881m_dough_packages($id,$from,$to),pp1941_total($id,$from,$to));$pz=(int)($perPt[$id][0]['p']??0);if($pk81||$pz)$dg81[$id]=[$pk81,$pz];}
    $ratios=[];foreach($dg81 as $id=>[$a,$b])if($a>0&&$b>0)$ratios[$id]=$b/$a;$avgR=$ratios?array_sum($ratios)/count($ratios):0; ?>
   <section class="panel wide dg81">
    <header><h2><?= pp1895_ico('dough') ?>Tainas ja pitsad</h2><p>Mitu pakki tarniti (<?= $e(mb_strtolower($plabel,'UTF-8')) ?>) ja mitu pitsat müüdi. Vähem pitsasid paki kohta = rohkem jääb üle.</p></header>

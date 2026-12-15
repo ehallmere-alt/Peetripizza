@@ -1,0 +1,22 @@
+/* v19.4.1 owner 15.12 «покомпактнее и красиво»: Töökoha seadistus, Köögi juhend, Kui midagi ei tööta = one card with three rows */
+html body #settingsPage#settingsPage #shift-setup,
+html body #settingsPage#settingsPage .pp1834-guide,
+html body #settingsPage#settingsPage .pp18470-help{margin:0!important;border-radius:0!important;box-shadow:none!important;border:1px solid #dfe8e2!important;background:#fff!important}
+html body #settingsPage#settingsPage #shift-setup{border-radius:16px 16px 0 0!important}
+html body #settingsPage#settingsPage .pp1834-guide{border-top:0!important}
+html body #settingsPage#settingsPage .pp18470-help{border-top:0!important;border-radius:0 0 16px 16px!important;margin-bottom:16px!important}
+html body #settingsPage#settingsPage #shift-setup>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:56px!important;padding:0 16px!important;list-style:none!important;font-size:17px!important;font-weight:750!important}
+html body #settingsPage#settingsPage #shift-setup>summary::-webkit-details-marker{display:none}
+html body #settingsPage#settingsPage #shift-setup>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid #7c8b83;border-bottom:2.5px solid #7c8b83;transform:rotate(-45deg);margin-right:4px}
+html body #settingsPage#settingsPage #shift-setup[open]>summary::after{transform:rotate(45deg)}
+html body #settingsPage#settingsPage #shift-setup[open]>summary{border-bottom:1px solid #eef3f0}
+html body #settingsPage#settingsPage .pp1834-guide,
+html body #settingsPage#settingsPage .pp18470-help{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:56px!important;padding:8px 10px 8px 16px!important}
+html body #settingsPage#settingsPage .pp1834-guide strong,
+html body #settingsPage#settingsPage .pp18470-help strong{font-size:17px!important;font-weight:750!important}
+html body #settingsPage#settingsPage .pp1834-guide small,
+html body #settingsPage#settingsPage .pp18470-help small{display:none!important}
+html body #settingsPage#settingsPage .pp1834-guide a,
+html body #settingsPage#settingsPage .pp18470-help a{flex:none!important;min-height:38px!important;padding:0 16px!important;border-radius:999px!important;font-size:15px!important;font-weight:750!important}
+/* v19.4.1 owner 15.12 «с настроек уберем версию и toimingute kontroll»: hidden, not removed (other scripts look for them) */
+html body #settingsPage#settingsPage #pp1710-version#pp1710-version,html body #settingsPage#settingsPage #pp1845-operations#pp1845-operations{display:none!important}
