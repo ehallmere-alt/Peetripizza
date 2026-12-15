@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.5.0 — 2026-12-15 (кухонная Statistika красивее)
+Owner 15.12 (iPhone screenshot): «сделай красивее, пиццерия работает с 9 до 23, графики по часам пустые; сегодня, вчера, этот месяц, прошлый месяц; оценки красивее, не видно какой клиент и что написал».
+- Periods: Täna · Eile · See kuu · Eelmine kuu (7 päeva removed; api/kitchen-analytics.php already knew `lastmonth`, api/ratings-v1861.php learned it).
+- Hours chart: only 9:00–23:00 (widens by itself if an order came earlier/later), number above each bar, busiest hour darker + line «Kõige kiirem tund».
+- Month chart: every day of the month is a bar (days without orders are a thin line), labels 1, 5, 10…, line «Parim päev: 11. dets · N tellimust».
+- Populaarsemad pitsad: top 6 with rank numbers.
+- Klientide hinded: big score + three bars (Maitse/Teenindus/Tellimine); each review is a card with the customer's first name, stars, date/time/number, the written words in big type, what was ordered, low marks in orange/red. The first name and the order come from our own Valmis store (private_data/handed-<id>.json) for ratings saved before 18.95. Still no phone, address or email.
+- New file assets/stats-v1950.css (overrides only); statistics-pro-v1800.js and ratings-v1861.js edited in place.
+
 ## 19.4.1 — 2026-12-15 (Robinsoni OS: меньше текста)
 Owner 15.12 «посмотри что еще лишнего, много текста не хочу». Only words removed, nothing else changed.
 - Täna: no «Eelmisel … selleks ajaks tellimusi polnud» (the empty card says it), no chart caption, «1 halb hinne →» instead of a sentence, «täna kõik lahti · peetripizza.ee lehelt» shown only when something is closed.
