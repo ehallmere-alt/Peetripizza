@@ -33,6 +33,9 @@ function html(details,kind){
  const entryList=items.map(([raw,n])=>{
   const q=Math.max(0,Math.min(999,Number(n)||0));
   const p=info?info.parse(raw):{name:text(raw),code:null,codeTitle:'',mods:[],extras:[]};
+  // v19.8 owner 15.12: «kebabirull и tasku как пиццы» — kebab roll / pocket (and pasta, same as the card on screen) get the
+  // RULL / TASKU / PASTA chip with the size under the name and print with the pizzas, not under LISAKS.
+  if(!p.code&&info&&typeof info.food==='function'){try{const f=info.food(raw);if(f){p.code=f.code;p.codeTitle=f.title;p.name=f.name;}}catch(_){}}
   for(const x of p.extras.filter(x=>SIDE.test(x)))sides.push(`<div class="line"><b class="q">${esc(q)}×</b><div class="what"><div class="nm"><strong>${esc(text(x))}</strong></div></div></div>`);
   p.extras=p.extras.filter(x=>!SIDE.test(x));
   // v18.32 owner ("добавки логичнее", "не понятно всё равно", "ещё может быть замена соуса"): changes are sorted into
@@ -52,7 +55,10 @@ function html(details,kind){
   // v18.84 owner pack (5): the box goes on the pizza line ("2 KARPI", "BRÄNDIKARP"), the KARBID line at the bottom is gone.
   // One plain box for one pizza says nothing new, so it is not printed; eat-in orders get no box chip.
   const kN=q*(details.dineIn?0:1),kBr=/^BRÄNDI/.test(String(p.box||'')),karp=p.box&&kN>0&&(kN>1||kBr)?`${kN>1?kN+' ':''}${kBr?'BRÄNDI':''}${kBr?(kN>1?'KARPI':'KARP'):'KARPI'}`:'';
-  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
+  // v19.8 owner 15.12: «на чеке сделаем ilma (−) а lisa (+)» — every left-out item is its own «− sibul» line, every added one «+ jalapeno».
+  const sign={ILMA:'−',LISA:'+'};
+  for(const k of Object.keys(sign)){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»
+  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>sign[k]?v.map(x=>`<div class="mod sg"><b>${sign[k]}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
   return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${(p.code&&p.codeTitle)||karp?`<small>${p.code&&p.codeTitle?esc(p.codeTitle):''}${karp?`<i class="karp${p.code&&p.codeTitle?'':' solo'}">${esc(karp)}</i>`:''}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`];
  });
  // pizzas first, the rest under "LISAKS" (same order as the card on screen).
@@ -78,8 +84,8 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .logo{display:block;width:62%;max-width:42mm;height:auto;margin:0 auto}
 .sub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:10px;font-weight:700;letter-spacing:.04em;margin:2px 0 0}
 .banner{text-align:center;font-size:12px;font-weight:900;letter-spacing:.15em;border:1.5px solid #000;margin:4px 0 0}
-.num{font-size:22px;line-height:1.15;font-weight:900;text-align:center;margin:4px 0 0;border:1.5px solid #000;border-radius:4px;padding:1px 0}
-.num small{font-size:10px;font-weight:700;vertical-align:4px}
+.num{font-size:12px;line-height:1.2;font-weight:700;text-align:center;margin:3px 0 0}
+.num small{font-size:12px;font-weight:400}
 .name{font-size:17px;line-height:1.15;font-weight:900;text-align:center;margin:3px 0 0}
 .phone{font-size:10px;font-weight:400;text-align:center;margin:1px 0 0}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0}
@@ -101,6 +107,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .karp{font-style:normal;display:inline-block;border:1.5px solid #000;border-radius:3px;padding:0 3px;line-height:12px;margin-left:4px;font-size:9px;font-weight:900;letter-spacing:.04em}.karp.solo{margin-left:0}
 .mods{margin:3px 0 0}.mod{display:flex;gap:4px;align-items:flex-start;margin:0 0 2px;font-size:12px;line-height:15px;font-weight:700}
 .mod b{flex:none;width:15mm;background:#000;color:#fff;font-size:9px;letter-spacing:.06em;text-align:center;border-radius:2px;line-height:15px}.mod span{flex:1;min-width:0}
+.mod.sg{font-size:13px;line-height:16px}.mod.sg b{width:16px;height:16px;font-size:15px;line-height:16px;letter-spacing:0;border-radius:3px}
 .rule{border-top:1.5px solid #000;margin:4px 0 3px}
 .kv{font-size:11px;margin:1px 0}.kv span{font-weight:700}.kv span::after{content:": "}.kv b{text-transform:uppercase}
 .note{margin:4px 0 0;padding:2px 4px;border:1.5px solid #000;border-radius:4px}.note span{display:block;font-size:9px;font-weight:900;letter-spacing:.1em}
