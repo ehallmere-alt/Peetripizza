@@ -6,6 +6,7 @@ Owner 15.12 picked 6, 4, 2 from the next pack. Kitchen not touched.
 - (4) Tap a pizzeria row → its own page (?v=koht&id=N): today / orders / 7 days / stars, today's line vs last week, last 7 days one line each, popular pizzas, what the customer cannot order, tablets and printer. Managers see only their own pizzerias.
 - (3) Pizzeria page: «Kliendid · 30 päeva» — stars and the latest customer words of this pizzeria only.
 - (5) Pizzeria page: «Seaded» button opens this pizzeria's switches in Seaded right away (?v=pitseeriad&open=N#pN), owner only.
+- Owner «оценки выровняй»: review cards everywhere = score column on the left, name / date / words / Maitse-Teenindus-Tellimine in one straight column.
 - (6) Empty states in plain words with an icon: «Täna veel tellimusi pole. Eelmisel teisipäeval tuli esimene tellimus kella 11 paiku.», Aruanne without orders, no pizzerias yet.
 - Fix: 19.2.1 lost the braces around «N toodet otsas» on Täna, so every row showed it.
 - Files: `assets/os-v1923.css`, `pp1922_pizzas` in `auth/os-v1900.php`, `omanik.php`.
