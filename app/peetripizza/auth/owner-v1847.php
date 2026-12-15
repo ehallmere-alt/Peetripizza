@@ -150,7 +150,7 @@ function pp1847_site_rows(): array {
             foreach($j as $r){
                 if(!is_array($r))continue;$id=(int)($r['id']??0);if($id<1)continue;
                 $rows[(string)$id]=['wait'=>isset($r['wait_time_minutes'])?(int)$r['wait_time_minutes']:null,'closed'=>!empty($r['is_temporarily_closed']),
-                    'hours'=>is_array($r['opening_hours']??null)?$r['opening_hours']:[],'toppings'=>$ints($r['missingToppingIds']??null),'products'=>$ints($r['missingSimpleProductIds']??null)];
+                    'hours'=>is_array($r['opening_hours']??null)?$r['opening_hours']:[],'phone'=>is_string($r['phone']??null)?mb_substr($r['phone'],0,30,'UTF-8'):'', /* v19.7 */'toppings'=>$ints($r['missingToppingIds']??null),'products'=>$ints($r['missingSimpleProductIds']??null)];
             }
         }
     }

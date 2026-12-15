@@ -1,12 +1,24 @@
 # Changelog
 
-## 19.7.0 — 2026-12-15 (чек: номер тише, − / +, kebab как пиццы)
+## 19.8.0 — 2026-12-15 (чек: номер тише, − / +, kebab как пиццы)
 Owner 15.12 (photo of two tickets): «номер заказа менее заметным, на чеке ilma (−) а lisa (+), kebabirull и tasku как пиццы».
 - Order number: plain small line (full number kept, last part bold), no frame; the customer name is the headline now.
 - ILMA / LISA chips replaced by a black «−» / «+» square, one line per item («− sibul», «+ 2x pepperoni», «+ jalapeno»); same toppings are merged into «2x». VAHETUS stays as it was.
 - Kebabirull / Kebabitasku (and pasta, like on the card) print with the pizzas with a RULL / TASKU / PASTA chip and the size under the name, not under LISAKS.
 - Only assets/print-v169.js changed (Chrome, print hub and the Windows agent all use its html()).
 
+## 19.7.0 — 2026-12-15 (Robinsoni OS: Pitseeriad — можно управлять точкой)
+Owner 15.12 «Pitseeriad посмотри там ничего нельзя менять … надо сделать полезным», then «Go все» (all six).
+- Pitseeriad: every pizzeria is a row that opens (one open at a time is remembered across the 20 s live refresh). Closed row = name, status, «Lahti / KINNI kuni HH:MM» and Ooteaeg.
+- 1 Settings of a pizzeria (brand, site switches, Lahtiolekuaeg, copy switches, setup link/QR, name, hide) moved from Seaded into its row (auth/os-point-v1970.inc.php, same forms; `back=kohad` returns there). Switch explanations hidden in the row (owner: less text). Seaded keeps only what is common.
+- 2 Kodulehel: «Pane kinni 30 min / 1 tund / Täna» or «Ava kodulehel». The tablet does it on its minute tick (api/schedule-v1898.php) with its own panel login, only while «Pitseeria kodulehel sisse/välja» is ON (else a «Lülita sisse» button). KINNI ends by itself; «Ava» also opens a KINNI the kitchen made. The row says «Ootab tahvlit…», «Kinni pandud 11:15, avab ise 12:15» or why it failed.
+- 3 Ooteaeg 15–60 from the OS: the tablet saves it like the kitchen header (AUTO off) and sends it to the site only through «Ooteaeg saidile».
+- 4 «Kirjuta köögile…»: one line becomes a task for that kitchen only; the row shows «✓ tehtud 11:20 · Mari» or «ootab».
+- 5 «Helista»: kitchen phone (own number in Seaded, else the phone from peetripizza.ee). Offline / not started: «Saada seadistuse QR» right there.
+- 6 «Värskenda tahvel» (every tablet of the point reloads once) and «Proovitšekk» (one tablet sends a test ticket through the normal print queue).
+- New: auth/os-remote-v1970.php (private_data/os-remote-<id>.json, os-phones-v1970.json), api/os-remote-v1970.php + assets/os-remote-v1970.js (tablet, every 30 s), assets/os-v1970.css.
+- FIX: since 18.94/18.98 the kitchen tags for live-push-v1894.js and schedule-v1898.js sat inside the HTML comment in dashboard.php and never ran: OS Lahtiolekuaeg never closed anything and OS live numbers came only every 5 min. Now they run.
+- Tests: tests/api/v1970.py (mock /api/pizzeria only while it runs), v1847 looks for the settings in Pitseeriad.
 ## 19.6.1 — 2026-12-15 (печать: «Prindi» с планшета снова до кухонного принтера)
 Owner 15.12: «чеки почему-то не печатает» (с планшета). Агент и принтер работали: тестовый чек через очередь вышел за 3 с.
 - Cause: the tablet decides «agent alive» from its last answer (checked every 30 s). After the tablet slept or the tab was in the background the answer was old, so «Prindi» went to the tablet's own Chrome print window instead of the kitchen printer.

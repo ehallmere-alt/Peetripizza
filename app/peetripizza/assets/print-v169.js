@@ -33,7 +33,7 @@ function html(details,kind){
  const entryList=items.map(([raw,n])=>{
   const q=Math.max(0,Math.min(999,Number(n)||0));
   const p=info?info.parse(raw):{name:text(raw),code:null,codeTitle:'',mods:[],extras:[]};
-  // v19.7 owner 15.12: «kebabirull и tasku как пиццы» — kebab roll / pocket (and pasta, same as the card on screen) get the
+  // v19.8 owner 15.12: «kebabirull и tasku как пиццы» — kebab roll / pocket (and pasta, same as the card on screen) get the
   // RULL / TASKU / PASTA chip with the size under the name and print with the pizzas, not under LISAKS.
   if(!p.code&&info&&typeof info.food==='function'){try{const f=info.food(raw);if(f){p.code=f.code;p.codeTitle=f.title;p.name=f.name;}}catch(_){}}
   for(const x of p.extras.filter(x=>SIDE.test(x)))sides.push(`<div class="line"><b class="q">${esc(q)}×</b><div class="what"><div class="nm"><strong>${esc(text(x))}</strong></div></div></div>`);
@@ -55,7 +55,7 @@ function html(details,kind){
   // v18.84 owner pack (5): the box goes on the pizza line ("2 KARPI", "BRÄNDIKARP"), the KARBID line at the bottom is gone.
   // One plain box for one pizza says nothing new, so it is not printed; eat-in orders get no box chip.
   const kN=q*(details.dineIn?0:1),kBr=/^BRÄNDI/.test(String(p.box||'')),karp=p.box&&kN>0&&(kN>1||kBr)?`${kN>1?kN+' ':''}${kBr?'BRÄNDI':''}${kBr?(kN>1?'KARPI':'KARP'):'KARPI'}`:'';
-  // v19.7 owner 15.12: «на чеке сделаем ilma (−) а lisa (+)» — every left-out item is its own «− sibul» line, every added one «+ jalapeno».
+  // v19.8 owner 15.12: «на чеке сделаем ilma (−) а lisa (+)» — every left-out item is its own «− sibul» line, every added one «+ jalapeno».
   const sign={ILMA:'−',LISA:'+'};
   for(const k of Object.keys(sign)){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»
   const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>sign[k]?v.map(x=>`<div class="mod sg"><b>${sign[k]}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');

@@ -33,3 +33,4 @@ node_modules/
 **/runtime/
 **/sessions/
 __pycache__/
+tests/api/pizzeria-v1970.json
