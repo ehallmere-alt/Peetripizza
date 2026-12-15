@@ -443,7 +443,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      if($off||$offUnknown){$n21=count($off)+$offUnknown;$f90[]=['',$n21.($n21===1?' toode':' toodet').' otsas','warn','?v=tooted'];} // v19.4 fix: 19.2.1 lost the braces, every row said «otsas»
     ?>
     <ul class="f90l"><?php foreach($f90 as $f): [$k,$v,$cl]=$f;$href=$f[3]??''; ?><li class="<?= $cl ?>"><?php if($href!==''): ?><a href="<?= $e($href) ?>"><?php endif; ?><?php if($k!==""): ?><span><?= $e($k) ?></span> <?php endif; ?><b><?= $e($v) ?></b><?php if($href!==''): ?></a><?php endif; ?></li><?php endforeach; ?></ul>
-    <div class="today"><b><?= $e(pp1881_eur0($pt['m'])) ?></b><?= $pt['m']>0?pp1869_delta($pt['m'],$pl['m']):'' ?><span><?= (int)$pt['n'] ?> tell.</span></div>
+    <div class="today"><b><?= $e(pp1881_eur0($pt['m'])) ?></b><?= $pt['m']>0?pp1869_delta($pt['m'],$pl['m']):'' ?><span><?= (int)$pt['n'] ?> tell.</span><?php $ey41=pp1861_sum($p['days'],$nowT->modify('-1 day')->format('Y-m-d'),$todayK)['m']; if($ey41>0): // v19.4.1 owner 15.12: yesterday, small ?><small class="eile41p">eile <?= $e(pp1881_eur0($ey41)) ?></small><?php endif; ?></div>
    </article>
   <?php endforeach; ?>
   </div><?php if($folded22): ?></details><?php endif; ?>

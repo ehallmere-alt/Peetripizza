@@ -9,7 +9,7 @@ Owner 15.12 «посмотри что еще лишнего, много текс
 - Owner 15.12 «иконки пиццерий склеились, tooted много текста»: brand logo now before the name with an 8 px gap (Klientide hinded, Lahtiolekuajad, Tühistatud, kõrvuti tables); «Klient ei saa praegu tellida» shows 5 names per pizzeria and folds the rest under «+N» (Tooted and the pizzeria page).
 - Owner 15.12 «не видно папа пиццерий»: a pizzeria the owner never set gets Pappa Pizza in Robinsoni OS from his pappapizza.ee list (name match), and Pappa points show in OS even before their tablet ever logged in. Choosing «Peetri» in Seaded is now remembered, so the guess never overrides the owner. The kitchen keeps the stored brand only.
 - Owner 15.12 «не видно кто сколько теста заказал»: Tainas → «Kes kui palju tellis» per pizzeria for the period (bar + products + last order). Source: GET /api/internal-orders/todays-orders (read only, the same request the kitchen dough page makes) with the remembered pizzeria login, ≤ 1×/5 min per pizzeria, only while Tainas is open; kept per day in private_data/dough-site-days-<id>.json (120 days). The kitchen dough page fills the same file. «Tainas ja pitsad» uses it too.
-- Täna: the «N halb hinne →» line removed; «Eile N €» small under today's revenue.
+- Täna: the «N halb hinne →» line removed; «Eile N €» small under today's revenue and «eile N €» under each pizzeria's «N tell.».
 - Kitchen Seaded (owner «покомпактнее и красиво»): Töökoha seadistus, Köögi juhend, Kui midagi ei tööta are one card with three rows (no subtitles, buttons right); Versioon and Toimingute kontroll hidden (kept in the page, other scripts use them). assets/look-v1941.css.
 
 ## 19.4.0 — 2026-12-15 (Robinsoni OS: страница пиццерии, офлайн свёрнуты, человеческие пустые экраны)

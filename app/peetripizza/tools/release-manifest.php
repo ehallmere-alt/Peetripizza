@@ -2,7 +2,7 @@
 /** Auto-generated 19.4.1 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '4b0f24632743595bd10a1f80720a465e08cb507ea840ce1a87feb94708fc0ce9',
+    'CHANGELOG.md' => '8d1a5567073e355e089fcd487ce8cb8ee3e8bb2b47ca19a5724b2487eb6af961',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -335,7 +335,7 @@ return [
     'assets/os-v1900/inter-latin.woff2' => '7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90',
     'assets/os-v1921.css' => '7879198bb6e6ee1fb2dc63780a611d40cde2321bbb5ad168a4a15c65761e2ac8',
     'assets/os-v1922.css' => 'df16b7b51f58341f434cfdd5f555f6e1a5f0c403f20a9d3f410cd86d15aded23',
-    'assets/os-v1923.css' => 'c98ffbd0c70dbfaff5e0c7e6839a25f5ce8538bd19bc7727b5b968ffb5c45c45',
+    'assets/os-v1923.css' => 'fb0b9ad053a2e9879366dc7e06d94863f8e45953e1b0618143a95cc0286c518b',
     'assets/owner-apple-icon-v18490.png' => '2c9647b5fdd5684069606ed2b72acf1df7969526287045855f383f4d381e13b2',
     'assets/owner-icon-192-v18490.png' => 'a05608fa9935f52cd7c9a8e32519b8d4b0a55f076164d69af18e2a64002eb808',
     'assets/owner-icon-512-v18490.png' => 'b833c2a88409d0d039376b844cecc0b8d7f70dd189d7f2883dabcbc5236094c4',
@@ -499,7 +499,7 @@ return [
     'juhend.php' => 'a89be595529535c0804ace6f9610842964276757aa5b2246271efdd0c58a5bc7',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'omanik.php' => 'b431e997c27ae1ee5fec66c0dcf0c2e4eaa78b27eada886d58db578f8abf2ea6',
+    'omanik.php' => '0b096a731fcd8e6463cc857b0cc8dbbd371eae7a2b9aac7351094de146cb8ac6',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'print-agent/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
