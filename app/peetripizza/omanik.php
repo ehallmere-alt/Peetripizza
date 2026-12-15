@@ -256,7 +256,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script>
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -518,7 +518,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   $prevName=['7'=>'eelmise 7 päevaga','30'=>'eelmise 30 päevaga','kuu'=>'eelmise kuu sama ajaga','eelmine'=>'üle-eelmise kuuga','koik'=>''][$pk];
   // v18.93 (owner 14.12 «сделай все в ряд, не по разным окнам»): no Raha/Kliendid/Köök tabs, one page
   $at='all'; ?>
-  <div class="pbar69"><nav class="periods" aria-label="Periood"><?php foreach(PP1861_PERIODS as $k=>$v): ?><a href="?v=<?= $e($view) ?>&amp;p=<?= $k ?>"<?= (string)$k===$pk?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav></div>
+  <?php // v19.6 owner 15.12 «полоса на всех страницах»: the big period bar only on Aruanne; Tooted and Tainas get small chips on the panels that use the period
+   $pmini60=static function(string $anchor)use($e,$view,$pk):string{$o='<nav class="pmini60" aria-label="Periood">';foreach(['7'=>'7 päeva','30'=>'30 päeva','kuu'=>'See kuu'] as $k=>$v)$o.='<a href="?v='.$e($view).'&amp;p='.$k.'#'.$anchor.'"'.((string)$k===$pk?' aria-current="true"':'').'>'.$v.'</a>';return $o.'</nav>';}; ?>
+  <?php if($view==='aruanne'): ?><div class="pbar69"><nav class="periods" aria-label="Periood"><?php foreach(PP1861_PERIODS as $k=>$v): ?><a href="?v=<?= $e($view) ?>&amp;p=<?= $k ?>"<?= (string)$k===$pk?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav></div><?php endif; ?>
   <?php if($view==='aruanne'): // v18.96 ?>
   <?php if(!$S['n']): // v19.4 (6) ?><p class="empty22 big"><?= pp1895_ico('table') ?><span><b>Selles perioodis tellimusi pole.</b>Vali üleval pikem periood, näiteks „30 päeva” või „Kogu aeg”.</span></p><?php endif; ?>
   <?php // v18.92: each part shows only its own numbers; «—» tiles are not shown ?>
@@ -715,8 +717,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php else: ?><p class="ok92">✓ Kodulehel saab praegu kõike tellida.</p><?php endif; ?>
 
   <?php if(true): ?>
-  <section class="panel wide">
-   <header><h2><?= pp1895_ico('pizza') ?>Mida müüdi</h2><p>Kõige rohkem tellitud tooted, tükki</p></header>
+  <section class="panel wide" id="muudi60">
+   <header><h2><?= pp1895_ico('pizza') ?>Mida müüdi</h2><?= $pmini60('muudi60') ?></header>
    <?php $top=array_slice($S['z'],0,40,true);$mxz=$top?max($top):1; ?>
    <?php if($top): ?><ol class="top"><?php foreach($top as $nmz=>$q): ?><li><span class="nm"><?= $e((string)$nmz) ?></span><?= pp1861_hbar($q*100/$mxz) ?><b><?= (int)$q ?></b></li><?php endforeach; ?></ol>
    <?php else: ?><p class="empty">Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.</p><?php endif; ?>
@@ -732,8 +734,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     foreach($dd as $d=>$v){foreach((array)($v['i']??[]) as $pn=>$q)$it[(string)$pn]=($it[(string)$pn]??0)+(int)$q;$on+=(int)($v['n']??0);if($d>=$ld){$ld=$d;$lt=(string)($v['t']??'');}}
     if(array_sum($it)>0)$dq41[$id]=['i'=>$it,'n'=>$on,'d'=>$ld,'t'=>$lt,'s'=>array_sum($it)];}
    uasort($dq41,static fn($a,$b)=>$b['s']<=>$a['s']); ?>
-  <section class="panel wide dq41">
-   <header><h2><?= pp1895_ico('dough') ?>Kes kui palju tellis</h2><span class="muted"><?= $e($plabel) ?></span></header>
+  <section class="panel wide dq41" id="kes60">
+   <header><h2><?= pp1895_ico('dough') ?>Kes kui palju tellis</h2><?= $pmini60('kes60') ?></header>
    <?php if($dq41): $mx41=max(array_column($dq41,'s')); ?>
    <ul class="dq41l">
     <?php foreach($dq41 as $id=>$r): arsort($r['i']);$dt41=new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
@@ -760,8 +762,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php // v18.81 (3): dough ordered vs pizzas sold
    $dg81=[];foreach($ids as $id){$pk81=max(pp1881m_dough_packages($id,$from,$to),pp1941_total($id,$from,$to));$pz=(int)($perPt[$id][0]['p']??0);if($pk81||$pz)$dg81[$id]=[$pk81,$pz];}
    $ratios=[];foreach($dg81 as $id=>[$a,$b])if($a>0&&$b>0)$ratios[$id]=$b/$a;$avgR=$ratios?array_sum($ratios)/count($ratios):0; ?>
-  <section class="panel wide dg81">
-   <header><h2><?= pp1895_ico('dough') ?>Tainas ja pitsad</h2><p>Mitu pakki tarniti (<?= $e(mb_strtolower($plabel,'UTF-8')) ?>) ja mitu pitsat müüdi. Vähem pitsasid paki kohta = rohkem jääb üle.</p></header>
+  <section class="panel wide dg81" id="tp60">
+   <header><h2><?= pp1895_ico('dough') ?>Tainas ja pitsad</h2><?= $pmini60('tp60') ?></header>
    <?php $dgAny=false;foreach($dg81 as [$a92,$b92])if($a92>0)$dgAny=true;if(!$dgAny)$dg81=[]; ?>
    <?php if($dg81): $mxR95=max(1.0,...array_values($ratios?:[1])); // v18.95: one card per pizzeria, bar = pizzas per package ?>
    <ul class="dg95">

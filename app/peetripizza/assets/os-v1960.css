@@ -1,0 +1,6 @@
+/* 19.6 Robinsoni OS: small period chips on Tooted/Tainas panels (the big bar stays only on Aruanne) */
+.os93 main .panel>header{align-items:center}
+.os93 .pmini60{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#edf2ee;flex:none}
+.os93 .pmini60 a{text-decoration:none;color:#3d5446;font-weight:650;font-size:12.5px;padding:5px 10px;border-radius:8px;white-space:nowrap;min-height:30px;display:inline-flex;align-items:center}
+.os93 .pmini60 a[aria-current]{background:#fff;color:#0f3d2a;box-shadow:0 1px 3px rgba(8,38,25,.18)}
+@media(max-width:640px){.os93 .pmini60{width:100%}.os93 .pmini60 a{flex:1;justify-content:center}}
