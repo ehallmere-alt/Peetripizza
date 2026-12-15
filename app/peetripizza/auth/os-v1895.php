@@ -58,7 +58,7 @@ function pp1895_review(array $rv,callable $nameOf,DateTimeZone $tz): string {
     $o.='<span class="st95" aria-hidden="true">'.str_repeat('★',$full).'<s>'.str_repeat('★',max(0,5-$full)).'</s></span>';
     $o.='<span class="who95"><b>'.(($rv['w']??'')!==''?$e($rv['w']):'Klient').'</b>'.($rv['n']!==''?' · #'.$e($rv['n']):'').'</span></div>';
     $o.='<div class="rv95m">'.pp1895_brand((int)$rv['id']).'<span>'.$e($nameOf((int)$rv['id'])).'</span><span>'.$e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n').($tm?' '.$tm:'')).'</span></div>';
-    $o.=$rv['c']!==''?'<p class="rc95">„'.$e($rv['c']).'”</p>':'<p class="rc95 none">Kirjutatud teksti pole, ainult tärnid.</p>';
+    $o.=$rv['c']!==''?'<p class="rc95">„'.$e($rv['c']).'”</p>':''; // v19.4.1: no «only stars» sentence
     $ch='';foreach(['t'=>'Maitse','s'=>'Teenindus','p'=>'Tellimine'] as $k=>$l)if($rv[$k]!==null)$ch.='<span class="'.((float)$rv[$k]<4?'lo':'').'">'.$l.' <b>'.$e(number_format((float)$rv[$k],1,',','')).'</b></span>';
     return $o.($ch!==''?'<div class="ch95">'.$ch.'</div>':'').'</li>';
 }

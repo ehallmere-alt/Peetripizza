@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.4.1 — 2026-12-15 (Robinsoni OS: меньше текста)
+Owner 15.12 «посмотри что еще лишнего, много текста не хочу». Only words removed, nothing else changed.
+- Täna: no «Eelmisel … selleks ajaks tellimusi polnud» (the empty card says it), no chart caption, «1 halb hinne →» instead of a sentence, «täna kõik lahti · peetripizza.ee lehelt» shown only when something is closed.
+- Aruanne: no «7 päeva · ▲▼ võrreldes …» line, ranking keeps only «N tell. · min · ★», no «✓ … ei tühistatud …» sentence, «Kõik tooted →», reviews without «Kirjutatud teksti pole, ainult tärnid».
+- Tooted: «+1» instead of «1 nimeta (nimi tuleb, kui …)». Tainas: «N tellimata» only.
+- Veel: links without subtitles. Seaded: «Köögile» empty status hidden, the «Parool … SSH» row removed.
+
 ## 19.4.0 — 2026-12-15 (Robinsoni OS: страница пиццерии, офлайн свёрнуты, человеческие пустые экраны)
 Owner 15.12 picked 6, 4, 2 from the next pack. Kitchen not touched.
 - (2) Täna: offline pizzerias that sold nothing today go under one line «N pitseeriat võrgust väljas ▸» (opens on tap, stays open on the 20 s refresh).

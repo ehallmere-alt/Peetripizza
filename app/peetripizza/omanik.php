@@ -255,7 +255,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='pitseeriad'): ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><script src="../assets/os-v1900.js?v=19.4.0" defer></script>
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -349,7 +349,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <?= $seg90 ?>
     <span class="k"><?= $e($hK) ?></span>
     <b class="big"><?= $e(pp1881_eur0($HT['m'])) ?></b>
-    <?php if($g90===''): ?><span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php else: ?>Eelmisel <?= $e($wdGen) ?>l selleks ajaks tellimusi polnud<?php endif; ?></span>
+    <?php if($g90===''): ?><span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php endif; // v19.4.1 owner «много текста не хочу» ?></span>
     <?php else: ?><span class="vs69"><?= $g90!=='all'?pp1869_delta($HT['m'],$HP['m']).' ':'' ?><?= $e($hVs) ?></span><?php endif; ?>
     <dl class="facts">
      <div><dt>Tellimusi</dt><dd><?= $e(number_format((int)$HT['n'],0,',',' ')) ?> <?= pp1869_delta($HT['n'],$HP['n']) ?></dd></div>
@@ -361,7 +361,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <figure class="chart chart90">
     <?php if($g90===''): ?>
     <?php $fc96=pp1896_forecast($T['h'],$B['h'],$hNow); // v18.96 owner 14.12 chose «C»: growing line + forecast ?>
-    <figcaption><span>Tellimusi päeva jooksul</span><?php if($fc96!==null): ?><span class="fc96c">prognoos <b>~<?= $fc96 ?></b> õhtuks</span><?php endif; ?></figcaption>
+    <figcaption><span></span><?php if($fc96!==null): ?><span class="fc96c">prognoos <b>~<?= $fc96 ?></b> õhtuks</span><?php endif; ?></figcaption>
     <?= pp1896_cum_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')]) ?>
     <ul class="leg96"><li class="t"><i></i>Täna</li><?php if($fc96!==null): ?><li class="f"><i></i>Prognoos</li><?php endif; ?><li class="b"><i></i>Eelmine <?= $e(PP1861_WD_LONG[(int)$nowT->format('N')]) ?></li></ul>
     <?php else:
@@ -459,7 +459,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php endif; ?>
 
   <?php $low7=[];foreach($ids as $id)$low7[$id]=pp1861_ratings($id);$low7=pp1869_low_ratings($low7,$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK);
-  if($low7): ?><p class="lowlink69"><a href="?v=aruanne&amp;t=kliendid#halvad"><b><?= count($low7) ?></b> <?= count($low7)===1?'halb hinne':'halba hinnet' ?> 7 päevaga (alla 4 ★). Vaata →</a></p><?php endif; ?>
+  if($low7): ?><p class="lowlink69"><a href="?v=aruanne&amp;t=kliendid#halvad"><b><?= count($low7) ?></b> <?= count($low7)===1?'halb hinne':'halba hinnet' ?> →</a></p><?php endif; ?>
 
   <?php // v18.79 owner 13.12: «Kuu eesmärk не надо» — month goal removed (Täna and Seaded) ?>
 
@@ -484,7 +484,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $closedToday81=0;foreach($hrs81 as $h)if($h['closed']||($h['w'][$todayN81]??null)==='kinni')$closedToday81++; ?>
   <?php if($hrs81): ?>
   <details class="panel wide daystable fold81" id="ajad81">
-   <summary><h2><?= pp1895_ico('clock') ?>Lahtiolekuajad</h2><span><?= $closedToday81?'<b class="no71">täna '.$closedToday81.' kinni</b>':'täna kõik lahti' ?> · peetripizza.ee lehelt</span></summary>
+   <summary><h2><?= pp1895_ico('clock') ?>Lahtiolekuajad</h2><span><?= $closedToday81?'<b class="no71">täna '.$closedToday81.' kinni</b>':'' ?></span></summary>
    <div class="tablewrap"><table class="report hrs81"><thead><tr><th>Pitseeria</th><?php for($d=1;$d<=7;$d++): ?><th class="<?= $d===$todayN81?'today81':'' ?>"><?= PP1861_WD[$d] ?></th><?php endfor; ?></tr></thead><tbody>
    <?php foreach($hrs81 as $id=>$h): ?><tr><th><?= $e($nameOf($id)) ?><?= $brandChip($id) ?><?= $h['closed']?' <b class="no71">ajutiselt suletud</b>':'' ?></th><?php for($d=1;$d<=7;$d++): $v=$h['w'][$d]; ?><?php $o98=pp1898_label(pp1898_point($id)[$d]??null); ?><td data-l="<?= PP1861_WD[$d] ?>" class="<?= $d===$todayN81?'today81':'' ?><?= $v==='kinni'||$o98==='kinni'?' off81h':'' ?>"><?= $v===null?'—':$e($v) ?><?= $o98!==null?'<small class="os98">OS '.$e($o98).'</small>':'' ?></td><?php endfor; ?></tr><?php endforeach; ?>
    </tbody></table></div>
@@ -525,7 +525,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php if($stars): ?><div class="kpi"><span class="k">Klientide hinne</span><b><span class="star" aria-hidden="true">★</span> <?= $e(number_format($stars['avg'],1,',','')) ?></b><?= $starsP?pp1861_delta($stars['avg'],$starsP['avg']):'<span class="dl flat">'.(int)$stars['n'].' hinnangut</span>' ?></div><?php endif; ?>
    <?php if($prep): ?><div class="kpi"><span class="k">Valmistamine</span><b><?= $e(number_format($prep,1,',','')) ?> min</b><?= pp1861_delta($prep,$prepP,true) ?></div><?php endif; ?>
   </section>
-  <p class="cmp92"><?= $e($plabel) ?><?= $pk==='koik'?' · alates '.$e((new DateTimeImmutable($from,$tz))->format('j.n.Y')):' · ▲▼ võrreldes '.$e($prevName) ?></p>
+  <?php // v19.4.1: «7 päeva · ▲▼ võrreldes …» removed (owner: less text) ?>
 
   <?php if(true): // v18.93 one page ?>
   <?php // v18.92: chart by pizzeria (same colours as «Täna»), then the ranking, then losses
@@ -571,7 +571,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <section class="panel wide pop21">
    <header><h2><?= pp1895_ico('pizza') ?>Populaarsemad pitsad</h2></header>
    <?php if($pz21): ?><ol class="pop21l"><?php $i21=0;foreach($pz21 as $n21=>$q21): $i21++; ?><li><span class="n21"><?= $i21 ?></span><span class="nm21"><?= $e($n21) ?></span><?= pp1861_hbar($q21*100/$pzMx21) ?><b><?= $q21 ?> tk</b></li><?php endforeach; ?></ol>
-   <p class="more21"><a href="?v=tooted&amp;p=<?= $e($pk) ?>">Kõik tooted, ka joogid ja kastmed →</a></p>
+   <p class="more21"><a href="?v=tooted&amp;p=<?= $e($pk) ?>">Kõik tooted →</a></p>
    <?php else: ?><p class="empty">Selles perioodis pole veel pitsasid müüdud.</p><?php endif; ?>
   </section>
 
@@ -584,7 +584,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $allN81=$S['n']+$X['n'];
   ?>
   <?php $anyOff=false;foreach($OFF as $o81)if($o81['c']>0||$o81['items'])$anyOff=true; ?>
-  <?php if(!$X['n']&&!$anyOff): ?><p class="ok92">✓ Selles perioodis ühtegi tellimust ei tühistatud ja koduleht oli kogu aeg avatud.</p><?php endif; ?>
+  <?php // v19.4.1: the «all good» sentence removed; nothing shown = nothing happened ?>
   <?php if($X['n']): ?>
   <section class="panel wide x81" id="tuhistatud">
    <header><h2><?= pp1895_ico('x') ?>Tühistatud tellimused</h2><p><?= $e($plabel) ?>. Need ei ole käibes.</p></header>
@@ -701,7 +701,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php if($offEvery): ?><p class="every21"><b>Kõigis pitseeriades:</b> <?= $e(implode(', ',$offEvery)) ?></p><?php endif; ?>
    <ul class="ol21"><?php foreach($offPt as $id=>$l): $own=array_values(array_diff($l,$offEvery));$cnt=count($own)+$offUnkPt[$id];if(!$cnt)continue; ?>
     <li><div class="h21"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b><span><?= $cnt===1?'1 toode':$cnt.' toodet' ?></span></div>
-     <p><?= $e(implode(', ',$own)) ?><?php if($offUnkPt[$id]): ?><?= $own?' ja ':'' ?><span class="muted"><?= (int)$offUnkPt[$id] ?> nimeta (nimi tuleb, kui köögi tahvel on võrgus)</span><?php endif; ?></p></li>
+     <p><?= $e(implode(', ',$own)) ?><?php if($offUnkPt[$id]): ?><?= $own?' ':'' ?><span class="muted">+<?= (int)$offUnkPt[$id] ?></span><?php endif; ?></p></li>
    <?php endforeach; ?></ul>
   </section>
   <?php else: ?><p class="ok92">✓ Kodulehel saab praegu kõike tellida.</p><?php endif; ?>
@@ -723,7 +723,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php if($ids&&$dDays): ?>
   <?php $dMiss81=0;foreach($ids as $id){$dg81=pp1871_dough_for($id,$dDays);foreach($dDays as $d)if(empty($dg81[$d]))$dMiss81++;} ?>
   <details class="panel wide dough71 daystable fold81" id="tainas81" open>
-   <summary><h2><?= pp1895_ico('dough') ?>Järgmised tarned</h2><span><?= $dMiss81?'<b>'.$dMiss81.' korda veel tellimata</b>':'Kõik tellitud' ?> · tainas tuleb E, K ja R</span></summary>
+   <summary><h2><?= pp1895_ico('dough') ?>Järgmised tarned</h2><span><?= $dMiss81?'<b>'.$dMiss81.' tellimata</b>':'Kõik tellitud' ?></span></summary>
    <div class="tablewrap"><table class="report dt71"><thead><tr><th>Pitseeria</th><?php foreach($dDays as $d): $dt=new DateTimeImmutable($d.' 12:00',$tz); ?><th><?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?><?= $d===$todayK96?' · täna':'' ?></th><?php endforeach; ?></tr></thead><tbody>
    <?php foreach($ids as $id): $dg=pp1871_dough_for($id,$dDays); ?><tr><th><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></th>
     <?php foreach($dDays as $d): $x=$dg[$d]??null;$dt=new DateTimeImmutable($d.' 12:00',$tz); ?><td data-l="<?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?>"><?= $x?'<b>'.(int)$x['p'].' pakki</b> <small class="muted">'.$e(mb_strtolower($x['s'],'UTF-8')).'</small>':'<span class="none21">—</span>' ?></td><?php endforeach; ?></tr>
@@ -814,10 +814,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php endif; ?>
  <?php elseif($view==='veel'): // v19.3 (4): phone menu «Veel» ?>
   <ul class="veel22">
-   <li><a href="?v=tainas"><?= pp1895_ico('dough') ?><span><b>Tainas</b><small>Järgmised tarned, tainas ja pitsad</small></span></a></li>
-   <li><a href="?v=brand"><?= PP1900_TAB_ICON ?><span><b>Bränd</b><small>Logod, värvid, kiri</small></span></a></li>
-   <li><a href="?v=kuu"><?= pp1895_ico('table') ?><span><b>Kuu aruanne</b><small>Üks leht, prindi või salvesta PDF</small></span></a></li>
-   <?php if($boss): ?><li><a href="?v=video"><?= pp1895_ico('star') ?><span><b>Päevapakkumise video</b><small>Facebooki ja Instagrami jaoks</small></span></a></li><?php endif; ?>
+   <li><a href="?v=tainas"><?= pp1895_ico('dough') ?><span><b>Tainas</b></span></a></li>
+   <li><a href="?v=brand"><?= PP1900_TAB_ICON ?><span><b>Bränd</b></span></a></li>
+   <li><a href="?v=kuu"><?= pp1895_ico('table') ?><span><b>Kuu aruanne</b></span></a></li>
+   <?php if($boss): ?><li><a href="?v=video"><?= pp1895_ico('star') ?><span><b>Päevapakkumise video</b></span></a></li><?php endif; ?>
   </ul>
  <?php elseif($view==='brand'): // v19.0 (6): brand book ?>
   <?= pp1900_brandbook('../assets/') ?>
@@ -970,7 +970,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $wd81=static fn(string $d):string=>($dt=DateTimeImmutable::createFromFormat('Y-m-d',$d))?PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n'):''; ?>
   <?php $openN92=count(array_filter($TK81,static fn($x)=>is_array($x))); ?>
   <details class="panel wide k81 fold92" id="koogile"<?= ($_GET['ok']??'')!==''&&in_array($_GET['ok'],['notice','notice0','task','taskbad','taskdel'],true)?' open':'' ?>>
-   <summary><h2>Köögile</h2><span><?= $N81?'teadaanne üleval':'teadaannet pole' ?> · <?= $openN92 ?> ülesannet</span></summary>
+   <summary><h2>Köögile</h2><span><?= $N81?'teadaanne üleval':'' ?><?= $N81&&$openN92?' · ':'' ?><?= $openN92?$openN92.' ülesannet':'' ?></span></summary>
    <header hidden><h2>Köögile</h2><p>Teade ja ülesanded tulevad köögi tahvlile väikese kaardina ekraani alla. Köök vajutab „Selge” või „Tehtud”, siin näed, kes ja millal.</p></header>
    <div class="grid81">
     <div>
@@ -1174,7 +1174,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <header><h2>Süsteem</h2></header>
     <dl class="sys">
      <div><dt>Pitseeriaid</dt><dd><?= count($conf) ?><?= $o['hidden']?', peidetud '.count($o['hidden']):'' ?></dd></div>
-     <div><dt>Parool</dt><dd>muuda SSH-is: <code>php tools/omanik-seadista.php</code></dd></div>
+     <?php // v19.4.1: «Parool … SSH» row removed (technical; the command is shown on the login page while no password is set) ?>
     </dl>
     <p class="links"><a href="?v=video">Video päevapakkumisele</a><a href="../abi.php">Kui midagi ei tööta</a></p>
    </section>
