@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.7.0 — 2026-12-15 (чек: номер тише, − / +, kebab как пиццы)
+Owner 15.12 (photo of two tickets): «номер заказа менее заметным, на чеке ilma (−) а lisa (+), kebabirull и tasku как пиццы».
+- Order number: plain small line (full number kept, last part bold), no frame; the customer name is the headline now.
+- ILMA / LISA chips replaced by a black «−» / «+» square, one line per item («− sibul», «+ 2x pepperoni», «+ jalapeno»); same toppings are merged into «2x». VAHETUS stays as it was.
+- Kebabirull / Kebabitasku (and pasta, like on the card) print with the pizzas with a RULL / TASKU / PASTA chip and the size under the name, not under LISAKS.
+- Only assets/print-v169.js changed (Chrome, print hub and the Windows agent all use its html()).
+
 ## 19.6.0 — 2026-12-15 (Robinsoni OS: полоса периодов только в Aruanne)
 Owner 15.12 (iPhone screenshot): «полоса на всех страницах почему-то».
 - The big period bar (7 päeva · 30 päeva · See kuu · Eelmine kuu · Kogu aeg) is shown only on Aruanne.
