@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.6.0 — 2026-12-15 (Robinsoni OS: полоса периодов только в Aruanne)
+Owner 15.12 (iPhone screenshot): «полоса на всех страницах почему-то».
+- The big period bar (7 päeva · 30 päeva · See kuu · Eelmine kuu · Kogu aeg) is shown only on Aruanne.
+- Tooted and Tainas: no bar on top. The panels that depend on the period (Mida müüdi, Kes kui palju tellis, Tainas ja pitsad) carry three small chips «7 päeva · 30 päeva · See kuu» in their own header; a tap keeps you on that panel (#anchor). «Klient ei saa praegu tellida» and «Järgmised tarned» are «now» and have no period.
+- «Tainas ja pitsad»: the explanation line under the title is gone (owner: less text).
+- New file assets/os-v1960.css.
+
 ## 19.5.0 — 2026-12-15 (кухонная Statistika красивее)
 Owner 15.12 (iPhone screenshot): «сделай красивее, пиццерия работает с 9 до 23, графики по часам пустые; сегодня, вчера, этот месяц, прошлый месяц; оценки красивее, не видно какой клиент и что написал».
 - Periods: Täna · Eile · See kuu · Eelmine kuu (7 päeva removed; api/kitchen-analytics.php already knew `lastmonth`, api/ratings-v1861.php learned it).

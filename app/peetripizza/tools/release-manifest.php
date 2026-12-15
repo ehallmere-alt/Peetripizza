@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.5.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.6.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'b30b063355f5dd62c81b4ffd90e31abe99509b59b765d231ca65151033e3f80a',
+    'CHANGELOG.md' => '5fc1fc1622eb336f295693d524e35caaeb0503676e4d9a7897c968c5f0565ffc',
     'CLAUDE-HANDOFF.md' => 'b043abea51561f8c74d4b4fcf888d175885f4ed65c38e056ad8189030f90f904',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -336,6 +336,7 @@ return [
     'assets/os-v1921.css' => '7879198bb6e6ee1fb2dc63780a611d40cde2321bbb5ad168a4a15c65761e2ac8',
     'assets/os-v1922.css' => 'df16b7b51f58341f434cfdd5f555f6e1a5f0c403f20a9d3f410cd86d15aded23',
     'assets/os-v1923.css' => 'fb0b9ad053a2e9879366dc7e06d94863f8e45953e1b0618143a95cc0286c518b',
+    'assets/os-v1960.css' => 'fc045f0aa80f4b86391594a8d73cc0ddc7ad1680a3e41f84db25ce42ca6130c3',
     'assets/owner-apple-icon-v18490.png' => '2c9647b5fdd5684069606ed2b72acf1df7969526287045855f383f4d381e13b2',
     'assets/owner-icon-192-v18490.png' => 'a05608fa9935f52cd7c9a8e32519b8d4b0a55f076164d69af18e2a64002eb808',
     'assets/owner-icon-512-v18490.png' => 'b833c2a88409d0d039376b844cecc0b8d7f70dd189d7f2883dabcbc5236094c4',
@@ -490,7 +491,7 @@ return [
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '182a9184123f8f8c3f1a5d2766cf0ffc772c3ae1d54928e3cb7a7875fddcc718',
+    'dashboard.php' => '3366d3e31bd7de79631717fbf4928c94a9a4accc2dbeda29a740d2105aa86e91',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',
@@ -500,7 +501,7 @@ return [
     'juhend.php' => 'a89be595529535c0804ace6f9610842964276757aa5b2246271efdd0c58a5bc7',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'omanik.php' => '0b096a731fcd8e6463cc857b0cc8dbbd371eae7a2b9aac7351094de146cb8ac6',
+    'omanik.php' => '1a58696dbaa9fdd3e1890416c95abc9acc63ad300b4178e0bce3c6c9ef7218a4',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'print-agent/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
