@@ -136,6 +136,7 @@ if($action==='closed'){
     pp1884_journal($id,$act,$req,$ok?'sent':($code===401?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null);
     if(!$ok)pp1884_reply(502,['ok'=>false,'error'=>$code===401?'kitchen_session_required':'site_refused','http'=>$code,'message'=>pp1843_site_message($j)]);
     pp1884_forget($id);
+    pp19100_log($id,$closed?'kclose':'kopen'); // v19.10: Muudatused in Robinsoni OS
     pp1884_reply(200,['ok'=>true,'closed'=>$closed]);
 }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.10.0 — 2026-12-16 (Robinsoni OS: Muudatused и Lülitid kõrvuti)
+Owner 16.12 «Еще предложишь по админке» → picked 1 and 2 of six.
+- 1 Muudatused: who changed what, and when, kept 31 days (last 1500 lines) in private_data/os-log-v19100.json (auth/os-log-v19100.php). Logged: every site switch (pp1843_set_switch, only when the value really changes; from the OS = «omanik», from the kitchen = «köök»), brand, name, hide/show/add, Lahtiolekuaeg, OS KINNI / Ava / Ooteaeg, kitchen KINNI / avatud toggle (api/site-control-v1884.php, only after the site said yes), switches copied, Juhataja added / removed (name only). No customer data, passwords or tokens. A failed log write never stops the change.
+- Pitseeriad: under the summary two closed folds for the owner only: «Lülitid kõrvuti» (table pizzerias × 8 site switches, ● sees / · väljas, the name opens that pizzeria's Seaded) and «Muudatused» (last 40 for all). Each pizzeria's Seaded fold ends with its own last 12 changes. A Juhataja sees neither.
+- New: auth/os-log-v19100.php, assets/os-v19100.css. Changed: omanik.php, auth/official-v1843.php (+3 lines), api/site-control-v1884.php (+1 line). LIVE, orders, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- Tests: tests/api/v19100.py (16/16, mock site only), in run-all.
+
 ## 19.9.0 — 2026-12-16 (планшеты: без постоянного входа)
 Owner 16.12: «сделай чтобы мне постоянно не надо было залогиниватся в планшеты», «Sessioon aegus» often after the tab was hidden. Picked 1, 2, 3 and 5 of six («Го»).
 - 1 A remembered tablet is no longer forgotten after one odd answer of peetripizza.ee to the background login (404, 403 of its firewall, a maintenance page were all read as «wrong password»). It is forgotten only after 3 refusals spread over at least 10 minutes (auth/remember-v1846.php, deny_n / deny_first in its file; a good login clears them).

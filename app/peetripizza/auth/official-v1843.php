@@ -11,6 +11,8 @@ declare(strict_types=1);
  * Nothing about customers is written to logs or files.
  */
 
+require_once __DIR__.'/os-log-v19100.php'; // v19.10: Muudatused
+
 function pp1843_dir(): string {return dirname(__DIR__).'/private_data';}
 
 /** Per-pizzeria switches: ['dough'=>bool,'bonus'=>bool,'wait'=>bool]. Missing file = everything OFF. 'wait' (v18.52) = Ooteaeg → peetripizza.ee. 'status' (v18.53) = Võta vastu / Valmis → peetripizza.ee (kaasa only). 'notify' (v18.75) = SMS/e-mail to the customer (auth/notify-v1875.php). 'pause' (v18.86) = kitchen toggle: pizzeria open / closed on the site, 'otsas' (v18.84) = Tooted «Otsas» → missing lists on the site (api/site-control-v1884.php). */
@@ -28,6 +30,7 @@ function pp1843_set_switch(int $loc,string $what,bool $on): bool {
     $tmp='';
     try {
         $s=pp1843_switches($loc);
+        $was=$s[$what]; // v19.10: Muudatused
         $s[$what]=$on;
         $s['changed_at']=date(DATE_ATOM);
         $json=json_encode($s,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
@@ -37,6 +40,7 @@ function pp1843_set_switch(int $loc,string $what,bool $on): bool {
         if($n!==strlen($json)||!@rename($tmp,$f)){@unlink($tmp);return false;}
         @chmod($f,0600);
         @chmod($dir.'/official-switch-v1843-'.$loc.'.lock',0600);
+        if($was!==$on)pp19100_log($loc,'sw:'.$what,$on?'1':'0'); // v19.10: who switched what (auth/os-log-v19100.php)
         return true;
     } catch(Throwable $e) {
         if($tmp!=='')@unlink($tmp);
