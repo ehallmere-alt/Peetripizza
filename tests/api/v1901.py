@@ -81,7 +81,7 @@ o={};c,html=req(o,'os/');c,_=req(o,'os/',{'csrf':csrf(html),'action':'owner-logi
 j=json.load(open(f));j['try']=0;j.pop('ok',None);json.dump(j,open(f,'w'))
 c,html=req(o,'os/?v=punktid')
 check('OS opens and reads the site itself',c==200 and 'Fatal' not in html and 'Warning' not in html and json.load(open(f)).get('ok'),(c,html[:200]))
-check('card: tablet closed, numbers from the site',c==200 and 'andmed kodulehelt' in html,re.findall(r'class="state">.{0,80}',html)[:3])
+check('card: tablet closed, numbers from the site → row is ok (green dot)',c==200 and 'class="point r02 ok' in html and 'class="ok13"' in html,re.findall(r'class="point r02[^"]*',html)[:3])
 check('OS page has no customer data',not re.search(r'Maasikas|5555|Tamme|@example',html),'leak')
 # 7. hidden pizzeria -> login deleted
 ov=PD+'/owner-locations-v1847.json';old=open(ov).read() if os.path.exists(ov) else None
