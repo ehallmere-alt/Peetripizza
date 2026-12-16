@@ -1,12 +1,20 @@
 # Changelog
 
-## 19.10.0 — 2026-12-16 (Robinsoni OS: Muudatused и Lülitid kõrvuti)
-Owner 16.12 «Еще предложишь по админке» → picked 1 and 2 of six.
+## 19.11.0 — 2026-12-16 (Robinsoni OS: Muudatused, Lülitid kõrvuti, Seaded короче)
+Owner 16.12 «Еще предложишь по админке» → picked 1 and 2 of six; from the next six «6» (Seaded shorter, chosen on the card).
 - 1 Muudatused: who changed what, and when, kept 31 days (last 1500 lines) in private_data/os-log-v19100.json (auth/os-log-v19100.php). Logged: every site switch (pp1843_set_switch, only when the value really changes; from the OS = «omanik», from the kitchen = «köök»), brand, name, hide/show/add, Lahtiolekuaeg, OS KINNI / Ava / Ooteaeg, kitchen KINNI / avatud toggle (api/site-control-v1884.php, only after the site said yes), switches copied, Juhataja added / removed (name only). No customer data, passwords or tokens. A failed log write never stops the change.
 - Pitseeriad: under the summary two closed folds for the owner only: «Lülitid kõrvuti» (table pizzerias × 8 site switches, ● sees / · väljas, the name opens that pizzeria's Seaded) and «Muudatused» (last 40 for all). Each pizzeria's Seaded fold ends with its own last 12 changes. A Juhataja sees neither.
 - New: auth/os-log-v19100.php, assets/os-v19100.css. Changed: omanik.php, auth/official-v1843.php (+3 lines), api/site-control-v1884.php (+1 line). LIVE, orders, printing, dough untouched. Nothing new goes to peetripizza.ee.
-- Tests: tests/api/v19100.py (16/16, mock site only), in run-all.
+- 6 Seaded: four closed folds instead of a long page: Köögile · Kontaktid ja juhatajad (kitchen contacts + Juhatajad) · Lisa pitseeriad (with Peidetud) · Süsteem (SMS kliendile when on, Omaniku seadmed, Süsteem, links). Each summary has one short count line. After a save the fold with the answer opens (by the ?ok= code); old anchors #kontaktid #juhatajad #lisa #sms #seadmed stay. Forms and handlers unchanged.
+- Tests: tests/api/v19100.py (21/21, mock site only), in run-all.
 
+## 19.10.0 — 2026-12-16 (кухня: видно, если чек застрял в очереди)
+Owner 16.12 «И посмотри на там на кухонном планшете можно еще поменять», then «Все» of six.
+- 3 A ticket that waits in the print queue (tablet → kitchen computer / Windows agent) over 60 s puts a quiet line «Tšekk ootab · Prindi uuesti» on its card (also on the Valmis copy). «Prindi uuesti» puts the same job back in the queue with fresh tries (api/print-queue-v1822.php action `again`), so a second ticket never comes when the printer wakes up. A job that had used up its 3 tries and stayed «sent» forever is now freed this way. Queued ≠ printed: the line goes away when the kitchen computer takes the ticket, not when paper comes out.
+- GET api/print-queue-v1822.php also returns `stuck` (job id, order id, number only; no customer data). New files assets/print-wait-v19100.js / .css (no animation, Pappa colours without green).
+- Checked and not changed: 1 «Demokeskkond — ei muuda päris tellimusi» in the menu is already hidden (settings-v1846.css hides .drawer-bottom), the Tooted line «Kohalik märge…» too (ops-v1723.css). 2 CSS/JS compression is already on (assets/.htaccess since 17.14) and the service worker keeps every asset on the tablet. 4 card buttons are already 58–64 px high (Võta vastu / Alusta 64, Valmis 60, Üle antud 58, Prindi 60, phone 48).
+- 5 and 6 (Keeldu / Wolt test order, Huawei scale and QR camera) are checks with the owner, no code.
+- Tests: browser «v19.10» (serve.sh sets PP19100_WAIT_S=3 so the line shows after 3 s; production uses 60 s).
 ## 19.9.0 — 2026-12-16 (планшеты: без постоянного входа)
 Owner 16.12: «сделай чтобы мне постоянно не надо было залогиниватся в планшеты», «Sessioon aegus» often after the tab was hidden. Picked 1, 2, 3 and 5 of six («Го»).
 - 1 A remembered tablet is no longer forgotten after one odd answer of peetripizza.ee to the background login (404, 403 of its firewall, a maintenance page were all read as «wrong password»). It is forgotten only after 3 refusals spread over at least 10 minutes (auth/remember-v1846.php, deny_n / deny_first in its file; a good login clears them).

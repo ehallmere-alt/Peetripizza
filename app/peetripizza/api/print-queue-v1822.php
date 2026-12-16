@@ -67,9 +67,21 @@ function pp1822_str($v,int $max,string $re='/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*
  if(!preg_match($re,$s))return '';
  return mb_substr($s,0,$max);
 }
+// v19.10: an order ticket that has waited over 60 s (nobody printed it yet) → the card shows «Tšekk ootab · Prindi uuesti».
+// Only job id, order id and number: no customer data.
+function pp19100_stuck(array $jobs,int $now): array {
+ $out=[];$wait=max(1,(int)(getenv('PP19100_WAIT_S')?:60)); // the env value is for the dev test server only
+ foreach($jobs as $j){
+  if(!in_array($j['state']??'',['queued','sent'],true)||!isset($j['details']))continue;
+  if(!in_array($j['kind']??'',['auto','manual','copy','retry'],true))continue;
+  if($now-max((int)($j['at']??0),(int)($j['again_at']??0))<$wait)continue;
+  $out[]=['job'=>(string)$j['id'],'order'=>(string)($j['order']??''),'number'=>(string)($j['number']??'')];
+ }
+ return array_slice($out,-30);
+}
 if($method==='GET'){
  $ag=is_array($state['agent'])?$state['agent']:null;
- pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'',
+ pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'stuck'=>pp19100_stuck($state['jobs'],$now),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'',
   'agent_seen_ago'=>pp1822_age($ag,$now),'agent_printer'=>$ag?(string)($ag['printer']??''):'','agent_error'=>$ag?(string)($ag['error']??''):'','agent_version'=>$ag?(string)($ag['ver']??''):'']);
 }
 $in=json_decode((string)file_get_contents('php://input'),true);
@@ -162,6 +174,20 @@ if($action==='attach'){
   pp1822_save($file,$state);pp1822_reply(200,['ok'=>true]);
  }
  pp1822_reply(404,['ok'=>false,'error'=>'not_found']);
+}
+// v19.10: «Prindi uuesti» on a waiting ticket: the same job goes back to the queue with fresh tries (no second ticket).
+// A job the Windows agent failed on stays for the Chrome kitchen page, as before.
+if($action==='again'){
+ $ids=$in['jobs']??null;
+ if(!is_array($ids)||!$ids||count($ids)>10)pp1822_reply(422,['ok'=>false,'error'=>'invalid_job']);
+ foreach($ids as $jid)if(!is_string($jid)||!preg_match('/^[a-f0-9]{16}$/D',$jid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_job']);
+ $n=0;
+ foreach($state['jobs'] as $i=>$j){
+  if(!in_array($j['id']??'',$ids,true)||!in_array($j['state']??'',['queued','sent'],true)||!isset($j['details']))continue;
+  $state['jobs'][$i]['state']='queued';$state['jobs'][$i]['tries']=0;$state['jobs'][$i]['again_at']=$now;unset($state['jobs'][$i]['sent_at']);$n++;
+ }
+ if($n)pp1822_save($file,$state);
+ pp1822_reply(200,['ok'=>true,'again'=>$n,'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);
 }
 if($action==='done'){
  $jid=$in['job']??'';
