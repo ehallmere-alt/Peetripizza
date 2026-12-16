@@ -183,20 +183,14 @@
    +'<span class="pp1870-count"><small>Kokku</small> <b>'+n+' toodet</b></span></div>'
    +'</li>';
  }
- function doneCol(){
-  const cols=document.querySelector('#ordersPage .columns');if(!cols)return null;
-  let col=$('pp19150-done');
-  if(!col){col=document.createElement('div');col.id='pp19150-done';col.className='ordercol pp19150-col-done';
-   col.innerHTML='<div class="section-head pp19150-head"><div><span class="section-tag">03 / ÜLE ANTUD</span><h2>Üle antud <span class="count" id="pp19150-count">0</span></h2></div></div>';}
-  if(col.parentElement!==cols)cols.append(col);
-  document.documentElement.classList.add('pp19150-cols');
-  return col;
- }
+ // 19.16 owner 17.12 «как было колонки, но переданные заказы — в 3 колонку»: two columns as before;
+ // the handed-over list stays the block under them (#pp157-ready-section), ready-but-not-handed wait in Valmistamisel.
  function ensureBox(){
-  let box=$('pp1868-month');const host=doneCol();if(!host)return null;
+  let box=$('pp1868-month');const host=$('pp157-ready-section');if(!host)return null;
   if(!box){box=document.createElement('section');box.id='pp1868-month';box.className='pp1868-month';box.setAttribute('aria-label','Üle antud tellimused, 31 päeva');
    box.addEventListener('toggle',onToggle,true);}
-  if(box.parentElement!==host)host.append(box);
+  if(box.parentElement!==host)host.prepend(box);
+  host.classList.add('pp1868-host');
   return box;
  }
  async function onToggle(e){
@@ -212,8 +206,7 @@
   queued=false;placeWaiting();const box=ensureBox();if(!box)return;
   const t=dayOf(Date.now()),rows=todayRows(),sum=rows.reduce((s,r)=>s+(Number(r.amount)||0),0);
   const older=(daysList[scope()]||[]).filter(x=>x.date!==t);
-  const cnt=$('pp19150-count');if(cnt&&cnt.textContent!==String(rows.length))cnt.textContent=String(rows.length);
-  let html='';
+  let html='<header class="pp1868-head"><strong>Valmis · üle antud</strong><small>viimased 31 päeva</small></header>';
   html+='<div class="pp1868-day pp1868-today"><div class="pp1868-dayhead"><b>Täna</b><span>'+rows.length+' tellimust · '+money(sum)+'</span></div>'
    +(rows.length?'<ul>'+rows.map(rowHtml).join('')+'</ul>':'<p class="pp1868-wait">Täna pole veel midagi üle antud.</p>')+'</div>';
   for(const day of older){
@@ -235,5 +228,5 @@
  window.addEventListener('pp150:live-synced',()=>{placeWaiting();schedule();});
  window.addEventListener('pp150:live-stopped',()=>{lastHtml='';schedule();});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{placeWaiting();init();});else{placeWaiting();init();}
- window.PP1868Valmis={version:'19.15.0',render:()=>{lastHtml='';schedule();}};
+ window.PP1868Valmis={version:'19.16.0',render:()=>{lastHtml='';schedule();}};
 })();

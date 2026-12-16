@@ -1,26 +1,5 @@
-/* Peetri Pizza 19.15 — owner 17.12: three columns on the kitchen screen.
- * 1 Uued · 2 Valmistamisel + ready cards waiting for Üle antud (yellow frame, valmis-v1868.css) · 3 Üle antud (31 days).
- * Only the layout. The old «Kolmas veerg» tablet option (ops-v1763) is hidden, not removed. No animation. */
-html.pp19150-cols body #ordersPage#ordersPage .columns.columns{width:auto!important;max-width:none!important;transform:none!important;transition:none!important}
-@media (min-width:1000px){
- html.pp19150-cols body #ordersPage#ordersPage .columns.columns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:start!important}
-}
-@media (min-width:761px) and (max-width:999px){
- html.pp19150-cols body #ordersPage#ordersPage .columns.columns > .pp19150-col-done{grid-column:1/-1!important}
-}
-html.pp19150-cols body #pp157-columns-mount{overflow-x:visible!important}
-/* the old «Kolmas veerg» option and its swipe button would make a fourth column */
-html.pp19150-cols body #ordersPage#ordersPage .columns > .pp1763-col-ready,
-html.pp19150-cols #pp1763-edge,html.pp19150-cols #pp1763-row,
-html.pp19150-cols body #ordersPage .pp109-mobile-tabs .pp1763-tab{display:none!important}
-html.pp19150-cols body #ordersPage .pp109-mobile-tabs.pp1763-3{grid-template-columns:1fr 1fr!important}
-/* the block under the columns is empty now (its hidden parts stay in the DOM) */
-html.pp19150-cols body #ordersPage#ordersPage #pp157-ready-section:not(:has(> #pp1711-pickup)):not(:has(> #pp1868-month)){display:none!important}
-/* column 2: ready cards one per row, like the cooking cards above them */
-html.pp19150-cols body #ordersPage#ordersPage .pp1723-col-work #pp1711-pickup.pp1868-in-work{grid-template-columns:minmax(0,1fr)!important}
-/* column 3: the same full cards as before (18.70 / 18.88), one per row */
-html body #ordersPage .pp19150-col-done{min-width:0}
-html body #ordersPage#ordersPage .pp19150-col-done .pp1868-month{margin:0!important}
-/* the four times/total of a card do not fit one line in a third of the screen: two per line */
-html body #ordersPage#ordersPage#ordersPage .pp19150-col-done .pp1870-card .pp1888-foot{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:6px!important}
-html body #ordersPage#ordersPage#ordersPage .pp19150-col-done .pp1870-card .pp1888-foot .pp1870-count{text-align:left;align-items:flex-start}
+/* Peetri Pizza 19.15 → 19.16 — owner 17.12: «как было колонки, но переданные заказы убирать в 3 колонку,
+ * если их ещё не передали — остаются во 2 колонке». Two columns as before (Uued · Valmistamisel); a ready order waits for
+ * Üle antud in Valmistamisel under the cooking ones (yellow frame, valmis-v1868.css); handed over → the Valmis · üle antud
+ * block under the columns. Only this rule is left from the 19.15 three-column layout. No animation. */
+html body #ordersPage#ordersPage .pp1723-col-work #pp1711-pickup.pp1868-in-work{grid-template-columns:minmax(0,1fr)!important}

@@ -1090,34 +1090,28 @@ await test('v19.15: ready order waits in Valmistamisel under the cooking ones (w
  assert(/RULL/.test(r.copyChip),'ready card has no RULL chip');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.15: three columns — Uued · Valmistamisel (+ ready waiting) · Üle antud; Üle antud moves the order to column 3',async()=>{
+await test('v19.16: two columns as before; a ready order waits in Valmistamisel, Üle antud moves it to the Valmis · üle antud block under the columns',async()=>{
  const p=await page(browser,{viewport:{width:1280,height:800}});
  await p.addInitScript(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');const t=Date.now();
-  localStorage.setItem('pp1763-valmis','col'); // the old «Kolmas veerg» option must not add a fourth column
   localStorage.setItem('pp-demo-showcase-v1901',JSON.stringify([
    {id:'demo-501',number:'261217-1',status:'new',customerName:'Uus Klient',items:[['Margherita (large) — Põhi: thin',1]],amount:12,created:t-60000,minutes:20,serving:'takeAway',payment:'online'},
    {id:'demo-502',number:'261217-2',status:'active',customerName:'Teeb Klient',items:[['Hawaii (large) — Põhi: thin',1]],amount:13,created:t-5*60000,minutes:20,serving:'takeAway',payment:'online'},
    {id:'demo-503',number:'261217-3',status:'done',customerName:'Ootab Klient',items:[['Romana (large) — Põhi: thick',1]],amount:14,created:t-20*60000,completed:t-3*60000,minutes:20,serving:'takeAway',payment:'online'}]))});
  await p.goto(url);await p.waitForTimeout(2500);await p.click('#shift-later').catch(()=>{});
  const geo=()=>p.evaluate(()=>{const cols=[...document.querySelector('#ordersPage .columns').children].filter(e=>e.getClientRects().length);
-  const box=document.getElementById('pp1711-pickup');const r=e=>e.getBoundingClientRect();
-  return {n:cols.length,third:cols[2]?.id||'',sameRow:cols.length===3&&Math.abs(r(cols[0]).top-r(cols[2]).top)<4&&r(cols[2]).left>r(cols[1]).right-1,
-   inWork:!!box&&!!box.closest('.pp1723-col-work')&&box.previousElementSibling?.id==='activeOrders',
+  const box=document.getElementById('pp1711-pickup');const month=document.getElementById('pp1868-month');
+  return {n:cols.length,inWork:!!box&&!!box.closest('.pp1723-col-work')&&box.previousElementSibling?.id==='activeOrders',
    waiting:[...document.querySelectorAll('#pp1711-pickup .pp1711-copy:not([data-pp18581-handed])')].filter(c=>c.getClientRects().length).map(c=>/Ootab/.test(c.textContent)),
-   month:!!document.querySelector('#pp19150-done #pp1868-month'),below:!!document.getElementById('pp157-ready-section')?.getClientRects().length,
-   edge:!!document.getElementById('pp1763-edge')?.getClientRects().length,
-   done:document.querySelector('#pp19150-done')?.innerText.replace(/\s+/g,' ')||'',count:document.getElementById('pp19150-count')?.textContent};});
+   below:!!month&&!!month.closest('#pp157-ready-section')&&!!month.getClientRects().length&&month.getBoundingClientRect().top>=cols[0].getBoundingClientRect().bottom-1,
+   done:month?.innerText.replace(/\s+/g,' ')||''};});
  let g=await geo();
- assert(g.n===3&&g.third==='pp19150-done'&&g.sameRow,'not three columns in a row: '+JSON.stringify(g));
+ assert(g.n===2,'not two columns: '+JSON.stringify(g));
  assert(g.inWork&&g.waiting.length===1&&g.waiting[0],'ready card does not wait in Valmistamisel: '+JSON.stringify(g));
- assert(g.month&&!g.below&&!g.edge,'Üle antud list not in column 3 / old block or swipe button visible: '+JSON.stringify(g));
+ assert(g.below,'Valmis · üle antud is not the block under the columns: '+JSON.stringify(g));
  await p.locator('#pp1711-pickup .pp1711-copy button.pp154-handover').first().click();await p.waitForTimeout(1500);
  g=await geo();
- assert(!g.waiting.length&&/Ootab Klient/.test(g.done)&&g.count==='1','handed order did not move to column 3: '+JSON.stringify(g));
- const p2=await page(browser,{viewport:{width:900,height:900}});await p2.goto(url);await p2.waitForTimeout(2000);
- const w=await p2.evaluate(()=>{const c=document.getElementById('pp19150-done');const n=document.querySelector('.pp1723-col-new');return !!c&&c.getBoundingClientRect().top>=n.getBoundingClientRect().bottom-1;});
- assert(w,'on a narrow tablet column 3 is not under the others');
- assert(!p.errors.length&&!p2.errors.length,[...p.errors,...p2.errors].join(' | '));await p.ctx.close();await p2.ctx.close();
+ assert(!g.waiting.length&&/Ootab Klient/.test(g.done),'handed order did not move to Valmis · üle antud: '+JSON.stringify(g));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.76: order handed over in the Peetri panel (site status completed) is marked Üle antud here once, nothing goes back to the site',async()=>{
  const p=await page(browser);const posts=[];const gw=[];

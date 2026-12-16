@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.16.0 — 2026-12-17 (кухня: снова две колонки, отданные — вниз)
+Owner 17.12 about 19.15: «как было колонки, но переданные заказы убирать уже в 3 колонку (если их ещё не передали, то они остаются в 2 колонке)».
+- Two columns again, full width as before 19.15: Uued tellimused · Valmistamisel. The third column «Üle antud» is gone.
+- Kept from 19.15: a ready order waits for Üle antud in Valmistamisel under the cooking ones (yellow frame «VALMIS · OOTAB KLIENTI VÕI KULLERIT»).
+- After Üle antud the order goes to the «Valmis · üle antud» block under the columns (31 days, full cards), as before 19.15.
+- Changed: assets/valmis-v1868.js (ensureBox back to #pp157-ready-section, header back), assets/cols-v19150.css (one rule left), dashboard.php (?v). The old «Kolmas veerg» option (ops-v1763) is no longer hidden. Printing, LIVE, timers, Ooteaeg, site statuses untouched.
+- Tests: tests/browser/run-tests.js — the v19.15 three-column test replaced by «v19.16: two columns…». Not run (owner: tests later).
+
 ## 19.15.0 — 2026-12-17 (кухня: три колонки)
 Owner 17.12 «первый столбец новые заказы, второй готовящиеся и ждущие отдачи, как только нажали отдали — уходит в 3 столбик» → plan → «Го».
 - Kitchen screen in three columns: 1 Uued tellimused · 2 Valmistamisel · 3 Üle antud. 1000 px and wider side by side, the same width; 761–999 px the third goes under the two; phone — under each other as before.
