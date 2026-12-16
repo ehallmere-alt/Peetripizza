@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.12.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.14.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '16c794b2491eab131157045eed9743f001f23a2866f7ba139bc9153eccfd5c49',
+    'CHANGELOG.md' => '24eaccd9f27af14f943d63784915d351500ac70b2cfdd61923bfa56de19e5a62',
     'CLAUDE-HANDOFF.md' => '433eac8c133cecbab1d4a52fd80143b2c8ed0993e095f4bedbc13c61276c7759',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -180,6 +180,7 @@ return [
     'assets/juhend-v1846.css' => '6c624ad4a275071a9300373b866b7475c48f56490dfcea482ce80e716918cd4e',
     'assets/juhend-v1846.js' => '1d9ea59c1d073bc203d57638e42a9802d818fc13ef09733ad3e6b1038c6c3369',
     'assets/juhend-v1847.css' => '1d654ab54dacea2e4c3346bfb9bf86c349a38ab29d828bee425bf83ae0db1cef',
+    'assets/juhend-v19140.css' => 'f16c80b98670f329fb677790c8bbaad5d3ec760720dde8895fb0d19e586eae3a',
     'assets/kitchen-design-switch-v1799.js' => '01d5305dbbdf49c9612439981fb0353d1331bc02c245b8ae82cc1bc43aac4e7c',
     'assets/kitchen-design-two-v1799.css' => '7ce6fb29bacecbeb444f4bf34141fe99029d6958e08ef872bedd42aece707dc9',
     'assets/kitchen-msg-v1881.css' => 'f81951465385889a1d06e487b2c1f62f0f2ec4d4823d2beb945772566185406b',
@@ -504,14 +505,14 @@ return [
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'f25108db330c5fecb6e5775125ecf3e0e931c278d00e97d0dc22256b176661b0',
+    'dashboard.php' => 'a4d321165df28d6a034134a72bc8233167f6ff94c5ffa1d715ac2f11f6b62158',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',
     'index.php' => '0cb1324c13ab61965d3ef61234a8740b0fb3ee36a0cf84db2c399edb95cfa45f',
-    'juhend-pappa-v1862.php' => '809239567eb51ce677431ff691615fb43611d6f9c67dc9d0db944368185cfcf8',
-    'juhend-text-v1846.php' => '6dc49513445afcba9a9646b0cc45a8eb1f82645ca5945439eefaad6fad1383b7',
-    'juhend.php' => 'a89be595529535c0804ace6f9610842964276757aa5b2246271efdd0c58a5bc7',
+    'juhend-pappa-v1862.php' => '4f569d3d5cc7f12c9dc2697e453df5139eaeb8f83ea9b20a01f3b772ff5df59b',
+    'juhend-text-v1846.php' => '6760824dd049b94caee9e4a1ea1d77fa1285d2a19dca4e6efa78f80b69463b8c',
+    'juhend.php' => 'a966b3e83754d3c3ccabdd60418843d31f7b64f2a1c0543ca17f680d805f6a3b',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'omanik.php' => 'dd365a65d9cb1134576d29bda215a0a21c57afe08e5b39115b7f33a0ad9e9e16',

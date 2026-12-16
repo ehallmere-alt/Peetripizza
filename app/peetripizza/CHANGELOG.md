@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.14.0 — 2026-12-16 (Köögi juhend в порядке)
+Owner 16.12 «Приведи Köögi juhend в порядок, чтобы всё было и понятно». Base: 19.12.0 (19.13.0 = PR #168, Robinsoni OS). Only the sheet changed; kitchen screen, LIVE, orders, printing, dough untouched.
+- Steps 3–4 follow the board since 18.76/18.68: «Ootab üleandmist» (Üle antud / Kullerile antud) and «Üle antud · 31 päeva» with ↶ Tagasi 10 s. «DEMO» → OFFLINE / LIVE. Login: the tablet remembers it (19.9), «Ühendan… / Sessioon aegus» = wait, do not press Logi välja.
+- New boxes: «Ülemine riba» (☰, Ooteaeg 15–60 / AUTO, Kodulehel KINNI, OFFLINE/LIVE, Statistika) and «Erijuhud» (Ettetellimus, Kuller, Keeldu tellimusest, Omanikult: Selge / Tehtud / Hiljem).
+- Card legend: KAASA / KULLERIGA, KASTMED · JOOGID, KLIENDI MÄRKUS, Wolt times, ★, «Tšekk ootab · Prindi uuesti». RULL / TASKU / PASTA labels. Menu: Tooted (two taps → OTSAS), Statistika (Prindi päeva kokkuvõte), Taigna tellimine, Boonused QR (18.99 flow), Seaded.
+- «Kui midagi on valesti» shorter (4 rows) with a link to abi.php; the footnote one line. Pappa: brand words swapped in every text («ametlik paneel»). ET / RU / EN.
+- Prints on two A4 pages (was one). Files: juhend.php, juhend-text-v1846.php, juhend-pappa-v1862.php, new assets/juhend-v19140.css. Tests: tests/api/v1847.py juhend checks extended.
+
 ## 19.12.0 — 2026-12-16 (Robinsoni OS: Kuller ootab)
 Owner 16.12 «Новое, старое не предлагай» → picked 3 of six.
 - Täna, under «Pitseeriad kõrvuti»: a closed fold «Kuller ootab» (7 päeva). One row per pizzeria with courier orders: Kulleri tellimusi · Tavaliselt ootab (median minutes from Valmis to Üle antud) · Üle 15 min. The pizzeria with the longest wait gets the red mark (only when two or more have data). No courier orders → no fold.

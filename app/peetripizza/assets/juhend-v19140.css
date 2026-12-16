@@ -1,0 +1,17 @@
+/* Peetri Pizza v19.14 — Köögi juhend in order (owner 16.12 «чтобы всё было и понятно»).
+   Brown RULL / TASKU / PASTA labels as on the card, blue KULLERIGA, the «Ülemine riba» and «Erijuhud» boxes,
+   link to «Kui midagi ei tööta». In print the sheet takes two A4 pages; no box is cut in half. */
+.pp1847-c.r{background:#8a4a1c;color:#fff}
+.k.blue{color:#1f56b8}
+.pp19140-top dt .k{display:inline-block;padding:2px 8px;border-radius:8px;background:#fff;border:1px solid var(--line,#dfe7e2);font-size:13px}
+.pp19140-top dt .minus{border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800}
+.legend.menu dt{font-weight:800}
+.pp19140-more{margin:10px 0 0;font-size:15px}
+.pp19140-more a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.pp1847-chiplist{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media print{
+ html body .pp19140-top dt .k,html body .pp19140-top dt .minus{font-size:9.5px;padding:0 5px;border-radius:5px}
+ html body .pp19140-more{margin-top:4px;font-size:10px}
+ html body .pp1847-c.r{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html body .pp1847-chips{break-inside:avoid}
+}
