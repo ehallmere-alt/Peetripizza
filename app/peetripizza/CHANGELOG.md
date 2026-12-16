@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.15.0 — 2026-12-17 (кухня: три колонки)
+Owner 17.12 «первый столбец новые заказы, второй готовящиеся и ждущие отдачи, как только нажали отдали — уходит в 3 столбик» → plan → «Го».
+- Kitchen screen in three columns: 1 Uued tellimused · 2 Valmistamisel · 3 Üle antud. 1000 px and wider side by side, the same width; 761–999 px the third goes under the two; phone — under each other as before.
+- Column 2: a ready order no longer moves to the block under the columns. It waits for Üle antud in Valmistamisel under the cooking ones, in the yellow frame «VALMIS · OOTAB KLIENTI VÕI KULLERIT» (the 18.68 place, valmis-v1868.js placeWaiting). Üle antud forwards to the real card as before (ops-v1711).
+- Column 3 «Üle antud N» (today's count): the 31-day list (#pp1868-month) moved here from the block under the columns. Today open, older days folded, the same full cards as before (owner 17.12: «3 колонка с полными карточками»), one per row.
+- The block under the columns (#pp157-ready-section) is hidden when empty, its hidden parts stay in the DOM. The old tablet option «Valmis tellimused: All / Kolmas veerg» (ops-v1763) and its swipe button are hidden, not removed (they would add a fourth column).
+- New: assets/cols-v19150.css. Changed: assets/valmis-v1868.js (placeWaiting, ensureBox → third column), dashboard.php (+1 link, ?v). Buttons, printing, LIVE, timers, Ooteaeg, site statuses untouched. Nothing new goes to peetripizza.ee.
+- Köögi juhend (19.14) still describes the board before this (ready orders in «Ootab üleandmist» under the columns) — update it next.
+- Tests: tests/browser/run-tests.js — new «v19.15: three columns», 18.76 test now expects the ready card in Valmistamisel.
+
 ## 19.14.0 — 2026-12-16 (Köögi juhend в порядке)
 Owner 16.12 «Приведи Köögi juhend в порядок, чтобы всё было и понятно». Base: 19.13.0. Only the sheet changed; kitchen screen, LIVE, orders, printing, dough untouched.
 - Steps 3–4 follow the board since 18.76/18.68: «Ootab üleandmist» (Üle antud / Kullerile antud) and «Üle antud · 31 päeva» with ↶ Tagasi 10 s. «DEMO» → OFFLINE / LIVE. Login: the tablet remembers it (19.9), «Ühendan… / Sessioon aegus» = wait, do not press Logi välja.

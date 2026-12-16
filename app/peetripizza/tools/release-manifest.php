@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.14.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.15.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'f0321443d963be6f28d5a7fc1326b3f2f2ef5103ed43e1cb6838294ab9c15d8e',
+    'CHANGELOG.md' => '0b0142e2ac1857583201ae0aef84bfc28efcba0b61d4c0f65b994f74fd7aa1c5',
     'CLAUDE-HANDOFF.md' => '433eac8c133cecbab1d4a52fd80143b2c8ed0993e095f4bedbc13c61276c7759',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -109,6 +109,7 @@ return [
     'assets/card-v1870.js' => 'e67f0fe7df5d4e5938c74432651bc8f1d0b2d0c883f32e18cfb433e0b96e4470',
     'assets/check-v1749.css' => '8f0ef2788b75e4dc11d92b5223231415e5307757f156ff78cba45e81969a7633',
     'assets/check-v1749.js' => '2a71d25e904a281d58279bd0758451b94e70ebbb361bae260f534ed992ba2429',
+    'assets/cols-v19150.css' => '099be143f51f420a66e37590d7548ff0bb06672f64af78475afb8bdf719d1b78',
     'assets/day-summary-v18470.js' => '87ee5fd53bd322e5053be7f0209ae90bc7967155f41d359c8d71601f79083a44',
     'assets/decline-v1860.css' => '051952dfd819a0efd098ab23f5486d98030023db070fe9e4b581bcc8928bd1f0',
     'assets/decline-v1860.js' => '59a009981dda7b5c03ab1623802405915228523e937aa5a01f40c721ca4598de',
@@ -464,7 +465,7 @@ return [
     'assets/valmis-v134.js' => 'fb6296506ef9c5bacc2ab77a7dabf2089a064491b27b835fbfb2d71c0a111258',
     'assets/valmis-v18581.css' => '9ddc9a3185c32c7a85b9f1729dd37755b4cfd43b47729515d1f20b7b31ef86d6',
     'assets/valmis-v1868.css' => '600cb7e961c84c08f706f8d5d5500aee2b842ad7983a39a97e0cce686a79725f',
-    'assets/valmis-v1868.js' => '6d62fe52237f98dc41846de6237456a31d3f7afd7d69daec5b5d9986e52cfc11',
+    'assets/valmis-v1868.js' => '4883d29ff15355e3e1bd4c40fb23941f4ab68580aa69ebe3e04abb62b24726b2',
     'assets/valmis-v1870.css' => '1e243434bf0ecc13d07a435d046e4b44d8de888cfadf74a15be5914f14053f00',
     'assets/valmis-v1872.css' => '62a5b0598e1ef0d20bc3c882b39011187dbba3387d97e5125c38fd529a0182c0',
     'assets/valmis-v1876.css' => 'd148a03721b57ea11df6f96d75e5ab1c05265d5de151fb95f23b8f3b9329b547',
@@ -508,7 +509,7 @@ return [
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'a4d321165df28d6a034134a72bc8233167f6ff94c5ffa1d715ac2f11f6b62158',
+    'dashboard.php' => '923e30a96a61bdac15d59f9fed12b453406e08468f2996070b3e5dcac5dbfaf4',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',
