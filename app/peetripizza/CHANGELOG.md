@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.17.0 — 2026-12-17 (Robinsoni OS: Täna — вчера у каждой точки)
+Owner 17.12 (screenshot of Täna → Pitseeriad) «уберем 1 tahvlit 2-st võrgus, и добавим чтобы видно было сколько вчера».
+- Täna, pizzeria rows: the yellow «N tahvlit M-st võrgus» chip is gone (the tablet count stays in Pitseeriad and on the pizzeria page).
+- Under today's sum and «N tell.» a small grey «eile X €» (yesterday's money of that pizzeria, always shown, also 0 €).
+- Files: omanik.php, assets/os-v19130.css (+1 rule, ?v=19.17.0). Kitchen screen, LIVE, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- Tests: tests/api/v19130.py — row expects «eile» and no «tahvlit».
+
 ## 19.16.0 — 2026-12-17 (кухня: снова две колонки, отданные — вниз)
 Owner 17.12 about 19.15: «как было колонки, но переданные заказы убирать уже в 3 колонку (если их ещё не передали, то они остаются в 2 колонке)».
 - Two columns again, full width as before 19.15: Uued tellimused · Valmistamisel. The third column «Üle antud» is gone.
