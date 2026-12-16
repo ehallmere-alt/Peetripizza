@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.12.0 — 2026-12-16 (Robinsoni OS: Kuller ootab)
+Owner 16.12 «Новое, старое не предлагай» → picked 3 of six.
+- Täna, under «Pitseeriad kõrvuti»: a closed fold «Kuller ootab» (7 päeva). One row per pizzeria with courier orders: Kulleri tellimusi · Tavaliselt ootab (median minutes from Valmis to Üle antud) · Üle 15 min. The pizzeria with the longest wait gets the red mark (only when two or more have data). No courier orders → no fold.
+- Read only, from files the kitchens already keep 31 days: private_data/handed-<id>.json (ready_at, handed_at, serving) and pickup-<id>.json (who pressed Üle antud). Left out: automatic handovers («Peetri paneel», «Automaatselt»: their time is the ready time), waits under 0 or over 120 min (forgotten button). No customer data read out, nothing stored, nothing sent to peetripizza.ee.
+- New: auth/os-courier-v19120.php. Changed: omanik.php (+3 lines). Kitchen screen, LIVE, orders, printing, dough untouched.
+- Tests: tests/api/v19120.py (mock data only), in run-all.
+
 ## 19.11.0 — 2026-12-16 (Robinsoni OS: Muudatused, Lülitid kõrvuti, Seaded короче)
 Owner 16.12 «Еще предложишь по админке» → picked 1 and 2 of six; from the next six «6» (Seaded shorter, chosen on the card).
 - 1 Muudatused: who changed what, and when, kept 31 days (last 1500 lines) in private_data/os-log-v19100.json (auth/os-log-v19100.php). Logged: every site switch (pp1843_set_switch, only when the value really changes; from the OS = «omanik», from the kitchen = «köök»), brand, name, hide/show/add, Lahtiolekuaeg, OS KINNI / Ava / Ooteaeg, kitchen KINNI / avatud toggle (api/site-control-v1884.php, only after the site said yes), switches copied, Juhataja added / removed (name only). No customer data, passwords or tokens. A failed log write never stops the change.

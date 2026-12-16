@@ -53,6 +53,7 @@ require_once __DIR__.'/auth/os-v1941.php'; // v19.4.1: dough ordered on the Peet
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
 require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
+require_once __DIR__.'/auth/os-courier-v19120.php'; // v19.12: Kuller ootab (Täna)
 $GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
@@ -505,6 +506,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <p class="note"><?= $c7?'▲▼ võrreldes eelmise 7 päevaga.':'▲▼ võrreldes eelmise '.$e($wdGen).'ga sama kellaajani.' ?> Hinne: viimased 7 päeva.</p>
   </details>
   <?php endif; ?>
+
+  <?php // v19.12 owner 16.12 (pick 3): how long a ready pizza waits for the courier, per pizzeria, 7 days (read only)
+   echo pp19120_panel($ids,$nowT,$nameOf,$brandChip); ?>
 
   <?php // v19.4.1 owner 15.12: the «N halb hinne →» line on Täna removed (bad reviews stay in Aruanne → Klientide hinded) ?>
 
