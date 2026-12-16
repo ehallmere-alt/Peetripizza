@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.13.0 — 2026-12-16 (Robinsoni OS: Täna pizzeria rows, Tühistatud shorter)
+Owner 16.12 «Сделаем тут красиво, текст выровняем, лишнюю инфу уберем, и где маленькие графики у каждой точки» (plan of six → «Делаем»), «Tühistatud tellimused компактнее», «Это вообще уберем».
+- Täna → pizzeria rows: a working pizzeria shows only a green dot after the name («Töötab» / «Töötab · andmed kodulehelt» gone; problem text stays: Tahvel pole võrgus …). Stars small under the name, no chip. «N toodet otsas» removed from the rows (it is in Tooted). «eile X €» removed. Right column one width on every row: sum, then «▲ % · N tell.» in one line. A small bar chart of the last 7 days' money (today in the brand colour, Pappa red) instead of today's hourly line, also on the phone. Red chips (Kodulehel kinni, Printer ei vasta …) unchanged, one line under the name.
+- Aruanne → Tühistatud tellimused: one line «N tühistatud · € · % tellimustest (· N köök keeldus)» instead of four tiles; per-pizzeria lines only when they add something (2+ pizzerias and more cancels than pizzerias); one order = name + sum, below small date · #number · Saidil / Köök keeldus.
+- Aruanne → «Millal klient tellida ei saanud» removed (the site samples are still recorded by api/site-status.php, nothing deleted).
+- New: auth/os-points-v19130.php, assets/os-v19130.css. Changed: omanik.php. Kitchen screen, LIVE, orders, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- Tests: tests/api/v19130.py (mock data only), in run-all; tests/api/v1901.py checks the green-dot row instead of the removed text.
+
 ## 19.12.0 — 2026-12-16 (Robinsoni OS: Kuller ootab)
 Owner 16.12 «Новое, старое не предлагай» → picked 3 of six.
 - Täna, under «Pitseeriad kõrvuti»: a closed fold «Kuller ootab» (7 päeva). One row per pizzeria with courier orders: Kulleri tellimusi · Tavaliselt ootab (median minutes from Valmis to Üle antud) · Üle 15 min. The pizzeria with the longest wait gets the red mark (only when two or more have data). No courier orders → no fold.
