@@ -7,8 +7,16 @@ Owner 17.12 «первый столбец новые заказы, второй 
 - Column 3 «Üle antud N» (today's count): the 31-day list (#pp1868-month) moved here from the block under the columns. Today open, older days folded, the same full cards as before (owner 17.12: «3 колонка с полными карточками»), one per row.
 - The block under the columns (#pp157-ready-section) is hidden when empty, its hidden parts stay in the DOM. The old tablet option «Valmis tellimused: All / Kolmas veerg» (ops-v1763) and its swipe button are hidden, not removed (they would add a fourth column).
 - New: assets/cols-v19150.css. Changed: assets/valmis-v1868.js (placeWaiting, ensureBox → third column), dashboard.php (+1 link, ?v). Buttons, printing, LIVE, timers, Ooteaeg, site statuses untouched. Nothing new goes to peetripizza.ee.
-- Köögi juhend (PR 169) describes the old two columns + Valmis block — update it after this.
+- Köögi juhend (19.14) still describes the board before this (ready orders in «Ootab üleandmist» under the columns) — update it next.
 - Tests: tests/browser/run-tests.js — new «v19.15: three columns», 18.76 test now expects the ready card in Valmistamisel.
+
+## 19.14.0 — 2026-12-16 (Köögi juhend в порядке)
+Owner 16.12 «Приведи Köögi juhend в порядок, чтобы всё было и понятно». Base: 19.13.0. Only the sheet changed; kitchen screen, LIVE, orders, printing, dough untouched.
+- Steps 3–4 follow the board since 18.76/18.68: «Ootab üleandmist» (Üle antud / Kullerile antud) and «Üle antud · 31 päeva» with ↶ Tagasi 10 s. «DEMO» → OFFLINE / LIVE. Login: the tablet remembers it (19.9), «Ühendan… / Sessioon aegus» = wait, do not press Logi välja.
+- New boxes: «Ülemine riba» (☰, Ooteaeg 15–60 / AUTO, Kodulehel KINNI, OFFLINE/LIVE, Statistika) and «Erijuhud» (Ettetellimus, Kuller, Keeldu tellimusest, Omanikult: Selge / Tehtud / Hiljem).
+- Card legend: KAASA / KULLERIGA, KASTMED · JOOGID, KLIENDI MÄRKUS, Wolt times, ★, «Tšekk ootab · Prindi uuesti». RULL / TASKU / PASTA labels. Menu: Tooted (two taps → OTSAS), Statistika (Prindi päeva kokkuvõte), Taigna tellimine, Boonused QR (18.99 flow), Seaded.
+- «Kui midagi on valesti» shorter (4 rows) with a link to abi.php; the footnote one line. Pappa: brand words swapped in every text («ametlik paneel»). ET / RU / EN.
+- Prints on two A4 pages (was one). Files: juhend.php, juhend-text-v1846.php, juhend-pappa-v1862.php, new assets/juhend-v19140.css. Tests: tests/api/v1847.py juhend checks extended.
 
 ## 19.13.0 — 2026-12-16 (Robinsoni OS: Täna pizzeria rows, Tühistatud shorter)
 Owner 16.12 «Сделаем тут красиво, текст выровняем, лишнюю инфу уберем, и где маленькие графики у каждой точки» (plan of six → «Делаем»), «Tühistatud tellimused компактнее», «Это вообще уберем».
