@@ -1,0 +1,28 @@
+/* 19.10 Robinsoni OS → Pitseeriad: «Lülitid kõrvuti» (every site switch of every pizzeria in one table) and «Muudatused» (who changed what). Closed by default. No animation. */
+.os93 .t19100{display:grid;gap:8px;margin:0 0 14px}
+.os93 .t19100>details{background:#f5f8f6;border:1px solid #e6ece8;border-radius:16px;padding:0 14px}
+.os93 .t19100>details>summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:750;font-size:15px;color:#14352a}
+.os93 .t19100>details>summary::-webkit-details-marker{display:none}
+.os93 .t19100>details>summary::after{content:"";float:right;width:9px;height:9px;margin-top:4px;border-right:2px solid #8a9a90;border-bottom:2px solid #8a9a90;transform:rotate(45deg)}
+.os93 .t19100>details[open]>summary::after{transform:rotate(-135deg);margin-top:8px}
+.os93 .sc19100{overflow-x:auto;margin:0 -14px 12px;padding:0 14px;-webkit-overflow-scrolling:touch}
+.os93 .sc19100 table{border-collapse:collapse;font-size:13px;min-width:100%}
+.os93 .sc19100 th,.os93 .sc19100 td{display:table-cell;padding:7px 8px;border-bottom:1px solid #e6ece8;text-align:center;white-space:nowrap}
+.os93 .sc19100 thead th{font-size:11px;font-weight:700;color:#5d6e64;white-space:normal;min-width:62px;line-height:1.2;vertical-align:bottom}
+.os93 .sc19100 tbody th{text-align:left;font-weight:700;position:sticky;left:0;background:#f5f8f6;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.os93 .sc19100 thead th:first-child{text-align:left;position:sticky;left:0;background:#f5f8f6}
+.os93 .sc19100 tbody th a{color:#14352a;text-decoration:none}
+.os93 .sc19100 td.y19100{color:#17643d;font-size:16px;font-weight:800}
+.os93 .sc19100 td.n19100{color:#b5c0b9}
+.os93 .mu19100 ul{list-style:none;margin:0 0 12px;padding:0}
+.os93 .mu19100 li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid #e6ece8;font-size:13px}
+.os93 .mu19100 li:last-child{border-bottom:0}
+.os93 .mu19100 li .t{color:#5d6e64;font-variant-numeric:tabular-nums}
+.os93 .mu19100 li small{color:#5d6e64;font-size:12px}
+.os93 .mu19100.own{margin-top:12px}
+.os93 .mu19100.own h4{margin:0 0 4px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#5d6e64}
+/* 19.10 (6) Seaded: four folds (Köögile, Kontaktid ja juhatajad, Lisa pitseeriad, Süsteem); blocks inside a fold are flat, no box in a box */
+.os93 details.g19100 .panel,.os93 details.g19100 .sub19100{background:none;border:0;box-shadow:none;padding:0;margin:0}
+.os93 details.g19100 .sub19100+.sub19100,.os93 details.g19100 .sub19100+.grid2{margin-top:18px;padding-top:16px;border-top:1px solid #e6ece8}
+.os93 details.g19100 .sub19100>header h2,.os93 details.g19100 .grid2 header h2{font-size:15px}
+.os93 details.g19100 .grid2{gap:18px}

@@ -52,6 +52,8 @@ require_once __DIR__.'/auth/os-v1900.php'; // v19.0: luxe look, Bränd tab
 require_once __DIR__.'/auth/os-v1941.php'; // v19.4.1: dough ordered on the Peetri site, per pizzeria
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
+require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
+$GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
 header('Content-Type: text/html; charset=utf-8');
@@ -131,6 +133,10 @@ if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='r70'){
         elseif($w==='test')$code=pp1970_test($id)?'r70test':'';
         elseif($w==='phone')$code=pp1970_phone_save($id,(string)($_POST['phone']??''))?'r70phone':'';
         elseif($w==='task'){$txt=(string)($_POST['text']??'');$code=trim($txt)===''?'taskbad':(pp1881m_task_add($txt,'',[$id])?'r70task':'');}
+        // v19.10: Muudatused
+        if($code==='r70close')pp19100_log($id,'close',substr($w,5)==='30'?'30':(substr($w,5)==='60'?'60':'day'));
+        elseif($code==='r70open')pp19100_log($id,'open');
+        elseif($code==='r70wait')pp19100_log($id,'wait',(string)(int)($_POST['m']??0));
     }
     header('Location: ./?v=kohad'.($id>0?'&open='.$id:'').($code!==''?'&ok='.$code:'').($id>0?'#k'.$id:''),true,303);exit;
 }
@@ -142,21 +148,23 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='add-many'){
     if($pick){$o=pp1847_overrides();$br=(array)($_POST['brand']??[]);
         foreach($pick as $id){$o['hidden']=array_values(array_diff($o['hidden'],[$id]));if(!in_array($id,$o['added'],true))$o['added'][]=$id;
             $b=(string)($br[$id]??'peetri');$o['brands'][$id]=$b==='pappa'?'pappa':'peetri';}
-        $code=pp1847_save_overrides($o)?'many':'';}
+        $code=pp1847_save_overrides($o)?'many':'';
+        if($code==='many')foreach($pick as $id)pp19100_log($id,'add');}
     header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#lisa',true,303);exit;
 }
 // v19.2.1: owner's Pappa list → one tap marks the suggested pizzerias as Pappa Pizza (only ids the form showed, only peetri → pappa)
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='pappa-guess'){
     $o=pp1847_overrides();$n21=0;
-    foreach(array_slice(array_map('intval',(array)($_POST['ids']??[])),0,100) as $id)if($id>0&&($o['brands'][$id]??'peetri')!=='pappa'){$o['brands'][$id]='pappa';$n21++;}
+    $ch21=[];foreach(array_slice(array_map('intval',(array)($_POST['ids']??[])),0,100) as $id)if($id>0&&($o['brands'][$id]??'peetri')!=='pappa'){$o['brands'][$id]='pappa';$n21++;$ch21[]=$id;}
     $code=$n21&&pp1847_save_overrides($o)?'brand':'';
+    if($code==='brand')foreach($ch21 as $id)pp19100_log($id,'brand','pappa');
     header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:''),true,303);exit;
 }
 // v18.71 (2): one pizzeria's site switches to all others (never Wolt kuller). v18.79: month goal removed (owner).
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='copy-switches'){
     $id=(int)($_POST['id']??0);$all=array_map(static fn($l)=>(int)$l['id'],pp_locations());$code='';
     if($id>0&&in_array($id,$all,true)){
-        pp1871_copy_switches($id,$all);$code='copied';
+        pp1871_copy_switches($id,$all);$code='copied';pp19100_log($id,'copy'); // each changed switch is logged by pp1843_set_switch
     }
     header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#p'.$id,true,303);exit;
 }
@@ -195,7 +203,7 @@ if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='sched-save'){
     $id=(int)($_POST['id']??0);$code='schedbad';
     if($id>0&&in_array($id,array_map(static fn($l)=>(int)$l['id'],pp_locations()),true)){
         $code=pp1898_save($id,(array)($_POST['sf']??[]),(array)($_POST['st']??[]),(array)($_POST['sk']??[]));
-        if($code==='')$code=pp1898_point($id)?'sched':'sched0';}
+        if($code===''){$S19=pp1898_point($id);$code=$S19?'sched':'sched0';pp19100_log($id,'sched',$S19?count($S19).' päeva oma aeg':'');}}
     header('Location: ./?v=pitseeriad&ok='.$code.'#p'.$id,true,303);exit;
 }
 // v18.90: Köögi kontaktid (shown in every kitchen's Halduskeskus)
@@ -206,8 +214,10 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='contacts-save'){
 // v18.94 (6): Juhatajad — a password per manager, which pizzerias they see (none ticked = all)
 if($boss&&$post&&$csrfOk&&in_array($_POST['action']??'',['mgr-add','mgr-del'],true)){
     if($_POST['action']==='mgr-add'){$all93=array_map(static fn($l)=>(int)$l['id'],pp_locations());
-        $code=pp1894_manager_add((string)($_POST['name']??''),(string)($_POST['password']??''),array_intersect(array_map('intval',(array)($_POST['mgr_ids']??[])),$all93));}
-    else $code=pp1894_manager_del((string)($_POST['key']??''))?'mgrdel':'mgrbad';
+        $code=pp1894_manager_add((string)($_POST['name']??''),(string)($_POST['password']??''),array_intersect(array_map('intval',(array)($_POST['mgr_ids']??[])),$all93));
+        if($code==='mgr')pp19100_log(0,'mgr-add',trim(preg_replace('/\s+/u',' ',(string)($_POST['name']??''))??''));}
+    else{$k19=(string)($_POST['key']??'');$n19=(string)(pp1894_managers()[$k19]['name']??'');
+        $code=pp1894_manager_del($k19)?'mgrdel':'mgrbad';if($code==='mgrdel')pp19100_log(0,'mgr-del',$n19);}
     header('Location: ./?v=pitseeriad&ok='.$code.'#juhatajad',true,303);exit;
 }
 // v18.81: Köögile — notice, tasks; Aruanne — day notes
@@ -238,6 +248,9 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['add','hide','show','r
         if($a==='rename'){$n=trim(preg_replace('/\s+/u',' ',(string)($_POST['name']??''))??'');if($n===''){unset($o['names'][$id]);$msg='Algne nimi taastatud.';}else{$o['names'][$id]=mb_substr($n,0,60,'UTF-8');$msg='Nimi muudetud.';}}
         if($a==='brand'){$b=(string)($_POST['brand']??'');if(isset(PP1848_BRANDS[$b])){$o['brands'][$id]=$b;$msg=PP1847_OK['brand'];}}
         if(!pp1847_save_overrides($o)){$msg='Ei saanud salvestada (private_data).';$bad=true;}
+        elseif($a==='rename')pp19100_log($id,'name',$o['names'][$id]??''); // v19.10: Muudatused
+        elseif($a==='brand'){if(isset(PP1848_BRANDS[(string)($_POST['brand']??'')]))pp19100_log($id,'brand',(string)$_POST['brand']);}
+        else pp19100_log($id,$a);
     }
     // v18.47: only a fixed code goes in the address (no free text from the URL is shown on the page)
     $code=$bad?'':array_search($msg,PP1847_OK,true);
@@ -285,7 +298,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.7: settings + setup QR live in Pitseeriad too ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.7.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script>
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.7.0"><link rel="stylesheet" href="../assets/os-v19100.css?v=19.10.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -904,6 +917,23 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <section class="k93sum" aria-label="Kokkuvõte">
    <p><b><?= count($K93) ?></b> pitseeriat · <b><?= $tabOn93 ?></b> / <?= $tabT93 ?> tahvlit võrgus<?php if($cnt93['warn']): ?> · <span class="w93"><?= $cnt93['warn'] ?> vajab pilku</span><?php elseif(!$cnt93['bad']): ?> · <span class="ok93">kõik korras</span><?php endif; ?></p>
   </section>
+  <?php if($boss&&$K93): // v19.10 (owner 16.12, 1 + 2): every switch of every pizzeria side by side, and who changed what
+   $mu19=pp19100_read(null,40);$hm19=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('j.n H:i'); ?>
+  <div class="t19100">
+   <details class="lt19100" id="lulitid"><summary>Lülitid kõrvuti</summary>
+    <div class="sc19100"><table>
+     <thead><tr><th scope="col">Pitseeria</th><?php foreach(PP19100_SW as $k=>$v): ?><th scope="col"><?= $e($v) ?></th><?php endforeach; ?></tr></thead>
+     <tbody><?php foreach($K93 as $k): $id19=$k['id'];$sw19=pp1843_switches($id19); ?>
+      <tr><th scope="row"><a href="?v=kohad&amp;open=<?= (int)$id19 ?>#s70<?= (int)$id19 ?>"><?= $e($nameOf($id19)) ?></a></th><?php foreach(PP19100_SW as $kk=>$v): ?><td class="<?= $sw19[$kk]?'y19100':'n19100' ?>"><span aria-hidden="true"><?= $sw19[$kk]?'●':'·' ?></span><span class="sr"><?= $sw19[$kk]?'sees':'väljas' ?></span></td><?php endforeach; ?></tr>
+     <?php endforeach; ?></tbody>
+    </table></div>
+   </details>
+   <details class="mu19100" id="muudatused"><summary>Muudatused</summary>
+    <?php if($mu19): ?><ul><?php foreach($mu19 as $r): ?><li><span class="t"><?= $e($hm19($r['t'])) ?></span><span><?= $r['id']?'<b>'.$e($nameOf($r['id'])).'</b> · ':'' ?><?= $e(pp19100_text($r)) ?></span><small><?= $r['by']==='köök'?'köök':'omanik' ?></small></li><?php endforeach; ?></ul>
+    <?php else: ?><p class="muted70">30 päeva jooksul muudatusi pole.</p><?php endif; ?>
+   </details>
+  </div>
+  <?php endif; ?>
   <div class="k93grid r21"><?php // v19.2.1: one row per pizzeria, no duplicate text, offline = grey ?>
   <?php foreach($K93 as $k): $dv=$k['dv'];$id=$k['id']; ?>
    <?php // v19.7 owner 15.12 «Pitseeriad … сделать полезным»: tap a pizzeria → act on it (site, Ooteaeg, kitchen, tablet, settings)
@@ -994,6 +1024,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      <?php $l=$conf70[$id];$br=pp1848_brand($id);$SW92=PP1861_SWITCHES;if(!$sw['notify'])unset($SW92['notify']);$hid=$hid70;$conf=$conf70;$site_names=$siteNames70;$siteRows98=$site70;$smsS=$smsS70;
       require __DIR__.'/auth/os-point-v1970.inc.php'; ?>
      <form method="post" class="msg70 ph70"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="phone"><label>Köögi telefon<input name="phone" maxlength="20" inputmode="tel" value="<?= $e($phones70[$id]??'') ?>" placeholder="<?= $e((string)($sr['phone']??'')!==''?(string)$sr['phone']:'+372') ?>"></label><button type="submit">Salvesta</button></form>
+     <?php $mu19p=pp19100_read($id,12); if($mu19p): // v19.10 (1): this pizzeria's last changes ?>
+     <div class="mu19100 own"><h4>Muudatused</h4><ul><?php foreach($mu19p as $r): ?><li><span class="t"><?= $e((new DateTimeImmutable('@'.$r['t']))->setTimezone($tz)->format('j.n H:i')) ?></span><span><?= $e(pp19100_text($r)) ?></span><small><?= $r['by']==='köök'?'köök':'omanik' ?></small></li><?php endforeach; ?></ul></div>
+     <?php endif; ?>
     </details>
     <?php endif; ?>
     </div>
@@ -1140,23 +1173,44 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    </div>
   </details>
 
-  <?php $C90=pp1890_contacts(); ?>
-  <details class="panel wide k81 fold92" id="kontaktid"<?= in_array($_GET['ok']??'',['contacts','contactsbad'],true)?' open':'' ?>>
-   <summary><h2>Köögi kontaktid</h2><span><?= $C90?count($C90).' numbrit':'numbreid pole' ?></span></summary>
-   <header hidden><h2>Köögi kontaktid</h2><p>Kellele köök helistab, kui midagi juhtub. Näha iga köögi Halduskeskuses, numbrile saab vajutada.</p></header>
+  <?php $C90=pp1890_contacts();$M93=pp1894_managers();$ok19=(string)($_GET['ok']??''); // v19.10 (6) owner 16.12 «Seaded короче»: four folds — Köögile, Inimesed, Pitseeriad, Süsteem ?>
+  <details class="panel wide k81 fold92 g19100" id="inimesed"<?= in_array($ok19,['contacts','contactsbad','mgr','mgrdel','mgrname','mgrpw','mgrsame','mgrmany','mgrbad'],true)?' open':'' ?>>
+   <summary><h2>Kontaktid ja juhatajad</h2><span><?= $C90?count($C90).' numbrit':'numbreid pole' ?> · <?= $M93?count($M93).' juhatajat':'juhatajaid pole' ?></span></summary>
+  <div class="sub19100" id="kontaktid">
+   <h3 class="h3">Köögi kontaktid</h3>
    <form method="post" class="f90"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="contacts-save">
     <?php for($i=0;$i<min(PP1890_CONTACTS_MAX,max(3,count($C90)+1));$i++): $c=$C90[$i]??['n'=>'','p'=>'']; ?>
     <div class="row90"><label>Kes<input name="cn[]" maxlength="60" value="<?= $e($c['n']) ?>" placeholder="<?= $i===0?'Nt: Omanik':($i===1?'Nt: Taigna tarnija':($i===2?'Nt: Printer / IT':'')) ?>"></label><label>Telefon<input name="cp[]" maxlength="20" inputmode="tel" value="<?= $e($c['p']) ?>" placeholder="+372"></label></div>
     <?php endfor; ?>
     <button type="submit" class="primary">Salvesta kontaktid</button></form>
+  </div>
+  <?php // v18.94 (6): Juhatajad
+   $csrf93=$e(pp_csrf());$ok93=$ok19; ?>
+  <div class="sub19100 j93" id="juhatajad">
+   <h3 class="h3">Juhatajad</h3><p class="hint">Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.</p>
+   <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
+    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
+     <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
+   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
+   <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
+    <form method="post" class="j93form"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-add">
+     <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
+     <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 8 märki">
+     <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(midagi valimata = kõiki)</small></legend>
+      <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="mgr_ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
+     <button type="submit" class="primary">Lisa</button>
+    </form>
+   </details>
+  </div>
   </details>
 
   <?php // v19.7: each pizzeria's settings moved to Pitseeriad (auth/os-point-v1970.inc.php) ?>
 
-  <section class="panel wide add71" id="lisa">
-   <header><h2>Lisa pitseeriad</h2><p>Märgi kõik vajalikud korraga ja vali igaühele bränd. Uus pitseeria logib sisse oma Peetri Pizza parooliga, tema andmed on teistest eraldi. Pärast lisamist saada punktile „Seadistus” link või QR.</p></header>
-   <?php $free=[];foreach(pp1815_upstream_list() as $u){if(!is_array($u))continue;$uid=(int)$u['id'];if($uid<1||isset($conf[$uid]))continue;$free[]=['id'=>$uid,'name'=>(string)$u['name'],'region'=>(string)($u['region']??'')];}
+  <?php $free=[];foreach(pp1815_upstream_list() as $u){if(!is_array($u))continue;$uid=(int)$u['id'];if($uid<1||isset($conf[$uid]))continue;$free[]=['id'=>$uid,'name'=>(string)$u['name'],'region'=>(string)($u['region']??'')];}
     usort($free,static fn($a,$b)=>[mb_strtolower($a['region'],'UTF-8'),mb_strtolower($a['name'],'UTF-8')]<=>[mb_strtolower($b['region'],'UTF-8'),mb_strtolower($b['name'],'UTF-8')]); ?>
+  <details class="panel wide add71 fold92 g19100" id="lisa"<?= in_array($ok19,['many','many0','show','add','hide'],true)?' open':'' ?>>
+   <summary><h2>Lisa pitseeriad</h2><span><?= count($conf) ?> lisatud<?= $free?' · '.count($free).' veel lisada':'' ?><?= $o['hidden']?' · '.count($o['hidden']).' peidetud':'' ?></span></summary>
+   <p class="hint">Märgi vajalikud ja vali igaühele bränd. Pärast lisamist saada punktile „Seadistus” link või QR.</p>
    <?php if(!$free): ?><p class="empty">Kõik Peetri Pizza nimekirja pitseeriad on juba lisatud.</p>
    <?php else: ?>
    <form method="post" class="many71"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add-many">
@@ -1174,7 +1228,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <h3 class="h3">Peidetud</h3><ul class="hiddenlist">
     <?php foreach($o['hidden'] as $id): ?><li><span><?= $e($site_names[$id]??('Pitseeria '.$id)) ?></span><form method="post"><?= $hid('show',$id) ?><button type="submit">Näita jälle</button></form></li><?php endforeach; ?></ul>
    <?php endif; ?>
-  </section>
+  </details>
 
   <?php // v18.75: SMS kliendile
    $smsRows=[];foreach(array_merge([0],array_keys($conf)) as $jid)foreach(pp1875_journal_read((int)$jid,40) as $r){$r['loc']=(int)$jid;$smsRows[]=$r;}
@@ -1183,8 +1237,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $seenPh=count(array_filter($seen,static fn($r)=>!empty($r['ph'])));$seenEm=count(array_filter($seen,static fn($r)=>!empty($r['em'])));
    $resTxt=['sent'=>'saadetud','fail'=>'ei läinud','skip'=>'jäeti vahele'];$actTxt=['confirm'=>'Võta vastu','ready'=>'Valmis','test'=>'Proov'];
    $onCount=count(array_filter(array_keys($conf),static fn($i)=>pp1843_switches((int)$i)['notify'])); ?>
+  <details class="panel wide fold92 g19100" id="susteem"<?= in_array($ok19,['sms','smsbad','smstest','smstestbad','smsnum','forgot'],true)?' open':'' ?>>
+   <summary><h2>Süsteem</h2><span><?= count($devs) ?> <?= count($devs)===1?'seade':'seadet' ?><?= $onCount>0?' · SMS '.$onCount.' / '.count($conf):'' ?></span></summary>
   <?php if($onCount>0): // v18.92: «SMS kliendile» only while some pizzeria still has it on ?>
-  <section class="panel wide sms75" id="sms">
+  <section class="sub19100 sms75" id="sms">
    <header><h2>SMS kliendile</h2><p>Klient saab telefoni: „tellimus on kinnitatud, valmib umbes kell 19:40” ja siis „tellimus on valmis”. Töötab ka siis, kui Peetri leht on kinni. Kulleriga tellimusel ainult kinnitus (kuller/Wolt teatab ise). Iga samm läheb kliendile üks kord.</p></header>
    <dl class="sys">
     <div><dt>SMS konto</dt><dd><?= pp1875_sms_ready($smsS)?'Messente, seadistatud':'seadistamata' ?></dd></div>
@@ -1219,25 +1275,6 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
   <?php endif; ?>
 
-  <?php // v18.94 (6): Juhatajad
-   $M93=pp1894_managers();$csrf93=$e(pp_csrf());$ok93=(string)($_GET['ok']??''); ?>
-  <section class="panel wide j93" id="juhatajad">
-   <header><h2>Juhatajad</h2><p>Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.</p></header>
-   <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
-    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
-     <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
-   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
-   <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
-    <form method="post" class="j93form"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-add">
-     <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
-     <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 8 märki">
-     <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(midagi valimata = kõiki)</small></legend>
-      <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="mgr_ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
-     <button type="submit" class="primary">Lisa</button>
-    </form>
-   </details>
-  </section>
-
   <div class="grid2">
    <section class="panel" id="seadmed">
     <header><h2>Omaniku seadmed</h2><p>Telefonid, kus Omaniku keskus avaneb ilma paroolita (30 päeva).</p></header>
@@ -1245,7 +1282,6 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <?php if($others>0): ?><details class="act danger"><summary>Unusta teised seadmed</summary><p>Teistes telefonides küsitakse jälle parooli.</p><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="forget-others"><button type="submit" class="danger">Jah, unusta <?= $others ?></button></form></details><?php endif; ?>
    </section>
    <section class="panel">
-    <header><h2>Süsteem</h2></header>
     <dl class="sys">
      <div><dt>Pitseeriaid</dt><dd><?= count($conf) ?><?= $o['hidden']?', peidetud '.count($o['hidden']):'' ?></dd></div>
      <?php // v19.4.1: «Parool … SSH» row removed (technical; the command is shown on the login page while no password is set) ?>
@@ -1253,6 +1289,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <p class="links"><a href="?v=video">Video päevapakkumisele</a><a href="../abi.php">Kui midagi ei tööta</a></p>
    </section>
   </div>
+  </details>
  <?php endif; ?>
 <?php endif; ?>
 </main>
