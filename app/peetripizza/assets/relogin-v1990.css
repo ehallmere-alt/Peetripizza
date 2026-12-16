@@ -1,0 +1,10 @@
+/* Peetri Pizza v19.9 — remembered tablet waits and logs in by itself (no password form). Calm: no spinner, no blinking (owner rule). */
+html,body{margin:0;height:100%}
+body.pp1990-wait{display:flex;align-items:center;justify-content:center;background:#f4f7f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14301f}
+.pp1990-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 36px;background:#fff;border:1px solid #dfe8e2;border-radius:20px;min-width:280px;max-width:90vw;text-align:center}
+.pp1990-logo{border-radius:16px}
+.pp1990-card h1{margin:6px 0 0;font-size:30px;font-weight:800}
+.pp1990-card p{margin:0;font-size:17px;color:#4f5f56}
+.pp1990-pass{margin-top:8px;font-size:14px;color:#5e6b63}
+html.pp1990-pappa body.pp1990-wait{background:#fbf4f4}
+html.pp1990-pappa .pp1990-card{border-color:#f0d5d7}

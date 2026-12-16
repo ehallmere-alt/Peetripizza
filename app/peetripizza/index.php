@@ -11,6 +11,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 pp_start();
 if (($_SERVER['REQUEST_METHOD']??'GET')==='POST' && ($_POST['action']??'')==='logout') {
     if (pp_csrf_valid((string)($_POST['csrf']??''))) {
+        pp1990_log((int)($_SESSION['pp_pizzeria']['id']??0),'logout');
         $_SESSION=[];
         session_regenerate_id(true);
         pp1846_forget(); // v18.46: "Logi välja" also forgets this device
@@ -20,9 +21,17 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST' && ($_POST['action']??'')==='lo
 // v18.46: "Sessioon aegus -> Logi sisse" used to land on the dashboard again (our own login was still alive), so the
 // cook was stuck. Now: a remembered device logs in to peetripizza.ee again; otherwise the login form really opens.
 if (isset($_GET['aegus']) && ($_SERVER['REQUEST_METHOD']??'GET')==='GET' && pp_authenticated()) {
-    if (!empty($GLOBALS['pp1846_just']) || pp1846_relogin(false)!==null) {header('Location: /peetripizza/',true,303);exit;}
+    $pp1990_pid=(int)($_SESSION['pp_pizzeria']['id']??0);
+    if (!empty($GLOBALS['pp1846_just']) || pp1846_relogin(false)!==null) {pp1990_log($pp1990_pid,'aegus_ok');header('Location: /peetripizza/',true,303);exit;}
+    // v19.9: a remembered tablet never gets the password form from "Logi sisse": it just logged in a moment ago
+    // (then the session is already fresh) or the site does not answer right now (then the dashboard waits and retries).
+    if (pp1846_remembered()) {pp1990_log($pp1990_pid,'aegus_wait');header('Location: /peetripizza/',true,303);exit;}
+    pp1990_log($pp1990_pid,'aegus_form');
     unset($_SESSION['pp_staff'],$_SESSION['pp_pizzeria'],$_SESSION['pp_upstream_session'],$_SESSION['pp_bonus_session'],$_SESSION['pp_last_seen'],$_SESSION['pp_logged_in']);
 } elseif (pp_authenticated()) {require __DIR__.'/dashboard.php';exit;}
+// v19.9: a remembered tablet that cannot log in this very moment (site slow, another request just logged in) waits
+// on a small page that tries again by itself, instead of showing the password form. «Logi sisse parooliga» still works.
+elseif (($_SERVER['REQUEST_METHOD']??'GET')==='GET' && !isset($_GET['parool']) && !isset($_GET['aegus']) && pp1846_remembered()) {require __DIR__.'/auth/relogin-wait-v1990.php';exit;}
 $error='';$errorKind='';$chosen=0;
 if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
     $chosen=(int)filter_var($_POST['pizzeria_id']??0,FILTER_VALIDATE_INT);
@@ -46,6 +55,7 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
                 $_SESSION['pp_last_seen']=time();
                 // v18.46: "Jäta see seade meelde" (on by default on the form)
                 if(($_POST['remember']??'')==='1')pp1846_create((int)$location['id'],(string)$location['name'],$password);else pp1846_forget();
+                pp1990_log((int)$location['id'],($_POST['remember']??'')==='1'?'login_form':'login_form_once');
                 header('Location: /peetripizza/',true,303);exit;
             }
             $error=($GLOBALS['pp_login_fail']??'')==='denied'?'Vale parool. Kontrolli ja proovi uuesti.':'Peetri Pizza server ei vasta. Kontrolli internetti ja proovi mõne hetke pärast uuesti.';

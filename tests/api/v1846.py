@@ -93,7 +93,8 @@ time_passes()
 mode('down')
 jar5={'PEETRI_REMEMBER':jar4['PEETRI_REMEMBER']}
 c,html,_=req(jar5,'')
-check('site down -> login form, device still remembered',c==200 and 'name="password"' in html and glob.glob(PD+'/remember/*.json'),c)
+# 19.9: a remembered tablet no longer gets the password form while the site is down: it waits and retries itself
+check('site down -> waiting page (no form), device still remembered',c==200 and 'Ühendan' in html and 'name="password"' not in html and glob.glob(PD+'/remember/*.json'),c)
 mode('ok')
 # 18.47: the owner hid the pizzeria -> a remembered tablet does not log in again and is forgotten
 for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)

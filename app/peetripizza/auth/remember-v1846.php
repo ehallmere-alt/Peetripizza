@@ -9,6 +9,9 @@ declare(strict_types=1);
 const PP1846_COOKIE='PEETRI_REMEMBER';
 const PP1846_TTL=7776000;          // 90 days since last use (sliding)
 const PP1846_RELOGIN_GAP=60;       // after a failed background login, wait a minute
+const PP1990_DENY_TIMES=3;         // v19.9: forget the device only after 3 refusals ...
+const PP1990_DENY_SPAN=600;        // ... spread over at least 10 minutes
+require_once __DIR__.'/login-log-v1990.php';
 
 function pp1846_dir(): string {
     $d=dirname(__DIR__).'/private_data/remember';
@@ -67,6 +70,12 @@ function pp1846_forget(): void {
     pp1846_cookie('',1);
 }
 function pp1846_remembered(): bool {return pp1846_token()!==null&&is_file(pp1846_file((string)pp1846_token()));}
+/** v19.9: the pizzeria id of this remembered device (no decryption), 0 when not remembered. */
+function pp1846_pid(): int {
+    $t=pp1846_token();if($t===null)return 0;
+    $rec=json_decode((string)@file_get_contents(pp1846_file($t)),true);
+    return is_array($rec)?max(0,(int)($rec['pid']??0)):0;
+}
 /**
  * Log in to peetripizza.ee again with the remembered password and store the new tokens in the (active) PHP session.
  * Returns the new upstream session id, or null. A wrong password (changed on the site) forgets the device.
@@ -75,16 +84,27 @@ function pp1846_relogin(bool $fresh_session): ?string {
     $m=pp1846_load();if($m===null)return null;
     $now=time();$rec=$m['rec'];
     // v18.47: the owner hid this pizzeria in Omaniku keskus -> a remembered tablet must not log in again either.
-    if(function_exists('pp1847_overrides')&&in_array($m['pid'],pp1847_overrides()['hidden'],true)){pp1846_forget();return null;}
+    if(function_exists('pp1847_overrides')&&in_array($m['pid'],pp1847_overrides()['hidden'],true)){pp1990_log($m['pid'],'hidden_forgotten');pp1846_forget();return null;}
     // Never hammer peetripizza.ee: after a failed try wait a minute, after a good one 15 s.
-    if($now-(int)($rec['fail_at']??0)<PP1846_RELOGIN_GAP||$now-(int)($rec['ok_at']??0)<15)return null;
+    if($now-(int)($rec['fail_at']??0)<PP1846_RELOGIN_GAP||$now-(int)($rec['ok_at']??0)<15){$GLOBALS['pp1990_gate']=true;return null;}
     $token=pp_upstream_login($m['pid'],$m['password']);
     if($token===null){
-        if(($GLOBALS['pp_login_fail']??'')==='denied'){pp1846_forget();return null;}
+        if(($GLOBALS['pp_login_fail']??'')==='denied'){
+            // v19.9: one odd answer from peetripizza.ee (404, a 403 from its firewall, a maintenance page) used to
+            // forget the tablet at once, so the cook had to type the password again. Now the device is forgotten
+            // only when the site refuses again and again for at least 10 minutes (= the password really changed).
+            $n=(int)($rec['deny_n']??0)+1;$first=(int)($rec['deny_first']??0)?:$now;
+            if($n>=PP1990_DENY_TIMES&&$now-$first>=PP1990_DENY_SPAN){pp1990_log($m['pid'],'denied_forgotten');pp1846_forget();return null;}
+            $rec['deny_n']=$n;$rec['deny_first']=$first;$rec['fail_at']=$now;pp1846_write($m['file'],$rec);
+            pp1990_log($m['pid'],'relogin_denied');
+            return null;
+        }
         $rec['fail_at']=$now;pp1846_write($m['file'],$rec);
+        pp1990_log($m['pid'],'relogin_network');
         return null;
     }
-    $rec['ok_at']=$now;
+    pp1990_log($m['pid'],$fresh_session?'restore_ok':'relogin_ok');
+    $rec['ok_at']=$now;unset($rec['deny_n'],$rec['deny_first']);
     if(session_status()!==PHP_SESSION_ACTIVE)return $token;
     if($fresh_session&&!headers_sent())session_regenerate_id(true);
     $name=$m['name'];
