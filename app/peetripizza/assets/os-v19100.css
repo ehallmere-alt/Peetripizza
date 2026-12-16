@@ -21,3 +21,8 @@
 .os93 .mu19100 li small{color:#5d6e64;font-size:12px}
 .os93 .mu19100.own{margin-top:12px}
 .os93 .mu19100.own h4{margin:0 0 4px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#5d6e64}
+/* 19.10 (6) Seaded: four folds (Köögile, Kontaktid ja juhatajad, Lisa pitseeriad, Süsteem); blocks inside a fold are flat, no box in a box */
+.os93 details.g19100 .panel,.os93 details.g19100 .sub19100{background:none;border:0;box-shadow:none;padding:0;margin:0}
+.os93 details.g19100 .sub19100+.sub19100,.os93 details.g19100 .sub19100+.grid2{margin-top:18px;padding-top:16px;border-top:1px solid #e6ece8}
+.os93 details.g19100 .sub19100>header h2,.os93 details.g19100 .grid2 header h2{font-size:15px}
+.os93 details.g19100 .grid2{gap:18px}

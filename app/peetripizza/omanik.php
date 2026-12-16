@@ -1173,23 +1173,44 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    </div>
   </details>
 
-  <?php $C90=pp1890_contacts(); ?>
-  <details class="panel wide k81 fold92" id="kontaktid"<?= in_array($_GET['ok']??'',['contacts','contactsbad'],true)?' open':'' ?>>
-   <summary><h2>Köögi kontaktid</h2><span><?= $C90?count($C90).' numbrit':'numbreid pole' ?></span></summary>
-   <header hidden><h2>Köögi kontaktid</h2><p>Kellele köök helistab, kui midagi juhtub. Näha iga köögi Halduskeskuses, numbrile saab vajutada.</p></header>
+  <?php $C90=pp1890_contacts();$M93=pp1894_managers();$ok19=(string)($_GET['ok']??''); // v19.10 (6) owner 16.12 «Seaded короче»: four folds — Köögile, Inimesed, Pitseeriad, Süsteem ?>
+  <details class="panel wide k81 fold92 g19100" id="inimesed"<?= in_array($ok19,['contacts','contactsbad','mgr','mgrdel','mgrname','mgrpw','mgrsame','mgrmany','mgrbad'],true)?' open':'' ?>>
+   <summary><h2>Kontaktid ja juhatajad</h2><span><?= $C90?count($C90).' numbrit':'numbreid pole' ?> · <?= $M93?count($M93).' juhatajat':'juhatajaid pole' ?></span></summary>
+  <div class="sub19100" id="kontaktid">
+   <h3 class="h3">Köögi kontaktid</h3>
    <form method="post" class="f90"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="contacts-save">
     <?php for($i=0;$i<min(PP1890_CONTACTS_MAX,max(3,count($C90)+1));$i++): $c=$C90[$i]??['n'=>'','p'=>'']; ?>
     <div class="row90"><label>Kes<input name="cn[]" maxlength="60" value="<?= $e($c['n']) ?>" placeholder="<?= $i===0?'Nt: Omanik':($i===1?'Nt: Taigna tarnija':($i===2?'Nt: Printer / IT':'')) ?>"></label><label>Telefon<input name="cp[]" maxlength="20" inputmode="tel" value="<?= $e($c['p']) ?>" placeholder="+372"></label></div>
     <?php endfor; ?>
     <button type="submit" class="primary">Salvesta kontaktid</button></form>
+  </div>
+  <?php // v18.94 (6): Juhatajad
+   $csrf93=$e(pp_csrf());$ok93=$ok19; ?>
+  <div class="sub19100 j93" id="juhatajad">
+   <h3 class="h3">Juhatajad</h3><p class="hint">Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.</p>
+   <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
+    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
+     <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
+   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
+   <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
+    <form method="post" class="j93form"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-add">
+     <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
+     <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 8 märki">
+     <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(midagi valimata = kõiki)</small></legend>
+      <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="mgr_ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
+     <button type="submit" class="primary">Lisa</button>
+    </form>
+   </details>
+  </div>
   </details>
 
   <?php // v19.7: each pizzeria's settings moved to Pitseeriad (auth/os-point-v1970.inc.php) ?>
 
-  <section class="panel wide add71" id="lisa">
-   <header><h2>Lisa pitseeriad</h2><p>Märgi kõik vajalikud korraga ja vali igaühele bränd. Uus pitseeria logib sisse oma Peetri Pizza parooliga, tema andmed on teistest eraldi. Pärast lisamist saada punktile „Seadistus” link või QR.</p></header>
-   <?php $free=[];foreach(pp1815_upstream_list() as $u){if(!is_array($u))continue;$uid=(int)$u['id'];if($uid<1||isset($conf[$uid]))continue;$free[]=['id'=>$uid,'name'=>(string)$u['name'],'region'=>(string)($u['region']??'')];}
+  <?php $free=[];foreach(pp1815_upstream_list() as $u){if(!is_array($u))continue;$uid=(int)$u['id'];if($uid<1||isset($conf[$uid]))continue;$free[]=['id'=>$uid,'name'=>(string)$u['name'],'region'=>(string)($u['region']??'')];}
     usort($free,static fn($a,$b)=>[mb_strtolower($a['region'],'UTF-8'),mb_strtolower($a['name'],'UTF-8')]<=>[mb_strtolower($b['region'],'UTF-8'),mb_strtolower($b['name'],'UTF-8')]); ?>
+  <details class="panel wide add71 fold92 g19100" id="lisa"<?= in_array($ok19,['many','many0','show','add','hide'],true)?' open':'' ?>>
+   <summary><h2>Lisa pitseeriad</h2><span><?= count($conf) ?> lisatud<?= $free?' · '.count($free).' veel lisada':'' ?><?= $o['hidden']?' · '.count($o['hidden']).' peidetud':'' ?></span></summary>
+   <p class="hint">Märgi vajalikud ja vali igaühele bränd. Pärast lisamist saada punktile „Seadistus” link või QR.</p>
    <?php if(!$free): ?><p class="empty">Kõik Peetri Pizza nimekirja pitseeriad on juba lisatud.</p>
    <?php else: ?>
    <form method="post" class="many71"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add-many">
@@ -1207,7 +1228,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <h3 class="h3">Peidetud</h3><ul class="hiddenlist">
     <?php foreach($o['hidden'] as $id): ?><li><span><?= $e($site_names[$id]??('Pitseeria '.$id)) ?></span><form method="post"><?= $hid('show',$id) ?><button type="submit">Näita jälle</button></form></li><?php endforeach; ?></ul>
    <?php endif; ?>
-  </section>
+  </details>
 
   <?php // v18.75: SMS kliendile
    $smsRows=[];foreach(array_merge([0],array_keys($conf)) as $jid)foreach(pp1875_journal_read((int)$jid,40) as $r){$r['loc']=(int)$jid;$smsRows[]=$r;}
@@ -1216,8 +1237,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    $seenPh=count(array_filter($seen,static fn($r)=>!empty($r['ph'])));$seenEm=count(array_filter($seen,static fn($r)=>!empty($r['em'])));
    $resTxt=['sent'=>'saadetud','fail'=>'ei läinud','skip'=>'jäeti vahele'];$actTxt=['confirm'=>'Võta vastu','ready'=>'Valmis','test'=>'Proov'];
    $onCount=count(array_filter(array_keys($conf),static fn($i)=>pp1843_switches((int)$i)['notify'])); ?>
+  <details class="panel wide fold92 g19100" id="susteem"<?= in_array($ok19,['sms','smsbad','smstest','smstestbad','smsnum','forgot'],true)?' open':'' ?>>
+   <summary><h2>Süsteem</h2><span><?= count($devs) ?> <?= count($devs)===1?'seade':'seadet' ?><?= $onCount>0?' · SMS '.$onCount.' / '.count($conf):'' ?></span></summary>
   <?php if($onCount>0): // v18.92: «SMS kliendile» only while some pizzeria still has it on ?>
-  <section class="panel wide sms75" id="sms">
+  <section class="sub19100 sms75" id="sms">
    <header><h2>SMS kliendile</h2><p>Klient saab telefoni: „tellimus on kinnitatud, valmib umbes kell 19:40” ja siis „tellimus on valmis”. Töötab ka siis, kui Peetri leht on kinni. Kulleriga tellimusel ainult kinnitus (kuller/Wolt teatab ise). Iga samm läheb kliendile üks kord.</p></header>
    <dl class="sys">
     <div><dt>SMS konto</dt><dd><?= pp1875_sms_ready($smsS)?'Messente, seadistatud':'seadistamata' ?></dd></div>
@@ -1252,25 +1275,6 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
   <?php endif; ?>
 
-  <?php // v18.94 (6): Juhatajad
-   $M93=pp1894_managers();$csrf93=$e(pp_csrf());$ok93=(string)($_GET['ok']??''); ?>
-  <section class="panel wide j93" id="juhatajad">
-   <header><h2>Juhatajad</h2><p>Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.</p></header>
-   <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
-    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
-     <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
-   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
-   <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
-    <form method="post" class="j93form"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-add">
-     <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
-     <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 8 märki">
-     <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(midagi valimata = kõiki)</small></legend>
-      <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="mgr_ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
-     <button type="submit" class="primary">Lisa</button>
-    </form>
-   </details>
-  </section>
-
   <div class="grid2">
    <section class="panel" id="seadmed">
     <header><h2>Omaniku seadmed</h2><p>Telefonid, kus Omaniku keskus avaneb ilma paroolita (30 päeva).</p></header>
@@ -1278,7 +1282,6 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <?php if($others>0): ?><details class="act danger"><summary>Unusta teised seadmed</summary><p>Teistes telefonides küsitakse jälle parooli.</p><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="forget-others"><button type="submit" class="danger">Jah, unusta <?= $others ?></button></form></details><?php endif; ?>
    </section>
    <section class="panel">
-    <header><h2>Süsteem</h2></header>
     <dl class="sys">
      <div><dt>Pitseeriaid</dt><dd><?= count($conf) ?><?= $o['hidden']?', peidetud '.count($o['hidden']):'' ?></dd></div>
      <?php // v19.4.1: «Parool … SSH» row removed (technical; the command is shown on the login page while no password is set) ?>
@@ -1286,6 +1289,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <p class="links"><a href="?v=video">Video päevapakkumisele</a><a href="../abi.php">Kui midagi ei tööta</a></p>
    </section>
   </div>
+  </details>
  <?php endif; ?>
 <?php endif; ?>
 </main>
