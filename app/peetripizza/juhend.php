@@ -5,7 +5,10 @@ declare(strict_types=1);
    shift-start checklist, how to read a card, menu pages, "if something is wrong" table. Still one A4 page.
    v18.46 owner: «Juhend сделаем на супер чтобы всем было понятно» → same sheet in Estonian, Russian and English
    (?lang=et|ru|en, the device remembers the choice). Button names stay in Estonian, as on the screen.
-   v18.47 owner: «В juhend добавь плашки (võ, sõ, vp, sp, juustuäär, pere õ, pere panni, väike/suur täistera, gluteenivaba)». */
+   v18.47 owner: «В juhend добавь плашки (võ, sõ, vp, sp, juustuäär, pere õ, pere panni, väike/suur täistera, gluteenivaba)».
+   v19.14 owner 16.12: «Приведи Köögi juhend в порядок, чтобы всё было и понятно» → the sheet follows the kitchen of 19.12:
+   steps 3–4 = Valmis · ootab üleandmist / Valmis · üle antud, new boxes «Ülemine riba» and «Erijuhud», card legend and menu
+   from the text file, RULL/TASKU/PASTA, a short fix table with a link to abi.php. Prints on two A4 pages. */
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
@@ -30,8 +33,8 @@ $pp1862=$pp18490_pappa?require __DIR__.'/juhend-pappa-v1862.php':null;
 if($pp1862){
     $t['ex']=$pp1862[$lang]['ex'];
     $sw=$pp1862[$lang]['swap'];
-    $t['fix']=array_map(static fn($r)=>array_map(static fn($x)=>strtr((string)$x,$sw),$r),(array)($t['fix']??$T['et']['fix']));
-    if(isset($t['foot']))$t['foot']=strtr($t['foot'],$sw);
+    // v19.14: brand words swapped in every text (the official panel is not «Peetri» for a Pappa point)
+    array_walk_recursive($t,static function(&$x)use($sw){if(is_string($x))$x=strtr($x,$sw);});
     $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??''; // arrow fn captured the old $t
 }
 $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
@@ -45,6 +48,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 <link rel="stylesheet" href="assets/juhend-v1834.css?v=18.43.0">
 <link rel="stylesheet" href="assets/juhend-v1846.css?v=18.46.0">
 <link rel="stylesheet" href="assets/juhend-v1847.css?v=18.46.1">
+<link rel="stylesheet" href="assets/juhend-v19140.css?v=19.14.0">
 <script src="assets/juhend-v1834.js?v=18.34.0" defer></script>
 <script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
 <?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=18.62.0"><?php endif; ?>
@@ -97,6 +101,18 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
     </div>
   </section>
 
+  <div class="grid2">
+    <section class="box">
+      <h3><?= $e('h_top') ?></h3>
+      <dl class="legend pp19140-top"><?php foreach($t['top'] as [$dt,$dd]): ?><dt><?= $dt ?></dt><dd><?= $dd ?></dd><?php endforeach; ?></dl>
+    </section>
+
+    <section class="box pp19140-special">
+      <h3><?= $e('h_special') ?></h3>
+      <dl class="legend menu"><?php foreach($t['special'] as [$dt,$dd]): ?><dt><?= $dt ?></dt><dd><?= $dd ?></dd><?php endforeach; ?></dl>
+    </section>
+  </div>
+
   <section class="box pp1847-chips" aria-labelledby="pp1847-chips-h">
     <h3 id="pp1847-chips-h"><?= $e('h_chips') ?></h3>
     <ul class="pp1847-chiplist"><?php foreach($t['chips'] as [$label,$kind,$text]): ?><li><span class="pp1847-c <?= $kind ?>"><?= $label ?></span><span class="pp1847-t"><?= $text ?></span></li><?php endforeach; ?></ul>
@@ -116,38 +132,24 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 
   <div class="grid2">
     <section class="box">
-      <h3><?= $e('h_start') ?></h3>
-      <ul class="check"><?php foreach($t['start'] as $li): ?><li><?= $li ?></li><?php endforeach; ?></ul>
-    </section>
-
-    <section class="box">
       <h3><?= $e('h_card') ?></h3>
-      <dl class="legend">
-        <dt><span class="chip">SÕ</span> <span class="chip">VP</span> <span class="chip">Pere P</span></dt><dd><?= $e('l_size') ?></dd>
-        <dt><span class="plus">+ Juust</span> <span class="plus">+ 2x Pepperoni</span></dt><dd><?= $e('l_plus') ?></dd>
-        <dt><span class="minus">− sibul</span></dt><dd><?= $e('l_minus') ?></dd>
-        <dt><span class="amber">JUUSTUÄÄR</span> <span class="amber">VAHETUS</span></dt><dd><?= $e('l_amber') ?></dd>
-        <dt><span class="minus">⚠ ALLERGIA</span></dt><dd><?= $e('l_allergy') ?></dd>
-        <dt><b>KASTMED · JOOGID</b></dt><dd><?= $e('l_bag') ?></dd>
-        <dt><b>MAKSTUD · KAART · SULARAHA</b></dt><dd><?= $e('l_paid') ?></dd>
-        <dt><b>☎ · aadress</b></dt><dd><?= $e('l_phone') ?></dd>
-      </dl>
+      <dl class="legend"><?php foreach($t['card'] as [$dt,$dd]): ?><dt><?= $dt ?></dt><dd><?= $dd ?></dd><?php endforeach; ?></dl>
     </section>
 
     <section class="box">
       <h3><?= $e('h_menu') ?></h3>
-      <dl class="legend menu">
-        <dt>Taigna tellimine</dt><dd><?= $e('m_dough') ?></dd>
-        <dt>Boonused QR</dt><dd><?= $e('m_bonus') ?></dd>
-        <dt>Tooted</dt><dd><?= $e('m_products') ?></dd>
-        <dt>Seaded</dt><dd><?= $e('m_settings') ?></dd>
-        <dt>Statistika</dt><dd><?= $e('m_stats') ?></dd>
-      </dl>
+      <dl class="legend menu"><?php foreach($t['menu'] as [$dt,$dd]): ?><dt><?= $dt ?></dt><dd><?= $dd ?></dd><?php endforeach; ?></dl>
+    </section>
+
+    <section class="box">
+      <h3><?= $e('h_start') ?></h3>
+      <ul class="check"><?php foreach($t['start'] as $li): ?><li><?= $li ?></li><?php endforeach; ?></ul>
     </section>
 
     <section class="box warn">
       <h3><?= $e('h_fix') ?></h3>
       <table class="fix"><?php foreach($t['fix'] as [$th,$td]): ?><tr><th><?= $th ?></th><td><?= $td ?></td></tr><?php endforeach; ?></table>
+      <p class="pp19140-more"><a href="abi.php?lang=<?= $lang ?>"><?= $e('fix_more') ?></a></p>
     </section>
   </div>
 

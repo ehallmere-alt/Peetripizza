@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.14.0 — 2026-12-16 (Köögi juhend в порядке)
+Owner 16.12 «Приведи Köögi juhend в порядок, чтобы всё было и понятно». Base: 19.13.0. Only the sheet changed; kitchen screen, LIVE, orders, printing, dough untouched.
+- Steps 3–4 follow the board since 18.76/18.68: «Ootab üleandmist» (Üle antud / Kullerile antud) and «Üle antud · 31 päeva» with ↶ Tagasi 10 s. «DEMO» → OFFLINE / LIVE. Login: the tablet remembers it (19.9), «Ühendan… / Sessioon aegus» = wait, do not press Logi välja.
+- New boxes: «Ülemine riba» (☰, Ooteaeg 15–60 / AUTO, Kodulehel KINNI, OFFLINE/LIVE, Statistika) and «Erijuhud» (Ettetellimus, Kuller, Keeldu tellimusest, Omanikult: Selge / Tehtud / Hiljem).
+- Card legend: KAASA / KULLERIGA, KASTMED · JOOGID, KLIENDI MÄRKUS, Wolt times, ★, «Tšekk ootab · Prindi uuesti». RULL / TASKU / PASTA labels. Menu: Tooted (two taps → OTSAS), Statistika (Prindi päeva kokkuvõte), Taigna tellimine, Boonused QR (18.99 flow), Seaded.
+- «Kui midagi on valesti» shorter (4 rows) with a link to abi.php; the footnote one line. Pappa: brand words swapped in every text («ametlik paneel»). ET / RU / EN.
+- Prints on two A4 pages (was one). Files: juhend.php, juhend-text-v1846.php, juhend-pappa-v1862.php, new assets/juhend-v19140.css. Tests: tests/api/v1847.py juhend checks extended.
+
 ## 19.13.0 — 2026-12-16 (Robinsoni OS: Täna pizzeria rows, Tühistatud shorter)
 Owner 16.12 «Сделаем тут красиво, текст выровняем, лишнюю инфу уберем, и где маленькие графики у каждой точки» (plan of six → «Делаем»), «Tühistatud tellimused компактнее», «Это вообще уберем».
 - Täna → pizzeria rows: a working pizzeria shows only a green dot after the name («Töötab» / «Töötab · andmed kodulehelt» gone; problem text stays: Tahvel pole võrgus …). Stars small under the name, no chip. «N toodet otsas» removed from the rows (it is in Tooted). «eile X €» removed. Right column one width on every row: sum, then «▲ % · N tell.» in one line. A small bar chart of the last 7 days' money (today in the brand colour, Pappa red) instead of today's hourly line, also on the phone. Red chips (Kodulehel kinni, Printer ei vasta …) unchanged, one line under the name.
