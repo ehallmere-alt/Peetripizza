@@ -1,0 +1,5 @@
+/* Peetri Pizza v19.10 — «Tšekk ootab · Prindi uuesti» on a card whose ticket waits in the print queue. Quiet, no animation. */
+html body #ordersPage#ordersPage .pp19100-wait{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:8px 8px 8px 14px;border:1px solid #e8d9b0;border-radius:12px;background:#fdf8ea;color:#6b5414;font-size:15px;font-weight:700;line-height:1.2;animation:none!important}
+html body #ordersPage#ordersPage .pp19100-wait .pp19100-again{min-height:44px;padding:0 16px;border:1px solid #d9c48a;border-radius:10px;background:#fff;color:#4d3d0e;font:inherit;font-size:15px;font-weight:800;cursor:pointer;animation:none!important}
+html body #ordersPage#ordersPage .pp19100-wait .pp19100-again:disabled{opacity:.55;cursor:default}
+html.pp-brand-pappa body #ordersPage#ordersPage .pp19100-wait{border-color:#ecd0c8;background:#fdf3f0;color:#7a2a1c}

@@ -1141,6 +1141,28 @@ await test('v18.78: pre-order card says «alusta HH:MM» once (the order\'s star
  await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.10: a ticket waiting in the print queue shows «Tšekk ootab» on its card; «Prindi uuesti» re-queues the same job (no second ticket)',async()=>{
+ const p=await page(browser);
+ await p.addInitScript(()=>{try{localStorage.setItem('pp1822-hub:99','1')}catch(_){}});
+ await p.goto(url);
+ await p.waitForSelector('#activeOrders .ordercard[data-order-id] .pp1917-print');
+ const card=p.locator('#activeOrders .ordercard[data-order-id]').first();const id=await card.getAttribute('data-order-id');
+ const q=()=>p.evaluate(async()=>await (await fetch('api/print-queue-v1822.php')).json());
+ await p.waitForFunction(()=>window.PPPrint169&&window.PPPrint169.__pp1822);
+ await card.locator('.pp1917-print').click();
+ for(let i=0;i<20&&(await q()).waiting!==1;i++)await p.waitForTimeout(250);
+ assert((await q()).waiting===1,'ticket not queued');
+ assert(!(await card.locator('.pp19100-wait').count()),'line shown before the ticket waited');
+ await p.waitForTimeout(3500);await p.evaluate(()=>window.PP19100.load());
+ await p.waitForSelector('#activeOrders .ordercard[data-order-id="'+id+'"] .pp19100-wait');
+ const j1=await q();assert(j1.stuck.length===1&&j1.stuck[0].order===id&&!('customerName' in j1.stuck[0]),'stuck list: '+JSON.stringify(j1.stuck));
+ const txt=await card.locator('.pp19100-wait').innerText();assert(/Tšekk ootab/.test(txt)&&/Prindi uuesti/.test(txt),'line text: '+txt);
+ const anim=await card.locator('.pp19100-wait').evaluate(e=>getComputedStyle(e).animationName);assert(anim==='none','line animates: '+anim);
+ await card.locator('.pp19100-again').click();
+ await p.waitForFunction(id=>!document.querySelector('#activeOrders .ordercard[data-order-id="'+id+'"] .pp19100-wait'),id);
+ const j2=await q();assert(j2.waiting===1&&j2.stuck.length===0,'again made a second job or did not reset: '+JSON.stringify(j2));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
