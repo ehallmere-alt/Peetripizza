@@ -30,14 +30,11 @@
  let placing=false;
  function placeWaiting(){
   const box=$('pp1711-pickup'),work=$('activeOrders');if(!box||!work)return;
-  // 18.76 owner 12.12: «Когда заказ нажали готов он почему-то не уходит» + «есть готово, и есть отдали, это все надо» →
-  // a ready card leaves «Valmistamisel» and waits for Üle antud at the top of the Valmis block (above Valmis · üle antud).
-  const host=$('pp157-ready-section');
-  if(host){const month=$('pp1868-month');
-   if(month&&month.parentElement===host){if(box.nextElementSibling!==month)host.insertBefore(box,month);}
-   else if(host.firstElementChild!==box)host.prepend(box);
-   box.classList.add('pp1876-in-valmis');}
-  else if(box.previousElementSibling!==work){work.after(box);box.classList.remove('pp1876-in-valmis');}
+  // 18.76 owner 12.12: a ready card waited for Üle antud at the top of the Valmis block (under the columns).
+  // 19.15 owner 17.12: «первый столбец новые заказы, второй готовящиеся и ждущие отдачи, как только нажали отдали — уходит в 3 столбик».
+  // Ready cards wait again in the Valmistamisel column, under the cooking ones (yellow frame, as in 18.68); handed-over → column 3.
+  if(box.previousElementSibling!==work)work.after(box);
+  box.classList.remove('pp1876-in-valmis');
   if(!box.classList.contains('pp1868-in-work')){box.classList.add('pp1868-in-work');new MutationObserver(()=>{if(!placing)queueMicrotask(placeWaiting);}).observe(box,{childList:true,attributes:true,subtree:true,attributeFilter:['data-pp18581-handed']});}
   placing=true;queueMicrotask(()=>{placing=false;});
   const waiting=[...box.querySelectorAll(':scope > .pp1711-copy')].filter(c=>!c.dataset.pp18581Handed).length;
@@ -186,12 +183,20 @@
    +'<span class="pp1870-count"><small>Kokku</small> <b>'+n+' toodet</b></span></div>'
    +'</li>';
  }
+ function doneCol(){
+  const cols=document.querySelector('#ordersPage .columns');if(!cols)return null;
+  let col=$('pp19150-done');
+  if(!col){col=document.createElement('div');col.id='pp19150-done';col.className='ordercol pp19150-col-done';
+   col.innerHTML='<div class="section-head pp19150-head"><div><span class="section-tag">03 / ÜLE ANTUD</span><h2>Üle antud <span class="count" id="pp19150-count">0</span></h2></div></div>';}
+  if(col.parentElement!==cols)cols.append(col);
+  document.documentElement.classList.add('pp19150-cols');
+  return col;
+ }
  function ensureBox(){
-  let box=$('pp1868-month');const host=$('pp157-ready-section');if(!host)return null;
+  let box=$('pp1868-month');const host=doneCol();if(!host)return null;
   if(!box){box=document.createElement('section');box.id='pp1868-month';box.className='pp1868-month';box.setAttribute('aria-label','Üle antud tellimused, 31 päeva');
    box.addEventListener('toggle',onToggle,true);}
-  if(box.parentElement!==host){const w=$('pp1711-pickup');w&&w.parentElement===host?w.after(box):host.prepend(box);}
-  host.classList.add('pp1868-host');
+  if(box.parentElement!==host)host.append(box);
   return box;
  }
  async function onToggle(e){
@@ -207,7 +212,8 @@
   queued=false;placeWaiting();const box=ensureBox();if(!box)return;
   const t=dayOf(Date.now()),rows=todayRows(),sum=rows.reduce((s,r)=>s+(Number(r.amount)||0),0);
   const older=(daysList[scope()]||[]).filter(x=>x.date!==t);
-  let html='<header class="pp1868-head"><strong>Valmis · üle antud</strong><small>viimased 31 päeva</small></header>';
+  const cnt=$('pp19150-count');if(cnt&&cnt.textContent!==String(rows.length))cnt.textContent=String(rows.length);
+  let html='';
   html+='<div class="pp1868-day pp1868-today"><div class="pp1868-dayhead"><b>Täna</b><span>'+rows.length+' tellimust · '+money(sum)+'</span></div>'
    +(rows.length?'<ul>'+rows.map(rowHtml).join('')+'</ul>':'<p class="pp1868-wait">Täna pole veel midagi üle antud.</p>')+'</div>';
   for(const day of older){
@@ -229,5 +235,5 @@
  window.addEventListener('pp150:live-synced',()=>{placeWaiting();schedule();});
  window.addEventListener('pp150:live-stopped',()=>{lastHtml='';schedule();});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{placeWaiting();init();});else{placeWaiting();init();}
- window.PP1868Valmis={version:'18.88.0',render:()=>{lastHtml='';schedule();}};
+ window.PP1868Valmis={version:'19.15.0',render:()=>{lastHtml='';schedule();}};
 })();
