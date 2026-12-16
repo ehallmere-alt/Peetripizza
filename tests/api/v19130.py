@@ -51,6 +51,19 @@ x=html.split('id="tuhistatud"')[1].split('</section>')[0] if 'id="tuhistatud"' i
 check('Aruanne opens',c==200 and 'Fatal' not in html and 'Warning' not in html,html[:300])
 check('Tühistatud: one summary line, no tiles',x and 'class="sum13"' in x and 'kpis81' not in x and 'Köök keeldus' in x and '12,09' in x,x[:500])
 check('«Millal klient tellida ei saanud» gone','id="kinni"' not in html and 'Millal klient tellida ei saanud' not in html,'')
+# Tooted: one line per pizzeria, chips inside; Seaded → Köögile: «Kellele» is one line
+json.dump({'toppings':{'1':'Alfredo kaste','2':'Bataat','3':'Edam'},'products':{}},open(PD+'/site-catalog-v1842.json','w'))
+json.dump({'at':now+3600,'rows':{'65':{'wait':20,'closed':False,'hours':[],'phone':'','toppings':[1,2,3],'products':[]}}},open(PD+'/owner-site-v1847.json','w'))
+c,html=req(o,'os/?v=tooted')
+t=html.split('id="otsas81"')[1].split('</section>')[0] if 'id="otsas81"' in html else ''
+check('Tooted: one closed line per pizzeria, chips inside',c==200 and '<details class="r13" id="off-65"><summary>' in t and '3 toodet' in t and t.count('<li>')==3 and 'more21d' not in t,t[:500])
+check('new JS linked','os-v19130.js' in html,'')
+LOC=A+'/web/d1/peetri_locations.php';open(LOC,'w').write("<?php return [['id'=>65,'name'=>'Kose'],['id'=>47,'name'=>'Kolde Selver']];")
+c,html=req(o,'os/?v=pitseeriad')
+check('Seaded opens',c==200 and 'Fatal' not in html and 'Warning' not in html,html[:300])
+k=html.split('id="koogile"')[1] if 'id="koogile"' in html else ''
+check('Kellele: one line «Kõik pitseeriad (2)», boxes folded, all checked',k.count('<span class="c13" data-all="2">Kõik pitseeriad (2)</span><u>Muuda</u>')==2 and k.count('name="to[]" value="47" checked')==2 and 'data-pick13="0"' in k,k[:600])
+os.remove(LOC)
 for f in [PD+'/orders-v1881-65.json',PD+'/owner-site-v1847.json']:os.remove(f)
 c,html=req(o,'os/?v=aruanne')
 check('no cancels → no Tühistatud block',c==200 and 'id="tuhistatud"' not in html,'')

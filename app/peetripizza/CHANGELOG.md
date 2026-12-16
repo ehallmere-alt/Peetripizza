@@ -4,8 +4,11 @@
 Owner 16.12 «Сделаем тут красиво, текст выровняем, лишнюю инфу уберем, и где маленькие графики у каждой точки» (plan of six → «Делаем»), «Tühistatud tellimused компактнее», «Это вообще уберем».
 - Täna → pizzeria rows: a working pizzeria shows only a green dot after the name («Töötab» / «Töötab · andmed kodulehelt» gone; problem text stays: Tahvel pole võrgus …). Stars small under the name, no chip. «N toodet otsas» removed from the rows (it is in Tooted). «eile X €» removed. Right column one width on every row: sum, then «▲ % · N tell.» in one line. A small bar chart of the last 7 days' money (today in the brand colour, Pappa red) instead of today's hourly line, also on the phone. Red chips (Kodulehel kinni, Printer ei vasta …) unchanged, one line under the name.
 - Aruanne → Tühistatud tellimused: one line «N tühistatud · € · % tellimustest (· N köök keeldus)» instead of four tiles; per-pizzeria lines only when they add something (2+ pizzerias and more cancels than pizzerias); one order = name + sum, below small date · #number · Saidil / Köök keeldus.
+- Owner 16.12 «Вот это все можно сделать чтобы не так громоздко было?» → «Да»:
+  - Seaded → Köögile (Teadaanne and Ülesanded) «Kellele»: one line «Kõik pitseeriad (N) · Muuda» instead of N checkboxes; Muuda opens them in two columns (three on a computer) with «Kõik» / «Mitte ühtegi»; the line says «M / N valitud». A form with nobody chosen is not sent (the server reads «nobody» as «everybody»). New assets/os-v19130.js (only .to13 fieldsets). Form fields and the handler unchanged.
+  - Tooted → «Klient ei saa praegu tellida»: one closed line per pizzeria (logo, name, «N toodet»), a tap opens the products as small chips; «Kõigis pitseeriades» is the first such line instead of a text block. The same line + chips in one pizzeria's page (?v=koht). Anchors #off-<id> / #koff-<id> kept.
 - Aruanne → «Millal klient tellida ei saanud» removed (the site samples are still recorded by api/site-status.php, nothing deleted).
-- New: auth/os-points-v19130.php, assets/os-v19130.css. Changed: omanik.php. Kitchen screen, LIVE, orders, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- New: auth/os-points-v19130.php, assets/os-v19130.css, assets/os-v19130.js. Changed: omanik.php. Kitchen screen, LIVE, orders, printing, dough untouched. Nothing new goes to peetripizza.ee.
 - Tests: tests/api/v19130.py (mock data only), in run-all; tests/api/v1901.py checks the green-dot row instead of the removed text.
 
 ## 19.12.0 — 2026-12-16 (Robinsoni OS: Kuller ootab)

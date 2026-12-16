@@ -300,7 +300,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.7: settings + setup QR live in Pitseeriad too ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
-<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.7.0"><link rel="stylesheet" href="../assets/os-v19100.css?v=19.10.0"><link rel="stylesheet" href="../assets/os-v19130.css?v=19.13.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script>
+<link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.7.0"><link rel="stylesheet" href="../assets/os-v19100.css?v=19.10.0"><link rel="stylesheet" href="../assets/os-v19130.css?v=19.13.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script><script src="../assets/os-v19130.js?v=19.13.0" defer></script>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -734,14 +734,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php if($offPt): ?>
   <section class="panel wide off21" id="otsas81">
    <header><h2><?= pp1895_ico('shop') ?>Klient ei saa praegu tellida</h2><p>Need tooted on peetripizza.ee lehel välja lülitatud. Tagasi müüki paneb köök: Tooted → „Saadaval”.</p></header>
-   <?php if($offEvery): ?><p class="every21"><b>Kõigis pitseeriades:</b> <?= $e(implode(', ',$offEvery)) ?></p><?php endif; ?>
-   <ul class="ol21"><?php foreach($offPt as $id=>$l): $own=array_values(array_diff($l,$offEvery));$cnt=count($own)+$offUnkPt[$id];if(!$cnt)continue; ?>
-    <li><div class="h21"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b><span><?= $cnt===1?'1 toode':$cnt.' toodet' ?></span></div>
-     <?php // v19.4.1 owner 15.12 (Tähesaju COOP had 155): first 5 names, the rest folded
-      $show21=array_slice($own,0,5);$rest21=array_slice($own,5);$more21=count($rest21)+$offUnkPt[$id]; ?>
-     <p><?= $e(implode(', ',$show21)) ?></p>
-     <?php if($more21): ?><details class="more21d" id="off-<?= (int)$id ?>"><summary>+<?= $more21 ?></summary><p><?= $e(implode(', ',$rest21)) ?><?= $offUnkPt[$id]?($rest21?' · ':'').(int)$offUnkPt[$id].' nimeta':'' ?></p></details><?php endif; ?></li>
-   <?php endforeach; ?></ul>
+   <?php // v19.13 owner 16.12 «не так громоздко»: one line per pizzeria (name + count); a tap opens the products as small chips ?>
+   <div class="ol13"><?php if($offEvery): $nE13=count($offEvery); ?><details class="r13 all13" id="off-koik"><summary><b>Kõigis pitseeriades</b><span><?= $nE13===1?'1 toode':$nE13.' toodet' ?></span></summary><ul class="chips13"><?php foreach($offEvery as $t): ?><li><?= $e($t) ?></li><?php endforeach; ?></ul></details><?php endif; ?><?php foreach($offPt as $id=>$l): $own=array_values(array_diff($l,$offEvery));$cnt=count($own)+$offUnkPt[$id];if(!$cnt)continue; ?>
+    <details class="r13" id="off-<?= (int)$id ?>"><summary><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b><span><?= $cnt===1?'1 toode':$cnt.' toodet' ?></span></summary>
+     <ul class="chips13"><?php foreach($own as $t): ?><li><?= $e($t) ?></li><?php endforeach; ?><?php if($offUnkPt[$id]): ?><li class="u13"><?= (int)$offUnkPt[$id] ?> nimeta</li><?php endif; ?></ul></details>
+   <?php endforeach; ?></div>
   </section>
   <?php else: ?><p class="ok92">✓ Kodulehel saab praegu kõike tellida.</p><?php endif; ?>
 
@@ -859,7 +856,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
   <section class="panel wide off21">
    <header><h2><?= pp1895_ico('shop') ?>Klient ei saa praegu tellida</h2></header>
-   <?php if($kOff||$kOffU): $kRest=array_slice($kOff,5);$kMore=count($kRest)+$kOffU; ?><p class="k22off"><?= $e(implode(', ',array_slice($kOff,0,5))) ?></p><?php if($kMore): ?><details class="more21d" id="koff-<?= (int)$id ?>"><summary>+<?= $kMore ?></summary><p><?= $e(implode(', ',$kRest)) ?><?= $kOffU?($kRest?' · ':'').(int)$kOffU.' nimeta':'' ?></p></details><?php endif; ?>
+   <?php if($kOff||$kOffU): $kCnt13=count($kOff)+$kOffU; // v19.13: same one line + chips as in Tooted ?><details class="r13" id="koff-<?= (int)$id ?>"><summary><b><?= $kCnt13===1?'1 toode':$kCnt13.' toodet' ?> otsas</b><span>Näita</span></summary><ul class="chips13"><?php foreach($kOff as $t): ?><li><?= $e($t) ?></li><?php endforeach; ?><?php if($kOffU): ?><li class="u13"><?= (int)$kOffU ?> nimeta</li><?php endif; ?></ul></details>
    <?php else: ?><p class="empty22 ok"><?= pp1895_ico('shop') ?><span>Kodulehel saab kõike tellida.</span></p><?php endif; ?>
   </section>
   <section class="panel wide">
@@ -1122,8 +1119,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php endif; ?>
   <?php // v18.81: Köögile — one notice on the tablets + tasks with «Tehtud»
    $N81=pp1881m_notice();$TK81=pp1881m_tasks();$allIds81=array_keys($conf);$csrf81=$e(pp_csrf());
-   $pick81=static function(string $name)use($conf,$e):string{if(count($conf)<2)return '';$o='<fieldset class="to81"><legend>Kellele</legend>';
-    foreach($conf as $id=>$l)$o.='<label><input type="checkbox" name="'.$name.'[]" value="'.$id.'" checked> '.$e($l['name']).'</label>';return $o.'</fieldset>';};
+   // v19.13 owner 16.12 «не так громоздко»: one line «Kõik pitseeriad (N) · Muuda»; the boxes fold open, two columns, Kõik / Mitte ühtegi (os-v19130.js)
+   $pick81=static function(string $name)use($conf,$e):string{if(count($conf)<2)return '';$n=count($conf);
+    $o='<fieldset class="to81 to13"><legend>Kellele</legend><details class="pk13"><summary><span class="c13" data-all="'.$n.'">Kõik pitseeriad ('.$n.')</span><u>Muuda</u></summary>'
+      .'<div class="bt13"><button type="button" class="b13" data-pick13="1">Kõik</button><button type="button" class="b13" data-pick13="0">Mitte ühtegi</button></div><div class="ls13">';
+    foreach($conf as $id=>$l)$o.='<label><input type="checkbox" name="'.$name.'[]" value="'.$id.'" checked> <span>'.$e($l['name']).'</span></label>';return $o.'</div></details></fieldset>';};
    $wd81=static fn(string $d):string=>($dt=DateTimeImmutable::createFromFormat('Y-m-d',$d))?PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n'):''; ?>
   <?php $openN92=count(array_filter($TK81,static fn($x)=>is_array($x))); ?>
   <details class="panel wide k81 fold92" id="koogile"<?= ($_GET['ok']??'')!==''&&in_array($_GET['ok'],['notice','notice0','task','taskbad','taskdel'],true)?' open':'' ?>>
