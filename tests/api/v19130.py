@@ -51,6 +51,10 @@ c,html=req(o,'os/?v=aruanne')
 x=html.split('id="tuhistatud"')[1].split('</section>')[0] if 'id="tuhistatud"' in html else ''
 check('Aruanne opens',c==200 and 'Fatal' not in html and 'Warning' not in html,html[:300])
 check('Tühistatud: one summary line, no tiles',x and 'class="sum13"' in x and 'kpis81' not in x and 'Köök keeldus' in x and '12,09' in x,x[:500])
+check('v19.17 Aruanne: no «Keskmine tšekk» / «Valmistamine»','Keskmine tšekk' not in html and 'Valmistamine' not in html,'')
+check('v19.17 Aruanne: wave on the Käive tile','class="kpi main w17"' in html and 'class="wave17"' in html,'')
+check('v19.17 Aruanne: Päevade tabel above Populaarsemad pitsad',0<html.find('Päevade tabel')<html.find('Populaarsemad pitsad'),'')
+c,h2=req(o,'os/?v=kuu');check('v19.17 Kuu aruanne A4: no «Keskmine tšekk» / «Valmistamine»',c==200 and 'Fatal' not in h2 and 'Keskmine tšekk' not in h2 and 'Valmistamine' not in h2,h2[:300])
 check('«Millal klient tellida ei saanud» gone','id="kinni"' not in html and 'Millal klient tellida ei saanud' not in html,'')
 # Tooted: one line per pizzeria, chips inside; Seaded → Köögile: «Kellele» is one line
 json.dump({'toppings':{'1':'Alfredo kaste','2':'Bataat','3':'Edam'},'products':{}},open(PD+'/site-catalog-v1842.json','w'))

@@ -66,7 +66,7 @@ function pp1869_compare(array $rows,callable $nameOf,callable $brandChip,string 
         $x=$r['x'];
         return match($c){'m'=>(float)$x['m'],'n'=>(float)$x['n'],'avg'=>$x['mn']?$x['m']/$x['mn']:null,'prep'=>$x['pn']?$x['ps']/$x['pn']:null,'st'=>$r['st']?(float)$r['st']['avg']:null};
     };
-    $worse=['m'=>'min','n'=>'min','avg'=>'min','prep'=>'max','st'=>'min'];
+    $worse=['m'=>'min','n'=>'min','st'=>'min']; // v19.17 owner 17.12: «Keskmine tšekk» and «Valmistamine» columns removed
     $mark=[];$hits=[];
     if(count($act)>1)foreach($worse as $c=>$how){
         $vals=[];foreach($act as $id=>$r){$v=$val($r,$c);if($v!==null)$vals[$id]=$v;}
@@ -79,17 +79,15 @@ function pp1869_compare(array $rows,callable $nameOf,callable $brandChip,string 
     uasort($rows,static fn($a,$b)=>$b['x']['m']<=>$a['x']['m']);
     $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $td=static function(string $label,string $html,bool $bad): string {return '<td data-l="'.$label.'"'.($bad?' class="w69"':'').'>'.$html.'</td>';};
-    $o='<div class="tablewrap"><table class="report cmp69"><caption class="sr">'.$e($caption).'</caption><thead><tr><th>Pitseeria</th><th>Käive</th><th>Tellimusi</th><th>Keskmine tšekk</th><th>Valmistamine</th><th>Hinne</th></tr></thead><tbody>';
+    $o='<div class="tablewrap"><table class="report cmp69"><caption class="sr">'.$e($caption).'</caption><thead><tr><th>Pitseeria</th><th>Käive</th><th>Tellimusi</th><th>Hinne</th></tr></thead><tbody>';
     foreach($rows as $id=>$r){$x=$r['x'];$y=$r['y'];$m=$mark[$id]??[];$avg=$val($r,'avg');$prep=$val($r,'prep');$st=$r['st'];
         $o.='<tr'.($id===$weakest?' class="weak69"':'').($x['n']?'':' class="empty"').'><th>'.$brandChip($id).$e($nameOf($id)).'</th>';
         $o.=$td('Käive',$e(pp1861_eur($x['m'])).($y?' '.pp1869_delta($x['m'],$y['m']):''),!empty($m['m']));
         $o.=$td('Tellimusi',(string)(int)$x['n'].($y?' '.pp1869_delta($x['n'],$y['n']):''),!empty($m['n']));
-        $o.=$td('Keskmine tšekk',$avg!==null?$e(pp1861_eur((int)round($avg))):'—',!empty($m['avg']));
-        $o.=$td('Valmistamine',$prep!==null?$e(number_format($prep,0,',','')).' min':'—',!empty($m['prep']));
         $o.=$td('Hinne',$st?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($st['avg'],1,',','')).' <small class="muted">('.(int)$st['n'].')</small>':'—',!empty($m['st']));
         $o.='</tr>';}
     $o.='</tbody></table></div>';
-    if($mark)$o.='<p class="note">Punane = selles veerus kõige nõrgem. Valmistamise aeg: mida vähem, seda parem.</p>';
+    if($mark)$o.='<p class="note">Punane = selles veerus kõige nõrgem.</p>';
     return $o;
 }
 
