@@ -3,7 +3,7 @@
 $mode=@trim((string)@file_get_contents(__DIR__.'/mode.txt'))?:'ok';
 $u=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
 header('Content-Type: application/json');
-if($u==='/api/pizzeria-login'){if($mode==='down'){http_response_code(503);echo 'x';exit;}$b=json_decode(file_get_contents('php://input'),true);if(($b['password']??'')==='right-pass'){echo json_encode(['success'=>true,'sessionId'=>'upstream-token-123456789']);}else{http_response_code(401);echo '{"error":"bad"}';}exit;}
+if($u==='/api/pizzeria-login'){if($mode==='down'){http_response_code(503);echo 'x';exit;}if($mode==='login404'){http_response_code(404);echo '{}';exit;}$b=json_decode(file_get_contents('php://input'),true);if(($b['password']??'')==='right-pass'){echo json_encode(['success'=>true,'sessionId'=>'upstream-token-123456789']);}else{http_response_code(401);echo '{"error":"bad"}';}exit;}
 if($u==='/api/orders'){
  if(($_SERVER['HTTP_X_SESSION_ID']??'')!=='upstream-token-123456789'||$mode==='expired'){http_response_code(401);echo '{"error":"session"}';exit;}
  if($mode==='down'){http_response_code(500);echo 'x';exit;}

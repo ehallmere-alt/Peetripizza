@@ -25,12 +25,24 @@
  /* ---------- 1. Session expired ---------- */
  const sessionBar=bar('pp174-session','pp174-bar-danger','<strong>Sessioon aegus</strong><span>Logi uuesti sisse, muidu uued tellimused ei tule.</span><a class="pp174-bar-btn" href="./?aegus=1">Logi sisse</a>');
  const apiUrl=u=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/\/api\/[a-z0-9-]+\.php$/i.test(x.pathname)}catch(_){return false}};
+ // v19.9 (owner: «Sessioon aegus» after the tab was hidden): a 401 right after the tab comes back is fixed by the quiet
+ // background login within seconds. Show the bar only if the same request (or LIVE) is still refused after 2 minutes.
+ const BAR_MS=Number(window.PP1990_BAR_MS)||120000;const bad401=new Map();let barTimer=0;
+ const apiPath=u=>{try{return new URL(u,location.href).pathname}catch(_){return String(u)}};
+ const barOn=on=>{show(sessionBar,on);document.body.classList.toggle('pp174-session-expired',on);};
+ const barCheck=()=>{barTimer=0;if(!bad401.size)return;const left=Math.min(...bad401.values())+BAR_MS-Date.now();if(left>0){barTimer=setTimeout(barCheck,left);return;}barOn(true);};
+ const note401=(url,r)=>{const k=apiPath(url);
+  if(r.status===401){if(!bad401.size)setTimeout(()=>refreshLive(),4000);if(!bad401.has(k))bad401.set(k,Date.now());if(!barTimer&&sessionBar.hidden)barTimer=setTimeout(barCheck,BAR_MS);return;}
+  if(!r.ok)return;
+  if(/\/api\/live\.php$/.test(k))bad401.clear();else bad401.delete(k);
+  if(!bad401.size){if(barTimer){clearTimeout(barTimer);barTimer=0;}if(!sessionBar.hidden)barOn(false);}
+ };
  const nativeFetch=window.fetch;
  if(typeof nativeFetch==='function'){
   window.fetch=function(input,init){
    const url=typeof input==='string'?input:(input&&input.url)||'';
    const p=nativeFetch.apply(this,arguments);
-   if(apiUrl(url))p.then(r=>{if(r.status===401){show(sessionBar,true);document.body.classList.add('pp174-session-expired');}else if(r.ok&&!sessionBar.hidden){show(sessionBar,false);document.body.classList.remove('pp174-session-expired');}}).catch(()=>{});
+   if(apiUrl(url))p.then(r=>note401(url,r)).catch(()=>{});
    return p;
   };
  }

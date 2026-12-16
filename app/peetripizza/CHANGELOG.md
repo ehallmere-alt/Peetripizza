@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.9.0 — 2026-12-16 (планшеты: без постоянного входа)
+Owner 16.12: «сделай чтобы мне постоянно не надо было залогиниватся в планшеты», «Sessioon aegus» often after the tab was hidden. Picked 1, 2, 3 and 5 of six («Го»).
+- 1 A remembered tablet is no longer forgotten after one odd answer of peetripizza.ee to the background login (404, 403 of its firewall, a maintenance page were all read as «wrong password»). It is forgotten only after 3 refusals spread over at least 10 minutes (auth/remember-v1846.php, deny_n / deny_first in its file; a good login clears them).
+- 2 «Logi sisse» on the red bar (?aegus=1) never opens the password form on a remembered tablet: it logs in again, or goes back to the dashboard when it just logged in / the site does not answer yet. A remembered tablet whose own session is gone and that cannot log in this second gets a small «Ühendan…» page that reloads itself every 8 s (auth/relogin-wait-v1990.php, assets/relogin-v1990.css, no spinner) with a small «Logi sisse parooliga» link (?parool=1). Not remembered tablets work as before.
+- 3 «Sessioon aegus» bar waits: it shows only when the same request (or LIVE) is still refused 2 minutes after the first 401; any good LIVE answer clears it. The first 401 also asks LIVE to refresh after 4 s, so the quiet background login runs at once (ops-v174.js and the same lines in app-b-v1767.js; app-b ?v=19.9.0).
+- 5 Short login journal private_data/login-log-v1990.json (last 500 events: time, pizzeria id, event code, 6-letter device mark; no password, token, cookie or customer data). Read on the server: `php tools/login-log.php` (last 40 + today's count per pizzeria). Events: login_form, logout, session_end, restore_ok, relogin_ok/network/denied, denied_forgotten, hidden_forgotten, site_401(_gate/_left), aegus_ok/wait/form.
+- Not taken: 4 (one shared login per pizzeria for all its tablets) — first the journal should show whether the site really pushes tablets out; 6 («Logi välja» with a second tap).
+- Tests: tests/api/v1990.py (new, in run-all), v1846 expects the waiting page instead of the form while the site is down, browser v17.4 checks that the bar waits (PP1990_BAR_MS=3000 in the test). Mock upstream: mode login404.
+
 ## 19.8.0 — 2026-12-15 (чек: номер тише, − / +, kebab как пиццы)
 Owner 15.12 (photo of two tickets): «номер заказа менее заметным, на чеке ilma (−) а lisa (+), kebabirull и tasku как пиццы».
 - Order number: plain small line (full number kept, last part bold), no frame; the customer name is the headline now.

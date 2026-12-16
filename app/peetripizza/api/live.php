@@ -46,8 +46,9 @@ try {
  try { $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$token]); }
  catch(DomainException $e){
   // v18.46: remembered device -> log in to peetripizza.ee again in the background and read once more.
+  pp1990_log($id,'site_401');
   $fresh=pp1846_refresh_upstream($token);
-  if($fresh===null)throw $e;
+  if($fresh===null){pp1990_log($id,empty($GLOBALS['pp1990_gate'])?'site_401_left':'site_401_gate');throw $e;}
   $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$fresh]);
   $token=$fresh;
  }

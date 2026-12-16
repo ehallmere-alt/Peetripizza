@@ -290,13 +290,16 @@ await test('v17.4: identical LIVE polls keep the same cards, changed data re-ren
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
-await test('v17.4: session expiry (401) shows login banner, recovery hides it',async()=>{
+await test('v17.4 + v19.9: session expiry (401) shows login banner only after a wait, recovery hides it',async()=>{
  const p=await page(browser);let calls=0,expired=false;
+ await p.addInitScript(()=>{window.PP1990_BAR_MS=3000;}); // v19.9: 2 minutes on the tablet, 3 s here
  await p.route('**/api/live.php*',r=>{calls++;if(expired)return r.fulfill({status:401,contentType:'application/json',body:'{"ok":false,"error":"authentication_required"}'});return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})})});
  await p.goto(url);await p.waitForTimeout(1200);
  assert(!(await visible(p,'#pp174-session')),'banner visible without reason');
  await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
- expired=true;await p.waitForTimeout(11500);
+ expired=true;const c0=calls;for(let i=0;i<60&&calls===c0;i++)await p.waitForTimeout(250);await p.waitForTimeout(700);
+ assert(!(await visible(p,'#pp174-session')),'v19.9: banner must wait, not show on the first 401');
+ await p.waitForTimeout(11500);
  assert(await visible(p,'#pp174-session'),'session banner not shown after 401');
  assert(await p.getAttribute('#pp174-session a','href')==='./?aegus=1','login link wrong');
  const cards=await p.evaluate(()=>document.querySelectorAll('#ordersPage .ordercard').length);assert(cards===1,'cards lost on 401');

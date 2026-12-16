@@ -38,6 +38,7 @@ function pp_authenticated(): bool {
     if ((empty($_SESSION['pp_staff']) || !is_string($_SESSION['pp_staff'])) && (empty($_SESSION['pp_pizzeria']) || !is_array($_SESSION['pp_pizzeria']))) return pp1846_restore();
     $now=time();
     if (($now - (int)($_SESSION['pp_last_seen'] ?? 0)) > PP_SESSION_IDLE || ($now - (int)($_SESSION['pp_logged_in'] ?? 0)) > PP_SESSION_MAX) {
+        pp1990_log((int)($_SESSION['pp_pizzeria']['id'] ?? 0),'session_end');
         unset($_SESSION['pp_staff'],$_SESSION['pp_pizzeria'],$_SESSION['pp_upstream_session'],$_SESSION['pp_bonus_session'],$_SESSION['pp_last_seen'],$_SESSION['pp_logged_in']);
         return pp1846_restore();
     }
