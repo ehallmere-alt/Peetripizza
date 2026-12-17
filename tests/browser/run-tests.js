@@ -1359,7 +1359,7 @@ await test('v19.29: «✓ SMS» under VALMIS on ready cards that got the SMS, «
  assert(!(await p.locator('#pp1711-pickup .pp1929-sms').count()),'marks stay after SMS was switched off');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.32: switched-off products seen — «Kodulehel otsas» on top of Tooted and open, red «N otsas» on Tooted in the menu, «Ainult tahvlis · klient saab tellida» only where the site still sells it',async()=>{
+await test('v19.35: switched-off products seen — «Kodulehel otsas» on top of Tooted and open, red «N otsas» on Tooted in the menu, «Ainult tahvlis · klient saab tellida» only where the site still sells it',async()=>{
  const p=await page(browser,{viewport:{width:1180,height:820}});
  await p.route('**/api/site-status.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,read_only:true,stale:false,checked_at:Math.floor(Date.now()/1000),wait_time_minutes:20,temporarily_closed:false,today_hours:'10:00–22:00',
   missing_toppings:[{id:7,name:'Jalapeño'},{id:8,name:'Ananass'}],missing_products:[{id:11,name:'Fanta 0,5l'}]})}));
@@ -1367,7 +1367,7 @@ await test('v19.32: switched-off products seen — «Kodulehel otsas» on top of
   toppings:[{id:'7',name:'Jalapeño',kind:'topping',missing:true,ours:true},{id:'9',name:'Oliivid',kind:'topping',missing:false,ours:false},{id:'10',name:'Peekon',kind:'topping',missing:false,ours:false},{id:'12',name:'Sibul',kind:'topping',missing:false,ours:false}],
   products:[{id:'13',name:'Pepsi 0,5l',kind:'drink',missing:false,ours:false}],pizzas:[],missing:{toppings:2,products:1}})}));
  await p.goto(url);
- await p.waitForFunction(()=>window.PP1839&&window.PP1839.siteIds instanceof Map&&window.PP19320);
+ await p.waitForFunction(()=>window.PP1839&&window.PP1839.siteIds instanceof Map&&window.PP19350);
  await p.evaluate(()=>document.querySelector('#drawer [data-page="products"]').click());
  await p.waitForFunction(()=>document.querySelectorAll('#pp176-missing .pp176-chip').length===3,null,{timeout:10000});
  await p.waitForTimeout(1700);
@@ -1382,11 +1382,11 @@ await test('v19.32: switched-off products seen — «Kodulehel otsas» on top of
  await p.evaluate(()=>{for(const x of products){if(x.category==='Pitsad'&&x.available){x.available=false;break;}}
   for(const x of products){if(x.name==='Jalapeño'||x.name==='Oliivid')x.available=false;}saveProducts();renderAux();});
  await p.waitForTimeout(2300);
- const menu=await p.evaluate(()=>(document.querySelector('#drawer [data-page="products"] .pp19320-n')||{}).textContent||'');
+ const menu=await p.evaluate(()=>(document.querySelector('#drawer [data-page="products"] .pp19350-n')||{}).textContent||'');
  assert(menu==='3 otsas','menu count: '+menu);
  const lab=async(cat,name)=>{await p.evaluate(c=>{productCategory=c;renderAux();},cat);await p.waitForTimeout(300);
   return p.evaluate(n=>{const c=[...document.querySelectorAll('#productList .pp140-card')].find(c=>(c.querySelector('h4')||{}).textContent===n||!n&&c.classList.contains('is-out'));
-   const e=c&&c.querySelector('.pp19320-local');return c?(e&&e.getClientRects().length>0?e.textContent:''):'NO CARD';},name);};
+   const e=c&&c.querySelector('.pp19350-local');return c?(e&&e.getClientRects().length>0?e.textContent:''):'NO CARD';},name);};
  assert((await lab('Pitsad',''))==='Ainult tahvlis · klient saab tellida','pizza tile label missing');
  assert((await lab('Lisandid','Oliivid'))==='Ainult tahvlis · klient saab tellida','tablet-only topping label missing');
  assert((await lab('Lisandid','Jalapeño'))==='','label on a topping the site took off');
@@ -1394,13 +1394,13 @@ await test('v19.32: switched-off products seen — «Kodulehel otsas» on top of
  // folding is remembered on the device
  await p.locator('#pp176-missing .pp176-missing-head').click();await p.waitForTimeout(200);
  assert(!(await p.evaluate(()=>document.getElementById('pp176-missing').classList.contains('pp1739-open'))),'tap did not fold');
- await p.reload();await p.waitForFunction(()=>window.PP19320);
+ await p.reload();await p.waitForFunction(()=>window.PP19350);
  await p.evaluate(()=>document.querySelector('#drawer [data-page="products"]').click());
  await p.waitForFunction(()=>document.querySelectorAll('#pp176-missing .pp176-chip').length===3,null,{timeout:10000});await p.waitForTimeout(1700);
  assert(!(await p.evaluate(()=>document.getElementById('pp176-missing').classList.contains('pp1739-open'))),'fold not remembered');
  // back to everything available: no menu count, no labels
  await p.evaluate(()=>{for(const x of products)x.available=true;saveProducts();renderAux();});await p.waitForTimeout(2300);
- assert(!(await p.locator('#drawer .pp19320-n').count())&&!(await p.locator('.pp19320-local').count()),'marks stay when nothing is Otsas');
+ assert(!(await p.locator('#drawer .pp19350-n').count())&&!(await p.locator('.pp19350-local').count()),'marks stay when nothing is Otsas');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await browser.close();

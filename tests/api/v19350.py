@@ -1,4 +1,4 @@
-# 19.32: a topping switched off on the site whose name is not in the catalog cache yet is not hidden for an hour:
+# 19.35: a topping switched off on the site whose name is not in the catalog cache yet is not hidden for an hour:
 # api/site-status.php reads the catalog again at once (max once per 5 min, a failed try counts too).
 # Local files only, mock site. Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,time

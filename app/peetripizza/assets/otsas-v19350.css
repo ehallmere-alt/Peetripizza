@@ -1,4 +1,4 @@
-/* Peetri Pizza v19.32 — «чтобы отключённые было видно» (owner 17.12, picked 2, 3, 4, 5). No blinking. */
+/* Peetri Pizza v19.35 — «чтобы отключённые было видно» (owner 17.12, picked 2, 3, 4, 5). No blinking. */
 /* 2: «Kodulehel otsas» on top of Tooted, open, red title; a long list scrolls inside instead of pushing the products down */
 html body #productsPage#productsPage #pp176-missing{margin:0 0 14px!important;border:1px solid #f3c4bf!important;border-left:6px solid #c62828!important}
 html body #productsPage#productsPage #pp176-missing.pp1739-has .pp176-missing-head strong{color:#b3261e!important}
@@ -7,6 +7,6 @@ html body #productsPage#productsPage #pp176-missing.pp1739-has.pp1739-open .pp17
 html body #productsPage#productsPage #pp176-missing.pp1739-open .pp176-chips{max-height:132px;overflow-y:auto;gap:6px!important}
 html body #productsPage#productsPage #pp176-missing .pp176-chip{min-height:30px!important;padding:0 10px!important;font-size:14px!important}
 /* 3: red «N otsas» on Tooted in the menu (same look as the tabs' «N otsas») */
-html body #drawer [data-page="products"] .pp19320-n{display:inline-flex;align-items:center;height:22px;margin-left:8px;padding:0 8px;vertical-align:middle;border-radius:7px;background:#c62828;color:#fff;font-style:normal;font-size:12.5px;font-weight:800;white-space:nowrap}
+html body #drawer [data-page="products"] .pp19350-n{display:inline-flex;align-items:center;height:22px;margin-left:8px;padding:0 8px;vertical-align:middle;border-radius:7px;background:#c62828;color:#fff;font-style:normal;font-size:12.5px;font-weight:800;white-space:nowrap}
 /* 5: an Otsas tile the customer can still order on the site */
-html body #productList .pp140-card .pp19320-local{display:block;margin-top:4px;color:#8c1d17;font-size:12.5px;font-weight:750;line-height:1.25}
+html body #productList .pp140-card .pp19350-local{display:block;margin-top:4px;color:#8c1d17;font-size:12.5px;font-weight:750;line-height:1.25}

@@ -1,4 +1,4 @@
-/* Peetri Pizza v19.32 — owner 17.12 «Проверь все отключённые начинки! И чтобы их было видно!» (picked 2, 3, 4, 5).
+/* Peetri Pizza v19.35 — owner 17.12 «Проверь все отключённые начинки! И чтобы их было видно!» (picked 2, 3, 4, 5).
  * 3. Menu: red «N otsas» on Tooted (what this kitchen marked Otsas), so it is seen without opening the page.
  * 5. An Otsas tile the customer can still order on peetripizza.ee (pizzas; site switch `otsas` off; the site did not
  *    take it) says so: «Ainult tahvlis · klient saab tellida». Nothing is sent anywhere; layout only.
@@ -6,7 +6,7 @@
  * Clicks untouched. No blinking. */
 (function(){
  'use strict';
- if(window.PP19320)return;
+ if(window.PP19350)return;
  const list=()=>{try{return typeof products!=='undefined'&&Array.isArray(products)?products:null}catch(_){return null}};
  const ids=()=>window.PP1839&&window.PP1839.siteIds instanceof Map?window.PP1839.siteIds:null;
  // true = customer can still order it on the site, false = the site has it off, null = unknown (site not read yet)
@@ -19,9 +19,9 @@
   const l=list();if(!l)return;
   const n=l.filter(p=>p&&!p.available).length;
   for(const b of document.querySelectorAll('#drawer [data-page="products"]')){
-   let e=b.querySelector(':scope>.pp19320-n');
+   let e=b.querySelector(':scope>.pp19350-n');
    if(!n){if(e)e.remove();continue;}
-   if(!e){e=document.createElement('em');e.className='pp19320-n';b.append(e);}
+   if(!e){e=document.createElement('em');e.className='pp19350-n';b.append(e);}
    const t=n+' otsas';if(e.textContent!==t)e.textContent=t;
   }
  }
@@ -30,9 +30,9 @@
   for(const card of document.querySelectorAll('#productList .pp140-card')){
    const p=l[Number(card.dataset.productCard)];
    const want=!!p&&!p.available&&siteOrders(p)===true;
-   let e=card.querySelector('.pp19320-local');
+   let e=card.querySelector('.pp19350-local');
    if(!want){if(e)e.remove();continue;}
-   if(!e){e=document.createElement('small');e.className='pp19320-local';e.textContent='Ainult tahvlis · klient saab tellida';
+   if(!e){e=document.createElement('small');e.className='pp19350-local';e.textContent='Ainult tahvlis · klient saab tellida';
     (card.querySelector('.pp140-card-details')||card).append(e);}
   }
  }
@@ -45,5 +45,5 @@
   tick();
  }
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start,{once:true}):start();
- window.PP19320={tick,siteOrders};
+ window.PP19350={tick,siteOrders};
 })();
