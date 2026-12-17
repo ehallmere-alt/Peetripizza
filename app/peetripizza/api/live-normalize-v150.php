@@ -170,6 +170,12 @@ function pp150_items(array $order):array {
                 $v=pp1846_et_name($t);if($v!=='')$removed[]=$v;
             }
         }
+        // v19.21 owner 17.12: «что за half and half pizza?» — a «Half and half» pizza is two halves with different pizzas.
+        // The site sends `pizzas[].halves` (seen in order-shape 30.11), but what one half looks like is not confirmed yet,
+        // so several shapes are read: a list of halves or {left,right}/{first,second}; a half is a name or
+        // {name|pizzaName|pizza:{name}…, toppings[] {name,isOriginal,isRemoved…}, addedToppings[], removedToppings[]}.
+        // Each half becomes «½: Margherita + jalapeno − sibul» (card chip «½ …», own «½» line on the ticket).
+        foreach(pp19210_halves($item['halves']??$item['half']??$item['pizzaHalves']??$item['halfPizzas']??null) as $h)$spec[]='½: '.str_replace(';',',',$h);
         foreach(array_slice(array_unique($removed),0,15) as $v)$spec[]='Ilma: '.str_replace(';',',',$v);
         if($added)$spec[]='Lisandid: '.implode(', ',$added);
         if($spec)$name.=' — '.implode('; ',$spec);
@@ -179,6 +185,44 @@ function pp150_items(array $order):array {
         foreach(array_slice($dipN,0,10,true) as $v=>$n)$result[]=[pp150_text($v,400),max(1,min(99,$n*max(1,$quantity)))];
     }
     return $result;
+}
+/** v19.21: halves of a «Half and half» pizza → ['Margherita + jalapeno − sibul', 'Pepperoni']. Shape guessed (read-only). */
+function pp19210_halves(mixed $raw): array {
+    if(!is_array($raw)||!$raw)return [];
+    $list=array_is_list($raw)?$raw:[];
+    if(!$list){
+        foreach([['left','right'],['first','second'],['firstHalf','secondHalf'],['first_half','second_half'],['leftHalf','rightHalf'],['left_half','right_half'],['1','2']] as [$a,$b]){
+            if(array_key_exists($a,$raw)||array_key_exists($b,$raw)){$list=[$raw[$a]??null,$raw[$b]??null];break;}
+        }
+        if(!$list)$list=array_values($raw);
+    }
+    $out=[];
+    foreach(array_slice($list,0,4) as $h){
+        if(is_scalar($h)){$t=pp150_text($h,60);if($t!==''&&!is_numeric($t))$out[]=$t;continue;}
+        if(!is_array($h))continue;
+        $name='';
+        foreach(['name','pizzaName','pizza_name','productName','product_name','title','pizza','product'] as $k){$name=pp150_label($h[$k]??null);if($name!=='')break;}
+        $plus=[];$minus=[];
+        foreach(['addedToppings','additionalToppings','extraToppings','extras','added_toppings','additional_toppings','extra_toppings'] as $k){
+            if(isset($h[$k])&&is_array($h[$k]))foreach(array_slice($h[$k],0,15) as $t){$v=pp1846_et_name($t);if($v!=='')$plus[]=$v;}
+        }
+        foreach(['removedToppings','removed_toppings','excludedToppings','withoutToppings','without_toppings','removed','without'] as $k){
+            if(isset($h[$k])&&is_array($h[$k]))foreach(array_slice($h[$k],0,15) as $t){$v=pp1846_et_name($t);if($v!=='')$minus[]=$v;}
+        }
+        if(isset($h['toppings'])&&is_array($h['toppings']))foreach(array_slice($h['toppings'],0,30) as $t){
+            if(!is_array($t))continue;
+            $v=pp1846_et_name($t);if($v==='')continue;
+            $yes=static fn($x)=>in_array($x,[true,1,'1','true'],true);
+            if($yes($t['isRemoved']??$t['is_removed']??$t['removed']??$t['excluded']??false)){$minus[]=$v;continue;}
+            if(array_key_exists('isOriginal',$t)&&!$yes($t['isOriginal'])&&!preg_match('/dip/iu',$v))$plus[]=$v;
+        }
+        if($name===''&&!$plus&&!$minus)continue;
+        $plusN=array_count_values($plus);$parts=[$name!==''?$name:'Pool'];
+        foreach(array_slice($plusN,0,10,true) as $v=>$n)$parts[]='+ '.($n>1?$n.'x ':'').$v;
+        foreach(array_slice(array_unique($minus),0,10) as $v)$parts[]='− '.$v;
+        $out[]=pp150_text(implode(' ',$parts),160);
+    }
+    return $out;
 }
 function pp150_clean_order(array $order): array {
     $states=['new'=>'new','pending'=>'new','received'=>'new','sent'=>'new','waiting'=>'new',

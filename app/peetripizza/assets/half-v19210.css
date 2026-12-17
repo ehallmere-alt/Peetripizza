@@ -1,0 +1,9 @@
+/* Peetri Pizza v19.21 — owner 17.12 «что за half and half pizza?»: each half of a «Half and half» pizza
+   (chip «½ Margherita + jalapeño» from pp178Parse) is its own line under the pizza name, dark like the pizza name,
+   not light grey like the topping words. Five ids: stronger than the 4-id chip rules (look/cols layers). */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods:has(.pp19210-half){flex-wrap:wrap!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp19210-half{display:block!important;flex:0 0 100%!important;max-width:100%!important;
+ margin:1px 0!important;padding:0!important;border:0!important;background:transparent!important;color:#16251d!important;font-size:18px!important;font-weight:700!important;font-style:normal!important;
+ line-height:1.35!important;text-transform:none!important;letter-spacing:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp19210-half::before,
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp19210-half::after{content:none!important;display:none!important}

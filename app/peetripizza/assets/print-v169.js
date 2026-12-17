@@ -40,9 +40,11 @@ function html(details,kind){
   p.extras=p.extras.filter(x=>!SIDE.test(x));
   // v18.32 owner ("добавки логичнее", "не понятно всё равно", "ещё может быть замена соуса"): changes are sorted into
   // signed rows under the pizza — ILMA (leave out), LISA (add), VAHETUS (swap: cheese, sauce; owner: "Vahetus после пиццы" = last). Packaging is in KARBID.
-  const rows={ILMA:[],LISA:[],VAHETUS:[],MUU:[]},low=s=>String(s).trim().toLocaleLowerCase('et-EE');
+  // v19.21 owner 17.12: «half and half» — each half of the pizza on its own «½ Margherita + jalapeno» line, first.
+  const rows={POOL:[],ILMA:[],LISA:[],VAHETUS:[],MUU:[]},low=s=>String(s).trim().toLocaleLowerCase('et-EE');
   for(const [t0] of p.mods){const t=String(t0).trim(),m=t.match(/^([^:]+):\s*(.+)$/),lab=m?low(m[1]):'',val=m?m[2].trim():t;
    if(/^brändikarp$|^pakend$/i.test(m?m[1].trim():t))continue;
+   if(/^½\s/.test(t)){rows.POOL.push(t.replace(/^½\s*/,''));continue;}
    if(/^ilma juustuta$/i.test(t)){rows.ILMA.push('juust');continue;}
    if(/^juust$/i.test(t)){rows.LISA.push('topelt juust');continue;}
    if(/^vähem juustu$/i.test(t)){rows.VAHETUS.push('vähem juustu');continue;}
@@ -58,7 +60,7 @@ function html(details,kind){
   // v19.8 owner 15.12: «на чеке сделаем ilma (−) а lisa (+)» — every left-out item is its own «− sibul» line, every added one «+ jalapeno».
   const sign={ILMA:'−',LISA:'+'};
   for(const k of Object.keys(sign)){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»
-  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>sign[k]?v.map(x=>`<div class="mod sg"><b>${sign[k]}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
+  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>(sign[k]||k==='POOL')?v.map(x=>`<div class="mod sg"><b>${sign[k]||'½'}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
   return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${(p.code&&p.codeTitle)||karp?`<small>${p.code&&p.codeTitle?esc(p.codeTitle):''}${karp?`<i class="karp${p.code&&p.codeTitle?'':' solo'}">${esc(karp)}</i>`:''}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`];
  });
  // pizzas first, the rest under "LISAKS" (same order as the card on screen).

@@ -68,11 +68,22 @@ function pp1835_val(mixed $v): mixed {
  if(is_array($v)&&!array_is_list($v)){$o=[];foreach($v as $k=>$x){if(is_string($k)&&(is_scalar($x)))$o[$k]=pp1835_val($x);if(count($o)>=8)break;}return $o;}
  return is_array($v)?'list('.count($v).')':'…';
 }
+// v19.21 owner 17.12 («half and half»): halves are shown two levels deep (a half and its toppings), same filters as above.
+function pp19210_shape(mixed $v,int $d): mixed {
+ if(!is_array($v))return pp1835_val($v);
+ if($d>=3)return 'list('.count($v).')';
+ $o=[];foreach(array_slice($v,0,12,true) as $k=>$x){
+  if(is_string($k)&&(!preg_match('/^[A-Za-z0-9][A-Za-z0-9_]{0,48}$/D',$k)||preg_match('/note|comment|remark|message|customer|client|address|phone|mail/i',$k)))continue;
+  $o[$k]=pp19210_shape($x,$d+1);
+ }
+ return $o;
+}
 function pp1835_product(array $p): array {
  $out=[];
  foreach($p as $k=>$v){
   if(!is_string($k)||!preg_match('/^[A-Za-z][A-Za-z0-9_]{0,48}$/D',$k))continue;
   if(preg_match('/note|comment|remark|message|customer|client|address|phone|mail/i',$k)){$out[$k]='(peidetud)';continue;}
+  if($k==='halves'||$k==='half'||$k==='pizzaHalves'||$k==='halfPizzas'){$out[$k]=pp19210_shape($v,0);continue;} // v19.21: what one half of «Half and half» holds
   if(is_array($v)&&array_is_list($v)){
    $els=[];foreach(array_slice($v,0,12) as $e)$els[]=is_array($e)?array_map('pp1835_val',array_filter($e,fn($x)=>!is_array($x)||!array_is_list($x))):pp1835_val($e);
    $out[$k]=$els;

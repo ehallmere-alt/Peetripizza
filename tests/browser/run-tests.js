@@ -328,6 +328,21 @@ await test('v19.19: hidden tab — no LIVE error on return (request killed while
  assert(!p.errors.filter(e=>!/ERR_FAILED/.test(e)).length,p.errors.join(' | '));await p.ctx.close();
 });
 
+await test('v19.21: «Half and half» — each half is its own «½» chip on the card and its own «½» line on the ticket',async()=>{
+ const p=await page(browser);const HALF='Half and half (large) — Põhi: thin; ½: Margherita + Jalapeño; ½: Pepperoni − Sibul';
+ await p.route('**/api/live.php*',r=>{const o=liveOrder(1,'new');o.items=[[HALF,1],['Vesi',1]];return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o],updated_at:Math.floor(Date.now()/1000)})})});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ const chips=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard .pp19210-half')].map(e=>e.textContent.trim()));
+ assert(chips.length===2&&chips[0]==='½ Margherita + Jalapeño'&&chips[1]==='½ Pepperoni − Sibul','card halves '+JSON.stringify(chips));
+ assert(await p.evaluate(()=>/^SÕ/.test(document.querySelector('#ordersPage .ordercard .pp177-code')?.textContent.trim()||'')),'size code lost');
+ await p.waitForFunction(()=>window.PPPrint169,null,{timeout:8000});
+ const t=await p.evaluate(h=>window.PPPrint169.html({id:'demo-h',number:'7',created:Date.now(),items:[[h,1]]}),HALF);
+ assert(/<b>½<\/b><span>Margherita \+ Jalapeño<\/span>/.test(t)&&/<b>½<\/b><span>Pepperoni − Sibul<\/span>/.test(t),'ticket halves missing');
+ assert(!/MUU/.test(t),'half went to MUU on the ticket');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+
 await test('v18.46.3: LIVE down — tap waits, then a big red message, no write',async()=>{
  const p=await page(browser);let calls=0;const posts=[];
  await p.route('**/api/live.php*',r=>{calls++;if(calls<=1)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})});return r.fulfill({status:500,contentType:'application/json',body:'{"ok":false}'})});

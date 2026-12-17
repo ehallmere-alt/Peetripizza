@@ -1,5 +1,17 @@
 # Changelog
 
+## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
+Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
+- The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):
+  a list of halves or {left,right}/{first,second}…; a half = a name or {name|pizzaName|pizza:{name}…, toppings[] (isOriginal=false → «+», isRemoved → «−»),
+  addedToppings[], removedToppings[]}. Each half → «½: Margherita + jalapeño − sibul» in the product line. The inner shape is GUESSED (read-only, nothing is written).
+- Card (assets/app-core-v141.js pp178Parse): «½ …» chip per half (class pp19210-half). New assets/half-v19210.css (last link in dashboard.php): each half is its own
+  dark 18 px line under the pizza name, no box. Valmis · üle antud cards use the same parser (plain chip there).
+- Ticket (assets/print-v169.js html()): each half on its own «½  Margherita + jalapeño» line, first under the pizza (POOL row).
+- api/order-shape.php (Seaded → Tellimuse väljad): `halves` is shown three levels deep (a half and its toppings), same filters, no customer fields —
+  open it while a «Half and half» order is on the site to confirm the shape.
+- Pizzas without halves: no change. Kitchen screen layout, buttons, LIVE, statuses untouched.
+- Tests: tests/browser/run-tests.js — new «v19.21: Half and half» test. Version 19.23.0: 19.21.0 (OS phone) and 19.22.0 (toppings) came first.
 ## 19.22.0 — 2026-12-17 (кухня: добавки без кружков, плотнее в Valmis · üle antud, «Pere Õ» целиком)
 Owner 17.12 «Уберем кружок где минус и плюс», «Там где добавки растяни чуток чтоб не так много текста было», «У напитков не понятно сколько они 0,5 или 0,33».
 - Topping chips on the cards (and the Valmis copies): the round red/green badge behind − / + is gone, the sign stays as plain text in the chip colour («− SIBUL», «+ 2X PEPPERONI»). Chips and colours unchanged.
