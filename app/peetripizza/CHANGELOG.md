@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.26.0 — 2026-12-17 (кухня: карточки заказов — SULARAHA, Gluteenivaba, шапка готовой карточки, номер, сводка, märkus)
+## 19.27.0 — 2026-12-17 (кухня: карточки заказов — SULARAHA, Gluteenivaba, шапка готовой карточки, номер, сводка, märkus)
 Owner 17.12 «И надо выделить то что должны оплатить на месте sularahaga» → «Жёлтая плашка SULARAHA у суммы»; «Давай доведем до идеала карточки заказов» → pack of six → «Все кроме 3» (1, 2, 4, 5, 6).
 - SULARAHA: the chip next to the sum is big and yellow with a banknote icon (cards in work and ready cards). Smaller on the phone so «Alusta valmistamist» stays on one line. No new text, nothing blinks.
 - 1: gluten-free pizza chip shows the size letter («S») with a yellow «GLUTEENIVABA» line under it, like JUUSTUÄÄR (was a tiny «GLUTEENI-VABA»).
@@ -9,8 +9,19 @@ Owner 17.12 «И надо выделить то что должны оплати
 - 6: Kliendi märkus without the «KLIENDI MÄRKUS» title line: flag + text, the frame stays.
 - 2: ready card (ootab klienti / kullerit) header like the other cards: name on its own line, under it the number and a green phone icon (was grey, after the name). A tap on the number or the name shows the phone, as before (card-v1870.js).
 - 3 (KASTMED and JOOGID in one LISAKS row) not wanted, not done.
-- New: assets/cards-v19250.css. Changed: assets/card-v1870.js (tap on the number too), assets/app-core-v141.js (gluten-free chip markup), assets/ui-v1830.js (class pp19250-few), dashboard.php (+1 link, ?v, version). Print/ticket untouched. Nothing new goes to peetripizza.ee. Version 19.26.0: 19.24.0 (site switches) and 19.25.0 (Bränd, Retseptid) came first.
+- New: assets/cards-v19250.css. Changed: assets/card-v1870.js (tap on the number too), assets/app-core-v141.js (gluten-free chip markup), assets/ui-v1830.js (class pp19250-few), dashboard.php (+1 link, ?v, version). Print/ticket untouched. Nothing new goes to peetripizza.ee. Version 19.26.0: 19.24.0 (site switches) 19.25.0 (Bränd, Retseptid) and 19.26.0 (Boonused in the header) came first.
 
+## 19.26.0 — 2026-12-17 (кухня: «Boonused» в шапке)
+Owner 17.12 «На кухне бонусы вынеси в шапку как статистику».
+- New header button «☆ Boonused», the same look as Statistika (assets/bonus-head-v19240.js + .css, last in dashboard.php). It opens the existing
+  Boonused QR page through PP1775Boonused.open() (the drawer item «Boonused QR» stays). Pressed state while Boonused is open.
+- Place: on the left, right after the point name. On the right there is no room between Ooteaeg (centred) and Statistika on tablets (1024–1366 px).
+  The button never touches Ooteaeg: if the label does not fit it shows only the star. On a phone and narrow portrait screens (~390–768 px)
+  the star takes the logo's place (logo hidden there, kept in DOM). The header can be scaled (Ekraani suurus): «left» is corrected by that scale.
+  Owner 17.12 «А на телефон».
+- Ooteaeg, Statistika, LIVE, orders, statuses untouched. No server requests.
+- Tests: tests/browser/run-tests.js — new «v19.24: Boonused in the header» test.
+- Version 19.26.0: 19.24.0 (kitchen closing) and 19.25.0 (OS Bränd) were merged first; this PR was 19.24.0 before.
 ## 19.25.0 — 2026-12-17 (Robinsoni OS: Bränd с подтверждением + Retseptid)
 Owner 17.12 after the franchise meeting: «акцепт на брэндбуке, рецепты, как делать пиццы». Base: 19.24.0.
 - New auth/os-brand-v19250.php (confirmations), auth/os-recipes-v19250.php (recipes), assets/os-brand-v19250.css (linked on every OS page: it also hides
