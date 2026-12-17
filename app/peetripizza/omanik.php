@@ -101,9 +101,11 @@ if($post&&$csrfOk&&$owner&&in_array($_POST['action']??'',['kl-add','kl-del'],tru
     header('Location: ./?v=fr&s=koolitus&id='.(pp19280_id_ok($lid)?$lid:'').'#labinud',true,303);exit;
 }
 // v19.28: Frantsiis sections — only the owner writes them
-if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['fr-save','fr-del','fr-seed'],true)){
+if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['fr-save','fr-del','fr-seed','fr-demo-add','fr-demo-del'],true)){
     $a=(string)$_POST['action'];$frs=(string)($_POST['s']??'');if(!isset(PP19280_SECTIONS[$frs]))$frs='koolitus';$frid=(string)($_POST['id']??'');
     if($a==='fr-seed'){pp19280_seed();header('Location: ./?v=fr&s=partnerid',true,303);exit;}
+    if($a==='fr-demo-add'){pp19280_demo_add(pp19280_scope_ids());header('Location: ./?v=frantsiis',true,303);exit;} // v19.29: examples for the demo
+    if($a==='fr-demo-del'){if(!empty($_POST['sure']))pp19280_demo_remove();header('Location: ./?v=frantsiis',true,303);exit;}
     if($a==='fr-del'){if(!empty($_POST['sure']))pp19280_delete($frs,$frid);header('Location: ./?v=fr&s='.$frs,true,303);exit;}
     [$nid,$err]=pp19280_save($frs,$frid,$_POST,$_FILES,pp19280_scope_ids());
     if($nid==='')$q='&id='.(pp19280_id_ok($frid)?$frid.'&muuda=1':'uus').'&err='.$err;else $q='&id='.$nid.($err!==''?'&muuda=1&err='.$err:'');

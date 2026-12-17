@@ -65,7 +65,7 @@ function pp19280_all(string $sec): array {
     $out=[];
     foreach((array)($j[$sec]??[]) as $id=>$r){
         $id=(string)$id;if(!is_array($r)||!pp19280_id_ok($id))continue;
-        $x=['at'=>(int)($r['at']??0)];
+        $x=['at'=>(int)($r['at']??0)];if(!empty($r['demo']))$x['demo']=1; // v19.29: example record (Näidis)
         foreach(PP19280_SECTIONS[$sec]['fields'] as [$k,$t])$x[$k]=$t==='pizzeria'?(int)($r[$k]??0):(string)($r[$k]??'');
         $out[$id]=$x;
     }
@@ -271,7 +271,9 @@ function pp19280_hub(array $c): string {
     ];
     $o.='<ul class="fr280-tiles">';
     foreach($tiles as [$k,$href,$title,$sub,$warn])$o.='<li><a href="'.$e($href).'" class="t-'.$k.'"><i aria-hidden="true">'.PP19280_ICONS[$k].'</i><b>'.$e($title).'</b><small'.($warn?' class="warn"':'').'>'.$e($sub).'</small></a></li>';
-    return $o.'</ul></section>';
+    $o.='</ul>';
+    if($boss)$o.=pp19280_demo_box($c['csrf']); // v19.29
+    return $o.'</section>';
 }
 
 function pp19280_crumb(string $sec=''): string {
@@ -299,7 +301,7 @@ function pp19280_list(string $sec,array $c): string {
         if($sec==='pakkumised'){$pn=$partners[$r['partner']]['title']??'';$d=pp19280_days($r['until'],$today);
             $sub=trim(($pn!==''?$pn.' · ':'').($d!==null&&$d<0?'Aegunud '.pp19280_date($r['until']):'Kehtib kuni '.pp19280_date($r['until'])));if($d!==null&&$d<0)$cls='old';}
         $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
-        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).'</b><small>'.$e($sub).'</small></span><em aria-hidden="true">→</em></a></li>';
+        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b><small>'.$e($sub).'</small></span><em aria-hidden="true">→</em></a></li>';
     }
     return $o.'</ul></section>';
 }
@@ -311,7 +313,7 @@ function pp19280_text(string $s): string {
 function pp19280_card(string $sec,string $id,array $r,array $c): string {
     $e='pp19280_e';$S=PP19280_SECTIONS[$sec];$boss=$c['boss'];$today=$c['today'];
     $title=$sec==='lepingud'?($c['nameOf'])($r['pid']):$r['title'];
-    $o=pp19280_crumb($sec).'<article class="rc251-card fr280-card"><header><div class="t">'.($sec==='lepingud'?($c['chip'])($r['pid']):'').'<h2>'.$e($title).'</h2></div>'
+    $o=pp19280_crumb($sec).'<article class="rc251-card fr280-card"><header><div class="t">'.($sec==='lepingud'?($c['chip'])($r['pid']):'').'<h2>'.$e($title).'</h2>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</div>'
         .($boss?'<span class="rc251-acts"><a class="rc251-btn" href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'&amp;muuda=1">Muuda</a></span>':'').'</header>';
     if(($r['photo']??'')!=='')$o.='<figure class="ph fr280-ph"><img src="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt=""></figure>';
     $dl='';
@@ -399,4 +401,79 @@ function pp19280_scope_ids(): array {
     foreach(pp1847_overrides()['brands'] as $g=>$bv)if($bv==='pappa'&&isset($names[$g]))$ids[$g]=true;
     foreach(pp1847_overrides()['hidden'] as $h)unset($ids[$h]);
     return array_map('intval',pp1894_scope(array_keys($ids)));
+}
+
+/* ---------- v19.29: examples («Näidis») for the 6 January demo (owner 17.12: «добавь пока заглушки и текст, чтобы было видно наглядно») ----------
+ * One tap fills Frantsiis and Retseptid with clearly marked examples; one tap removes them again. Only records still marked
+ * as examples are removed: an example the owner edited becomes his own and stays. */
+function pp19280_has_demo(): bool {
+    foreach(array_keys(PP19280_SECTIONS) as $s)foreach(pp19280_all($s) as $r)if(!empty($r['demo']))return true;
+    foreach(pp19251_all() as $r)if(!empty($r['demo']))return true;
+    return false;
+}
+function pp19280_demo_add(array $ids): void {
+    if(pp19280_has_demo())return;
+    $today=new DateTimeImmutable(pp19280_today());$d=static fn(int $n):string=>$today->modify(($n>=0?'+':'').$n.' days')->format('Y-m-d');
+    $i=0;$nid=static function()use(&$i):string{$i++;return bin2hex(random_bytes(4));};$t=time();
+    $kool=[
+     ['Taina venitamine',"Tainas peab olema toasoe: võta külmikust välja 30–60 minutit enne.\nVenita kätega, mitte rulliga. Serv jääb 1,5 cm paksem.\n\nVäike pitsa 30 cm, suur 40 cm. Kontrolli mõõdulauaga."],
+     ['Hügieen köögis',"Käed pesta enne tööd, pärast toorest liha ja pärast iga pausi.\nKindad toore liha ja kana jaoks, iga kord uued.\n\nKülmik +2…+6 °C, sügavkülmik −18 °C. Kirjuta temperatuur tabelisse hommikul ja õhtul."],
+     ['Tellimus tahvlis',"Uus tellimus tuleb vasakule. Vajuta «Võta vastu», tšekk prinditakse ise.\nKui pitsa on ahjust väljas ja pakitud, vajuta «Valmis».\nKui klient või kuller võttis tellimuse, vajuta «Üle antud».\n\nOoteaega muuda ülevalt ribalt, kui köögis on palju tööd."],
+     ['Ahju puhastus õhtul',"Iga õhtu pärast sulgemist.\nLase ahjul jahtuda, pühi kivi harjaga, tühjenda tuhk.\nKord nädalas pese uks ja kontrolli tihendit."]];
+    $part=[['Nõo Lihatööstus','Lihatooted: pepperoni, sink, kebabiliha',"Tellimus esmaspäeval ja neljapäeval kella 12-ni.\nTarne järgmisel tööpäeval.\nMinimaalne tellimus 200 €."],
+        ['Pepsi','Joogid: Pepsi, 7UP, Lipton',"Tellimus kord nädalas.\nKülmik ja reklaam tasuta, kui müük on üle 20 kasti kuus."],
+        ['Balbino','Jäätis ja magustoidud',"Tarne kaks korda kuus.\nJäätisekülmik tasuta lepingu ajaks."]];
+    $have=[];foreach(pp19280_all('partnerid') as $pid=>$p)$have[mb_strtolower($p['title'],'UTF-8')]=$pid;
+    pp19280_write(static function(array $j)use($kool,$part,$have,$ids,$d,$t,$nid){
+        foreach(array_keys(PP19280_SECTIONS) as $s)$j[$s]=is_array($j[$s]??null)?$j[$s]:[];
+        foreach($kool as $k=>[$ti,$tx])$j['koolitus'][$nid()]=['title'=>$ti,'text'=>$tx,'video'=>'','photo'=>'','at'=>$t+$k,'demo'=>1];
+        $pIds=[];
+        foreach($part as $k=>[$ti,$wh,$te]){
+            $first=mb_strtolower(explode(' ',$ti)[0],'UTF-8');$ex=$have[mb_strtolower($ti,'UTF-8')]??$have[$first]??null;
+            if($ex!==null){$pIds[$k]=$ex;continue;}
+            $id=$nid();$pIds[$k]=$id;
+            $j['partnerid'][$id]=['title'=>$ti,'what'=>$wh,'contact'=>'','phone'=>'','email'=>'','web'=>'','terms'=>$te,'file'=>'','at'=>$t+$k,'demo'=>1];
+        }
+        $off=[['Pepperoni −10% jaanuaris',0,45,'Tellimus vähemalt 10 kg. Hind kehtib kõigile Peetri ja Pappa pitseeriatele.'],
+            ['Pepsi 0,5 l: 2 kasti + 1 tasuta',1,40,'Kehtib, kui tellid korraga vähemalt 6 kasti.'],
+            ['Balbino talvehinnad',2,70,'Kõik jäätised −15% kuni veebruari lõpuni.']];
+        foreach($off as $k=>[$ti,$pi,$days,$tx])$j['pakkumised'][$nid()]=['title'=>$ti,'partner'=>$pIds[$pi]??'','until'=>$d($days),'text'=>$tx,'photo'=>'','at'=>$t+$k,'demo'=>1];
+        $ends=[45,400,700];
+        foreach(array_slice(array_values($ids),0,3) as $k=>$pid)
+            $j['lepingud'][$nid()]=['pid'=>(int)$pid,'start'=>$d(-300),'end'=>$d($ends[$k]),'pay'=>'5% käibest','note'=>'Näidis. Lisa siia päris leping PDF-ina.','file'=>'','at'=>$t+$k,'demo'=>1];
+        return $j;});
+    $rc=pp19251_all();$haveR=[];foreach($rc as $r)$haveR[mb_strtolower($r['name'],'UTF-8')]=true;
+    $g=static fn(array $a):array=>array_pad(array_map('strval',$a),count(PP19251_SIZES),'');
+    $demo=[
+     ['Margherita',[['Tomatikaste',[80,120,80,120]],['Mozzarella',[130,180,140,190]],['Basiilik',['3 lehte','5 lehte','3 lehte','5 lehte']]],'300 °C · 4 min',
+      ['Venita tainas: väike 30 cm, suur 40 cm.','Kaste kulbiga ringiga, serv 1,5 cm vabaks.','Juust ühtlaselt kuni kaste lõpeb.','Ahju 4 minutiks, poole peal keera 180°.','Basiilik peale kohe pärast ahju.']],
+     ['Pepperoni',[['Tomatikaste',[80,120,80,120]],['Mozzarella',[120,170,130,180]],['Pepperoni',[40,60,40,60]],['Pune',['0,5','1','0,5','1']]],'300 °C · 4 min',
+      ['Venita tainas.','Kaste ja juust nagu Margherital.','Pepperoni ringidena ühe kihina, servast 2 cm.','Ahju 4 minutiks.','Pune peale pärast ahju.']],
+     ['Kana Pesto',[['Pestokaste',[60,90,60,90]],['Mozzarella',[120,170,130,180]],['Kana',[70,100,70,100]],['Kirsstomat',[40,60,40,60]]],'300 °C · 5 min',
+      ['Venita tainas.','Pesto õhukese kihina.','Juust, siis kana ühtlaselt.','Kirsstomatid pooleks, lõikepind üles.','Ahju 5 minutiks.']]];
+    foreach($demo as $k=>[$n,$rows,$bake,$steps]){
+        if(isset($haveR[mb_strtolower($n,'UTF-8')])||count($rc)>=PP19251_MAX)continue;
+        $rc[bin2hex(random_bytes(4))]=['name'=>$n,'brand'=>'koik','rows'=>array_map(static fn($x)=>['i'=>$x[0],'g'=>$g($x[1])],$rows),'bake'=>$bake,'steps'=>$steps,'photo'=>'','at'=>$t+$k,'demo'=>1];
+    }
+    pp19251_save_all($rc);
+}
+function pp19280_demo_remove(): void {
+    $gone=[];
+    pp19280_write(static function(array $j)use(&$gone){
+        foreach(array_keys(PP19280_SECTIONS) as $s)foreach((array)($j[$s]??[]) as $id=>$r)if(is_array($r)&&!empty($r['demo'])){unset($j[$s][$id]);$gone[]=[$s,(string)$id];}
+        foreach((array)($j['pakkumised']??[]) as $id=>$r)if(is_array($r)){foreach($gone as [$s,$gid])if($s==='partnerid'&&($r['partner']??'')===$gid)$j['pakkumised'][$id]['partner']='';}
+        return $j;});
+    foreach($gone as [$s,$id]){@unlink(pp19280_path($s,$id,'pdf'));@unlink(pp19280_path($s,$id,'photo'));}
+    $kl=array_column(array_filter($gone,static fn($g)=>$g[0]==='koolitus'),1);
+    if($kl)pp19280_done_write(static function(array $d)use($kl){foreach($kl as $id)unset($d[$id]);return $d;});
+    $rc=pp19251_all();$n=count($rc);foreach($rc as $id=>$r)if(!empty($r['demo'])){unset($rc[$id]);@unlink(pp19251_img($id));}
+    if(count($rc)!==$n)pp19251_save_all($rc);
+}
+/** Owner: the panel under the tiles. */
+function pp19280_demo_box(string $csrf): string {
+    $e='pp19280_e';$has=pp19280_has_demo();
+    return '<form method="post" class="fr280-demo'.($has?' on':'').'"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="'.($has?'fr-demo-del':'fr-demo-add').'">'
+        .'<div><b>Näidised</b><span>'.($has?'Näidised on sees ja märgitud «Näidis». Muudetud näidis jääb alles.':'Täida Frantsiis ja Retseptid näidistega, et oleks kohe näha, kuidas see välja näeb.').'</span></div>'
+        .($has?'<label class="chk"><input type="checkbox" name="sure" value="1" required> Jah</label><button type="submit" class="rc251-btn">Eemalda näidised</button>':'<button type="submit" class="primary">Lisa näidised</button>')
+        .'</form>';
 }

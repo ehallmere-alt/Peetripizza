@@ -1,7 +1,7 @@
 # Changelog
 
-## 19.29.0 — 2026-12-17 (SMS клиенту: «kinnitatud» со ссылкой на статус, «valmis», отметка «✓ SMS» на кухне)
-Owner 17.12: «надо придумать как клиенту будет приходить что заказ готов», then «Viber, WhatsApp и Telegram сразу нет», «Го». Base: 19.28.0.
+## 19.31.0 — 2026-12-17 (SMS клиенту: «kinnitatud» со ссылкой на статус, «valmis», отметка «✓ SMS» на кухне)
+Owner 17.12: «надо придумать как клиенту будет приходить что заказ готов», then «Viber, WhatsApp и Telegram сразу нет», «Го». Base: 19.30.0. (Built as 19.29.0, renumbered after 19.29 Näidised and 19.30 cards.)
 SMS module 18.75 (Messente) reused; nothing new is written to peetripizza.ee. Everything stays behind the per-pizzeria switch `notify` (OFF).
 - «Võta vastu» SMS of a kaasa order: «Peetri Pizza: tellimus #… on kinnitatud. Valmib umbes kell 19:50. Vaata: https://…/t.php?t=47.Ab3dE9xYz1k2».
   The link replaces «Anname teada, kui on valmis.»; if the text would be over 160 GSM letters, the SMS goes without the link (always one SMS).
@@ -16,6 +16,26 @@ SMS module 18.75 (Messente) reused; nothing new is written to peetripizza.ee. Ev
   Month count = SMS parts that went out (`private_data/notify-count-v1929.json`, 13 months).
 - `official-status-gateway-v1768.php` passes the kitchen order id to the SMS step (one argument more, nothing else changed).
 - Tests: new `tests/api/v19290.py` (37 checks, mock Messente in `upstream-v1844.php`), browser test «v19.29 ✓ SMS». Not checked against real Messente.
+
+## 19.30.0 — 2026-12-17 (кухня: карточки, пакет 2)
+Owner 17.12 «Что еще предложишь по карточкам» → «Делаем» → «Все шесть из последнего пакета».
+- 1: a stripe on the left of the card by order type: blue KULLERIGA, grey KAASA (dine-in has none).
+- 2: Kliendi märkus right under the name and type, before the products (CSS order, same element).
+- 3: a pizza with − / + changes has a thin amber mark on the left of its line (drawn outside, nothing moves).
+- 4: courier address on one line, smaller and grey; the full address stays in the tooltip.
+- 5: phone (≤600 px): the start button says «Alusta» (aria-label keeps «Alusta valmistamist»; pre-order buttons unchanged; no icon).
+- 6: paid online (MAKSTUD): the sum is smaller and grey; big sum only where the customer pays on the spot.
+- New: assets/cards2-v19290.css. Changed: dashboard.php (+1 link, version). No JS changed. Ticket, LIVE, Valmis copies untouched. Nothing new goes to peetripizza.ee. Version 19.30.0: 19.28.0 and 19.29.0 came first.
+
+## 19.29.0 — 2026-12-17 (Robinsoni OS: «Näidised» — примеры для показа во Frantsiis и Retseptid)
+Owner 17.12: «добавь пока заглушки и текст, чтобы было видно наглядно». Base: 19.28.0.
+- Frantsiis (owner only): panel «Näidised» under the tiles. «Lisa näidised» (fr-demo-add) fills in one go: 4 lessons (Taina venitamine, Hügieen köögis,
+  Tellimus tahvlis, Ahju puhastus õhtul), partners Nõo Lihatööstus / Pepsi / Balbino (an existing partner of that name is reused), 3 offers valid 40–70 days,
+  contracts for the first 3 pizzerias (end in 45 / 400 / 700 days, «5% käibest», note «Näidis…»), recipes Margherita, Pepperoni, Kana Pesto (skipped if the name exists).
+- Every example carries `demo:1` and shows a «Näidis» badge (lists, cards, recipe tiles and card). Editing an example drops the flag: it becomes the owner's own.
+- «Eemalda näidised» (fr-demo-del, needs the «Jah» checkbox) removes only records still marked as examples, with their files and lesson passes;
+  offers of a removed example partner stay without partner. Adding twice does nothing.
+- auth/os-recipes-v19250.php: keeps the demo flag, drops it on save, shows the badge. Kitchen untouched, nothing to peetripizza.ee.
 
 ## 19.28.0 — 2026-12-17 (Robinsoni OS: вкладка «Frantsiis» — Koolitus, Lepingud, Partnerid, Pakkumised)
 Owner 17.12: «всё для франшиз-партнёров: брендбук, обучение работников, предложения от партнёров, договоры (до какого числа), партнёры Nõo, Pepsi, Balbino», «Da» to all six. Base: 19.27.0.
