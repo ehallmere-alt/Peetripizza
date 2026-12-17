@@ -66,6 +66,9 @@ $status=pp176_cache($dir.'/site-status-'.$id.'.json',60,static function()use($id
     $ints=static fn($v)=>is_array($v)?array_values(array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
     // v18.81: Robinsoni OS counts how long the pizzeria / a product was off on the site. Never breaks this view.
     try { require_once dirname(__DIR__).'/auth/owner-v1881.php'; pp1881_siteoff_sample($id,!empty($p['is_temporarily_closed']),$ints($p['missingToppingIds']??null),$ints($p['missingSimpleProductIds']??null),is_array($p['opening_hours']??null)?$p['opening_hours']:[]); } catch (Throwable $e) {}
+    // v19.24: delivery switched off inside opening hours (Robinsoni OS → Aruanne → Tõhusus). Never breaks this view.
+    try { if(array_key_exists('delivery_available',$p)){require_once dirname(__DIR__).'/auth/os-tohusus-v19240.php';
+        pp19240_dsample($id,!empty($p['delivery_available']),pp1881_open_now(is_array($p['opening_hours']??null)?$p['opening_hours']:[],new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))!==false);} } catch (Throwable $e) {}
     return ['wait'=>isset($p['wait_time_minutes'])?(int)$p['wait_time_minutes']:null,'closed'=>!empty($p['is_temporarily_closed']),
         'hours'=>is_array($p['opening_hours']??null)?$p['opening_hours']:[],'toppings'=>$ints($p['missingToppingIds']??null),'products'=>$ints($p['missingSimpleProductIds']??null),
         'name'=>is_string($p['name']??null)?substr($p['name'],0,80):''];

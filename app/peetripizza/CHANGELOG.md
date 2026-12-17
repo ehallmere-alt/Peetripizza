@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.24.0 — 2026-12-17 (кухня: «Boonused» в шапке)
+## 19.26.0 — 2026-12-17 (кухня: «Boonused» в шапке)
 Owner 17.12 «На кухне бонусы вынеси в шапку как статистику».
 - New header button «☆ Boonused», the same look as Statistika (assets/bonus-head-v19240.js + .css, last in dashboard.php). It opens the existing
   Boonused QR page through PP1775Boonused.open() (the drawer item «Boonused QR» stays). Pressed state while Boonused is open.
@@ -10,6 +10,45 @@ Owner 17.12 «На кухне бонусы вынеси в шапку как с�
   Owner 17.12 «А на телефон».
 - Ooteaeg, Statistika, LIVE, orders, statuses untouched. No server requests.
 - Tests: tests/browser/run-tests.js — new «v19.24: Boonused in the header» test.
+- Version 19.26.0: 19.24.0 (kitchen closing) and 19.25.0 (OS Bränd) were merged first; this PR was 19.24.0 before.
+## 19.25.0 — 2026-12-17 (Robinsoni OS: Bränd с подтверждением + Retseptid)
+Owner 17.12 after the franchise meeting: «акцепт на брэндбуке, рецепты, как делать пиццы». Base: 19.24.0.
+- New auth/os-brand-v19250.php (confirmations), auth/os-recipes-v19250.php (recipes), assets/os-brand-v19250.css (linked on every OS page: it also hides
+  the Retseptid tab on the phone, where it lives in «Veel»), assets/os-recipes-v19250.js (only ?v=retsept: phone photo made ≤1400 px before upload).
+  omanik.php: requires, POST handlers, tab «Retseptid», «Veel» line, views brand / retseptid / retsept / rc-img.
+- Confirmation (documents 'brand' and 'retseptid'): a Juhataja (franchisee login) taps «Olen tutvunud ja kinnitan» under the brand book / the recipe list,
+  then sees «Kinnitatud · name · date». The owner sees «Kinnitused N / M pitseeriat»: per pizzeria who confirmed and when, «Ootab kinnitust» or «Juhatajat pole»
+  (open on Bränd, folded on Retseptid). A pizzeria counts when any Juhataja who sees it (own list, or empty list = all) confirmed.
+  Version = first 10 hex of sha256 of the content (brand book HTML; recipes without save times): any change asks everyone again («… on muutunud»).
+  private_data/os-confirm-v19250.json (Juhataja key, name, pizzeria ids, version, time). bb-ok / rc-ok are the only POSTs a Juhataja may make.
+- Retseptid: the owner adds a recipe by name (suggestions = pizzas sold in his pizzerias, drinks left out), then edits: name, brand (Mõlemad / Peetri / Pappa),
+  up to 30 ingredients with grams for VÕ / SÕ / VP / SP / Pere Õ / Pere P (empty sizes are not shown), Ahi, «Kuidas teha» (one step per line, numbers stripped), one photo.
+  Delete needs a checkbox. A Juhataja sees only common recipes + those of his pizzerias' brands, read-only. «Prindi» one recipe, «Prindi kõik» = one per A4 page.
+- Photo: JPG / PNG / WebP up to 12 MB, re-encoded by GD to JPEG ≤1400 px (private_data/recipes-v19250/<id>.jpg), served only after login via ?v=rc-img.
+  Recipes in private_data/recipes-v19250.json. No customer data, no passwords, nothing to peetripizza.ee. Kitchen untouched.
+
+## 19.24.0 — 2026-12-17 (запрет выключать точку с кухни, журнал закрытий, «Tõhusus» в Aruanne)
+Owner 17.12 «Запрет на выключение состояние точки, и в статистики показывать эффективность точки. Рабочие иногда выключают пиццерию и сидят ничего не делают» — picked 1, 4, 5.
+- (1) Kitchen: «Pitseeria kodulehel» in the Ooteaeg window is read only (Avatud / KINNI · muudab Robinsoni OS), no switch. The header chip «Kodulehel KINNI» stays.
+  api/site-control-v1884.php `action:'closed'` answers 403 owner_only. Robinsoni OS «Pane kinni 30 min / 1 tund / täna / Ava» and Lahtiolekuaeg still work
+  (they go through api/schedule-v1898.php). New assets/site-v19240.css (Pappa: grey, no green). Juhend texts and the «pause» switch text updated.
+  NOT closed: Peetri's own panel peetripizza.ee/app still has its own button — whoever knows the pizzeria's Peetri password can close there.
+- (4) Journal of closings with WHO: new auth/os-tohusus-v19240.php, file private_data/closures-v19240-<id>.json (70 days). Fed from the existing
+  minute reading of the site (api/site-status.php → pp1881_siteoff_sample, only inside the site's own opening hours). Who = Robinsoni OS (Pane kinni running),
+  Lahtiolekuaeg (our schedule says closed) or «Pitseeria ise» (anything else). Gap > 10 min without a tablet ends a closing; < 1 min is ignored.
+- (5) Robinsoni OS → Aruanne → new «Tõhusus» (after Tühistatud): per pizzeria for the chosen period — Lahti (opening-hours time minus OS/schedule closings),
+  Ise kinni (minutes, % and times), Tell. tunnis, € tunnis; ranked by € tunnis. Under it «Kinni panemised» — last 15 closings (pizzeria, time, length, who).
+  Hours count from the pizzeria's first order day. No preparation time and no average check (owner 17.12 removed them from OS). New assets/os-tohusus-v19240.css.
+Owner 17.12 «Да и да» (workers know the Peetri password; they also switch delivery off):
+- (3) New site switch «Ava ise 15 min pärast» ('reopen', per pizzeria, OFF by default; Robinsoni OS → Pitseeriad → Seaded → lülitid, copied with the others).
+  The tablet's minute tick (api/schedule-v1898.php → pp19240_reopen) sends PUT /api/pizzeria {"is_temporarily_closed":false} when a closing by
+  «Pitseeria ise» is 15 min old inside opening hours and the last site reading is fresh (< 3 min). Never for Robinsoni OS / Lahtiolekuaeg closings.
+  At most one try per 5 min (private_data/reopen-v19240-<id>.json). Site journal action 'reopen', Muudatused «Avatud ise (15 min kinni)».
+  Not tested on the live site yet — first test together with the owner.
+- Delivery: api/site-status.php also records delivery_available=false inside opening hours (only where delivery was on in the last 14 days).
+  Tõhusus shows «Kuller väljas» (column only when it happened); Kinni panemised lists those lines too. Delivery is not switched back on by us.
+- Only the new 'reopen' switch writes to peetripizza.ee (OFF by default). No customer data. Kitchen main screen, LIVE, Valmis/Üle antud, printing, dough untouched.
+- Tests: new tests/api/v19240.py (22 checks); tests/browser/run-tests.js — Ooteaeg window shows the state without a switch.
 ## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
 Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
 - The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):

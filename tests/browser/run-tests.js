@@ -1269,6 +1269,23 @@ await test('v19.10: a ticket waiting in the print queue shows «Tšekk ootab» o
  const j2=await q();assert(j2.waiting===1&&j2.stuck.length===0,'again made a second job or did not reset: '+JSON.stringify(j2));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.24: Ooteaeg window shows «Pitseeria kodulehel» as a state only — no switch, nothing is sent',async()=>{
+ const p=await page(browser);let posts=0;
+ await p.route('**/api/site-control-v1884.php*',r=>{if(r.request().method()!=='GET'){posts++;return r.fulfill({status:403,contentType:'application/json',body:'{"ok":false,"error":"owner_only"}'});}
+  return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,pause_on:true,otsas_on:false,site:{closed:true,delivery:true},ours:{toppings:[],products:[]},now:Math.floor(Date.now()/1000)})});});
+ await p.goto(url);
+ await p.waitForFunction(()=>window.PP1884&&window.PP1884.state.site&&window.PP1884.state.site.closed===true);
+ await p.waitForSelector('#pp1884-chip');
+ assert(!(await p.evaluate(()=>'toggleOpen' in window.PP1884)),'toggleOpen still exported');
+ await p.locator('#pp1884-chip').click();
+ await p.waitForSelector('#pp1884-pop .pp1884-state');
+ assert(!(await p.locator('#pp1884-pop [data-pp1884="open"]').count()),'switch still shown');
+ const txt=await p.locator('#pp1884-pop .pp1884-state').innerText();assert(/KINNI/.test(txt)&&/Robinsoni OS/.test(txt),'state text: '+txt);
+ assert(await p.locator('#pp1884-pop .pp1884-state').evaluate(e=>e.classList.contains('off')),'closed state not marked');
+ await p.locator('#pp1884-pop .pp1884-state').click();await p.waitForTimeout(300);
+ assert(posts===0,'a tap sent something: '+posts);
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
