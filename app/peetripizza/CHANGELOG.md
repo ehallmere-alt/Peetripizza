@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.18.0 — 2026-12-17 (Robinsoni OS → Tainas: vannid и кто сколько заказал)
+Owner 17.12 «Не pakki а vanni, и почему не видно кто сколько заказывал?». Base: 19.16.0 (19.17.0 is a separate PR).
+- Jahutatud dough is counted in tubs: «6 vanni», «13,3 pitsat / vann». Only jahutatud is counted (site product «jahutatud», our key «chilled»); frozen boxes and other products are no longer added to the tubs.
+- «Järgmised tarned» read only our own dough list, which is empty because kitchens order in the Peetri panel → all «—». Now «Viimased tellimused»: the last two order days (E/K/R) with what each pizzeria ordered on the Peetri site (dough-site-days, v19.4.1) plus our own list. Most tubs on top.
+- Pizzerias we cannot see (tablet not logged in to the Peetri site, no data) are one line at the bottom instead of «—» rows, and are not counted as «tellimata». «tellimata» = visible pizzerias without an order on the last order day.
+- «Kes kui palju tellis»: «6 jahutatud» → «6 vanni».
+- New: auth/os-v19180.php. Changed: omanik.php (Tainas tab only). Read only, nothing new goes to peetripizza.ee. Kitchen, LIVE, printing, dough ordering untouched.
+- Tests: new tests/api/v19180.py (9/9 locally); v19130, v19120, v1901, v19100 pass.
+
 ## 19.16.0 — 2026-12-17 (кухня: снова две колонки, отданные — вниз)
 Owner 17.12 about 19.15: «как было колонки, но переданные заказы убирать уже в 3 колонку (если их ещё не передали, то они остаются в 2 колонке)».
 - Two columns again, full width as before 19.15: Uued tellimused · Valmistamisel. The third column «Üle antud» is gone.
