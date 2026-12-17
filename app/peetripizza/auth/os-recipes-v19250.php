@@ -34,7 +34,7 @@ function pp19251_all(): array {
             $rows[]=['i'=>(string)($x['i']??''),'g'=>$g];}
         $b=(string)($r['brand']??'koik');
         $out[$id]=['name'=>(string)($r['name']??''),'brand'=>isset(PP19251_BRANDS[$b])?$b:'koik','rows'=>$rows,'bake'=>(string)($r['bake']??''),
-            'steps'=>array_values(array_map('strval',array_slice((array)($r['steps']??[]),0,PP19251_STEPS))),'photo'=>(string)($r['photo']??''),'at'=>(int)($r['at']??0)];
+            'steps'=>array_values(array_map('strval',array_slice((array)($r['steps']??[]),0,PP19251_STEPS))),'photo'=>(string)($r['photo']??''),'at'=>(int)($r['at']??0)]+(!empty($r['demo'])?['demo'=>1]:[]); // v19.29: demo flag (Näidis)
     }
     uasort($out,static fn($a,$b)=>strcasecmp($a['name'],$b['name']));
     return $out;
@@ -87,6 +87,7 @@ function pp19251_save(string $id,array $p,?array $file): string {
         $h=pp19251_photo($id,$file);
         if($h==='')$err='rcphoto';else $r['photo']=$h;
     }
+    unset($r['demo']); // v19.29: an edited example becomes a real recipe
     $r['at']=time();$list[$id]=$r;
     if(!pp19251_save_all($list))return 'rcbad';
     return $err;
@@ -162,7 +163,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest): strin
         $pic=$r['photo']!==''?'<img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt="" loading="lazy">':'<i aria-hidden="true">'.PP19251_TAB_ICON.'</i>';
         $nIng=count($r['rows']);$nSt=count($r['steps']);
         $meta=$nIng||$nSt?($nIng.' koostisosa · '.$nSt.' sammu'):'Täitmata';
-        $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.pp19251_brand_tag($r['brand']).'<b>'.$e($r['name']).'</b></span><small'.($nIng||$nSt?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
+        $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.pp19251_brand_tag($r['brand']).'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.($nIng||$nSt?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
     }
     $o.='</ul>';
     // print: every recipe on its own page
@@ -175,7 +176,7 @@ function pp19251_card(string $id,array $r,bool $boss,bool $acts=true): string {
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $sz=pp19251_used_sizes($r);
     $o='<article class="rc251-card">';
-    $o.='<header><div class="t">'.pp19251_brand_tag($r['brand']).'<h2>'.$e($r['name']).'</h2></div>';
+    $o.='<header><div class="t">'.pp19251_brand_tag($r['brand']).'<h2>'.$e($r['name']).'</h2>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</div>';
     if($acts)$o.='<span class="rc251-acts"><button type="button" class="rc251-btn" data-bb99-print>Prindi</button>'.($boss?'<a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'&amp;muuda=1">Muuda</a>':'').'</span>';
     $o.='</header>';
     $o.='<div class="body">';
