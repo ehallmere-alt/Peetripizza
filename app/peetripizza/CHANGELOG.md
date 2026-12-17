@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.33.0 — 2026-12-17 (кухня: Boonused и Statistika рядом)
+Owner 17.12 «иконки бонусов и статистики рядом поставь».
+- Header: «☆ Boonused» and «Statistika» now stand side by side on the left, right after the point name (assets/bonus-head-v19240.js/.css).
+  The Statistika there is a twin (#pp19240-stats) that clicks the original #pp171-stats; the original stays in .top-right (ops-v1722,
+  ops-v1714/1719 analytics listeners find it) and is only hidden while the twin is shown. Pressed state on both.
+- Fit, never touching Ooteaeg: 1366+ both with labels; ~1024–1280 both icons; ~768 both small icons in the logo's place (logo hidden);
+  phone portrait only the star in the logo's place (Statistika was not in the phone header before either); phone landscape both with labels.
+- Tests: tests/browser/run-tests.js — the Boonused test checks the pair side by side and that only one Statistika shows; the header
+  shortcut test clicks the visible Statistika. tests/api/v19290.py no longer pins the release marker to 19.31.0.
+- Version 19.33.0: 19.32.0 is taken by the «close 30 min before» PR.
 ## 19.32.0 — 2026-12-17 (точка перестаёт принимать заказы за 30 минут до закрытия)
 Owner 17.12 «чтобы точки закрывались за пол часа до закрытия (заказы больше не приходят)», card: «Для всех 30 мин, точку можно менять».
 - New rule in the Lahtiolekuaeg schedule (new auth/stop-v19320.php, loaded by auth/schedule-v1898.php): N minutes before closing the schedule
