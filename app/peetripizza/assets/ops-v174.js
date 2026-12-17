@@ -30,7 +30,8 @@
  const BAR_MS=Number(window.PP1990_BAR_MS)||120000;const bad401=new Map();let barTimer=0;
  const apiPath=u=>{try{return new URL(u,location.href).pathname}catch(_){return String(u)}};
  const barOn=on=>{show(sessionBar,on);document.body.classList.toggle('pp174-session-expired',on);};
- const barCheck=()=>{barTimer=0;if(!bad401.size)return;const left=Math.min(...bad401.values())+BAR_MS-Date.now();if(left>0){barTimer=setTimeout(barCheck,left);return;}barOn(true);};
+ // v19.19: a hidden tab does not count toward the 2 minutes (the tablet cannot log in again while it sleeps).
+ const barCheck=()=>{barTimer=0;if(!bad401.size||document.hidden)return;const left=Math.min(...bad401.values())+BAR_MS-Date.now();if(left>0){barTimer=setTimeout(barCheck,left);return;}barOn(true);};
  const note401=(url,r)=>{const k=apiPath(url);
   if(r.status===401){if(!bad401.size)setTimeout(()=>refreshLive(),4000);if(!bad401.has(k))bad401.set(k,Date.now());if(!barTimer&&sessionBar.hidden)barTimer=setTimeout(barCheck,BAR_MS);return;}
   if(!r.ok)return;
@@ -48,6 +49,7 @@
  }
  const refreshLive=()=>{if(document.body.classList.contains('live-active'))document.dispatchEvent(new Event('pp:refresh-live'));};
  window.addEventListener('online',()=>setTimeout(refreshLive,800));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden||!bad401.size||!sessionBar.hidden)return;const t=Date.now();for(const k of bad401.keys())bad401.set(k,t);clearTimeout(barTimer);barTimer=setTimeout(barCheck,BAR_MS);});
  window.addEventListener('pageshow',e=>{if(e.persisted)refreshLive();});
 
  /* ---------- 2. Screen Wake Lock ---------- */

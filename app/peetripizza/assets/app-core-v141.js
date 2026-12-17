@@ -741,10 +741,14 @@ function liveNotify(count){
  if('vibrate' in navigator)try{navigator.vibrate([180,90,180])}catch(_){}
  toast(count===1?'Saabus uus tellimus!':`Saabus ${count} uut tellimust!`);
 }
+const PP19190_GRACE=Number(window.PP19190_GRACE_MS)||20000;let pp19190ShownAt=0,pp19190Timer=0;
+const pp19190Quiet=()=>document.hidden||(pp19190ShownAt>0&&Date.now()-pp19190ShownAt<PP19190_GRACE);
+function pp19190Resume(on){clearTimeout(pp19190Timer);pp19190Timer=0;document.body.classList.toggle('pp19190-resuming',on);
+ if(on)pp19190Timer=setTimeout(function check(){if(document.hidden||pp19190Quiet()){pp19190Timer=setTimeout(check,1000);return;}pp19190Resume(false);},1000);}
 async function refreshLive(){
  if(!liveMode||liveBusy)return;
  clearTimeout(liveTimer);liveTimer=null;
- liveBusy=true;const epoch=liveEpoch;
+ liveBusy=true;const epoch=liveEpoch;let quiet=false;
  const controller=new AbortController();liveRequestController=controller;
  const requestStarted=performance.now();
  const timeout=setTimeout(()=>controller.abort(),12000);
@@ -767,7 +771,7 @@ async function refreshLive(){
   // Remember identities throughout this LIVE session, even if a transient poll omits an order.
   for(const key of current)liveSeen.add(key);
   if(liveSeen.size>3200)liveSeen=new Set([...liveSeen].slice(-2500));
-  liveInitialized=true;liveFailures=0;document.body.classList.remove('live-connection-error');delete document.body.dataset.pp154CacheAge;lastLiveSync=Date.now();
+  liveInitialized=true;liveFailures=0;document.body.classList.remove('live-connection-error');if(document.body.classList.contains('pp19190-resuming'))pp19190Resume(false);delete document.body.dataset.pp154CacheAge;lastLiveSync=Date.now();
   window.pp155LiveFreshAt=Date.now();
   window.pp153RawLiveOrders=incoming;
   await window.PPKitchenStatus?.pull(false);
@@ -788,6 +792,8 @@ async function refreshLive(){
   window.dispatchEvent(new CustomEvent('pp150:live-synced',{detail:{ordersCount:incoming.length,newOrders:incoming.filter(o=>o.status==='new').length,activeOrders:incoming.filter(o=>o.status==='active').length,newlyArrived:fresh,lastSuccess:lastLiveSync,requestMs,serverTimestamp:Number(data.updated_at||0)*1000}}));
  }catch(e){
   if(!liveMode||epoch!==liveEpoch)return;
+  // v19.19: hidden tab / just came back -> no error on screen, no sound; data is marked not fresh (taps wait), retry soon.
+  if(pp19190Quiet()){window.pp155LiveFreshAt=0;quiet=true;return;}
   liveFailures++;window.pp155LiveFreshAt=0;document.body.classList.add('live-connection-error');
   // Last known records are recoverable for this authenticated browser tab only.
   // Never unlock status buttons while showing stale data.
@@ -807,7 +813,7 @@ async function refreshLive(){
  }finally{
   clearTimeout(timeout);
   // An obsolete request must not unset the busy flag of a newer request.
-  if(liveRequestController===controller){liveRequestController=null;liveBusy=false;if(liveMode&&epoch===liveEpoch)pp168SchedulePoll();}
+  if(liveRequestController===controller){liveRequestController=null;liveBusy=false;if(liveMode&&epoch===liveEpoch){pp168SchedulePoll();if(quiet&&liveTimer){clearTimeout(liveTimer);liveTimer=setTimeout(()=>refreshLive(),2000);}}}
  }
 }
 window.pp153UpdateKitchenUI=()=>{
@@ -824,7 +830,12 @@ liveButton.addEventListener('click',async()=>{
  // A stop click during the first request must never create a stray polling timer.
  if(liveMode&&liveEpoch===sessionEpoch)pp168SchedulePoll();
 });
-document.addEventListener('visibilitychange',()=>{if(!liveMode)return;if(document.hidden){clearTimeout(liveTimer);liveTimer=null;}else refreshLive()});
+// v19.19 owner 17.12 «ошибка вылетает, если скрываю окно на кухне»: while the tab is hidden the browser stops or kills
+// the LIVE request, so on return the kitchen flashed «Ühenduse viga» / «LIVE-andmed pole N s uuenenud» (+ offline sound).
+// Hidden and the first 20 s back = quiet: a failed request just retries in 2 s; a real outage still shows after that.
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)pp19190Resume(true);else pp19190ShownAt=Date.now();
+ if(!liveMode)return;if(document.hidden){clearTimeout(liveTimer);liveTimer=null;}else refreshLive()});
 // UI refresh action reuses the SAME existing read-only request pipeline; no extra poller.
 document.addEventListener('pp:refresh-live',()=>{if(liveMode)refreshLive()});
 // Keep the just-arrived marker fresh without creating a second network request.

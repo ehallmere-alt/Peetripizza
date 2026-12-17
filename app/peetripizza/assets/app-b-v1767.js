@@ -228,7 +228,8 @@ try{(function(){
    const state=info?.dataset.state||'';
    const success=Number(info?.dataset.lastSuccess||0);
    const recent=success>0&&Date.now()-success<35000;
-   const kind=!live?'demo':failure||state==='error'||(success>0&&!recent)?'offline':state==='ok'&&recent?'online':'connecting';
+   const resuming=document.body.classList.contains('pp19190-resuming'); // v19.19: tab just came back, not an outage
+   const kind=!live?'demo':failure||state==='error'||(success>0&&!recent&&!resuming)?'offline':state==='ok'&&recent?'online':'connecting';
    if(kind===last)return;
    last=kind;
    indicator.dataset.state=kind;
@@ -1332,7 +1333,9 @@ let received=false,last=0,failed=false,attempts=0;
 const isLive=()=>document.body.classList.contains('live-active');
 const paint=()=>{
  const live=isLive(),offline=navigator.onLine===false,stale=received&&Date.now()-last>30000;
- const danger=live&&(offline||failed||stale);
+ // v19.19: right after the tab comes back the data is old only because the tab was hidden; LIVE is already being asked.
+ const resuming=document.body.classList.contains('pp19190-resuming');
+ const danger=live&&(offline||failed||(stale&&!resuming));
  warn.dataset.active=String(!!danger);
  if(!danger)return;
  const age=last?Math.max(0,Math.floor((Date.now()-last)/1000)):0;
@@ -1510,7 +1513,8 @@ try{(function(){
  const BAR_MS=Number(window.PP1990_BAR_MS)||120000;const bad401=new Map();let barTimer=0;
  const apiPath=u=>{try{return new URL(u,location.href).pathname}catch(_){return String(u)}};
  const barOn=on=>{show(sessionBar,on);document.body.classList.toggle('pp174-session-expired',on);};
- const barCheck=()=>{barTimer=0;if(!bad401.size)return;const left=Math.min(...bad401.values())+BAR_MS-Date.now();if(left>0){barTimer=setTimeout(barCheck,left);return;}barOn(true);};
+ // v19.19: a hidden tab does not count toward the 2 minutes (the tablet cannot log in again while it sleeps).
+ const barCheck=()=>{barTimer=0;if(!bad401.size||document.hidden)return;const left=Math.min(...bad401.values())+BAR_MS-Date.now();if(left>0){barTimer=setTimeout(barCheck,left);return;}barOn(true);};
  const note401=(url,r)=>{const k=apiPath(url);
   if(r.status===401){if(!bad401.size)setTimeout(()=>refreshLive(),4000);if(!bad401.has(k))bad401.set(k,Date.now());if(!barTimer&&sessionBar.hidden)barTimer=setTimeout(barCheck,BAR_MS);return;}
   if(!r.ok)return;
@@ -1528,6 +1532,7 @@ try{(function(){
  }
  const refreshLive=()=>{if(document.body.classList.contains('live-active'))document.dispatchEvent(new Event('pp:refresh-live'));};
  window.addEventListener('online',()=>setTimeout(refreshLive,800));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden||!bad401.size||!sessionBar.hidden)return;const t=Date.now();for(const k of bad401.keys())bad401.set(k,t);clearTimeout(barTimer);barTimer=setTimeout(barCheck,BAR_MS);});
  window.addEventListener('pageshow',e=>{if(e.persisted)refreshLive();});
 
  /* ---------- 2. Screen Wake Lock ---------- */
