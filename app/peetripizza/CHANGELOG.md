@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.29.0 — 2026-12-17 (Robinsoni OS: «Näidised» — примеры для показа во Frantsiis и Retseptid)
+Owner 17.12: «добавь пока заглушки и текст, чтобы было видно наглядно». Base: 19.28.0.
+- Frantsiis (owner only): panel «Näidised» under the tiles. «Lisa näidised» (fr-demo-add) fills in one go: 4 lessons (Taina venitamine, Hügieen köögis,
+  Tellimus tahvlis, Ahju puhastus õhtul), partners Nõo Lihatööstus / Pepsi / Balbino (an existing partner of that name is reused), 3 offers valid 40–70 days,
+  contracts for the first 3 pizzerias (end in 45 / 400 / 700 days, «5% käibest», note «Näidis…»), recipes Margherita, Pepperoni, Kana Pesto (skipped if the name exists).
+- Every example carries `demo:1` and shows a «Näidis» badge (lists, cards, recipe tiles and card). Editing an example drops the flag: it becomes the owner's own.
+- «Eemalda näidised» (fr-demo-del, needs the «Jah» checkbox) removes only records still marked as examples, with their files and lesson passes;
+  offers of a removed example partner stay without partner. Adding twice does nothing.
+- auth/os-recipes-v19250.php: keeps the demo flag, drops it on save, shows the badge. Kitchen untouched, nothing to peetripizza.ee.
+
 ## 19.28.0 — 2026-12-17 (Robinsoni OS: вкладка «Frantsiis» — Koolitus, Lepingud, Partnerid, Pakkumised)
 Owner 17.12: «всё для франшиз-партнёров: брендбук, обучение работников, предложения от партнёров, договоры (до какого числа), партнёры Nõo, Pepsi, Balbino», «Da» to all six. Base: 19.27.0.
 - New auth/os-franchise-v19280.php + assets/os-franchise-v19280.css (every OS page: it also hides the tab on the phone, where it is in «Veel»).
