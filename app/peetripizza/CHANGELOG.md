@@ -1,5 +1,24 @@
 # Changelog
 
+## 19.28.0 — 2026-12-17 (Robinsoni OS: вкладка «Frantsiis» — Koolitus, Lepingud, Partnerid, Pakkumised)
+Owner 17.12: «всё для франшиз-партнёров: брендбук, обучение работников, предложения от партнёров, договоры (до какого числа), партнёры Nõo, Pepsi, Balbino», «Da» to all six. Base: 19.27.0.
+- New auth/os-franchise-v19280.php + assets/os-franchise-v19280.css (every OS page: it also hides the tab on the phone, where it is in «Veel»).
+  omanik.php: require, POST handlers, tab, «Veel» line, views frantsiis / fr / fr-file, «← Frantsiis» on Bränd and Retseptid.
+- (1) Tabs Bränd + Retseptid → one tab «Frantsiis»: six tiles (Bränd, Retseptid, Koolitus, Lepingud, Partnerid, Pakkumised) with a short number each.
+  ?v=brand, ?v=retseptid, ?v=retsept keep working (old links), the Frantsiis tab is marked there.
+- (2) Koolitus: lesson = title, text (paragraphs), video link (opens outside, the page CSP allows no frames), photo. «Läbinud» per pizzeria:
+  a Juhataja adds a worker name for own pizzerias (kl-add / kl-del), the owner for all. Names only, max 40 characters, no duplicates.
+- (3) Lepingud: per pizzeria — Algus, Kehtib kuni, Tasu, Märkus, PDF. Sorted by end; ≤60 days «warn», past «Lõppenud». A Juhataja sees only own pizzerias' contracts (list, card and PDF).
+- (4) Partnerid: Nimi, Mida tarnib, Kontaktisik, Telefon (tel: link), E-post (checked), Koduleht (https added), Tingimused, PDF; the card lists the partner's valid offers.
+  Empty list: one tap «Lisa need kolm» = Nõo (Lihatooted), Pepsi (Joogid), Balbino (Jäätis).
+- (5) Pakkumised: Pealkiri, Partner, Kehtib kuni (required), Sisu, foto. The owner sees expired ones greyed; a Juhataja only valid ones (list, card, photo).
+- (6) A Juhataja without ?v lands on Frantsiis: «Sinu ülesanded» = confirm brand book / recipes, lessons without a pass in his pizzeria,
+  contract ending ≤60 days, valid offers; «Kõik tehtud» when nothing is left.
+- Only the owner writes sections (fr-save / fr-del / fr-seed, CSRF). Files: photo re-encoded to JPEG ≤1400 px (GD), PDF must start with %PDF-; ≤ upload_max_filesize
+  (the form says the limit; too big → «Fail on liiga suur»). Served only after login via ?v=fr-file. Deleting a partner keeps its offers without the partner;
+  deleting a lesson removes its passes and photo.
+- Data: private_data/frantsiis-v19280.json, private_data/frantsiis-koolitus-v19280.json, files private_data/frantsiis-v19280/. No customer data, nothing to peetripizza.ee. Kitchen untouched.
+
 ## 19.27.0 — 2026-12-17 (кухня: карточки заказов — SULARAHA, Gluteenivaba, шапка готовой карточки, номер, сводка, märkus)
 Owner 17.12 «И надо выделить то что должны оплатить на месте sularahaga» → «Жёлтая плашка SULARAHA у суммы»; «Давай доведем до идеала карточки заказов» → pack of six → «Все кроме 3» (1, 2, 4, 5, 6).
 - SULARAHA: the chip next to the sum is big and yellow with a banknote icon (cards in work and ready cards). Smaller on the phone so «Alusta valmistamist» stays on one line. No new text, nothing blinks.

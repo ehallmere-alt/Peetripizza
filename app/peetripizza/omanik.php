@@ -60,6 +60,7 @@ require_once __DIR__.'/auth/os-seaded-v19190.php'; // v19.19: Seaded — menu of
 require_once __DIR__.'/auth/os-tohusus-v19240.php'; // v19.24: Tõhusus + who closed the pizzeria (Aruanne)
 require_once __DIR__.'/auth/os-brand-v19250.php'; // v19.25: Juhataja confirms the brand book / recipes
 require_once __DIR__.'/auth/os-recipes-v19250.php'; // v19.25: Retseptid
+require_once __DIR__.'/auth/os-franchise-v19280.php'; // v19.28: Frantsiis (Koolitus, Lepingud, Partnerid, Pakkumised)
 $GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
@@ -92,6 +93,23 @@ $hasPassword=pp1847_owner_hash()!==null;
 // v19.25: the one thing a Juhataja may do — confirm the brand book (own record, changes nothing else)
 if($post&&$csrfOk&&$mgr!==null&&($_POST['action']??'')==='bb-ok'){pp19250_accept($mgr,'brand');header('Location: ./?v=brand#kinnitus',true,303);exit;}
 if($post&&$csrfOk&&$mgr!==null&&($_POST['action']??'')==='rc-ok'){pp19250_accept($mgr,'retseptid');header('Location: ./?v=retseptid#kinnitus',true,303);exit;}
+// v19.28: Koolitus — who passed a lesson: a Juhataja for own pizzerias, the owner for all
+if($post&&$csrfOk&&$owner&&in_array($_POST['action']??'',['kl-add','kl-del'],true)){
+    $sc=pp19280_scope_ids();$lid=(string)($_POST['l']??'');
+    if($_POST['action']==='kl-add')pp19280_done_add($lid,(int)($_POST['p']??0),(string)($_POST['n']??''),$sc);
+    else pp19280_done_del($lid,(int)($_POST['i']??-1),$sc);
+    header('Location: ./?v=fr&s=koolitus&id='.(pp19280_id_ok($lid)?$lid:'').'#labinud',true,303);exit;
+}
+// v19.28: Frantsiis sections — only the owner writes them
+if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['fr-save','fr-del','fr-seed'],true)){
+    $a=(string)$_POST['action'];$frs=(string)($_POST['s']??'');if(!isset(PP19280_SECTIONS[$frs]))$frs='koolitus';$frid=(string)($_POST['id']??'');
+    if($a==='fr-seed'){pp19280_seed();header('Location: ./?v=fr&s=partnerid',true,303);exit;}
+    if($a==='fr-del'){if(!empty($_POST['sure']))pp19280_delete($frs,$frid);header('Location: ./?v=fr&s='.$frs,true,303);exit;}
+    [$nid,$err]=pp19280_save($frs,$frid,$_POST,$_FILES,pp19280_scope_ids());
+    if($nid==='')$q='&id='.(pp19280_id_ok($frid)?$frid.'&muuda=1':'uus').'&err='.$err;else $q='&id='.$nid.($err!==''?'&muuda=1&err='.$err:'');
+    header('Location: ./?v=fr&s='.$frs.$q,true,303);exit;
+}
+if($post&&$boss&&!$_POST&&(int)($_SERVER['CONTENT_LENGTH']??0)>0){$msg='Fail on liiga suur. Server lubab kuni '.ini_get('post_max_size').'.';$bad=true;} // v19.28: upload over post_max_size
 // v19.25: Retseptid — only the owner writes them
 if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['rc-add','rc-save','rc-del'],true)){
     $a=(string)$_POST['action'];$rid=(string)($_POST['r']??'');
@@ -103,10 +121,16 @@ if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['rc-add','rc-save','rc-
 }
 if($post&&!$boss&&$csrfOk&&$mgr!==null){header('Location: ./',true,303);exit;} // a manager never changes anything
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
-$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img'],true))$view='punktid';
+$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','frantsiis','fr','fr-file'],true))$view='punktid';
 if($mgr&&in_array($view,['pitseeriad','video'],true))$view='punktid';
 if($view==='excel'&&!$owner)$view='punktid';
 if($owner&&$view==='rc-img')pp19251_send_img((string)($_GET['r']??'')); // v19.25: recipe photo, logged-in only
+if($mgr&&!isset($_GET['v']))$view='frantsiis'; // v19.28 (6): a Juhataja lands on Frantsiis («Sinu ülesanded»)
+if($owner&&$view==='fr-file'){ // v19.28: photo / PDF of a Frantsiis record, logged-in only; contracts only of own pizzerias
+    $frs=(string)($_GET['s']??'');$frid=(string)($_GET['id']??'');$frRec=pp19280_all($frs)[$frid]??null;
+    if(!$frRec||($frs==='lepingud'&&!in_array($frRec['pid'],pp19280_scope_ids(),true))||($frs==='pakkumised'&&!$boss&&$frRec['until']<pp19280_today())){http_response_code(404);exit;}
+    pp19280_send($frs,$frid,($_GET['k']??'')==='pdf'?'pdf':'photo');
+}
 
 // Pizzerias tab: add / hide / show / rename
 const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Peidetud sisselogimise nimekirjast.','show'=>'Jälle nähtav.','renamed'=>'Nimi muudetud.','restored'=>'Algne nimi taastatud.','brand'=>'Bränd muudetud. Köögi tahvel näeb seda pärast lehe värskendamist.',
@@ -288,7 +312,7 @@ $release='';$dsrc=@file_get_contents(__DIR__.'/dashboard.php');if(is_string($dsr
 $tz=new DateTimeZone('Europe/Tallinn');$nowT=new DateTimeImmutable('now',$tz);
 $months=[1=>'jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
 $dateLine=ucfirst(PP1861_WD_LONG[(int)$nowT->format('N')]).', '.$nowT->format('j').'. '.$months[(int)$nowT->format('n')];
-$tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','tooted'=>'Tooted','tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded','brand'=>'Bränd','retseptid'=>'Retseptid','veel'=>'Veel']; // v19.3 (4): «Veel» only on the phone (Tainas + Bränd live there); v19.0 owner 14.12 «добавим brand book» // v18.96 owner 14.12: Tooted and Tainas own tabs // v18.94 (3): Video lives in Seaded
+$tabs=['punktid'=>'Täna','aruanne'=>'Aruanne','tooted'=>'Tooted','tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded','frantsiis'=>'Frantsiis','veel'=>'Veel']; // v19.28: Bränd + Retseptid live in Frantsiis // v19.3 (4): «Veel» only on the phone (Tainas + Bränd live there); v19.0 owner 14.12 «добавим brand book» // v18.96 owner 14.12: Tooted and Tainas own tabs // v18.94 (3): Video lives in Seaded
 if($mgr)unset($tabs['pitseeriad']);
 // v18.81 (5): one month for the accountant as a file Excel opens (CSV with «;» and decimal comma, UTF-8 BOM)
 if($owner&&$view==='excel'){
@@ -323,7 +347,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner&&$view==='aruanne'): // v19.24: Tõhusus ?><link rel="stylesheet" href="../assets/os-tohusus-v19240.css?v=19.24.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','video'],true)): // v19.19: Seaded menu ?><link rel="stylesheet" href="../assets/os-v19190.css?v=19.20.0"><script src="../assets/os-v19190.js?v=19.20.0" defer></script><?php endif; ?>
 <?php if($owner): // v19.25: Bränd / Retseptid (the file also hides the Retseptid tab on the phone, it lives in «Veel») ?><link rel="stylesheet" href="../assets/os-brand-v19250.css?v=19.25.0"><?php endif; ?>
-<?php if($owner&&$view==='retsept'): ?><script src="../assets/os-recipes-v19250.js?v=19.25.0" defer></script><?php endif; ?>
+<?php if($owner&&in_array($view,['retsept','fr'],true)): // v19.28: also Frantsiis forms (photo made smaller) ?><script src="../assets/os-recipes-v19250.js?v=19.25.0" defer></script><?php endif; ?>
+<?php if($owner): // v19.28: Frantsiis (also hides its tab on the phone, it lives in «Veel») ?><link rel="stylesheet" href="../assets/os-franchise-v19280.css?v=19.28.0"><?php endif; ?>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -332,7 +357,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php if($owner): ?><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-logout"><?php if($mgr): ?><input type="hidden" name="mgr" value="1"><?php endif; ?><button class="lock" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><?= $mgr?'Logi välja':'Lukusta' ?></button></form><?php endif; ?>
  </div>
  <div class="title"><h1>Robinsoni OS</h1><p><?= $e($dateLine) ?></p></div>
- <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>" class="tab-<?= $k ?>"<?= $k===$view||($k==='punktid'&&$view==='koht')||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')||($k==='retseptid'&&$view==='retsept')||($k==='veel'&&in_array($view,['tainas','brand','retseptid','retsept'],true))?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??($k==='brand'?PP1900_TAB_ICON:($k==='retseptid'?PP19251_TAB_ICON:($k==='veel'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>':''))) ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
+ <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>" class="tab-<?= $k ?>"<?= $k===$view||($k==='punktid'&&$view==='koht')||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')||($k==='frantsiis'&&in_array($view,['fr','brand','retseptid','retsept'],true))||($k==='veel'&&in_array($view,['tainas','brand','retseptid','retsept','frantsiis','fr'],true))?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??($k==='frantsiis'?PP19280_TAB_ICON:($k==='retseptid'?PP19251_TAB_ICON:($k==='veel'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>':''))) ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
 </div></header>
 <main class="in">
 <?php if(!$owner): ?>
@@ -936,12 +961,23 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
  <?php elseif($view==='veel'): // v19.3 (4): phone menu «Veel» ?>
   <ul class="veel22">
    <li><a href="?v=tainas"><?= pp1895_ico('dough') ?><span><b>Tainas</b></span></a></li>
-   <li><a href="?v=brand"><?= PP1900_TAB_ICON ?><span><b>Bränd</b></span></a></li>
-   <li><a href="?v=retseptid"><?= PP19251_TAB_ICON ?><span><b>Retseptid</b></span></a></li>
+   <li><a href="?v=frantsiis"><?= PP19280_TAB_ICON ?><span><b>Frantsiis</b></span></a></li>
    <li><a href="?v=kuu"><?= pp1895_ico('table') ?><span><b>Kuu aruanne</b></span></a></li>
    <?php if($boss): ?><li><a href="?v=video"><?= pp1895_ico('star') ?><span><b>Päevapakkumise video</b></span></a></li><?php endif; ?>
   </ul>
+ <?php elseif($view==='frantsiis'||$view==='fr'): // v19.28: Frantsiis hub and its sections
+  $frRc=pp19251_all();if($mgr){$rcB=[];foreach($ids as $id)$rcB[pp1848_brand($id)]=true;$frRc=pp19251_for_brands($frRc,array_keys($rcB));}
+  $frC=['boss'=>$boss,'mgr'=>$mgr,'ids'=>array_map('intval',$ids),'nameOf'=>$nameOf,'chip'=>$brandChip,'csrf'=>pp_csrf(),'today'=>pp19280_today(),'rc'=>$frRc];
+  $frS=(string)($_GET['s']??'');$frId=(string)($_GET['id']??'');$frErr=(string)($_GET['err']??'');
+  if($view==='frantsiis'||!isset(PP19280_SECTIONS[$frS]))echo pp19280_hub($frC);
+  elseif($frId==='uus'&&$boss)echo pp19280_form($frS,'uus',[],$frC,$frErr);
+  else{$frL=pp19280_visible($frS,pp19280_all($frS),$boss,$frC['ids'],$frC['today']);$frR=$frL[$frId]??null;
+   if(!$frR)echo pp19280_list($frS,$frC);
+   elseif($boss&&!empty($_GET['muuda']))echo pp19280_form($frS,$frId,$frR,$frC,$frErr);
+   else echo pp19280_card($frS,$frId,$frR,$frC);} ?>
+
  <?php elseif($view==='brand'): // v19.0 (6): brand book; v19.25: + confirmation ?>
+  <?= pp19280_crumb() ?>
   <?php if($boss): ?><?= pp19250_owner_box($ids,$nameOf,$brandChip,'brand') ?><?php endif; ?>
   <?= pp1900_brandbook('../assets/') ?>
   <?php if($mgr): ?><?= pp19250_mgr_box($mgr,pp_csrf(),'brand') ?><?php endif; ?>
@@ -951,6 +987,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   if($mgr){$rcB=[];foreach($ids as $id)$rcB[pp1848_brand($id)]=true;$rcAll=pp19251_for_brands($rcAll,array_keys($rcB));}
   $rcId=(string)($_GET['r']??'');$rc=$view==='retsept'&&pp19251_id_ok($rcId)?($rcAll[$rcId]??null):null; ?>
   <?php if($view==='retseptid'||!$rc): ?>
+   <?= pp19280_crumb() ?>
    <?php if($boss&&$rcAll): ?><?= pp19250_owner_box($ids,$nameOf,$brandChip,'retseptid') ?><?php endif; ?>
    <?php $rcSug=[];if($boss){$z=[];foreach($pts as $p)foreach(pp1861_sum($p['days'],'2000-01-01','2100-01-01')['z'] as $n=>$q)$z[$n]=($z[$n]??0)+$q;$rcSug=array_keys(pp1922_pizzas($z,60));} ?>
    <?= pp19251_list($rcAll,$boss,pp_csrf(),$rcSug) ?>
