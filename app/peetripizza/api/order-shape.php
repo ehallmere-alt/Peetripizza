@@ -81,13 +81,16 @@ function pp1835_product(array $p): array {
  }
  return $out;
 }
-$products=[];
+// v19.22 owner 17.12 «У напитков не понятно сколько они 0,5 или 0,33»: up to 4 of each kind, so drinks (simpleProducts)
+// show too and we can see whether the site sends the volume at all. Product fields only, never customer fields.
+$products=[];$per=[];
 foreach($container as $order){
  if(!is_array($order))continue;
  foreach(['pizzas','simpleProducts','items','products','order_items'] as $f){
   if(!isset($order[$f])||!is_array($order[$f]))continue;
-  foreach($order[$f] as $p){if(is_array($p)){$products[]=['from'=>$f]+pp1835_product($p);if(count($products)>=6)break 3;}}
+  foreach($order[$f] as $p){if(is_array($p)&&($per[$f]??0)<4){$per[$f]=($per[$f]??0)+1;$products[]=['from'=>$f]+pp1835_product($p);}}
  }
+ if(count($products)>=12)break;
 }
 $result=['ok'=>true,'diagnostic'=>'keys_and_counts_only','pizzeria_id'=>(int)$loc['id'],'total_orders'=>count($container),'samples'=>$sample,'products'=>$products];
 if(($_GET['view']??'')==='html'){

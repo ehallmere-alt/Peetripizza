@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.22.0 — 2026-12-17 (кухня: добавки без кружков, плотнее в Valmis · üle antud, «Pere Õ» целиком)
+Owner 17.12 «Уберем кружок где минус и плюс», «Там где добавки растяни чуток чтоб не так много текста было», «У напитков не понятно сколько они 0,5 или 0,33».
+- Topping chips on the cards (and the Valmis copies): the round red/green badge behind − / + is gone, the sign stays as plain text in the chip colour («− SIBUL», «+ 2X PEPPERONI»). Chips and colours unchanged.
+- Valmis · üle antud: the + / − chips start under the qty column and use the whole card width, so a pizza with many changes takes fewer lines.
+- Valmis · üle antud: a long size code («Pere Õ», «Pere P») got cut («Pere Ô»): it now has a smaller font and fits.
+- Drinks: the volume (0,5 / 0,33) is not in our data for Bolt/Wolt drinks like «Coca Cola or Pepsi» / «Water» — the name has none and the site sends no size we read. api/order-shape.php now also shows up to 4 drinks (simpleProducts) so we can see whether the site sends the volume in another field. Product fields only, no customer data.
+- New: assets/mods-v19220.css (last stylesheet). Changed: dashboard.php (+1 link, version), assets/valmis-v1868.js (class pp19220-long on a long code), api/order-shape.php. Nothing new goes to peetripizza.ee. Version 19.22.0: 19.21.0 (Robinsoni OS on the phone) came first.
+
 ## 19.21.0 — 2026-12-17 (Robinsoni OS: на телефоне ничего не наезжает)
 Owner 17.12 (iPhone screenshot of Täna → Pitseeriad kõrvuti) «Проверь чтоб на телефоне и планшете и компьютере не вылезало ничего».
 - Cause: on the phone os-v1922 (2) gives every folded .daystable table the 62px first column meant for the date of Päevade tabel.
