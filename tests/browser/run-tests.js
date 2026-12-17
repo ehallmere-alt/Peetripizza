@@ -1130,7 +1130,7 @@ await test('v19.26: cards — yellow SULARAHA chip, ready-card header (number + 
  assert(h&&h.below&&h.left&&h.icon==='rgb(27, 122, 69)'&&(h.nameIcon==='none'||h.nameIcon==='normal')&&h.shown,'ready-card header: '+JSON.stringify(h));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.29: cards pack 2 — type stripe, note under the name, changed-pizza mark, one-line address, smaller paid sum, «Alusta» on the phone',async()=>{
+await test('v19.30: cards pack 2 — type stripe, note under the name, changed-pizza mark, one-line address, smaller paid sum, «Alusta» on the phone',async()=>{
  const p=await page(browser);
  const o1={...liveOrder(1,'new'),serving:'delivery',customerAddress:'Sõle 25-12, Tallinn, 10614 Harju maakond, Eesti Vabariik',payment:'cash',note:'Uksekell ei tööta',items:[['Peetri Pepperone (large) — Põhi: thin; Ilma: sibul; Lisandid: 2x pepperoni',1],['Margherita (small) — Põhi: thin',1]]};
  const o3={...liveOrder(3,'active'),payment:'online'};
