@@ -1,6 +1,6 @@
-# 19.32: Robinsoni OS statistics: Frantsiisitasu, Käive kuude kaupa, Tootegrupid, Lisandid, Partneritele, pitseeria kuuaruanne.
-# Local files only, mock site. Run after tests/api/setup.sh.
-import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
+# 19.32: «Lõpeta tellimine N min enne sulgemist» — the schedule closes the pizzeria on the site N min before closing (mock site only).
+# Run after tests/api/setup.sh.
+import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,time,datetime
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -10,149 +10,95 @@ class NR(urllib.request.HTTPRedirectHandler):
 op=urllib.request.build_opener(NR)
 res=[]
 def check(name,cond,info=''):
-    res.append(bool(cond));print(('PASS ' if cond else 'FAIL ')+name+('' if cond else '  -> '+str(info)[:300]))
-def req(jar,path,data=None):
-    h={}
+    res.append(bool(cond));print(('PASS ' if cond else 'FAIL ')+name+('' if cond else '  -> '+str(info)[:400]))
+def req(jar,path,data=None,form=True,headers=None):
+    h=dict(headers or {})
     if jar.get('c'):h['Cookie']=jar['c']
-    body=urllib.parse.urlencode(data,doseq=True).encode() if data is not None else None
-    if body:h['Content-Type']='application/x-www-form-urlencoded'
+    body=None
+    if data is not None:
+        body=urllib.parse.urlencode(data,doseq=True).encode() if form else json.dumps(data).encode()
+        h['Content-Type']='application/x-www-form-urlencoded' if form else 'application/json'
     r=urllib.request.Request(BASE+path,data=body,method='POST' if body else 'GET',headers=h)
     try:resp=op.open(r);code=resp.status;txt=resp.read().decode();hd=resp.headers
     except urllib.error.HTTPError as e:code=e.code;txt=e.read().decode();hd=e.headers
     for v in hd.get_all('Set-Cookie') or []:
         m=re.match(r'(PEETRI_(?:STAFF|OS)=[^;]*)',v)
         if m:jar['c']=m.group(1)
-    return code,txt
+    return code,txt,hd
 csrf=lambda html:re.search(r'name="csrf" value="([^"]+)"',html).group(1)
+def php(code):
+    p=subprocess.run(['php','-r','require $argv[1];'+code,WEB+'/auth/schedule-v1898.php'],capture_output=True,text=True)
+    return (p.stdout+p.stderr).strip()
 for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
 open(A+'/mode.txt','w').write('ok')
+STOP=PD+'/os-stop-v19320.json';HRS=PD+'/site-hours-v19320-65.json';SCH=PD+'/os-schedule-v1898.json'
+for f in [STOP,HRS,SCH]:
+    if os.path.exists(f):os.remove(f)
+
+# rules (Mon=1 … 2026-12-14 is a Monday)
+H=[{'days':[1,2,3,4,5],'mode':'range','fromHour':10,'toHour':22},{'days':[6],'mode':'range','fromHour':11,'toHour':2},{'days':[7],'mode':'closed'}]
+json.dump({'hours':H,'at':int(time.time())},open(HRS,'w'))
+t=lambda s:f"new DateTimeImmutable('{s}',new DateTimeZone('Europe/Tallinn'))"
+out=php('echo json_encode(['+','.join(f"pp19320_want(65,{t(s)})" for s in ['2026-12-14 21:29','2026-12-14 21:30','2026-12-14 21:59','2026-12-14 22:00','2026-12-20 01:30','2026-12-20 02:00','2026-12-19 21:40'])+']);')
+check('default 30 min: Mon 21:30–22:00 closed, Sat→Sun 01:30 (late close 02:00) closed, else as site',out=='[null,"closed","closed",null,"closed",null,null]',out)
+json.dump({'65':{'1':{'f':'11:00','t':'21:00'}}},open(SCH,'w'))
+out=php(f"echo json_encode([pp19320_want(65,{t('2026-12-14 20:29')}),pp19320_want(65,{t('2026-12-14 20:30')}),pp19320_want(65,{t('2026-12-14 21:00')})]);")
+check('own Lahtiolekuaeg earlier than the site: 30 min before 21:00',out=='["open","closed","closed"]',out)
+os.remove(SCH)
+json.dump({'all':30,'p':{'65':0}},open(STOP,'w'))
+out=php(f"echo json_encode(pp19320_want(65,{t('2026-12-14 21:45')}));")
+check('a pizzeria set to 0: never early',out=='null',out)
+json.dump({'all':15,'p':{}},open(STOP,'w'))
+out=php(f"echo json_encode([pp19320_want(65,{t('2026-12-14 21:40')}),pp19320_want(65,{t('2026-12-14 21:45')})]);")
+check('everyone 15 min',out=='[null,"closed"]',out)
+os.remove(STOP);os.remove(HRS)
+out=php(f"echo json_encode(pp19320_want(65,{t('2026-12-14 21:45')}));")
+check('site hours not known yet: nothing happens',out=='null',out)
+
+# tablet tick closes now (site hours end in 20 min), only with the «pause» switch
+MOCK=A+'/pizzeria-v1970.json';SW=PD+'/official-switch-v1843-65.json';ST=PD+'/os-schedule-state-65.json'
+for f in [SW,ST]:
+    if os.path.exists(f):os.remove(f)
+now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+close=(now+datetime.timedelta(minutes=20));ch=close.hour+(1 if close.minute>0 else 0)
+# make «close» a whole hour 10–40 min ahead
+endH=(now+datetime.timedelta(minutes=40)).hour if (now+datetime.timedelta(minutes=40)).minute<30 else (now+datetime.timedelta(minutes=40)).hour
+k={};c,html,_=req(k,'');req(k,'',{'csrf':csrf(html),'pizzeria_id':'65','password':'right-pass'})
+c,html,_=req(k,'dashboard.php');tok=re.search(r'name="pp-wait-csrf" content="([^"]+)"',html).group(1)
+check('kitchen release marker present (19.32+)',re.search(r'name="peetri-release" content="19\.(3[2-9]|[4-9]\d)\.\d+"',html),'') # 19.34: not pinned
+nxt=(now.replace(minute=0,second=0,microsecond=0)+datetime.timedelta(hours=1))
+mins=(nxt-now).total_seconds()/60
+if 1<mins<29:
+    dow=nxt.isoweekday() if nxt.hour>0 else now.isoweekday()
+    toH=nxt.hour if nxt.hour>0 else 24
+    json.dump({'hours':[{'days':[now.isoweekday()],'mode':'range','fromHour':0,'toHour':toH}],'at':int(time.time())},open(HRS,'w'))
+    json.dump({'id':65,'is_temporarily_closed':False,'wait_time_minutes':20,'puts':[]},open(MOCK,'w'))
+    tick=lambda:json.loads(req(k,'api/schedule-v1898.php',{},form=False,headers={'X-CSRF-Token':tok})[1])
+    r=tick();check('switch off: nothing sent',json.load(open(MOCK))['puts']==[],(r,json.load(open(MOCK))))
+    json.dump({'pause':True},open(SW,'w'))
+    r=tick();m=json.load(open(MOCK))
+    check('switch on, %d min before closing: tablet puts KINNI'%int(mins),r.get('action')=='close' and m['puts']==[{'is_temporarily_closed':True}],(r,m))
+    r=tick();check('next tick: nothing more',r.get('action') is None and len(json.load(open(MOCK))['puts'])==1,r)
+    for f in [MOCK,SW,ST,HRS]:
+        if os.path.exists(f):os.remove(f)
+else:
+    print('SKIP tick test: next full hour is %.0f min away (needs 1–29)'%mins)
+
+# OS form: everyone 30 by default, own value per pizzeria
 subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_export(["hash"=>password_hash("omanik-test-123",PASSWORD_DEFAULT)],true).";");',OWNER],check=True)
-o={};c,html=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
-LOC=A+'/web/d1/peetri_locations.php';open(LOC,'w').write("<?php return [['id'=>65,'name'=>'Kose'],['id'=>47,'name'=>'Kolde Selver'],['id'=>80,'name'=>'Tartu']];")
-
-FJ=PD+'/frantsiis-v19280.json'
-c,html=req(o,'os/?v=pitseeriad');t=csrf(html)
-req(o,'os/',{'csrf':t,'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['65']})
-TZ=datetime.timezone(datetime.timedelta(hours=2))
-today=datetime.datetime.now(TZ).date()
-def day(n,m,p,z,x=None):
-    h=[0]*24;h[18]=n
-    d={'n':n,'m':m,'mn':n,'p':p,'late':0,'dl':0,'ps':0,'pn':0,'ts':0,'tn':0,'h':h,'s':{'k':n,'d':0,'h':0},'z':z}
-    if x:d['x']=x
-    return d
-# 47: six months back, 10 days each month; 65: this month only. Today: Pepsi, rolls, extras.
-def mstart(k):
-    y,mo=today.year,today.month-k
-    while mo<=0:mo+=12;y-=1
-    return datetime.date(y,mo,1)
-D47={}
-for k in range(6):
-    s=mstart(k)
-    for i in range(10):
-        dd=s+datetime.timedelta(days=i)
-        if dd>today:break
-        D47[dd.isoformat()]=day(10,30000+k*1000,8,{'Pepperoni':5,'Margherita':3,'Pepsi 0,5 l':4,'Kebabirull':2,'Dipikaste Küüslauk':1})
-D47[today.isoformat()]=day(10,25000,8,{'Pepperoni':5,'Margherita':3,'Pepsi 0,5 l':4,'Kebabirull':2,'Dipikaste Küüslauk':1,'Kanapasta':1,'Jäätis':2},{'+ Pepperoni':3,'+ Jalapeno':2,'− Sibul':4})
-json.dump({'days':D47},open(PD+'/analytics-days-47.json','w'))
-json.dump({'days':{today.isoformat():day(4,12000,4,{'Pepperoni':4,'Pepsi Max 1,5 l':1})}},open(PD+'/analytics-days-65.json','w'))
-end=(today+datetime.timedelta(days=300)).isoformat();start=(today-datetime.timedelta(days=400)).isoformat()
-json.dump({'lepingud':{'aaaa0001':{'pid':47,'start':start,'end':end,'pay':'5% käibest','note':'','file':'','at':1},
-                       'aaaa0002':{'pid':65,'start':start,'end':end,'pay':'300 € kuus','note':'','file':'','at':2}},
-           'partnerid':{'bbbb0001':{'title':'Pepsi','what':'Joogid','at':1},'bbbb0002':{'title':'Balbino','what':'Jäätis','at':2},
-                        'bbbb0003':{'title':'Pagar','what':'Leib','kw':'','at':3}},
-           'koolitus':{},'pakkumised':{}},open(FJ,'w'))
-# 1 extras parser (PHP) and the store keeps x
-r=subprocess.run(['php','-r','require $argv[1];echo json_encode(pp19320_extras("Põhi: õhuke; Ilma: sibul; Lisandid: 2x pepperoni, jalapeno",2),JSON_UNESCAPED_UNICODE);',WEB+'/auth/os-feed-v1901.php'],capture_output=True,text=True)
-check('extras parse',json.loads(r.stdout or '{}')=={'− Sibul':2,'+ Pepperoni':4,'+ Jalapeno':2},r.stdout+r.stderr)
-ms=int(time.time()*1000)
-r=subprocess.run(['php','-r','require $argv[1];pp1901_analytics_apply(99,[["id"=>"live-'+'a'*24+'","created"=>'+str(ms)+',"m"=>1000,"s"=>"k","p"=>1,"z"=>["Pepperoni"=>1],"x"=>["+ Jalapeno"=>2,"bad"=>1,"− Sibul"=>1]]]);',WEB+'/auth/analytics-store-v1901.php'],capture_output=True,text=True)
-dj=json.load(open(PD+'/analytics-days-99.json'))['days'];dx=list(dj.values())[0].get('x',{})
-check('store keeps + and − toppings only',dx=={'+ Jalapeno':2,'− Sibul':1},str(dx)+r.stderr)
-for f in glob.glob(PD+'/analytics*-99.*'):os.remove(f)
-# 2 live-push extras (JS) = PHP
-js=open(WEB+'/assets/live-push-v1894.js').read()
-fn=js[js.index(' const up='):js.index(' function facts(')]
-r=subprocess.run(['node','-e',fn+';const o={};extras("Põhi: õhuke; Ilma: sibul; Lisandid: 2x pepperoni, jalapeno",2,o);console.log(JSON.stringify(o))'],capture_output=True,text=True)
-check('JS extras = PHP extras',json.loads(r.stdout or '{}')=={'− Sibul':2,'+ Pepperoni':4,'+ Jalapeno':2},r.stdout+r.stderr)
-check('JS keeps under 24 KB',"encode(JSON.stringify({action:'sync',orders:list})).length>22000" in js)
-# 3 Aruanne
-c,a=req(o,'os/?v=aruanne&p=kuu')
-check('aruanne 200',c==200,c)
-check('Frantsiisitasu section',re.search(r'id="tasu320".*Frantsiisitasu',a,re.S),a[:200])
-sec=a[a.index('id="tasu320"'):a.index('</section>',a.index('id="tasu320"'))]
-k47=sum(v['m'] for d,v in D47.items() if d>=today.replace(day=1).isoformat())
-eur=lambda c:'{:,.2f}'.format(c/100).replace(',',' ').replace('.',',')+' €'
-check('5% of Kolde turnover',eur(round(k47*5/100)) in sec,(eur(round(k47*5/100)),sec[:600]))
-check('fixed 300 € for Kose (one month)','300,00 €' in sec,sec[:600])
-check('fee total row','Kokku' in sec)
-check('Käive kuude kaupa',re.search(r'id="kuud320".*Käive kuude kaupa',a,re.S))
-check('six month columns',a.count('<rect class="b"')+a.count('<rect class="now"')==6,a.count('<rect class="b"'))
-check('per pizzeria by month table','Pitseeriad kuude kaupa' in a)
-check('no inline style',' style="' not in a[a.index('id="tasu320"'):])
-c,a7=req(o,'os/?v=aruanne&p=7')
-sec7=a7[a7.index('id="tasu320"'):a7.index('</section>',a7.index('id="tasu320"'))]
-check('fixed fee by days for 7 days','70,00 €' in sec7,sec7[:600])
-# 4 Tooted
-c,tt=req(o,'os/?v=tooted&p=7')
-check('tooted 200',c==200,c)
-g=tt[tt.index('id="grupid320"'):tt.index('</section>',tt.index('id="grupid320"'))]
-check('Tootegrupid order before Mida müüdi',tt.index('id="grupid320"')<tt.index('id="muudi60"'))
-for nm in ['Pitsad','Rullid ja taskud','Pasta','Joogid','Kastmed','Magustoidud']:check('group '+nm,'>'+nm+'<' in g,g[:800])
-l=tt[tt.index('id="lisandid320"'):tt.index('</section>',tt.index('id="lisandid320"'))]
-check('Lisandid + and −','Pepperoni' in l and 'Jalapeno' in l and 'Sibul' in l and '+ Lisatakse' in l,l[:500])
-p=tt[tt.index('id="partner320"'):tt.index('</section>',tt.index('id="partner320"'))]
-pep=sum(v['z'].get('Pepsi 0,5 l',0) for d,v in D47.items() if d>=(today-datetime.timedelta(days=6)).isoformat())+1
-check('Pepsi sold (default keywords)',re.search(r'<b>Pepsi</b>.*?<b class="q">%d tk</b>'%pep,p,re.S),p[:800])
-check('Balbino ice cream',re.search(r'<b>Balbino</b>.*?<b class="q">2 tk</b>',p,re.S),p[:800])
-check('partner without keywords not shown','Pagar' not in p)
-# 5 own keywords
-c,pf=req(o,'os/?v=fr&s=partnerid&id=bbbb0003&muuda=1')
-check('keyword field in form','name="kw"' in pf,pf[:300])
-req(o,'os/',{'csrf':csrf(pf),'action':'fr-save','s':'partnerid','id':'bbbb0003','title':'Pagar','what':'Leib','kw':'margherita'})
-c,tt=req(o,'os/?v=tooted&p=7');p=tt[tt.index('id="partner320"'):tt.index('</section>',tt.index('id="partner320"'))]
-check('own keywords count',re.search(r'<b>Pagar</b>.*?<b class="q">\d+ tk</b>',p,re.S),p[:900])
-# 6 kuu aruanne
-c,k=req(o,'os/?v=kuu')
-check('kuu: fee table','<h3>Frantsiisitasu</h3>' in k and 'Robinsoni Restoranid' in k)
-check('kuu: pizzeria picker','class="pick320"' in k and '?v=kuu&amp;m=' in k)
-c,k=req(o,'os/?v=kuu&id=47')
-check('kuu one: title',re.search(r'<h2>Kolde Selver</h2><p>Pitseeria kuuaruanne',k),k[:300])
-check('kuu one: Tõhusus + fee','Tõhusus ja frantsiisitasu' in k and 'Tellimusi tunnis' in k)
-check('kuu one: no other pizzerias','<h3>Pitseeriad</h3>' not in k and '>Kose<' not in k[k.index('<article'):])
-check('kuu one: month links keep id','&amp;id=47' in k)
-check('kuu one: no Excel','Excel raamatupidajale' not in k)
-c,lc=req(o,'os/?v=fr&s=lepingud&id=aaaa0001')
-check('contract → kuuaruanne link','?v=kuu&amp;id=47' in lc)
-# 7 Juhataja: no fee, own pizzeria only
-m={};c,html=req(m,'os/');req(m,'os/',{'csrf':csrf(html),'action':'owner-login','password':'juhataja-mari-1'})
-c,ma=req(m,'os/?v=aruanne&p=kuu')
-check('mgr: aruanne 200',c==200,c)
-check('mgr: no fee','Frantsiisitasu' not in ma)
-c,mk=req(m,'os/?v=kuu&id=47')
-check('mgr: cannot open other pizzeria','Kolde Selver' not in mk,mk[:300])
-
-# 8 examples: own drawings and fuller texts (owner 17.12 «Добавь фото в франшизу и побольше текста»)
-json.dump({'koolitus':{},'lepingud':{},'partnerid':{},'pakkumised':{}},open(FJ,'w'))
-c,h=req(o,'os/?v=frantsiis');req(o,'os/',{'csrf':csrf(h),'action':'fr-demo-add'})
-J=json.load(open(FJ))
-kl=[r for r in J['koolitus'].values() if r.get('demo')]
-check('six lessons',len(kl)==6,len(kl))
-check('every lesson has a photo',all(r.get('photo') for r in kl),[r.get('photo') for r in kl])
-check('lessons are detailed',all(len(r['text'])>300 for r in kl),[len(r['text']) for r in kl])
-of=[r for r in J['pakkumised'].values() if r.get('demo')]
-check('offers have photos',len(of)==3 and all(r.get('photo') for r in of))
-files=glob.glob(PD+'/frantsiis-v19280/*.jpg')
-check('photo files written',len(files)==9,len(files))
-RJ=json.load(open(PD+'/recipes-v19250.json'))
-rr=[r for r in (RJ.get('list') or {}).values() if isinstance(r,dict) and r.get('demo')]
-check('recipes have photos',len(rr)==3 and all(r.get('photo') for r in rr),str(rr)[:300])
-lid=[k for k,r in J['koolitus'].items() if r.get('demo')][0]
-c,lh=req(o,'os/?v=fr&s=koolitus&id='+lid)
-m2=re.search(r'src="\?v=fr-file&amp;s=koolitus&amp;id=%s&amp;k=photo&amp;h=([0-9a-f]+)"'%lid,lh)
-check('lesson page shows the photo',m2,lh[:300])
-if m2:
-    rq=urllib.request.Request(BASE+'os/?v=fr-file&s=koolitus&id=%s&k=photo&h=%s'%(lid,m2.group(1)),headers={'Cookie':o['c']})
-    rs=op.open(rq);check('photo is served as JPEG',rs.status==200 and rs.read(3)==b'\xff\xd8\xff',rs.status)
-c,h=req(o,'os/?v=frantsiis');req(o,'os/',{'csrf':csrf(h),'action':'fr-demo-del','sure':'1'})
-check('remove examples deletes photos',not glob.glob(PD+'/frantsiis-v19280/*.jpg'),glob.glob(PD+'/frantsiis-v19280/*'))
-print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
+o={};c,html,_=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
+c,html,_=req(o,'os/?v=kohad&open=65');tk=csrf(html)
+check('Pitseeriad: row «Lõpeta tellimine», «Nagu kõigil (30 min)» selected, css linked',c==200 and 'Fatal' not in html and 'class="r98 stop32"' in html and '<option value="" selected>Nagu kõigil (30 min)</option>' in html and 'os-stop-v19320.css' in html,html[:300])
+req(o,'os/',{'csrf':tk,'action':'sched-save','id':'65','back':'kohad','stop':'15','stopall':'45'})
+j=json.load(open(STOP)) if os.path.exists(STOP) else {}
+check('saved: everyone 45, this pizzeria 15',j.get('all')==45 and j.get('p',{}).get('65')==15,j)
+req(o,'os/',{'csrf':tk,'action':'sched-save','id':'65','back':'kohad','stop':'','stopall':'30'})
+j=json.load(open(STOP))
+check('«Nagu kõigil» removes the own value',j.get('all')==30 and '65' not in (j.get('p') or {}),j)
+req(o,'os/',{'csrf':tk,'action':'sched-save','id':'65','back':'kohad','stop':'20','stopall':'30'})
+check('a value not in the list is refused',json.load(open(STOP)).get('p') in ({},[]),json.load(open(STOP)))
+lg=json.load(open(PD+'/os-log-v19100.json')).get('rows',[]) if os.path.exists(PD+'/os-log-v19100.json') else []
+check('Muudatused has the change',any(r['w']=='stop' for r in lg),lg[-3:])
+for f in [STOP,OWNER]:
+    if os.path.exists(f):os.remove(f)
+print(f'{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)

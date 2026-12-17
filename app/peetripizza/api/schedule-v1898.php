@@ -27,7 +27,7 @@ session_write_close();
 
 $days=pp1898_point($id);
 $now=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));
-$want=pp1898_want($days,$now);
+$want=pp19320_want($id,$now); // v19.32: + «Lõpeta tellimine N min enne sulgemist»
 // v19.7: Robinsoni OS → Pitseeriad «KINNI 30 min / 1 h / täna» wins over the schedule while it runs; «Ava» is one-shot (below)
 $schedNow=$want==='closed'?'closed':'open';
 $ov=pp1970_get($id);$ovw=pp1970_want($ov,time());

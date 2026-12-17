@@ -94,3 +94,4 @@ function pp1898_decide(?string $want,array $state,bool $siteClosed): array {
     }
     return [$act,['last'=>$now,'by_us'=>$byUs]];
 }
+require_once __DIR__.'/stop-v19320.php'; // v19.32: «Lõpeta tellimine N min enne sulgemist»
