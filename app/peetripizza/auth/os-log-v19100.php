@@ -68,6 +68,7 @@ function pp19100_text(array $r): string {
         'kclose'=>'Kodulehel KINNI',
         'kopen'=>'Kodulehel avatud',
         'reopen'=>'Avatud ise (15 min kinni)',
+        'stop'=>'Lõpeta tellimine '.$b.' enne sulgemist',
         'copy'=>'Lülitid kopeeritud teistele',
         'mgr-add'=>'Juhataja lisatud: '.$b,
         'mgr-del'=>'Juhataja kustutatud',
