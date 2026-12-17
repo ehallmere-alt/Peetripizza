@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.21.0 — 2026-12-17 (Robinsoni OS: на телефоне ничего не наезжает)
+Owner 17.12 (iPhone screenshot of Täna → Pitseeriad kõrvuti) «Проверь чтоб на телефоне и планшете и компьютере не вылезало ничего».
+- Cause: on the phone os-v1922 (2) gives every folded .daystable table the 62px first column meant for the date of Päevade tabel.
+  Tables that start with a pizzeria name got it too, so the name ran over the money / hours / tubs.
+- Pitseeriad kõrvuti (phone): «logo Name … Käive ▲▼» on line 1, «N tell. ▲▼ … ★ hinne» on line 2; a long name ends with «…».
+- Lahtiolekuajad (phone): name on its own line, then the 7 days in one row with E T K N R L P above the hours.
+- Tainas → Viimased tellimused (phone): name, then the two order days side by side with the day (E 14.12) above; before the day was not shown at all.
+- Pitseeriad → Lülitid kõrvuti: opened, it made the whole page wider than the phone (half of the switches were cut off). Now the card keeps the screen width and the table scrolls sideways inside it, the name column stays.
+- Only CSS: new assets/os-v19210.css, one <link> in omanik.php. Nothing removed, kitchen screen, LIVE, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- Checked: every OS tab (Täna, Täna 7 päeva, Aruanne 7/30, Tooted, Tainas, Pitseeriad, Seaded, Kuu, Bränd, Veel, one pizzeria, Video) with 12 pizzerias and long names on iPhone 13, Galaxy S8, iPhone 15 Pro Max, iPad Mini upright and landscape, 1280 and 1440 px: no text over text, nothing outside the screen.
+
 ## 19.20.0 — 2026-12-17 (Robinsoni OS: Seaded в порядке, меню разделов с иконками)
 Owner 17.12 «Вкладку Seaded организуй красиво, а то в каше все. Сделай как в лучшей админке» → six points → «Päeva pakkumised отдельным пунктом! Везде добавь иконки» (all six + these two).
 - Seaded is one menu of sections, each with an icon and one short line with its numbers: Köögile · Kontaktid · Juhatajad · Lisa pitseeriad · SMS kliendile (only while some pizzeria has SMS on) · Seadmed, then Päevapakkumised (opens the video page) and Kui midagi ei tööta (abi.php).

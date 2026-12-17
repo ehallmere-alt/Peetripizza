@@ -1,0 +1,43 @@
+/* v19.21 owner 17.12 (iPhone screenshot): «чтоб на телефоне, планшете и компьютере не вылезало ничего».
+   On the phone os-v1922 (2) turns every .daystable table into rows with a 62px first column for the date of
+   Päevade tabel. Tables whose first cell is a pizzeria name (Pitseeriad kõrvuti, Lahtiolekuajad, Viimased
+   tellimused) got the same 62px column, so the name ran over the money / hours / tubs. Here each of them gets its
+   own phone row. Lülitid kõrvuti (Pitseeriad) grew wider than the screen when opened: its grid track now shrinks
+   and the table scrolls sideways inside the card, as it was meant to. Only CSS, nothing is removed. */
+
+/* Lülitid kõrvuti: an open wide table must not widen the page (grid auto track = min-content of the table) */
+.os93 .t19100{grid-template-columns:minmax(0,1fr)}
+.os93 .t19100>details{min-width:0}
+.os93 .sc19100{contain:paint} /* without it the phone browser widened the whole page to the table (Chromium, iPhone size) */
+
+@media(max-width:640px){
+ /* name line: logo + name, cut with … if it does not fit */
+ html body.os93 .daystable .report.cmp69 tbody th,
+ html body.os93 .daystable .report.hrs81 tbody th,
+ html body.os93 .daystable .report.dt71 tbody th{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body.os93 .daystable .report tbody th img.bl95{vertical-align:-4px;margin-right:6px}
+
+ /* (1) Pitseeriad kõrvuti: «logo Name ……… 345,71 € ▲ 211%» / «13 tell. ▲ 160% ……… ★ 4,8 (4)» */
+ html body.os93 .daystable .report.cmp69 tbody tr{grid-template-columns:minmax(0,1fr) auto!important;align-items:baseline;gap:3px 12px}
+ html body.os93 .daystable .report.cmp69 tbody th{grid-column:1!important;grid-row:1}
+ html body.os93 .daystable .report.cmp69 tbody td[data-l="Käive"]{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}
+ html body.os93 .daystable .report.cmp69 tbody td[data-l="Tellimusi"]{grid-column:1;grid-row:2;text-align:left;white-space:nowrap}
+ html body.os93 .daystable .report.cmp69 tbody td[data-l="Hinne"]{grid-column:2;grid-row:2;text-align:right;white-space:nowrap;color:var(--mut);font-size:13px}
+ html body.os93 .daystable .report.cmp69 tbody td.w69{padding:0 4px!important;border-radius:6px}
+ html body.os93 .daystable .report.cmp69 tbody td[data-l="Tellimusi"]{justify-self:start}
+ html body.os93 .daystable .report.cmp69 tbody td[data-l="Käive"],html body.os93 .daystable .report.cmp69 tbody td[data-l="Hinne"]{justify-self:end}
+ html body.os93 .daystable .report.cmp69 tbody td:not([data-l="Käive"]):not([data-l="Tellimusi"]):not([data-l="Hinne"]){display:none}
+
+ /* (2) Lahtiolekuajad: name on its own line, then the 7 days in one row with the day letter above */
+ html body.os93 .daystable .report.hrs81 tbody tr{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px 2px;align-items:start}
+ html body.os93 .daystable .report.hrs81 tbody th{grid-column:1/-1!important;margin-bottom:2px}
+ html body.os93 .daystable .report.hrs81 tbody td{text-align:center;font-size:12px;line-height:1.25;border-radius:6px;padding:3px 0!important;white-space:nowrap}
+ html body.os93 .daystable .report.hrs81 tbody td::before{display:block!important;content:attr(data-l);font-size:11px;font-weight:700;color:var(--mut)}
+ html body.os93 .daystable .report.hrs81 tbody td .os98{font-size:10px;white-space:normal}
+
+ /* (3) Tainas → Viimased tellimused: name, then the two order days side by side with their day above */
+ html body.os93 .daystable .report.dt71 tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 12px;align-items:start}
+ html body.os93 .daystable .report.dt71 tbody th{grid-column:1/-1!important}
+ html body.os93 .daystable .report.dt71 tbody td{font-size:14px;line-height:1.3}
+ html body.os93 .daystable .report.dt71 tbody td::before{display:block!important;content:attr(data-l);font-size:11px;font-weight:700;color:var(--mut)}
+}
