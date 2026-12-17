@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.16.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.17.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '51f48102810206d39d52e9a8820a631231a32f9df442556da0339b8312333f7b',
+    'CHANGELOG.md' => '9c17f3c3c6c43ae96cf180af6875728e4e8ea6d2c0f85c3732005b29900cc955',
     'CLAUDE-HANDOFF.md' => '433eac8c133cecbab1d4a52fd80143b2c8ed0993e095f4bedbc13c61276c7759',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -338,8 +338,9 @@ return [
     'assets/os-v1900/inter-latin-ext.woff2' => '8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110',
     'assets/os-v1900/inter-latin.woff2' => '7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90',
     'assets/os-v19100.css' => '09c97489327bd74ca22c43f5f6e2ada261020225217f1657d50accc2b560effe',
-    'assets/os-v19130.css' => '09a42b65a14300e1399472f5e9846435eda82452e5084ab3c0af7e4b189556b9',
+    'assets/os-v19130.css' => '0c9fe3c79f35a7b515828ddc155092cc1383c70a9b3aae09facd1077a8391d28',
     'assets/os-v19130.js' => 'f09a2bb9ee3cb4eb567e17f812f03ca92e14248101bb3b1a6261e43fe94031f8',
+    'assets/os-v19170.css' => 'b3f87cd72ca46dd6a4c6d499961ac6d34f9dc157f91b12404a9c0c87c0224340',
     'assets/os-v1921.css' => '7879198bb6e6ee1fb2dc63780a611d40cde2321bbb5ad168a4a15c65761e2ac8',
     'assets/os-v1922.css' => 'df16b7b51f58341f434cfdd5f555f6e1a5f0c403f20a9d3f410cd86d15aded23',
     'assets/os-v1923.css' => 'fb0b9ad053a2e9879366dc7e06d94863f8e45953e1b0618143a95cc0286c518b',
@@ -495,7 +496,7 @@ return [
     'auth/owner-more-v1881.php' => 'b1e5a4065340b5cd31baf65ab50a5650da14135d9cc791a8484c47bc33fd63d2',
     'auth/owner-v1847.php' => 'babb52624e1eae1fa7c3145b8985564aec430b43a0a2154adc87b3c61e777a6d',
     'auth/owner-v1861.php' => '2e77de8e6c7bcdeef3b21c70f1dd49d9e538b236ff7c07acb72df43bcf70bbe8',
-    'auth/owner-v1869.php' => '06c7afc7a7fe10fcd30a04029be82896a1586d09bf33a0846f5d874c49bbd6ae',
+    'auth/owner-v1869.php' => '95d8b67c4c78305023091e8fb92de196dbcade17b84e1cb75df052f1d29025f9',
     'auth/owner-v1871.php' => '2f96ffea9a2a1242078002ddf42bbf889b3b593484cb3d2dff315e25af925ff2',
     'auth/owner-v1881.php' => '785959e84a6b9754d37c521db700b20a3eaad2f034604aeddb22d5cd71e1f1b7',
     'auth/owner-v1892.php' => '59eb66fdaab161295018f64b87b8ee5b404240412db60679600db47f4ef310a2',
@@ -509,7 +510,7 @@ return [
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'a44ba4eb5a22684aa1d23eebddc55545423be0889d7f6a29bedaec13f05e40ff',
+    'dashboard.php' => '3c14eebd6e49f061aeeb514d73cb6fad45956a0c345894ac0214b387d5230446',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',
@@ -519,7 +520,7 @@ return [
     'juhend.php' => 'a966b3e83754d3c3ccabdd60418843d31f7b64f2a1c0543ca17f680d805f6a3b',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'omanik.php' => '06df11eb4c2b51bb2d72f12632ac2d12e4ec798f48edccb8e7e6a90067cec7f9',
+    'omanik.php' => '6066adec64f41a93e7672242c9d18a6339178f5e7b5ba15725e8afa394fd99f7',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'print-agent/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',

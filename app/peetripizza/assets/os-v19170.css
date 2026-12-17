@@ -1,0 +1,4 @@
+/* v19.17 owner 17.12: a small wave (money per day) on the green «Käive» tile in Aruanne. Decoration only, no numbers. */
+html body.os93 .kpis92 .kpi.main.w17{position:relative;overflow:hidden;padding-bottom:34px}
+html body.os93 .kpis92 .kpi.main.w17>:not(.wave17){position:relative;z-index:1}
+html body.os93 .kpis92 .kpi.main .wave17{position:absolute;left:0;right:0;bottom:0;width:100%;height:34px;opacity:.9;pointer-events:none;z-index:0;display:block}
