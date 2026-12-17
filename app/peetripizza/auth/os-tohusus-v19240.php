@@ -38,7 +38,7 @@ function pp19240_ours(int $id,DateTimeImmutable $now): ?string {
         if(!function_exists('pp1970_want'))require_once __DIR__.'/os-remote-v1970.php';
         if(pp1970_want(pp1970_get($id),$now->getTimestamp())==='closed')return 'omanik';
         if(!function_exists('pp1898_want'))require_once __DIR__.'/schedule-v1898.php';
-        if(pp1898_want(pp1898_point($id),$now)==='closed')return 'ajakava';
+        if(pp19320_want($id,$now)==='closed')return 'ajakava'; // v19.32: incl. N min before closing
     } catch (Throwable) {}
     return null;
 }
