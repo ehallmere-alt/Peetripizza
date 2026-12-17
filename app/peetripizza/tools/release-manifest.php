@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.20.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.21.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => 'dba5b66fce15098f30e9de3b24917dbea63726625cb2a9d351321d49546d235d',
+    'CHANGELOG.md' => '2c67a2caea2dd9e04a1d9032dc1acf3c672f81785ada3f94107a06115a77e9c7',
     'CLAUDE-HANDOFF.md' => '433eac8c133cecbab1d4a52fd80143b2c8ed0993e095f4bedbc13c61276c7759',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -44,7 +44,7 @@ return [
     'api/order-flow-policy-v1768.php' => '39fba30e632da7474f08d470d952fcbcaabf5b91aad80c1ca98123f531340816',
     'api/order-map-core-v1768.php' => 'fa6017524dfd4a6802f48d0951f6c489be4bb5a43aafb4de416bdeb0dfa81cb5',
     'api/order-mapping-v1768.php' => '0436fda9a9ca6cf7d81642b9ada4712d9d96224858299cc1a17e5120099345a6',
-    'api/order-shape.php' => '886b3109ec9212dc0cff7b224ce8120b973354f1f0932c179a8dd529a067f603',
+    'api/order-shape.php' => '1bd362ac43944974dd2f843166324d64cbb45b326bbb96ce56b9952d8231adde',
     'api/order-sync-readiness-v1768.php' => '57adbc19941aabe2eb79edd98bcf0804069d078bbde0123fa2b868e1c7fa34b4',
     'api/orders.php' => '219cfe323d93df8c6cea2697f3793075547572f43ea0879bb6f61b383af73a01',
     'api/os-remote-v1970.php' => 'd4d99ba6bf3561c2993ab4bb53c204f5a4a5cd3a079e9df775e19c7219f5d431',
@@ -225,6 +225,7 @@ return [
     'assets/manifest-pappa-v1851.json' => 'b252aea233623b3066416e4b4bc8ce1b78fea077bbfbecc7af343e53fd189a5d',
     'assets/manifest-v1740.json' => '446fde85b4942dcffa4d08fdc8ee306776e4332bdf08314297808c834ed47869',
     'assets/menu-live-v1692.js' => 'ff17e37140a315b77a5624030f14510cbc2773d2f04214a7e4149dd4f0b0f9a5',
+    'assets/mods-v19210.css' => 'fa73367b3db111eef00a4dd9384fa43ccc9e98b6bf224b4ff8d96835046ebd61',
     'assets/modules-v1769.js' => '3c91ade108cc5a8d67e63a3c7fa760bf611326c6935a7ceb23dde86166c15cc1',
     'assets/modules-v1770.js' => 'b17a48e19bbff82d0a75239f0f86b33664eedb669985689ea3dc020f5f866fe8',
     'assets/night-logo-v1831.css' => '534adb85d63855f39ddf36d4952f13e615e747d872ecbc6c917dd29333f80992',
@@ -468,7 +469,7 @@ return [
     'assets/valmis-v134.js' => 'fb6296506ef9c5bacc2ab77a7dabf2089a064491b27b835fbfb2d71c0a111258',
     'assets/valmis-v18581.css' => '9ddc9a3185c32c7a85b9f1729dd37755b4cfd43b47729515d1f20b7b31ef86d6',
     'assets/valmis-v1868.css' => '600cb7e961c84c08f706f8d5d5500aee2b842ad7983a39a97e0cce686a79725f',
-    'assets/valmis-v1868.js' => '2973a6d96667315c237db37f2ed7838a9fe71e6144654a3d8847354dc611de27',
+    'assets/valmis-v1868.js' => '3d692248fbfb93c0b7b0135953ad45e5887da2175dde292721ce8310be43dfd2',
     'assets/valmis-v1870.css' => '1e243434bf0ecc13d07a435d046e4b44d8de888cfadf74a15be5914f14053f00',
     'assets/valmis-v1872.css' => '62a5b0598e1ef0d20bc3c882b39011187dbba3387d97e5125c38fd529a0182c0',
     'assets/valmis-v1876.css' => 'd148a03721b57ea11df6f96d75e5ab1c05265d5de151fb95f23b8f3b9329b547',
@@ -514,7 +515,7 @@ return [
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'd2691df2db2c1a2145efeed9fd2498b7ccfbe5e47b480bcc80c4a2efce166304',
+    'dashboard.php' => '7f9c9433944aa57d4426a17cb1767ee7d37287d3c818badb35310f57493f409d',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',

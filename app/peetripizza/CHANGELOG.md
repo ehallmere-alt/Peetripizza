@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.21.0 — 2026-12-17 (кухня: добавки без кружков, плотнее в Valmis · üle antud, «Pere Õ» целиком)
+Owner 17.12 «Уберем кружок где минус и плюс», «Там где добавки растяни чуток чтоб не так много текста было», «У напитков не понятно сколько они 0,5 или 0,33».
+- Topping chips on the cards (and the Valmis copies): the round red/green badge behind − / + is gone, the sign stays as plain text in the chip colour («− SIBUL», «+ 2X PEPPERONI»). Chips and colours unchanged.
+- Valmis · üle antud: the + / − chips start under the qty column and use the whole card width, so a pizza with many changes takes fewer lines.
+- Valmis · üle antud: a long size code («Pere Õ», «Pere P») got cut («Pere Ô»): it now has a smaller font and fits.
+- Drinks: the volume (0,5 / 0,33) is not in our data for Bolt/Wolt drinks like «Coca Cola or Pepsi» / «Water» — the name has none and the site sends no size we read. api/order-shape.php now also shows up to 4 drinks (simpleProducts) so we can see whether the site sends the volume in another field. Product fields only, no customer data.
+- New: assets/mods-v19210.css (last stylesheet). Changed: dashboard.php (+1 link, version), assets/valmis-v1868.js (class pp19210-long on a long code), api/order-shape.php. Nothing new goes to peetripizza.ee.
+
 ## 19.20.0 — 2026-12-17 (Robinsoni OS: Seaded в порядке, меню разделов с иконками)
 Owner 17.12 «Вкладку Seaded организуй красиво, а то в каше все. Сделай как в лучшей админке» → six points → «Päeva pakkumised отдельным пунктом! Везде добавь иконки» (all six + these two).
 - Seaded is one menu of sections, each with an icon and one short line with its numbers: Köögile · Kontaktid · Juhatajad · Lisa pitseeriad · SMS kliendile (only while some pizzeria has SMS on) · Seadmed, then Päevapakkumised (opens the video page) and Kui midagi ei tööta (abi.php).
