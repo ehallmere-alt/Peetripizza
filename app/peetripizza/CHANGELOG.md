@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.24.0 — 2026-12-17 (кухня: карточки заказов — SULARAHA, Gluteenivaba, номер, сводка, märkus)
+Owner 17.12 «И надо выделить то что должны оплатить на месте sularahaga» → «Жёлтая плашка SULARAHA у суммы»; «Давай доведем до идеала карточки заказов» → pack of six → «Все кроме 3».
+- SULARAHA: the chip next to the sum is big and yellow with a banknote icon (cards in work and ready cards). Smaller on the phone so «Alusta valmistamist» stays on one line. No new text, nothing blinks.
+- 1: gluten-free pizza chip shows the size letter («S») with a yellow «GLUTEENIVABA» line under it, like JUUSTUÄÄR (was a tiny «GLUTEENI-VABA»).
+- 4: order number right under the name without the indent, the phone button closer to it (tap area unchanged).
+- 5: the «1 SÕ · 1 VP» chip shows only from 3 pizzas; with 1–2 it repeated the list (hidden, kept in the DOM).
+- 6: Kliendi märkus without the «KLIENDI MÄRKUS» title line: flag + text, the frame stays.
+- 3 (ready-card header like the others) not wanted, not done.
+- New: assets/cards-v19240.css. Changed: assets/app-core-v141.js (gluten-free chip markup), assets/ui-v1830.js (class pp19240-few), dashboard.php (+1 link, ?v, version). Print/ticket untouched. Nothing new goes to peetripizza.ee.
+
 ## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
 Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
 - The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):

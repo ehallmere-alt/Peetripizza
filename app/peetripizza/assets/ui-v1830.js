@@ -69,6 +69,9 @@
    if(html&&extra)html+='<i aria-hidden="true">·</i><span class="pp1830-extra">+'+extra+' lisa</span>';
    put(line,'pp1830-sizes',html);
    card.classList.toggle('pp1830-has-sizes',!!html);
+   // v19.24 owner 17.12 (point 5): with 1–2 pizzas the chip repeats the list under it, so it is hidden (kept in the DOM); 3+ shows it
+   {const ch=line.querySelector(':scope>.pp1830-sizes');let total=0;if(ch)for(const b of ch.querySelectorAll(':scope>span:not(.pp1830-extra)>b'))total+=Number(b.textContent)||0;
+    card.classList.toggle('pp19240-few',total>0&&total<3);}
    // boxes row hidden when it says exactly the same as the size chip (no branded boxes, not dine-in)
    const boxRow=card.querySelector(done?'.pp1748-boxes':'.pp177-boxes:not(.pp177-dinein)');
    let same=false;
