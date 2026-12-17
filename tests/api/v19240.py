@@ -37,7 +37,7 @@ if os.path.exists(CL):os.remove(CL)
 # (1) kitchen: no switch, the API refuses
 k={};c,html,_=req(k,'');c,_,_=req(k,'',{'csrf':csrf(html),'pizzeria_id':'65','password':'right-pass'})
 c,html,_=req(k,'dashboard.php');tok=re.search(r'name="pp-wait-csrf" content="([^"]+)"',html).group(1)
-check('kitchen page has the read-only css','assets/site-v19240.css?v=19.24.0' in html and 'name="peetri-release" content="19.24.0"' in html,'')
+check('kitchen page has the read-only css','assets/site-v19240.css?v=19.24.0' in html,'')
 for closed in (True,False):
     c,txt,_=req(k,'api/site-control-v1884.php',{'action':'closed','closed':closed},form=False,headers={'X-CSRF-Token':tok})
     check('kitchen close/open refused (closed=%s)'%closed,c==403 and json.loads(txt).get('error')=='owner_only',(c,txt))

@@ -1,5 +1,21 @@
 # Changelog
 
+## 19.25.0 — 2026-12-17 (Robinsoni OS: Bränd с подтверждением + Retseptid)
+Owner 17.12 after the franchise meeting: «акцепт на брэндбуке, рецепты, как делать пиццы». Base: 19.24.0.
+- New auth/os-brand-v19250.php (confirmations), auth/os-recipes-v19250.php (recipes), assets/os-brand-v19250.css (linked on every OS page: it also hides
+  the Retseptid tab on the phone, where it lives in «Veel»), assets/os-recipes-v19250.js (only ?v=retsept: phone photo made ≤1400 px before upload).
+  omanik.php: requires, POST handlers, tab «Retseptid», «Veel» line, views brand / retseptid / retsept / rc-img.
+- Confirmation (documents 'brand' and 'retseptid'): a Juhataja (franchisee login) taps «Olen tutvunud ja kinnitan» under the brand book / the recipe list,
+  then sees «Kinnitatud · name · date». The owner sees «Kinnitused N / M pitseeriat»: per pizzeria who confirmed and when, «Ootab kinnitust» or «Juhatajat pole»
+  (open on Bränd, folded on Retseptid). A pizzeria counts when any Juhataja who sees it (own list, or empty list = all) confirmed.
+  Version = first 10 hex of sha256 of the content (brand book HTML; recipes without save times): any change asks everyone again («… on muutunud»).
+  private_data/os-confirm-v19250.json (Juhataja key, name, pizzeria ids, version, time). bb-ok / rc-ok are the only POSTs a Juhataja may make.
+- Retseptid: the owner adds a recipe by name (suggestions = pizzas sold in his pizzerias, drinks left out), then edits: name, brand (Mõlemad / Peetri / Pappa),
+  up to 30 ingredients with grams for VÕ / SÕ / VP / SP / Pere Õ / Pere P (empty sizes are not shown), Ahi, «Kuidas teha» (one step per line, numbers stripped), one photo.
+  Delete needs a checkbox. A Juhataja sees only common recipes + those of his pizzerias' brands, read-only. «Prindi» one recipe, «Prindi kõik» = one per A4 page.
+- Photo: JPG / PNG / WebP up to 12 MB, re-encoded by GD to JPEG ≤1400 px (private_data/recipes-v19250/<id>.jpg), served only after login via ?v=rc-img.
+  Recipes in private_data/recipes-v19250.json. No customer data, no passwords, nothing to peetripizza.ee. Kitchen untouched.
+
 ## 19.24.0 — 2026-12-17 (запрет выключать точку с кухни, журнал закрытий, «Tõhusus» в Aruanne)
 Owner 17.12 «Запрет на выключение состояние точки, и в статистики показывать эффективность точки. Рабочие иногда выключают пиццерию и сидят ничего не делают» — picked 1, 4, 5.
 - (1) Kitchen: «Pitseeria kodulehel» in the Ooteaeg window is read only (Avatud / KINNI · muudab Robinsoni OS), no switch. The header chip «Kodulehel KINNI» stays.
