@@ -1,0 +1,21 @@
+/* Peetri Pizza v19.29 — order cards, pack 2. Owner 17.12 «Что еще предложишь по карточкам» → «Делаем» → «Все шесть из последнего пакета». Hidden/moved only, nothing removed, nothing blinks. */
+/* 1 — a stripe on the left by order type: blue KULLERIGA, grey KAASA (like Valmis · üle antud) */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard:is([data-pp1724t="kuller"],[data-pp1724t="kaasa"])::after{content:""!important;display:block!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:8px!important;pointer-events:none!important;z-index:1!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard[data-pp1724t="kuller"]::after{background:#2563c9!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard[data-pp1724t="kaasa"]::after{background:#b9c2bd!important}
+/* 2 — Kliendi märkus right under the name (before the products), so the cook sees it before starting */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard>.cardtop{order:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard>.customer-note{order:1!important;margin-top:10px!important;margin-bottom:4px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard>:not(.cardtop):not(.customer-note){order:2}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard>.cardfoot{order:3!important}
+/* 3 — a pizza with − / + changes gets a thin amber mark on the left (drawn outside the line, nothing moves) */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp177-mod:is(.pp1728-plus,.pp1728-minus)){box-shadow:-12px 0 0 -7px #e9a23b!important}
+/* 4 — courier address on one line, smaller and grey (full text stays in the title) */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1835-addr{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;font-size:14px!important;font-weight:600!important;color:#6a766f!important}
+/* 6 — paid online (MAKSTUD): the sum is smaller; a big sum only where the customer pays on the spot */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1835-sum:has(.pp1728-pay-paid) .price{font-size:20px!important;color:#4f5c55!important}
+/* 5 — phone: «Alusta» instead of «Alusta valmistamist» (aria-label keeps the full words; pre-order buttons keep theirs) */
+@media (max-width:600px){
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot button.pp1741-start:not([data-pp1856]){font-size:0!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot button.pp1741-start:not([data-pp1856])::after{content:"Alusta"!important;display:inline!important;font-size:20px!important;font-weight:800!important;position:static!important;width:auto!important;height:auto!important;border:0!important;background:none!important}
+}

@@ -1130,6 +1130,32 @@ await test('v19.26: cards — yellow SULARAHA chip, ready-card header (number + 
  assert(h&&h.below&&h.left&&h.icon==='rgb(27, 122, 69)'&&(h.nameIcon==='none'||h.nameIcon==='normal')&&h.shown,'ready-card header: '+JSON.stringify(h));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.29: cards pack 2 — type stripe, note under the name, changed-pizza mark, one-line address, smaller paid sum, «Alusta» on the phone',async()=>{
+ const p=await page(browser);
+ const o1={...liveOrder(1,'new'),serving:'delivery',customerAddress:'Sõle 25-12, Tallinn, 10614 Harju maakond, Eesti Vabariik',payment:'cash',note:'Uksekell ei tööta',items:[['Peetri Pepperone (large) — Põhi: thin; Ilma: sibul; Lisandid: 2x pepperoni',1],['Margherita (small) — Põhi: thin',1]]};
+ const o3={...liveOrder(3,'active'),payment:'online'};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,o3],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ const r=await p.evaluate(()=>{const cards=[...document.querySelectorAll('#ordersPage .ordercard')];
+  const a=cards.find(c=>/Klient 1/.test(c.textContent)),b=cards.find(c=>/Klient 3/.test(c.textContent));
+  const note=a.querySelector('.customer-note'),first=a.querySelector('.product-line'),lines=[...a.querySelectorAll('.product-line')];
+  const addr=a.querySelector('.pp1835-addr');
+  return {stripeA:getComputedStyle(a,'::after').backgroundColor,stripeB:getComputedStyle(b,'::after').backgroundColor,
+   noteFirst:note.getBoundingClientRect().top<first.getBoundingClientRect().top,
+   marks:lines.map(l=>getComputedStyle(l).boxShadow.includes('233, 162, 59')),
+   addrOne:addr?getComputedStyle(addr).whiteSpace==='nowrap':null,
+   paid:parseFloat(getComputedStyle(b.querySelector('.price')).fontSize),cash:parseFloat(getComputedStyle(a.querySelector('.price')).fontSize)};});
+ assert(r.stripeA==='rgb(37, 99, 201)'&&r.stripeB==='rgb(185, 194, 189)','type stripe: '+JSON.stringify(r));
+ assert(r.noteFirst,'note is not above the products: '+JSON.stringify(r));
+ assert(r.marks[0]===true&&r.marks[1]===false,'changed-pizza mark: '+JSON.stringify(r));
+ assert(r.addrOne===true,'address not one line: '+JSON.stringify(r));
+ assert(r.paid<r.cash&&r.paid<=20,'paid sum not smaller: '+JSON.stringify(r));
+ await p.setViewportSize({width:430,height:900});await p.waitForTimeout(600);
+ const btn=await p.evaluate(()=>{const b=[...document.querySelectorAll('#ordersPage .pp1741-start')].find(x=>x.getClientRects().length);return b?{after:getComputedStyle(b,'::after').content,label:b.getAttribute('aria-label')||'',h:b.getBoundingClientRect().height}:null;});
+ assert(btn&&btn.after==='"Alusta"'&&/Alusta valmistamist/.test(btn.label),'phone start button: '+JSON.stringify(btn));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v18.65: Uue punkti seadistus — ticks on tap and by itself, Jätka bar on the kitchen screen, no JS errors',async()=>{
  const p=await page(browser);
  await p.goto(BASE+'seadistus.php?lang=en');await p.waitForTimeout(600);
