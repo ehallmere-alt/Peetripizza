@@ -1,5 +1,18 @@
 # Changelog
 
+## 19.19.0 — 2026-12-17 (Robinsoni OS: Seaded в порядке, меню разделов с иконками)
+Owner 17.12 «Вкладку Seaded организуй красиво, а то в каше все. Сделай как в лучшей админке» → six points → «Päeva pakkumised отдельным пунктом! Везде добавь иконки» (all six + these two).
+- Seaded is one menu of sections, each with an icon and one short line with its numbers: Köögile · Kontaktid · Juhatajad · Lisa pitseeriad · SMS kliendile (only while some pizzeria has SMS on) · Seadmed, then Päevapakkumised (opens the video page) and Kui midagi ei tööta (abi.php).
+- Computer (900 px+): the menu on the left, one section on the right (the first when nothing is chosen). Phone: the menu; a tap opens the section, «‹ Seaded» goes back. Without JS every section shows under the menu.
+- Every section has the same header: icon, title, one line. The doubled «Köögile» and the «+» glued to the titles are gone.
+- Kontaktid and Juhatajad are two sections. Juhatajad: «+ Lisa juhataja» on top, the list under it.
+- Köögile: what is on the kitchens now (teadaanne, ülesanded) first; «+ Uus teadaanne» / «+ Uus ülesanne» open the form.
+- Süsteem → Seadmed (Omaniku seadmed + pizzeria count). Päevapakkumise video page has «‹ Seaded».
+- All forms look the same (field height, labels, buttons).
+- Same forms, same actions, same ?ok= codes and anchors (#koogile #kontaktid #juhatajad #lisa #sms #seadmed): the section with the answer opens after a save.
+- New: auth/os-seaded-v19190.php (icons, which section to open), assets/os-v19190.css, assets/os-v19190.js. Changed: omanik.php (Seaded block, +1 require, +1 line of links, back link on the video page). Kitchen screen, LIVE, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- Tests: tests/api/v19100.py point 6 now checks the menu and sections (22/22). 19.18.0 is taken by the open Tainas PR.
+
 ## 19.17.0 — 2026-12-17 (Robinsoni OS: вчера у точек, без среднего чека и времени, волна на Käive)
 Owner 17.12 (screenshot of Täna → Pitseeriad) «уберем 1 tahvlit 2-st võrgus, и добавим чтобы видно было сколько вчера».
 - Täna, pizzeria rows: the yellow «N tahvlit M-st võrgus» chip is gone (the tablet count stays in Pitseeriad and on the pizzeria page).

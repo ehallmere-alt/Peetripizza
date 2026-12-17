@@ -55,6 +55,7 @@ require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act o
 require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
 require_once __DIR__.'/auth/os-courier-v19120.php'; // v19.12: Kuller ootab (Täna)
 require_once __DIR__.'/auth/os-points-v19130.php'; // v19.13: 7-day bars in the Täna pizzeria rows
+require_once __DIR__.'/auth/os-seaded-v19190.php'; // v19.19: Seaded — menu of sections with icons
 $GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
@@ -301,6 +302,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.7: settings + setup QR live in Pitseeriad too ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.7.0"><link rel="stylesheet" href="../assets/os-v19100.css?v=19.10.0"><link rel="stylesheet" href="../assets/os-v19130.css?v=19.17.0"><link rel="stylesheet" href="../assets/os-v19170.css?v=19.17.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script><script src="../assets/os-v19130.js?v=19.13.0" defer></script>
+<?php if($owner&&in_array($view,['pitseeriad','video'],true)): // v19.19: Seaded menu ?><link rel="stylesheet" href="../assets/os-v19190.css?v=19.19.0"><script src="../assets/os-v19190.js?v=19.19.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1028,6 +1030,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 
  <?php elseif($view==='video'): // v18.83: offer clip for Facebook / Instagram, drawn and recorded in this browser
   $vp=pp1883_points(); ?>
+  <p class="st19-backlink"><a href="?v=pitseeriad">‹ Seaded</a></p>
   <section class="reel83" id="reel83" data-points="<?= $e(json_encode($vp,JSON_UNESCAPED_UNICODE)) ?>" data-pizzas="<?= $e(json_encode(PP1883_PIZZAS,JSON_UNESCAPED_UNICODE)) ?>">
    <header class="reel83-head"><h2>Päevapakkumise video</h2><p>Vali pitseeriad, kirjuta pakkumine ja hind. Video tehakse siinsamas telefonis või arvutis, umbes 10 sekundit ühe pitseeria kohta. Midagi ei saadeta kuhugi.</p></header>
    <div class="reel83-grid">
@@ -1130,25 +1133,59 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
       .'<div class="bt13"><button type="button" class="b13" data-pick13="1">Kõik</button><button type="button" class="b13" data-pick13="0">Mitte ühtegi</button></div><div class="ls13">';
     foreach($conf as $id=>$l)$o.='<label><input type="checkbox" name="'.$name.'[]" value="'.$id.'" checked> <span>'.$e($l['name']).'</span></label>';return $o.'</div></details></fieldset>';};
    $wd81=static fn(string $d):string=>($dt=DateTimeImmutable::createFromFormat('Y-m-d',$d))?PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n'):''; ?>
-  <?php $openN92=count(array_filter($TK81,static fn($x)=>is_array($x))); ?>
-  <details class="panel wide k81 fold92" id="koogile"<?= ($_GET['ok']??'')!==''&&in_array($_GET['ok'],['notice','notice0','task','taskbad','taskdel'],true)?' open':'' ?>>
-   <summary><h2>Köögile</h2><span><?= $N81?'teadaanne üleval':'' ?><?= $N81&&$openN92?' · ':'' ?><?= $openN92?$openN92.' ülesannet':'' ?></span></summary>
-   <header hidden><h2>Köögile</h2><p>Teade ja ülesanded tulevad köögi tahvlile väikese kaardina ekraani alla. Köök vajutab „Selge” või „Tehtud”, siin näed, kes ja millal.</p></header>
+  <?php // v19.19 owner 17.12 «Seaded организуй красиво, как в лучшей админке» + «Päevapakkumised отдельным пунктом, везде иконки»:
+   // one menu of sections with icons (left on the computer, a list on the phone), one section open at a time (os-v19190.js).
+   // Same forms, same actions, same anchors (#koogile #kontaktid #juhatajad #lisa #sms #seadmed). Without JS every section shows.
+   $openN92=count(array_filter($TK81,static fn($x)=>is_array($x)));
+   $C90=pp1890_contacts();$M93=pp1894_managers();$ok19=(string)($_GET['ok']??''); ?>
+  <?php $free=[];foreach(pp1815_upstream_list() as $u){if(!is_array($u))continue;$uid=(int)$u['id'];if($uid<1||isset($conf[$uid]))continue;$free[]=['id'=>$uid,'name'=>(string)$u['name'],'region'=>(string)($u['region']??'')];}
+    usort($free,static fn($a,$b)=>[mb_strtolower($a['region'],'UTF-8'),mb_strtolower($a['name'],'UTF-8')]<=>[mb_strtolower($b['region'],'UTF-8'),mb_strtolower($b['name'],'UTF-8')]); ?>
+  <?php // v18.75: SMS kliendile
+   $smsRows=[];foreach(array_merge([0],array_keys($conf)) as $jid)foreach(pp1875_journal_read((int)$jid,40) as $r){$r['loc']=(int)$jid;$smsRows[]=$r;}
+   usort($smsRows,static fn($a,$b)=>strcmp((string)($b['at']??''),(string)($a['at']??'')));
+   $seen=array_filter($smsRows,static fn($r)=>in_array($r['a']??'',['confirm','ready'],true));
+   $seenPh=count(array_filter($seen,static fn($r)=>!empty($r['ph'])));$seenEm=count(array_filter($seen,static fn($r)=>!empty($r['em'])));
+   $resTxt=['sent'=>'saadetud','fail'=>'ei läinud','skip'=>'jäeti vahele'];$actTxt=['confirm'=>'Võta vastu','ready'=>'Valmis','test'=>'Proov'];
+   $onCount=count(array_filter(array_keys($conf),static fn($i)=>pp1843_switches((int)$i)['notify'])); ?>
+  <?php $open19=pp19190_open($ok19);
+   $sec19=[
+    'koogile'=>['megaphone','Köögile',$N81||$openN92?trim(($N81?'teadaanne üleval':'').($N81&&$openN92?' · ':'').($openN92?$openN92.' '.($openN92===1?'ülesanne':'ülesannet'):'')):'teade ja ülesanded'],
+    'kontaktid'=>['phone','Kontaktid',$C90?count($C90).' '.(count($C90)===1?'number':'numbrit'):'numbreid pole'],
+    'juhatajad'=>['users','Juhatajad',$M93?count($M93).' '.(count($M93)===1?'juhataja':'juhatajat'):'juhatajaid pole'],
+    'lisa'=>['store','Lisa pitseeriad',count($conf).' lisatud'.($free?' · '.count($free).' veel':'')],
+   ];
+   if($onCount>0)$sec19['sms']=['sms','SMS kliendile','sees '.$onCount.' / '.count($conf)];
+   $sec19['seadmed']=['device','Seadmed',count($devs).' '.(count($devs)===1?'seade':'seadet').' meeles'];
+   $head19=static fn(string $k,string $p):string=>'<header class="st19-head"><a class="st19-back" href="?v=pitseeriad" data-st19-back>‹ Seaded</a><span class="st19-ico">'.pp19190_ico($sec19[$k][0]).'</span><div><h2>'.$sec19[$k][1].'</h2><p>'.$p.'</p></div></header>'; ?>
+  <div class="st19<?= $open19!==''?' has19':'' ?>" id="st19" data-open="<?= $e($open19) ?>">
+   <nav class="st19-nav" aria-label="Seaded">
+    <?php foreach($sec19 as $k=>$s): ?><a href="#<?= $k ?>" data-st19="<?= $k ?>"<?= $k===$open19?' class="on" aria-current="true"':'' ?>><span class="st19-ico"><?= pp19190_ico($s[0]) ?></span><span class="st19-t"><b><?= $e($s[1]) ?></b><small><?= $e($s[2]) ?></small></span><i class="st19-go" aria-hidden="true"></i></a><?php endforeach; ?>
+    <span class="st19-sep" aria-hidden="true"></span>
+    <a href="?v=video" class="st19-out"><span class="st19-ico"><?= pp19190_ico('video') ?></span><span class="st19-t"><b>Päevapakkumised</b><small>video Facebooki ja Instagrami</small></span><i class="st19-go" aria-hidden="true"></i></a>
+    <a href="../abi.php" class="st19-out"><span class="st19-ico"><?= pp19190_ico('help') ?></span><span class="st19-t"><b>Kui midagi ei tööta</b><small>abi 5 sammuga</small></span><i class="st19-go" aria-hidden="true"></i></a>
+   </nav>
+   <div class="st19-body">
+
+  <section class="panel wide k81 st19-sec<?= $open19==='koogile'?' on':'' ?>" id="koogile">
+   <?= $head19('koogile','Teade ja ülesanded tulevad köögi tahvlile. Köök vajutab „Selge” või „Tehtud”.') ?>
    <div class="grid81">
-    <div>
+    <div class="st19-col">
      <h3 class="h3">Teadaanne</h3>
      <?php if($N81): $seenN=0;$tgt=$N81['to']?:$allIds81; ?>
       <div class="cur81"><p>„<?= $e($N81['t']) ?>”</p>
        <ul class="who81"><?php foreach($tgt as $tid81): $sn=$N81['seen'][(string)$tid81]??null; ?><li class="<?= $sn?'on':'' ?>"><?= $e($nameOf81=($conf[$tid81]['name']??('Pitseeria '.$tid81))) ?><small><?= $sn?'nähtud '.$e((new DateTimeImmutable('@'.(int)$sn))->setTimezone($tz)->format('j.n H:i')):'veel mitte' ?></small></li><?php endforeach; ?></ul>
        <form method="post"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="notice-clear"><button type="submit" class="ghost81">Eemalda teadaanne</button></form></div>
      <?php endif; ?>
+     <?php if(!$N81): ?><p class="empty">Praegu teadaannet pole.</p><?php endif; ?>
+     <details class="st19-add"<?= $ok19==='notice0'?' open':'' ?>><summary><?= pp19190_ico('plus') ?><?= $N81?'Uus teadaanne (asendab praeguse)':'Uus teadaanne' ?></summary>
      <form method="post" class="f81"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="notice-set">
       <label for="nt81">Uus teadaanne<?= $N81?' (asendab praeguse)':'' ?></label><textarea id="nt81" name="text" maxlength="200" rows="2" placeholder="Nt: täna jalapeñot pole, pakkuge paprikat"></textarea>
       <?= $pick81('to') ?>
       <label for="nd81">Näita</label><select id="nd81" name="days"><option value="1">1 päev</option><option value="3">3 päeva</option><option value="7">7 päeva</option></select>
       <button type="submit" class="primary">Saada köökidele</button></form>
+     </details>
     </div>
-    <div>
+    <div class="st19-col">
      <h3 class="h3">Ülesanded</h3>
      <?php $open81=array_filter($TK81,static fn($x)=>is_array($x));uasort($open81,static fn($a,$b)=>($b['at']??0)<=>($a['at']??0)); ?>
      <?php if($open81): ?><ul class="tasks81"><?php foreach(array_slice($open81,0,12,true) as $tid=>$x): $tgt=array_map('intval',(array)($x['to']??[]))?:$allIds81;$dn=(array)($x['done']??[]); ?>
@@ -1156,34 +1193,31 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
        <form method="post"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="task-del"><input type="hidden" name="tid" value="<?= $e($tid) ?>"><button type="submit" class="ghost81" aria-label="Kustuta ülesanne">Kustuta</button></form></div>
        <ul class="who81"><?php foreach($tgt as $tid81): $d81=$dn[(string)$tid81]??null; ?><li class="<?= $d81?'on':'' ?>"><?= $e($conf[$tid81]['name']??('Pitseeria '.$tid81)) ?><small><?= $d81?'tehtud '.$e((new DateTimeImmutable('@'.(int)($d81['at']??0)))->setTimezone($tz)->format('j.n H:i')).(($d81['by']??'')!==''?', '.$e($d81['by']):''):'ootab' ?></small></li><?php endforeach; ?></ul></li>
      <?php endforeach; ?></ul><?php endif; ?>
-     <form method="post" class="f81"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="task-add">
+     <?php if(!$open81): ?><p class="empty">Avatud ülesandeid pole.</p><?php endif; ?>
+     <details class="st19-add"<?= $ok19==='taskbad'?' open':'' ?>><summary><?= pp19190_ico('plus') ?>Uus ülesanne</summary>
+      <form method="post" class="f81"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="task-add">
       <label for="tt81">Uus ülesanne</label><input id="tt81" name="text" maxlength="160" placeholder="Nt: pese ahi läbi" required>
       <label for="td81">Tähtaeg (võib jätta tühjaks)</label><input id="td81" type="date" name="due" min="<?= $e($nowT->format('Y-m-d')) ?>">
       <?= $pick81('to') ?>
       <button type="submit" class="primary">Lisa ülesanne</button></form>
+     </details>
     </div>
    </div>
-  </details>
+  </section>
 
-  <?php $C90=pp1890_contacts();$M93=pp1894_managers();$ok19=(string)($_GET['ok']??''); // v19.10 (6) owner 16.12 «Seaded короче»: four folds — Köögile, Inimesed, Pitseeriad, Süsteem ?>
-  <details class="panel wide k81 fold92 g19100" id="inimesed"<?= in_array($ok19,['contacts','contactsbad','mgr','mgrdel','mgrname','mgrpw','mgrsame','mgrmany','mgrbad'],true)?' open':'' ?>>
-   <summary><h2>Kontaktid ja juhatajad</h2><span><?= $C90?count($C90).' numbrit':'numbreid pole' ?> · <?= $M93?count($M93).' juhatajat':'juhatajaid pole' ?></span></summary>
-  <div class="sub19100" id="kontaktid">
-   <h3 class="h3">Köögi kontaktid</h3>
+  <section class="panel wide st19-sec<?= $open19==='kontaktid'?' on':'' ?>" id="kontaktid">
+   <?= $head19('kontaktid','Numbrid, mida köök näeb, kui on vaja helistada.') ?>
    <form method="post" class="f90"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="contacts-save">
     <?php for($i=0;$i<min(PP1890_CONTACTS_MAX,max(3,count($C90)+1));$i++): $c=$C90[$i]??['n'=>'','p'=>'']; ?>
     <div class="row90"><label>Kes<input name="cn[]" maxlength="60" value="<?= $e($c['n']) ?>" placeholder="<?= $i===0?'Nt: Omanik':($i===1?'Nt: Taigna tarnija':($i===2?'Nt: Printer / IT':'')) ?>"></label><label>Telefon<input name="cp[]" maxlength="20" inputmode="tel" value="<?= $e($c['p']) ?>" placeholder="+372"></label></div>
     <?php endfor; ?>
     <button type="submit" class="primary">Salvesta kontaktid</button></form>
-  </div>
+  </section>
+
   <?php // v18.94 (6): Juhatajad
    $csrf93=$e(pp_csrf());$ok93=$ok19; ?>
-  <div class="sub19100 j93" id="juhatajad">
-   <h3 class="h3">Juhatajad</h3><p class="hint">Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.</p>
-   <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
-    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
-     <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
-   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
+  <section class="panel wide st19-sec j93<?= $open19==='juhatajad'?' on':'' ?>" id="juhatajad">
+   <?= $head19('juhatajad','Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.') ?>
    <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
     <form method="post" class="j93form"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-add">
      <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
@@ -1193,16 +1227,14 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      <button type="submit" class="primary">Lisa</button>
     </form>
    </details>
-  </div>
-  </details>
+   <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
+    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
+     <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
+   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
+  </section>
 
-  <?php // v19.7: each pizzeria's settings moved to Pitseeriad (auth/os-point-v1970.inc.php) ?>
-
-  <?php $free=[];foreach(pp1815_upstream_list() as $u){if(!is_array($u))continue;$uid=(int)$u['id'];if($uid<1||isset($conf[$uid]))continue;$free[]=['id'=>$uid,'name'=>(string)$u['name'],'region'=>(string)($u['region']??'')];}
-    usort($free,static fn($a,$b)=>[mb_strtolower($a['region'],'UTF-8'),mb_strtolower($a['name'],'UTF-8')]<=>[mb_strtolower($b['region'],'UTF-8'),mb_strtolower($b['name'],'UTF-8')]); ?>
-  <details class="panel wide add71 fold92 g19100" id="lisa"<?= in_array($ok19,['many','many0','show','add','hide'],true)?' open':'' ?>>
-   <summary><h2>Lisa pitseeriad</h2><span><?= count($conf) ?> lisatud<?= $free?' · '.count($free).' veel lisada':'' ?><?= $o['hidden']?' · '.count($o['hidden']).' peidetud':'' ?></span></summary>
-   <p class="hint">Märgi vajalikud ja vali igaühele bränd. Pärast lisamist saada punktile „Seadistus” link või QR.</p>
+  <section class="panel wide add71 st19-sec<?= $open19==='lisa'?' on':'' ?>" id="lisa">
+   <?= $head19('lisa','Märgi vajalikud ja vali igaühele bränd. Pärast lisamist saada punktile „Seadistus” link või QR.') ?>
    <?php if(!$free): ?><p class="empty">Kõik Peetri Pizza nimekirja pitseeriad on juba lisatud.</p>
    <?php else: ?>
    <form method="post" class="many71"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="add-many">
@@ -1220,20 +1252,12 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <h3 class="h3">Peidetud</h3><ul class="hiddenlist">
     <?php foreach($o['hidden'] as $id): ?><li><span><?= $e($site_names[$id]??('Pitseeria '.$id)) ?></span><form method="post"><?= $hid('show',$id) ?><button type="submit">Näita jälle</button></form></li><?php endforeach; ?></ul>
    <?php endif; ?>
-  </details>
+  </section>
 
-  <?php // v18.75: SMS kliendile
-   $smsRows=[];foreach(array_merge([0],array_keys($conf)) as $jid)foreach(pp1875_journal_read((int)$jid,40) as $r){$r['loc']=(int)$jid;$smsRows[]=$r;}
-   usort($smsRows,static fn($a,$b)=>strcmp((string)($b['at']??''),(string)($a['at']??'')));
-   $seen=array_filter($smsRows,static fn($r)=>in_array($r['a']??'',['confirm','ready'],true));
-   $seenPh=count(array_filter($seen,static fn($r)=>!empty($r['ph'])));$seenEm=count(array_filter($seen,static fn($r)=>!empty($r['em'])));
-   $resTxt=['sent'=>'saadetud','fail'=>'ei läinud','skip'=>'jäeti vahele'];$actTxt=['confirm'=>'Võta vastu','ready'=>'Valmis','test'=>'Proov'];
-   $onCount=count(array_filter(array_keys($conf),static fn($i)=>pp1843_switches((int)$i)['notify'])); ?>
-  <details class="panel wide fold92 g19100" id="susteem"<?= in_array($ok19,['sms','smsbad','smstest','smstestbad','smsnum','forgot'],true)?' open':'' ?>>
-   <summary><h2>Süsteem</h2><span><?= count($devs) ?> <?= count($devs)===1?'seade':'seadet' ?><?= $onCount>0?' · SMS '.$onCount.' / '.count($conf):'' ?></span></summary>
   <?php if($onCount>0): // v18.92: «SMS kliendile» only while some pizzeria still has it on ?>
-  <section class="sub19100 sms75" id="sms">
-   <header><h2>SMS kliendile</h2><p>Klient saab telefoni: „tellimus on kinnitatud, valmib umbes kell 19:40” ja siis „tellimus on valmis”. Töötab ka siis, kui Peetri leht on kinni. Kulleriga tellimusel ainult kinnitus (kuller/Wolt teatab ise). Iga samm läheb kliendile üks kord.</p></header>
+  <section class="panel wide sms75 st19-sec<?= $open19==='sms'?' on':'' ?>" id="sms">
+   <?= $head19('sms','Klient saab SMS-i, kui tellimus on kinnitatud ja kui see on valmis.') ?>
+   <p class="hint">Klient saab telefoni: „tellimus on kinnitatud, valmib umbes kell 19:40” ja siis „tellimus on valmis”. Töötab ka siis, kui Peetri leht on kinni. Kulleriga tellimusel ainult kinnitus (kuller/Wolt teatab ise). Iga samm läheb kliendile üks kord.</p>
    <dl class="sys">
     <div><dt>SMS konto</dt><dd><?= pp1875_sms_ready($smsS)?'Messente, seadistatud':'seadistamata' ?></dd></div>
     <div><dt>Sees</dt><dd><?= $onCount ?> / <?= count($conf) ?> pitseeriat</dd></div>
@@ -1267,21 +1291,17 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
   <?php endif; ?>
 
-  <div class="grid2">
-   <section class="panel" id="seadmed">
-    <header><h2>Omaniku seadmed</h2><p>Telefonid, kus Omaniku keskus avaneb ilma paroolita (30 päeva).</p></header>
+  <section class="panel wide st19-sec<?= $open19==='seadmed'?' on':'' ?>" id="seadmed">
+   <?= $head19('seadmed','Telefonid, kus Robinsoni OS avaneb ilma paroolita (30 päeva).') ?>
     <p class="bigline"><b><?= count($devs) ?></b> <?= count($devs)===1?'seade':'seadet' ?> meeles<?= $mine&&isset($devs[$mine])?', see seade on üks neist':'' ?></p>
     <?php if($others>0): ?><details class="act danger"><summary>Unusta teised seadmed</summary><p>Teistes telefonides küsitakse jälle parooli.</p><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="forget-others"><button type="submit" class="danger">Jah, unusta <?= $others ?></button></form></details><?php endif; ?>
-   </section>
-   <section class="panel">
-    <dl class="sys">
-     <div><dt>Pitseeriaid</dt><dd><?= count($conf) ?><?= $o['hidden']?', peidetud '.count($o['hidden']):'' ?></dd></div>
-     <?php // v19.4.1: «Parool … SSH» row removed (technical; the command is shown on the login page while no password is set) ?>
-    </dl>
-    <p class="links"><a href="?v=video">Video päevapakkumisele</a><a href="../abi.php">Kui midagi ei tööta</a></p>
-   </section>
+   <dl class="sys">
+    <div><dt>Pitseeriaid</dt><dd><?= count($conf) ?><?= $o['hidden']?', peidetud '.count($o['hidden']):'' ?></dd></div>
+   </dl>
+  </section>
+
+   </div>
   </div>
-  </details>
  <?php endif; ?>
 <?php endif; ?>
 </main>
