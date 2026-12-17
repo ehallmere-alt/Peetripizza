@@ -11,7 +11,7 @@ declare(strict_types=1);
  * Helpers only. Reads/writes our own private_data files. Nothing is sent to peetripizza.ee. No customer data.
  */
 
-const PP1871_COPY=['status','wait','dough','bonus','pause','otsas']; // never 'wolt' (v18.84: + pause, otsas)
+const PP1871_COPY=['status','wait','dough','bonus','pause','otsas','reopen']; // never 'wolt' (v18.84: + pause, otsas)
 
 /** Copy switches from one pizzeria to the others. Returns how many pizzerias were changed. */
 function pp1871_copy_switches(int $from,array $to): int {

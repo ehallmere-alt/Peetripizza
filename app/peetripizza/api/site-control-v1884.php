@@ -19,7 +19,7 @@ declare(strict_types=1);
  * (no tokens, no customer data).
  *
  * GET                                  → state for the kitchen
- * POST {action:'closed', closed:bool}  → PUT /api/pizzeria {is_temporarily_closed}
+ * POST {action:'closed', closed:bool}  → 403 owner_only since v19.24 (open / close only from Robinsoni OS)
  * POST {action:'otsas', type:'topping'|'product', id:int, missing:bool}
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
@@ -127,6 +127,9 @@ if($action==='closed'){
     $body=['is_temporarily_closed'=>$closed];
     $req='PUT /api/pizzeria '.json_encode($body);
     $act=$closed?'close':'open';
+    // v19.24 owner 17.12 «Запрет на выключение состояния точки»: the kitchen may no longer open / close the pizzeria on the site.
+    // Robinsoni OS (KINNI 30 min / 1 h / täna, Ava) and the Lahtiolekuaeg schedule go through api/schedule-v1898.php, not here.
+    pp1884_reply(403,['ok'=>false,'error'=>'owner_only']);
     if(!$sw['pause']){pp1884_journal($id,$act,$req,'would_send');pp1884_reply(409,['ok'=>false,'error'=>'switch_off']);}
     $site=pp1884_site($id,$token,true);
     if(!$site){pp1884_journal($id,$act,$req,$token===''?'kitchen_session_required':'official_action_unavailable');pp1884_reply(502,['ok'=>false,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);}

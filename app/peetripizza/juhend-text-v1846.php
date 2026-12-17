@@ -19,7 +19,7 @@ return [
  'top'=>[
   ['<span class="k">☰</span>','Menüü: Tooted, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
   ['<span class="k">− OOTEAEG +</span>','Kui kaua klient ootab. Puuduta numbrit: vali <b>15–60 min</b> või <b>AUTO</b> (valib ise järjekorra järgi).'],
-  ['<span class="minus">Kodulehel KINNI</span>','Pitseeria on saidil kinni, uusi tellimusi ei tule. Puuduta, et avada.'],
+  ['<span class="minus">Kodulehel KINNI</span>','Pitseeria on saidil kinni, uusi tellimusi ei tule. Avab omanik Robinsoni OS-ist.'],
   ['<span class="k">OFFLINE</span> <span class="k">LIVE</span>','<b>LIVE</b> = päris tellimused. OFFLINE = ainult näidised harjutamiseks.'],
   ['<span class="k">Statistika</span>','Tänased tellimused, käive ja ajad.'],
  ],
@@ -88,7 +88,7 @@ return [
  'top'=>[
   ['<span class="k">☰</span>','Меню: Tooted, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
   ['<span class="k">− OOTEAEG +</span>','Сколько ждёт клиент. Нажми на число: <b>15–60 мин</b> или <b>AUTO</b> (выбирает само по очереди).'],
-  ['<span class="minus">Kodulehel KINNI</span>','Пиццерия на сайте закрыта, новых заказов не будет. Нажми, чтобы открыть.'],
+  ['<span class="minus">Kodulehel KINNI</span>','Пиццерия на сайте закрыта, новых заказов не будет. Открывает владелец в Robinsoni OS.'],
   ['<span class="k">OFFLINE</span> <span class="k">LIVE</span>','<b>LIVE</b> = настоящие заказы. OFFLINE = только примеры для тренировки.'],
   ['<span class="k">Statistika</span>','Заказы, выручка и время за сегодня.'],
  ],
@@ -157,7 +157,7 @@ return [
  'top'=>[
   ['<span class="k">☰</span>','Menu: Tooted, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
   ['<span class="k">− OOTEAEG +</span>','How long the customer waits. Tap the number: <b>15–60 min</b> or <b>AUTO</b> (picks by the queue).'],
-  ['<span class="minus">Kodulehel KINNI</span>','The pizzeria is closed on the site, no new orders. Tap to open.'],
+  ['<span class="minus">Kodulehel KINNI</span>','The pizzeria is closed on the site, no new orders. The owner opens it in Robinsoni OS.'],
   ['<span class="k">OFFLINE</span> <span class="k">LIVE</span>','<b>LIVE</b> = real orders. OFFLINE = examples for practice only.'],
   ['<span class="k">Statistika</span>','Today’s orders, sales and times.'],
  ],
