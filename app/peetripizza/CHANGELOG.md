@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.24.0 — 2026-12-17 (кухня: «Boonused» в шапке)
+Owner 17.12 «На кухне бонусы вынеси в шапку как статистику».
+- New header button «☆ Boonused», the same look as Statistika (assets/bonus-head-v19240.js + .css, last in dashboard.php). It opens the existing
+  Boonused QR page through PP1775Boonused.open() (the drawer item «Boonused QR» stays). Pressed state while Boonused is open.
+- Place: on the left, right after the point name. On the right there is no room between Ooteaeg (centred) and Statistika on tablets (1024–1366 px).
+  The button never touches Ooteaeg: if the label does not fit it shows only the star, on narrow portrait screens (~768 px) it hides.
+- Ooteaeg, Statistika, LIVE, orders, statuses untouched. No server requests.
+- Tests: tests/browser/run-tests.js — new «v19.24: Boonused in the header» test.
 ## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
 Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
 - The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):
