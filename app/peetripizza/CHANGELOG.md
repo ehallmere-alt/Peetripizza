@@ -11,6 +11,14 @@ Owner 17.12 «постоянно ошибка вылетает, если я ск
   dashboard.php (version, ?v). Card design, columns, printing, dough, Ooteaeg untouched. Nothing new goes to peetripizza.ee.
 - Tests: tests/browser/run-tests.js — new «v19.19: hidden tab…» test.
 
+## 19.18.0 — 2026-12-17 (Robinsoni OS → Tainas: vannid и кто сколько заказал)
+Owner 17.12 «Не pakki а vanni, и почему не видно кто сколько заказывал?». Base: 19.17.0.
+- Jahutatud dough is counted in tubs: «6 vanni», «13,3 pitsat / vann». Only jahutatud is counted (site product «jahutatud», our key «chilled»); frozen boxes and other products are no longer added to the tubs.
+- «Järgmised tarned» read only our own dough list, which is empty because kitchens order in the Peetri panel → all «—». Now «Viimased tellimused»: the last two order days (E/K/R) with what each pizzeria ordered on the Peetri site (dough-site-days, v19.4.1) plus our own list. Most tubs on top.
+- Pizzerias we cannot see (tablet not logged in to the Peetri site, no data) are one line at the bottom instead of «—» rows, and are not counted as «tellimata». «tellimata» = visible pizzerias without an order on the last order day.
+- «Kes kui palju tellis»: «6 jahutatud» → «6 vanni».
+- New: auth/os-v19180.php. Changed: omanik.php (Tainas tab only). Read only, nothing new goes to peetripizza.ee. Kitchen, LIVE, printing, dough ordering untouched.
+- Tests: new tests/api/v19180.py (9/9 locally); v19130, v19120, v1901, v19100 pass.
 ## 19.17.0 — 2026-12-17 (Robinsoni OS: вчера у точек, без среднего чека и времени, волна на Käive)
 Owner 17.12 (screenshot of Täna → Pitseeriad) «уберем 1 tahvlit 2-st võrgus, и добавим чтобы видно было сколько вчера».
 - Täna, pizzeria rows: the yellow «N tahvlit M-st võrgus» chip is gone (the tablet count stays in Pitseeriad and on the pizzeria page).

@@ -50,6 +50,7 @@ require_once __DIR__.'/auth/os-v1895.php';
 require_once __DIR__.'/auth/os-v1896.php';
 require_once __DIR__.'/auth/os-v1900.php'; // v19.0: luxe look, Bränd tab
 require_once __DIR__.'/auth/os-v1941.php'; // v19.4.1: dough ordered on the Peetri site, per pizzeria
+require_once __DIR__.'/auth/os-v19180.php'; // v19.18: dough in tubs (vann), last order days from the Peetri site
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
 require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
@@ -774,26 +775,31 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <?php foreach($dq41 as $id=>$r): arsort($r['i']);$dt41=new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
     <li><a href="?v=koht&amp;id=<?= (int)$id ?>"><span class="n"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b></span><b class="q"><?= (int)$r['s'] ?></b>
      <span class="bar"><i class="w<?= (int)max(1,min(20,round($r['s']*20/$mx41))) ?>"></i></span>
-     <small><?= $e(implode(' · ',array_map(static fn($k,$v)=>$v.' '.mb_strtolower(str_replace('_',' ',$k),'UTF-8'),array_keys($r['i']),$r['i']))) ?> · <?= $r['d']===$todayK96?'täna':$e(PP1861_WD[(int)$dt41->format('N')].' '.$dt41->format('j.n')) ?><?= $r['t']!==''?' '.$e($r['t']):'' ?></small></a></li>
+     <?php $v18=0;$x18=[];foreach($r['i'] as $k=>$q){if(pp19180_is_vann((string)$k))$v18+=(int)$q;else $x18[mb_strtolower(str_replace('_',' ',(string)$k),'UTF-8')]=(int)$q;} ?><small><?= $e(pp19180_line($v18,$x18)) ?> · <?= $r['d']===$todayK96?'täna':$e(PP1861_WD[(int)$dt41->format('N')].' '.$dt41->format('j.n')) ?><?= $r['t']!==''?' '.$e($r['t']):'' ?></small></a></li>
     <?php endforeach; ?>
    </ul>
    <?php else: ?><p class="empty">Selles perioodis pole Peetri lehelt taignatellimusi näha.</p><?php endif; ?>
   </section>
-  <?php // v18.71 (3): dough for the next two delivery days
-   $dDays=pp1871_dough_days($nowT,2); ?>
+  <?php // v19.18 owner 17.12 «почему не видно кто сколько заказывал»: was «Järgmised tarned» from our own list only (always empty).
+   // Now the last two order days (E/K/R) with what each pizzeria ordered on the Peetri site. Not visible pizzerias → one line.
+   $dDays=pp19180_order_days($nowT,2);$dVis18=[];$dHid18=0;foreach($ids as $id){if(pp19180_visible($id))$dVis18[$id]=pp19180_ordered($id,$dDays);else $dHid18++;}
+   $dLast18=$dDays?end($dDays):'';$dMiss81=0;foreach($dVis18 as $dg)if(empty($dg[$dLast18]))$dMiss81++;
+   uksort($dVis18,static fn($a,$b)=>[($dVis18[$b][$dLast18]['v']??0),mb_strtolower($nameOf($a),'UTF-8')]<=>[($dVis18[$a][$dLast18]['v']??0),mb_strtolower($nameOf($b),'UTF-8')]); ?>
   <?php if($ids&&$dDays): ?>
-  <?php $dMiss81=0;foreach($ids as $id){$dg81=pp1871_dough_for($id,$dDays);foreach($dDays as $d)if(empty($dg81[$d]))$dMiss81++;} ?>
   <details class="panel wide dough71 daystable fold81" id="tainas81" open>
-   <summary><h2><?= pp1895_ico('dough') ?>Järgmised tarned</h2><span><?= $dMiss81?'<b>'.$dMiss81.' tellimata</b>':'Kõik tellitud' ?></span></summary>
+   <summary><h2><?= pp1895_ico('dough') ?>Viimased tellimused</h2><span><?= $dMiss81?'<b>'.$dMiss81.' tellimata</b>':($dVis18?'Kõik tellisid':'') ?></span></summary>
+   <?php if($dVis18): ?>
    <div class="tablewrap"><table class="report dt71"><thead><tr><th>Pitseeria</th><?php foreach($dDays as $d): $dt=new DateTimeImmutable($d.' 12:00',$tz); ?><th><?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?><?= $d===$todayK96?' · täna':'' ?></th><?php endforeach; ?></tr></thead><tbody>
-   <?php foreach($ids as $id): $dg=pp1871_dough_for($id,$dDays); ?><tr><th><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></th>
-    <?php foreach($dDays as $d): $x=$dg[$d]??null;$dt=new DateTimeImmutable($d.' 12:00',$tz); ?><td data-l="<?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?>"><?= $x?'<b>'.(int)$x['p'].' pakki</b> <small class="muted">'.$e(mb_strtolower($x['s'],'UTF-8')).'</small>':'<span class="none21">—</span>' ?></td><?php endforeach; ?></tr>
+   <?php foreach($dVis18 as $id=>$dg): ?><tr><th><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></th>
+    <?php foreach($dDays as $d): $x=$dg[$d]??null;$dt=new DateTimeImmutable($d.' 12:00',$tz); ?><td data-l="<?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?>"><?= $x?($x['v']?'<b>'.$e(pp19180_vanni((int)$x['v'])).'</b>':'').($x['x']?' <small class="muted">'.$e(pp19180_line(0,$x['x'])).'</small>':''):'<span class="none21">—</span>' ?></td><?php endforeach; ?></tr>
    <?php endforeach; ?></tbody></table></div>
+   <?php endif; ?>
+   <?php if($dHid18): ?><p class="muted70 hid18"><?= $dHid18===1?'1 pitseeria':$dHid18.' pitseeriat' ?>: tellimusi ei näe, sest köögi tahvel pole Peetri lehele sisse logitud.</p><?php endif; ?>
   </details>
   <?php endif; ?>
 
   <?php // v18.81 (3): dough ordered vs pizzas sold
-   $dg81=[];foreach($ids as $id){$pk81=max(pp1881m_dough_packages($id,$from,$to),pp1941_total($id,$from,$to));$pz=(int)($perPt[$id][0]['p']??0);if($pk81||$pz)$dg81[$id]=[$pk81,$pz];}
+   $dg81=[];foreach($ids as $id){$pk81=pp19180_vanni_period($id,$from,$to);$pz=(int)($perPt[$id][0]['p']??0);if($pk81||$pz)$dg81[$id]=[$pk81,$pz];}
    $ratios=[];foreach($dg81 as $id=>[$a,$b])if($a>0&&$b>0)$ratios[$id]=$b/$a;$avgR=$ratios?array_sum($ratios)/count($ratios):0; ?>
   <section class="panel wide dg81" id="tp60">
    <header><h2><?= pp1895_ico('dough') ?>Tainas ja pitsad</h2><?= $pmini60('tp60') ?></header>
@@ -801,9 +807,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php if($dg81): $mxR95=max(1.0,...array_values($ratios?:[1])); // v18.95: one card per pizzeria, bar = pizzas per package ?>
    <ul class="dg95">
     <?php foreach($dg81 as $id=>[$a,$b]): $r=$ratios[$id]??null;$low=$r!==null&&count($ratios)>1&&$r<$avgR*0.85; ?>
-    <li class="<?= $low?'low':'' ?>"><div class="dg95h"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b><span class="dg95r"><?= $r!==null?$e(number_format($r,1,',','')).' <small>pitsat / pakk</small>':'—' ?></span></div>
+    <li class="<?= $low?'low':'' ?>"><div class="dg95h"><?= $brandChip($id) ?><b><?= $e($nameOf($id)) ?></b><span class="dg95r"><?= $r!==null?$e(number_format($r,1,',','')).' <small>pitsat / vann</small>':'—' ?></span></div>
      <?= $r!==null?pp1861_hbar($r*100/$mxR95,$low?'red':''):'' ?>
-     <div class="dg95f"><span><?= pp1895_ico('dough') ?><?= $a?(int)$a.' pakki':'tainast ei tellitud' ?></span><span><?= pp1895_ico('pizza') ?><?= (int)$b ?> pitsat</span><?= $low?'<span class="no71">vähem kui teistel</span>':'' ?></div></li>
+     <div class="dg95f"><span><?= pp1895_ico('dough') ?><?= $a?$e(pp19180_vanni((int)$a)):'tainast ei tellitud' ?></span><span><?= pp1895_ico('pizza') ?><?= (int)$b ?> pitsat</span><?= $low?'<span class="no71">vähem kui teistel</span>':'' ?></div></li>
     <?php endforeach; ?>
    </ul>
    <?php else: ?><p class="empty">Selles perioodis pole taignatellimusi ega müüki.</p><?php endif; ?>
