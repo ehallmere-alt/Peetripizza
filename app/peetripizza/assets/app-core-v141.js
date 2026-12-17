@@ -225,6 +225,7 @@ function pp178Parse(raw){
  for(const v of (code&&!fit&&!gf?specs.filter(v=>!/^Põhi\s*:/i.test(v)):specs)){
   const m=v.match(/^([^:]+):\s*(.*)$/);const label=m?m[1].trim():'';const val=(m?m[2]:v).trim();const low=val.toLowerCase();
   if(!val||/^(regular|tavaline|normal|standard|default)$/i.test(low))continue;
+  if(label==='½'){mods.push(['½ '+val,'info pp19210-half']);continue;} // v19.21: one half of a «Half and half» pizza (api/live-normalize)
   if(/^juust$/i.test(label)){
    if(/^(none|no|without|ilma|0)$/.test(low)){mods.push(['ILMA JUUSTUTA','warn']);continue;}
    if(/^(extra|double|topelt|lisa|more)$/.test(low)){mods.push(['JUUST','warn']);continue;}

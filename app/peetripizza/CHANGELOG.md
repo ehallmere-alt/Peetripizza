@@ -1,5 +1,18 @@
 # Changelog
 
+## 19.21.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
+Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
+- The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):
+  a list of halves or {left,right}/{first,second}…; a half = a name or {name|pizzaName|pizza:{name}…, toppings[] (isOriginal=false → «+», isRemoved → «−»),
+  addedToppings[], removedToppings[]}. Each half → «½: Margherita + jalapeño − sibul» in the product line. The inner shape is GUESSED (read-only, nothing is written).
+- Card (assets/app-core-v141.js pp178Parse): «½ …» chip per half (class pp19210-half). New assets/half-v19210.css (last link in dashboard.php): each half is its own
+  dark 18 px line under the pizza name, no box. Valmis · üle antud cards use the same parser (plain chip there).
+- Ticket (assets/print-v169.js html()): each half on its own «½  Margherita + jalapeño» line, first under the pizza (POOL row).
+- api/order-shape.php (Seaded → Tellimuse väljad): `halves` is shown three levels deep (a half and its toppings), same filters, no customer fields —
+  open it while a «Half and half» order is on the site to confirm the shape.
+- Pizzas without halves: no change. Kitchen screen layout, buttons, LIVE, statuses untouched.
+- Tests: tests/browser/run-tests.js — new «v19.21: Half and half» test.
+
 ## 19.20.0 — 2026-12-17 (Robinsoni OS: Seaded в порядке, меню разделов с иконками)
 Owner 17.12 «Вкладку Seaded организуй красиво, а то в каше все. Сделай как в лучшей админке» → six points → «Päeva pakkumised отдельным пунктом! Везде добавь иконки» (all six + these two).
 - Seaded is one menu of sections, each with an icon and one short line with its numbers: Köögile · Kontaktid · Juhatajad · Lisa pitseeriad · SMS kliendile (only while some pizzeria has SMS on) · Seadmed, then Päevapakkumised (opens the video page) and Kui midagi ei tööta (abi.php).
