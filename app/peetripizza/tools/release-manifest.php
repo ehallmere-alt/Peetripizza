@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.31.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.33.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '2064567fb82839903caf0d8f280c077ade055330ecfcbfaecaf3bde59e9ab93b',
+    'CHANGELOG.md' => '6b6f9ff521416a66d5d1352bbf72b688a08992815d34592b397f7f59add74c98',
     'CLAUDE-HANDOFF.md' => 'a05d881f825deefa507faea4bfb07fdb18c1ff4992f3eac55ff8d029282559ff',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -91,8 +91,8 @@ return [
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
-    'assets/bonus-head-v19240.css' => 'e7e95c678b208be81f1b79449e39f188de9a29939e7ca9b0d856d50d16c427f2',
-    'assets/bonus-head-v19240.js' => 'c71257ec8cd2e4699aba5bdcfdf853829c63a9dbf75721a4d9cc186327d45eb3',
+    'assets/bonus-head-v19240.css' => '309c72c3b0e00c1eddf03e794f95345cac6d644fc3f7e62a82776edb54ff2e6e',
+    'assets/bonus-head-v19240.js' => 'af4a1d06c8ece8d180e1dc2c9a15723b8e5f8812dc6fbbb448b78d3add1ec9d6',
     'assets/boonused-menu-v1775.js' => '1f10ec594de99d91ffe6d6e055b8ee33b11c4e2f13cd2bfb1b9e5f8994b7f7e0',
     'assets/boonused-qr-v1776.js' => '1156528852ded8bf34a51253bf258aaf77acf4b5a6bf0b9053abe8b5d2d5ed0b',
     'assets/boonused-v1843.css' => '6222365dd922dd01a44cb6fdc9170cf1468710b231dac6d7c51ce3786ce4f379',
@@ -535,7 +535,7 @@ return [
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'c8e22bd910f359f3a10a0d177911d5042b324e2f2a83e3e064dd9a678bbce790',
+    'dashboard.php' => 'f6ee6ce2abed7fbc33d95fc03710b2f090b133973e93c947554a3d9b291aeb3a',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',
