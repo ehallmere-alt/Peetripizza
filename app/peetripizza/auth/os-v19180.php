@@ -66,5 +66,13 @@ function pp19180_vanni_period(int $id,string $from,string $to): int {
 
 /** Short line of what was ordered: «6 vanni · 1 külmutatud». */
 function pp19180_line(int $v,array $x): string {
-    $p=[];if($v>0)$p[]=pp19180_vanni($v);arsort($x);foreach($x as $k=>$q)$p[]=(int)$q.' '.$k;return implode(' · ',$p);
+    $p=[];if($v>0)$p[]=pp19180_vanni($v);arsort($x);foreach($x as $k=>$q)$p[]=(int)$q.' '.pp19370_name((string)$k);return implode(' · ',$p);
+}
+
+/** v19.37 (5) owner 18.12: site keys in plain words. «gluteenivaba30» → «gluteenivaba 30 cm», «kylmutatud» → «külmutatud». */
+function pp19370_name(string $k): string {
+    $k=trim(mb_strtolower(str_replace('_',' ',$k),'UTF-8'));
+    $k=(string)preg_replace('/\bk[yu]lmutatud\b/u','külmutatud',$k);
+    $k=(string)preg_replace('/(\p{L})\s?(\d{2})(?:\s?cm)?$/u','$1 $2 cm',$k);
+    return $k;
 }

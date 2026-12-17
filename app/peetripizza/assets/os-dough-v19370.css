@@ -1,0 +1,61 @@
+/* v19.37 Robinsoni OS → Tainas (owner 18.12 «Улучшим», all six).
+   (1) «Kes kui palju tellis» list again under a new file name: phones kept os-v1923.css from before 19.4.1 in their cache
+       (same ?v=), so the list showed as bullets with underlined links and the number stuck to the name («Viimsi14»).
+   (2) «Viimased tellimused»: no «−» glued to the title, the same chevron as other folds.
+   (3) grey «Täna kuni 15:05 · tellinud X/N» before the cut-off, red «N tellimata» after.
+   (4) «Ei tellinud: …» one line instead of rows of dashes. (6) the whole row opens the pizzeria. */
+html body.os93 .dq41>header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body.os93 ul.dq41l{list-style:none;margin:6px 0 0;padding:0}
+html body.os93 ul.dq41l>li{list-style:none;border-top:1px solid #edf2ef;margin:0;padding:0}
+html body.os93 ul.dq41l>li::marker{content:none}
+html body.os93 ul.dq41l>li:first-child{border-top:0}
+html body.os93 ul.dq41l a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:11px 2px;color:inherit;text-decoration:none}
+html body.os93 ul.dq41l .n{display:flex;align-items:center;gap:8px;min-width:0;font-size:15.5px}
+html body.os93 ul.dq41l .n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.os93 ul.dq41l .n .bl95{margin:0!important;flex:none}
+html body.os93 ul.dq41l .q{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#0f3d2a}
+html body.os93 ul.dq41l .bar{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:#eef3f0;overflow:hidden}
+html body.os93 ul.dq41l .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1f7a4f,#86dcaa)}
+html body.os93 ul.dq41l small{grid-column:1/-1;font-size:12.5px;line-height:1.35;color:#6b7a72}
+
+html body.os93 details#tainas81>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+html body.os93 details#tainas81>summary h2{flex:1 1 auto;min-width:0}
+html body.os93 details#tainas81>summary h2::after{content:none!important}
+html body.os93 details#tainas81>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 0;border-right:2px solid #9aa79f;border-bottom:2px solid #9aa79f;transform:rotate(45deg);transition:transform .2s}
+html body.os93 details#tainas81[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+html body.os93 details#tainas81>summary>span{font-size:14px;color:#6b7a72}
+html body.os93 details#tainas81 .wait37{color:#6b7a72;font-weight:600}
+html body.os93 details#tainas81 .miss37{color:#b42318;font-weight:800}
+
+html body.os93 details#tainas81 .dt71 tbody tr{position:relative;cursor:pointer}
+html body.os93 details#tainas81 .dt71 a.go37{color:inherit;text-decoration:none}
+html body.os93 details#tainas81 .dt71 a.go37::after{content:"";position:absolute;inset:0}
+html body.os93 details#tainas81 .dt71 a.go37:focus-visible{outline:2px solid #1f7a4f;outline-offset:2px;border-radius:6px}
+@media (hover:hover){html body.os93 details#tainas81 .dt71 tbody tr:hover{background:#f6f9f7}}
+
+html body.os93 details#tainas81 .none37{margin:12px 0 0;padding:12px 0 0;border-top:1px solid #edf2ef;font-size:14px;line-height:1.55;color:#6b7a72}
+html body.os93 details#tainas81 .none37 b{color:#33413a;margin-right:4px}
+html body.os93 details#tainas81 .none37 a{color:inherit;text-decoration:none;white-space:nowrap}
+html body.os93 ul.dq41l .bar i.w1{width:5%}
+html body.os93 ul.dq41l .bar i.w2{width:10%}
+html body.os93 ul.dq41l .bar i.w3{width:15%}
+html body.os93 ul.dq41l .bar i.w4{width:20%}
+html body.os93 ul.dq41l .bar i.w5{width:25%}
+html body.os93 ul.dq41l .bar i.w6{width:30%}
+html body.os93 ul.dq41l .bar i.w7{width:35%}
+html body.os93 ul.dq41l .bar i.w8{width:40%}
+html body.os93 ul.dq41l .bar i.w9{width:45%}
+html body.os93 ul.dq41l .bar i.w10{width:50%}
+html body.os93 ul.dq41l .bar i.w11{width:55%}
+html body.os93 ul.dq41l .bar i.w12{width:60%}
+html body.os93 ul.dq41l .bar i.w13{width:65%}
+html body.os93 ul.dq41l .bar i.w14{width:70%}
+html body.os93 ul.dq41l .bar i.w15{width:75%}
+html body.os93 ul.dq41l .bar i.w16{width:80%}
+html body.os93 ul.dq41l .bar i.w17{width:85%}
+html body.os93 ul.dq41l .bar i.w18{width:90%}
+html body.os93 ul.dq41l .bar i.w19{width:95%}
+html body.os93 ul.dq41l .bar i.w20{width:100%}
+html body.os93 details#tainas81 .none37+.hid18{margin-top:8px}
+html body.os93 details#tainas81 .dt71 a.go37{display:inline-flex;align-items:center;gap:8px;max-width:100%}
+html body.os93 details#tainas81 .dt71 a.go37 .bl95{margin:0!important;flex:none}

@@ -1,5 +1,19 @@
 # Changelog
 
+## 19.37.0 — 2026-12-18 (Robinsoni OS → Tainas: «Kes kui palju tellis» и «Viimased tellimused» понятнее, особенно на телефоне)
+Owner 18.12 (phone screenshot) «Улучшим» → pack of six → «Да» (all six). Base: 19.35.0 (19.36.0 is taken by the open «Tõhusus» PR). Kitchen untouched.
+- 1: «Kes kui palju tellis» showed as bullets with underlined links and the number stuck to the name («Viimsi14»). Cause: its styles were added
+  to `os-v1923.css` in 19.4.1 but the link kept `?v=19.4.0`, so phones kept the old file. The styles are now also in the new
+  `assets/os-dough-v19370.css`, and the OS stylesheet links on that line carry `?v=19.37.0`.
+- 2: «Viimased tellimused» no longer has «−» glued to the title; the same chevron on the right as other folds.
+- 3: on an order day before 15:05 the header says grey «Täna kuni 15:05 · tellinud X/N»; red «N tellimata» only after the cut-off (or on a past order day).
+- 4: only pizzerias that ordered on one of the two days are rows; the rest is one line «Ei tellinud: Aardla, Haapsalu, …» (each name opens the pizzeria).
+  Pizzerias we cannot see stay in the «tellimusi ei näe» line, as before.
+- 5: site keys in plain words in both blocks and the stats line: «gluteenivaba30» → «gluteenivaba 30 cm», «kylmutatud»/«kulmutatud» → «külmutatud» (`pp19370_name`).
+- 6: «Viimased tellimused» is first on Tainas; the whole row opens the pizzeria page (`?v=koht`). The dough poll now runs before both blocks.
+- Read only, nothing is sent to peetripizza.ee. No customer data.
+- Tests: new `tests/api/v19370.py` (11 checks), `tests/api/v19180.py` updated (row link, «külmutatud», tellimata by time). Not checked on the real server.
+
 ## 19.35.0 — 2026-12-17 (кухня: отключённое на сайте видно — «Kodulehel otsas» наверху Tooted, «N otsas» в меню)
 Owner 17.12: «Проверь все отключённые начинки! И чтобы их было видно!» → picked 2, 3, 4, 5 of the pack («Да»). Base: 19.34.0 (built as 19.32.0, renumbered after 19.32 stop, 19.33 header, 19.34 OS). Main kitchen screen untouched.
 - 2: Tooted → «Kodulehel otsas · klient ei saa tellida» moves to the top of the page and is open (was at the bottom, folded). Red title and left stripe,

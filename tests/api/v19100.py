@@ -39,7 +39,7 @@ c,html,_=req(o,'os/?v=kohad');t=csrf(html)
 check('Pitseeriad has «Lülitid kõrvuti» and «Muudatused», closed',c==200 and '<details class="lt19100" id="lulitid">' in html and '<details class="mu19100" id="muudatused">' in html,c)
 check('empty journal says so','30 päeva jooksul muudatusi pole.' in html,'empty')
 check('switch table: pizzeria 65 row links to its settings, all off',re.search(r'<a href="\?v=kohad&amp;open=65#s7065">',html) and 'class="y19100"' not in html.split('id="lulitid"')[1].split('</table>')[0],'row')
-check('own css loaded','os-v19100.css?v=19.10.0' in html,'css')
+check('own css loaded','os-v19100.css?v=' in html,'css')
 # switch from the OS
 sw=lambda what,on:req(o,'os/',{'csrf':t,'action':'switch','id':'65','what':what,'on':on,'back':'kohad'})
 sw('status','1')
