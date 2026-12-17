@@ -57,6 +57,7 @@ require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid
 require_once __DIR__.'/auth/os-courier-v19120.php'; // v19.12: Kuller ootab (Täna)
 require_once __DIR__.'/auth/os-points-v19130.php'; // v19.13: 7-day bars in the Täna pizzeria rows
 require_once __DIR__.'/auth/os-seaded-v19190.php'; // v19.19: Seaded — menu of sections with icons
+require_once __DIR__.'/auth/os-tohusus-v19240.php'; // v19.24: Tõhusus + who closed the pizzeria (Aruanne)
 $GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
 if(!defined('PP1894_OS')){$q=(string)($_SERVER['QUERY_STRING']??'');header('Cache-Control: no-store');header('Location: os/'.($q!==''?'?'.$q:''),true,302);exit;}
@@ -111,7 +112,8 @@ const PP1861_SWITCHES=[
  'wolt'=>['Wolt kuller','Kulleriga tellimusel kutsub „Võta vastu” Wolt Drive kulleri. Töötab koos „Tellimused saidile”. Kus on oma kuller, jäta välja.'],
  'dough'=>['Taigen Peetrile','Taignatellimus läheb ka Peetri Pizza süsteemi, mitte ainult meie nimekirja.'],
  'bonus'=>['Boonused','Kliendi QR ja pitsatükid töötavad päriselt Peetri Pizza boonussüsteemis.'],
- 'pause'=>['Pitseeria kodulehel sisse/välja','Köögi ooteaja aknas on lüliti: pitseeria kodulehel avatud või kinni. Kinni ajal ei saa kliendid tellida ja köögi päises on punane „Kodulehel KINNI”.'],
+ 'pause'=>['Pitseeria kodulehel sisse/välja','Robinsoni OS paneb pitseeria kodulehel kinni või avab (Pitseeriad → Pane kinni, Lahtiolekuaeg). Köök näeb ainult olekut ega saa ise kinni panna. Kinni ajal ei saa kliendid tellida ja köögi päises on „Kodulehel KINNI”.'],
+ 'reopen'=>['Ava ise 15 min pärast','Kui pitseeria on lahtiolekuajal kodulehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg (näiteks Peetri paneelist), avab köögi tahvel selle 15 minuti pärast ise uuesti.'],
  'otsas'=>['Otsas kodulehele','Kui köök märgib Tooted lehel lisandi, dipi või joogi „Otsas”, ei saa klient seda kodulehel tellida. „Saadaval” lubab jälle.'],
  'notify'=>['SMS kliendile','„Võta vastu” ja „Valmis” saadavad kliendile SMS-i: kinnitatud + kellaaeg, siis valmis. Töötab ka siis, kui kliendil on Peetri leht kinni. SMS maksab (vt „SMS kliendile” allpool).'],
 ];
@@ -303,6 +305,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.7: settings + setup QR live in Pitseeriad too ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.7.0"><link rel="stylesheet" href="../assets/os-v19100.css?v=19.10.0"><link rel="stylesheet" href="../assets/os-v19130.css?v=19.17.0"><link rel="stylesheet" href="../assets/os-v19170.css?v=19.17.0"><link rel="stylesheet" href="../assets/os-v19210.css?v=19.21.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script><script src="../assets/os-v19130.js?v=19.13.0" defer></script>
+<?php if($owner&&$view==='aruanne'): // v19.24: Tõhusus ?><link rel="stylesheet" href="../assets/os-tohusus-v19240.css?v=19.24.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','video'],true)): // v19.19: Seaded menu ?><link rel="stylesheet" href="../assets/os-v19190.css?v=19.20.0"><script src="../assets/os-v19190.js?v=19.20.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
@@ -669,6 +672,38 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     <ul class="xl13"><?php foreach(array_slice($X['list'],0,12) as $r): $tm=$r['at']?(new DateTimeImmutable('@'.intdiv($r['at'],1000)))->setTimezone($tz):new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
      <li><span class="w13"><?= count($ids)>1?$e($nameOf($r['id'])):($r['n']!==''?'#'.$e($r['n']):'—') ?></span><b><?= $r['m']!==null?$e(pp1861_eur((int)$r['m'])):'—' ?></b><small><?= $e(PP1861_WD[(int)$tm->format('N')].' '.$tm->format('j.n'.($r['at']?' H:i':''))) ?><?php if(count($ids)>1&&$r['n']!==''): ?> · #<?= $e($r['n']) ?><?php endif; ?> · <span class="<?= $r['w']==='k'?'k13':'' ?>"><?= $r['w']==='k'?'Köök keeldus':'Saidil' ?></span></small><?php if($r['r']!==''): ?><p class="rc">„<?= $e($r['r']) ?>”</p><?php endif; ?></li>
     <?php endforeach; ?></ul>
+   <?php endif; ?>
+  </section>
+  <?php endif; ?>
+
+  <?php // v19.24 owner 17.12 «в статистике показывать эффективность точки» (picked 4 + 5): Tõhusus ranking + who closed the pizzeria
+   $sr24=pp1847_site_rows()['rows']??[];$T24=[];
+   foreach($pts as $id=>$p){ // hours count from the pizzeria's first order day, not before it joined
+    $fd24=array_keys(array_filter((array)$p['days'],static fn($v)=>is_array($v)&&(int)($v['n']??0)>0));$st24=$fd24?max($from,(string)min($fd24)):$from;
+    $r24=pp19240_point((int)$id,(array)($sr24[(string)$id]['hours']??[]),$perPt[$id][0]??[],$st24,$to,$nowT);
+    if($r24['work']>0||$r24['n']>0)$T24[$id]=$r24;}
+   uasort($T24,static fn($a,$b)=>[$b['mh']===null?-1:$b['mh'],$a['pct']??0]<=>[$a['mh']===null?-1:$a['mh'],$b['pct']??0]);
+   $L24=pp19240_latest(array_keys($pts),$from,$to,$nowT,15);$K24=false;foreach($T24 as $r)if($r['kuller']>=1)$K24=true; // «Kuller väljas» only when it happened ?>
+  <?php if($T24): ?>
+  <section class="panel wide t24" id="tohusus">
+   <header><h2><?= pp1895_ico('rank') ?>Tõhusus</h2><p><?= $e($plabel) ?>. Lahtiolekuaja järgi peetripizza.ee lehel.</p></header>
+   <table class="t24t"><thead><tr><th>#</th><th>Pitseeria</th><th>Lahti</th><th>Ise kinni</th><?php if($K24): ?><th>Kuller väljas</th><?php endif; ?><th>Tell. tunnis</th><th>€ tunnis</th></tr></thead><tbody>
+   <?php $i24=0;foreach($T24 as $id=>$r): $i24++; ?><tr<?= $r['ise']>=1?' class="ise24"':'' ?>>
+    <td class="n24" data-l="#"><?= $i24 ?></td>
+    <th scope="row"><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></th>
+    <td data-l="Lahti"><?= $r['work']>0?$e(pp19240_min($r['work'])):'—' ?></td>
+    <td data-l="Ise kinni"><?php if(!$r['seen']): ?><span class="muted">—</span><?php elseif($r['ise']<1): ?>0<?php else: ?><b><?= $e(pp19240_min($r['ise'])) ?></b> <small><?= $e(number_format((float)$r['pct'],1,',','')) ?>% · <?= (int)$r['n_ise'] ?>×</small><?php endif; ?></td>
+    <?php if($K24): ?><td data-l="Kuller väljas"><?= $r['kuller']>=1?$e(pp19240_min($r['kuller'])):'0' ?></td><?php endif; ?>
+    <td data-l="Tell. tunnis"><?= $r['nh']!==null?$e(number_format($r['nh'],1,',','')):'—' ?></td>
+    <td data-l="€ tunnis"><?= $r['mh']!==null?$e(pp1881_eur0((int)round($r['mh']))):'—' ?></td>
+   </tr><?php endforeach; ?></tbody></table>
+   <p class="hint t24h">„Ise kinni” = pitseeria oli lahtiolekuajal peetripizza.ee lehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg.<?= $K24?' „Kuller väljas” = kodulehel oli kuller lahtiolekuajal välja lülitatud.':'' ?> Tunnid ja eurod on lahtioleku tundide kohta.</p>
+   <?php if($L24): ?>
+   <details class="t24l" id="kinni24"<?= isset($_GET['k24'])?' open':'' ?>><summary>Kinni panemised <span><?= count($L24) ?></span></summary>
+    <ul><?php foreach($L24 as $c): $a24=(new DateTimeImmutable('@'.intdiv($c['a'],1000)))->setTimezone($tz);$b24=(new DateTimeImmutable('@'.intdiv($c['b'],1000)))->setTimezone($tz); ?>
+     <li class="by-<?= $e($c['by']) ?>"><span class="w24"><?= $brandChip($c['id']) ?><?= $e($nameOf($c['id'])) ?></span><small><?= $e(PP1861_WD[(int)$a24->format('N')].' '.$a24->format('j.n H:i')) ?>–<?= $c['now']?'praegu':$e($b24->format('H:i')) ?></small><b><?= $e(pp19240_min(($c['b']-$c['a'])/60000)) ?></b><span class="by24"><?= $e(PP19240_BY[$c['by']]) ?></span></li>
+    <?php endforeach; ?></ul>
+   </details>
    <?php endif; ?>
   </section>
   <?php endif; ?>

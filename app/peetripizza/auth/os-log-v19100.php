@@ -12,7 +12,7 @@ declare(strict_types=1);
 const PP19100_KEEP=1500;
 const PP19100_DAYS=31;
 // short labels of the site switches (the long ones live in omanik.php PP1861_SWITCHES)
-const PP19100_SW=['status'=>'Tellimused saidile','wait'=>'Ooteaeg saidile','wolt'=>'Wolt kuller','pause'=>'Kodulehel sisse/välja','otsas'=>'Otsas kodulehele','dough'=>'Taigen Peetrile','bonus'=>'Boonused','notify'=>'SMS kliendile'];
+const PP19100_SW=['status'=>'Tellimused saidile','wait'=>'Ooteaeg saidile','wolt'=>'Wolt kuller','pause'=>'Kodulehel sisse/välja','otsas'=>'Otsas kodulehele','reopen'=>'Ava ise 15 min pärast','dough'=>'Taigen Peetrile','bonus'=>'Boonused','notify'=>'SMS kliendile'];
 
 function pp19100_file(): string {return dirname(__DIR__).'/private_data/os-log-v19100.json';}
 
@@ -67,6 +67,7 @@ function pp19100_text(array $r): string {
         'wait'=>'Ooteaeg '.$b.' min',
         'kclose'=>'Kodulehel KINNI',
         'kopen'=>'Kodulehel avatud',
+        'reopen'=>'Avatud ise (15 min kinni)',
         'copy'=>'Lülitid kopeeritud teistele',
         'mgr-add'=>'Juhataja lisatud: '.$b,
         'mgr-del'=>'Juhataja kustutatud',

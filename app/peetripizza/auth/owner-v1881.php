@@ -157,6 +157,8 @@ function pp1881_siteoff_sample(int $id,bool $closed,array $tops,array $prods,arr
         foreach(array_slice($tops,0,200) as $t)if((int)$t>0)$want['t'.(int)$t]=true;
         foreach(array_slice($prods,0,200) as $p)if((int)$p>0)$want['p'.(int)$p]=true;
     }
+    // v19.24: journal of closings with WHO closed (auth/os-tohusus-v19240.php). Never breaks this.
+    try { require_once __DIR__.'/os-tohusus-v19240.php'; pp19240_sample($id,isset($want['c']),$now); } catch (Throwable) {}
     foreach($open as $k=>$a)if(!isset($want[$k])){if($now>$a)$spans[]=[(string)$k,(int)$a,$now];unset($open[$k]);}
     foreach($want as $k=>$_)if(!isset($open[$k]))$open[$k]=$now;
     $cut=$now-PP1881_KEEP_DAYS*86400000;
