@@ -80,8 +80,9 @@
   }
  }
  // owner 23:41 "телефон только если нажал на имя": tap the name to show / hide the phone
+ // v19.26 (point 2): the phone icon now sits after the number under the name, so a tap on the number does the same
  window.addEventListener('click',e=>{
-  const n=e.target instanceof Element&&e.target.closest('#ordersPage .pp112-done-card.pp1880-has-phone .pp112-customer');if(!n)return;
+  const n=e.target instanceof Element&&e.target.closest('#ordersPage .pp112-done-card.pp1880-has-phone :is(.pp112-customer,.pp1834-num)');if(!n)return;
   const a=n.closest('.pp112-done-card').querySelector('.pp1880-phone');if(!a)return;
   a.hidden=!a.hidden;e.preventDefault();e.stopPropagation();
  },true);

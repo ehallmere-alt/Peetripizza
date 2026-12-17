@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.26.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.27.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '6caaa7c2ededd15fc1385eaf81bb809f12bd56cbb931ff7c077e84e0625624e6',
+    'CHANGELOG.md' => '5b693a77af0350a58ec25831b8b22d42053ab8b44aef990dae3b7fbb28704ec4',
     'CLAUDE-HANDOFF.md' => '433eac8c133cecbab1d4a52fd80143b2c8ed0993e095f4bedbc13c61276c7759',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -86,7 +86,7 @@ return [
     'assets/analytics-pro-v1795.js' => 'e301063dce17840b2b978c94696c42b3b5ff6f1f207d48ecdb474ecaaf02b6c4',
     'assets/app-a-v1767.js' => '0123f0b4e1b68fa7f34ece00b99d84d3df69f348e7e5d1dec4bc4180f37bc330',
     'assets/app-b-v1767.js' => '8c83ec74dcf685243cba3eb1e2e0a0d2a068d34be2cbfb2eee81bd6df07953e3',
-    'assets/app-core-v141.js' => '0e21c3425ed0c79f730066128fec004cb3d7f4b82363326068c3db04f547bd7b',
+    'assets/app-core-v141.js' => '28a6e13ae05b76a58c95e7f95bda45b3de42e2a749a8466bb88e1e93eb061b1f',
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
@@ -108,7 +108,8 @@ return [
     'assets/card-v18461.css' => 'afa0bc9b43d4c8da8840b4953c9f8a9d9e0a3c5349378ce74532561f21f1b74c',
     'assets/card-v18467.css' => '30c6273438476a5895e48fc0b1b55143d9646e39a72a89a2a1948ad229a5ebf3',
     'assets/card-v1870.css' => '8b9e555cd2d5ccd9e2efa4bb2fb5779bbe381c36d9bd2e2864fc8cfacd30fe15',
-    'assets/card-v1870.js' => 'e67f0fe7df5d4e5938c74432651bc8f1d0b2d0c883f32e18cfb433e0b96e4470',
+    'assets/card-v1870.js' => 'f61e688a57b92adbd2c14dc82745b352891397a04d12cd0a37c82101b364430d',
+    'assets/cards-v19250.css' => 'a7bf9aea17d220bbbd96f0186701d9cd6f17642cee6d74d5c707713c6443a374',
     'assets/check-v1749.css' => '8f0ef2788b75e4dc11d92b5223231415e5307757f156ff78cba45e81969a7633',
     'assets/check-v1749.js' => '2a71d25e904a281d58279bd0758451b94e70ebbb361bae260f534ed992ba2429',
     'assets/cols-v19150.css' => '5c4098d8735240c18e7c9f1f7ab7dfd48b873f4a4fdf8a2d339ba086c7514055',
@@ -464,7 +465,7 @@ return [
     'assets/ui-v1828.css' => 'c902616ac904160c9b77dacb0f1659020b77ec66feb8b2e16f9cc4f4210765d1',
     'assets/ui-v1828.js' => 'ed99508a1ed5ba939a51e982b38682670583013b4ff50e9fb58542f692e8127a',
     'assets/ui-v1830.css' => '64fc5ead57eced13c7a6559e35326c8f375b9e2692c8cadb825e0f60c2307abc',
-    'assets/ui-v1830.js' => '7a3386fd00d6be10c11005b806d92d056b3fe7cb449a5c72d2317af4447f8dbd',
+    'assets/ui-v1830.js' => 'e1be75a3b687f1ed48a04678509d85ced060f89a7c73990061e984dcbed346cf',
     'assets/ui-v1911.css' => '1223ef703b9b54bb99e357d3dc2a589793923f0845aa4f9e72a3eca47306e3df',
     'assets/ui-v1912.css' => '63726df1906ba7028abc898d8b2b92a6b72f1bb3e01465594cf6431eaa274817',
     'assets/ui-v1912.js' => '6f5131eb4dad2cd59445d6e2bebb5b25e8134380e478157f06da87fc243c5255',
@@ -526,7 +527,7 @@ return [
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => 'b1ef2289ffd798c11aa46f699a43744d11a8d6124b645fb0c0c25e1f8e9bb0d0',
+    'dashboard.php' => '535051abde1a96d1ddf752edc564c26d4e66cf71bb0374bb6bf6eae01e59f7f9',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',
