@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.25.0 — 2026-12-17 (Robinsoni OS: Bränd с подтверждением)
+Owner 17.12 after the franchise meeting: «акцепт на брэндбуке». Base: 19.23.0 (19.24.0 is the parallel «Tõhusus» PR; merge this one after it).
+- New auth/os-brand-v19250.php + assets/os-brand-v19250.css (linked only on ?v=brand). omanik.php: require, one POST handler, the brand view.
+- Juhataja (franchisee login) on Bränd: under the brand book «Kinnita brand book» + button «Olen tutvunud ja kinnitan» (POST action=bb-ok, CSRF).
+  After that: green «Kinnitatud · name · date». This is the only POST a Juhataja may make; every other one is still ignored.
+- Owner on Bränd: «Kinnitused N / M pitseeriat» above the brand book, one line per pizzeria: who confirmed and when, «Ootab kinnitust», or «Juhatajat pole».
+  A pizzeria counts when any Juhataja who sees it (own list, or empty list = all) confirmed.
+- Version = first 10 hex of sha256 of pp1900_brandbook() HTML: any change to the brand book asks everyone again («Brand book on muutunud»).
+- Stored in private_data/brand-ok-v19250.json (Juhataja key, name, pizzeria ids, version, time). No passwords, no customer data, nothing to peetripizza.ee.
+- Both boxes are hidden when printing the brand book. Kitchen untouched.
+
 ## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
 Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
 - The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):
