@@ -1,13 +1,23 @@
 # Changelog
 
 ## 19.18.0 — 2026-12-17 (Robinsoni OS → Tainas: vannid и кто сколько заказал)
-Owner 17.12 «Не pakki а vanni, и почему не видно кто сколько заказывал?». Base: 19.16.0 (19.17.0 is a separate PR).
+Owner 17.12 «Не pakki а vanni, и почему не видно кто сколько заказывал?». Base: 19.17.0.
 - Jahutatud dough is counted in tubs: «6 vanni», «13,3 pitsat / vann». Only jahutatud is counted (site product «jahutatud», our key «chilled»); frozen boxes and other products are no longer added to the tubs.
 - «Järgmised tarned» read only our own dough list, which is empty because kitchens order in the Peetri panel → all «—». Now «Viimased tellimused»: the last two order days (E/K/R) with what each pizzeria ordered on the Peetri site (dough-site-days, v19.4.1) plus our own list. Most tubs on top.
 - Pizzerias we cannot see (tablet not logged in to the Peetri site, no data) are one line at the bottom instead of «—» rows, and are not counted as «tellimata». «tellimata» = visible pizzerias without an order on the last order day.
 - «Kes kui palju tellis»: «6 jahutatud» → «6 vanni».
 - New: auth/os-v19180.php. Changed: omanik.php (Tainas tab only). Read only, nothing new goes to peetripizza.ee. Kitchen, LIVE, printing, dough ordering untouched.
 - Tests: new tests/api/v19180.py (9/9 locally); v19130, v19120, v1901, v19100 pass.
+## 19.17.0 — 2026-12-17 (Robinsoni OS: вчера у точек, без среднего чека и времени, волна на Käive)
+Owner 17.12 (screenshot of Täna → Pitseeriad) «уберем 1 tahvlit 2-st võrgus, и добавим чтобы видно было сколько вчера».
+- Täna, pizzeria rows: the yellow «N tahvlit M-st võrgus» chip is gone (the tablet count stays in Pitseeriad and on the pizzeria page).
+- Under today's sum and «N tell.» a small grey «eile X €» (yesterday's money of that pizzeria, always shown, also 0 €).
+Owner 17.12 «Уберем везде keskmine tsek и valmistamine! И на этой зеленой плашке маленький график для красоты волной!», «Это поднимем повыше».
+- Robinsoni OS: «Keskmine tšekk» and «Valmistamine» removed everywhere: Täna facts, Aruanne tiles, Päevade tabel column «Keskmine», Pitseeriad kõrvuti columns, Kuu aruanne A4 (tiles, Brändid and Pitseeriad columns, footnote). Excel export keeps its columns (for the accountant). Kitchen Statistika untouched.
+- Aruanne: the green «Käive» tile has a small smooth wave of money per day of the period (decoration, no numbers). New assets/os-v19170.css.
+- Aruanne: «Päevade tabel» with «Lae alla» (Kuu aruanne A4, Excel) moved up, right under «Käive päevade kaupa».
+- Files: omanik.php, auth/owner-v1869.php, assets/os-v19130.css (+1 rule), new assets/os-v19170.css. Kitchen screen, LIVE, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- Tests: tests/api/v19130.py — row expects «eile» and no «tahvlit»; Aruanne/A4 without the two tiles, wave, table order.
 
 ## 19.16.0 — 2026-12-17 (кухня: снова две колонки, отданные — вниз)
 Owner 17.12 about 19.15: «как было колонки, но переданные заказы убирать уже в 3 колонку (если их ещё не передали, то они остаются в 2 колонке)».
