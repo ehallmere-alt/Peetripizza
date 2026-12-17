@@ -1078,11 +1078,12 @@ await test('v19.22: toppings − / + without the round badge; Valmis · üle ant
  assert(r.code==='Pere Õ'&&r.fits,'«Pere Õ» cut: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.25: cards — yellow SULARAHA chip, gluten-free «S» + GLUTEENIVABA line, size chip only from 3 pizzas, note without title',async()=>{
+await test('v19.26: cards — yellow SULARAHA chip, ready-card header (number + green phone under the name), gluten-free «S» + GLUTEENIVABA line, size chip only from 3 pizzas, note without title',async()=>{
  const p=await page(browser);
  const o1={...liveOrder(1,'new'),payment:'cash',note:'Uksekell ei tööta',items:[['Margherita (large) — Põhi: gluten free',1],['Vesi',1]]};
  const o3={...liveOrder(3,'active'),payment:'card',items:[['Margherita (large) — Põhi: thin',2],['Pepperoni (small) — Põhi: thick',1]]};
- await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,o3],updated_at:Math.floor(Date.now()/1000)})}));
+ const o4={...liveOrder(4,'done'),payment:'cash',customerName:'Valmis Klient',customerPhone:'+372 5555 0000',completed:Date.now()-60000};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,o3,o4],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
  await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
  const r=await p.evaluate(()=>{const cards=[...document.querySelectorAll('#ordersPage .ordercard')];
@@ -1096,6 +1097,11 @@ await test('v19.25: cards — yellow SULARAHA chip, gluten-free «S» + GLUTEENI
  assert(r.gfB==='S'&&r.gfLine,'gluten-free chip: '+JSON.stringify(r));
  assert(!r.sizesA&&r.sizesAInDom&&r.sizesB,'size chip 1–2 hidden / 3+ shown: '+JSON.stringify(r));
  assert(r.noteTitle===0&&r.noteText,'note title still shown: '+JSON.stringify(r));
+ const h=await p.evaluate(async()=>{const c=[...document.querySelectorAll('#ordersPage .pp112-done-card')].find(x=>x.getClientRects().length&&/Valmis Klient/.test(x.textContent));if(!c)return null;
+  const n=c.querySelector('.pp112-customer'),num=c.querySelector('.pp112-card-identity .pp1834-num');const nr=n.getBoundingClientRect(),mr=num.getBoundingClientRect();
+  const icon=getComputedStyle(num,'::after');num.click();await new Promise(r=>setTimeout(r,200));
+  return {below:mr.top>=nr.bottom-2,left:Math.abs(mr.left-nr.left)<=2,icon:icon.backgroundColor,nameIcon:getComputedStyle(n,'::after').content,shown:!c.querySelector('.pp1880-phone').hidden};});
+ assert(h&&h.below&&h.left&&h.icon==='rgb(27, 122, 69)'&&(h.nameIcon==='none'||h.nameIcon==='normal')&&h.shown,'ready-card header: '+JSON.stringify(h));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.65: Uue punkti seadistus — ticks on tap and by itself, Jätka bar on the kitchen screen, no JS errors',async()=>{
