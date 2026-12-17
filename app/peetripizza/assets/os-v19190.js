@@ -1,0 +1,34 @@
+/* Peetri Pizza v19.19 — Robinsoni OS → Seaded: one section at a time (owner 17.12 «как в лучшей админке»).
+   Computer: menu left, the chosen section right (the first one if none). Phone: the menu, a tap opens the section,
+   «‹ Seaded» goes back to the menu. The address keeps #section, so old links (#kontaktid, #lisa…) open the right one.
+   Without this script every section simply shows under the menu. Nothing here talks to the server. */
+(function(){
+  'use strict';
+  var box=document.getElementById('st19');if(!box)return;
+  var wide=window.matchMedia('(min-width: 900px)');
+  var secs=Array.prototype.slice.call(box.querySelectorAll('.st19-sec'));
+  var links=Array.prototype.slice.call(box.querySelectorAll('[data-st19]'));
+  function has(id){for(var i=0;i<secs.length;i++)if(secs[i].id===id)return true;return false;}
+  function show(id){
+    if(!has(id))id='';
+    if(!id&&wide.matches&&secs.length)id=secs[0].id;
+    secs.forEach(function(s){s.classList.toggle('on',s.id===id);});
+    links.forEach(function(a){var on=a.getAttribute('data-st19')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    box.classList.toggle('has19',!!id);
+    return id;
+  }
+  function fromHash(){var h=(location.hash||'').replace('#','');return has(h)?h:'';}
+  box.classList.add('js19');
+  show(fromHash()||box.getAttribute('data-open')||'');
+  box.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('[data-st19],[data-st19-back]');if(!a)return;
+    ev.preventDefault();
+    var id=a.hasAttribute('data-st19-back')?'':a.getAttribute('data-st19');
+    show(id);
+    try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])ok=[^&]*&?/,'$1').replace(/[?&]$/,'')+(id?'#'+id:''));}catch(_){}
+    if(!wide.matches)window.scrollTo(0,Math.max(0,box.getBoundingClientRect().top+window.pageYOffset-80));
+  });
+  window.addEventListener('hashchange',function(){var h=fromHash();if(h)show(h);});
+  var onWide=function(){if(wide.matches&&!box.classList.contains('has19'))show('');};
+  if(wide.addEventListener)wide.addEventListener('change',onWide);else if(wide.addListener)wide.addListener(onWide);
+})();

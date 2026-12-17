@@ -1,0 +1,99 @@
+/* Peetri Pizza v19.19 — Robinsoni OS → Seaded: menu of sections with icons, one section at a time, same look for every form.
+   Owner 17.12 «как в лучшей админке», «Päevapakkumised отдельным пунктом, везде иконки». No animation. */
+.os93 .st19{grid-column:1/-1;display:block;width:100%;min-width:0}
+.os93 .st19 .i19{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* menu */
+.os93 .st19-nav{display:flex;flex-direction:column;background:#fff;border:1px solid #e4ebe6;border-radius:18px;padding:6px;box-shadow:var(--sh1);margin-bottom:16px}
+.os93 .st19-nav a{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:12px;color:#13261c;text-decoration:none;min-height:56px}
+.os93 .st19-nav a+a{box-shadow:0 -1px 0 #eef2ef}
+.os93 .st19-nav a.on,.os93 .st19-nav a.on+a{box-shadow:none}
+.os93 .st19-nav a:hover{background:#f4f8f5}
+.os93 .st19-nav a.on{background:#eaf4ee}
+.os93 .st19-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:#eef5f0;color:#1f7a4f;flex:none}
+.os93 .st19-nav a.on .st19-ico{background:#1f7a4f;color:#fff}
+.os93 .st19-nav .st19-out .st19-ico{background:#f7f1e4;color:#9a7330}
+.os93 .st19-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.os93 .st19-t b{font-size:15.5px;font-weight:700;line-height:1.25}
+.os93 .st19-t small{font-size:13px;color:#66756c;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os93 .st19-go{flex:none;width:8px;height:8px;border-right:2px solid #a3b0a8;border-top:2px solid #a3b0a8;transform:rotate(45deg);margin-right:6px}
+.os93 .st19-sep{display:block;height:1px;background:#e4ebe6;margin:6px 10px}
+.os93 .st19-sep+a{box-shadow:none!important}
+
+/* section */
+.os93 .st19 .st19-sec{margin:0 0 16px;padding:22px 24px;border-radius:18px}
+.os93 main .st19 .panel>.st19-head{display:flex;justify-content:flex-start;align-items:center;gap:14px;text-align:left;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid #eef2ef}
+.os93 .st19-head>div{flex:1;min-width:0}
+.os93 .st19-head .st19-ico{width:44px;height:44px;border-radius:13px}
+.os93 .st19-head .st19-ico .i19{width:22px;height:22px}
+.os93 .st19-head h2{margin:0!important;font-size:20px!important;line-height:1.25;color:#13261c}
+.os93 .st19-head p{margin:4px 0 0;font-size:14px;color:#66756c;line-height:1.4}
+.os93 .st19-back{display:none}
+.os93 .st19 .h3{font-size:15px;font-weight:750;color:#13261c;margin:0 0 10px}
+.os93 .st19 .empty{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#f5f7f6;color:#66756c;font-size:14px}
+.os93 .st19 .hint{font-size:14px;color:#66756c;line-height:1.45;margin:0 0 14px}
+.os93 .st19 .grid81{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.os93 .st19 .st19-col{min-width:0}
+
+.os93 .st19 .st19-ico .i19{width:20px!important;height:20px!important}
+.os93 .st19 .st19-head .st19-ico .i19{width:22px!important;height:22px!important}
+.os93 .st19 form .pick71{display:flex;align-items:center;gap:12px;margin:0;min-height:44px}
+.os93 .st19 form .all71{display:flex;align-items:center;gap:12px;margin:0}
+
+/* «+ Uus …» opens the form */
+.os93 .st19-add{margin-top:4px}
+.os93 .st19-add>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px dashed #b9cdbf;color:#1f7a4f;font-weight:700;font-size:14.5px;background:#fff}
+.os93 .st19-add>summary::-webkit-details-marker{display:none}
+.os93 .st19-add>summary .i19{width:18px;height:18px}
+.os93 .st19-add[open]>summary{border-style:solid;background:#eef5f0;margin-bottom:12px}
+
+/* same form look everywhere (point 4) */
+.os93 .st19 form label{display:block;font-size:13px;font-weight:650;color:#4d5d54;margin:0 0 6px}
+.os93 .st19 form label.chk,.os93 .st19 .to81 label,.os93 .st19 .pick71,.os93 .st19 .all71,.os93 .st19 .seg71 label{font-weight:500;font-size:14.5px;color:#13261c}
+.os93 .st19 form input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.os93 .st19 form select,.os93 .st19 form textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 13px;border:1px solid #d9e2dc;border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:500;color:#13261c;margin:6px 0 14px}
+.os93 .st19 form textarea{min-height:76px;resize:vertical}
+.os93 .st19 form input::placeholder,.os93 .st19 form textarea::placeholder{color:#97a39c;font-weight:400;font-size:15px}
+.os93 .st19 form input:focus,.os93 .st19 form select:focus,.os93 .st19 form textarea:focus{outline:2px solid #1f7a4f;outline-offset:0;border-color:#1f7a4f}
+.os93 .st19 form button[type=submit].primary,.os93 .st19 form button.primary{min-height:46px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:700}
+.os93 .st19 .f81 label[for],.os93 .st19 .j93form label[for]{margin-bottom:0}
+.os93 .st19 .row90{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.os93 .st19 .row90 label{margin:0}
+.os93 .st19 .row90+.row90 label{font-size:0;margin-top:-8px}
+.os93 .st19 .row90+.row90 label input{font-size:15px}
+.os93 .st19 .f90>button{margin-top:4px}
+.os93 .st19 .j93form{max-width:460px}
+
+/* Juhatajad: «Lisa juhataja» first, then the list (point 3) */
+.os93 .st19 #juhatajad>.j93add{margin:0 0 16px}
+.os93 .st19 #juhatajad>.j93add>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#1f7a4f;color:#fff;font-weight:700;font-size:14.5px}
+.os93 .st19 #juhatajad>.j93add>summary::-webkit-details-marker{display:none}
+.os93 .st19 #juhatajad>.j93add>summary::before{content:"+";font-size:20px;line-height:1;margin-right:8px;font-weight:600}
+.os93 .st19 #juhatajad>.j93add[open]>summary{background:#eef5f0;color:#1f7a4f;margin-bottom:14px}
+
+/* Seadmed */
+.os93 .st19 #seadmed .bigline{margin:0 0 12px}
+.os93 .st19 #seadmed .sys{margin-top:14px}
+
+/* the video page: back to Seaded */
+.os93 .st19-backlink{grid-column:1/-1;margin:0 0 10px}
+.os93 .st19-backlink a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid #e4ebe6;color:#1f7a4f;font-weight:700;text-decoration:none;font-size:14.5px}
+
+/* with the script: one section at a time */
+.os93 .st19.js19 .st19-sec{display:none}
+.os93 .st19.js19 .st19-sec.on{display:block}
+
+/* computer: menu left, section right */
+@media (min-width:900px){
+ .os93 .st19{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+ .os93 .st19-nav{position:sticky;top:16px;margin:0}
+ .os93 .st19.js19 .st19-sec.on{margin:0}
+}
+/* phone: the menu, or one section with «‹ Seaded» */
+@media (max-width:899px){
+ .os93 .st19.js19.has19 .st19-nav{display:none}
+ .os93 .st19.js19:not(.has19) .st19-body{display:none}
+ .os93 .st19.js19 .st19-back{display:inline-flex;align-items:center;position:absolute;top:-2px;left:0;min-height:36px;color:#1f7a4f;font-weight:700;font-size:14.5px;text-decoration:none}
+ .os93 main .st19.js19 .panel>.st19-head{position:relative;padding-top:42px}
+ .os93 .st19 .st19-sec{padding:18px 16px}
+ .os93 .st19 .grid81{grid-template-columns:1fr;gap:22px}
+}
