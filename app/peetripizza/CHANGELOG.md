@@ -1,5 +1,20 @@
 # Changelog
 
+## 19.32.0 — 2026-12-17 (кухня: отключённое на сайте видно — «Kodulehel otsas» наверху Tooted, «N otsas» в меню)
+Owner 17.12: «Проверь все отключённые начинки! И чтобы их было видно!» → picked 2, 3, 4, 5 of the pack («Да»). Base: 19.31.0. Main kitchen screen untouched.
+- 2: Tooted → «Kodulehel otsas · klient ei saa tellida» moves to the top of the page and is open (was at the bottom, folded). Red title and left stripe,
+  «N otsas · Peida ▴» folds it; the fold is remembered on the device (`pp19320-missing-shut`). A long list scrolls inside (max ~3 rows of chips).
+  Changed in `assets/ops-v1739.js` and the same lines in `app-b-v1767.js` (bundle-drift PASS).
+- 3: side menu: red «N otsas» on Tooted (what this kitchen marked Otsas), same look as the tabs' «N otsas». Gone when nothing is Otsas.
+- 4: `api/site-status.php`: a topping/product switched off on the site whose name is not in the catalog cache yet was hidden for up to an hour.
+  Now the catalog is read again at once, at most once per 5 min (a failed try counts too: `site-catalog-v1842.json.try`). Read-only GET, as before.
+  Robinsoni OS uses the same catalog file, so names appear there sooner too.
+- 5: an Otsas tile the customer can still order on peetripizza.ee says «Ainult tahvlis · klient saab tellida»: pizzas (the site has no switch per pizza),
+  and toppings / drinks while the switch `otsas` is off or the site did not take it. Not shown on what the site really has off. Not shown until the site list is read.
+- New: `assets/otsas-v19320.{js,css}`. Nothing new is written to peetripizza.ee. No blinking. LIVE, cards, ticket, Valmis copies untouched.
+- Found, not changed: products switched off on the site by someone else (not this kitchen) stay out of the Tooted lists (18.41 «у нас нету колы»); they are in «Kodulehel otsas».
+- Tests: new `tests/api/v19320.py` (6 checks), browser test «v19.32». Not checked on the real site.
+
 ## 19.31.0 — 2026-12-17 (SMS клиенту: «kinnitatud» со ссылкой на статус, «valmis», отметка «✓ SMS» на кухне)
 Owner 17.12: «надо придумать как клиенту будет приходить что заказ готов», then «Viber, WhatsApp и Telegram сразу нет», «Го». Base: 19.30.0. (Built as 19.29.0, renumbered after 19.29 Näidised and 19.30 cards.)
 SMS module 18.75 (Messente) reused; nothing new is written to peetripizza.ee. Everything stays behind the per-pizzeria switch `notify` (OFF).

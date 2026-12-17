@@ -99,8 +99,9 @@ check('month count = 5 SMS, by pizzeria',mj=={'sms':5,'by':{'65':5}},out)
 # (8) kitchen mark
 k={};c,html,_=req(k,'');req(k,'',{'csrf':csrf(html),'pizzeria_id':'65','password':'right-pass'})
 c,html,_=req(k,'dashboard.php')
-check('dashboard loads the mark layer (19.31)','assets/notify-v1929.js?v=19.31.0' in html and 'assets/notify-v1929.css?v=19.31.0' in html and 'content="19.31.0"' in html,'')
-check('mark layer is after the HTML comment',html.index('notify-v1929.js')>html.rindex('-->'),'')
+check('dashboard loads the mark layer (19.31)','assets/notify-v1929.js?v=19.31.0' in html and 'assets/notify-v1929.css?v=19.31.0' in html,'')
+# 19.32: a later layer adds its own short comment after this one, so «not inside a comment» is checked directly
+_i=html.index('notify-v1929.js');check('mark layer is not inside an HTML comment',html.rfind('-->',0,_i)>html.rfind('<!--',0,_i),'')
 c,txt,_=req({},'api/notify-state-v1929.php');check('notify-state: no login → 401',c==401,(c,txt))
 c,txt,_=req(k,'api/notify-state-v1929.php');j=json.loads(txt)
 check('notify-state: Valmis SMS of the kaasa order is «sent», kuller has none',c==200 and j['on'] and j['ready']=={LIVE:'sent'},txt)

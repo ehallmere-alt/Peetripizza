@@ -4,7 +4,8 @@ declare(strict_types=1);
  * Peetri Pizza v17.6 — what the customer website shows for THIS pizzeria (read-only).
  * Wait time, "temporarily closed", today's opening hours and products/toppings marked as missing.
  * GET only. Never writes to peetripizza.ee. websocket_key and other secrets are never passed on.
- * Cached per pizzeria: status 60 s, product names 1 h (private_data, not web-accessible).
+ * Cached per pizzeria: status 60 s, product names 1 h (private_data, not web-accessible);
+ * v19.32: names read again at once (max every 5 min) when a missing id has no name yet.
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
 pp_require_login();
@@ -89,7 +90,7 @@ function pp1740_collect(mixed $v,array &$out,int $depth=0): void {
 }
 $catFile=$dir.'/site-catalog-v1842.json'; // v18.42: new file, so the old catalog without topping names is not used for another hour
 if(is_file($catFile)){$c=json_decode((string)@file_get_contents($catFile),true);if(is_array($c)&&empty($c['toppings'])&&empty($c['products'])&&time()-(int)($c['_at']??0)>300)@unlink($catFile);}
-$catalog=pp176_cache($catFile,3600,static function()use($token):?array{
+$pp19320_fetch=static function()use($token):?array{
     $out=['toppings'=>[],'products'=>[],'_shape'=>[]];$any=false;
     foreach(['toppings'=>'toppings','products'=>'simple-products'] as $key=>$path){
         $j=pp176_get($path,$token);if(!is_array($j)){$out['_shape'][$key]='no answer';continue;}$any=true;
@@ -97,7 +98,15 @@ $catalog=pp176_cache($catFile,3600,static function()use($token):?array{
         $names=[];pp1740_collect($j,$names);$out[$key]=$names;
     }
     return $any?$out:null;
-});
+};
+$catalog=pp176_cache($catFile,3600,$pp19320_fetch);
+// v19.32 owner «проверь все отключённые начинки, чтобы их было видно»: a topping/product switched off on the site
+// whose name is not in the catalog yet (added after the last read) is not hidden for up to an hour any more —
+// the catalog is read again at once, at most once every 5 minutes (shared file, all pizzerias).
+$pp19320_unknown=false;
+foreach(['toppings','products'] as $pp19320_k)foreach(($status[$pp19320_k]??[]) as $pp19320_i)if(($catalog[$pp19320_k][(string)$pp19320_i]??'')===''){$pp19320_unknown=true;break 2;}
+$pp19320_try=$catFile.'.try'; // a failed read must not be retried on every request either
+if($pp19320_unknown&&time()-(int)($catalog['_at']??0)>=300&&time()-(int)@filemtime($pp19320_try)>=300){@touch($pp19320_try);$catalog=pp176_cache($catFile,0,$pp19320_fetch);}
 if(($_GET['debug']??'')==='names'){ // logged-in kitchen only: shape of the catalog answers, no secrets
     pp176_reply(200,['ok'=>true,'shape'=>$catalog['_shape']??null,'toppings'=>count($catalog['toppings']??[]),'products'=>count($catalog['products']??[]),'stale'=>!empty($catalog['_stale'])]);
 }
