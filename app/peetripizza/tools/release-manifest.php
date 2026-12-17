@@ -542,8 +542,6 @@ return [
     'site-sync-v1833.php' => '5525b2adb94c7ed9a718640bce5d140da5bfad2732c22819eb538ff5a3a1ee54',
     'sw.js' => 'ba49289835cc3c2a8640b4ed42fc91c735a3160b2362709b082bbe24c1ba941a',
     'tools/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
-    'tools/__pycache__/bundle-drift.cpython-313.pyc' => '65c820f0dbe78dafe79cded2a2f6dd411e2fb07ae8ef1567cb90bfe21ecaa6f4',
-    'tools/__pycache__/source-audit.cpython-313.pyc' => '5a9a6552960a3a4369d370586a88afb4ac96c309e5db4f17e7f99e58a131a968',
     'tools/bundle-drift.py' => '75086bc9070137644cf838d9c8255078a126b831a9e157268e8b7aa269d8d9cc',
     'tools/deploy.sh' => '617f61846beff2346ea481b4212ce3b9d3ed5926dbbc4bfe4a40307da707ef95',
     'tools/diag.php' => '28b23f48ecc0fd312af2683620fac920d895f9a6c7c615a6f1c35d7aeb83fb67',
