@@ -19,10 +19,10 @@ function pp1843_dir(): string {return dirname(__DIR__).'/private_data';}
 function pp1843_switches(int $loc): array {
     $f=pp1843_dir().'/official-switch-v1843-'.$loc.'.json';
     $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
-    return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true,'wait'=>is_array($j)&&($j['wait']??false)===true,'status'=>is_array($j)&&($j['status']??false)===true,'wolt'=>is_array($j)&&($j['wolt']??false)===true,'notify'=>is_array($j)&&($j['notify']??false)===true,'pause'=>is_array($j)&&($j['pause']??false)===true,'otsas'=>is_array($j)&&($j['otsas']??false)===true];
+    return ['dough'=>is_array($j)&&($j['dough']??false)===true,'bonus'=>is_array($j)&&($j['bonus']??false)===true,'wait'=>is_array($j)&&($j['wait']??false)===true,'status'=>is_array($j)&&($j['status']??false)===true,'wolt'=>is_array($j)&&($j['wolt']??false)===true,'notify'=>is_array($j)&&($j['notify']??false)===true,'pause'=>is_array($j)&&($j['pause']??false)===true,'otsas'=>is_array($j)&&($j['otsas']??false)===true,'reopen'=>is_array($j)&&($j['reopen']??false)===true]; // v19.24: 'reopen' = Ava ise 15 min pärast
 }
 function pp1843_set_switch(int $loc,string $what,bool $on): bool {
-    if($loc<1||!in_array($what,['dough','bonus','wait','status','wolt','notify','pause','otsas'],true))return false;
+    if($loc<1||!in_array($what,['dough','bonus','wait','status','wolt','notify','pause','otsas','reopen'],true))return false;
     $dir=pp1843_dir();
     if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $lock=@fopen($dir.'/official-switch-v1843-'.$loc.'.lock','c');

@@ -33,6 +33,8 @@ $schedNow=$want==='closed'?'closed':'open';
 $ov=pp1970_get($id);$ovw=pp1970_want($ov,time());
 if($ovw==='closed')$want='closed';
 $sw=pp1843_switches($id);
+// v19.24 «Ava ise 15 min pärast» (switch 'reopen', OFF by default): reopen what the pizzeria closed by itself. Never breaks the tick.
+if($sw['reopen']&&$want!=='closed'){try{require_once dirname(__DIR__).'/auth/os-tohusus-v19240.php';pp19240_reopen($id,$token);}catch(Throwable $e){}}
 if(!$sw['pause'])pp1898_reply(200,['ok'=>true,'want'=>$want,'active'=>false]);
 
 $dir=pp1898_dir();

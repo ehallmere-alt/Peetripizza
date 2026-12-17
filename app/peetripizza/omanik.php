@@ -113,6 +113,7 @@ const PP1861_SWITCHES=[
  'dough'=>['Taigen Peetrile','Taignatellimus läheb ka Peetri Pizza süsteemi, mitte ainult meie nimekirja.'],
  'bonus'=>['Boonused','Kliendi QR ja pitsatükid töötavad päriselt Peetri Pizza boonussüsteemis.'],
  'pause'=>['Pitseeria kodulehel sisse/välja','Robinsoni OS paneb pitseeria kodulehel kinni või avab (Pitseeriad → Pane kinni, Lahtiolekuaeg). Köök näeb ainult olekut ega saa ise kinni panna. Kinni ajal ei saa kliendid tellida ja köögi päises on „Kodulehel KINNI”.'],
+ 'reopen'=>['Ava ise 15 min pärast','Kui pitseeria on lahtiolekuajal kodulehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg (näiteks Peetri paneelist), avab köögi tahvel selle 15 minuti pärast ise uuesti.'],
  'otsas'=>['Otsas kodulehele','Kui köök märgib Tooted lehel lisandi, dipi või joogi „Otsas”, ei saa klient seda kodulehel tellida. „Saadaval” lubab jälle.'],
  'notify'=>['SMS kliendile','„Võta vastu” ja „Valmis” saadavad kliendile SMS-i: kinnitatud + kellaaeg, siis valmis. Töötab ka siis, kui kliendil on Peetri leht kinni. SMS maksab (vt „SMS kliendile” allpool).'],
 ];
@@ -682,20 +683,21 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     $r24=pp19240_point((int)$id,(array)($sr24[(string)$id]['hours']??[]),$perPt[$id][0]??[],$st24,$to,$nowT);
     if($r24['work']>0||$r24['n']>0)$T24[$id]=$r24;}
    uasort($T24,static fn($a,$b)=>[$b['mh']===null?-1:$b['mh'],$a['pct']??0]<=>[$a['mh']===null?-1:$a['mh'],$b['pct']??0]);
-   $L24=pp19240_latest(array_keys($pts),$from,$to,$nowT,15); ?>
+   $L24=pp19240_latest(array_keys($pts),$from,$to,$nowT,15);$K24=false;foreach($T24 as $r)if($r['kuller']>=1)$K24=true; // «Kuller väljas» only when it happened ?>
   <?php if($T24): ?>
   <section class="panel wide t24" id="tohusus">
    <header><h2><?= pp1895_ico('rank') ?>Tõhusus</h2><p><?= $e($plabel) ?>. Lahtiolekuaja järgi peetripizza.ee lehel.</p></header>
-   <table class="t24t"><thead><tr><th>#</th><th>Pitseeria</th><th>Lahti</th><th>Ise kinni</th><th>Tell. tunnis</th><th>€ tunnis</th></tr></thead><tbody>
+   <table class="t24t"><thead><tr><th>#</th><th>Pitseeria</th><th>Lahti</th><th>Ise kinni</th><?php if($K24): ?><th>Kuller väljas</th><?php endif; ?><th>Tell. tunnis</th><th>€ tunnis</th></tr></thead><tbody>
    <?php $i24=0;foreach($T24 as $id=>$r): $i24++; ?><tr<?= $r['ise']>=1?' class="ise24"':'' ?>>
     <td class="n24" data-l="#"><?= $i24 ?></td>
     <th scope="row"><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></th>
     <td data-l="Lahti"><?= $r['work']>0?$e(pp19240_min($r['work'])):'—' ?></td>
     <td data-l="Ise kinni"><?php if(!$r['seen']): ?><span class="muted">—</span><?php elseif($r['ise']<1): ?>0<?php else: ?><b><?= $e(pp19240_min($r['ise'])) ?></b> <small><?= $e(number_format((float)$r['pct'],1,',','')) ?>% · <?= (int)$r['n_ise'] ?>×</small><?php endif; ?></td>
+    <?php if($K24): ?><td data-l="Kuller väljas"><?= $r['kuller']>=1?$e(pp19240_min($r['kuller'])):'0' ?></td><?php endif; ?>
     <td data-l="Tell. tunnis"><?= $r['nh']!==null?$e(number_format($r['nh'],1,',','')):'—' ?></td>
     <td data-l="€ tunnis"><?= $r['mh']!==null?$e(pp1881_eur0((int)round($r['mh']))):'—' ?></td>
    </tr><?php endforeach; ?></tbody></table>
-   <p class="hint t24h">„Ise kinni” = pitseeria oli lahtiolekuajal peetripizza.ee lehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg. Tunnid ja eurod on lahtioleku tundide kohta.</p>
+   <p class="hint t24h">„Ise kinni” = pitseeria oli lahtiolekuajal peetripizza.ee lehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg.<?= $K24?' „Kuller väljas” = kodulehel oli kuller lahtiolekuajal välja lülitatud.':'' ?> Tunnid ja eurod on lahtioleku tundide kohta.</p>
    <?php if($L24): ?>
    <details class="t24l" id="kinni24"<?= isset($_GET['k24'])?' open':'' ?>><summary>Kinni panemised <span><?= count($L24) ?></span></summary>
     <ul><?php foreach($L24 as $c): $a24=(new DateTimeImmutable('@'.intdiv($c['a'],1000)))->setTimezone($tz);$b24=(new DateTimeImmutable('@'.intdiv($c['b'],1000)))->setTimezone($tz); ?>

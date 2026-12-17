@@ -15,7 +15,7 @@ html body.os93 .t24 .t24l li{display:grid;grid-template-columns:minmax(0,1fr) au
 html body.os93 .t24 .t24l li>b{text-align:right;font-variant-numeric:tabular-nums}
 html body.os93 .t24 .t24l li>small{color:#8a978f;font-size:12.5px}
 html body.os93 .t24 .t24l li>.by24{grid-column:2;grid-row:2;text-align:right;font-size:12.5px;color:#8a978f}
-html body.os93 .t24 .t24l li.by-ise>.by24{color:#9a5a00;font-weight:700}
+html body.os93 .t24 .t24l li.by-ise>.by24,html body.os93 .t24 .t24l li.by-kuller>.by24{color:#9a5a00;font-weight:700}
 @media (max-width:640px){
  html body.os93 .t24 .t24t thead{display:none}
  html body.os93 .t24 .t24t tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;padding:9px 0;border-top:1px solid #eef2ee}
@@ -23,5 +23,5 @@ html body.os93 .t24 .t24l li.by-ise>.by24{color:#9a5a00;font-weight:700}
  html body.os93 .t24 .t24t th[scope="row"]{grid-column:2/-1}
  html body.os93 .t24 .t24t td[data-l]:not(.n24){grid-column:2/-1;display:flex;justify-content:space-between;font-size:13.5px}
  html body.os93 .t24 .t24t td[data-l]:not(.n24)::before{content:attr(data-l);color:#8a978f}
- html body.os93 .t24 .t24t .n24{grid-row:1/span 5}
+ html body.os93 .t24 .t24t .n24{grid-row:1/span 6}
 }

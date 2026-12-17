@@ -12,8 +12,16 @@ Owner 17.12 «Запрет на выключение состояние точк
 - (5) Robinsoni OS → Aruanne → new «Tõhusus» (after Tühistatud): per pizzeria for the chosen period — Lahti (opening-hours time minus OS/schedule closings),
   Ise kinni (minutes, % and times), Tell. tunnis, € tunnis; ranked by € tunnis. Under it «Kinni panemised» — last 15 closings (pizzeria, time, length, who).
   Hours count from the pizzeria's first order day. No preparation time and no average check (owner 17.12 removed them from OS). New assets/os-tohusus-v19240.css.
-- Nothing new is written to peetripizza.ee. No customer data. Kitchen main screen, LIVE, Valmis/Üle antud, printing, dough untouched.
-- Tests: new tests/api/v19240.py; tests/browser/run-tests.js — Ooteaeg window shows the state without a switch.
+Owner 17.12 «Да и да» (workers know the Peetri password; they also switch delivery off):
+- (3) New site switch «Ava ise 15 min pärast» ('reopen', per pizzeria, OFF by default; Robinsoni OS → Pitseeriad → Seaded → lülitid, copied with the others).
+  The tablet's minute tick (api/schedule-v1898.php → pp19240_reopen) sends PUT /api/pizzeria {"is_temporarily_closed":false} when a closing by
+  «Pitseeria ise» is 15 min old inside opening hours and the last site reading is fresh (< 3 min). Never for Robinsoni OS / Lahtiolekuaeg closings.
+  At most one try per 5 min (private_data/reopen-v19240-<id>.json). Site journal action 'reopen', Muudatused «Avatud ise (15 min kinni)».
+  Not tested on the live site yet — first test together with the owner.
+- Delivery: api/site-status.php also records delivery_available=false inside opening hours (only where delivery was on in the last 14 days).
+  Tõhusus shows «Kuller väljas» (column only when it happened); Kinni panemised lists those lines too. Delivery is not switched back on by us.
+- Only the new 'reopen' switch writes to peetripizza.ee (OFF by default). No customer data. Kitchen main screen, LIVE, Valmis/Üle antud, printing, dough untouched.
+- Tests: new tests/api/v19240.py (22 checks); tests/browser/run-tests.js — Ooteaeg window shows the state without a switch.
 ## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
 Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
 - The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):
