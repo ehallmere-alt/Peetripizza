@@ -154,7 +154,7 @@ const PP1861_SWITCHES=[
  'pause'=>['Pitseeria kodulehel sisse/välja','Robinsoni OS paneb pitseeria kodulehel kinni või avab (Pitseeriad → Pane kinni, Lahtiolekuaeg). Köök näeb ainult olekut ega saa ise kinni panna. Kinni ajal ei saa kliendid tellida ja köögi päises on „Kodulehel KINNI”.'],
  'reopen'=>['Ava ise 15 min pärast','Kui pitseeria on lahtiolekuajal kodulehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg (näiteks Peetri paneelist), avab köögi tahvel selle 15 minuti pärast ise uuesti.'],
  'otsas'=>['Otsas kodulehele','Kui köök märgib Tooted lehel lisandi, dipi või joogi „Otsas”, ei saa klient seda kodulehel tellida. „Saadaval” lubab jälle.'],
- 'notify'=>['SMS kliendile','„Võta vastu” ja „Valmis” saadavad kliendile SMS-i: kinnitatud + kellaaeg, siis valmis. Töötab ka siis, kui kliendil on Peetri leht kinni. SMS maksab (vt „SMS kliendile” allpool).'],
+ 'notify'=>['SMS kliendile','„Võta vastu” saadab kliendile SMS-i: kinnitatud, valmib umbes kell … ja link, kus näeb olekut. „Valmis” saadab: tellimus on valmis. Kulleriga tellimusel ainult kinnitus. SMS maksab (Seaded → SMS kliendile).'],
 ];
 // v19.7 (owner 15.12 «Pitseeriad … сделать полезным»): per-pizzeria settings live in Pitseeriad now. Their forms carry
 // back=kohad, so every old handler below (switch, brand, rename, hide, sched-save, copy-switches) returns to that pizzeria there.
@@ -227,7 +227,8 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['sms-save','sms-test']
         if($pw!=='')$s['sms_pass']=substr($pw,0,200);
         if(!empty($_POST['sms_clear'])){$s['sms_user']='';$s['sms_pass']='';}
         $s['sender']=substr(preg_replace('/[^A-Za-z0-9 ._-]/','',(string)($_POST['sender']??''))??'',0,11);
-        $s['accept']=!empty($_POST['accept']);$s['ready']=!empty($_POST['ready']);
+        $s['accept']=!empty($_POST['accept']);$s['ready']=!empty($_POST['ready']);$s['link']=!empty($_POST['link']);
+        $pr=trim((string)($_POST['price']??''));$s['price']=$pr===''||pp1929_price($pr)===null?'':str_replace(',','.',$pr); // v19.29
         $tp=trim((string)($_POST['test_phone']??''));
         if($tp!==''&&pp1875_phone($tp)===null){$code='smsnum';}
         else{$s['test_phone']=$tp===''?'':(string)pp1875_phone($tp);
@@ -1127,7 +1128,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     </section>
 
     <details class="b70 set70 set b-<?= $e(pp1848_brand($id)) ?>" id="s70<?= (int)$id ?>"><summary><h3>Seaded</h3><span>bränd, lülitid, lahtiolekuaeg, nimi</span></summary>
-     <?php $l=$conf70[$id];$br=pp1848_brand($id);$SW92=PP1861_SWITCHES;if(!$sw['notify'])unset($SW92['notify']);$hid=$hid70;$conf=$conf70;$site_names=$siteNames70;$siteRows98=$site70;$smsS=$smsS70;
+     <?php $l=$conf70[$id];$br=pp1848_brand($id);$SW92=PP1861_SWITCHES; /* v19.29: «SMS kliendile» shown again (owner 17.12 «го») */$hid=$hid70;$conf=$conf70;$site_names=$siteNames70;$siteRows98=$site70;$smsS=$smsS70;
       require __DIR__.'/auth/os-point-v1970.inc.php'; ?>
      <form method="post" class="msg70 ph70"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="phone"><label>Köögi telefon<input name="phone" maxlength="20" inputmode="tel" value="<?= $e($phones70[$id]??'') ?>" placeholder="<?= $e((string)($sr['phone']??'')!==''?(string)$sr['phone']:'+372') ?>"></label><button type="submit">Salvesta</button></form>
      <?php $mu19p=pp19100_read($id,12); if($mu19p): // v19.10 (1): this pizzeria's last changes ?>
@@ -1267,7 +1268,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     'juhatajad'=>['users','Juhatajad',$M93?count($M93).' '.(count($M93)===1?'juhataja':'juhatajat'):'juhatajaid pole'],
     'lisa'=>['store','Lisa pitseeriad',count($conf).' lisatud'.($free?' · '.count($free).' veel':'')],
    ];
-   if($onCount>0)$sec19['sms']=['sms','SMS kliendile','sees '.$onCount.' / '.count($conf)];
+   $mon29=pp1929_month();$price29=pp1929_price($smsS['price']); // v19.29: always in the menu, with this month's count
+   $sec19['sms']=['sms','SMS kliendile',$onCount>0?'sees '.$onCount.' / '.count($conf).' · see kuu '.$mon29['sms'].' SMS':'väljas'];
    $sec19['seadmed']=['device','Seadmed',count($devs).' '.(count($devs)===1?'seade':'seadet').' meeles'];
    $head19=static fn(string $k,string $p):string=>'<header class="st19-head"><a class="st19-back" href="?v=pitseeriad" data-st19-back>‹ Seaded</a><span class="st19-ico">'.pp19190_ico($sec19[$k][0]).'</span><div><h2>'.$sec19[$k][1].'</h2><p>'.$p.'</p></div></header>'; ?>
   <div class="st19<?= $open19!==''?' has19':'' ?>" id="st19" data-open="<?= $e($open19) ?>">
@@ -1367,14 +1369,15 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php endif; ?>
   </section>
 
-  <?php if($onCount>0): // v18.92: «SMS kliendile» only while some pizzeria still has it on ?>
+  <?php // v19.29: always shown (v18.92 hid it while every pizzeria had it off) ?>
   <section class="panel wide sms75 st19-sec<?= $open19==='sms'?' on':'' ?>" id="sms">
    <?= $head19('sms','Klient saab SMS-i, kui tellimus on kinnitatud ja kui see on valmis.') ?>
-   <p class="hint">Klient saab telefoni: „tellimus on kinnitatud, valmib umbes kell 19:40” ja siis „tellimus on valmis”. Töötab ka siis, kui Peetri leht on kinni. Kulleriga tellimusel ainult kinnitus (kuller/Wolt teatab ise). Iga samm läheb kliendile üks kord.</p>
+   <p class="hint">„Võta vastu”: kinnitatud + kellaaeg + link olekule. „Valmis”: tellimus on valmis (kulleriga tellimusel ei saadeta). Köögis valmis kaardil „✓ SMS”. Sisse lülitad iga pitseeria juures.</p>
    <dl class="sys">
     <div><dt>SMS konto</dt><dd><?= pp1875_sms_ready($smsS)?'Messente, seadistatud':'seadistamata' ?></dd></div>
     <div><dt>Sees</dt><dd><?= $onCount ?> / <?= count($conf) ?> pitseeriat</dd></div>
-    <div><dt>Hind</dt><dd>Messente u 4–6 senti SMS, 2 SMS-i tellimuse kohta</dd></div>
+    <div><dt>See kuu</dt><dd><?= $mon29['sms'] ?> SMS<?= $price29!==null?' · umbes '.$e(number_format($mon29['sms']*$price29,2,',',' ')).' €':'' ?></dd></div>
+    <?php if(count($mon29['by'])>1): ?><div><dt>Pitseeriati</dt><dd><?= $e(implode(' · ',array_map(static fn($k,$v)=>$nameOf($k).' '.$v,array_keys($mon29['by']),$mon29['by']))) ?></dd></div><?php endif; ?>
     <?php if($seen): ?><div><dt>Viimased <?= count($seen) ?> sammu</dt><dd>telefon olemas <?= $seenPh ?>, e-post olemas <?= $seenEm ?></dd></div><?php endif; ?>
    </dl>
    <details class="act"<?= pp1875_sms_ready($smsS)?'':' open' ?>><summary>Seaded</summary>
@@ -1386,6 +1389,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      <label>Proovinumber<input name="test_phone" inputmode="tel" maxlength="20" placeholder="tühi = kõik kliendid" value="<?= $e($smsS['test_phone']) ?>"><small>Kui täidetud, saab SMS-i AINULT see number (sinu oma tellimus). Teised jäetakse vahele.</small></label>
      <label class="chk"><input type="checkbox" name="accept" value="1"<?= $smsS['accept']?' checked':'' ?>> „Võta vastu”: kinnitatud + kellaaeg</label>
      <label class="chk"><input type="checkbox" name="ready" value="1"<?= $smsS['ready']?' checked':'' ?>> „Valmis”: tellimus on valmis</label>
+     <label class="chk"><input type="checkbox" name="link" value="1"<?= $smsS['link']?' checked':'' ?>> Kinnituse SMS-is link, kus klient näeb olekut</label>
+     <label>Ühe SMS-i hind, € (Messente arvelt)<input name="price" inputmode="decimal" maxlength="8" placeholder="0,05" value="<?= $e(str_replace('.',',',$smsS['price'])) ?>"><small>Ainult kuu summa jaoks.</small></label>
      <label class="chk"><input type="checkbox" name="email_on" value="1"<?= $smsS['email_on']?' checked':'' ?>> E-kiri (tasuta), kui telefoni pole ja tellimusel on e-post</label>
      <label>E-kirja saatja aadress<input name="email_from" type="email" maxlength="120" placeholder="tellimus@…" value="<?= $e($smsS['email_from']) ?>"></label>
      <?php if(pp1875_sms_ready($smsS)): ?><label class="chk"><input type="checkbox" name="sms_clear" value="1"> Kustuta SMS konto</label><?php endif; ?>
@@ -1402,7 +1407,6 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <?php endforeach; ?></ul>
    <?php endif; ?>
   </section>
-  <?php endif; ?>
 
   <section class="panel wide st19-sec<?= $open19==='seadmed'?' on':'' ?>" id="seadmed">
    <?= $head19('seadmed','Telefonid, kus Robinsoni OS avaneb ilma paroolita (30 päeva).') ?>

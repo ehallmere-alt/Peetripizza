@@ -1,5 +1,22 @@
 # Changelog
 
+## 19.29.0 — 2026-12-17 (SMS клиенту: «kinnitatud» со ссылкой на статус, «valmis», отметка «✓ SMS» на кухне)
+Owner 17.12: «надо придумать как клиенту будет приходить что заказ готов», then «Viber, WhatsApp и Telegram сразу нет», «Го». Base: 19.28.0.
+SMS module 18.75 (Messente) reused; nothing new is written to peetripizza.ee. Everything stays behind the per-pizzeria switch `notify` (OFF).
+- «Võta vastu» SMS of a kaasa order: «Peetri Pizza: tellimus #… on kinnitatud. Valmib umbes kell 19:50. Vaata: https://…/t.php?t=47.Ab3dE9xYz1k2».
+  The link replaces «Anname teada, kui on valmis.»; if the text would be over 160 GSM letters, the SMS goes without the link (always one SMS).
+  Short token (point id + 12 letters, ~71 bits, 24 h) stored as a hash in the old share-link store (`tracking-links-<id>.json`).
+- New `t.php` + `assets/tellimus-v1929.{js,css}`: number, «Valmistame · valmib umbes kell …» → «Tellimus on valmis! Ootame sind.» → «Head isu!».
+  Peetri green / Pappa red by the point's brand. No name, no phone. Strict CSP, no-store, noindex. Polls `api/track-status.php` every 15 s while open.
+- `api/track-status.php` accepts the short token and returns number, brand and ready time for SMS links only.
+- Kitchen: `assets/notify-v1929.{js,css}` + `api/notify-state-v1929.php` (login): «✓ SMS» / «SMS ei läinud» under VALMIS on the ready cards
+  (#pp1711-pickup copies). Only while the point has SMS on. By kitchen order id only. No animation. Hidden on handed-over cards.
+- Robinsoni OS: switch «SMS kliendile» shown again under each pizzeria; Seaded → «SMS kliendile» always in the menu («väljas» / «sees N / M · see kuu N SMS»).
+  New: «See kuu: N SMS · umbes X €» (price per SMS typed by the owner), checkbox «link in the SMS», per-pizzeria line when more than one sends.
+  Month count = SMS parts that went out (`private_data/notify-count-v1929.json`, 13 months).
+- `official-status-gateway-v1768.php` passes the kitchen order id to the SMS step (one argument more, nothing else changed).
+- Tests: new `tests/api/v19290.py` (37 checks, mock Messente in `upstream-v1844.php`), browser test «v19.29 ✓ SMS». Not checked against real Messente.
+
 ## 19.28.0 — 2026-12-17 (Robinsoni OS: вкладка «Frantsiis» — Koolitus, Lepingud, Partnerid, Pakkumised)
 Owner 17.12: «всё для франшиз-партнёров: брендбук, обучение работников, предложения от партнёров, договоры (до какого числа), партнёры Nõo, Pepsi, Balbino», «Da» to all six. Base: 19.27.0.
 - New auth/os-franchise-v19280.php + assets/os-franchise-v19280.css (every OS page: it also hides the tab on the phone, where it is in «Veel»).

@@ -9,7 +9,8 @@ header('Access-Control-Allow-Origin: none');
 function trackReply(int $status,array $payload): never {http_response_code($status);echo json_encode($payload,JSON_UNESCAPED_UNICODE);exit;}
 if(($_SERVER['REQUEST_METHOD']??'GET')!=='GET')trackReply(405,['ok'=>false,'error'=>'method_not_allowed']);
 $token=$_GET['t']??'';
-if(!is_string($token)||strlen($token)>75||!preg_match('/^([1-9][0-9]{0,6})\.([a-f0-9]{64})$/D',$token,$m))trackReply(404,['ok'=>false,'error'=>'not_found']);
+// v19.29: also the short SMS link (12 letters, made by auth/notify-v1875.php pp1929_make_link)
+if(!is_string($token)||strlen($token)>75||!preg_match('/^([1-9][0-9]{0,6})\.([a-f0-9]{64}|[A-HJ-NP-Za-km-z2-9]{12})$/D',$token,$m))trackReply(404,['ok'=>false,'error'=>'not_found']);
 $tenant=(int)$m[1];$hash=hash('sha256',$token);
 // Do not create per-tenant lock files for arbitrary unauthenticated guesses.
 if(!is_file(dirname(__DIR__).'/private_data/tracking-links-'.$tenant.'.json'))trackReply(404,['ok'=>false,'error'=>'not_found']);
@@ -36,5 +37,7 @@ try {
     $fresh=(int)($official['seen']??0)>=time()-45;
     trackReply(200,['ok'=>true,'status'=>$state,'source'=>$source,'upstream_write_enabled'=>false,
         'fresh'=>$fresh,'updated_at'=>gmdate('c',$changed),'expires_at'=>gmdate('c',(int)$rec['expires']),
-        'message'=>'Status shown from kitchen read-only data and internal updates; official customer status is not updated by this app.']);
+        'message'=>'Status shown from kitchen read-only data and internal updates; official customer status is not updated by this app.']
+        +(!empty($rec['sms'])?['number'=>is_string($rec['n']??null)?$rec['n']:'','brand'=>($rec['b']??'')==='pappa'?'pappa':'peetri',
+            'ready_at'=>is_int($rec['at']??null)?gmdate('c',$rec['at']):null]:[]));
 } catch(Throwable $e){trackReply(503,['ok'=>false,'error'=>'temporarily_unavailable']);}
