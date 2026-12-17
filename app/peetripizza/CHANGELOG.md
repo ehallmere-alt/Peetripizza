@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.19.0 — 2026-12-17 (кухня: нет ошибки после скрытия окна)
+Owner 17.12 «постоянно ошибка вылетает, если я скрываю окно на кухне (раздражает)».
+- Cause: a hidden tab does not poll LIVE, and the browser often kills the request that was running at that moment. On return the kitchen
+  showed «⚠ LIVE-andmed pole N sekundit uuenenud» / «Tellimusi ei uuendata» (pp164 bar), the red dot, «LIVE · VIGA» and could play the offline sound.
+- Now: while the tab is hidden and for 20 s after it comes back a failed LIVE request is quiet (no error on screen, no sound) and is retried in 2 s.
+  The data is still marked not fresh, so kitchen taps wait for fresh LIVE as before (18.46.3). A real outage still shows ~20 s after return.
+- «Sessioon aegus»: the 2 minutes no longer run while the tab is hidden; they start again when it is back (v19.9 logic otherwise unchanged).
+- Files: assets/app-core-v141.js (refreshLive, visibilitychange), assets/peetri-v164.js, assets/online-v142.js, assets/ops-v174.js + bundle app-b-v1767.js,
+  dashboard.php (version, ?v). Card design, columns, printing, dough, Ooteaeg untouched. Nothing new goes to peetripizza.ee.
+- Tests: tests/browser/run-tests.js — new «v19.19: hidden tab…» test.
+
 ## 19.17.0 — 2026-12-17 (Robinsoni OS: вчера у точек, без среднего чека и времени, волна на Käive)
 Owner 17.12 (screenshot of Täna → Pitseeriad) «уберем 1 tahvlit 2-st võrgus, и добавим чтобы видно было сколько вчера».
 - Täna, pizzeria rows: the yellow «N tahvlit M-st võrgus» chip is gone (the tablet count stays in Pitseeriad and on the pizzeria page).

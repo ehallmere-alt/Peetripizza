@@ -308,6 +308,26 @@ await test('v17.4 + v19.9: session expiry (401) shows login banner only after a 
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
+await test('v19.19: hidden tab — no LIVE error on return (request killed while hidden), a real outage still shows',async()=>{
+ const p=await page(browser);let down=false;
+ await p.addInitScript(()=>{window.PP19190_GRACE_MS=6000;window.__hid=false;Object.defineProperty(Document.prototype,'hidden',{get(){return window.__hid}});Object.defineProperty(Document.prototype,'visibilityState',{get(){return window.__hid?'hidden':'visible'}});});
+ await p.route('**/api/live.php*',r=>{if(down)return r.abort('failed');return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})})});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ const vis=h=>p.evaluate(h=>{window.__hid=h;document.dispatchEvent(new Event('visibilitychange'))},h);
+ const quiet=async m=>{assert(!(await p.evaluate(()=>document.body.classList.contains('live-connection-error'))),m+': live-connection-error');assert(!(await visible(p,'#pp164-connection-warning[data-active="true"]')),m+': warning bar shown')};
+ // the request running when the tab hides is killed by the browser
+ down=true;await vis(true);await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));await p.waitForTimeout(32000);
+ await quiet('while hidden');
+ down=false;await vis(false);
+ for(const ms of [50,400,1500,3000]){await p.waitForTimeout(ms);await quiet('after return +'+ms+'ms');}
+ // a real outage after return is still shown once the short grace is over
+ await vis(true);await vis(false);down=true;await p.waitForTimeout(14000);
+ assert(await p.evaluate(()=>document.body.classList.contains('live-connection-error')),'real outage not shown after grace');
+ assert(await visible(p,'#pp164-connection-warning'),'warning bar not shown for a real outage');
+ assert(!p.errors.filter(e=>!/ERR_FAILED/.test(e)).length,p.errors.join(' | '));await p.ctx.close();
+});
+
 await test('v18.46.3: LIVE down — tap waits, then a big red message, no write',async()=>{
  const p=await page(browser);let calls=0;const posts=[];
  await p.route('**/api/live.php*',r=>{calls++;if(calls<=1)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})});return r.fulfill({status:500,contentType:'application/json',body:'{"ok":false}'})});
