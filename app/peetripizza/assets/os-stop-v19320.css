@@ -1,0 +1,5 @@
+/* Peetri Pizza v19.32 — Lahtiolekuaeg: «Lõpeta tellimine N min enne sulgemist» row (own grid, not the weekday grid). */
+html body.os93 .r98.stop32{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding-top:10px;border-top:1px solid #e6eee9}
+html body.os93 .r98.stop32 select{min-height:42px;padding:6px 8px;font-size:15px;border:1px solid #cfdcd4;border-radius:10px;background:#fff;max-width:100%}
+html body.os93 .r98.stop32 small{display:flex;align-items:center;gap:6px;text-align:left}
+html body.os93 .r98.stop32 small select{min-height:36px;font-size:14px}

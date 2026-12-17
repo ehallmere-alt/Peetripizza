@@ -76,7 +76,7 @@ function pp1861_period(string $p): array {
 }
 /** Sum of analytics days in [from,to). Keeps hours (h), service split (s), products (z) and the per-day list. */
 function pp1861_sum(array $days,string $from,string $to): array {
-    $T=['n'=>0,'m'=>0,'mn'=>0,'p'=>0,'late'=>0,'dl'=>0,'ps'=>0,'pn'=>0,'h'=>array_fill(0,24,0),'s'=>['k'=>0,'d'=>0,'h'=>0],'z'=>[],'days'=>[],'wh'=>[]];
+    $T=['n'=>0,'m'=>0,'mn'=>0,'p'=>0,'late'=>0,'dl'=>0,'ps'=>0,'pn'=>0,'h'=>array_fill(0,24,0),'s'=>['k'=>0,'d'=>0,'h'=>0],'z'=>[],'x'=>[],'days'=>[],'wh'=>[]];
     foreach($days as $d=>$x){
         if(!is_array($x)||!is_string($d)||$d<$from||$d>=$to)continue;
         foreach(['n','m','mn','p','late','dl','ps','pn'] as $k)$T[$k]+=(float)($x[$k]??0);
@@ -84,9 +84,10 @@ function pp1861_sum(array $days,string $from,string $to): array {
         foreach((array)($x['h']??[]) as $h=>$c){$h=(int)$h;if($h<0||$h>23)continue;$T['h'][$h]+=(int)$c;$T['wh'][$wd][$h]=($T['wh'][$wd][$h]??0)+(int)$c;}
         foreach(['k','d','h'] as $k)$T['s'][$k]+=(int)($x['s'][$k]??0);
         foreach((array)($x['z']??[]) as $nm=>$q)if(is_string($nm))$T['z'][$nm]=($T['z'][$nm]??0)+(int)$q;
+        foreach((array)($x['x']??[]) as $nm=>$q)if(is_string($nm))$T['x'][$nm]=($T['x'][$nm]??0)+(int)$q; // v19.32 Lisandid
         $T['days'][$d]=['n'=>(int)($x['n']??0),'m'=>(int)($x['m']??0)];
     }
-    arsort($T['z']);
+    arsort($T['z']);arsort($T['x']);
     return $T;
 }
 function pp1861_merge(array $a,array $b): array {
@@ -94,6 +95,7 @@ function pp1861_merge(array $a,array $b): array {
     for($h=0;$h<24;$h++)$a['h'][$h]+=$b['h'][$h];
     foreach(['k','d','h'] as $k)$a['s'][$k]+=$b['s'][$k];
     foreach($b['z'] as $nm=>$q)$a['z'][$nm]=($a['z'][$nm]??0)+$q;arsort($a['z']);
+    $a['x']=$a['x']??[];foreach((array)($b['x']??[]) as $nm=>$q)$a['x'][$nm]=($a['x'][$nm]??0)+$q;arsort($a['x']);
     foreach($b['days'] as $d=>$x){$a['days'][$d]['n']=($a['days'][$d]['n']??0)+$x['n'];$a['days'][$d]['m']=($a['days'][$d]['m']??0)+$x['m'];}
     foreach($b['wh'] as $wd=>$hs)foreach($hs as $h=>$c)$a['wh'][$wd][$h]=($a['wh'][$wd][$h]??0)+$c;
     return $a;

@@ -24,7 +24,7 @@ const PP19280_SECTIONS=[
  'lepingud'=>['t'=>'Lepingud','one'=>'leping','new'=>'Uus leping','sub'=>'Frantsiisilepingud: kehtib kuni, tasu ja fail.','fields'=>[
    ['pid','pizzeria','Pitseeria',0,true],['start','date','Algus',0,false],['end','date','Kehtib kuni',0,false],['pay','text','Tasu',80,false],['note','area','Märkus',2000,false],['file','pdf','Leping (PDF)',0,false]]],
  'partnerid'=>['t'=>'Partnerid','one'=>'partner','new'=>'Uus partner','sub'=>'Tarnijad, kontaktid ja tingimused.','fields'=>[
-   ['title','text','Nimi',60,true],['what','text','Mida tarnib',120,false],['contact','text','Kontaktisik',60,false],['phone','text','Telefon',40,false],
+   ['title','text','Nimi',60,true],['what','text','Mida tarnib',120,false],['kw','text','Müügi märksõnad',200,false],['contact','text','Kontaktisik',60,false],['phone','text','Telefon',40,false],
    ['email','email','E-post',80,false],['web','url','Koduleht',200,false],['terms','area','Tingimused',4000,false],['file','pdf','Hinnakiri või leping (PDF)',0,false]]],
  'pakkumised'=>['t'=>'Pakkumised','one'=>'pakkumine','new'=>'Uus pakkumine','sub'=>'Partnerite pakkumised. Pärast kuupäeva kaovad ise.','fields'=>[
    ['title','text','Pealkiri',80,true],['partner','partner','Partner',0,false],['until','date','Kehtib kuni',0,true],['text','area','Sisu',2000,false],['photo','photo','Foto',0,false]]],
@@ -329,6 +329,7 @@ function pp19280_card(string $sec,string $id,array $r,array $c): string {
         $dl.='<div><dt>'.$e($label).'</dt><dd>'.$vv.'</dd></div>';
     }
     if($dl!=='')$o.='<dl class="fr280-dl">'.$dl.'</dl>';
+    if($sec==='lepingud'&&$boss&&(int)$r['pid']>0)$o.='<p><a class="rc251-btn" href="?v=kuu&amp;id='.(int)$r['pid'].'">Pitseeria kuuaruanne →</a></p>'; // v19.32
     foreach($S['fields'] as [$k,$t,$label])if($t==='area'&&($r[$k]??'')!=='')$o.='<div class="fr280-text">'.($k!=='text'?'<h3>'.$e($label).'</h3>':'').pp19280_text($r[$k]).'</div>';
     foreach($S['fields'] as [$k,$t,$label])if($t==='pdf'&&($r[$k]??'')!=='')$o.='<p><a class="rc251-btn" href="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=pdf&amp;h='.$e($r[$k]).'" target="_blank" rel="noopener">'.$e($label).' ↗</a></p>';
     if($sec==='partnerid'){$of=pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$c['ids'],$today);$of=array_filter($of,static fn($x)=>$x['partner']===$id);
@@ -382,7 +383,7 @@ function pp19280_form(string $sec,string $id,array $r,array $c,string $err): str
                 $o.='<input type="file" name="'.$k.'" accept="'.($t==='photo'?'image/jpeg,image/png,image/webp':'application/pdf').'"'.($t==='photo'?' data-rc251-photo':'').'>'
                     .'<small class="hint">'.($t==='pdf'?'Kuni '.$e(ini_get('upload_max_filesize')).'.':'').'</small></fieldset>';break;
             default:
-                $type=['url'=>'url','email'=>'email'][$t]??'text';$ph=['pay'=>'nt 5% käibest või 300 € kuus','video'=>'https://youtube.com/…','phone'=>'+372 …'][$k]??'';
+                $type=['url'=>'url','email'=>'email'][$t]??'text';$ph=['pay'=>'nt 5% käibest või 300 € kuus','kw'=>'nt pepsi, 7up, mirinda (Tooted → Partneritele)','video'=>'https://youtube.com/…','phone'=>'+372 …'][$k]??'';
                 $o.='<label>'.$e($label).$star.'<input type="'.$type.'" name="'.$k.'" value="'.$e($v).'" maxlength="'.$max.'"'.($req?' required':'').($ph!==''?' placeholder="'.$e($ph).'"':'').'></label>';
         }
     }
@@ -411,22 +412,34 @@ function pp19280_has_demo(): bool {
     foreach(pp19251_all() as $r)if(!empty($r['demo']))return true;
     return false;
 }
+/** v19.32: copy one example drawing (assets/demo-v19320/<name>.jpg) to where an uploaded photo would be; returns its hash or ''. */
+function pp19280_demo_photo(string $name,string $out): string {
+    $src=dirname(__DIR__).'/assets/demo-v19320/'.$name.'.jpg';
+    if(!preg_match('/^[a-z-]{2,30}$/',$name)||!is_file($src))return '';
+    $d=dirname($out);if(!is_dir($d)&&!@mkdir($d,0700,true))return '';
+    if(!@copy($src,$out.'.tmp')||!@rename($out.'.tmp',$out)){@unlink($out.'.tmp');return '';}
+    @chmod($out,0600);
+    return substr((string)hash_file('sha256',$out),0,10);
+}
 function pp19280_demo_add(array $ids): void {
     if(pp19280_has_demo())return;
     $today=new DateTimeImmutable(pp19280_today());$d=static fn(int $n):string=>$today->modify(($n>=0?'+':'').$n.' days')->format('Y-m-d');
     $i=0;$nid=static function()use(&$i):string{$i++;return bin2hex(random_bytes(4));};$t=time();
+    // v19.32 owner 17.12 «Добавь фото в франшизу и побольше текста»: own drawings (assets/demo-v19320, no logos) and fuller texts
     $kool=[
-     ['Taina venitamine',"Tainas peab olema toasoe: võta külmikust välja 30–60 minutit enne.\nVenita kätega, mitte rulliga. Serv jääb 1,5 cm paksem.\n\nVäike pitsa 30 cm, suur 40 cm. Kontrolli mõõdulauaga."],
-     ['Hügieen köögis',"Käed pesta enne tööd, pärast toorest liha ja pärast iga pausi.\nKindad toore liha ja kana jaoks, iga kord uued.\n\nKülmik +2…+6 °C, sügavkülmik −18 °C. Kirjuta temperatuur tabelisse hommikul ja õhtul."],
-     ['Tellimus tahvlis',"Uus tellimus tuleb vasakule. Vajuta «Võta vastu», tšekk prinditakse ise.\nKui pitsa on ahjust väljas ja pakitud, vajuta «Valmis».\nKui klient või kuller võttis tellimuse, vajuta «Üle antud».\n\nOoteaega muuda ülevalt ribalt, kui köögis on palju tööd."],
-     ['Ahju puhastus õhtul',"Iga õhtu pärast sulgemist.\nLase ahjul jahtuda, pühi kivi harjaga, tühjenda tuhk.\nKord nädalas pese uks ja kontrolli tihendit."]];
-    $part=[['Nõo Lihatööstus','Lihatooted: pepperoni, sink, kebabiliha',"Tellimus esmaspäeval ja neljapäeval kella 12-ni.\nTarne järgmisel tööpäeval.\nMinimaalne tellimus 200 €."],
-        ['Pepsi','Joogid: Pepsi, 7UP, Lipton',"Tellimus kord nädalas.\nKülmik ja reklaam tasuta, kui müük on üle 20 kasti kuus."],
-        ['Balbino','Jäätis ja magustoidud',"Tarne kaks korda kuus.\nJäätisekülmik tasuta lepingu ajaks."]];
+     ['Taina venitamine',"Tainas peab olema toasoe. Võta kast külmikust välja 30–60 minutit enne kasutamist. Külm tainas tõmbub kokku ja rebeneb.\n\nKuidas venitada:\n1. Puista lauale veidi jahu, pane tainapall keskele.\n2. Vajuta sõrmeotstega keskelt servade poole, serva jäta 1,5 cm paksem.\n3. Tõsta tainas kahe käe seljale ja keera ringiga, raskus venitab ise.\n4. Ära kasuta rulli: see surub õhu välja ja serv ei kerki.\n\nMõõdud: väike 30 cm, suur 40 cm, Pere 50 cm. Kontrolli mõõdulauaga, eriti uue töötaja esimesel nädalal.\n\nKui tainas rebeneb: vajuta auk kinni, ära tee uut palli. Kui tainas on liiga elastne, lase tal 10 minutit puhata.",'tainas'],
+     ['Hügieen köögis',"Käed pese:\n• enne töö algust;\n• pärast toorest liha, kana ja mune;\n• pärast pausi, telefoni ja prügi.\n\nKindad: toore liha ja kanaga töötades kasuta kindaid, iga kord uued. Kindad ei asenda kätepesu.\n\nTemperatuurid:\n• külmik +2…+6 °C;\n• sügavkülmik −18 °C või külmem.\nKirjuta temperatuur tabelisse kaks korda päevas: avamisel ja sulgemisel.\n\nAvatud pakid: kirjuta peale kuupäev. Kaste ja juust 3 päeva, liha 2 päeva, kui tootja ei ütle teisiti.\n\nKöögis ei sööda ja telefon on taskus.",'hugieen'],
+     ['Tellimus tahvlis',"Tahvel näitab kõiki kodulehe tellimusi.\n\n1. Uus tellimus tuleb vasakule. Vajuta «Võta vastu». Tšekk prinditakse ise.\n2. Tellimus liigub paremale, «Töös». Nüüd tee pitsa.\n3. Kui pitsa on ahjust väljas ja karbis, vajuta «Valmis».\n4. Kui klient või kuller võttis tellimuse, vajuta «Üle antud».\n\nOoteaeg: kui köögis on palju tööd, muuda ülevalt ribalt ooteaega. Klient näeb seda kodulehel kohe.\n\nKui tšekk ei tulnud: vajuta tellimusel «Prindi uuesti». Kui printer ei tööta, ütle juhatajale.",'tahvel'],
+     ['Ahju puhastus õhtul',"Iga õhtu pärast sulgemist, umbes 15 minutit.\n\n1. Lülita ahi välja ja lase 20 minutit jahtuda.\n2. Pühi kivi traatharjaga. Kõrbenud jahu ja juust maha.\n3. Tühjenda tuhk ja puru kühvliga prügikasti.\n4. Pühi ukse klaas niiske lapiga.\n\nKord nädalas (pühapäeval):\n• pese uks ja käepide;\n• kontrolli ukse tihendit, katki tihend = ütle juhatajale;\n• pühi ahju ümbrus ja põrand.\n\nKivi ei tohi pesta veega: see praguneb.",'ahi'],
+     ['Pakkimine ja kuller',"Pitsa läheb karpi kohe pärast ahju, et ta ei jahtuks.\n\n1. Lõika 8 tükiks (Pere 10 tükiks), nuga ühe liigutusega.\n2. Kastmed ja joogid kotti eraldi, mitte karbi peale.\n3. Kleebi karbile tellimuse number. Kontrolli tšekilt, kas kõik on olemas.\n4. Vajuta tahvlis «Valmis».\n\nKuller: anna tellimus üle ainult numbri järgi. Kui kuller ootab kauem kui 5 minutit, ütle juhatajale.\n\nKliendi telefon ja aadress on ainult tahvlis. Ära kirjuta neid paberile.",'pakkimine'],
+     ['Klient ja kaebus',"Klient on alati viisakalt teenindatud, ka siis, kui ta on pahane.\n\nKui klient kaebab:\n1. Kuula lõpuni, ära vaidle.\n2. Vabanda ja küsi tellimuse numbrit.\n3. Kui pitsa on vale või külm: paku uus pitsa või allahindlus järgmisel korral. Otsustab juhataja.\n4. Kirjuta juhtum juhatajale samal päeval.\n\nHea hinne kodulehel aitab kõiki pitseeriaid. Halb hinne näeb kogu võrk.\n\nÄra kirjuta kliendile oma telefonist.",'klient']];
+    $part=[['Nõo Lihatööstus','Lihatooted: pepperoni, sink, kebabiliha',"Tellimine: esmaspäeval ja neljapäeval kella 12-ni.\nTarne: järgmisel tööpäeval hommikul.\nMinimaalne tellimus: 200 €.\n\nKvaliteet: kui pakend on katki või temperatuur vale, ära võta vastu. Tee pilt ja kirjuta juhatajale.\n\nHinnad kehtivad kõigile Peetri ja Pappa pitseeriatele ühtemoodi. Hinnakiri lisa siia PDF-ina."],
+        ['Pepsi','Joogid: Pepsi, 7UP, Lipton',"Tellimine: kord nädalas.\nKülmik ja reklaam: tasuta, kui müük on üle 20 kasti kuus.\n\nKülmikus on ainult lepingu joogid. Hoia esiküljel 0,5 l pudelid, need müüvad kõige paremini.\n\nMüük on näha: Tooted → Partneritele."],
+        ['Balbino','Jäätis ja magustoidud',"Tarne: kaks korda kuus.\nJäätisekülmik: tasuta lepingu ajaks.\n\nKülmik −18 °C. Kui külmik ei külmuta, helista kohe tarnijale, jäätis ei tohi üles sulada.\n\nSuvel (juuni–august) tellige rohkem: jäätise müük kahekordistub."]];
     $have=[];foreach(pp19280_all('partnerid') as $pid=>$p)$have[mb_strtolower($p['title'],'UTF-8')]=$pid;
     pp19280_write(static function(array $j)use($kool,$part,$have,$ids,$d,$t,$nid){
         foreach(array_keys(PP19280_SECTIONS) as $s)$j[$s]=is_array($j[$s]??null)?$j[$s]:[];
-        foreach($kool as $k=>[$ti,$tx])$j['koolitus'][$nid()]=['title'=>$ti,'text'=>$tx,'video'=>'','photo'=>'','at'=>$t+$k,'demo'=>1];
+        foreach($kool as $k=>[$ti,$tx,$im]){$id=$nid();$j['koolitus'][$id]=['title'=>$ti,'text'=>$tx,'video'=>'','photo'=>pp19280_demo_photo($im,pp19280_path('koolitus',$id,'photo')),'at'=>$t+$k,'demo'=>1];}
         $pIds=[];
         foreach($part as $k=>[$ti,$wh,$te]){
             $first=mb_strtolower(explode(' ',$ti)[0],'UTF-8');$ex=$have[mb_strtolower($ti,'UTF-8')]??$have[$first]??null;
@@ -434,26 +447,27 @@ function pp19280_demo_add(array $ids): void {
             $id=$nid();$pIds[$k]=$id;
             $j['partnerid'][$id]=['title'=>$ti,'what'=>$wh,'contact'=>'','phone'=>'','email'=>'','web'=>'','terms'=>$te,'file'=>'','at'=>$t+$k,'demo'=>1];
         }
-        $off=[['Pepperoni −10% jaanuaris',0,45,'Tellimus vähemalt 10 kg. Hind kehtib kõigile Peetri ja Pappa pitseeriatele.'],
-            ['Pepsi 0,5 l: 2 kasti + 1 tasuta',1,40,'Kehtib, kui tellid korraga vähemalt 6 kasti.'],
-            ['Balbino talvehinnad',2,70,'Kõik jäätised −15% kuni veebruari lõpuni.']];
-        foreach($off as $k=>[$ti,$pi,$days,$tx])$j['pakkumised'][$nid()]=['title'=>$ti,'partner'=>$pIds[$pi]??'','until'=>$d($days),'text'=>$tx,'photo'=>'','at'=>$t+$k,'demo'=>1];
+        $off=[['Pepperoni −10% jaanuaris',0,45,"Pepperoni hind −10% kogu jaanuari.\n\nTingimus: tellimus vähemalt 10 kg korraga.\nHind kehtib kõigile Peetri ja Pappa pitseeriatele.\n\nTelli tavalise tellimusega esmaspäeval või neljapäeval, märgi juurde «jaanuari pakkumine».",'liha'],
+            ['Pepsi 0,5 l: 2 kasti + 1 tasuta',1,40,"Iga 2 kasti 0,5 l pudelite peale saad 1 kasti tasuta.\n\nTingimus: korraga vähemalt 6 kasti (siis 3 kasti tasuta).\nKehtib kõikidele maitsetele.\n\nSobib hästi kampaaniaga «pitsa + jook».",'joogid'],
+            ['Balbino talvehinnad',2,70,"Kõik jäätised −15% kuni veebruari lõpuni.\n\nTalvel müüb jäätis vähem, seega telli väiksemalt, aga tihedamini.\nUued maitsed tulevad märtsis.",'jaatis']];
+        foreach($off as $k=>[$ti,$pi,$days,$tx,$im]){$id=$nid();$j['pakkumised'][$id]=['title'=>$ti,'partner'=>$pIds[$pi]??'','until'=>$d($days),'text'=>$tx,'photo'=>pp19280_demo_photo($im,pp19280_path('pakkumised',$id,'photo')),'at'=>$t+$k,'demo'=>1];}
         $ends=[45,400,700];
         foreach(array_slice(array_values($ids),0,3) as $k=>$pid)
-            $j['lepingud'][$nid()]=['pid'=>(int)$pid,'start'=>$d(-300),'end'=>$d($ends[$k]),'pay'=>'5% käibest','note'=>'Näidis. Lisa siia päris leping PDF-ina.','file'=>'','at'=>$t+$k,'demo'=>1];
+            $j['lepingud'][$nid()]=['pid'=>(int)$pid,'start'=>$d(-300),'end'=>$d($ends[$k]),'pay'=>'5% käibest','note'=>"Näidis. Lisa siia päris leping PDF-ina.\n\nTasu: 5% kuu käibest, arve 5. kuupäevaks. Summa on näha Aruanne → Frantsiisitasu.\nBränd: Peetri brändiraamat ja retseptid on kohustuslikud.\nKoolitus: iga uus töötaja läbib Koolituse esimesel nädalal.\nPikendamine: räägime läbi 2 kuud enne lõppu.",'file'=>'','at'=>$t+$k,'demo'=>1];
         return $j;});
     $rc=pp19251_all();$haveR=[];foreach($rc as $r)$haveR[mb_strtolower($r['name'],'UTF-8')]=true;
     $g=static fn(array $a):array=>array_pad(array_map('strval',$a),count(PP19251_SIZES),'');
-    $demo=[
+    $demo=[ // v19.32: photo = own drawing
      ['Margherita',[['Tomatikaste',[80,120,80,120]],['Mozzarella',[130,180,140,190]],['Basiilik',['3 lehte','5 lehte','3 lehte','5 lehte']]],'300 °C · 4 min',
-      ['Venita tainas: väike 30 cm, suur 40 cm.','Kaste kulbiga ringiga, serv 1,5 cm vabaks.','Juust ühtlaselt kuni kaste lõpeb.','Ahju 4 minutiks, poole peal keera 180°.','Basiilik peale kohe pärast ahju.']],
+      ['Venita tainas: väike 30 cm, suur 40 cm. Serv jääb 1,5 cm paksem.','Kaste kulbiga keskelt ringiga välja, serv 1,5 cm vabaks.','Mozzarella ühtlaselt kuni kaste lõpeb, keskele mitte hunnikusse.','Ahju 4 minutiks, poole peal keera 180°, et küpseks ühtlaselt.','Serv peab olema kuldpruun, juust mullitab.','Basiilik peale kohe pärast ahju, lõika 8 tükiks.'],'margherita'],
      ['Pepperoni',[['Tomatikaste',[80,120,80,120]],['Mozzarella',[120,170,130,180]],['Pepperoni',[40,60,40,60]],['Pune',['0,5','1','0,5','1']]],'300 °C · 4 min',
-      ['Venita tainas.','Kaste ja juust nagu Margherital.','Pepperoni ringidena ühe kihina, servast 2 cm.','Ahju 4 minutiks.','Pune peale pärast ahju.']],
+      ['Venita tainas nagu Margherital.','Kaste ja juust nagu Margherital.','Pepperoni ringidena ühe kihina, servast 2 cm. Väike 16 tk, suur 24 tk.','Ahju 4 minutiks. Pepperoni servad peavad kergelt krõbedaks minema.','Pune peale pärast ahju, lõika 8 tükiks.'],'pepperoni-pitsa'],
      ['Kana Pesto',[['Pestokaste',[60,90,60,90]],['Mozzarella',[120,170,130,180]],['Kana',[70,100,70,100]],['Kirsstomat',[40,60,40,60]]],'300 °C · 5 min',
-      ['Venita tainas.','Pesto õhukese kihina.','Juust, siis kana ühtlaselt.','Kirsstomatid pooleks, lõikepind üles.','Ahju 5 minutiks.']]];
-    foreach($demo as $k=>[$n,$rows,$bake,$steps]){
+      ['Venita tainas.','Pesto õhukese kihina lusika seljaga, serv vabaks.','Juust, siis kana ühtlaselt. Kana on küpsetatud ja jahutatud.','Kirsstomatid pooleks, lõikepind üles, et mahl ei jookseks.','Ahju 5 minutiks: kana peab olema seest kuum.','Lõika 8 tükiks, pesto täpid peale soovi korral.'],'kana-pesto']];
+    foreach($demo as $k=>[$n,$rows,$bake,$steps,$im]){
         if(isset($haveR[mb_strtolower($n,'UTF-8')])||count($rc)>=PP19251_MAX)continue;
-        $rc[bin2hex(random_bytes(4))]=['name'=>$n,'brand'=>'koik','rows'=>array_map(static fn($x)=>['i'=>$x[0],'g'=>$g($x[1])],$rows),'bake'=>$bake,'steps'=>$steps,'photo'=>'','at'=>$t+$k,'demo'=>1];
+        $rid=bin2hex(random_bytes(4));if(!is_dir(pp19251_img_dir()))@mkdir(pp19251_img_dir(),0700,true);
+        $rc[$rid]=['name'=>$n,'brand'=>'koik','rows'=>array_map(static fn($x)=>['i'=>$x[0],'g'=>$g($x[1])],$rows),'bake'=>$bake,'steps'=>$steps,'photo'=>pp19280_demo_photo($im,pp19251_img($rid)),'at'=>$t+$k,'demo'=>1];
     }
     pp19251_save_all($rc);
 }

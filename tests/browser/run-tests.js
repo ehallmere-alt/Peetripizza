@@ -200,40 +200,49 @@ await test('LIVE (mocked, read-only): sync, then outage keeps last orders + warn
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
-await test('v19.24: Boonused in the header opens Boonused QR, never touches Ooteaeg',async()=>{
+await test('v19.24/19.32: Boonused and Statistika side by side in the header, never touch Ooteaeg',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForTimeout(1500);
  for(const vp of [{width:1366,height:1024},{width:1280,height:800},{width:1024,height:768},{width:768,height:1024},{width:390,height:844}]){
   await p.setViewportSize(vp);await p.waitForTimeout(300);
   const r=await p.evaluate(()=>{const b=document.getElementById('pp19240-bonus');if(!b)return {missing:true};const vis=b.getClientRects().length>0;const br=b.getBoundingClientRect();
    const mid=['pp1754-wminus','pp1722-wait'].map(id=>document.getElementById(id)).filter(e=>e&&e.getClientRects().length).map(e=>e.getBoundingClientRect().left);
    const brand=document.querySelector('.topbar .brandgroup').getBoundingClientRect();
-   return {vis,label:vis&&getComputedStyle(b.querySelector('.pp19240-label')).display!=='none',touch:vis&&mid.length&&br.right>Math.min(...mid)+2,left:vis&&br.left<brand.left};});
+   const st=document.getElementById('pp19240-stats'),sv=!!st&&st.getClientRects().length>0,sr=sv?st.getBoundingClientRect():null;
+   const orig=document.getElementById('pp171-stats');
+   return {vis,label:vis&&getComputedStyle(b.querySelector('.pp19240-label')).display!=='none',touch:vis&&mid.length&&Math.max(br.right,sr?sr.right:0)>Math.min(...mid)+2,left:vis&&br.left<brand.left,
+    pair:sv&&sr.left>=br.right&&sr.left-br.right<14&&Math.abs(sr.top-br.top)<3,both:sv&&orig.getClientRects().length>0};});
   assert(!r.missing,'Boonused header button missing');
   assert(!r.touch,'Boonused touches Ooteaeg at '+vp.width+'px');
   assert(!r.left,'Boonused not after the point name at '+vp.width+'px');
   assert(r.vis,'Boonused hidden at '+vp.width+'px');
-  if(vp.width>=1024)assert(r.label,'Boonused label hidden at '+vp.width+'px');
+  if(vp.width>=1366)assert(r.label,'Boonused label hidden at '+vp.width+'px');
+  if(vp.width>=768)assert(r.pair,'Boonused and Statistika not side by side at '+vp.width+'px');
+  assert(!r.both,'two Statistika buttons at '+vp.width+'px');
  }
  await p.setViewportSize({width:1280,height:800});await p.waitForTimeout(300);
  await p.click('#pp19240-bonus');await p.waitForTimeout(400);
  assert(await visible(p,'#pp1775-bonus-page'),'Boonused QR did not open');
  assert(!(await visible(p,'#ordersPage')),'queue visible on Boonused');
  assert(await p.getAttribute('#pp19240-bonus','aria-pressed')==='true','Boonused not marked active');
- await p.click('#pp171-stats');await p.waitForTimeout(400);
+ await p.click('#pp19240-stats');await p.waitForTimeout(400);
  assert(await visible(p,'#statisticsPage'),'Statistika did not open after Boonused');
  assert(await p.getAttribute('#pp19240-bonus','aria-pressed')==='false','Boonused still marked active');
+ assert(await p.getAttribute('#pp19240-stats','aria-pressed')==='true','Statistika twin not marked active');
  assert(await p.evaluate(()=>!!document.getElementById('pp1775-bonus-menu')),'drawer Boonused QR item removed');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
 await test('Header shortcuts: Statistika uses the existing navigation (Valmis button removed in 17.55)',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForTimeout(1500);
- assert(await visible(p,'#pp171-stats'),'Statistika header button missing');
+ // 19.32: on tablets the visible Statistika is the twin #pp19240-stats next to Boonused (it clicks #pp171-stats)
+ const sb=(await visible(p,'#pp19240-stats'))?'#pp19240-stats':'#pp171-stats';
+ assert(await visible(p,sb),'Statistika header button missing');
  assert(!(await visible(p,'#pp171-ready')),'Valmis header button is back (owner removed it in 17.55)');
- await p.click('#pp171-stats');await p.waitForTimeout(300);
+ await p.click(sb);await p.waitForTimeout(300);
  assert(await visible(p,'#statisticsPage'),'Statistika did not open');
  assert(!(await visible(p,'#ordersPage')),'queue visible on Statistika');
- assert(await p.getAttribute('#pp171-stats','aria-pressed')==='true','Statistika not marked active');
+ assert(await p.getAttribute(sb,'aria-pressed')==='true','Statistika not marked active');
+ assert(await p.getAttribute('#pp171-stats','aria-pressed')==='true','original Statistika not marked active');
  for(const vp of [{width:768,height:1024},{width:1024,height:768},{width:1366,height:1024}]){
   await p.setViewportSize(vp);await p.waitForTimeout(250);
   const r=await p.evaluate(()=>{const t=document.querySelector('.topbar').getBoundingClientRect();const kids=[...document.querySelectorAll('.topbar .top-right > *')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());return {h:t.height,overflow:kids.some(k=>k.right>innerWidth+1||k.top>t.top+t.height)}});

@@ -33,6 +33,12 @@
        <label class="k98"><input type="checkbox" name="sk[<?= $d ?>]" value="1"<?= !empty($r['k'])?' checked':'' ?>>Kinni</label>
        <small><?= $wk98[$d]!==null?'kodulehel '.$e($wk98[$d]):'' ?></small></div>
       <?php endfor; ?>
+      <?php // v19.32 owner 17.12 «закрывались за пол часа до закрытия»: N min before closing no new orders (everyone 30, a pizzeria may differ)
+       $stA=pp19320_all();$stOwn=$stA['p'][$id]??null; ?>
+      <div class="r98 stop32"><b>Lõpeta tellimine</b>
+       <select name="stop" aria-label="See pitseeria: minutit enne sulgemist"><option value=""<?= $stOwn===null?' selected':'' ?>>Nagu kõigil (<?= $stA['all']?(int)$stA['all'].' min':'väljas' ?>)</option><?php foreach(PP19320_CHOICES as $c32): ?><option value="<?= $c32 ?>"<?= $stOwn===$c32?' selected':'' ?>><?= $c32?$c32.' min enne sulgemist':'Ei lõpeta varem' ?></option><?php endforeach; ?></select>
+       <small>Kõik pitseeriad: <select name="stopall" aria-label="Kõik pitseeriad: minutit enne sulgemist"><?php foreach(PP19320_CHOICES as $c32): ?><option value="<?= $c32 ?>"<?= $stA['all']===$c32?' selected':'' ?>><?= $c32?$c32.' min':'väljas' ?></option><?php endforeach; ?></select></small></div>
+      <p class="hint98">Nii mitu minutit enne sulgemist paneb köögi tahvel pitseeria kodulehel KINNI, uusi tellimusi ei tule. Sulgemisajal avab tagasi.</p>
       <button type="submit" class="primary">Salvesta aeg</button></form>
     </details>
     <div class="tools71">

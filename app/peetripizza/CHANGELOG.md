@@ -15,6 +15,50 @@ Owner 17.12: «Проверь все отключённые начинки! И �
 - Found, not changed: products switched off on the site by someone else (not this kitchen) stay out of the Tooted lists (18.41 «у нас нету колы»); they are in «Kodulehel otsas».
 - Tests: new `tests/api/v19350.py` (6 checks), browser test «v19.35». Not checked on the real site.
 
+## 19.34.0 — 2026-12-17 (Robinsoni OS: статистика для франшизы + рисунки и тексты в «Näidised»)
+Owner 17.12 «Что мы можем еще добавить в статистику?» → six ideas → «Делаем все»; then «Добавь фото в франшизу и побольше текста».
+Only reads files we already keep. Nothing new is written to peetripizza.ee.
+- 1 Aruanne → «Frantsiisitasu» (owner only): turnover × % from the contract «Tasu» («5% käibest»), or «300 € kuus» (full for a calendar
+  month, by days ÷ 30 for other periods). Read from the free text of the contract, no new field. Also in Kuu aruanne.
+- 2 Pitseeria kuuaruanne: `?v=kuu&id=…` = the A4 month report of one pizzeria (Tõhusus, Frantsiisitasu, no other pizzerias, no Excel).
+  Chooser «Kõik pitseeriad ▾» on the report, link «Pitseeria kuuaruanne →» on a contract. A Juhataja sees only their own pizzerias.
+- 3 Tooted → «Partneritele»: pieces sold per partner by keywords (new partner field «Müügi märksõnad»; Nõo / Pepsi / Balbino have
+  defaults) + dough ordered from the Peetri site for the period.
+- 4 Tooted → «Lisandid»: most added (+) and removed (−) toppings. New analytics field `x` (names and counts only): the kitchen
+  (`live-push-v1894.js`, sent without it if the sync would be over 22 KB) and the OS site reader (`os-feed-v1901.php`) read it from
+  «Lisandid: …; Ilma: …» of the product line; `analytics-store-v1901.php` keeps it per order and per day (top 40). Fills from this version on.
+  ops-v1714 / ops-v1719 untouched.
+- 5 Tooted → «Tootegrupid»: pizzas / rolls / pasta / drinks / dips / desserts / other in pieces (the site gives no price per product).
+- 6 Aruanne → «Käive kuude kaupa»: up to 12 months, column chart + table per pizzeria.
+- Näidised: 6 lessons (+ Pakkimine ja kuller, Klient ja kaebus) with step-by-step texts, fuller partner terms, offers and contract
+  note; own flat drawings (no photos, no logos) for lessons, offers and recipes: `assets/demo-v19320/*.jpg` (generator
+  `tools/demo-images-v19320.js`). Copied like an upload; «Eemalda näidised» deletes them.
+- New: `auth/os-stats-v19320.php`, `assets/os-stats-v19320.css`, `tests/api/v19340.py` (48 checks; files keep the name v19320 from the first draft). `tests/api/v19280.py`: 6 lessons.
+
+## 19.33.0 — 2026-12-17 (кухня: Boonused и Statistika рядом)
+Owner 17.12 «иконки бонусов и статистики рядом поставь».
+- Header: «☆ Boonused» and «Statistika» now stand side by side on the left, right after the point name (assets/bonus-head-v19240.js/.css).
+  The Statistika there is a twin (#pp19240-stats) that clicks the original #pp171-stats; the original stays in .top-right (ops-v1722,
+  ops-v1714/1719 analytics listeners find it) and is only hidden while the twin is shown. Pressed state on both.
+- Fit, never touching Ooteaeg: 1366+ both with labels; ~1024–1280 both icons; ~768 both small icons in the logo's place (logo hidden);
+  phone portrait only the star in the logo's place (Statistika was not in the phone header before either); phone landscape both with labels.
+- Tests: tests/browser/run-tests.js — the Boonused test checks the pair side by side and that only one Statistika shows; the header
+  shortcut test clicks the visible Statistika. tests/api/v19290.py no longer pins the release marker to 19.31.0.
+- Version 19.33.0: 19.32.0 is taken by the «close 30 min before» PR.
+## 19.32.0 — 2026-12-17 (точка перестаёт принимать заказы за 30 минут до закрытия)
+Owner 17.12 «чтобы точки закрывались за пол часа до закрытия (заказы больше не приходят)», card: «Для всех 30 мин, точку можно менять».
+- New rule in the Lahtiolekuaeg schedule (new auth/stop-v19320.php, loaded by auth/schedule-v1898.php): N minutes before closing the schedule
+  wants the pizzeria KINNI on peetripizza.ee; at the closing time it opens it again (the site's own hours keep customers out, and the next
+  morning does not depend on a tablet left on). Closing time = the earlier of the site's hours and our own Lahtiolekuaeg; late closes after
+  midnight (e.g. Sat 11–02) work. The tablet's minute tick (api/schedule-v1898.php) uses pp19320_want(); same request and same switch as
+  the schedule («Pitseeria kodulehel sisse/välja», 'pause'), so nothing new is written to the site and points with the switch off do nothing.
+- Everyone 30 min by default (private_data/os-stop-v19320.json); Robinsoni OS → Pitseeriad → pizzeria → Lahtiolekuaeg: «Lõpeta tellimine»
+  (Nagu kõigil / Ei lõpeta varem / 15 / 30 / 45 / 60 min) and «Kõik pitseeriad» (0–60). Change goes to Muudatused. New assets/os-stop-v19320.css.
+- The site's hours are remembered from the tablet's site reading (api/site-status.php → private_data/site-hours-v19320-<id>.json).
+  Until a tablet has read them nothing happens.
+- Journal of closings (19.24) counts these as «Lahtiolekuaeg», not «Pitseeria ise», so «Ava ise 15 min pärast» never fights them.
+- Kitchen screen, LIVE, statuses, printing, dough untouched. Not tested on the live site yet.
+- Tests: new tests/api/v19320.py (14 checks: rules, tick with the mock site, OS form); v19240, v1970, v19100 pass.
 ## 19.31.0 — 2026-12-17 (SMS клиенту: «kinnitatud» со ссылкой на статус, «valmis», отметка «✓ SMS» на кухне)
 Owner 17.12: «надо придумать как клиенту будет приходить что заказ готов», then «Viber, WhatsApp и Telegram сразу нет», «Го». Base: 19.30.0. (Built as 19.29.0, renumbered after 19.29 Näidised and 19.30 cards.)
 SMS module 18.75 (Messente) reused; nothing new is written to peetripizza.ee. Everything stays behind the per-pizzeria switch `notify` (OFF).
