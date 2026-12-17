@@ -1,5 +1,19 @@
 # Changelog
 
+## 19.24.0 — 2026-12-17 (запрет выключать точку с кухни, журнал закрытий, «Tõhusus» в Aruanne)
+Owner 17.12 «Запрет на выключение состояние точки, и в статистики показывать эффективность точки. Рабочие иногда выключают пиццерию и сидят ничего не делают» — picked 1, 4, 5.
+- (1) Kitchen: «Pitseeria kodulehel» in the Ooteaeg window is read only (Avatud / KINNI · muudab Robinsoni OS), no switch. The header chip «Kodulehel KINNI» stays.
+  api/site-control-v1884.php `action:'closed'` answers 403 owner_only. Robinsoni OS «Pane kinni 30 min / 1 tund / täna / Ava» and Lahtiolekuaeg still work
+  (they go through api/schedule-v1898.php). New assets/site-v19240.css (Pappa: grey, no green). Juhend texts and the «pause» switch text updated.
+  NOT closed: Peetri's own panel peetripizza.ee/app still has its own button — whoever knows the pizzeria's Peetri password can close there.
+- (4) Journal of closings with WHO: new auth/os-tohusus-v19240.php, file private_data/closures-v19240-<id>.json (70 days). Fed from the existing
+  minute reading of the site (api/site-status.php → pp1881_siteoff_sample, only inside the site's own opening hours). Who = Robinsoni OS (Pane kinni running),
+  Lahtiolekuaeg (our schedule says closed) or «Pitseeria ise» (anything else). Gap > 10 min without a tablet ends a closing; < 1 min is ignored.
+- (5) Robinsoni OS → Aruanne → new «Tõhusus» (after Tühistatud): per pizzeria for the chosen period — Lahti (opening-hours time minus OS/schedule closings),
+  Ise kinni (minutes, % and times), Tell. tunnis, € tunnis; ranked by € tunnis. Under it «Kinni panemised» — last 15 closings (pizzeria, time, length, who).
+  Hours count from the pizzeria's first order day. No preparation time and no average check (owner 17.12 removed them from OS). New assets/os-tohusus-v19240.css.
+- Nothing new is written to peetripizza.ee. No customer data. Kitchen main screen, LIVE, Valmis/Üle antud, printing, dough untouched.
+- Tests: new tests/api/v19240.py; tests/browser/run-tests.js — Ooteaeg window shows the state without a switch.
 ## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
 Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
 - The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):

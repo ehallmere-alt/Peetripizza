@@ -3,8 +3,8 @@
  *    Goes up after 1 minute, down only after 5 calm minutes. Choosing a value by hand (tiles, − / +) turns AUTO off.
  *    Saved per pizzeria in api/wait-time.php, so every device of the pizzeria shows the same; it reaches the site
  *    through the existing «Ooteaeg saidile» switch.
- * 2. Pitseeria kodulehel: in the Ooteaeg window one toggle — the pizzeria open / closed on the site (owner 14.12: no timers,
- *    no courier pause). api/site-control-v1884.php, switch 'pause' in Omaniku keskus. While closed: a red chip in the header.
+ * 2. Pitseeria kodulehel: in the Ooteaeg window the pizzeria's state on the site (open / KINNI). Since 19.24 read only:
+ *    the owner opens / closes from Robinsoni OS (owner 17.12: workers closed the pizzeria and sat idle). api/site-control-v1884.php, switch 'pause' in Omaniku keskus. While closed: a red chip in the header.
  * 3. Otsas kodulehele: «Otsas» / «Saadaval» on a topping, dip or drink in Tooted also changes the site (switch 'otsas').
  * Clicks are caught on window in capture (live-status-v155 stops document-capture clicks). No blinking. */
 (function(){
@@ -80,18 +80,8 @@
  }
 
  /* ---------- 2. pizzeria open / closed on the site ---------- */
+ // v19.24 owner 17.12 «Запрет на выключение состояния точки»: the kitchen only SEES it; open / close only from Robinsoni OS.
  const closedNow=()=>!!(st.site&&st.site.closed);
- async function toggleOpen(){
-  if(st.busy||!st.site)return;
-  const close=!closedNow();
-  if(!confirm(close?'Panna pitseeria kodulehel KINNI? Kliendid ei saa tellida, kuni lülitad tagasi.':'Avada pitseeria kodulehel? Kliendid saavad jälle tellida.'))return;
-  st.busy=true;paint();
-  const r=await post('api/site-control-v1884.php',{action:'closed',closed:close});
-  st.busy=false;
-  if(r.ok){st.site={...st.site,closed:!!r.j.closed};say(r.j.closed?'Pitseeria on kodulehel KINNI':'Pitseeria on kodulehel avatud');}
-  else say(errText(r.j.error));
-  paint();loadSite();
- }
 
  /* ---------- header: AUTO mark + «Kodulehel kinni» chip ---------- */
  function paint(){
@@ -134,7 +124,7 @@
    h+='<strong class="pp1884-h">Pitseeria kodulehel</strong>';
    if(!st.site)h+='<p class="pp1884-now">Kodulehelt ei saanud lugeda. Proovi hiljem.</p>';
    else{const open=!closedNow();
-    h+='<button type="button" class="pp1884-open'+(open?' on':' off')+'" data-pp1884="open" role="switch" aria-checked="'+open+'"'+(st.busy?' disabled':'')+'><span><b>'+(open?'Avatud':'KINNI')+'</b><small>'+(open?'Kliendid saavad tellida':'Kliendid ei saa tellida')+'</small></span><i class="knob" aria-hidden="true"></i></button>';}
+    h+='<p class="pp1884-state'+(open?' on':' off')+'"><b>'+(open?'Avatud':'KINNI')+'</b><small>'+(open?'Kliendid saavad tellida':'Kliendid ei saa tellida')+' · muudab Robinsoni OS</small></p>';}
   }
   if(box.innerHTML!==h)box.innerHTML=h;
  }
@@ -151,7 +141,6 @@
   e.preventDefault();e.stopPropagation();
   const a=b.dataset.pp1884;
   if(a==='auto')setAuto(!st.auto);
-  else if(a==='open')toggleOpen();
  },true);
  // a value chosen by hand → the server turns AUTO off; show it at once
  document.addEventListener('change',e=>{if(e.target&&e.target.id==='pp114-wait-select'&&st.auto&&!autoBusy){st.auto=false;setTimeout(()=>{loadWait();},1500);paint();}},true);
@@ -209,5 +198,5 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadWait();loadSite();}});
  }
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start,{once:true}):start();
- window.PP1884={state:st,inWork,target,autoTick,loadSite,loadWait,toggleOpen};
+ window.PP1884={state:st,inWork,target,autoTick,loadSite,loadWait};
 })();
