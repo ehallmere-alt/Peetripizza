@@ -1,4 +1,4 @@
-/* Peetri Pizza v19.21 — owner 17.12 «Уберем кружок где минус и плюс»: toppings keep «− X» / «+ X», the round badge behind the sign is gone. Chips and colours stay. Overrides ops-v1754 (cards) and ops-v1766 (Valmis copies). */
+/* Peetri Pizza v19.22 — owner 17.12 «Уберем кружок где минус и плюс»: toppings keep «− X» / «+ X», the round badge behind the sign is gone. Chips and colours stay. Overrides ops-v1754 (cards) and ops-v1766 (Valmis copies). */
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) :is(.pp177-mod,.pp177-extras em):is(.pp1728-plus,.pp1728-minus)::before,
 html body .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp177-mod:is(.pp1728-plus,.pp1728-minus)::before{display:inline!important;width:auto!important;height:auto!important;border-radius:0!important;background:none!important;color:inherit!important;font-size:1.15em!important;font-weight:900!important;line-height:1!important;margin:0!important;padding:0!important;box-shadow:none!important}
 html body .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp177-mod:is(.pp1728-plus,.pp1728-minus){padding-left:10px!important}
@@ -6,4 +6,4 @@ html body .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp17
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-card .pp1888-mods{grid-column:1/-1!important;gap:5px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-card .pp1888-mods .pp1870-chip{padding:2px 8px!important}
 /* «Pere Õ» / «Pere P» did not fit the size chip (cut to «Pere Ô»): a long code gets a smaller font and may take two lines */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-code.pp19210-long{font-size:12px!important;line-height:1.05!important;white-space:normal!important;padding:3px 2px!important;overflow-wrap:normal!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-code.pp19220-long{font-size:12px!important;line-height:1.05!important;white-space:normal!important;padding:3px 2px!important;overflow-wrap:normal!important}

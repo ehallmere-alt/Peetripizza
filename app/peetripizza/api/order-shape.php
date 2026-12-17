@@ -81,7 +81,7 @@ function pp1835_product(array $p): array {
  }
  return $out;
 }
-// v19.21 owner 17.12 «У напитков не понятно сколько они 0,5 или 0,33»: up to 4 of each kind, so drinks (simpleProducts)
+// v19.22 owner 17.12 «У напитков не понятно сколько они 0,5 или 0,33»: up to 4 of each kind, so drinks (simpleProducts)
 // show too and we can see whether the site sends the volume at all. Product fields only, never customer fields.
 $products=[];$per=[];
 foreach($container as $order){

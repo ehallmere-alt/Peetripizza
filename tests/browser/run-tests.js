@@ -1041,12 +1041,12 @@ await test('v18.70: Valmis · üle antud — bigger card: each product on its ow
  assert(r.name>=21&&r.item>=17,'not bigger: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.21: toppings − / + without the round badge; Valmis · üle antud chips full width; «Pere Õ» fits',async()=>{
+await test('v19.22: toppings − / + without the round badge; Valmis · üle antud chips full width; «Pere Õ» fits',async()=>{
  const p=await page(browser);
  await p.goto(url);await p.waitForTimeout(2000);await p.click('#shift-later').catch(()=>{});
  const ok=await p.evaluate(async()=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
   const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
-   body:JSON.stringify({key:'demo:demo-19210',handed_at:iso(t-60e3),order:{number:'261211-9',customerName:'Test Klient',amount:30,serving:'takeAway',payment:'online',
+   body:JSON.stringify({key:'demo:demo-19220',handed_at:iso(t-60e3),order:{number:'261211-9',customerName:'Test Klient',amount:30,serving:'takeAway',payment:'online',
     created_at:iso(t-40*60e3),ready_at:iso(t-10*60e3),items:[['Oma Pizza (large) — Põhi: thin; Ilma: sibul; Lisandid: paprika, hapukurk, šampinjonid, mozzarella juust',1],['Primavera Verde (family) — Põhi: thin',1]]}})});
   return (await r.json()).ok;});
  assert(ok,'could not save a handed-over order');
@@ -1054,7 +1054,7 @@ await test('v19.21: toppings − / + without the round badge; Valmis · üle ant
  const r=await p.evaluate(()=>{
   const chips=[...document.querySelectorAll('#ordersPage .ordercard .pp177-mod:is(.pp1728-plus,.pp1728-minus)')].filter(x=>x.getClientRects().length);
   const badge=chips.map(x=>{const b=getComputedStyle(x,'::before');return {c:b.content,bg:b.backgroundColor,r:b.borderTopLeftRadius};});
-  const c=document.querySelector('#pp1868-month .pp1870-card');const mods=c?.querySelector('.pp1888-mods'),qty=c?.querySelector('.pp1870-qty'),code=c?.querySelector('.pp1870-code.pp19210-long');
+  const c=document.querySelector('#pp1868-month .pp1870-card');const mods=c?.querySelector('.pp1888-mods'),qty=c?.querySelector('.pp1870-qty'),code=c?.querySelector('.pp1870-code.pp19220-long');
   return {n:chips.length,badge,modsLeft:mods&&qty?Math.round(mods.getBoundingClientRect().left-qty.getBoundingClientRect().left):null,
    code:code?.textContent,fits:code?code.scrollWidth<=code.clientWidth+1:null};});
  assert(r.n>0,'no topping chips on the cards');
