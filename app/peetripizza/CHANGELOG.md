@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.19.0 — 2026-12-17 (Robinsoni OS: Seaded в порядке, меню разделов с иконками)
+## 19.20.0 — 2026-12-17 (Robinsoni OS: Seaded в порядке, меню разделов с иконками)
 Owner 17.12 «Вкладку Seaded организуй красиво, а то в каше все. Сделай как в лучшей админке» → six points → «Päeva pakkumised отдельным пунктом! Везде добавь иконки» (all six + these two).
 - Seaded is one menu of sections, each with an icon and one short line with its numbers: Köögile · Kontaktid · Juhatajad · Lisa pitseeriad · SMS kliendile (only while some pizzeria has SMS on) · Seadmed, then Päevapakkumised (opens the video page) and Kui midagi ei tööta (abi.php).
 - Computer (900 px+): the menu on the left, one section on the right (the first when nothing is chosen). Phone: the menu; a tap opens the section, «‹ Seaded» goes back. Without JS every section shows under the menu.
@@ -11,8 +11,27 @@ Owner 17.12 «Вкладку Seaded организуй красиво, а то �
 - All forms look the same (field height, labels, buttons).
 - Same forms, same actions, same ?ok= codes and anchors (#koogile #kontaktid #juhatajad #lisa #sms #seadmed): the section with the answer opens after a save.
 - New: auth/os-seaded-v19190.php (icons, which section to open), assets/os-v19190.css, assets/os-v19190.js. Changed: omanik.php (Seaded block, +1 require, +1 line of links, back link on the video page). Kitchen screen, LIVE, printing, dough untouched. Nothing new goes to peetripizza.ee.
-- Tests: tests/api/v19100.py point 6 now checks the menu and sections (22/22). 19.18.0 is taken by the open Tainas PR.
+- Tests: tests/api/v19100.py point 6 now checks the menu and sections (22/22). Version 19.20.0: 19.18.0 (Tainas) and 19.19.0 (kitchen) came first.
 
+## 19.19.0 — 2026-12-17 (кухня: нет ошибки после скрытия окна)
+Owner 17.12 «постоянно ошибка вылетает, если я скрываю окно на кухне (раздражает)».
+- Cause: a hidden tab does not poll LIVE, and the browser often kills the request that was running at that moment. On return the kitchen
+  showed «⚠ LIVE-andmed pole N sekundit uuenenud» / «Tellimusi ei uuendata» (pp164 bar), the red dot, «LIVE · VIGA» and could play the offline sound.
+- Now: while the tab is hidden and for 20 s after it comes back a failed LIVE request is quiet (no error on screen, no sound) and is retried in 2 s.
+  The data is still marked not fresh, so kitchen taps wait for fresh LIVE as before (18.46.3). A real outage still shows ~20 s after return.
+- «Sessioon aegus»: the 2 minutes no longer run while the tab is hidden; they start again when it is back (v19.9 logic otherwise unchanged).
+- Files: assets/app-core-v141.js (refreshLive, visibilitychange), assets/peetri-v164.js, assets/online-v142.js, assets/ops-v174.js + bundle app-b-v1767.js,
+  dashboard.php (version, ?v). Card design, columns, printing, dough, Ooteaeg untouched. Nothing new goes to peetripizza.ee.
+- Tests: tests/browser/run-tests.js — new «v19.19: hidden tab…» test.
+
+## 19.18.0 — 2026-12-17 (Robinsoni OS → Tainas: vannid и кто сколько заказал)
+Owner 17.12 «Не pakki а vanni, и почему не видно кто сколько заказывал?». Base: 19.17.0.
+- Jahutatud dough is counted in tubs: «6 vanni», «13,3 pitsat / vann». Only jahutatud is counted (site product «jahutatud», our key «chilled»); frozen boxes and other products are no longer added to the tubs.
+- «Järgmised tarned» read only our own dough list, which is empty because kitchens order in the Peetri panel → all «—». Now «Viimased tellimused»: the last two order days (E/K/R) with what each pizzeria ordered on the Peetri site (dough-site-days, v19.4.1) plus our own list. Most tubs on top.
+- Pizzerias we cannot see (tablet not logged in to the Peetri site, no data) are one line at the bottom instead of «—» rows, and are not counted as «tellimata». «tellimata» = visible pizzerias without an order on the last order day.
+- «Kes kui palju tellis»: «6 jahutatud» → «6 vanni».
+- New: auth/os-v19180.php. Changed: omanik.php (Tainas tab only). Read only, nothing new goes to peetripizza.ee. Kitchen, LIVE, printing, dough ordering untouched.
+- Tests: new tests/api/v19180.py (9/9 locally); v19130, v19120, v1901, v19100 pass.
 ## 19.17.0 — 2026-12-17 (Robinsoni OS: вчера у точек, без среднего чека и времени, волна на Käive)
 Owner 17.12 (screenshot of Täna → Pitseeriad) «уберем 1 tahvlit 2-st võrgus, и добавим чтобы видно было сколько вчера».
 - Täna, pizzeria rows: the yellow «N tahvlit M-st võrgus» chip is gone (the tablet count stays in Pitseeriad and on the pizzeria page).

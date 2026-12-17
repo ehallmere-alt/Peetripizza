@@ -74,7 +74,9 @@ let received=false,last=0,failed=false,attempts=0;
 const isLive=()=>document.body.classList.contains('live-active');
 const paint=()=>{
  const live=isLive(),offline=navigator.onLine===false,stale=received&&Date.now()-last>30000;
- const danger=live&&(offline||failed||stale);
+ // v19.19: right after the tab comes back the data is old only because the tab was hidden; LIVE is already being asked.
+ const resuming=document.body.classList.contains('pp19190-resuming');
+ const danger=live&&(offline||failed||(stale&&!resuming));
  warn.dataset.active=String(!!danger);
  if(!danger)return;
  const age=last?Math.max(0,Math.floor((Date.now()-last)/1000)):0;

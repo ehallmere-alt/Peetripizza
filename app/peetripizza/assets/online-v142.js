@@ -27,7 +27,8 @@
    const state=info?.dataset.state||'';
    const success=Number(info?.dataset.lastSuccess||0);
    const recent=success>0&&Date.now()-success<35000;
-   const kind=!live?'demo':failure||state==='error'||(success>0&&!recent)?'offline':state==='ok'&&recent?'online':'connecting';
+   const resuming=document.body.classList.contains('pp19190-resuming'); // v19.19: tab just came back, not an outage
+   const kind=!live?'demo':failure||state==='error'||(success>0&&!recent&&!resuming)?'offline':state==='ok'&&recent?'online':'connecting';
    if(kind===last)return;
    last=kind;
    indicator.dataset.state=kind;
