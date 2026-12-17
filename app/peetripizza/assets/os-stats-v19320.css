@@ -16,13 +16,17 @@ html body.os93 .fee320 .hint,html body.os93 .grp320 .hint,html body.os93 .par320
  html body.os93 .fee320t tbody td[data-l]::before{content:attr(data-l);color:#8a978f}
  html body.os93 .fee320t tfoot td:empty{display:none}
 }
-/* Käive kuude kaupa */
-html body.os93 .mon320w{margin-top:6px}
-html body.os93 svg.mon320{display:block;width:100%;height:auto;max-height:220px}
+/* Käive kuude kaupa — v19.36: real-pixel SVG, narrow columns, scrolls sideways when there are many months */
+html body.os93 .mon320w{margin-top:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;direction:rtl} /* opens scrolled to the newest month */
+html body.os93 svg.mon320{display:block;max-width:none;height:auto;direction:ltr;margin-left:0;margin-right:auto}
 html body.os93 svg.mon320 rect.b{fill:var(--g1,#2f8a57)}
 html body.os93 svg.mon320 rect.now{fill:#9fd4b4}
-html body.os93 svg.mon320 text{font:600 11px system-ui,sans-serif;fill:#6d7a72}
-html body.os93 svg.mon320 text.v{fill:#24352b;font-weight:700}
+html body.os93 svg.mon320 text{font:600 13px system-ui,-apple-system,sans-serif;fill:#6d7a72}
+html body.os93 svg.mon320 text.v{fill:#24352b;font-weight:800;font-size:13px}
+html body.os93 svg.mon320 text.m{fill:#24352b;font-size:14px}
+html body.os93 svg.mon320 text.d{font-size:12.5px;font-weight:700}
+html body.os93 svg.mon320 text.d.up{fill:#1f7a4f}html body.os93 svg.mon320 text.d.dn{fill:#a5522a}html body.os93 svg.mon320 text.d.eq{fill:#8a978f}
+html body.os93 svg.mon320 text.k{font-size:11.5px;fill:#8a978f}
 html body.os93 .mon320d{margin-top:10px}
 html body.os93 .mon320d summary{cursor:pointer;font-weight:700}
 html body.os93 .mon320t th,html body.os93 .mon320t td{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -53,3 +57,14 @@ html body.os93 .pick320 li a{display:block;padding:7px 12px;border:1px solid #df
 html body.os93 .pick320 li a:hover{background:#f1f6f2}
 @media print{html body.os93 .pick320{display:none}}
 html body.os93 .pick320:not([open])>ul{display:none!important}
+/* v19.36 Frantsiisitasu: one line per pizzeria, the same on phone and computer */
+html body.os93 ul.fee360{list-style:none;margin:0;padding:0}
+html body.os93 ul.fee360 li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;padding:11px 0;border-top:1px solid #eef2ee}
+html body.os93 ul.fee360 li:first-child{border-top:0}
+html body.os93 ul.fee360 .n b{font-size:15.5px}
+html body.os93 ul.fee360 .n .demo290{margin-left:8px}
+html body.os93 ul.fee360 .n small{display:block;margin-top:2px;color:var(--mut,#8a978f);font-size:13px;font-variant-numeric:tabular-nums}
+html body.os93 ul.fee360 .s{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.os93 ul.fee360 li.tot{border-top:2px solid #dfe7e1;padding-top:12px}
+html body.os93 ul.fee360 li.tot .s{font-size:19px}
+html body.os93 .zero360{margin:8px 0 0;font-size:13px;color:var(--mut,#8a978f)}

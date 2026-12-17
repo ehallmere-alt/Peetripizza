@@ -1,0 +1,15 @@
+/* Peetri Pizza v19.36 — recipe / lesson / offer page on the phone: title on its own line, small buttons under it; «Pildista». */
+.os93 .snap360{display:inline-flex;margin:0;padding:0;border:0;background:none}
+.os93 .snap360b{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.os93 .snap360b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.os93 .snap360b input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.os93 .snap360b.busy360{opacity:.6;pointer-events:none}
+.os93 .rc251-card .ph{position:relative}
+.os93 .ph360{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#5b4a1f;font-size:13px;font-weight:700}
+@media (max-width:640px){
+ .os93 .rc251-card header{flex-direction:column;align-items:flex-start;gap:10px}
+ .os93 .rc251-card header .t{flex-wrap:wrap;gap:6px 10px}
+ .os93 .rc251-card header .rc251-acts{gap:8px}
+ .os93 .rc251-card header .rc251-acts .rc251-btn{padding:7px 12px;font-size:14px;min-height:0}
+}
+@media print{.os93 .snap360,.os93 .ph360{display:none!important}}

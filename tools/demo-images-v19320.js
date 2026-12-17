@@ -1,5 +1,6 @@
 // Peetri Pizza v19.32 — draws the example pictures of Frantsiis «Lisa näidised» (app/peetripizza/assets/demo-v19320/*.jpg).
 // Own flat drawings, no photos, no logos. Run: NODE_PATH=$(npm root -g) node tools/demo-images-v19320.js app/peetripizza/assets/demo-v19320
+// v19.36: margherita.jpg, pepperoni-pitsa.jpg and kana-pesto.jpg are no longer drawn here: they are the brand's own photos from peetripizza.ee (owner 17.12 «фото пицц щас возьми с сайта»).
 const {chromium}=require('playwright');const fs=require('fs');
 const OUT=process.argv[2];
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
