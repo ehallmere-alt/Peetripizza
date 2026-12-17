@@ -1,5 +1,25 @@
 # Changelog
 
+## 19.32.0 — 2026-12-17 (Robinsoni OS: статистика для франшизы + рисунки и тексты в «Näidised»)
+Owner 17.12 «Что мы можем еще добавить в статистику?» → six ideas → «Делаем все»; then «Добавь фото в франшизу и побольше текста».
+Only reads files we already keep. Nothing new is written to peetripizza.ee.
+- 1 Aruanne → «Frantsiisitasu» (owner only): turnover × % from the contract «Tasu» («5% käibest»), or «300 € kuus» (full for a calendar
+  month, by days ÷ 30 for other periods). Read from the free text of the contract, no new field. Also in Kuu aruanne.
+- 2 Pitseeria kuuaruanne: `?v=kuu&id=…` = the A4 month report of one pizzeria (Tõhusus, Frantsiisitasu, no other pizzerias, no Excel).
+  Chooser «Kõik pitseeriad ▾» on the report, link «Pitseeria kuuaruanne →» on a contract. A Juhataja sees only their own pizzerias.
+- 3 Tooted → «Partneritele»: pieces sold per partner by keywords (new partner field «Müügi märksõnad»; Nõo / Pepsi / Balbino have
+  defaults) + dough ordered from the Peetri site for the period.
+- 4 Tooted → «Lisandid»: most added (+) and removed (−) toppings. New analytics field `x` (names and counts only): the kitchen
+  (`live-push-v1894.js`, sent without it if the sync would be over 22 KB) and the OS site reader (`os-feed-v1901.php`) read it from
+  «Lisandid: …; Ilma: …» of the product line; `analytics-store-v1901.php` keeps it per order and per day (top 40). Fills from this version on.
+  ops-v1714 / ops-v1719 untouched.
+- 5 Tooted → «Tootegrupid»: pizzas / rolls / pasta / drinks / dips / desserts / other in pieces (the site gives no price per product).
+- 6 Aruanne → «Käive kuude kaupa»: up to 12 months, column chart + table per pizzeria.
+- Näidised: 6 lessons (+ Pakkimine ja kuller, Klient ja kaebus) with step-by-step texts, fuller partner terms, offers and contract
+  note; own flat drawings (no photos, no logos) for lessons, offers and recipes: `assets/demo-v19320/*.jpg` (generator
+  `tools/demo-images-v19320.js`). Copied like an upload; «Eemalda näidised» deletes them.
+- New: `auth/os-stats-v19320.php`, `assets/os-stats-v19320.css`, `tests/api/v19320.py` (48 checks). `tests/api/v19280.py`: 6 lessons.
+
 ## 19.31.0 — 2026-12-17 (SMS клиенту: «kinnitatud» со ссылкой на статус, «valmis», отметка «✓ SMS» на кухне)
 Owner 17.12: «надо придумать как клиенту будет приходить что заказ готов», then «Viber, WhatsApp и Telegram сразу нет», «Го». Base: 19.30.0. (Built as 19.29.0, renumbered after 19.29 Näidised and 19.30 cards.)
 SMS module 18.75 (Messente) reused; nothing new is written to peetripizza.ee. Everything stays behind the per-pizzeria switch `notify` (OFF).

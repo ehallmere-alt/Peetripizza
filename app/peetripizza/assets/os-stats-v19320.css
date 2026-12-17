@@ -1,0 +1,55 @@
+/* Peetri Pizza v19.32 — Robinsoni OS: Frantsiisitasu, Käive kuude kaupa, Tootegrupid, Lisandid, Partneritele, pitseeria kuuaruanne. Calm, no animation. */
+/* Frantsiisitasu */
+html body.os93 .fee320t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+html body.os93 .fee320t th,html body.os93 .fee320t td{padding:9px 8px;border-top:1px solid #eef2ee;text-align:right;font-size:14px}
+html body.os93 .fee320t thead th{border-top:0;font-size:12px;font-weight:700;color:var(--mut,#8a978f)}
+html body.os93 .fee320t th[scope="row"],html body.os93 .fee320t thead th:first-child,html body.os93 .fee320t tfoot th{text-align:left;font-weight:700}
+html body.os93 .fee320t td[data-l="Tasu"],html body.os93 .fee320t thead th:nth-child(3){text-align:left;color:#5d6b63}
+html body.os93 .fee320t tfoot th,html body.os93 .fee320t tfoot td{border-top:2px solid #dfe7e1}
+html body.os93 .fee320 .hint,html body.os93 .grp320 .hint,html body.os93 .par320 .hint,html body.os93 .mon320 header p{font-size:12.5px;color:var(--mut,#8a978f)}
+@media (max-width:640px){
+ html body.os93 .fee320t thead{display:none}
+ html body.os93 .fee320t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:9px 0;border-top:1px solid #eef2ee}
+ html body.os93 .fee320t th,html body.os93 .fee320t td{border:0;padding:0}
+ html body.os93 .fee320t tbody th[scope="row"]{grid-column:1/-1}
+ html body.os93 .fee320t tbody td[data-l]{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13.5px;text-align:right}
+ html body.os93 .fee320t tbody td[data-l]::before{content:attr(data-l);color:#8a978f}
+ html body.os93 .fee320t tfoot td:empty{display:none}
+}
+/* Käive kuude kaupa */
+html body.os93 .mon320w{margin-top:6px}
+html body.os93 svg.mon320{display:block;width:100%;height:auto;max-height:220px}
+html body.os93 svg.mon320 rect.b{fill:var(--g1,#2f8a57)}
+html body.os93 svg.mon320 rect.now{fill:#9fd4b4}
+html body.os93 svg.mon320 text{font:600 11px system-ui,sans-serif;fill:#6d7a72}
+html body.os93 svg.mon320 text.v{fill:#24352b;font-weight:700}
+html body.os93 .mon320d{margin-top:10px}
+html body.os93 .mon320d summary{cursor:pointer;font-weight:700}
+html body.os93 .mon320t th,html body.os93 .mon320t td{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Tootegrupid, Lisandid */
+html body.os93 .grp320l li b small,html body.os93 .lis320l li b small{color:var(--mut,#8a978f);font-weight:600;margin-left:3px}
+html body.os93 .grp320l li{grid-template-columns:minmax(120px,1.1fr) 1fr 74px}
+html body.os93 .grp320l li>b{text-align:right;white-space:nowrap}
+html body.os93 .lis320c{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+html body.os93 .lis320c h3{margin:0 0 8px;font-size:14px;color:#5d6b63}
+html body.os93 .lis320c .top{grid-template-columns:1fr}
+html body.os93 .lis320l.minus svg.hb .fl{fill:#c9a35a}
+@media (max-width:640px){html body.os93 .lis320c{grid-template-columns:1fr}}
+/* Partneritele */
+html body.os93 .par320l{list-style:none;margin:0;padding:0}
+html body.os93 .par320l li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid #eef2ee;color:inherit;text-decoration:none}
+html body.os93 .par320l li:first-child a{border-top:0}
+html body.os93 .par320l .n b{display:block}
+html body.os93 .par320l .n small,html body.os93 .par320l .t{color:var(--mut,#8a978f);font-size:12.5px}
+html body.os93 .par320l .q{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body.os93 .par320l .t{grid-column:1/-1}
+/* Pitseeria kuuaruanne: choose the pizzeria */
+html body.os93 .pick320[open]{flex-basis:100%;order:9}
+html body.os93 .pick320 summary{cursor:pointer;list-style:none;display:inline-block;padding:8px 12px;border:1px solid #dfe7e1;border-radius:10px;background:#fff;font-weight:700}
+html body.os93 .pick320 summary::-webkit-details-marker{display:none}
+html body.os93 .pick320 summary::after{content:" ▾";color:#8a978f}
+html body.os93 .pick320 ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}
+html body.os93 .pick320 li a{display:block;padding:7px 12px;border:1px solid #dfe7e1;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-size:14px}
+html body.os93 .pick320 li a:hover{background:#f1f6f2}
+@media print{html body.os93 .pick320{display:none}}
+html body.os93 .pick320:not([open])>ul{display:none!important}

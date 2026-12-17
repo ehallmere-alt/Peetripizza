@@ -41,6 +41,8 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
    if(is_int($o['m']??null)&&$o['m']>=0&&$o['m']<10000000)$r['m']=$o['m'];
    if(in_array($o['s']??null,['k','d','h'],true))$r['s']=$o['s'];
    if(is_int($o['p']??null)&&$o['p']>=0&&$o['p']<500)$r['p']=$o['p'];
+   // v19.32: added (+) and removed (−) toppings per order, for «Lisandid» in Robinsoni OS. Only names and counts.
+   if(is_array($o['x']??null)){$x=[];foreach(array_slice($o['x'],0,12,true) as $nm=>$q){$nm=is_string($nm)?trim(preg_replace('/[\x00-\x1f<>]+/u','',$nm)):'';if(preg_match('/^[+−] \S/u',$nm)&&is_int($q)&&$q>0&&$q<500)$x[mb_substr($nm,0,40)]=$q;}if($x)$r['x']=$x;}
    if(is_array($o['z']??null)){$z=[];foreach(array_slice($o['z'],0,30,true) as $nm=>$q){$nm=is_string($nm)?trim(preg_replace('/[\x00-\x1f<>]+/u','',$nm)):'';if($nm!==''&&is_int($q)&&$q>0&&$q<500)$z[mb_substr($nm,0,60)]=$q;}if($z)$r['z']=$z;}
    if($r!==$before){$orders[$oid]=$r;$changed=true;}
   }
@@ -85,12 +87,13 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
   $x['p']+=(int)($r['p']??0);
   if(isset($r['s']))$x['s'][$r['s']]++;
   foreach((array)($r['z']??[]) as $nm=>$q)$x['z'][$nm]=($x['z'][$nm]??0)+(int)$q;
+  foreach((array)($r['x']??[]) as $nm=>$q){$x['x'][$nm]=($x['x'][$nm]??0)+(int)$q;} // v19.32
   if(isset($r['a'],$r['f'])&&$r['f']>=$r['a']&&$r['f']-$r['a']<4*3600000){$x['ps']+=($r['f']-$r['a'])/60000;$x['pn']++;}
   if(isset($r['c'],$r['f'])&&$r['f']>$r['c']&&$r['f']-$r['c']<4*3600000){$x['ts']+=($r['f']-$r['c'])/60000;$x['tn']++;}
   if(isset($r['d'],$r['f'])){$x['dl']++;if($r['f']>$r['d']+60000)$x['late']++;}
   $fresh[$d]=$x;
  }
- foreach($fresh as $d=>$x){arsort($x['z']);$x['z']=array_slice($x['z'],0,40,true);$x['ps']=round($x['ps'],1);$x['ts']=round($x['ts'],1);$fresh[$d]=$x;}
+ foreach($fresh as $d=>$x){arsort($x['z']);$x['z']=array_slice($x['z'],0,40,true);if(!empty($x['x'])){arsort($x['x']);$x['x']=array_slice($x['x'],0,40,true);}$x['ps']=round($x['ps'],1);$x['ts']=round($x['ts'],1);$fresh[$d]=$x;}
  $dfile=$dir.'/analytics-days-'.$id.'.json';$days=[];
  if(is_file($dfile)){$dj=json_decode((string)@file_get_contents($dfile),true);if(is_array($dj)&&is_array($dj['days']??null))$days=$dj['days'];}
  $oldest=$orders?min(array_map(static fn($r)=>(int)($r['c']??$r['a']??PHP_INT_MAX),$orders)):PHP_INT_MAX;

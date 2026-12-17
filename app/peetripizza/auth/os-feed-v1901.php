@@ -50,9 +50,22 @@ function pp1901_state(int $id): array {
     $r=pp1901_read($id);
     return ['at'=>(int)($r['ok']??0),'dead'=>!empty($r['dead']),'has'=>is_string($r['t']??null)];
 }
+/** v19.32: «Lisandid: a, 2x b; Ilma: c» (the part after « — » of a product line) → ['+ a'=>q, '+ b'=>2q, '− c'=>q]. Same as live-push-v1894 extras(). */
+function pp19320_extras(string $spec,int $q): array {
+    $o=[];
+    foreach(explode('; ',$spec) as $part){
+        if(preg_match('/^Lisandid:\s*(.+)$/u',$part,$m)){
+            foreach(explode(',',$m[1]) as $a){$a=trim($a);$n=1;if(preg_match('/^(\d{1,2})x\s+(.+)$/u',$a,$mm)){$n=max(1,(int)$mm[1]);$a=trim($mm[2]);}
+                if($a!==''){$k='+ '.mb_substr(mb_strtoupper(mb_substr($a,0,1,'UTF-8'),'UTF-8').mb_substr($a,1,null,'UTF-8'),0,36,'UTF-8');$o[$k]=($o[$k]??0)+$n*$q;}}
+        }elseif(preg_match('/^Ilma:\s*(.+)$/u',$part,$m)){
+            $a=trim($m[1]);if($a!==''){$k='− '.mb_substr(mb_strtoupper(mb_substr($a,0,1,'UTF-8'),'UTF-8').mb_substr($a,1,null,'UTF-8'),0,36,'UTF-8');$o[$k]=($o[$k]??0)+$q;}
+        }
+    }
+    return $o;
+}
 /** The same facts the tablet sends (assets/live-push-v1894.js facts()): sum in cents, k/d/h, pizzas, products. */
 function pp1901_facts(array $o): array {
-    $z=[];$p=0;
+    $z=[];$x=[];$p=0;
     foreach((array)($o['items']??[]) as $it){
         if(!is_array($it))continue;
         $raw=trim((string)($it[0]??''));$q=max(0,min(499,(int)round((float)($it[1]??0))));if(!$q)continue;
@@ -62,10 +75,12 @@ function pp1901_facts(array $o): array {
         if(preg_match('/^kana[\s-]*pesto$/i',$name))$name='Fit Lap Kanaga'; // same as PPOrderInfo.parse
         $name=mb_substr($name,0,60);
         if($pizza)$p+=$q;if($name!=='')$z[$name]=($z[$name]??0)+$q;
+        if($cut!==false)foreach(pp19320_extras(substr($raw,$cut+5),$q) as $k=>$n)$x[$k]=($x[$k]??0)+$n; // v19.32 Lisandid
     }
     $m=(float)($o['amount']??-1);
     $f=['s'=>!empty($o['dineIn'])?'h':(($o['serving']??'')==='delivery'?'d':'k'),'p'=>$p,'z'=>$z];
     if(is_finite($m)&&$m>=0)$f['m']=(int)round($m*100);
+    if($x){arsort($x);$f['x']=array_slice($x,0,12,true);}
     return $f;
 }
 /** Tablet heartbeat says LIVE worked a moment ago -> the tablet is syncing itself. */
