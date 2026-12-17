@@ -1,0 +1,221 @@
+<?php
+declare(strict_types=1);
+/*
+ * Peetri Pizza v19.25 — Robinsoni OS «Retseptid» (owner 17.12 after the franchise meeting: «рецепты, как делать пиццы»).
+ * The owner writes the recipes himself in the OS: name, brand, ingredients in grams per size, oven, steps («Kuidas teha»), one photo.
+ * A Juhataja (franchisee) reads them and confirms (auth/os-brand-v19250.php, document 'retseptid').
+ * Stored in private_data/recipes-v19250.json, photos in private_data/recipes-v19250/<id>.jpg (re-encoded, max 1400 px),
+ * shown only after login through ?v=rc-img. Nothing is sent to peetripizza.ee, the kitchen tablet is untouched.
+ */
+
+const PP19251_SIZES=['VÕ','SÕ','VP','SP','Pere Õ','Pere P'];
+const PP19251_BRANDS=['koik'=>'Mõlemad','peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'];
+const PP19251_MAX=200;      // recipes
+const PP19251_ROWS=30;      // ingredient rows per recipe
+const PP19251_STEPS=20;
+const PP19251_TAB_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>';
+
+function pp19251_file(): string {return pp1847_dir().'/recipes-v19250.json';}
+function pp19251_img_dir(): string {return pp1847_dir().'/recipes-v19250';}
+function pp19251_img(string $id): string {return pp19251_img_dir().'/'.$id.'.jpg';}
+function pp19251_id_ok(string $id): bool {return (bool)preg_match('/^[a-f0-9]{8}$/',$id);}
+function pp19251_clean(string $s,int $max): string {
+    $s=trim(preg_replace('/[\x00-\x1F\x7F]+/u',' ',$s)??'');$s=trim(preg_replace('/\s+/u',' ',$s)??'');
+    return mb_substr($s,0,$max,'UTF-8');
+}
+
+/** @return array<string,array{name:string,brand:string,rows:array,bake:string,steps:string[],photo:string,at:int}> sorted by name */
+function pp19251_all(): array {
+    $j=pp1847_json(pp19251_file());$out=[];
+    foreach((array)($j['list']??[]) as $id=>$r){
+        $id=(string)$id;if(!is_array($r)||!pp19251_id_ok($id))continue;
+        $rows=[];foreach(array_slice((array)($r['rows']??[]),0,PP19251_ROWS) as $x){if(!is_array($x))continue;
+            $g=[];foreach(array_keys(PP19251_SIZES) as $i)$g[$i]=(string)($x['g'][$i]??'');
+            $rows[]=['i'=>(string)($x['i']??''),'g'=>$g];}
+        $b=(string)($r['brand']??'koik');
+        $out[$id]=['name'=>(string)($r['name']??''),'brand'=>isset(PP19251_BRANDS[$b])?$b:'koik','rows'=>$rows,'bake'=>(string)($r['bake']??''),
+            'steps'=>array_values(array_map('strval',array_slice((array)($r['steps']??[]),0,PP19251_STEPS))),'photo'=>(string)($r['photo']??''),'at'=>(int)($r['at']??0)];
+    }
+    uasort($out,static fn($a,$b)=>strcasecmp($a['name'],$b['name']));
+    return $out;
+}
+function pp19251_save_all(array $list): bool {
+    $f=pp19251_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
+    $tmp=$f.'.tmp';
+    if(@file_put_contents($tmp,(string)json_encode(['list'=>$list],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)===false)return false;
+    @chmod($tmp,0600);return @rename($tmp,$f);
+}
+/** What a Juhataja confirms: everything they read (photo by its hash, not the time of the last save). */
+function pp19251_fingerprint(): string {
+    $x=[];foreach(pp19251_all() as $id=>$r){unset($r['at']);$x[$id]=$r;}
+    return (string)json_encode($x,JSON_UNESCAPED_UNICODE);
+}
+/** Recipes a pizzeria of this brand uses ('' = all recipes, for the owner and an all-pizzerias Juhataja). */
+function pp19251_for_brands(array $all,array $brands): array {
+    if(!$brands)return $all;
+    return array_filter($all,static fn($r)=>$r['brand']==='koik'||in_array($r['brand'],$brands,true));
+}
+
+/** New recipe with only a name. Returns its id, or '' . */
+function pp19251_add(string $name): string {
+    $name=pp19251_clean($name,60);if($name==='')return '';
+    $list=pp19251_all();if(count($list)>=PP19251_MAX)return '';
+    $id=bin2hex(random_bytes(4));
+    $list[$id]=['name'=>$name,'brand'=>'koik','rows'=>[],'bake'=>'','steps'=>[],'photo'=>'','at'=>time()];
+    return pp19251_save_all($list)?$id:'';
+}
+
+/** Save the edit form. $file = $_FILES['photo'] or null. Returns '' on success, or an error code. */
+function pp19251_save(string $id,array $p,?array $file): string {
+    $list=pp19251_all();if(!pp19251_id_ok($id)||!isset($list[$id]))return 'rcnone';
+    $r=$list[$id];
+    $name=pp19251_clean((string)($p['name']??''),60);if($name!=='')$r['name']=$name;
+    $b=(string)($p['brand']??'koik');$r['brand']=isset(PP19251_BRANDS[$b])?$b:'koik';
+    $rows=[];$ing=(array)($p['ing']??[]);$gr=(array)($p['g']??[]);
+    foreach(array_slice($ing,0,PP19251_ROWS,true) as $k=>$i){
+        $i=pp19251_clean((string)$i,50);$g=[];$any=false;
+        foreach(array_keys(PP19251_SIZES) as $s){$v=pp19251_clean((string)($gr[$k][$s]??''),12);$g[$s]=$v;if($v!=='')$any=true;}
+        if($i==='')continue;$rows[]=['i'=>$i,'g'=>$g];
+    }
+    $r['rows']=$rows;
+    $r['bake']=pp19251_clean((string)($p['bake']??''),80);
+    $st=[];foreach(preg_split('/\R/u',(string)($p['steps']??''))?:[] as $line){$line=pp19251_clean(preg_replace('/^\s*\d+[.)]\s*/u','',$line)??'',300);if($line!=='')$st[]=$line;}
+    $r['steps']=array_slice($st,0,PP19251_STEPS);
+    $err='';
+    if(!empty($p['photo_del'])){@unlink(pp19251_img($id));$r['photo']='';}
+    if($file&&(int)($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){
+        $h=pp19251_photo($id,$file);
+        if($h==='')$err='rcphoto';else $r['photo']=$h;
+    }
+    $r['at']=time();$list[$id]=$r;
+    if(!pp19251_save_all($list))return 'rcbad';
+    return $err;
+}
+
+/** Re-encode an uploaded picture to JPEG (max 1400 px). Returns the short hash of the stored file, or ''. */
+function pp19251_photo(string $id,array $file): string {
+    if((int)($file['error']??1)!==UPLOAD_ERR_OK)return '';
+    $tmp=(string)($file['tmp_name']??'');
+    if($tmp===''||!is_uploaded_file($tmp))return '';
+    $size=(int)@filesize($tmp);if($size<=0||$size>12*1024*1024)return '';
+    if(!function_exists('imagecreatefromstring'))return '';
+    $info=@getimagesize($tmp);if(!$info||!in_array((int)$info[2],[IMAGETYPE_JPEG,IMAGETYPE_PNG,IMAGETYPE_WEBP],true))return '';
+    if((int)$info[0]*(int)$info[1]>40000000)return '';
+    $src=@imagecreatefromstring((string)file_get_contents($tmp));if(!$src)return '';
+    $w=imagesx($src);$h=imagesy($src);$k=min(1,1400/max($w,$h));$nw=max(1,(int)round($w*$k));$nh=max(1,(int)round($h*$k));
+    $dst=imagecreatetruecolor($nw,$nh);imagefill($dst,0,0,imagecolorallocate($dst,255,255,255));
+    imagecopyresampled($dst,$src,0,0,0,0,$nw,$nh,$w,$h);
+    $d=pp19251_img_dir();if(!is_dir($d)&&!@mkdir($d,0700,true))return '';
+    $out=pp19251_img($id);$ok=imagejpeg($dst,$out.'.tmp',82);
+    imagedestroy($src);imagedestroy($dst);
+    if(!$ok||!@rename($out.'.tmp',$out))return '';
+    @chmod($out,0600);
+    return substr((string)hash_file('sha256',$out),0,10);
+}
+
+function pp19251_delete(string $id): bool {
+    $list=pp19251_all();if(!pp19251_id_ok($id)||!isset($list[$id]))return false;
+    unset($list[$id]);@unlink(pp19251_img($id));return pp19251_save_all($list);
+}
+
+/** Send the photo (logged-in OS only, checked by the caller). */
+function pp19251_send_img(string $id): void {
+    $f=pp19251_img($id);
+    if(!pp19251_id_ok($id)||!is_file($f)){http_response_code(404);exit;}
+    header('Content-Type: image/jpeg');header('Cache-Control: private, max-age=86400');header('Content-Length: '.(string)filesize($f));
+    header('X-Content-Type-Options: nosniff');
+    readfile($f);exit;
+}
+
+/** Sizes that have at least one gram value in this recipe (indexes). */
+function pp19251_used_sizes(array $r): array {
+    $u=[];foreach($r['rows'] as $x)foreach($x['g'] as $i=>$v)if($v!=='')$u[$i]=true;
+    ksort($u);return array_keys($u);
+}
+
+function pp19251_brand_tag(string $b): string {
+    if($b==='koik')return '';
+    return '<img class="bl95" src="../assets/brand-'.$b.'-v1895.png" alt="'.PP19251_BRANDS[$b].'" title="'.PP19251_BRANDS[$b].'" width="20" height="20">';
+}
+
+/** «Retseptid» list. $suggest = pizza names sold lately (owner only, for «Lisa retsept»). */
+function pp19251_list(array $list,bool $boss,string $csrf,array $suggest): string {
+    $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+    $o='<section class="rc251" aria-label="Retseptid"><header class="rc251-head"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Retseptid</h2>'
+        .'<p>Iga pitsa ühtemoodi: koostis grammides, ahi ja sammud.</p></div>'
+        .($list?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').'</header>';
+    if($boss){
+        $have=[];foreach($list as $r)$have[mb_strtolower($r['name'],'UTF-8')]=true;
+        $sug=array_values(array_filter($suggest,static fn($n)=>!isset($have[mb_strtolower($n,'UTF-8')])));
+        $o.='<form method="post" class="rc251-add"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-add">'
+            .'<label for="rc251-n">Uus retsept</label><div class="row"><input id="rc251-n" name="name" maxlength="60" required placeholder="Pitsa nimi" list="rc251-sug" autocomplete="off">'
+            .'<button type="submit" class="primary">Lisa</button></div>';
+        if($sug){$o.='<datalist id="rc251-sug">';foreach(array_slice($sug,0,40) as $n)$o.='<option value="'.$e($n).'">';$o.='</datalist>';}
+        $o.='</form>';
+    }
+    if(!$list){
+        $o.='<div class="rc251-empty"><b>Retsepte veel pole.</b><span>'.($boss?'Kirjuta üles pitsa nimi ja vajuta «Lisa». Grammid, ahi, sammud ja foto lisad järgmisel lehel.':'Omanik lisab need varsti.').'</span></div>';
+        return $o.'</section>';
+    }
+    $o.='<ul class="rc251-grid">';
+    foreach($list as $id=>$r){
+        $pic=$r['photo']!==''?'<img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt="" loading="lazy">':'<i aria-hidden="true">'.PP19251_TAB_ICON.'</i>';
+        $nIng=count($r['rows']);$nSt=count($r['steps']);
+        $meta=$nIng||$nSt?($nIng.' koostisosa · '.$nSt.' sammu'):'Täitmata';
+        $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.pp19251_brand_tag($r['brand']).'<b>'.$e($r['name']).'</b></span><small'.($nIng||$nSt?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
+    }
+    $o.='</ul>';
+    // print: every recipe on its own page
+    $o.='<div class="rc251-printall">';foreach($list as $id=>$r)$o.=pp19251_card($id,$r,false,false);$o.='</div>';
+    return $o.'</section>';
+}
+
+/** One recipe. $acts: «Prindi» (+ «Muuda» for the owner); off for the print copies. */
+function pp19251_card(string $id,array $r,bool $boss,bool $acts=true): string {
+    $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+    $sz=pp19251_used_sizes($r);
+    $o='<article class="rc251-card">';
+    $o.='<header><div class="t">'.pp19251_brand_tag($r['brand']).'<h2>'.$e($r['name']).'</h2></div>';
+    if($acts)$o.='<span class="rc251-acts"><button type="button" class="rc251-btn" data-bb99-print>Prindi</button>'.($boss?'<a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'&amp;muuda=1">Muuda</a>':'').'</span>';
+    $o.='</header>';
+    $o.='<div class="body">';
+    if($r['photo']!=='')$o.='<figure class="ph"><img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt="'.$e($r['name']).'"></figure>';
+    $o.='<div class="info">';
+    if($r['rows']){
+        $o.='<table class="ing"><thead><tr><th>Koostis</th>';foreach($sz as $s)$o.='<th>'.$e(PP19251_SIZES[$s]).'</th>';$o.='</tr></thead><tbody>';
+        foreach($r['rows'] as $x){$o.='<tr><th>'.$e($x['i']).'</th>';foreach($sz as $s){$v=$x['g'][$s]??'';$o.='<td>'.($v===''?'—':$e($v.(preg_match('/^\d+([.,]\d+)?$/',$v)?' g':''))).'</td>';}$o.='</tr>';}
+        $o.='</tbody></table>';
+    }
+    if($r['bake']!=='')$o.='<p class="bake"><b>Ahi</b> '.$e($r['bake']).'</p>';
+    $o.='</div></div>';
+    if($r['steps']){$o.='<h3>Kuidas teha</h3><ol class="steps">';foreach($r['steps'] as $s)$o.='<li>'.$e($s).'</li>';$o.='</ol>';}
+    if(!$r['rows']&&!$r['steps']&&$r['bake']==='')$o.='<p class="rc251-none">Retsept on veel täitmata.</p>';
+    return $o.'</article>';
+}
+
+/** Edit form (owner). */
+function pp19251_form(string $id,array $r,string $csrf,string $err): string {
+    $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+    $msg=['rcphoto'=>'Foto ei salvestunud. Kasuta JPG, PNG või WebP pilti.','rcbad'=>'Ei salvestunud. Proovi uuesti.'][$err]??'';
+    $o='<form method="post" enctype="multipart/form-data" class="rc251-form"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-save"><input type="hidden" name="r" value="'.$e($id).'">';
+    if($msg!=='')$o.='<div class="msg bad" role="alert">'.$e($msg).'</div>';
+    $o.='<div class="two"><label>Nimi<input name="name" value="'.$e($r['name']).'" maxlength="60" required></label>'
+        .'<label>Bränd<select name="brand">';foreach(PP19251_BRANDS as $k=>$v)$o.='<option value="'.$k.'"'.($r['brand']===$k?' selected':'').'>'.$e($v).'</option>';$o.='</select></label></div>';
+    $o.='<fieldset><legend>Koostis grammides</legend><p class="hint">Tühjaks jäetud suurust ei näidata. Rida ilma nimeta kustub.</p><div class="ingt"><div class="hd"><span>Koostisosa</span>';
+    foreach(PP19251_SIZES as $s)$o.='<span>'.$e($s).'</span>';$o.='</div>';
+    $rows=$r['rows'];$n=min(PP19251_ROWS,max(count($rows)+4,8));
+    for($k=0;$k<$n;$k++){$x=$rows[$k]??['i'=>'','g'=>[]];
+        $o.='<div class="rw"><input name="ing['.$k.']" value="'.$e($x['i']).'" maxlength="50" placeholder="nt Mozzarella" aria-label="Koostisosa '.($k+1).'">';
+        foreach(PP19251_SIZES as $s=>$sn)$o.='<input name="g['.$k.']['.$s.']" value="'.$e($x['g'][$s]??'').'" maxlength="12" inputmode="decimal" aria-label="'.$e($sn).'">';
+        $o.='</div>';}
+    $o.='</div></fieldset>';
+    $o.='<label>Ahi<input name="bake" value="'.$e($r['bake']).'" maxlength="80" placeholder="nt 300 °C · 4 min"></label>';
+    $o.='<label>Kuidas teha <small>üks samm reale</small><textarea name="steps" rows="8" placeholder="Venita tainas 30 cm&#10;Kaste: 1 kulp, ringiga&#10;Juust ühtlaselt kuni servani">'.$e(implode("\n",$r['steps'])).'</textarea></label>';
+    $o.='<fieldset class="ph"><legend>Foto</legend>';
+    if($r['photo']!=='')$o.='<img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt=""><label class="chk"><input type="checkbox" name="photo_del" value="1"> Kustuta foto</label>';
+    $o.='<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-rc251-photo></fieldset>';
+    $o.='<div class="rc251-acts"><button type="submit" class="primary">Salvesta</button><a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'">Tühista</a></div></form>';
+    $o.='<form method="post" class="rc251-del"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-del"><input type="hidden" name="r" value="'.$e($id).'">'
+        .'<label class="chk"><input type="checkbox" name="sure" value="1" required> Jah, kustuta see retsept</label><button type="submit" class="rc251-btn danger">Kustuta</button></form>';
+    return $o;
+}
