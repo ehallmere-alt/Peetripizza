@@ -5,7 +5,9 @@ Owner 17.12 «На кухне бонусы вынеси в шапку как с�
 - New header button «☆ Boonused», the same look as Statistika (assets/bonus-head-v19240.js + .css, last in dashboard.php). It opens the existing
   Boonused QR page through PP1775Boonused.open() (the drawer item «Boonused QR» stays). Pressed state while Boonused is open.
 - Place: on the left, right after the point name. On the right there is no room between Ooteaeg (centred) and Statistika on tablets (1024–1366 px).
-  The button never touches Ooteaeg: if the label does not fit it shows only the star, on narrow portrait screens (~768 px) it hides.
+  The button never touches Ooteaeg: if the label does not fit it shows only the star. On a phone and narrow portrait screens (~390–768 px)
+  the star takes the logo's place (logo hidden there, kept in DOM). The header can be scaled (Ekraani suurus): «left» is corrected by that scale.
+  Owner 17.12 «А на телефон».
 - Ooteaeg, Statistika, LIVE, orders, statuses untouched. No server requests.
 - Tests: tests/browser/run-tests.js — new «v19.24: Boonused in the header» test.
 ## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)

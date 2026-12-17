@@ -8,3 +8,5 @@ html body .shell>header.topbar.topbar.topbar.topbar #pp19240-bonus:focus-visible
 html body .shell>header.topbar.topbar.topbar.topbar #pp19240-bonus.pp19240-icon{width:48px!important;padding:0!important;gap:0!important}
 html body .shell>header.topbar.topbar.topbar.topbar #pp19240-bonus.pp19240-icon .pp19240-label{display:none!important}
 html body .shell>header.topbar.topbar.topbar.topbar #pp19240-bonus[hidden]{display:none!important}
+html body .shell>header.topbar.topbar.topbar.topbar.pp19240-nologo .brandgroup .pp116-logo{visibility:hidden!important}
+html body .shell>header.topbar.topbar.topbar.topbar #pp19240-bonus.pp19240-onlogo{width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important}

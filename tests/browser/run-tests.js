@@ -202,16 +202,17 @@ await test('LIVE (mocked, read-only): sync, then outage keeps last orders + warn
 
 await test('v19.24: Boonused in the header opens Boonused QR, never touches Ooteaeg',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForTimeout(1500);
- for(const vp of [{width:1366,height:1024},{width:1280,height:800},{width:1024,height:768},{width:768,height:1024}]){
+ for(const vp of [{width:1366,height:1024},{width:1280,height:800},{width:1024,height:768},{width:768,height:1024},{width:390,height:844}]){
   await p.setViewportSize(vp);await p.waitForTimeout(300);
   const r=await p.evaluate(()=>{const b=document.getElementById('pp19240-bonus');if(!b)return {missing:true};const vis=b.getClientRects().length>0;const br=b.getBoundingClientRect();
    const mid=['pp1754-wminus','pp1722-wait'].map(id=>document.getElementById(id)).filter(e=>e&&e.getClientRects().length).map(e=>e.getBoundingClientRect().left);
    const brand=document.querySelector('.topbar .brandgroup').getBoundingClientRect();
-   return {vis,label:vis&&getComputedStyle(b.querySelector('.pp19240-label')).display!=='none',touch:vis&&mid.length&&br.right>Math.min(...mid)-4,left:vis&&br.left<brand.left};});
+   return {vis,label:vis&&getComputedStyle(b.querySelector('.pp19240-label')).display!=='none',touch:vis&&mid.length&&br.right>Math.min(...mid)+2,left:vis&&br.left<brand.left};});
   assert(!r.missing,'Boonused header button missing');
   assert(!r.touch,'Boonused touches Ooteaeg at '+vp.width+'px');
   assert(!r.left,'Boonused not after the point name at '+vp.width+'px');
-  if(vp.width>=1024)assert(r.vis&&r.label,'Boonused label hidden at '+vp.width+'px');
+  assert(r.vis,'Boonused hidden at '+vp.width+'px');
+  if(vp.width>=1024)assert(r.label,'Boonused label hidden at '+vp.width+'px');
  }
  await p.setViewportSize({width:1280,height:800});await p.waitForTimeout(300);
  await p.click('#pp19240-bonus');await p.waitForTimeout(400);

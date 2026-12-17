@@ -24,21 +24,34 @@ function boot(){
  new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
  sync();
  // Placed (absolute, like Ooteaeg) right after the point name. Must not touch Ooteaeg in the middle:
- // with label → only the star → hidden (narrow portrait screens; the drawer still has «Boonused QR»).
+ // with label → only the star → on a phone the star takes the logo's place → hidden.
+ // Positions are measured on screen; the header can be scaled (Ekraani suurus), so «left» is corrected by that scale.
+ const logo=brand.querySelector('.pp116-logo');
+ const place=x=>{
+  const hl=head.getBoundingClientRect().left;
+  b.style.setProperty('--pp19240-x',Math.round(x)+'px');
+  const got=b.getBoundingClientRect().left-hl;
+  if(x>0&&got>0&&Math.abs(got-x)>1)b.style.setProperty('--pp19240-x',Math.round(x*x/got)+'px');
+ };
  const fit=()=>{
   const parts=['pp1754-wminus','pp1722-wait'].map($).filter(e=>e&&e.getClientRects().length);
+  head.classList.remove('pp19240-nologo');b.classList.remove('pp19240-icon','pp19240-onlogo');b.hidden=false;
   const anchors=[...brand.children].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().width>0);
-  b.classList.remove('pp19240-icon');b.hidden=false;
   if(!anchors.length)return;
-  const hr=head.getBoundingClientRect();
-  const x=Math.max(...anchors.map(e=>e.getBoundingClientRect().right))-hr.left+14;
-  b.style.setProperty('--pp19240-x',Math.round(x)+'px');
+  const hr=head.getBoundingClientRect(),gap=14*(hr.height/head.offsetHeight||1);
+  place(Math.max(...anchors.map(e=>e.getBoundingClientRect().right))-hr.left+gap);
   if(!parts.length)return;
-  const limit=Math.min(...parts.map(e=>e.getBoundingClientRect().left))-8;
-  const ok=()=>b.getBoundingClientRect().right<=limit;
+  const limit=Math.min(...parts.map(e=>e.getBoundingClientRect().left))-4;
+  const ok=(l=limit)=>b.getBoundingClientRect().right<=l;
   if(ok())return;
   b.classList.add('pp19240-icon');
   if(ok())return;
+  if(logo&&logo.getClientRects().length){
+   const lx=logo.getBoundingClientRect().left-hr.left;
+   head.classList.add('pp19240-nologo');b.classList.add('pp19240-onlogo');place(lx);
+   if(ok(Math.max(logo.getBoundingClientRect().right,limit)+1))return;
+   head.classList.remove('pp19240-nologo');b.classList.remove('pp19240-onlogo');
+  }
   b.hidden=true;
  };
  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit);};
