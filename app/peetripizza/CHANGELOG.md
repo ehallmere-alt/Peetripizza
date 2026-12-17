@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.30.0 — 2026-12-17 (кухня: карточки, пакет 2)
+Owner 17.12 «Что еще предложишь по карточкам» → «Делаем» → «Все шесть из последнего пакета».
+- 1: a stripe on the left of the card by order type: blue KULLERIGA, grey KAASA (dine-in has none).
+- 2: Kliendi märkus right under the name and type, before the products (CSS order, same element).
+- 3: a pizza with − / + changes has a thin amber mark on the left of its line (drawn outside, nothing moves).
+- 4: courier address on one line, smaller and grey; the full address stays in the tooltip.
+- 5: phone (≤600 px): the start button says «Alusta» (aria-label keeps «Alusta valmistamist»; pre-order buttons unchanged; no icon).
+- 6: paid online (MAKSTUD): the sum is smaller and grey; big sum only where the customer pays on the spot.
+- New: assets/cards2-v19290.css. Changed: dashboard.php (+1 link, version). No JS changed. Ticket, LIVE, Valmis copies untouched. Nothing new goes to peetripizza.ee. Version 19.30.0: 19.28.0 and 19.29.0 came first.
+
 ## 19.29.0 — 2026-12-17 (Robinsoni OS: «Näidised» — примеры для показа во Frantsiis и Retseptid)
 Owner 17.12: «добавь пока заглушки и текст, чтобы было видно наглядно». Base: 19.28.0.
 - Frantsiis (owner only): panel «Näidised» under the tiles. «Lisa näidised» (fr-demo-add) fills in one go: 4 lessons (Taina venitamine, Hügieen köögis,
