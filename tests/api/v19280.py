@@ -155,18 +155,18 @@ c,html=req(o,'os/?v=frantsiis');check('hub: «Lisa näidised» for the owner','v
 c,l=loc(m,'os/',{'csrf':mt,'action':'fr-demo-add'});check('Juhataja cannot add examples',not demo('koolitus'),'')
 c,l=loc(o,'os/',{'csrf':t,'action':'fr-demo-add'})
 rc=json.load(open(RJ))['list'] if os.path.exists(RJ) else {};rc=rc if isinstance(rc,dict) else {}
-check('examples added: 4 lessons, 3 offers, contracts, 3 recipes',c==303 and len(demo('koolitus'))==4 and len(demo('pakkumised'))==3 and 1<=len(demo('lepingud'))<=3 and sum(1 for x in rc.values() if x.get('demo'))==3,[len(demo(x)) for x in PP] if False else (len(demo('koolitus')),len(demo('pakkumised')),len(demo('lepingud'))))
+check('examples added: 6 lessons, 3 offers, contracts, 3 recipes',c==303 and len(demo('koolitus'))==6 and len(demo('pakkumised'))==3 and 1<=len(demo('lepingud'))<=3 and sum(1 for x in rc.values() if x.get('demo'))==3,[len(demo(x)) for x in PP] if False else (len(demo('koolitus')),len(demo('pakkumised')),len(demo('lepingud'))))
 P2=J('partnerid');pep=[k for k,x in P2.items() if x['title']=='Pepsi'][0]
 check('existing Pepsi / Balbino reused, Nõo added as example',[x['title'] for x in P2.values() if x.get('demo')]==['Nõo Lihatööstus'] and any(x['partner']==pep for x in J('pakkumised').values() if x.get('demo')),[x['title'] for x in P2.values()])
-c,l=loc(o,'os/',{'csrf':t,'action':'fr-demo-add'});check('adding twice does nothing',len(demo('koolitus'))==4,'')
-c,html=req(o,'os/?v=fr&s=koolitus');check('lists show «Näidis»',html.count('class="demo290"')==4,'')
+c,l=loc(o,'os/',{'csrf':t,'action':'fr-demo-add'});check('adding twice does nothing',len(demo('koolitus'))==6,'')
+c,html=req(o,'os/?v=fr&s=koolitus');check('lists show «Näidis»',html.count('class="demo290"')==6,'')
 c,html=req(o,'os/?v=retseptid');check('recipes show «Näidis»',html.count('class="demo290"')>=3 and 'Margherita' in html,'')
 c,html=req(o,'os/?v=frantsiis');check('hub: «Eemalda näidised» with a checkbox','value="fr-demo-del"' in html and 'name="sure"' in html,'')
 c,html=req(m,'os/');check('Juhataja sees examples in tasks, no demo panel','fr-demo' not in html and 'õppetundi ilma läbinuteta' in html,'')
 k1=demo('koolitus')[0]
 c,l,_=mreq(o,'os/',[('csrf',t),('action','fr-save'),('s','koolitus'),('id',k1),('title','Minu õppetund'),('text','Päris tekst')],{})
 check('an edited example becomes real',not J('koolitus')[k1].get('demo'),'')
-c,l=loc(o,'os/',{'csrf':t,'action':'fr-demo-del'});check('remove needs the checkbox',len(demo('koolitus'))==3,'')
+c,l=loc(o,'os/',{'csrf':t,'action':'fr-demo-del'});check('remove needs the checkbox',len(demo('koolitus'))==5,'')
 c,l=loc(o,'os/',{'csrf':t,'action':'fr-demo-del','sure':'1'})
 rc=json.load(open(RJ))['list'];rc=rc if isinstance(rc,dict) else {}
 check('examples removed; edited lesson, Pepsi and own records stay',not any(demo(x) for x in ['koolitus','partnerid','pakkumised','lepingud']) and k1 in J('koolitus') and pep in J('partnerid') and of1 in J('pakkumised') and lk in J('lepingud') and not any(x.get('demo') for x in rc.values()),'')
