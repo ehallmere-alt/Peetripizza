@@ -1,0 +1,4 @@
+/* Peetri Pizza v19.29 — «✓ SMS» under VALMIS on the ready cards. Small, grey, no animation. */
+html body #ordersPage#ordersPage #pp1711-pickup .pp1711-copy .pp1929-sms{display:block!important;margin-top:2px!important;font-size:12px!important;font-weight:800!important;letter-spacing:.02em!important;color:#2f6b47!important;white-space:nowrap!important;animation:none!important}
+html body #ordersPage#ordersPage #pp1711-pickup .pp1711-copy .pp1929-sms[data-r=fail]{color:#9a5a12!important}
+html body #ordersPage#ordersPage #pp1711-pickup .pp1711-copy[data-pp18581-handed] .pp1929-sms{display:none!important}

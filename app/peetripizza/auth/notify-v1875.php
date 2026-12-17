@@ -15,7 +15,8 @@ declare(strict_types=1);
  * (peetri_notify_auth.json next to peetri_staff_auth.php) when the server allows it, otherwise in private_data (denied by .htaccess).
  */
 
-const PP1875_DEFAULTS=['sms_user'=>'','sms_pass'=>'','sender'=>'','accept'=>true,'ready'=>true,'test_phone'=>'','email_on'=>false,'email_from'=>''];
+const PP1875_DEFAULTS=['sms_user'=>'','sms_pass'=>'','sender'=>'','accept'=>true,'ready'=>true,'test_phone'=>'','email_on'=>false,'email_from'=>'',
+    'link'=>true,'price'=>'']; // v19.29: 'link' = status link in the «kinnitatud» SMS, 'price' = one SMS in euros (owner's own number, for the month count)
 
 function pp1875_dir(): string {return dirname(__DIR__).'/private_data';}
 function pp1875_auth_file(): string {
@@ -161,7 +162,7 @@ function pp1875_claim(int $loc,string $key): bool {
 }
 
 /** Called from the status gateway with the order as peetripizza.ee gave it. Never throws, never echoes. */
-function pp1875_on_status(int $loc,string $action,array $order,?int $wait): void {
+function pp1875_on_status(int $loc,string $action,array $order,?int $wait,?string $liveId=null,string $siteUrl=''): void {
     try{
         if($loc<1||!in_array($action,['confirm','ready'],true))return;
         if(!function_exists('pp1843_switches'))require_once __DIR__.'/official-v1843.php';
@@ -180,9 +181,18 @@ function pp1875_on_status(int $loc,string $action,array $order,?int $wait): void
         $sid=$order['secure_id']??$order['id']??$num;
         if(!pp1875_claim($loc,(is_scalar($sid)?(string)$sid:$num).'|'.$action)){return;}
         $sent=false;$tried=false;
+        // v19.29: «kinnitatud» SMS of a kaasa order carries a short status link (only while it still fits one SMS)
+        if($action==='confirm'&&$s['link']&&$phone!==null&&pp1875_sms_ready($s)&&pp1929_is_kaasa($order)&&$liveId!==null&&$siteUrl!==''){
+            $url=pp1929_make_link($loc,$liveId,$num,pp1929_ready_at($order,$wait),$siteUrl);
+            // the link takes the place of «Anname teada, kui on valmis.» (the page says it), so it stays one SMS
+            $short=preg_replace('/ Anname teada, kui on valmis\.$/u','',$text)??$text;
+            if($url!==null&&pp1929_len($short.' Vaata: '.$url)<=160)$text=$short.' Vaata: '.$url;
+        }
         if($phone!==null&&pp1875_sms_ready($s)){
             $tried=true;$r=pp1875_send_sms($s,$phone,$text);$sent=$r['ok'];
             pp1875_journal($loc,$base+['ch'=>'sms','to'=>pp1875_mask($phone),'r'=>$r['ok']?'sent':'fail','e'=>$r['err']]);
+            if($r['ok'])pp1929_count($loc,pp1929_segments($text));
+            if($liveId!==null)pp1929_mark($loc,$liveId,$action,$r['ok']?'sent':'fail');
         }
         if(!$sent&&$mail!==null&&pp1875_email_ready($s)){
             $tried=true;$r=pp1875_send_email($s,$mail,$brand,$text);$sent=$r['ok'];
@@ -196,16 +206,109 @@ function pp1875_on_status(int $loc,string $action,array $order,?int $wait): void
 }
 
 /** Run after the kitchen already got its answer (FastCGI), so a slow SMS never holds the tablet. */
-function pp1875_after_response(int $loc,string $action,array $order,?int $wait): void {
+function pp1875_after_response(int $loc,string $action,array $order,?int $wait,?string $liveId=null): void {
     if($loc<1||!in_array($action,['confirm','ready'],true))return;
     if(!function_exists('pp1843_switches'))require_once __DIR__.'/official-v1843.php';
     if(!(pp1843_switches($loc)['notify']??false))return;
     $keep=[];foreach(['order_number','number','serving','timing','time_expected','estimated_delivery_minutes','secure_id','id',
         'customer_phone','customerPhone','phone','phone_number','phoneNumber','client_phone','clientPhone','recipient_phone','contact_phone',
         'customer','client','contact','customerInfo','customer_info','user','customer_email','customerEmail','email','client_email','contact_email'] as $k)if(array_key_exists($k,$order))$keep[$k]=$order[$k];
-    register_shutdown_function(static function() use($loc,$action,$keep,$wait){
+    $siteUrl=pp1929_base_url(); // read $_SERVER now, before the answer is sent
+    register_shutdown_function(static function() use($loc,$action,$keep,$wait,$liveId,$siteUrl){
         ignore_user_abort(true);
         if(function_exists('fastcgi_finish_request'))@fastcgi_finish_request();
-        pp1875_on_status($loc,$action,$keep,$wait);
+        pp1875_on_status($loc,$action,$keep,$wait,$liveId,$siteUrl);
     });
 }
+
+/* ---------- v19.29 owner 17.12 «клиенту должно приходить, что заказ готов»: link, kitchen mark, month count ---------- */
+
+/** https://host/folder of this app (same logic as seadistus links). '' when the host looks wrong. */
+function pp1929_base_url(): string {
+    $host=(string)($_SERVER['HTTP_HOST']??'');
+    if(!preg_match('/^[A-Za-z0-9.-]+(?::\d{1,5})?$/D',$host))return '';
+    $https=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||(($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https');
+    $dir=rtrim(str_replace('\\','/',dirname((string)($_SERVER['SCRIPT_NAME']??''))),'/');
+    if($dir==='.'||!str_starts_with($dir,'/'))$dir='';
+    foreach(['/api','/os','/auth'] as $sub)if(str_ends_with($dir,$sub)){$dir=substr($dir,0,-strlen($sub));break;}
+    $local=preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/D',$host)===1;
+    return ($https||!$local?'https':'http').'://'.$host.$dir;
+}
+function pp1929_is_kaasa(array $o): bool {
+    $serving=strtolower((string)($o['serving']??''));
+    return $serving===''||str_contains($serving,'take')||str_contains($serving,'pick');
+}
+/** When the order should be ready (unix time) — the same time the «kinnitatud» SMS names. */
+function pp1929_ready_at(array $o,?int $wait): ?int {
+    $exp=$o['time_expected']??null;
+    if(strtolower(trim((string)($o['timing']??'')))==='preorder'&&is_string($exp)&&($t=strtotime($exp))!==false)return $t;
+    return is_int($wait)?time()+$wait*60:null;
+}
+function pp1929_len(string $t): int {$t=pp1875_gsm($t);return function_exists('mb_strlen')?mb_strlen($t,'UTF-8'):strlen($t);}
+function pp1929_segments(string $t): int {$n=pp1929_len($t);return $n<=160?1:(int)ceil($n/153);}
+
+/** Short link (12 letters, ~71 bits) into the same store as the old share links (api/tracking-store.php). null = not made. */
+function pp1929_make_link(int $loc,string $liveId,string $num,?int $readyAt,string $siteUrl): ?string {
+    if(!preg_match('/^live-[a-f0-9]{24}$/D',$liveId))return null;
+    try{
+        if(!function_exists('pp155_locked'))require_once dirname(__DIR__).'/api/tracking-store.php';
+        $abc='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';$raw='';
+        $b=random_bytes(24);for($i=0;$i<24&&strlen($raw)<12;$i++){$v=ord($b[$i]);if($v<strlen($abc)*4)$raw.=$abc[$v%strlen($abc)];}
+        while(strlen($raw)<12)$raw.=$abc[random_int(0,strlen($abc)-1)];
+        $token=$loc.'.'.$raw;$hash=hash('sha256',$token);$now=time();
+        $brand=pp1875_brand_name($loc)==='Pappa Pizza'?'pappa':'peetri';
+        pp155_locked($loc,'tracking-links',true,static function(array &$data)use($hash,$liveId,$now,$num,$readyAt,$brand):void{
+            $all=is_array($data['links']??null)?$data['links']:[];
+            $all=array_filter($all,static fn($v)=>is_array($v)&&(int)($v['expires']??0)>$now);
+            if(count($all)>=900)throw new RuntimeException('too_many_links');
+            $all[$hash]=['order_id'=>$liveId,'expires'=>$now+86400,'created'=>$now,'n'=>$num,'b'=>$brand,'at'=>$readyAt,'sms'=>true];
+            $data=['links'=>$all];
+        });
+        return $siteUrl.'/t.php?t='.$token;
+    }catch(Throwable $e){return null;}
+}
+
+/** Kitchen mark: which steps reached the customer, by kitchen order id (no phone, no name). Kept 2 days. */
+function pp1929_mark(int $loc,string $liveId,string $action,string $res): void {
+    if(!preg_match('/^live-[a-f0-9]{24}$/D',$liveId)||!in_array($action,['confirm','ready'],true))return;
+    $dir=pp1875_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return;
+    $f=$dir.'/notify-state-v1929-'.$loc.'.json';
+    $lock=@fopen($f.'.lock','c');if(!$lock||!flock($lock,LOCK_EX))return;
+    try{
+        $j=is_file($f)?json_decode((string)@file_get_contents($f),true):[];if(!is_array($j))$j=[];
+        $cut=time()-2*86400;$j=array_filter($j,static fn($r)=>is_array($r)&&(int)($r['t']??0)>$cut);
+        $row=is_array($j[$liveId]??null)?$j[$liveId]:[];$row[$action==='ready'?'r':'c']=$res;$row['t']=time();$j[$liveId]=$row;
+        @file_put_contents($f,json_encode($j),LOCK_EX);@chmod($f,0600);
+    }finally{flock($lock,LOCK_UN);fclose($lock);}
+}
+function pp1929_marks(int $loc): array {
+    $f=pp1875_dir().'/notify-state-v1929-'.$loc.'.json';
+    $j=is_file($f)?json_decode((string)@file_get_contents($f),true):[];
+    $out=[];if(is_array($j))foreach($j as $id=>$r)if(is_string($id)&&preg_match('/^live-[a-f0-9]{24}$/D',$id)&&is_array($r))$out[$id]=['c'=>(string)($r['c']??''),'r'=>(string)($r['r']??'')];
+    return $out;
+}
+
+/** Month count of SMS parts that went out (what Messente bills), per pizzeria: {"2026-12":{"47":12}}. Kept 13 months. */
+function pp1929_count(int $loc,int $parts): void {
+    $dir=pp1875_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return;
+    $f=$dir.'/notify-count-v1929.json';
+    $lock=@fopen($f.'.lock','c');if(!$lock||!flock($lock,LOCK_EX))return;
+    try{
+        $j=is_file($f)?json_decode((string)@file_get_contents($f),true):[];if(!is_array($j))$j=[];
+        $m=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m');
+        $row=is_array($j[$m]??null)?$j[$m]:[];$row[(string)$loc]=(int)($row[(string)$loc]??0)+max(1,$parts);$j[$m]=$row;
+        krsort($j);$j=array_slice($j,0,13,true);
+        @file_put_contents($f,json_encode($j),LOCK_EX);@chmod($f,0600);
+    }finally{flock($lock,LOCK_UN);fclose($lock);}
+}
+/** ['sms'=>N,'by'=>[loc=>N]] for a month (default: this month in Tallinn). */
+function pp1929_month(?string $m=null): array {
+    $m??=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m');
+    $f=pp1875_dir().'/notify-count-v1929.json';
+    $j=is_file($f)?json_decode((string)@file_get_contents($f),true):[];
+    $row=is_array($j)&&is_array($j[$m]??null)?$j[$m]:[];
+    $by=[];foreach($row as $k=>$v)$by[(int)$k]=(int)$v;
+    return ['sms'=>array_sum($by),'by'=>$by];
+}
+/** '0,05' / '0.05' → 0.05; null = not set or nonsense. */
+function pp1929_price(string $p): ?float {$p=str_replace(',','.',trim($p));return is_numeric($p)&&(float)$p>0&&(float)$p<5?(float)$p:null;}

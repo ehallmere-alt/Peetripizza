@@ -44,7 +44,7 @@
 | `otsas` | «Нет в наличии» → `PUT /api/missing-toppings`, `/api/missing-simple-products` | `api/site-control-v1884.php` |
 | `dough` | Заказ теста → `POST /api/internal-orders` | `api/dough-send-v1843.php` |
 | `bonus` | Бонусы → `/api/bonus/…` | `api/bonus-v1843.php` |
-| `notify` | SMS клиенту (Messente) | `auth/notify-v1875.php` |
+| `notify` | SMS клиенту (Messente), ссылка на статус, «✓ SMS» на кухне | `auth/notify-v1875.php`, `t.php`, `api/notify-state-v1929.php`, `assets/notify-v1929.js` |
 
 ## Печать
 

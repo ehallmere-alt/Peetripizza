@@ -1339,6 +1339,26 @@ await test('v19.24: Ooteaeg window shows «Pitseeria kodulehel» as a state only
  assert(posts===0,'a tap sent something: '+posts);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.29: «✓ SMS» under VALMIS on ready cards that got the SMS, «SMS ei läinud» on a failed one, nothing when SMS is off',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:800}});let on=true;
+ const ord=(i,s)=>Object.assign(liveOrder(i,s),{completed:s==='done'?now-600000-i*60000:0});
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[ord(1,'done'),ord(2,'done'),ord(5,'done'),ord(3,'active')],updated_at:Math.floor(Date.now()/1000)})}));
+ const id=i=>'live-'+i.toString(16).padStart(24,'0');
+ await p.route('**/api/notify-state-v1929.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(on?{ok:true,on:true,ready:{[id(1)]:'sent',[id(2)]:'fail'}}:{ok:true,on:false})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');
+ await p.waitForFunction(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy .pp1929-sms').length===2,null,{timeout:10000});
+ const r=await p.evaluate(()=>[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')].map(c=>({id:c.dataset.pp1711Id,t:(c.querySelector('.pp1929-sms')||{}).textContent||'',
+   inTop:!!c.querySelector('.pp112-completed .pp1929-sms'),anim:c.querySelector('.pp1929-sms')?getComputedStyle(c.querySelector('.pp1929-sms')).animationName:'none',vis:c.querySelector('.pp1929-sms')?c.querySelector('.pp1929-sms').getClientRects().length>0:false})));
+ const by=Object.fromEntries(r.map(x=>[x.id,x]));
+ assert(by[id(1)].t==='✓ SMS'&&by[id(1)].inTop&&by[id(1)].vis,'sent mark: '+JSON.stringify(by[id(1)]));
+ assert(by[id(2)].t==='SMS ei läinud','fail mark: '+JSON.stringify(by[id(2)]));
+ assert(by[id(5)].t==='','mark on an order without SMS: '+JSON.stringify(by[id(5)]));
+ assert(r.every(x=>x.anim==='none'),'mark animates');
+ on=false;await p.evaluate(()=>{document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(21500);
+ assert(!(await p.locator('#pp1711-pickup .pp1929-sms').count()),'marks stay after SMS was switched off');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

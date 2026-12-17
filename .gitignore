@@ -34,3 +34,4 @@ node_modules/
 **/sessions/
 __pycache__/
 tests/api/pizzeria-v1970.json
+tests/api/sms-v19290.json

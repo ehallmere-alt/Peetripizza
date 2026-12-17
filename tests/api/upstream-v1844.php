@@ -6,6 +6,12 @@ function mock_reply(int $status,array $body): never {http_response_code($status)
 function mock_read(string $name,array $fallback=[]): array {$v=@json_decode((string)@file_get_contents(__DIR__.'/'.$name),true);return is_array($v)?$v:$fallback;}
 function mock_write(string $name,array $value): bool {return @file_put_contents(__DIR__.'/'.$name,json_encode($value,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)!==false;}
 
+// 19.29: Messente stand-in (tests/api/v19290.py points api.messente.com here). Keeps every SMS body in sms-v19290.json.
+if($path==='/v1/omnimessage'&&($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
+    if(($_SERVER['PHP_AUTH_USER']??'')!=='api-user')mock_reply(401,['errors'=>[['code'=>'103']]]);
+    $b=json_decode((string)file_get_contents('php://input'),true);$all=mock_read('sms-v19290.json');$all[]=$b;mock_write('sms-v19290.json',$all);
+    mock_reply(201,['omnimessage_id'=>'m'.count($all),'to'=>$b['to']??'']);
+}
 // 19.7: GET/PUT /api/pizzeria for the kitchen's own pizzeria (KINNI / Ooteaeg from Robinsoni OS through the tablet)
 if($path==='/api/pizzeria'&&is_file(__DIR__.'/pizzeria-v1970.json')){ // only while tests/api/v1970.py runs
     if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
