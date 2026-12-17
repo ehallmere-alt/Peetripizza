@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.21.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
+## 19.23.0 — 2026-12-17 (кухня: половинки «Half and half» на карточке и чеке)
 Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card said only «SÕ Half and half»). It is a site product: one pizza, two halves.
 - The site sends `pizzas[].halves` (seen in order-shape 30.11), LIVE ignored it. api/live-normalize-v150.php now reads it (`pp19210_halves`):
   a list of halves or {left,right}/{first,second}…; a half = a name or {name|pizzaName|pizza:{name}…, toppings[] (isOriginal=false → «+», isRemoved → «−»),
@@ -11,7 +11,25 @@ Owner 17.12 «И что за half and half pizza?» (order #261216-2: the card s
 - api/order-shape.php (Seaded → Tellimuse väljad): `halves` is shown three levels deep (a half and its toppings), same filters, no customer fields —
   open it while a «Half and half» order is on the site to confirm the shape.
 - Pizzas without halves: no change. Kitchen screen layout, buttons, LIVE, statuses untouched.
-- Tests: tests/browser/run-tests.js — new «v19.21: Half and half» test.
+- Tests: tests/browser/run-tests.js — new «v19.21: Half and half» test. Version 19.23.0: 19.21.0 (OS phone) and 19.22.0 (toppings) came first.
+## 19.22.0 — 2026-12-17 (кухня: добавки без кружков, плотнее в Valmis · üle antud, «Pere Õ» целиком)
+Owner 17.12 «Уберем кружок где минус и плюс», «Там где добавки растяни чуток чтоб не так много текста было», «У напитков не понятно сколько они 0,5 или 0,33».
+- Topping chips on the cards (and the Valmis copies): the round red/green badge behind − / + is gone, the sign stays as plain text in the chip colour («− SIBUL», «+ 2X PEPPERONI»). Chips and colours unchanged.
+- Valmis · üle antud: the + / − chips start under the qty column and use the whole card width, so a pizza with many changes takes fewer lines.
+- Valmis · üle antud: a long size code («Pere Õ», «Pere P») got cut («Pere Ô»): it now has a smaller font and fits.
+- Drinks: the volume (0,5 / 0,33) is not in our data for Bolt/Wolt drinks like «Coca Cola or Pepsi» / «Water» — the name has none and the site sends no size we read. api/order-shape.php now also shows up to 4 drinks (simpleProducts) so we can see whether the site sends the volume in another field. Product fields only, no customer data.
+- New: assets/mods-v19220.css (last stylesheet). Changed: dashboard.php (+1 link, version), assets/valmis-v1868.js (class pp19220-long on a long code), api/order-shape.php. Nothing new goes to peetripizza.ee. Version 19.22.0: 19.21.0 (Robinsoni OS on the phone) came first.
+
+## 19.21.0 — 2026-12-17 (Robinsoni OS: на телефоне ничего не наезжает)
+Owner 17.12 (iPhone screenshot of Täna → Pitseeriad kõrvuti) «Проверь чтоб на телефоне и планшете и компьютере не вылезало ничего».
+- Cause: on the phone os-v1922 (2) gives every folded .daystable table the 62px first column meant for the date of Päevade tabel.
+  Tables that start with a pizzeria name got it too, so the name ran over the money / hours / tubs.
+- Pitseeriad kõrvuti (phone): «logo Name … Käive ▲▼» on line 1, «N tell. ▲▼ … ★ hinne» on line 2; a long name ends with «…».
+- Lahtiolekuajad (phone): name on its own line, then the 7 days in one row with E T K N R L P above the hours.
+- Tainas → Viimased tellimused (phone): name, then the two order days side by side with the day (E 14.12) above; before the day was not shown at all.
+- Pitseeriad → Lülitid kõrvuti: opened, it made the whole page wider than the phone (half of the switches were cut off). Now the card keeps the screen width and the table scrolls sideways inside it, the name column stays.
+- Only CSS: new assets/os-v19210.css, one <link> in omanik.php. Nothing removed, kitchen screen, LIVE, printing, dough untouched. Nothing new goes to peetripizza.ee.
+- Checked: every OS tab (Täna, Täna 7 päeva, Aruanne 7/30, Tooted, Tainas, Pitseeriad, Seaded, Kuu, Bränd, Veel, one pizzeria, Video) with 12 pizzerias and long names on iPhone 13, Galaxy S8, iPhone 15 Pro Max, iPad Mini upright and landscape, 1280 and 1440 px: no text over text, nothing outside the screen.
 
 ## 19.20.0 — 2026-12-17 (Robinsoni OS: Seaded в порядке, меню разделов с иконками)
 Owner 17.12 «Вкладку Seaded организуй красиво, а то в каше все. Сделай как в лучшей админке» → six points → «Päeva pakkumised отдельным пунктом! Везде добавь иконки» (all six + these two).

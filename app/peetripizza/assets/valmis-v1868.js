@@ -141,7 +141,7 @@
   return '<div class="pp1870-item'+(it.kind?' pp1872-'+it.kind:'')+(qty>1?' pp1870-multi':'')+'">'
    +(it.kind==='sauce'||it.kind==='drink'?'<i class="pp1882-ic">'+ICO[it.kind==='sauce'?'dip':'cup']+'</i>':'')
    +'<b class="pp1870-qty">'+qty+'×</b>'
-   +(it.code?'<span class="pp1870-code'+(it.food?' pp1876-vcode':'')+'" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
+   +(it.code?'<span class="pp1870-code'+(it.food?' pp1876-vcode':'')+(String(it.code).length>3?' pp19220-long':'')+'" title="'+esc(it.title)+'">'+esc(it.code)+'</span>':'')
    +'<span class="pp1870-name">'+esc(it.name)+'</span>'
    // 18.88 owner 14.12: «текст выровняй» — the changes sit on their own line, indented under the product name
    +(it.chips.length?'<span class="pp1888-mods">'+it.chips.map(([k,t])=>'<em class="pp1870-chip pp1870-'+k+'">'+esc(t)+'</em>').join('')+'</span>':'')+'</div>';
