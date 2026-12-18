@@ -122,16 +122,18 @@ c,html,_=req(o,'os/?v=aruanne&p=7')
 t=html.split('id="tohusus"')[1].split('</section>')[0] if 'id="tohusus"' in html else ''
 check('Aruanne opens with Tõhusus',c==200 and 'Fatal' not in html and 'Warning' not in html and t!='',html[:300])
 check('css linked','os-tohusus-v19240.css?v=19.24.0' in html,'')
-check('Ise kinni 45 min, once','<b>45 min</b>' in t and '1×' in t,t[:800])
+check('v19.36 Ise kinni as a chip: 45 min, once','<em class="x24">kinni 45 min · 1×</em>' in t,t[:900])
 nt=datetime.datetime.now(tz);tm=max(0,min(12*60,(nt.hour-10)*60+nt.minute)) # today's open minutes so far
-work=6*12*60+tm-30;hm=lambda m:(f'{m//60} h'+(f' {m%60} min' if m%60 else '')) if m>=60 else f'{m} min'
-check('Lahti = 6 days × 12 h + today so far − 30 min of OS',any(('data-l="Lahti">'+hm(work+d)+'<') in t for d in (-1,0,1)),(hm(work),t[:900]))
-nh=f'{240/(work/60):.1f}'.replace('.',',')
+work=6*12*60+tm-30;days=6+(1 if tm>0 else 0)
+hp={f'{(work+d)/60/days:.1f}'.replace('.',',') for d in (-1,0,1)}
+check('v19.36 h päevas = working hours / open days',any((x+' h päevas') in t for x in hp),(hp,t[:900]))
 nhs={f'{240/((work+d)/60):.1f}'.replace('.',',') for d in (-1,0,1)}
-check('Tell. tunnis = orders per working hour, € tunnis shown',any(('data-l="Tell. tunnis">'+x+'<') in t for x in nhs) and re.search(r'data-l="€ tunnis">\d+ €<',t),(nh,t[:900]))
-check('Kuller väljas column: 20 min','<th>Kuller väljas</th>' in t and 'data-l="Kuller väljas">20 min<' in t,t[:900])
+check('v19.36 one line: tell./h under the name, € tunnis big on the right',any((x+' tell./h') in t for x in nhs) and re.search(r'class="v24"><b>\d+ €<small>/h</small></b>',t),(nhs,t[:900]))
+check('v19.36 network average line and bar vs the best','class="avg24">Keskmine <b>' in t and 'class="bar24"' in t and '<rect width="100" height="4" rx="2" class="fg"/>' in t,t[:900])
+check('v19.36 no table, no «Lahti 76 h» totals','<table' not in t and 'data-l="Lahti"' not in t,'')
+check('Kuller väljas chip: 20 min','<em class="x24">kuller väljas 20 min</em>' in t,t[:900])
 check('Kinni panemised: 3 lines, who shown','Kinni panemised <span>3</span>' in t and 'class="by-kuller"' in t and 'Pitseeria ise' in t and 'Robinsoni OS' in t,t[-900:])
-check('no preparation time / average check','Valmistamine' not in t and 'Keskmine' not in t,'')
+check('no preparation time / average check','Valmistamine' not in t and 'Keskmine tšekk' not in t,'')
 for f in [CL,PD+'/analytics-days-65.json',PD+'/owner-site-v1847.json',PD+'/heartbeat-65.json',OWNER]:
     if os.path.exists(f):os.remove(f)
 print(f'{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)
