@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.50.0 — 2026-12-18 (Robinsoni OS → Täna: «Meelespea», свои напоминания владельца)
+Owner 18.12 «Добавим оплату Apple Pay и Google Pay» → оплата на peetripizza.ee делается разработчиками сайта, письмо им готово →
+«Добавим пока в админку чтобы я не забыл». Renumbered to 19.50.0 at merge (19.47 #201, 19.48 #202, 19.49 #203). Kitchen untouched, nothing is sent to peetripizza.ee.
+- New block «Meelespea» at the top of Täna (`?v=punktid`), owner only (not a Juhataja, not the kitchen), outside the minute refresh.
+  A line per reminder with «Tehtud» (removes it) and one field «Lisa» (160 chars, max 30 lines).
+- The first reminder is «Apple Pay ja Google Pay kodulehele …»; it stays until the owner taps «Tehtud» (shown while the file does not exist).
+- Functions renamed pp19480_* → pp19500_* at merge (clash with Esitlus). New: `auth/os-memo-v19480.php`, `assets/os-memo-v19480.css`, `private_data/owner-memo-v19480.json`. Tests: `tests/api/v19500.py` (12).
 ## 19.49.0 — 2026-12-18 (Robinsoni OS → Aruanne: «Kuidas makstakse»)
 Owner 18.12 «в админку добавь чем больше всего оплачивают». Kitchen untouched, nothing is sent to peetripizza.ee. Renumbered to 19.49.0 at merge (19.47 #201, 19.48 #202).
 - New panel «Kuidas makstakse» in Aruanne (after Boonused), for the chosen period: «Enim <type> N%» on top, then one bar per
