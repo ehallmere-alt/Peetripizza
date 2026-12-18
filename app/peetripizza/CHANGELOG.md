@@ -1,5 +1,23 @@
 # Changelog
 
+## 19.37.0 — 2026-12-18 (Robinsoni OS: Frantsiisitasu и график на телефоне, «Pildista», фото пицц с peetripizza.ee)
+Owner 17.12 «Улучшим» (phone screenshots) → six points → «Делаем все, фото пицц щас возьми с сайта».
+- 1 Frantsiisitasu: one line per pizzeria (name, «5% käibest · käive» small, the fee bold on the right) and one clean «Kokku»
+  line; no more table that broke on the phone. The A4 report keeps its table.
+- 2 «Näidis» is a real badge again: the OS CSS links got a new `?v=` (os-brand, os-franchise, os-stats), the phone kept the old
+  files. Pizzerias with no turnover and no fee: one line «Käivet pole: …».
+- 3 Käive kuude kaupa: narrow 40 px columns in real pixels (scrolls sideways with many months), readable labels,
+  ▲▼% to the month before under every month; the current month is compared with the same days and says «kuni 18.12».
+- 4 Recipe / lesson / offer page on the phone: the title on its own line, small «Prindi» «Muuda» «Pildista» under it.
+- 5 «Pildista» (owner only) on a recipe, lesson and offer: opens the camera, the picture is made smaller in the browser
+  (`assets/os-photo-v19360.js`, max 1400 px) and saved at once (`rc-photo` / `fr-photo`, same storage as the edit form).
+  An own photo takes «Näidis» off. Not a picture → the edit form with the usual error. Juhataja cannot.
+- 6 An example picture says «Näidis · asenda oma fotoga».
+- Example recipes: Margherita, Pepperoni and Kana Pesto now use the brand's own pizza photos from peetripizza.ee
+  (Kana Pesto = «Fitlap Pizza kanaga», 256 px from the site, put on a 900×600 cream background). Existing examples keep
+  the old picture until «Eemalda näidised» → «Lisa näidised» or «Pildista».
+- New: `auth/os-photo-v19360.php`, `assets/os-photo-v19360.{js,css}`. Tests: `tests/api/v19340.py` 65 checks (+17).
+
 ## 19.36.0 — 2026-12-18 (Robinsoni OS: «Tõhusus» компактнее и нагляднее)
 Owner 17.12 «Улучшим!» (phone screenshot: 4 lines per pizzeria), «Делаем все» (all 6):
 - (1) One line per pizzeria: place, name, «12,0 h päevas · 3,3 tell./h» under it, «67 €/h» big on the right. The table is gone.
