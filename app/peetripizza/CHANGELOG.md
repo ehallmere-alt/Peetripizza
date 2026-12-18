@@ -1,8 +1,8 @@
 # Changelog
 
-## 19.41.0 — 2026-12-18 (Robinsoni OS → Tervis: одна спокойная страница «всё ли работает»)
-Owner 18.12 (System Health, plan of six) → «Да» (all six). Base: 19.40.0. Kitchen untouched, nothing is sent to peetripizza.ee.
-- New view `?v=tervis` (`auth/os-health-v19410.php`, `assets/os-health-v19410.css`): in «Veel» on the phone, a «Tervis» link in Pitseeriad on the computer.
+## 19.44.0 — 2026-12-18 (Robinsoni OS → Tervis: одна спокойная страница «всё ли работает»)
+Owner 18.12 (System Health, plan of six) → «Да» (all six). Built as 19.41.0 on 19.40.0, renumbered to 19.44.0 after 19.41 (Boonused), 19.42 (#196, #197) and 19.43 (#198). Kitchen untouched, nothing is sent to peetripizza.ee.
+- New view `?v=tervis` (`auth/os-health-v19440.php`, `assets/os-health-v19440.css`): in «Veel» on the phone, a «Tervis» link in Pitseeriad on the computer.
   Problems first, not-started pizzerias folded at the bottom; amber «Vaata üle», no red alarm, no version numbers.
 - 1: one card per pizzeria: Tahvel · Printer · Peetri sait · Wolt, each green / amber / grey with plain words.
 - 2: Peetri sait = today's lines of `official-dryrun-<id>.jsonl`: «N saadetud täna» or «N ei läinud · Valmis 09:27: köögis tuleb … sisse logida».
@@ -10,9 +10,32 @@ Owner 18.12 (System Health, plan of six) → «Да» (all six). Base: 19.40.0. 
 - 3: Wolt only where the `wolt` switch is on: couriers today, last result (wolt_unavailable / wolt_over_60 in words). Bolt = one grey line «pole ühendatud».
 - 4: Smart Print: printer not answering / agent error / tickets waiting / failed today, else «Korras · viimane tšekk HH:MM» (= sent to the printer, not proof of paper).
   «Proovitšekk» (same r70 form as Pitseeriad, `back=tervis` returns here) only where tablet and printer work.
-- 5: owner only: free disk, release files vs `tools/release-manifest.php` (.md skipped), data folder writable, files near the read limit. Cached 5 min in `private_data/os-health-v19410.json`.
+- 5: owner only: free disk, release files vs `tools/release-manifest.php` (.md skipped), data folder writable, files near the read limit. Cached 5 min in `private_data/os-health-v19440.json`.
 - 6: kitchen JS errors of the last 24 h from `client-errors-<id>.log` (count only; amber from 20).
-- Tests: new `tests/api/v19410.py` (22 checks). Not checked on the real server.
+- Tests: new `tests/api/v19440.py` (22 checks). Not checked on the real server.
+## 19.42.0 — 2026-12-18 (Robinsoni OS → Aruanne: неделя к прошлой неделе и пиццы по каждой точке)
+Owner 18.12 «Го все» on the pack of six (item 5: «сравнение недели с прошлой неделей и самые продаваемые пиццы по каждой точке»). Base: 19.41.0 (built as 19.41.0, renumbered after #196 Boonused). Kitchen untouched.
+- 1: Aruanne → «See nädal ja eelmine» (before «Päevade tabel»): Käive, Tellimusi, Pitsasid with ▲▼ and «eelmine …» (no «Keskmine tšekk», removed from OS in 19.17).
+  Calendar week from Monday; last week counts only up to the same weekday and hour (`pp1869_lastweek_sofar`), so Monday morning is fair.
+- 2: the same block: E–P bars, last week grey, this week green (days still to come only grey).
+- 3: the same block: one line per pizzeria (this week, ▲▼, last week), biggest first; the line opens the pizzeria page.
+- 4: Aruanne → «Pitsad pitseeriate kaupa» after «Populaarsemad pitsad»: a card per pizzeria, top 5 for the chosen period, «Veel N» opens 6–10.
+  Drinks/dips are left out as in «Populaarsemad pitsad» (`pp1922_pizzas`).
+- 5: ▲▼ in pieces next to every pizza vs the previous period (network top and per pizzeria), «uus» when it was not sold then. «Kogu aeg»: no arrows.
+- 6: pizzeria page (`?v=koht`): the week block for this pizzeria and ▲▼ next to its top pizzas (vs the 7 days before).
+- New files `auth/os-week-v19420.php`, `assets/os-week-v19420.css` (Aruanne and koht only). Read only, nothing is sent to peetripizza.ee. No customer data.
+- Tests: new `tests/api/v19420.py` (20 checks, incl. the fair-week maths on fixed dates). Not checked on the real server.
+
+## 19.41.0 — 2026-12-18 (Robinsoni OS → Aruanne → Boonused: сколько бонусов начислено и потрачено по точкам)
+Owner 18.12 «Го все» on the pack of six (item 4: «Бонусы клиентов — отчёт в OS»). Base: 19.40.0. Main kitchen screen untouched.
+- Before: only today's bonus numbers were kept (`private_data/bonus-day-<id>.json`, replaced every day). Now `api/bonus-v1843.php`
+  also keeps every day in `private_data/bonus-days-<id>.json` (`auth/os-bonus-v19410.php`): receipts with slices, slices added,
+  spends, free pizzas. Numbers only: no customer, QR id, name or receipt number. Written under the same per-pizzeria bonus lock.
+- Aruanne has a new panel «Boonused» for the chosen period: network total (+N lõiku, N tasuta pitsat), one line per pizzeria,
+  short lines «Boonuseid pole: …» and «Boonused väljas: …» (switch OFF). Empty period = one line. Style: new `assets/os-bonus-v19410.css`.
+- The report starts on the day of the update (or today's old per-day file); earlier days were never stored. Only bonuses given on our kitchen tablets.
+- Nothing new is sent to peetripizza.ee.
+- Tests: new `tests/api/v19410.py`. Not checked on the real server; the bonus switch is still OFF everywhere.
 
 ## 19.40.0 — 2026-12-18 (Robinsoni OS → Tainas: «Kes kui palju tellis» и «Viimased tellimused» понятнее, особенно на телефоне)
 Owner 18.12 (phone screenshot) «Улучшим» → pack of six → «Да» (all six). Base: 19.39.0 (built as 19.37.0, renumbered after 19.36–19.39). Kitchen untouched.

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v19.41 — Robinsoni OS «Tervis» (owner 18.12 «Да», all six): one calm page, is everything working.
+ * Peetri Pizza v19.44 — Robinsoni OS «Tervis» (owner 18.12 «Да», all six): one calm page, is everything working.
  * Reads only files our own server already writes; nothing is sent to peetripizza.ee, no customer data, no order ids.
  *  - tablets + printer: heartbeat-<id>.json, print-queue-<id>.json (same as Pitseeriad, pp1894_devices)
  *  - Peetri sait + Wolt: the site journal official-dryrun-<id>.jsonl (every Võta vastu / Valmis / Üle antud / Ooteaeg /
@@ -11,13 +11,13 @@ declare(strict_types=1);
  */
 
 /** Journal results that are not a problem: switch off, double tap, handled by hand, input checks. */
-const PP19410_QUIET=['would_send','eligible_dry_run','sending_off','action_in_progress','delivery_manual','not_applied','comment_required',
+const PP19440_QUIET=['would_send','eligible_dry_run','sending_off','action_in_progress','delivery_manual','not_applied','comment_required',
     'invalid_csrf','invalid_json','json_required','method_not_allowed','body_too_large','invalid_action','invalid_wait_time','unexpected_wait_time'];
-const PP19410_WHAT=['confirm'=>'Võta vastu','ready'=>'Valmis','complete'=>'Üle antud','cancel'=>'Keeldu','wait'=>'Ooteaeg',
+const PP19440_WHAT=['confirm'=>'Võta vastu','ready'=>'Valmis','complete'=>'Üle antud','cancel'=>'Keeldu','wait'=>'Ooteaeg',
     'close'=>'Kodulehel kinni','open'=>'Kodulehel lahti','otsas'=>'Otsas','notsold'=>'Ei müü'];
 
 /** Plain words for a journal problem. */
-function pp19410_why(string $r): string {
+function pp19440_why(string $r): string {
     return match(true){
         $r==='kitchen_session_required'=>'köögis tuleb Peetri lehele uuesti sisse logida',
         $r==='wolt_unavailable'=>'Wolt ei andnud kullerit',
@@ -29,7 +29,7 @@ function pp19410_why(string $r): string {
 }
 
 /** Today's (Tallinn) site journal of one pizzeria: sent / problems, the last problem, and the Wolt part of it. */
-function pp19410_site(int $id,bool $woltOn,DateTimeImmutable $nowT): array {
+function pp19440_site(int $id,bool $woltOn,DateTimeImmutable $nowT): array {
     $o=['sent'=>0,'bad'=>0,'last_sent'=>0,'last_bad'=>null,'wolt_sent'=>0,'wolt_bad'=>0,'wolt_last'=>null];
     $f=pp1847_dir().'/official-dryrun-'.$id.'.jsonl';
     if(!is_file($f)||@filesize($f)>2000000)return $o;
@@ -40,7 +40,7 @@ function pp19410_site(int $id,bool $woltOn,DateTimeImmutable $nowT): array {
         $t=strtotime((string)($j['at']??''));if(!$t)continue;
         if((new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('Y-m-d')!==$today)continue;
         $r=(string)($j['result']??'');$a=(string)($j['action']??'');
-        if($r===''||in_array($r,PP19410_QUIET,true))continue;
+        if($r===''||in_array($r,PP19440_QUIET,true))continue;
         $serving=strtolower((string)($j['serving']??''));
         $wolt=$r==='wolt_unavailable'||$r==='wolt_over_60'||($woltOn&&$a==='confirm'&&$serving!==''&&$serving!=='takeaway'&&$serving!=='?');
         if($r==='sent'){
@@ -49,7 +49,7 @@ function pp19410_site(int $id,bool $woltOn,DateTimeImmutable $nowT): array {
             continue;
         }
         $o['bad']++;
-        $row=['at'=>$t,'what'=>PP19410_WHAT[$a]??'Saatmine','why'=>pp19410_why($r)];
+        $row=['at'=>$t,'what'=>PP19440_WHAT[$a]??'Saatmine','why'=>pp19440_why($r)];
         if(!$o['last_bad']||$t>=$o['last_bad']['at'])$o['last_bad']=$row;
         if($wolt){$o['wolt_bad']++;if(!$o['wolt_last']||$t>=$o['wolt_last']['at'])$o['wolt_last']=['at'=>$t,'ok'=>false,'why'=>$row['why']];}
     }
@@ -57,7 +57,7 @@ function pp19410_site(int $id,bool $woltOn,DateTimeImmutable $nowT): array {
 }
 
 /** Printer detail: last ticket that went to the printer and failed tickets today (the queue keeps a few hours). */
-function pp19410_print(int $id,DateTimeImmutable $nowT): array {
+function pp19440_print(int $id,DateTimeImmutable $nowT): array {
     $pq=pp1847_json(pp1847_dir().'/print-queue-'.$id.'.json')??[];
     $last=0;$failed=0;$day0=$nowT->setTime(0,0)->getTimestamp();
     foreach((array)($pq['jobs']??[]) as $j){if(!is_array($j))continue;$d=(int)($j['done_at']??0);
@@ -66,7 +66,7 @@ function pp19410_print(int $id,DateTimeImmutable $nowT): array {
 }
 
 /** Kitchen JS errors of the last 24 h (count only; the log never holds order data). */
-function pp19410_errors(int $id,int $now): int {
+function pp19440_errors(int $id,int $now): int {
     $n=0;$d=pp1847_dir();
     foreach([$d.'/client-errors-'.$id.'.log',$d.'/client-errors-'.$id.'.log.1'] as $f){
         if(!is_file($f)||@filesize($f)>600000)continue;
@@ -78,12 +78,12 @@ function pp19410_errors(int $id,int $now): int {
 }
 
 /** Server: free disk, release files, data files near their read limit. Cached 5 min (hashing every file each 20 s is waste). */
-function pp19410_server(int $now): array {
-    $cache=pp1847_dir().'/os-health-v19410.json';
-    $c=pp1847_json($cache);if(is_array($c)&&$now-(int)($c['at']??0)<300&&($c['v']??'')===pp19410_release())return $c;
+function pp19440_server(int $now): array {
+    $cache=pp1847_dir().'/os-health-v19440.json';
+    $c=pp1847_json($cache);if(is_array($c)&&$now-(int)($c['at']??0)<300&&($c['v']??'')===pp19440_release())return $c;
     $root=dirname(__DIR__);$private=pp1847_dir();
     $free=is_dir($private)?@disk_free_space($private):@disk_free_space($root);
-    $o=['at'=>$now,'v'=>pp19410_release(),'free'=>is_float($free)||is_int($free)?(int)$free:null,'files_ok'=>null,'files_bad'=>0,'near'=>[],'writable'=>is_dir($private)?is_writable($private):is_writable($root)];
+    $o=['at'=>$now,'v'=>pp19440_release(),'free'=>is_float($free)||is_int($free)?(int)$free:null,'files_ok'=>null,'files_bad'=>0,'near'=>[],'writable'=>is_dir($private)?is_writable($private):is_writable($root)];
     $manifest=is_file($root.'/tools/release-manifest.php')?require $root.'/tools/release-manifest.php':null;
     if(is_array($manifest)){
         $ok=0;$bad=0;
@@ -105,14 +105,14 @@ function pp19410_server(int $now): array {
     if(@file_put_contents($tmp,json_encode($o))!==false){@chmod($tmp,0600);@rename($tmp,$cache);}
     return $o;
 }
-function pp19410_release(): string {
+function pp19440_release(): string {
     static $v=null;if($v!==null)return $v;
     $d=@file_get_contents(dirname(__DIR__).'/dashboard.php');
     return $v=(is_string($d)&&preg_match('/name="peetri-release" content="([^"]+)"/',$d,$m))?$m[1]:'';
 }
 
 /** One row per pizzeria: four parts (tablet, printer, site, Wolt) + kitchen errors, each 'ok' | 'warn' | 'off'. */
-function pp19410_row(int $id,array $point,DateTimeImmutable $nowT): array {
+function pp19440_row(int $id,array $point,DateTimeImmutable $nowT): array {
     $now=$nowT->getTimestamp();
     $dv=pp1894_devices($id,$point,$now);$sw=pp1843_switches($id);
     $on=0;foreach($dv['tabs'] as $t)if($t['ago']<=180)$on++;
@@ -125,7 +125,7 @@ function pp19410_row(int $id,array $point,DateTimeImmutable $nowT): array {
     elseif($dv['live_ago']===null||$dv['live_ago']>300)$P['tahvel']=['warn','Ei näe uusi tellimusi'];
     else $P['tahvel']=['ok',$on===1?'Võrgus':$on.' tahvlit võrgus'];
     // printer (Smart Print)
-    $pr=pp19410_print($id,$nowT);$p=$dv['printer'];
+    $pr=pp19440_print($id,$nowT);$p=$dv['printer'];
     if(!$p)$P['printer']=['off','Pole ühendatud'];
     else{
         $alive=$p['ago']<=60&&$p['err']==='';
@@ -137,7 +137,7 @@ function pp19410_row(int $id,array $point,DateTimeImmutable $nowT): array {
         $P['printer'][]=$p['how'];
     }
     // Peetri sait
-    $s=pp19410_site($id,(bool)$sw['wolt'],$nowT);
+    $s=pp19440_site($id,(bool)$sw['wolt'],$nowT);
     $anySw=$sw['status']||$sw['wait']||$sw['pause']||$sw['otsas'];
     if($s['bad'])$P['sait']=['warn',$s['bad'].' ei läinud · '.$s['last_bad']['what'].' '.$hm($s['last_bad']['at']).': '.$s['last_bad']['why']];
     elseif($s['sent'])$P['sait']=['ok',$s['sent'].' saadetud täna'];
@@ -149,7 +149,7 @@ function pp19410_row(int $id,array $point,DateTimeImmutable $nowT): array {
     elseif($s['wolt_sent'])$P['wolt']=['ok',$s['wolt_sent'].' kullerit täna · viimane '.$hm($s['wolt_last']['at'])];
     else $P['wolt']=['ok','Täna pole kullerit kutsutud'];
     // kitchen errors (24 h)
-    $err=pp19410_errors($id,$now);
+    $err=pp19440_errors($id,$now);
     $warn=0;foreach($P as $x)if($x[0]==='warn')$warn++;
     return ['id'=>$id,'parts'=>$P,'errors'=>$err,'warn'=>$warn,'idle'=>!$dv['tabs'],'printer_on'=>(bool)$p,'printer_ok'=>$p&&$P['printer'][0]==='ok'];
 }
