@@ -395,6 +395,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v19.45: Menüü + «Pildista neid» ?><link rel="stylesheet" href="../assets/os-menu-v19450.css?v=19.45.0"><?php if($view==='menuu'&&($_GET['paber']??'')==='a3'): ?><link rel="stylesheet" href="../assets/os-menu-a3-v19450.css?v=19.45.0"><?php endif; ?><?php endif; ?>
 <?php if($owner&&in_array($view,['tooted','muuk'],true)): // v19.38: Mida pitseeria müüb ?><link rel="stylesheet" href="../assets/sell-v19360.css?v=19.38.0"><?php endif; ?>
 <?php if($owner): // v19.43: checked before 6.01 — phone width, folds, Frantsiisitasu, «Valmis 6.01?» ?><link rel="stylesheet" href="../assets/os-fix-v19430.css?v=19.43.0"><?php endif; ?>
+<?php if($mgr): // v19.48: brand logo for Juhataja ?><link rel="stylesheet" href="../assets/logo-v19480.css?v=19.48.0"><?php endif; ?>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -402,7 +403,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <span class="os93-mark"><img src="../assets/os-icon-192-v1894.png" alt="" width="28" height="28">Robinsoni Restoranid<?php if($live94): ?><b class="os94-live" id="os94-live"><i aria-hidden="true"></i><span>Online</span></b><?php endif; ?><?php if($mgr): ?><small><?= $e($mgr['name']) ?> · juhataja</small><?php endif; ?></span>
   <?php if($owner): ?><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-logout"><?php if($mgr): ?><input type="hidden" name="mgr" value="1"><?php endif; ?><button class="lock" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><?= $mgr?'Logi välja':'Lukusta' ?></button></form><?php endif; ?>
  </div>
- <div class="title"><h1>Robinsoni OS</h1><p><?= $e($dateLine) ?></p></div>
+ <div class="title"><?php if($mgr): // v19.48: juhataja sees the logo of their pizzerias' brand (only when they are all one brand)
+  $pp19480_b=array_values(array_unique(array_map(static fn($i)=>pp1848_brand((int)$i)==='pappa'?'pappa':'peetri',$mgr['ids'])));
+  if(count($pp19480_b)===1): ?><img class="pp19480-oslogo" src="../assets/<?= $pp19480_b[0]==='pappa'?'pappa-logo-96-v1848.png':'peetri-logo-square-v185.png' ?>" alt="<?= $pp19480_b[0]==='pappa'?'Pappa Pizza':'Peetri Pizza' ?>" width="48" height="48"><?php endif; endif; ?><h1>Robinsoni OS</h1><p><?= $e($dateLine) ?></p></div>
  <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>" class="tab-<?= $k ?>"<?= $k===$view||($k==='punktid'&&$view==='koht')||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')||($k==='frantsiis'&&in_array($view,['fr','brand','retseptid','retsept'],true))||($k==='veel'&&in_array($view,['tervis','tainas','brand','retseptid','retsept','frantsiis','fr'],true))?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??($k==='frantsiis'?PP19280_TAB_ICON:($k==='retseptid'?PP19251_TAB_ICON:($k==='veel'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>':''))) ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
 </div></header>
 <main class="in">

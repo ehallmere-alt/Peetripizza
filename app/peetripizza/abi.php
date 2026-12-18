@@ -10,6 +10,10 @@ header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
 $lang=(string)($_GET['lang']??'');
 if(!in_array($lang,['et','ru','en'],true))$lang='et';
+// v19.48: logo in the header. Pappa only if the tablet already has a kitchen session (as juhend.php); never blocks the page.
+$pp19480_pappa=false;
+if(isset($_COOKIE['PEETRI_STAFF'])){try{require_once __DIR__.'/auth/bootstrap.php';pp_start();$pp19480_pid=(int)($_SESSION['pp_pizzeria']['id']??0);session_write_close();
+    $pp19480_pappa=$pp19480_pid>0&&function_exists('pp1848_brand')&&pp1848_brand($pp19480_pid)==='pappa';}catch(Throwable $x){$pp19480_pappa=false;}}
 $T=[
  'et'=>[
   'title'=>'Kui midagi ei tööta',
@@ -104,11 +108,13 @@ $t=$T[$lang];
 <title><?= $t['title'] ?> · Peetri Pizza</title>
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/abi-v18470.css?v=18.48.1">
+<link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <script src="assets/abi-v18470.js?v=18.47.0" defer></script>
 </head>
 <body data-lang="<?= $lang ?>">
 <header><div class="top">
   <a class="pp1828-back" href="dashboard.php"><?= $t['back'] ?></a>
+  <?php if($pp19480_pappa): ?><img class="pp19480-logo pp19480-tile pp19480-abi" src="assets/pappa-logo-96-v1848.png" alt="Pappa Pizza" width="44" height="44"><?php else: ?><img class="pp19480-logo pp19480-abi" src="assets/peetri-logo-green-160-v19480.png" alt="Peetri Pizza" width="53" height="44"><?php endif; ?>
   <div class="tools">
     <nav class="lang" aria-label="Keel / Язык / Language"><?php foreach(['et'=>'EST','ru'=>'РУС','en'=>'ENG'] as $k=>$v): ?><a href="?lang=<?= $k ?>" data-lang="<?= $k ?>"<?= $k===$lang?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>
     <button type="button" id="abi-print"><?= $t['print'] ?></button>

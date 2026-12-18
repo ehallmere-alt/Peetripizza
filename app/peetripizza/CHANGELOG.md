@@ -1,5 +1,18 @@
 # Changelog
 
+## 19.48.0 — 2026-12-18 (логотип Peetri Pizza там, где его не было)
+Owner 18.12 sent the logo (green script on white): «Добавь лого где надо» → six places → «Го» (all six). 19.47.0 is taken by #201.
+Kitchen main screen untouched (it already has its logo). Pappa points always get the Pappa logo, never the green one.
+- New: `assets/peetri-logo-green-v19480.png` (1009×841, transparent, from the owner's file) and `-160-` (header size),
+  `assets/logo-v19480.css`. Helper `pp19480_logo()` in `auth/admin-v1890.php`.
+- 1 Halduskeskus: logo instead of the words «PEETRI PIZZA» (OS stays) in Seaded and Statistika; logo on the right in
+  Tahvlid ja server and Süsteemi tervis.
+- 2 Köögi juhend: Peetri logo at the top (Pappa had its own already).
+- 3 Köögi kontroll and Abi («Kui midagi ei tööta»): logo in the header. Abi reads the brand only from an existing kitchen
+  session (as juhend.php), never creates one. Köögi kontroll hides it on a narrow phone.
+- 4 Old tracking page (`tracking.php`): logo instead of the words «Peetri Pizza».
+- 5 Robinsoni OS → Bränd: new download «Roheline, valgel taustal».
+- 6 Robinsoni OS for a Juhataja: logo of their brand left of «Robinsoni OS» (only when all their pizzerias are one brand).
 ## 19.45.0 — 2026-12-18 (Robinsoni OS: «Menüü» с фото пицц для франшизы, «Pildista neid», печать A4 / A3)
 Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» → plan of six → «Да». Kitchen untouched. Built as 19.41.0, renumbered to 19.45.0 (19.41–19.44 taken).
 - 1 «Pildista neid» on Retseptid (owner only): the 20 best sold pizzas (same list as «Lisa retsept») that have no own photo

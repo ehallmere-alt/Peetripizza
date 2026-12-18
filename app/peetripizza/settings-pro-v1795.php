@@ -22,13 +22,14 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
 <link rel="stylesheet" href="assets/admin-v1900.css?v=19.2.0"><!-- 19.0: brand-book look -->
+<link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <script src="assets/admin-v1890.js?v=18.90.0" defer></script>
 </head>
 <body>
 <header>
   <div class="top">
     <a class="back pp1828-back" href="dashboard.php">← Tellimused</a>
-    <span class="brand"><?= pp1890_pappa()?'PAPPA PIZZA':'PEETRI PIZZA' ?> <b>OS</b></span>
+    <span class="brand pp19480-brand"><?= pp19480_logo(true) ?><b>OS</b></span>
   </div>
 </header>
 
