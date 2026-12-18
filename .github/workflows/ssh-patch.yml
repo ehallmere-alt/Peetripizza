@@ -28,6 +28,9 @@ jobs:
             BASE=$(git tag --list 'v*' --sort=-v:refname | head -n1); [ -n "$BASE" ] || BASE=HEAD~1
           fi
           NEW=$(ver HEAD); OLD=$(ver "$BASE")
+          # 19.51 fix: files pushed to main without a version bump never reached a patch (19.46 shipped only dashboard.php, so
+          # 19.48 refused on the server). Diff from the released tag of OLD, so every change since that release is included.
+          if [ -n "$OLD" ] && git rev-parse -q --verify "refs/tags/v$OLD" >/dev/null; then BASE="v$OLD"; fi
           echo "base=$BASE" >> "$GITHUB_OUTPUT"; echo "new=$NEW" >> "$GITHUB_OUTPUT"; echo "old=$OLD" >> "$GITHUB_OUTPUT"
           if [ -z "$OLD" ] || [ -z "$NEW" ] || [ "$NEW" = "$OLD" ] || git rev-parse -q --verify "refs/tags/v$NEW" >/dev/null; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Nothing to build (old=$OLD new=$NEW)"; fi
       - name: Build patch
