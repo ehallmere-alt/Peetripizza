@@ -1437,11 +1437,11 @@ await test('v19.36: Tooted «Otsas» reaches the other device of the pizzeria; �
  await a.waitForFunction(()=>products.find(x=>x.name==='Oliivid').available===true,null,{timeout:8000});
  assert(!a.errors.length&&!b.errors.length,[...a.errors,...b.errors].join(' | '));await a.ctx.close();await b.ctx.close();
 });
-await test('v19.41: «Pildista» pizza photo is cut to a square (max 1200), a lesson photo keeps its shape',async()=>{
- const p=await browser.newPage();await p.goto(BASE+'assets/os-photo-v19410.js');
+await test('v19.45: «Pildista» pizza photo is cut to a square (max 1200), a lesson photo keeps its shape',async()=>{
+ const p=await browser.newPage();await p.goto(BASE+'assets/os-photo-v19450.js');
  await p.setContent('<meta charset="utf-8"><form id="a"><input type="hidden" name="action" value="rc-photo"><label><span>Pildista</span><input type="file" name="photo" data-pp19360-snap></label></form>'
   +'<form id="b"><input type="hidden" name="action" value="fr-photo"><label><span>Pildista</span><input type="file" name="photo" data-pp19360-snap></label></form>');
- await p.addScriptTag({url:BASE+'assets/os-photo-v19410.js'});
+ await p.addScriptTag({url:BASE+'assets/os-photo-v19450.js'});
  const run=id=>p.evaluate(id=>new Promise(res=>{const f=document.getElementById(id),inp=f.querySelector('input[type=file]');
   f.submit=()=>{const x=inp.files[0];const im=new Image();const r=new FileReader();r.onload=()=>{im.onload=()=>res([im.naturalWidth,im.naturalHeight,x.type,f.querySelector('span').textContent]);im.src=r.result;};r.readAsDataURL(x);};
   const c=document.createElement('canvas');c.width=3000;c.height=2000;const g=c.getContext('2d');g.fillStyle='#844';g.fillRect(0,0,3000,2000);g.fillStyle='#ddd';g.fillRect(1000,500,1000,1000);

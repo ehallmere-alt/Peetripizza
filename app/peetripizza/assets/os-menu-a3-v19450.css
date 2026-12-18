@@ -1,0 +1,10 @@
+/* Peetri Pizza v19.45 — «Menüü» as an A3 poster: loaded only with ?v=menuu&paber=a3, after os-menu-v19450.css. */
+@page{size:A3 portrait;margin:12mm}
+@media print{
+ .os93 .mn450-top{padding:26px 32px}
+ .os93 .mn450-top img{width:96px;height:96px}
+ .os93 .mn450-top h2{font-size:64px}
+ .os93 .mn450-grid{grid-template-columns:repeat(4,1fr);gap:16px;padding:20px}
+ .os93 .mn450-grid b{font-size:20px}
+ .os93 .mn450-grid p{font-size:13.5px}
+}

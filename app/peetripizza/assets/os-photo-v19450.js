@@ -1,4 +1,4 @@
-/* Peetri Pizza v19.41 — Robinsoni OS «Pildista» (replaces os-photo-v19360.js on the page, that file stays).
+/* Peetri Pizza v19.45 — Robinsoni OS «Pildista» (replaces os-photo-v19360.js on the page, that file stays).
    Lessons and offers: as before, the picture is made smaller (max 1400 px JPEG) and the small form is sent at once.
    Pizza photos (rc-photo, mn-snap): cut to a square from the middle (max 1200 px) and the light is evened out a little,
    so every pizza in «Menüü» looks the same. Without JS the form has its own «Salvesta foto» button and the server keeps the picture. */
