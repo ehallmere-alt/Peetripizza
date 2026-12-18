@@ -64,6 +64,7 @@ require_once __DIR__.'/auth/os-recipes-v19250.php'; // v19.25: Retseptid
 require_once __DIR__.'/auth/os-franchise-v19280.php';
 require_once __DIR__.'/auth/sell-v19360.php'; // v19.38: Mida pitseeria müüb (Müüme / Ei müü per pizzeria)
 require_once __DIR__.'/auth/os-stats-v19320.php';
+require_once __DIR__.'/auth/os-bonus-v19410.php'; // v19.41: Boonused by day (Aruanne)
 require_once __DIR__.'/auth/os-photo-v19360.php'; // v19.36: «Pildista» on recipes, lessons and offers // v19.32: Frantsiisitasu, kuud, tootegrupid, lisandid, partneritele, pitseeria kuuaruanne // v19.28: Frantsiis (Koolitus, Lepingud, Partnerid, Pakkumised)
 $GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
@@ -374,7 +375,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <link rel="stylesheet" href="../assets/os-v1894.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v19100.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v19130.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v19170.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-v19210.css?v=19.40.0"><link rel="stylesheet" href="../assets/os-dough-v19370.css?v=19.40.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script><script src="../assets/os-v19130.js?v=19.13.0" defer></script>
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.32: Lõpeta tellimine ?><link rel="stylesheet" href="../assets/os-stop-v19320.css?v=19.32.0"><?php endif; ?>
 <?php if($owner&&$view==='kohad'): // v19.39: Pitseeriad on the phone — short rows, Lahti/Kinni by the clock, quick buttons, one open ?><link rel="stylesheet" href="../assets/os-kohad-v19390.css?v=19.39.0"><script src="../assets/os-kohad-v19390.js?v=19.39.0" defer></script><?php endif; ?>
-<?php if($owner&&$view==='aruanne'): // v19.24: Tõhusus ?><link rel="stylesheet" href="../assets/os-tohusus-v19240.css?v=19.24.0"><link rel="stylesheet" href="../assets/os-tohusus-v19360.css?v=19.36.0"><?php endif; ?>
+<?php if($owner&&$view==='aruanne'): // v19.24: Tõhusus ?><link rel="stylesheet" href="../assets/os-tohusus-v19240.css?v=19.24.0"><link rel="stylesheet" href="../assets/os-tohusus-v19360.css?v=19.36.0"><link rel="stylesheet" href="../assets/os-bonus-v19410.css?v=19.41.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','video'],true)): // v19.19: Seaded menu ?><link rel="stylesheet" href="../assets/os-v19190.css?v=19.20.0"><script src="../assets/os-v19190.js?v=19.20.0" defer></script><?php endif; ?>
 <?php if($owner): // v19.25: Bränd / Retseptid (the file also hides the Retseptid tab on the phone, it lives in «Veel») ?><link rel="stylesheet" href="../assets/os-brand-v19250.css?v=19.36.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retsept','fr'],true)): // v19.28: also Frantsiis forms (photo made smaller) ?><script src="../assets/os-recipes-v19250.js?v=19.25.0" defer></script><script src="../assets/os-photo-v19360.js?v=19.36.0" defer></script><?php endif; ?>
@@ -796,6 +797,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <?php // v19.13 owner 16.12 «это вообще уберем»: «Millal klient tellida ei saanud» removed from Aruanne (samples are still kept) ?>
 
   <?= pp19320_aruanne_html(['boss'=>$boss,'nameOf'=>$nameOf,'perPt'=>$perPt,'from'=>$from,'to'=>$to,'pk'=>$pk,'plabel'=>$plabel,'pts'=>$pts,'now'=>$nowT]) // v19.32 ?>
+
+  <?= pp19410_aruanne_html(['ids'=>$ids,'nameOf'=>$nameOf,'from'=>$from,'to'=>$to,'plabel'=>$plabel]) // v19.41 owner 18.12 «бонусы клиентов: сколько начислено и потрачено по точкам» ?>
 
   <?php endif; // raha ?>
 
