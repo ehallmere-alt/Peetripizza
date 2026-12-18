@@ -1,0 +1,48 @@
+/* Peetri Pizza v19.43 — Robinsoni OS: checked before 6.01 (owner 18.12 «Да», all six). Loaded last, owner + juhataja only. */
+
+/* 1: Frantsiis forms and Retseptid were 8–16 px wider than the phone (a grid column sized to its widest field, fieldset min-content) */
+html body.os93 .rc251,html body.os93 .rc251-form,html body.os93 .fr280{grid-template-columns:minmax(0,1fr)}
+html body.os93 .rc251-form fieldset{min-width:0}
+html body.os93 .rc251-form input:not([type=checkbox]):not([type=file]),html body.os93 .rc251-form select,html body.os93 .rc251-form textarea{width:100%;max-width:100%;box-sizing:border-box}
+html body.os93 .rc251-form input[type=file]{max-width:100%}
+
+/* 2: Täna — «Tahvel pole võrgus» wraps instead of running under the small bars */
+html body.os93.v-punktid .point.r02 .nm{min-width:0}
+html body.os93.v-punktid .point.r02 .state{white-space:normal;align-items:flex-start;line-height:1.3}
+html body.os93.v-punktid .point.r02 .state i{margin-top:5px}
+/* 2: folds — the same chevron on the right as Tainas (19.40), no «+» / «−» glued to the title */
+html body.os93 details.daystable>summary,html body.os93 details.fold92>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;list-style:none}
+html body.os93 details.daystable>summary::-webkit-details-marker,html body.os93 details.fold92>summary::-webkit-details-marker{display:none}
+html body.os93 details.daystable>summary h2,html body.os93 details.fold92>summary h2{flex:1 1 auto;min-width:0}
+html body.os93 details.daystable>summary h2::after,html body.os93 details.fold92>summary h2::after{content:none!important}
+html body.os93 details.daystable>summary::after,html body.os93 details.fold92>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 0;border-right:2px solid #9aa79f;border-bottom:2px solid #9aa79f;transform:rotate(45deg);transition:transform .2s}
+html body.os93 details.daystable[open]>summary::after,html body.os93 details.fold92[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+
+/* 3: Frantsiisitasu — pizzerias without a contract, two contracts at once */
+html body.os93 .fee430{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fdf3e1;color:#7a4b00;font-size:14px;font-weight:650;line-height:1.4}
+html body.os93 .fee430 a{color:inherit;font-weight:800}
+
+/* 5: «Valmis 6.01?» — one line per pizzeria, four marks */
+html body.os93 .rdy430{margin:16px 0 0;background:#fff;border:1px solid #e4ebe6;border-radius:22px;padding:6px 18px 12px;box-shadow:0 1px 2px rgba(10,40,25,.06),0 10px 28px -14px rgba(10,40,25,.28)}
+html body.os93 .rdy430>summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none}
+html body.os93 .rdy430>summary::-webkit-details-marker{display:none}
+html body.os93 .rdy430>summary b{flex:1;font-size:17px}
+html body.os93 .rdy430>summary span{font-size:14px;font-weight:750;color:#7a4b00}
+html body.os93 .rdy430>summary span.ok{color:#1f6b3a}
+html body.os93 .rdy430>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 0;border-right:2px solid #9aa79f;border-bottom:2px solid #9aa79f;transform:rotate(45deg)}
+html body.os93 .rdy430[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+html body.os93 .rdy430 ul{list-style:none;margin:0;padding:0}
+html body.os93 .rdy430 li{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:10px 0;border-top:1px solid #eef2ee}
+html body.os93 .rdy430 li>b{flex:1 1 160px;font-size:15px}
+html body.os93 .rdy430 .m{display:grid;grid-template-columns:repeat(4,auto);gap:6px}
+@media (max-width:560px){html body.os93 .rdy430 li>b{flex-basis:100%}html body.os93 .rdy430 .m{grid-template-columns:1fr 1fr;width:100%}}
+html body.os93 .rdy430 .m>a,html body.os93 .rdy430 .m>em{display:inline-flex;align-items:center;min-height:30px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:750;font-style:normal;text-decoration:none}
+html body.os93 .rdy430 .y{background:#eef7f0;color:#1f6b3a}
+html body.os93 .rdy430 .n{background:#fdf3e1;color:#7a4b00}
+html body.os93 .rdy430 .demo{margin:10px 0 0;font-size:14px;font-weight:650;color:#7a4b00}
+
+/* 6: back links big enough for a finger; «müüb kõike» calm, only «ei müü N» stands out; Veel icons in one line */
+html body.os93 .rc251-back a,html body.os93 .fr280-crumb a{display:inline-flex;align-items:center;min-height:44px}
+html body.os93 .rc251-back,html body.os93 .fr280-crumb{margin-bottom:4px}
+html body.os93 .sell36 .sl36 .c{color:#6b7a70;font-weight:600}
+html body.os93 .sell36 .sl36 .c.no{color:#8a5a00;font-weight:800}
