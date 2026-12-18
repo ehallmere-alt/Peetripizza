@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.48.0 — 2026-12-18 (Robinsoni OS → Täna: «Meelespea», свои напоминания владельца)
+Owner 18.12 «Добавим оплату Apple Pay и Google Pay» → оплата на peetripizza.ee делается разработчиками сайта, письмо им готово →
+«Добавим пока в админку чтобы я не забыл». Built on 19.46.0 (19.47.0 = #201). Kitchen untouched, nothing is sent to peetripizza.ee.
+- New block «Meelespea» at the top of Täna (`?v=punktid`), owner only (not a Juhataja, not the kitchen), outside the minute refresh.
+  A line per reminder with «Tehtud» (removes it) and one field «Lisa» (160 chars, max 30 lines).
+- The first reminder is «Apple Pay ja Google Pay kodulehele …»; it stays until the owner taps «Tehtud» (shown while the file does not exist).
+- New: `auth/os-memo-v19480.php`, `assets/os-memo-v19480.css`, `private_data/owner-memo-v19480.json`. Tests: `tests/api/v19480.py` (12).
 ## 19.45.0 — 2026-12-18 (Robinsoni OS: «Menüü» с фото пицц для франшизы, «Pildista neid», печать A4 / A3)
 Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» → plan of six → «Да». Kitchen untouched. Built as 19.41.0, renumbered to 19.45.0 (19.41–19.44 taken).
 - 1 «Pildista neid» on Retseptid (owner only): the 20 best sold pizzas (same list as «Lisa retsept») that have no own photo
