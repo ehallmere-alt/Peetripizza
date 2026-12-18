@@ -1,5 +1,19 @@
 # Changelog
 
+## 19.41.0 — 2026-12-18 (Robinsoni OS → Tervis: одна спокойная страница «всё ли работает»)
+Owner 18.12 (System Health, plan of six) → «Да» (all six). Base: 19.40.0. Kitchen untouched, nothing is sent to peetripizza.ee.
+- New view `?v=tervis` (`auth/os-health-v19410.php`, `assets/os-health-v19410.css`): in «Veel» on the phone, a «Tervis» link in Pitseeriad on the computer.
+  Problems first, not-started pizzerias folded at the bottom; amber «Vaata üle», no red alarm, no version numbers.
+- 1: one card per pizzeria: Tahvel · Printer · Peetri sait · Wolt, each green / amber / grey with plain words.
+- 2: Peetri sait = today's lines of `official-dryrun-<id>.jsonl`: «N saadetud täna» or «N ei läinud · Valmis 09:27: köögis tuleb … sisse logida».
+  Switch-off / double-tap / manual lines are not problems.
+- 3: Wolt only where the `wolt` switch is on: couriers today, last result (wolt_unavailable / wolt_over_60 in words). Bolt = one grey line «pole ühendatud».
+- 4: Smart Print: printer not answering / agent error / tickets waiting / failed today, else «Korras · viimane tšekk HH:MM» (= sent to the printer, not proof of paper).
+  «Proovitšekk» (same r70 form as Pitseeriad, `back=tervis` returns here) only where tablet and printer work.
+- 5: owner only: free disk, release files vs `tools/release-manifest.php` (.md skipped), data folder writable, files near the read limit. Cached 5 min in `private_data/os-health-v19410.json`.
+- 6: kitchen JS errors of the last 24 h from `client-errors-<id>.log` (count only; amber from 20).
+- Tests: new `tests/api/v19410.py` (22 checks). Not checked on the real server.
+
 ## 19.40.0 — 2026-12-18 (Robinsoni OS → Tainas: «Kes kui palju tellis» и «Viimased tellimused» понятнее, особенно на телефоне)
 Owner 18.12 (phone screenshot) «Улучшим» → pack of six → «Да» (all six). Base: 19.39.0 (built as 19.37.0, renumbered after 19.36–19.39). Kitchen untouched.
 - 1: «Kes kui palju tellis» showed as bullets with underlined links and the number stuck to the name («Viimsi14»). Cause: its styles were added

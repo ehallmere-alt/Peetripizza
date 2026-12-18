@@ -1,0 +1,38 @@
+/* Peetri Pizza v19.41 — Robinsoni OS «Tervis»: calm, problems first, no red alarm, no pulsing. Phone first. */
+.os93 .tv41sum{margin:18px 0 10px}
+.os93 .tv41sum h1{margin:0 0 4px;font-size:22px;line-height:1.2}
+.os93 .tv41sum p{margin:0;font-size:16px;color:#3d4f45}
+.os93 .tv41sum .w41{color:var(--warn,#b7791f);font-weight:700}
+.os93 .tv41sum .ok41{color:var(--ok,#1e8a55);font-weight:700}
+.os93 .tv41list{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.os93 .tv41list{grid-template-columns:1fr 1fr}.os93 .tv41list>details.tv41idle{grid-column:1/-1}}
+.os93 .tv41p{background:#fff;border:1px solid var(--line,#dbe3dc);border-left:5px solid var(--ok,#1e8a55);border-radius:var(--r,16px);padding:12px 14px;min-width:0}
+.os93 .tv41p.warn{border-left-color:var(--warn,#b7791f)}
+.os93 .tv41p.off{border-left-color:#c9d2cc}
+.os93 .tv41p h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;line-height:1.25}
+.os93 .tv41p h2 a{color:inherit;text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os93 .tv41p ul,.os93 .tv41more ul{list-style:none;margin:0;padding:0}
+.os93 .tv41p li,.os93 .tv41more li{display:grid;grid-template-columns:12px 96px 1fr;align-items:baseline;gap:8px;padding:5px 0;font-size:14px;line-height:1.35}
+.os93 .tv41p li+li,.os93 .tv41more li+li{border-top:1px solid #eef2ee}
+.os93 .tv41p li i,.os93 .tv41more li i{width:9px;height:9px;border-radius:50%;background:var(--ok,#1e8a55);align-self:center}
+.os93 .tv41p li.warn i,.os93 .tv41more li.warn i{background:var(--warn,#b7791f)}
+.os93 .tv41p li.off i,.os93 .tv41more li.off i{background:#c9d2cc}
+.os93 .tv41p li b,.os93 .tv41more li b{font-weight:700;color:#13241b}
+.os93 .tv41p li span,.os93 .tv41more li span{color:#3d4f45;min-width:0;overflow-wrap:anywhere}
+.os93 .tv41p li.warn span,.os93 .tv41more li.warn span{color:#7a4f0e;font-weight:600}
+.os93 .tv41p li.off span,.os93 .tv41more li.off span{color:#7b8a81}
+.os93 .tv41p .err41{margin:6px 0 0;font-size:13px;color:#7b8a81}
+.os93 .tv41p .err41.warn{color:#7a4f0e}
+.os93 .tv41f{margin:8px 0 0}
+.os93 .tv41f button{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line,#dbe3dc);background:#f6f8f6;font:inherit;font-weight:700;color:#13241b;cursor:pointer}
+.os93 details.tv41idle{border-top:1px solid #eef2ee}
+.os93 details.tv41idle>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 0;color:#5d6e64;font-weight:700;font-size:14px}
+.os93 details.tv41idle>summary::-webkit-details-marker{display:none}
+.os93 details.tv41idle>summary b{background:#eef1ef;border-radius:999px;padding:1px 9px;font-size:13px}
+.os93 details.tv41idle>summary .chev81{margin-left:auto;margin-right:4px}
+.os93 details.tv41idle .tv41p+.tv41p{margin-top:8px}
+.os93 .tv41more{margin:16px 0 8px;background:#fff;border:1px solid var(--line,#dbe3dc);border-radius:var(--r,16px);padding:8px 14px}
+.os93 .tv41more .note41{margin:6px 0 2px;font-size:12px;color:#7b8a81}
+/* the link from Pitseeriad (on the computer «Veel» is hidden) */
+.os93 .k93sum .tv41{font-size:14px;font-weight:700;color:var(--ok,#1e8a55);text-decoration:none;padding:6px 0}
+@media(max-width:420px){.os93 .tv41p li,.os93 .tv41more li{grid-template-columns:12px 82px 1fr;font-size:13.5px}}
