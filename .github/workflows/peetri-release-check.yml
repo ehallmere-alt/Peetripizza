@@ -8,6 +8,7 @@ on:
       - 'patches/**'
       - '.github/workflows/peetri-release-check.yml'
       - 'tests/api/**'
+      - 'tools/version-guard.py'
   push:
     branches: [main]
     paths:
@@ -20,6 +21,35 @@ permissions:
   contents: read
 
 jobs:
+  version-guard:
+    # 19.54: app code changed -> <meta name="peetri-release"> must go up (no twin versions, no code on main without a version).
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Version must go up when app code changes
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request" ]; then
+            # The checkout is the merge of this PR into main: HEAD^1 = main at merge time.
+            BASE=$(git rev-parse HEAD^1)
+          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            BASE="$BEFORE"
+          else
+            echo "Nothing to compare (manual run)"; exit 0
+          fi
+          python3 tools/version-guard.py "$BASE" HEAD
+
   release-check:
     runs-on: ubuntu-latest
     timeout-minutes: 8
