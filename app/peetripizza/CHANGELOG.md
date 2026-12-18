@@ -1,5 +1,18 @@
 # Changelog
 
+## 19.42.0 — 2026-12-18 (Robinsoni OS → Aruanne: неделя к прошлой неделе и пиццы по каждой точке)
+Owner 18.12 «Го все» on the pack of six (item 5: «сравнение недели с прошлой неделей и самые продаваемые пиццы по каждой точке»). Base: 19.41.0 (built as 19.41.0, renumbered after #196 Boonused). Kitchen untouched.
+- 1: Aruanne → «See nädal ja eelmine» (before «Päevade tabel»): Käive, Tellimusi, Pitsasid with ▲▼ and «eelmine …» (no «Keskmine tšekk», removed from OS in 19.17).
+  Calendar week from Monday; last week counts only up to the same weekday and hour (`pp1869_lastweek_sofar`), so Monday morning is fair.
+- 2: the same block: E–P bars, last week grey, this week green (days still to come only grey).
+- 3: the same block: one line per pizzeria (this week, ▲▼, last week), biggest first; the line opens the pizzeria page.
+- 4: Aruanne → «Pitsad pitseeriate kaupa» after «Populaarsemad pitsad»: a card per pizzeria, top 5 for the chosen period, «Veel N» opens 6–10.
+  Drinks/dips are left out as in «Populaarsemad pitsad» (`pp1922_pizzas`).
+- 5: ▲▼ in pieces next to every pizza vs the previous period (network top and per pizzeria), «uus» when it was not sold then. «Kogu aeg»: no arrows.
+- 6: pizzeria page (`?v=koht`): the week block for this pizzeria and ▲▼ next to its top pizzas (vs the 7 days before).
+- New files `auth/os-week-v19420.php`, `assets/os-week-v19420.css` (Aruanne and koht only). Read only, nothing is sent to peetripizza.ee. No customer data.
+- Tests: new `tests/api/v19420.py` (20 checks, incl. the fair-week maths on fixed dates). Not checked on the real server.
+
 ## 19.41.0 — 2026-12-18 (Robinsoni OS → Aruanne → Boonused: сколько бонусов начислено и потрачено по точкам)
 Owner 18.12 «Го все» on the pack of six (item 4: «Бонусы клиентов — отчёт в OS»). Base: 19.40.0. Main kitchen screen untouched.
 - Before: only today's bonus numbers were kept (`private_data/bonus-day-<id>.json`, replaced every day). Now `api/bonus-v1843.php`
