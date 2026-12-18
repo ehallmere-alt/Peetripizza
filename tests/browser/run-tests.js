@@ -558,6 +558,32 @@ await test('Statistika LIVE: Kuu shows the server month (money, days chart, top)
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
+// 19.47 owner 18.12 «на кухне в статистике обозначь скоко кухня была закрыта»: Kinni olnud under the chart.
+await test('v19.47 Statistika: Kinni olnud — total, times, each closing with who; month = by who; no data = Andmed puuduvad',async()=>{
+ const p=await page(browser);let closed=null;
+ const T=Date.parse('2026-12-18T12:05:00+02:00');
+ await p.route('**/api/kitchen-analytics.php*',r=>{if(r.request().method()==='POST')return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});
+  const per=new URL(r.request().url()).searchParams.get('period');
+  return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,period:per,from:'2026-12-01',to:'2026-12-18',orders:0,hours:Array(24).fill(0),late_list:[],report:{...fakeReport,closed}})})});
+ await p.goto(url);await late(p);
+ const open=async per=>{await p.evaluate(()=>document.querySelector('#drawer [data-page="statistics"]').click());await p.click('#pp1800-dashboard [data-period="'+per+'"]');await p.waitForTimeout(400);
+  return p.evaluate(()=>{const b=document.getElementById('sp-closed');return {shown:!!b&&!b.hidden&&b.getClientRects().length>0,txt:b?b.innerText:'',rows:b?b.querySelectorAll('li').length:0,now:!!b?.querySelector('.sp-closed-now')}})};
+ let r=await open('today');
+ assert(!r.shown,'shown without data');
+ closed={seen:true,min:55,n:2,by:{ise:40,omanik:15,ajakava:0},list:[{a:T,b:T+40*60000,by:'ise',now:false},{a:T+60*60000,b:T+75*60000,by:'omanik',now:true}]};
+ await p.click('#pp1800-dashboard [data-period="yesterday"]');r=await open('today');
+ assert(r.shown&&/Kinni olnud/.test(r.txt)&&/55 min/.test(r.txt)&&/2 korda/.test(r.txt),'today total '+r.txt);
+ assert(r.rows===2&&r.now&&/13:05–praegu/.test(r.txt)&&/12:05–12:45/.test(r.txt)&&/Pitseeria ise/.test(r.txt)&&/Robinsoni OS/.test(r.txt),'today rows '+r.txt);
+ closed={seen:true,min:190,n:5,by:{ise:130,omanik:0,ajakava:60},list:[]};
+ r=await open('month');
+ assert(r.shown&&/3 h 10 min/.test(r.txt)&&/5 korda/.test(r.txt)&&/Pitseeria ise 2 h 10 min · Lahtiolekuaeg 1 h/.test(r.txt)&&r.rows===0&&!/Robinsoni OS/.test(r.txt),'month '+r.txt);
+ closed={seen:true,min:0,n:0,by:{},list:[]};r=await open('today');
+ assert(r.shown&&/0 min/.test(r.txt)&&/Ei olnud kinni/.test(r.txt),'none '+r.txt);
+ closed={seen:false,min:0,n:0,by:{},list:[]};r=await open('yesterday');
+ assert(r.shown&&/Andmed puuduvad/.test(r.txt),'no data '+r.txt);
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+
 await test('v17.14 speed mode: switch adds pp1714-lite and survives reload; off by default',async()=>{
  const p=await page(browser);await p.goto(url);await late(p);
  assert(!(await p.evaluate(()=>document.documentElement.classList.contains('pp1714-lite'))),'lite on by default');

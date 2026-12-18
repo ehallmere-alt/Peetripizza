@@ -42,6 +42,12 @@ function init(){
     <div id="sp-rank" class="sp-rank"></div>
    </section>
   </div>
+  <section class="sp-panel sp-closed" id="sp-closed" hidden>
+   <h4>Kinni olnud <small>kodulehel, lahtiolekuajal</small></h4>
+   <p class="sp-closed-sum"><strong id="sp-closed-min">—</strong><span id="sp-closed-n"></span></p>
+   <p id="sp-closed-by" class="sp-closed-by"></p>
+   <ul id="sp-closed-list" class="sp-closed-list"></ul>
+  </section>
   <p id="sp-state" class="sp-message" role="status" aria-live="polite"></p>
   <p class="sp-note">* Käive ja keskmine ost põhinevad ainult tellimustel, mille summad on salvestatud. Varasemad andmed võivad olla puudulikud.</p>
  `;
@@ -123,6 +129,37 @@ function init(){
   });
  }
 
+ // v19.47 owner 18.12 «на кухне в статистике обозначь скоко кухня была закрыта»: KINNI on peetripizza.ee inside opening hours.
+ const WHO={ise:'Pitseeria ise',omanik:'Robinsoni OS',ajakava:'Lahtiolekuaeg'};
+ const dur=m=>{m=integer(Math.round(Number(m)||0));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'');};
+ const hm=ms=>new Date(Number(ms)).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Tallinn'});
+ function closedBox(c,day){
+  const box=$('sp-closed'),list=$('sp-closed-list'),by=$('sp-closed-by');
+  list.replaceChildren();by.textContent='';
+  if(!c || typeof c!=='object'){box.hidden=true;return;}
+  box.hidden=false;
+  const n=integer(c.n);
+  box.classList.remove('sp-closed-none');
+  if(!c.seen){$('sp-closed-min').textContent='—';$('sp-closed-n').textContent='Andmed puuduvad';return;}
+  $('sp-closed-min').textContent=n?dur(c.min):'0 min';
+  $('sp-closed-n').textContent=n?n+' '+(n===1?'kord':'korda'):'Ei olnud kinni';
+  box.classList.toggle('sp-closed-none',!n);
+  if(!n)return;
+  if(day && Array.isArray(c.list) && c.list.length){
+   c.list.slice().reverse().forEach(x=>{
+    const li=document.createElement('li');
+    const t=document.createElement('b');t.textContent=hm(x.a)+'–'+(x.now?'praegu':hm(x.b));
+    const d=document.createElement('span');d.textContent=dur((Number(x.b)-Number(x.a))/60000);
+    const w=document.createElement('small');w.textContent=WHO[x.by]||WHO.ise;
+    if(x.now)li.className='sp-closed-now';
+    li.append(t,d,w);list.append(li);
+   });
+  }else{
+   by.textContent=Object.entries(c.by&&typeof c.by==='object'?c.by:{})
+    .filter(([k,v])=>WHO[k]&&integer(v)>0).map(([k,v])=>WHO[k]+' '+dur(v)).join(' · ');
+  }
+ }
+
  async function load(period){
   const seq=++revision;
   if(controller)controller.abort();
@@ -195,6 +232,7 @@ function init(){
    }
 
    ranking(r.top);
+   closedBox(r.closed,period==='today' || period==='yesterday');
    $('sp-state').textContent=
     'Serveri andmed · '+number(r.orders)+' tellimust valitud perioodil';
 
@@ -205,6 +243,7 @@ function init(){
    }
    $('sp-chart').replaceChildren();
    $('sp-rank').replaceChildren();
+   closedBox(null);
    $('sp-state').textContent=
     'Serveri statistika pole saadaval ('+e.message+'). Alumine kohalik ülevaade jääb alles.';
   }
