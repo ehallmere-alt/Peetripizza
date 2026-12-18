@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.49.0 — 2026-12-18 (Robinsoni OS → Aruanne: «Kuidas makstakse»)
+Owner 18.12 «в админку добавь чем больше всего оплачивают». Kitchen untouched, nothing is sent to peetripizza.ee. Renumbered to 19.49.0 at merge (19.47 #201, 19.48 #202).
+- New panel «Kuidas makstakse» in Aruanne (after Boonused), for the chosen period: «Enim <type> N%» on top, then one bar per
+  payment type (most used first) with %, orders and €. With several pizzerias: one short line each («Internet 64% · Kaart 23% …»).
+- Data: what v18.81 already keeps per order (`private_data/orders-v1881-<id>.json`, key `pay`), cancelled orders left out.
+  Orders with no known type are not in the % (one hint line with their count). «Loetakse alates …» when the data starts inside
+  the period (orders are kept 70 days, so «Kogu aeg» shows the last 70 days).
+- New: `auth/os-pay-v19480.php`, `assets/os-pay-v19480.css`. Tests: `tests/api/v19490.py` (15). Payment names come from
+  peetripizza.ee `payment_type`; not yet checked which raw values the site sends for every type (unknown ones show as their own row).
 ## 19.48.0 — 2026-12-18 (Robinsoni OS: «Esitlus partnerile» — Frantsiis для показа будущим партнёрам)
 Owner 18.12: «Добавь инфы и лого в франшизу, а то там мало, что мне показывать?» → plan of six → «Го все». Kitchen untouched.
 Numbered 19.48.0 because 19.47.0 is taken by the open Statistika PR.
