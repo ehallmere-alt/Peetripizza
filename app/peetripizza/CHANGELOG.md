@@ -16,6 +16,37 @@ Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» →
 - 6 A Juhataja sees the menu of his pizzerias' brands only, read only; no «Pildista neid», `mn-snap` refused.
 - New: `auth/os-menu-v19450.php`, `assets/os-menu-v19450.css`, `assets/os-menu-a3-v19450.css`, `assets/os-photo-v19450.js`.
   Tests: `tests/api/v19450.py` (38), browser «v19.45» (square crop). Not checked on a real phone camera.
+## 19.44.0 — 2026-12-18 (Robinsoni OS → Tervis: одна спокойная страница «всё ли работает»)
+Owner 18.12 (System Health, plan of six) → «Да» (all six). Built as 19.41.0 on 19.40.0, renumbered to 19.44.0 after 19.41 (Boonused), 19.42 (#196, #197) and 19.43 (#198); base 19.43.0. Kitchen untouched, nothing is sent to peetripizza.ee.
+- New view `?v=tervis` (`auth/os-health-v19440.php`, `assets/os-health-v19440.css`): in «Veel» on the phone, a «Tervis» link in Pitseeriad on the computer.
+  Problems first, not-started pizzerias folded at the bottom; amber «Vaata üle», no red alarm, no version numbers.
+- 1: one card per pizzeria: Tahvel · Printer · Peetri sait · Wolt, each green / amber / grey with plain words.
+- 2: Peetri sait = today's lines of `official-dryrun-<id>.jsonl`: «N saadetud täna» or «N ei läinud · Valmis 09:27: köögis tuleb … sisse logida».
+  Switch-off / double-tap / manual lines are not problems.
+- 3: Wolt only where the `wolt` switch is on: couriers today, last result (wolt_unavailable / wolt_over_60 in words). Bolt = one grey line «pole ühendatud».
+- 4: Smart Print: printer not answering / agent error / tickets waiting / failed today, else «Korras · viimane tšekk HH:MM» (= sent to the printer, not proof of paper).
+  «Proovitšekk» (same r70 form as Pitseeriad, `back=tervis` returns here) only where tablet and printer work.
+- 5: owner only: free disk, release files vs `tools/release-manifest.php` (.md skipped), data folder writable, files near the read limit. Cached 5 min in `private_data/os-health-v19440.json`.
+- 6: kitchen JS errors of the last 24 h from `client-errors-<id>.log` (count only; amber from 20).
+- Tests: new `tests/api/v19440.py` (22 checks). Not checked on the real server.
+## 19.43.0 — 2026-12-18 (Robinsoni OS: проверка франшизной админки перед 6.01 — шесть исправлений)
+Owner 18.12 after the check of the whole OS on phone and tablet (owner 90 screens, juhataja 53, three sizes) → six fixes → «Да» (all six).
+Base: 19.42.0 (built on 19.40.0, merged after #196 and #197). Kitchen untouched. Nothing new is written to peetripizza.ee.
+- 1: Frantsiis forms (Uus / Muuda leping, partner, õppetund, pakkumine) and Retseptid were 8–16 px wider than the phone (grid column sized to
+  its widest field, fieldset min-content), the page slid sideways. One column `minmax(0,1fr)`, `fieldset{min-width:0}`.
+- 2: Täna: «Tahvel pole võrgus» wraps instead of running under the small bars. Folds (`details.daystable`, `details.fold92`: Pitseeriad kõrvuti,
+  Lahtiolekuajad, Päevade tabel …) get the chevron of Tainas (19.40) instead of «+» / «−» glued to the title.
+- 3: Aruanne → Frantsiisitasu: «Lepinguta: …» (turnover but no contract — the fee was silently missing), «Mitu lepingut korraga: …»,
+  «Tasu ei saa arvutada: X (tasu puudub / «…»)». The section shows even when no pizzeria has a contract yet.
+- 4: Näidised are no Juhataja task (example lessons, contracts and offers are not counted in «Sinu ülesanded»).
+- 5: Frantsiis hub (owner only): «Valmis 6.01?» (after 6.01 «Valmis alustamiseks?»), one line per pizzeria with Juhataja / Leping / Tahvel /
+  Kinnitatud (brand book + recipes); a missing mark links to where it is fixed. «Näidised on veel sees» while examples are in. Open until all are ready.
+  `auth/os-ready-v19430.php` (reads our own files only).
+- 6: back links «← Frantsiis» / «Kõik retseptid» 44 px tall; Tooted «müüb kõike» grey, only «ei müü N» brown; Veel: Frantsiis icon aligned.
+- New `assets/os-fix-v19430.css` (owner + juhataja, loaded last). Changed: omanik.php, auth/os-franchise-v19280.php (tasks, hub),
+  auth/os-stats-v19320.php (notes), auth/sell-v19360.php (class).
+- Tests: new `tests/api/v19430.py` (20 checks incl. phone browser: width, folds, back links); `tests/api/v19280.py` updated (examples are no task).
+  v19130, v19240, v19250, v19340, v19360, v19370, v19390, v19180 pass. Not checked on a real phone or with real data.
 ## 19.42.0 — 2026-12-18 (Robinsoni OS → Aruanne: неделя к прошлой неделе и пиццы по каждой точке)
 Owner 18.12 «Го все» on the pack of six (item 5: «сравнение недели с прошлой неделей и самые продаваемые пиццы по каждой точке»). Base: 19.41.0 (built as 19.41.0, renumbered after #196 Boonused). Kitchen untouched.
 - 1: Aruanne → «See nädal ja eelmine» (before «Päevade tabel»): Käive, Tellimusi, Pitsasid with ▲▼ and «eelmine …» (no «Keskmine tšekk», removed from OS in 19.17).
