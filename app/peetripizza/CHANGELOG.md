@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.48.0 — 2026-12-18 (Robinsoni OS → Aruanne: «Kuidas makstakse»)
+Owner 18.12 «в админку добавь чем больше всего оплачивают». Kitchen untouched, nothing is sent to peetripizza.ee. 19.47 is taken by #201.
+- New panel «Kuidas makstakse» in Aruanne (after Boonused), for the chosen period: «Enim <type> N%» on top, then one bar per
+  payment type (most used first) with %, orders and €. With several pizzerias: one short line each («Internet 64% · Kaart 23% …»).
+- Data: what v18.81 already keeps per order (`private_data/orders-v1881-<id>.json`, key `pay`), cancelled orders left out.
+  Orders with no known type are not in the % (one hint line with their count). «Loetakse alates …» when the data starts inside
+  the period (orders are kept 70 days, so «Kogu aeg» shows the last 70 days).
+- New: `auth/os-pay-v19480.php`, `assets/os-pay-v19480.css`. Tests: `tests/api/v19480.py` (15). Payment names come from
+  peetripizza.ee `payment_type`; not yet checked which raw values the site sends for every type (unknown ones show as their own row).
 ## 19.45.0 — 2026-12-18 (Robinsoni OS: «Menüü» с фото пицц для франшизы, «Pildista neid», печать A4 / A3)
 Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» → plan of six → «Да». Kitchen untouched. Built as 19.41.0, renumbered to 19.45.0 (19.41–19.44 taken).
 - 1 «Pildista neid» on Retseptid (owner only): the 20 best sold pizzas (same list as «Lisa retsept») that have no own photo
