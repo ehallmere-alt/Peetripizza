@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.41.0 — 2026-12-18 (Robinsoni OS → Aruanne → Boonused: сколько бонусов начислено и потрачено по точкам)
+Owner 18.12 «Го все» on the pack of six (item 4: «Бонусы клиентов — отчёт в OS»). Base: 19.40.0. Main kitchen screen untouched.
+- Before: only today's bonus numbers were kept (`private_data/bonus-day-<id>.json`, replaced every day). Now `api/bonus-v1843.php`
+  also keeps every day in `private_data/bonus-days-<id>.json` (`auth/os-bonus-v19410.php`): receipts with slices, slices added,
+  spends, free pizzas. Numbers only: no customer, QR id, name or receipt number. Written under the same per-pizzeria bonus lock.
+- Aruanne has a new panel «Boonused» for the chosen period: network total (+N lõiku, N tasuta pitsat), one line per pizzeria,
+  short lines «Boonuseid pole: …» and «Boonused väljas: …» (switch OFF). Empty period = one line. Style: new `assets/os-bonus-v19410.css`.
+- The report starts on the day of the update (or today's old per-day file); earlier days were never stored. Only bonuses given on our kitchen tablets.
+- Nothing new is sent to peetripizza.ee.
+- Tests: new `tests/api/v19410.py`. Not checked on the real server; the bonus switch is still OFF everywhere.
+
 ## 19.40.0 — 2026-12-18 (Robinsoni OS → Tainas: «Kes kui palju tellis» и «Viimased tellimused» понятнее, особенно на телефоне)
 Owner 18.12 (phone screenshot) «Улучшим» → pack of six → «Да» (all six). Base: 19.39.0 (built as 19.37.0, renumbered after 19.36–19.39). Kitchen untouched.
 - 1: «Kes kui palju tellis» showed as bullets with underlined links and the number stuck to the name («Viimsi14»). Cause: its styles were added
