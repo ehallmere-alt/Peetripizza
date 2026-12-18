@@ -25,7 +25,7 @@ const PP19280_SECTIONS=[
    ['pid','pizzeria','Pitseeria',0,true],['start','date','Algus',0,false],['end','date','Kehtib kuni',0,false],['pay','text','Tasu',80,false],['note','area','Märkus',2000,false],['file','pdf','Leping (PDF)',0,false]]],
  'partnerid'=>['t'=>'Partnerid','one'=>'partner','new'=>'Uus partner','sub'=>'Tarnijad, kontaktid ja tingimused.','fields'=>[
    ['title','text','Nimi',60,true],['what','text','Mida tarnib',120,false],['kw','text','Müügi märksõnad',200,false],['contact','text','Kontaktisik',60,false],['phone','text','Telefon',40,false],
-   ['email','email','E-post',80,false],['web','url','Koduleht',200,false],['terms','area','Tingimused',4000,false],['file','pdf','Hinnakiri või leping (PDF)',0,false]]],
+   ['email','email','E-post',80,false],['web','url','Koduleht',200,false],['photo','photo','Partneri logo (PNG, JPG või WebP)',0,false],['terms','area','Tingimused',4000,false],['file','pdf','Hinnakiri või leping (PDF)',0,false]]],
  'pakkumised'=>['t'=>'Pakkumised','one'=>'pakkumine','new'=>'Uus pakkumine','sub'=>'Partnerite pakkumised. Pärast kuupäeva kaovad ise.','fields'=>[
    ['title','text','Pealkiri',80,true],['partner','partner','Partner',0,false],['until','date','Kehtib kuni',0,true],['text','area','Sisu',2000,false],['photo','photo','Foto',0,false]]],
 ];
@@ -300,9 +300,11 @@ function pp19280_list(string $sec,array $c): string {
             $sub=$r['end']===''?'Kuupäev puudub':($d<0?'Lõppenud '.pp19280_date($r['end']):'Kehtib kuni '.pp19280_date($r['end']).($d<=PP19280_SOON?' · '.$d.' päeva':''));
             if($d!==null&&$d<=PP19280_SOON)$cls=$d<0?'bad':'warn';}
         if($sec==='partnerid')$sub=$r['what'];
-        if($sec==='pakkumised'){$pn=$partners[$r['partner']]['title']??'';$d=pp19280_days($r['until'],$today);
-            $sub=trim(($pn!==''?$pn.' · ':'').($d!==null&&$d<0?'Aegunud '.pp19280_date($r['until']):'Kehtib kuni '.pp19280_date($r['until'])));if($d!==null&&$d<0)$cls='old';}
-        $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
+        if($sec==='pakkumised'){$pn=$partners[$r['partner']]['title']??'';$d=pp19280_days($r['until'],$today);$desc=trim((string)($r['text']??''));$desc=preg_replace('/\\s+/u',' ',$desc)??$desc;$desc=mb_substr($desc,0,105,'UTF-8');
+            $sub=trim(($pn!==''?$pn.' · ':'').($d!==null&&$d<0?'Aegunud '.pp19280_date($r['until']):'Kehtib kuni '.pp19280_date($r['until'])).($desc!==''?' · '.$desc:''));if($d!==null&&$d<0)$cls='old';}
+        if($sec==='partnerid'){$mark=mb_strtoupper(mb_substr($title,0,2,'UTF-8'),'UTF-8');$chip=($r['photo']??'')!==''?'<img class="fr280-brand-img" src="?v=fr-file&amp;s=partnerid&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i class="fr280-brand-mark" aria-hidden="true">'.$e($mark).'</i>';}
+        elseif($sec==='pakkumised'){$chip=($r['photo']??'')!==''?'<img class="fr280-offer-img" src="?v=fr-file&amp;s=pakkumised&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';}
+        else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
         $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b><small>'.$e($sub).'</small></span><em aria-hidden="true">→</em></a></li>';
     }
     return $o.'</ul></section>';
