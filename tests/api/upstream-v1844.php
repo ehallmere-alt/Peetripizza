@@ -12,6 +12,14 @@ if($path==='/v1/omnimessage'&&($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
     $b=json_decode((string)file_get_contents('php://input'),true);$all=mock_read('sms-v19290.json');$all[]=$b;mock_write('sms-v19290.json',$all);
     mock_reply(201,['omnimessage_id'=>'m'.count($all),'to'=>$b['to']??'']);
 }
+// 19.36: PUT missing toppings / simple products of the same mock pizzeria. mode «missing-ignored» = 200 but nothing kept (read-back test)
+if(in_array($path,['/api/missing-toppings','/api/missing-simple-products'],true)&&($_SERVER['REQUEST_METHOD']??'GET')==='PUT'&&is_file(__DIR__.'/pizzeria-v1970.json')){
+    if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
+    $pz=mock_read('pizzeria-v1970.json',['id'=>65,'puts'=>[]]);$b=json_decode((string)file_get_contents('php://input'),true);if(!is_array($b))mock_reply(422,['error'=>'json']);
+    $f=$path==='/api/missing-toppings'?'missingToppingIds':'missingSimpleProductIds';
+    if($mode!=='missing-ignored'&&isset($b[$f])&&is_array($b[$f]))$pz[$f]=array_values($b[$f]);
+    $pz['puts'][]=[$path=>$b];mock_write('pizzeria-v1970.json',$pz);mock_reply(200,['success'=>true]);
+}
 // 19.7: GET/PUT /api/pizzeria for the kitchen's own pizzeria (KINNI / Ooteaeg from Robinsoni OS through the tablet)
 if($path==='/api/pizzeria'&&is_file(__DIR__.'/pizzeria-v1970.json')){ // only while tests/api/v1970.py runs
     if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);

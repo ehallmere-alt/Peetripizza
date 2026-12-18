@@ -1412,6 +1412,31 @@ await test('v19.35: switched-off products seen — «Kodulehel otsas» on top of
  assert(!(await p.locator('#drawer .pp19350-n').count())&&!(await p.locator('.pp19350-local').count()),'marks stay when nothing is Otsas');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.36: Tooted «Otsas» reaches the other device of the pizzeria; «Ei müü» from Robinsoni OS is not in Tooted',async()=>{
+ const mk=async()=>{const p=await page(browser,{viewport:{width:1180,height:820}});
+  await p.route('**/api/products-v1839.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,pizzeria_id:47,sync:false,
+   toppings:[{id:'9',name:'Oliivid',kind:'topping'},{id:'10',name:'Peekon',kind:'topping',notsold:true},{id:'12',name:'Sibul',kind:'topping'},{id:'14',name:'Ananass',kind:'topping'}],
+   products:[{id:'13',name:'Pepsi 0,5l',kind:'drink'},{id:'15',name:'Fanta 0,5l',kind:'drink',notsold:true}],pizzas:[]})}));
+  await p.goto(url);await p.waitForFunction(()=>window.PP1839&&window.PP1839.siteIds instanceof Map&&window.PP19360);return p;};
+ const a=await mk();const b=await mk();
+ const names=p=>p.evaluate(()=>products.map(x=>x.name));
+ const na=await names(a);
+ assert(!na.includes('Peekon')&&!na.includes('Fanta 0,5l')&&na.includes('Oliivid')&&na.includes('Pepsi 0,5l'),'«Ei müü» still in Tooted: '+na.join(', '));
+ await a.evaluate(()=>{document.querySelector('#drawer [data-page="products"]').click();});
+ await a.evaluate(()=>{productCategory='Lisandid';renderAux();});await a.waitForTimeout(300);
+ const tile=a.locator('#productList .pp140-card',{hasText:'Oliivid'});
+ await tile.click();await a.waitForTimeout(200);await tile.click();
+ await a.waitForFunction(()=>products.find(x=>x.name==='Oliivid').available===false);
+ await a.waitForTimeout(2500);
+ await b.evaluate(()=>window.PP19360.sync());
+ await b.waitForFunction(()=>products.find(x=>x.name==='Oliivid').available===false,null,{timeout:8000});
+ // and back from the other device
+ await b.evaluate(()=>{const p=products.find(x=>x.name==='Oliivid');p.available=true;saveProducts();});
+ await b.evaluate(()=>window.PP19360.sync());await b.waitForTimeout(500);
+ await a.evaluate(()=>window.PP19360.sync());
+ await a.waitForFunction(()=>products.find(x=>x.name==='Oliivid').available===true,null,{timeout:8000});
+ assert(!a.errors.length&&!b.errors.length,[...a.errors,...b.errors].join(' | '));await a.ctx.close();await b.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

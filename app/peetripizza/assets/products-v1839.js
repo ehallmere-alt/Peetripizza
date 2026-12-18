@@ -10,7 +10,8 @@
  * Otsas marks move with the product (looked up by name).
  * v18.54 owner: «Если в tooded пусто не показывать раздел (kebabirull, kebabi tasku отдельно)» → Kebabirull and
  * Kebabitasku get their own tabs (they came in with the dips as kind sauce), and a tab with no products is hidden
- * (the button stays in the page, only hidden). If the open tab goes empty, the page opens Pitsad. */
+ * (the button stays in the page, only hidden). If the open tab goes empty, the page opens Pitsad.
+ * v19.36: «Ei müü» (Robinsoni OS → Tooted → Mida pitseeria müüb) is left out; the list is read every 10 min (was 30). */
 (function(){
  'use strict';
  if(window.PP1839&&window.PP1839.load)return;
@@ -107,7 +108,11 @@
    if(!j||!j.ok)return;
    // v18.41: what this pizzeria switched off on the site (missing) is not shown at all — "у нас нету колы, фанты".
    // v18.84: what our kitchen switched off on the site (x.ours) stays in the list as Otsas, so it can be switched back on.
-   const t=(Array.isArray(j.toppings)?j.toppings:[]).filter(x=>!x.missing||x.ours),p=(Array.isArray(j.products)?j.products:[]).filter(x=>!x.missing||x.ours);
+   // v19.36: «Ei müü» in Robinsoni OS (x.notsold) is never shown here, on any device of this pizzeria.
+   const t=(Array.isArray(j.toppings)?j.toppings:[]).filter(x=>!x.notsold&&(!x.missing||x.ours)),p=(Array.isArray(j.products)?j.products:[]).filter(x=>!x.notsold&&(!x.missing||x.ours));
+   // v19.36: the site should follow «Ei müü» (switch `otsas`; the server checks it and reads the site again after the change)
+   if(j.sync&&!window.PP1839.syncing){window.PP1839.syncing=true;const csrf=document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
+    fetch('api/site-control-v1884.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,Accept:'application/json'},body:JSON.stringify({action:'notsold'})}).catch(()=>{}).finally(()=>{window.PP1839.syncing=false;});}
    // v18.84: name → site id, for «Otsas kodulehele» (assets/site-v1884.js)
    const ids=new Map();for(const [arr,type] of [[t,'topping'],[p,'product']])for(const x of arr){const n=String(x.name||'').trim(),i=parseInt(x.id,10);if(n&&i>0&&!ids.has(n))ids.set(n,{type,id:i,missing:!!x.missing});}
    window.PP1839.siteIds=ids;
@@ -124,7 +129,7 @@
   }catch(_){}
  }
 
- function start(){noKoik();regroupBase();load();setInterval(()=>{noKoik();hideEmpty();},2000);setInterval(load,30*60*1000);}
+ function start(){noKoik();regroupBase();load();setInterval(()=>{noKoik();hideEmpty();},2000);setInterval(()=>{if(!document.hidden)load();},10*60*1000);} // v19.36: list every 10 min (was 30) — «Ei müü» from Robinsoni OS shows sooner
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
  window.PP1839=Object.assign(window.PP1839||{},{load,apply,hideEmpty});
 })();
