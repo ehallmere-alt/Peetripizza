@@ -1,8 +1,8 @@
 # Changelog
 
-## 19.36.0 — 2026-12-17 (товары и начинки по точкам: «Müüme / Ei müü» в Robinsoni OS, Otsas одинаковый на всех устройствах)
+## 19.38.0 — 2026-12-18 (товары и начинки по точкам: «Müüme / Ei müü» в Robinsoni OS, Otsas одинаковый на всех устройствах)
 Owner 17.12 after 19.35 (phone screenshot, Joogid): «Не работают товары, отключаю. Он всё равно появляется, в админке сделаем включатели и выключатели
-начинок и товаров (в разных точках продают разный товар, и в тех точках где его нет он не нужен!)», then «В обоих местах» (kitchen and site). Base: 19.35.0.
+начинок и товаров (в разных точках продают разный товар, и в тех точках где его нет он не нужен!)», then «В обоих местах» (kitchen and site). Base: 19.37.0 (built as 19.36.0, renumbered after 19.36 Tõhusus and 19.37 Pildista).
 - Found: a Tooted «Otsas» mark lived only in the browser of the device that made it, so the other tablet / phone of the pizzeria still showed the product.
   New `api/otsas-v19360.php` + `assets/otsas-sync-v19360.js`: the marks of a pizzeria live on the server (`private_data/otsas-v19360-<id>.json`,
   «category|name» only); a change goes there ~1 s after the tap, the other devices follow within 20 s. The first device brings its own marks.
@@ -19,6 +19,35 @@ Owner 17.12 after 19.35 (phone screenshot, Joogid): «Не работают то
 - Tests: new `tests/api/v19360.py` (28), mock PUT missing lists in `upstream-v1844.php`, browser test «v19.36». Not checked on the real site:
   whether peetripizza.ee keeps `PUT /api/missing-simple-products` is exactly what the new read-back will show.
 
+## 19.37.0 — 2026-12-18 (Robinsoni OS: Frantsiisitasu и график на телефоне, «Pildista», фото пицц с peetripizza.ee)
+Owner 17.12 «Улучшим» (phone screenshots) → six points → «Делаем все, фото пицц щас возьми с сайта».
+- 1 Frantsiisitasu: one line per pizzeria (name, «5% käibest · käive» small, the fee bold on the right) and one clean «Kokku»
+  line; no more table that broke on the phone. The A4 report keeps its table.
+- 2 «Näidis» is a real badge again: the OS CSS links got a new `?v=` (os-brand, os-franchise, os-stats), the phone kept the old
+  files. Pizzerias with no turnover and no fee: one line «Käivet pole: …».
+- 3 Käive kuude kaupa: narrow 40 px columns in real pixels (scrolls sideways with many months), readable labels,
+  ▲▼% to the month before under every month; the current month is compared with the same days and says «kuni 18.12».
+- 4 Recipe / lesson / offer page on the phone: the title on its own line, small «Prindi» «Muuda» «Pildista» under it.
+- 5 «Pildista» (owner only) on a recipe, lesson and offer: opens the camera, the picture is made smaller in the browser
+  (`assets/os-photo-v19360.js`, max 1400 px) and saved at once (`rc-photo` / `fr-photo`, same storage as the edit form).
+  An own photo takes «Näidis» off. Not a picture → the edit form with the usual error. Juhataja cannot.
+- 6 An example picture says «Näidis · asenda oma fotoga».
+- Example recipes: Margherita, Pepperoni and Kana Pesto now use the brand's own pizza photos from peetripizza.ee
+  (Kana Pesto = «Fitlap Pizza kanaga», 256 px from the site, put on a 900×600 cream background). Existing examples keep
+  the old picture until «Eemalda näidised» → «Lisa näidised» or «Pildista».
+- New: `auth/os-photo-v19360.php`, `assets/os-photo-v19360.{js,css}`. Tests: `tests/api/v19340.py` 65 checks (+17).
+
+## 19.36.0 — 2026-12-18 (Robinsoni OS: «Tõhusus» компактнее и нагляднее)
+Owner 17.12 «Улучшим!» (phone screenshot: 4 lines per pizzeria), «Делаем все» (all 6):
+- (1) One line per pizzeria: place, name, «12,0 h päevas · 3,3 tell./h» under it, «67 €/h» big on the right. The table is gone.
+- (2) A thin bar under the name: € per hour against the best pizzeria (SVG, CSP-safe).
+- (3) «Ise kinni» only where it happened: yellow chip «kinni 1 h 5 min · 2×»; «kuller väljas 20 min» the same way. The explanation line only then.
+- (4) ▲▼ % against the previous period of the same length (pp1861_delta, like the Käive tiles); nothing shown when equal.
+- (5) «Keskmine 52 € tunnis · 2,5 tell.» on top (whole network); pizzerias more than 5 % below it are grey.
+- (6) «h päevas» (working hours / open days) instead of the total hours, so pizzerias that started on different days compare fairly.
+- Files: omanik.php (Tõhusus block), auth/os-tohusus-v19240.php (open days, hpd), new assets/os-tohusus-v19360.css. Kinni panemised unchanged.
+  Nothing new goes to peetripizza.ee. Kitchen untouched.
+- Tests: tests/api/v19240.py updated (24/24), v19130 pass. Phone screenshot checked at 390 px.
 ## 19.35.0 — 2026-12-17 (кухня: отключённое на сайте видно — «Kodulehel otsas» наверху Tooted, «N otsas» в меню)
 Owner 17.12: «Проверь все отключённые начинки! И чтобы их было видно!» → picked 2, 3, 4, 5 of the pack («Да»). Base: 19.34.0 (built as 19.32.0, renumbered after 19.32 stop, 19.33 header, 19.34 OS). Main kitchen screen untouched.
 - 2: Tooted → «Kodulehel otsas · klient ei saa tellida» moves to the top of the page and is open (was at the bottom, folded). Red title and left stripe,

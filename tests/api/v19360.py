@@ -40,7 +40,7 @@ subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_expor
 o={};c,html,_=req(o,'os/');c,_,_=req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
 k={};c,html,_=req(k,'');c,_,_=req(k,'',{'csrf':csrf(html),'pizzeria_id':'65','password':'right-pass'})
 c,kh,_=req(k,'dashboard.php');tok=re.search(r'name="pp-wait-csrf" content="([^"]+)"',kh).group(1)
-check('kitchen loads the shared Otsas layer, new bundle number',c==200 and 'assets/otsas-sync-v19360.js?v=19.36.0' in kh and 'app-b-v1767.js?v=19.36.0' in kh and 'content="19.36.0"' in kh,'')
+check('kitchen loads the shared Otsas layer, new bundle number',c==200 and 'assets/otsas-sync-v19360.js?v=19.38.0' in kh and 'app-b-v1767.js?v=19.38.0' in kh and 'content="19.38.0"' in kh,'')
 _i=kh.index('otsas-sync-v19360.js');check('shared Otsas layer is not inside an HTML comment',kh.rfind('-->',0,_i)>kh.rfind('<!--',0,_i),'')
 c,html,_=req(o,'os/?v=tooted')
 check('OS Tooted: «Mida pitseeria müüb» with a line per pizzeria',c==200 and 'Mida pitseeria müüb' in html and 'href="?v=muuk&amp;id=65"' in html and 'müüb kõike' in html and 'sell-v19360.css' in html,html[:300])
