@@ -53,6 +53,7 @@ require_once __DIR__.'/auth/os-v1941.php'; // v19.4.1: dough ordered on the Peet
 require_once __DIR__.'/auth/os-v19180.php'; // v19.18: dough in tubs (vann), last order days from the Peetri site
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
+require_once __DIR__.'/auth/os-kohad-v19390.php'; // v19.39: Pitseeriad — Lahti/Kinni by the clock
 require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
 require_once __DIR__.'/auth/os-courier-v19120.php'; // v19.12: Kuller ootab (Täna)
 require_once __DIR__.'/auth/os-points-v19130.php'; // v19.13: 7-day bars in the Täna pizzeria rows
@@ -372,6 +373,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.7: settings + setup QR live in Pitseeriad too ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-v1894.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1895.css?v=18.95.0"><link rel="stylesheet" href="../assets/os-v1896.css?v=18.96.0"><link rel="stylesheet" href="../assets/os-v1898.css?v=18.98.0"><link rel="stylesheet" href="../assets/os-v1900.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1921.css?v=19.2.1"><link rel="stylesheet" href="../assets/os-v1922.css?v=19.3.0"><link rel="stylesheet" href="../assets/os-v1923.css?v=19.4.0"><link rel="stylesheet" href="../assets/os-v1960.css?v=19.6.0"><link rel="stylesheet" href="../assets/os-v1970.css?v=19.7.0"><link rel="stylesheet" href="../assets/os-v19100.css?v=19.10.0"><link rel="stylesheet" href="../assets/os-v19130.css?v=19.17.0"><link rel="stylesheet" href="../assets/os-v19170.css?v=19.17.0"><link rel="stylesheet" href="../assets/os-v19210.css?v=19.21.0"><script src="../assets/os-v1900.js?v=19.4.1" defer></script><script src="../assets/os-v19130.js?v=19.13.0" defer></script>
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.32: Lõpeta tellimine ?><link rel="stylesheet" href="../assets/os-stop-v19320.css?v=19.32.0"><?php endif; ?>
+<?php if($owner&&$view==='kohad'): // v19.39: Pitseeriad on the phone — short rows, Lahti/Kinni by the clock, quick buttons, one open ?><link rel="stylesheet" href="../assets/os-kohad-v19390.css?v=19.39.0"><script src="../assets/os-kohad-v19390.js?v=19.39.0" defer></script><?php endif; ?>
 <?php if($owner&&$view==='aruanne'): // v19.24: Tõhusus ?><link rel="stylesheet" href="../assets/os-tohusus-v19240.css?v=19.24.0"><link rel="stylesheet" href="../assets/os-tohusus-v19360.css?v=19.36.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','video'],true)): // v19.19: Seaded menu ?><link rel="stylesheet" href="../assets/os-v19190.css?v=19.20.0"><script src="../assets/os-v19190.js?v=19.20.0" defer></script><?php endif; ?>
 <?php if($owner): // v19.25: Bränd / Retseptid (the file also hides the Retseptid tab on the phone, it lives in «Veel») ?><link rel="stylesheet" href="../assets/os-brand-v19250.css?v=19.36.0"><?php endif; ?>
@@ -1076,25 +1078,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   <section class="k93sum" aria-label="Kokkuvõte">
    <p><b><?= count($K93) ?></b> pitseeriat · <b><?= $tabOn93 ?></b> / <?= $tabT93 ?> tahvlit võrgus<?php if($cnt93['warn']): ?> · <span class="w93"><?= $cnt93['warn'] ?> vajab pilku</span><?php elseif(!$cnt93['bad']): ?> · <span class="ok93">kõik korras</span><?php endif; ?></p>
   </section>
-  <?php if($boss&&$K93): // v19.10 (owner 16.12, 1 + 2): every switch of every pizzeria side by side, and who changed what
-   $mu19=pp19100_read(null,40);$hm19=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('j.n H:i'); ?>
-  <div class="t19100">
-   <details class="lt19100" id="lulitid"><summary>Lülitid kõrvuti</summary>
-    <div class="sc19100"><table>
-     <thead><tr><th scope="col">Pitseeria</th><?php foreach(PP19100_SW as $k=>$v): ?><th scope="col"><?= $e($v) ?></th><?php endforeach; ?></tr></thead>
-     <tbody><?php foreach($K93 as $k): $id19=$k['id'];$sw19=pp1843_switches($id19); ?>
-      <tr><th scope="row"><a href="?v=kohad&amp;open=<?= (int)$id19 ?>#s70<?= (int)$id19 ?>"><?= $e($nameOf($id19)) ?></a></th><?php foreach(PP19100_SW as $kk=>$v): ?><td class="<?= $sw19[$kk]?'y19100':'n19100' ?>"><span aria-hidden="true"><?= $sw19[$kk]?'●':'·' ?></span><span class="sr"><?= $sw19[$kk]?'sees':'väljas' ?></span></td><?php endforeach; ?></tr>
-     <?php endforeach; ?></tbody>
-    </table></div>
-   </details>
-   <details class="mu19100" id="muudatused"><summary>Muudatused</summary>
-    <?php if($mu19): ?><ul><?php foreach($mu19 as $r): ?><li><span class="t"><?= $e($hm19($r['t'])) ?></span><span><?= $r['id']?'<b>'.$e($nameOf($r['id'])).'</b> · ':'' ?><?= $e(pp19100_text($r)) ?></span><small><?= $r['by']==='köök'?'köök':'omanik' ?></small></li><?php endforeach; ?></ul>
-    <?php else: ?><p class="muted70">30 päeva jooksul muudatusi pole.</p><?php endif; ?>
-   </details>
-  </div>
-  <?php endif; ?>
   <div class="k93grid r21"><?php // v19.2.1: one row per pizzeria, no duplicate text, offline = grey ?>
-  <?php foreach($K93 as $k): $dv=$k['dv'];$id=$k['id']; ?>
+  <?php $idle37=false;$nIdle37=$cnt93['idle']; foreach($K93 as $k): $dv=$k['dv'];$id=$k['id']; ?>
+   <?php if($k['st']==='idle'&&!$idle37): $idle37=true; // v19.39 (1): pizzerias without a tablet yet, folded at the bottom ?>
+   <details class="idle37" id="idle37"><summary>Alustamata <b><?= (int)$nIdle37 ?></b><span class="chev81" aria-hidden="true"></span></summary><div class="idle37b">
+   <?php endif; ?>
    <?php // v19.7 owner 15.12 «Pitseeriad … сделать полезным»: tap a pizzeria → act on it (site, Ooteaeg, kitchen, tablet, settings)
     $inConf=isset($conf70[$id]);$sw=pp1843_switches($id);$sr=$site70[(string)$id]??null;$rm=pp1970_get($id);$ovw=pp1970_want($rm,$now);
     $wl=pp1847_json(pp1847_dir().'/wait-'.$id.'.json');$wNow=is_array($wl)&&isset($wl['minutes'])?(int)$wl['minutes']:($sr['wait']??null);
@@ -1102,10 +1090,12 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     $hmT=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('H:i');
     $ph=$phones70[$id]??'';if($ph==='')$ph=(string)($sr['phone']??'');$tel=pp1970_tel($ph);
     $lastTask=null;foreach($tasks70 as $x)if(is_array($x)&&array_map('intval',(array)($x['to']??[]))===[$id]&&(!$lastTask||(int)$x['at']>(int)$lastTask['at']))$lastTask=$x;
-    $tabOk=$k['on']>0;$isOpen=(int)($_GET['open']??0)===$id; ?>
+    $tabOk=$k['on']>0;$isOpen=(int)($_GET['open']??0)===$id;
+    $hrs37=(array)($sr['hours']??[]);if(!$hrs37)$hrs37=pp19320_hours($id);
+    $clk37=pp19390_now($hrs37,pp1898_point($id),(bool)$sw['pause'],pp19320_stop($id),$nowT); // v19.39 (2) ?>
    <details class="k93 k70 <?= $k['st'] ?>" id="k<?= (int)$id ?>"<?= $isOpen?' open':'' ?>>
-    <summary><h2><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></h2><span class="st93"><i></i><?= $e($k['st']==='warn'&&$k['why']?implode(' · ',$k['why']):$stW93[$k['st']]) ?></span>
-     <span class="site70"><?php if($sr): ?><?php if($closedNow||$closeUntil): ?><b class="kinni70">KINNI<?= $closeUntil?' kuni '.$e($hmT($closeUntil)):'' ?></b><?php else: ?><b class="lahti70">Lahti</b><?php endif; ?><?php if($wNow): ?><small><?= (int)$wNow ?> min</small><?php endif; ?><?php endif; ?></span>
+    <summary><h2><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></h2><?php if($k['st']==='warn'||$k['st']==='bad'): // v19.39 (1): «Töötab» is not written, only what needs a look ?><span class="st93"><i></i><?= $e($k['st']==='warn'&&$k['why']?implode(' · ',$k['why']):$stW93[$k['st']]) ?></span><?php endif; ?>
+     <span class="site70"><?php if($sr||$clk37): ?><?php if(($closedNow||$closeUntil)&&!($clk37&&!$clk37['open'])): ?><b class="kinni70">KINNI<?= $closeUntil?' kuni '.$e($hmT($closeUntil)):'' ?></b><?php elseif($clk37&&!$clk37['open']): ?><b class="off37"><?= $e(pp19390_text($clk37)) ?></b><?php else: ?><b class="lahti70"><?= $e($clk37?pp19390_text($clk37):'Lahti') ?></b><?php if($wNow): ?><small><?= (int)$wNow ?> min</small><?php endif; ?><?php endif; ?><?php endif; ?></span>
      <span class="chev81" aria-hidden="true"></span></summary>
     <div class="k70b">
     <?php if($dv['tabs']&&$k['st']!=='ok'): ?>
@@ -1116,46 +1106,45 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     </dl>
     <?php endif; ?>
 
-    <?php if($boss&&$inConf): ?>
-    <section class="b70" aria-label="Kodulehel">
-     <h3>Kodulehel</h3>
-     <?php if(!$sw['pause']): ?>
-      <p class="muted70">KINNI ja avamine töötavad, kui lüliti „Pitseeria kodulehel sisse/välja” on sees.</p>
-      <form method="post"><?= $hid70('switch',$id) ?><input type="hidden" name="what" value="pause"><input type="hidden" name="on" value="1"><button type="submit">Lülita sisse</button></form>
-     <?php else: ?>
-      <?php if($closedNow||$closeUntil||$ovw==='closed'): ?>
+    <?php // v19.39 (3): the things done most, first and together — call, KINNI / Ava, Ooteaeg ?>
+    <section class="b70 q37" aria-label="Kiirelt">
+     <div class="q37r">
+      <?php if($tel!==''): ?><a class="btn70 tel37" href="tel:<?= $e($tel) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.3-2 1.3a11 11 0 0 0 6.8 6.8l1.3-2L21 15l-.5 2.4A2.5 2.5 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6a2.5 2.5 0 0 1 2.1-2.5z"/></svg>Helista köögile</a><?php endif; ?>
+      <?php if($boss&&$inConf&&$sw['pause']): ?>
+       <?php if($closedNow||$closeUntil||$ovw==='closed'): ?>
        <form method="post" class="row70"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="open"><button type="submit" class="primary">Ava kodulehel</button></form>
-      <?php else: ?>
-       <form method="post" class="row70"><?= $hid70('r70',$id) ?><span class="lbl70">Pane kinni</span><button type="submit" name="what" value="close30">30 min</button><button type="submit" name="what" value="close60">1 tund</button><button type="submit" name="what" value="closeday">Täna</button></form>
+       <?php else: ?>
+       <form method="post" class="row70 kin37"><?= $hid70('r70',$id) ?><span class="lbl70">Pane kinni</span><button type="submit" name="what" value="close30">30 min</button><button type="submit" name="what" value="close60">1 tund</button><button type="submit" name="what" value="closeday">Täna</button></form>
+       <?php endif; ?>
       <?php endif; ?>
+     </div>
+     <?php if($tel===''): ?><p class="muted70">Köögi telefoni pole (Seaded → Köögi telefon).</p><?php endif; ?>
+     <?php if($boss&&$inConf): ?>
+      <?php if(!$sw['pause']): ?>
+      <form method="post" class="row70 off37f"><?= $hid70('switch',$id) ?><input type="hidden" name="what" value="pause"><input type="hidden" name="on" value="1"><span class="muted70">Kodulehel kinni / lahti: lüliti väljas.</span><button type="submit">Lülita sisse</button></form>
+      <?php else: ?>
       <?php $res=(array)($rm['res']??[]);$dn=(array)($rm['done']??[]);
        if($ovw==='open')$st70=($res['open']??'')!==''&&(int)($rm['res_at']??0)>=(int)$rm['open']['at']?'Tahvel ei saanud avada: '.($res['open']==='kitchen_session_required'?'köögis tuleb uuesti sisse logida.':'kodulehe viga.'):($tabOk?'Ootab tahvlit (kuni 1 min)…':'Tahvel pole võrgus: avab, kui tuleb võrku.');
        elseif($ovw==='closed')$st70=(int)($dn['close']??0)>=(int)($rm['close']['at']??PHP_INT_MAX)?'Kinni pandud '.$hmT((int)$dn['close']).', avab ise '.$hmT($closeUntil).'.':(($res['close']??'')!==''&&(int)($rm['res_at']??0)>=(int)$rm['close']['at']?'Tahvel ei saanud kinni panna: '.($res['close']==='kitchen_session_required'?'köögis tuleb uuesti sisse logida.':'kodulehe viga.'):($tabOk?'Ootab tahvlit (kuni 1 min)…':'Tahvel pole võrgus: paneb kinni, kui tuleb võrku.'));
        else $st70=!empty($dn['open'])&&$now-(int)$dn['open']<3600?'Avatud '.$hmT((int)$dn['open']).'.':''; ?>
       <?php if($st70!==''): ?><p class="note70"><?= $e($st70) ?></p><?php endif; ?>
-     <?php endif; ?>
-    </section>
-
-    <section class="b70" aria-label="Ooteaeg">
-     <h3>Ooteaeg</h3>
+      <?php endif; ?>
+     <h3 class="w37">Ooteaeg</h3>
      <form method="post" class="seg70"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="wait">
       <?php foreach(PP1970_WAITS as $m): ?><button type="submit" name="m" value="<?= $m ?>"<?= (int)$wNow===$m?' aria-pressed="true"':'' ?>><?= $m ?></button><?php endforeach; ?></form>
      <?php $pw=is_array($rm['wait']??null)?(int)$rm['wait']['m']:0; ?>
      <?php if($pw): ?><p class="note70"><?= $tabOk?'Ootab tahvlit: '.$pw.' min…':'Tahvel pole võrgus: '.$pw.' min läheb, kui tuleb võrku.' ?></p>
-     <?php elseif(!$sw['wait']): ?><p class="muted70">Ainult köögi päisesse. Kodulehele läheb, kui „Ooteaeg saidile” on sees.</p><?php endif; ?>
-    </section>
-    <?php endif; ?>
-
-    <section class="b70" aria-label="Köök">
-     <h3>Köök</h3>
-     <div class="row70">
-      <?php if($tel!==''): ?><a class="btn70" href="tel:<?= $e($tel) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.3-2 1.3a11 11 0 0 0 6.8 6.8l1.3-2L21 15l-.5 2.4A2.5 2.5 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6a2.5 2.5 0 0 1 2.1-2.5z"/></svg>Helista <?= $e($ph) ?></a><?php else: ?><span class="muted70">Köögi telefoni pole.</span><?php endif; ?>
-     </div>
-     <?php if($boss&&$inConf): ?>
-     <form method="post" class="msg70"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="task"><input name="text" maxlength="160" placeholder="Kirjuta köögile…" aria-label="Sõnum köögile"><button type="submit" class="primary">Saada</button></form>
-     <?php if($lastTask): $dd=(array)($lastTask['done']??[]);$dx=$dd[(string)$id]??null; ?><p class="note70">„<?= $e(mb_strimwidth((string)$lastTask['t'],0,60,'…','UTF-8')) ?>” · <?= is_array($dx)?'✓ tehtud '.$e($hmT((int)$dx['at'])).((string)($dx['by']??'')!==''?' · '.$e((string)$dx['by']):''):'ootab' ?></p><?php endif; ?>
+     <?php elseif(!$sw['wait']): ?><p class="muted70">Ainult köögi päisesse („Ooteaeg saidile” väljas).</p><?php endif; ?>
      <?php endif; ?>
     </section>
+
+    <?php if($boss&&$inConf): ?>
+    <section class="b70" aria-label="Köök">
+     <h3>Köök</h3>
+     <form method="post" class="msg70 m37"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="task"><input name="text" maxlength="160" placeholder="Kirjuta köögile…" aria-label="Sõnum köögile"><button type="submit" class="primary">Saada</button></form>
+     <?php if($lastTask): $dd=(array)($lastTask['done']??[]);$dx=$dd[(string)$id]??null; ?><p class="note70">„<?= $e(mb_strimwidth((string)$lastTask['t'],0,60,'…','UTF-8')) ?>” · <?= is_array($dx)?'✓ tehtud '.$e($hmT((int)$dx['at'])).((string)($dx['by']??'')!==''?' · '.$e((string)$dx['by']):''):'ootab' ?></p><?php endif; ?>
+    </section>
+    <?php endif; ?>
 
     <?php if($boss&&$inConf): ?>
     <section class="b70" aria-label="Tahvel">
@@ -1179,7 +1168,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
      <?php endif; ?>
     </section>
 
-    <details class="b70 set70 set b-<?= $e(pp1848_brand($id)) ?>" id="s70<?= (int)$id ?>"><summary><h3>Seaded</h3><span>bränd, lülitid, lahtiolekuaeg, nimi</span></summary>
+    <details class="b70 set70 set b-<?= $e(pp1848_brand($id)) ?>" id="s70<?= (int)$id ?>"><summary><h3>Seaded</h3><span><?php $on37=0;foreach(PP1861_SWITCHES as $kk=>$_)if(!empty($sw[$kk]))$on37++; // v19.39 (4) ?><?= $on37 ?> / <?= count(PP1861_SWITCHES) ?> lülitit sees</span></summary>
      <?php $l=$conf70[$id];$br=pp1848_brand($id);$SW92=PP1861_SWITCHES; /* v19.29: «SMS kliendile» shown again (owner 17.12 «го») */$hid=$hid70;$conf=$conf70;$site_names=$siteNames70;$siteRows98=$site70;$smsS=$smsS70;
       require __DIR__.'/auth/os-point-v1970.inc.php'; ?>
      <form method="post" class="msg70 ph70"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="phone"><label>Köögi telefon<input name="phone" maxlength="20" inputmode="tel" value="<?= $e($phones70[$id]??'') ?>" placeholder="<?= $e((string)($sr['phone']??'')!==''?(string)$sr['phone']:'+372') ?>"></label><button type="submit">Salvesta</button></form>
@@ -1191,8 +1180,27 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
     </div>
    </details>
   <?php endforeach; ?>
+  <?php if($idle37): ?></div></details><?php endif; ?>
   <?php if(!$K93): ?><p class="empty90">Pitseeriaid pole veel. Lisa need Seadetes.</p><?php endif; ?>
   </div>
+  <?php // v19.39 (5): the tables for all pizzerias come after the pizzerias ?>
+  <?php if($boss&&$K93): // v19.10 (owner 16.12, 1 + 2): every switch of every pizzeria side by side, and who changed what
+   $mu19=pp19100_read(null,40);$hm19=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('j.n H:i'); ?>
+  <div class="t19100">
+   <details class="lt19100" id="lulitid"><summary>Lülitid kõrvuti</summary>
+    <div class="sc19100"><table>
+     <thead><tr><th scope="col">Pitseeria</th><?php foreach(PP19100_SW as $k=>$v): ?><th scope="col"><?= $e($v) ?></th><?php endforeach; ?></tr></thead>
+     <tbody><?php foreach($K93 as $k): $id19=$k['id'];$sw19=pp1843_switches($id19); ?>
+      <tr><th scope="row"><a href="?v=kohad&amp;open=<?= (int)$id19 ?>#s70<?= (int)$id19 ?>"><?= $e($nameOf($id19)) ?></a></th><?php foreach(PP19100_SW as $kk=>$v): ?><td class="<?= $sw19[$kk]?'y19100':'n19100' ?>"><span aria-hidden="true"><?= $sw19[$kk]?'●':'·' ?></span><span class="sr"><?= $sw19[$kk]?'sees':'väljas' ?></span></td><?php endforeach; ?></tr>
+     <?php endforeach; ?></tbody>
+    </table></div>
+   </details>
+   <details class="mu19100" id="muudatused"><summary>Muudatused</summary>
+    <?php if($mu19): ?><ul><?php foreach($mu19 as $r): ?><li><span class="t"><?= $e($hm19($r['t'])) ?></span><span><?= $r['id']?'<b>'.$e($nameOf($r['id'])).'</b> · ':'' ?><?= $e(pp19100_text($r)) ?></span><small><?= $r['by']==='köök'?'köök':'omanik' ?></small></li><?php endforeach; ?></ul>
+    <?php else: ?><p class="muted70">30 päeva jooksul muudatusi pole.</p><?php endif; ?>
+   </details>
+  </div>
+  <?php endif; ?>
 
  <?php elseif($view==='video'): // v18.83: offer clip for Facebook / Instagram, drawn and recorded in this browser
   $vp=pp1883_points(); ?>

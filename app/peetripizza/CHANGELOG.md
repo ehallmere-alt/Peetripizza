@@ -1,5 +1,22 @@
 # Changelog
 
+## 19.39.0 — 2026-12-18 (Robinsoni OS → Pitseeriad на телефоне: короткие строки, Lahti/Kinni по часам, быстрые кнопки)
+Owner 18.12 «Раздел pitseriad улучшим» → six ideas → «Все». Built as 19.38.0 on 19.35.0, renumbered to 19.39.0 after 19.36 (#191), 19.37 (#193) and 19.38 (#194).
+Main kitchen screen untouched. Nothing new is written to peetripizza.ee (same KINNI / Ava / Ooteaeg / switch forms as before).
+- 1: one short row per pizzeria: name left, pill right. «Töötab» is not written; the line under the name only when something needs a look
+  (Tahvel pole võrgus, Printer ei vasta…). Pizzerias without a tablet yet are folded at the bottom: «Alustamata N». 12 pizzerias fit one phone screen.
+- 2: the pill tells the truth by the clock: «Lahti kuni 21:30», «Kinni · avab 10:00», «Kinni · homme 11:00», «Kinni · L 11:00» (grey).
+  Red «KINNI» only when the pizzeria is closed on the site inside its hours. Hours = the site's own hours; with «Pitseeria kodulehel sisse/välja» ON
+  also our Lahtiolekuaeg and «Lõpeta tellimine N min» (they act only then). Unknown hours = plain «Lahti» as before. `auth/os-kohad-v19390.php`.
+- 3: an open pizzeria starts with one block: «Helista köögile», «Pane kinni 30 min / 1 tund / Täna» or «Ava kodulehel», Ooteaeg. Shorter hints.
+  The phone number is no longer on the call button (it is in Seaded → Köögi telefon). «Köök» keeps only the line to the kitchen.
+- 4: Seaded in a pizzeria: «N / 9 lülitit sees» on the fold; switches in two groups «Kodulehele» (6) and «Muu» (3), each with its count.
+  The «Seadistus» block is shown only until setup is done (QR for an offline tablet stays in «Tahvel»).
+- 5: «Lülitid kõrvuti» and «Muudatused» moved below the list of pizzerias.
+- 6: tapping a pizzeria closes the others and brings it to the top; its name stays on top (sticky) while its card is scrolled.
+  Only after a real tap: the 20 s live refresh never moves the page. `assets/os-kohad-v19390.{js,css}` (Pitseeriad only).
+- Tests: new `tests/api/v19390.py` (27 checks incl. iPhone browser check), v1970, v19100, v1847, v19320, v19290, v19210 pass.
+  Known before: `tests/api/v1865.py` fails (settings moved in 19.7). Not checked on a real phone or with real site hours.
 ## 19.38.0 — 2026-12-18 (товары и начинки по точкам: «Müüme / Ei müü» в Robinsoni OS, Otsas одинаковый на всех устройствах)
 Owner 17.12 after 19.35 (phone screenshot, Joogid): «Не работают товары, отключаю. Он всё равно появляется, в админке сделаем включатели и выключатели
 начинок и товаров (в разных точках продают разный товар, и в тех точках где его нет он не нужен!)», then «В обоих местах» (kitchen and site). Base: 19.37.0 (built as 19.36.0, renumbered after 19.36 Tõhusus and 19.37 Pildista).
