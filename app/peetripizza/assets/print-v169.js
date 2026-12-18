@@ -29,14 +29,16 @@ function html(details,kind){
  const width=prefs.width===58?52:74;
  const info=window.PPOrderInfo;
  const items=(Array.isArray(details.items)?details.items:[]).slice(0,80).map(x=>Array.isArray(x)?x:[x?.name||x?.title||'Toode',x?.quantity||x?.qty||1]);
+ // v19.47 (8): the same product sent as two rows prints once, «2×».
+ const same=new Map();for(const [r,n] of items){const k=String(r??'').trim();same.set(k,(same.get(k)||0)+(Number(n)||0));}const lines=[...same].map(([r,n])=>[r,n]);
  const SIDE=/dip|sauce|kaste|cola|fanta|sprite|vesi|water|mahl|juice|jook|drink|limonaad/i,sides=[]; // v18.20 owner: a sauce added to a pizza is printed on its own line under LISAKS
- const entryList=items.map(([raw,n])=>{
+ const entryList=lines.map(([raw,n])=>{
   const q=Math.max(0,Math.min(999,Number(n)||0));
   const p=info?info.parse(raw):{name:text(raw),code:null,codeTitle:'',mods:[],extras:[]};
   // v19.8 owner 15.12: «kebabirull и tasku как пиццы» — kebab roll / pocket (and pasta, same as the card on screen) get the
   // RULL / TASKU / PASTA chip with the size under the name and print with the pizzas, not under LISAKS.
-  if(!p.code&&info&&typeof info.food==='function'){try{const f=info.food(raw);if(f){p.code=f.code;p.codeTitle=f.title;p.name=f.name;}}catch(_){}}
-  for(const x of p.extras.filter(x=>SIDE.test(x)))sides.push(`<div class="line"><b class="q">${esc(q)}×</b><div class="what"><div class="nm"><strong>${esc(text(x))}</strong></div></div></div>`);
+  if(!p.code&&info&&typeof info.food==='function'){try{const f=info.food(raw);if(f){p.code=f.code;p.codeTitle=f.title;p.name=f.name;p.food=true;}}catch(_){}}
+  for(const x of p.extras.filter(x=>SIDE.test(x))){const c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;sides.push([text(String(x).replace(/^\s*\d+\s*x\s+/i,'')),q*c]);}
   p.extras=p.extras.filter(x=>!SIDE.test(x));
   // v18.32 owner ("добавки логичнее", "не понятно всё равно", "ещё может быть замена соуса"): changes are sorted into
   // signed rows under the pizza — ILMA (leave out), LISA (add), VAHETUS (swap: cheese, sauce; owner: "Vahetus после пиццы" = last). Packaging is in KARBID.
@@ -58,18 +60,30 @@ function html(details,kind){
   // One plain box for one pizza says nothing new, so it is not printed; eat-in orders get no box chip.
   const kN=q*(details.dineIn?0:1),kBr=/^BRÄNDI/.test(String(p.box||'')),karp=p.box&&kN>0&&(kN>1||kBr)?`${kN>1?kN+' ':''}${kBr?'BRÄNDI':''}${kBr?(kN>1?'KARPI':'KARP'):'KARPI'}`:'';
   // v19.8 owner 15.12: «на чеке сделаем ilma (−) а lisa (+)» — every left-out item is its own «− sibul» line, every added one «+ jalapeno».
-  const sign={ILMA:'−',LISA:'+'};
-  for(const k of Object.keys(sign)){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»
+  const sign={ILMA:'−',LISA:'+',VAHETUS:'⇄'};
+  for(const k of ['ILMA','LISA']){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»
   const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>(sign[k]||k==='POOL')?v.map(x=>`<div class="mod sg"><b>${sign[k]||'½'}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
-  return [!!(p.size||p.code),`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(text(p.name))}</strong></div>${(p.code&&p.codeTitle)||karp?`<small>${p.code&&p.codeTitle?esc(p.codeTitle):''}${karp?`<i class="karp${p.code&&p.codeTitle?'':' solo'}">${esc(karp)}</i>`:''}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`];
+  const nmTx=/^half\s*(and|&|n)\s*half$/i.test(String(p.name).trim())?'Pool ja pool':text(p.name); // v19.47 (12)
+  const sub=p.food?p.codeTitle:''; // v19.47 (7): «SUUR · PANNI» repeats the SP chip; RULL/TASKU keep their size
+  const simple=!p.code&&!mods&&!karp;
+  return [!!(p.size||p.code)&&!p.food?1:p.code?2:0,simple?null:`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(nmTx)}</strong>${karp?`<i class="karp">${esc(karp)}</i>`:''}</div>${sub?`<small>${esc(sub)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`,q,nmTx];
  });
  // pizzas first, the rest under "LISAKS" (same order as the card on screen).
- const pz=entryList.filter(x=>x[0]).map(x=>x[1]).join(''),rest=entryList.filter(x=>!x[0]).map(x=>x[1]).join('')+sides.join('');
- const entries=pz&&rest?pz+'<div class="sec">LISAKS</div>'+rest:pz+rest;
+ // v19.47 (2, 10): the same sauce/drink is one line («3× Küüslaugukaste»); KASTMED, JOOGID, LISAKS like the card on screen.
+ const pz=entryList.filter(x=>x[0]).map(x=>x[1]).join(''),nPz=entryList.filter(x=>x[0]===1).reduce((a,x)=>a+x[2],0);
+ const SAUCE=/kaste|dip|sauce|ketšup|ketchup|majonees|aioli|salsa/i,DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|jook|\d+[.,]\d+\s*l\b/i;
+ const grp={KASTMED:new Map(),JOOGID:new Map(),LISAKS:new Map()},big={KASTMED:[],JOOGID:[],LISAKS:[]};let nRest=entryList.filter(x=>x[0]===2).reduce((a,x)=>a+x[2],0);
+ const gOf=t=>SAUCE.test(t)?'KASTMED':DRINK.test(t)?'JOOGID':'LISAKS';
+ for(const x of entryList.filter(x=>!x[0])){nRest+=x[2];if(x[1])big[gOf(x[3])].push(x[1]);else{const g=grp[gOf(x[3])],k=x[3].toLocaleLowerCase('et-EE');const o=g.get(k)||[x[3],0];o[1]+=x[2];g.set(k,o);}}
+ for(const [t,c] of sides){nRest+=c;const g=grp[gOf(t)],k=t.toLocaleLowerCase('et-EE');const o=g.get(k)||[t,0];o[1]+=c;g.set(k,o);}
+ const one=([t,c])=>`<div class="line${c>1?' multi':''}"><b class="q">${esc(c)}×</b><div class="what"><div class="nm"><strong>${esc(t)}</strong></div></div></div>`;
+ let rest='';for(const k of ['KASTMED','JOOGID','LISAKS']){const h=[...grp[k].values()].map(one).join('')+big[k].join('');if(h)rest+=(pz||rest?`<div class="sec">${k}</div>`:'')+h;}
+ const entries=pz+rest;
+ const total=(nPz||nRest)?`<div class="total">Kokku: ${[nPz?`${nPz} ${nPz===1?'pitsa':'pitsat'}`:'',nRest?`${nRest} muud`:''].filter(Boolean).join(' · ')}</div>`:''; // v19.47 (6)
  const boxes=info?info.boxes({items,dineIn:!!details.dineIn}):[];
  const boxTx=boxes===null?'karpi pole vaja':boxes.length?boxes.map(([k,n])=>`${n}× ${esc(k)}`).join(', '):'';
  const name=noDemo(text(details.customerName||details.customer||''));
- const phone=text(details.customerPhone||'');
+ const phone=details.serving==='delivery'&&!details.dineIn?text(details.customerPhone||''):''; // v19.47 (4): only KULLERIGA
  const type=details.dineIn?'KOHAPEAL':details.serving==='delivery'?'KULLERIGA':'KAASA';
  const where=(()=>{try{return noDemo(document.querySelector('.pp114-location')?.textContent||'').slice(0,30)}catch(_){return ''}})();
  const rawNum=noDemo(text(details.number)).replace(/^#/,'');
@@ -80,26 +94,26 @@ function html(details,kind){
  // v18.32: items joined with ' ; ' so "Sibul: ilma" + next item "Garlic dip" no longer reads as allergy "ILMA GARLIC".
  // v18.32 owner: no "MAKSE" line on the receipt.
  // v18.84 (5): boxes are printed on each pizza line now; boxTx is kept only for other callers.
- const info2='';void boxTx;
+ const info2='';void boxTx;void date; // v19.47 (3): no date on the ticket, the order time is enough
  const css=`@page{margin:1mm 2mm 0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:12px/1.25 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:break-word;word-break:normal;hyphens:manual}
 main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
-.logo{display:block;width:62%;max-width:42mm;height:auto;margin:0 auto}
+.logo{display:block;width:50%;max-width:34mm;height:auto;margin:0 auto}
 .sub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:10px;font-weight:700;letter-spacing:.04em;margin:2px 0 0}
 .banner{text-align:center;font-size:12px;font-weight:900;letter-spacing:.15em;border:1.5px solid #000;margin:4px 0 0}
 .num{font-size:12px;line-height:1.2;font-weight:700;text-align:center;margin:3px 0 0}
 .num small{font-size:12px;font-weight:400}
 .name{font-size:17px;line-height:1.15;font-weight:900;text-align:center;margin:3px 0 0}
 .phone{font-size:10px;font-weight:400;text-align:center;margin:1px 0 0}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0}
-.type{background:#000;color:#fff;font-weight:900;font-size:11px;letter-spacing:.04em;padding:1px 5px;border-radius:3px;white-space:nowrap}
-.due{font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #000;border-radius:4px;padding:0 5px}.due b{font-size:17px;font-weight:900}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0;background:#000;color:#fff;border-radius:3px;padding:2px 6px}
+.type{font-weight:900;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.due{font-size:11px;font-weight:700;white-space:nowrap}.due b{font-size:17px;font-weight:900}
 .due.pre{font-weight:900;margin-left:auto}
 .start{text-align:right;font-size:11px;font-weight:700;margin:1px 0 0}
 .allergy{margin:4px 0 0;padding:2px 4px;border:2px solid #000;font-size:12px;font-weight:900;text-transform:uppercase}
 .sec{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:5px 0 0}
 .sec::before,.sec::after{content:"";flex:1;border-top:1.5px solid #000}
 .line{display:flex;gap:4px;padding:3px 0;border-bottom:1px dashed #000}
-.line:last-child,.line:has(+.sec),.line:has(+.rule),.line:has(+.note){border-bottom:0}
+.line:last-child,.line:has(+.sec),.line:has(+.total),.line:has(+.rule),.line:has(+.note){border-bottom:0}
 .q{flex:none;min-width:20px;font-size:13px;line-height:17px}
 .multi .q{background:#000;color:#fff;text-align:center;border-radius:3px;height:17px;padding:0 2px}
 .what{flex:1;min-width:0}.nm{line-height:17px}
@@ -110,24 +124,27 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .mods{margin:3px 0 0}.mod{display:flex;gap:4px;align-items:flex-start;margin:0 0 2px;font-size:12px;line-height:15px;font-weight:700}
 .mod b{flex:none;width:15mm;background:#000;color:#fff;font-size:9px;letter-spacing:.06em;text-align:center;border-radius:2px;line-height:15px}.mod span{flex:1;min-width:0}
 .mod.sg{font-size:13px;line-height:16px}.mod.sg b{width:16px;height:16px;font-size:15px;line-height:16px;letter-spacing:0;border-radius:3px}
+.total{margin:5px 0 0;padding:3px 0 0;border-top:1.5px solid #000;font-size:12px;font-weight:900;text-align:right}
+.stub{margin:8px 0 0;padding:4px 0 0;border-top:1.5px dashed #000;text-align:center;font-size:12px;font-weight:900}.stub small{font-weight:400}
 .rule{border-top:1.5px solid #000;margin:4px 0 3px}
 .kv{font-size:11px;margin:1px 0}.kv span{font-weight:700}.kv span::after{content:": "}.kv b{text-transform:uppercase}
-.note{margin:4px 0 0;padding:2px 4px;border:1.5px solid #000;border-radius:4px}.note span{display:block;font-size:9px;font-weight:900;letter-spacing:.1em}
+.note{margin:4px 0 2px;padding:2px 4px;border:1.5px solid #000;border-radius:4px}.note span{display:block;font-size:9px;font-weight:900;letter-spacing:.1em}
 .note p{margin:0;white-space:pre-wrap;font-size:12px;font-weight:700}
 @media screen{body{padding:10px;background:#eee}main{background:#fff;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,.2)}}`;
  return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Peetri Pizza ${esc(rawNum)}</title><style>${css}</style></head><body><main>`+
   `<img class="logo" src="${LOGO}" alt="Peetri Pizza">`+
-  `<div class="sub">${where?`<span>${esc(where)}</span>`:''}${date?`<span>${esc(date)}</span>`:''}${time?`<span>${esc(time)}</span>`:''}</div>`+
+  `<div class="sub">${where?`<span>${esc(where)}</span>`:''}${time?`<span>${esc(time)}</span>`:''}</div>`+
   (banner?`<div class="banner">${banner}</div>`:'')+
   `<div class="num">${num}</div>`+
   (name?`<div class="name">${esc(name)}</div>`:'')+
   (phone?`<div class="phone">${esc(phone)}</div>`:'')+
   `<div class="meta"><span class="type">${type}</span>${due?`<span class="due${preO?' pre':''}">${preO?'ETTETELLIMUS':'Valmis'} <b>${esc(due)}</b></span>`:''}</div>`+(preO&&startTx?`<div class="start">Alusta ${esc(startTx)}</div>`:'')+
   allergy+
-  `<div class="sec">TELLIMUS</div>`+
-  (entries||'<p>Kontrolli tooteid originaaltellimusest.</p>')+
+  (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(text(details.note))}</p></div>`:'')+ // v19.47 (1): before the products
+  (entries?entries:'<p>Kontrolli tooteid originaaltellimusest.</p>')+
   (info2?`<div class="rule"></div>${info2}`:'')+
-  (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(text(details.note))}</p></div>`:'')+
+  total+
+  (name||m?`<div class="stub">${esc(name)}${name&&m?' · ':''}${m?`<small>${esc(m[1])}</small>${esc(m[2])}`:''}</div>`:'')+ // v19.47 (11): tear-off for the box
   `</main></body></html>`; // v18.84 (6): no "* * *" tail, the ticket ends with the last line
 }
 function print(details,automatic,kind){kind=kind||(automatic?'auto':'manual');const mon=window.PPPrintMonitor;if(!details||!Array.isArray(details.items)){msg('Tellimuse andmed pole saadaval.');return false;}
