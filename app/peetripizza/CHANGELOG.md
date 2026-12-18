@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.36.0 — 2026-12-18 (Robinsoni OS: Frantsiisitasu и график на телефоне, «Pildista», фото пицц с peetripizza.ee)
+## 19.37.0 — 2026-12-18 (Robinsoni OS: Frantsiisitasu и график на телефоне, «Pildista», фото пицц с peetripizza.ee)
 Owner 17.12 «Улучшим» (phone screenshots) → six points → «Делаем все, фото пицц щас возьми с сайта».
 - 1 Frantsiisitasu: one line per pizzeria (name, «5% käibest · käive» small, the fee bold on the right) and one clean «Kokku»
   line; no more table that broke on the phone. The A4 report keeps its table.
@@ -18,6 +18,17 @@ Owner 17.12 «Улучшим» (phone screenshots) → six points → «Дела
   the old picture until «Eemalda näidised» → «Lisa näidised» or «Pildista».
 - New: `auth/os-photo-v19360.php`, `assets/os-photo-v19360.{js,css}`. Tests: `tests/api/v19340.py` 65 checks (+17).
 
+## 19.36.0 — 2026-12-18 (Robinsoni OS: «Tõhusus» компактнее и нагляднее)
+Owner 17.12 «Улучшим!» (phone screenshot: 4 lines per pizzeria), «Делаем все» (all 6):
+- (1) One line per pizzeria: place, name, «12,0 h päevas · 3,3 tell./h» under it, «67 €/h» big on the right. The table is gone.
+- (2) A thin bar under the name: € per hour against the best pizzeria (SVG, CSP-safe).
+- (3) «Ise kinni» only where it happened: yellow chip «kinni 1 h 5 min · 2×»; «kuller väljas 20 min» the same way. The explanation line only then.
+- (4) ▲▼ % against the previous period of the same length (pp1861_delta, like the Käive tiles); nothing shown when equal.
+- (5) «Keskmine 52 € tunnis · 2,5 tell.» on top (whole network); pizzerias more than 5 % below it are grey.
+- (6) «h päevas» (working hours / open days) instead of the total hours, so pizzerias that started on different days compare fairly.
+- Files: omanik.php (Tõhusus block), auth/os-tohusus-v19240.php (open days, hpd), new assets/os-tohusus-v19360.css. Kinni panemised unchanged.
+  Nothing new goes to peetripizza.ee. Kitchen untouched.
+- Tests: tests/api/v19240.py updated (24/24), v19130 pass. Phone screenshot checked at 390 px.
 ## 19.35.0 — 2026-12-17 (кухня: отключённое на сайте видно — «Kodulehel otsas» наверху Tooted, «N otsas» в меню)
 Owner 17.12: «Проверь все отключённые начинки! И чтобы их было видно!» → picked 2, 3, 4, 5 of the pack («Да»). Base: 19.34.0 (built as 19.32.0, renumbered after 19.32 stop, 19.33 header, 19.34 OS). Main kitchen screen untouched.
 - 2: Tooted → «Kodulehel otsas · klient ei saa tellida» moves to the top of the page and is open (was at the bottom, folded). Red title and left stripe,

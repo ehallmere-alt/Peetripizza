@@ -93,8 +93,8 @@ function pp19240_spans(int $id,int $fromMs,int $toMs,?int $nowMs=null): array {
 }
 
 /** Minutes the site's own opening hours were open in [from,to) (Y-m-d), today only up to now. */
-function pp19240_hours_min(array $hours,string $from,string $to,DateTimeImmutable $now): float {
-    if(!$hours)return 0.0;
+function pp19240_hours_min(array $hours,string $from,string $to,DateTimeImmutable $now,?int &$days=null): float {
+    $days=0;if(!$hours)return 0.0;
     $tz=new DateTimeZone('Europe/Tallinn');$sum=0.0;$nowTs=$now->getTimestamp();
     for($d=new DateTimeImmutable($from.' 00:00',$tz);$d->format('Y-m-d')<$to&&$d->getTimestamp()<$nowTs;$d=$d->modify('+1 day')){
         $dow=(int)$d->format('N');
@@ -103,7 +103,7 @@ function pp19240_hours_min(array $hours,string $from,string $to,DateTimeImmutabl
             if(($row['mode']??'')!=='range')break;
             $f=(int)($row['fromHour']??0);$t=(int)($row['toHour']??0);if($t<=$f)$t+=24;
             $a=$d->getTimestamp()+$f*3600;$b=min($d->getTimestamp()+$t*3600,$nowTs);
-            if($b>$a)$sum+=($b-$a)/60;
+            if($b>$a){$sum+=($b-$a)/60;$days++;} // v19.36: open days, for «h päevas»
             break;
         }
     }
@@ -123,12 +123,12 @@ function pp19240_point(int $id,array $hours,array $sum,string $from,string $to,D
     $ise=0.0;$own=0.0;$nIse=0;
     foreach($sp as [$a,$b,$by]){$m=($b-$a)/60000;if($by==='ise'){$ise+=$m;$nIse++;}else $own+=$m;}
     $kul=0.0;foreach(pp19240_dspans($id,$fromMs,min($toMs,$nowMs),$nowMs) as [$a,$b])$kul+=($b-$a)/60000;
-    $open=pp19240_hours_min($hours,$from,$to,$now);
+    $open=pp19240_hours_min($hours,$from,$to,$now,$oDays);
     $work=max(0.0,$open-$own);
     $n=(int)($sum['n']??0);$mc=(int)($sum['m']??0);
     $j=pp19240_read($id);
     return ['open'=>$open,'ise'=>$ise,'n_ise'=>$nIse,'own'=>$own,'work'=>$work,'pct'=>$work>0?min(100.0,$ise*100/$work):null,
-        'kuller'=>$kul,'n'=>$n,'m'=>$mc,'nh'=>$work>=60?$n/($work/60):null,'mh'=>$work>=60?$mc/($work/60):null,'seen'=>$j!==[]];
+        'days'=>$oDays,'hpd'=>$oDays>0?$work/60/$oDays:null,'kuller'=>$kul,'n'=>$n,'m'=>$mc,'nh'=>$work>=60?$n/($work/60):null,'mh'=>$work>=60?$mc/($work/60):null,'seen'=>$j!==[]];
 }
 
 /** Latest closings of these pizzerias in [from,to), newest first: [['id'=>,'a'=>ms,'b'=>ms,'by'=>,'now'=>bool],…]. */
