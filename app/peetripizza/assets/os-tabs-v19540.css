@@ -1,0 +1,16 @@
+/* 19.54 (owner 18.12 «Все», item 3): the same short menu on the computer as on the phone.
+   Täna · Aruanne · Tooted · Pitseeriad · Seaded + Veel (Tainas, Frantsiis, Kuu aruanne, Tervis, Video, Kaebused).
+   Nothing is removed: the hidden tabs open from «Veel», every ?v= address still works. */
+@media(min-width:721px){
+ html body.os93 .band .tabs a.tab-veel{display:inline-flex!important}
+ html body.os93 .band .tabs a.tab-tainas,html body.os93 .band .tabs a.tab-frantsiis,
+ html body.os93 .band .tabs a.tab-brand,html body.os93 .band .tabs a.tab-retseptid,
+ html body.os93 .band .tabs a.tab-kaebused{display:none!important}
+ html body.os93 .band .tabs a.tab-veel svg circle{fill:currentColor;stroke:none}
+ html body.os93.v-veel .veel22{max-width:620px}
+ /* pages that live in «Veel» light up «Veel» (their own tab is hidden) */
+ html body.os93.v-tainas .band .tabs a.tab-veel,html body.os93.v-frantsiis .band .tabs a.tab-veel,html body.os93.v-fr .band .tabs a.tab-veel,html body.os93.v-brand .band .tabs a.tab-veel,html body.os93.v-retseptid .band .tabs a.tab-veel,html body.os93.v-retsept .band .tabs a.tab-veel,html body.os93.v-esitlus .band .tabs a.tab-veel,html body.os93.v-kaebused .band .tabs a.tab-veel,html body.os93.v-kaebus .band .tabs a.tab-veel,html body.os93.v-tervis .band .tabs a.tab-veel{background:var(--paper)!important;color:var(--ink)!important}
+}
+@media(max-width:720px){
+ html body.os93.v-tainas .band .tabs a.tab-veel,html body.os93.v-frantsiis .band .tabs a.tab-veel,html body.os93.v-fr .band .tabs a.tab-veel,html body.os93.v-brand .band .tabs a.tab-veel,html body.os93.v-retseptid .band .tabs a.tab-veel,html body.os93.v-retsept .band .tabs a.tab-veel,html body.os93.v-esitlus .band .tabs a.tab-veel,html body.os93.v-kaebused .band .tabs a.tab-veel,html body.os93.v-kaebus .band .tabs a.tab-veel,html body.os93.v-tervis .band .tabs a.tab-veel{background:var(--forest2)!important;color:#fff!important}
+}

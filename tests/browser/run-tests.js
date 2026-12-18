@@ -1517,6 +1517,23 @@ await test('v19.53: Kaebused tab hidden on the phone (it lives in «Veel»), sho
  assert(ph==='none'&&tb[0]!=='none'&&tb[1]==='rgb(30, 138, 85)'&&tb[2]!=='rgba(0, 0, 0, 0)','phone '+ph+' tablet '+tb.join(','));
  await p.close();
 });
+await test('v19.54: size chip hidden over three 1× lines, shown from 4; phone 360 px — Boonused star does not touch the Ooteaeg «−»',async()=>{
+ const p=await page(browser);
+ const o5={...liveOrder(5,'new'),items:[['Margherita (small) — Põhi: thick',1],['Pepperoni (large) — Põhi: thin',1],['Mafioso (large) — Põhi: thick',1]]};
+ const o6={...liveOrder(6,'new'),items:[['Margherita (small) — Põhi: thick',1],['Pepperoni (large) — Põhi: thin',1],['Mafioso (small) — Põhi: thick',1],['Peetri (small) — Põhi: thick',1]]};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o5,o6],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ const r=await p.evaluate(()=>{const cards=[...document.querySelectorAll('#ordersPage .ordercard')];const vis=e=>!!e&&!!e.getClientRects().length;
+  const a=cards.find(c=>/Klient 5/.test(c.textContent)),b=cards.find(c=>/Klient 6/.test(c.textContent));
+  return {a:vis(a?.querySelector('.pp1830-sizes')),aDom:!!a?.querySelector('.pp1830-sizes'),b:vis(b?.querySelector('.pp1830-sizes'))};});
+ assert(!r.a&&r.aDom&&r.b,'size chip three 1× hidden / 4 shown: '+JSON.stringify(r));
+ await p.setViewportSize({width:360,height:780});await p.waitForTimeout(600);
+ const g=await p.evaluate(()=>{const s=document.getElementById('pp19240-bonus'),m=document.getElementById('pp1754-wminus');if(!s||!m||!s.getClientRects().length)return null;
+  return {star:s.getBoundingClientRect().right,minus:m.getBoundingClientRect().left,sw:document.documentElement.scrollWidth};});
+ assert(g&&g.star<=g.minus&&g.sw<=360,'360 px header: '+JSON.stringify(g));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

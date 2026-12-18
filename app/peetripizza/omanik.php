@@ -426,6 +426,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): // v19.53: Kaebused (also hides its tab on the phone, it lives in «Veel») ?><link rel="stylesheet" href="../assets/os-kaebused-v19530.css?v=19.53.0"><?php endif; ?>
 <?php if($owner): // v19.43: checked before 6.01 — phone width, folds, Frantsiisitasu, «Valmis 6.01?» ?><link rel="stylesheet" href="../assets/os-fix-v19430.css?v=19.43.0"><?php endif; ?>
 <?php if($mgr): // v19.48: brand logo for Juhataja ?><link rel="stylesheet" href="../assets/logo-v19480.css?v=19.48.0"><?php endif; ?>
+<?php if($owner): // v19.54: same short menu on the computer as on the phone (Veel) ?><link rel="stylesheet" href="../assets/os-tabs-v19540.css?v=19.54.0"><?php endif; ?>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
