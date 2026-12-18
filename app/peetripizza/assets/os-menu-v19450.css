@@ -1,0 +1,78 @@
+/* Peetri Pizza v19.45 — Robinsoni OS «Menüü» (photo, name, Kirjeldus, sizes; print A4 / A3) and «Pildista neid» on Retseptid.
+   Peetri: dark green + gold. Pappa: red, no green. No animation. */
+@page{size:A4 portrait;margin:10mm}
+
+/* ---------- 1 «Pildista neid» (owner, Retseptid) ---------- */
+.os93 .mn450-snap{background:#fff;border:2px solid #c9a45c;border-radius:22px;padding:16px 18px;margin:0 0 16px;box-shadow:0 10px 28px -16px rgba(10,40,25,.3)}
+.os93 .mn450-snap.ok{border-color:#cfe3d7;background:#f6faf7}
+.os93 .mn450-snap header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.os93 .mn450-snap header div{display:grid;gap:2px}
+.os93 .mn450-snap header b{font-size:18px;letter-spacing:-.01em;color:#13241b}
+.os93 .mn450-snap header small{color:#5b6b61;font-size:13.5px}
+.os93 .mn450-snap progress{appearance:none;-webkit-appearance:none;width:min(220px,100%);height:10px;border:0;border-radius:999px;background:#eef2ee;overflow:hidden}
+.os93 .mn450-snap progress::-webkit-progress-bar{background:#eef2ee;border-radius:999px}
+.os93 .mn450-snap progress::-webkit-progress-value{background:#1f7a4f;border-radius:999px}
+.os93 .mn450-snap progress::-moz-progress-bar{background:#1f7a4f;border-radius:999px}
+.os93 .mn450-hint{margin:10px 0 0;color:#5b6b61;font-size:14px}
+.os93 .mn450-hint a{color:#1f7a4f;font-weight:750}
+.os93 .mn450-saved{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#eef5f0;color:#1f5a3c;font-weight:700;font-size:14px}
+.os93 .mn450-saved.bad{background:#fbeee6;color:#8a3b12}
+.os93 .mn450-snap ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.os93 .mn450-snap li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border:1px solid #e4ebe6;border-radius:14px;background:#fbfcfb}
+.os93 .mn450-snap li span{display:grid;gap:1px;min-width:0}
+.os93 .mn450-snap li b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os93 .mn450-snap li small{color:#8a6a1f;font-size:12.5px;font-weight:700}
+.os93 .mn450-snap li .rc251-btn{min-height:44px;padding:8px 14px;background:#1f7a4f;color:#fff;border-color:#1f7a4f;font-weight:800}
+.os93 .mn450-go{text-decoration:none}
+
+/* ---------- 3 Menüü page ---------- */
+.os93 .mn450-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.os93 .mn450-seg{display:inline-flex;background:#fff;border:1px solid #e4ebe6;border-radius:14px;padding:3px;gap:2px}
+.os93 .mn450-seg a{padding:9px 14px;border-radius:11px;color:#13241b;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.os93 .mn450-seg a[aria-current="page"]{background:#13241b;color:#fff}
+.os93 .mn450-print{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:11px 18px;font-weight:800;font-size:15px;background:#c9a45c;color:#1d1606;cursor:pointer;min-height:44px}
+.os93 .mn450-print svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.os93 .mn450 a:focus-visible,.os93 .mn450-print:focus-visible{outline:2px solid #c9a45c;outline-offset:2px}
+.os93 .mn450-wait{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fbf6ea;border:1px solid #ecdcb6;color:#5b4a1f;font-size:14px}
+.os93 .mn450-wait a{color:#1f7a4f;font-weight:800}
+
+.os93 .mn450-sheet{--mn-ink:#0f3d2a;--mn-deep:#082619;--mn-acc:#c9a45c;--mn-soft:#f7f3ea;background:var(--mn-soft);border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(10,40,25,.06),0 18px 40px -22px rgba(10,40,25,.4)}
+.os93 .mn450-pappa .mn450-sheet{--mn-ink:#c8102e;--mn-deep:#6e0b15;--mn-acc:#f0d5d7;--mn-soft:#fdf6f6}
+.os93 .mn450-top{display:flex;align-items:center;gap:18px;padding:26px 30px;background:linear-gradient(140deg,var(--mn-ink),var(--mn-deep));color:#fff}
+.os93 .mn450-top img{width:72px;height:72px;border-radius:18px;background:#fff;object-fit:contain;flex:0 0 auto}
+.os93 .mn450-top span{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mn-acc);font-weight:750}
+.os93 .mn450-top h2{margin:4px 0 0;font-size:clamp(34px,6vw,54px);line-height:1;letter-spacing:-.04em;color:#fff}
+.os93 .mn450-grid{list-style:none;margin:0;padding:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.os93 .mn450-grid li{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:20px;padding:0 0 16px;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.os93 .mn450-grid figure{margin:0 0 8px;aspect-ratio:1;background:#eee;overflow:hidden}
+.os93 .mn450-grid figure img{display:block;width:100%;height:100%;object-fit:cover}
+.os93 .mn450-grid b{padding:0 16px;font-size:20px;letter-spacing:-.02em;color:var(--mn-deep)}
+.os93 .mn450-grid p{margin:0;padding:0 16px;color:#4a5550;font-size:14.5px;line-height:1.35}
+.os93 .mn450-grid small{margin-top:auto;padding:6px 16px 0;color:var(--mn-ink);font-weight:800;font-size:12.5px;letter-spacing:.06em}
+.os93 .mn450-empty{margin:0;padding:28px 30px;color:#4a5550;font-size:16px}
+.os93 .mn450-empty a{color:var(--mn-ink);font-weight:800}
+
+@media (max-width:640px){
+ .os93 .mn450-snap{padding:14px}
+ .os93 .mn450-snap ul{grid-template-columns:1fr}
+ .os93 .mn450-print{margin-left:0}
+ .os93 .mn450-top{padding:18px 20px;gap:14px}
+ .os93 .mn450-top img{width:52px;height:52px;border-radius:14px}
+ .os93 .mn450-grid{grid-template-columns:1fr 1fr;padding:12px;gap:10px}
+ .os93 .mn450-grid li{border-radius:16px;padding-bottom:12px}
+ .os93 .mn450-grid b{font-size:16px;padding:0 12px}
+ .os93 .mn450-grid p{font-size:13px;padding:0 12px}
+ .os93 .mn450-grid small{padding:4px 12px 0;font-size:11.5px}
+}
+
+/* ---------- 4 print: only the sheet; A4 = 3 columns (A3 file: 4) ---------- */
+@media print{
+ .os93 .mn450-snap,.os93.v-menuu .band,.os93.v-menuu .fr280-crumb,.os93 .mn450-bar,.os93 .mn450-wait{display:none!important}
+ html,body.os93.v-menuu{background:#fff!important}
+ .os93 .mn450-sheet{box-shadow:none;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .os93 .mn450-top{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:16px 20px}
+ .os93 .mn450-grid{grid-template-columns:repeat(3,1fr);gap:12px;padding:14px}
+ .os93 .mn450-grid li{border:1px solid #e6e1d6}
+ .os93 .mn450-grid b{font-size:16px}
+ .os93 .mn450-grid p{font-size:11.5px}
+}

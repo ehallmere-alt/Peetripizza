@@ -34,7 +34,7 @@ function pp19251_all(): array {
             $rows[]=['i'=>(string)($x['i']??''),'g'=>$g];}
         $b=(string)($r['brand']??'koik');
         $out[$id]=['name'=>(string)($r['name']??''),'brand'=>isset(PP19251_BRANDS[$b])?$b:'koik','rows'=>$rows,'bake'=>(string)($r['bake']??''),
-            'steps'=>array_values(array_map('strval',array_slice((array)($r['steps']??[]),0,PP19251_STEPS))),'photo'=>(string)($r['photo']??''),'at'=>(int)($r['at']??0)]+(!empty($r['demo'])?['demo'=>1]:[]); // v19.29: demo flag (Näidis)
+            'steps'=>array_values(array_map('strval',array_slice((array)($r['steps']??[]),0,PP19251_STEPS))),'photo'=>(string)($r['photo']??''),'at'=>(int)($r['at']??0)]+(!empty($r['demo'])?['demo'=>1]:[])+(trim((string)($r['desc']??''))!==''?['desc'=>(string)$r['desc']]:[]); // v19.29: demo flag (Näidis); v19.45: «Kirjeldus» only when set (Juhataja confirmations stay)
     }
     uasort($out,static fn($a,$b)=>strcasecmp($a['name'],$b['name']));
     return $out;
@@ -71,6 +71,7 @@ function pp19251_save(string $id,array $p,?array $file): string {
     $r=$list[$id];
     $name=pp19251_clean((string)($p['name']??''),60);if($name!=='')$r['name']=$name;
     $b=(string)($p['brand']??'koik');$r['brand']=isset(PP19251_BRANDS[$b])?$b:'koik';
+    $dsc=pp19251_clean((string)($p['desc']??''),120);if($dsc!=='')$r['desc']=$dsc;else unset($r['desc']); // v19.45: menu line
     $rows=[];$ing=(array)($p['ing']??[]);$gr=(array)($p['g']??[]);
     foreach(array_slice($ing,0,PP19251_ROWS,true) as $k=>$i){
         $i=pp19251_clean((string)$i,50);$g=[];$any=false;
@@ -144,7 +145,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest): strin
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $o='<section class="rc251" aria-label="Retseptid"><header class="rc251-head"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Retseptid</h2>'
         .'<p>Iga pitsa ühtemoodi: koostis grammides, ahi ja sammud.</p></div>'
-        .($list?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').'</header>';
+        .($list?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').(function_exists('pp19450_menu')?'<a class="bb99-print mn450-go" href="?v=menuu">Menüü</a>':'').'</header>'; // v19.45
     if($boss){
         $have=[];foreach($list as $r)$have[mb_strtolower($r['name'],'UTF-8')]=true;
         $sug=array_values(array_filter($suggest,static fn($n)=>!isset($have[mb_strtolower($n,'UTF-8')])));
@@ -202,6 +203,7 @@ function pp19251_form(string $id,array $r,string $csrf,string $err): string {
     if($msg!=='')$o.='<div class="msg bad" role="alert">'.$e($msg).'</div>';
     $o.='<div class="two"><label>Nimi<input name="name" value="'.$e($r['name']).'" maxlength="60" required></label>'
         .'<label>Bränd<select name="brand">';foreach(PP19251_BRANDS as $k=>$v)$o.='<option value="'.$k.'"'.($r['brand']===$k?' selected':'').'>'.$e($v).'</option>';$o.='</select></label></div>';
+    $o.='<label>Kirjeldus menüüs <small>tühi = koostisosad</small><input name="desc" value="'.$e($r['desc']??'').'" maxlength="120" placeholder="nt Kreemine, kana ja pesto"></label>'; // v19.45
     $o.='<fieldset><legend>Koostis grammides</legend><p class="hint">Tühjaks jäetud suurust ei näidata. Rida ilma nimeta kustub.</p><div class="ingt"><div class="hd"><span>Koostisosa</span>';
     foreach(PP19251_SIZES as $s)$o.='<span>'.$e($s).'</span>';$o.='</div>';
     $rows=$r['rows'];$n=min(PP19251_ROWS,max(count($rows)+4,8));

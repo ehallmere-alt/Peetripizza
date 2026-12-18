@@ -1,5 +1,21 @@
 # Changelog
 
+## 19.45.0 — 2026-12-18 (Robinsoni OS: «Menüü» с фото пицц для франшизы, «Pildista neid», печать A4 / A3)
+Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» → plan of six → «Да». Kitchen untouched. Built as 19.41.0, renumbered to 19.45.0 (19.41–19.44 taken).
+- 1 «Pildista neid» on Retseptid (owner only): the 20 best sold pizzas (same list as «Lisa retsept») that have no own photo
+  («Foto puudub», «Näidisfoto», «Retsepti pole»), each with a camera button; «3 / 9 pildistatud» with a bar. A pizza with no
+  recipe gets one by the same tap (`mn-snap`, the same name twice = one recipe). After the photo: back to the list.
+- 2 Pizza photos (`rc-photo`, `mn-snap`) are cut to a square from the middle (max 1200 px) and the light is evened out a little
+  in the browser (`assets/os-photo-v19450.js`, replaces os-photo-v19360.js on the page; lessons and offers as before).
+  Hint «Ülevalt, päevavalguses, pitsa keset kaadrit.»
+- 3 New page «Menüü» (`?v=menuu`, Frantsiis tile and a link on Retseptid): photo, name, «Kirjeldus» or the toppings from the
+  recipe (no dough, no grams), sizes. Peetri: green + gold, Pappa: red, no green. Only recipes with an own photo; the owner sees
+  «N pitsat ootavad fotot → Pildista». No prices (they are on the site and can differ by pizzeria).
+- 4 «Prindi A4» / «Prindi A3»: only the sheet is printed, A4 3 columns, A3 4 columns (`os-menu-a3-v19450.css` only with `paber=a3`).
+- 5 Recipe form: «Kirjeldus menüüs» (120). Saved only when filled, so Juhataja confirmations of other recipes stay.
+- 6 A Juhataja sees the menu of his pizzerias' brands only, read only; no «Pildista neid», `mn-snap` refused.
+- New: `auth/os-menu-v19450.php`, `assets/os-menu-v19450.css`, `assets/os-menu-a3-v19450.css`, `assets/os-photo-v19450.js`.
+  Tests: `tests/api/v19450.py` (38), browser «v19.45» (square crop). Not checked on a real phone camera.
 ## 19.44.0 — 2026-12-18 (Robinsoni OS → Tervis: одна спокойная страница «всё ли работает»)
 Owner 18.12 (System Health, plan of six) → «Да» (all six). Built as 19.41.0 on 19.40.0, renumbered to 19.44.0 after 19.41 (Boonused), 19.42 (#196, #197) and 19.43 (#198); base 19.43.0. Kitchen untouched, nothing is sent to peetripizza.ee.
 - New view `?v=tervis` (`auth/os-health-v19440.php`, `assets/os-health-v19440.css`): in «Veel» on the phone, a «Tervis» link in Pitseeriad on the computer.
