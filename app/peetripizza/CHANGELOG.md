@@ -1,5 +1,22 @@
 # Changelog
 
+## 19.41.0 — 2026-12-18 (Robinsoni OS: «Menüü» с фото пицц для франшизы, «Pildista neid», печать A4 / A3)
+Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» → plan of six → «Да». Kitchen untouched.
+- 1 «Pildista neid» on Retseptid (owner only): the 20 best sold pizzas (same list as «Lisa retsept») that have no own photo
+  («Foto puudub», «Näidisfoto», «Retsepti pole»), each with a camera button; «3 / 9 pildistatud» with a bar. A pizza with no
+  recipe gets one by the same tap (`mn-snap`, the same name twice = one recipe). After the photo: back to the list.
+- 2 Pizza photos (`rc-photo`, `mn-snap`) are cut to a square from the middle (max 1200 px) and the light is evened out a little
+  in the browser (`assets/os-photo-v19410.js`, replaces os-photo-v19360.js on the page; lessons and offers as before).
+  Hint «Ülevalt, päevavalguses, pitsa keset kaadrit.»
+- 3 New page «Menüü» (`?v=menuu`, Frantsiis tile and a link on Retseptid): photo, name, «Kirjeldus» or the toppings from the
+  recipe (no dough, no grams), sizes. Peetri: green + gold, Pappa: red, no green. Only recipes with an own photo; the owner sees
+  «N pitsat ootavad fotot → Pildista». No prices (they are on the site and can differ by pizzeria).
+- 4 «Prindi A4» / «Prindi A3»: only the sheet is printed, A4 3 columns, A3 4 columns (`os-menu-a3-v19410.css` only with `paber=a3`).
+- 5 Recipe form: «Kirjeldus menüüs» (120). Saved only when filled, so Juhataja confirmations of other recipes stay.
+- 6 A Juhataja sees the menu of his pizzerias' brands only, read only; no «Pildista neid», `mn-snap` refused.
+- New: `auth/os-menu-v19410.php`, `assets/os-menu-v19410.css`, `assets/os-menu-a3-v19410.css`, `assets/os-photo-v19410.js`.
+  Tests: `tests/api/v19410.py` (38), browser «v19.41» (square crop). Not checked on a real phone camera.
+
 ## 19.40.0 — 2026-12-18 (Robinsoni OS → Tainas: «Kes kui palju tellis» и «Viimased tellimused» понятнее, особенно на телефоне)
 Owner 18.12 (phone screenshot) «Улучшим» → pack of six → «Да» (all six). Base: 19.39.0 (built as 19.37.0, renumbered after 19.36–19.39). Kitchen untouched.
 - 1: «Kes kui palju tellis» showed as bullets with underlined links and the number stuck to the name («Viimsi14»). Cause: its styles were added
