@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.56.0 — 2026-12-18 (кухня ровно, кликабельно, «на миллион»)
+Owner 18.12 «Проверь кухню всеми плагинами. Сделай все ровно, кликабельно и на миллион, возьми лучшее от Bolt, Wolt, Dodo, Domino's» → audit of 19.52 (Kolde tablet at 70 %, phone, computer, every menu page) → pack of six → «Го все». New files loaded last: assets/million-v1956.css/.js (kitchen), assets/dough-v1956.css (Taigna tellimine). Header and the card as a whole are left to the parallel pack (19.54).
+- 1 Finger-sized: at Ekraani suurus 70 % a 40 px button was ~28 px on the glass. `--pp-tap` (from data-pp1897-zoom, touch only) gives ~46 px on the glass: phone and print on the card, Alusta/Valmis/Üle antud, «Ava seaded»/«Hiljem», side menu, Seaded tabs/steppers/segments, Statistika and Tooted tabs, Tooted tiles.
+- 2 Even edges: Taigna tellimine — name on top and -5 -1 N +1 +5 below across the tile on every width (a long name pushed +5 out of the tile), buttons 60 px; Seaded — the tab panel is as wide as the blocks above (was 30 px short); phone — «Seadista see töökoht» buttons side by side under the text.
+- 3 The action row «sum · print · Valmis» sticks to the bottom of the screen while a long card is on screen (card overflow hidden → clip, so sticky works and round corners stay).
+- 4 Tap a pizza line in Valmistamisel: grey, struck through, ✓, card shows «✓ 2/5 valmis»; tap again to undo. Only this device (localStorage pp1956-made, 24 h), nothing to the site or server, Valmis unchanged; survives LIVE redraws.
+- 5 Tooted: every selling tile has «✓ MÜÜB» (an Otsas tile already had the red OTSAS chip), names 16 px.
+- 6 Readable: KAART/MAKSTUD 12.5 px, KASTMED/JOOGID 12 px, SUUR 10.5 px, GLUTEENIVABA (was 8 px) as «GLUTEENI- / VABA» at 10.5 px.
+- No blinking, no animation, main layout (new left, in work right) unchanged. LIVE, timers, printing, dough saving and sending untouched.
+
 ## 19.52.0 — 2026-12-18 (кухня: чек проще — Märkus наверху, KASTMED / JOOGID, «Kokku», корешок)
 Owner 18.12 «Давай упростим и улучшим чеки» → 12 ideas (two packs), pictures 58 / 80 mm → «Go все». Only the ticket (assets/print-v169.js html(): Chrome, print hub and the Windows agent all use it).
 - 1 MÄRKUS is printed right under the KULLERIGA / Valmis bar, before the products (was at the very end).
