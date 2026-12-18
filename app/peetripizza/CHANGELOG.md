@@ -1,5 +1,21 @@
 # Changelog
 
+## 19.52.0 — 2026-12-18 (кухня: чек проще — Märkus наверху, KASTMED / JOOGID, «Kokku», корешок)
+Owner 18.12 «Давай упростим и улучшим чеки» → 12 ideas (two packs), pictures 58 / 80 mm → «Go все». Only the ticket (assets/print-v169.js html(): Chrome, print hub and the Windows agent all use it).
+- 1 MÄRKUS is printed right under the KULLERIGA / Valmis bar, before the products (was at the very end).
+- 2 The same sauce / drink is one line: a dip added to a pizza and the same dip as its own product → «3× Küüslaugukaste».
+- 3 Shorter head: no date (order time stays), no «TELLIMUS» divider, logo a little smaller.
+- 4 The phone number is printed only on KULLERIGA tickets (not KAASA / KOHAPEAL).
+- 5 VAHETUS is a «⇄» square like − / +: «⇄ kaste: bbq».
+- 6 «Kokku: 5 pitsat · 6 muud» at the bottom (RULL / TASKU / PASTA count as «muud»).
+- 7 No «SUUR · PANNI» line under a pizza (the SP chip says it); RULL / TASKU / PASTA keep their size. The box chip («2 KARPI») moved next to the name.
+- 8 The same product sent as two rows prints once: «2× Margherita».
+- 9 KULLERIGA / KAASA / KOHAPEAL is a black bar over the full width, with the Valmis (or ETTETELLIMUS) time on its right.
+- 10 Under the pizzas: KASTMED, JOOGID, then LISAKS for anything else, like the card on screen.
+- 11 Tear-off at the bottom: dashed line, then name · number, for the box.
+- 12 «Half and half» prints as «Pool ja pool».
+- Kitchen screen, cards, LIVE, statuses, print queue / agent, dough untouched. Nothing new goes to peetripizza.ee. Physical POS-58 output not checked (needs the kitchen printer).
+
 ## 19.51.0 — 2026-12-18 (логотип Peetri Pizza там, где его не было)
 Owner 18.12 sent the logo (green script on white): «Добавь лого где надо» → six places → «Го» (all six). Renumbered to 19.51.0 at merge (19.47–19.50 = #201–#204); its API test is `tests/api/v19510.py`.
 Kitchen main screen untouched (it already has its logo). Pappa points always get the Pappa logo, never the green one.

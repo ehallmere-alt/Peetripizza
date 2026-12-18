@@ -15,7 +15,7 @@
 ## Что работает (по main 19.8.0)
 
 - Кухня: новые слева, в работе справа, Valmis отдельным блоком; Valmis · üle antud за 31 день; предзаказы с окном «Alusta valmistamist»; Ooteaeg 15–60 и AUTO; без опозданий и пульсаций.
-- Карточки и чек: полный номер YYMMDD-N, телефон и адрес курьерских (только залогиненной кухне), «+ X» / «+ 2x X» / «− X», KASTMED и JOOGID, RULL/TASKU/PASTA; чек POS-58 с − / +.
+- Карточки и чек: полный номер YYMMDD-N, телефон и адрес курьерских (только залогиненной кухне), «+ X» / «+ 2x X» / «− X», KASTMED и JOOGID, RULL/TASKU/PASTA; чек POS-58 с − / + / ⇄; с 19.52 Märkus сверху, KASTMED / JOOGID, «Kokku», корешок, телефон только у KULLERIGA, без даты.
 - Печать: Windows-агент на кухонном ПК (Kolde: агент жив, тестовый чек вышел 15.12), Chrome-станция как запасной путь, автопечать при Võta vastu.
 - Taigna tellimine (пн/ср/пт, до 15:05), Boonused QR, Tooted с сайта, Statistika (Täna/Eile/See kuu/Eelmine kuu, отзывы), Seaded, Halduskeskus.
 - Robinsoni OS (`/peetripizza/os/`): Täna, Aruanne, Tooted, Tainas, Pitseeriad с управлением точкой (с 19.39: короткие строки, Lahti/Kinni по часам, быстрые кнопки), страница пиццерии, Seaded, Bränd, Video; Juhataja; данные от планшетов и с сайта без планшета.
