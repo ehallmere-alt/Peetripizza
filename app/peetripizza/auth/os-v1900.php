@@ -49,6 +49,7 @@ function pp1900_brandbook(string $asset): string {
     $logos=[
         ['Peetri Pizza','icon30-peetri-512-v1851.png','Ruut, värviline','light'],
         ['Peetri Pizza','peetri-pizza-logo.png','Lai logo','light'],
+        ['Peetri Pizza','peetri-logo-green-v19480.png','Roheline, valgel taustal','light'], // v19.48 owner 18.12
         ['Peetri Pizza','receipt-logo-peetri-v1850.png','Must-valge (tšekk)','light'],
         ['Pappa Pizza','icon30-pappa-512-v1851.png','Ruut, värviline','light'],
         ['Pappa Pizza','pappa-logo-v1848.png','Logo','light'],

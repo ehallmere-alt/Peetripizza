@@ -1,0 +1,38 @@
+/* v19.48 owner 18.12 «добавь лого где надо»: Peetri / Pappa logo on the side pages and in Robinsoni OS (Juhataja).
+   Kitchen main screen is not touched (it already has its logo). No animation. */
+.pp19480-logo{display:block;height:44px;width:auto;flex:none}
+.pp19480-tile{width:44px;border-radius:10px;background:#fff;object-fit:contain}
+/* Halduskeskus: logo instead of the PEETRI PIZZA words, gold/green OS stays */
+html body>header .top .pp19480-brand{display:inline-flex!important;align-items:center;gap:10px;letter-spacing:.14em}
+html body>header .pp19480-brand .pp19480-logo{height:40px}
+html body>header .pp19480-brand .pp19480-tile{width:40px}
+html body>header.pp19480-head{display:flex!important;align-items:center;justify-content:space-between;gap:12px}
+html body>header.pp19480-head .pp19480-logo{height:40px}
+html body>header.pp19480-head .pp19480-tile{width:40px}
+/* Köögi kontroll */
+header.pp19480-check{display:flex;align-items:center;gap:14px}
+header.pp19480-check .pp19480-logo{margin-left:auto}
+/* Abi: logo between the back button and the language switch */
+html body>header .top .pp19480-abi{height:40px;margin:0 auto 0 14px}
+html body>header .top .pp19480-abi.pp19480-tile{width:40px}
+/* Juhend (dark green band): same place and size as the Pappa logo */
+.pp19480-juhend{width:72px;height:72px;border-radius:16px;flex:none}
+.top>div:has(>.pp19480-juhend){justify-content:flex-start;align-items:center}
+.top>div>.pp19480-juhend+div{flex:1 1 320px}
+@media print{.pp19480-juhend{width:48px;height:48px;border-radius:10px}}
+/* old tracking page */
+.heading .pp19480-track{height:48px}
+/* Robinsoni OS, Juhataja: logo left of «Robinsoni OS» */
+.pp1861-owner .band .title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pp1861-owner .band .title .pp19480-oslogo{width:48px;height:48px;border-radius:12px;background:#fff;flex:none}
+@media (max-width:600px){.pp1861-owner .band .title .pp19480-oslogo{width:40px;height:40px;border-radius:10px}}
+/* phone: smaller logo, no extra row */
+@media (max-width:600px){
+ header.pp19480-check .pp19480-logo{height:32px}
+ header.pp19480-check .pp19480-tile{width:32px}
+ html body>header .top .pp19480-abi{height:32px;margin-left:8px}
+ html body>header .top .pp19480-abi.pp19480-tile{width:32px}
+ .top>div>.pp19480-juhend{width:52px;height:52px;border-radius:12px}
+ .top>div>.pp19480-juhend+div{flex:1 1 200px}
+}
+@media (max-width:480px){header.pp19480-check .pp19480-logo{display:none}}

@@ -21,12 +21,13 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
+<link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 </head>
 <body>
 <header>
   <div class="top">
     <a class="pp1828-back" href="settings-pro-v1795.php">← Halduskeskus</a>
-    <strong><?= pp1890_pappa()?'PAPPA PIZZA':'PEETRI PIZZA' ?> <span>OS</span></strong>
+    <strong class="pp19480-brand"><?= pp19480_logo() ?><span>OS</span></strong>
   </div>
 </header>
 <main>

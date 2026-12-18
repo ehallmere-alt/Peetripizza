@@ -1476,6 +1476,15 @@ await test('v19.45: «Pildista» pizza photo is cut to a square (max 1200), a le
  const b=await run('b');assert(b[0]===1400&&b[1]===933,'lesson: '+b.join(','));
  await p.close();
 });
+await test('v19.48: logo on the side pages (Halduskeskus, juhend, Köögi kontroll, Abi), loaded, logo and header inside the phone width',async()=>{
+ const p=await browser.newPage({viewport:{width:390,height:800}});
+ for(const [page,sel] of [['settings-pro-v1795.php','header .pp19480-brand img.pp19480-logo'],['analytics-pro-v1795.php','header .pp19480-brand img.pp19480-logo'],['devices-v1795.php','header.pp19480-head img.pp19480-logo'],['health-v1795.php','header.pp19480-head img.pp19480-logo'],['juhend.php','.top img.pp19480-juhend'],['abi.php','header img.pp19480-abi']]){
+  await p.goto(BASE+page);await p.waitForLoadState('load');
+  const r=await p.evaluate(s=>{const i=document.querySelector(s);const h=i&&i.closest('header');return i?{ok:i.complete&&i.naturalWidth>0,w:Math.max(i.getBoundingClientRect().right,h?h.scrollWidth:0),alt:i.alt}:null},sel);
+  assert(r&&r.ok,page+': logo missing or not loaded');assert(r.alt==='Peetri Pizza',page+': alt '+(r&&r.alt));assert(r.w<=390,page+': logo/header wider than the phone '+r.w);
+ }
+ await p.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

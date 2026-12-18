@@ -21,9 +21,10 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
+<link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 </head>
 <body>
-<header><a class="pp1828-back" href="settings-pro-v1795.php">← Halduskeskus</a></header>
+<header class="pp19480-head"><a class="pp1828-back" href="settings-pro-v1795.php">← Halduskeskus</a><?= pp19480_logo() ?></header>
 <main>
 <div class="eyebrow"><?= pp1890_eyebrow('HALDUSKESKUS') ?></div>
 <h1>Süsteemi tervis</h1>

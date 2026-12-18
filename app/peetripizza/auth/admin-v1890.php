@@ -25,6 +25,13 @@ function pp1890_eyebrow(string $sub=''): string {
     return htmlspecialchars($b.($sub!==''?' · '.$sub:''),ENT_QUOTES,'UTF-8');
 }
 function pp1890_brand_title(): string {return pp1890_pappa()?'Pappa Pizza':'Peetri Pizza';}
+/** v19.48 owner 18.12 «добавь лого где надо»: brand logo for the Halduskeskus headers. $dark = on the dark green band
+ *  (white-on-green tile), else the green script logo on white. Pappa always gets its own logo. */
+function pp19480_logo(bool $dark=false): string {
+    $p=pp1890_pappa();$tile=$p||$dark;
+    $src=$p?'pappa-logo-96-v1848.png':($dark?'peetri-logo-square-v185.png':'peetri-logo-green-160-v19480.png');
+    return '<img class="pp19480-logo'.($tile?' pp19480-tile':'').'" src="assets/'.$src.'" alt="'.($p?'Pappa Pizza':'Peetri Pizza').'" width="'.($tile?44:53).'" height="44">';
+}
 
 /* ---------- 6) contacts: the owner fills them in Robinsoni OS → Seaded ---------- */
 const PP1890_CONTACTS_MAX=6;
