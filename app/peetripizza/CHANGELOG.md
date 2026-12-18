@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.47.0 — 2026-12-18 (кухня → Statistika: «Kinni olnud», сколько точка была закрыта)
+Owner 18.12: «На кухне в статистике обозначь скоко кухня была закрыта». Main kitchen screen untouched, nothing is sent to peetripizza.ee.
+- Statistika: new block «Kinni olnud · kodulehel, lahtiolekuajal» under the chart: total time and «N korda» for the chosen period.
+  Täna / Eile: each closing «12:05–12:45 · 40 min · Pitseeria ise» (open one «15:05–praegu»); See kuu / Eelmine kuu: by who
+  («Pitseeria ise 2 h 10 min · Lahtiolekuaeg 1 h»). No closings → «0 min · Ei olnud kinni»; no tablet ever read the site → «Andmed puuduvad».
+- Data: the existing journal of closings `private_data/closures-v19240-<id>.json` (same numbers as Robinsoni OS → Tõhusus, 70 days kept,
+  closings shorter than 1 min skipped). `api/kitchen-analytics.php` adds `report.closed`, read only, a broken journal never breaks the report.
+- Files: `api/kitchen-analytics.php`, `assets/statistics-pro-v1800.js`, `assets/stats-v1950.css`. Tests: `tests/api/v19470.py` (9), browser «v19.47».
 ## 19.45.0 — 2026-12-18 (Robinsoni OS: «Menüü» с фото пицц для франшизы, «Pildista neid», печать A4 / A3)
 Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» → plan of six → «Да». Kitchen untouched. Built as 19.41.0, renumbered to 19.45.0 (19.41–19.44 taken).
 - 1 «Pildista neid» on Retseptid (owner only): the 20 best sold pizzas (same list as «Lisa retsept») that have no own photo
