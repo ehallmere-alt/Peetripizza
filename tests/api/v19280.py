@@ -162,7 +162,8 @@ c,l=loc(o,'os/',{'csrf':t,'action':'fr-demo-add'});check('adding twice does noth
 c,html=req(o,'os/?v=fr&s=koolitus');check('lists show «Näidis»',html.count('class="demo290"')==6,'')
 c,html=req(o,'os/?v=retseptid');check('recipes show «Näidis»',html.count('class="demo290"')>=3 and 'Margherita' in html,'')
 c,html=req(o,'os/?v=frantsiis');check('hub: «Eemalda näidised» with a checkbox','value="fr-demo-del"' in html and 'name="sure"' in html,'')
-c,html=req(m,'os/');check('Juhataja sees examples in tasks, no demo panel','fr-demo' not in html and 'õppetundi ilma läbinuteta' in html,'')
+c,html=req(m,'os/');tk=html[html.find('fr280-tasks'):];tk=tk[:tk.find('</div>')]
+check('Juhataja: no demo panel, examples are no task (19.43)','fr-demo' not in html and 'õppetundi ilma läbinuteta' not in tk,tk[:300])
 k1=demo('koolitus')[0]
 c,l,_=mreq(o,'os/',[('csrf',t),('action','fr-save'),('s','koolitus'),('id',k1),('title','Minu õppetund'),('text','Päris tekst')],{})
 check('an edited example becomes real',not J('koolitus')[k1].get('demo'),'')
