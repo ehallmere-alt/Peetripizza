@@ -8,12 +8,14 @@ declare(strict_types=1);
  *   POST {action:"login",password}→ open the bonus session again (password is NOT stored)
  *   POST {action:"switch",on}     → allow changes for this pizzeria (OFF by default)
  *   GET  ?a=today                 → 18.99: today's totals {earn, slices, spend, pizzas} (numbers only, private_data/bonus-day-<id>.json)
+ *                                   19.41: every day is also kept in private_data/bonus-days-<id>.json (Robinsoni OS → Aruanne → Boonused)
  *   POST {action:"earn",id,invoice}         → POST /api/bonus/customers/<id>/slices/earn  {ccInvoiceNumber}
  *   POST {action:"spend",id,invoice,pizzas} → POST /api/bonus/customers/<id>/slices/spend {ccInvoiceNumber,pizzaCount}
  * The operation ledger stores only one-way operation hashes and states, never customer identifiers.
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
 require_once dirname(__DIR__).'/auth/official-v1843.php';
+require_once dirname(__DIR__).'/auth/os-bonus-v19410.php'; // v19.41: bonus numbers by day
 pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -43,6 +45,7 @@ function pp1899b_day_add(int $pid,string $a,int $n): void {
     if($a==='earn'){$d['earn']++;$d['slices']+=max(0,$n);}else{$d['spend']++;$d['pizzas']+=max(0,$n);}
     $f=pp1899b_day_file($pid);$tmp=$f.'.'.bin2hex(random_bytes(6)).'.tmp';
     if(@file_put_contents($tmp,json_encode($d),LOCK_EX)!==false&&@rename($tmp,$f))@chmod($f,0600);else @unlink($tmp);
+    pp19410_days_put($pid,$d['date'],$d); // v19.41: the same numbers kept per day for Robinsoni OS → Aruanne → Boonused
 }
 function pp1843b_str($v,int $max=80): string {if(!is_scalar($v))return '';$v=trim(preg_replace('/\s+/u',' ',(string)$v)??'');return function_exists('mb_substr')?mb_substr($v,0,$max,'UTF-8'):substr($v,0,$max);}
 
