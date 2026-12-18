@@ -18,7 +18,7 @@
 - Карточки и чек: полный номер YYMMDD-N, телефон и адрес курьерских (только залогиненной кухне), «+ X» / «+ 2x X» / «− X», KASTMED и JOOGID, RULL/TASKU/PASTA; чек POS-58 с − / +.
 - Печать: Windows-агент на кухонном ПК (Kolde: агент жив, тестовый чек вышел 15.12), Chrome-станция как запасной путь, автопечать при Võta vastu.
 - Taigna tellimine (пн/ср/пт, до 15:05), Boonused QR, Tooted с сайта, Statistika (Täna/Eile/See kuu/Eelmine kuu, отзывы), Seaded, Halduskeskus.
-- Robinsoni OS (`/peetripizza/os/`): Täna, Aruanne, Tooted, Tainas, Pitseeriad с управлением точкой, страница пиццерии, Seaded, Bränd, Video; Juhataja; данные от планшетов и с сайта без планшета.
+- Robinsoni OS (`/peetripizza/os/`): Täna, Aruanne, Tooted, Tainas, Pitseeriad с управлением точкой (с 19.39: короткие строки, Lahti/Kinni по часам, быстрые кнопки), страница пиццерии, Seaded, Bränd, Video; Juhataja; данные от планшетов и с сайта без планшета.
 - Бренды Peetri Pizza и Pappa Pizza по точке.
 
 ## Запись на сайт peetripizza.ee
@@ -31,7 +31,7 @@
 | `status` | Võta vastu / Valmis / Üle antud / Keeldu | Kolde ВКЛ с 07.12, Valmis и Üle antud подтверждены; Keeldu вживую не проверен |
 | `wolt` | курьерские через Wolt Drive | ВКЛ с 07.12, первый заказ не проверен |
 | `pause` | KINNI/avatud, расписание, KINNI из OS | не проверено на сайте (до 19.7 расписание вообще не запускалось) |
-| `otsas` | «нет в наличии» на сайт; с 19.35 «Kodulehel otsas» наверху Tooted, «N otsas» в меню, «Ainult tahvlis · klient saab tellida» на плитке | не проверено |
+| `otsas` | «нет в наличии» на сайт; с 19.35 «Kodulehel otsas» наверху Tooted; с 19.38 «Ei müü» из Robinsoni OS и проверка чтением после записи | не проверено |
 | `dough` | заказ теста в Peetri | первый настоящий заказ не делали |
 | `bonus` | начисление/списание бонусов | первое начисление не делали |
 | `notify` | SMS клиенту (Messente): «kinnitatud» + ссылка на статус (t.php), «valmis», «✓ SMS» на кухне (19.29) | ждёт аккаунта владельца |

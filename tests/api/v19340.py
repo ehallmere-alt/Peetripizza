@@ -155,4 +155,57 @@ if m2:
     rs=op.open(rq);check('photo is served as JPEG',rs.status==200 and rs.read(3)==b'\xff\xd8\xff',rs.status)
 c,h=req(o,'os/?v=frantsiis');req(o,'os/',{'csrf':csrf(h),'action':'fr-demo-del','sure':'1'})
 check('remove examples deletes photos',not glob.glob(PD+'/frantsiis-v19280/*.jpg'),glob.glob(PD+'/frantsiis-v19280/*'))
+
+# 9 v19.36 «Улучшим»: fee list, chart deltas, Pildista
+import struct,zlib
+def mreq(jar,path,fields,files):
+    b='----pp'+str(time.time()).replace('.','');body=b''
+    for k,v in fields:body+=('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'%(b,k,v)).encode()
+    for k,(fn,data,ct) in files.items():body+=('--%s\r\nContent-Disposition: form-data; name="%s"; filename="%s"\r\nContent-Type: %s\r\n\r\n'%(b,k,fn,ct)).encode()+data+b'\r\n'
+    body+=('--%s--\r\n'%b).encode()
+    r=urllib.request.Request(BASE+path,data=body,method='POST',headers={'Cookie':jar['c'],'Content-Type':'multipart/form-data; boundary='+b})
+    try:resp=op.open(r);return resp.status,resp.headers.get('Location','')
+    except urllib.error.HTTPError as e:return e.code,e.headers.get('Location','')
+def png(w=40,h=30):
+    raw=b''.join(b'\x00'+bytes([200,60,40])*w for _ in range(h))
+    ch=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+    return b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b'')
+json.dump({'lepingud':{'aaaa0001':{'pid':47,'start':start,'end':end,'pay':'5% käibest','note':'','file':'','at':1},
+                       'aaaa0002':{'pid':65,'start':start,'end':end,'pay':'5% käibest','note':'','file':'','at':2},
+                       'aaaa0003':{'pid':80,'start':start,'end':end,'pay':'5% käibest','note':'','file':'','at':3}},
+           'partnerid':{},'koolitus':{},'pakkumised':{}},open(FJ,'w'))
+c,a=req(o,'os/?v=aruanne&p=kuu');sec=a[a.index('id="tasu320"'):a.index('</section>',a.index('id="tasu320"'))]
+check('fee: one line per pizzeria','<ul class="fee360">' in sec and sec.count('<li>')==2,sec[:500])
+check('fee: «Kokku» line with the sum',re.search(r'<li class="tot">.*Kokku.*<b class="s">[\d ]+,\d\d €</b>',sec,re.S),sec[-500:])
+check('fee: pizzeria without turnover in one line','Käivet pole: Tartu' in sec,sec[-300:])
+check('chart: ▲▼ under months and «kuni» on this month',re.search(r'<text class="d (up|dn|eq)"',a) and re.search(r'<text class="k"[^>]*>kuni %d\.%d<'%(today.day,today.month),a),'')
+check('chart: narrow columns in real pixels',re.search(r'<svg class="mon320" width="\d+" height="214"',a) and 'width="36"' in a)
+# Pildista
+c,h=req(o,'os/?v=frantsiis');req(o,'os/',{'csrf':csrf(h),'action':'fr-demo-add'})
+RJ=json.load(open(PD+'/recipes-v19250.json'))['list'];rid=[k for k,r in RJ.items() if r.get('demo')][0];old=RJ[rid]['photo']
+c,rp=req(o,'os/?v=retsept&r='+rid)
+check('recipe: «Pildista» button with the camera','value="rc-photo"' in rp and 'capture="environment"' in rp and 'data-pp19360-snap' in rp)
+check('recipe: example photo says «asenda oma fotoga»','asenda oma fotoga' in rp)
+c,l=mreq(o,'os/',[('csrf',csrf(rp)),('action','rc-photo'),('r',rid)],{'photo':('foto.png',png(),'image/png')})
+R2=json.load(open(PD+'/recipes-v19250.json'))['list'][rid]
+check('recipe: photo saved at once, «Näidis» off',c==303 and 'muuda' not in l and R2['photo'] and R2['photo']!=old and not R2.get('demo'),(c,l,R2.get('photo'),old))
+c,rp=req(o,'os/?v=retsept&r='+rid);check('recipe: no hint after own photo','asenda oma fotoga' not in rp)
+c,l=mreq(o,'os/',[('csrf',csrf(rp)),('action','rc-photo'),('r',rid)],{'photo':('x.txt',b'not an image','text/plain')})
+check('recipe: not a picture → edit form with error','err=rcphoto' in l,l)
+J=json.load(open(FJ));lid=[k for k,r in J['koolitus'].items() if r.get('demo')][0];oldp=J['koolitus'][lid]['photo']
+c,lp=req(o,'os/?v=fr&s=koolitus&id='+lid)
+check('lesson: «Pildista» button','value="fr-photo"' in lp)
+c,l=mreq(o,'os/',[('csrf',csrf(lp)),('action','fr-photo'),('s','koolitus'),('id',lid)],{'photo':('foto.png',png(60,40),'image/png')})
+L2=json.load(open(FJ))['koolitus'][lid]
+check('lesson: photo saved, «Näidis» off',c==303 and 'muuda' not in l and L2['photo']!=oldp and not L2.get('demo'),(c,l))
+c,l=mreq(o,'os/',[('csrf',csrf(lp)),('action','fr-photo'),('s','lepingud'),('id',lid)],{'photo':('foto.png',png(),'image/png')})
+check('contract has no photo → refused','err=frfile' in l,l)
+c,l=mreq(o,'os/',[('csrf','bad'),('action','rc-photo'),('r',rid)],{'photo':('foto.png',png(),'image/png')})
+check('wrong csrf → nothing',json.load(open(PD+'/recipes-v19250.json'))['list'][rid]['photo']==R2['photo'])
+m={};c,html=req(m,'os/');req(m,'os/',{'csrf':csrf(html),'action':'owner-login','password':'juhataja-mari-1'})
+c,mp=req(m,'os/?v=retsept&r='+rid);check('Juhataja: no «Pildista»','rc-photo' not in mp)
+c,l=mreq(m,'os/',[('csrf',csrf(mp) if 'name="csrf"' in mp else 'x'),('action','rc-photo'),('r',rid)],{'photo':('foto.png',png(),'image/png')})
+check('Juhataja cannot upload',json.load(open(PD+'/recipes-v19250.json'))['list'][rid]['photo']==R2['photo'])
+js=open(WEB+'/assets/os-photo-v19360.js').read()
+check('JS sends the form after making the picture smaller','form.submit()' in js and "toBlob" in js)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

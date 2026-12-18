@@ -70,6 +70,7 @@ function pp19100_text(array $r): string {
         'reopen'=>'Avatud ise (15 min kinni)',
         'stop'=>'Lõpeta tellimine '.$b.' enne sulgemist',
         'copy'=>'Lülitid kopeeritud teistele',
+        'sell'=>$b==='0'?'Müüb kõike':'Ei müü '.$b.' toodet', // v19.36
         'mgr-add'=>'Juhataja lisatud: '.$b,
         'mgr-del'=>'Juhataja kustutatud',
         default=>$w,

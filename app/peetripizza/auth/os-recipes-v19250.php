@@ -177,10 +177,10 @@ function pp19251_card(string $id,array $r,bool $boss,bool $acts=true): string {
     $sz=pp19251_used_sizes($r);
     $o='<article class="rc251-card">';
     $o.='<header><div class="t">'.pp19251_brand_tag($r['brand']).'<h2>'.$e($r['name']).'</h2>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</div>';
-    if($acts)$o.='<span class="rc251-acts"><button type="button" class="rc251-btn" data-bb99-print>Prindi</button>'.($boss?'<a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'&amp;muuda=1">Muuda</a>':'').'</span>';
+    if($acts)$o.='<span class="rc251-acts"><button type="button" class="rc251-btn" data-bb99-print>Prindi</button>'.($boss?'<a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'&amp;muuda=1">Muuda</a>'.(function_exists('pp19360_btn')?pp19360_btn('rc-photo',['r'=>$id]):''):'').'</span>'; // v19.36 Pildista
     $o.='</header>';
     $o.='<div class="body">';
-    if($r['photo']!=='')$o.='<figure class="ph"><img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt="'.$e($r['name']).'"></figure>';
+    if($r['photo']!=='')$o.='<figure class="ph"><img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt="'.$e($r['name']).'">'.($boss&&function_exists('pp19360_hint')?pp19360_hint($r):'').'</figure>';
     $o.='<div class="info">';
     if($r['rows']){
         $o.='<table class="ing"><thead><tr><th>Koostis</th>';foreach($sz as $s)$o.='<th>'.$e(PP19251_SIZES[$s]).'</th>';$o.='</tr></thead><tbody>';

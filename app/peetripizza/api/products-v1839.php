@@ -83,6 +83,16 @@ $miss=['toppings'=>$ints($p['missingToppingIds']??null),'products'=>$ints($p['mi
 $pp1884_o=is_file(dirname(__DIR__).'/private_data/site-otsas-'.$id.'.json')?json_decode((string)@file_get_contents(dirname(__DIR__).'/private_data/site-otsas-'.$id.'.json'),true):null;
 $pp1884_ours=['toppings'=>is_array($pp1884_o)?$ints($pp1884_o['toppings']??null):[],'products'=>is_array($pp1884_o)?$ints($pp1884_o['products']??null):[]];
 foreach(['toppings','products'] as $k)foreach($out[$k] as &$it){$it['missing']=$it['id']!==''&&in_array($it['id'],$miss[$k],true);$it['ours']=$it['missing']&&in_array($it['id'],$pp1884_ours[$k],true);}unset($it);
+// v19.36: what Robinsoni OS says this pizzeria does not sell («Ei müü») — gone from Tooted on every device.
+// `sync`: ids the site should have off (or back on) because of it; the tablet asks api/site-control-v1884.php (switch `otsas`).
+require_once dirname(__DIR__).'/auth/sell-v19360.php';
+$pp19360_off=pp19360_get($id);$pp19360_pushed=pp19360_pushed($id);$pp19360_sync=false;
+foreach(['toppings','products'] as $k){
+    $offS=array_map('strval',$pp19360_off[$k]);
+    foreach($out[$k] as &$it)$it['notsold']=$it['id']!==''&&in_array($it['id'],$offS,true);unset($it);
+    foreach($pp19360_off[$k] as $x)if(!in_array((string)$x,$miss[$k],true))$pp19360_sync=true;
+    foreach($pp19360_pushed[$k] as $x)if(!in_array($x,$pp19360_off[$k],true)&&in_array((string)$x,$miss[$k],true))$pp19360_sync=true;
+}
 // v18.41 owner: "и так понимаю пицц?" — try the site's pizza list (read-only GET; the path is guessed, nothing breaks if it is not there).
 $pizzas=[];$pizzaFrom='';
 foreach(['pizzas','pizza','menu'] as $path){
@@ -91,7 +101,7 @@ foreach(['pizzas','pizza','menu'] as $path){
     foreach(pp1839_list($raw) as $x){$n=pp150_label($x['name']??$x['title']??null);if($n!==''&&preg_match('/\p{L}/u',$n)&&!preg_match(PP1839_DRINK,$n))$pizzas[]=['id'=>is_scalar($x['id']??null)?substr((string)$x['id'],0,40):'','name'=>$n];if(count($pizzas)>=80)break;}
     if($pizzas){$pizzaFrom=$path;break;}
 }
-$result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'pizzas'=>$pizzas,'pizzasFrom'=>$pizzaFrom,'missing'=>['toppings'=>count($miss['toppings']),'products'=>count($miss['products'])],'fields'=>$fields,'shape'=>$shape,'errors'=>$errors];
+$result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'pizzas'=>$pizzas,'pizzasFrom'=>$pizzaFrom,'missing'=>['toppings'=>count($miss['toppings']),'products'=>count($miss['products'])],'notsold'=>['toppings'=>count($pp19360_off['toppings']),'products'=>count($pp19360_off['products'])],'sync'=>$pp19360_sync,'fields'=>$fields,'shape'=>$shape,'errors'=>$errors];
 if(($_GET['view']??'')==='html'){
     header('Content-Type: text/html; charset=utf-8');
     $row=fn($p)=>'<li>'.htmlspecialchars($p['name'],ENT_QUOTES,'UTF-8').' <small>'.htmlspecialchars($p['kind']??'',ENT_QUOTES,'UTF-8').(!empty($p['missing'])?' · <b style="color:#b3261e">saidil otsas</b>':'').'</small></li>';

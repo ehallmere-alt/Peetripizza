@@ -314,8 +314,8 @@ function pp19280_card(string $sec,string $id,array $r,array $c): string {
     $e='pp19280_e';$S=PP19280_SECTIONS[$sec];$boss=$c['boss'];$today=$c['today'];
     $title=$sec==='lepingud'?($c['nameOf'])($r['pid']):$r['title'];
     $o=pp19280_crumb($sec).'<article class="rc251-card fr280-card"><header><div class="t">'.($sec==='lepingud'?($c['chip'])($r['pid']):'').'<h2>'.$e($title).'</h2>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</div>'
-        .($boss?'<span class="rc251-acts"><a class="rc251-btn" href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'&amp;muuda=1">Muuda</a></span>':'').'</header>';
-    if(($r['photo']??'')!=='')$o.='<figure class="ph fr280-ph"><img src="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt=""></figure>';
+        .($boss?'<span class="rc251-acts"><a class="rc251-btn" href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'&amp;muuda=1">Muuda</a>'.(in_array($sec,['koolitus','pakkumised'],true)&&function_exists('pp19360_btn')?pp19360_btn('fr-photo',['s'=>$sec,'id'=>$id]):'').'</span>':'').'</header>'; // v19.36 Pildista
+    if(($r['photo']??'')!=='')$o.='<figure class="ph fr280-ph"><img src="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">'.($boss&&function_exists('pp19360_hint')?pp19360_hint($r):'').'</figure>';
     $dl='';
     foreach($S['fields'] as [$k,$t,$label]){
         if(in_array($k,['title','pid','photo'],true)||in_array($t,['area','pdf'],true))continue;$v=$r[$k]??'';if($v===''||$v===0)continue;

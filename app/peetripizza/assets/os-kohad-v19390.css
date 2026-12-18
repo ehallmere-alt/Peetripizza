@@ -1,0 +1,38 @@
+/* 19.39 Robinsoni OS → Pitseeriad on the phone (owner 18.12 «Раздел pitseriad улучшим», «Все»). No animation. */
+/* (1) one short row per pizzeria: name left, Lahti/Kinni right; the status line only when something needs a look */
+html .os93 .r21 details.k70>summary{grid-template-columns:minmax(0,1fr) auto 18px;grid-template-areas:"nm site ch" "st st ch";gap:2px 10px;padding:11px 0}
+html .os93 .r21 details.k70>summary .site70{justify-self:end;margin:0}
+html .os93 .r21 details.k70>summary h2{font-size:16px;line-height:1.25}
+.os93 .site70 b{white-space:nowrap}
+.os93 .site70 .off37{background:#eef1ef;color:#56615b}
+.os93 details.idle37{border-top:1px solid #eef2ee}
+.os93 details.idle37>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 0;color:#5d6e64;font-weight:700;font-size:14px}
+.os93 details.idle37>summary::-webkit-details-marker{display:none}
+.os93 details.idle37>summary b{background:#eef1ef;border-radius:999px;padding:1px 9px;font-size:13px}
+.os93 details.idle37>summary .chev81{margin-left:auto;margin-right:4px}
+.os93 details.idle37[open]>summary .chev81{transform:rotate(-135deg);margin-top:4px}
+.os93 .idle37b>.k93{border-top:1px solid #eef2ee}
+/* (5) the tables for all pizzerias after the list */
+.os93 .k93grid+.t19100{margin:14px 0 0}
+/* (6) the open pizzeria's name stays on top while its card is scrolled */
+html .os93 .r21 details.k70[open]>summary{position:sticky;top:0;z-index:6;background:#fff;box-shadow:0 1px 0 #eef2ee}
+/* (3) call, KINNI / Ava and Ooteaeg together, first */
+.os93 .k70b>.q37{grid-column:1/-1}
+.os93 .q37 .q37r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.os93 .q37 .q37r:empty{display:none}
+.os93 .q37 .q37r>form{margin:0}
+.os93 .q37 .off37f{margin:0}
+.os93 .q37 .off37f .muted70{margin:0 6px 0 0}
+.os93 .q37 .muted70{margin:8px 0 0}
+.os93 .q37 h3.w37{margin:14px 0 6px}
+.os93 .q37 .q37r:empty+h3.w37,.os93 .q37>h3.w37:first-child{margin-top:0}
+/* (4) Seaded: two short groups of switches */
+.os93 .set70 h4.g37{display:flex;align-items:baseline;gap:8px;margin:14px 0 2px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#5d6e64}
+.os93 .set70 h4.g37 small{font-size:12px;font-weight:650;letter-spacing:0;color:#8a9a90}
+@media(max-width:640px){
+ html .os93 .r21 details.k70>summary{grid-template-columns:minmax(0,1fr) auto 16px}
+ html .os93 .r21 details.k70>summary .site70{flex-direction:column;align-items:flex-end;gap:2px}
+ .os93 .q37 .tel37{flex:1 1 100%;justify-content:center}
+ .os93 .q37 .q37r>form{flex:1 1 100%}
+ .os93 .q37 .off37f .muted70{flex:1 1 100%;margin:0 0 6px}
+}

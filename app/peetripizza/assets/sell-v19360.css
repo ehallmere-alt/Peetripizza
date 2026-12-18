@@ -1,0 +1,23 @@
+/* Peetri Pizza v19.36 — Robinsoni OS: «Mida pitseeria müüb» (Müüme / Ei müü per pizzeria). Same calm look as the other Tooted lists. */
+.sell36 .sl36{list-style:none;margin:0;padding:0;border-top:1px solid #eef2ee}
+.sell36 .sl36 li{border-bottom:1px solid #eef2ee}
+.sell36 .sl36 a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 2px;text-decoration:none;color:#13261c}
+.sell36 .sl36 .n{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.sell36 .sl36 .n b{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sell36 .sl36 .n .bl95{width:20px;height:20px}
+.sell36 .sl36 .c{flex:none;font-size:14px;font-weight:700;color:#8a5a00}
+.sell36 .sl36 .go{flex:none;font-size:14px;font-weight:800;color:#1f6b3a}
+.sell36e header h2{display:flex;align-items:center;gap:8px}
+.sell36e header h2 .bl95{width:24px;height:24px}
+.sell36e .ok36{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#eef7f0;color:#1f6b3a;font-weight:700}
+.sell36e .g36{border:0;margin:0 0 16px;padding:0}
+.sell36e .g36 legend{font-size:16px;font-weight:800;color:#13261c;padding:0 0 8px}
+.sell36e .g36 legend small{font-size:13px;font-weight:700;color:#6b7a70;margin-left:6px}
+.sell36e .ch36{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.sell36e .ch36 label{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;border:1px solid #dfe8e1;background:#fff;cursor:pointer;font-size:15px;font-weight:650;color:#13261c}
+.sell36e .ch36 label input{width:22px;height:22px;flex:none;accent-color:#1f6b3a;margin:0}
+.sell36e .ch36 label span{flex:1;min-width:0}
+.sell36e .ch36 label em{flex:none;font-style:normal;font-size:11.5px;font-weight:800;color:#b3261e}
+.sell36e .ch36 label:has(input:not(:checked)){background:#f6f7f6;border-color:#e6e9e7;color:#7d877f;text-decoration:line-through}
+.sell36e button.b36{position:sticky!important;bottom:12px!important;display:block!important;width:100%!important;min-height:52px!important;margin-top:8px!important;border:0!important;border-radius:14px!important;background:#1f6b3a!important;color:#fff!important;font-size:17px!important;font-weight:800!important;cursor:pointer;box-shadow:0 4px 14px rgba(20,40,28,.18)!important}
+@media (max-width:600px){.sell36e .ch36{grid-template-columns:1fr 1fr}.sell36e .ch36 label{font-size:14px;padding:6px 10px}}

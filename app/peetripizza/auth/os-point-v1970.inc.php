@@ -7,8 +7,13 @@
      <div class="who"><h2><?= $e($l['name']) ?></h2><?php if(isset($site_names[$id])&&$site_names[$id]!==$l['name']): ?><small>kodulehel „<?= $e($site_names[$id]) ?>”</small><?php endif; ?></div>
      <form method="post" class="seg" aria-label="Bränd"><?= $hid('brand',$id) ?><?php foreach(PP1848_BRANDS as $k=>$v): ?><button type="submit" name="brand" value="<?= $k ?>" class="<?= $k ?>"<?= $k===$br?' aria-pressed="true"':' aria-pressed="false"' ?>><?= $e($v) ?></button><?php endforeach; ?></form>
     </header>
-    <ul class="switches">
-    <?php foreach($SW92 as $k=>[$title,$txt]): $on=$sw[$k]; ?>
+    <?php // v19.39 (4): two short groups — what goes to the site, and the rest
+     $grp37=['Kodulehele'=>['status','wait','pause','reopen','otsas','notify'],'Muu'=>['wolt','dough','bonus']];
+     $grp37['Muu']=array_merge($grp37['Muu'],array_values(array_diff(array_keys($SW92),$grp37['Kodulehele'],$grp37['Muu'])));
+     foreach($grp37 as $gName37=>$gKeys37): $gOn37=0;foreach($gKeys37 as $kk)if(isset($SW92[$kk])&&!empty($sw[$kk]))$gOn37++; ?>
+    <h4 class="g37"><?= $e($gName37) ?> <small><?= $gOn37 ?> / <?= count(array_filter($gKeys37,static fn($kk)=>isset($SW92[$kk]))) ?></small></h4>
+    <ul class="switches g37l">
+    <?php foreach($gKeys37 as $k): if(!isset($SW92[$k]))continue; [$title,$txt]=$SW92[$k]; $on=$sw[$k]; ?>
      <li class="<?= $on?'on':'' ?>">
       <div><b><?= $e($title) ?></b><p><?= $e($txt) ?></p><?php if($k==='wolt'&&$on&&!$sw['status']): ?><p class="warn">Ei tööta, sest „Tellimused saidile” on väljas.</p><?php endif; ?><?php if($k==='notify'&&$on&&!pp1875_sms_ready($smsS)&&!pp1875_email_ready($smsS)): ?><p class="warn">Ei saada veel midagi: SMS konto on seadistamata (Seaded → SMS kliendile).</p><?php elseif($k==='notify'&&$on&&$smsS['test_phone']!==''): ?><p class="warn">Proovirežiim: ainult <?= $e($smsS['test_phone']) ?>.</p><?php endif; ?></div>
       <?php if(in_array($k,['wolt','notify'],true)&&!$on): ?>
@@ -19,6 +24,7 @@
      </li>
     <?php endforeach; ?>
     </ul>
+    <?php endforeach; ?>
     <?php // v18.98: own opening hours (site has no request to change hours; we can only close earlier / open later)
      $S98=pp1898_point($id);$sr98=$siteRows98[(string)$id]??null;$wk98=$sr98?pp1881m_week_hours((array)$sr98['hours']):array_fill(1,7,null); ?>
     <details class="act sched98" id="aeg<?= $id ?>"<?= isset($_GET['ok'])&&str_starts_with((string)$_GET['ok'],'sched')&&$S98?' open':'' ?>>
@@ -45,7 +51,8 @@
      <?php if(count($conf)>1): ?><details class="act copy71" id="cp<?= (int)$id ?>"><summary>Kopeeri need lülitid teistele</summary><p>Teised pitseeriad saavad samad lülitid (Tellimused saidile, Ooteaeg saidile, Pitseeria kodulehel sisse/välja, Otsas kodulehele, Taigen Peetrile, Boonused). Wolt kuller jääb igaühel endiseks, sest see kutsub päris kulleri.</p><form method="post"><?= $hid('copy-switches',$id) ?><button type="submit" class="primary">Jah, kopeeri <?= count($conf)-1 ?> pitseeriale</button></form></details><?php endif; ?>
     </div>
     <?php $su=pp1865_status($id);$lk=pp1865_link($id);$labels=['tablet'=>'Tahvel','home'=>'Avakuval','printer'=>$su['noprinter']?'Printerit pole':'Printer','test'=>'Proovitšekk','sound'=>'Heli']; ?>
-    <div class="pp1865-own<?= $su['done']?' done':'' ?>">
+    <?php if(!$su['done']): // v19.39 (4): the setup block only while setup is not finished ?>
+    <div class="pp1865-own">
      <div class="sh"><b>Seadistus</b><span class="cnt"><?= $su['done']?'Valmis'.($su['done_at']?' '.$e((new DateTimeImmutable('@'.$su['done_at']))->setTimezone($tz)->format('j.n')):''):$su['count'].' / '.$su['of'] ?></span></div>
      <ul class="chips"><?php foreach($labels as $k=>$v): ?><li class="<?= $su['steps'][$k]?'on':'' ?>"><span class="tk" aria-hidden="true"><?= $su['steps'][$k]?'✓':'' ?></span><?= $e($v) ?><span class="sr"><?= $su['steps'][$k]?' tehtud':' veel mitte' ?></span></li><?php endforeach; ?></ul>
      <details class="send" id="qr<?= (int)$id ?>"><summary>Saada punktile link või QR</summary>
@@ -60,6 +67,7 @@
       </div>
      </details>
     </div>
+    <?php endif; ?>
     <footer class="acts">
      <details class="act" id="nm<?= (int)$id ?>"><summary>Muuda nime</summary><form method="post" class="inline"><?= $hid('rename',$id) ?><input name="name" placeholder="<?= $e($l['name']) ?>" maxlength="60" aria-label="Uus nimi"><button type="submit" class="primary">Salvesta</button></form><small>Tühi = algne nimi.</small></details>
      <details class="act danger" id="hd<?= (int)$id ?>"><summary>Peida</summary><p>Peidetud pitseeria ei saa sisse logida.</p><form method="post"><?= $hid('hide',$id) ?><button type="submit" class="danger">Jah, peida</button></form></details>

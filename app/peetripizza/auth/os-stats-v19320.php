@@ -62,6 +62,17 @@ function pp19320_fees(array $turnover,string $from,string $to,bool $month): arra
 /** Royalty table (Aruanne and the A4 month report). */
 function pp19320_fees_table(array $fees,callable $nameOf,bool $a4=false): string {
     $e='pp19320_e';$sum=0;$sumM=0;
+    if(!$a4){ // v19.36 owner 17.12 «Улучшим»: one line per pizzeria, one clean «Kokku» line, pizzerias with nothing at the end
+        $o='<ul class="fee360">';$zero=[];
+        foreach($fees as $id=>$f){$sum+=(int)($f['cents']??0);$sumM+=$f['m'];
+            if($f['m']<=0&&(int)($f['cents']??0)<=0){$zero[]=$nameOf($id);continue;}
+            $o.='<li><span class="n"><b>'.$e($nameOf($id)).'</b>'.($f['demo']?'<em class="demo290">Näidis</em>':'').'<small>'.($f['pay']!==''?$e($f['pay']).' · ':'').$e(pp1861_eur($f['m'])).'</small></span>'
+              .'<b class="s">'.($f['cents']!==null?$e(pp1861_eur($f['cents'])):'—').'</b></li>';}
+        if(count($fees)-count($zero)>1)$o.='<li class="tot"><span class="n"><b>Kokku</b><small>käive '.$e(pp1861_eur($sumM)).'</small></span><b class="s">'.$e(pp1861_eur($sum)).'</b></li>';
+        $o.='</ul>';
+        if($zero)$o.='<p class="zero360">Käivet pole: '.$e(implode(', ',$zero)).'</p>';
+        return $o;
+    }
     $o='<table class="'.($a4?'a4t':'fee320t').'"><thead><tr><th>Pitseeria</th><th>Käive</th><th>Tasu</th><th>Summa</th></tr></thead><tbody>';
     foreach($fees as $id=>$f){$sum+=(int)($f['cents']??0);$sumM+=$f['m'];
         $o.='<tr><th scope="row">'.$e($nameOf($id)).($f['demo']&&!$a4?' <em class="demo290">Näidis</em>':'').'</th><td data-l="Käive">'.$e(pp1861_eur($f['m'])).'</td>'
@@ -114,18 +125,24 @@ function pp19320_months(array $pts,DateTimeImmutable $now,int $n=12): array {
         if($first===null||$mk<$first)$first=$mk;}
     $months=[];if($first!==null){$curK=$cur->format('Y-m');for($m=new DateTimeImmutable($first.'-15');$m->format('Y-m')<=$curK;$m=$m->modify('+1 month'))$months[]=$m->format('Y-m');}
     uasort($per,static fn($a,$b)=>array_sum($b)<=>array_sum($a));
-    return ['months'=>$months,'tot'=>$tot,'per'=>$per];
+    // v19.36: the current month is compared with the same days of the month before
+    $pm=$cur->modify('-1 month');$lim=$pm->format('Y-m-').sprintf('%02d',min((int)$now->format('j'),(int)$pm->format('t')));$same=0;
+    foreach($pts as $p)foreach((array)($p['days']??[]) as $d=>$x)if(is_string($d)&&is_array($x)&&str_starts_with($d,$pm->format('Y-m'))&&$d<=$lim)$same+=(int)($x['m']??0);
+    return ['months'=>$months,'tot'=>$tot,'per'=>$per,'same'=>$same,'day'=>(int)$now->format('j'),'cur'=>$cur->format('Y-m')];
 }
 function pp19320_mon(string $mk,bool $year=false): string {return PP19320_MON[(int)substr($mk,5,2)].($year?' '.substr($mk,2,2):'');}
-/** Column chart of the network turnover by month (SVG, no inline style). */
+/** Column chart of the network turnover by month (SVG in real pixels, narrow columns; scrolls sideways on a phone). v19.36 */
 function pp19320_months_svg(array $M): string {
     $ms=$M['months'];$n=count($ms);if(!$n)return '';$mx=max(1,max(array_map(static fn($k)=>(int)($M['tot'][$k]??0),$ms)));
-    $W=600;$H=170;$top=22;$bot=22;$gap=$n>8?8:14;$bw=($W-$gap*($n-1))/$n;
-    $o='<svg class="mon320" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive kuude kaupa">';
-    foreach($ms as $i=>$k){$v=(int)($M['tot'][$k]??0);$h=($H-$top-$bot)*$v/$mx;$x=$i*($bw+$gap);$y=$H-$bot-$h;$last=$i===$n-1;
-        $o.='<rect class="'.($last?'now':'b').'" x="'.round($x,1).'" y="'.round($y,1).'" width="'.round($bw,1).'" height="'.round(max(1.5,$h),1).'" rx="3"><title>'.pp19320_e(pp19320_mon($k,true).': '.pp1881_eur0($v)).'</title></rect>';
-        if($v>0)$o.='<text class="v" x="'.round($x+$bw/2,1).'" y="'.round(max(12,$y-6),1).'" text-anchor="middle">'.pp19320_e(pp19320_k($v)).'</text>';
-        $o.='<text class="m" x="'.round($x+$bw/2,1).'" y="'.($H-6).'" text-anchor="middle">'.pp19320_e(pp19320_mon($k)).'</text>';}
+    $col=56;$bw=36;$W=$n*$col;$H=214;$top=26;$bot=62;
+    $o='<svg class="mon320" width="'.$W.'" height="'.$H.'" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive kuude kaupa">';
+    foreach($ms as $i=>$k){$v=(int)($M['tot'][$k]??0);$h=($H-$top-$bot)*$v/$mx;$cx=$i*$col+$col/2;$y=$H-$bot-$h;$now=$k===($M['cur']??'');
+        $prev=$i>0?(int)($M['tot'][$ms[$i-1]]??0):0;if($now&&$i>0)$prev=(int)($M['same']??$prev);
+        $o.='<rect class="'.($now?'now':'b').'" x="'.round($cx-$bw/2,1).'" y="'.round($y,1).'" width="'.$bw.'" height="'.round(max(2,$h),1).'" rx="5"><title>'.pp19320_e(pp19320_mon($k,true).': '.pp1881_eur0($v)).'</title></rect>';
+        if($v>0)$o.='<text class="v" x="'.$cx.'" y="'.round(max(14,$y-7),1).'" text-anchor="middle">'.pp19320_e(pp19320_k($v)).'</text>';
+        $o.='<text class="m" x="'.$cx.'" y="'.($H-$bot+20).'" text-anchor="middle">'.pp19320_e(pp19320_mon($k)).'</text>';
+        if($i>0&&$prev>0){$d=(int)round(($v-$prev)*100/$prev);$o.='<text class="d '.($d>0?'up':($d<0?'dn':'eq')).'" x="'.$cx.'" y="'.($H-$bot+38).'" text-anchor="middle">'.($d>0?'▲ ':($d<0?'▼ ':'')).abs($d).'%</text>';}
+        if($now)$o.='<text class="k" x="'.$cx.'" y="'.($H-$bot+55).'" text-anchor="middle">kuni '.(int)($M['day']??1).'.'.(int)substr($k,5,2).'</text>';}
     return $o.'</svg>';
 }
 /** 12 345 € → «12,3k», 845 € → «845». */
@@ -146,7 +163,7 @@ function pp19320_aruanne_html(array $c): string {
     }
     $M=pp19320_months($c['pts'],$c['now']);
     if(count($M['months'])>=2){
-        $o.='<section class="panel wide mon320" id="kuud320"><header><h2>'.pp1895_ico('chart').'Käive kuude kaupa</h2><p>Kuni 12 kuud. Selle kuu tulp on poolik.</p></header>'
+        $o.='<section class="panel wide mon320" id="kuud320"><header><h2>'.pp1895_ico('chart').'Käive kuude kaupa</h2><p>▲▼ võrreldes eelmise kuuga</p></header>'
           .'<div class="mon320w">'.pp19320_months_svg($M).'</div>';
         if(count($M['per'])>1){
             $o.='<details class="mon320d"><summary>Pitseeriad kuude kaupa</summary><div class="tablewrap"><table class="report mon320t"><thead><tr><th>Pitseeria</th>';
