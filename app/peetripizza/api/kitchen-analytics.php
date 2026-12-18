@@ -78,9 +78,20 @@ foreach($dayTotals as $d=>$x){if($d<$fd||$d>$td||!is_array($x))continue;
  foreach((array)($x['z']??[]) as $nm=>$q)$Tz[$nm]=($Tz[$nm]??0)+(int)$q;
  $Td[$d]=['n'=>(int)($x['n']??0),'m'=>(int)($x['m']??0),'p'=>(int)($x['p']??0)];} // v17.51: pizzas per day for the CSV
 arsort($Tz);
+// v19.47 owner 18.12 «на кухне в статистике обозначь скоко кухня была закрыта»: KINNI on peetripizza.ee inside the site's own
+// opening hours, from the journal of closings the tablets already keep (auth/os-tohusus-v19240.php). Read only; never breaks the report.
+$closed=null;
+try{
+ require_once dirname(__DIR__).'/auth/os-tohusus-v19240.php';
+ $cNow=(int)floor(microtime(true)*1000);$cSp=pp19240_spans((int)$id,$fromMs,min($toMs,$cNow),$cNow);
+ $cBy=['ise'=>0.0,'omanik'=>0.0,'ajakava'=>0.0];$cMin=0.0;
+ foreach($cSp as [$a,$b,$w]){$m=($b-$a)/60000;$cMin+=$m;$cBy[$w]=($cBy[$w]??0.0)+$m;}
+ $closed=['seen'=>pp19240_read((int)$id)!==[],'min'=>(int)round($cMin),'n'=>count($cSp),'by'=>array_map(static fn($v)=>(int)round($v),$cBy),
+  'list'=>in_array($period,['today','yesterday'],true)?array_map(static fn($r)=>['a'=>$r[0],'b'=>$r[1],'by'=>$r[2],'now'=>$r[3]&&$r[1]>=$cNow-PP19240_GAP_MS],array_slice($cSp,-12)):[]];
+}catch(Throwable $e){$closed=null;}
 $report=['orders'=>$T['n'],'amount_cents'=>$T['m'],'amount_orders'=>$T['mn'],'avg_check_cents'=>$T['mn']?(int)round($T['m']/$T['mn']):null,
  'pizzas'=>$T['p'],'prep_avg'=>$T['pn']?round($T['ps']/$T['pn'],1):null,'total_avg'=>$T['tn']?round($T['ts']/$T['tn'],1):null,
- 'late'=>$T['late'],'with_deadline'=>$T['dl'],'service'=>$T['s'],'hours'=>$Th,'top'=>(object)array_slice($Tz,0,10,true),'items'=>(object)array_slice($Tz,0,40,true),'days'=>(object)$Td,'first_day'=>$dayTotals?array_key_first($dayTotals):null];
+ 'late'=>$T['late'],'with_deadline'=>$T['dl'],'service'=>$T['s'],'hours'=>$Th,'top'=>(object)array_slice($Tz,0,10,true),'items'=>(object)array_slice($Tz,0,40,true),'days'=>(object)$Td,'first_day'=>$dayTotals?array_key_first($dayTotals):null,'closed'=>$closed];
 pp1714a_reply(200,['ok'=>true,'period'=>$period,'report'=>$report,'from'=>$from->format('Y-m-d'),'to'=>$to->modify('-1 day')->format('Y-m-d'),
  'orders'=>$count,'prep_avg'=>$avg($prep),'prep_median'=>$median($prep),'prep_count'=>count($prep),
  'total_avg'=>$avg($total),'total_count'=>count($total),
