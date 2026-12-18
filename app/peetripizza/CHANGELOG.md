@@ -2,7 +2,7 @@
 
 ## 19.43.0 — 2026-12-18 (Robinsoni OS: проверка франшизной админки перед 6.01 — шесть исправлений)
 Owner 18.12 after the check of the whole OS on phone and tablet (owner 90 screens, juhataja 53, three sizes) → six fixes → «Да» (all six).
-Base: 19.40.0 (numbered 19.43 because #196 and #197 both carry 19.41). Kitchen untouched. Nothing new is written to peetripizza.ee.
+Base: 19.42.0 (built on 19.40.0, merged after #196 and #197). Kitchen untouched. Nothing new is written to peetripizza.ee.
 - 1: Frantsiis forms (Uus / Muuda leping, partner, õppetund, pakkumine) and Retseptid were 8–16 px wider than the phone (grid column sized to
   its widest field, fieldset min-content), the page slid sideways. One column `minmax(0,1fr)`, `fieldset{min-width:0}`.
 - 2: Täna: «Tahvel pole võrgus» wraps instead of running under the small bars. Folds (`details.daystable`, `details.fold92`: Pitseeriad kõrvuti,
@@ -18,6 +18,29 @@ Base: 19.40.0 (numbered 19.43 because #196 and #197 both carry 19.41). Kitchen u
   auth/os-stats-v19320.php (notes), auth/sell-v19360.php (class).
 - Tests: new `tests/api/v19430.py` (20 checks incl. phone browser: width, folds, back links); `tests/api/v19280.py` updated (examples are no task).
   v19130, v19240, v19250, v19340, v19360, v19370, v19390, v19180 pass. Not checked on a real phone or with real data.
+## 19.42.0 — 2026-12-18 (Robinsoni OS → Aruanne: неделя к прошлой неделе и пиццы по каждой точке)
+Owner 18.12 «Го все» on the pack of six (item 5: «сравнение недели с прошлой неделей и самые продаваемые пиццы по каждой точке»). Base: 19.41.0 (built as 19.41.0, renumbered after #196 Boonused). Kitchen untouched.
+- 1: Aruanne → «See nädal ja eelmine» (before «Päevade tabel»): Käive, Tellimusi, Pitsasid with ▲▼ and «eelmine …» (no «Keskmine tšekk», removed from OS in 19.17).
+  Calendar week from Monday; last week counts only up to the same weekday and hour (`pp1869_lastweek_sofar`), so Monday morning is fair.
+- 2: the same block: E–P bars, last week grey, this week green (days still to come only grey).
+- 3: the same block: one line per pizzeria (this week, ▲▼, last week), biggest first; the line opens the pizzeria page.
+- 4: Aruanne → «Pitsad pitseeriate kaupa» after «Populaarsemad pitsad»: a card per pizzeria, top 5 for the chosen period, «Veel N» opens 6–10.
+  Drinks/dips are left out as in «Populaarsemad pitsad» (`pp1922_pizzas`).
+- 5: ▲▼ in pieces next to every pizza vs the previous period (network top and per pizzeria), «uus» when it was not sold then. «Kogu aeg»: no arrows.
+- 6: pizzeria page (`?v=koht`): the week block for this pizzeria and ▲▼ next to its top pizzas (vs the 7 days before).
+- New files `auth/os-week-v19420.php`, `assets/os-week-v19420.css` (Aruanne and koht only). Read only, nothing is sent to peetripizza.ee. No customer data.
+- Tests: new `tests/api/v19420.py` (20 checks, incl. the fair-week maths on fixed dates). Not checked on the real server.
+
+## 19.41.0 — 2026-12-18 (Robinsoni OS → Aruanne → Boonused: сколько бонусов начислено и потрачено по точкам)
+Owner 18.12 «Го все» on the pack of six (item 4: «Бонусы клиентов — отчёт в OS»). Base: 19.40.0. Main kitchen screen untouched.
+- Before: only today's bonus numbers were kept (`private_data/bonus-day-<id>.json`, replaced every day). Now `api/bonus-v1843.php`
+  also keeps every day in `private_data/bonus-days-<id>.json` (`auth/os-bonus-v19410.php`): receipts with slices, slices added,
+  spends, free pizzas. Numbers only: no customer, QR id, name or receipt number. Written under the same per-pizzeria bonus lock.
+- Aruanne has a new panel «Boonused» for the chosen period: network total (+N lõiku, N tasuta pitsat), one line per pizzeria,
+  short lines «Boonuseid pole: …» and «Boonused väljas: …» (switch OFF). Empty period = one line. Style: new `assets/os-bonus-v19410.css`.
+- The report starts on the day of the update (or today's old per-day file); earlier days were never stored. Only bonuses given on our kitchen tablets.
+- Nothing new is sent to peetripizza.ee.
+- Tests: new `tests/api/v19410.py`. Not checked on the real server; the bonus switch is still OFF everywhere.
 
 ## 19.40.0 — 2026-12-18 (Robinsoni OS → Tainas: «Kes kui palju tellis» и «Viimased tellimused» понятнее, особенно на телефоне)
 Owner 18.12 (phone screenshot) «Улучшим» → pack of six → «Да» (all six). Base: 19.39.0 (built as 19.37.0, renumbered after 19.36–19.39). Kitchen untouched.
