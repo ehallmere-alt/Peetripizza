@@ -76,3 +76,21 @@ html body #statisticsPage#statisticsPage #pp1861-ratings .r-card.bad .r-score{co
  html body #statisticsPage#statisticsPage #pp1861-ratings .r-list li.r-card{grid-template-columns:36px 1fr auto;gap:10px;padding:12px!important}
  html body #statisticsPage#statisticsPage #pp1861-ratings .r-av{width:36px;height:36px;font-size:16px}
 }
+
+/* v19.47 owner 18.12 «скоко кухня была закрыта»: Kinni olnud — total, times, and for Täna / Eile each closing with who closed it */
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed{margin-top:16px}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed[hidden]{display:none!important}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed h4 small{font-size:13px;font-weight:600;color:var(--s95-mut);margin-left:6px}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-sum{display:flex;align-items:baseline;gap:12px;margin:6px 0 0;flex-wrap:wrap}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-sum strong{font-size:32px;font-weight:900;color:#a8431f;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-none .sp-closed-sum strong{color:var(--s95-g)}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-sum span{font-size:15px;font-weight:700;color:var(--s95-mut)}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-by{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--s95-ink)}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-by:empty,html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-list:empty{display:none}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-list li{display:grid;grid-template-columns:auto auto 1fr;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--s95-line);font-size:15px;color:var(--s95-ink)}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-list b{font-weight:800;font-variant-numeric:tabular-nums}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-list span{font-weight:700;color:#a8431f;font-variant-numeric:tabular-nums}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-list small{font-size:13px;color:var(--s95-mut);text-align:right}
+html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-now b{color:#a8431f}
+@media(max-width:420px){html body #statisticsPage#statisticsPage #pp1800-dashboard .sp-closed-list li{gap:10px;font-size:14px}}
