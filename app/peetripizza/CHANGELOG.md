@@ -1,5 +1,24 @@
 # Changelog
 
+## 19.53.0 — 2026-12-18 (Robinsoni OS: «Kaebused» — жалобы из Gmail, ответ в тот же тред, код-компенсация, отчёт)
+Owner 18.12 list p.12–16 + 22 → plan → «Жалобы и демо» → «Все шесть, с AI». Kitchen untouched. Nothing is sent to peetripizza.ee.
+- 1 New tab «Kaebused» (`?v=kaebused`, on the phone in «Veel»; one quiet line on Täna when complaints wait): Uus / Töös / Vastatud / Suletud,
+  due = 3 working days (Estonian holidays incl. Good Friday, 24.–26.12), overdue in amber, open ones sorted by due time.
+- 2 Gmail → ticket: OAuth «Ühenda Gmail» (scope gmail.modify; the callback works without the SameSite=Strict cookie, one-time state on the server),
+  inbox read at most once a minute when Kaebused is open, by cron (`php tools/kaebused.php -q`) or at once by Pub/Sub push (`api/gmail-push-v19530.php?t=…`, watch renewed every 6 days).
+  Photos (jpg/png/webp/gif, ≤ 6, ≤ 8 MB) saved in `private_data/kaebused-v19530/`; a reply in the same Gmail thread joins the ticket and opens it again.
+- 3 Order number in the letter (241218-15 or «tellimus 15») → order and pizzeria from our analytics (35 days); else the pizzeria named in the text.
+  Category: Claude (`claude-opus-5-5`, structured JSON, effort low) suggests category, language, short summary, order, pizzeria — only with a key and the
+  «AI» switch; the letter text goes without e-mail address or name. A person confirms («· AI» in the list).
+- 4 Reply from the OS into the same Gmail thread (In-Reply-To / References), templates ET / EN / RU (editable), behind the switch
+  «Vasta kliendile päriselt» (OFF by default → «mustand, ei saadetud»).
+- 5 «Tasuta pitsa» / «Soodustus»: one tap takes the next code from the owner's list (Seaded → Koodid) and puts it into the apology.
+  Bonus slices are not possible here: the bonus API needs the customer's QR id and a till receipt.
+- 6 A Juhataja sees, sorts and answers the complaints of his own pizzerias (not settings); the owner sees all. Aruanne → «Kaebused»: per pizzeria,
+  per 100 orders, categories, answered later than 3 working days. «Lisa 3 näidiskaebust» for showing (never sent, not in Aruanne).
+- Privacy: customer data only in `private_data/kaebused-v19530*`, closed tickets deleted after 365 days, not in journals. Secrets in `peetri_kaebused_auth.json` outside the site folder.
+- New: `auth/os-kaebused-v19530.php`, `assets/os-kaebused-v19530.css`, `api/gmail-push-v19530.php`, `tools/kaebused.php`. Tests: `tests/api/v19530.py` (68)
+  with a local Google/Claude mock (`tests/api/kaebused-mock-v19530.php`, :8096), browser «v19.53». Not checked with a real Gmail box or a real Claude key.
 ## 19.52.0 — 2026-12-18 (кухня: чек проще — Märkus наверху, KASTMED / JOOGID, «Kokku», корешок)
 Owner 18.12 «Давай упростим и улучшим чеки» → 12 ideas (two packs), pictures 58 / 80 mm → «Go все». Only the ticket (assets/print-v169.js html(): Chrome, print hub and the Windows agent all use it).
 - 1 MÄRKUS is printed right under the KULLERIGA / Valmis bar, before the products (was at the very end).

@@ -1505,6 +1505,18 @@ await test('v19.48: logo on the side pages (Halduskeskus, juhend, Köögi kontro
  }
  await p.close();
 });
+await test('v19.53: Kaebused tab hidden on the phone (it lives in «Veel»), shown on the tablet; buttons keep their colour',async()=>{
+ const p=await browser.newPage();await p.goto(BASE+'assets/os-kaebused-v19530.css');
+ await p.setContent('<meta charset="utf-8"><body class="os93"><header class="band"><nav class="tabs"><a class="tab-punktid">Täna</a><a class="tab-kaebused">Kaebused <b class="n47">2</b></a></nav></header>'
+  +'<form class="send47"><button type="submit">Saada vastus</button></form></body>');
+ await p.addStyleTag({url:BASE+'assets/os-kaebused-v19530.css'});
+ await p.setViewportSize({width:390,height:800});
+ const ph=await p.evaluate(()=>getComputedStyle(document.querySelector('.tab-kaebused')).display);
+ await p.setViewportSize({width:1024,height:768});
+ const tb=await p.evaluate(()=>[getComputedStyle(document.querySelector('.tab-kaebused')).display,getComputedStyle(document.querySelector('.send47 button')).backgroundColor,getComputedStyle(document.querySelector('.n47')).backgroundColor]);
+ assert(ph==='none'&&tb[0]!=='none'&&tb[1]==='rgb(30, 138, 85)'&&tb[2]!=='rgba(0, 0, 0, 0)','phone '+ph+' tablet '+tb.join(','));
+ await p.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
