@@ -1,7 +1,7 @@
 # Changelog
 
-## 19.48.0 — 2026-12-18 (логотип Peetri Pizza там, где его не было)
-Owner 18.12 sent the logo (green script on white): «Добавь лого где надо» → six places → «Го» (all six). 19.47.0 is taken by #201.
+## 19.51.0 — 2026-12-18 (логотип Peetri Pizza там, где его не было)
+Owner 18.12 sent the logo (green script on white): «Добавь лого где надо» → six places → «Го» (all six). Renumbered to 19.51.0 at merge (19.47–19.50 = #201–#204); its API test is `tests/api/v19510.py`.
 Kitchen main screen untouched (it already has its logo). Pappa points always get the Pappa logo, never the green one.
 - New: `assets/peetri-logo-green-v19480.png` (1009×841, transparent, from the owner's file) and `-160-` (header size),
   `assets/logo-v19480.css`. Helper `pp19480_logo()` in `auth/admin-v1890.php`.
@@ -13,6 +13,51 @@ Kitchen main screen untouched (it already has its logo). Pappa points always get
 - 4 Old tracking page (`tracking.php`): logo instead of the words «Peetri Pizza».
 - 5 Robinsoni OS → Bränd: new download «Roheline, valgel taustal».
 - 6 Robinsoni OS for a Juhataja: logo of their brand left of «Robinsoni OS» (only when all their pizzerias are one brand).
+## 19.50.0 — 2026-12-18 (Robinsoni OS → Täna: «Meelespea», свои напоминания владельца)
+Owner 18.12 «Добавим оплату Apple Pay и Google Pay» → оплата на peetripizza.ee делается разработчиками сайта, письмо им готово →
+«Добавим пока в админку чтобы я не забыл». Renumbered to 19.50.0 at merge (19.47 #201, 19.48 #202, 19.49 #203). Kitchen untouched, nothing is sent to peetripizza.ee.
+- New block «Meelespea» at the top of Täna (`?v=punktid`), owner only (not a Juhataja, not the kitchen), outside the minute refresh.
+  A line per reminder with «Tehtud» (removes it) and one field «Lisa» (160 chars, max 30 lines).
+- The first reminder is «Apple Pay ja Google Pay kodulehele …»; it stays until the owner taps «Tehtud» (shown while the file does not exist).
+- Functions renamed pp19480_* → pp19500_* at merge (clash with Esitlus). New: `auth/os-memo-v19480.php`, `assets/os-memo-v19480.css`, `private_data/owner-memo-v19480.json`. Tests: `tests/api/v19500.py` (12).
+## 19.49.0 — 2026-12-18 (Robinsoni OS → Aruanne: «Kuidas makstakse»)
+Owner 18.12 «в админку добавь чем больше всего оплачивают». Kitchen untouched, nothing is sent to peetripizza.ee. Renumbered to 19.49.0 at merge (19.47 #201, 19.48 #202).
+- New panel «Kuidas makstakse» in Aruanne (after Boonused), for the chosen period: «Enim <type> N%» on top, then one bar per
+  payment type (most used first) with %, orders and €. With several pizzerias: one short line each («Internet 64% · Kaart 23% …»).
+- Data: what v18.81 already keeps per order (`private_data/orders-v1881-<id>.json`, key `pay`), cancelled orders left out.
+  Orders with no known type are not in the % (one hint line with their count). «Loetakse alates …» when the data starts inside
+  the period (orders are kept 70 days, so «Kogu aeg» shows the last 70 days).
+- New: `auth/os-pay-v19480.php`, `assets/os-pay-v19480.css`. Tests: `tests/api/v19490.py` (15). Payment names come from
+  peetripizza.ee `payment_type`; not yet checked which raw values the site sends for every type (unknown ones show as their own row).
+## 19.48.0 — 2026-12-18 (Robinsoni OS: «Esitlus partnerile» — Frantsiis для показа будущим партнёрам)
+Owner 18.12: «Добавь инфы и лого в франшизу, а то там мало, что мне показывать?» → plan of six → «Го все». Kitchen untouched.
+Numbered 19.48.0 because 19.47.0 is taken by the open Statistika PR.
+- 1 New page «Esitlus» (`?v=esitlus`, owner only): no OS header, no internal counters, no «Valmis 6.01?», no Näidised, no
+  contract warnings. «Salvesta PDF» prints it on A4. Frantsiis hub: box «Esitlus partnerile» with «Näita partnerile» /
+  «Muuda tekste» and «Täitmata: …».
+- Texts by default from the official page peetripizza.ee/frantsiis (owner 18.12 «Все можешь брать с оффициального»): tag line,
+  Meist (1990, Peetri Pizza 2.0, 102 restorani, Peetri / Pappa / GO), «10 põhjust» as «Mida partner saab», closing words,
+  contact marko@peetripizza.ee + www.frantsiis24.ee. «Kuidas avada» is not on that page: a plain draft. Price is not either:
+  empty and hidden. Everything is editable (Muuda tekste).
+- 2 Hero with the big Peetri logo, «Ava oma Peetri Pizza», one line; «Meist».
+- 3 «Suured numbrid»: 1990 asutatud, 37+ aastat, 102 restorani, 2 mln+ pitsat aastas, 3 kontseptsiooni (editable lines).
+  Optional (off by default): orders / pizzas / average check of 30 days from analytics-days of the kitchens with our tablet.
+- 4 «Mida partner saab» and 5 «Kuidas avada»: one line = one point, «Pealkiri — selgitus».
+- «Kolm kontseptsiooni» (owner 18.12 «Добавим еще papa pizza и go»): Peetri Pizza, Pappa Pizza (own logo, red), Peetri Pizza GO
+  (Peetri logo + «GO» badge: no GO logo in the repo), texts from the official page, «Rohkem infot: www.frantsiis24.ee».
+- 6 Menüü strip: up to 8 pizzas with own photo (no examples), Peetri first, «Kogu menüü →».
+- New auth/os-showcase-v19480.php, assets/os-showcase-v19480.css; data private_data/frantsiis-esitlus-v19480.json (0600).
+  Changed: omanik.php (require, es-save, view, css), auth/os-franchise-v19280.php (hub box). Test tests/api/v19480.py.
+- Manifest: also re-hashed os-franchise-v19280.php/.css, changed on main without a manifest update (logo + intro, 18.12).
+
+## 19.47.0 — 2026-12-18 (кухня → Statistika: «Kinni olnud», сколько точка была закрыта)
+Owner 18.12: «На кухне в статистике обозначь скоко кухня была закрыта». Main kitchen screen untouched, nothing is sent to peetripizza.ee.
+- Statistika: new block «Kinni olnud · kodulehel, lahtiolekuajal» under the chart: total time and «N korda» for the chosen period.
+  Täna / Eile: each closing «12:05–12:45 · 40 min · Pitseeria ise» (open one «15:05–praegu»); See kuu / Eelmine kuu: by who
+  («Pitseeria ise 2 h 10 min · Lahtiolekuaeg 1 h»). No closings → «0 min · Ei olnud kinni»; no tablet ever read the site → «Andmed puuduvad».
+- Data: the existing journal of closings `private_data/closures-v19240-<id>.json` (same numbers as Robinsoni OS → Tõhusus, 70 days kept,
+  closings shorter than 1 min skipped). `api/kitchen-analytics.php` adds `report.closed`, read only, a broken journal never breaks the report.
+- Files: `api/kitchen-analytics.php`, `assets/statistics-pro-v1800.js`, `assets/stats-v1950.css`. Tests: `tests/api/v19470.py` (9), browser «v19.47».
 ## 19.45.0 — 2026-12-18 (Robinsoni OS: «Menüü» с фото пицц для франшизы, «Pildista neid», печать A4 / A3)
 Owner 18.12: six ideas → «Го все» → point 1 «Фото пицц» → plan of six → «Да». Kitchen untouched. Built as 19.41.0, renumbered to 19.45.0 (19.41–19.44 taken).
 - 1 «Pildista neid» on Retseptid (owner only): the 20 best sold pizzas (same list as «Lisa retsept») that have no own photo

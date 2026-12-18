@@ -1,0 +1,9 @@
+/* v19.48 Robinsoni OS → Täna: Meelespea (owner's own reminders). Calm, no colour alarm. */
+.pp1861-owner .memo480-list{list-style:none;margin:0 0 12px;padding:0}
+.pp1861-owner .memo480-list>li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #edf1ee}
+.pp1861-owner .memo480-list>li>span{font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.pp1861-owner .memo480-list form{margin:0;flex:none}
+.pp1861-owner .memo480-add{display:flex;gap:8px;margin:0}
+.pp1861-owner .memo480-add input[name=text]{flex:1;min-width:0}
+.pp1861-owner .memo480-add button{flex:none}
+.pp1861-owner .sr480{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
