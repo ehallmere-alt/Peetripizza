@@ -41,7 +41,7 @@
 | `status` | Võta vastu / Valmis / Üle antud / Keeldu → `PUT /api/orders/{id}/…` | `api/official-status-gateway-v1768.php`, `assets/decline-v1860.js` |
 | `wolt` | Подтверждение курьерских через Wolt Drive | тот же шлюз |
 | `pause` | KINNI/avatud, своё расписание, KINNI из OS → `PUT /api/pizzeria is_temporarily_closed` | `api/site-control-v1884.php`, `api/schedule-v1898.php`, `auth/os-remote-v1970.php` |
-| `otsas` | «Нет в наличии» → `PUT /api/missing-toppings`, `/api/missing-simple-products` | `api/site-control-v1884.php` |
+| `otsas` | «Нет в наличии» → `PUT /api/missing-toppings`, `/api/missing-simple-products`; с 19.36 также «Ei müü» из OS (action `notsold`), после записи сайт перечитывается | `api/site-control-v1884.php`, `auth/sell-v19360.php` |
 | `dough` | Заказ теста → `POST /api/internal-orders` | `api/dough-send-v1843.php` |
 | `bonus` | Бонусы → `/api/bonus/…` | `api/bonus-v1843.php` |
 | `notify` | SMS клиенту (Messente), ссылка на статус, «✓ SMS» на кухне | `auth/notify-v1875.php`, `t.php`, `api/notify-state-v1929.php`, `assets/notify-v1929.js` |

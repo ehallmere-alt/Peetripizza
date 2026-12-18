@@ -21,7 +21,8 @@
  }
  const ERR={switch_off:'Omaniku keskuses on see lüliti väljas',kitchen_session_required:'Peetri Pizza sessioon aegus: logi välja ja uuesti sisse',
   site_unavailable:'Peetri Pizza sait ei vastanud',site_refused:'Peetri Pizza sait ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
-  not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)'};
+  not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)',
+  site_not_applied:'sait vastas, aga ei jätnud meelde'}; // v19.36: the site is read again after every change
  const errText=e=>ERR[e]||'Ei õnnestunud';
 
  /* ---------- state ---------- */

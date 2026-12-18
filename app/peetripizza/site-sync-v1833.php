@@ -20,7 +20,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/site-sync-v1833.css?v=18.52.0">
-<script src="assets/site-sync-v1833.js?v=18.84.0" defer></script>
+<script src="assets/site-sync-v1833.js?v=19.36.0" defer></script>
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
 </head>
