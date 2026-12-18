@@ -378,6 +378,26 @@ await test('v19.21: «Half and half» — each half is its own «½» chip on th
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
+await test('v19.52: simpler ticket — Märkus first, merged lines, KASTMED/JOOGID, Kokku, phone only KULLERIGA, tear-off',async()=>{
+ const p=await page(browser);await p.goto(url);await p.waitForFunction(()=>window.PPPrint169,null,{timeout:15000});
+ const items=[['Pepperoni pizza (large) — Põhi: thick; Sibul: ilma; Lisandid: 2x jalapeno, Küüslaugukaste',2],['Margherita (small) — Põhi: thin; Kaste: BBQ',1],['Margherita (small) — Põhi: thin; Kaste: BBQ',1],['Half and half (large) — Põhi: thin; ½: Margherita + Jalapeño; ½: Pepperoni − Sibul',1],['Kebabirull',1],['Coca-Cola 0.5L',2],['Küüslaugukaste',1]];
+ const mk=serving=>p.evaluate(([it,sv])=>window.PPPrint169.html({id:'live-1',number:'261218-14',created:Date.now(),customerName:'Mart Tamm',customerPhone:'+372 5555 1234',serving:sv,note:'Uksekell ei tööta',items:it}),[items,serving]);
+ const t=await mk('delivery'),k=await mk('takeAway');
+ const at=s=>t.indexOf(s);
+ assert(at('MÄRKUS')>0&&at('MÄRKUS')<at('Pepperoni'),'Märkus not before the products');
+ assert(/<b class="q">3×<\/b>[\s\S]*?Küüslaugukaste/.test(t)&&(t.match(/Küüslaugukaste/g)||[]).length===1,'same sauce not merged');
+ assert(/2×<\/b>[\s\S]{0,120}Margherita/.test(t)&&(t.match(/Margherita<\/strong>/g)||[]).length===1,'same pizza rows not merged');
+ assert(at('>KASTMED<')>at('Kebabirull')&&at('>JOOGID<')>at('>KASTMED<')&&!/>LISAKS</.test(t)&&!/TELLIMUS/.test(t),'groups wrong');
+ assert(/<b>⇄<\/b><span>kaste: bbq<\/span>/.test(t)&&!/VAHETUS/.test(t),'swap sign');
+ assert(/Pool ja pool/.test(t)&&!/Half and half/.test(t),'half and half not Estonian');
+ assert(!/SUUR · PANNI|VÄIKE · ÕHUKE/.test(t),'size line still printed');
+ assert(/Kokku: 5 pitsat · 6 muud/.test(t),'Kokku line: '+(t.match(/Kokku[^<]*/)||['none'])[0]);
+ assert(/class="stub">Mart Tamm · <small>261218-<\/small>14</.test(t),'tear-off');
+ assert(/5555 1234/.test(t)&&!/5555 1234/.test(k),'phone must be on KULLERIGA only');
+ assert(!/\d\d\.\d\d\.\d\d/.test(t.replace(/<style>[\s\S]*?<\/style>/,'')),'date still printed');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+
 await test('v18.46.3: LIVE down — tap waits, then a big red message, no write',async()=>{
  const p=await page(browser);let calls=0;const posts=[];
  await p.route('**/api/live.php*',r=>{calls++;if(calls<=1)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})});return r.fulfill({status:500,contentType:'application/json',body:'{"ok":false}'})});
