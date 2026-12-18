@@ -78,3 +78,12 @@ html body.os93 .fr280-done li .x:focus-visible{outline:2px solid #c9a45c}
 .os93 .fr280-demo span{color:#5b6b61;font-size:14px}
 .os93 .fr280-demo .chk{display:flex;align-items:center;gap:6px;font-weight:600;margin-left:auto}
 .os93 .fr280-demo button.primary{border:0;border-radius:12px;padding:10px 18px;font-weight:800;font-size:15px;background:#1f7a4f;color:#fff;cursor:pointer;min-height:44px}
+
+/* v19.46: Peetri Pizza identity and clearer franchise hub introduction */
+.os93 .fr280-hero{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:center}
+.os93 .fr280-logo{display:block;width:112px;height:112px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.os93 .fr280-hero .eyebrow{letter-spacing:.12em}
+.os93 .fr280-intro{max-width:760px;line-height:1.55}
+.os93 .fr280-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.os93 .fr280-points span{display:inline-flex;padding:7px 11px;border:1px solid rgba(31,122,79,.18);background:#eef5f0;border-radius:999px;color:#245a3c;font-size:12px;font-weight:750}
+@media(max-width:560px){.os93 .fr280-hero{grid-template-columns:64px minmax(0,1fr);gap:12px}.os93 .fr280-logo{width:64px;height:64px;padding:6px;border-radius:14px}.os93 .fr280-points{grid-column:1/-1}.os93 .fr280-intro{font-size:14px}}
