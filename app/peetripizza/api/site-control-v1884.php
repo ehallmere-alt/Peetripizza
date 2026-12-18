@@ -163,11 +163,48 @@ if($action==='otsas'){
         $ok=!$err&&$code>=200&&$code<300;
         pp1884_journal($id,'otsas',$req,$ok?'sent':($code===401?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null);
         if(!$ok)pp1884_reply(502,['ok'=>false,'error'=>$code===401?'kitchen_session_required':'site_refused','http'=>$code,'message'=>pp1843_site_message($j)]);
+        // v19.36 owner 17.12 «отключаю, он всё равно появляется»: read the site again — a 2xx alone does not prove the site kept it
+        pp1884_forget($id);$after=pp1884_site($id,$token,true);
+        if(!$after||in_array($pid,$after[$type==='topping'?'toppings':'products'],true)!==$missing){
+            pp1884_journal($id,'otsas',$req,'not_applied',$code?:null);
+            pp1884_reply(502,['ok'=>false,'error'=>$after?'site_not_applied':'site_unavailable']);
+        }
     }
     $mine=$missing?array_values(array_unique([...$mine,$pid])):array_values(array_filter($mine,static fn($x)=>$x!==$pid));
     $ours[$key]=$mine;$ours['changed_at']=date(DATE_ATOM);pp1884_save_file($oursFile,$ours);
     pp1884_forget($id);
     pp1884_reply(200,['ok'=>true,'missing'=>$missing,'unchanged'=>$next===$list]);
+}
+
+/* ---------- v19.36: «Ei müü» from Robinsoni OS → the site's missing lists (switch `otsas`) ---------- */
+if($action==='notsold'){
+    require_once dirname(__DIR__).'/auth/sell-v19360.php';
+    if(!$sw['otsas']){pp1884_journal($id,'notsold','PUT missing (Ei müü)','would_send');pp1884_reply(409,['ok'=>false,'error'=>'switch_off']);}
+    $site=pp1884_site($id,$token,true);
+    if(!$site){pp1884_journal($id,'notsold','PUT missing (Ei müü)',$token===''?'kitchen_session_required':'official_action_unavailable');pp1884_reply(502,['ok'=>false,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);}
+    $off=pp19360_get($id);$pushed=pp19360_pushed($id);$keep=[];$want=[];$n=['added'=>0,'removed'=>0];
+    foreach(['toppings'=>['missing-toppings','missingToppingIds'],'products'=>['missing-simple-products','missingSimpleProductIds']] as $k=>[$path,$field]){
+        $list=$site[$k];
+        $add=array_values(array_diff($off[$k],$list));
+        $remove=array_values(array_intersect(array_diff($pushed[$k],$off[$k]),$list)); // «Müüme» again: only what we put there
+        $keep[$k]=array_values(array_unique([...array_intersect($pushed[$k],$off[$k]),...$add]));
+        if(!$add&&!$remove)continue;
+        $next=array_values(array_diff(array_values(array_unique([...$list,...$add])),$remove));
+        $req='PUT /api/'.$path.' +'.implode(',',$add).' −'.implode(',',$remove);
+        [$code,$j,$err]=pp1884_call('PUT',$path,$token,[$field=>$next]);
+        $ok=!$err&&$code>=200&&$code<300;
+        pp1884_journal($id,'notsold',$req,$ok?'sent':($code===401?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null);
+        if(!$ok)pp1884_reply(502,['ok'=>false,'error'=>$code===401?'kitchen_session_required':'site_refused','http'=>$code]);
+        $want[$k]=$next;$n['added']+=count($add);$n['removed']+=count($remove);
+    }
+    pp1884_forget($id);
+    if($want){
+        $after=pp1884_site($id,$token,true);
+        foreach($want as $k=>$next){$a=$after[$k]??null;$b=$next;if(is_array($a)){sort($a);sort($b);}
+            if(!$after||$a!==$b){pp1884_journal($id,'notsold','read back '.$k,'not_applied');pp1884_reply(502,['ok'=>false,'error'=>$after?'site_not_applied':'site_unavailable']);}}
+    }
+    pp19360_set_pushed($id,$keep);
+    pp1884_reply(200,['ok'=>true]+$n);
 }
 
 pp1884_reply(422,['ok'=>false,'error'=>'unknown_action']);

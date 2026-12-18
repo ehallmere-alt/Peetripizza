@@ -31,7 +31,7 @@
 | `status` | Võta vastu / Valmis / Üle antud / Keeldu | Kolde ВКЛ с 07.12, Valmis и Üle antud подтверждены; Keeldu вживую не проверен |
 | `wolt` | курьерские через Wolt Drive | ВКЛ с 07.12, первый заказ не проверен |
 | `pause` | KINNI/avatud, расписание, KINNI из OS | не проверено на сайте (до 19.7 расписание вообще не запускалось) |
-| `otsas` | «нет в наличии» на сайт; с 19.35 «Kodulehel otsas» наверху Tooted, «N otsas» в меню, «Ainult tahvlis · klient saab tellida» на плитке | не проверено |
+| `otsas` | «нет в наличии» на сайт; с 19.35 «Kodulehel otsas» наверху Tooted; с 19.38 «Ei müü» из Robinsoni OS и проверка чтением после записи | не проверено |
 | `dough` | заказ теста в Peetri | первый настоящий заказ не делали |
 | `bonus` | начисление/списание бонусов | первое начисление не делали |
 | `notify` | SMS клиенту (Messente): «kinnitatud» + ссылка на статус (t.php), «valmis», «✓ SMS» на кухне (19.29) | ждёт аккаунта владельца |

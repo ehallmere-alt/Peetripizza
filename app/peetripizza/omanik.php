@@ -61,6 +61,7 @@ require_once __DIR__.'/auth/os-tohusus-v19240.php'; // v19.24: Tõhusus + who cl
 require_once __DIR__.'/auth/os-brand-v19250.php'; // v19.25: Juhataja confirms the brand book / recipes
 require_once __DIR__.'/auth/os-recipes-v19250.php'; // v19.25: Retseptid
 require_once __DIR__.'/auth/os-franchise-v19280.php';
+require_once __DIR__.'/auth/sell-v19360.php'; // v19.38: Mida pitseeria müüb (Müüme / Ei müü per pizzeria)
 require_once __DIR__.'/auth/os-stats-v19320.php';
 require_once __DIR__.'/auth/os-photo-v19360.php'; // v19.36: «Pildista» on recipes, lessons and offers // v19.32: Frantsiisitasu, kuud, tootegrupid, lisandid, partneritele, pitseeria kuuaruanne // v19.28: Frantsiis (Koolitus, Lepingud, Partnerid, Pakkumised)
 $GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
@@ -134,7 +135,7 @@ if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['rc-add','rc-save','rc-
 }
 if($post&&!$boss&&$csrfOk&&$mgr!==null){header('Location: ./',true,303);exit;} // a manager never changes anything
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
-$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','frantsiis','fr','fr-file'],true))$view='punktid';
+$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','frantsiis','fr','fr-file','muuk'],true))$view='punktid';
 if($mgr&&in_array($view,['pitseeriad','video'],true))$view='punktid';
 if($view==='excel'&&!$owner)$view='punktid';
 if($owner&&$view==='rc-img')pp19251_send_img((string)($_GET['r']??'')); // v19.25: recipe photo, logged-in only
@@ -225,6 +226,13 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='copy-switches'){
         pp1871_copy_switches($id,$all);$code='copied';pp19100_log($id,'copy'); // each changed switch is logged by pp1843_set_switch
     }
     header('Location: ./?v=pitseeriad'.($code!==''?'&ok='.$code:'').'#p'.$id,true,303);exit;
+}
+// v19.36 owner 17.12 «включатели и выключатели начинок и товаров по точкам»: what one pizzeria does not sell
+if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='sell-save'){
+    $id=(int)($_POST['id']??0);$all36=pp1894_scope(array_map(static fn($l)=>(int)$l['id'],pp_locations()));
+    $ok=$id>0&&in_array($id,$all36,true)&&pp19360_save_post($id,$_POST);
+    if($ok){$o36=pp19360_get($id);pp19100_log($id,'sell',(string)(count($o36['toppings'])+count($o36['products'])));}
+    header('Location: ./?v=muuk&id='.$id.($ok?'&ok=1':'').'#muuk36e',true,303);exit;
 }
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='switch'){
     $id=(int)($_POST['id']??0);$what=(string)($_POST['what']??'');$on=($_POST['on']??'')==='1';
@@ -371,6 +379,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): // v19.28: Frantsiis (also hides its tab on the phone, it lives in «Veel») ?><link rel="stylesheet" href="../assets/os-franchise-v19280.css?v=19.36.0"><?php endif; ?>
 <?php if($owner): // v19.32: more statistics ?><link rel="stylesheet" href="../assets/os-stats-v19320.css?v=19.36.0"><?php endif; ?>
 <?php if($owner): // v19.36: Pildista + recipe header on the phone ?><link rel="stylesheet" href="../assets/os-photo-v19360.css?v=19.36.0"><?php endif; ?>
+<?php if($owner&&in_array($view,['tooted','muuk'],true)): // v19.38: Mida pitseeria müüb ?><link rel="stylesheet" href="../assets/sell-v19360.css?v=19.38.0"><?php endif; ?>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -863,6 +872,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
   </section>
   <?php else: ?><p class="ok92">✓ Kodulehel saab praegu kõike tellida.</p><?php endif; ?>
 
+  <?= pp19360_list_html($ids,$nameOf,$brandChip) // v19.36: Mida pitseeria müüb ?>
   <?= pp19320_groups_html(['S'=>$S,'pmini'=>$pmini60]) // v19.32 ?>
   <?php if(true): ?>
   <section class="panel wide" id="muudi60">
@@ -1032,6 +1042,13 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
    <p class="rc251-back"><a href="?v=retseptid">← Kõik retseptid</a></p>
    <?php if($boss&&!empty($_GET['muuda'])): ?><?= pp19251_form($rcId,$rc,pp_csrf(),(string)($_GET['err']??'')) ?>
    <?php else: ?><?= pp19251_card($rcId,$rc,$boss) ?><?php endif; ?>
+  <?php endif; ?>
+
+ <?php elseif($view==='muuk'): // v19.36: Mida pitseeria müüb — one pizzeria, «Müüme / Ei müü»
+  $mid36=(int)($_GET['id']??0);
+  if(!isset($pts[$mid36])): ?><div class="msg">Seda pitseeriat pole. <a href="?v=tooted">← Tooted</a></div><?php else:
+  $msr36=pp1847_site_rows()['rows'][(string)$mid36]??null;$msw36=pp1843_switches($mid36); ?>
+  <?= pp19360_edit_html($mid36,$nameOf($mid36),$brandChip($mid36),pp_csrf(),isset($_GET['ok']),!empty($msw36['otsas']),['toppings'=>array_map('intval',(array)($msr36['toppings']??[])),'products'=>array_map('intval',(array)($msr36['products']??[]))]) ?>
   <?php endif; ?>
 
  <?php elseif($view==='kohad'): // v18.94 (5): tablets, printer, versions and LIVE of every pizzeria on one page

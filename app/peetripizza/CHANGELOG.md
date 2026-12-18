@@ -1,5 +1,24 @@
 # Changelog
 
+## 19.38.0 — 2026-12-18 (товары и начинки по точкам: «Müüme / Ei müü» в Robinsoni OS, Otsas одинаковый на всех устройствах)
+Owner 17.12 after 19.35 (phone screenshot, Joogid): «Не работают товары, отключаю. Он всё равно появляется, в админке сделаем включатели и выключатели
+начинок и товаров (в разных точках продают разный товар, и в тех точках где его нет он не нужен!)», then «В обоих местах» (kitchen and site). Base: 19.37.0 (built as 19.36.0, renumbered after 19.36 Tõhusus and 19.37 Pildista).
+- Found: a Tooted «Otsas» mark lived only in the browser of the device that made it, so the other tablet / phone of the pizzeria still showed the product.
+  New `api/otsas-v19360.php` + `assets/otsas-sync-v19360.js`: the marks of a pizzeria live on the server (`private_data/otsas-v19360-<id>.json`,
+  «category|name» only); a change goes there ~1 s after the tap, the other devices follow within 20 s. The first device brings its own marks.
+- Found: 19.35 changed `ops-v1739.js` inside `app-b-v1767.js` but kept `?v=19.19.0`, so phones kept the old bundle from cache («Kodulehel otsas» still at the bottom).
+  `?v=` raised for app-b, `products-v1839.js`, `site-v1884.js`.
+- Robinsoni OS → Tooted → «Mida pitseeria müüb»: one line per pizzeria («ei müü N» / «müüb kõike» · Muuda →). `?v=muuk&id=` = all toppings, drinks and other products
+  of the Peetri catalog as boxes (ticked = müüme), one «Salvesta». Not a live view, so a half-done form is never swapped. Owner and juhataja (own pizzerias only).
+  `auth/sell-v19360.php`, `private_data/sell-v19360.json` (ids only), Muudatused line «Ei müü N toodet». `assets/sell-v19360.css`.
+- Kitchen: «Ei müü» is not in Tooted on any device (`api/products-v1839.php` → `notsold`; list read every 10 min, was 30).
+- Site (only with the pizzeria's switch `otsas`): the tablet puts «Ei müü» into the site's missing lists (`site-control-v1884.php` action `notsold`);
+  «Müüme» again takes back only what we put there (`sell-pushed-v19360-<id>.json`), never what the pizzeria switched off on the site itself.
+- Site check: after every «Otsas kodulehele» and «Ei müü» change the site is read again. 2xx but not kept → `site_not_applied`, kitchen toast
+  «kodulehel EI muutunud: sait vastas, aga ei jätnud meelde», journal «Sait vastas OK, aga ei jätnud meelde» (Halduskeskus → Peetri Pizza sait).
+- Tests: new `tests/api/v19360.py` (28), mock PUT missing lists in `upstream-v1844.php`, browser test «v19.36». Not checked on the real site:
+  whether peetripizza.ee keeps `PUT /api/missing-simple-products` is exactly what the new read-back will show.
+
 ## 19.37.0 — 2026-12-18 (Robinsoni OS: Frantsiisitasu и график на телефоне, «Pildista», фото пицц с peetripizza.ee)
 Owner 17.12 «Улучшим» (phone screenshots) → six points → «Делаем все, фото пицц щас возьми с сайта».
 - 1 Frantsiisitasu: one line per pizzeria (name, «5% käibest · käive» small, the fee bold on the right) and one clean «Kokku»
