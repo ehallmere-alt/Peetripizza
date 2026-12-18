@@ -49,6 +49,7 @@ check('page: no internal blocks','rdy430' not in html and 'Näidised' not in htm
 check('page: official numbers by default','<b>1990</b><span>asutatud</span>' in html and '<b>102</b><span>restorani</span>' in html,re.findall(r'es480-nums.*?</ul>',html)[:1])
 check('page: 30-day numbers off by default','tellimust 30 päevaga' not in html,'')
 check('page: official Meist, offer, closing words','Eesti esimene ja vanim pitsakett' in html and '<b>Peetri Pizza Akadeemia</b><small>' in html and 'es480-value' in html,'')
+check('page: three concepts with logos','Kolm kontseptsiooni' in html and 'class="es480-b-pappa"' in html and 'pappa-logo-v1848.png' in html and 'class="es480-b-go"' in html and '<em>GO</em>' in html and 'class="es480-b-peetri"' in html,'')
 check('page: steps draft','<b>Tutvumine</b><small>Kohtume' in html,'')
 check('page: empty price hidden, official contact shown','Investeering ja tasu</h3>' not in html and 'mailto:marko@peetripizza.ee' in html and 'href="https://www.frantsiis24.ee"' in html,'')
 check('page: no pizzeria names of the OS','Kolde Selver' not in html,'')

@@ -19,6 +19,7 @@ const PP19480_FIELDS=[ // key => [label, max length, rows (0 = one line), hint]
  'tag'=>['Lühike lause logo all',140,0,'nt Pitsa, mida tellitakse uuesti.'],
  'about'=>['Meist',1500,6,'Kes me oleme, kust alustasime, mis teeb meid eriliseks.'],
  'facts'=>['Suured numbrid (üks rida = «number — silt»)',400,5,''],
+ 'concepts'=>['Kontseptsioonid (üks rida = «Nimi — selgitus»; logo nime järgi)',800,4,''],
  'offer'=>['Mida partner saab (üks rida = üks punkt)',1500,8,''],
  'steps'=>['Kuidas avada (üks rida = üks samm; «Pealkiri — selgitus»)',1500,8,''],
  'value'=>['Lõpusõna',800,4,''],
@@ -33,7 +34,8 @@ const PP19480_FIELDS=[ // key => [label, max length, rows (0 = one line), hint]
 const PP19480_DEFAULT=[
  'tag'=>'Eesti esimene ja vanim pitsakett. Valmis ärimudel tugeva ja tuntud kaubamärgi toel.',
  'facts'=>"1990 — asutatud\n37+ — aastat kogemust\n102 — restorani\n2 mln+ — pitsat aastas\n3 — kontseptsiooni",
- 'about'=>"Peetri Pizza on Eesti esimene ja vanim pitsakett, mis sai alguse 1990. aastal. Aastate jooksul on Peetri Pizza olnud paljude uute tulijate teerajajaks ning aidanud kujundada Eesti pitsakultuuri. Meie restoranides müüakse aastas üle 2 miljoni pitsa.\n\nPeetri Pizza 2.0. 2020. aastal toodi turule uus kontseptsioon: uuendatud ja laiendatud menüü, kaasaegne koduleht, äpp ja tellimisplatvorm, uus teenindusstandard, Peetri Pizza Akadeemia ja oma kullerisüsteem. Menüüd ja uusi tooteid arendab tootearendusmeeskond.\n\n102 restorani ja kolm kontseptsiooni: Peetri Pizza, Eesti üks tuntumaid pitsabrände; Pappa Pizza, restorani elamusega armastatud pitsakett; Peetri Pizza GO, kaasaegne ja paindlik kontseptsioon kiireks toiduelamuseks.",
+ 'about'=>"Peetri Pizza on Eesti esimene ja vanim pitsakett, mis sai alguse 1990. aastal. Aastate jooksul on Peetri Pizza olnud paljude uute tulijate teerajajaks ning aidanud kujundada Eesti pitsakultuuri. Meie restoranides müüakse aastas üle 2 miljoni pitsa.\n\nPeetri Pizza 2.0. 2020. aastal toodi turule uus kontseptsioon: uuendatud ja laiendatud menüü, kaasaegne koduleht, äpp ja tellimisplatvorm, uus teenindusstandard, Peetri Pizza Akadeemia ja oma kullerisüsteem. Menüüd ja uusi tooteid arendab tootearendusmeeskond.",
+ 'concepts'=>"Peetri Pizza — Eesti üks tuntumaid ja pikaajalisema kogemusega pitsabrände\nPappa Pizza — Restorani elamusega armastatud pitsakett\nPeetri Pizza GO — Kaasaegne ja paindlik kontseptsioon, mis keskendub kiirele toiduelamusele",
  'offer'=>"Tugev ja tuntud bränd — Eesti turul alates 1990. aastast\nÜle 37 aasta kogemust — teadmised Eesti toitlustusturust\n102 restoranist koosnev võrgustik — tugev ja kasvav\nKaasaegne kontseptsioon — Peetri Pizza 2.0: tänapäevane interjöör ja kliendikogemus\nPidevalt arenev menüü — uued tooted, maitsed ja trendid\nTugev turundustugi — turundust ei pea nullist üles ehitama\nKaasaegsed digilahendused — oma tellimisplatvorm ja pitseeria töölaud\nKullerteenuse lahendused — «Sõidan ise kullerit» ja oma kullerisüsteem\nPeetri Pizza Akadeemia — süsteemne väljaõpe pitsameistritele ja töötajatele\nFrantsiisipakett — brändiraamat, tööprotsessid, tootearendus ja meeskonna tugi",
  'steps'=>"Tutvumine — Kohtume ja räägime plaanist\nLeping — Tingimused ja tasu kirja\nKoht — Ruum, sisustus ja ahi\nKoolitus — Peetri Pizza Akadeemia\nKöögisüsteem — Tahvel, printer, Robinsoni OS\nAvamine — Esimesed tellimused",
  'value'=>"Peetri Pizza frantsiisi suurim väärtus on valmis ärimudel: sina juhid ja kasvatad oma restorani, brändi, tootearenduse, turunduse, koolituse ja süsteemide eest seisab kogenud meeskond. Tule Peetri Pizza edulugu koos meiega edasi kirjutama!",
@@ -111,7 +113,7 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
     if($miss)$o.='<p class="es480-note">Täitmata ja seepärast peidetud: '.$e(implode(', ',$miss)).'. <a href="?v=esitlus&amp;muuda=1">Täida →</a></p>';
     $o.='<article class="es480" aria-label="Esitlus partnerile">';
     // 1-2 hero
-    $o.='<header class="es480-hero"><img class="es480-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><span class="es480-eye">Frantsiis · Robinsoni Restoranid</span>'
+    $o.='<header class="es480-hero"><img class="es480-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><span class="es480-eye">Peetri Pizza · Pappa Pizza · Peetri Pizza GO</span>'
         .'<h2>Ava oma Peetri Pizza</h2>'.($c['tag']!==''?'<p>'.$e($c['tag']).'</p>':'').'</div></header>';
     // 3 numbers: the owner's «Suured numbrid» + (if ticked) 30 days from the kitchens with our tablet
     $nums=pp19480_lines($c['facts'],false);
@@ -126,6 +128,13 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
         foreach(preg_split('/\n{2,}/',trim($c['about']))?:[] as $p)if(trim($p)!=='')$o.='<p>'.nl2br($e(trim($p)),false).'</p>';
         $o.='</section>';
     }
+    // v19.48 owner 18.12 «Добавим еще papa pizza и go»: the three concepts with their logos
+    $cs=pp19480_lines($c['concepts']);
+    if($cs){$o.='<section class="es480-sec"><h3>'.(count($cs)===3?'Kolm kontseptsiooni':'Kontseptsioonid').'</h3><ul class="es480-brands">';
+        foreach($cs as [$a,$b]){$lo=mb_strtolower($a,'UTF-8');$k=str_contains($lo,'pappa')||str_contains($lo,'papa')?'pappa':(preg_match('/\bgo\b/u',$lo)?'go':'peetri');
+            $img=$k==='pappa'?'pappa-logo-v1848.png':'peetri-pizza-logo.png';
+            $o.='<li class="es480-b-'.$k.'"><figure><img src="../assets/'.$img.'" alt="">'.($k==='go'?'<em>GO</em>':'').'</figure><b>'.$e($a).'</b>'.($b!==''?'<small>'.$e($b).'</small>':'').'</li>';}
+        $o.='</ul><p class="es480-more">Rohkem infot: <a href="https://www.frantsiis24.ee" target="_blank" rel="noopener">www.frantsiis24.ee</a></p></section>';}
     // 6 menu strip
     $ph=pp19480_photos();
     if($ph){$o.='<section class="es480-sec"><h3>Menüü</h3><ul class="es480-menu">';

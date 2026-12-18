@@ -14,6 +14,8 @@ Numbered 19.48.0 because 19.47.0 is taken by the open Statistika PR.
 - 3 «Suured numbrid»: 1990 asutatud, 37+ aastat, 102 restorani, 2 mln+ pitsat aastas, 3 kontseptsiooni (editable lines).
   Optional (off by default): orders / pizzas / average check of 30 days from analytics-days of the kitchens with our tablet.
 - 4 «Mida partner saab» and 5 «Kuidas avada»: one line = one point, «Pealkiri — selgitus».
+- «Kolm kontseptsiooni» (owner 18.12 «Добавим еще papa pizza и go»): Peetri Pizza, Pappa Pizza (own logo, red), Peetri Pizza GO
+  (Peetri logo + «GO» badge: no GO logo in the repo), texts from the official page, «Rohkem infot: www.frantsiis24.ee».
 - 6 Menüü strip: up to 8 pizzas with own photo (no examples), Peetri first, «Kogu menüü →».
 - New auth/os-showcase-v19480.php, assets/os-showcase-v19480.css; data private_data/frantsiis-esitlus-v19480.json (0600).
   Changed: omanik.php (require, es-save, view, css), auth/os-franchise-v19280.php (hub box). Test tests/api/v19480.py.
