@@ -1,5 +1,23 @@
 # Changelog
 
+## 19.38.0 — 2026-12-18 (Robinsoni OS → Pitseeriad на телефоне: короткие строки, Lahti/Kinni по часам, быстрые кнопки)
+Owner 18.12 «Раздел pitseriad улучшим» → six ideas → «Все». Base: 19.35.0 (19.36 and 19.37 are taken by open PRs #191/#192/#193; renumber if they merge differently).
+Main kitchen screen untouched. Nothing new is written to peetripizza.ee (same KINNI / Ava / Ooteaeg / switch forms as before).
+- 1: one short row per pizzeria: name left, pill right. «Töötab» is not written; the line under the name only when something needs a look
+  (Tahvel pole võrgus, Printer ei vasta…). Pizzerias without a tablet yet are folded at the bottom: «Alustamata N». 12 pizzerias fit one phone screen.
+- 2: the pill tells the truth by the clock: «Lahti kuni 21:30», «Kinni · avab 10:00», «Kinni · homme 11:00», «Kinni · L 11:00» (grey).
+  Red «KINNI» only when the pizzeria is closed on the site inside its hours. Hours = the site's own hours; with «Pitseeria kodulehel sisse/välja» ON
+  also our Lahtiolekuaeg and «Lõpeta tellimine N min» (they act only then). Unknown hours = plain «Lahti» as before. `auth/os-kohad-v19380.php`.
+- 3: an open pizzeria starts with one block: «Helista köögile», «Pane kinni 30 min / 1 tund / Täna» or «Ava kodulehel», Ooteaeg. Shorter hints.
+  The phone number is no longer on the call button (it is in Seaded → Köögi telefon). «Köök» keeps only the line to the kitchen.
+- 4: Seaded in a pizzeria: «N / 9 lülitit sees» on the fold; switches in two groups «Kodulehele» (6) and «Muu» (3), each with its count.
+  The «Seadistus» block is shown only until setup is done (QR for an offline tablet stays in «Tahvel»).
+- 5: «Lülitid kõrvuti» and «Muudatused» moved below the list of pizzerias.
+- 6: tapping a pizzeria closes the others and brings it to the top; its name stays on top (sticky) while its card is scrolled.
+  Only after a real tap: the 20 s live refresh never moves the page. `assets/os-kohad-v19380.{js,css}` (Pitseeriad only).
+- Tests: new `tests/api/v19380.py` (27 checks incl. iPhone browser check), v1970, v19100, v1847, v19320, v19290, v19210 pass.
+  Known before: `tests/api/v1865.py` fails (settings moved in 19.7). Not checked on a real phone or with real site hours.
+
 ## 19.35.0 — 2026-12-17 (кухня: отключённое на сайте видно — «Kodulehel otsas» наверху Tooted, «N otsas» в меню)
 Owner 17.12: «Проверь все отключённые начинки! И чтобы их было видно!» → picked 2, 3, 4, 5 of the pack («Да»). Base: 19.34.0 (built as 19.32.0, renumbered after 19.32 stop, 19.33 header, 19.34 OS). Main kitchen screen untouched.
 - 2: Tooted → «Kodulehel otsas · klient ei saa tellida» moves to the top of the page and is open (was at the bottom, folded). Red title and left stripe,

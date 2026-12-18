@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.35.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.38.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '551614263d51ded8d9508364ac221405dc949c4317173d0fd79852ea326373ef',
+    'CHANGELOG.md' => '3bfee71a66a19e7273ee5ff69471d7d73e3305c3120bebe6e936f0e98e2b4b41',
     'CLAUDE-HANDOFF.md' => 'a05d881f825deefa507faea4bfb07fdb18c1ff4992f3eac55ff8d029282559ff',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -349,6 +349,8 @@ return [
     'assets/os-icon-192-v1894.png' => 'a40859dda8d48c152ea60acf8be6b4a1f8c1eaec735784f74932a5fa7353b04e',
     'assets/os-icon-512-v1894.png' => '8a1c6655f0933cf3631c22affd958d9d8c4ac23791af3603ed3f6c2a827a509b',
     'assets/os-icon-maskable-512-v1894.png' => '7020b83adc1449e56e2ef917ffd39898a8b66dad791445bbc59cfce1fa7c4f01',
+    'assets/os-kohad-v19380.css' => '49746b50b79bc484bca4930428bd78ecec4ee49fa3dcfe45c659fa2b92f466ba',
+    'assets/os-kohad-v19380.js' => '1b99b8587383d43be599dd91f8e7e6a2f6bbb85e04cb9c145fcc1f6ec92ff48c',
     'assets/os-live-v1894.js' => '4df0d61b97db1367435f756656cdd2d5ab890268b39c737d1223fd8ec5570ad1',
     'assets/os-recipes-v19250.js' => 'b0823b723147777b1a06475b6b2bbd58f5d55af7b1c4d0014299863c2d649e22',
     'assets/os-remote-v1970.js' => '21f368814eb2ad379febed421cb4abf6dc7d587a25b8c5b9fbefd48990419647',
@@ -521,8 +523,9 @@ return [
     'auth/os-courier-v19120.php' => '8e1077b2ea217d5b9182d69e836268f08f8a01ddaa6d93fc3d793336c0e3f56c',
     'auth/os-feed-v1901.php' => 'dbb032293d8ed87405a3c66f664b81536a94beb7af6396022f97c9ad8fa0f0f5',
     'auth/os-franchise-v19280.php' => 'd2533137862a26bdef1c564a2ecd1dbd05fa48f13acdc705669248b39da42cf5',
+    'auth/os-kohad-v19380.php' => '2ff5a85325064815afbdbd03e9c76b047b3a2ad4334416415bc5738f1bb2e3d5',
     'auth/os-log-v19100.php' => '698a690cba35562debbc1b0f73ec373fc0c613eb7f5c2d521d4956b689c305bb',
-    'auth/os-point-v1970.inc.php' => 'd4c851476b0245b9faf19411fcf2f30c2bf1ca018f2eb105d5eb4638364295d6',
+    'auth/os-point-v1970.inc.php' => '8746869f19c55de82609919e0e782d77a4f4d4079f6c5fd3620e64e346374ab8',
     'auth/os-points-v19130.php' => '9aef9dab899bf2d8040bda48a422eb9300d2fba96a0daaf2fc108dd7888050a8',
     'auth/os-recipes-v19250.php' => '2420cc4ea1904d4156ce5fbc990d8b88093a4d0f89f07ca14da1d3518ef6d668',
     'auth/os-remote-v1970.php' => 'a12ef1881b4613214199dc0be38d6778a7b80022798ad78862f0828945caeb9a',
@@ -553,7 +556,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => 'e1e0e83b123ac58b02780fe5e1054159c2a182d5ef62e35bed7a395a11f3ff65',
-    'dashboard.php' => '6b89642b325a5fc858304c591dcafb4897c3cef904d69e8d709fdaefe31c7286',
+    'dashboard.php' => '17560cdd7bf9527435e9fd816ed9e79d1f00d4bb089a36857ce835ffb089b60a',
     'devices-v1795.php' => 'c51fcdbae00239e68a0ffb8780d93baf5c2d06d36613ded93b278f280bcbd9c9',
     'dough.php' => '3e530a216e50a0d8635cb85eb3f32c32310a72a274270a02e7dbce5e4406847d',
     'health-v1795.php' => 'fb437885e50d6f0aa39ac8cf4133795cea7cf99761f9fe5b209427537e54dd31',
@@ -563,7 +566,7 @@ return [
     'juhend.php' => 'a966b3e83754d3c3ccabdd60418843d31f7b64f2a1c0543ca17f680d805f6a3b',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'omanik.php' => '73a118c632dcad49f8498bf934d42b13a91e29f9a239166b7dd2bfb8d4f24814',
+    'omanik.php' => 'e904d70b51032ed2e581b1491221f3b3c433cdadcf4c156c513fc21779c6da98',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'print-agent/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
