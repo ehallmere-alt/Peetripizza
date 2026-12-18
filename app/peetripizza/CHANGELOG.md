@@ -1,23 +1,52 @@
 # Changelog
 
-## 19.38.0 — 2026-12-18 (Robinsoni OS → Pitseeriad на телефоне: короткие строки, Lahti/Kinni по часам, быстрые кнопки)
-Owner 18.12 «Раздел pitseriad улучшим» → six ideas → «Все». Base: 19.35.0 (19.36 and 19.37 are taken by open PRs #191/#192/#193; renumber if they merge differently).
+## 19.39.0 — 2026-12-18 (Robinsoni OS → Pitseeriad на телефоне: короткие строки, Lahti/Kinni по часам, быстрые кнопки)
+Owner 18.12 «Раздел pitseriad улучшим» → six ideas → «Все». Built as 19.38.0 on 19.35.0, renumbered to 19.39.0 after 19.36 (#191), 19.37 (#193) and 19.38 (#194).
 Main kitchen screen untouched. Nothing new is written to peetripizza.ee (same KINNI / Ava / Ooteaeg / switch forms as before).
 - 1: one short row per pizzeria: name left, pill right. «Töötab» is not written; the line under the name only when something needs a look
   (Tahvel pole võrgus, Printer ei vasta…). Pizzerias without a tablet yet are folded at the bottom: «Alustamata N». 12 pizzerias fit one phone screen.
 - 2: the pill tells the truth by the clock: «Lahti kuni 21:30», «Kinni · avab 10:00», «Kinni · homme 11:00», «Kinni · L 11:00» (grey).
   Red «KINNI» only when the pizzeria is closed on the site inside its hours. Hours = the site's own hours; with «Pitseeria kodulehel sisse/välja» ON
-  also our Lahtiolekuaeg and «Lõpeta tellimine N min» (they act only then). Unknown hours = plain «Lahti» as before. `auth/os-kohad-v19380.php`.
+  also our Lahtiolekuaeg and «Lõpeta tellimine N min» (they act only then). Unknown hours = plain «Lahti» as before. `auth/os-kohad-v19390.php`.
 - 3: an open pizzeria starts with one block: «Helista köögile», «Pane kinni 30 min / 1 tund / Täna» or «Ava kodulehel», Ooteaeg. Shorter hints.
   The phone number is no longer on the call button (it is in Seaded → Köögi telefon). «Köök» keeps only the line to the kitchen.
 - 4: Seaded in a pizzeria: «N / 9 lülitit sees» on the fold; switches in two groups «Kodulehele» (6) and «Muu» (3), each with its count.
   The «Seadistus» block is shown only until setup is done (QR for an offline tablet stays in «Tahvel»).
 - 5: «Lülitid kõrvuti» and «Muudatused» moved below the list of pizzerias.
 - 6: tapping a pizzeria closes the others and brings it to the top; its name stays on top (sticky) while its card is scrolled.
-  Only after a real tap: the 20 s live refresh never moves the page. `assets/os-kohad-v19380.{js,css}` (Pitseeriad only).
-- Tests: new `tests/api/v19380.py` (27 checks incl. iPhone browser check), v1970, v19100, v1847, v19320, v19290, v19210 pass.
+  Only after a real tap: the 20 s live refresh never moves the page. `assets/os-kohad-v19390.{js,css}` (Pitseeriad only).
+- Tests: new `tests/api/v19390.py` (27 checks incl. iPhone browser check), v1970, v19100, v1847, v19320, v19290, v19210 pass.
   Known before: `tests/api/v1865.py` fails (settings moved in 19.7). Not checked on a real phone or with real site hours.
 
+## 19.37.0 — 2026-12-18 (Robinsoni OS: Frantsiisitasu и график на телефоне, «Pildista», фото пицц с peetripizza.ee)
+Owner 17.12 «Улучшим» (phone screenshots) → six points → «Делаем все, фото пицц щас возьми с сайта».
+- 1 Frantsiisitasu: one line per pizzeria (name, «5% käibest · käive» small, the fee bold on the right) and one clean «Kokku»
+  line; no more table that broke on the phone. The A4 report keeps its table.
+- 2 «Näidis» is a real badge again: the OS CSS links got a new `?v=` (os-brand, os-franchise, os-stats), the phone kept the old
+  files. Pizzerias with no turnover and no fee: one line «Käivet pole: …».
+- 3 Käive kuude kaupa: narrow 40 px columns in real pixels (scrolls sideways with many months), readable labels,
+  ▲▼% to the month before under every month; the current month is compared with the same days and says «kuni 18.12».
+- 4 Recipe / lesson / offer page on the phone: the title on its own line, small «Prindi» «Muuda» «Pildista» under it.
+- 5 «Pildista» (owner only) on a recipe, lesson and offer: opens the camera, the picture is made smaller in the browser
+  (`assets/os-photo-v19360.js`, max 1400 px) and saved at once (`rc-photo` / `fr-photo`, same storage as the edit form).
+  An own photo takes «Näidis» off. Not a picture → the edit form with the usual error. Juhataja cannot.
+- 6 An example picture says «Näidis · asenda oma fotoga».
+- Example recipes: Margherita, Pepperoni and Kana Pesto now use the brand's own pizza photos from peetripizza.ee
+  (Kana Pesto = «Fitlap Pizza kanaga», 256 px from the site, put on a 900×600 cream background). Existing examples keep
+  the old picture until «Eemalda näidised» → «Lisa näidised» or «Pildista».
+- New: `auth/os-photo-v19360.php`, `assets/os-photo-v19360.{js,css}`. Tests: `tests/api/v19340.py` 65 checks (+17).
+
+## 19.36.0 — 2026-12-18 (Robinsoni OS: «Tõhusus» компактнее и нагляднее)
+Owner 17.12 «Улучшим!» (phone screenshot: 4 lines per pizzeria), «Делаем все» (all 6):
+- (1) One line per pizzeria: place, name, «12,0 h päevas · 3,3 tell./h» under it, «67 €/h» big on the right. The table is gone.
+- (2) A thin bar under the name: € per hour against the best pizzeria (SVG, CSP-safe).
+- (3) «Ise kinni» only where it happened: yellow chip «kinni 1 h 5 min · 2×»; «kuller väljas 20 min» the same way. The explanation line only then.
+- (4) ▲▼ % against the previous period of the same length (pp1861_delta, like the Käive tiles); nothing shown when equal.
+- (5) «Keskmine 52 € tunnis · 2,5 tell.» on top (whole network); pizzerias more than 5 % below it are grey.
+- (6) «h päevas» (working hours / open days) instead of the total hours, so pizzerias that started on different days compare fairly.
+- Files: omanik.php (Tõhusus block), auth/os-tohusus-v19240.php (open days, hpd), new assets/os-tohusus-v19360.css. Kinni panemised unchanged.
+  Nothing new goes to peetripizza.ee. Kitchen untouched.
+- Tests: tests/api/v19240.py updated (24/24), v19130 pass. Phone screenshot checked at 390 px.
 ## 19.35.0 — 2026-12-17 (кухня: отключённое на сайте видно — «Kodulehel otsas» наверху Tooted, «N otsas» в меню)
 Owner 17.12: «Проверь все отключённые начинки! И чтобы их было видно!» → picked 2, 3, 4, 5 of the pack («Да»). Base: 19.34.0 (built as 19.32.0, renumbered after 19.32 stop, 19.33 header, 19.34 OS). Main kitchen screen untouched.
 - 2: Tooted → «Kodulehel otsas · klient ei saa tellida» moves to the top of the page and is open (was at the bottom, folded). Red title and left stripe,

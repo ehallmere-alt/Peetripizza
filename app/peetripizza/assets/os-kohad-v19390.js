@@ -1,4 +1,4 @@
-/* Peetri Pizza v19.38 — Robinsoni OS → Pitseeriad (6): one pizzeria open at a time. Tapping a pizzeria closes the
+/* Peetri Pizza v19.39 — Robinsoni OS → Pitseeriad (6): one pizzeria open at a time. Tapping a pizzeria closes the
    others and brings its name to the top of the screen. Only after a real tap: the 20 s live refresh (os-live-v1894.js)
    keeps folds open and must not move the page. No animation. */
 (()=>{'use strict';

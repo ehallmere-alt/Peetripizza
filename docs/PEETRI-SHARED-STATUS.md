@@ -18,7 +18,7 @@
 - Карточки и чек: полный номер YYMMDD-N, телефон и адрес курьерских (только залогиненной кухне), «+ X» / «+ 2x X» / «− X», KASTMED и JOOGID, RULL/TASKU/PASTA; чек POS-58 с − / +.
 - Печать: Windows-агент на кухонном ПК (Kolde: агент жив, тестовый чек вышел 15.12), Chrome-станция как запасной путь, автопечать при Võta vastu.
 - Taigna tellimine (пн/ср/пт, до 15:05), Boonused QR, Tooted с сайта, Statistika (Täna/Eile/See kuu/Eelmine kuu, отзывы), Seaded, Halduskeskus.
-- Robinsoni OS (`/peetripizza/os/`): Täna, Aruanne, Tooted, Tainas, Pitseeriad с управлением точкой (с 19.38: короткие строки, Lahti/Kinni по часам, быстрые кнопки), страница пиццерии, Seaded, Bränd, Video; Juhataja; данные от планшетов и с сайта без планшета.
+- Robinsoni OS (`/peetripizza/os/`): Täna, Aruanne, Tooted, Tainas, Pitseeriad с управлением точкой (с 19.39: короткие строки, Lahti/Kinni по часам, быстрые кнопки), страница пиццерии, Seaded, Bränd, Video; Juhataja; данные от планшетов и с сайта без планшета.
 - Бренды Peetri Pizza и Pappa Pizza по точке.
 
 ## Запись на сайт peetripizza.ee

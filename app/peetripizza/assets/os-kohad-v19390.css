@@ -1,4 +1,4 @@
-/* 19.38 Robinsoni OS → Pitseeriad on the phone (owner 18.12 «Раздел pitseriad улучшим», «Все»). No animation. */
+/* 19.39 Robinsoni OS → Pitseeriad on the phone (owner 18.12 «Раздел pitseriad улучшим», «Все»). No animation. */
 /* (1) one short row per pizzeria: name left, Lahti/Kinni right; the status line only when something needs a look */
 html .os93 .r21 details.k70>summary{grid-template-columns:minmax(0,1fr) auto 18px;grid-template-areas:"nm site ch" "st st ch";gap:2px 10px;padding:11px 0}
 html .os93 .r21 details.k70>summary .site70{justify-self:end;margin:0}

@@ -1,4 +1,4 @@
-# 19.38: Robinsoni OS → Pitseeriad on the phone (owner 18.12 «Раздел pitseriad улучшим», «Все»).
+# 19.39: Robinsoni OS → Pitseeriad on the phone (owner 18.12 «Раздел pitseriad улучшим», «Все»).
 # (1) short rows, «Töötab» not written, not-started pizzerias folded at the bottom; (2) Lahti/Kinni by the clock;
 # (3) call + KINNI/Ava + Ooteaeg together first; (4) Seaded switches in two groups, setup block hidden when done;
 # (5) Lülitid kõrvuti + Muudatused after the list; (6) one pizzeria open at a time, its name sticks on top.
@@ -31,13 +31,13 @@ csrf=lambda html:re.search(r'name="csrf" value="([^"]+)"',html).group(1)
 # (2) the clock, without a server
 php=r'''
 const PP1861_WD=[1=>"E",2=>"T",3=>"K",4=>"N",5=>"R",6=>"L",7=>"P"];
-require $argv[1]."/auth/schedule-v1898.php";require $argv[1]."/auth/os-kohad-v19380.php";
+require $argv[1]."/auth/schedule-v1898.php";require $argv[1]."/auth/os-kohad-v19390.php";
 $tz=new DateTimeZone("Europe/Tallinn");
 $h=[["days"=>[1,2,3,4,5],"mode"=>"range","fromHour"=>10,"toHour"=>22],["days"=>[6],"mode"=>"range","fromHour"=>11,"toHour"=>2],["days"=>[7],"mode"=>"closed"]];
 $o=[];
 foreach([["2026-12-18 01:58",[],0,30],["2026-12-18 12:00",[],0,30],["2026-12-18 12:00",[],1,30],["2026-12-18 21:45",[],1,30],["2026-12-19 23:30",[],1,30],["2026-12-20 01:45",[],1,30],["2026-12-18 12:00",[5=>["f"=>"14:00","t"=>"20:00"]],1,0],["2026-12-18 12:00",[5=>["k"=>1]],1,0],["2026-12-18 12:00",[5=>["k"=>1]],0,0]] as [$s,$own,$use,$stop]){
- $r=pp19380_now($h,$own,(bool)$use,$stop,new DateTimeImmutable($s,$tz));$o[]=$r?pp19380_text($r):null;}
-$o[]=pp19380_now([],[],false,0,new DateTimeImmutable("now",$tz));
+ $r=pp19390_now($h,$own,(bool)$use,$stop,new DateTimeImmutable($s,$tz));$o[]=$r?pp19390_text($r):null;}
+$o[]=pp19390_now([],[],false,0,new DateTimeImmutable("now",$tz));
 echo json_encode($o,JSON_UNESCAPED_UNICODE);
 '''
 out=subprocess.run(['php','-r',php,WEB],capture_output=True,text=True)
@@ -59,12 +59,12 @@ allday=[{'days':[1,2,3,4,5,6,7],'mode':'range','fromHour':0,'toHour':24}]
 shut=[{'days':[1,2,3,4,5,6,7],'mode':'closed'}]
 rows={'47':{'wait':20,'closed':False,'hours':allday,'phone':'+372 5555 5555'},'65':{'wait':30,'closed':True,'hours':allday,'phone':''},'50':{'wait':20,'closed':True,'hours':shut,'phone':''},'88':{'wait':20,'closed':False,'hours':allday,'phone':''}}
 json.dump({'at':now+3600,'rows':rows},open(PD+'/owner-site-v1847.json','w'))
-for i in (47,65,50):json.dump({'dev1':{'seen':now-20,'mode':'live','live_at':now-30,'version':'19.38.0'}},open(PD+'/heartbeat-%d.json'%i,'w'))
+for i in (47,65,50):json.dump({'dev1':{'seen':now-20,'mode':'live','live_at':now-30,'version':'19.39.0'}},open(PD+'/heartbeat-%d.json'%i,'w'))
 for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
 o={};c,html,_=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
 c,html,_=req(o,'os/?v=kohad&open=47')
 check('Pitseeriad opens',c==200 and 'id="k47"' in html,c)
-check('page loads the 19.38 css + js',re.search(r'assets/os-kohad-v19380\.css\?v=19\.38\.0',html) and re.search(r'assets/os-kohad-v19380\.js\?v=19\.38\.0',html),'assets')
+check('page loads the 19.39 css + js',re.search(r'assets/os-kohad-v19390\.css\?v=19\.39\.0',html) and re.search(r'assets/os-kohad-v19390\.js\?v=19\.39\.0',html),'assets')
 def summ(id):
     m=re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%id,html,re.S);return m.group(1) if m else ''
 check('(1) «Töötab» is not written on a working pizzeria','Töötab' not in summ(47) and 'class="st93"' not in summ(47),summ(47)[:300])
