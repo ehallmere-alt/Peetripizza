@@ -239,12 +239,12 @@ function pp19280_tasks(array $c): array {
     if(!pp19280_mine_ok('brand',$m))$t[]=['?v=brand#kinnitus','Kinnita brand book'];
     if($c['rc']&&!pp19280_mine_ok('retseptid',$m))$t[]=['?v=retseptid#kinnitus','Kinnita retseptid'];
     $done=pp19280_done();$open=0;
-    foreach(pp19280_all('koolitus') as $lid=>$l){$has=false;foreach($done[$lid]??[] as $r)if(in_array($r['p'],array_map('intval',$c['ids']),true)){$has=true;break;}if(!$has)$open++;}
+    foreach(pp19280_all('koolitus') as $lid=>$l){if(!empty($l['demo']))continue; /* v19.43 (4): examples are no task */ $has=false;foreach($done[$lid]??[] as $r)if(in_array($r['p'],array_map('intval',$c['ids']),true)){$has=true;break;}if(!$has)$open++;}
     if($open)$t[]=['?v=fr&s=koolitus',$open.' '.($open===1?'õppetund':'õppetundi').' ilma läbinuteta'];
-    foreach(pp19280_visible('lepingud',pp19280_all('lepingud'),false,$c['ids'],$c['today']) as $r){
+    foreach(pp19280_visible('lepingud',pp19280_all('lepingud'),false,$c['ids'],$c['today']) as $r){if(!empty($r['demo']))continue;
         $d=pp19280_days($r['end'],$c['today']);if($d===null||$d>PP19280_SOON)continue;
         $t[]=['?v=fr&s=lepingud',($c['nameOf'])($r['pid']).': leping '.($d<0?'on lõppenud':($d===0?'lõpeb täna':'lõpeb '.$d.' päeva pärast'))];}
-    $of=count(pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$c['ids'],$c['today']));
+    $of=count(array_filter(pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$c['ids'],$c['today']),static fn($r)=>empty($r['demo'])));
     if($of)$t[]=['?v=fr&s=pakkumised',$of.' '.($of===1?'kehtiv pakkumine':'kehtivat pakkumist')];
     return $t;
 }
@@ -272,6 +272,7 @@ function pp19280_hub(array $c): string {
     $o.='<ul class="fr280-tiles">';
     foreach($tiles as [$k,$href,$title,$sub,$warn])$o.='<li><a href="'.$e($href).'" class="t-'.$k.'"><i aria-hidden="true">'.PP19280_ICONS[$k].'</i><b>'.$e($title).'</b><small'.($warn?' class="warn"':'').'>'.$e($sub).'</small></a></li>';
     $o.='</ul>';
+    if($boss&&function_exists('pp19430_ready'))$o.=pp19430_ready($c); // v19.43 (5): «Valmis 6.01?»
     if($boss)$o.=pp19280_demo_box($c['csrf']); // v19.29
     return $o.'</section>';
 }

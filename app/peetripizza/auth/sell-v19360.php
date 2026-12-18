@@ -55,7 +55,7 @@ function pp19360_list_html(array $ids,callable $nameOf,callable $brandChip): str
     $all=pp19360_all();
     $h='<section class="panel wide sell36" id="muuk36"><header><h2>Mida pitseeria müüb</h2><p>Mida pitseeria ei müü, seda köök Tootes ei näe ja klient kodulehel tellida ei saa (kui „Otsas kodulehele” on sees).</p></header><ul class="sl36">';
     foreach($ids as $id){$id=(int)$id;$r=$all[(string)$id]??[];$n=count(pp19360_ids($r['toppings']??null))+count(pp19360_ids($r['products']??null));
-        $h.='<li><a href="?v=muuk&amp;id='.$id.'"><span class="n">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></span><span class="c">'.($n?'ei müü '.$n:'müüb kõike').'</span><span class="go">Muuda →</span></a></li>';}
+        $h.='<li><a href="?v=muuk&amp;id='.$id.'"><span class="n">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></span><span class="c'.($n?' no':'').'">'.($n?'ei müü '.$n:'müüb kõike').'</span><span class="go">Muuda →</span></a></li>';}
     return $h.'</ul></section>';
 }
 

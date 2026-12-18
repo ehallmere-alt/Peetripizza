@@ -155,10 +155,11 @@ function pp19320_aruanne_html(array $c): string {
     if($c['boss']){
         $tu=[];foreach($c['perPt'] as $id=>[$x])$tu[(int)$id]=(int)$x['m'];
         $fees=pp19320_fees($tu,$c['from'],$c['to'],in_array($c['pk'],['kuu','eelmine'],true));
-        if($fees){$miss=count(array_filter($fees,static fn($f)=>$f['cents']===null));
+        $notes=function_exists('pp19430_fee_notes')?pp19430_fee_notes($tu,$fees,$c['from'],$c['to'],$nameOf):''; // v19.43 (3)
+        if($fees||$notes){$miss=count(array_filter($fees,static fn($f)=>$f['cents']===null));
             $o.='<section class="panel wide fee320" id="tasu320"><header><h2>'.pp1895_ico('table').'Frantsiisitasu</h2><p>'.$e($c['plabel']).'. Lepingu tasu järgi.</p></header>'
-              .pp19320_fees_table($fees,$nameOf)
-              .($miss?'<p class="hint">Summa tuleb, kui lepingu „Tasu” on nt „5% käibest” või „300 € kuus”.</p>':'')
+              .($fees?pp19320_fees_table($fees,$nameOf):'')
+              .($notes!==''?$notes:($miss?'<p class="hint">Summa tuleb, kui lepingu „Tasu” on nt „5% käibest” või „300 € kuus”.</p>':''))
               .'<p class="more21"><a href="?v=fr&amp;s=lepingud">Lepingud →</a></p></section>';}
     }
     $M=pp19320_months($c['pts'],$c['now']);
