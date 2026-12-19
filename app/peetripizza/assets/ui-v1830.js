@@ -70,8 +70,10 @@
    put(line,'pp1830-sizes',html);
    card.classList.toggle('pp1830-has-sizes',!!html);
    // v19.25 owner 17.12 (point 5): with 1–2 pizzas the chip repeats the list under it, so it is hidden (kept in the DOM); 3+ shows it
-   {const ch=line.querySelector(':scope>.pp1830-sizes');let total=0;if(ch)for(const b of ch.querySelectorAll(':scope>span:not(.pp1830-extra)>b'))total+=Number(b.textContent)||0;
-    card.classList.toggle('pp19250-few',total>0&&total<3);}
+   // v19.54 (owner 18.12 «Все», item 5): «1 Pere Õ · 1 Gluteenivaba · 1 RULL» over three 1× lines repeated them too — hidden as well;
+   // with a 2× or 3× line (or 4+ items) the chip still shows, it says what the list does not
+   {const ch=line.querySelector(':scope>.pp1830-sizes');let total=0,ones=true;if(ch)for(const b of ch.querySelectorAll(':scope>span:not(.pp1830-extra)>b')){const n=Number(b.textContent)||0;total+=n;if(n!==1)ones=false;}
+    card.classList.toggle('pp19250-few',total>0&&(total<3||(total===3&&ones)));}
    // boxes row hidden when it says exactly the same as the size chip (no branded boxes, not dine-in)
    const boxRow=card.querySelector(done?'.pp1748-boxes':'.pp177-boxes:not(.pp177-dinein)');
    let same=false;

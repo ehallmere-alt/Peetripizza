@@ -1,0 +1,7 @@
+/* 19.54 (owner 18.12 «Все», item 4): narrow phones (360–420 px, most Android phones) — the Boonused star stood on the Ooteaeg «−».
+   Only sizes change: −/+ a bit narrower, the OFFLINE/LIVE button a bit tighter. Nothing hidden, Ooteaeg untouched in function. */
+@media(max-width:420px){
+ html body .topbar .top-right #pp1754-wminus#pp1754-wminus,html body .topbar .top-right #pp1754-wplus#pp1754-wplus{width:38px!important;min-width:38px!important;padding-left:0!important;padding-right:0!important}
+ html body .topbar .top-right #pp172-mode{padding-left:2px!important;padding-right:2px!important}
+ html body .topbar .top-right #pp172-mode#pp172-mode#pp172-mode button{padding-left:9px!important;padding-right:9px!important;letter-spacing:.02em!important}
+}
