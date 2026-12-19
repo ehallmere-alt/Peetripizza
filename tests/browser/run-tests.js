@@ -9,10 +9,14 @@ const results=[];
 const ONLY=process.env.ONLY?new RegExp(process.env.ONLY):null;
 // Every test starts from an empty server state (fake-session.php wipes private_data/).
 async function resetServer(){const r=await fetch(BASE+'dashboard.php?__pp_test_reset=1');if(!r.ok||!/reset/.test(await r.text()))throw new Error('server reset failed (is serve.sh running?)')}
-async function test(name,fn){if(ONLY&&!ONLY.test(name))return;const t0=Date.now();try{await resetServer();await fn();results.push({name,ok:true,ms:Date.now()-t0});console.log('PASS',name)}catch(e){results.push({name,ok:false,err:e.message});console.log('FAIL',name,'—',e.message)}}
+// 19.65: a failed test used to leave its browser context open (ctx.close() sits after the asserts), so the full run
+// piled up contexts and Chromium died around the 80th test. Now every context a test opened is closed in finally,
+// and a crashed browser is started again so the rest of the run still means something.
+const OPEN=new Set();let browser=null;
+async function test(name,fn){if(ONLY&&!ONLY.test(name))return;const t0=Date.now();if(!browser||!browser.isConnected())browser=await chromium.launch();try{await resetServer();await fn();results.push({name,ok:true,ms:Date.now()-t0});console.log('PASS',name)}catch(e){results.push({name,ok:false,err:e.message});console.log('FAIL',name,'—',e.message)}finally{for(const c of OPEN){try{await c.close()}catch(_){}}OPEN.clear()}}
 function assert(c,m){if(!c)throw new Error(m)}
 async function page(browser,opts={}){
- const ctx=await browser.newContext({viewport:opts.viewport||{width:1180,height:820}});
+ const ctx=await browser.newContext({viewport:opts.viewport||{width:1180,height:820}});OPEN.add(ctx);ctx.on('close',()=>OPEN.delete(ctx));
  const p=await ctx.newPage();p.errors=[];
  p.on('pageerror',e=>p.errors.push('pageerror: '+e.message));
  p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource: the server responded with a status of (401|500)/.test(m.text()))p.errors.push('console: '+m.text())});
@@ -31,7 +35,7 @@ const now=Date.now();
 const liveOrder=(i,st)=>({id:'live-'+i.toString(16).padStart(24,'0'),number:String(500+i),status:st,items:[['Margherita pizza',1],['Vesi',2]],amount:12.5,created:now-60000*i,minutes:20,deadline:now-60000*i+1200000,deadlineSource:'official',serving:'takeAway',payment:'Kaart',customerName:'Klient '+i});
 
 (async()=>{
-const browser=await chromium.launch();
+browser=await chromium.launch();
 const url=BASE+'dashboard.php';
 
 await test('18.28 workstation setup, routed test ticket and location isolation', async()=>{
@@ -269,6 +273,12 @@ await test('v19.64: header dot green only when LIVE is connected; Seaded LIVE sw
  s=await st();assert(s.mode==='demo'&&s.sw===false&&s.dot==='bad','LIVE off wrong: '+JSON.stringify(s));
  await p.setViewportSize({width:390,height:844});await p.evaluate(()=>document.querySelector('#drawer [data-page="orders"]')?.click());await p.waitForTimeout(500);
  assert(await visible(p,'#pp1964-dot'),'dot hidden on the phone');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v19.65: kitchen menu no longer says «ei muuda päris tellimusi» (statuses do reach the site); brand line stays',async()=>{
+ const p=await page(browser);await p.goto(url);await p.waitForTimeout(1200);
+ const t=await p.evaluate(()=>document.querySelector('#drawer .drawer-bottom')?.textContent||'');
+ assert(/PIZZA/.test(t),'brand line missing: '+t);assert(!/ei muuda päris|Demokeskkond/.test(t),'false demo line still there: '+t);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 

@@ -533,11 +533,7 @@ try {
         ]);
 
         if (is_string($entry)) {
-            @file_put_contents(
-                $log,$entry.PHP_EOL,
-                FILE_APPEND|LOCK_EX
-            );
-            @chmod($log,0600);
+            pp_log_append($log,$entry); // v19.65: newest 2000 lines
         }
 
         respond68(200,[

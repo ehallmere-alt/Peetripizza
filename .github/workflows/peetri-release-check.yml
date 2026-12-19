@@ -8,7 +8,9 @@ on:
       - 'patches/**'
       - '.github/workflows/peetri-release-check.yml'
       - 'tests/api/**'
+      - 'tests/run-all.sh'
       - 'tools/version-guard.py'
+      - 'tools/os-css-bundle.py'
   push:
     branches: [main]
     paths:
@@ -49,6 +51,39 @@ jobs:
             echo "Nothing to compare (manual run)"; exit 0
           fi
           python3 tools/version-guard.py "$BASE" HEAD
+
+  pr-guard:
+    # 19.65: app code must reach main only through a pull request. A GitHub "require PR" rule would also stop
+    # ssh-patch.yml (the bot commits the patch to main), so instead this job goes red on a direct push to main
+    # that changes app/peetripizza/ (the bot's own patch commits change only patches/).
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 50
+      - name: Every app commit on main came from a pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then RANGE=HEAD~1..HEAD; else git fetch --no-tags --depth=50 origin "$BEFORE" || true; RANGE="$BEFORE..HEAD"; fi
+          bad=0
+          for c in $(git rev-list "$RANGE" -- app/peetripizza); do
+            n=$(gh api "repos/$REPO/commits/$c/pulls" --jq 'map(select(.merged_at != null)) | length' || echo 0)
+            if [ "$n" = "0" ]; then echo "::error::$c changed app/peetripizza/ directly on main, without a pull request: $(git log -1 --format=%s "$c")"; bad=1; fi
+          done
+          [ "$bad" = 0 ] && echo "OK: app changes on main came through pull requests."
+          exit "$bad"
 
   release-check:
     runs-on: ubuntu-latest
@@ -109,6 +144,9 @@ jobs:
               raise SystemExit(1)
           PY
 
+      - name: Robinsoni OS CSS bundles match their sources (19.65)
+        run: python3 tools/os-css-bundle.py --check app/peetripizza
+
       - name: Run isolated API regression suites (mock upstream only)
         shell: bash
         run: |
@@ -128,3 +166,20 @@ jobs:
           python3 tests/api/v1845.py
           python3 tests/api/v1846.py
           python3 tests/api/v1847.py
+
+  api-all:
+    # 19.65: every API suite (tests/run-all.sh api), each on its own clean copy, mock peetripizza.ee only.
+    # Before 19.65 GitHub ran only 5 of ~40 suites, so a broken older feature could merge green.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: All API suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -m | grep -qi '^curl$'
+          bash tests/run-all.sh api

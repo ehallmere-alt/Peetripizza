@@ -39,8 +39,8 @@ c,h=req(o,'os/');check('owner: no juhataja logo','pp19480-oslogo' not in h)
 # 6 Juhataja
 def mgr(pw):
     m={};c,h=req(m,'os/');req(m,'os/',{'csrf':csrf(h),'action':'owner-login','password':pw});return req(m,'os/')[1]
-h=mgr('juhataja-peeter-1');check('Peetri juhataja: Peetri logo','class="pp19480-oslogo" src="../assets/peetri-logo-square-v185.png" alt="Peetri Pizza"' in h and 'logo-v19480.css' in h,h[:200])
-h=mgr('juhataja-mari-1');check('Pappa juhataja: Pappa logo, never green','class="pp19480-oslogo" src="../assets/pappa-logo-96-v1848.png" alt="Pappa Pizza"' in h and 'peetri-logo-square' not in h)
+h=mgr('juhataja-peeter-1');check('Peetri juhataja: Peetri logo',('class="pp19480-oslogo" src="../assets/peetri-logo-square-v185.png"' in h or '<span class="h58-logo"><img src="../assets/peetri-logo-square-v185.png"' in h) and 'logo-v19480.css' in h,h[:200]) # 19.65: header of 19.59
+h=mgr('juhataja-mari-1');check('Pappa juhataja: Pappa logo, never green',('class="pp19480-oslogo" src="../assets/pappa-logo-96-v1848.png"' in h or '<span class="h58-logo"><img src="../assets/pappa-logo-96-v1848.png"' in h) and 'peetri-logo-square' not in h)
 h=mgr('juhataja-kaks-1');check('two brands: no logo','pp19480-oslogo' not in h and 'Robinsoni OS' in h)
 # 4 tracking (no login)
 c,h=req({},'tracking.php');check('tracking: logo instead of words',c==200 and 'pp19480-track' in h and '<strong>Peetri Pizza</strong>' not in h,c)

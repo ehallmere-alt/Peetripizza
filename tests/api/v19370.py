@@ -3,6 +3,13 @@
 # «Kes kui palju tellis» styles in a new file (phones cached old os-v1923.css).
 # Local files only, mock site. Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime
+
+def os_css(html,name):  # 19.65: always-on OS stylesheets live in os-base-*-v19650.css (tools/os-css-bundle.py)
+    import pathlib
+    if name in html: return True
+    a=pathlib.Path(__file__).resolve().parents[2]/'app/peetripizza/assets'
+    return any(b in html and ('/* == '+name+' == */') in (a/b).read_text(encoding='utf-8') for b in ('os-base-a-v19650.css','os-base-b-v19650.css'))
+
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -53,7 +60,7 @@ if early:check('(3) before 15:05 on an order day: grey «Täna kuni 15:05 · tel
 else:check('(3) after the cut-off: red «2 tellimata»','class="miss37">2 tellimata</b>' in t and 'wait37' not in t,t[:500])
 check('(5) plain words in Viimased tellimused','1 gluteenivaba 30 cm · 1 külmutatud' in t and 'gluteenivaba30' not in t and 'kylmutatud' not in t,t)
 check('(5) plain words in Kes kui palju tellis','10 vanni · 1 gluteenivaba 30 cm · 1 külmutatud' in k and 'kylmutatud' not in k,k)
-check('(1) new stylesheet and fresh ?v= for os-v1923.css','os-dough-v19370.css?v=19.40.0' in html and 'os-v1923.css?v=19.40.0' in html and 'os-v1923.css?v=19.4.0' not in html)
+check('(1) new stylesheet and fresh ?v= for os-v1923.css',os_css(html,'os-dough-v19370.css') and os_css(html,'os-v1923.css') and 'os-v1923.css?v=19.4.0' not in html)
 css=open(WEB+'/assets/os-dough-v19370.css',encoding='utf-8').read()
 check('(1)(2) CSS: list without bullets/underline, no glued «−» on the title','ul.dq41l>li{list-style:none' in css and 'text-decoration:none' in css and '#tainas81>summary h2::after{content:none' in css)
 check('no customer data on the page','customerPhone' not in html and 'customerAddress' not in html)

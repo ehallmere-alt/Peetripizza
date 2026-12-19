@@ -29,7 +29,14 @@ csrf=lambda html:re.search(r'name="csrf" value="([^"]+)"',html).group(1)
 def mode(m):open(A+'/mode.txt','w').write(m)
 def feed():return subprocess.run(['php',WEB+'/tools/os-feed.php'],capture_output=True,text=True,timeout=60)
 def days():
-    j=json.load(open(PD+'/analytics-days-65.json'))['days'];return j[max(j)] if j else {}
+    # 19.65: the mock orders are 5 and 15 min old, so just after midnight (Tallinn) they fall on two days: add the days up
+    j=json.load(open(PD+'/analytics-days-65.json'))['days']
+    if not j:return {}
+    o={'n':0,'m':0,'p':0,'z':{}}
+    for d in j.values():
+        for k in ('n','m','p'):o[k]+=d.get(k,0)
+        for k,v in (d.get('z') or {}).items():o['z'][k]=o['z'].get(k,0)+v
+    return o
 for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
 mode('ok')
 # 1. kitchen login + one LIVE read -> the login it uses is kept for Robinsoni OS
@@ -60,7 +67,7 @@ check('tablet sync still accepted',c==200 and json.loads(txt)['ok'],(c,txt[:200]
 d=days()
 check('same orders from tablet + server = counted once',d.get('n')==2 and d.get('m')==3790,d)
 c,txt=req(k,'api/kitchen-analytics.php?period=today');j=json.loads(txt)
-check('kitchen Statistika answer unchanged in shape',c==200 and j['ok'] and j['report']['orders']==2 and len(j['hours'])==24,txt[:200])
+check('kitchen Statistika answer unchanged in shape',c==200 and j['ok'] and j['report']['orders']==(lambda j:j[max(j)].get('n') if j else 0)(json.load(open(PD+'/analytics-days-65.json'))['days']) and len(j['hours'])==24,txt[:200])
 # 4. tablet LIVE fresh -> the server does not read in addition
 now=int(time.time())
 json.dump({'dev1':{'seen':now,'mode':'live','live_at':now,'version':'19.1.0'}},open(PD+'/heartbeat-65.json','w'))

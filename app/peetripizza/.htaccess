@@ -15,7 +15,7 @@ Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>
 
 # Deny direct HTTP access to local state/temporary files (PHP filesystem access is unaffected).
-<FilesMatch "(?i)\.(?:json|lock|tmp|bak|log|sql|ini|env)$">
+<FilesMatch "(?i)\.(?:json|jsonl|lock|tmp|bak|log|sql|ini|env)$">
 Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>

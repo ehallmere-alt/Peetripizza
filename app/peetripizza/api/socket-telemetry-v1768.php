@@ -43,8 +43,7 @@ $entry=json_encode([
 ],JSON_UNESCAPED_UNICODE);
 if(is_string($entry)){
     $log=dirname(__DIR__).'/private_data/socket-events-v1768.jsonl';
-    @file_put_contents($log,$entry.PHP_EOL,FILE_APPEND|LOCK_EX);
-    @chmod($log,0600);
+    pp_log_append($log,$entry); // v19.65: newest 2000 lines
 }
 
 echo '{"ok":true}';
