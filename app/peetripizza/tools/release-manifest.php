@@ -2,7 +2,7 @@
 /** Auto-generated 19.60.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '0e66df69e363f0e1973fa135044cd8dd586e23ed6c6c851b99e63318bb5905a8',
+    'CHANGELOG.md' => 'd93b24cb6b680cace14f3f266cc494d4f25f7c4126cefc929ef5e7d26f676f55',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
