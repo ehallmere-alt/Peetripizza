@@ -427,7 +427,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=18.94.0" defer></script
 <?php if($owner): // v19.43: checked before 6.01 — phone width, folds, Frantsiisitasu, «Valmis 6.01?» ?><link rel="stylesheet" href="../assets/os-fix-v19430.css?v=19.43.0"><?php endif; ?>
 <?php if($mgr): // v19.48: brand logo for Juhataja ?><link rel="stylesheet" href="../assets/logo-v19480.css?v=19.48.0"><?php endif; ?>
 <?php if($owner): // v19.54: same short menu on the computer as on the phone (Veel) ?><link rel="stylesheet" href="../assets/os-tabs-v19540.css?v=19.54.0"><?php endif; ?>
-<?php if($owner): // v19.57 owner 18.12 «админка ровно, кликабельно, на миллион»: 44 px taps, no slide-in, Aruanne short, phone cards ?><link rel="stylesheet" href="../assets/os-million-v19570.css?v=19.57.0"><script src="../assets/os-million-v19570.js?v=19.57.0" defer></script><?php endif; ?>
+<?php if($owner): // v19.57 owner 18.12 «админка ровно, кликабельно, на миллион»: 44 px taps, no slide-in, Aruanne short, phone cards ?><link rel="stylesheet" href="../assets/os-million-v19570.css?v=19.57.1"><script src="../assets/os-million-v19570.js?v=19.57.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93 v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">

@@ -110,3 +110,22 @@ html body.os93 .k93sum a.tv44{display:inline-flex;align-items:center;gap:6px;min
   html body.os93 .sc19100 td.y19100 .sr{background:#e3f4ea;color:#17603d}
   html body.os93 .sc19100 td.n19100 .sr{background:#f0f2f1;color:#5b6a61}
 }
+
+/* ---------- 19.57.1 owner 19.12 «Seaded практически не видно» ---------- */
+/* Pitseeriad → a pizzeria → «Seaded»: a real row you can see is a button: dark title, count chip, chevron */
+html body.os93 .k93 details.set70>summary{position:relative;align-items:center!important;gap:10px;min-height:52px;padding:4px 40px 4px 0;box-sizing:border-box}
+html body.os93 .k93 details.set70>summary h3{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;color:#13241b!important;font-weight:700}
+html body.os93 .k93 details.set70>summary span{font-size:13px!important;font-weight:600;color:#17603d!important;background:#e3f4ea;border-radius:999px;padding:3px 10px}
+/* «Seadmed» and «Saada seadistuse QR»: the same chevron, the whole line taps */
+html body.os93 .k93 .b70 details.t93>summary,
+html body.os93 .k93 .b70 details.qr70>summary{position:relative;display:flex!important;align-items:center;width:100%;min-height:48px;padding-right:40px;box-sizing:border-box;list-style:none}
+html body.os93 .k93 .b70 details.t93>summary::-webkit-details-marker,
+html body.os93 .k93 .b70 details.qr70>summary::-webkit-details-marker{display:none}
+html body.os93 .k93 details.set70>summary::after,
+html body.os93 .k93 .b70 details.t93>summary::after,
+html body.os93 .k93 .b70 details.qr70>summary::after{content:"";position:absolute;right:12px;top:50%;width:9px;height:9px;border-right:2px solid #5b6a61;border-bottom:2px solid #5b6a61;transform:translateY(-70%) rotate(45deg)}
+html body.os93 .k93 details.set70[open]>summary::after,
+html body.os93 .k93 .b70 details.t93[open]>summary::after,
+html body.os93 .k93 .b70 details.qr70[open]>summary::after{transform:translateY(-25%) rotate(-135deg)}
+/* the open pizzeria's name stays on top: a clear edge, so text going under it does not look cut */
+html body.os93 .r21 details.k70[open]>summary{box-shadow:0 1px 0 #e3e9e5,0 8px 12px -10px rgba(8,38,25,.35)!important}

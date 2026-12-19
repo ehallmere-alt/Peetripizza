@@ -33,7 +33,7 @@ o={};c,h=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','passwo
 # every owner page loads the new layer
 for v in ['punktid','aruanne','kohad','pitseeriad','tooted']:
     c,h=req(o,'os/?v='+v)
-    check(v+': opens, 19.57 css + js linked',c==200 and not bad(h) and 'os-million-v19570.css?v=19.57.0' in h and 'os-million-v19570.js?v=19.57.0' in h,c)
+    check(v+': opens, 19.57 css + js linked',c==200 and not bad(h) and 'os-million-v19570.css?v=19.57.1' in h and 'os-million-v19570.js?v=19.57.0' in h,c)
 # (2) Täna: the chart says what it counts
 c,h=req(o,'os/')
 check('(2) Täna chart caption','<figcaption><span>Tellimused päeva jooksul</span>' in h)
@@ -53,6 +53,10 @@ check('(3) Boonused still there (inside the fold)','id="boonused410"' in fold)
 c,h=req(o,'os/?v=kohad')
 check('(4) Lülitid kõrvuti cells carry their label',c==200 and h.count('<td data-l="')>=2 and 'id="lulitid"' in h,'')
 check('(4) Tervis link kept','class="tv44" href="?v=tervis"' in h)
+# 19.57.1 owner 19.12 «Seaded практически не видно»: Seaded / Seadmed rows show a chevron
+css=open(WEB+'/assets/os-million-v19570.css',encoding='utf-8').read()
+check('(19.57.1) chevron on Seaded, Seadmed and QR rows','details.set70>summary::after' in css and 'details.t93>summary::after' in css and 'details.qr70>summary::after' in css)
+check('(19.57.1) Seaded row on the pizzeria','class="b70 set70 set' in h)
 # (6) Halduskeskus (kitchen side)
 src=open(WEB+'/settings-pro-v1795.php',encoding='utf-8').read()
 check('(6) Halduskeskus: new layer, no intro line, short empty text','admin-million-v19570.css?v=19.57.0' in src and 'class="intro"' not in src and 'Teateid pole.' in src)
