@@ -6,7 +6,7 @@
  const main=document.querySelector('main');const badge=document.getElementById('os94-live');
  if(!main||!badge||!window.fetch||!window.DOMParser||document.body.classList.contains('locked'))return;
  const EVERY=20000;let busy=false,last=Date.now(),okAt=Date.now();
- // v19.58: the one-line header (data-st) says «2/2 töötab · 10:11» — no seconds; € today and the bell follow every refresh
+ // v19.59: the one-line header (data-st) says «2/2 töötab · 10:11» — no seconds; € today and the bell follow every refresh
  const st=('st' in badge.dataset);const pre=()=>badge.dataset.st||'Online';
  const hm=t=>new Date(t).toLocaleTimeString('et-EE',st?{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}:{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',second:'2-digit'});
  function say(ok){badge.classList.toggle('off',!ok);

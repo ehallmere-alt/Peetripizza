@@ -1573,13 +1573,13 @@ await test('v19.57: Halduskeskus — three tiles in one row on the tablet, «Kod
  const w=await p.evaluate(()=>document.documentElement.scrollWidth);assert(w<=390,'wider than the phone: '+w);
  await p.close();
 });
-await test('v19.58: Robinsoni OS header in one line — fits 360 px, 44 px taps, sticks on the phone; Frantsiis one line',async()=>{
- const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-head-v19580.css');
- await p.setContent('<meta charset="utf-8"><body class="os93 hd58"><header class="band"><div class="in"><div class="h58"><a class="h58-logo"><img alt="" width="40" height="40"></a>'
+await test('v19.59: Robinsoni OS header in one line — fits 360 px, 44 px taps, sticks on the phone; Frantsiis one line',async()=>{
+ const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-head-v19590.css');
+ await p.setContent('<meta charset="utf-8"><body class="os93 hd59"><header class="band"><div class="in"><div class="h58"><a class="h58-logo"><img alt="" width="40" height="40"></a>'
   +'<div class="h58-t"><h1>Pitseeriad</h1><p><b class="os94-live h58-st" id="os94-live" data-st="12/12 töötab"><i></i><span>12/12 töötab</span><em> · 10:11</em></b></p></div>'
   +'<a class="h58-eur" id="h58-eur"><b>12,5 k€</b><small>täna</small></a><a class="h58-ico h58-bell" id="h58-bell"><svg viewBox="0 0 24 24"></svg><b>3</b></a>'
   +'<form><button class="lock h58-ico"><svg viewBox="0 0 24 24"></svg></button></form></div></div></header><main><section class="fr280"><header class="fr280-hero fr580"><img class="fr280-logo" alt=""><div><h2>Frantsiis</h2><p>Standardid, retseptid, koolitus ja lepingud.</p></div></header></section><div style="height:2000px"></div></main></body>');
- await p.addStyleTag({url:BASE+'assets/os-head-v19580.css'});
+ await p.addStyleTag({url:BASE+'assets/os-head-v19590.css'});
  for(const w of [360,390,1024]){await p.setViewportSize({width:w,height:740});
   const r=await p.evaluate(()=>{const h=document.querySelector('.h58').getBoundingClientRect();
    return {w:document.documentElement.scrollWidth,right:h.right,small:[...document.querySelectorAll('.h58 a,.h58 button')].filter(e=>e.getBoundingClientRect().height<44).length,

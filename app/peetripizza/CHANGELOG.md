@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.58.0 — 2026-12-19 (Robinsoni OS → Tooted: «Täna otsas» вместо простыни)
+Owner 19.12 «надо что-то сделать с товарами» (Tooted said «Klient ei saa praegu tellida» with 60–155 products per pizzeria: everything peetripizza.ee keeps off for it, also what it never sells and ids without a name) → six → «Го все».
+1. «Täna otsas» shows only what ran out lately: off on the site for less than 7 days + what the kitchen marked Otsas in the last 7 days. Since when an id is off is remembered in `private_data/site-missing-since-v19580.json` (ids and times only); what was already off when we first looked counts as old, never «today».
+2. «Ei müü» and products without a name are not counted.
+3. One line on top: «✓ Kodulehel saab kõike tellida» or «N toodet otsas · M pitseeriat» (opens on tap). The pizzeria page uses the same rule.
+4. «Võta kodulehelt»: what is off on the site for 7+ days (with a name) becomes «Ei müü» for that pizzeria (Tooted for all, the pizzeria editor for one). Only our file changes; nothing is sent to peetripizza.ee from the OS. (If the pizzeria's «Otsas kodulehele» switch is on, the tablet keeps «Ei müü» products off on the site, as since 19.38.) The button shows up once something has been watched off for 7 days.
+5. Page order: Täna otsas → Mida müüdi → Tootegrupid. «Mida pitseeria müüb» moved to Pitseeriad → pizzeria → Seaded («Mida müüb · Muuda →»); the editor goes back there.
+6. «Mida müüdi» in one even column with Pitsad / Joogid / Muu; Tootegrupid without the euro line.
+New: `auth/os-tooted-v19580.php`, `assets/os-tooted-v19580.css`. Test `tests/api/v19580.py`; v19130/v19340/v19360/v19430 follow the move.
+
 ## 19.57.1 — 2026-12-19 (Robinsoni OS → Pitseeriad: «Seaded» видно, что это кнопка)
 Owner 19.12 phone screenshot after 19.57: «Seaded практически не видно» — the «Seaded · 7 / 9 lülitit sees» row looked like an empty card, no sign that it opens.
 - Seaded row: dark title, green count chip, chevron on the right (turns when open); the whole row taps (52 px).

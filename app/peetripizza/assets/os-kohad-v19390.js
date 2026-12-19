@@ -9,8 +9,8 @@
   if(d!==tapEl||Date.now()-tapAt>1500)return;tapEl=null;
   let closed=false;document.querySelectorAll('details.k70[open]').forEach(x=>{if(x!==d){x.open=false;closed=true;}});
   const r=d.getBoundingClientRect();
-  // v19.58: the header stays on top on the phone — land under it, not behind it
-  const hb=document.querySelector('body.hd58 .band'),hd=hb&&getComputedStyle(hb).position==='sticky'?hb.offsetHeight:0;
+  // v19.59: the header stays on top on the phone — land under it, not behind it
+  const hb=document.querySelector('body.hd59 .band'),hd=hb&&getComputedStyle(hb).position==='sticky'?hb.offsetHeight:0;
   if(closed||r.top<hd||r.top>innerHeight*0.6)window.scrollTo(0,Math.max(0,scrollY+r.top-8-hd));
  },true);
 })();
