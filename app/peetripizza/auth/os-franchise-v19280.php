@@ -251,7 +251,8 @@ function pp19280_tasks(array $c): array {
 
 function pp19280_hub(array $c): string {
     $e='pp19280_e';$boss=$c['boss'];$ids=$c['ids'];$n=count($ids);$today=$c['today'];
-    $o='<section class="fr280"><header class="rc251-head fr280-hero"><img class="fr280-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><span class="eyebrow">ROBINSONI RESTORANID · PEETRI PIZZA</span><h2>Frantsiis</h2><p>Ühtne juhtimiskeskus kõigile restoranidele ja frantsiisipartneritele.</p><p class="fr280-intro">Siit leiad ettevõtte standardid, menüü ja retseptid, töötajate väljaõppe, partnerite tingimused ning lepingud. Juhtkond haldab kogu võrku; iga juhataja näeb oma restoraniga seotud infot ja ülesandeid.</p><div class="fr280-points"><span>Ühised kvaliteedistandardid</span><span>Retseptid ja töötajate koolitus</span><span>Partnerid, pakkumised ja lepingud</span></div></div></header>';
+    // v19.58 owner 19.12 «франшизы текст огромный»: logo + one line, no eyebrow, no two paragraphs, no three pills
+    $o='<section class="fr280"><header class="rc251-head fr280-hero fr580"><img class="fr280-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><h2>Frantsiis</h2><p>Standardid, retseptid, koolitus ja lepingud.</p></div></header>';
     if($boss&&function_exists('pp19480_hub_box'))$o.=pp19480_hub_box(); // v19.48: Esitlus partnerile
     if(!$boss&&$c['mgr']){
         $t=pp19280_tasks($c);
