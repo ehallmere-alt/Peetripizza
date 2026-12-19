@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.62.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.63.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '2d5241d74f7082584721fb5375e92cb5b890397ef92e8ab29fde9537e8851ba9',
+    'CHANGELOG.md' => '567a0b24c7627d60c9a5a1a9e33d1f54062b3f4e52f7414476cb77fd1170fe31',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -12,7 +12,7 @@ return [
     'analytics-pro-v1795.php' => 'aebf33143787acc02fe0ef67616c49c88e65aa0d62fcbf2e05701079bf442ab7',
     'api/.htaccess' => '996baa365d9af702465fd32e70b6c26a7cb0d3eac17c09488f768c1e787f0034',
     'api/backup.php' => 'f63703d7107c602c9db688264c0012e5283488c79818c20b8651f932acfb1684',
-    'api/bonus-v1843.php' => 'e15144ba468678e72ae7207fb14898850a590b12c6d746a1857103b7e1ba998c',
+    'api/bonus-v1843.php' => '928417896ed65c238e473d6f7282145e872a2c5879d59bfb6bf647f586e3f0da',
     'api/bonuses.php' => 'c8302a4c66960972b4650c9ef936d0545784508c74dae76e04c7eab75cac5874',
     'api/client-log.php' => '49a3af93dbd3780f93b792dd021b7457c2a4097d0754c15b12e4895037aaa75c',
     'api/config.example.php' => 'bde4f675f0b452bbe16df13747db2c976ef963d41b6b25cf14bce175a6e025c5',
@@ -96,11 +96,13 @@ return [
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
     'assets/bonus-head-v19240.css' => '309c72c3b0e00c1eddf03e794f95345cac6d644fc3f7e62a82776edb54ff2e6e',
     'assets/bonus-head-v19240.js' => 'af4a1d06c8ece8d180e1dc2c9a15723b8e5f8812dc6fbbb448b78d3add1ec9d6',
+    'assets/bonus-pizza-v19620.css' => '307ccad3084947b8d4ba5a702e856fd21d057899fa2cdb7e20b992851100b4e6',
+    'assets/bonus-pizza-v19620.webp' => 'f413354c6c7d7ebb3d6990514f33f695951f69cf6841731753c4f2055c5ce87d',
     'assets/bonus-v1961.css' => '7f661325fad70554149ad81dcbf6ecac01d3401eba3373318d7d46e2eabff9d9',
     'assets/boonused-menu-v1775.js' => '1f10ec594de99d91ffe6d6e055b8ee33b11c4e2f13cd2bfb1b9e5f8994b7f7e0',
     'assets/boonused-qr-v1776.js' => '1156528852ded8bf34a51253bf258aaf77acf4b5a6bf0b9053abe8b5d2d5ed0b',
     'assets/boonused-v1843.css' => '6222365dd922dd01a44cb6fdc9170cf1468710b231dac6d7c51ce3786ce4f379',
-    'assets/boonused-v1843.js' => '7245e9a1840ccd20d7aedfe0642b0b9dcdc7c84853b7f5586bf013531ba1d9ca',
+    'assets/boonused-v1843.js' => '141b53b876cbd6ad4282674477920c7563d5c927fe858cb0df72353bb837b235',
     'assets/boonused-v18465.css' => '9fed343130510cbad10d66ac9e7a2614117bc28254878c0bdae11fd71e6df776',
     'assets/boonused-v1899.css' => '8ddb27288d9ebd4eaeffba072c6f5b5ea9f815459cc4e4089c2c9e684b30cf89',
     'assets/boot-v170.js' => 'c9327bd31803a961a360b8dd9f7076b0988806334163128f40cbe0105ff77722',
@@ -604,7 +606,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '96790978ef8c0efd06309bfe2fe4ab5874f38ce77454f22b6dd449541ea8019e',
-    'dashboard.php' => '863055e0ecc70d7e9be9f7004041a906a6e120efa47a77e82c6fcc204b1130cf',
+    'dashboard.php' => '5080b9765217f00f88d1f25421f99fea7d861c4a9f57f4acb7a9f09d28f6c734',
     'devices-v1795.php' => 'cf60b34f5e907812cbff61a65e9cbca2ee2ef7c03c1f990e3f3c9ceca7c5ba2b',
     'dough.php' => '4bbead1506b9243ebe60d14068b0874867839825ab024a5f81ff4afd44d6640f',
     'health-v1795.php' => '01610e75bbfc36bd05e09e858ddb2e18bae66f0620973a8a2c59ac11fbe29e54',

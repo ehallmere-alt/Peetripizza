@@ -1,0 +1,38 @@
+/* Peetri Pizza 19.62 — Boonused like the customer's page on peetripizza.ee (owner «Бонусы сделай такие»):
+   the balance is a pizza of 10 slices (slices the customer has = pizza photo, missing = plain colour, dashed cuts),
+   «Kogutud boonuslõike ×N» in big, and the short rules. Peetri green, Pappa red. No animation. */
+html body #pp1775-bonus-page .pp18464-meter{display:none!important} /* old 10-box row, if an old script paints it */
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-head{align-items:center!important}
+html body #pp1775-bonus-page #pp1843b-customer .pp1843b-head small{font-size:15px!important;color:#4b5b52!important}
+html body #pp1775-bonus-page .pp19620-pie{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px 28px;align-items:center;margin:34px 0 6px;padding:18px 22px;border-radius:18px;background:#f2f4f7}
+html body #pp1775-bonus-page .pp19620-svg{display:block;width:100%;height:auto;aspect-ratio:1/1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.14))}
+html body #pp1775-bonus-page .pp19620-empty{fill:#048248}
+html.pp-brand-pappa body #pp1775-bonus-page .pp19620-empty{fill:#c8102e}
+html body #pp1775-bonus-page .pp19620-cut{stroke:#fff;stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+html body #pp1775-bonus-page .pp19620-txt{min-width:0}
+html body #pp1775-bonus-page .pp19620-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;border-top:2px solid #b9bec7}
+html body #pp1775-bonus-page .pp19620-row span{font-size:24px;font-weight:900;color:#1d2433;line-height:1.15}
+html body #pp1775-bonus-page .pp19620-row b.pp1899b-num{font-size:44px!important;font-weight:900;color:#1d2433;white-space:nowrap;line-height:1}
+html body #pp1775-bonus-page .pp19620-txt p{margin:12px 0 0;font-size:19px;font-weight:700;color:#3d4757}
+html body #pp1775-bonus-page .pp19620-txt p.pp1899b-free{display:inline-block;padding:8px 14px;border-radius:12px;background:#18704a;color:#fff!important;font-weight:800}
+html.pp-brand-pappa body #pp1775-bonus-page .pp19620-txt p.pp1899b-free{background:#c8102e}
+/* rules card */
+html body #pp1775-bonus-page .pp19620-rules{background:#fff;border:1px solid #dfe6e1;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:18px 22px}
+html body #pp1775-bonus-page .pp19620-rules h3{margin:0 0 10px;font-size:20px;font-weight:900;color:#163c29}
+html body #pp1775-bonus-page .pp19620-rules dl{margin:0}
+html body #pp1775-bonus-page .pp19620-rules dl>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1ee;font-size:17px}
+html body #pp1775-bonus-page .pp19620-rules dt{color:#1f2a24}
+html body #pp1775-bonus-page .pp19620-rules dd{margin:0;font-weight:900;color:#1f2a24}
+html body #pp1775-bonus-page .pp19620-rules ul{margin:12px 0 0;padding-left:20px;font-size:16px;color:#3d4757;line-height:1.5}
+html body #pp1775-bonus-page .pp19620-rules li::marker{color:#18704a}
+html.pp-brand-pappa body #pp1775-bonus-page .pp19620-rules li::marker{color:#c8102e}
+/* while serving a customer the rules step back (they are for the quiet moment) */
+html body #pp1775-bonus-page .pp1843b.pp1899b-has .pp19620-rules{display:none}
+@media (max-width:600px){
+ html body #pp1775-bonus-page .pp19620-pie{grid-template-columns:1fr;padding:16px;justify-items:center}
+ html body #pp1775-bonus-page .pp19620-svg{width:min(240px,70vw)}
+ html body #pp1775-bonus-page .pp19620-txt{width:100%}
+ html body #pp1775-bonus-page .pp19620-row span{font-size:20px}
+ html body #pp1775-bonus-page .pp19620-row b.pp1899b-num{font-size:36px!important}
+ html body #pp1775-bonus-page .pp19620-txt p{font-size:17px}
+}
