@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.60.0 — 2026-12-19 (Чеки понятнее и профессиональнее)
+Owner 19.12 sent a photo of both tickets from the Kolde POS-58: «Сделаем чеки понятнее и красивее профессиональнее» → six → «Покажи».
+- (1) KULLERIGA / KAASA / KOHAPEAL + «Valmis 12:03» in a thick black frame instead of a black fill (the fill printed as grey stripes on the thermal printer).
+- (2) Darker print: the whole ticket is bold (normal Arial printed pale), the phone and the number prefix too.
+- (3) Header «Kolde  Tellitud 11:36» instead of «KOLDE 11:36»; the logo a bit bigger.
+- (4) Total «2 pitsat · 2 kastet · 2 jooki» (RULL/TASKU/PASTA and the rest stay «muu/muud») instead of «Kokku: 2 pitsat · 4 muud»; lines between products solid like the rest, only the tear-off stays dashed.
+- (5) Tear-off for the box: big name, then «KULLER / KAASA / KOHAPEAL · 261219-14».
+- (6) Päeva kokkuvõte: no «Valmimine = …», «Ainult meie köögirakenduse andmed», «* * *»; a day with no orders is one line «Täna tellimusi pole» (Boonused still shown when there are any); numbers bigger, text bold.
+- Only assets/print-v169.js html() and assets/day-summary-v18470.js html() changed; printing paths, agent and queue are untouched. Nothing goes to peetripizza.ee.
+
 ## 19.59.0 — 2026-12-19 (Robinsoni OS: шапка в одну строку + Tainas, Frantsiis, Kaebused в меню)
 Owner 19.12 «Сделай шапку солиднее и функциональнее» → six → «Го все»; then «франшизы текст огромный» and «Tainas, frantsiis и kaebused надо в меню, а то далеко и не найти».
 - (1) Header in one line: the open page's name (Täna, Aruanne, Frantsiis…) instead of «Robinsoni OS» + date; on the phone it stays on top while scrolling (things that stuck to the top now stick under it; Pitseeriad / Seaded jump under it).

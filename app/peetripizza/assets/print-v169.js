@@ -73,13 +73,15 @@ function html(details,kind){
  const pz=entryList.filter(x=>x[0]).map(x=>x[1]).join(''),nPz=entryList.filter(x=>x[0]===1).reduce((a,x)=>a+x[2],0);
  const SAUCE=/kaste|dip|sauce|ketšup|ketchup|majonees|aioli|salsa/i,DRINK=/cola|pepsi|7\s*up|mirinda|fanta|sprite|vesi|water|mahl|juice|jäätee|lipton|red\s*bull|limonaad|õlu|kali|jook|\d+[.,]\d+\s*l\b/i;
  const grp={KASTMED:new Map(),JOOGID:new Map(),LISAKS:new Map()},big={KASTMED:[],JOOGID:[],LISAKS:[]};let nRest=entryList.filter(x=>x[0]===2).reduce((a,x)=>a+x[2],0);
- const gOf=t=>SAUCE.test(t)?'KASTMED':DRINK.test(t)?'JOOGID':'LISAKS';
- for(const x of entryList.filter(x=>!x[0])){nRest+=x[2];if(x[1])big[gOf(x[3])].push(x[1]);else{const g=grp[gOf(x[3])],k=x[3].toLocaleLowerCase('et-EE');const o=g.get(k)||[x[3],0];o[1]+=x[2];g.set(k,o);}}
- for(const [t,c] of sides){nRest+=c;const g=grp[gOf(t)],k=t.toLocaleLowerCase('et-EE');const o=g.get(k)||[t,0];o[1]+=c;g.set(k,o);}
+ const gOf=t=>SAUCE.test(t)?'KASTMED':DRINK.test(t)?'JOOGID':'LISAKS',cnt={KASTMED:0,JOOGID:0,LISAKS:0};
+ for(const x of entryList.filter(x=>!x[0])){nRest+=x[2];cnt[gOf(x[3])]+=x[2];if(x[1])big[gOf(x[3])].push(x[1]);else{const g=grp[gOf(x[3])],k=x[3].toLocaleLowerCase('et-EE');const o=g.get(k)||[x[3],0];o[1]+=x[2];g.set(k,o);}}
+ for(const [t,c] of sides){nRest+=c;cnt[gOf(t)]+=c;const g=grp[gOf(t)],k=t.toLocaleLowerCase('et-EE');const o=g.get(k)||[t,0];o[1]+=c;g.set(k,o);}
  const one=([t,c])=>`<div class="line${c>1?' multi':''}"><b class="q">${esc(c)}×</b><div class="what"><div class="nm"><strong>${esc(t)}</strong></div></div></div>`;
  let rest='';for(const k of ['KASTMED','JOOGID','LISAKS']){const h=[...grp[k].values()].map(one).join('')+big[k].join('');if(h)rest+=(pz||rest?`<div class="sec">${k}</div>`:'')+h;}
  const entries=pz+rest;
- const total=(nPz||nRest)?`<div class="total">Kokku: ${[nPz?`${nPz} ${nPz===1?'pitsa':'pitsat'}`:'',nRest?`${nRest} muud`:''].filter(Boolean).join(' · ')}</div>`:''; // v19.47 (6)
+ // v19.60 (4): «2 pitsat · 2 kastet · 2 jooki» instead of «4 muud»; RULL/TASKU/PASTA and the rest stay «muu(d)».
+ const nOth=nRest-cnt.KASTMED-cnt.JOOGID,cntTx=(n,a,b)=>n?`${n} ${n===1?a:b}`:'';
+ const total=(nPz||nRest)?`<div class="total">${[cntTx(nPz,'pitsa','pitsat'),cntTx(cnt.KASTMED,'kaste','kastet'),cntTx(cnt.JOOGID,'jook','jooki'),cntTx(nOth,'muu','muud')].filter(Boolean).join(' · ')}</div>`:''; // v19.47 (6)
  const boxes=info?info.boxes({items,dineIn:!!details.dineIn}):[];
  const boxTx=boxes===null?'karpi pole vaja':boxes.length?boxes.map(([k,n])=>`${n}× ${esc(k)}`).join(', '):'';
  const name=noDemo(text(details.customerName||details.customer||''));
@@ -95,24 +97,24 @@ function html(details,kind){
  // v18.32 owner: no "MAKSE" line on the receipt.
  // v18.84 (5): boxes are printed on each pizza line now; boxTx is kept only for other callers.
  const info2='';void boxTx;void date; // v19.47 (3): no date on the ticket, the order time is enough
- const css=`@page{margin:1mm 2mm 0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:12px/1.25 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:break-word;word-break:normal;hyphens:manual}
+ const css=`@page{margin:1mm 2mm 0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:700 12px/1.25 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:break-word;word-break:normal;hyphens:manual}
 main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
-.logo{display:block;width:50%;max-width:34mm;height:auto;margin:0 auto}
-.sub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:10px;font-weight:700;letter-spacing:.04em;margin:2px 0 0}
+.logo{display:block;width:62%;max-width:42mm;height:auto;margin:0 auto}
+.sub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 8px;font-size:11px;font-weight:700;letter-spacing:.04em;margin:2px 0 0}
 .banner{text-align:center;font-size:12px;font-weight:900;letter-spacing:.15em;border:1.5px solid #000;margin:4px 0 0}
-.num{font-size:12px;line-height:1.2;font-weight:700;text-align:center;margin:3px 0 0}
-.num small{font-size:12px;font-weight:400}
+.num{font-size:13px;line-height:1.2;font-weight:900;text-align:center;margin:3px 0 0}
+.num small{font-size:12px;font-weight:700}
 .name{font-size:17px;line-height:1.15;font-weight:900;text-align:center;margin:3px 0 0}
-.phone{font-size:10px;font-weight:400;text-align:center;margin:1px 0 0}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;margin:4px 0 0;background:#000;color:#fff;border-radius:3px;padding:2px 6px}
-.type{font-weight:900;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.phone{font-size:11px;font-weight:700;text-align:center;margin:1px 0 0}
+.meta{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;margin:5px 0 0;background:#fff;color:#000;border:3px solid #000;border-radius:4px;padding:1px 4px}
+.type{font-weight:900;font-size:14px;letter-spacing:.03em;white-space:nowrap}
 .due{font-size:11px;font-weight:700;white-space:nowrap}.due b{font-size:17px;font-weight:900}
 .due.pre{font-weight:900;margin-left:auto}
 .start{text-align:right;font-size:11px;font-weight:700;margin:1px 0 0}
 .allergy{margin:4px 0 0;padding:2px 4px;border:2px solid #000;font-size:12px;font-weight:900;text-transform:uppercase}
 .sec{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:5px 0 0}
 .sec::before,.sec::after{content:"";flex:1;border-top:1.5px solid #000}
-.line{display:flex;gap:4px;padding:3px 0;border-bottom:1px dashed #000}
+.line{display:flex;gap:4px;padding:3px 0;border-bottom:1px solid #000}
 .line:last-child,.line:has(+.sec),.line:has(+.total),.line:has(+.rule),.line:has(+.note){border-bottom:0}
 .q{flex:none;min-width:20px;font-size:13px;line-height:17px}
 .multi .q{background:#000;color:#fff;text-align:center;border-radius:3px;height:17px;padding:0 2px}
@@ -125,7 +127,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .mod b{flex:none;width:15mm;background:#000;color:#fff;font-size:9px;letter-spacing:.06em;text-align:center;border-radius:2px;line-height:15px}.mod span{flex:1;min-width:0}
 .mod.sg{font-size:13px;line-height:16px}.mod.sg b{width:16px;height:16px;font-size:15px;line-height:16px;letter-spacing:0;border-radius:3px}
 .total{margin:5px 0 0;padding:3px 0 0;border-top:1.5px solid #000;font-size:12px;font-weight:900;text-align:right}
-.stub{margin:8px 0 0;padding:4px 0 0;border-top:1.5px dashed #000;text-align:center;font-size:12px;font-weight:900}.stub small{font-weight:400}
+.stub{margin:10px 0 0;padding:5px 0 0;border-top:2px dashed #000;text-align:center}.stub .sn{font-size:16px;line-height:1.15;font-weight:900}.stub .st{font-size:12px;font-weight:900;letter-spacing:.06em}.stub .st small{font-size:12px;font-weight:700;letter-spacing:0}
 .rule{border-top:1.5px solid #000;margin:4px 0 3px}
 .kv{font-size:11px;margin:1px 0}.kv span{font-weight:700}.kv span::after{content:": "}.kv b{text-transform:uppercase}
 .note{margin:4px 0 2px;padding:2px 4px;border:1.5px solid #000;border-radius:4px}.note span{display:block;font-size:9px;font-weight:900;letter-spacing:.1em}
@@ -133,7 +135,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 @media screen{body{padding:10px;background:#eee}main{background:#fff;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,.2)}}`;
  return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Peetri Pizza ${esc(rawNum)}</title><style>${css}</style></head><body><main>`+
   `<img class="logo" src="${LOGO}" alt="Peetri Pizza">`+
-  `<div class="sub">${where?`<span>${esc(where)}</span>`:''}${time?`<span>${esc(time)}</span>`:''}</div>`+
+  `<div class="sub">${where?`<span>${esc(where)}</span>`:''}${time?`<span>Tellitud ${esc(time)}</span>`:''}</div>`+
   (banner?`<div class="banner">${banner}</div>`:'')+
   `<div class="num">${num}</div>`+
   (name?`<div class="name">${esc(name)}</div>`:'')+
@@ -144,7 +146,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
   (entries?entries:'<p>Kontrolli tooteid originaaltellimusest.</p>')+
   (info2?`<div class="rule"></div>${info2}`:'')+
   total+
-  (name||m?`<div class="stub">${esc(name)}${name&&m?' · ':''}${m?`<small>${esc(m[1])}</small>${esc(m[2])}`:''}</div>`:'')+ // v19.47 (11): tear-off for the box
+  (name||m?`<div class="stub">${name?`<div class="sn">${esc(name)}</div>`:''}<div class="st">${details.dineIn?'KOHAPEAL':details.serving==='delivery'?'KULLER':'KAASA'}${m?` · <small>${esc(m[1])}</small>${esc(m[2])}`:''}</div></div>`:'')+ // v19.47 (11), v19.60 (5): tear-off for the box — name, KULLER/KAASA, number
   `</main></body></html>`; // v18.84 (6): no "* * *" tail, the ticket ends with the last line
 }
 function print(details,automatic,kind){kind=kind||(automatic?'auto':'manual');const mon=window.PPPrintMonitor;if(!details||!Array.isArray(details.items)){msg('Tellimuse andmed pole saadaval.');return false;}
