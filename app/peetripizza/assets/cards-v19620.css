@@ -1,0 +1,5 @@
+/* 19.62 owner 19.12 (photo Kolde): «что это на карточках за полосы лишние?»
+ * 1 — the 19.30 grey/blue type stripe (::after, 8 px) sat inside the green/blue/yellow status frame: two edges on every card. Stripe off;
+ *     KAASA / KULLERIGA chip stays on the card, the frame colour stays.
+ * 2 — pre-orders (today and other days) open by default: ops-v1745.js fold off, card-v1870.js pp1880-open by default. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard:is([data-pp1724t="kuller"],[data-pp1724t="kaasa"])::after{content:none!important;display:none!important}

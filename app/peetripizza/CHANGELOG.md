@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.62.0 — 2026-12-19 (Ettetellimus раскрыт, без лишней полосы на карточке)
+Owner 19.12, two photos from the Kolde tablet: «Ettetelimus сделай раскрытым! И что это на карточках за полосы лишние?»
+- Pre-orders (ETTETELLIMUS) are no longer folded into one line in «Uued»: pizzas, Alusta time and buttons are visible at once (assets/ops-v1745.js fold off, same line in app-b-v1767.js). Pre-orders for another day are open too (card-v1870.js: open by default, a tap on the card top still folds it).
+- The grey (KAASA) / blue (KULLERIGA) 8 px stripe from 19.30 sat inside the green/blue status frame and looked like a second, blurred edge on every card. Off (new assets/cards-v19620.css). KAASA / KULLERIGA chip and the frame colour stay.
+- Screen only: LIVE, buttons, printing and the site are untouched.
+
 ## 19.60.0 — 2026-12-19 (Чеки понятнее и профессиональнее)
 Owner 19.12 sent a photo of both tickets from the Kolde POS-58: «Сделаем чеки понятнее и красивее профессиональнее» → six → «Покажи».
 - (1) KULLERIGA / KAASA / KOHAPEAL + «Valmis 12:03» in a thick black frame instead of a black fill (the fill printed as grey stripes on the thermal printer).
