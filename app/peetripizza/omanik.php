@@ -446,12 +446,16 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $hd59logo='os-icon-192-v1894.png';if($mgr){$pp19480_b=array_values(array_unique(array_map(static fn($i)=>pp1848_brand((int)$i)==='pappa'?'pappa':'peetri',$mgr['ids'])));if(count($pp19480_b)===1)$hd59logo=$pp19480_b[0]==='pappa'?'pappa-logo-96-v1848.png':'peetri-logo-square-v185.png';}
   $hd59n=(int)$hd59['kb']+(int)$hd59['memo']; ?>
  <div class="h58">
-  <a class="h58-logo" href="?v=punktid" aria-label="Robinsoni OS, Täna"><img src="../assets/<?= $hd59logo ?>" alt="" width="40" height="40"></a>
+  <span class="h58-logo"><img src="../assets/<?= $hd59logo ?>" alt="Robinsoni OS" width="40" height="40"></span>
   <div class="h58-t"><h1><?= $e($hd59['title']) ?></h1><p><b class="os94-live h58-st<?= $hd59['good']?'':' bad58' ?>" id="os94-live" data-st="<?= $e($hd59['state']) ?>"><i aria-hidden="true"></i><span><?= $e($hd59['state']!==''?$hd59['state']:'Online') ?></span><em> · <?= $nowT->format('H:i') ?></em></b><?php if($mgr): ?><small class="h58-who"><?= $e($mgr['name']) ?></small><?php endif; ?></p></div>
   <a class="h58-eur" id="h58-eur" href="?v=punktid"><b><?= $e($hd59['eur']) ?></b><small>täna</small></a>
   <?php if($hd59n>0): ?><a class="h58-ico h58-bell" id="h58-bell" href="<?= $e($hd59['bell']) ?>" aria-label="Teated: <?= $hd59n ?>"><?= PP19590_BELL ?><b><?= $hd59n ?></b></a><?php else: ?><span id="h58-bell" hidden></span><?php endif; ?>
   <form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-logout"><?php if($mgr): ?><input type="hidden" name="mgr" value="1"><?php endif; ?><button class="lock h58-ico" type="submit" aria-label="<?= $mgr?'Logi välja':'Lukusta' ?>" title="<?= $mgr?'Logi välja':'Lukusta' ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></form>
- </div>
+  </div>
+ <?php // v19.59 owner 19.12 «Tainas, frantsiis и kaebused надо в меню, а то далеко и не найти»: on the phone one row under the header
+  $q59=['tainas'=>['tainas'],'kaebused'=>['kaebused','kaebus'],'frantsiis'=>['frantsiis','fr','brand','retseptid','retsept']];
+  $q59=array_filter($q59,static fn($k)=>isset($tabs[$k]),ARRAY_FILTER_USE_KEY);
+  if($q59): ?><nav class="h59-q" aria-label="Kiirelt"><?php foreach($q59 as $k=>$vs): ?><a href="?v=<?= $k ?>" class="q59-<?= $k ?>"<?= in_array($view,$vs,true)?' aria-current="page"':'' ?>><?= $k==='kaebused'?PP19530_TAB_ICON:($k==='frantsiis'?PP19280_TAB_ICON:(PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??'')) ?><span><?= $tabs[$k] ?></span></a><?php endforeach; ?></nav><?php endif; ?>
  <?php else: ?>
  <div class="bar">
   <span class="os93-mark"><img src="../assets/os-icon-192-v1894.png" alt="" width="28" height="28">Robinsoni Restoranid<?php if($live94): ?><b class="os94-live" id="os94-live"><i aria-hidden="true"></i><span>Online</span></b><?php endif; ?><?php if($mgr): ?><small><?= $e($mgr['name']) ?> · juhataja</small><?php endif; ?></span>
@@ -461,7 +465,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $pp19480_b=array_values(array_unique(array_map(static fn($i)=>pp1848_brand((int)$i)==='pappa'?'pappa':'peetri',$mgr['ids'])));
   if(count($pp19480_b)===1): ?><img class="pp19480-oslogo" src="../assets/<?= $pp19480_b[0]==='pappa'?'pappa-logo-96-v1848.png':'peetri-logo-square-v185.png' ?>" alt="<?= $pp19480_b[0]==='pappa'?'Pappa Pizza':'Peetri Pizza' ?>" width="48" height="48"><?php endif; endif; ?><h1>Robinsoni OS</h1><p><?= $e($dateLine) ?></p></div>
  <?php endif; ?>
- <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>" class="tab-<?= $k ?>"<?= $k===$view||($k==='punktid'&&$view==='koht')||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')||($k==='frantsiis'&&in_array($view,['fr','brand','retseptid','retsept'],true))||($k==='veel'&&in_array($view,['tervis','tainas','brand','retseptid','retsept','frantsiis','fr'],true))||($k==='kaebused'&&$view==='kaebus')?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??($k==='kaebused'?PP19530_TAB_ICON:($k==='frantsiis'?PP19280_TAB_ICON:($k==='retseptid'?PP19251_TAB_ICON:($k==='veel'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>':'')))) ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
+ <?php if($owner): ?><nav class="tabs" aria-label="Vaated"><?php foreach($tabs as $k=>$v): ?><a href="?v=<?= $k ?>" class="tab-<?= $k ?>"<?= $k===$view||($k==='punktid'&&$view==='koht')||($k==='aruanne'&&$view==='kuu')||($k==='pitseeriad'&&$view==='video')||($k==='frantsiis'&&in_array($view,['fr','brand','retseptid','retsept'],true))||($k==='veel'&&in_array($view,$hd59?['tervis']:['tervis','tainas','brand','retseptid','retsept','frantsiis','fr'],true))||($k==='kaebused'&&$view==='kaebus')?' aria-current="page"':'' ?>><?= PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??($k==='kaebused'?PP19530_TAB_ICON:($k==='frantsiis'?PP19280_TAB_ICON:($k==='retseptid'?PP19251_TAB_ICON:($k==='veel'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>':'')))) ?><span><?= $v ?></span></a><?php endforeach; ?></nav><?php endif; ?>
 </div></header>
 <main class="in">
 <?php if(!$owner): ?>

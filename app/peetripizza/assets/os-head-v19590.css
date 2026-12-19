@@ -54,3 +54,30 @@ html body.os93.hd59 .fr280-hero.fr580{grid-template-columns:52px minmax(0,1fr)!i
 html body.os93.hd59 .fr280-hero.fr580 .fr280-logo{width:52px!important;height:52px!important;padding:5px!important;border-radius:12px!important}
 html body.os93.hd59 .fr280-hero.fr580 h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important;padding:0!important}
 html body.os93.hd59 .fr280-hero.fr580 p{margin:0!important;font-size:16px!important;font-weight:600;line-height:1.35;max-width:none!important}
+/* v19.59 owner 19.12 «Tainas, frantsiis и kaebused надо в меню, а то далеко и не найти».
+   Phone: one row of three under the header line (sticks with it). Computer: their tabs back in the top menu. «Veel» keeps the rest. */
+html body.os93.hd59 .band .h59-q{display:none}
+html body.os93.hd59 .band .h59-q svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* their pages light their own tab, not «Veel» (19.54 lit «Veel») */
+html body.os93.hd59.v-tainas .band .tabs a.tab-veel,html body.os93.hd59.v-frantsiis .band .tabs a.tab-veel,html body.os93.hd59.v-fr .band .tabs a.tab-veel,
+html body.os93.hd59.v-brand .band .tabs a.tab-veel,html body.os93.hd59.v-retseptid .band .tabs a.tab-veel,html body.os93.hd59.v-retsept .band .tabs a.tab-veel,
+html body.os93.hd59.v-kaebused .band .tabs a.tab-veel,html body.os93.hd59.v-kaebus .band .tabs a.tab-veel{background:transparent!important;color:inherit!important}
+@media (max-width:720px){
+ html body.os93.hd59 .band .h59-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 10px}
+ html body.os93.hd59 .band .h59-q a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#dcefe4;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;min-width:0}
+ html body.os93.hd59 .band .h59-q a span{overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:4px}
+ html body.os93.hd59 .band .h59-q a[aria-current]{background:#eef2ee;color:#0F3D2A;border-color:#eef2ee}
+ html body.os93.hd59 .band .h59-q .n47{margin:0!important}
+ html body.os93.hd59{--hd59:calc(116px + env(safe-area-inset-top))}
+ html:has(body.os93.hd59){scroll-padding-top:calc(124px + env(safe-area-inset-top))}
+ html body.os93.hd59 .band .h58{padding-bottom:8px}
+}
+@media (max-width:360px){html body.os93.hd59 .band .h59-q a{font-size:13px;gap:4px}html body.os93.hd59 .band .h59-q svg{width:17px;height:17px}}
+@media (min-width:721px){
+ html body.os93.hd59 .band .tabs a.tab-tainas,html body.os93.hd59 .band .tabs a.tab-frantsiis,html body.os93.hd59 .band .tabs a.tab-kaebused{display:inline-flex!important}
+ html body.os93.hd59 .band .tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+ html body.os93.hd59 .band .tabs::-webkit-scrollbar{display:none}
+ html body.os93.hd59 .band .tabs a{flex:none;white-space:nowrap}
+}
+@media (min-width:721px) and (max-width:1280px){html body.os93.hd59 .band .tabs a{padding-left:10px!important;padding-right:10px!important;font-size:14.5px!important;gap:6px!important}}
+@media (min-width:721px) and (max-width:960px){html body.os93.hd59 .band .tabs a svg{display:none!important}html body.os93.hd59 .band .tabs a{padding-left:9px!important;padding-right:9px!important}}
