@@ -1,0 +1,60 @@
+/* Peetri Pizza 19.61 — Taigna tellimine in the same style as the kitchen main screen (owner 19.12, design pack item 2).
+   Same as the order cards: white card, radius 22, soft shadow, 22/24 padding on the page grey; section titles like
+   «Uued tellimused»; buttons like «Valmis» (green #18704a, radius 12, bold) and the print button (white, thin border).
+   Every button at least 56 css px, the main ones 64–70.
+   Only looks — amounts, saving, the 15:05 rule, Mon/Wed/Fri, sending to Peetri and history work as before. No animation. */
+html body main.wrap{--pp61-green:#18704a;--pp61-ink:#163c29;--pp61-line:#dfe6e1;--pp61-bg:#edf1ed;--pp61-shadow:0 6px 18px rgba(0,0,0,.06)}
+html:not(.pp1843-embed) body{background:#edf1ed!important}
+
+/* product block: no «card in a card» — the tiles are the cards, the block is only a title */
+html body main.wrap>section.panel:not(.history){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body main.wrap>section.panel>.panelhead{padding:4px 4px 0!important;margin:6px 0 12px!important;align-items:center!important}
+html body main.wrap>section.panel>.panelhead h2{font-size:24px!important;font-weight:900!important;letter-spacing:-.03em!important;color:var(--pp61-ink)!important}
+html body main.wrap>section.panel:not(.history)>.panelhead>span{display:none!important}
+html body main.wrap>section.panel .pp169-compact-date{padding:0 4px}
+
+/* tiles = order cards */
+html body #items{gap:16px!important}
+html body #items .item{background:#fff!important;border:1px solid var(--pp61-line)!important;border-radius:22px!important;box-shadow:var(--pp61-shadow)!important;padding:20px 22px!important;gap:14px!important}
+html body #items .item .itemname{font-size:21px!important;font-weight:800!important;color:#15392a!important;line-height:1.2!important}
+html body #items .item .itemname small{font-size:15px!important;font-weight:600!important;color:#5d6b63!important;margin-top:2px}
+html body #items .item.disabled{opacity:.55}
+
+/* −5 −1 like the print button, +1 +5 like Valmis */
+html body #items .item .controls button{min-height:64px!important;border-radius:12px!important;font-size:22px!important;font-weight:800!important;background:#fff!important;border:1px solid #cfd8d2!important;color:#1f2a24!important;box-shadow:none!important}
+html body #items .item .controls button.plus{background:var(--pp61-green)!important;border-color:var(--pp61-green)!important;color:#fff!important}
+html body #items .item .controls button:disabled{background:#f6f8f6!important;border-color:#d5ddd8!important;color:#a3b0a8!important}
+html body #items .item .controls button.plus:disabled{background:#dfe7e2!important;border-color:#dfe7e2!important;color:#8fa198!important}
+html body #items .item .controls .qty{font-size:30px!important;font-weight:900!important;color:#15392a!important}
+
+/* notices and the «Saada Peetri Pizzale» row: same radius, readable text */
+html body #cutoff,html body .notice{border-radius:14px!important;font-size:16px!important;padding:12px 16px!important}
+html body main.wrap [class*="pp1913-today"]{border-radius:14px!important;font-size:15px!important;padding:12px 16px!important}
+html body .pp1843-send{background:#fff!important;border:1px solid var(--pp61-line)!important;border-radius:22px!important;box-shadow:var(--pp61-shadow)!important;padding:16px 16px 16px 22px!important;margin:12px 0 16px!important}
+html body .pp1843-send strong{font-size:18px!important;color:#15392a}
+html body .pp1843-send small{font-size:14px!important}
+html body .pp1843-send button{min-width:120px!important;min-height:64px!important;border-radius:12px!important;border:1px solid #cfd8d2!important;background:#fff!important;font-size:18px!important}
+html body .pp1843-send.on{border-color:var(--pp61-line)!important;background:#fff!important}
+html body .pp1843-send.on button{background:var(--pp61-green)!important;border-color:var(--pp61-green)!important;color:#fff!important}
+html body #pp18465-closed{border-radius:22px!important;background:#fff!important;border:1px solid var(--pp61-line)!important;box-shadow:var(--pp61-shadow)!important;padding:20px 22px!important}
+
+/* Salvesta like Valmis; the sticky bar is the page grey, not a white strip */
+html body main.wrap>.panel.panel.panel>.footer.footer.footer{background:var(--pp61-bg)!important;border-top:0!important;box-shadow:none!important;padding:12px 0!important;margin:14px 0 0!important;width:100%!important;border-radius:0!important}
+html body .panel>.footer.footer>.save{min-height:70px!important;border-radius:12px!important;font-size:23px!important;font-weight:800!important;background:var(--pp61-green)!important;color:#fff!important;border:0!important}
+html body .panel>.footer.footer>.save:disabled{background:#dfe7e2!important;color:#7d8e85!important}
+html body .disclaimer{padding:0 4px;font-size:14px!important}
+html body #message:not(:empty){border-radius:14px!important;font-size:16px!important}
+
+/* history = one card, buttons finger-sized */
+html body main.wrap>section.panel.history{background:#fff!important;border:1px solid var(--pp61-line)!important;border-radius:22px!important;box-shadow:var(--pp61-shadow)!important;padding:18px 22px!important;margin-top:18px!important}
+html body main.wrap>section.panel.history>.panelhead{margin:0 0 4px!important;padding:0!important}
+html body main.wrap>section.panel.history button,html body main.wrap>section.panel.history select,html body main.wrap>section.panel.history input{min-height:56px!important;border-radius:12px!important;font-size:16px!important}
+html body main.wrap>section.panel.history button{padding:0 18px!important;background:#fff!important;border:1px solid #cfd8d2!important;color:#1f2a24!important;font-weight:800!important}
+html body #history .pp1890-order{border-radius:16px!important}
+
+@media (max-width:690px){
+ html body main.wrap>section.panel>.panelhead h2{font-size:22px!important}
+ html body #items .item{padding:16px 16px!important}
+ html body .pp1843-send{padding:14px 14px 14px 18px!important}
+ html body .pp1843-send button{min-width:104px!important}
+}

@@ -1,0 +1,56 @@
+/* Peetri Pizza 19.61 — Boonused and the Taigna tellimine frame in the same style as the kitchen main screen
+   (owner 19.12, design pack item 2). Cards like the order cards (white, radius 22, soft shadow) straight on the page grey,
+   no «card in a card»; buttons like «Valmis» (green #18704a, radius 12) and the print button (white, thin border),
+   every button at least 56 css px, the main ones 64–70. Only looks: scanning, balance, adding/using slices, the
+   two-tap confirm and the bonus password (= panel password) work as before. Hidden rows stay hidden. No animation. */
+
+/* Taigna tellimine frame: no grey box around the cards */
+html body #pp1843-dough-frame{background:transparent!important;border-radius:0!important}
+
+/* Boonused: the outer white panel becomes the page, the blocks inside are the cards */
+html body #pp1775-bonus-page.page>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #pp1775-bonus-page.page>.panel>p{text-align:left!important;font-size:16px!important;color:#4b5b52!important;margin:0 4px 12px!important}
+html body #pp1775-bonus-page .pp1843b{gap:14px!important;padding-bottom:24px!important}
+
+/* account row (only when not connected) */
+html body #pp1775-bonus-page .pp1843b-bar{background:#fff!important;border:1px solid #dfe6e1!important;border-radius:22px!important;box-shadow:0 6px 18px rgba(0,0,0,.06)!important;padding:16px 16px 16px 22px!important;gap:10px 14px!important}
+html body #pp1775-bonus-page .pp1843b-bar strong{font-size:18px!important;color:#15392a}
+html body #pp1775-bonus-page .pp1843b-bar small{font-size:14px!important}
+html body #pp1775-bonus-page #pp1843b-login{gap:10px!important}
+html body #pp1775-bonus-page #pp1843b-login input{min-height:64px!important;border-radius:12px!important;font-size:18px!important;border:1px solid #cfd8d2!important;padding:0 16px!important;background:#fff!important}
+html body #pp1775-bonus-page #pp1843b-login button{min-height:64px!important;min-width:120px!important;border-radius:12px!important;font-size:18px!important;font-weight:800!important;background:#18704a!important;border:0!important;color:#fff!important}
+
+/* scan buttons: like Valmis / like the print button */
+html body #pp1775-bonus-page .pp1843b-scan{gap:12px!important}
+html body #pp1775-bonus-page .pp1843b-scan>button{min-height:70px!important;border-radius:12px!important;font-size:21px!important;font-weight:800!important;box-shadow:none!important}
+html body #pp1775-bonus-page .pp1843b-scan>button#pp1843b-cam{background:#18704a!important;border:0!important;color:#fff!important}
+html body #pp1775-bonus-page .pp1843b-scan>button:not(#pp1843b-cam){background:#fff!important;border:1px solid #cfd8d2!important;color:#1f2a24!important}
+html body #pp1775-bonus-page #pp18464-camwrap{border-radius:22px!important}
+
+/* customer = an order card (green edge like «Uued») */
+html body #pp1775-bonus-page #pp1843b-customer{background:#fff!important;border:3px solid #1f9d55!important;border-radius:22px!important;box-shadow:0 6px 18px rgba(0,0,0,.06)!important;padding:22px 24px 20px!important}
+html body #pp1775-bonus-page .pp1843b-head{padding-right:76px!important}
+html body #pp1775-bonus-page .pp1843b-x{width:64px!important;height:64px!important;top:16px!important;right:16px!important;border-radius:14px!important;background:#fff!important;border:1px solid #cfd8d2!important;font-size:22px!important}
+html body #pp1775-bonus-page .pp18464-meter span.on{background:#18704a!important}
+/* «+ Lisa lõigud» / «Kasuta pitsasid» like the Uued / Valmistamisel switch on the phone */
+html body #pp1775-bonus-page .pp1843b-tabs{gap:10px!important}
+html body #pp1775-bonus-page .pp1843b-tabs button{min-height:64px!important;border-radius:14px!important;font-size:18px!important;font-weight:800!important;background:#fff!important;border:1px solid #cfd8d2!important;color:#163c29!important;box-shadow:none!important}
+html body #pp1775-bonus-page .pp1843b-tabs button.on{background:#18704a!important;border-color:#18704a!important;color:#fff!important}
+html body #pp1775-bonus-page .pp1843b-help{font-size:16px!important;color:#4b5b52!important}
+html body #pp1775-bonus-page .pp1843b-inv{min-height:64px!important;border-radius:14px!important;padding:14px 16px!important;border:1px solid #dfe6e1!important}
+html body #pp1775-bonus-page .pp1843b-inv.sel{border:2px solid #18704a!important}
+html body #pp1775-bonus-page .pp1843b-act{gap:10px!important}
+html body #pp1775-bonus-page .pp1843b-act>button:not(.pp1843b-go){min-width:64px!important;min-height:64px!important;border-radius:12px!important;font-size:26px!important;background:#fff!important;border:1px solid #cfd8d2!important}
+html body #pp1775-bonus-page .pp1843b-act .pp1843b-go{min-height:70px!important;border-radius:12px!important;font-size:23px!important;font-weight:800!important}
+html body #pp1775-bonus-page .pp1843b-act .pp1843b-go:not(.pp1899b-armed):not(:disabled){background:#18704a!important;border-color:#18704a!important;color:#fff!important}
+
+/* «Täna …» line and «muutmine välja lülitatud» note: quiet cards */
+html body #pp1775-bonus-page .pp1899b-today{background:#fff!important;border:1px solid #dfe6e1!important;border-radius:14px!important;padding:14px 16px!important;font-size:16px!important}
+html body #pp1775-bonus-page .pp1899b-off{border-radius:14px!important}
+
+@media (max-width:600px){
+ html body #pp1775-bonus-page #pp1843b-customer{padding:18px 16px 16px!important}
+ html body #pp1775-bonus-page .pp1843b-head{padding-right:72px!important}
+ html body #pp1775-bonus-page .pp1843b-x{top:12px!important;right:12px!important}
+ html body #pp1775-bonus-page .pp1843b-scan>button{font-size:18px!important}
+}

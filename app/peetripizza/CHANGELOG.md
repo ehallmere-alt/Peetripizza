@@ -1,10 +1,16 @@
 # Changelog
 
-## 19.62.0 — 2026-12-19 (Ettetellimus раскрыт, без лишней полосы на карточке)
+## 19.62.0 — 2026-12-19 (Ettetellimus раскрыт, без лишней полосы на карточках)
 Owner 19.12, two photos from the Kolde tablet: «Ettetelimus сделай раскрытым! И что это на карточках за полосы лишние?»
 - Pre-orders (ETTETELLIMUS) are no longer folded into one line in «Uued»: pizzas, Alusta time and buttons are visible at once (assets/ops-v1745.js fold off, same line in app-b-v1767.js). Pre-orders for another day are open too (card-v1870.js: open by default, a tap on the card top still folds it).
 - The grey (KAASA) / blue (KULLERIGA) 8 px stripe from 19.30 sat inside the green/blue status frame and looked like a second, blurred edge on every card. Off (new assets/cards-v19620.css). KAASA / KULLERIGA chip and the frame colour stay.
 - Screen only: LIVE, buttons, printing and the site are untouched.
+
+## 19.61.0 — 2026-12-19 (Taigna tellimine и Boonused в стиле главной)
+Owner 19.12 picked item 2 of the design six: «Taigna tellimine и Boonused в едином стиле: те же карточки, отступы и кнопки от 48 px, что и на главной кухни».
+- Taigna tellimine (`assets/dough-v1961.css`, linked last in dough.php): no «card in a card» — the product tiles are cards like the order cards (white, radius 22, soft shadow) straight on the page grey; «Tooted» title like «Uued tellimused»; +1/+5 like «Valmis» (#18704a, radius 12), −5/−1 like the print button (white, thin border); all 64 px; Salvesta 70 px green on a grey sticky bar (no white strip); «Saada Peetri Pizzale» and history as cards, their buttons 64 / 56 px; notices readable 16 px.
+- Boonused (`assets/bonus-v1961.css`, linked last in dashboard.php; also clears the grey box around the dough frame): the outer white panel is gone, the customer is a card with the green edge like «Uued»; Skanni kliendi QR / Lisa N lõiku like «Valmis» (70 px), QR pildilt / ✕ / −/+ like the print button (64 px); «+ Lisa lõigud / Kasuta pitsasid» like the Uued / Valmistamisel switch (green = chosen, 64 px); password row 64 px.
+- Only looks. Amounts, saving, 15:05, Mon/Wed/Fri, sending to Peetri, scanning, the two-tap confirm and the bonus password work as before; hidden rows stay hidden. No animation. Nothing goes to peetripizza.ee.
 
 ## 19.60.0 — 2026-12-19 (Чеки понятнее и профессиональнее)
 Owner 19.12 sent a photo of both tickets from the Kolde POS-58: «Сделаем чеки понятнее и красивее профессиональнее» → six → «Покажи».

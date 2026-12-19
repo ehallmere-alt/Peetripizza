@@ -1580,6 +1580,24 @@ await test('v19.56: kitchen even and finger-sized — tap a pizza = made (surviv
  assert(!out.length,'dough controls outside the tile or small: '+out.join(', '));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.61: Taigna tellimine and Boonused in the main-screen style — tiles are cards (radius 22), no card in a card, buttons from 56 px, nothing wider than the phone',async()=>{
+ for(const vp of [{width:1180,height:700},{width:390,height:800}]){
+  const p=await page(browser,{viewport:vp});
+  await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1200);
+  const d=await p.evaluate(()=>{const it=document.querySelector('#items .item'),pn=document.querySelector('main.wrap>section.panel:not(.history)');
+   const small=[...document.querySelectorAll('#items .controls button,#save,#pp1843-send-btn')].filter(b=>b.getBoundingClientRect().height<56).length;
+   return {r:getComputedStyle(it).borderRadius,panelBg:getComputedStyle(pn).backgroundColor,small,w:document.documentElement.scrollWidth,css:!!document.querySelector('link[href*="dough-v1961.css"]')}});
+  assert(d.css,'dough 19.61 css not linked');assert(d.r==='22px','tile radius '+d.r);assert(d.panelBg==='rgba(0, 0, 0, 0)','card in a card: '+d.panelBg);
+  assert(!d.small,vp.width+': '+d.small+' dough buttons under 56 px');assert(d.w<=vp.width,vp.width+': dough wider than the screen '+d.w);
+  await p.goto(BASE+'dashboard.php');await p.waitForTimeout(2500);
+  await p.evaluate(()=>{const a=document.getElementById('pp1775-bonus-menu');a&&a.click()});await p.waitForTimeout(1200);
+  const b=await p.evaluate(()=>{const pn=document.querySelector('#pp1775-bonus-page.page>.panel');
+   const small=[...document.querySelectorAll('#pp1775-bonus-page .pp1843b-scan>button,#pp1775-bonus-page #pp1843b-login:not([hidden]) button')].filter(x=>x.offsetParent&&x.getBoundingClientRect().height<56).length;
+   return {bg:getComputedStyle(pn).backgroundColor,small,w:document.documentElement.scrollWidth,cam:getComputedStyle(document.getElementById('pp1843b-cam')).backgroundColor}});
+  assert(b.bg==='rgba(0, 0, 0, 0)','Boonused card in a card: '+b.bg);assert(!b.small,vp.width+': Boonused buttons under 56 px');
+  assert(b.cam==='rgb(24, 112, 74)','scan button not like Valmis: '+b.cam);assert(b.w<=vp.width,vp.width+': Boonused wider than the screen '+b.w);
+  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
+});
 await test('v19.57: Halduskeskus — three tiles in one row on the tablet, «Kodulehel otsas» hidden when empty, nothing wider than the phone',async()=>{
  const p=await browser.newPage({viewport:{width:1067,height:700}});await p.goto(BASE+'settings-pro-v1795.php');await p.waitForLoadState('load');
  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('.pp1890-cards > a.card')].filter(x=>getComputedStyle(x).display!=='none');
