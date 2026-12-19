@@ -53,13 +53,13 @@
    const due=(c.querySelector('.pp1728-due')?.textContent||'');
    const other=!!c.querySelector(':scope>.pp1729-pre')&&/homme|ülehomme|\d{1,2}\.\s?\d{1,2}\.|\b(E|T|K|N|R|L|P),/i.test(due);
    c.classList.toggle('pp1880-later',other);
-   c.classList.toggle('pp1880-open',other&&open18.has(c.dataset.orderId));
+   c.classList.toggle('pp1880-open',other&&!open18.has(c.dataset.orderId)); // v19.62 owner: open by default, a tap on the top folds it
   }
  }
  window.addEventListener('click',e=>{
   const top=e.target instanceof Element&&e.target.closest('#ordersPage .ordercard.pp1880-later .cardtop');if(!top)return;
   const c=top.closest('.ordercard');const id=c.dataset.orderId;open18.has(id)?open18.delete(id):open18.add(id);
-  c.classList.toggle('pp1880-open',open18.has(id));e.preventDefault();e.stopPropagation();
+  c.classList.toggle('pp1880-open',!open18.has(id));e.preventDefault();e.stopPropagation();
  },true);
  // 3 — not paid yet: big red "MAKSA KOHAL · KAART / SULARAHA" on ready cards
  function pay(){
