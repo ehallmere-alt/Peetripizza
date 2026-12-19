@@ -20,6 +20,9 @@ function pp_start(): void {
         $sd=dirname(__DIR__).'/private_data/sessions';
         if(!is_dir($sd)&&@mkdir($sd,0700,true))@file_put_contents($sd.'/.htaccess',"Require all denied\n");
         if(is_dir($sd)&&is_writable($sd))session_save_path($sd);
+        // v19.65: second lock on private_data itself (the root .htaccess rule needs mod_rewrite). Written once.
+        $pd=dirname(__DIR__).'/private_data/.htaccess';
+        if(!is_file($pd)&&is_dir(dirname($pd)))@file_put_contents($pd,"<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder deny,allow\nDeny from all\n</IfModule>\n",LOCK_EX);
         ini_set('session.gc_maxlifetime', (string)PP_SESSION_MAX);
         session_set_cookie_params(['lifetime'=>PP_SESSION_MAX,'path'=>$os?'/peetripizza/os/':'/peetripizza/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
     }
@@ -109,3 +112,20 @@ function pp_upstream_login(int $id,string $password): ?string {
 }
 require_once __DIR__.'/remember-v1846.php';
 require_once __DIR__.'/owner-v1847.php';
+
+/** v19.65: append one line to a private journal and keep only the newest lines (the four LIVE/status audit
+ *  journals used to grow forever). Trims only when the file passes $maxBytes, so normal writes stay one append. */
+function pp_log_append(string $file,string $line,int $keep=2000,int $maxBytes=524288): void {
+    @file_put_contents($file,$line.PHP_EOL,FILE_APPEND|LOCK_EX);
+    @chmod($file,0600);
+    clearstatcache(true,$file);
+    if((int)@filesize($file)<=$maxBytes)return;
+    $h=@fopen($file,'c+');if(!$h)return;
+    if(flock($h,LOCK_EX)){
+        $old=stream_get_contents($h);
+        $lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];
+        $lines=array_slice($lines,-$keep);
+        rewind($h);ftruncate($h,0);fwrite($h,implode("\n",$lines)."\n");fflush($h);flock($h,LOCK_UN);
+    }
+    fclose($h);
+}

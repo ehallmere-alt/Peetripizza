@@ -1,0 +1,794 @@
+/* Robinsoni OS: always-on stylesheets in one file, same order and bytes as before (tools/os-css-bundle.py). Do not edit; edit the sources and rebuild. */
+/* == owner-v1861.css == */
+/* Peetri Pizza v18.61 — Omaniku keskus «вау» (owner 07.12). Stand-alone stylesheet for omanik.php only:
+   the older owner-v1847/1848/18490 and admin-v18470 sheets are no longer loaded on this page (files stay for other pages).
+   Deep forest band, money as the hero, quiet white panels, status = colour + word, Pappa points marked red.
+   No blinking, no pulsing, no entrance animations. */
+:root{
+ --ink:#13241b;--mut:#5b6b61;--line:#dbe3dc;--paper:#eef2ee;--surface:#fff;
+ --g:#18704a;--g1:#1f7a4f;--forest:#0f3d2a;--forest2:#164d36;--mint:#86dcaa;
+ --ok:#1e8a55;--warn:#b7791f;--bad:#c23a2b;--pappa:#c8423a;
+ --kaasa:#1f7a4f;--kuller:#3b6fb6;--koht:#c08a2e;
+ --r:16px;
+ font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.pp1861-owner{margin:0;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.pp1861-owner .in{max-width:1180px;margin:0 auto;padding:0 20px}
+.pp1861-owner a{color:var(--g)}
+.pp1861-owner :focus-visible{outline:3px solid #f0b429;outline-offset:2px;border-radius:6px}
+.pp1861-owner button,.pp1861-owner select,.pp1861-owner input{font:inherit;color:inherit}
+
+/* ---------- band ---------- */
+.pp1861-owner .band{background:var(--forest);color:#eaf3ec;padding-top:env(safe-area-inset-top)}
+.pp1861-owner .band .bar{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.pp1861-owner .band .bar form{margin:0}
+.pp1861-owner .back,.pp1861-owner .lock{display:inline-flex;align-items:center;gap:6px;color:#cfe5d7;text-decoration:none;font-weight:600;font-size:15px;background:none;border:0;padding:10px 4px;cursor:pointer;min-height:44px}
+.pp1861-owner .lock{border:1px solid #2f6a50;border-radius:999px;padding:8px 14px}
+.pp1861-owner .back:hover,.pp1861-owner .lock:hover{color:#fff}
+.pp1861-owner .back svg,.pp1861-owner .lock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pp1861-owner .band .title{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:6px 0 14px}
+.pp1861-owner .band h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:800;color:#fff}
+.pp1861-owner .band .title p{margin:0;color:#a9c9b6;font-size:16px}
+.pp1861-owner .tabs{display:flex;gap:4px}
+.pp1861-owner .tabs a{color:#bcd8c7;text-decoration:none;font-weight:700;font-size:16px;padding:12px 18px 14px;border-radius:12px 12px 0 0;min-height:48px;display:inline-flex;align-items:center}
+.pp1861-owner .tabs a:hover{color:#fff;background:var(--forest2)}
+.pp1861-owner .tabs a[aria-current]{background:var(--paper);color:var(--ink)}
+
+main.in{padding-top:20px!important;padding-bottom:48px!important}
+
+/* ---------- messages ---------- */
+.pp1861-owner .msg{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-weight:600}
+.pp1861-owner .msg.bad{border-left-color:var(--bad)}
+.pp1861-owner .msg.warn{border-left-color:var(--warn);font-weight:500}
+.pp1861-owner .msg code{display:inline-block;margin-top:6px;background:#f2f5f2;padding:4px 8px;border-radius:6px}
+.pp1861-owner .note{color:var(--mut);font-size:13.5px;margin:12px 2px 0}
+.pp1861-owner .lead{color:var(--mut);font-size:16px;margin:0 0 18px;max-width:70ch}
+.pp1861-owner .empty{color:var(--mut);margin:8px 0}
+
+/* ---------- login ---------- */
+body.locked .band .title{padding-bottom:26px}
+.pp1861-owner .login{max-width:440px;margin:12px auto 0;background:#fff;border-radius:20px;padding:26px 24px;border:1px solid var(--line)}
+.pp1861-owner .login .lead{margin-bottom:16px}
+.pp1861-owner .loginform{display:grid;gap:10px}
+.pp1861-owner .loginform>label{font-weight:700}
+.pp1861-owner .loginform input[type=password]{height:52px;border:1.5px solid #c8d3cb;border-radius:12px;padding:0 14px;font-size:17px;background:#fbfcfb}
+.pp1861-owner .remember{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer;margin:4px 0}
+.pp1861-owner .remember input{width:22px;height:22px;accent-color:var(--g);margin:1px 0 0}
+.pp1861-owner .remember small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+
+/* ---------- buttons ---------- */
+.pp1861-owner button.primary{background:var(--g);color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 20px;font-weight:700;cursor:pointer}
+.pp1861-owner button.primary:hover{background:#125a3b}
+.pp1861-owner button.danger{background:var(--bad);color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700;cursor:pointer}
+.pp1861-owner main button:not(.primary):not(.danger):not(.tog):not([name=brand]){background:#fff;border:1.5px solid #c8d3cb;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+
+/* ---------- Täna: hero ---------- */
+.pp1861-owner .hero{display:grid;grid-template-columns:minmax(280px,.9fr) 1.4fr;gap:8px 28px;background:var(--forest);color:#eaf3ec;border-radius:22px;padding:24px 26px 18px;margin:0 0 18px}
+.pp1861-owner .hero .k{font-size:15px;color:#a9c9b6;font-weight:600}
+.pp1861-owner .hero .big{display:block;font-size:clamp(44px,6.4vw,72px);line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;margin:6px 0 10px;white-space:nowrap}
+.pp1861-owner .hero .vs{display:block;color:#cfe5d7;font-size:15px;max-width:34ch}
+.pp1861-owner .hero .vs b.up{color:var(--mint)}
+.pp1861-owner .hero .vs b.down{color:#ffb4a8}
+.pp1861-owner .hero .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #2a5c45}
+.pp1861-owner .hero .facts dt{font-size:13px;color:#a9c9b6}
+.pp1861-owner .hero .facts dd{margin:2px 0 0;font-size:22px;font-weight:750;color:#fff}
+.pp1861-owner .brandsplit{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pp1861-owner .bs{display:inline-flex;align-items:center;gap:7px;background:var(--forest2);border-radius:999px;padding:6px 12px;font-size:14px;color:#dcebe1}
+.pp1861-owner .bs i{width:10px;height:10px;border-radius:3px;background:var(--mint)}
+.pp1861-owner .bs.pappa i{background:#ff8f80}
+.pp1861-owner .bs b{color:#fff}
+.pp1861-owner .bs small{color:#a9c9b6}
+.pp1861-owner .hero .chart{margin:0;min-width:0;align-self:center}
+.pp1861-owner .hero figcaption{font-size:14px;color:#a9c9b6;font-weight:600;margin:0 0 4px}
+.pp1861-owner svg.race{width:100%;height:auto;display:block;overflow:visible}
+svg.race .grid{stroke:#24563f;stroke-width:1}
+svg.race .tick{fill:#8fb7a0;font-size:12px}
+svg.race .before{fill:none;stroke:#9db7a8;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.7}
+svg.race .today{fill:none;stroke:var(--mint);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+svg.race .area{fill:var(--mint);opacity:.12}
+svg.race .dot{fill:var(--mint);stroke:var(--forest);stroke-width:2}
+svg.race .lbl{font-size:13px;font-weight:700}
+svg.race .today-l{fill:#fff}
+svg.race .before-l{fill:#9db7a8}
+svg .hit{fill:transparent;cursor:crosshair}
+svg .hit:hover{fill:rgba(255,255,255,.06)}
+
+/* ---------- Täna: alert + points ---------- */
+.pp1861-owner .alert{background:#fff;border-radius:14px;border:1px solid var(--line);border-left:6px solid var(--warn);padding:12px 16px;margin:0 0 18px}
+.pp1861-owner .alert.bad{border-left-color:var(--bad)}
+.pp1861-owner .alert p{margin:2px 0}
+.pp1861-owner .sect{font-size:20px;margin:6px 2px 12px;display:flex;align-items:center;gap:10px}
+.pp1861-owner .sect span{font-size:13px;background:#dfe8e1;color:#3b5246;border-radius:999px;padding:2px 9px}
+.pp1861-owner .points{display:grid;gap:12px}
+.pp1861-owner .point{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px 22px;position:relative;overflow:hidden}
+.pp1861-owner .point::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ok)}
+.pp1861-owner .point.warn::before{background:var(--warn)}
+.pp1861-owner .point.bad::before{background:var(--bad)}
+.pp1861-owner .point>header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.pp1861-owner .point .nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.pp1861-owner .point h3{margin:0;font-size:21px;letter-spacing:-.01em}
+.pp1861-owner .state{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:650;color:var(--ok)}
+.pp1861-owner .state i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.pp1861-owner .warn .state{color:var(--warn)}
+.pp1861-owner .bad .state{color:var(--bad)}
+.pp1861-owner .point .today{text-align:right}
+.pp1861-owner .point .today b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pp1861-owner .point .today span{color:var(--mut);font-size:14px}
+.pp1861-owner .point dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid #edf1ee}
+.pp1861-owner .point dt{font-size:13px;color:var(--mut)}
+.pp1861-owner .point dd{margin:2px 0 0;font-weight:650}
+.pp1861-owner .point dd small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.pp1861-owner .red{color:var(--bad)}
+.pp1861-owner .star{color:#c98a12}
+.pp1861-owner .brand{display:inline-flex;align-items:center;font-size:12px;font-weight:750;padding:2px 9px;border-radius:999px}
+.pp1861-owner .brand.pappa{background:#fdeaea;color:#b3261e;border:1px solid #f2c0bc}
+.pp1861-owner .off{margin-top:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pp1861-owner .off .lbl{font-size:13px;color:var(--mut);font-weight:650}
+.pp1861-owner .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.pp1861-owner .chips span{background:#fff4e5;color:#7a4b06;border:1px solid #f1d6a8;border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:600}
+.pp1861-owner .chips .muted{background:#f2f4f2;color:var(--mut);border-color:var(--line)}
+.pp1861-owner .old{margin-top:12px;background:#fff8e6;border-radius:10px;padding:8px 12px;font-size:14px;color:#6b4a00}
+.pp1861-owner .idle{color:var(--mut);margin:14px 2px 0}
+
+/* ---------- Aruanne ---------- */
+.pp1861-owner .periods{display:inline-flex;background:#dfe8e1;border-radius:14px;padding:4px;gap:2px;margin:0 0 16px;flex-wrap:wrap}
+.pp1861-owner .periods a{text-decoration:none;color:#2c4337;font-weight:650;padding:9px 16px;border-radius:11px;min-height:42px;display:inline-flex;align-items:center}
+.pp1861-owner .periods a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 0 #c9d5cc}
+.pp1861-owner .kpis{display:grid;grid-template-columns:1.5fr repeat(6,minmax(0,1fr));gap:10px}
+.pp1861-owner .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.pp1861-owner .kpi .k{font-size:13px;color:var(--mut);font-weight:600}
+.pp1861-owner .kpi b{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp1861-owner .kpi.main{background:var(--forest);border-color:var(--forest);color:#fff}
+.pp1861-owner .kpi.main .k{color:#a9c9b6}
+.pp1861-owner .kpi.main b{font-size:30px}
+.pp1861-owner .dl{font-size:13px;font-weight:700}
+.pp1861-owner .dl.up{color:var(--ok)}
+.pp1861-owner .dl.down{color:var(--bad)}
+.pp1861-owner .dl.flat{color:var(--mut);font-weight:600}
+.pp1861-owner .kpi.main .dl.up{color:var(--mint)}
+.pp1861-owner .kpi.main .dl.down{color:#ffb4a8}
+.pp1861-owner .kpi.main .dl.flat{color:#a9c9b6}
+.pp1861-owner .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:16px 0 0;min-width:0}
+.pp1861-owner .panel>header,.pp1861-owner .panel>summary{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px}
+.pp1861-owner .panel h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.pp1861-owner .panel header p,.pp1861-owner .panel summary span{margin:0;color:var(--mut);font-size:14px}
+.pp1861-owner .panel header.sub{margin-top:22px;padding-top:16px;border-top:1px solid #edf1ee}
+.pp1861-owner .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pp1861-owner .grid2>.panel{margin-top:16px}
+.pp1861-owner .legend{display:flex;gap:14px}
+.pp1861-owner .lg{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)!important}
+.pp1861-owner .lg i{width:12px;height:12px;border-radius:3px;background:var(--g1)}
+.pp1861-owner .lg.pappa i{background:var(--pappa)}
+.pp1861-owner .chartwrap{overflow-x:auto}
+svg.cols{width:100%;min-width:560px;height:auto;display:block}
+svg.cols .grid{stroke:#e8eee9;stroke-width:1}
+svg.cols .tick{fill:#6d7c72;font-size:15px}
+svg.cols .bar.peetri{fill:var(--g1)}
+svg.cols .bar.pappa{fill:var(--pappa)}
+svg.cols .lbl{fill:var(--ink);font-size:16px;font-weight:700}
+svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
+/* heat map */
+.pp1861-owner .heat{display:grid;gap:3px;overflow-x:auto}
+.pp1861-owner .heat .hr{display:flex;gap:3px;align-items:center;min-width:330px}
+.pp1861-owner .heat .hr>span{flex:1 1 0;min-width:0}
+.pp1861-owner .heat .hr>.wd{flex:0 0 22px}
+.pp1861-owner .heat .wd{font-size:13px;font-weight:700;color:var(--mut)}
+.pp1861-owner .heat .hh{font-size:11px;color:var(--mut);text-align:left;white-space:nowrap}
+.pp1861-owner .c{display:block;height:22px;border-radius:4px;background:#f1f4f1}
+.pp1861-owner .c.l1{background:#e1f0e6}.pp1861-owner .c.l2{background:#c0e1cb}.pp1861-owner .c.l3{background:#90c9a6}
+.pp1861-owner .c.l4{background:#5cab7f}.pp1861-owner .c.l5{background:#2e875a}.pp1861-owner .c.l6{background:#145d3b}
+.pp1861-owner .heat span.c{cursor:crosshair}
+.pp1861-owner .heatkey{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:12px;color:var(--mut)}
+.pp1861-owner .heatkey i.c{width:18px;height:12px}
+.pp1861-owner .heatkey span{margin:0 6px}
+/* service split */
+.pp1861-owner svg.split{display:block;width:100%;height:22px;border-radius:6px;margin:6px 0 12px}
+.pp1861-owner .s-k{background:var(--kaasa);fill:var(--kaasa)}.pp1861-owner .s-d{background:var(--kuller);fill:var(--kuller)}.pp1861-owner .s-h{background:var(--koht);fill:var(--koht)}
+.pp1861-owner .splitlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pp1861-owner .splitlist li{display:grid;grid-template-columns:14px 1fr auto 48px;gap:10px;align-items:center}
+.pp1861-owner .splitlist i{width:12px;height:12px;border-radius:3px}
+.pp1861-owner .splitlist b{font-size:17px}
+.pp1861-owner .splitlist small{color:var(--mut);text-align:right}
+/* stars */
+.pp1861-owner .stars3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.pp1861-owner .stars3 div{background:#f6f8f6;border-radius:12px;padding:10px 12px}
+.pp1861-owner .stars3 dt{font-size:13px;color:var(--mut)}
+.pp1861-owner .stars3 dd{margin:0;font-size:22px;font-weight:800}
+.pp1861-owner .dist,.pp1861-owner .top{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pp1861-owner .dist li{display:grid;grid-template-columns:40px 1fr 36px;gap:10px;align-items:center;font-size:14px}
+.pp1861-owner svg.hb{display:block;width:100%;height:12px}
+.pp1861-owner svg.hb .tr{fill:#f1f4f1}
+.pp1861-owner svg.hb .fl{fill:var(--g1)}
+.pp1861-owner svg.hb.gold .fl{fill:#c98a12}
+.pp1861-owner .dist b{text-align:right}
+/* top products */
+.pp1861-owner .top{grid-template-columns:1fr 1fr;column-gap:32px}
+.pp1861-owner .top li{display:grid;grid-template-columns:minmax(120px,1.1fr) 1fr 40px;gap:12px;align-items:center;min-height:30px}
+.pp1861-owner .top .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.pp1861-owner .top b{text-align:right}
+/* tables */
+.pp1861-owner .tablewrap{overflow-x:auto}
+.pp1861-owner table.report{width:100%;border-collapse:collapse;font-size:15px}
+.pp1861-owner .report th,.pp1861-owner .report td{text-align:left;padding:10px 12px;border-bottom:1px solid #edf1ee;white-space:nowrap}
+.pp1861-owner .report thead th{font-size:13px;color:var(--mut);font-weight:650}
+.pp1861-owner .report tbody th{font-weight:700}
+.pp1861-owner .report tbody th .brand{margin-left:8px}
+.pp1861-owner .report tr.empty{color:#9aa69e}
+.pp1861-owner details.daystable>summary{cursor:pointer;list-style:none;margin-bottom:0}
+.pp1861-owner details.daystable>summary::-webkit-details-marker{display:none}
+.pp1861-owner details.daystable>summary h2::after{content:" +";color:var(--mut)}
+.pp1861-owner details.daystable[open]>summary{margin-bottom:10px}
+.pp1861-owner details.daystable[open]>summary h2::after{content:" −"}
+
+/* ---------- Seaded ---------- */
+.pp1861-owner .setlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px}
+.pp1861-owner .set{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;scroll-margin-top:16px;border-top:6px solid var(--g1)}
+.pp1861-owner .set.b-pappa{border-top-color:var(--pappa)}
+.pp1861-owner .set>header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.pp1861-owner .set h2{margin:0;font-size:21px}
+.pp1861-owner .set .who small{color:var(--mut)}
+.pp1861-owner .seg{display:inline-flex;background:#eef2ee;border-radius:12px;padding:3px;margin:0}
+.pp1861-owner .seg button{border:0;background:none;border-radius:9px;min-height:40px;padding:0 14px;font-weight:700;color:#3b5246;cursor:pointer}
+.pp1861-owner .seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.pp1861-owner .seg button.pappa[aria-pressed=true]{background:var(--pappa)}
+.pp1861-owner .switches{list-style:none;margin:0;padding:0}
+.pp1861-owner .switches li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #edf1ee}
+.pp1861-owner .switches li:first-child{border-top:0}
+.pp1861-owner .switches b{font-size:16px}
+.pp1861-owner .switches p{margin:2px 0 0;color:var(--mut);font-size:14px;max-width:52ch}
+.pp1861-owner .switches p.warn{color:var(--warn);font-weight:650}
+.pp1861-owner .switches form{margin:0}
+.pp1861-owner .tog{display:inline-flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;min-height:44px;padding:0;font-weight:700;color:var(--mut);white-space:nowrap;list-style:none}
+.pp1861-owner .tog::-webkit-details-marker{display:none}
+.pp1861-owner .tog .knob{width:52px;height:30px;border-radius:999px;background:#cdd6cf;position:relative;flex:none}
+.pp1861-owner .tog .knob::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pp1861-owner .tog[aria-checked=true]{color:var(--g)}
+.pp1861-owner .tog[aria-checked=true] .knob{background:var(--g)}
+.pp1861-owner .tog[aria-checked=true] .knob::after{left:25px}
+.pp1861-owner .tog .t{min-width:50px}
+.pp1861-owner details.confirm{position:relative}
+.pp1861-owner details.confirm[open]>form{position:absolute;right:0;top:48px;z-index:3;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;width:260px;box-shadow:0 10px 30px rgba(15,61,42,.18)}
+.pp1861-owner details.confirm form p{margin:0 0 10px;color:var(--ink);font-size:14px}
+.pp1861-owner .acts{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:8px;padding-top:12px;border-top:1px solid #edf1ee}
+.pp1861-owner details.act>summary{cursor:pointer;color:var(--g);font-weight:650;min-height:40px;display:inline-flex;align-items:center}
+.pp1861-owner details.act.danger>summary{color:var(--bad)}
+.pp1861-owner details.act[open]{flex-basis:100%}
+.pp1861-owner details.act p{margin:4px 0 8px;color:var(--mut)}
+.pp1861-owner details.act small{display:block;color:var(--mut);margin-top:4px}
+.pp1861-owner .inline,.pp1861-owner .addform{display:flex;gap:10px;flex-wrap:wrap}
+.pp1861-owner .inline input,.pp1861-owner .addform select{flex:1 1 220px;min-height:48px;border:1.5px solid #c8d3cb;border-radius:12px;padding:0 12px;background:#fbfcfb}
+.pp1861-owner .h3{font-size:16px;margin:18px 0 8px}
+.pp1861-owner .hiddenlist{list-style:none;margin:0;padding:0}
+.pp1861-owner .hiddenlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #edf1ee}
+.pp1861-owner .hiddenlist form{margin:0}
+.pp1861-owner .bigline{font-size:16px;margin:4px 0 8px}
+.pp1861-owner .bigline b{font-size:28px;font-weight:800;margin-right:4px}
+.pp1861-owner .sys{margin:0;display:grid;gap:8px}
+.pp1861-owner .sys div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #edf1ee;padding-bottom:8px}
+.pp1861-owner .sys dt{color:var(--mut)}
+.pp1861-owner .sys dd{margin:0;font-weight:650;text-align:right}
+.pp1861-owner .sys code{font-size:13px;background:#f2f5f2;padding:2px 6px;border-radius:6px}
+.pp1861-owner .links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0}
+.pp1861-owner .links a{font-weight:650}
+
+/* reviews */
+.pp1861-owner .perpt{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid #edf1ee;display:grid;gap:6px}
+.pp1861-owner .perpt li{display:grid;grid-template-columns:1fr auto 96px;gap:10px;align-items:center}
+.pp1861-owner .perpt .brand{margin-left:6px}
+.pp1861-owner .perpt small{color:var(--mut);text-align:right}
+.pp1861-owner .muted{color:var(--mut);font-weight:500}
+.pp1861-owner .reviews{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.pp1861-owner .reviews li{padding:12px 0;border-top:1px solid #edf1ee}
+.pp1861-owner .rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pp1861-owner .star.big{font-size:16px;letter-spacing:1px}
+.pp1861-owner .star.big i{font-style:normal;color:#dfe5e0}
+.pp1861-owner .rh .who{font-weight:700}
+.pp1861-owner .rh .when{color:var(--mut);font-size:13.5px}
+.pp1861-owner .rc{margin:6px 0 4px;font-size:15.5px;line-height:1.45;max-width:60ch}
+.pp1861-owner .reviews small{color:var(--mut);font-size:13px}
+@media (max-width:900px){.pp1861-owner .reviews{grid-template-columns:1fr}}
+
+/* tooltip */
+#pp1861-tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width:1100px){
+ .pp1861-owner .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pp1861-owner .kpi.main{grid-column:span 2}
+}
+@media (max-width:900px){
+ .pp1861-owner .hero{grid-template-columns:1fr}
+ .pp1861-owner .grid2{grid-template-columns:1fr;gap:0}
+ .pp1861-owner .top{grid-template-columns:1fr}
+ .pp1861-owner .point dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pp1861-owner .setlist{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+ .pp1861-owner .in{padding:0 14px}
+ .pp1861-owner .band h1{font-size:27px}
+ .pp1861-owner .band .title{gap:2px 12px;padding-bottom:10px}
+ .pp1861-owner .tabs a{padding:10px 14px 12px;font-size:15px}
+ .pp1861-owner .hero{padding:20px 18px 14px;border-radius:18px}
+ .pp1861-owner .hero .facts dd{font-size:19px}
+ svg.race .tick{font-size:19px}
+ svg.race .lbl{font-size:20px}
+ .pp1861-owner .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pp1861-owner .kpi b{font-size:19px}
+ .pp1861-owner .kpi.main b{font-size:26px}
+ .pp1861-owner .point{padding:14px 14px 12px 18px}
+ .pp1861-owner .point .today{text-align:left}
+ .pp1861-owner .panel{padding:16px 14px}
+ .pp1861-owner .set{padding:16px 14px}
+ .pp1861-owner .switches li{align-items:flex-start}
+ .pp1861-owner .tog .t{display:none}
+ .pp1861-owner details.confirm[open]>form{width:min(260px,80vw)}
+ .pp1861-owner .report thead{display:none}
+ .pp1861-owner .report tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #edf1ee;padding:8px 0}
+ .pp1861-owner .report tbody th{grid-column:1/-1;border:0;padding:4px 4px}
+ .pp1861-owner .report td{border:0;padding:3px 4px;white-space:normal}
+ .pp1861-owner .report td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}
+ .pp1861-owner .top li{grid-template-columns:minmax(0,1.3fr) 1fr 34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.pp1861-owner .band .bar,.pp1861-owner .tabs{display:none}.pp1861-owner .hero{background:#fff;color:var(--ink)}}
+/* == owner-v1869.css == */
+/* Peetri Pizza v18.69 — Robinsoni Restoranid OS (owner 11.12, picked 1, 2, 4, 5, 6). Loaded after owner-v1861.css.
+   Arrows vs last week, health rows, pizzerias side by side, low ratings, month report on A4. No blinking, no pulsing. */
+
+/* ---------- arrows ▲▼ (2) ---------- */
+.pp1861-owner .d69{display:inline-block;font-size:13px;font-weight:750;white-space:nowrap;vertical-align:middle;letter-spacing:0}
+.pp1861-owner .d69.up{color:var(--ok)}
+.pp1861-owner .d69.down{color:var(--bad)}
+.pp1861-owner .d69.flat{color:var(--mut);font-weight:650}
+.pp1861-owner .hero .d69{font-size:14px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08)}
+.pp1861-owner .hero .d69.up{color:var(--mint)}
+.pp1861-owner .hero .d69.down{color:#ffb4a8}
+.pp1861-owner .hero .d69.flat{color:#cfe5d7}
+.pp1861-owner .hero .vs69{display:block;color:#cfe5d7;font-size:15px;max-width:40ch}
+.pp1861-owner .hero .vs69 .d69{font-size:16px;margin-right:4px}
+.pp1861-owner .hero .facts dd .d69{margin-left:4px;font-size:13px}
+.pp1861-owner .point .today b .d69{font-size:14px;margin-left:4px}
+
+/* ---------- health (5) ---------- */
+.pp1861-owner .h69{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pp1861-owner .h69 i{width:11px;height:11px;border-radius:50%;background:#b9c4bd;flex:0 0 11px}
+.pp1861-owner .h69.ok i{background:var(--ok)}
+.pp1861-owner .h69.bad i{background:var(--bad)}
+.pp1861-owner .h69.bad{color:var(--bad);font-weight:700}
+.pp1861-owner .hl69 tbody th .h69{margin-right:9px}
+.pp1861-owner .hl69 tr.bad th{color:var(--bad)}
+.pp1861-owner .hl69 tr.idle{color:#8b978f}
+
+/* ---------- side by side (1) ---------- */
+.pp1861-owner .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pp1861-owner .seg69{display:inline-flex;background:#dfe8e1;border-radius:12px;padding:3px;gap:2px}
+.pp1861-owner .seg69 a{text-decoration:none;color:#2c4337;font-weight:650;font-size:14px;padding:7px 14px;border-radius:9px;min-height:38px;display:inline-flex;align-items:center}
+.pp1861-owner .seg69 a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 0 #c9d5cc}
+.pp1861-owner .cmp69 td.w69{background:#fdecea;color:#9f2a1e;font-weight:700}
+.pp1861-owner .cmp69 tr.weak69 th{color:#9f2a1e}
+.pp1861-owner .tag69{display:inline-flex;font-size:12px;font-weight:750;padding:2px 8px;border-radius:999px;background:#fdecea;color:#9f2a1e;border:1px solid #f2c0bc;margin-left:8px;vertical-align:middle}
+.pp1861-owner .cmp69 td .d69{margin-left:6px}
+
+/* ---------- low ratings (4) ---------- */
+.pp1861-owner .lowlink69{margin:14px 2px 0}
+.pp1861-owner .lowlink69 a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;background:#fdecea;color:#9f2a1e;border:1px solid #f2c0bc;border-radius:12px;padding:10px 14px;font-weight:650;min-height:44px}
+.pp1861-owner .low69 .av69{color:#9f2a1e;font-size:17px;white-space:nowrap}
+.pp1861-owner .low69 .num69{font-weight:750;font-variant-numeric:tabular-nums}
+.pp1861-owner .low69 .rh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pp1861-owner .low69 .who .brand{margin-left:6px}
+
+/* ---------- Aruanne bar + A4 button (6) ---------- */
+.pp1861-owner .pbar69{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;justify-content:space-between}
+.pp1861-owner .a4btn69{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
+.pp1861-owner .a4btn69 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- month report (6) ---------- */
+.pp1861-owner .kuubar69{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px}
+.pp1861-owner .kback69{text-decoration:none;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+.pp1861-owner .kmonths69{display:flex;align-items:center;gap:14px;font-size:16px}
+.pp1861-owner .kmonths69 a{text-decoration:none;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+.pp1861-owner .kuubar69 .primary{background:var(--g);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;min-height:44px;cursor:pointer}
+.pp1861-owner .a4{background:#fff;color:#111;max-width:210mm;margin:0 auto 30px;padding:14mm 13mm;border:1px solid var(--line);border-radius:6px;font-size:12.5px;line-height:1.4}
+.a4 .a4h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
+.a4 .a4h h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.a4 .a4h p{margin:2px 0 0;font-size:14px}
+.a4 .a4when{color:#555;font-size:11.5px!important;white-space:nowrap}
+.a4 .a4kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.a4 .a4kpis div{border:1px solid #d6dcd8;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column}
+.a4 .a4kpis span{font-size:11.5px;color:#555}
+.a4 .a4kpis b{font-size:19px;font-weight:800;margin:1px 0}
+.a4 .a4kpis small{font-size:11.5px;color:#555}
+.a4 .a4kpis .d69{font-size:12px}
+.a4 .a4note{font-size:11.5px;color:#555;margin:6px 0 0}
+.a4 h3{font-size:13px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.a4 .a4t{width:100%;border-collapse:collapse;font-size:12px}
+.a4 .a4t th,.a4 .a4t td{text-align:left;padding:3px 6px;border-bottom:1px solid #e3e7e4;white-space:nowrap}
+.a4 .a4t td{text-align:right}
+.a4 .a4t thead th{font-size:11px;color:#555;font-weight:650;text-align:right}
+.a4 .a4t thead th:first-child{text-align:left}
+.a4 .a4t tbody th{font-weight:650;white-space:normal}
+.a4 .a4t tfoot th,.a4 .a4t tfoot td{font-weight:800;border-top:1.5px solid #111;border-bottom:0}
+.a4 .a4t tr.empty{color:#999}
+.a4 .a4cols{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.a4 .a4t.days{font-size:11px}
+.a4 .a4t.days th,.a4 .a4t.days td{padding:1.5px 6px}
+.a4 .a4f{margin-top:14px;padding-top:6px;border-top:1px solid #d6dcd8;font-size:10.5px;color:#555}
+.a4 .empty{color:#777}
+@media (max-width:700px){
+ .pp1861-owner .a4{padding:16px 12px;font-size:12px}
+ .a4 .a4kpis{grid-template-columns:1fr 1fr}
+ .a4 .a4cols{grid-template-columns:1fr}
+ .a4 .tablewrap,.a4 .a4t{display:block;overflow-x:auto}
+}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body.kuu69{background:#fff}
+ body.kuu69 .band,body.kuu69 .noprint,body.kuu69 #pp1861-tip,body.kuu69 .msg{display:none!important}
+ body.kuu69 .in{max-width:none;padding:0}
+ body.kuu69 .a4{border:0;border-radius:0;padding:0;margin:0;max-width:none}
+ .a4 .d69.up{color:#0b6b3a!important}.a4 .d69.down{color:#a3271b!important}
+ .a4 table{break-inside:auto}.a4 tr{break-inside:avoid}
+ /* one A4 page: a full month of days fits */
+ body.kuu69 .a4{font-size:10.5px;line-height:1.3}
+ .a4 .a4h{padding-bottom:5px;margin-bottom:8px}.a4 .a4h h2{font-size:18px}.a4 .a4h p{font-size:12px}
+ .a4 .a4kpis{grid-template-columns:repeat(6,1fr);gap:5px}.a4 .a4kpis div{padding:5px 6px}.a4 .a4kpis b{font-size:14px}.a4 .a4kpis span,.a4 .a4kpis small,.a4 .a4kpis .d69{font-size:9.5px}
+ .a4 h3{font-size:10.5px;margin:9px 0 2px}
+ .a4 .a4t{font-size:10px}.a4 .a4t th,.a4 .a4t td{padding:1.5px 5px}
+ .a4 .a4t.days{font-size:9px}.a4 .a4t.days th,.a4 .a4t.days td{padding:.6px 5px}
+ .a4 .a4f{margin-top:8px;font-size:8.5px}
+}
+.pp1861-owner .point .today b .d69.up{color:var(--ok)}
+.pp1861-owner .point .today b .d69.down{color:var(--bad)}
+.pp1861-owner .point .today b .d69.flat{color:var(--mut)}
+/* == owner-v1871.css == */
+/* Peetri Pizza v18.71 — Robinsoni OS → Seaded → «Lisa pitseeriad» (many at once, brand per row). No blinking. */
+.pp1861-owner .add71 .mtop71{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.pp1861-owner .add71 .all71{display:inline-flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.pp1861-owner .add71 .cnt71{color:var(--mut);font-weight:650;font-size:14px}
+.pp1861-owner .add71 input[type=checkbox]{width:22px;height:22px;accent-color:var(--g);flex:0 0 22px}
+.pp1861-owner .mlist71{list-style:none;margin:0;padding:0;max-height:520px;overflow-y:auto;border-bottom:1px solid var(--line)}
+.pp1861-owner .mlist71 li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px;border-bottom:1px solid #edf1ee}
+.pp1861-owner .mlist71 li.on71{background:#f0f7f2}
+.pp1861-owner .mlist71 li.reg71{display:block;font-size:12.5px;font-weight:750;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;padding:14px 2px 4px;background:none;position:sticky;top:0;background:#fff;z-index:1}
+.pp1861-owner .pick71{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px;cursor:pointer}
+.pp1861-owner .pick71 span{overflow-wrap:anywhere}
+.pp1861-owner .pick71 small{color:var(--mut)}
+.pp1861-owner .seg71{display:inline-flex;background:#eef2ee;border-radius:10px;padding:3px;gap:2px;flex:0 0 auto}
+.pp1861-owner .seg71 label{position:relative;cursor:pointer}
+.pp1861-owner .seg71 input{position:absolute;opacity:0;width:1px;height:1px}
+.pp1861-owner .seg71 span{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:8px;font-weight:650;font-size:14px;color:#3b5246}
+.pp1861-owner .seg71 input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 0 #c9d5cc}
+.pp1861-owner .seg71 .pappa input:checked+span{color:#b3261e}
+.pp1861-owner .seg71 input:focus-visible+span{outline:3px solid #f0b429;outline-offset:1px}
+.pp1861-owner .mbtn71{margin:14px 0 0}
+.pp1861-owner .mbtn71 .primary{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;min-height:46px;cursor:pointer}
+
+/* ---------- v18.71 «Все»: Eile, month goals, dough, Kodulehel otsas, Seaded tools ---------- */
+.pp1861-owner .eile71{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;margin:0 0 6px;font-size:15px}
+.pp1861-owner .eile71 .d{color:var(--mut)}
+.pp1861-owner .gl71{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pp1861-owner .gl71 li{display:grid;grid-template-columns:minmax(140px,1.2fr) 2fr 52px minmax(110px,auto);gap:12px;align-items:center;min-height:34px}
+.pp1861-owner .gl71 .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp1861-owner .gl71 .nm .brand{margin-left:6px}
+.pp1861-owner .gl71 b{text-align:right}
+.pp1861-owner .gl71 small{color:var(--mut);white-space:nowrap}
+.pp1861-owner .gl71 li.behind b{color:var(--warn)}
+.pp1861-owner svg.hb.warn .fl{fill:#d39b2a}
+.pp1861-owner .dt71 .no71{color:var(--bad);font-weight:700}
+.pp1861-owner .ol71{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.pp1861-owner .ol71 li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #edf1ee}
+.pp1861-owner .ol71 li span{color:var(--mut);text-align:right}
+.pp1861-owner .tools71{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px 0 4px;border-top:1px solid #edf1ee;margin-top:6px}
+.pp1861-owner .copy71 p{color:var(--mut);font-size:14px;max-width:60ch}
+.pp1861-owner .goal71{display:flex;align-items:center;gap:8px;margin:0}
+.pp1861-owner .goal71 label{font-weight:650}
+.pp1861-owner .goal71 input{width:110px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;text-align:right}
+.pp1861-owner .goal71 button{min-height:42px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;font-weight:650;cursor:pointer}
+@media (max-width:700px){
+ .pp1861-owner .gl71 li{grid-template-columns:1fr 52px;row-gap:4px}
+ .pp1861-owner .gl71 svg.hb{grid-column:1/-1;grid-row:2}
+ .pp1861-owner .gl71 small{grid-column:1/-1}
+ .pp1861-owner .ol71{grid-template-columns:1fr}
+}
+/* == owner-v1875.css == */
+/* v18.75: Omaniku keskus → Seaded → «SMS kliendile» */
+.sms75 .sms75f{display:grid;gap:10px;max-width:520px;margin-top:10px}
+.sms75 .sms75f label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.sms75 .sms75f label small{font-weight:400;color:#5b6b63}
+.sms75 .sms75f input:not([type=checkbox]){font:inherit;padding:10px 12px;border:1px solid #cfd8d3;border-radius:10px;background:#fff}
+.sms75 .sms75f .chk{display:flex;align-items:center;gap:8px;font-weight:500}
+.sms75 .sms75f .chk input{width:20px;height:20px}
+.sms75 .hint{margin:0;color:#5b6b63;font-size:14px}
+.sms75 .sms75t{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sms75 .sms75t input{font:inherit;padding:10px 12px;border:1px solid #cfd8d3;border-radius:10px;min-width:180px}
+.sms75 .sms75j{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.sms75 .sms75j li{display:grid;grid-template-columns:84px 1fr auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#f4f7f5;font-size:14px}
+.sms75 .sms75j li .t{color:#5b6b63;font-variant-numeric:tabular-nums}
+.sms75 .sms75j li.r-sent b{color:#17803d}
+.sms75 .sms75j li.r-fail b{color:#b42318}
+.sms75 .sms75j li.r-skip b{color:#7a6a00;font-weight:600}
+@media (max-width:640px){.sms75 .sms75j li{grid-template-columns:70px 1fr}.sms75 .sms75j li b{grid-column:1/-1}}
+/* == owner-v1881.css == */
+/* Peetri Pizza v18.81 — Robinsoni OS: «Tühistatud tellimused», «Kodulehel kinni või otsas», «Excel raamatupidajale».
+   Same quiet panels as v18.61/18.69. No blinking, no animation. */
+.pbtn81{display:flex;flex-wrap:wrap;gap:10px}
+.xlbtn81{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
+.kpis81{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.kpis81>div{background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.kpis81 span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.kpis81 b{display:block;font-size:22px;font-weight:800;line-height:1.2;margin:2px 0}
+.kpis81 small{display:block;font-size:12px;color:var(--mut)}
+.x81 .kpis81>div:nth-child(2) b{color:var(--bad)}
+.xl81list{list-style:none;margin:12px 0 0;padding:0}
+.xl81list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-top:1px solid #edf1ee}
+.xl81list .when{color:var(--mut);min-width:86px}
+.xl81list .who{color:var(--mut)}
+.xl81list .r81{margin-left:auto;display:inline-flex;align-items:baseline;gap:10px}
+.xl81list b{font-weight:750}
+.xl81list .w81{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eef2ee;color:var(--mut)}
+.xl81list .w81.k{background:#fbeceb;color:var(--bad)}
+.xl81list .rc{flex:1 0 100%;order:9;margin:2px 0 0;color:var(--ink)}
+.off81i{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.off81i small{color:var(--mut)}
+@media (max-width:720px){.kpis81{grid-template-columns:repeat(2,minmax(0,1fr))}.xl81list .r81{margin-left:0}}
+@media print{.xl81,.xlbtn81{display:none}}
+
+/* ---------- v18.81 design (owner «Го все») ---------- */
+/* tabs: icon + word; on a phone they sit at the bottom under the thumb */
+.pp1861-owner .tabs a{gap:8px}
+.pp1861-owner .tabs a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:720px){
+ body.pp1861-owner:not(.locked){padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .pp1861-owner .band .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--forest);border-top:1px solid #0a2c1e;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .pp1861-owner .band .tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;border-radius:12px;font-size:13px}
+ .pp1861-owner .band .tabs a svg{width:24px;height:24px}
+ .pp1861-owner .band .tabs a[aria-current]{background:var(--forest2);color:#fff}
+ .pp1861-owner .band .title{padding-bottom:14px}
+}
+@media print{.pp1861-owner .band .tabs{display:none}}
+
+/* Täna: folded parts under «Veel» */
+.pp1861-owner .sect.more81{margin-top:26px}
+.pp1861-owner details.fold81>summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.pp1861-owner details.fold81>summary h2{margin:0}
+.pp1861-owner details.fold81>summary span{color:var(--mut);font-size:14px}
+.pp1861-owner details.fold81 .seg69{margin:0 0 12px}
+
+/* Aruanne: Raha / Kliendid / Köök */
+.sub81{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.sub81 a{padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.sub81 a[aria-current]{color:var(--ink);border-bottom-color:var(--g)}
+
+/* Seaded: one row per pizzeria, opens on tap */
+.pp1861-owner .setlist{grid-template-columns:1fr;gap:10px}
+.set.s81{padding:0;border-top-width:0;border-left:6px solid var(--g1)}
+.set.s81.b-pappa{border-left-color:var(--pappa)}
+.set.s81>details>summary.row81{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 18px;min-height:60px}
+.set.s81>details>summary.row81::-webkit-details-marker{display:none}
+.row81 .nm81{display:flex;align-items:center;gap:10px;font-size:19px;min-width:0}
+.row81 .st81{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;font-size:13.5px}
+.row81 .st81 span{background:#f1f4f1;color:var(--mut);border-radius:999px;padding:3px 10px;font-weight:650}
+.row81 .st81 span.on{background:#e3f3ea;color:var(--ok)}
+.row81 .chev81{width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 4px;flex:none}
+.set.s81>details[open]>summary .chev81{transform:rotate(-135deg);margin-bottom:-4px}
+.set.s81>details[open]>summary{border-bottom:1px solid #edf1ee}
+.set.s81>details>*:not(summary){margin-left:18px;margin-right:18px}
+.set.s81>details>header{margin-top:12px}
+.set.s81>details>header .who{display:none}
+.set.s81>details>footer.acts{padding-bottom:16px}
+@media (max-width:560px){.row81 .st81{margin-left:0}.set.s81>details>*:not(summary){margin-left:12px;margin-right:12px}}
+.pp1861-owner .hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp1861-owner .hero .facts dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+@media (max-width:560px){
+ .pp1861-owner .pbar69 .periods{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ .pp1861-owner .pbar69 .periods a{padding:8px 2px;font-size:13.5px;text-align:center;justify-content:center;min-height:44px}
+ .pbtn81{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px;margin-bottom:14px}
+ .pp1861-owner .pbar69 .periods{margin-bottom:10px}
+ .pbtn81 a{font-size:13.5px;padding:8px 10px;justify-content:center;text-align:center}
+ .pbtn81 a svg{display:none}
+ .sub81{display:grid;grid-template-columns:repeat(3,1fr)}
+ .sub81 a{justify-content:center}
+}
+
+/* ---------- v18.81 functions (owner «Можно все») ---------- */
+.k81 .grid81{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.k81 .h3{margin:0 0 8px;font-size:17px}
+.f81{display:grid;gap:6px;margin-top:10px}
+.f81 label{font-weight:650;font-size:14px;color:var(--mut)}
+.f81 textarea,.f81 input,.f81 select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:#fff;width:100%}
+.f81 .primary{justify-self:start;margin-top:4px}
+.to81{border:0;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.to81 legend{font-weight:650;font-size:14px;color:var(--mut);padding:0;margin-bottom:4px}
+.to81 label{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;min-height:40px}
+.f81 .to81 input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--g)}
+.cur81{background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cur81>p,.cur81t{margin:0 0 6px;font-weight:700;font-size:16px}
+.cur81t small{font-weight:500;color:var(--mut)}
+.ghost81{background:transparent;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;color:var(--mut);font-weight:650;cursor:pointer}
+.who81{list-style:none;margin:6px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.who81 li{background:#fbf0dc;color:#8a5a12;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:650}
+.who81 li.on{background:#e3f3ea;color:var(--ok)}
+.who81 small{font-weight:500;margin-left:6px}
+.tasks81{list-style:none;margin:0;padding:0}
+.tasks81>li{padding:10px 0;border-top:1px solid #edf1ee}
+.tt81{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tt81 form{margin-left:auto}
+.due81{font-size:13px;font-weight:700;background:#eef2ee;border-radius:999px;padding:2px 9px;color:var(--mut)}
+.hrs81 .today81{background:#eef7f1;font-weight:750}
+.hrs81 .off81h{color:var(--bad)}
+.dn81{color:var(--mut);font-style:italic}
+.dn81list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.dn81list .when{color:var(--mut);margin-right:6px}
+.dnf81{margin-top:10px}
+.dnf81 form{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.dnf81 input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.dnf81 input[name="text"]{flex:1;min-width:200px}
+.dnf81 small{color:var(--mut)}
+svg.cols .note81{fill:#c08a2e}
+.dn81a4{font-weight:500;color:#555}
+.slowgrid81{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px 24px}
+.slowgrid81 h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center}
+.low81{margin:0;padding-left:22px}
+.low81 li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.low81 b{font-weight:750}
+.miss81{margin:8px 0 0;font-size:14px;color:var(--mut)}
+@media (max-width:720px){.k81 .grid81{grid-template-columns:1fr}}
+/* == owner-v1890.css == */
+/* Peetri Pizza v18.90 — Robinsoni OS → Seaded → Köögi kontaktid (shown in every kitchen's Halduskeskus). */
+.f90{display:grid;gap:8px;margin-top:10px}
+.f90 .row90{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.f90 label{display:grid;gap:4px;font-weight:650;font-size:13px;color:var(--mut)}
+.f90 input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:#fff;width:100%;font:inherit;color:inherit}
+.f90 .primary{justify-self:start;margin-top:6px}
+@media(max-width:640px){.f90 .row90{grid-template-columns:1fr 1fr;gap:6px}}
+
+/* v18.90 Täna: chart Täna / 7 päeva / 30 päeva in the green hero */
+.pp1861-owner .hero .chart90 figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.pp1861-owner .seg90{display:inline-flex;background:rgba(255,255,255,.08);border-radius:11px;padding:3px;gap:2px}
+.pp1861-owner .seg90 a{color:#cfe5d7;text-decoration:none;font-size:13px;font-weight:650;padding:6px 12px;border-radius:8px;min-height:34px;display:inline-flex;align-items:center}
+.pp1861-owner .seg90 a[aria-current]{background:#fff;color:var(--forest)}
+.pp1861-owner .chartwrap90{overflow:hidden}
+.pp1861-owner .hero svg.cols{min-width:0}
+.pp1861-owner .hero svg.cols .grid{stroke:#24563f}
+.pp1861-owner .hero svg.cols .tick{fill:#8fb7a0;font-size:16px}
+.pp1861-owner .hero svg.cols .lbl{fill:#fff;font-size:17px}
+.pp1861-owner .hero svg.cols .hit:hover{fill:rgba(255,255,255,.06)}
+.pp1861-owner .hero svg.cols .bar.p0,.pp1861-owner .leg90 .p0 i{fill:#86dcaa;background:#86dcaa}
+.pp1861-owner .hero svg.cols .bar.p1,.pp1861-owner .leg90 .p1 i{fill:#f2c14e;background:#f2c14e}
+.pp1861-owner .hero svg.cols .bar.p2,.pp1861-owner .leg90 .p2 i{fill:#7cc4f2;background:#7cc4f2}
+.pp1861-owner .hero svg.cols .bar.p3,.pp1861-owner .leg90 .p3 i{fill:#f28b82;background:#f28b82}
+.pp1861-owner .hero svg.cols .bar.p4,.pp1861-owner .leg90 .p4 i{fill:#c9a7f2;background:#c9a7f2}
+.pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#e6d3a8;background:#e6d3a8}
+.pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#b9c6be;background:#b9c6be}
+.pp1861-owner .sum90{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:13px;color:#a9c9b6}
+.pp1861-owner .sum90 b{color:#fff}
+.pp1861-owner .leg90{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;padding:0;font-size:13px;color:#cfe5d7}
+.pp1861-owner .leg90 li{display:inline-flex;align-items:center;gap:6px}
+.pp1861-owner .leg90 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pp1861-owner .leg90 b{color:#fff}
+.pp1861-owner .empty90{color:#a9c9b6;margin:30px 0}
+
+/* v18.90 Täna: compact pizzeria rows — one line of facts instead of 8 boxes */
+.pp1861-owner .point{padding:12px 16px 12px 20px}
+.pp1861-owner .point .today b{font-size:22px}
+.pp1861-owner .point .today span{font-size:13px}
+.pp1861-owner .points{gap:8px}
+.pp1861-owner .f90l{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}
+.pp1861-owner .f90l li{background:#f1f5f2;border-radius:8px;padding:4px 9px;font-size:13px;color:var(--mut);white-space:nowrap}
+.pp1861-owner .f90l li b{color:var(--ink);font-weight:700}
+.pp1861-owner .f90l li.warn{background:#fbf1dc}.pp1861-owner .f90l li.warn b{color:#8a5a00}
+.pp1861-owner .f90l li.bad{background:#fbe3e4}.pp1861-owner .f90l li.bad b{color:#a4262c}
+@media(max-width:640px){
+ .pp1861-owner .chartwrap90{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+ .pp1861-owner .hero svg.cols{min-width:620px}
+ .pp1861-owner .hero svg.cols .tick{font-size:17px}
+ .pp1861-owner .hero svg.cols .lbl{font-size:18px}
+ .pp1861-owner .f90l li{font-size:12px}
+}
+
+/* v18.90 owner 14.12 «слишком много текста»: explanations hidden (data, buttons and forms stay) */
+.pp1861-owner main .note,
+.pp1861-owner main>.lead,
+.pp1861-owner main .panel>header>p{display:none!important}
+.pp1861-owner main .panel>header{margin-bottom:8px}
+.pp1861-owner main .panel{padding-top:16px;padding-bottom:16px}
+
+/* v18.92: «Otsas N» chip is a link; one short alert line per problem kind */
+.pp1861-owner .f90l li a{color:inherit;text-decoration:none}
+.pp1861-owner .f90l li a b{text-decoration:underline;text-underline-offset:2px}
+.pp1861-owner .alert92 p{margin:2px 0;font-size:14px;line-height:1.45}
+
+/* v18.92: 10 colours (9 pizzerias + «Teised»); phone: the whole 30 days fit, no sideways scroll, no € axis (best day and tap show €) */
+.pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#e6d3a8;background:#e6d3a8}
+.pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#f5a3d0;background:#f5a3d0}
+.pp1861-owner .hero svg.cols .bar.p7,.pp1861-owner .leg90 .p7 i{fill:#9fe0e0;background:#9fe0e0}
+.pp1861-owner .hero svg.cols .bar.p8,.pp1861-owner .leg90 .p8 i{fill:#d6e88a;background:#d6e88a}
+.pp1861-owner .hero svg.cols .bar.p9,.pp1861-owner .leg90 .p9 i{fill:#b9c6be;background:#b9c6be}
+@media(max-width:640px){
+ .pp1861-owner .chartwrap90{overflow:visible;margin:0}
+ .pp1861-owner .hero svg.cols{min-width:0}
+ .pp1861-owner .hero svg.cols .tick[text-anchor="end"]{display:none}
+ .pp1861-owner .hero svg.cols .tick{font-size:30px}
+ .pp1861-owner .hero svg.cols .lbl{font-size:32px}
+}
+/* v18.92: period switch on its own row above the big number */
+.pp1861-owner .hero .money .seg90{display:flex;width:max-content;max-width:100%;margin:0 0 12px}
+.pp1861-owner .hero .money .seg90+.k{display:block}
+@media (max-width:640px){.pp1861-owner .seg90 a{padding:6px 10px}}
+
+/* v18.92 Aruanne (owner 14.12 «логичнее, не понятно что где»): one order — numbers, chart, pizzerias, losses, downloads */
+.pp1861-owner .kpis92{grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}
+.pp1861-owner .kpis92.t-kliendid,.pp1861-owner .kpis92.t-kook{grid-template-columns:1.4fr repeat(2,minmax(0,1fr))}
+.pp1861-owner .cmp92{margin:6px 2px 14px;font-size:12.5px;color:var(--mut)}
+.pp1861-owner .pz92 svg.cols .bar.p0,.pp1861-owner .rank92 rect.p0{fill:#3fae6f;background:#3fae6f}
+.pp1861-owner .pz92 svg.cols .bar.p1,.pp1861-owner .rank92 rect.p1{fill:#e0a92a;background:#e0a92a}
+.pp1861-owner .pz92 svg.cols .bar.p2,.pp1861-owner .rank92 rect.p2{fill:#4aa3df;background:#4aa3df}
+.pp1861-owner .pz92 svg.cols .bar.p3,.pp1861-owner .rank92 rect.p3{fill:#e26b60;background:#e26b60}
+.pp1861-owner .pz92 svg.cols .bar.p4,.pp1861-owner .rank92 rect.p4{fill:#9b7ad8;background:#9b7ad8}
+.pp1861-owner .pz92 svg.cols .bar.p5,.pp1861-owner .rank92 rect.p5{fill:#e27fb5;background:#e27fb5}
+.pp1861-owner .pz92 svg.cols .bar.p6,.pp1861-owner .rank92 rect.p6{fill:#c4a774;background:#c4a774}
+.pp1861-owner .pz92 svg.cols .bar.p7,.pp1861-owner .rank92 rect.p7{fill:#4cbcbc;background:#4cbcbc}
+.pp1861-owner .pz92 svg.cols .bar.p8,.pp1861-owner .rank92 rect.p8{fill:#a6b94a;background:#a6b94a}
+.pp1861-owner .pz92 svg.cols .bar.p9,.pp1861-owner .rank92 rect.p9{fill:#93a39a;background:#93a39a}
+.pp1861-owner .pz92 .sum90{color:var(--mut)}.pp1861-owner .pz92 .sum90 b{color:var(--ink)}
+.pp1861-owner .rank92{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pp1861-owner .rank92 li{display:flex;gap:10px;align-items:flex-start}
+.pp1861-owner .rank92 .n92{flex:0 0 24px;height:24px;border-radius:50%;background:#eef3ef;color:var(--mut);font-size:12px;font-weight:700;display:grid;place-items:center}
+.pp1861-owner .rank92 .b92{flex:1;min-width:0}
+.pp1861-owner .rank92 .t92{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pp1861-owner .rank92 .nm{font-weight:700}
+.pp1861-owner .rank92 .m92{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.pp1861-owner .rank92 .bar92{display:block;width:100%;height:6px;background:#eef3ef;border-radius:3px;margin:5px 0 4px;overflow:hidden}
+.pp1861-owner .bar92 rect{fill:var(--forest)}
+.pp1861-owner .rank92 small{font-size:12.5px;color:var(--mut)}
+.pp1861-owner .ok92{margin:4px 2px 16px;font-size:14px;color:#2f7a4b;font-weight:600}
+.pp1861-owner .dl92{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 8px}
+.pp1861-owner .dl92>span:first-child{font-size:13px;font-weight:700;color:var(--mut)}
+.pp1861-owner .dl92 .pbtn81{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){
+ .pp1861-owner .kpis92{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .pp1861-owner .kpis92.t-kliendid,.pp1861-owner .kpis92.t-kook{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pp1861-owner .kpis92 .kpi{padding:10px 10px 9px}
+ .pp1861-owner .kpis92 .kpi:not(.main) b{font-size:17px}
+ .pp1861-owner .pz92 svg.cols{min-width:0!important;width:100%}
+ .pp1861-owner .kpis92 .kpi.main{grid-column:1/-1}
+ .pp1861-owner .pz92 svg.cols .tick[text-anchor="end"]{display:none}
+ .pp1861-owner .pz92 svg.cols .tick{font-size:26px!important}
+ .pp1861-owner .pz92 svg.cols .lbl{font-size:32px}
+}
+/* v18.92: tables on the phone: name + values in one row of three, no empty panels («Andmeid pole veel») */
+@media(max-width:640px){
+ .pp1861-owner main .report tr{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 0}
+ .pp1861-owner main .report td{padding:2px 4px;font-size:14px}
+ .pp1861-owner main .report td::before{font-size:11px}
+}
+.pp1861-owner main .panel:has(>p.empty):not(:has(>:not(header):not(p.empty))){display:none}
+.pp1861-owner main .grid2:not(:has(>.panel:not(:has(>p.empty)))){display:none}
+.pp1861-owner .none92{color:var(--mut);font-weight:500}
+/* v18.92 Seaded (owner 14.12 «в настройках тоже компактнее»): Köögile and contacts folded, one line each */
+.pp1861-owner details.fold92>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pp1861-owner details.fold92>summary::-webkit-details-marker{display:none}
+.pp1861-owner details.fold92>summary h2{margin:0}
+.pp1861-owner details.fold92>summary h2::after{content:" +";color:var(--mut)}
+.pp1861-owner details.fold92[open]>summary h2::after{content:" −"}
+.pp1861-owner details.fold92>summary span{font-size:13px;color:var(--mut)}
+.pp1861-owner details.fold92[open]>summary{margin-bottom:12px}
+.pp1861-owner details.fold92 .f90 .row90+.row90 label{font-size:0}
+.pp1861-owner details.fold92 .f90 .row90+.row90 label input{font-size:15px;margin-top:0}
+/* v18.92 Seaded: one pizzeria = one short line (name, switches, setup, arrow) */
+.pp1861-owner .setlist{margin-top:14px}
+.pp1861-owner .set.s81>details>summary.row81{flex-wrap:nowrap;padding:12px 14px;min-height:52px}
+.pp1861-owner .row81 .nm81{flex:1;font-size:17px;overflow:hidden}
+.pp1861-owner .row81 .nm81 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp1861-owner .row81 .st81{flex-wrap:nowrap;margin-left:auto!important;font-size:12px;gap:6px}
+.pp1861-owner .row81 .st81 span{padding:3px 8px;white-space:nowrap}
+.pp1861-owner .setlist>.set{min-width:0;max-width:100%}
+.pp1861-owner .row81 .nm81{flex:1 1 0;min-width:0}
+@media(max-width:400px){.pp1861-owner .row81 .nm81{font-size:16px}.pp1861-owner .row81 .st81 span{padding:3px 7px}}
+/* v18.93 Aruanne on one page (owner 14.12 «все в ряд, не по разным окнам») */
+.pp1861-owner .kpis92.t-all{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pp1861-owner .kpis92.t-all .kpi.main{grid-column:span 2}
+@media(max-width:640px){.pp1861-owner .kpis92.t-all{grid-template-columns:repeat(2,minmax(0,1fr))}.pp1861-owner .kpis92.t-all .kpi.main{grid-column:1/-1}}
+@media(max-width:640px){.pp1861-owner .pbar69{display:block}.pp1861-owner .pbar69 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px}.pp1861-owner .pbar69 .periods a{white-space:normal;text-align:center;justify-content:center;padding:6px 4px;font-size:13px;line-height:1.15;min-width:0}}

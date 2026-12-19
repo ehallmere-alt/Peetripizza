@@ -224,10 +224,7 @@ try {
     if (is_string($line)) {
         $log=dirname(__DIR__).
             '/private_data/official-status-audit-v1768.jsonl';
-        @file_put_contents(
-            $log,$line.PHP_EOL,FILE_APPEND|LOCK_EX
-        );
-        @chmod($log,0600);
+        pp_log_append($log,$line); // v19.65: newest 2000 lines
     }
 
 
@@ -252,13 +249,7 @@ try {
         $file = dirname(__DIR__).
             '/private_data/official-readonly-v1768.jsonl';
 
-        @file_put_contents(
-            $file,
-            $line.PHP_EOL,
-            FILE_APPEND | LOCK_EX
-        );
-
-        @chmod($file, 0600);
+        pp_log_append($file,$line); // v19.65: newest 2000 lines
     }
 
     reply1768($result['ok'] ? 200 : 409, $result);

@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.65.0 — 2026-12-19 (Стабильность: замок на данные, журналы, тесты, CSS админки)
+Owner 19.12: «Сделай 10 новых пунктов что сделать еще проверяй как супер проф» → «Го» (all ten; the code part is here).
+- private_data: `pp_start()` writes `private_data/.htaccess` (Require all denied, Apache 2.2 + 2.4) once if it is missing, so the folder stays closed even without mod_rewrite. The root `.htaccess` deny list now also covers `.jsonl`.
+- Journals: `socket-events-v1768.jsonl`, `official-gateway-v1768.jsonl`, `official-status-audit-v1768.jsonl` and `official-readonly-v1768.jsonl` grew forever. New `pp_log_append()` in `auth/bootstrap.php`: one append as before, and when the file passes 512 KB only the newest 2000 lines stay. Same fields, no order or customer data.
+- Kitchen menu: the false line «Demokeskkond / Offline — ei muuda päris tellimusi» under the brand is gone (statuses do reach the site). Nothing else in the kitchen changed.
+- Robinsoni OS: the 21 always-on stylesheets (6 `owner-v18xx` + 15 `os-v18xx/19xx`) are glued byte for byte, same order, into `assets/os-base-a-v19650.css` and `os-base-b-v19650.css` (`tools/os-css-bundle.py`): 2 requests instead of 21, the look does not change (screenshots of 10 views at 390 and 1440 px compared). Source files stay; view-specific layers still load on their own.
+- GitHub: release-check runs every API suite (job `api-all`), checks the OS CSS bundles, and job `pr-guard` goes red when app code lands on main without a pull request.
+- Tests: v1901 and v19440 no longer fail just after midnight (Tallinn), `tests/api/setup.sh` waits until the old test servers are gone and the new ones answer (random v19250/v19280 fails in the full run), v19360/v19510/v19100/v19130/v19370 follow the current page, v19590 is in `run-all.sh`; the browser run closes the contexts of failed tests and restarts a crashed Chromium.
+
 ## 19.64.0 — 2026-12-19 (Точка вместо OFFLINE | LIVE)
 Owner 19.12: «На кухне оффлайн и онлайн кнопку уберем. Можно просто точку зеленую красную», «Включение и выключение пока оставь в настройках».
 - Header: the OFFLINE | LIVE switch is hidden; next to the clock there is one dot: green = LIVE is connected, red = no connection (OFFLINE examples, LIVE error, LIVE silent 3 min, no internet). Same on the phone. No animation. The always-green dot before the point name is gone so there is only one.

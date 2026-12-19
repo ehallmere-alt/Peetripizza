@@ -1,6 +1,13 @@
 # 19.13: Robinsoni OS → Täna pizzeria rows (7-day bars, less text) and Aruanne «Tühistatud» compact, «Millal klient tellida ei saanud» gone.
 # Local files only, mock site. Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
+
+def os_css(html,name):  # 19.65: always-on OS stylesheets live in os-base-*-v19650.css (tools/os-css-bundle.py)
+    import pathlib
+    if name in html: return True
+    a=pathlib.Path(__file__).resolve().parents[2]/'app/peetripizza/assets'
+    return any(b in html and ('/* == '+name+' == */') in (a/b).read_text(encoding='utf-8') for b in ('os-base-a-v19650.css','os-base-b-v19650.css'))
+
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -46,7 +53,7 @@ check('row: 7 bars, today marked',len(bars)==1 and bars[0].count('<rect')==7 and
 check('row: no «toodet otsas», no tablet chip',' otsas' not in row and 'tahvlit' not in row,row[-400:])
 check('row: v19.17 «eile» under today (yesterday 217 €)','<small class="y17">eile 217 €</small>' in row,row[-400:])
 check('row: sum + «tell.» in the right column',re.search(r'class="today t13"><b>346 €</b><span class="s13">.*?13 tell\.',row),row[-300:])
-check('new CSS linked','os-v19130.css' in html,'')
+check('new CSS linked',os_css(html,'os-v19130.css'),'')
 c,html=req(o,'os/?v=aruanne')
 x=html.split('id="tuhistatud"')[1].split('</section>')[0] if 'id="tuhistatud"' in html else ''
 check('Aruanne opens',c==200 and 'Fatal' not in html and 'Warning' not in html,html[:300])

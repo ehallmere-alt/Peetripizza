@@ -1,6 +1,13 @@
 # 19.10: Robinsoni OS → Pitseeriad «Muudatused» (who changed what) and «Lülitid kõrvuti» (mock peetripizza.ee only).
 # Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json
+
+def os_css(html,name):  # 19.65: always-on OS stylesheets live in os-base-*-v19650.css (tools/os-css-bundle.py)
+    import pathlib
+    if name in html: return True
+    a=pathlib.Path(__file__).resolve().parents[2]/'app/peetripizza/assets'
+    return any(b in html and ('/* == '+name+' == */') in (a/b).read_text(encoding='utf-8') for b in ('os-base-a-v19650.css','os-base-b-v19650.css'))
+
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data';LOG=PD+'/os-log-v19100.json'
@@ -39,7 +46,7 @@ c,html,_=req(o,'os/?v=kohad');t=csrf(html)
 check('Pitseeriad has «Lülitid kõrvuti» and «Muudatused», closed',c==200 and '<details class="lt19100" id="lulitid">' in html and '<details class="mu19100" id="muudatused">' in html,c)
 check('empty journal says so','30 päeva jooksul muudatusi pole.' in html,'empty')
 check('switch table: pizzeria 65 row links to its settings, all off',re.search(r'<a href="\?v=kohad&amp;open=65#s7065">',html) and 'class="y19100"' not in html.split('id="lulitid"')[1].split('</table>')[0],'row')
-check('own css loaded','os-v19100.css?v=' in html,'css')
+check('own css loaded',os_css(html,'os-v19100.css'),'css')
 # switch from the OS
 sw=lambda what,on:req(o,'os/',{'csrf':t,'action':'switch','id':'65','what':what,'on':on,'back':'kohad'})
 sw('status','1')
