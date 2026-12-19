@@ -1,0 +1,9 @@
+/* Peetri Pizza 19.56 — Taigna tellimine even and finger-sized (owner 18.12: «все ровно, кликабельно»).
+   Before: name and -5 -1 N +1 +5 on one line; a long name («Gluteenivabast jahust põhi») pushed +5 out of the card.
+   Now on every width: name on top, the five controls below across the whole tile, every button the same size.
+   Only layout — no change to amounts, saving, 15:05 rules or sending. */
+#items .item{flex-wrap:wrap!important;align-content:flex-start!important;gap:10px!important}
+#items .item .itemname{flex:1 1 100%!important;min-width:0!important;overflow-wrap:anywhere}
+#items .item .controls{flex:1 1 100%!important;justify-content:space-between!important;min-width:0!important;gap:8px!important}
+#items .item .controls button{flex:1 1 0!important;min-width:0!important;min-height:60px!important;font-size:19px!important}
+#items .item .controls .qty{flex:0 0 56px!important}
