@@ -1564,6 +1564,15 @@ await test('v19.56: kitchen even and finger-sized — tap a pizza = made (surviv
  assert(!out.length,'dough controls outside the tile or small: '+out.join(', '));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.57: Halduskeskus — three tiles in one row on the tablet, «Kodulehel otsas» hidden when empty, nothing wider than the phone',async()=>{
+ const p=await browser.newPage({viewport:{width:1067,height:700}});await p.goto(BASE+'settings-pro-v1795.php');await p.waitForLoadState('load');
+ const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('.pp1890-cards > a.card')].filter(x=>getComputedStyle(x).display!=='none');
+  return {n:c.length,tops:[...new Set(c.map(x=>Math.round(x.getBoundingClientRect().top)))].length,intro:!!document.querySelector('main p.intro'),css:!!document.querySelector('link[href*="admin-million-v19570.css"]')}});
+ assert(r.css,'19.57 css not linked');assert(r.n===3&&r.tops===1,'tiles not in one row: '+JSON.stringify(r));assert(!r.intro,'intro text still there');
+ await p.setViewportSize({width:390,height:800});await p.reload();await p.waitForLoadState('load');
+ const w=await p.evaluate(()=>document.documentElement.scrollWidth);assert(w<=390,'wider than the phone: '+w);
+ await p.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
