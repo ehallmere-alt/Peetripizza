@@ -32,7 +32,7 @@
   const id=String(o.id);
   const due=card.querySelector('.pp1728-due');
   const pre=!!(due&&due.dataset.s==='pre'&&card.closest('#newOrders'));
-  const want=pre&&!open.has(id);
+  const want=false; // v19.62 owner 19.12 «Ettetellimus сделай раскрытым»: pre-orders stay open (no one-line fold)
   let line=card.querySelector(':scope>.pp1745-foldline');
   if(want){
    if(!line){line=document.createElement('button');line.type='button';line.className='pp1745-foldline';line.innerHTML='<b>ETTETELLIMUS</b><span class="pp1745-fn"></span><span class="pp1745-ft"></span><span class="pp1745-fs"></span><span class="pp1745-fc"></span><i aria-hidden="true">▾</i>';card.prepend(line);}

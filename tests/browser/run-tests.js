@@ -1197,12 +1197,13 @@ await test('v19.30: cards pack 2 — type stripe, note under the name, changed-p
   const a=cards.find(c=>/Klient 1/.test(c.textContent)),b=cards.find(c=>/Klient 3/.test(c.textContent));
   const note=a.querySelector('.customer-note'),first=a.querySelector('.product-line'),lines=[...a.querySelectorAll('.product-line')];
   const addr=a.querySelector('.pp1835-addr');
-  return {stripeA:getComputedStyle(a,'::after').backgroundColor,stripeB:getComputedStyle(b,'::after').backgroundColor,
+  return {stripeA:getComputedStyle(a,'::after').display,stripeB:getComputedStyle(b,'::after').display,
    noteFirst:note.getBoundingClientRect().top<first.getBoundingClientRect().top,
    marks:lines.map(l=>getComputedStyle(l).boxShadow.includes('233, 162, 59')),
    addrOne:addr?getComputedStyle(addr).whiteSpace==='nowrap':null,
    paid:parseFloat(getComputedStyle(b.querySelector('.price')).fontSize),cash:parseFloat(getComputedStyle(a.querySelector('.price')).fontSize)};});
- assert(r.stripeA==='rgb(37, 99, 201)'&&r.stripeB==='rgb(185, 194, 189)','type stripe: '+JSON.stringify(r));
+ // v19.62 owner «что это на карточках за полосы лишние?»: the type stripe is off (the status frame stays)
+ assert(r.stripeA==='none'&&r.stripeB==='none','type stripe still drawn: '+JSON.stringify(r));
  assert(r.noteFirst,'note is not above the products: '+JSON.stringify(r));
  assert(r.marks[0]===true&&r.marks[1]===false,'changed-pizza mark: '+JSON.stringify(r));
  assert(r.addrOne===true,'address not one line: '+JSON.stringify(r));
@@ -1353,6 +1354,20 @@ await test('v18.78: pre-order card says «alusta HH:MM» once (the order\'s star
  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#ordersPage .ordercard')].find(x=>/Margo/.test(x.textContent));if(!c)return null;
   const d=c.querySelector('.pp1728-due');return {text:d?.innerText||'',n:((d?.innerText||'').match(/alusta/gi)||[]).length};});
  assert(r&&r.n===1,'expected one «alusta» on the pre-order card: '+JSON.stringify(r));
+ await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v19.62: pre-orders open in «Uued» (no one-line fold), no type stripe inside the card frame',async()=>{
+ const p=await page(browser,{viewport:{width:1067,height:700}});const t0=Date.now();
+ const pre={...liveOrder(11,'new'),preorder:true,deadline:t0+3*3600000,startAt:t0+2.5*3600000,deadlineSource:'official',minutes:30,customerName:'Kairi'};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[pre],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(4000);
+ const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#newOrders .ordercard')].find(x=>/Kairi/.test(x.textContent));if(!c)return null;
+  const items=c.querySelector('.carditems'),btn=c.querySelector('.cardfoot');
+  return {fold:c.classList.contains('pp1745-fold'),line:!!c.querySelector('.pp1745-foldline'),items:!!items&&items.getClientRects().length>0,foot:!!btn&&btn.getClientRects().length>0,stripe:getComputedStyle(c,'::after').display};});
+ assert(r&&!r.fold&&!r.line&&r.items&&r.foot,'pre-order still folded: '+JSON.stringify(r));
+ assert(r.stripe==='none','type stripe still drawn: '+JSON.stringify(r));
  await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
