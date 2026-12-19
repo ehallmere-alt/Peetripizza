@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.64.0 — 2026-12-19 (Точка вместо OFFLINE | LIVE)
+Owner 19.12: «На кухне оффлайн и онлайн кнопку уберем. Можно просто точку зеленую красную», «Включение и выключение пока оставь в настройках».
+- Header: the OFFLINE | LIVE switch is hidden; next to the clock there is one dot: green = LIVE is connected, red = no connection (OFFLINE examples, LIVE error, LIVE silent 3 min, no internet). Same on the phone. No animation. The always-green dot before the point name is gone so there is only one.
+- Seaded → Köök: new row «Päris tellimused (LIVE)» with a switch (same toggle as «Ekraan ei kustu»). It clicks the same hidden buttons → the same native read-only LIVE handler. The menu item «DEMO/LIVE · vaheta» stays.
+- `#pp172-mode` stays in the DOM: ops-v1716/1722/1741/1749/1750 read its state and click its buttons. New `assets/dot-v19640.css/.js`, linked last in dashboard.php. No requests of its own; nothing new goes to peetripizza.ee.
+
 ## 19.63.0 — 2026-12-19 (Boonused: пицца из 10 кусков)
 Owner 19.12 sent the customer's own bonus page of peetripizza.ee («Minu kogutud boonused») from the iPhone: «Бонусы сделай такие».
 - Boonused QR, customer card: the 10-box row is now a pizza of 10 slices (SVG): the slices the customer has show the pizza photo (`assets/bonus-pizza-v19620.webp`), the missing ones are plain Peetri green (Pappa red), dashed white cuts; 10 and more = the whole pizza. Under it «Kogutud boonuslõike ×N» in big and «Veel N lõiku tasuta pitsani» / «N tasuta pitsat valmis».
