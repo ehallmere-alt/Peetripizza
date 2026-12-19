@@ -391,8 +391,9 @@ await test('v19.52: simpler ticket — Märkus first, merged lines, KASTMED/JOOG
  assert(/<b>⇄<\/b><span>kaste: bbq<\/span>/.test(t)&&!/VAHETUS/.test(t),'swap sign');
  assert(/Pool ja pool/.test(t)&&!/Half and half/.test(t),'half and half not Estonian');
  assert(!/SUUR · PANNI|VÄIKE · ÕHUKE/.test(t),'size line still printed');
- assert(/Kokku: 5 pitsat · 6 muud/.test(t),'Kokku line: '+(t.match(/Kokku[^<]*/)||['none'])[0]);
- assert(/class="stub">Mart Tamm · <small>261218-<\/small>14</.test(t),'tear-off');
+ assert(/class="total">5 pitsat · 3 kastet · 2 jooki · 1 muu</.test(t),'total line: '+(t.match(/class="total">[^<]*/)||['none'])[0]); // v19.60 (4)
+ assert(/class="stub"><div class="sn">Mart Tamm<\/div><div class="st">KULLER · <small>261218-<\/small>14</.test(t)&&/class="st">KAASA · /.test(k),'tear-off'); // v19.60 (5)
+ assert(/\.meta\{[^}]*background:#fff[^}]*border:3px solid #000/.test(t),'type box must be a frame, not a black fill'); // v19.60 (1)
  assert(/5555 1234/.test(t)&&!/5555 1234/.test(k),'phone must be on KULLERIGA only');
  assert(!/\d\d\.\d\d\.\d\d/.test(t.replace(/<style>[\s\S]*?<\/style>/,'')),'date still printed');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
