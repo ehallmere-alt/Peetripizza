@@ -10,6 +10,15 @@ The OS menu is not touched (19.54 does it). Nothing new goes to peetripizza.ee. 
 - 5 Calm: no slide-in of the page on every tab and no drawing of the charts (on the phone the page was 28 px wider than the screen for a moment).
 - 6 Halduskeskus: the three tiles in one row (no hole), no intro sentence, «Kodulehel otsas» label only when something is out, empty «Omanikult» = «Teateid pole.».
 - Tests: `tests/api/v19570.py` (17), `tests/browser/run-tests.js` (Halduskeskus row / phone width).
+## 19.54.0 — 2026-12-18 (проверка 19.52 + пакет из шести: короткое меню OS, шапка узких телефонов, карточка без повтора, защита версий)
+Owner 18.12 «Проверь самую новую версию» → проверка 19.49/19.52 и пакет из шести → «Все».
+- 1 tests/api/v1865.py: QR «Seadistus» ищется на os/?v=kohad (с 19.7 он там), а не на ?v=pitseeriad. Был единственный падающий API-тест.
+- 2 tools/version-guard.py + job «version-guard» в .github/workflows/peetri-release-check.yml: PR или push в main, который меняет файлы app/ (кроме *.md, tools/release-manifest.php, private_data/), падает, если <meta name="peetri-release"> не выше main. Ловит двойные версии (19.32.0 и 19.36.0 выходили дважды, #204/#205 оба были 19.48.0) и правки без версии (19.46 привёз только dashboard.php, установка встала на 19.47). Правило в AGENTS.md/CLAUDE.md: Codex тоже только через PR.
+- 3 Robinsoni OS на компьютере: то же короткое меню, что на телефоне — Täna · Aruanne · Tooted · Pitseeriad · Seaded + Veel (Tainas, Frantsiis, Kuu aruanne, Tervis, Video; Kaebused из #208 тоже там). Только CSS (assets/os-tabs-v19540.css), все ?v= адреса работают. Страницы из Veel подсвечивают «Veel».
+- 4 Кухня, телефоны 360–420 px: звезда Boonused стояла на «−» Ooteaeg (на 360 px наезд 21 px). −/+ уже на 10 px, кнопка OFFLINE/LIVE плотнее (assets/head-v19540.css). Планшет и компьютер без изменений.
+- 5 Карточка: сводка «1 Pere Õ · 1 Gluteenivaba · 1 RULL» над тремя строками по 1× повторяла список — теперь скрыта и там. С 2×/3× строкой или от 4 штук сводка остаётся (assets/ui-v1830.js, правило 19.27 «от 3 пицц» не тронуто для таких заказов).
+- 6 Чек-лист вечера проверки выключателей сайта на тестовом заказе — Claude Doc, не в коде. Ни один выключатель не включён.
+- Версия 19.54.0: 19.53.0 занят #208 (Kaebused). Печать, LIVE, Valmis/Üle antud, тесто не тронуты.
 
 ## 19.52.0 — 2026-12-18 (кухня: чек проще — Märkus наверху, KASTMED / JOOGID, «Kokku», корешок)
 Owner 18.12 «Давай упростим и улучшим чеки» → 12 ideas (two packs), pictures 58 / 80 mm → «Go все». Only the ticket (assets/print-v169.js html(): Chrome, print hub and the Windows agent all use it).
