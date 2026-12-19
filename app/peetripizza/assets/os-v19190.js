@@ -26,7 +26,7 @@
     var id=a.hasAttribute('data-st19-back')?'':a.getAttribute('data-st19');
     show(id);
     try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])ok=[^&]*&?/,'$1').replace(/[?&]$/,'')+(id?'#'+id:''));}catch(_){}
-    if(!wide.matches)window.scrollTo(0,Math.max(0,box.getBoundingClientRect().top+window.pageYOffset-80));
+    if(!wide.matches){var hb=document.querySelector('body.hd59 .band'),hd=hb&&getComputedStyle(hb).position==='sticky'?hb.offsetHeight:0;window.scrollTo(0,Math.max(0,box.getBoundingClientRect().top+window.pageYOffset-16-Math.max(64,hd)));} // v19.59: under the sticky header
   });
   window.addEventListener('hashchange',function(){var h=fromHash();if(h)show(h);});
   var onWide=function(){if(wide.matches&&!box.classList.contains('has19'))show('');};

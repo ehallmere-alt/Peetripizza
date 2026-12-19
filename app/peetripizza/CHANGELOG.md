@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.59.0 — 2026-12-19 (Robinsoni OS: шапка в одну строку + Tainas, Frantsiis, Kaebused в меню)
+Owner 19.12 «Сделай шапку солиднее и функциональнее» → six → «Го все»; then «франшизы текст огромный» and «Tainas, frantsiis и kaebused надо в меню, а то далеко и не найти».
+- (1) Header in one line: the open page's name (Täna, Aruanne, Frantsiis…) instead of «Robinsoni OS» + date; on the phone it stays on top while scrolling (things that stuck to the top now stick under it; Pitseeriad / Seaded jump under it).
+- (2) «Lukusta» / «Logi välja» is a 44 px lock icon (same form, same logout).
+- (3) «● 2/2 töötab · 10:11» instead of «Online · 10:11:23»: pizzerias working by the Täna rule, amber dot when not all; the time hides on phones under 400 px. Live refresh (os-live-v1894.js) keeps it, € and the bell up to date.
+- (4) Bell with a number: Kaebused waiting + Meelespea notes; opens Kaebused (or Meelespea). Hidden at 0. No animation.
+- (5) «900 € täna» on every page, opens Täna.
+- (6) Frantsiis hub: logo + «Standardid, retseptid, koolitus ja lepingud.» (no eyebrow, two paragraphs, three pills).
+- Menu: phone — a row of three under the header (Tainas · Kaebused with count · Frantsiis); computer — their tabs back in the top menu (icons hidden 721–960 px so it fits). «Veel» keeps the rest; their pages light their own tab.
+- New `auth/os-head-v19590.php`, `assets/os-head-v19590.css`; small edits in omanik.php, os-franchise-v19280.php, os-live-v1894.js, os-kohad-v19390.js, os-v19190.js. Kuu aruanne (A4) keeps the old header. Nothing goes to peetripizza.ee.
+
 ## 19.58.0 — 2026-12-19 (Robinsoni OS → Tooted: «Täna otsas» вместо простыни)
 Owner 19.12 «надо что-то сделать с товарами» (Tooted said «Klient ei saa praegu tellida» with 60–155 products per pizzeria: everything peetripizza.ee keeps off for it, also what it never sells and ids without a name) → six → «Го все».
 1. «Täna otsas» shows only what ran out lately: off on the site for less than 7 days + what the kitchen marked Otsas in the last 7 days. Since when an id is off is remembered in `private_data/site-missing-since-v19580.json` (ids and times only); what was already off when we first looked counts as old, never «today».

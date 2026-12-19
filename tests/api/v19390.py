@@ -64,7 +64,7 @@ for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
 o={};c,html,_=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
 c,html,_=req(o,'os/?v=kohad&open=47')
 check('Pitseeriad opens',c==200 and 'id="k47"' in html,c)
-check('page loads the 19.39 css + js',re.search(r'assets/os-kohad-v19390\.css\?v=19\.39\.0',html) and re.search(r'assets/os-kohad-v19390\.js\?v=19\.39\.0',html),'assets')
+check('page loads the 19.39 css + js',re.search(r'assets/os-kohad-v19390\.css\?v=19\.39\.0',html) and re.search(r'assets/os-kohad-v19390\.js\?v=19\.(39|59)\.0',html),'assets')
 def summ(id):
     m=re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%id,html,re.S);return m.group(1) if m else ''
 check('(1) «Töötab» is not written on a working pizzeria','Töötab' not in summ(47) and 'class="st93"' not in summ(47),summ(47)[:300])
@@ -100,9 +100,10 @@ await p.evaluate(()=>{const d=document.querySelector('#k65');d.open=true;});awai
 const r1=await p.evaluate(()=>[...document.querySelectorAll('details.k70[open]')].map(d=>d.id).join(','));
 await p.click('#k50>summary');await p.waitForTimeout(300);
 const r2=await p.evaluate(()=>[...document.querySelectorAll('details.k70[open]')].map(d=>d.id).join(','));
-const top=await p.evaluate(()=>Math.round(document.querySelector('#k50').getBoundingClientRect().top));
+const hd=await p.evaluate(()=>{const b=document.querySelector('header.band');return getComputedStyle(b).position==='sticky'?Math.round(b.getBoundingClientRect().bottom):0}); // 19.59: sticky header on the phone
+const top=await p.evaluate(h=>Math.round(document.querySelector('#k50').getBoundingClientRect().top)-h,hd);
 await p.evaluate(()=>scrollBy(0,400));await p.waitForTimeout(100);
-const st=await p.evaluate(()=>Math.round(document.querySelector('#k50>summary').getBoundingClientRect().top));
+const st=await p.evaluate(h=>Math.round(document.querySelector('#k50>summary').getBoundingClientRect().top)-h,hd);
 const w=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
 console.log(JSON.stringify({before,r1,r2,top,st,w,errs}));await b.close();})();
 '''
@@ -113,7 +114,7 @@ except Exception:J={}
 check('(6) opening without a tap (live refresh) closes nothing',J.get('r1')=='k47,k65',J or r.stderr[-400:])
 check('(6) a tap opens one pizzeria, the others close',J.get('r2')=='k50',J)
 check('(6) the tapped pizzeria comes to the top',J.get('top') is not None and 0<=J['top']<=40,J)
-check('(6) its name stays on top while scrolling',J.get('st')==0,J)
+check('(6) its name stays on top while scrolling (under the 19.59 header)',J.get('st') is not None and 0<=J['st']<=8,J)
 check('phone: page not wider than the screen, no JS errors',J.get('w') and J['w'][1]<=J['w'][0] and not J.get('errs'),J)
 for f in [PD+'/owner-site-v1847.json',LOC,OWNER]+glob.glob(PD+'/heartbeat-*.json'):
     if os.path.exists(f):os.remove(f)

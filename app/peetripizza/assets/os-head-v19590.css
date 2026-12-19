@@ -1,0 +1,83 @@
+/* Peetri Pizza v19.59 — Robinsoni OS header in one line (owner 19.12 «Сделай шапку солиднее и функциональнее», «Го все»).
+   Logo, page name, «2/2 töötab · 10:11», € today, bell, lock icon. On the phone the header stays on top while scrolling
+   (the bottom menu is position:fixed inside it, nothing here may set transform/filter on .band). No animation. */
+html body.os93.hd59 .band .h58{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 0}
+html body.os93.hd59 .band .h58-logo{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);text-decoration:none}
+html body.os93.hd59 .band .h58-logo img{width:32px;height:32px;border-radius:8px;display:block}
+html body.os93.hd59 .band .h58-t{flex:1;min-width:0}
+html body.os93.hd59 .band .h58-t h1{margin:0;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.hd59 .band .h58-t p{margin:2px 0 0;display:flex;align-items:center;gap:8px;min-width:0;line-height:1.2}
+html body.os93.hd59 .band .h58-st{margin:0;font-size:13px;font-weight:600;color:#cfe8da;min-width:0;overflow:hidden}
+html body.os93.hd59 .band .h58-st span{overflow:hidden;text-overflow:ellipsis}
+html body.os93.hd59 .band .h58-st em{font-style:normal;white-space:nowrap}
+html body.os93.hd59 .band .h58-st.bad58:not(.off) i{background:#e0a03a}
+html body.os93.hd59 .band .h58-who{font-size:12.5px;color:#a7cbb8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.hd59 .band .h58-eur{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-height:44px;padding:3px 11px;border-radius:12px;background:rgba(255,255,255,.08);text-decoration:none;line-height:1.1}
+html body.os93.hd59 .band .h58-eur b{font-size:16px;font-weight:800;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body.os93.hd59 .band .h58-eur small{font-size:11.5px;color:#a7d7bd}
+html body.os93.hd59 .band .h58 form{margin:0;flex:none}
+html body.os93.hd59 .band .h58-ico{position:relative;flex:none;display:grid!important;place-items:center;width:44px;height:44px;min-height:44px;padding:0!important;margin:0;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;background:rgba(255,255,255,.05)!important;color:#fff;text-decoration:none;gap:0}
+html body.os93.hd59 .band .h58-ico svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin:0}
+html body.os93.hd59 .band .h58-bell b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#C9A45C;color:#0F3D2A;font-size:12px;font-weight:800;line-height:20px;text-align:center}
+html body.os93.hd59 .band .h58-ico:hover,html body.os93.hd59 .band .h58-eur:hover{background:rgba(255,255,255,.14)!important}
+html body.os93.hd59 .band .h58 :focus-visible{outline:2px solid #86DCAA;outline-offset:2px}
+@media (min-width:721px){
+ html body.os93.hd59 .band .h58{min-height:60px;padding:12px 0 8px}
+ html body.os93.hd59 .band .h58-t h1{font-size:26px}
+}
+@media (max-width:720px){
+ html body.os93.hd59 .band{position:sticky;top:0;z-index:40}
+ html body.os93.hd59 .band .h58{gap:8px}
+ html body.os93.hd59 .band .h58-logo{width:40px;height:40px}
+ html body.os93.hd59 .band .h58-logo img{width:30px;height:30px}
+ html body.os93.hd59 .band .h58-st{font-size:12.5px;gap:5px}
+ html body.os93.hd59 .band .h58-eur{padding:3px 9px}
+ html body.os93.hd59{--hd59:calc(72px + env(safe-area-inset-top))}
+ html:has(body.os93.hd59){scroll-padding-top:calc(72px + env(safe-area-inset-top))}
+ /* things that stick to the top of the page now stick under the header */
+ html body.os93.hd59 .r21 details.k70[open]>summary,html body.os93.hd59 .mlist71 li.reg71{top:var(--hd59)!important}
+ html body.os93.hd59 .st19-nav{top:calc(var(--hd59) + 12px)!important}
+}
+@media (max-width:400px){
+ html body.os93.hd59 .band .h58-st em{display:none}
+ html body.os93.hd59 .band .h58{gap:6px}
+ html body.os93.hd59 .band .h58-logo{width:36px;height:36px}
+ html body.os93.hd59 .band .h58-logo img{width:27px;height:27px}
+ html body.os93.hd59 .band .h58-st{font-size:12px}
+ html body.os93.hd59 .band .h58-t h1{font-size:19px}
+ html body.os93.hd59 .band .h58-eur{padding:3px 8px}
+ html body.os93.hd59 .band .h58-eur b{font-size:14.5px}
+}
+@media print{html body.os93.hd59 .band{position:static}}
+/* (6) Frantsiis: logo + one line; the page name is already in the header, the heading stays for screen readers */
+html body.os93.hd59 .fr280-hero.fr580{grid-template-columns:52px minmax(0,1fr)!important;gap:14px!important;padding:14px 18px!important;min-height:0!important;border-radius:18px!important}
+html body.os93.hd59 .fr280-hero.fr580 .fr280-logo{width:52px!important;height:52px!important;padding:5px!important;border-radius:12px!important}
+html body.os93.hd59 .fr280-hero.fr580 h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important;padding:0!important}
+html body.os93.hd59 .fr280-hero.fr580 p{margin:0!important;font-size:16px!important;font-weight:600;line-height:1.35;max-width:none!important}
+/* v19.59 owner 19.12 «Tainas, frantsiis и kaebused надо в меню, а то далеко и не найти».
+   Phone: one row of three under the header line (sticks with it). Computer: their tabs back in the top menu. «Veel» keeps the rest. */
+html body.os93.hd59 .band .h59-q{display:none}
+html body.os93.hd59 .band .h59-q svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* their pages light their own tab, not «Veel» (19.54 lit «Veel») */
+html body.os93.hd59.v-tainas .band .tabs a.tab-veel,html body.os93.hd59.v-frantsiis .band .tabs a.tab-veel,html body.os93.hd59.v-fr .band .tabs a.tab-veel,
+html body.os93.hd59.v-brand .band .tabs a.tab-veel,html body.os93.hd59.v-retseptid .band .tabs a.tab-veel,html body.os93.hd59.v-retsept .band .tabs a.tab-veel,
+html body.os93.hd59.v-kaebused .band .tabs a.tab-veel,html body.os93.hd59.v-kaebus .band .tabs a.tab-veel{background:transparent!important;color:inherit!important}
+@media (max-width:720px){
+ html body.os93.hd59 .band .h59-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 10px}
+ html body.os93.hd59 .band .h59-q a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#dcefe4;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;min-width:0}
+ html body.os93.hd59 .band .h59-q a span{overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:4px}
+ html body.os93.hd59 .band .h59-q a[aria-current]{background:#eef2ee;color:#0F3D2A;border-color:#eef2ee}
+ html body.os93.hd59 .band .h59-q .n47{margin:0!important}
+ html body.os93.hd59{--hd59:calc(116px + env(safe-area-inset-top))}
+ html:has(body.os93.hd59){scroll-padding-top:calc(124px + env(safe-area-inset-top))}
+ html body.os93.hd59 .band .h58{padding-bottom:8px}
+}
+@media (max-width:360px){html body.os93.hd59 .band .h59-q a{font-size:13px;gap:4px}html body.os93.hd59 .band .h59-q svg{width:17px;height:17px}}
+@media (min-width:721px){
+ html body.os93.hd59 .band .tabs a.tab-tainas,html body.os93.hd59 .band .tabs a.tab-frantsiis,html body.os93.hd59 .band .tabs a.tab-kaebused{display:inline-flex!important}
+ html body.os93.hd59 .band .tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+ html body.os93.hd59 .band .tabs::-webkit-scrollbar{display:none}
+ html body.os93.hd59 .band .tabs a{flex:none;white-space:nowrap}
+}
+@media (min-width:721px) and (max-width:1280px){html body.os93.hd59 .band .tabs a{padding-left:10px!important;padding-right:10px!important;font-size:14.5px!important;gap:6px!important}}
+@media (min-width:721px) and (max-width:960px){html body.os93.hd59 .band .tabs a svg{display:none!important}html body.os93.hd59 .band .tabs a{padding-left:9px!important;padding-right:9px!important}}

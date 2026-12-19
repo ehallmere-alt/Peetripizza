@@ -6,8 +6,16 @@
  const main=document.querySelector('main');const badge=document.getElementById('os94-live');
  if(!main||!badge||!window.fetch||!window.DOMParser||document.body.classList.contains('locked'))return;
  const EVERY=20000;let busy=false,last=Date.now(),okAt=Date.now();
- const hm=t=>new Date(t).toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',second:'2-digit'});
- function say(ok){badge.classList.toggle('off',!ok);badge.querySelector('span').textContent=ok?'Online · '+hm(okAt):'Ühendus puudub · viimati '+hm(okAt);}
+ // v19.59: the one-line header (data-st) says «2/2 töötab · 10:11» — no seconds; € today and the bell follow every refresh
+ const st=('st' in badge.dataset);const pre=()=>badge.dataset.st||'Online';
+ const hm=t=>new Date(t).toLocaleTimeString('et-EE',st?{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}:{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ function say(ok){badge.classList.toggle('off',!ok);
+  const em=st&&badge.querySelector('em');if(em&&ok){badge.querySelector('span').textContent=pre();em.textContent=' · '+hm(okAt);return;}
+  if(em)em.textContent='';badge.querySelector('span').textContent=ok?pre()+' · '+hm(okAt):'Ühendus puudub · viimati '+hm(okAt);}
+ function head(doc){if(!st)return;try{
+  const nb=doc.getElementById('os94-live');if(nb){badge.dataset.st=nb.dataset.st||'';badge.classList.toggle('bad58',nb.classList.contains('bad58'));}
+  ['h58-eur','h58-bell'].forEach(id=>{const o=document.getElementById(id),n=doc.getElementById(id);if(o&&n&&o.outerHTML!==n.outerHTML)o.replaceWith(document.importNode(n,true));});
+ }catch(_){}}
  function keepFolds(fresh){
   const was=Array.from(main.querySelectorAll('details'));const now=Array.from(fresh.querySelectorAll('details'));
   const byId=new Map(was.filter(d=>d.id).map(d=>[d.id,d.open]));
@@ -24,7 +32,7 @@
    if(main.contains(document.activeElement)&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName))return; // typing: wait
    keepFolds(fresh);
    if(fresh.innerHTML!==main.innerHTML)main.replaceChildren(...Array.from(fresh.childNodes).map(n=>document.importNode(n,true)));
-   okAt=Date.now();say(true);
+   head(doc);okAt=Date.now();say(true);
   }catch(_){say(false);}
   finally{busy=false;last=Date.now();}
  }
