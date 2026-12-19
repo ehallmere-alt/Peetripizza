@@ -63,7 +63,7 @@ function pp19360_list_html(array $ids,callable $nameOf,callable $brandChip): str
 function pp19360_edit_html(int $id,string $name,string $chip,string $csrf,bool $saved,bool $otsasOn,array $siteMissing): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES,'UTF-8');
     $cat=pp19360_catalog();$off=pp19360_get($id);
-    $h='<p class="back22"><a href="?v=tooted#muuk36">← Tooted</a></p><section class="panel wide sell36e" id="muuk36e"><header><h2>'.$chip.$e($name).' · mida müüme</h2>';
+    $h='<p class="back22"><a href="?v=kohad#s70'.$id.'">← Pitseeriad</a></p><section class="panel wide sell36e" id="muuk36e"><header><h2>'.$chip.$e($name).' · mida müüme</h2>';
     $h.='<p>Linnuke = müüme. Ilma linnukeseta toodet köök Tootes ei näe.'.($otsasOn?' Ka kodulehel ei saa klient seda tellida (tahvel saadab selle kodulehele).':' Kodulehte see ei muuda: „Otsas kodulehele” on selle pitseeria Seadetes väljas.').'</p></header>';
     if($saved)$h.='<p class="ok36" role="status">✓ Salvestatud. Tahvel näeb seda 10 minuti jooksul (kohe, kui leht uuesti avatakse).</p>';
     $n=0;foreach($cat as $g)foreach($g as $items)$n+=count($items);
