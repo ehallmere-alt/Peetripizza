@@ -882,7 +882,7 @@ await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera
  await p.evaluate(()=>document.getElementById('pp1843b-cam').click());assert(!(await visible(p,'#pp18464-camwrap')),'camera frame stays after stop');
  assert(!(await visible(p,'#pp1843b-manual')),'manual search field is visible');
  await p.keyboard.type('pp-customer:abc',{delay:15});await p.keyboard.press('Enter');await p.waitForTimeout(1200);
- assert(await p.evaluate(()=>document.querySelectorAll('.pp18464-meter span').length===10&&document.querySelectorAll('.pp18464-meter span.on').length===6),'10-box row wrong');
+ assert(await p.evaluate(()=>document.querySelectorAll('.pp19620-svg .pp19620-cut').length===10&&/×6/.test(document.querySelector('.pp19620-row').textContent)&&!!document.querySelector('.pp19620-svg image')),'bonus pizza wrong'); // 19.62: the 10-box row became the pizza
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when it is online, with no tablet settings',async()=>{
@@ -971,7 +971,7 @@ await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera
  await p.evaluate(()=>document.getElementById('pp1843b-cam').click());assert(!(await visible(p,'#pp18464-camwrap')),'camera frame stays after stop');
  assert(!(await visible(p,'#pp1843b-manual')),'manual search field is visible');
  await p.keyboard.type('pp-customer:abc',{delay:15});await p.keyboard.press('Enter');await p.waitForTimeout(1200);
- assert(await p.evaluate(()=>document.querySelectorAll('.pp18464-meter span').length===10&&document.querySelectorAll('.pp18464-meter span.on').length===6),'10-box row wrong');
+ assert(await p.evaluate(()=>document.querySelectorAll('.pp19620-svg .pp19620-cut').length===10&&/×6/.test(document.querySelector('.pp19620-row').textContent)&&!!document.querySelector('.pp19620-svg image')),'bonus pizza wrong'); // 19.62: the 10-box row became the pizza
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when it is online, with no tablet settings',async()=>{
@@ -1609,6 +1609,27 @@ await test('v19.59: Robinsoni OS header in one line — fits 360 px, 44 px taps,
   if(w<=400)assert(r.em==='none',w+': time should hide');
   assert((w<=720)===(r.q!=='none'),w+': Tainas/Kaebused/Frantsiis row on the phone only');}
  await p.close();
+});
+await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices the customer has, ×N, half slices, full pizza at 10+, rules when idle, nothing wider than the phone',async()=>{
+ for(const vp of [{width:1180,height:700},{width:375,height:812}]){
+  const p=await page(browser,{viewport:vp});let bal=2.5;
+  await p.route('**/api/bonus-v1843.php*',r=>{const u=r.request().url(),d=r.request().postData()||'';const J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+   if(/a=state/.test(u))return J({ok:true,enabled:true,connected:true});if(/a=invoices/.test(u))return J({ok:true,closed:[],open:[]});if(/a=today/.test(u))return J({ok:true,earn:0,slices:0,spend:0,pizzas:0});
+   if(/customer/.test(d))return J({ok:true,name:'Mari',balance:bal,pizzas:Math.floor(bal/10),per_pizza:10});return J({ok:true});});
+  await p.goto(url);await p.waitForTimeout(1200);
+  await p.evaluate(()=>{document.querySelectorAll('.page.active').forEach(x=>x.classList.remove('active'));document.getElementById('pp1775-bonus-page').classList.add('active')});
+  await p.waitForTimeout(300);
+  assert(await visible(p,'.pp19620-rules'),'rules not shown when idle');
+  await p.evaluate(()=>window.PP1843Bonus.open('abc123XYZ'));await p.waitForTimeout(800);
+  let r=await p.evaluate(()=>({n:document.querySelector('.pp19620-row b').textContent,cuts:document.querySelectorAll('.pp19620-cut').length,img:!!document.querySelector('.pp19620-svg image'),clip:document.querySelector('.pp19620-svg clipPath path')?.getAttribute('d')||'',left:document.querySelector('.pp19620-left')?.textContent||'',w:document.documentElement.scrollWidth,rules:getComputedStyle(document.querySelector('.pp19620-rules')).display}));
+  assert(r.n==='×2,5','half slices: '+r.n);assert(r.cuts===10&&r.img&&r.clip,'pizza wrong '+JSON.stringify(r));assert(/Veel 7,5 lõiku/.test(r.left),'left text '+r.left);
+  assert(r.rules==='none','rules stay while serving a customer');assert(r.w<=vp.width,vp.width+': wider than the screen '+r.w);
+  bal=23;await p.evaluate(()=>window.PP1843Bonus.open('abc123XYZ'));await p.waitForTimeout(800);
+  r=await p.evaluate(()=>({n:document.querySelector('.pp19620-row b').textContent,full:!!document.querySelector('.pp19620-svg clipPath circle'),free:document.querySelector('.pp1899b-free')?.textContent||''}));
+  assert(r.n==='×23'&&r.full&&/2 tasuta pitsat/.test(r.free),'10+ wrong '+JSON.stringify(r));
+  bal=0;await p.evaluate(()=>window.PP1843Bonus.open('abc123XYZ'));await p.waitForTimeout(800);
+  assert(await p.evaluate(()=>!document.querySelector('.pp19620-svg image')&&/×0/.test(document.querySelector('.pp19620-row').textContent)),'empty pizza wrong');
+  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);

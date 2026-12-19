@@ -113,8 +113,10 @@ if($a==='customer'){
     $id=$secure($in['id']??'');
     [$c,$j,$e]=pp1843_call('GET','/api/bonus/customers/'.rawurlencode($id),$H);
     if($c!==200||!is_array($j))$fail($c,$j,$e);
-    $bal=is_numeric($j['sliceBalance']??null)?max(0,(int)$j['sliceBalance']):0;
-    pp1843b_reply(200,['ok'=>true,'name'=>pp1843b_str($j['name']??''),'balance'=>$bal,'pizzas'=>intdiv($bal,10),'per_pizza'=>10]);
+    // 19.62: a small pizza gives half a slice, so the balance can be 2.5 (it was cut to 2 before)
+    $bal=is_numeric($j['sliceBalance']??null)?max(0,round((float)$j['sliceBalance'],1)):0;
+    if($bal==floor($bal))$bal=(int)$bal;
+    pp1843b_reply(200,['ok'=>true,'name'=>pp1843b_str($j['name']??''),'balance'=>$bal,'pizzas'=>(int)floor($bal/10),'per_pizza'=>10]);
 }
 if($a==='invoices'){
     $out=[];

@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.62.0 — 2026-12-19 (Boonused: пицца из 10 кусков)
+Owner 19.12 sent the customer's own bonus page of peetripizza.ee («Minu kogutud boonused») from the iPhone: «Бонусы сделай такие».
+- Boonused QR, customer card: the 10-box row is now a pizza of 10 slices (SVG): the slices the customer has show the pizza photo (`assets/bonus-pizza-v19620.webp`), the missing ones are plain Peetri green (Pappa red), dashed white cuts; 10 and more = the whole pizza. Under it «Kogutud boonuslõike ×N» in big and «Veel N lõiku tasuta pitsani» / «N tasuta pitsat valmis».
+- Half slices: the site counts a small pizza / pasta as 0,5. `api/bonus-v1843.php` cut the balance to a whole number; now 2,5 stays 2,5 (free pizzas = floor(balance / 10), the spend check is unchanged).
+- «Kuidas lõike saab» card when no customer is open: Väike pitsa, Fitlap, pasta ×0,5 · Suur ×1 · Pere/peopitsa ×2 · 10 lõiku = tasuta suur õhuke pitsa · kallim pitsa: hinnavahe maksab klient · aeguvad 90 päevaga (the rules of the site's page). Hidden while a customer is open.
+- Not shown, because the site's kitchen bonus API gives only the name and the balance: «Järgmine aegumine» and the customer's history.
+- `assets/bonus-pizza-v19620.css` (after bonus-v1961.css), `assets/boonused-v1843.js` edited. Scanning, adding/using slices and the two-tap confirm work as before. No animation. Nothing new goes to peetripizza.ee.
+
 ## 19.61.0 — 2026-12-19 (Taigna tellimine и Boonused в стиле главной)
 Owner 19.12 picked item 2 of the design six: «Taigna tellimine и Boonused в едином стиле: те же карточки, отступы и кнопки от 48 px, что и на главной кухни».
 - Taigna tellimine (`assets/dough-v1961.css`, linked last in dough.php): no «card in a card» — the product tiles are cards like the order cards (white, radius 22, soft shadow) straight on the page grey; «Tooted» title like «Uued tellimused»; +1/+5 like «Valmis» (#18704a, radius 12), −5/−1 like the print button (white, thin border); all 64 px; Salvesta 70 px green on a grey sticky bar (no white strip); «Saada Peetri Pizzale» and history as cards, their buttons 64 / 56 px; notices readable 16 px.
