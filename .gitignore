@@ -35,3 +35,5 @@ node_modules/
 __pycache__/
 tests/api/pizzeria-v1970.json
 tests/api/sms-v19290.json
+tests/api/mock-kb-*.json
+peetri_kaebused_auth.json
