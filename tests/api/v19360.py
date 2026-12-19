@@ -42,8 +42,8 @@ k={};c,html,_=req(k,'');c,_,_=req(k,'',{'csrf':csrf(html),'pizzeria_id':'65','pa
 c,kh,_=req(k,'dashboard.php');tok=re.search(r'name="pp-wait-csrf" content="([^"]+)"',kh).group(1)
 check('kitchen loads the shared Otsas layer, new bundle number',c==200 and 'assets/otsas-sync-v19360.js?v=19.38.0' in kh and 'app-b-v1767.js?v=19.38.0' in kh and (lambda m:m and tuple(map(int,m.group(1).split('.')))>=(19,38,0))(re.search(r'name="peetri-release" content="([0-9.]+)"',kh)),'') # 19.39: release may be newer
 _i=kh.index('otsas-sync-v19360.js');check('shared Otsas layer is not inside an HTML comment',kh.rfind('-->',0,_i)>kh.rfind('<!--',0,_i),'')
-c,html,_=req(o,'os/?v=tooted')
-check('OS Tooted: «Mida pitseeria müüb» with a line per pizzeria',c==200 and 'Mida pitseeria müüb' in html and 'href="?v=muuk&amp;id=65"' in html and 'müüb kõike' in html and 'sell-v19360.css' in html,html[:300])
+c,html,_=req(o,'os/?v=kohad')
+check('OS Pitseeriad → Seaded: «Mida müüb» line per pizzeria (19.58, was in Tooted)',c==200 and 'Mida müüb' in html and 'href="?v=muuk&amp;id=65"' in html and 'müüb kõike' in html and 'sell-v19360.css' in html,html[:300])
 json.dump({'at':int(time.time())+3600,'rows':{'65':{'wait':20,'closed':False,'hours':[],'phone':'','toppings':[],'products':[9]}}},open(PD+'/owner-site-v1847.json','w'))
 c,html,_=req(o,'os/?v=muuk&id=65')
 check('editor: every topping and product with a ticked box',c==200 and html.count('type="checkbox"')==6 and html.count(' checked')==6 and 'Joogid' in html and 'Muud tooted' in html and 'Fatal' not in html and 'Warning' not in html,html[:400])
@@ -60,7 +60,7 @@ c,_,hd=req(o,'os/',{'csrf':t,'action':'sell-save','id':'999','st[]':['1'],'t[]':
 check('unknown pizzeria: nothing stored','999' not in rj(PD+'/sell-v19360.json'),'')
 c,_,hd=req(o,'os/',{'csrf':'bad','action':'sell-save','id':'65','st[]':['1','2','3'],'t[]':[]})
 check('bad csrf: nothing changed',rj(PD+'/sell-v19360.json').get('65',{}).get('toppings')==[2],'')
-c,html,_=req(o,'os/?v=tooted');check('Tooted line: «ei müü 2»','ei müü 2' in html,'')
+c,html,_=req(o,'os/?v=kohad');check('Pitseeriad line: «ei müü 2»','ei müü 2' in html,'')
 # kitchen: products list marks «Ei müü», asks the site to follow
 c,txt,_=req(k,'api/products-v1839.php');j=json.loads(txt)
 tp={x['id']:x for x in j['toppings']}

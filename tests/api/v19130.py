@@ -59,9 +59,10 @@ check('«Millal klient tellida ei saanud» gone','id="kinni"' not in html and 'M
 # Tooted: one line per pizzeria, chips inside; Seaded → Köögile: «Kellele» is one line
 json.dump({'toppings':{'1':'Alfredo kaste','2':'Bataat','3':'Edam'},'products':{}},open(PD+'/site-catalog-v1842.json','w'))
 json.dump({'at':now+3600,'rows':{'65':{'wait':20,'closed':False,'hours':[],'phone':'','toppings':[1,2,3],'products':[]}}},open(PD+'/owner-site-v1847.json','w'))
+if os.path.exists(PD+'/site-missing-since-v19580.json'):os.remove(PD+'/site-missing-since-v19580.json')
 c,html=req(o,'os/?v=tooted')
-t=html.split('id="otsas81"')[1].split('</section>')[0] if 'id="otsas81"' in html else ''
-check('Tooted: one closed line per pizzeria, chips inside',c==200 and '<details class="r13" id="off-65"><summary>' in t and '3 toodet' in t and t.count('<li>')==3 and 'more21d' not in t,t[:500])
+# 19.58: what was already off when we first looked is «old», never «Täna otsas» (the long list is gone)
+check('Tooted: old site-off products are not «Täna otsas» (19.58)',c==200 and 'id="otsas81"' in html and 'Kodulehel saab kõike tellida' in html and 'off-65' not in html,html[html.find('otsas81'):][:500])
 check('new JS linked','os-v19130.js' in html,'')
 LOC=A+'/web/d1/peetri_locations.php';open(LOC,'w').write("<?php return [['id'=>65,'name'=>'Kose'],['id'=>47,'name'=>'Kolde Selver']];")
 c,html=req(o,'os/?v=pitseeriad')

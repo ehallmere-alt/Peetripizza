@@ -1,0 +1,54 @@
+/* Peetri Pizza v19.58 — Robinsoni OS → Tooted (owner 19.12 «Го все»): «Täna otsas» one line on top, «Võta kodulehelt»,
+   «Mida müüdi» in one column with Pitsad / Joogid / Muu, «Mida müüb» line in Pitseeriad → Seaded. No animation. */
+html body.os93 main .ts580{margin:0 0 16px}
+html body.os93 main .ts580 .all580{margin:2px 2px 0;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#1f6a40;background:#e9f6ee;border-radius:14px;padding:10px 16px;box-sizing:border-box}
+html body.os93 main .off580 .ts580 .all580{background:none;padding:6px 0;font-weight:600}
+html body.os93 main .ts580 .ok580,html body.os93 main .ok580{margin:0 0 10px;font-size:14px;font-weight:600;color:#1f6a40}
+
+html body.os93 main details.sum580{background:#fff;border:1px solid #f0dfb8;border-radius:14px;box-shadow:0 1px 2px rgba(19,36,27,.05)}
+html body.os93 main .off580 details.sum580{border:0;box-shadow:none;background:none}
+html body.os93 main details.sum580>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 44px 6px 16px;position:relative;box-sizing:border-box}
+html body.os93 main .off580 details.sum580>summary{padding-left:0}
+html body.os93 main details.sum580>summary::-webkit-details-marker{display:none}
+html body.os93 main details.sum580>summary b{font-size:16px;font-weight:700;color:#8a5a00}
+html body.os93 main details.sum580>summary span{font-size:14px;font-weight:600;color:#5d6b62}
+html body.os93 main details.sum580>summary span::before{content:"· ";color:#a9b4ad}
+html body.os93 main details.sum580>summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid #8a978f;border-bottom:2px solid #8a978f;transform:rotate(45deg)}
+html body.os93 main details.sum580[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+html body.os93 main ul.pl580{list-style:none;margin:0;padding:0 16px 4px}
+html body.os93 main .off580 ul.pl580{padding:0}
+html body.os93 main ul.pl580>li{padding:10px 0;border-top:1px solid #f1f3f1}
+html body.os93 main ul.pl580 .n580{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px;color:#13261c}
+html body.os93 main ul.pl580 .chips13{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+html body.os93 main ul.pl580 .chips13 li{font-size:13px;line-height:1.25;padding:6px 10px;border-radius:9px;background:#fbf1dc;color:#6d4700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.os93 main .note580{margin:0;padding:8px 16px 14px;font-size:13px;color:#68766d}
+html body.os93 main .off580 .note580{padding-left:0}
+
+html body.os93 main form.auto580{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;padding:12px 16px;border-radius:14px;background:#f5f7f5;border:1px solid #e6ebe7}
+html body.os93 main form.auto580 p{flex:1 1 260px;margin:0;font-size:14px;line-height:1.4;color:#3d4a42}
+html body.os93 main form.auto580 button{min-height:44px!important;padding:0 18px!important;border-radius:12px!important;border:1px solid #13241b!important;background:#13241b!important;color:#fff!important;font-weight:700!important;font-size:14.5px!important;cursor:pointer;width:auto!important;-webkit-text-fill-color:#fff}
+
+html body.os93 main nav.tabs580{display:flex;gap:6px;margin:0 0 12px;padding:4px;background:#f1f4f2;border-radius:12px}
+html body.os93 main nav.tabs580 a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;font-size:14.5px;font-weight:600;color:#3d4a42;text-decoration:none}
+html body.os93 main nav.tabs580 a small{font-size:12.5px;color:#7a877f;font-weight:600}
+html body.os93 main nav.tabs580 a[aria-current]{background:#fff;color:#13241b;box-shadow:0 1px 3px rgba(19,36,27,.12)}
+/* one even column (it read in a zigzag on the tablet) */
+html body.os93 main .sold580 ol.one580{columns:auto!important;column-count:1!important;display:block!important;grid-template-columns:none!important}
+html body.os93 main .sold580 ol.one580>li{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(60px,32%) 44px!important;align-items:center;gap:12px;width:auto!important;min-height:40px;break-inside:avoid}
+html body.os93 main .sold580 ol.one580>li .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93 main .sold580 ol.one580>li b{text-align:right}
+
+/* Pitseeriad → pizzeria → Seaded: «Mida müüb» */
+html body.os93 main a.sell580{display:flex;align-items:center;gap:10px;min-height:48px;margin:10px 0;padding:6px 14px;border-radius:12px;background:#f5f7f5;border:1px solid #e6ebe7;color:#13241b;text-decoration:none}
+html body.os93 main a.sell580 span{flex:1;font-weight:700;font-size:15px}
+html body.os93 main a.sell580 small{font-size:13px;font-weight:600;color:#1f6a40}
+html body.os93 main a.sell580 small.no{color:#8a5a00}
+html body.os93 main a.sell580 b{font-size:14px;color:#17603d}
+
+/* «Mida müüme» editor on the phone: one column, «kodulehel otsas» no longer runs over the name (was so since 19.38) */
+@media (max-width:600px){
+ html body.os93 main .sell36e .ch36{grid-template-columns:minmax(0,1fr)!important}
+ html body.os93 main .sell36e .ch36 label{min-width:0}
+ html body.os93 main .sell36e .ch36 label em{white-space:nowrap;font-size:12px}
+}
+html body.os93 main .back22+.ok580,html body.os93 main .back22+form.auto580,html body.os93 main .ok580+form.auto580{margin-bottom:14px}

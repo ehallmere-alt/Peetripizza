@@ -96,7 +96,7 @@ check('fixed fee by days for 7 days','70,00 €' in sec7,sec7[:600])
 c,tt=req(o,'os/?v=tooted&p=7')
 check('tooted 200',c==200,c)
 g=tt[tt.index('id="grupid320"'):tt.index('</section>',tt.index('id="grupid320"'))]
-check('Tootegrupid order before Mida müüdi',tt.index('id="grupid320"')<tt.index('id="muudi60"'))
+check('Tootegrupid after Mida müüdi (19.58)',tt.index('id="muudi60"')<tt.index('id="grupid320"'))
 for nm in ['Pitsad','Rullid ja taskud','Pasta','Joogid','Kastmed','Magustoidud']:check('group '+nm,'>'+nm+'<' in g,g[:800])
 l=tt[tt.index('id="lisandid320"'):tt.index('</section>',tt.index('id="lisandid320"'))]
 check('Lisandid + and −','Pepperoni' in l and 'Jalapeno' in l and 'Sibul' in l and '+ Lisatakse' in l,l[:500])
