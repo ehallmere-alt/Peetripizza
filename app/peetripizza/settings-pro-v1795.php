@@ -23,6 +23,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
 <link rel="stylesheet" href="assets/admin-v1900.css?v=19.2.0"><!-- 19.0: brand-book look -->
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
+<link rel="stylesheet" href="assets/admin-million-v19570.css?v=19.57.0"><!-- 19.57: even tiles, no empty boxes -->
 <script src="assets/admin-v1890.js?v=18.90.0" defer></script>
 </head>
 <body>
@@ -57,7 +58,6 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
 <main>
   <div class="eyebrow"><?= pp1890_eyebrow($pname!==''?mb_strtoupper($pname,'UTF-8'):'') ?></div>
   <h1>Halduskeskus</h1>
-  <p class="intro">Kõik selle pitseeria asjad ühes kohas. Olek on näha kohe, üksikasjad avanevad vajutades.</p>
 
   <div class="cards pp1890-cards">
     <a class="card" href="devices-v1795.php">
@@ -112,7 +112,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
   <div class="pp1890-grid">
     <section class="panel pp1890-box">
       <h3>Omanikult</h3>
-      <?php if(!$notices&&!$open&&!$done): ?><p class="muted">Omanik pole veel midagi saatnud. Teated ja ülesanded tulevad ka tahvli alla.</p><?php endif; ?>
+      <?php if(!$notices&&!$open&&!$done): ?><p class="muted empty570">Teateid pole.</p><?php endif; ?>
       <?php if($open): ?><p class="lbl">Teha</p><ul class="list90"><?php foreach($open as $t): ?><li><b><?= $e($t['t']) ?></b><?php if($t['due']!==''): ?><small>tähtaeg <?= $e(pp1890_day($t['due'])) ?></small><?php endif; ?></li><?php endforeach; ?></ul><?php endif; ?>
       <?php if($notices): ?><p class="lbl">Teated</p><ul class="list90"><?php foreach($notices as $n): ?><li class="<?= $n['current']?'cur':'' ?>"><b>„<?= $e($n['t']) ?>”</b><small><?= $e(pp1890_time($n['at'])) ?><?= $n['current']?($n['seen']?' · praegu tahvlil, nähtud':' · praegu tahvlil'):'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>
       <?php if($done): ?><p class="lbl">Tehtud</p><ul class="list90 done"><?php foreach($done as $t): ?><li><b><?= $e($t['t']) ?></b><small><?= $e(pp1890_time($t['at'])) ?><?= $t['by']!==''?' · '.$e($t['by']):'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>

@@ -1,0 +1,112 @@
+/* Robinsoni OS 19.57 — owner 18.12 «админка ровно, кликабельно и на миллион».
+ * Loaded last for the owner. Only overrides: nothing is removed from the page.
+ * (1) every tap 44 px+, menu labels 12 px, small numbers bigger
+ * (2) Täna: pizzeria rows even (bars next to the money), Meelespea field like the other fields
+ * (3) Aruanne: «Veel aruandeid» fold, colour legend, empty reports hidden inside the fold
+ * (4) Pitseeriad on the phone: «Lülitid kõrvuti» as one card per pizzeria, Tervis as a button
+ * (5) calm: no slide-in of the page and no drawing of the charts
+ */
+
+/* ---------- (5) calm ---------- */
+html body.os93 main.in,
+html body.os93.slide99 main.in,
+html body.os93.intro99 svg *,
+html body.os93.intro99 .kpis92>.kpi{animation:none!important;transition-property:background-color,border-color,color,box-shadow!important}
+
+/* ---------- (1) taps 44 px ---------- */
+html body.os93 main.in details>summary{min-height:44px;box-sizing:border-box}
+html body.os93 main.in details>summary:not([class*="h"]){align-items:center}
+html body.os93 nav.seg90 a,
+html body.os93 nav.seg69 a,
+html body.os93 nav.pmini60 a,
+html body.os93 .pbar69 nav.periods a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+html body.os93 .k93 form.seg70 button,
+html body.os93 .k93 form.seg button,
+html body.os93 .sched98f select,
+html body.os93 .sched98f input,
+html body.os93 .sendbox input.lnk,
+html body.os93 .msg70 input,
+html body.os93 .msg70 button,
+html body.os93 .k93 details.act>summary,
+html body.os93 .sendbox .btns button{min-height:44px!important;box-sizing:border-box}
+html body.os93.pp1861-owner main .k70b .b70 .seg70 button{min-height:44px!important}
+html body.os93 .fr280 ul li span.m a.n,
+html body.os93 .es480-box a.es480-go,
+html body.os93 .bb99-logo figcaption a,
+html body.os93 .kh22 a.set22,
+html body.os93 p.st19-backlink a,
+html body.os93 p.back22 a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+/* text links inside a line: a bigger hit area without moving the text */
+html body.os93 p.more21 a,
+html body.os93 p.fee430 a,
+html body.os93 .ppz41c h3 a,
+html body.os93 .tv44p h2 a,
+html body.os93 .sc19100 tbody th a,
+html body.os93 .sendbox p.langs a{display:inline-block;padding:12px 0;margin:-12px 0}
+/* bottom menu on the phone: labels 12 px */
+@media (max-width:760px){
+  html body.os93 nav.tabs a span{font-size:12px!important;letter-spacing:-.01em}
+}
+/* small grey numbers */
+html body.os93 .pz41,
+html body.os93 .points small.y17,
+html body.os93 .money .k,
+html body.os93 main.in section.hero div.money dl.facts>div>dt,
+html body.os93 .heat .hh,
+html body.os93 main.in table th,
+html body.os93 main.in table.a4t td,
+html body.os93 article.a4 .a4kpis span,
+html body.os93 article.a4 .a4note,
+html body.os93 article.a4 .a4when{font-size:12.5px!important}
+
+/* ---------- (2) Täna ---------- */
+@media (min-width:761px){
+  /* bars stand next to the money, the name takes the free room: no hole in the middle */
+  html body.os93 .points article.point.r02{grid-template-columns:36px minmax(0,1fr) auto auto 150px!important;column-gap:18px}
+}
+html body.os93 #meelespea input:not([type=hidden]):not([type=checkbox]){
+  height:48px;box-sizing:border-box;padding:0 14px;border:1px solid #c8d3cb;border-radius:12px;background:#fff;
+  font:inherit;color:#13241b;outline:none;-webkit-appearance:none;appearance:none}
+html body.os93 #meelespea input:not([type=hidden]):focus{border-color:#1f7a4f;box-shadow:0 0 0 3px rgba(31,122,79,.18)}
+html body.os93 #meelespea button{min-height:48px}
+html body.os93 .chart90 figcaption>span:first-child{font-size:13px;font-weight:600;color:rgba(255,255,255,.72)}
+
+/* ---------- (3) Aruanne ---------- */
+html body.os93 details.more570{padding:0;overflow:hidden}
+html body.os93 details.more570>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 22px;cursor:pointer;list-style:none}
+html body.os93 details.more570>summary::-webkit-details-marker{display:none}
+html body.os93 details.more570>summary h2{margin:0}
+html body.os93 details.more570>summary .chev81{width:12px;height:12px;border-right:2px solid #7a8a80;border-bottom:2px solid #7a8a80;transform:rotate(45deg) translate(-3px,-3px);flex:none}
+html body.os93 details.more570[open]>summary .chev81{transform:rotate(-135deg) translate(-3px,-3px)}
+html body.os93 details.more570>.more570b{display:grid;gap:16px;padding:4px 14px 16px}
+html body.os93 details.more570>.more570b>.panel,
+html body.os93 details.more570>.more570b>section{margin:0!important;box-shadow:none!important;border:1px solid #e3e9e5}
+/* a report with only «nothing here» inside is not shown */
+html body.os93 details.more570 section.panel:has(>p.empty:only-of-type){display:none!important}
+/* legend under «Käive päevade kaupa»: the same colours as the bars on a white card */
+html body.os93 .pz92 ul.leg570{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:#3d4d44}
+html body.os93 .pz92 ul.leg570 li{display:inline-flex;align-items:center;gap:7px}
+html body.os93 .pz92 ul.leg570 li i{width:12px;height:12px;border-radius:4px;flex:none}
+html body.os93 .pz92 ul.leg570 li b{color:#13241b}
+
+/* ---------- (4) Pitseeriad ---------- */
+html body.os93 .k93sum a.tv44{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #c8d3cb;border-radius:12px;background:#fff;color:#13241b;font-weight:600;text-decoration:none;box-sizing:border-box}
+@media (max-width:760px){
+  html body.os93 .sc19100{overflow:visible!important}
+  html body.os93 .sc19100 table,
+  html body.os93 .sc19100 tbody,
+  html body.os93 .sc19100 tr,
+  html body.os93 .sc19100 th,
+  html body.os93 .sc19100 td{display:block;width:auto!important;min-width:0!important}
+  html body.os93 .sc19100 table{border:0}
+  html body.os93 .sc19100 thead{display:none}
+  html body.os93 .sc19100 tbody{display:grid;gap:10px}
+  html body.os93 .sc19100 tr{border:1px solid #e3e9e5;border-radius:14px;background:#fff;padding:4px 14px}
+  html body.os93 .sc19100 tbody th{text-align:left;padding:10px 0 8px!important;border:0!important;font-size:16px!important;background:none!important;position:static!important;box-shadow:none!important}
+  html body.os93 .sc19100 td{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;padding:0;border:0;border-top:1px solid #eef2ef;text-align:right}
+  html body.os93 .sc19100 td::before{content:attr(data-l);text-align:left;color:#3d4d44;font-size:14px}
+  html body.os93 .sc19100 td span[aria-hidden]{display:none}
+  html body.os93 .sc19100 td .sr{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0!important;white-space:nowrap;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+  html body.os93 .sc19100 td.y19100 .sr{background:#e3f4ea;color:#17603d}
+  html body.os93 .sc19100 td.n19100 .sr{background:#f0f2f1;color:#5b6a61}
+}

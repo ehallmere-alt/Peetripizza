@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.57.0 — 2026-12-18 (Robinsoni OS + Halduskeskus: ровно, кликабельно, на миллион)
+Owner 18.12 «И теперь также в админке пробежимся» → audit (phone 390, tablet 1067, PC 1440; axe WCAG AA: 0 errors; every tap and text measured) → six → «Го все».
+The OS menu is not touched (19.54 does it). Nothing new goes to peetripizza.ee. New: `assets/os-million-v19570.css` + `.js` (owner pages, loaded last), `assets/admin-million-v19570.css` (Halduskeskus).
+- 1 Taps 44 px+: periods (Täna/Nädal/Kuu, 7/30 päeva), every fold (summary), Ooteaeg 15–60, Lahtiolekuaeg select, Frantsiis checklist, Bränd PNG, «← Täna», «‹ Seaded»; text links («Kõik tooted →», «Lepingud →», pizzeria names) get a taller hit area without moving. Phone menu labels 12 px (were 10.5), ▲▼ and table heads 12.5 px.
+- 2 Täna: pizzeria rows even — the 7-day bars stand next to the money, no hole in the middle on the tablet/PC; Meelespea field styled like the others; the chart says «Tellimused päeva jooksul».
+- 3 Aruanne shorter: on top KPI tiles, Käive päevade kaupa (+ colour legend: which colour is which pizzeria), See nädal ja eelmine, Päevade tabel (now closed), Lae alla, Pitseeriad, Populaarsemad pitsad; everything else under one «Veel aruandeid». Inside it a report that only says «nothing here» is hidden; Tõhusus is not shown when it would be only dashes. A link to a report inside the fold opens it.
+- 4 Pitseeriad on the phone: «Lülitid kõrvuti» is one card per pizzeria (label left, «sees/väljas» right) instead of a 700 px table; «Tervis» is a button.
+- 5 Calm: no slide-in of the page on every tab and no drawing of the charts (on the phone the page was 28 px wider than the screen for a moment).
+- 6 Halduskeskus: the three tiles in one row (no hole), no intro sentence, «Kodulehel otsas» label only when something is out, empty «Omanikult» = «Teateid pole.».
+- Tests: `tests/api/v19570.py` (17), `tests/browser/run-tests.js` (Halduskeskus row / phone width).
+
 ## 19.52.0 — 2026-12-18 (кухня: чек проще — Märkus наверху, KASTMED / JOOGID, «Kokku», корешок)
 Owner 18.12 «Давай упростим и улучшим чеки» → 12 ideas (two packs), pictures 58 / 80 mm → «Go все». Only the ticket (assets/print-v169.js html(): Chrome, print hub and the Windows agent all use it).
 - 1 MÄRKUS is printed right under the KULLERIGA / Valmis bar, before the products (was at the very end).

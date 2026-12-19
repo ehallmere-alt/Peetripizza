@@ -1,0 +1,10 @@
+/* Halduskeskus 19.57 (6) — owner 18.12 «ровно и на миллион»: tiles without a hole, empty boxes small, taps 44 px. */
+@media (min-width:900px){
+  html body main .cards.pp1890-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+html body main .cards.pp1890-cards .card{min-height:0!important;align-items:flex-start}
+/* «Kodulehel otsas» label only when something is out */
+html body main #pp1890-site:has(ul.otsas:empty) p.lbl{display:none}
+/* no news from the owner = one quiet line */
+html body main .pp1890-box p.empty570{margin:4px 0 0;color:#5b6a61}
+html body main a.btn,html body main button{min-height:44px;box-sizing:border-box}
