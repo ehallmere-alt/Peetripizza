@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.62.0 — 2026-12-19 (Boonused: пицца из 10 кусков)
+## 19.63.0 — 2026-12-19 (Boonused: пицца из 10 кусков)
 Owner 19.12 sent the customer's own bonus page of peetripizza.ee («Minu kogutud boonused») from the iPhone: «Бонусы сделай такие».
 - Boonused QR, customer card: the 10-box row is now a pizza of 10 slices (SVG): the slices the customer has show the pizza photo (`assets/bonus-pizza-v19620.webp`), the missing ones are plain Peetri green (Pappa red), dashed white cuts; 10 and more = the whole pizza. Under it «Kogutud boonuslõike ×N» in big and «Veel N lõiku tasuta pitsani» / «N tasuta pitsat valmis».
 - Half slices: the site counts a small pizza / pasta as 0,5. `api/bonus-v1843.php` cut the balance to a whole number; now 2,5 stays 2,5 (free pizzas = floor(balance / 10), the spend check is unchanged).

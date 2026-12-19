@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.62.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.63.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '7bbc716d604105d00f37b974a77715293ac02888f5d124e1eb10d39064de68a1',
-    'CHANGELOG.md' => '6695aca90ffe0a611eb67b6be25899eb3e97b0e371991608c7fe80f2bec491bc',
+    'CHANGELOG.md' => '9657fad60bfcb525575155f8177b6d5c6d625bee8808a970001ea6c0fdcf9f45',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -605,7 +605,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '96790978ef8c0efd06309bfe2fe4ab5874f38ce77454f22b6dd449541ea8019e',
-    'dashboard.php' => '6d603a45dbbfa39acb35bbc00bf7bed9a0e5bf08c0fadb86983453bbc3f5e8af',
+    'dashboard.php' => '205d422f46d5431802db665aa038b70b8b9b246b392e6fd4e52562ccf7c6babf',
     'devices-v1795.php' => 'cf60b34f5e907812cbff61a65e9cbca2ee2ef7c03c1f990e3f3c9ceca7c5ba2b',
     'dough.php' => '4bbead1506b9243ebe60d14068b0874867839825ab024a5f81ff4afd44d6640f',
     'health-v1795.php' => '01610e75bbfc36bd05e09e858ddb2e18bae66f0620973a8a2c59ac11fbe29e54',
