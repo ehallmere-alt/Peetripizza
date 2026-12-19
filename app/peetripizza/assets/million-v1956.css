@@ -1,0 +1,74 @@
+/* Peetri Pizza 19.56 — «кухня ровно, кликабельно, на миллион» (owner 18.12, pack of six, all six).
+   Loaded last. Only sizes, edges and two small helpers; the main screen layout (new left, in work right) is unchanged.
+   No animation, no blinking. The header is not touched here (a separate pack works on it).
+
+   1 — finger-sized. A Kolde tablet shows the page at 70 % (zoom-v1897), so a 40 px button is only ~28 px under the
+       finger. --pp-tap is the size in CSS px that gives ~46 px on the glass at the current Ekraani suurus.
+       zoom-v1897 writes data-pp1897-zoom on <html>; on a mouse computer the plain 48 px is kept. */
+html{--pp-tap:48px}
+@media (pointer:coarse){
+ html[data-pp1897-zoom="95"]{--pp-tap:50px}
+ html[data-pp1897-zoom="90"]{--pp-tap:52px}
+ html[data-pp1897-zoom="85"]{--pp-tap:54px}
+ html[data-pp1897-zoom="80"]{--pp-tap:58px}
+ html[data-pp1897-zoom="75"]{--pp-tap:62px}
+ html:is([data-pp1897-zoom="70"],[data-pp1897-zoom="65"],[data-pp1897-zoom="60"],[data-pp1897-zoom="55"],[data-pp1897-zoom="50"]){--pp-tap:64px}
+}
+
+/* order card: phone and print are square tap zones, the main button a bit taller than a tap */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1736-call{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1917-print{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot :is(button.accept,button[data-action]):not(.pp1917-print){min-height:calc(var(--pp-tap) + 6px)!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp154-handover{min-height:calc(var(--pp-tap) + 6px)!important}
+
+/* «Seadista see töökoht» strip: readable text, real buttons */
+html body #shift-invite.shift-strip strong{font-size:15px!important}
+html body #shift-invite.shift-strip button{min-height:var(--pp-tap)!important;padding:0 18px!important;font-size:15px!important;border-radius:12px!important}
+
+@media (max-width:600px){
+ html body #shift-invite.shift-strip{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+ html body #shift-invite.shift-strip strong{flex:1 1 100%!important}
+ html body #shift-invite.shift-strip button{flex:1 1 0!important}
+}
+
+/* side menu */
+html body #drawer .navitem,html body #drawer a.navitem,html body #drawer button.navitem{min-height:calc(var(--pp-tap) + 4px)!important}
+html body #drawer #closeDrawer{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
+
+/* Seaded / Statistika / Tooted: tabs, steppers, segments */
+html body #settingsPage #pp1721-tabs button,
+html body #statisticsPage .page-tabs button,html body #statisticsPage [role=tablist] button,
+html body #productsPage #pp137-category-tabs button{min-height:var(--pp-tap)!important}
+html body #settingsPage .stepper button,html body #settingsPage .pp1738-ctl button{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
+html body #settingsPage .pp1763-seg button{min-height:var(--pp-tap)!important}
+html body #settingsPage .pp1834-guide a,html body #settingsPage .pp18470-help a{min-height:var(--pp-tap)!important;display:inline-flex!important;align-items:center!important;padding:0 18px!important}
+html body #productsPage #productList .pp140-card{min-height:calc(var(--pp-tap) + 18px)!important}
+
+/* 2 — even edges. Seaded: the tab panel stopped 30 px before the blocks above it. */
+html body #settingsPage>.panel.pp1721{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+
+/* 3 — the action row stays in reach: on a long order «sum · print · Valmis» sticks to the bottom of the screen while
+       the card is on screen (Domino's/Dodo kitchen screens). overflow:clip keeps the round corners but, unlike hidden,
+       lets position:sticky follow the page. Nothing moves when the card is short. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard{overflow:clip!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot.cardfoot{position:sticky!important;bottom:0!important;z-index:3!important;background:inherit!important;box-shadow:0 -1px 0 rgba(15,33,23,.10)!important}
+
+/* 4 — tap a pizza line in Valmistamisel to mark it made (million-v1956.js). Grey + struck through + ✓, no animation. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line:not(.pp1728-moved){cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done :is(.pp177-name,.pp94-pizza){text-decoration:line-through!important;text-decoration-thickness:2px!important;color:#7b8a80!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done :is(.pp177-code,.pp119-code,.product-name>:not(.pp94-pizza)){opacity:.45!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done .product-qty{color:#1f7a3d!important;font-size:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done .product-qty::before{content:"✓";font-size:24px;font-weight:900}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems[data-pp1956]::before{content:attr(data-pp1956);display:block;justify-self:end;align-self:end;margin:0 0 6px auto;width:max-content;padding:4px 10px;border-radius:8px;background:#e7f5ea;color:#14632f;font:900 14px/1.2 inherit;letter-spacing:.02em}
+
+/* 5 — Tooted: every tile says what it is, not only by colour */
+html body #productsPage #productList .pp140-card .pp140-card-details h4{font-size:16px!important}
+html body #productsPage #productList .pp140-card.is-available .pp140-card-details::after{content:"✓ MÜÜB";display:block;align-self:flex-start;width:max-content;margin-top:6px;padding:3px 9px;border-radius:999px;background:#e7f5ea;color:#14632f;font-size:12px;font-weight:900;line-height:1.2;letter-spacing:.04em}
+/* (an Otsas tile already has its red OTSAS chip and red frame) */
+
+/* 6 — readable from a metre: the smallest labels up to 12 px, SUUR and GLUTEENI-VABA in two lines at 10.5 px (they live inside a 60 px chip; JUUSTUÄÄR stays 10 px, wider does not fit) */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay{font-size:12.5px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code small{font-size:10.5px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code.pp19250-gfcode>i.pp19250-gf{font-size:0!important;line-height:1!important;padding-top:2px!important;padding-bottom:2px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code.pp19250-gfcode>i.pp19250-gf::after{content:"GLUTEENI-\A VABA";white-space:pre;font-size:10.5px;line-height:1.05;font-weight:900;letter-spacing:.01em;display:block;text-align:center}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1837-grp{font-size:12px!important}

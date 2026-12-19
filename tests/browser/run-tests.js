@@ -1534,6 +1534,36 @@ await test('v19.54: size chip hidden over three 1× lines, shown from 4; phone 3
  assert(g&&g.star<=g.minus&&g.sw<=360,'360 px header: '+JSON.stringify(g));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.56: kitchen even and finger-sized — tap a pizza = made (survives a redraw), action row sticks, Seaded edge, Tooted MÜÜB, dough +5 inside',async()=>{
+ const p=await page(browser,{viewport:{width:1180,height:640}});
+ await p.goto(BASE+'dashboard.php?__pp_test_reset=1');await p.goto(BASE+'dashboard.php');await p.waitForTimeout(3000);
+ const act='#ordersPage .ordercard.pp118-active';
+ assert(await p.locator(act).count()>0,'no card in Valmistamisel');
+ const line=p.locator(act+' .carditems .product-line:not(.pp1728-moved)').first();
+ await line.click();await p.waitForTimeout(300);
+ assert(await line.evaluate(e=>e.classList.contains('pp1956-done')),'tap did not mark the pizza');
+ const lab=await p.evaluate(a=>document.querySelector(a+' .carditems').getAttribute('data-pp1956')||'',act);
+ assert(/^✓ 1\/\d+ valmis$/.test(lab),'counter: '+lab);
+ await p.evaluate(()=>{renderOrders();window.dispatchEvent(new Event('pp145:orders'))});await p.waitForTimeout(400);
+ assert(await p.evaluate(a=>!!document.querySelector(a+' .pp1956-done'),act),'mark lost after redraw');
+ await p.locator(act+' .carditems .product-line.pp1956-done').first().click();await p.waitForTimeout(300);
+ assert(await p.evaluate(a=>!document.querySelector(a+' .pp1956-done')&&!document.querySelector(a+' .carditems[data-pp1956]'),act),'second tap did not unmark');
+ // the action row of a long card stays on screen
+ const foot=await p.evaluate(()=>{const f=document.querySelector('#ordersPage .ordercard .cardfoot');return {pos:getComputedStyle(f).position,ov:getComputedStyle(f.closest('.ordercard')).overflowY}});
+ assert(foot.pos==='sticky'&&foot.ov==='clip','action row not sticky: '+JSON.stringify(foot));
+ // Seaded: tabs panel as wide as the blocks above it
+ await p.evaluate(()=>{const a=document.querySelector('#drawer [data-page=settings]');a&&a.click()});await p.waitForTimeout(800);
+ const ed=await p.evaluate(()=>{const g=document.querySelector('#settingsPage .pp1834-guide').getBoundingClientRect(),t=document.querySelector('#settingsPage>.panel.pp1721').getBoundingClientRect();return Math.abs(g.right-t.right)});
+ assert(ed<=1,'Seaded right edge off by '+ed);
+ await p.evaluate(()=>{const a=document.querySelector('#drawer [data-page=products]');a&&a.click()});await p.waitForTimeout(800);
+ const m=await p.evaluate(()=>{const c=document.querySelector('#productList .pp140-card.is-available .pp140-card-details');return c?getComputedStyle(c,'::after').content:''});
+ assert(/MÜÜB/.test(m),'Tooted tile without MÜÜB: '+m);
+ // dough: every control inside its tile at a narrow width
+ await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1200);
+ const out=await p.evaluate(()=>[...document.querySelectorAll('#items .item')].filter(it=>{const r=it.getBoundingClientRect();return [...it.querySelectorAll('.controls button')].some(b=>{const q=b.getBoundingClientRect();return q.right>r.right+0.5||q.height<56})}).map(it=>it.querySelector('.itemname').firstChild.textContent));
+ assert(!out.length,'dough controls outside the tile or small: '+out.join(', '));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v19.57: Halduskeskus — three tiles in one row on the tablet, «Kodulehel otsas» hidden when empty, nothing wider than the phone',async()=>{
  const p=await browser.newPage({viewport:{width:1067,height:700}});await p.goto(BASE+'settings-pro-v1795.php');await p.waitForLoadState('load');
  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('.pp1890-cards > a.card')].filter(x=>getComputedStyle(x).display!=='none');
