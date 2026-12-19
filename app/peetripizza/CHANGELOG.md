@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.57.1 — 2026-12-19 (Robinsoni OS → Pitseeriad: «Seaded» видно, что это кнопка)
+Owner 19.12 phone screenshot after 19.57: «Seaded практически не видно» — the «Seaded · 7 / 9 lülitit sees» row looked like an empty card, no sign that it opens.
+- Seaded row: dark title, green count chip, chevron on the right (turns when open); the whole row taps (52 px).
+- «Seadmed» and «Saada seadistuse QR» get the same chevron and a full-width 48 px row.
+- The open pizzeria's sticky name has a soft shadow at its edge, so text sliding under it (e.g. «OOTEAEG») does not look cut.
+- Only `assets/os-million-v19570.css` (+ `?v=19.57.1` in omanik.php). Switches and what they send unchanged.
+
 ## 19.57.0 — 2026-12-18 (Robinsoni OS + Halduskeskus: ровно, кликабельно, на миллион)
 Owner 18.12 «И теперь также в админке пробежимся» → audit (phone 390, tablet 1067, PC 1440; axe WCAG AA: 0 errors; every tap and text measured) → six → «Го все».
 The OS menu is not touched (19.54 does it). Nothing new goes to peetripizza.ee. New: `assets/os-million-v19570.css` + `.js` (owner pages, loaded last), `assets/admin-million-v19570.css` (Halduskeskus).
