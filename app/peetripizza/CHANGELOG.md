@@ -8,6 +8,12 @@ Owner 19.12 sent the customer's own bonus page of peetripizza.ee («Minu kogutud
 - Not shown, because the site's kitchen bonus API gives only the name and the balance: «Järgmine aegumine» and the customer's history.
 - `assets/bonus-pizza-v19620.css` (after bonus-v1961.css), `assets/boonused-v1843.js` edited. Scanning, adding/using slices and the two-tap confirm work as before. No animation. Nothing new goes to peetripizza.ee.
 
+## 19.62.0 — 2026-12-19 (Ettetellimus раскрыт, без лишней полосы на карточках)
+Owner 19.12, two photos from the Kolde tablet: «Ettetelimus сделай раскрытым! И что это на карточках за полосы лишние?»
+- Pre-orders (ETTETELLIMUS) are no longer folded into one line in «Uued»: pizzas, Alusta time and buttons are visible at once (assets/ops-v1745.js fold off, same line in app-b-v1767.js). Pre-orders for another day are open too (card-v1870.js: open by default, a tap on the card top still folds it).
+- The grey (KAASA) / blue (KULLERIGA) 8 px stripe from 19.30 sat inside the green/blue status frame and looked like a second, blurred edge on every card. Off (new assets/cards-v19620.css). KAASA / KULLERIGA chip and the frame colour stay.
+- Screen only: LIVE, buttons, printing and the site are untouched.
+
 ## 19.61.0 — 2026-12-19 (Taigna tellimine и Boonused в стиле главной)
 Owner 19.12 picked item 2 of the design six: «Taigna tellimine и Boonused в едином стиле: те же карточки, отступы и кнопки от 48 px, что и на главной кухни».
 - Taigna tellimine (`assets/dough-v1961.css`, linked last in dough.php): no «card in a card» — the product tiles are cards like the order cards (white, radius 22, soft shadow) straight on the page grey; «Tooted» title like «Uued tellimused»; +1/+5 like «Valmis» (#18704a, radius 12), −5/−1 like the print button (white, thin border); all 64 px; Salvesta 70 px green on a grey sticky bar (no white strip); «Saada Peetri Pizzale» and history as cards, their buttons 64 / 56 px; notices readable 16 px.
