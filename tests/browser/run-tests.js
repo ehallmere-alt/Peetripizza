@@ -147,7 +147,7 @@ await test('Product contract: no kitchen search, no LIVE Engine badges, Ooteaeg 
  assert(!/Köögimeeskond|Tarnekalender/i.test(txt),'removed module text visible');
  const waits=await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.children.length===0&&/^\s*Ooteaeg\s*$/i.test(e.textContent)&&e.getClientRects().length).map(e=>!!e.closest('.topbar')));
  assert(waits.length&&waits.every(Boolean),'Ooteaeg shown outside the header');
- assert(await visible(p,'#pp172-mode'),'DEMO/LIVE switch not visible');
+ assert(!(await visible(p,'#pp172-mode'))&&await visible(p,'#pp1964-dot'),'19.64: header must show the dot, not the OFFLINE|LIVE switch');
  assert(!(await visible(p,'#ordersPage .pp157-list-header')),'v17.3: row under the header still visible');
  assert(await p.evaluate(()=>!!document.querySelector('button[aria-label="Laadi päris tellimused ainult lugemiseks"]')),'native LIVE button removed from DOM');
  await p.ctx.close();
@@ -186,7 +186,7 @@ await test('LIVE (mocked, read-only): sync, then outage keeps last orders + warn
  const p=await page(browser);let calls=0;const writes=[];
  await p.route('**/api/live.php*',r=>{calls++;if(r.request().method()!=='GET')writes.push(r.request().method());if(calls<=2)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new'),liveOrder(2,'new'),liveOrder(3,'active')],updated_at:Math.floor(Date.now()/1000)})});return r.fulfill({status:500,body:'x'})});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const synced=await p.evaluate(()=>document.querySelectorAll('#ordersPage .ordercard').length);
  assert(synced===3,'expected 3 LIVE cards, got '+synced);
  await p.waitForTimeout(24000);
@@ -194,7 +194,7 @@ await test('LIVE (mocked, read-only): sync, then outage keeps last orders + warn
  assert(calls>=3,'LIVE not polled again');assert(st.err,'no connection-error state');
  assert(st.cards===3,'last known orders disappeared during outage');assert(st.warn==='true','no visible LIVE warning');
  assert(!writes.length,'non-GET request to live.php');
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(600);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(600);
  const stopped=await p.evaluate(()=>!document.body.classList.contains('live-active'));
  assert(stopped,'LIVE did not stop via button');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
@@ -251,25 +251,46 @@ await test('Header shortcuts: Statistika uses the existing navigation (Valmis bu
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
+await test('v19.64: header dot green only when LIVE is connected; Seaded LIVE switch drives the hidden OFFLINE|LIVE switch',async()=>{
+ const p=await page(browser);let down=false;
+ await p.route('**/api/live.php*',r=>down?r.fulfill({status:500,body:'x'}):r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1500);
+ const st=()=>p.evaluate(()=>({dot:document.getElementById('pp1964-dot')?.dataset.net,mode:document.getElementById('pp172-mode')?.dataset.state,sw:document.getElementById('pp1964-live')?.checked}));
+ assert(await visible(p,'#pp1964-dot'),'dot not visible');assert(!(await visible(p,'#pp172-mode')),'OFFLINE|LIVE switch still visible');
+ let s=await st();assert(s.dot==='bad'&&s.mode==='demo'&&s.sw===false,'offline start wrong: '+JSON.stringify(s));
+ const anim=await p.evaluate(()=>getComputedStyle(document.getElementById('pp1964-dot')).animationName);assert(anim==='none','dot animated: '+anim);
+ await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(600);
+ assert(await visible(p,'#pp1964-row'),'LIVE row not in Seaded → Köök');
+ await p.click('#pp1964-row label');await p.waitForTimeout(2500);
+ s=await st();assert(s.dot==='ok'&&s.mode==='live'&&s.sw===true,'LIVE on wrong: '+JSON.stringify(s));
+ down=true;await p.waitForTimeout(24000);
+ s=await st();assert(s.dot==='bad','dot not red after LIVE outage: '+JSON.stringify(s));
+ await p.click('#pp1964-row label');await p.waitForTimeout(1200);
+ s=await st();assert(s.mode==='demo'&&s.sw===false&&s.dot==='bad','LIVE off wrong: '+JSON.stringify(s));
+ await p.setViewportSize({width:390,height:844});await p.evaluate(()=>document.querySelector('#drawer [data-page="orders"]')?.click());await p.waitForTimeout(500);
+ assert(await visible(p,'#pp1964-dot'),'dot hidden on the phone');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+
 await test('v17.2: DEMO/LIVE switch drives the original read-only LIVE button',async()=>{
  const p=await page(browser);let calls=0;
  await p.route('**/api/live.php*',r=>{calls++;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(7,'new')],updated_at:Math.floor(Date.now()/1000)})})});
  await p.goto(url);await p.waitForTimeout(1500);
- assert(await visible(p,'#pp172-mode'),'switch missing');
+ assert(await p.evaluate(()=>!!document.getElementById('pp172-mode')),'switch removed from DOM (19.64 only hides it)');
  assert(await p.getAttribute('#pp172-mode','data-state')==='demo','initial state not demo');
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(300);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(300);
  assert(calls===0,'clicking DEMO while in DEMO started LIVE');
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  assert(calls>=1,'LIVE not requested');
  assert(await p.getAttribute('#pp172-mode','data-state')==='live','switch not in live state');
  assert(await p.getAttribute('#pp172-mode [data-mode="live"]','aria-pressed')==='true','LIVE not pressed');
  const n=await p.evaluate(()=>document.querySelectorAll('#ordersPage .ordercard').length);assert(n===1,'expected 1 LIVE card, got '+n);
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(600);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(600);
  assert(!(await p.evaluate(()=>document.body.classList.contains('live-active'))),'DEMO did not stop LIVE');
  assert(await p.getAttribute('#pp172-mode','data-state')==='demo','switch not back to demo');
  // phone: single pill toggles
  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(300);
- await p.click('#pp172-mode button[aria-pressed="true"]');await p.waitForTimeout(1500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode button[aria-pressed="true"]').click());await p.waitForTimeout(1500);
  assert(await p.evaluate(()=>document.body.classList.contains('live-active')),'phone pill did not start LIVE');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
@@ -311,7 +332,7 @@ await test('v17.4: identical LIVE polls keep the same cards, changed data re-ren
  const p=await page(browser);let calls=0,extra=false;
  await p.route('**/api/live.php*',r=>{calls++;const orders=[liveOrder(1,'new'),liveOrder(3,'active')];if(extra)orders.push(liveOrder(4,'new'));return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders,updated_at:Math.floor(Date.now()/1000)})})});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  await p.evaluate(()=>document.querySelectorAll('#ordersPage .ordercard').forEach(c=>c.dataset.pp174Mark='1'));
  const before=calls;await p.waitForTimeout(11500);
  const kept=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard')].map(c=>c.dataset.pp174Mark||''));
@@ -331,7 +352,7 @@ await test('v17.4 + v19.9: session expiry (401) shows login banner only after a 
  await p.route('**/api/live.php*',r=>{calls++;if(expired)return r.fulfill({status:401,contentType:'application/json',body:'{"ok":false,"error":"authentication_required"}'});return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})})});
  await p.goto(url);await p.waitForTimeout(1200);
  assert(!(await visible(p,'#pp174-session')),'banner visible without reason');
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  expired=true;const c0=calls;for(let i=0;i<60&&calls===c0;i++)await p.waitForTimeout(250);await p.waitForTimeout(700);
  assert(!(await visible(p,'#pp174-session')),'v19.9: banner must wait, not show on the first 401');
  await p.waitForTimeout(11500);
@@ -348,7 +369,7 @@ await test('v19.19: hidden tab — no LIVE error on return (request killed while
  await p.addInitScript(()=>{window.PP19190_GRACE_MS=6000;window.__hid=false;Object.defineProperty(Document.prototype,'hidden',{get(){return window.__hid}});Object.defineProperty(Document.prototype,'visibilityState',{get(){return window.__hid?'hidden':'visible'}});});
  await p.route('**/api/live.php*',r=>{if(down)return r.abort('failed');return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})})});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  const vis=h=>p.evaluate(h=>{window.__hid=h;document.dispatchEvent(new Event('visibilitychange'))},h);
  const quiet=async m=>{assert(!(await p.evaluate(()=>document.body.classList.contains('live-connection-error'))),m+': live-connection-error');assert(!(await visible(p,'#pp164-connection-warning[data-active="true"]')),m+': warning bar shown')};
  // the request running when the tab hides is killed by the browser
@@ -367,7 +388,7 @@ await test('v19.21: «Half and half» — each half is its own «½» chip on th
  const p=await page(browser);const HALF='Half and half (large) — Põhi: thin; ½: Margherita + Jalapeño; ½: Pepperoni − Sibul';
  await p.route('**/api/live.php*',r=>{const o=liveOrder(1,'new');o.items=[[HALF,1],['Vesi',1]];return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o],updated_at:Math.floor(Date.now()/1000)})})});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const chips=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard .pp19210-half')].map(e=>e.textContent.trim()));
  assert(chips.length===2&&chips[0]==='½ Margherita + Jalapeño'&&chips[1]==='½ Pepperoni − Sibul','card halves '+JSON.stringify(chips));
  assert(await p.evaluate(()=>/^SÕ/.test(document.querySelector('#ordersPage .ordercard .pp177-code')?.textContent.trim()||'')),'size code lost');
@@ -404,7 +425,7 @@ await test('v18.46.3: LIVE down — tap waits, then a big red message, no write'
  await p.route('**/api/live.php*',r=>{calls++;if(calls<=1)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})});return r.fulfill({status:500,contentType:'application/json',body:'{"ok":false}'})});
  p.on('request',rq=>{if(rq.url().includes('kitchen-status.php')&&rq.method()==='POST')posts.push(1)});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  await p.waitForTimeout(12000);
  const err=await p.evaluate(()=>document.body.classList.contains('live-connection-error'));assert(err,'outage not detected');
  await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(800);
@@ -420,7 +441,7 @@ await test('v18.46.3: slightly stale LIVE tap is not lost — saved after a fres
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
  p.on('request',rq=>{if(rq.url().includes('kitchen-status.php')&&rq.method()==='POST')posts.push(1)});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  await p.evaluate(()=>{window.pp155LiveFreshAt=Date.now()-45000});
  await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(4000);
  assert(posts.length===1,'tap was lost, posts='+posts.length);
@@ -433,7 +454,7 @@ await test('v17.4: fresh LIVE tap still saves kitchen status (no false notice)',
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
  p.on('request',rq=>{if(rq.url().includes('kitchen-status.php')&&rq.method()==='POST')posts.push(1)});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(1200);
  assert(!(await visible(p,'#pp174-stale')),'false stale notice');
  assert(posts.length===1,'kitchen status not saved, posts='+posts.length);
@@ -444,13 +465,13 @@ await test('v17.4: sound banner + wake lock setting',async()=>{
  const p=await page(browser);
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  await p.evaluate(()=>{const real=window.PPSound;window.__unlocks=0;window.PPSound=Object.assign({},real,{diagnostics:()=>({supported:true,enabled:true,state:'suspended',tone:'double',volume:60}),unlock:()=>{window.__unlocks++;return Promise.resolve(true)}});});
  await p.waitForTimeout(2300);
  assert(await visible(p,'#pp174-sound'),'sound banner not shown while audio is blocked');
  await p.click('#pp174-sound button');await p.waitForTimeout(200);
  assert(await p.evaluate(()=>window.__unlocks)>=1,'banner tap did not unlock audio');
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(2500);
  assert(!(await visible(p,'#pp174-sound')),'sound banner shown in DEMO');
  await p.click('#menuBtn');await p.click('#drawer [data-page="settings"]');await p.waitForTimeout(400);
  assert(await visible(p,'#pp174-wakelock'),'wake lock toggle missing in Seaded');
@@ -564,7 +585,7 @@ await test('Statistika LIVE: Kuu shows the server month (money, days chart, top)
   const per=new URL(r.request().url()).searchParams.get('period');asked.push(per);
   return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,period:per,from:'2026-11-01',to:'2026-11-12',orders:0,hours:Array(24).fill(0),late_list:[],report:fakeReport})})});
  await p.goto(url);await late(p);
- await p.click('#pp172-mode [data-mode="live"]');
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
  await p.waitForFunction(()=>document.querySelectorAll('#ordersPage .ordercard').length>0,null,{timeout:8000});
  await p.evaluate(()=>document.querySelector('#drawer [data-page="statistics"]').click());
  await p.click('#pp1800-dashboard [data-period="month"]');
@@ -656,7 +677,7 @@ await test('v17.16 LIVE: only the changed card is rebuilt, the rest stay the sam
  const p=await page(browser);let st1='new',extra=false;
  await p.route('**/api/live.php*',r=>{const orders=[liveOrder(1,st1),liveOrder(3,'active')];if(extra)orders.push(liveOrder(4,'new'));return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders,updated_at:Math.floor(Date.now()/1000)})})});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  await p.evaluate(()=>document.querySelectorAll('#ordersPage .ordercard').forEach(c=>c.dataset.m=c.dataset.orderId));
  const built0=await p.evaluate(()=>window.pp1716BuiltCards());
  extra=true;st1='active';await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));await p.waitForTimeout(2500);
@@ -677,7 +698,7 @@ await test('v17.16 self-update: new server version reloads only when no orders, 
  await p.route('**/api/live.php*',r=>empty(r,list));
  await p.route('**/api/release.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,version:ver})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  await p.waitForFunction(()=>!!window.PP1716,null,{timeout:8000});
  await p.evaluate(()=>{window.__same=1});
  await p.evaluate(()=>window.PP1716.checkVersion());await p.waitForTimeout(800);
@@ -698,7 +719,7 @@ await test('v17.16 night reload: only 05:00–05:30 Tallinn, after 6 h open, onc
  const p=await page(browser);
  await p.route('**/api/live.php*',r=>empty(r,[]));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  await p.waitForFunction(()=>!!window.PP1716,null,{timeout:8000});
  const r=await p.evaluate(()=>{const at=h=>new Date(Date.UTC(2026,10,12,h-2,10));const N=window.PP1716.nightTick;
   return {day:N(at(14),8*3600000),young:N(at(5),3600000),orders:window.PP1716.busyReason()}});
@@ -717,7 +738,7 @@ await test('v17.16 LIVE silent 3 min: red bar + sound, gone after a good sync',a
  const p=await page(browser);
  await p.route('**/api/live.php*',r=>empty(r,[liveOrder(1,'new')]));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  await p.waitForFunction(()=>!!window.PP1716,null,{timeout:8000});
  assert(!(await visible(p,'#pp1716-silent')),'silent bar without reason');
  const r=await p.evaluate(()=>{let beeps=0;const old=window.PPSound.play;window.PPSound.play=k=>{if(k==='offline')beeps++;return true};
@@ -727,7 +748,7 @@ await test('v17.16 LIVE silent 3 min: red bar + sound, gone after a good sync',a
  assert(/3/.test(await p.textContent('#pp1716-silent-min')),'minutes not shown');
  await p.click('#pp1716-silent-retry');await p.waitForTimeout(1500);
  assert(!(await visible(p,'#pp1716-silent')),'bar stays after LIVE answered again');
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(500);
  await p.evaluate(()=>window.PP1716._test.setLastOk(Date.now()-900000));
  assert(await p.evaluate(()=>window.PP1716.silentTick())===false,'alarm in DEMO');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
@@ -754,7 +775,7 @@ await test('v17.17 allergy: "allergia", "ilma …" and gluteenivaba marked red o
  const o1={...liveOrder(1,'new'),note:'Lapsel on pähkliallergia! Palun ilma sibulata.',items:[['Pepperoni — Põhi: gluteenivaba',1],['Vesi',2]]};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,liveOrder(3,'active')],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await late(p);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const r=await p.evaluate(()=>{const c=document.querySelector('#ordersPage .ordercard[data-order-id$="1"]'),c3=document.querySelector('#ordersPage .ordercard[data-order-id$="3"]');
   return {marks:[...c.querySelectorAll('mark.pp1717')].map(m=>m.textContent),badge:c.querySelector('.pp1717-badge')?.textContent||'',alert:c.classList.contains('pp1717-alert'),clean:!c3.querySelector('mark.pp1717,.pp1717-badge'),bg:getComputedStyle(c.querySelector('.customer-note mark.pp1717')).backgroundColor}});
  assert(r.marks.some(x=>/pähkliallergia/i.test(x))&&r.marks.some(x=>/ilma sibulata/i.test(x))&&r.marks.some(x=>/gluteenivaba/i.test(x)),'marks '+JSON.stringify(r));
@@ -776,7 +797,7 @@ await test('v17.18 night screen: after closing with no orders goes dark, new ord
  const p=await page(browser);let list=[];
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:list,updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  await p.waitForFunction(()=>!!window.PP1718,null,{timeout:8000});
  const c=await p.evaluate(()=>{const C=window.PP1718.isClosed,h={from:660,to:1320};return {day:C(14*60,h),before:C(10*60+40,h),justAfter:C(22*60+10,h),night:C(23*60+30,h),late:C(3*60,{from:660,to:120}),lateOpen:C(1*60,{from:660,to:120}),closedDay:C(14*60,'closed'),unknown:C(3*60,null)}});
  assert(!c.day&&!c.before&&!c.justAfter&&c.night&&c.late&&!c.lateOpen&&c.closedDay&&!c.unknown,'hours logic '+JSON.stringify(c));
@@ -797,7 +818,7 @@ await test('v17.18 Ooteaeg hint: 6+ orders in work → orange + "Tõsta 30 min?"
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:list,updated_at:Math.floor(Date.now()/1000)})}));
  await p.route('**/api/wait-time.php*',r=>{if(r.request().method()==='POST'){posted=JSON.parse(r.request().postData()||'{}');return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,minutes:Number(posted.minutes)})})}return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,minutes:posted?Number(posted.minutes):20})})});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
  await p.waitForFunction(()=>!!window.PP1718,null,{timeout:8000});
  assert(await p.evaluate(()=>window.PP1718.waitTick())===0&&!(await visible(p,'#pp1718-wait-hint')),'hint with 5 orders');
  list.push(liveOrder(6,'active'));await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));await p.waitForTimeout(1500);
@@ -828,7 +849,7 @@ await test('v18.46.4: Valmis column keeps old ready cards when a new one arrives
  const ord=(i,s)=>Object.assign(liveOrder(i,s),{completed:s==='done'?now-600000-i*60000:0});
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[ord(1,'done'),ord(2,'done'),ord(3,st)],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(3000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3000);
  const n0=await p.evaluate(()=>{window.__keep=[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')];return window.__keep.length});
  assert(n0===2,'expected 2 ready cards, got '+n0);
  st='done';await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));await p.waitForTimeout(2500);
@@ -892,7 +913,7 @@ await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when 
   return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting:0,station_seen_ago:2,station:'Koogi arvuti'})});});
  await p.goto(url);await p.waitForTimeout(1200);
  assert(await p.evaluate(()=>!localStorage.getItem('pp1822-hub:'+(document.querySelector('meta[name="pp-location-id"]')?.content||'local'))),'test tablet already has the hub setting');
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(3000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3000);
  await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(3000);
  assert(enq.length===1&&enq[0].kind==='auto','ticket not sent to the kitchen computer: '+JSON.stringify(enq.map(e=>e.kind)));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
@@ -934,7 +955,7 @@ await test('v18.46.5: sound bar — a tap always hides it; if sound stays blocke
  const p=await page(browser);
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(1500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(1500);
  await p.evaluate(()=>{const real=window.PPSound;window.PPSound=Object.assign({},real,{diagnostics:()=>({supported:true,enabled:true,state:'suspended',tone:'peetri',volume:80}),unlock:()=>Promise.resolve(false)});});
  await p.waitForTimeout(2600);
  assert(await visible(p,'#pp174-sound'),'sound bar not shown while blocked');
@@ -981,7 +1002,7 @@ await test('v18.46.5: Võta vastu sends the ticket to the kitchen computer when 
   return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,waiting:0,station_seen_ago:2,station:'Koogi arvuti'})});});
  await p.goto(url);await p.waitForTimeout(1200);
  assert(await p.evaluate(()=>!localStorage.getItem('pp1822-hub:'+(document.querySelector('meta[name="pp-location-id"]')?.content||'local'))),'test tablet already has the hub setting');
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(3000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3000);
  await p.click('#ordersPage .ordercard button[data-kitchen-action]');await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(3000);
  assert(enq.length===1&&enq[0].kind==='auto','ticket not sent to the kitchen computer: '+JSON.stringify(enq.map(e=>e.kind)));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
@@ -1167,7 +1188,7 @@ await test('v19.26: cards — yellow SULARAHA chip, ready-card header (number + 
  const o4={...liveOrder(4,'done'),payment:'cash',customerName:'Valmis Klient',customerPhone:'+372 5555 0000',completed:Date.now()-60000};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,o3,o4],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const r=await p.evaluate(()=>{const cards=[...document.querySelectorAll('#ordersPage .ordercard')];
   const a=cards.find(c=>/Klient 1/.test(c.textContent)),b=cards.find(c=>/Klient 3/.test(c.textContent));
   const cash=a?.querySelector('.pp1728-pay-cash');const gf=a?.querySelector('.pp19250-gfcode');const note=a?.querySelector('.customer-note>strong');
@@ -1192,7 +1213,7 @@ await test('v19.30: cards pack 2 — type stripe, note under the name, changed-p
  const o3={...liveOrder(3,'active'),payment:'online'};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,o3],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const r=await p.evaluate(()=>{const cards=[...document.querySelectorAll('#ordersPage .ordercard')];
   const a=cards.find(c=>/Klient 1/.test(c.textContent)),b=cards.find(c=>/Klient 3/.test(c.textContent));
   const note=a.querySelector('.customer-note'),first=a.querySelector('.product-line'),lines=[...a.querySelectorAll('.product-line')];
@@ -1312,7 +1333,7 @@ await test('v18.76: order handed over in the Peetri panel (site status completed
  await p.route('**/api/pickup.php*',r=>{if(r.request().method()==='POST')posts.push(JSON.parse(r.request().postData()||'{}'));return r.continue();});
  await p.route('**/api/official-status-gateway-v1768.php*',r=>{gw.push(r.request().postData()||'');return r.continue();});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(9000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(9000);
  const k5='live:'+liveOrder(5,'done').id,k6='live:'+liveOrder(6,'done').id;
  const mine=posts.filter(b=>b.key===k5);
  assert(mine.length===1&&mine[0].source==='site'&&mine[0].action==='handed','site-handed order not marked once: '+JSON.stringify(posts));
@@ -1321,7 +1342,7 @@ await test('v18.76: order handed over in the Peetri panel (site status completed
  const r=await p.evaluate(([a,b])=>{const c=[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')];const t=c.map(x=>[x.textContent,x.hasAttribute('data-pp18581-handed')]);
   return {h5:t.some(([s,h])=>/Klient 5/.test(s)&&h),w6:t.some(([s,h])=>/Klient 6/.test(s)&&!h)};},[k5,k6]);
  assert(r.h5&&r.w6,'cards not split into handed / waiting: '+JSON.stringify(r));
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.77: one icon style (no 📞 / ⏱ emoji), no MAKSA KOHAL, small payment chip, names break only between words; yesterday\'s ready order counts as handed',async()=>{
@@ -1332,7 +1353,7 @@ await test('v18.77: one icon style (no 📞 / ⏱ emoji), no MAKSA KOHAL, small 
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[cash,old],updated_at:Math.floor(Date.now()/1000)})}));
  await p.route('**/api/pickup.php*',r=>{if(r.request().method()==='POST')posts.push(JSON.parse(r.request().postData()||'{}'));return r.continue();});
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(8000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(8000);
  assert(posts.some(b=>b.key==='live:'+old.id&&b.source==='old')&&!posts.some(b=>b.key==='live:'+cash.id),'yesterday\'s order not auto-handed (or today\'s was): '+JSON.stringify(posts));
  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')].find(x=>/Riisenberg/.test(x.textContent));if(!c)return null;
   const n=c.querySelector('.pp112-customer');const after=getComputedStyle(n,'::after').content;const pay=[...c.querySelectorAll('.pp1728-pay,.pp1835-pay')].filter(x=>x.getClientRects().length);
@@ -1342,7 +1363,7 @@ await test('v18.77: one icon style (no 📞 / ⏱ emoji), no MAKSA KOHAL, small 
  assert(r.wrap==='normal'&&r.wb==='normal','name can still break inside a word: '+JSON.stringify(r));
  // v19.25 owner 17.12 picked «Жёлтая плашка SULARAHA у суммы»: one SULARAHA chip, now big (still no MAKSA KOHAL text)
  assert(r.pay.length===1&&r.pay.every(([t,f])=>t.trim()==='SULARAHA'&&f>=13),'payment chip not one SULARAHA chip: '+JSON.stringify(r.pay));
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.78: pre-order card says «alusta HH:MM» once (the order\'s start time), no second «Alusta» guess',async()=>{
@@ -1350,11 +1371,11 @@ await test('v18.78: pre-order card says «alusta HH:MM» once (the order\'s star
  const pre={...liveOrder(10,'active'),preorder:true,deadline:t0+5*3600000,startAt:t0+4*3600000,deadlineSource:'official',minutes:60,customerName:'Margo'};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[pre],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(4000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(4000);
  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#ordersPage .ordercard')].find(x=>/Margo/.test(x.textContent));if(!c)return null;
   const d=c.querySelector('.pp1728-due');return {text:d?.innerText||'',n:((d?.innerText||'').match(/alusta/gi)||[]).length};});
  assert(r&&r.n===1,'expected one «alusta» on the pre-order card: '+JSON.stringify(r));
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v19.62: pre-orders open in «Uued» (no one-line fold), no type stripe inside the card frame',async()=>{
@@ -1362,13 +1383,13 @@ await test('v19.62: pre-orders open in «Uued» (no one-line fold), no type stri
  const pre={...liveOrder(11,'new'),preorder:true,deadline:t0+3*3600000,startAt:t0+2.5*3600000,deadlineSource:'official',minutes:30,customerName:'Kairi'};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[pre],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(4000);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(4000);
  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#newOrders .ordercard')].find(x=>/Kairi/.test(x.textContent));if(!c)return null;
   const items=c.querySelector('.carditems'),btn=c.querySelector('.cardfoot');
   return {fold:c.classList.contains('pp1745-fold'),line:!!c.querySelector('.pp1745-foldline'),items:!!items&&items.getClientRects().length>0,foot:!!btn&&btn.getClientRects().length>0,stripe:getComputedStyle(c,'::after').display};});
  assert(r&&!r.fold&&!r.line&&r.items&&r.foot,'pre-order still folded: '+JSON.stringify(r));
  assert(r.stripe==='none','type stripe still drawn: '+JSON.stringify(r));
- await p.click('#pp172-mode [data-mode="demo"]');await p.waitForTimeout(400);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"]').click());await p.waitForTimeout(400);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v19.10: a ticket waiting in the print queue shows «Tšekk ootab» on its card; «Prindi uuesti» re-queues the same job (no second ticket)',async()=>{
@@ -1417,7 +1438,7 @@ await test('v19.29: «✓ SMS» under VALMIS on ready cards that got the SMS, «
  const id=i=>'live-'+i.toString(16).padStart(24,'0');
  await p.route('**/api/notify-state-v1929.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(on?{ok:true,on:true,ready:{[id(1)]:'sent',[id(2)]:'fail'}}:{ok:true,on:false})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
  await p.waitForFunction(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy .pp1929-sms').length===2,null,{timeout:10000});
  const r=await p.evaluate(()=>[...document.querySelectorAll('#pp1711-pickup .pp1711-copy')].map(c=>({id:c.dataset.pp1711Id,t:(c.querySelector('.pp1929-sms')||{}).textContent||'',
    inTop:!!c.querySelector('.pp112-completed .pp1929-sms'),anim:c.querySelector('.pp1929-sms')?getComputedStyle(c.querySelector('.pp1929-sms')).animationName:'none',vis:c.querySelector('.pp1929-sms')?c.querySelector('.pp1929-sms').getClientRects().length>0:false})));
@@ -1539,7 +1560,7 @@ await test('v19.54: size chip hidden over three 1× lines, shown from 4; phone 3
  const o6={...liveOrder(6,'new'),items:[['Margherita (small) — Põhi: thick',1],['Pepperoni (large) — Põhi: thin',1],['Mafioso (small) — Põhi: thick',1],['Peetri (small) — Põhi: thick',1]]};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o5,o6],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
- await p.click('#pp172-mode [data-mode="live"]');await p.waitForTimeout(2500);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const r=await p.evaluate(()=>{const cards=[...document.querySelectorAll('#ordersPage .ordercard')];const vis=e=>!!e&&!!e.getClientRects().length;
   const a=cards.find(c=>/Klient 5/.test(c.textContent)),b=cards.find(c=>/Klient 6/.test(c.textContent));
   return {a:vis(a?.querySelector('.pp1830-sizes')),aDom:!!a?.querySelector('.pp1830-sizes'),b:vis(b?.querySelector('.pp1830-sizes'))};});
