@@ -1728,7 +1728,7 @@ await test('v19.66: cards — swap chip first (JUUST/KASTE, compact), then «+ X
  assert(v==='+-','Valmis · üle antud order: '+v);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.68: cards pack — action row sticky only on a tall card, quieter sum, halves «Pooleks» with + / −, wider size chip, no orange mark, ALLERGIA strip and black ticket line',async()=>{
+await test('v19.70: cards pack — action row sticky only on a tall card, quieter sum, halves «Pooleks» with + / −, wider size chip, no orange mark, ALLERGIA strip and black ticket line',async()=>{
  const p=await page(browser,{viewport:{width:1280,height:800}});await p.addInitScript(fakePrint);
  const HALF='Half and half (large) — Põhi: thin; ½: Margherita + Jalapeño; ½: Pepperoni − Sibul';
  const big=[];for(let i=0;i<9;i++)big.push(['Peetri (large) — Põhi: thin; Ilma: sibul; Lisandid: jalapeno, oliivid #'+i,1]);
@@ -1757,6 +1757,28 @@ await test('v19.68: cards pack — action row sticky only on a tall card, quiete
  const soft=await p.evaluate(o=>window.PPPrint169.html({id:o.id,number:o.number,created:Date.now(),note:o.note,items:o.items}),o3);
  assert(/class="allergy"/.test(soft)&&!/allergy hard/.test(soft),'«ilma» alone must not be the black line');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v19.68: «Kodulehel KINNI» sits next to the dot and the clock, covers no header button; time bars are not animated (no layout every frame)',async()=>{
+ for(const vp of [{width:1280,height:800},{width:1024,height:700}]){
+  const p=await page(browser,{viewport:vp});
+  await p.route('**/api/site-control-v1884.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,pause_on:true,otsas_on:false,site:{closed:true}})}));
+  await p.goto(url);await p.waitForSelector('#pp1884-chip.pp19680-row');await p.waitForTimeout(600);
+  const r=await p.evaluate(()=>{const c=document.getElementById('pp1884-chip'),cr=c.getBoundingClientRect(),hit=[];
+   for(const b of document.querySelectorAll('header.topbar button, header.topbar #pp1964-dot, header.topbar #pp1722-clock')){if(b===c||!b.getClientRects().length)continue;const r=b.getBoundingClientRect();if(r.width&&r.left<cr.right-1&&r.right>cr.left+1&&r.top<cr.bottom-1&&r.bottom>cr.top+1)hit.push(b.id||b.className);}
+   const d=document.getElementById('pp1964-dot');
+   return {hit,next:c.nextElementSibling===d,pos:getComputedStyle(c).position,inHead:cr.top>=0&&cr.bottom<=document.querySelector('header.topbar').getBoundingClientRect().bottom,
+    bars:document.getAnimations().filter(a=>a.transitionProperty==='width').length};});
+  assert(!r.hit.length,vp.width+': chip covers '+r.hit.join(','));
+  assert(r.next&&r.pos==='static'&&r.inHead,vp.width+': chip not next to the dot '+JSON.stringify(r));
+  await p.waitForTimeout(4500);
+  assert(await p.evaluate(()=>document.getAnimations().filter(a=>a.transitionProperty==='width').length)===0,'a width transition is still running');
+  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
+ const p=await page(browser,{viewport:{width:390,height:844}});
+ await p.route('**/api/site-control-v1884.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,pause_on:true,otsas_on:false,site:{closed:true}})}));
+ await p.goto(url);await p.waitForSelector('#pp1884-chip.bar');
+ assert(await p.evaluate(()=>getComputedStyle(document.getElementById('pp1884-chip')).position==='fixed'),'phone: chip is not the bar under the header');
+ await p.ctx.close();
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);
