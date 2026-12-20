@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.68.0 — 2026-12-20 (Звуки на кухне спокойнее)
+## 19.69.0 — 2026-12-20 (Звуки на кухне спокойнее)
 Owner 19.12: «добавим звуки, коллеги сказали раздражает» → пакет из 6 → 20.12 «Го все». Only sounds change; LIVE, cards, print untouched.
 - (1) New default tone «Pehme»: two soft mallet notes (G5–C6), once, under a second. New storage key `pp-sound-tone-v19680`, so every kitchen starts on it.
 - (2) No squashing compressor (−26 dB ×12 + gain 1.9 made every tone shrill and equally loud); a limiter above −3 dBFS only, so the volume slider is honest. Both audio contexts (`ctx`, `reliableCtx`) use `makeBus()`.

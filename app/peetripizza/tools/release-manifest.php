@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.68.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.69.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => '496b8cea4f9a4ba48ea93dbb071d70dc6ca71b022212da84b329fb1e0f447895',
+    'CHANGELOG.md' => '14d5ea9655ae83bd1dc714d2cb48b1590ae32e1fe90ffcafe01ab50712407e0a',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -614,7 +614,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '96790978ef8c0efd06309bfe2fe4ab5874f38ce77454f22b6dd449541ea8019e',
-    'dashboard.php' => 'e7591b64b286433df1b980cc35f078fc8aeb0b259def8bae76753bc4e79c09ee',
+    'dashboard.php' => 'b8cb960aef2474f07fcb7b701117aecbfddfbf98384a5edf39a21cedcc205fd5',
     'devices-v1795.php' => 'cf60b34f5e907812cbff61a65e9cbca2ee2ef7c03c1f990e3f3c9ceca7c5ba2b',
     'dough.php' => '4bbead1506b9243ebe60d14068b0874867839825ab024a5f81ff4afd44d6640f',
     'health-v1795.php' => '01610e75bbfc36bd05e09e858ddb2e18bae66f0620973a8a2c59ac11fbe29e54',
@@ -637,6 +637,8 @@ return [
     'sw.js' => 'ba49289835cc3c2a8640b4ed42fc91c735a3160b2362709b082bbe24c1ba941a',
     't.php' => 'c253efdb92bb8d1440b5cf5a521e3ac670195ebe85273e4d67cbadae47e1e4af',
     'tools/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
+    'tools/__pycache__/bundle-drift.cpython-313.pyc' => '103649729e0a3f21b6e4523a4c69ef9fa65d9c7a2218fcaf7e4194ee70981770',
+    'tools/__pycache__/source-audit.cpython-313.pyc' => '3a5a9fafb93f1220c5f4fae3cab94e04ff63fb7934cab2c39fb63790a9d75ec8',
     'tools/bundle-drift.py' => '75086bc9070137644cf838d9c8255078a126b831a9e157268e8b7aa269d8d9cc',
     'tools/deploy.sh' => '617f61846beff2346ea481b4212ce3b9d3ed5926dbbc4bfe4a40307da707ef95',
     'tools/diag.php' => '28b23f48ecc0fd312af2683620fac920d895f9a6c7c615a6f1c35d7aeb83fb67',

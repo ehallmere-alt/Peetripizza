@@ -1728,7 +1728,7 @@ await test('v19.66: cards — swap chip first (JUUST/KASTE, compact), then «+ X
  assert(v==='+-','Valmis · üle antud order: '+v);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.68: calmer sounds — Seaded offers Pehme/Tavaline/Vali (Pehme default), «Korda heli» 1 and 2 min, tap-click switch; every event kind plays without square-wave beeps; Alusta/Valmis tap clicks',async()=>{
+await test('v19.69: calmer sounds — Seaded offers Pehme/Tavaline/Vali (Pehme default), «Korda heli» 1 and 2 min, tap-click switch; every event kind plays without square-wave beeps; Alusta/Valmis tap clicks',async()=>{
  const p=await page(browser);
  await p.addInitScript(()=>{localStorage.setItem('pp-sound-v1','true');const A=window.AudioContext;window.__osc=[];const o=A.prototype.createOscillator;A.prototype.createOscillator=function(){const n=o.call(this);window.__osc.push(n);return n}});
  await p.goto(url);await late(p);
