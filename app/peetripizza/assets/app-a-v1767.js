@@ -119,17 +119,22 @@ try{(function(){
 /* Peetri Pizza v14.1 — local Web Audio notifications, never communicates with upstream API.
    v18.28: louder master (−26 dB, ×12, gain 1.9), new default tone "peetri", reliable context uses the chosen tone.
    v17.64: owner «эти не слышно» — new loud tones (bell, alarm, beep) in 1–3 kHz that cut through kitchen noise,
-   master compressor+gain instead of the old .28 amplitude cap; old tones kept as options. */
+   master compressor+gain instead of the old .28 amplitude cap; old tones kept as options.
+   v19.68: owner 19.12 «коллеги сказали раздражает» — default tone "pehme" (two soft mallet notes, once), Seaded offers
+   Pehme/Tavaline/Vali; no squashing compressor any more (only a limiter against clipping), so the volume slider is honest;
+   own short sounds per event (alusta, dough, tap); play(kind,level) lets repeats ring quieter. */
 (function(){
  'use strict';
  const AudioCtor=window.AudioContext||window.webkitAudioContext;
- const allowedTones=new Set(['peetri','bell','alarm','beep','double','classic','soft']);
+ const allowedTones=new Set(['pehme','tavaline','vali','peetri','bell','alarm','beep','double','classic','soft']);
  const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v}catch(_){return fallback}};
- const TONE_KEY='pp-sound-tone-v1764';
- const state={tone:read(TONE_KEY,'peetri'),volume:read('pp-sound-volume-v141',80)};
- if(!allowedTones.has(state.tone))state.tone='bell';
+ const TONE_KEY='pp-sound-tone-v19680'; // v19.68: new key, so every kitchen starts on the soft tone
+ const state={tone:read(TONE_KEY,'pehme'),volume:read('pp-sound-volume-v141',80)};
+ if(!allowedTones.has(state.tone))state.tone='pehme';
  state.volume=Math.max(0,Math.min(100,Number(state.volume)||0));
- let ctx=null,bus=null,needsGesture=true,failed=false,activePromise=null;
+ let ctx=null,bus=null,needsGesture=true,failed=false,activePromise=null,mul=1;
+ // v19.68: limiter only (above −3 dBFS), below that the signal passes 1:1 — the old −26 dB ×12 compressor made every tone shrill and equally loud
+ function makeBus(c){const comp=c.createDynamicsCompressor();comp.threshold.value=-3;comp.knee.value=0;comp.ratio.value=20;comp.attack.value=.002;comp.release.value=.1;comp.connect(c.destination);return comp;}
  const id=name=>document.getElementById(name);
  const enabled=()=>!!read('pp-sound-v1',false);
  const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}};
@@ -154,8 +159,7 @@ try{(function(){
    if(!AudioCtor){failed=true;update();return Promise.resolve(false)}
    try{
      if(!ctx){ctx=new AudioCtor();ctx.onstatechange=()=>{needsGesture=ctx.state!=='running';update()};
-       try{const comp=ctx.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=4;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
-         const g=ctx.createGain();g.gain.value=1.9;comp.connect(g);g.connect(ctx.destination);bus=comp;}catch(_){bus=null;}}
+       try{bus=makeBus(ctx);}catch(_){bus=null;}}
      if(ctx.state==='running'){needsGesture=false;failed=false;update();return Promise.resolve(true)}
      // v18.46.5 (owner, iPhone: «звук … не нажимается»): call resume() on EVERY tap. Before, a resume() started outside a tap
      // could stay pending forever on iOS, and every later tap just waited on it. Also play one silent sample inside the tap
@@ -167,8 +171,7 @@ try{(function(){
        if(ok||ctx.state==='running')return true;
        // still blocked: a fresh context (the tap is still the latest user action, iOS usually accepts it)
        try{const old=ctx;ctx=new AudioCtor();ctx.onstatechange=()=>{needsGesture=ctx.state!=='running';update()};
-        try{const comp=ctx.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=4;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
-         const g=ctx.createGain();g.gain.value=1.9;comp.connect(g);g.connect(ctx.destination);bus=comp;}catch(_){bus=null;}
+        try{bus=makeBus(ctx);}catch(_){bus=null;}
         kick(ctx);try{old.close();}catch(_){}
         return ctx.resume().then(()=>ctx.state==='running').catch(()=>false);}catch(_){return false}
      }).then(ok=>{needsGesture=!ok;failed=!ok;update();return ok;}).catch(()=>{failed=true;needsGesture=true;update();return false}).finally(()=>{activePromise=null});
@@ -178,7 +181,7 @@ try{(function(){
  function oscillatorAt(start,hz,duration,wave,level){
    const osc=ctx.createOscillator(),env=ctx.createGain();
    osc.type=wave;osc.frequency.setValueAtTime(hz,start);
-   const amplitude=Math.max(.0001,Math.min(1,level*(state.volume/100)));
+   const amplitude=Math.max(.0001,Math.min(1,level*mul*(state.volume/100)));
    env.gain.setValueAtTime(.0001,start);
    env.gain.exponentialRampToValueAtTime(amplitude,start+.015);
    env.gain.exponentialRampToValueAtTime(.0001,start+duration);
@@ -190,28 +193,53 @@ try{(function(){
  function bellAt(t,hz,level){
    [[1,1,1.1],[2.76,.55,.7],[5.4,.3,.45],[8.93,.15,.3]].forEach(([m,l,d])=>{
      const osc=ctx.createOscillator(),env=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(hz*m,t);
-     const a=Math.max(.0001,Math.min(1,level*l*(state.volume/100)));
+     const a=Math.max(.0001,Math.min(1,level*l*mul*(state.volume/100)));
      env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(a,t+.004);env.gain.exponentialRampToValueAtTime(.0001,t+d);
      osc.connect(env);env.connect(bus||ctx.destination);osc.start(t);osc.stop(t+d+.02);osc.onended=()=>{osc.disconnect();env.disconnect()};
    });
  }
+ // v19.68 soft mallet (marimba-like): sine body + short wooden attack, no square waves
+ function malletAt(t,hz,level,decay){
+   const d=decay||.45;
+   [[1,1,d*2.6],[4,.35,.35],[3,.12,.8]].forEach(([m,l,len])=>{
+     const osc=ctx.createOscillator(),env=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(hz*m,t);
+     const a=Math.max(.0001,Math.min(1,level*l*mul*(state.volume/100)));
+     env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(a,t+.004);env.gain.exponentialRampToValueAtTime(.0001,t+len);
+     osc.connect(env);env.connect(bus||ctx.destination);osc.start(t);osc.stop(t+len+.02);osc.onended=()=>{osc.disconnect();env.disconnect()};
+   });
+ }
+ const ready=()=>!!ctx&&ctx.state==='running'&&state.volume>0&&!document.hidden;
  function urgentPattern(){
-   if(!ctx||ctx.state!=='running'||state.volume<=0||document.hidden)return false;
-   try{const t=ctx.currentTime+.025;
-     for(let i=0;i<4;i++){oscillatorAt(t+i*.16,2400,.1,'square',.55);}
-     for(let i=0;i<4;i++){oscillatorAt(t+.8+i*.16,2400,.1,'square',.55);}return true;
-   }catch(_){return false}
+   if(!ready())return false;
+   try{const t=ctx.currentTime+.025;[[0,1047],[.16,1319],[.5,1047],[.66,1319]].forEach(([d,hz])=>malletAt(t+d,hz,.5,.3));return true;}catch(_){return false}
  }
  function offlinePattern(){
-   if(!ctx||ctx.state!=='running'||state.volume<=0||document.hidden)return false;
-   try{const t=ctx.currentTime+.025;oscillatorAt(t,880,.25,'square',.4);oscillatorAt(t+.3,587,.4,'square',.4);return true;}catch(_){return false}
+   if(!ready())return false;
+   try{const t=ctx.currentTime+.025;malletAt(t,659,.5,.4);malletAt(t+.3,494,.5,.5);return true;}catch(_){return false}
  }
+ // v19.68 one sound per event: alusta = one note, dough = three notes down, tap = short quiet click
+ function eventPattern(kind){
+   if(!ready())return false;
+   try{const t=ctx.currentTime+.025;
+     if(kind==='alusta'){malletAt(t,880,.55,.5);return true;}
+     if(kind==='dough'){[[0,1047],[.18,880],[.36,698]].forEach(([d,hz])=>malletAt(t+d,hz,.45,.4));return true;}
+     if(kind==='tap'){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(1400,t);
+       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,.18*mul*(state.volume/100)),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.06);
+       o.connect(g);g.connect(bus||ctx.destination);o.start(t);o.stop(t+.08);o.onended=()=>{o.disconnect();g.disconnect()};return true;}
+   }catch(_){}
+   return false;
+ }
+ function patternFor(kind){return kind==='offline'?offlinePattern():kind==='urgent'?urgentPattern():(kind==='alusta'||kind==='dough'||kind==='tap')?eventPattern(kind):soundPattern();}
  function soundPattern(){
    if(!ctx||ctx.state!=='running'||state.volume<=0||document.hidden)return false;
    try{
      const t=ctx.currentTime+.025;
+     // v19.68: Pehme (default) = two soft notes once; Tavaline = three brighter notes once; Vali = the old Peetri chime once
+     if(state.tone==='pehme'){malletAt(t,784,.6,.45);malletAt(t+.2,1047,.55,.6);}
+     else if(state.tone==='tavaline'){[[0,784],[.16,1047],[.32,1319]].forEach(([d,hz])=>malletAt(t+d,hz,.6,.5));}
+     else if(state.tone==='vali'){[[0,1568],[.17,2093],[.34,2637]].forEach(([d,hz],i)=>{bellAt(t+d,hz,.6);oscillatorAt(t+d,hz,i===2?.22:.12,'square',.18);});}
      // v18.28 owner «громче и другой оригинальный»: Peetri = bright G6–C7–E7 chime twice, bell body + square attack
-     if(state.tone==='peetri'){for(let r=0;r<2;r++){const b=t+r*.85;[[0,1568],[.17,2093],[.34,2637]].forEach(([d,hz],i)=>{bellAt(b+d,hz,1);oscillatorAt(b+d,hz,i===2?.22:.12,'square',.42);});}}
+     else if(state.tone==='peetri'){for(let r=0;r<2;r++){const b=t+r*.85;[[0,1568],[.17,2093],[.34,2637]].forEach(([d,hz],i)=>{bellAt(b+d,hz,1);oscillatorAt(b+d,hz,i===2?.22:.12,'square',.42);});}}
      else if(state.tone==='bell'){bellAt(t,1320,.9);bellAt(t+.45,1320,.9);bellAt(t+.9,1760,1);}
      else if(state.tone==='alarm'){for(let i=0;i<3;i++){oscillatorAt(t+i*.5,1000,.22,'square',.5);oscillatorAt(t+i*.5+.24,1500,.22,'square',.5);}}
      else if(state.tone==='beep'){for(let i=0;i<3;i++){oscillatorAt(t+i*.3,2000,.18,'square',.55);}}
@@ -274,11 +302,11 @@ try{(function(){
 
    // v18.28: the reliable context plays the chosen loud tone through a compressor (before: quiet fixed sine, tone ignored)
    try {
-     if(!reliableBus){const comp=c.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=4;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
-       const g=c.createGain();g.gain.value=1.9;comp.connect(g);g.connect(c.destination);reliableBus=comp;}
+     if(!reliableBus)reliableBus=makeBus(c);
      const sc=ctx,sb=bus;ctx=c;bus=reliableBus;
-     try{if(kind==='offline'?offlinePattern():kind==='urgent'?urgentPattern():soundPattern())return true;}finally{ctx=sc;bus=sb;}
+     try{if(patternFor(kind))return true;}finally{ctx=sc;bus=sb;}
    } catch (_) {}
+   if(kind==='tap') return false; // no fallback beep for a click
    try {
      const start = c.currentTime + .025;
      const volume = Math.max(
@@ -330,18 +358,17 @@ try{(function(){
    }
  }
 
- function play(kind){
+ // v19.68: level 0–1 makes a repeat quieter than the first ring (default 1)
+ function play(kind,level){
    if(!enabled() || document.hidden || state.volume<=0)
      return false;
-
+   const lv=Number(level);mul=Number.isFinite(lv)&&lv>0?Math.min(1,lv):1;
+   try{
    if(reliablePlay(kind)) return true;
 
    if(ctx?.state==='running')
-     return kind==='offline'
-       ? offlinePattern()
-       : kind==='urgent'
-         ? urgentPattern()
-         : soundPattern();
+     return patternFor(kind);
+   }finally{mul=1;}
 
    needsGesture=true;
    update();
@@ -364,11 +391,7 @@ try{(function(){
        const old=unlock();
        old.then(success=>{
          if(success)
-           kind==='urgent'
-             ?urgentPattern()
-             :kind==='offline'
-               ?offlinePattern()
-               :soundPattern();
+           patternFor(kind);
        });
      }
    });
@@ -412,7 +435,7 @@ try{(function(){
  },{capture:true,passive:true});
  id('pp141-test-sound')?.addEventListener('click',()=>preview());
  window.addEventListener('storage',e=>{if(['pp-sound-v1',TONE_KEY,'pp-sound-volume-v141'].includes(e.key)){
-   state.tone=read(TONE_KEY,'bell');if(!allowedTones.has(state.tone))state.tone='bell';state.volume=Math.max(0,Math.min(100,Number(read('pp-sound-volume-v141',80))||0));update();
+   state.tone=read(TONE_KEY,'pehme');if(!allowedTones.has(state.tone))state.tone='pehme';state.volume=Math.max(0,Math.min(100,Number(read('pp-sound-volume-v141',80))||0));update();
  }});
  window.PPSound={play,unlock,preview,sync:update,diagnostics:()=>({supported:!!AudioCtor,enabled:enabled(),state:reliableCtx?.state==='running'?'running':ctx?.state||reliableCtx?.state||'not-initialized',tone:state.tone,volume:state.volume,audioError:reliableError})};
  update();
