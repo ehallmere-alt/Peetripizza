@@ -3,7 +3,7 @@
 ## 19.68.0 — 2026-12-20 (Карточки: пакет из шести)
 Owner 20.12: «Делаем все но 4 оставь пока полным текстом чтобы люди пока понимали» (cards pack of six from 19.12).
 - 1: the action row («sum · print · Alusta/Valmis», sticky since 19.56) sticks to the screen bottom only on a card taller than the screen (`pp19680-tall`). A half-visible short card no longer lays its button over its own pizzas.
-- 2: the sum is quieter (20 px, grey); KAART / MAKSTUD chips grey, SULARAHA stays bright yellow with a dark sum.
+- 2: the sum is quieter (20 px, grey); KAART / MAKSTUD chips grey; with SULARAHA the sum stays dark and bigger (24 px), chip bright yellow.
 - 3: «Half and half» → «Pooleks» on the card and the ticket; each half is «½ · name · + X · − X» with the green / red chips.
 - 4: full text stays («Suur täistera», GLUTEENIVABA, JUUSTUÄÄR); the size chip is 88 px instead of 76 so the labels are readable (12–14 px).
 - 5: no orange mark on the left of a changed pizza.

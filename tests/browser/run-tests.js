@@ -1236,7 +1236,7 @@ await test('v19.30: cards pack 2 — type stripe, note under the name, changed-p
  // v19.62 owner «что это на карточках за полосы лишние?»: the type stripe is off (the status frame stays)
  assert(r.stripeA==='none'&&r.stripeB==='none','type stripe still drawn: '+JSON.stringify(r));
  assert(r.noteFirst,'note is not above the products: '+JSON.stringify(r));
- assert(r.marks[0]===true&&r.marks[1]===false,'changed-pizza mark: '+JSON.stringify(r));
+ assert(r.marks[0]===false&&r.marks[1]===false,'changed-pizza mark must be gone (19.68 owner pack, 5): '+JSON.stringify(r));
  assert(r.addrOne===true,'address not one line: '+JSON.stringify(r));
  assert(r.paid<r.cash&&r.paid<=20,'paid sum not smaller: '+JSON.stringify(r));
  await p.setViewportSize({width:430,height:900});await p.waitForTimeout(600);

@@ -6,7 +6,7 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
 
 /* 2 — the sum is quieter (the kitchen needs it only for cash); KAART / MAKSTUD grey, SULARAHA stays bright yellow */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1835-sum>.price{font-size:20px!important;font-weight:800!important;line-height:1.15!important;color:#56655c!important;letter-spacing:0!important}
-html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1835-sum:has(.pp1728-pay-cash)>.price{color:#16251d!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1835-sum:has(.pp1728-pay-cash)>.price{color:#16251d!important;font-size:24px!important;font-weight:900!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1728-pay:not(.pp1728-pay-cash){background:#f1f4f2!important;color:#56655c!important;border:1px solid #dfe6e1!important;box-shadow:none!important}
 
 /* 3 — halves: ½ · name · + / − like the other toppings */
