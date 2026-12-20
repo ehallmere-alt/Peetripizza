@@ -1,5 +1,10 @@
 # Changelog
 
+## 19.68.0 — 2026-12-20 (Kodulehel KINNI на месте, кухня легче для планшета)
+Owner 20.12 (photo from Kolde): «Kodulehel kinni вообще не на месте и не красивая, почему все стало медленное».
+- «Kodulehel KINNI» (site-v1884.js `place()`): was absolutely positioned to the left of «−» — since Boonused/Statistika moved into the header (19.26) it lay over them. Now it is a normal item of the header row right before the dot and the clock; white pill, red text, red mark (`assets/chip-v19680.css`, also fine on the red Pappa header). Phones keep the thin bar under the header. Opens the Ooteaeg window as before.
+- Speed: the time bar under each card (`.pp1745-bar`, ops-v1745) had `transition: width 4s linear` and is moved every few seconds, so it never stopped animating and the tablet re-laid out the page every frame. Transition off (same for `.prep-progress`). Measured on the demo screen with a 4× slower CPU (tablet-like), 20 s idle: layout 0.61 s → 0.01 s, busy time 4.7 s → 1.4–2.5 s. Versions 19.50–19.67 measured the same way are all alike (no new slowdown from a recent PR); the bar has been there since 17.45.
+- Test v19.68.
 ## 19.67.0 — 2026-12-20 (Robinsoni OS в порядке: меню из пяти)
 Owner 20.12: «Организуем админку», «чтоб не стыдно было» → пакет из 6 → «Все». New layer `auth/os-org-v19670.php` + `assets/os-org-v19670.css` (last stylesheet); the old blocks stay in `omanik.php` behind `$org67`.
 - (1) Menu of five: Täna · Aruanne · Pitseeriad · Kaebused · Seaded (a Juhataja: Frantsiis instead of Seaded). Tooted, Tainas and Tervis are sub-tabs of Pitseeriad, Frantsiis (Bränd, Retseptid, Menüü …) a sub-tab of Seaded. The phone row Tainas · Kaebused · Frantsiis and «Veel» are gone from the menu; every old link (`?v=tooted`, `?v=tervis`, `?v=veel`, `?v=brand` …) still opens and lights its group. New class names (`t67-*`), so the old «hide on the phone» rules do not touch the menu. Phone header 64 px (`--hd59`).
