@@ -93,7 +93,7 @@
    let chip=$('pp1884-chip');
    if(st.pauseOn&&closedNow()){
     if(!chip){chip=document.createElement('button');chip.type='button';chip.id='pp1884-chip';}
-    const anchor=$('pp1754-wplus')||w;if(anchor.nextElementSibling!==chip)anchor.after(chip);
+    if(!chip.parentNode){const anchor=$('pp1964-dot')||$('pp1754-wplus')||w;if(anchor.id==='pp1964-dot')anchor.before(chip);else anchor.after(chip);}
     const txt='Kodulehel KINNI';
     if(chip.textContent!==txt)chip.textContent=txt;
     chip.classList.add('stuck');
@@ -103,16 +103,14 @@
   }
   const pop=$('pp1722-wait-pop');if(pop&&!pop.hidden)fillPop(pop);
  }
- // big screens: to the left of «−» (the Ooteaeg group is centred); phones: a thin bar under the header
+ // v19.68 (owner 20.12 «не на месте и не красивая»): big screens — in the header row next to the dot and the clock
+ // (it used to float to the left of «−» and covered Boonused / Statistika); phones: a thin bar under the header.
  function place(chip){
-  const mi=$('pp1754-wminus'),head=chip.closest('header');
-  if(window.innerWidth<=760||!mi||!head){chip.classList.add('bar');chip.style.removeProperty('left');chip.style.removeProperty('right');chip.style.removeProperty('transform');if(head)chip.style.setProperty('top',Math.round(head.getBoundingClientRect().bottom)+'px','important');return;}
-  chip.classList.remove('bar');
-  // offsetParent may be shifted by transforms: measure on screen and convert into its own box
-  const op=chip.offsetParent||head,base=op.getBoundingClientRect(),r=mi.getBoundingClientRect();
-  chip.style.setProperty('top',Math.round(r.top-base.top+(r.height-chip.offsetHeight)/2)+'px','important');
-  chip.style.setProperty('left',Math.max(8,Math.round(r.left-base.left-chip.offsetWidth-10))+'px','important');
-  chip.style.setProperty('right','auto','important');chip.style.setProperty('transform','none','important');
+  const head=chip.closest('header'),dot=$('pp1964-dot');
+  const clr=()=>{['left','right','transform','top'].forEach(k=>chip.style.removeProperty(k));};
+  if(window.innerWidth<=760||!head){chip.classList.add('bar');chip.classList.remove('pp19680-row');clr();if(head)chip.style.setProperty('top',Math.round(head.getBoundingClientRect().bottom)+'px','important');return;}
+  chip.classList.remove('bar');chip.classList.add('pp19680-row');clr();
+  if(dot&&dot.parentNode===chip.parentNode&&dot.previousElementSibling!==chip)dot.before(chip);
  }
  window.addEventListener('resize',()=>{const c=$('pp1884-chip');if(c)place(c);});
  function closePop(){const p=$('pp1722-wait-pop');if(p)p.hidden=true;}

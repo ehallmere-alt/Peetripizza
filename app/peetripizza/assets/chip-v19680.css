@@ -1,0 +1,10 @@
+/* Peetri Pizza v19.68 — «Kodulehel KINNI» in the header row next to the dot and the clock (owner 20.12: it covered Boonused,
+ * looked cheap). Plain white pill, red text with a red mark — reads the same on the green Peetri and the red Pappa header. No animation. */
+html body header.topbar #pp1884-chip.pp19680-row{position:static!important;order:0;align-self:center;flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;height:36px;margin:0 6px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#b3261e;font-family:inherit;font-size:14px;font-weight:800;line-height:1;letter-spacing:.01em;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.18);cursor:pointer}
+html body header.topbar #pp1884-chip.pp19680-row::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#d93025}
+html body header.topbar #pp1884-chip.bar{font-family:inherit;font-weight:800;font-size:13px;line-height:1;background:#fdeceb;color:#9b1c14}
+/* v19.68 speed: the time bar under each card (ops-v1745) had «transition:width 4s linear» and is moved every few seconds,
+ * so it was ALWAYS animating — the tablet re-laid out the whole page every frame (~50 times a second, nonstop).
+ * Without the transition the bar steps by a fraction of a percent; nobody sees the difference, the tablet does. */
+html body #ordersPage#ordersPage .ordercard .pp1728-due .pp1745-bar>span{transition:none!important}
+html body #ordersPage#ordersPage .prep-progress{transition:none!important}
