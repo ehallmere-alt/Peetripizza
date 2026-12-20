@@ -8,6 +8,7 @@ Owner 20.12: «Делаем все но 4 оставь пока полным т�
 - 4: full text stays («Suur täistera», GLUTEENIVABA, JUUSTUÄÄR); the size chip is 88 px instead of 76 so the labels are readable (12–14 px).
 - 5: no orange mark on the left of a changed pizza.
 - 6: a real allergy in the customer note (allerg…, pähkl…, laktoos…, орех…) puts a solid red strip «⚠ ALLERGIA · PÄHKLID» on top of the card; on the ticket the ALLERGIA line is then black with white text. «ilma sibul» or gluten-free alone do not raise it (17.17 red marks stay).
+- Owner 20.12 «Rull тоже есть маленький и большой»: `pp1876Food` (app-core-v141.js) takes the roll / pocket / pasta size also from the site's «(small)» / «(large)» / «(medium)» → chip RULL with VÄIKE / SUUR / KESKMINE under it; the name no longer keeps «()». Same on the ticket and in Valmis · üle antud.
 - New `assets/cards-v19680.css/.js` (file names from the first number of this PR; 19.68/19.69 went to other PRs), linked last. `print-v169.js`: Pooleks, `allergy hard`. Display only; no requests, nothing goes to peetripizza.ee.
 
 ## 19.68.0 — 2026-12-20 (Kodulehel KINNI на месте, кухня легче для планшета)

@@ -2,7 +2,7 @@
 /** Auto-generated 19.70.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => 'c5e370c2bb32a4025a65ce2fc6ed82c431f0835a295fab9d3308996924c7da6c',
+    'CHANGELOG.md' => '381209dff96f45eb726e0519ec8d678c43d722853b0c1e7f4e76e09b7dff2ce5',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -90,7 +90,7 @@ return [
     'assets/analytics-pro-v1795.js' => 'e301063dce17840b2b978c94696c42b3b5ff6f1f207d48ecdb474ecaaf02b6c4',
     'assets/app-a-v1767.js' => '0123f0b4e1b68fa7f34ece00b99d84d3df69f348e7e5d1dec4bc4180f37bc330',
     'assets/app-b-v1767.js' => '40452ed8c8d589d29cd07307b13070ba7fa0dde7277547bfc3583472e5b4a7b9',
-    'assets/app-core-v141.js' => '28a6e13ae05b76a58c95e7f95bda45b3de42e2a749a8466bb88e1e93eb061b1f',
+    'assets/app-core-v141.js' => '49cbde10b24ec1ebde2be3642ac12efb49ab276f43f22337748c7e610381cf97',
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
@@ -616,7 +616,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '96790978ef8c0efd06309bfe2fe4ab5874f38ce77454f22b6dd449541ea8019e',
-    'dashboard.php' => '164a3f80ddf27172bc26ea98a112e91f0cb5cc4fa3ee4998215f8ab2129d548f',
+    'dashboard.php' => '30b43e2fba634aa02ccd7d60721e5a3db4a8ca54d25096e9fe7331b79c7affb0',
     'devices-v1795.php' => 'cf60b34f5e907812cbff61a65e9cbca2ee2ef7c03c1f990e3f3c9ceca7c5ba2b',
     'dough.php' => '4bbead1506b9243ebe60d14068b0874867839825ab024a5f81ff4afd44d6640f',
     'health-v1795.php' => '01610e75bbfc36bd05e09e858ddb2e18bae66f0620973a8a2c59ac11fbe29e54',

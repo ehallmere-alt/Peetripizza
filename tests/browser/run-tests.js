@@ -1756,6 +1756,8 @@ await test('v19.70: cards pack — action row sticky only on a tall card, quiete
  assert(/class="allergy hard"/.test(html)&&/Pooleks/.test(html),'ticket: no black ALLERGIA line / Pooleks');
  const soft=await p.evaluate(o=>window.PPPrint169.html({id:o.id,number:o.number,created:Date.now(),note:o.note,items:o.items}),o3);
  assert(/class="allergy"/.test(soft)&&!/allergy hard/.test(soft),'«ilma» alone must not be the black line');
+ const roll=await p.evaluate(()=>['Kebabirull kanaga (small)','Kebabirull veisega (large)','Kebabirull väike kanaga'].map(t=>window.PPOrderInfo.food(t)));
+ assert(roll[0].title==='VÄIKE'&&roll[0].name==='Kebabirull kanaga'&&roll[1].title==='SUUR'&&roll[1].name==='Kebabirull veisega'&&roll[2].name==='Kebabirull kanaga','roll size: '+JSON.stringify(roll)); // owner 20.12 «Rull тоже есть маленький и большой»
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v19.68: «Kodulehel KINNI» sits next to the dot and the clock, covers no header button; time bars are not animated (no layout every frame)',async()=>{
