@@ -43,7 +43,7 @@ function html(details,kind){
   // v18.32 owner ("добавки логичнее", "не понятно всё равно", "ещё может быть замена соуса"): changes are sorted into
   // signed rows under the pizza — ILMA (leave out), LISA (add), VAHETUS (swap: cheese, sauce; owner: "Vahetus после пиццы" = last). Packaging is in KARBID.
   // v19.21 owner 17.12: «half and half» — each half of the pizza on its own «½ Margherita + jalapeno» line, first.
-  const rows={POOL:[],ILMA:[],LISA:[],VAHETUS:[],MUU:[]},low=s=>String(s).trim().toLocaleLowerCase('et-EE');
+  const rows={POOL:[],LISA:[],ILMA:[],VAHETUS:[],MUU:[]},low=s=>String(s).trim().toLocaleLowerCase('et-EE');
   for(const [t0] of p.mods){const t=String(t0).trim(),m=t.match(/^([^:]+):\s*(.+)$/),lab=m?low(m[1]):'',val=m?m[2].trim():t;
    if(/^brändikarp$|^pakend$/i.test(m?m[1].trim():t))continue;
    if(/^½\s/.test(t)){rows.POOL.push(t.replace(/^½\s*/,''));continue;}
@@ -59,6 +59,7 @@ function html(details,kind){
   // v18.84 owner pack (5): the box goes on the pizza line ("2 KARPI", "BRÄNDIKARP"), the KARBID line at the bottom is gone.
   // One plain box for one pizza says nothing new, so it is not printed; eat-in orders get no box chip.
   const kN=q*(details.dineIn?0:1),kBr=/^BRÄNDI/.test(String(p.box||'')),karp=p.box&&kN>0&&(kN>1||kBr)?`${kN>1?kN+' ':''}${kBr?'BRÄNDI':''}${kBr?(kN>1?'KARPI':'KARP'):'KARPI'}`:'';
+  // v19.66 owner 20.12: «Сначала показываем + потом −» — LISA lines print before ILMA (rows order above).
   // v19.8 owner 15.12: «на чеке сделаем ilma (−) а lisa (+)» — every left-out item is its own «− sibul» line, every added one «+ jalapeno».
   const sign={ILMA:'−',LISA:'+',VAHETUS:'⇄'};
   for(const k of ['ILMA','LISA']){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»

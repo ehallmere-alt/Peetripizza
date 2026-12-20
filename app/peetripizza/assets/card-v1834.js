@@ -84,13 +84,11 @@
    const val=x[1].trim(),extra=/^(x\d+|extra|lisa|double|topelt)\b/i.test(val);
    m.classList.remove('pp177-mod-warn','pp177-mod-info','pp1728-plus');
    m.classList.add('pp1870-cheese','pp1836-sauce');
-   m.innerHTML='<i aria-hidden="true">'+(extra?'+':'⇄')+'</i><small>'+(extra?'LISA KASTE':'KASTME VAHETUS')+'</small><b>'+escH(val)+'</b>';
+   // 19.66 owner 20.12: short label KASTE (⇄ = swap, + = extra), one compact yellow chip in the topping row
+   m.innerHTML='<i aria-hidden="true">'+(extra?'+':'⇄')+'</i><small>KASTE</small><b>'+escH(val.replace(/\s*\b(kaste|sauce)$/i,'')||val)+'</b>'; // «KASTE BBQ», not «KASTE BBQ KASTE»
    m.title=(extra?'Lisa kaste: ':'Kaste vahetatud: ')+val;
-   const box=m.parentElement;if(!box||!box.parentElement)continue;
-   let row=box.parentElement.querySelector(':scope>.pp1870-swap');
-   if(!row){row=document.createElement('div');row.className='pp1870-swap';box.before(row);}
-   row.append(m);
-   if(!box.children.length)box.hidden=true;
+   // 19.66 owner 20.12: «выделить компактно» — the swap chip stays in the topping row (first, cards-v19660.css), no line of its own.
+   const box=m.parentElement;if(box)box.classList.add('pp19660-swap');
   }
  }
  // v18.37 owner: "Dipsause и напитки отдельно в графе" → after the pizzas: KASTMED (dips), then JOOGID (drinks), each with its own label.

@@ -9,6 +9,13 @@ Owner 20.12: «Организуем админку», «чтоб не стыдн
 - (5) Computer ≥ 1100 px: Tooted and Tainas panels side by side, Tervis cards in a grid, Tootegrupid one full bar per group; no second «Kaebused» / «Tervis» title under the header.
 - (6) axe WCAG 2 AA: 0 violations on 9 views × 390 / 768 / 1440 (green ▲ numbers and links #16703f, grey notes #56655c, amber #875610, «Töötab» dot `role="img"`); all menu and sub-tab taps ≥ 44 px.
 - Tests: v1847, v19120, v19250, v19280, v19420, v19440, v19500, v19530, v19570, v19590 follow the new menu; browser test v19.67.
+## 19.66.0 — 2026-12-20 (Карточки: «+» перед «−», без строки Wolt, замена сыра/соуса компактно)
+Owner 20.12: «Сначала показываем + потом -»; по фото планшета: «вольт там лишний, выровняй все, надо что-то с заменой сыра и соуса придумать, выделить компактно».
+- Cards (new, in work, Valmis copies): the chip row is swap → «+ X» → «− X». Flex `order` only; DOM, texts and classes unchanged. New `assets/cards-v19660.css`, linked last in dashboard.php.
+- Cheese/sauce swap: no wide line of its own any more. `card-v1870.js` / `card-v1834.js` leave the chip in the topping row (box gets `pp19660-swap`), short labels «⇄ JUUST MOZZARELLA», «⇄ KASTE BBQ» (trailing «kaste» dropped), «+ KASTE X2» for extra sauce; one solid yellow chip as tall as the + / − chips.
+- «Wolt · kuller HH:MM · kliendil HH:MM» line on courier cards is hidden (CSS); `wolt-v1874.js` stays.
+- Footer: the sum and the pay chip start on one left edge (SULARAHA no longer pushes the sum right).
+- Valmis · üle antud cards (`valmis-v1868.js`): chips sorted + , − , other. Kitchen ticket (`print-v169.js`): «+» lines print before «−» lines.
 
 ## 19.65.0 — 2026-12-19 (Стабильность: замок на данные, журналы, тесты, CSS админки)
 Owner 19.12: «Сделай 10 новых пунктов что сделать еще проверяй как супер проф» → «Го» (all ten; the code part is here).

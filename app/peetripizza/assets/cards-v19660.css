@@ -1,0 +1,25 @@
+/* Peetri Pizza 19.66.0 — kitchen cards, owner 20.12:
+ * 1) «Сначала показываем + потом −»: added toppings «+ X» before left-out «− X» (flex `order` only; DOM, text, classes unchanged).
+ * 2) «вольт там лишний»: the «Wolt · kuller HH:MM · kliendil HH:MM» line (wolt-v1874.js) is hidden, not removed.
+ * 3) «замену сыра и соуса выделить компактно»: the swap chip (card-v1870 / card-v1834, labels JUUST / KASTE) stays first
+ *    in the topping row as one solid yellow chip, as tall as the + / − chips, instead of a wide line of its own.
+ * 4) «выровняй все»: the price and the pay chip start on the same left edge (SULARAHA no longer pushes the sum right).
+ * No animation. Selectors use 8× #ordersPage to beat million-v1956 / cards2-v19290 / card-v1870. */
+
+/* 1 + 3: order in the chip row — swap, then +, then − and the rest */
+html body :is(.pp177-mods,.pp94-specs)>.pp1728-plus{order:-1!important}
+html body :is(.pp177-mods,.pp94-specs)>.pp1870-cheese{order:-2!important}
+
+/* 2 */
+html body #ordersPage .pp1874-wolt{display:none!important}
+
+/* 3: the swap chip */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods>.pp177-mod.pp1870-cheese{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:0!important;height:auto!important;margin:0!important;padding:2px 10px!important;border-radius:8px!important;border:1.5px solid #e0a800!important;background:#ffd84d!important;color:#2a1d00!important;box-shadow:none!important;font-size:16px!important;line-height:1.35!important;font-style:normal!important;font-weight:900!important;letter-spacing:.03em!important;text-transform:uppercase!important;white-space:nowrap!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods>.pp177-mod.pp1870-cheese::before{content:none!important;display:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods>.pp1870-cheese i{display:inline!important;font-style:normal!important;font-size:15px!important;font-weight:900!important;line-height:1!important;color:#2a1d00!important;margin:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods>.pp1870-cheese small{display:inline!important;font-size:12px!important;font-weight:800!important;letter-spacing:.05em!important;color:#6b4a00!important;margin:0!important;text-transform:uppercase!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods>.pp1870-cheese b{display:inline!important;font-size:16px!important;font-weight:900!important;color:#2a1d00!important}
+
+/* 4 */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1835-sum{align-items:flex-start!important;text-align:left!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1835-sum>.price{align-self:flex-start!important;margin-left:0!important;padding-left:0!important;text-align:left!important}

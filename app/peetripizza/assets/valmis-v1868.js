@@ -122,7 +122,7 @@
     if(m)m[1].split(',').map(v=>v.trim()).filter(Boolean).forEach(v=>chips.push(['minus','− '+v.toLowerCase()]));
     else if(/^ILMA JUUSTUTA$/i.test(t))chips.push(['minus','− juust']);
     else chips.push([String(k).includes('info')?'info':'mod',String(t)]);}
-   chips.sort((a,b)=>({minus:0,plus:1,mod:2,info:3}[a[0]]-{minus:0,plus:1,mod:2,info:3}[b[0]]));
+   chips.sort((a,b)=>({plus:0,minus:1,mod:2,info:3}[a[0]]-{plus:0,minus:1,mod:2,info:3}[b[0]])); // 19.66 owner 20.12: + first, then −
    const f=!p.code&&typeof pp1876Food==='function'?pp1876Food(s):null; // v18.76: RULL / TASKU / PASTA chip like a pizza code
    if(f)return {code:f.code,title:f.title,name:f.name,chips:[],dips:[],food:true};
    return {code:p.gf&&p.code?'GV':(p.code||''),title:p.codeTitle||'',name:p.name||s,chips,dips};}}catch(_){}
