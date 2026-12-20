@@ -8,7 +8,8 @@
  if(window.PP1889S)return;
  const ROWS={
   'pp145-urgent-enabled':['Kiire tellimuse heli','Eraldi signaal, kui tellimus muutub kiireks.'],
-  'pp145-repeat-enabled':['Korda heli iga 30 s','Kuni tellimuse valmistamist pole alustatud.'],
+  'pp145-repeat-enabled':['Korda heli','1 ja 2 min pärast, iga kord vaiksemalt.'], // 19.68: was every 30 s
+  'pp19680-tap':['Klõps nupu vajutamisel','Vaikne heli: Võta vastu, Valmis, Üle antud.'], // 19.68
   'pp154-offline-alert':['Ühenduse katkemise heli','Üks kord, kui internet või LIVE kaob.']
  };
  function row(id,t){

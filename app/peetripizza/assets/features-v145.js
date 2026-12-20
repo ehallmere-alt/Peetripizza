@@ -26,7 +26,7 @@ $('pp145-settings-reset')?.addEventListener('click',()=>{prefs={text:'normal',de
 $('pp145-test-urgent')?.addEventListener('click',()=>window.PPSound?.preview('urgent'));
 let currentOrders=[],currentSource='DEMO';
 const identified=new Set(),urgentSignaled=new Set();
-let baselineReady=false,lastReminder=0;
+let baselineReady=false,lastReminder=0,repeats=0,wasPending=false;
 function pizzaName(raw){
  // Count only product names known to be pizzas; unknown products must not be mislabeled.
  const name=String(raw||'').replace(/\s*\((?:large|small)\).*/i,'').replace(/\s*[—–].*/,'').trim();
@@ -69,7 +69,7 @@ function checkAlerts(){
 }
 window.addEventListener('pp145:orders',e=>{
  const d=e.detail||{};const next=Array.isArray(d.orders)?d.orders:[];
- if(d.source!==currentSource){currentSource=d.source;identified.clear();urgentSignaled.clear();baselineReady=false;lastReminder=0;}
+ if(d.source!==currentSource){currentSource=d.source;identified.clear();urgentSignaled.clear();baselineReady=false;lastReminder=0;repeats=0;}
  currentOrders=next;
  const liveIDs=new Set(next.filter(o=>o.status==='new').map(o=>o.id));
  for(const id of [...identified])if(!liveIDs.has(id))identified.delete(id);
@@ -87,7 +87,12 @@ setInterval(()=>{
  const nowMs=Date.now();
  const pending=currentOrders.some(o=>o.status==='new'&&!(o.deadlineSource==='official'&&Number(o.deadline)-nowMs>=3600000));
  const night=!!document.getElementById('pp1718-night')&&!document.getElementById('pp1718-night').hidden;
- if(pending&&!night&&nowMs-lastReminder>=30000){lastReminder=nowMs;window.PPSound?.play('new')}
- else if(!pending)lastReminder=0;
+ // v19.68 owner «раздражает»: the arrival already rang; repeat after 1 min, then every 2 min, each quieter (70 %, then 50 %)
+ if(pending&&!night){
+  if(!wasPending){lastReminder=nowMs;repeats=0;}
+  else if(nowMs-lastReminder>=(repeats===0?60000:120000)){lastReminder=nowMs;window.PPSound?.play('new',repeats===0?.7:.5);repeats++;}
+ }
+ if(!pending){lastReminder=0;repeats=0;}
+ wasPending=pending&&!night;
 },15000);
 })();

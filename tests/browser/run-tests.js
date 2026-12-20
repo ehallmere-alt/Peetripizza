@@ -1782,6 +1782,30 @@ await test('v19.68: «Kodulehel KINNI» sits next to the dot and the clock, cove
  assert(await p.evaluate(()=>getComputedStyle(document.getElementById('pp1884-chip')).position==='fixed'),'phone: chip is not the bar under the header');
  await p.ctx.close();
 });
+await test('v19.69: calmer sounds — Seaded offers Pehme/Tavaline/Vali (Pehme default), «Korda heli» 1 and 2 min, tap-click switch; every event kind plays without square-wave beeps; Alusta/Valmis tap clicks',async()=>{
+ const p=await page(browser);
+ await p.addInitScript(()=>{localStorage.setItem('pp-sound-v1','true');const A=window.AudioContext;window.__osc=[];const o=A.prototype.createOscillator;A.prototype.createOscillator=function(){const n=o.call(this);window.__osc.push(n);return n}});
+ await p.goto(url);await late(p);
+ await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(400);await tab(p,'heli');
+ await p.click('#pp141-activate-sound');await p.waitForTimeout(1200);
+ const s=await p.evaluate(()=>({opts:[...document.querySelectorAll('#pp141-sound-tone option')].map(o=>o.value).join(','),tone:window.PPSound.diagnostics().tone,state:window.PPSound.diagnostics().state,
+  rep:document.getElementById('pp145-repeat-enabled').closest('label').textContent,tap:!!document.getElementById('pp19680-tap')?.checked}));
+ assert(s.opts==='pehme,tavaline,vali','tones: '+s.opts);assert(s.tone==='pehme','default tone '+s.tone);
+ assert(/1 ja 2 min/.test(s.rep)&&!/30/.test(s.rep),'repeat text: '+s.rep);assert(s.tap,'tap switch missing or off');
+ assert(await visible(p,'#pp19680-tap'),'tap switch not visible in Seaded → Heli');
+ if(s.state==='running'){
+  for(const k of ['new','alusta','dough','offline','urgent','tap']){
+   const r=await p.evaluate(k=>{window.__osc=[];const ok=window.PPSound.play(k,.5);return {ok,n:window.__osc.length,sq:window.__osc.filter(o=>o.type==='square').length}},k);
+   assert(r.ok&&r.n>0,k+' did not play: '+JSON.stringify(r));assert(r.sq===0,k+' uses square waves');
+  }
+ }
+ await p.evaluate(()=>document.querySelector('#drawer [data-page="orders"]')?.click());await p.waitForTimeout(600);
+ const c=await p.evaluate(()=>{const n=[];const old=window.PPSound.play;window.PPSound.play=k=>{n.push(k);return true};
+  const b=[...document.querySelectorAll('#ordersPage button')].find(b=>b.getClientRects().length&&/^\W*(Võta vastu|Valmis|Alusta)/i.test(b.textContent.trim()));
+  if(b)b.click();window.PPSound.play=old;return {found:!!b,n}});
+ assert(c.found,'no Alusta/Valmis button in the demo');assert(c.n.includes('tap'),'no tap click: '+c.n.join(','));
+ assert(!p.errors.length,p.errors.join(' | '));
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
