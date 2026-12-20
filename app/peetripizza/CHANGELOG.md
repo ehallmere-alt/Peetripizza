@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.71.0 — 2026-12-20 (Безопасность: шифрование, лимит перебора, выход везде, срок хранения)
+Owner 19.12: «Пройдись по безопасности … Там все данные клиентов», after the audit 20.12 «Го все» on the pack of 6. New `auth/security-v19710.php` (required from `auth/bootstrap.php`) + `assets/os-security-v19710.css`. Nothing new is sent to peetripizza.ee.
+- (1) Vault: AES-256-GCM, key file `peetri_vault.key` outside the web folder (fallback `private_data/vault-v19710.key` only if the hosting allows nothing above the site). Encrypted at rest: PHP session files (they hold the Peetri site token of each kitchen; own `SessionHandler`, old plain files still read), the kept site login of OS feed (`os-feed/<id>.json` `t`), the Messente password `sms_pass`. Values start with `pv1:`.
+- (2) Login limit per account, not only per IP: 20 wrong passwords in an hour on one pizzeria (`p<id>`) or on Robinsoni OS (`os`) → 429 for an hour; a right password clears it. `private_data/login-limit-v19710.json`.
+- (3) Robinsoni OS → Seaded → Seadmed: «Sisselogimised» (last 15 OS logins: who, when, browser, IP without the last part, no password; `os-logins-v19710.jsonl`, 1000 lines) and «Logi kõik seadmed välja» (every other OS session, Juhataja and remembered phone ends; this device stays).
+- (4) Pitseeriad → Tahvel: «Logi tahvlid välja (N)» for a lost/stolen tablet: remembered tablets of that pizzeria forget the password, their sessions end, the kept site login is deleted. «Jäta see seade meelde» 90 → 30 days.
+- (5) Juhataja: an empty pizzeria list means none (was: all, also in Bränd/Frantsiis/Valmidus); adding one needs at least one pizzeria (one pizzeria total = that one) and a password of 10+ characters.
+- (6) Daily clean-up (on an owner OS visit): remember/os-feed files unused 30 days, sessions past their max age, `*.tmp` older than a day, `~/peetri-backups/patch-*` older than 60 days. Kaebused: closed ones 365 → 180 days, photos deleted when closed. Seaded → Andmed: what we keep, where, how, how long, where the key is, last clean-up.
+- Tests: new `tests/api/v19710.py` (+ `tests/api/vault-worker.php`); v1846, v1901, v19290 read encrypted values.
+
 ## 19.70.0 — 2026-12-20 (Карточки: пакет из шести)
 Owner 20.12: «Делаем все но 4 оставь пока полным текстом чтобы люди пока понимали» (cards pack of six from 19.12).
 - 1: the action row («sum · print · Alusta/Valmis», sticky since 19.56) sticks to the screen bottom only on a card taller than the screen (`pp19680-tall`). A half-visible short card no longer lays its button over its own pizzas.

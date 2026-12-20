@@ -7,7 +7,7 @@ declare(strict_types=1);
 // random token that lives only in this device's cookie (HttpOnly, Secure, SameSite=Strict). The server file alone
 // cannot be decrypted, the cookie alone has no password. Logout deletes both. Nothing goes to logs.
 const PP1846_COOKIE='PEETRI_REMEMBER';
-const PP1846_TTL=7776000;          // 90 days since last use (sliding)
+const PP1846_TTL=2592000;          // v19.71 (4): 30 days since last use (sliding), was 90; a working tablet is used every day
 const PP1846_RELOGIN_GAP=60;       // after a failed background login, wait a minute
 const PP1990_DENY_TIMES=3;         // v19.9: forget the device only after 3 refusals ...
 const PP1990_DENY_SPAN=600;        // ... spread over at least 10 minutes

@@ -2,7 +2,7 @@
 import urllib.request,urllib.parse,urllib.error,json,re,os,glob,sys
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
-PD=A+'/web/d1/d2/peetripizza/private_data'
+PD=A+'/web/d1/d2/peetripizza/private_data';WEB=A+'/web/d1/d2/peetripizza'
 class NR(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k):return None
 op=urllib.request.build_opener(NR)
@@ -34,10 +34,23 @@ def time_passes():
     # simulate the 15 s / 60 s pause between background logins
     for f in glob.glob(PD+'/remember/*.json'):
         r=json.load(open(f));r['ok_at']=0;r['fail_at']=0;json.dump(r,open(f+'.t','w'));os.replace(f+'.t',f)
-def rewrite(path,a,b):
-    s=open(path).read();open(path,'w').write(s.replace(a,b))
 def session_file(jar):
     return PD+'/sessions/sess_'+jar['PEETRI_STAFF']
+# v19.71: session files are written encrypted (vault key outside the web folder); read and change them like the app
+import subprocess
+def vault(mode,data):
+    return subprocess.run(['php',os.path.dirname(os.path.abspath(__file__))+'/vault-worker.php',WEB+'/auth/bootstrap.php',mode],input=data,capture_output=True,text=True).stdout
+def sread(path):
+    # the server may still be writing the session file at the end of the last request: wait for a whole one
+    import time
+    for _ in range(30):
+        raw=open(path).read()
+        if raw.startswith('pv1:') and vault('open',raw):return vault('open',raw)
+        time.sleep(0.1)
+    return vault('open',open(path).read())
+def rewrite(path,a,b):
+    new=vault('seal',sread(path).replace(a,b))
+    open(path,'w').write(new)
 import tempfile
 # login attempts are limited per IP (8 / 15 min); earlier suites already used some
 for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
@@ -61,12 +74,13 @@ check('session lost -> remembered device opens dashboard',c==200 and 'pp-wait-cs
 c,txt,_=req(jar2,'api/live.php')
 check('restored session reads LIVE',c==200 and json.loads(txt).get('ok'),(c,txt[:200]))
 # 4. peetripizza.ee session expired -> live.php logs in again in the background
-sf=session_file(jar2);s=open(sf).read()
+sf=session_file(jar2);raw=open(sf).read();s=sread(sf)
+check('session file is encrypted (no plain token on disk)',raw.startswith('pv1:') and 'upstream-token' not in raw,raw[:60])
 check('session file keeps upstream token',('upstream-token-123456789' in s),s[:120])
-open(sf,'w').write(s.replace('upstream-token-123456789','upstream-token-EXPIRED00'));time_passes()
+rewrite(sf,'upstream-token-123456789','upstream-token-EXPIRED00');time_passes()
 c,txt,_=req(jar2,'api/live.php')
 check('expired peetripizza.ee token -> background login, LIVE still 200',c==200 and json.loads(txt).get('ok'),(c,txt[:200]))
-check('session holds the new upstream token',('upstream-token-123456789' in open(sf).read()))
+check('session holds the new upstream token',('upstream-token-123456789' in sread(sf)))
 # 5. without remember: expired upstream -> "Logi sisse" (?aegus=1) really opens the form (was a loop back to dashboard)
 jar3={}
 (c,_,_),_=login(jar3,False)

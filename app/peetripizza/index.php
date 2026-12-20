@@ -43,9 +43,14 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
         $location=null;
         foreach($locations as $loc)if($loc['id']===$locationId){$location=$loc;break;}
         $password=(string)($_POST['password']??'');
+        // v19.71 (2): besides 8 tries per IP, at most 20 wrong passwords per pizzeria per hour from the whole internet,
+        // so our form cannot be used to guess the peetripizza.ee password of a pizzeria from many addresses.
+        if($location&&pp19710_account_blocked('p'.(int)$location['id'])){http_response_code(429);$error='Selle pitseeria parooli on proovitud liiga palju kordi. Proovi tunni aja pärast.';$location=null;$password='';}
         if($location&&$password!==''&&strlen($password)<=256){
             $token=pp_upstream_login($location['id'],$password);
+            if($token===null&&($GLOBALS['pp_login_fail']??'')==='denied')pp19710_account_fail('p'.(int)$location['id']);
             if($token!==null){
+                pp19710_account_ok('p'.(int)$location['id']);
                 session_regenerate_id(true);
                 $_SESSION['pp_pizzeria']=['id'=>(int)$location['id'],'name'=>(string)$location['name']];
                 $_SESSION['pp_upstream_session']=$token;
@@ -60,7 +65,7 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
             }
             $error=($GLOBALS['pp_login_fail']??'')==='denied'?'Vale parool. Kontrolli ja proovi uuesti.':'Peetri Pizza server ei vasta. Kontrolli internetti ja proovi mõne hetke pärast uuesti.';
             $errorKind=($GLOBALS['pp_login_fail']??'')==='denied'?'password':'network';
-        } else $error='Vali seadistatud pitseeria ja sisesta parool.';
+        } elseif($error==='') $error='Vali seadistatud pitseeria ja sisesta parool.';
     }
 }
 function pp_e(string $v): string {return htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}

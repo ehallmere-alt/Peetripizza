@@ -64,6 +64,8 @@ function pp19100_text(array $r): string {
         'sched'=>$b===''?'Lahtiolekuaeg eemaldatud':'Lahtiolekuaeg: '.$b,
         'close'=>'Pane kinni '.($b==='30'?'30 min':($b==='60'?'1 tund':'täna')),
         'open'=>'Ava kodulehel',
+        'kout'=>'Tahvlid välja logitud', // v19.71 (4)
+        'osout'=>'Kõik OS-i seadmed välja logitud', // v19.71 (3)
         'wait'=>'Ooteaeg '.$b.' min',
         'kclose'=>'Kodulehel KINNI',
         'kopen'=>'Kodulehel avatud',

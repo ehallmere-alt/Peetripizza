@@ -49,7 +49,7 @@ function pp19430_ready(array $c): string {
     $hasRc=!empty($c['rc']);$vR=$hasRc?pp19250_version('retseptid'):'';$rR=$hasRc?pp19250_rows('retseptid'):[];
     $rows=[];$ready=0;
     foreach($ids as $id){
-        $mine=[];foreach($mgrs as $k=>$m)if(!$m['ids']||in_array($id,$m['ids'],true))$mine[(string)$k]=$m;
+        $mine=[];foreach($mgrs as $k=>$m)if(in_array($id,$m['ids'],true))$mine[(string)$k]=$m;
         $mgr=(bool)$mine;
         $ok=false;foreach($mine as $k=>$m)if(($rB[$k]['v']??'')===$vB&&(!$hasRc||($rR[$k]['v']??'')===$vR)){$ok=true;break;}
         $lep=false;foreach(pp19430_contracts($id,$today,'9999-12-31') as $x)if(empty($x['demo'])){$lep=true;break;}

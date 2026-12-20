@@ -99,12 +99,14 @@ if($post&&($_POST['action']??'')==='owner-logout'&&$csrfOk){unset($_SESSION['pp_
 if($post&&($_POST['action']??'')==='owner-login'){
     if(!$csrfOk){$msg='Vigane päring. Proovi uuesti.';$bad=true;}
     elseif(!pp_limit_attempts()){http_response_code(429);$msg='Liiga palju katseid. Proovi 15 minuti pärast.';$bad=true;}
-    elseif(pp1847_owner_login((string)($_POST['password']??''),!empty($_POST['remember']))){pp1894_manager_logout();header('Location: ./',true,303);exit;}
-    elseif(pp1894_manager_login((string)($_POST['password']??''))){header('Location: ./',true,303);exit;} // v18.94 (6): Juhataja
-    else{$msg='Vale parool.';$bad=true;}
+    // v19.71 (2): at most 20 wrong passwords per hour on this page from the whole internet (not only per IP)
+    elseif(pp19710_account_blocked('os')){http_response_code(429);$msg='Parooli on proovitud liiga palju kordi. Proovi tunni aja pärast.';$bad=true;pp19710_login_log('?',false);}
+    elseif(pp1847_owner_login((string)($_POST['password']??''),!empty($_POST['remember']))){pp1894_manager_logout();pp19710_account_ok('os');pp19710_login_log('omanik',true);header('Location: ./',true,303);exit;}
+    elseif(pp1894_manager_login((string)($_POST['password']??''))){pp19710_account_ok('os');pp19710_login_log('juhataja',true,(string)(pp1894_managers()[(string)($_SESSION['pp1894_mgr']??'')]['name']??''));header('Location: ./',true,303);exit;} // v18.94 (6): Juhataja
+    else{$msg='Vale parool.';$bad=true;pp19710_account_fail('os');pp19710_login_log('?',false);}
 }
 // v18.94 (6): $boss = the owner (everything), $mgr = a Juhataja (sees own pizzerias, changes nothing). $owner = may look.
-$boss=pp1847_owner_ok();
+$boss=pp1847_owner_ok(); // v19.71 (3): both also end a session older than «Logi kõik seadmed välja»
 $mgr=$boss?null:pp1894_manager();
 if($boss)pp1894_manager_logout();
 $owner=$boss||$mgr!==null;
@@ -184,9 +186,10 @@ const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Pe
  'sched'=>'Lahtiolekuaeg salvestatud. Köögi tahvel paneb pitseeria kodulehel KINNI väljaspool seda aega.','sched0'=>'Lahtiolekuaeg eemaldatud: kodulehe ajad kehtivad.','schedtime'=>'Kontrolli kellaaegu: „kuni” peab olema hiljem kui „alates”, näiteks 11:00 ja 21:00.','schedbad'=>'Ei saanud salvestada (private_data).',
  'r70close'=>'KINNI saadetud. Köögi tahvel paneb pitseeria kodulehel kinni umbes minuti jooksul.','r70open'=>'Avamine saadetud. Köögi tahvel avab pitseeria kodulehel umbes minuti jooksul.',
  'r70wait'=>'Ooteaeg saadetud. Köögi tahvel võtab selle 30 sekundi jooksul.','r70reload'=>'Tahvel värskendab ennast 30 sekundi jooksul.','r70test'=>'Proovitšekk saadetud. Printer prindib selle 30 sekundi jooksul.',
- 'r70phone'=>'Köögi telefon salvestatud.','r70task'=>'Saadetud. Köök näeb seda tahvlil 2 minuti jooksul ja vajutab „Tehtud”.',
+ 'r70phone'=>'Köögi telefon salvestatud.','r70kout'=>'Kõik selle pitseeria tahvlid on välja logitud. Köök logib parooliga uuesti sisse.',
+ 'osout'=>'Kõik seadmed on välja logitud. See seade jäi sisse.','r70task'=>'Saadetud. Köök näeb seda tahvlil 2 minuti jooksul ja vajutab „Tehtud”.',
  'memo'=>'Lisatud meelespeale.','memo0'=>'Tehtud, eemaldatud.','memobad'=>'Kirjuta, mida meelde tuletada.','memomany'=>'Meelespeal on juba 30 rida.','memofail'=>'Ei saanud salvestada (private_data).',
- 'mgrpw'=>'Parool peab olema vähemalt 8 märki.','mgrsame'=>'See parool on juba kasutusel. Vali teine.','mgrmany'=>'Juhatajaid on juba 20.','mgrbad'=>'Ei saanud salvestada (private_data).'];
+ 'mgrpw'=>'Parool peab olema vähemalt 10 märki.','mgrids'=>'Vali vähemalt üks pitseeria.','mgrsame'=>'See parool on juba kasutusel. Vali teine.','mgrmany'=>'Juhatajaid on juba 20.','mgrbad'=>'Ei saanud salvestada (private_data).'];
 // v18.61: the five per-pizzeria site switches (same private_data files the kitchen's Halduskeskus uses)
 const PP1861_SWITCHES=[
  'status'=>['Tellimused saidile','„Võta vastu”, „Valmis” ja „Üle antud” lähevad ka peetripizza.ee lehele. Klient näeb oma tellimuse seisu.'],
@@ -220,6 +223,7 @@ if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='r70'){
         elseif($w==='reload')$code=pp1970_reload($id)?'r70reload':'';
         elseif($w==='test')$code=pp1970_test($id)?'r70test':'';
         elseif($w==='phone')$code=pp1970_phone_save($id,(string)($_POST['phone']??''))?'r70phone':'';
+        elseif($w==='kout'){pp19710_kitchen_logout($id);$code='r70kout';pp19100_log($id,'kout');} // v19.71 (4): stolen / lost tablet
         elseif($w==='task'){$txt=(string)($_POST['text']??'');$code=trim($txt)===''?'taskbad':(pp1881m_task_add($txt,'',[$id])?'r70task':'');}
         // v19.10: Muudatused
         if($code==='r70close')pp19100_log($id,'close',substr($w,5)==='30'?'30':(substr($w,5)==='60'?'60':'day'));
@@ -320,10 +324,11 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='contacts-save'){
     $ok90=pp1890_contacts_save((array)($_POST['cn']??[]),(array)($_POST['cp']??[]));
     header('Location: ./?v=pitseeriad&ok='.($ok90?'contacts':'contactsbad').'#kontaktid',true,303);exit;
 }
-// v18.94 (6): Juhatajad — a password per manager, which pizzerias they see (none ticked = all)
+// v18.94 (6): Juhatajad — a password per manager, which pizzerias they see (v19.71: at least one, none = sees nothing)
 if($boss&&$post&&$csrfOk&&in_array($_POST['action']??'',['mgr-add','mgr-del'],true)){
     if($_POST['action']==='mgr-add'){$all93=array_map(static fn($l)=>(int)$l['id'],pp_locations());
-        $code=pp1894_manager_add((string)($_POST['name']??''),(string)($_POST['password']??''),array_intersect(array_map('intval',(array)($_POST['mgr_ids']??[])),$all93));
+        $ids93=count($all93)===1?$all93:array_intersect(array_map('intval',(array)($_POST['mgr_ids']??[])),$all93); // v19.71 (5): one pizzeria = that one
+        $code=pp1894_manager_add((string)($_POST['name']??''),(string)($_POST['password']??''),$ids93);
         if($code==='mgr')pp19100_log(0,'mgr-add',trim(preg_replace('/\s+/u',' ',(string)($_POST['name']??''))??''));}
     else{$k19=(string)($_POST['key']??'');$n19=(string)(pp1894_managers()[$k19]['name']??'');
         $code=pp1894_manager_del($k19)?'mgrdel':'mgrbad';if($code==='mgrdel')pp19100_log(0,'mgr-del',$n19);}
@@ -346,6 +351,11 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['notice-set','notice-c
     if($a==='daynote'){$d=(string)($_POST['day']??'');$code=pp1881m_daynote_set($d,(string)($_POST['text']??''))?'note':'notebad';
         $pp=(string)($_POST['p']??'7');$back='?v=aruanne&p='.(isset(PP1861_PERIODS[$pp])?$pp:'7');$hash='#paevad';}
     header('Location: ./'.$back.($code!==''?'&ok='.$code:'').$hash,true,303);exit;
+}
+// v19.71 (3): every OS session and remembered phone ends; this one stays signed in
+if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='os-out-all'){
+    $ok71=pp19710_os_logout_all();if($ok71){pp19710_os_session_mark();pp19100_log(0,'osout');}
+    header('Location: ./?v=pitseeriad&ok='.($ok71?'osout':'mgrbad').'#seadmed',true,303);exit;
 }
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='forget-others'){
     $mine=pp18490_owner_token_id();$d=pp18490_owner_devices();
@@ -371,7 +381,7 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['add','hide','show','r
     header('Location: ./?v=pitseeriad'.(is_string($code)?'&ok='.$code:''),true,303);exit;
 }
 if(isset($_GET['ok'])&&is_string($_GET['ok'])&&isset(PP1847_OK[$_GET['ok']]))$msg=PP1847_OK[$_GET['ok']];
-if(in_array($_GET['ok']??'',['mgrname','mgrpw','mgrsame','mgrmany','mgrbad'],true))$bad=true;
+if(in_array($_GET['ok']??'',['mgrname','mgrpw','mgrids','mgrsame','mgrmany','mgrbad'],true))$bad=true;
 
 $now=time();
 $ago=static function(?int $s):string{if($s===null)return '—';if($s<90)return 'just nüüd';if($s<3600)return round($s/60).' min tagasi';if($s<172800)return round($s/3600).' h tagasi';return round($s/86400).' p tagasi';};
@@ -442,6 +452,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($owner&&in_array($view,['tooted','muuk','koht','kohad'],true)): // v19.58 owner 19.12 «Го все»: Tooted — Täna otsas, Võta kodulehelt, Mida müüdi tabs ?><link rel="stylesheet" href="../assets/os-tooted-v19580.css?v=19.58.0"><?php endif; ?>
 <?php if($hd59): // v19.59: header in one line (page name, pizzerias working, € today, bell, lock icon) ?><link rel="stylesheet" href="../assets/os-head-v19590.css?v=19.58.0"><?php endif; ?>
 <?php if($org67): // v19.67 owner 20.12 «Организуем админку»: menu of five, sub-tabs, order on Täna / Aruanne / Pitseeriad, full width on the computer ?><link rel="stylesheet" href="../assets/os-org-v19670.css?v=19.67.0"><?php endif; ?>
+<?php if($owner): // v19.71 security pack: logins, Andmed, Logi tahvlid välja ?><link rel="stylesheet" href="../assets/os-security-v19710.css?v=19.71.0"><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -498,6 +509,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
  // v19.1 (owner 14.12): OS reads the orders from peetripizza.ee itself (≤ 1×/min per pizzeria, read-only), so the numbers
  // keep moving when the kitchen tablet is closed. Never breaks the page.
  try{require_once __DIR__.'/auth/os-feed-v1901.php';pp1901_poll($ids);}catch(Throwable $e){}
+ if($boss){try{pp19710_cleanup();}catch(Throwable $e){}} // v19.71 (6): once a day, what is past its time
  $pts=[];foreach($ids as $id)$pts[$id]=pp1847_point($id);
  $brandsUsed=[];foreach($ids as $id)$brandsUsed[pp1848_brand($id)]=true;$twoBrands=count($brandsUsed)>1;
 ?>
@@ -1301,6 +1313,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <?php $dn=(array)($rm['done']??[]);$rl=is_array($rm['reload']??null)?(int)$rm['reload']['at']:0;$ts=is_array($rm['test']??null)?(int)$rm['test']['at']:0; ?>
      <?php if($ts): ?><p class="note70">Proovitšekk ootab tahvlit…</p><?php elseif(!empty($dn['test'])&&$now-(int)$dn['test']<1800): ?><p class="note70">Proovitšekk saadetud printerile <?= $e($hmT((int)$dn['test'])) ?>.</p><?php endif; ?>
      <?php if($rl&&(int)($dn['reload']??0)<$rl): ?><p class="note70">Värskendus ootab tahvlit…</p><?php elseif($rl&&$now-$rl<1800): ?><p class="note70">Tahvel värskendati <?= $e($hmT((int)$dn['reload'])) ?>.</p><?php endif; ?>
+     <?php $kd71=pp19710_kitchen_devices((int)$id); // v19.71 (4) ?>
+     <details class="act danger k71"><summary>Logi tahvlid välja<?= $kd71?' ('.$kd71.')':'' ?></summary><p>Kadunud või varastatud tahvel: kõik selle pitseeria seadmed unustavad parooli. Köök logib uuesti sisse.</p><form method="post"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="kout"><button type="submit" class="danger">Jah, logi välja</button></form></details>
      <?php if(!$tabOk): $lk=pp1865_link($id); ?>
      <details class="qr70" id="q70<?= (int)$id ?>"><summary>Saada seadistuse QR</summary>
       <div class="sendbox"><?= pp1865_qr_svg($lk,'QR: '.$nameOf($id).' seadistus') ?><div><input class="lnk" type="text" readonly value="<?= $e($lk) ?>" aria-label="Seadistuse link"><p class="btns"><button type="button" class="primary" data-pp1865-copy="<?= $e($lk) ?>">Kopeeri link</button></p></div></div>
@@ -1495,6 +1509,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    $mon29=pp1929_month();$price29=pp1929_price($smsS['price']); // v19.29: always in the menu, with this month's count
    $sec19['sms']=['sms','SMS kliendile',$onCount>0?'sees '.$onCount.' / '.count($conf).' · see kuu '.$mon29['sms'].' SMS':'väljas'];
    $sec19['seadmed']=['device','Seadmed',count($devs).' '.(count($devs)===1?'seade':'seadet').' meeles'];
+   $log71=pp19710_login_rows(15);$bad71=count(array_filter($log71,static fn($r)=>empty($r['ok'])&&(int)($r['at']??0)>$now-86400)); // v19.71 (3)
+   if($bad71)$sec19['seadmed'][2].=' · '.$bad71.' vale parool täna';
+   $sec19['andmed']=['lock','Andmed','mida hoiame ja kui kaua']; // v19.71 (6)
    $head19=static fn(string $k,string $p):string=>'<header class="st19-head"><a class="st19-back" href="?v=pitseeriad" data-st19-back>‹ Seaded</a><span class="st19-ico">'.pp19190_ico($sec19[$k][0]).'</span><div><h2>'.$sec19[$k][1].'</h2><p>'.$p.'</p></div></header>'; ?>
   <div class="st19<?= $open19!==''?' has19':'' ?>" id="st19" data-open="<?= $e($open19) ?>">
    <nav class="st19-nav" aria-label="Seaded">
@@ -1557,17 +1574,17 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    $csrf93=$e(pp_csrf());$ok93=$ok19; ?>
   <section class="panel wide st19-sec j93<?= $open19==='juhatajad'?' on':'' ?>" id="juhatajad">
    <?= $head19('juhatajad','Oma parooliga näevad Täna, Aruanne ja Pitseeriad. Midagi muuta ei saa.') ?>
-   <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
+   <details class="act j93add"<?= in_array($ok93,['mgrname','mgrpw','mgrids','mgrsame','mgrmany'],true)?' open':'' ?>><summary>Lisa juhataja</summary>
     <form method="post" class="j93form"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-add">
      <label for="j93n">Nimi</label><input id="j93n" name="name" maxlength="40" required autocomplete="off" placeholder="Nt: Mari">
-     <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 8 märki">
-     <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(midagi valimata = kõiki)</small></legend>
+     <label for="j93p">Parool</label><input id="j93p" name="password" type="password" minlength="10" maxlength="256" required autocomplete="new-password" placeholder="Vähemalt 10 märki">
+     <?php if(count($conf)>1): ?><fieldset class="to81"><legend>Milliseid pitseeriaid näeb <small>(vali vähemalt üks)</small></legend>
       <?php foreach($conf as $cid=>$l): ?><label><input type="checkbox" name="mgr_ids[]" value="<?= (int)$cid ?>"> <?= $e($l['name']) ?></label><?php endforeach; ?></fieldset><?php endif; ?>
      <button type="submit" class="primary">Lisa</button>
     </form>
    </details>
    <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
-    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Kõik pitseeriad' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
+    <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Ei näe ühtegi pitseeriat — kustuta ja lisa uuesti' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
      <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
    <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
   </section>
@@ -1638,6 +1655,26 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <?php if($others>0): ?><details class="act danger"><summary>Unusta teised seadmed</summary><p>Teistes telefonides küsitakse jälle parooli.</p><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="forget-others"><button type="submit" class="danger">Jah, unusta <?= $others ?></button></form></details><?php endif; ?>
    <dl class="sys">
     <div><dt>Pitseeriaid</dt><dd><?= count($conf) ?><?= $o['hidden']?', peidetud '.count($o['hidden']):'' ?></dd></div>
+   </dl>
+   <?php // v19.71 (3): who logged in to Robinsoni OS, and one button that logs everyone else out ?>
+   <h3 class="h3">Sisselogimised</h3>
+   <?php if($log71): ?><ul class="log71"><?php foreach($log71 as $r71): ?>
+    <li class="<?= empty($r71['ok'])?'no':'ok' ?>"><b><?= empty($r71['ok'])?'Vale parool':($r71['who']==='juhataja'?'Juhataja'.((string)($r71['n']??'')!==''?' '.$e((string)$r71['n']):''):'Omanik') ?></b><small><?= $e((new DateTimeImmutable('@'.(int)($r71['at']??0)))->setTimezone($tz)->format('j.n H:i')) ?> · <?= $e((string)($r71['ua']??'')) ?><?= (string)($r71['ip']??'')!==''?' · '.$e((string)$r71['ip']):'' ?></small></li>
+   <?php endforeach; ?></ul><?php else: ?><p class="empty">Sisselogimisi pole veel.</p><?php endif; ?>
+   <?php if($boss): ?><details class="act danger"><summary>Logi kõik seadmed välja</summary><p>Kõik telefonid ja juhatajad peavad parooli uuesti sisestama. See seade jääb sisse. Tee seda, kui kahtlustad, et keegi võõras teab parooli, ja vaheta ka parool.</p><form method="post"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="os-out-all"><button type="submit" class="danger">Jah, logi kõik välja</button></form></details><?php endif; ?>
+  </section>
+
+  <?php // v19.71 (6): what we keep, where and for how long — also for showing to partners ?>
+  <section class="panel wide st19-sec<?= $open19==='andmed'?' on':'' ?>" id="andmed">
+   <?= $head19('andmed','Mida Robinsoni OS ja köögi tahvlid serveris hoiavad ja millal see kustub.') ?>
+   <div class="tbl71"><table class="d71">
+    <thead><tr><th scope="col">Andmed</th><th scope="col">Kuidas</th><th scope="col">Kustub</th></tr></thead>
+    <tbody><?php foreach(pp19710_data_rows() as $d71): ?><tr><th scope="row"><?= $e($d71[0]) ?><?php if($d71[2]!==''): ?><small><?= $e($d71[2]) ?></small><?php endif; ?></th><td><?= $e($d71[1]) ?></td><td><?= $e($d71[3]) ?></td></tr><?php endforeach; ?></tbody>
+   </table></div>
+   <?php $cl71=json_decode((string)@file_get_contents(pp19710_pd().'/cleanup-v19710.json'),true); ?>
+   <dl class="sys">
+    <div><dt>Krüpteerimise võti</dt><dd><?= pp19710_key()===null?'puudub (server ei luba)':(pp19710_key_outside()?'väljaspool saidi kausta':'saidi privaatses kaustas (server ei luba kõrgemale)') ?></dd></div>
+    <div><dt>Viimane koristus</dt><dd><?= is_array($cl71)&&(int)($cl71['at']??0)>0?$e((new DateTimeImmutable('@'.(int)$cl71['at']))->setTimezone($tz)->format('j.n H:i')):'—' ?></dd></div>
    </dl>
   </section>
 

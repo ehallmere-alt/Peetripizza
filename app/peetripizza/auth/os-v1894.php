@@ -37,7 +37,8 @@ function pp1894_managers_save(array $list): bool {
 function pp1894_manager_add(string $name,string $password,array $ids): string {
     $name=trim(preg_replace('/\s+/u',' ',$name)??'');
     if($name===''||mb_strlen($name,'UTF-8')>40)return 'mgrname';
-    if(strlen($password)<8||strlen($password)>256)return 'mgrpw';
+    if(strlen($password)<10||strlen($password)>256)return 'mgrpw'; // v19.71 (5): was 8
+    if(!$ids)return 'mgrids'; // v19.71 (5): at least one pizzeria
     $owner=pp1847_owner_hash();if($owner!==null&&password_verify($password,$owner))return 'mgrsame';
     $list=pp1894_managers();
     foreach($list as $m)if(password_verify($password,$m['hash']))return 'mgrsame';
@@ -56,6 +57,7 @@ function pp1894_manager_login(string $password): bool {
         session_regenerate_id(true);
         unset($_SESSION['pp_owner_at']);
         $_SESSION['pp1894_mgr']=$k;$_SESSION['pp1894_fp']=hash('sha256',$m['hash']);$_SESSION['pp1894_at']=time();
+        if(function_exists('pp19710_os_session_mark'))pp19710_os_session_mark(); // v19.71 (3)
         $list=pp1894_managers();$list[$k]['at']=time();pp1894_managers_save($list);
         return true;
     }
@@ -65,6 +67,7 @@ function pp1894_manager_login(string $password): bool {
 function pp1894_manager(): ?array {
     pp_start();
     $k=(string)($_SESSION['pp1894_mgr']??'');if($k==='')return null;
+    if(function_exists('pp19710_os_session_ok')&&!pp19710_os_session_ok()){pp1894_manager_logout();return null;} // v19.71 (3)
     $list=pp1894_managers();$m=$list[$k]??null;$t=(int)($_SESSION['pp1894_at']??0);
     if(!$m||!hash_equals(hash('sha256',$m['hash']),(string)($_SESSION['pp1894_fp']??''))||time()-$t>PP1894_MGR_IDLE){pp1894_manager_logout();return null;}
     $_SESSION['pp1894_at']=time();
@@ -72,10 +75,11 @@ function pp1894_manager(): ?array {
     return $m+['key'=>$k];
 }
 function pp1894_manager_logout(): void {unset($_SESSION['pp1894_mgr'],$_SESSION['pp1894_fp'],$_SESSION['pp1894_at']);}
-/** Pizzerias this session may see: all for the owner, the manager's own list (empty list = all) for a manager. */
+/** Pizzerias this session may see: all for the owner, the manager's own list for a manager (v19.71: empty list = none). */
 function pp1894_scope(array $ids): array {
     $only=$GLOBALS['pp1894_only']??null;
-    if(!is_array($only)||!$only)return array_values($ids);
+    if(!is_array($only))return array_values($ids);
+    if(!$only)return []; // v19.71 (5): a Juhataja with no pizzerias ticked sees nothing (was: everything)
     return array_values(array_filter($ids,static fn($id)=>in_array((int)$id,$only,true)));
 }
 
