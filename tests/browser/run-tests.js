@@ -1677,6 +1677,37 @@ await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices th
   assert(await p.evaluate(()=>!document.querySelector('.pp19620-svg image')&&/×0/.test(document.querySelector('.pp19620-row').textContent)),'empty pizza wrong');
   assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
 });
+await test('v19.66: cards — swap chip first (JUUST/KASTE, compact), then «+ X», then «− X»; no Wolt line; same + / − order in Valmis · üle antud and on the ticket',async()=>{
+ const p=await page(browser);const o1={...liveOrder(1,'new'),serving:'delivery',customerAddress:'Sõle tn, Tallinn',wolt:{pickup:Date.now()+600000,drop:Date.now()+960000},items:[['Peetri Pepperone (large) — Põhi: thin; Juust: Mozzarella; Kaste: BBQ kaste; Ilma: sibul, paprika; Lisandid: 2x pepperoni, jalapeno',1],['Vesi',1]]};
+ await p.addInitScript(fakePrint);
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);await p.click('#shift-later').catch(()=>{});
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
+ const seen=await p.evaluate(()=>{const c=[...document.querySelectorAll('#ordersPage .ordercard')].find(x=>x.getClientRects().length&&/Peetri Pepperone/.test(x.textContent));if(!c)return null;
+  return [...c.querySelectorAll('.pp177-mod:is(.pp1728-plus,.pp1728-minus)')].filter(x=>x.getClientRects().length).map(x=>{const b=x.getBoundingClientRect();return {k:x.classList.contains('pp1728-plus')?'+':'-',y:Math.round(b.top),x:Math.round(b.left)}}).sort((a,b)=>a.y-b.y||a.x-b.x).map(v=>v.k).join('');});
+ assert(seen,'no LIVE card');assert(/^\++-+$/.test(seen)&&seen.includes('+')&&seen.includes('-'),'chips not + then −: '+seen);
+ const sw=await p.evaluate(()=>{const c=[...document.querySelectorAll('#ordersPage .ordercard')].find(x=>x.getClientRects().length&&/Peetri Pepperone/.test(x.textContent));
+  const ch=[...c.querySelectorAll('.pp177-mods>.pp177-mod')].filter(x=>x.getClientRects().length).map(x=>{const b=x.getBoundingClientRect();return {t:x.innerText.replace(/\s+/g,' ').trim(),sw:x.classList.contains('pp1870-cheese'),y:Math.round(b.top),x:Math.round(b.left),h:Math.round(b.height)}}).sort((a,b)=>a.y-b.y||a.x-b.x);
+  const plus=ch.find(v=>!v.sw);const wolt=c.querySelector('.pp1874-wolt');
+  return {first:ch.slice(0,2).map(v=>v.t),swaps:ch.filter(v=>v.sw).length,hSw:Math.max(...ch.filter(v=>v.sw).map(v=>v.h)),hPlus:plus?plus.h:0,ownRow:!!c.querySelector('.pp1870-swap'),wolt:!!wolt&&!!wolt.getClientRects().length};});
+ assert(sw.swaps===2&&/^⇄ JUUST MOZZARELLA$/i.test(sw.first[0])&&/^⇄ KASTE BBQ$/i.test(sw.first[1]),'swap chips: '+JSON.stringify(sw));
+ assert(!sw.ownRow&&sw.hSw<=sw.hPlus+6,'swap chip not compact: '+JSON.stringify(sw));
+ assert(!sw.wolt,'Wolt line still shown');
+ await p.evaluate(o=>window.PPPrint169.printManual({id:o.id,number:o.number,created:Date.now(),items:o.items}),o1);
+ await p.waitForFunction(()=>window.__printed.length===1,null,{timeout:5000});
+ const html=await p.evaluate(()=>window.__printed[0]);const iP=html.indexOf('jalapeno'),iM=html.indexOf('sibul');
+ assert(iP>0&&iM>0&&iP<iM,'ticket: + lines not before − lines');
+ const ok=await p.evaluate(async()=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
+  const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
+   body:JSON.stringify({key:'demo:demo-19660',handed_at:iso(t-60e3),order:{number:'261220-9',customerName:'Pluss Klient',amount:14.5,serving:'takeAway',payment:'online',
+    created_at:iso(t-40*60e3),ready_at:iso(t-10*60e3),items:[['Peetri Pepperone (large) — Põhi: thin; Ilma: sibul; Lisandid: jalapeno',1]]}})});
+  return (await r.json()).ok;});
+ assert(ok,'could not save a handed-over order');
+ await p.reload();await p.waitForTimeout(3000);
+ const v=await p.evaluate(()=>{const c=[...document.querySelectorAll('#pp1868-month .pp1870-card')].find(x=>/Pluss Klient/.test(x.textContent));return c?[...c.querySelectorAll('.pp1870-plus,.pp1870-minus')].map(x=>x.classList.contains('pp1870-plus')?'+':'-').join(''):null;});
+ assert(v==='+-','Valmis · üle antud order: '+v);
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.66.0 — 2026-12-20 (Карточки: «+» перед «−», без строки Wolt, замена сыра/соуса компактно)
+Owner 20.12: «Сначала показываем + потом -»; по фото планшета: «вольт там лишний, выровняй все, надо что-то с заменой сыра и соуса придумать, выделить компактно».
+- Cards (new, in work, Valmis copies): the chip row is swap → «+ X» → «− X». Flex `order` only; DOM, texts and classes unchanged. New `assets/cards-v19660.css`, linked last in dashboard.php.
+- Cheese/sauce swap: no wide line of its own any more. `card-v1870.js` / `card-v1834.js` leave the chip in the topping row (box gets `pp19660-swap`), short labels «⇄ JUUST MOZZARELLA», «⇄ KASTE BBQ» (trailing «kaste» dropped), «+ KASTE X2» for extra sauce; one solid yellow chip as tall as the + / − chips.
+- «Wolt · kuller HH:MM · kliendil HH:MM» line on courier cards is hidden (CSS); `wolt-v1874.js` stays.
+- Footer: the sum and the pay chip start on one left edge (SULARAHA no longer pushes the sum right).
+- Valmis · üle antud cards (`valmis-v1868.js`): chips sorted + , − , other. Kitchen ticket (`print-v169.js`): «+» lines print before «−» lines.
+
 ## 19.65.0 — 2026-12-19 (Стабильность: замок на данные, журналы, тесты, CSS админки)
 Owner 19.12: «Сделай 10 новых пунктов что сделать еще проверяй как супер проф» → «Го» (all ten; the code part is here).
 - private_data: `pp_start()` writes `private_data/.htaccess` (Require all denied, Apache 2.2 + 2.4) once if it is missing, so the folder stays closed even without mod_rewrite. The root `.htaccess` deny list now also covers `.jsonl`.
