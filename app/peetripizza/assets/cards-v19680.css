@@ -1,0 +1,33 @@
+/* Peetri Pizza 19.68.0 — kitchen cards pack (owner 20.12 «Делаем все», 4 stays full text). See cards-v19680.js.
+ * 8× #ordersPage to beat million-v1956 / cards2-v19290 / cards-v19660. No animation. */
+
+/* 1 — the action row is sticky only on a card taller than the screen */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard:not(.pp19680-tall) .cardfoot.cardfoot.cardfoot{position:relative!important;bottom:auto!important;box-shadow:none!important}
+
+/* 2 — the sum is quieter (the kitchen needs it only for cash); KAART / MAKSTUD grey, SULARAHA stays bright yellow */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1835-sum>.price{font-size:20px!important;font-weight:800!important;line-height:1.15!important;color:#56655c!important;letter-spacing:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1835-sum:has(.pp1728-pay-cash)>.price{color:#16251d!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1728-pay:not(.pp1728-pay-cash){background:#f1f4f2!important;color:#56655c!important;border:1px solid #dfe6e1!important;box-shadow:none!important}
+
+/* 3 — halves: ½ · name · + / − like the other toppings */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp19210-half[data-pp19680]{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp19210-half .pp19680-half-mark{display:inline-grid!important;place-items:center!important;min-width:26px!important;height:26px!important;border-radius:7px!important;background:#16251d!important;color:#fff!important;font-size:15px!important;font-weight:900!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp19210-half b{font-size:18px!important;font-weight:800!important;color:#16251d!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp19210-half :is(.pp19680-plus,.pp19680-minus){display:inline-flex!important;align-items:center!important;padding:2px 10px!important;border-radius:8px!important;font-size:15px!important;font-weight:800!important;letter-spacing:.03em!important;text-transform:uppercase!important;line-height:1.35!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp19210-half .pp19680-plus{border:1.5px solid #4caf6e!important;color:#17693a!important;background:#f1faf3!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp19210-half .pp19680-minus{border:1.5px solid #e0605a!important;color:#b3261e!important;background:#fdf0ef!important}
+
+/* 4 — size chip a bit wider so its labels can be read (full text stays: «Suur täistera», GLUTEENIVABA, JUUSTUÄÄR, SUUR) */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{grid-template-columns:40px 88px minmax(0,1fr)!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line .pp119-code.pp119-code{width:88px!important;min-width:88px!important;max-width:88px!important;box-sizing:border-box!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp119-code.pp119-code.pp1755-fit:not(.pp19250-gfcode)>b{font-size:14px!important;line-height:1.1!important;white-space:normal!important;text-align:center!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp119-code.pp119-code.pp19250-gfcode>i.pp19250-gf::after{font-size:12.5px!important;line-height:1.05!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp119-code.pp119-code.pp1836-has-rim>i.pp1836-rim{font-size:11.5px!important;letter-spacing:0!important;padding:2px 2px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp119-code.pp119-code>small{font-size:11.5px!important}
+
+/* 5 — no orange mark on the left of a changed pizza (the + / − chips already say it) */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line.product-line{box-shadow:none!important;border-left:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line.product-line::before{background:none!important;box-shadow:none!important}
+
+/* 6 — allergy strip on top of the card */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard>.pp19680-allergy{display:block!important;order:-5!important;margin:0 0 12px!important;padding:8px 14px!important;border-radius:10px!important;background:#c62828!important;color:#fff!important;font-size:18px!important;font-weight:900!important;letter-spacing:.04em!important;line-height:1.25!important;text-transform:uppercase!important}

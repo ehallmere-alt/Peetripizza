@@ -64,7 +64,7 @@ function html(details,kind){
   const sign={ILMA:'−',LISA:'+',VAHETUS:'⇄'};
   for(const k of ['ILMA','LISA']){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»
   const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>(sign[k]||k==='POOL')?v.map(x=>`<div class="mod sg"><b>${sign[k]||'½'}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
-  const nmTx=/^half\s*(and|&|n)\s*half$/i.test(String(p.name).trim())?'Pool ja pool':text(p.name); // v19.47 (12)
+  const nmTx=/^half\s*(and|&|n)\s*half$/i.test(String(p.name).trim())?'Pooleks':text(p.name); // v19.47 (12); v19.68 owner 20.12: «Pooleks», same word as the card
   const sub=p.food?p.codeTitle:''; // v19.47 (7): «SUUR · PANNI» repeats the SP chip; RULL/TASKU keep their size
   const simple=!p.code&&!mods&&!karp;
   return [!!(p.size||p.code)&&!p.food?1:p.code?2:0,simple?null:`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(nmTx)}</strong>${karp?`<i class="karp">${esc(karp)}</i>`:''}</div>${sub?`<small>${esc(sub)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`,q,nmTx];
@@ -93,7 +93,7 @@ function html(details,kind){
  const m=rawNum.match(/^(\d{6}-)(\d{1,5})$/);
  const num=m?`<small>${esc(m[1])}</small>${esc(m[2])}`:esc(rawNum||'—');
  const banner=kind==='copy'?'KOOPIA':kind==='retry'?'KORDUSPRINT':kind==='test'?'TESTPRINT':'';
- const allergy=(()=>{try{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' ; ')+' ; '+String(details.note||'')):[];return f.length?`<div class="allergy">ALLERGIA: ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
+ const allergy=(()=>{try{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' ; ')+' ; '+String(details.note||'')):[];const hard=f.some(x=>/^(allerg|аллерг|pähkl|maapähkl|орех|арахис|laktoos|lactose|piimavaba|munavaba|peanut|nut)/i.test(String(x)));return f.length?`<div class="allergy${hard?' hard':''}">ALLERGIA: ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
  // v18.32: items joined with ' ; ' so "Sibul: ilma" + next item "Garlic dip" no longer reads as allergy "ILMA GARLIC".
  // v18.32 owner: no "MAKSE" line on the receipt.
  // v18.84 (5): boxes are printed on each pizza line now; boxTx is kept only for other callers.
@@ -113,6 +113,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .due.pre{font-weight:900;margin-left:auto}
 .start{text-align:right;font-size:11px;font-weight:700;margin:1px 0 0}
 .allergy{margin:4px 0 0;padding:2px 4px;border:2px solid #000;font-size:12px;font-weight:900;text-transform:uppercase}
+.allergy.hard{background:#000;color:#fff;font-size:15px;padding:4px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sec{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:5px 0 0}
 .sec::before,.sec::after{content:"";flex:1;border-top:1.5px solid #000}
 .line{display:flex;gap:4px;padding:3px 0;border-bottom:1px solid #000}
