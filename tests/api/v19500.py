@@ -49,7 +49,7 @@ MF=PD+'/owner-memo-v19480.json'
 if os.path.exists(MF):os.remove(MF)
 c,h,_=req(o,'os/?v=punktid')
 check('Täna: Meelespea with the first reminder (Apple Pay)',c==200 and 'id="meelespea"' in h and 'Apple Pay ja Google Pay' in h and 'os-memo-v19480.css' in h,h[:300])
-check('Meelespea is outside the minute refresh',h.find('id="meelespea"')<h.find('id="pp18490-live"'))
+check('Meelespea is outside the live block, under it (v19.67: money and pizzerias first)',h.find('id="meelespea"')>h.find('id="pp18490-live"')>0 and h.find('id="meelespea"')>h.find('Uueneb iga minut ise'))
 t=csrf(h)
 c,_,l=req(o,'os/',{'csrf':t,'action':'memo-add','text':'Helista <b>Woltile</b>'})
 check('add -> back to Täna',c==303 and 'v=punktid&ok=memo' in l and l.endswith('#meelespea'),l)

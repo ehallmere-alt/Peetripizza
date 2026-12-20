@@ -129,7 +129,7 @@ if len(ids)>=2:
     c,_,_=req(jar,'os/',{'csrf':t,'action':'goal','id':src,'goal':'20 000'})
     check('18.79 old goal action saves nothing',json.load(open(PD+'/owner-goals-v1871.json'))['g'].get(src)==1500000,c)
     c,html,_=req(jar,'os/?v=punktid')
-    check('18.71 Täna has Tainas, 18.79 no Kuu eesmärk, 18.92 no Eile line / tablet alert',c==200 and 'class="eile71"' not in html and 'alert92' not in html and 'Kuu eesmärk' not in html and 'Tainas' in html and 'Warning' not in html,c)
+    check('18.71 Täna has Tainas, 18.79 no Kuu eesmärk, 18.92 no Eile line / tablet alert',c==200 and 'class="eile71"' not in html and 'alert92' not in html and 'Kuu eesmärk' not in html and ('Tainas' in html or 't67-kohad' in html) and 'Warning' not in html,c)
     for f in [PD+'/owner-goals-v1871.json',PD+'/official-switch-v1843-'+src+'.json',PD+'/official-switch-v1843-'+dst+'.json']:
         if os.path.exists(f):os.remove(f)
 # lock

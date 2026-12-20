@@ -91,7 +91,7 @@ png=subprocess.run(['php','-r','$i=imagecreatetruecolor(1800,1200);imagefill($i,
 tz=datetime.timezone(datetime.timedelta(hours=2));today=datetime.datetime.now(tz).date().isoformat()
 json.dump({'days':{today:{'n':8,'m':9000,'z':{'Pepperoni':5,'Kana Pesto':2,'Coca-Cola 0,5l':3}}}},open(PD+'/analytics-days-65.json','w'))
 c,html=req(o,'os/?v=retseptid')
-check('Retseptid: Frantsiis tab in the menu, empty list, add form, no Kinnitused yet',c==200 and 'Fatal' not in html and 'Warning' not in html and 'class="tab-frantsiis"' in html and 'Retsepte veel pole' in html and 'value="rc-add"' in html and 'id="kinnitus"' not in html,html[:300])
+check('Retseptid: Frantsiis sub-tab lit (v19.67: under Seaded), empty list, add form, no Kinnitused yet',c==200 and 'Fatal' not in html and 'Warning' not in html and '<a href="?v=frantsiis" aria-current="page">Frantsiis</a>' in html and 'Retsepte veel pole' in html and 'value="rc-add"' in html and 'id="kinnitus"' not in html,html[:300])
 dl=html.split('<datalist id="rc251-sug">')[1].split('</datalist>')[0] if '<datalist id="rc251-sug">' in html else ''
 check('Lisa: names of sold pizzas offered, drinks not','value="Pepperoni"' in dl and 'value="Kana Pesto"' in dl and 'Coca' not in dl,dl)
 t=csrf(html)

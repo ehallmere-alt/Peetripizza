@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.67.0 — 2026-12-20 (Robinsoni OS в порядке: меню из пяти)
+Owner 20.12: «Организуем админку», «чтоб не стыдно было» → пакет из 6 → «Все». New layer `auth/os-org-v19670.php` + `assets/os-org-v19670.css` (last stylesheet); the old blocks stay in `omanik.php` behind `$org67`.
+- (1) Menu of five: Täna · Aruanne · Pitseeriad · Kaebused · Seaded (a Juhataja: Frantsiis instead of Seaded). Tooted, Tainas and Tervis are sub-tabs of Pitseeriad, Frantsiis (Bränd, Retseptid, Menüü …) a sub-tab of Seaded. The phone row Tainas · Kaebused · Frantsiis and «Veel» are gone from the menu; every old link (`?v=tooted`, `?v=tervis`, `?v=veel`, `?v=brand` …) still opens and lights its group. New class names (`t67-*`), so the old «hide on the phone» rules do not touch the menu. Phone header 64 px (`--hd59`).
+- (2) Täna: money and pizzerias first, Meelespea under them. The «Veel» folds moved: «Pitseeriad kõrvuti» → Aruanne (Pitseeriad ranking), «Kuller ootab» → Aruanne → Veel aruandeid, «Köögile» → Seaded, «Lahtiolekuajad» → Pitseeriad.
+- (3) Aruanne: «See nädal ja eelmine» (a second, calendar-week comparison with other numbers) is not on Aruanne any more (stays on the pizzeria page); one line «▲▼ võrreldes eelmise 7 päevaga» next to the periods; the chart legend shows only names.
+- (4) Pitseeriad: Tahvel · Printer · Sait dots in every pizzeria row (same words as Tervis, on hover/screen reader), opening hours fold under the list.
+- (5) Computer ≥ 1100 px: Tooted and Tainas panels side by side, Tervis cards in a grid, Tootegrupid one full bar per group; no second «Kaebused» / «Tervis» title under the header.
+- (6) axe WCAG 2 AA: 0 violations on 9 views × 390 / 768 / 1440 (green ▲ numbers and links #16703f, grey notes #56655c, amber #875610, «Töötab» dot `role="img"`); all menu and sub-tab taps ≥ 44 px.
+- Tests: v1847, v19120, v19250, v19280, v19420, v19440, v19500, v19530, v19570, v19590 follow the new menu; browser test v19.67.
 ## 19.66.0 — 2026-12-20 (Карточки: «+» перед «−», без строки Wolt, замена сыра/соуса компактно)
 Owner 20.12: «Сначала показываем + потом -»; по фото планшета: «вольт там лишний, выровняй все, надо что-то с заменой сыра и соуса придумать, выделить компактно».
 - Cards (new, in work, Valmis copies): the chip row is swap → «+ X» → «− X». Flex `order` only; DOM, texts and classes unchanged. New `assets/cards-v19660.css`, linked last in dashboard.php.

@@ -60,11 +60,9 @@ o={};c,html=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','
 c,html=req(o,'os/?v=aruanne&p=7')
 check('Aruanne opens',c==200 and 'Fatal' not in html and 'Warning' not in html and 'Notice' not in html and 'Deprecated' not in html,html[:500])
 check('new stylesheet on Aruanne','os-week-v19420.css?v=19.42.0' in html)
-wk=html.split('id="nadal41"')[1].split('</section>')[0] if 'id="nadal41"' in html else ''
-check('(1) «See nädal ja eelmine» with 3 tiles, no «Keskmine tšekk» (removed in 19.17)','See nädal ja eelmine' in wk and wk.count('<li><span class="l41">')==3 and 'Keskmine tšekk' not in html and 'Pitsasid' in wk,wk[:600])
-check('(1) block stands before «Päevade tabel»',html.index('id="nadal41"')<html.index('Päevade tabel'))
-check('(2) bars E–P',wk.count('</li>',wk.index('class="wd41"'),wk.index('class="leg41"'))==7 and 'class="wk41s"' in wk and 'Eelmine nädal' in wk,wk[-900:])
-check('(3) one line per pizzeria with data, biggest first, opens the pizzeria',wk.count('<li><a href="?v=koht&amp;id=')==2 and wk.index('id=47')<wk.index('id=65') and 'Keila' not in wk,wk[-900:])
+# v19.67 owner 20.12 «Организуем админку»: Aruanne keeps one comparison (the previous period); the calendar-week block
+# lives on the pizzeria page only (checked in (6) below)
+check('(1) Aruanne: no second «See nädal ja eelmine» comparison, one «▲▼ võrreldes» line','id="nadal41"' not in html and 'class="vs67">▲▼ võrreldes eelmise 7 päevaga<' in html,'')
 pz=html.split('id="pitsad41"')[1].split('</section>')[0] if 'id="pitsad41"' in html else ''
 check('(4) «Pitsad pitseeriate kaupa»: a card per pizzeria that sold pizzas',pz.count('class="ppz41c"')==2 and 'Kolde Selver' in pz and 'Kose' in pz,pz[:600])
 check('(4) drinks are not pizzas','Coca-Cola' not in pz,pz)
@@ -78,6 +76,7 @@ check('(5) «Kogu aeg»: nothing to compare, no ▲▼',c==200 and pk!='' and 'p
 c,hp=req(o,'os/?v=koht&id=65')
 kw=hp.split('id="nadal41"')[1].split('</section>')[0] if 'id="nadal41"' in hp else ''
 check('(6) pizzeria page: week block without per-pizzeria lines',c==200 and 'Warning' not in hp and kw!='' and 'wk41p' not in kw and 'os-week-v19420.css' in hp,hp[:400])
+check('(1)(2) pizzeria page: 3 tiles, bars E–P (were on Aruanne before v19.67)',kw.count('<li><span class="l41">')==3 and 'Keskmine tšekk' not in kw and kw.count('</li>',kw.index('class="wd41"'),kw.index('class="leg41"'))==7 and 'Eelmine nädal' in kw,kw[:600])
 check('(6) pizzeria page: ▲▼ next to its pizzas','class="pz41 ' in hp.split('Populaarsemad pitsad · 7 päeva')[1].split('</section>')[0])
 check('no customer data on the pages',all('customerPhone' not in x and 'customerAddress' not in x for x in (html,hp)))
 check('CSP: no inline style',all(' style="' not in x.split('<body')[1] for x in (html,hp)))

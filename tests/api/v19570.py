@@ -52,7 +52,7 @@ check('(3) Boonused still there (inside the fold)','id="boonused410"' in fold)
 # (4) Pitseeriad: phone card labels, Tervis
 c,h=req(o,'os/?v=kohad')
 check('(4) Lülitid kõrvuti cells carry their label',c==200 and h.count('<td data-l="')>=2 and 'id="lulitid"' in h,'')
-check('(4) Tervis link kept','class="tv44" href="?v=tervis"' in h)
+check('(4) Tervis link kept (v19.67: sub-tab)','<a href="?v=tervis">Tervis</a>' in h)
 # 19.57.1 owner 19.12 «Seaded практически не видно»: Seaded / Seadmed rows show a chevron
 css=open(WEB+'/assets/os-million-v19570.css',encoding='utf-8').read()
 check('(19.57.1) chevron on Seaded, Seadmed and QR rows','details.set70>summary::after' in css and 'details.t93>summary::after' in css and 'details.qr70>summary::after' in css)

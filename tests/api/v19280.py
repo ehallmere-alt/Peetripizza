@@ -57,12 +57,13 @@ tz=datetime.timezone(datetime.timedelta(hours=2));today=datetime.datetime.now(tz
 d=lambda n:(today+datetime.timedelta(days=n)).isoformat()
 # (1) tab + hub
 c,html=req(o,'os/?v=frantsiis')
-nav=html.split('<nav class="tabs"')[1].split('</nav>')[0]
-check('tab «Frantsiis» instead of Bränd / Retseptid',c==200 and 'Fatal' not in html and 'Warning' not in html and 'class="tab-frantsiis"' in nav and 'tab-brand' not in nav and 'tab-retseptid' not in nav and 'aria-current' in nav.split('tab-frantsiis')[1][:40],nav[-600:])
+nav=html.split('<nav class="tabs')[1].split('</nav>')[0];sub=html.split('<nav class="sub67"')[1].split('</nav>')[0]
+# v19.67: Frantsiis is a sub-tab of Seaded (menu of five); Seaded lit, Frantsiis lit in the sub-tabs
+check('Frantsiis under Seaded, no Bränd / Retseptid tabs',c==200 and 'Fatal' not in html and 'Warning' not in html and 't67-pitseeriad" aria-current="page"' in nav and 'brand' not in nav and 'retseptid' not in nav and '<a href="?v=frantsiis" aria-current="page">Frantsiis</a>' in sub,nav[-600:])
 tiles=re.findall(r'<a href="([^"]+)" class="t-(\w+)">',html)
 check('hub: seven tiles (v19.45 + Menüü)',[k for _,k in tiles]==['brand','menuu','retseptid','koolitus','lepingud','partnerid','pakkumised'],tiles)
 check('owner: no «Sinu ülesanded»','Sinu ülesanded' not in html,'')
-c,html=req(o,'os/?v=brand');check('Bränd still opens, with «← Frantsiis», tab active','← Frantsiis' in html and 'class="bb99"' in html and 'aria-current' in html.split('tab-frantsiis')[1][:40],'')
+c,html=req(o,'os/?v=brand');check('Bränd still opens, with «← Frantsiis», sub-tab active','← Frantsiis' in html and 'class="bb99"' in html and '<a href="?v=frantsiis" aria-current="page">Frantsiis</a>' in html,'')
 c,html=req(o,'os/?v=veel');check('phone «Veel»: Frantsiis line, no Bränd line','href="?v=frantsiis"' in html and '<b>Bränd</b>' not in html,'')
 # (4) Partnerid
 c,html=req(o,'os/?v=fr&s=partnerid')
