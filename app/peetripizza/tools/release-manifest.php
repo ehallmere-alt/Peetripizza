@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.69.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.70.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => '724e2d85a542e29ffc56028e3e42aa9210b501bbc59117b7fae7b40b8b9c3835',
+    'CHANGELOG.md' => '26a61ea85882f9599c87d9ee7b9675867e96a8275d0f12536e21bc7fa7157bed',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -90,7 +90,7 @@ return [
     'assets/analytics-pro-v1795.js' => 'e301063dce17840b2b978c94696c42b3b5ff6f1f207d48ecdb474ecaaf02b6c4',
     'assets/app-a-v1767.js' => 'dd3e04416cace3fe10bae207bc7ca8a56dabe2861aa296965e2ec48180723a5b',
     'assets/app-b-v1767.js' => '3eed3e4a2ea07fe77badd61452a668a78d6642256ab9b17ab0de9bcea3e7bbbd',
-    'assets/app-core-v141.js' => '28a6e13ae05b76a58c95e7f95bda45b3de42e2a749a8466bb88e1e93eb061b1f',
+    'assets/app-core-v141.js' => '49cbde10b24ec1ebde2be3642ac12efb49ab276f43f22337748c7e610381cf97',
     'assets/app-v1748.css' => '94b47e78750f9e8b68ea4631b1031d70067a744fd8d45c3a02f341c93b232465',
     'assets/app-v1767.css' => 'b3e2725f7738834e343933f3acc2caf9b2b2aca5e3cc23a1f6b4f77df4756cdd',
     'assets/apple-touch-icon.png' => '6f0746de2064c0e0c6cdd4b085be4b292d839462f0f2d90e0aca37ca56b24d0a',
@@ -119,6 +119,8 @@ return [
     'assets/cards-v19250.css' => 'a7bf9aea17d220bbbd96f0186701d9cd6f17642cee6d74d5c707713c6443a374',
     'assets/cards-v19620.css' => 'd12a88caa2b830bb6dadaeed1000959083d155e52af28ea129eff7e9c5f6b9a5',
     'assets/cards-v19660.css' => '9846a6bbaa5138238e4eb879f2629313d1bd521442eedab99fcbc0bdb7b3e43c',
+    'assets/cards-v19680.css' => 'b2c6e2913ef6945495e56d15aa74db0dd54f68029bb891c42eb8934524abaaa4',
+    'assets/cards-v19680.js' => '4737a03701ec544be710893e3c672fa07ac6d22652822ddc7f891e8deb066775',
     'assets/cards2-v19290.css' => '4d7254040b21a85192bb3327b71b56692c0138552e7c319d1a1947eafa113697',
     'assets/check-v1749.css' => '8f0ef2788b75e4dc11d92b5223231415e5307757f156ff78cba45e81969a7633',
     'assets/check-v1749.js' => '2a71d25e904a281d58279bd0758451b94e70ebbb361bae260f534ed992ba2429',
@@ -466,7 +468,7 @@ return [
     'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
     'assets/print-hub-v1822.js' => '6c6ee78d09fbf855d8a8ce3e8afa0885c77054578cc8b6d8c361958976aa895b',
     'assets/print-monitor-v1714.js' => '89f922dd1f4e806b4226fb150df30f19f4b4b25f5468d967991390cae5e88e90',
-    'assets/print-v169.js' => '2ef262bae73050dd75e4a2df156991d82142baab9b7af91f199ef40fac515936',
+    'assets/print-v169.js' => '1346f5221a617a223e19f936a27312bc75ecada1cbf0a1a367738831867666bc',
     'assets/print-v1917.css' => '5d2a518794cb2b04a0c1ce449f060e8cfb42358a468c1d1d6b856659078b16e4',
     'assets/print-v1917.js' => 'f320eefca85415a34535d7085998e643378861772821d189640559f305bf63bf',
     'assets/print-wait-v19100.css' => '1a398a4b560e88a12b5c33e7fe454dc13f31540433304a945761c7e9ca57ac86',
@@ -615,7 +617,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '96790978ef8c0efd06309bfe2fe4ab5874f38ce77454f22b6dd449541ea8019e',
-    'dashboard.php' => '3e5827415d6695572a2eb5e14464bf64746b82122968e2e01ebb1b9e68bb3ba7',
+    'dashboard.php' => '44b9ff8e3710b8e8951ab3a2146e7f27ca1ec3540dc7a5ba9572db1386c170b5',
     'devices-v1795.php' => 'cf60b34f5e907812cbff61a65e9cbca2ee2ef7c03c1f990e3f3c9ceca7c5ba2b',
     'dough.php' => '4bbead1506b9243ebe60d14068b0874867839825ab024a5f81ff4afd44d6640f',
     'health-v1795.php' => '01610e75bbfc36bd05e09e858ddb2e18bae66f0620973a8a2c59ac11fbe29e54',

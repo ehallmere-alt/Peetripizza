@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.70.0 — 2026-12-20 (Карточки: пакет из шести)
+Owner 20.12: «Делаем все но 4 оставь пока полным текстом чтобы люди пока понимали» (cards pack of six from 19.12).
+- 1: the action row («sum · print · Alusta/Valmis», sticky since 19.56) sticks to the screen bottom only on a card taller than the screen (`pp19680-tall`). A half-visible short card no longer lays its button over its own pizzas.
+- 2: the sum is quieter (20 px, grey); KAART / MAKSTUD chips grey; with SULARAHA the sum stays dark and bigger (24 px), chip bright yellow.
+- 3: «Half and half» → «Pooleks» on the card and the ticket; each half is «½ · name · + X · − X» with the green / red chips.
+- 4: full text stays («Suur täistera», GLUTEENIVABA, JUUSTUÄÄR); the size chip is 88 px instead of 76 so the labels are readable (12–14 px).
+- 5: no orange mark on the left of a changed pizza.
+- 6: a real allergy in the customer note (allerg…, pähkl…, laktoos…, орех…) puts a solid red strip «⚠ ALLERGIA · PÄHKLID» on top of the card; on the ticket the ALLERGIA line is then black with white text. «ilma sibul» or gluten-free alone do not raise it (17.17 red marks stay).
+- Owner 20.12 «Rull тоже есть маленький и большой»: `pp1876Food` (app-core-v141.js) takes the roll / pocket / pasta size also from the site's «(small)» / «(large)» / «(medium)» → chip RULL with VÄIKE / SUUR / KESKMINE under it; the name no longer keeps «()». Same on the ticket and in Valmis · üle antud.
+- New `assets/cards-v19680.css/.js` (file names from the first number of this PR; 19.68/19.69 went to other PRs), linked last. `print-v169.js`: Pooleks, `allergy hard`. Display only; no requests, nothing goes to peetripizza.ee.
+
 ## 19.69.0 — 2026-12-20 (Звуки на кухне спокойнее)
 Owner 19.12: «добавим звуки, коллеги сказали раздражает» → пакет из 6 → 20.12 «Го все». Only sounds change; LIVE, cards, print untouched.
 - (1) New default tone «Pehme»: two soft mallet notes (G5–C6), once, under a second. New storage key `pp-sound-tone-v19680`, so every kitchen starts on it.
