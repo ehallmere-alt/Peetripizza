@@ -72,7 +72,7 @@ mm=re.search(r'Programmi failid</b><span>(?:(\d+) faili ei klapi|Kõik korras)',
 check('(5) release files: only the files setup.sh changed differ',mm and int(mm.group(1) or 0)==nb,(mm and mm.group(0),nb))
 check('no customer data, no red alarm','customerPhone' not in html and 'customerAddress' not in html and 'class="tv44p bad' not in html)
 c,h2,_=req(o,'os/?v=veel');check('Veel menu has Tervis','href="?v=tervis"' in h2)
-c,h3,_=req(o,'os/?v=kohad');check('Pitseeriad has the Tervis link','class="tv44" href="?v=tervis"' in h3)
+c,h3,_=req(o,'os/?v=kohad');check('Pitseeriad has the Tervis link (v19.67: sub-tab)','<a href="?v=tervis">Tervis</a>' in h3)
 c,t,hd=req(o,'os/',{'csrf':csrf(html),'action':'r70','id':'47','what':'test','back':'tervis'})
 check('Proovitšekk from Tervis comes back to Tervis',c==303 and hd.get('Location','').startswith('./?v=tervis&ok=r70test#t47'),(c,hd.get('Location')))
 c,t,hd=req(o,'os/',{'csrf':csrf(html),'action':'r70','id':'47','what':'reload'})

@@ -29,7 +29,7 @@ open(A+'/mode.txt','w').write('ok')
 subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_export(["hash"=>password_hash("omanik-test-123",PASSWORD_DEFAULT)],true).";");',OWNER],check=True)
 o={};c,html=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
 def panel():
-    c,html=req(o,'os/?v=punktid')
+    c,html=req(o,'os/?v=aruanne') # v19.67: «Kuller ootab» moved from Täna to Aruanne → Veel aruandeid
     return c,(html.split('id="kuller"')[1].split('</details>')[0] if 'id="kuller"' in html else None),html
 for f in glob.glob(PD+'/handed-*.json')+glob.glob(PD+'/pickup-*.json'):os.remove(f)
 c,p,html=panel()
@@ -50,7 +50,7 @@ h47={k(11):rec(100,12),k(12):rec(90,14)}
 open(PD+'/heartbeat-47.json','w').write('{}') # makes pizzeria 47 known to the OS
 json.dump(h65,open(PD+'/handed-65.json','w'));json.dump(p65,open(PD+'/pickup-65.json','w'));json.dump(h47,open(PD+'/handed-47.json','w'))
 c,p,html=panel()
-check('fold is there, closed, on Täna',c==200 and p is not None and '<details class="panel wide cmpwrap69 daystable fold81" id="kuller">' in html,c)
+check('fold is there, closed, in Aruanne',c==200 and p is not None and '<details class="panel wide cmpwrap69 daystable fold81" id="kuller">' in html,c)
 rows=re.findall(r'<tr><th>.*?</th><td data-l="Kulleri tellimusi">(\d+)&nbsp;tell\.</td><td data-l="Tavaliselt ootab"( class="w69")?>(\d+)&nbsp;min</td><td data-l="Üle 15 min">(\d+)&nbsp;üle&nbsp;15&nbsp;min</td></tr>',p or '')
 check('two pizzerias, both have rows',len(rows)==2,rows)
 r65=[r for r in rows if r[0]=='3'];r47=[r for r in rows if r[0]=='2']

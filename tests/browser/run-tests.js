@@ -1656,6 +1656,26 @@ await test('v19.59: Robinsoni OS header in one line — fits 360 px, 44 px taps,
   assert((w<=720)===(r.q!=='none'),w+': Tainas/Kaebused/Frantsiis row on the phone only');}
  await p.close();
 });
+await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the phone, Tervis line in a Pitseeriad row, nothing wider than the screen',async()=>{
+ const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-org-v19670.css');
+ const ico='<svg viewBox="0 0 24 24"></svg>';
+ await p.setContent('<meta charset="utf-8"><body class="os93 hd59 org67 v-kohad"><header class="band"><div class="in"><nav class="tabs tabs67">'
+  +['punktid|Täna','aruanne|Aruanne','kohad|Pitseeriad','kaebused|Kaebused <b class="n47">2</b>','pitseeriad|Seaded'].map(x=>{const [k,l]=x.split('|');return '<a class="t67 t67-'+k+'"'+(k==='kohad'?' aria-current="page"':'')+'>'+ico+'<span>'+l+'</span></a>'}).join('')
+  +'</nav></div></header><main class="in"><nav class="sub67"><a aria-current="page">Pitseeriad</a><a>Tooted</a><a>Tainas</a><a>Tervis</a></nav>'
+  +'<div class="k93grid r21"><details class="k93 k70 ok"><summary><h2>Kolde Selver</h2><ul class="hl67"><li class="ok"><i></i>Tahvel</li><li class="off"><i></i>Printer</li><li class="warn"><i></i>Sait</li></ul><span class="site70"><b class="lahti70">Lahti</b></span><span class="chev81"></span></summary></details></div></main>');
+ await p.addStyleTag({url:BASE+'assets/os-base-a-v19650.css'});await p.addStyleTag({url:BASE+'assets/os-base-b-v19650.css'});
+ await p.addStyleTag({url:BASE+'assets/os-kaebused-v19530.css'});await p.addStyleTag({url:BASE+'assets/os-tabs-v19540.css'});
+ await p.addStyleTag({url:BASE+'assets/os-head-v19590.css'});await p.addStyleTag({url:BASE+'assets/os-org-v19670.css'});
+ for(const w of [360,390,768,1440]){await p.setViewportSize({width:w,height:740});
+  const r=await p.evaluate(()=>({w:document.documentElement.scrollWidth,tabs:[...document.querySelectorAll('nav.tabs67 a')].filter(a=>getComputedStyle(a).display!=='none').length,
+   small:[...document.querySelectorAll('.sub67 a')].filter(a=>a.getBoundingClientRect().height<44).length,
+   subTop:new Set([...document.querySelectorAll('.sub67 a')].map(a=>Math.round(a.getBoundingClientRect().top))).size,
+   hl:getComputedStyle(document.querySelector('.hl67')).display,dot:getComputedStyle(document.querySelector('.hl67 li.ok i')).backgroundColor}));
+  assert(r.w<=w,w+': wider than the screen '+r.w);assert(r.tabs===5,w+': all five tabs, also Kaebused on the phone: '+r.tabs);
+  assert(!r.small,w+': sub-tab under 44 px');assert(r.subTop===1,w+': sub-tabs in one row');
+  assert(r.hl==='flex'&&r.dot==='rgb(30, 138, 85)',w+': Tervis line '+JSON.stringify(r));}
+ await p.close();
+});
 await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices the customer has, ×N, half slices, full pizza at 10+, rules when idle, nothing wider than the phone',async()=>{
  for(const vp of [{width:1180,height:700},{width:375,height:812}]){
   const p=await page(browser,{viewport:vp});let bal=2.5;
