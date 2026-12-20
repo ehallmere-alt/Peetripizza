@@ -276,7 +276,7 @@ $('pp145-settings-reset')?.addEventListener('click',()=>{prefs={text:'normal',de
 $('pp145-test-urgent')?.addEventListener('click',()=>window.PPSound?.preview('urgent'));
 let currentOrders=[],currentSource='DEMO';
 const identified=new Set(),urgentSignaled=new Set();
-let baselineReady=false,lastReminder=0;
+let baselineReady=false,lastReminder=0,repeats=0,wasPending=false;
 function pizzaName(raw){
  // Count only product names known to be pizzas; unknown products must not be mislabeled.
  const name=String(raw||'').replace(/\s*\((?:large|small)\).*/i,'').replace(/\s*[—–].*/,'').trim();
@@ -319,7 +319,7 @@ function checkAlerts(){
 }
 window.addEventListener('pp145:orders',e=>{
  const d=e.detail||{};const next=Array.isArray(d.orders)?d.orders:[];
- if(d.source!==currentSource){currentSource=d.source;identified.clear();urgentSignaled.clear();baselineReady=false;lastReminder=0;}
+ if(d.source!==currentSource){currentSource=d.source;identified.clear();urgentSignaled.clear();baselineReady=false;lastReminder=0;repeats=0;}
  currentOrders=next;
  const liveIDs=new Set(next.filter(o=>o.status==='new').map(o=>o.id));
  for(const id of [...identified])if(!liveIDs.has(id))identified.delete(id);
@@ -337,8 +337,13 @@ setInterval(()=>{
  const nowMs=Date.now();
  const pending=currentOrders.some(o=>o.status==='new'&&!(o.deadlineSource==='official'&&Number(o.deadline)-nowMs>=3600000));
  const night=!!document.getElementById('pp1718-night')&&!document.getElementById('pp1718-night').hidden;
- if(pending&&!night&&nowMs-lastReminder>=30000){lastReminder=nowMs;window.PPSound?.play('new')}
- else if(!pending)lastReminder=0;
+ // v19.68 owner «раздражает»: the arrival already rang; repeat after 1 min, then every 2 min, each quieter (70 %, then 50 %)
+ if(pending&&!night){
+  if(!wasPending){lastReminder=nowMs;repeats=0;}
+  else if(nowMs-lastReminder>=(repeats===0?60000:120000)){lastReminder=nowMs;window.PPSound?.play('new',repeats===0?.7:.5);repeats++;}
+ }
+ if(!pending){lastReminder=0;repeats=0;}
+ wasPending=pending&&!night;
 },15000);
 })();
 }).call(window);}catch(e){setTimeout(function(){throw e},0);}
@@ -1840,7 +1845,7 @@ try{(function(){
     c.classList.toggle('pp179-top',late||soon);
     const id=c.dataset.orderId;if(!id||!(late||soon))continue;
     const key=id+(late?':late':':soon');
-    if(!signalled.has(key)){signalled.add(key);if(late&&!document.hidden)play('urgent');} // 18.68 owner: no signal 5 min before (KIIRE), only orange; no pulse
+    if(!signalled.has(key)){signalled.add(key);if(false&&late&&!document.hidden)play('urgent');} // 19.68: no late sound (owner 11.12: lateness removed everywhere); 18.68 owner: no signal 5 min before (KIIRE), only orange; no pulse
    }}
   if(signalled.size>400)signalled=new Set([...signalled].slice(-200));save(URG_KEY,[...signalled]);
  }
@@ -1875,7 +1880,7 @@ try{(function(){
   const left=CLOSE-t.min;const urgent=left<=20;
   bar.className=urgent?'pp179-dough-urgent':'';
   bar.innerHTML='<div class="pp179-dough-box"><span class="pp179-dough-ico">🥖</span><div><strong>Telli tainas!</strong><small>Tellimine sulgub kell 15:05 · jäänud '+left+' min. Pärast seda ainult külmutatud tooted.</small></div><a class="pp179-dough-go" href="dough.php">Telli nüüd</a><button type="button" data-pp179="snooze">15 min pärast</button></div>';
-  if(bar.hidden){bar.hidden=false;play(urgent?'urgent':'new');}
+  if(bar.hidden){bar.hidden=false;play('dough');} // 19.68: own three-note dough sound (was 8 sharp beeps)
  }
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-pp179]');if(!b)return;if(b.dataset.pp179==='snooze'){save('pp179-dough-snooze',Date.now()+15*60000);bar.hidden=true;}});
  window.pp179DoughCheck=doughCheck;

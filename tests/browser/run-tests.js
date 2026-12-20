@@ -400,7 +400,7 @@ await test('v19.21: «Half and half» — each half is its own «½» chip on th
  await p.goto(url);await p.waitForTimeout(1200);
  await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const chips=await p.evaluate(()=>[...document.querySelectorAll('#ordersPage .ordercard .pp19210-half')].map(e=>e.textContent.trim()));
- assert(chips.length===2&&chips[0]==='½ Margherita + Jalapeño'&&chips[1]==='½ Pepperoni − Sibul','card halves '+JSON.stringify(chips));
+ assert(chips.length===2&&/^½\s*Margherita\s*\+ Jalapeño$/.test(chips[0])&&/^½\s*Pepperoni\s*− Sibul$/.test(chips[1]),'card halves '+JSON.stringify(chips)); // 19.68: ½ · name · + / − chips
  assert(await p.evaluate(()=>/^SÕ/.test(document.querySelector('#ordersPage .ordercard .pp177-code')?.textContent.trim()||'')),'size code lost');
  await p.waitForFunction(()=>window.PPPrint169,null,{timeout:8000});
  const t=await p.evaluate(h=>window.PPPrint169.html({id:'demo-h',number:'7',created:Date.now(),items:[[h,1]]}),HALF);
@@ -420,7 +420,7 @@ await test('v19.52: simpler ticket — Märkus first, merged lines, KASTMED/JOOG
  assert(/2×<\/b>[\s\S]{0,120}Margherita/.test(t)&&(t.match(/Margherita<\/strong>/g)||[]).length===1,'same pizza rows not merged');
  assert(at('>KASTMED<')>at('Kebabirull')&&at('>JOOGID<')>at('>KASTMED<')&&!/>LISAKS</.test(t)&&!/TELLIMUS/.test(t),'groups wrong');
  assert(/<b>⇄<\/b><span>kaste: bbq<\/span>/.test(t)&&!/VAHETUS/.test(t),'swap sign');
- assert(/Pool ja pool/.test(t)&&!/Half and half/.test(t),'half and half not Estonian');
+ assert(/Pooleks/.test(t)&&!/Half and half/.test(t),'half and half not Estonian'); // 19.68: «Pooleks» like the card
  assert(!/SUUR · PANNI|VÄIKE · ÕHUKE/.test(t),'size line still printed');
  assert(/class="total">5 pitsat · 3 kastet · 2 jooki · 1 muu</.test(t),'total line: '+(t.match(/class="total">[^<]*/)||['none'])[0]); // v19.60 (4)
  assert(/class="stub"><div class="sn">Mart Tamm<\/div><div class="st">KULLER · <small>261218-<\/small>14</.test(t)&&/class="st">KAASA · /.test(k),'tear-off'); // v19.60 (5)
@@ -796,7 +796,7 @@ await test('v17.17 allergy: "allergia", "ilma …" and gluteenivaba marked red o
  await p.waitForFunction(()=>window.__printed.length===1,null,{timeout:5000});
  const html=await p.evaluate(()=>window.__printed[0]);
  // 18.32 ticket wording: "ALLERGIA: pähkliallergia, ilma sibulata" (was "⚠ PÄHKLIALLERGIA")
- assert(/class="allergy"[^>]*>(?:⚠|ALLERGIA:)[^<]*pähkliallergia/i.test(html)&&/ilma sibulata/i.test(html),'ticket has no allergy line: '+(html.match(/class="allergy"[^<]*/)||['none'])[0]);
+ assert(/class="allergy[^"]*"[^>]*>(?:⚠|ALLERGIA:)[^<]*pähkliallergia/i.test(html)&&/ilma sibulata/i.test(html),'ticket has no allergy line: '+(html.match(/class="allergy"[^<]*/)||['none'])[0]);
  // a kept card (unchanged data) keeps its marks after the next poll
  await p.waitForTimeout(11000);
  assert(await p.evaluate(()=>document.querySelectorAll('#ordersPage mark.pp1717').length>=3),'marks lost after poll');
@@ -1236,7 +1236,7 @@ await test('v19.30: cards pack 2 — type stripe, note under the name, changed-p
  // v19.62 owner «что это на карточках за полосы лишние?»: the type stripe is off (the status frame stays)
  assert(r.stripeA==='none'&&r.stripeB==='none','type stripe still drawn: '+JSON.stringify(r));
  assert(r.noteFirst,'note is not above the products: '+JSON.stringify(r));
- assert(r.marks[0]===true&&r.marks[1]===false,'changed-pizza mark: '+JSON.stringify(r));
+ assert(r.marks[0]===false&&r.marks[1]===false,'changed-pizza mark must be gone (19.68 owner pack, 5): '+JSON.stringify(r));
  assert(r.addrOne===true,'address not one line: '+JSON.stringify(r));
  assert(r.paid<r.cash&&r.paid<=20,'paid sum not smaller: '+JSON.stringify(r));
  await p.setViewportSize({width:430,height:900});await p.waitForTimeout(600);
@@ -1728,6 +1728,38 @@ await test('v19.66: cards — swap chip first (JUUST/KASTE, compact), then «+ X
  assert(v==='+-','Valmis · üle antud order: '+v);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.70: cards pack — action row sticky only on a tall card, quieter sum, halves «Pooleks» with + / −, wider size chip, no orange mark, ALLERGIA strip and black ticket line',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:800}});await p.addInitScript(fakePrint);
+ const HALF='Half and half (large) — Põhi: thin; ½: Margherita + Jalapeño; ½: Pepperoni − Sibul';
+ const big=[];for(let i=0;i<9;i++)big.push(['Peetri (large) — Põhi: thin; Ilma: sibul; Lisandid: jalapeno, oliivid #'+i,1]);
+ const o1={...liveOrder(1,'new'),note:'Allergia: pähklid! Helista',items:[[HALF,1],['Hawaii (large) — Põhi: whole grain',1]]};
+ const o2={...liveOrder(2,'new'),items:big},o3={...liveOrder(3,'new'),note:'Palun ilma sibulata',items:[['Margherita (small) — Põhi: thin',1]]};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,o2,o3],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);await p.click('#shift-later').catch(()=>{});
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3000);
+ const r=await p.evaluate(()=>{const card=n=>[...document.querySelectorAll('#ordersPage .ordercard')].find(c=>c.getClientRects().length&&(c.dataset.orderId||'').endsWith(n));
+  const c1=card('1'),c2=card('2'),c3=card('3');const pos=c=>getComputedStyle(c.querySelector('.cardfoot')).position;
+  const half=[...c1.querySelectorAll('.pp19210-half')].map(h=>({mark:h.querySelector('.pp19680-half-mark')?.textContent,name:h.querySelector('b')?.textContent,plus:h.querySelector('.pp19680-plus')?.textContent||'',minus:h.querySelector('.pp19680-minus')?.textContent||''}));
+  const line=[...c2.querySelectorAll('.product-line')].find(l=>l.querySelector('.pp177-mods'));
+  return {tall1:c1.classList.contains('pp19680-tall'),pos1:pos(c1),tall2:c2.classList.contains('pp19680-tall'),pos2:pos(c2),
+   name:c1.querySelector('.pp177-name')?.textContent,half,code:c1.querySelector('.pp1755-fit')?.getBoundingClientRect().width,
+   price:parseFloat(getComputedStyle(c1.querySelector('.cardfoot .price')).fontSize),shadow:getComputedStyle(line).boxShadow,
+   strip:c1.querySelector(':scope>.pp19680-allergy')?.textContent||'',stripTop:c1.querySelector(':scope>.pp19680-allergy')?.getBoundingClientRect().top<c1.querySelector('.cardtop').getBoundingClientRect().top,
+   none3:!c3.querySelector('.pp19680-allergy')};});
+ assert(!r.tall1&&r.pos1==='relative'&&r.tall2&&r.pos2==='sticky','sticky rows: '+JSON.stringify(r));
+ assert(r.name==='Pooleks'&&r.half.length===2&&r.half[0].mark==='½'&&r.half[0].name==='Margherita'&&r.half[0].plus==='+ Jalapeño'&&r.half[1].minus==='− Sibul','halves: '+JSON.stringify(r.half));
+ assert(r.code>=86&&r.price<=21&&r.shadow==='none','chip/price/mark: '+JSON.stringify(r));
+ assert(/^⚠ ALLERGIA · PÄHKLID$/.test(r.strip)&&r.stripTop&&r.none3,'allergy strip: '+JSON.stringify(r));
+ await p.evaluate(o=>window.PPPrint169.printManual({id:o.id,number:o.number,created:Date.now(),note:o.note,items:o.items}),o1);
+ await p.waitForFunction(()=>window.__printed.length===1,null,{timeout:5000});
+ const html=await p.evaluate(()=>window.__printed[0]);
+ assert(/class="allergy hard"/.test(html)&&/Pooleks/.test(html),'ticket: no black ALLERGIA line / Pooleks');
+ const soft=await p.evaluate(o=>window.PPPrint169.html({id:o.id,number:o.number,created:Date.now(),note:o.note,items:o.items}),o3);
+ assert(/class="allergy"/.test(soft)&&!/allergy hard/.test(soft),'«ilma» alone must not be the black line');
+ const roll=await p.evaluate(()=>['Kebabirull kanaga (small)','Kebabirull veisega (large)','Kebabirull väike kanaga'].map(t=>window.PPOrderInfo.food(t)));
+ assert(roll[0].title==='VÄIKE'&&roll[0].name==='Kebabirull kanaga'&&roll[1].title==='SUUR'&&roll[1].name==='Kebabirull veisega'&&roll[2].name==='Kebabirull kanaga','roll size: '+JSON.stringify(roll)); // owner 20.12 «Rull тоже есть маленький и большой»
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v19.68: «Kodulehel KINNI» sits next to the dot and the clock, covers no header button; time bars are not animated (no layout every frame)',async()=>{
  for(const vp of [{width:1280,height:800},{width:1024,height:700}]){
   const p=await page(browser,{viewport:vp});
@@ -1749,6 +1781,30 @@ await test('v19.68: «Kodulehel KINNI» sits next to the dot and the clock, cove
  await p.goto(url);await p.waitForSelector('#pp1884-chip.bar');
  assert(await p.evaluate(()=>getComputedStyle(document.getElementById('pp1884-chip')).position==='fixed'),'phone: chip is not the bar under the header');
  await p.ctx.close();
+});
+await test('v19.69: calmer sounds — Seaded offers Pehme/Tavaline/Vali (Pehme default), «Korda heli» 1 and 2 min, tap-click switch; every event kind plays without square-wave beeps; Alusta/Valmis tap clicks',async()=>{
+ const p=await page(browser);
+ await p.addInitScript(()=>{localStorage.setItem('pp-sound-v1','true');const A=window.AudioContext;window.__osc=[];const o=A.prototype.createOscillator;A.prototype.createOscillator=function(){const n=o.call(this);window.__osc.push(n);return n}});
+ await p.goto(url);await late(p);
+ await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(400);await tab(p,'heli');
+ await p.click('#pp141-activate-sound');await p.waitForTimeout(1200);
+ const s=await p.evaluate(()=>({opts:[...document.querySelectorAll('#pp141-sound-tone option')].map(o=>o.value).join(','),tone:window.PPSound.diagnostics().tone,state:window.PPSound.diagnostics().state,
+  rep:document.getElementById('pp145-repeat-enabled').closest('label').textContent,tap:!!document.getElementById('pp19680-tap')?.checked}));
+ assert(s.opts==='pehme,tavaline,vali','tones: '+s.opts);assert(s.tone==='pehme','default tone '+s.tone);
+ assert(/1 ja 2 min/.test(s.rep)&&!/30/.test(s.rep),'repeat text: '+s.rep);assert(s.tap,'tap switch missing or off');
+ assert(await visible(p,'#pp19680-tap'),'tap switch not visible in Seaded → Heli');
+ if(s.state==='running'){
+  for(const k of ['new','alusta','dough','offline','urgent','tap']){
+   const r=await p.evaluate(k=>{window.__osc=[];const ok=window.PPSound.play(k,.5);return {ok,n:window.__osc.length,sq:window.__osc.filter(o=>o.type==='square').length}},k);
+   assert(r.ok&&r.n>0,k+' did not play: '+JSON.stringify(r));assert(r.sq===0,k+' uses square waves');
+  }
+ }
+ await p.evaluate(()=>document.querySelector('#drawer [data-page="orders"]')?.click());await p.waitForTimeout(600);
+ const c=await p.evaluate(()=>{const n=[];const old=window.PPSound.play;window.PPSound.play=k=>{n.push(k);return true};
+  const b=[...document.querySelectorAll('#ordersPage button')].find(b=>b.getClientRects().length&&/^\W*(Võta vastu|Valmis|Alusta)/i.test(b.textContent.trim()));
+  if(b)b.click();window.PPSound.play=old;return {found:!!b,n}});
+ assert(c.found,'no Alusta/Valmis button in the demo');assert(c.n.includes('tap'),'no tap click: '+c.n.join(','));
+ assert(!p.errors.length,p.errors.join(' | '));
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);

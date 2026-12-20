@@ -258,9 +258,11 @@ function pp1876Food(raw){
  if(/dip|kaste|sauce|cola|pepsi|vesi|water|mahl|juice|jook/i.test(main))return null;
  const code=/kebab\w*\s*-?\s*rull/i.test(main)?'RULL':/kebab\w*\s*-?\s*tasku/i.test(main)?'TASKU':/pasta/i.test(main)?'PASTA':null;
  if(!code)return null;
- const sz=main.match(/\b(suur|väike|vaike|large|small)\b/i);
- const title=sz?(/^(suur|large)$/i.test(sz[1])?'SUUR':'VÄIKE'):'';
- let name=sz?main.replace(sz[0],''):main; // the size is in the chip; the name stays as the site writes it
+ // v19.70 owner 20.12 «Rull тоже есть маленький и большой»: the site's size comes as «(small)» / «(large)» (live-normalize adds it
+ // in brackets) — the brackets go too, so the name is no longer «Kebabirull kanaga ()». medium = KESKMINE.
+ const sz=main.match(/\(?\s*\b(suur|väike|vaike|keskmine|large|small|medium)\b\s*\)?/i);
+ const title=sz?(/^(suur|large)$/i.test(sz[1])?'SUUR':/^(keskmine|medium)$/i.test(sz[1])?'KESKMINE':'VÄIKE'):'';
+ let name=sz?main.replace(sz[0],' '):main; // the size is in the chip; the name stays as the site writes it
  name=name.replace(/\s{2,}/g,' ').replace(/^[\s,–-]+|[\s,–-]+$/g,'')||main;
  return {code,title,name};
 }
