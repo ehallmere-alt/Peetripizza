@@ -24,13 +24,11 @@
    m.classList.add('pp1870-cheese');
    // owner 23:29 "juust не понятно что это, замену надо выделить, отделить": its own line above the toppings, "⇄ Juust → mozzarella"
    // owner 23:41: a bare "Cheese" with no cheese type says nothing to the cook — hide it
-   m.innerHTML='<i aria-hidden="true">⇄</i><small>JUUSTU VAHETUS</small>'+'<b>'+esc(val)+'</b>';
+   // 19.66 owner 20.12: «замену сыра и соуса выделить компактно» — short label JUUST, one yellow chip in the topping row (cards-v19660.css)
+   m.innerHTML='<i aria-hidden="true">⇄</i><small>JUUST</small>'+'<b>'+esc(val)+'</b>';
    m.title='Juust vahetatud: '+val;
-   const box=m.parentElement;if(!box)continue;
-   let row=box.parentElement.querySelector(':scope>.pp1870-swap');
-   if(!row){row=document.createElement('div');row.className='pp1870-swap';box.before(row);}
-   row.append(m);
-   if(!box.children.length)box.hidden=true;
+   // 19.66 owner 20.12: «выделить компактно» — the swap chip stays in the topping row (first, cards-v19660.css), no line of its own.
+   const box=m.parentElement;if(box)box.classList.add('pp19660-swap');
   }
  }
  // owner 23:30 "при выдаче нельзя телефон увидеть": phone on ready cards (from data-phone, already on the card; only the signed-in kitchen sees it)

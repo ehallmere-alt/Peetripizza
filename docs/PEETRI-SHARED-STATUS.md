@@ -6,8 +6,8 @@
 
 | Где | Версия | Чем подтверждено |
 | --- | --- | --- |
-| GitHub main | 19.65.0 | `<meta name="peetri-release">` (19.12.2026) |
-| GitHub Release / update-latest | v19.64.0 → v19.65.0 после мержа | собирает `ssh-patch.yml` сам |
+| GitHub main | 19.66.0 | `<meta name="peetri-release">` (20.12.2026, карточки: «+» перед «−», без строки Wolt, замена сыра/соуса компактно) |
+| GitHub Release / update-latest | v19.65.0 → v19.66.0 после мержа | собирает `ssh-patch.yml` сам |
 | Production (crestudio.ee) | не подтверждено | последнее подтверждение в истории — 18.59.0 (07.12.2026). Проверять в Seaded → Versioon или `api/version.php` |
 
 С 15.12 по 19.12 вышло 19.9–19.65 (кухня «на миллион», OS-шапка, Kaebused, чеки по фото POS-58, Boonused пиццей, точка вместо OFFLINE | LIVE). Подробно — CHANGELOG.md.
