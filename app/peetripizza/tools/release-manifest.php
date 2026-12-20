@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 19.68.0 file checksum map; do not include this file itself. */
+/** Auto-generated 19.70.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => '2d2d2ff7322abc650054777d116926ac8c93f5b7711052d8d80efdbc27875599',
+    'CHANGELOG.md' => '8d74d2c9ff79c654a40b78f3f93620f40e982f5ac71daa916b8cc7da799e3789',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -119,8 +119,8 @@ return [
     'assets/cards-v19250.css' => 'a7bf9aea17d220bbbd96f0186701d9cd6f17642cee6d74d5c707713c6443a374',
     'assets/cards-v19620.css' => 'd12a88caa2b830bb6dadaeed1000959083d155e52af28ea129eff7e9c5f6b9a5',
     'assets/cards-v19660.css' => '9846a6bbaa5138238e4eb879f2629313d1bd521442eedab99fcbc0bdb7b3e43c',
-    'assets/cards-v19680.css' => 'f856e7b2bfb260aaf2537dc3adf2a483ea69d26077f2d3ddc3d935503420efa3',
-    'assets/cards-v19680.js' => 'fb8546a090807a12ae126c43dc22fff899421a7569bf13cb64dac05f3165749a',
+    'assets/cards-v19680.css' => 'b2c6e2913ef6945495e56d15aa74db0dd54f68029bb891c42eb8934524abaaa4',
+    'assets/cards-v19680.js' => '4737a03701ec544be710893e3c672fa07ac6d22652822ddc7f891e8deb066775',
     'assets/cards2-v19290.css' => '4d7254040b21a85192bb3327b71b56692c0138552e7c319d1a1947eafa113697',
     'assets/check-v1749.css' => '8f0ef2788b75e4dc11d92b5223231415e5307757f156ff78cba45e81969a7633',
     'assets/check-v1749.js' => '2a71d25e904a281d58279bd0758451b94e70ebbb361bae260f534ed992ba2429',
@@ -615,7 +615,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '96790978ef8c0efd06309bfe2fe4ab5874f38ce77454f22b6dd449541ea8019e',
-    'dashboard.php' => 'e4b09fab6189b1cc88e1af9d84fa93a83efa09d5888b472c1d7ca5bfafb72a7b',
+    'dashboard.php' => '5cff744093a30885a2a4cdac9ddfe3a9a5bae33adb804e4692e95d55bbd9073e',
     'devices-v1795.php' => 'cf60b34f5e907812cbff61a65e9cbca2ee2ef7c03c1f990e3f3c9ceca7c5ba2b',
     'dough.php' => '4bbead1506b9243ebe60d14068b0874867839825ab024a5f81ff4afd44d6640f',
     'health-v1795.php' => '01610e75bbfc36bd05e09e858ddb2e18bae66f0620973a8a2c59ac11fbe29e54',

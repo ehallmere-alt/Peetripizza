@@ -1,4 +1,4 @@
-/* Peetri Pizza 19.68.0 — kitchen cards, owner 20.12 «Делаем все» (cards pack of six, 4 stays full text):
+/* Peetri Pizza 19.70.0 — kitchen cards, owner 20.12 «Делаем все» (cards pack of six, 4 stays full text):
  * 1) the action row («sum · print · Alusta/Valmis», million-v1956 sticky) sticks to the screen bottom ONLY on a card taller
  *    than the screen (class pp19680-tall). A half-visible short card no longer lays its button over its own pizzas.
  * 3) «Half and half» → «Pooleks»; each half «½ Margherita + jalapeño − sibul» becomes: ½ · name · green «+ X» · red «− X».
