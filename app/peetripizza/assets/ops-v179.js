@@ -46,7 +46,7 @@
     c.classList.toggle('pp179-top',late||soon);
     const id=c.dataset.orderId;if(!id||!(late||soon))continue;
     const key=id+(late?':late':':soon');
-    if(!signalled.has(key)){signalled.add(key);if(late&&!document.hidden)play('urgent');} // 18.68 owner: no signal 5 min before (KIIRE), only orange; no pulse
+    if(!signalled.has(key)){signalled.add(key);if(false&&late&&!document.hidden)play('urgent');} // 19.68: no late sound (owner 11.12: lateness removed everywhere); 18.68 owner: no signal 5 min before (KIIRE), only orange; no pulse
    }}
   if(signalled.size>400)signalled=new Set([...signalled].slice(-200));save(URG_KEY,[...signalled]);
  }
@@ -81,7 +81,7 @@
   const left=CLOSE-t.min;const urgent=left<=20;
   bar.className=urgent?'pp179-dough-urgent':'';
   bar.innerHTML='<div class="pp179-dough-box"><span class="pp179-dough-ico">🥖</span><div><strong>Telli tainas!</strong><small>Tellimine sulgub kell 15:05 · jäänud '+left+' min. Pärast seda ainult külmutatud tooted.</small></div><a class="pp179-dough-go" href="dough.php">Telli nüüd</a><button type="button" data-pp179="snooze">15 min pärast</button></div>';
-  if(bar.hidden){bar.hidden=false;play(urgent?'urgent':'new');}
+  if(bar.hidden){bar.hidden=false;play('dough');} // 19.68: own three-note dough sound (was 8 sharp beeps)
  }
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-pp179]');if(!b)return;if(b.dataset.pp179==='snooze'){save('pp179-dough-snooze',Date.now()+15*60000);bar.hidden=true;}});
  window.pp179DoughCheck=doughCheck;

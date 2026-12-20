@@ -43,7 +43,7 @@
  const ACK='pp1856-ack';
  let ack={};try{ack=JSON.parse(localStorage.getItem(ACK)||'{}')||{}}catch(_){ack={}}
  function saveAck(){try{const keep=Date.now()-2*86400000;for(const k in ack)if(ack[k]<keep)delete ack[k];localStorage.setItem(ACK,JSON.stringify(ack))}catch(_){}}
- let box=null,shownId='',lastSound=0;
+ let box=null,shownId='',lastSound=0,rings=0;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function show(o,now){
   if(!o){if(box&&!box.hidden){box.hidden=true;shownId='';}return;}
@@ -52,7 +52,7 @@
    box.innerHTML='<div class="pp1857-panel"><b class="pp1857-tag">ETTETELLIMUS</b><div class="pp1857-who"></div><div class="pp1857-when"></div><button type="button" class="pp1857-go">Alusta valmistamist</button></div>';
    document.body.append(box);
    box.querySelector('.pp1857-go').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
-    if(shownId){ack[shownId]=Date.now();saveAck();}box.hidden=true;shownId='';lastSound=0;setTimeout(()=>{try{tick()}catch(_){}},50);});
+    if(shownId){ack[shownId]=Date.now();saveAck();}box.hidden=true;shownId='';lastSound=0;rings=0;setTimeout(()=>{try{tick()}catch(_){}},50);});
   }
   const id=String(o.id);
   if(shownId!==id){
@@ -65,7 +65,8 @@
   }
   if(box.hidden)box.hidden=false;
   const night=!!document.getElementById('pp1718-night')&&!document.getElementById('pp1718-night').hidden;
-  if(!night&&now-lastSound>=30000){lastSound=now;try{window.PPSound?.play('new')}catch(_){}}
+  // v19.68 owner «раздражает»: own one-note sound; rings now, after 1 min, then every 2 min, quieter each time (was every 30 s)
+  if(!night&&(!lastSound||now-lastSound>=(rings<=1?60000:120000))){lastSound=now;try{window.PPSound?.play('alusta',rings===0?1:rings===1?.7:.5)}catch(_){}rings++;}
  }
  window.addEventListener('pp145:orders',()=>queueMicrotask(()=>{try{tick()}catch(_){}}));
  setInterval(()=>{try{tick()}catch(_){}},5000);setTimeout(()=>{try{tick()}catch(_){}},500);

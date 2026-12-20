@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.68.0 — 2026-12-20 (Звуки на кухне спокойнее)
+Owner 19.12: «добавим звуки, коллеги сказали раздражает» → пакет из 6 → 20.12 «Го все». Only sounds change; LIVE, cards, print untouched.
+- (1) New default tone «Pehme»: two soft mallet notes (G5–C6), once, under a second. New storage key `pp-sound-tone-v19680`, so every kitchen starts on it.
+- (2) No squashing compressor (−26 dB ×12 + gain 1.9 made every tone shrill and equally loud); a limiter above −3 dBFS only, so the volume slider is honest. Both audio contexts (`ctx`, `reliableCtx`) use `makeBus()`.
+- (3) Repeats calmer: «Korda heli» (off by default) rings 1 min and then every 2 min after the arrival, at 70 % then 50 % (was every 30 s at full); the arrival no longer rings twice. Ettetellimus «Alusta» rings at once, after 1 min, then every 2 min, quieter (was every 30 s, no switch).
+- (4) One sound per event: new order = tone; Alusta = one note (`play('alusta')`); dough reminder = three notes down (`play('dough')`, was 8 beeps at 2400 Hz); connection lost = two soft notes down; «kiire» (off by default) = soft four notes. No square waves except the optional «Vali». The late-order beep in ops-v179 is off (owner 11.12: lateness removed everywhere — it still rang 8 sharp beeps once per late order).
+- (5) Quiet click (`play('tap')`) on Võta vastu / Valmis / Üle antud / Alusta — `assets/sound-v19680.js`, window capture, switch «Klõps nupu vajutamisel» in Seaded → Heli (on by default, key `pp19680-tap`).
+- (6) Seaded → Heli: three tones Pehme / Tavaline / Vali instead of seven; «Korda heli» text says 1 and 2 min. Old tone ids stay valid in code.
+- `PPSound.play(kind, level)` — optional level 0–1. Bundles: sound-v141 → app-a, features-v145 + ops-v179 → app-b (same text, bundle-drift PASS).
 ## 19.67.0 — 2026-12-20 (Robinsoni OS в порядке: меню из пяти)
 Owner 20.12: «Организуем админку», «чтоб не стыдно было» → пакет из 6 → «Все». New layer `auth/os-org-v19670.php` + `assets/os-org-v19670.css` (last stylesheet); the old blocks stay in `omanik.php` behind `$org67`.
 - (1) Menu of five: Täna · Aruanne · Pitseeriad · Kaebused · Seaded (a Juhataja: Frantsiis instead of Seaded). Tooted, Tainas and Tervis are sub-tabs of Pitseeriad, Frantsiis (Bränd, Retseptid, Menüü …) a sub-tab of Seaded. The phone row Tainas · Kaebused · Frantsiis and «Veel» are gone from the menu; every old link (`?v=tooted`, `?v=tervis`, `?v=veel`, `?v=brand` …) still opens and lights its group. New class names (`t67-*`), so the old «hide on the phone» rules do not touch the menu. Phone header 64 px (`--hd59`).
