@@ -227,7 +227,7 @@ function pp19280_done_del(string $lid,int $idx,array $pids): bool {
 function pp19280_confirmed(string $doc,array $ids): int {
     $v=pp19250_version($doc);$rows=pp19250_rows($doc);$mgrs=pp1894_managers();$n=0;
     foreach($ids as $id){$id=(int)$id;
-        foreach($mgrs as $k=>$m){if($m['ids']&&!in_array($id,$m['ids'],true))continue;if(($rows[$k]['v']??'')===$v){$n++;break;}}}
+        foreach($mgrs as $k=>$m){if(!in_array($id,$m['ids'],true))continue;if(($rows[$k]['v']??'')===$v){$n++;break;}}}
     return $n;
 }
 function pp19280_mine_ok(string $doc,array $mgr): bool {return (pp19250_rows($doc)[(string)($mgr['key']??'')]['v']??'')===pp19250_version($doc);}

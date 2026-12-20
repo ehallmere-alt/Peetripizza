@@ -80,7 +80,7 @@ function pp19250_owner_box(array $ids,callable $nameOf,callable $chip,string $do
     foreach($ids as $id){
         $id=(int)$id;$has=false;$best=null;
         foreach($mgrs as $k=>$m){
-            if($m['ids']&&!in_array($id,$m['ids'],true))continue;
+            if(!in_array($id,$m['ids'],true))continue; // v19.71 (5): no pizzerias = none
             $has=true;$r=$rows[$k]??null;
             if($r&&$r['v']===$v&&(!$best||$r['at']<$best['at']))$best=$r+['name'=>$m['name']];
         }

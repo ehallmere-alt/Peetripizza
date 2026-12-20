@@ -10,6 +10,7 @@ declare(strict_types=1);
  * reads GET https://peetripizza.ee/api/orders with that login at most once a minute per pizzeria and writes the same
  * numbers the tablet would (auth/analytics-store-v1901.php, ratings, cancelled/payment). Same order id = one order.
  *
+ * v19.71: the kept login is encrypted with the vault key (outside the web folder).
  * ONLY READING. Nothing is sent to peetripizza.ee except that GET. No password is stored: when the site login expires
  * (401/403), the pizzeria waits until its tablet logs in again. Customer data is written exactly as the tablet does:
  * only a reviewer's first name (v18.95); phones and addresses never.
@@ -27,10 +28,14 @@ function pp1901_dir(): string {
 function pp1901_file(int $id): string {return pp1901_dir().'/'.$id.'.json';}
 function pp1901_read(int $id): array {
     $f=pp1901_file($id);if(!is_file($f)||@filesize($f)>8192)return [];
-    $j=json_decode((string)@file_get_contents($f),true);return is_array($j)?$j:[];
+    $j=json_decode((string)@file_get_contents($f),true);if(!is_array($j))return [];
+    // v19.71 (1): the site login is kept encrypted (auth/security-v19710.php); an old plain one still reads
+    if(is_string($j['t']??null)&&function_exists('pp19710_open')){$t=pp19710_open($j['t']);if($t==='')unset($j['t']);else $j['t']=$t;}
+    return $j;
 }
 function pp1901_write(int $id,array $rec): void {
     $f=pp1901_file($id);$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
+    if(is_string($rec['t']??null)&&function_exists('pp19710_seal'))$rec['t']=pp19710_seal($rec['t']); // v19.71 (1)
     if(@file_put_contents($tmp,json_encode($rec),LOCK_EX)===false){@unlink($tmp);return;}
     @chmod($tmp,0600);if(!@rename($tmp,$f))@unlink($tmp);
 }

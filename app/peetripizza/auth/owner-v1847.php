@@ -34,12 +34,15 @@ function pp1847_owner_hash(): ?string {
 }
 function pp1847_owner_ok(): bool {
     pp_start();
+    // v19.71 (3): «Logi kõik seadmed välja» ends every owner session that started before it
+    if(function_exists('pp19710_os_session_ok')&&!pp19710_os_session_ok())unset($_SESSION['pp_owner_at'],$_SESSION['pp19710_os']);
     $t=(int)($_SESSION['pp_owner_at']??0);
     if($t<1||time()-$t>PP1847_OWNER_IDLE){
         unset($_SESSION['pp_owner_at']);
         // v18.49: the owner's own phone stays unlocked for 30 days (sliding) when "Jäta see seade meelde" was ticked.
         if(!pp18490_owner_device_ok())return false;
         session_regenerate_id(true);
+        if(function_exists('pp19710_os_session_mark'))pp19710_os_session_mark();
     }
     $_SESSION['pp_owner_at']=time();
     return true;
@@ -49,6 +52,7 @@ function pp1847_owner_login(string $password,bool $remember=false): bool {
     if($h===null||$password===''||strlen($password)>256||!password_verify($password,$h))return false;
     session_regenerate_id(true);
     $_SESSION['pp_owner_at']=time();
+    if(function_exists('pp19710_os_session_mark'))pp19710_os_session_mark(); // v19.71 (3)
     if($remember)pp18490_owner_device_add();
     return true;
 }

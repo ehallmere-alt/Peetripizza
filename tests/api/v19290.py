@@ -123,7 +123,8 @@ sec=html.split('id="sms"')[1].split('</section>')[0] if 'id="sms"' in html else 
 check('OS SMS section: See kuu 5 SMS, link + price fields','See kuu' in sec and '5 SMS' in sec and 'name="link"' in sec and 'name="price"' in sec and 'Fatal' not in html and 'Warning' not in html,sec[:600])
 c,_,hd=req(o,'os/',{'csrf':csrf(html),'action':'sms-save','sms_user':'api-user','sender':'PeetriPizza','accept':'1','ready':'1','link':'1','price':'0,05','test_phone':''})
 check('save price 0,05',c==303 and json.load(open(A+'/web/d1/peetri_notify_auth.json'))['price']=='0.05',(c,hd.get('Location')))
-check('password kept when the field is empty',json.load(open(A+'/web/d1/peetri_notify_auth.json'))['sms_pass']=='pw','')
+sp=json.load(open(A+'/web/d1/peetri_notify_auth.json'))['sms_pass'] # v19.71: kept encrypted
+check('password kept when the field is empty (encrypted on disk)',sp.startswith('pv1:') and subprocess.run(['php',A+'/vault-worker.php',A+'/web/d1/d2/peetripizza/auth/bootstrap.php','open'],input=sp,capture_output=True,text=True).stdout=='pw',sp[:20])
 c,html,_=req(o,'os/?v=pitseeriad');sec=html.split('id="sms"')[1].split('</section>')[0]
 check('OS: 5 SMS · umbes 0,25 €','umbes 0,25 €' in sec,re.findall(r'See kuu.{0,120}',sec))
 c,_,_=req(o,'os/',{'csrf':csrf(html),'action':'sms-save','sms_user':'api-user','sender':'','link':'','price':'abc','test_phone':''})

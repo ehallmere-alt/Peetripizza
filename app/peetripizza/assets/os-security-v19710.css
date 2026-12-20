@@ -1,0 +1,15 @@
+/* Peetri Pizza v19.71 — security pack: Seaded → Seadmed (logins) and Andmed (what we keep); Pitseeriad → Logi tahvlid välja. */
+.pp1861-owner .log71{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.pp1861-owner .log71 li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 0;border-bottom:1px solid #edf1ee}
+.pp1861-owner .log71 li b{font-weight:700}
+.pp1861-owner .log71 li small{color:#56655c}
+.pp1861-owner .log71 li.no b{color:#a3261b}
+.pp1861-owner .tbl71{overflow-x:auto;margin:0 0 14px}
+.pp1861-owner .d71{width:100%;border-collapse:collapse;font-size:14px}
+.pp1861-owner .d71 th,.pp1861-owner .d71 td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid #edf1ee}
+.pp1861-owner .d71 thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#56655c}
+.pp1861-owner .d71 tbody th{font-weight:700}
+.pp1861-owner .d71 tbody th small{display:block;font-weight:400;color:#56655c;margin-top:2px}
+.pp1861-owner .d71 td{white-space:nowrap}
+.pp1861-owner .k71{margin-top:10px}
+@media (max-width:640px){.pp1861-owner .d71 td{white-space:normal}}

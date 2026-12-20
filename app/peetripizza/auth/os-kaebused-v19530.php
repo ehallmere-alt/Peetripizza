@@ -13,7 +13,7 @@ declare(strict_types=1);
  *  6 A Juhataja sees and answers the complaints of his own pizzerias, the owner sees all; Aruanne «Kaebused».
  * Customer data (e-mail, name, letter text, photos) lives ONLY here: private_data/kaebused-v19530.json and
  * private_data/kaebused-v19530/ (photos). Not in journals, not on the kitchen tablet, not sent to peetripizza.ee.
- * Closed tickets are deleted after 365 days. Secrets (Google client, refresh token, Claude API key) live outside the
+ * Closed tickets are deleted after 180 days (v19.71, was 365); their photos when they close. Secrets (Google client, refresh token, Claude API key) live outside the
  * site folder (peetri_kaebused_auth.json) when the server allows it.
  * Sending to customers is behind its own switch «Vasta kliendile päriselt» (OFF by default): while it is off a reply
  * is kept as «Mustand». Examples («Näidis») never send anything.
@@ -25,7 +25,7 @@ const PP19530_CATS=['kulm'=>'Külm või vale temperatuur','vale'=>'Vale või puu
 const PP19530_LANGS=['et'=>'Eesti','en'=>'English','ru'=>'Русский'];
 const PP19530_TPL_NAMES=['vabandus'=>'Vabandus','tapsustus'=>'Küsi tellimuse numbrit','lahendatud'=>'Lahendatud'];
 const PP19530_CODE_KINDS=['pitsa'=>'Tasuta pitsa','soodus'=>'Soodustus'];
-const PP19530_KEEP_DAYS=365;
+const PP19530_KEEP_DAYS=180; // v19.71 (6): was 365
 const PP19530_MAX_TICKETS=3000;
 const PP19530_POLL_EVERY=60;
 const PP19530_AI_MODEL='claude-opus-5-5';
@@ -89,7 +89,7 @@ function pp19530_tx(callable $fn) {
     try{
         $all=pp19530_json_read(pp19530_file());$t=is_array($all['t']??null)?$all['t']:[];
         $out=$fn($t);
-        // keep: open tickets always, closed ones 365 days, at most 3000
+        // keep: open tickets always, closed ones PP19530_KEEP_DAYS (180) days, at most 3000
         $cut=time()-PP19530_KEEP_DAYS*86400;
         foreach($t as $k=>$r){if(!is_array($r)||(($r['st']??'')==='suletud'&&(int)($r['closed']??$r['at']??0)<$cut)){pp19530_photos_del((string)$k);unset($t[$k]);}}
         if(count($t)>PP19530_MAX_TICKETS){uasort($t,static fn($a,$b)=>(int)($a['at']??0)<=>(int)($b['at']??0));
@@ -440,7 +440,7 @@ function pp19530_post(bool $boss,array $scope,string $who): ?string {
             $st=(string)($_POST['st']??'');$cat=(string)($_POST['cat']??'');$pid=(int)($_POST['pid']??0);$ord=trim((string)($_POST['ord']??''));
             $okPid=$pid===0||isset(pp19530_names()[$pid]);if(!$boss&&!in_array($pid,$scope,true))$okPid=false; // a Juhataja keeps it in his own pizzerias
             pp19530_tx(static function(array &$T) use ($id,$st,$cat,$pid,$okPid,$ord): bool {$x=&$T[$id];
-                if(isset(PP19530_STATUS[$st])){if($st==='suletud'&&$x['st']!=='suletud')$x['closed']=time();$x['st']=$st;}
+                if(isset(PP19530_STATUS[$st])){if($st==='suletud'&&$x['st']!=='suletud'){$x['closed']=time();pp19530_photos_del((string)$id);foreach($x['msgs'] as &$m19710)$m19710['ph']=[];unset($m19710);} /* v19.71 (6): photos go when the complaint closes */ $x['st']=$st;}
                 if(isset(PP19530_CATS[$cat])||$cat==='')$x['cat']=$cat;
                 if($okPid)$x['pid']=$pid;
                 if($ord!==(string)$x['ord']){$want=pp19530_order_in(preg_match('/^\d+$/',$ord)?'#'.$ord:$ord);$o=pp19530_find_order($want,$x['pid']>0?[$x['pid']]:array_keys(pp19530_names()));

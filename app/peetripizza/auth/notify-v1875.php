@@ -29,12 +29,14 @@ function pp1875_settings(): array {
     $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
     $s=PP1875_DEFAULTS;
     if(is_array($j))foreach(PP1875_DEFAULTS as $k=>$v){if(isset($j[$k])&&gettype($j[$k])===gettype($v))$s[$k]=$j[$k];}
+    if($s['sms_pass']!==''&&function_exists('pp19710_open'))$s['sms_pass']=pp19710_open($s['sms_pass']); // v19.71 (1): kept encrypted
     return $s;
 }
 function pp1875_save_settings(array $s): bool {
     $f=pp1875_auth_file();$dir=dirname($f);
     if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $clean=PP1875_DEFAULTS;foreach(PP1875_DEFAULTS as $k=>$v){if(isset($s[$k])&&gettype($s[$k])===gettype($v))$clean[$k]=$s[$k];}
+    if($clean['sms_pass']!==''&&function_exists('pp19710_seal'))$clean['sms_pass']=pp19710_seal($clean['sms_pass']); // v19.71 (1)
     $json=json_encode($clean,JSON_UNESCAPED_UNICODE);
     if(!is_string($json))return false;
     $tmp=$f.'.'.bin2hex(random_bytes(6)).'.tmp';

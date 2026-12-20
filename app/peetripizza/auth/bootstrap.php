@@ -3,6 +3,7 @@ declare(strict_types=1);
 // v17.48: login lasts 14 days, or 2 days without any use (was 12 h / 1 h idle).
 const PP_SESSION_MAX=1209600;
 const PP_SESSION_IDLE=172800;
+require_once __DIR__.'/security-v19710.php'; // v19.71: vault, per-account limit, logins, tablets out, clean-up
 function pp_start(): void {
     if (session_status() === PHP_SESSION_ACTIVE) return;
     if (!headers_sent()) {
@@ -26,6 +27,8 @@ function pp_start(): void {
         ini_set('session.gc_maxlifetime', (string)PP_SESSION_MAX);
         session_set_cookie_params(['lifetime'=>PP_SESSION_MAX,'path'=>$os?'/peetripizza/os/':'/peetripizza/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
     }
+    // v19.71 (1): session files hold the peetripizza.ee and bonus logins -> written encrypted (old plain files still read)
+    if(!headers_sent())pp19710_session_handler();
     session_start();
 }
 function pp_credentials_file(): string {return dirname(__DIR__, 3) . '/peetri_staff_auth.php';}
@@ -42,6 +45,13 @@ function pp_authenticated(): bool {
     $now=time();
     if (($now - (int)($_SESSION['pp_last_seen'] ?? 0)) > PP_SESSION_IDLE || ($now - (int)($_SESSION['pp_logged_in'] ?? 0)) > PP_SESSION_MAX) {
         pp1990_log((int)($_SESSION['pp_pizzeria']['id'] ?? 0),'session_end');
+        unset($_SESSION['pp_staff'],$_SESSION['pp_pizzeria'],$_SESSION['pp_upstream_session'],$_SESSION['pp_bonus_session'],$_SESSION['pp_last_seen'],$_SESSION['pp_logged_in']);
+        return pp1846_restore();
+    }
+    // v19.71 (4): the owner pressed «Logi tahvlid välja» for this pizzeria after this tablet logged in
+    $pid=(int)($_SESSION['pp_pizzeria']['id']??0);$ep=$pid>0?pp19710_kitchen_epoch($pid):0;
+    if($ep>0&&(int)($_SESSION['pp_logged_in']??0)<$ep){
+        pp1990_log($pid,'owner_logout');
         unset($_SESSION['pp_staff'],$_SESSION['pp_pizzeria'],$_SESSION['pp_upstream_session'],$_SESSION['pp_bonus_session'],$_SESSION['pp_last_seen'],$_SESSION['pp_logged_in']);
         return pp1846_restore();
     }

@@ -45,7 +45,10 @@ c,html=req(k,'');c,_=req(k,'',{'csrf':csrf(html),'pizzeria_id':'65','password':'
 c,txt=req(k,'api/live.php')
 check('kitchen LIVE still works',c==200 and json.loads(txt)['ok'],(c,txt[:200]))
 f=FD+'/65.json'
-check('LIVE keeps the site login for OS',os.path.isfile(f) and json.load(open(f)).get('t')=='upstream-token-123456789',os.listdir(PD))
+# v19.71: kept encrypted with the vault key (outside the web folder); the app reads it back
+def vopen(v):return subprocess.run(['php',os.path.dirname(os.path.abspath(__file__))+'/vault-worker.php',WEB+'/auth/bootstrap.php','open'],input=v,capture_output=True,text=True).stdout
+kept=json.load(open(f)).get('t','') if os.path.isfile(f) else ''
+check('LIVE keeps the site login for OS (encrypted on disk)',kept.startswith('pv1:') and 'upstream-token' not in kept and vopen(kept)=='upstream-token-123456789',kept[:40])
 check('kept login file is 0600 and folder closed to the web',os.path.isfile(f) and stat.S_IMODE(os.stat(f).st_mode)==0o600 and os.path.isfile(FD+'/.htaccess'),'mode')
 # 2. tablet closed: no analytics yet -> the server reads the site and writes the same numbers
 for x in glob.glob(PD+'/analytics-65*')+glob.glob(PD+'/heartbeat-65.json'):os.remove(x)
