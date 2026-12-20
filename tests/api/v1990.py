@@ -19,7 +19,7 @@ def events():return [r[2] for r in json.load(open(LOG))] if os.path.exists(LOG) 
 def rec():
     f=glob.glob(PD+'/remember/*.json');return json.load(open(f[0])) if f else None
 def expire(jar):
-    sf=session_file(jar);s=open(sf).read();open(sf,'w').write(s.replace('upstream-token-123456789','upstream-token-EXPIRED00'))
+    rewrite(session_file(jar),'upstream-token-123456789','upstream-token-EXPIRED00')
 mode('ok')
 jar={};(c,_,_),_=login(jar,True)
 check('remembered login ok',c==303 and len(jar.get('PEETRI_REMEMBER',''))==43,(c,jar))
