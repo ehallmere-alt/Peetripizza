@@ -67,7 +67,7 @@
  async function state(){const j=await get('a=state');if(j&&j.ok){enabled=!!j.enabled;connected=!!j.connected;}paintSwitch();paintConn();today();}
  // 18.99 #6: today's bonus total from our own counter (numbers only, no customer data)
  async function today(){const t=$('pp1899b-today');const j=await get('a=today');if(!j||!j.ok){t.hidden=true;return;}
-  const parts=[];if(j.earn)parts.push(j.earn+(j.earn===1?' klient':' klienti')+' · +'+j.slices+' lõiku');if(j.pizzas)parts.push(j.pizzas+' tasuta pitsa'+(j.pizzas>1?'t':''));
+  const parts=[];if(j.earn)parts.push(j.earn+(j.earn===1?' klient':' klienti')+' · +'+nf(j.slices)+' lõiku');if(j.pizzas)parts.push(j.pizzas+' tasuta pitsa'+(j.pizzas>1?'t':''));
   t.textContent=parts.length?'Täna: '+parts.join(' · '):'Täna boonuseid veel pole.';t.hidden=false;}
 
  $('pp1843b-login').addEventListener('submit',async e=>{e.preventDefault();const pw=$('pp1843b-pw').value;if(!pw)return;const j=await post({action:'login',password:pw});$('pp1843b-pw').value='';if(j&&j.ok){connected=true;paintConn();msg('');}else msg(why(j),true);});
@@ -199,7 +199,7 @@
    const used=mode==='earn'?i.earned:i.spent;
    const b=el('button','pp1843b-inv'+(pick===i.number?' sel':'')+(used?' used':''));b.type='button';b.disabled=used;
    const top=el('div');top.append(el('b',null,'#'+i.number),el('span',null,hhmm(mode==='earn'?i.closed:i.opened)),el('span',null,money(i.total)));
-   if(mode==='earn')top.append(el('em',null,used?'juba lisatud':('+'+i.slices+' lõiku')));
+   if(mode==='earn')top.append(el('em',null,used?'juba lisatud':('+'+nf(i.slices)+' lõiku')));
    b.append(top,el('small',null,(i.rows||[]).map(r=>(r.qty?r.qty+'× ':'')+r.text).join(', ')));
    b.onclick=()=>{pick=i.number;armed=null;renderCustomer();};ul.append(b);
   }
@@ -209,7 +209,7 @@
    const minus=el('button',null,'−'),plus=el('button',null,'+'),n=el('b',null,count+' pitsa'+(count>1?'t':''));minus.type=plus.type='button';
    minus.disabled=count<=1;plus.disabled=count>=max;minus.onclick=()=>{count--;armed=null;renderCustomer();};plus.onclick=()=>{count++;armed=null;renderCustomer();};act.append(minus,n,plus);}
   const key=sel?mode+'|'+sel.number+'|'+count:'';
-  const label=!sel?(mode==='earn'?'Lisa lõigud':'Kasuta pitsasid'):(mode==='earn'?'Lisa '+sel.slices+' lõiku':'Kasuta '+count+' tasuta pitsa'+(count>1?'t':''));
+  const label=!sel?(mode==='earn'?'Lisa lõigud':'Kasuta pitsasid'):(mode==='earn'?'Lisa '+nf(sel.slices)+' lõiku':'Kasuta '+count+' tasuta pitsa'+(count>1?'t':''));
   // instead of a browser window: the second tap on the same button confirms (5 s), it says exactly what will happen
   const isArmed=armed===key&&key!=='';
   const go=el('button','pp1843b-go'+(isArmed?' pp1899b-armed':''),isArmed?('Kinnita: '+label.toLowerCase()+' · tšekk #'+sel.number):label);go.type='button';
@@ -220,7 +220,7 @@
    armed=null;clearTimeout(armT);busy=true;renderCustomer();
    const j=await post(mode==='earn'?{action:'earn',id:cust.id,invoice:sel.number}:{action:'spend',id:cust.id,invoice:sel.number,pizzas:count});
    busy=false;pick=null;
-   if(j&&j.ok){const done=mode==='earn'?'✓ '+sel.slices+' lõiku lisatud kliendile '+(cust.name||'')+'.':'✓ '+count+' tasuta pitsa'+(count>1?'t':'')+' kasutatud.';
+   if(j&&j.ok){const done=mode==='earn'?'✓ '+nf(sel.slices)+' lõiku lisatud kliendile '+(cust.name||'')+'.':'✓ '+count+' tasuta pitsa'+(count>1?'t':'')+' kasutatud.';
     hold=true;await openCustomer(cust.id,true);msg(done+' Järgmine klient 3 sekundi pärast…');today();
     clearTimeout(nextT);nextT=setTimeout(()=>{nextCustomer();msg('');},3000);} // 18.99 #3
    else{msg(why(j),true);renderCustomer();}

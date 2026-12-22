@@ -8,6 +8,7 @@ peetri_locations.php
 tests/api/web/
 tests/api/*.log
 tests/api/mode.txt
+tests/api/gw-v19720.json
 tests/api/pid.txt
 tests/api/closed.txt
 tests/**/*.png

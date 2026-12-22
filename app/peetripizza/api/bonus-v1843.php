@@ -37,12 +37,30 @@ function pp1899b_day_read(int $pid): array {
     $z=['date'=>pp1899b_today(),'earn'=>0,'slices'=>0,'spend'=>0,'pizzas'=>0];
     $f=pp1899b_day_file($pid);$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
     if(!is_array($j)||($j['date']??'')!==$z['date'])return $z;
-    foreach(['earn','slices','spend','pizzas'] as $k)$z[$k]=max(0,(int)($j[$k]??0));
+    foreach(['earn','slices','spend','pizzas'] as $k)$z[$k]=$k==='slices'?pp19720_half($j[$k]??0):max(0,(int)($j[$k]??0));
     return $z;
 }
-function pp1899b_day_add(int $pid,string $a,int $n): void {
+/** v19.72: slices can be halves (a small pizza = 0.5). Whole numbers stay int. */
+function pp19720_half(mixed $v): int|float {$v=is_numeric($v)?round(max(0,(float)$v),1):0;return $v==floor($v)?(int)$v:$v;}
+function pp19720_slices(mixed $rows): int|float {
+    $s=0.0;foreach(is_array($rows)?$rows:[] as $r)if(is_array($r)&&is_numeric($r['totalSlices']??null))$s+=(float)$r['totalSlices'];
+    return pp19720_half($s);
+}
+/**
+ * v19.72: the ledger stopped every bonus at 5000 operations. Entries older than 180 days go; if it is still nearly full, the
+ * oldest finished ones older than 30 days go too (the till lists only recent receipts, and the site marks used ones itself).
+ */
+function pp19720_ledger_trim(array $ops,?int $now=null): array {
+    $now??=time();$at=static fn($o):int=>is_array($o)?(strtotime((string)($o['at']??''))?:0):0;
+    $ops=array_filter($ops,static fn($o)=>$at($o)>$now-180*86400);
+    if(count($ops)<4500)return $ops;
+    uasort($ops,static fn($a,$b)=>$at($a)<=>$at($b));
+    foreach($ops as $k=>$o){if(count($ops)<=3500||$at($o)>$now-30*86400)break;if(($o['state']??'')==='complete')unset($ops[$k]);}
+    return $ops;
+}
+function pp1899b_day_add(int $pid,string $a,int|float $n): void {
     $d=pp1899b_day_read($pid);
-    if($a==='earn'){$d['earn']++;$d['slices']+=max(0,$n);}else{$d['spend']++;$d['pizzas']+=max(0,$n);}
+    if($a==='earn'){$d['earn']++;$d['slices']=pp19720_half($d['slices']+max(0,$n));}else{$d['spend']++;$d['pizzas']+=max(0,$n);}
     $f=pp1899b_day_file($pid);$tmp=$f.'.'.bin2hex(random_bytes(6)).'.tmp';
     if(@file_put_contents($tmp,json_encode($d),LOCK_EX)!==false&&@rename($tmp,$f))@chmod($f,0600);else @unlink($tmp);
     pp19410_days_put($pid,$d['date'],$d); // v19.41: the same numbers kept per day for Robinsoni OS → Aruanne → Boonused
@@ -126,8 +144,8 @@ if($a==='invoices'){
         $list=[];
         foreach((array_is_list($j)?$j:[]) as $inv){
             if(!is_array($inv)||!is_scalar($inv['number']??null))continue;
-            $rows=[];$slices=0;
-            foreach((is_array($inv['rows']??null)?$inv['rows']:[]) as $r){if(!is_array($r))continue;$n=is_numeric($r['totalSlices']??null)?(int)$r['totalSlices']:0;$slices+=$n;if(count($rows)<8)$rows[]=['text'=>pp1843b_str($r['description']??'',60),'qty'=>is_numeric($r['quantity']??null)?(float)$r['quantity']:0,'slices'=>$n];}
+            $rows=[];$slices=pp19720_slices($inv['rows']??null);
+            foreach((is_array($inv['rows']??null)?$inv['rows']:[]) as $r){if(!is_array($r))continue;$n=pp19720_half($r['totalSlices']??0);if(count($rows)<8)$rows[]=['text'=>pp1843b_str($r['description']??'',60),'qty'=>is_numeric($r['quantity']??null)?(float)$r['quantity']:0,'slices'=>$n];}
             $list[]=['number'=>(string)$inv['number'],'total'=>is_numeric($inv['total']??null)?(float)$inv['total']:null,
                 'opened'=>pp1843b_str($inv['timeOpened']??'',40),'closed'=>pp1843b_str($inv['timeClosed']??'',40),
                 'rows'=>$rows,'slices'=>$slices,'earned'=>!empty($inv['slicesEarnedBy']),'spent'=>!empty($inv['slicesSpentBy'])];
@@ -170,7 +188,7 @@ if($a==='earn'||$a==='spend'){
     if(!is_array($decoded)||!is_array($decoded['operations']??null)){
         flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'storage_invalid']);
     }
-    $operations=$decoded['operations'];
+    $operations=pp19720_ledger_trim($decoded['operations']);
     $opKey=hash('sha256',$pid."\\0".$a."\\0".$invoiceNumber);
     if(isset($operations[$opKey])){
         $state=(string)($operations[$opKey]['state']??'pending');
@@ -196,7 +214,7 @@ if($a==='earn'||$a==='spend'){
     if($c>=200&&$c<300&&!$e){
         $operations[$opKey]=['state'=>'complete','at'=>date(DATE_ATOM)];
         $saved=pp1843b_save_ledger($ledgerFile,$operations);
-        if($a==='earn'){$sl=0;foreach((is_array($matched['rows']??null)?$matched['rows']:[]) as $r){if(is_array($r)&&is_numeric($r['totalSlices']??null))$sl+=(int)$r['totalSlices'];}pp1899b_day_add($pid,'earn',$sl);}
+        if($a==='earn')pp1899b_day_add($pid,'earn',pp19720_slices($matched['rows']??null));
         else pp1899b_day_add($pid,'spend',(int)$body['pizzaCount']);
         flock($lock,LOCK_UN);fclose($lock);
         if(!$saved)pp1843b_reply(502,['ok'=>false,'error'=>'operation_result_unknown']);

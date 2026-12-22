@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.72.0 — 2026-12-22 (Шесть исправлений после полной проверки кода)
+Owner 22.12: «Проверь весь сайт на ошибки и код весь проверь» → «Чинить все шесть». No change in how the screens look.
+- (1) Retseptid and «remove examples» in Robinsoni OS: a random id of digits only became an int key and stopped the page (TypeError). ~2% per recipe.
+- (2) `api/kitchen-status.php` and `api/pickup.php` sent the whole history (up to 3000 / 2500 orders) to the tablet every 5 s. Now: changed in the last 3 days, or still in the site's order list (`live-index`). The files keep everything (`pp19720_recent()` in `api/tracking-store.php`). No live-index = everything, as before.
+- (3) Boonused: half slices (a small pizza = 0.5) are no longer cut to 0 in the receipt list, the day line, the day summary and OS → Aruanne → Boonused.
+- (4) The bonus ledger stopped every bonus at 5000 operations. Entries older than 180 days go; near the limit also finished ones older than 30 days.
+- (5) SMS (switch still OFF): «kinnitatud» only after peetripizza.ee accepted the order; «valmis» as before. The customer status page no longer fails when the status file is over 600 KB.
+- (6) `official-action-*.lock` files older than 2 days are removed by the daily clean-up; `tools/diag.php` reads the encrypted sessions of 19.71.
+- Tests: new `tests/api/v19720.py`.
+
 ## 19.71.0 — 2026-12-20 (Безопасность: шифрование, лимит перебора, выход везде, срок хранения)
 Owner 19.12: «Пройдись по безопасности … Там все данные клиентов», after the audit 20.12 «Го все» on the pack of 6. New `auth/security-v19710.php` (required from `auth/bootstrap.php`) + `assets/os-security-v19710.css`. Nothing new is sent to peetripizza.ee.
 - (1) Vault: AES-256-GCM, key file `peetri_vault.key` outside the web folder (fallback `private_data/vault-v19710.key` only if the hosting allows nothing above the site). Encrypted at rest: PHP session files (they hold the Peetri site token of each kitchen; own `SessionHandler`, old plain files still read), the kept site login of OS feed (`os-feed/<id>.json` `t`), the Messente password `sms_pass`. Values start with `pv1:`.

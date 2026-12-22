@@ -476,9 +476,12 @@ try {
     }
 
     // v18.75: tell the customer by SMS / e-mail (switch 'notify', OFF by default). Runs after the answer, never blocks.
-    if (in_array($action,['confirm','ready'],true)) {
+    // v19.72: «kinnitatud» only after the site really accepted the order (or sending is OFF and only our kitchen accepts);
+    // «valmis» at once: the food is ready in the kitchen whatever the site answers.
+    $pp19720_notify=static function() use($branchId,$action,$matched,$waitTime,$localId): void {
         try { require_once dirname(__DIR__).'/auth/notify-v1875.php'; pp1875_after_response($branchId,$action,$matched,is_int($waitTime)?$waitTime:null,is_string($localId)?$localId:null); } catch (Throwable $e75) {}
-    }
+    };
+    if ($action==='ready') $pp19720_notify();
 
     // v18.53: real write only when the 'status' switch is ON and the order is kaasa (takeaway).
     // Kuller Võta vastu needs a courier: v18.57 Wolt Drive (switch 'wolt'), otherwise the Peetri panel by hand.
@@ -519,6 +522,7 @@ try {
     }
 
     if (!$pp1853_live) {
+        if ($action==='confirm') $pp19720_notify();
         // PP1768_GATEWAY_AUDIT_V1
         // No order IDs, secure IDs or customer data.
         $log=dirname(__DIR__).
@@ -573,6 +577,7 @@ try {
             'retry_safe'=>false
         ]);
     }
+    if ($action==='confirm') $pp19720_notify(); // v19.72
 
     // Confirm the result with a fresh official GET.
     $fresh=officialGet68('orders',$token);

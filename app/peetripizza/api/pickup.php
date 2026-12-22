@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
+require_once __DIR__.'/tracking-store.php'; // v19.72: pp19720_recent
 pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -18,13 +19,13 @@ if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp154_pickup_reply(503,['ok'=>false,'e
 $file=$dir.'/pickup-'.$id.'.json';$lock=@fopen($dir.'/pickup-'.$id.'.lock','c');
 if(!$lock||!flock($lock,$method==='POST'?LOCK_EX:LOCK_SH))pp154_pickup_reply(503,['ok'=>false,'error'=>'lock_unavailable']);
 $records=[];if(is_file($file)){$decoded=json_decode((string)@file_get_contents($file),true);if(!is_array($decoded))pp154_pickup_reply(503,['ok'=>false,'error'=>'storage_corrupt']);$records=$decoded;}
-if($method==='GET')pp154_pickup_reply(200,['ok'=>true,'records'=>(object)$records,'scope'=>'local_server_only']);
+if($method==='GET')pp154_pickup_reply(200,['ok'=>true,'records'=>(object)pp19720_recent((int)$id,$records,'live:'),'scope'=>'local_server_only']);
 $payload=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($payload))pp154_pickup_reply(422,['ok'=>false,'error'=>'invalid_json']);
 $key=$payload['key']??null;$action=$payload['action']??null;$expected=$payload['expected_revision']??null;
 if(!is_string($key)||!preg_match('/^(?:live:live-[a-f0-9]{24}|demo:demo-[a-zA-Z0-9-]{1,80})$/D',$key)||!in_array($action,['handed','undo'],true)||!is_int($expected)||$expected<0)pp154_pickup_reply(422,['ok'=>false,'error'=>'invalid_input']);
 $old=is_array($records[$key]??null)?$records[$key]:[];$revision=(int)($old['revision']??0);
-if($revision!==$expected)pp154_pickup_reply(409,['ok'=>false,'error'=>'status_conflict','records'=>(object)$records]);
+if($revision!==$expected)pp154_pickup_reply(409,['ok'=>false,'error'=>'status_conflict','records'=>(object)pp19720_recent((int)$id,$records,'live:')]);
 $wasHanded=is_string($old['handed_at']??null)&&$old['handed_at']!=='';
 if(($action==='handed'&&$wasHanded)||($action==='undo'&&!$wasHanded))pp154_pickup_reply(422,['ok'=>false,'error'=>'invalid_transition']);
 $readyAt=null;
@@ -55,4 +56,4 @@ try {
    $state=['events'=>array_slice($entries,-350)];
  });
 } catch(Throwable $e) { /* Action already saved; no rollback when auxiliary audit fails. */ }
-pp154_pickup_reply(200,['ok'=>true,'records'=>(object)$records,'scope'=>'local_server_only']);
+pp154_pickup_reply(200,['ok'=>true,'records'=>(object)pp19720_recent((int)$id,$records,'live:'),'scope'=>'local_server_only']);

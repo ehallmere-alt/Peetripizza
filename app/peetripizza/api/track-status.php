@@ -23,8 +23,8 @@ try {
     $idx=pp155_locked($tenant,'live-index',false,static fn($d)=>$d);
     $official=$idx['orders'][$id]??null;
     if(!is_array($official))trackReply(404,['ok'=>false,'error'=>'not_found']);
-    $local=pp155_read_json(pp155_dir().'/internal-status-'.$tenant.'.json');
-    $pickup=pp155_read_json(pp155_dir().'/pickup-'.$tenant.'.json');
+    $local=pp155_read_json(pp155_dir().'/internal-status-'.$tenant.'.json',4000000);
+    $pickup=pp155_read_json(pp155_dir().'/pickup-'.$tenant.'.json',4000000);
     $own=is_array($local['records'][$id]??null)?$local['records'][$id]:[];
     $hand=is_array($pickup['live:'.$id]??null)?$pickup['live:'.$id]:[];
     $ranks=['new'=>0,'active'=>1,'done'=>2];

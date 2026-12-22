@@ -6,10 +6,10 @@ function pp155_dir(): string {
     if(!is_dir($dir) && !@mkdir($dir,0700,true)) throw new RuntimeException('storage_unavailable');
     return $dir;
 }
-function pp155_read_json(string $filename): array {
+function pp155_read_json(string $filename,int $max=600000): array {
     if(!is_file($filename)) return [];
     $s=@file_get_contents($filename);
-    if($s===false || strlen($s)>600000 || !is_array($v=json_decode($s,true))) throw new RuntimeException('storage_corrupt');
+    if($s===false || strlen($s)>$max || !is_array($v=json_decode($s,true))) throw new RuntimeException('storage_corrupt');
     return $v;
 }
 function pp155_locked(int $tenant,string $prefix,bool $write,callable $fn): mixed {
@@ -33,6 +33,24 @@ function pp155_locked(int $tenant,string $prefix,bool $write,callable $fn): mixe
         }
         return $result;
     } finally {flock($lock,LOCK_UN);fclose($lock);}
+}
+/**
+ * v19.72: what the kitchen tablet needs from a status / pickup file. Both files keep thousands of orders, and the tablet
+ * downloaded all of them every 5 s. Sent now: changed in the last 3 days, or still in the site's order list (live-index,
+ * seen in the last 24 h). The files themselves keep everything. No usable live-index -> everything, as before.
+ */
+function pp19720_recent(int $tenant,array $records,string $prefix=''): array {
+    if(count($records)<=200)return $records;
+    try{$idx=pp155_locked($tenant,'live-index',false,static fn($d)=>$d);}catch(Throwable $e){return $records;}
+    $seen=is_array($idx['orders']??null)?$idx['orders']:[];
+    if(!$seen)return $records;
+    $from=time()-3*86400;$n=strlen($prefix);
+    return array_filter($records,static function($r,$k)use($seen,$from,$prefix,$n):bool{
+        $k=(string)$k;
+        if(isset($seen[$n>0&&str_starts_with($k,$prefix)?substr($k,$n):$k]))return true;
+        $t=is_array($r)?strtotime((string)($r['changed_at']??$r['handed_at']??'')):false;
+        return $t===false||$t>=$from;
+    },ARRAY_FILTER_USE_BOTH);
 }
 function pp155_capture_live(int $tenant,array $orders): void {
     pp155_locked($tenant,'live-index',true,static function(array &$data)use($orders):void {
