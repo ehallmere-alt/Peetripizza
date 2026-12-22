@@ -644,8 +644,6 @@ return [
     'sw.js' => 'ba49289835cc3c2a8640b4ed42fc91c735a3160b2362709b082bbe24c1ba941a',
     't.php' => 'c253efdb92bb8d1440b5cf5a521e3ac670195ebe85273e4d67cbadae47e1e4af',
     'tools/.htaccess' => 'fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934',
-    'tools/__pycache__/bundle-drift.cpython-313.pyc' => 'a05a4839692b823a42c55123cc78b80dc092e90430dfe125a899b23e74e2134b',
-    'tools/__pycache__/source-audit.cpython-313.pyc' => 'cfab49528d5d490559dc4d5f0fd9780f81439a917004d86a308bb33b47f6b098',
     'tools/bundle-drift.py' => '75086bc9070137644cf838d9c8255078a126b831a9e157268e8b7aa269d8d9cc',
     'tools/deploy.sh' => '617f61846beff2346ea481b4212ce3b9d3ed5926dbbc4bfe4a40307da707ef95',
     'tools/diag.php' => '2241dbd8d9dac9cf90b4b9a936fd1778f88e1605265cb9f614bc3e28c9b7213a',
