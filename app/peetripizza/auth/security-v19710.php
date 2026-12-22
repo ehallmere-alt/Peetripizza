@@ -177,12 +177,14 @@ function pp19710_cleanup(bool $force=false): array {
     $pd=pp19710_pd();$mark=$pd.'/cleanup-v19710.json';$now=time();
     $last=json_decode((string)@file_get_contents($mark),true);
     if(!$force&&is_array($last)&&$now-(int)($last['at']??0)<86400)return (array)($last['n']??[]);
-    $n=['remember'=>0,'osfeed'=>0,'sessions'=>0,'backups'=>0,'tmp'=>0];
+    $n=['remember'=>0,'osfeed'=>0,'sessions'=>0,'backups'=>0,'tmp'=>0,'locks'=>0];
     foreach(glob($pd.'/remember/*.json')?:[] as $f){$r=json_decode((string)@file_get_contents($f),true);
         $used=is_array($r)?(int)($r['used']??0):0;if($now-max($used,(int)@filemtime($f))>PP19710_ORPHAN_DAYS*86400&&@unlink($f))$n['remember']++;}
     foreach(glob($pd.'/os-feed/*.json')?:[] as $f)if($now-(int)@filemtime($f)>PP19710_ORPHAN_DAYS*86400&&@unlink($f))$n['osfeed']++;
     $max=defined('PP_SESSION_MAX')?PP_SESSION_MAX:1209600;
     foreach(glob($pd.'/sessions/sess_*')?:[] as $f)if($now-(int)@filemtime($f)>$max&&@unlink($f))$n['sessions']++;
+    // v19.72: one empty lock file per order and nothing ever removed them
+    foreach(glob($pd.'/official-action-*.lock')?:[] as $f)if($now-(int)@filemtime($f)>2*86400&&@unlink($f))$n['locks']++;
     foreach(glob($pd.'/{,*/}*.tmp',GLOB_BRACE)?:[] as $f)if($now-(int)@filemtime($f)>86400&&@unlink($f))$n['tmp']++;
     // ~/peetri-backups: copies the update command made before each patch (code only). Only patch-* folders are touched.
     $root=dirname(__DIR__);

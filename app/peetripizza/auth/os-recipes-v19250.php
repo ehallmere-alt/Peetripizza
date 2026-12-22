@@ -168,7 +168,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest): strin
     }
     $o.='</ul>';
     // print: every recipe on its own page
-    $o.='<div class="rc251-printall">';foreach($list as $id=>$r)$o.=pp19251_card($id,$r,false,false);$o.='</div>';
+    $o.='<div class="rc251-printall">';foreach($list as $id=>$r)$o.=pp19251_card((string)$id,$r,false,false) /* v19.72: an id of digits only is an int key */;$o.='</div>';
     return $o.'</section>';
 }
 

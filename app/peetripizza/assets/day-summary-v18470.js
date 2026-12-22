@@ -70,7 +70,7 @@
    (s.orders?head('RAHA')+`<div class="big">${row('Käive',eur(s.amount_cents))}</div>`+row('Tellimusi',s.orders)+row('Keskmine tellimus',eur(s.avg_check_cents))+
    head('MIDA MÜÜDI')+row('Pitsasid kokku',s.pizzas)+sold+
    head('KUIDAS TELLITI')+row('Kaasa',s.k)+row('Kuller',s.d)+row('Kohapeal',s.h):'<div class="none">Täna tellimusi pole</div>')+
-   (s.bonus&&(s.bonus.earn||s.bonus.pizzas)?head('BOONUSED')+row('Kliente lõikudega',s.bonus.earn)+row('Lõike lisatud','+'+s.bonus.slices)+row('Tasuta pitsasid',s.bonus.pizzas):'')+
+   (s.bonus&&(s.bonus.earn||s.bonus.pizzas)?head('BOONUSED')+row('Kliente lõikudega',s.bonus.earn)+row('Lõike lisatud','+'+String(s.bonus.slices).replace('.',','))+row('Tasuta pitsasid',s.bonus.pizzas):'')+
    (s.orders?head('KÖÖK')+row('Valmimine keskmiselt',min(s.prep_avg)):'')+
    `</main></body></html>`; // v19.60 (6): no explanations and no «* * *» tail
  }

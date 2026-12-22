@@ -12,6 +12,7 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $root = dirname(__DIR__);
 $priv = $root . '/private_data';
+require_once $root . '/auth/security-v19710.php';
 $out = static function (string $s = ''): void { fwrite(STDOUT, $s . "\n"); };
 
 /* ---------- 1: JS errors ---------- */
@@ -43,7 +44,7 @@ $out('=== 2. LIVE tellimuse ehitus (ainult väljade nimed) ===');
 $token = null; $newest = 0;
 foreach (glob($priv . '/sessions/sess_*') ?: [] as $sf) {
     $mt = (int)@filemtime($sf); if ($mt <= $newest) continue;
-    $raw = (string)@file_get_contents($sf);
+    $raw = pp19710_open((string)@file_get_contents($sf)); // v19.72: sessions are encrypted since 19.71
     if (!preg_match('/pp_upstream_session\|s:(\d+):"/', $raw, $m, PREG_OFFSET_CAPTURE)) continue;
     $len = (int)$m[1][0]; $t = substr($raw, $m[0][1] + strlen($m[0][0]), $len);
     if (strlen($t) >= 12) { $token = $t; $newest = $mt; }

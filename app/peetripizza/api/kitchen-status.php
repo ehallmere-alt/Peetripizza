@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
+require_once __DIR__.'/tracking-store.php'; // v19.72: pp19720_recent
 pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -28,7 +29,7 @@ if(is_file($file)){
  if(!is_array($json)||!isset($json['records'])||!is_array($json['records'])) pp153_reply(503,['ok'=>false,'error'=>'storage_corrupt']);
  $state=['records'=>$json['records'],'events'=>is_array($json['events']??null)?$json['events']:[]];
 }
-if($method==='GET')pp153_reply(200,['ok'=>true,'records'=>(object)$state['records'],'scope'=>'internal_kitchen_only']);
+if($method==='GET')pp153_reply(200,['ok'=>true,'records'=>(object)pp19720_recent((int)$id,$state['records']),'scope'=>'internal_kitchen_only']);
 $payload=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($payload))pp153_reply(422,['ok'=>false,'error'=>'invalid_json']);
 $order=$payload['id']??null;$next=$payload['status']??null;$observed=$payload['official_status']??null;
@@ -39,7 +40,7 @@ if(!is_string($order)||!preg_match('/^live-[a-f0-9]{24}$/D',$order)||
  !is_int($expected)||$expected<0) pp153_reply(422,['ok'=>false,'error'=>'invalid_input']);
 $old=$state['records'][$order]??null;
 $revision=is_array($old)?(int)($old['revision']??0):0;
-if($revision!==$expected)pp153_reply(409,['ok'=>false,'error'=>'status_conflict','records'=>(object)$state['records']]);
+if($revision!==$expected)pp153_reply(409,['ok'=>false,'error'=>'status_conflict','records'=>(object)pp19720_recent((int)$id,$state['records'])]);
 $from=is_array($old)?($old['status']??$observed):$observed;
 $allow=['new'=>['active'],'active'=>['new','done'],'done'=>['active']];
 if(!in_array($next,$allow[$from]??[],true))pp153_reply(422,['ok'=>false,'error'=>'invalid_transition','current_status'=>$from]);
@@ -61,4 +62,4 @@ if($json===false)pp153_reply(503,['ok'=>false,'error'=>'encode_failed']);
 $tmp=$file.'.'.bin2hex(random_bytes(8)).'.tmp';
 if(file_put_contents($tmp,$json,LOCK_EX)===false||!rename($tmp,$file)){@unlink($tmp);error_log('[Peetri v16.8] Kitchen state save failed');pp153_reply(503,['ok'=>false,'error'=>'write_failed']);}
 @chmod($file,0600);
-pp153_reply(200,['ok'=>true,'record'=>$rec,'records'=>(object)$state['records'],'scope'=>'internal_kitchen_only']);
+pp153_reply(200,['ok'=>true,'record'=>$rec,'records'=>(object)pp19720_recent((int)$id,$state['records']),'scope'=>'internal_kitchen_only']);

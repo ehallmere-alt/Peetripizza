@@ -12,6 +12,20 @@ if($path==='/v1/omnimessage'&&($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
     $b=json_decode((string)file_get_contents('php://input'),true);$all=mock_read('sms-v19290.json');$all[]=$b;mock_write('sms-v19290.json',$all);
     mock_reply(201,['omnimessage_id'=>'m'.count($all),'to'=>$b['to']??'']);
 }
+// 19.72: orders of the status gateway and a receipt with half slices, only while tests/api/v19720.py runs (gw-v19720.json).
+if(is_file(__DIR__.'/gw-v19720.json')){
+    $gw=mock_read('gw-v19720.json');
+    if($path==='/api/pizzeria')mock_reply(200,['id'=>65,'name'=>'Kose']);
+    if($path==='/api/orders')mock_reply(200,['orders'=>$gw['orders']]);
+    if(preg_match('~^/api/orders/([a-z0-9-]+)/(confirmed|ready)$~',$path,$m)){
+        if($mode==='gw-refuse')mock_reply(422,['error'=>'refused']);
+        foreach($gw['orders'] as $i=>$o)if($o['secure_id']===$m[1])$gw['orders'][$i]['status']=$m[2];
+        mock_write('gw-v19720.json',$gw);mock_reply(200,['success'=>true]);
+    }
+    if($path==='/api/bonus/invoices/closed')mock_reply(200,[
+        ['number'=>'HALF-1','total'=>6,'timeClosed'=>'2026-12-01T10:10:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5]]],
+        ['number'=>'HALF-3','total'=>18,'timeClosed'=>'2026-12-01T10:20:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5],['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5],['description'=>'Suur','quantity'=>2,'totalSlices'=>2]]]]);
+}
 // 19.36: PUT missing toppings / simple products of the same mock pizzeria. mode «missing-ignored» = 200 but nothing kept (read-back test)
 if(in_array($path,['/api/missing-toppings','/api/missing-simple-products'],true)&&($_SERVER['REQUEST_METHOD']??'GET')==='PUT'&&is_file(__DIR__.'/pizzeria-v1970.json')){
     if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
