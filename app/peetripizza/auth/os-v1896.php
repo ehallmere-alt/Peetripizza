@@ -47,7 +47,8 @@ function pp1896_cum_svg(array $today,array $before,int $nowHour,string $beforeLa
     foreach($lab as [$c,$tx,$yy])$o.='<text class="lbl '.$c.'" x="'.($W-$r+8).'" y="'.round($yy,1).'">'.pp1861_e($tx).'</text>';
     $cx=round($x($endToday),1);$cy=round($y($aNow),1);
     $o.='<circle class="dot" cx="'.$cx.'" cy="'.$cy.'" r="5"/>';
-    if($endToday<$to)$o.='<text class="lbl now96" x="'.$cx.'" y="'.round(max($t+12,$cy-12),1).'" text-anchor="middle">'.$aNow.'</text>';
+    // 19.73: no room above the dot (it is at the top of the chart) -> the number goes left of the dot, not over it
+    if($endToday<$to)$o.=($cy-12<$t+12)?'<text class="lbl now96" x="'.round($cx-10,1).'" y="'.round($cy+4,1).'" text-anchor="end">'.$aNow.'</text>':'<text class="lbl now96" x="'.$cx.'" y="'.round($cy-12,1).'" text-anchor="middle">'.$aNow.'</text>';
     for($h=$from;$h<$to;$h++){$x0=round($x($h),1);$w=round($pw/max(1,$to-$from),1);
         $tip=sprintf('%02d–%02d',$h%24,($h+1)%24).': täna '.(int)($today[$h]??0).', '.$beforeLabel.' '.(int)($before[$h]??0);
         $o.='<rect class="hit" x="'.$x0.'" y="'.$t.'" width="'.$w.'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';}

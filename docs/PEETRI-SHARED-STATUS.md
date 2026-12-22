@@ -6,8 +6,8 @@
 
 | Где | Версия | Чем подтверждено |
 | --- | --- | --- |
-| GitHub main | 19.72.0 | `<meta name="peetri-release">` (22.12.2026, шесть исправлений после полной проверки: Retseptid, лёгкая синхронизация планшета, пол-куска и журнал бонусов, SMS после приёма, diag) |
-| GitHub Release / update-latest | v19.71.0 → v19.72.0 после мержа | собирает `ssh-patch.yml` сам |
+| GitHub main | 19.73.0 после мержа | `<meta name="peetri-release">` (22.12.2026, дизайн: один шрифт Inter на кухне, готовая карточка как все, без пустого блока, цифры в Robinsoni OS) |
+| GitHub Release / update-latest | v19.72.0 → v19.73.0 после мержа | собирает `ssh-patch.yml` сам |
 | Production (crestudio.ee) | не подтверждено | последнее подтверждение в истории — 18.59.0 (07.12.2026). Проверять в Seaded → Versioon или `api/version.php` |
 
 С 15.12 по 19.12 вышло 19.9–19.65 (кухня «на миллион», OS-шапка, Kaebused, чеки по фото POS-58, Boonused пиццей, точка вместо OFFLINE | LIVE). Подробно — CHANGELOG.md.

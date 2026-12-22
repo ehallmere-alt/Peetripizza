@@ -453,6 +453,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($hd59): // v19.59: header in one line (page name, pizzerias working, € today, bell, lock icon) ?><link rel="stylesheet" href="../assets/os-head-v19590.css?v=19.58.0"><?php endif; ?>
 <?php if($org67): // v19.67 owner 20.12 «Организуем админку»: menu of five, sub-tabs, order on Täna / Aruanne / Pitseeriad, full width on the computer ?><link rel="stylesheet" href="../assets/os-org-v19670.css?v=19.67.0"><?php endif; ?>
 <?php if($owner): // v19.71 security pack: logins, Andmed, Logi tahvlid välja ?><link rel="stylesheet" href="../assets/os-security-v19710.css?v=19.71.0"><?php endif; ?>
+<?php if($owner): // v19.73 owner 22.12 «по дизайну» 5: Aruanne tiles one look, no «€ täna» twice on Täna ?><link rel="stylesheet" href="../assets/os-design-v19730.css?v=19.73.0"><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">

@@ -1760,6 +1760,31 @@ await test('v19.70: cards pack — action row sticky only on a tall card, quiete
  assert(roll[0].title==='VÄIKE'&&roll[0].name==='Kebabirull kanaga'&&roll[1].title==='SUUR'&&roll[1].name==='Kebabirull veisega'&&roll[2].name==='Kebabirull kanaga','roll size: '+JSON.stringify(roll)); // owner 20.12 «Rull тоже есть маленький и большой»
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.73: design — one font (Inter99) and sizes from the scale on the order screen, ready copy like a card in work (small grey sum next to «Üle antud»), empty «Valmis · üle antud» is one line, no list heading under the phone tabs',async()=>{
+ const scale=[0,12,15,17,19,22,28,36];
+ const look=()=>{const fam=new Set(),odd=[];document.querySelectorAll('#ordersPage *').forEach(e=>{if(!e.getClientRects().length||![...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim()))return;const s=getComputedStyle(e);fam.add(s.fontFamily.split(',')[0]);
+   if(!e.closest('.pp1876-code,.pp1755-fit,.pp19250-gf'))odd.push(parseFloat(s.fontSize)+' '+e.className+' '+e.textContent.trim().slice(0,12));});return {fam:[...fam],odd}};
+ const p=await page(browser,{viewport:{width:1280,height:800}});await p.goto(url);await p.waitForTimeout(3500);
+ const a=await p.evaluate(look);
+ assert(a.fam.length===1&&a.fam[0]==='Inter99','fonts: '+a.fam.join(','));
+ const bad=a.odd.filter(x=>!scale.includes(parseFloat(x)));assert(!bad.length,'sizes off the scale: '+bad.slice(0,6).join(' | '));
+ assert(await p.evaluate(()=>document.fonts.check('16px Inter99')),'Inter99 not loaded');
+ const r=await p.evaluate(()=>{const c=document.querySelector('#pp1711-pickup article.pp112-done-card');if(!c)return null;const sum=c.querySelector('.pp1835-sum>strong'),b=c.querySelector('.pp154-handover');
+  const sr=sum.getBoundingClientRect(),br=b.getBoundingClientRect();const m=document.getElementById('pp1868-month');
+  return {fs:parseFloat(getComputedStyle(sum).fontSize),row:sr.right<=br.left&&sr.bottom>br.top&&sr.top<br.bottom,bh:br.height,pad:getComputedStyle(c).paddingTop,month:m?m.getBoundingClientRect().height:0,
+   empty:m?!m.querySelector('.pp1868-day:not(.pp1868-today)'):false}});
+ assert(r,'no ready copy in the OFFLINE examples');
+ assert(r.fs<=20&&r.row&&r.bh>=58&&r.pad==='22px','ready copy: '+JSON.stringify(r));
+ if(r.empty)assert(r.month<80,'empty Valmis · üle antud is '+r.month+' px high');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ const q=await page(browser,{viewport:{width:390,height:844},isMobile:true,hasTouch:true});await q.goto(url);await q.waitForTimeout(3500);
+ const m=await q.evaluate(()=>({head:[...document.querySelectorAll('#ordersPage .columns .section-head')].some(h=>h.getClientRects().length),tabs:!!document.querySelector('.pp109-mobile-tabs').getClientRects().length,
+  timer:[...document.querySelectorAll('#ordersPage .pp1728-due')].filter(d=>d.getClientRects().length).every(d=>d.scrollWidth<=d.clientWidth+1),
+  start:[...document.querySelectorAll('#ordersPage .cardfoot button.accept')].filter(b=>b.getClientRects().length).every(b=>b.scrollWidth<=b.clientWidth+1)}));
+ assert(m.tabs&&!m.head,'phone list heading: '+JSON.stringify(m));assert(m.timer&&m.start,'phone timer/Alusta overflow: '+JSON.stringify(m));
+ const b=await q.evaluate(look);assert(b.fam.length===1&&b.fam[0]==='Inter99','phone fonts: '+b.fam.join(','));
+ assert(!q.errors.length,q.errors.join(' | '));await q.ctx.close();
+});
 await test('v19.68: «Kodulehel KINNI» sits next to the dot and the clock, covers no header button; time bars are not animated (no layout every frame)',async()=>{
  for(const vp of [{width:1280,height:800},{width:1024,height:700}]){
   const p=await page(browser,{viewport:vp});

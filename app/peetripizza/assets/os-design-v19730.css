@@ -1,0 +1,16 @@
+/* 19.73 owner 22.12 «по дизайну» пункт 5: numbers in Robinsoni OS cleaner.
+   - Aruanne: the three top tiles look the same (Käive was a dark tile with its % in dark green on dark green).
+     Käive stays wider and its number bigger, colours and frame are the same as Tellimusi / Pitsasid.
+   - Täna: «900 € täna» is not repeated in the header, the big number is right under it. */
+html body.os93 .kpis92 .kpi.main{background:#fff!important;border:1px solid #e4ebe6!important;color:#13241b!important;
+ box-shadow:0 1px 2px rgba(10,40,25,.06),0 10px 28px -14px rgba(10,40,25,.2)!important}
+html body.os93 .kpis92 .kpi.main b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+ -webkit-text-fill-color:currentColor!important;color:#13241b!important}
+html body.os93 .kpis92 .kpi.main .k{color:#5b6b61!important}
+html body.os93 .kpis92 .kpi.main .dl.up{color:#16703f!important}
+html body.os93 .kpis92 .kpi.main .dl.down{color:#b3261e!important}
+html body.os93 .kpis92 .kpi.main .dl.flat{color:#5b6b61!important}
+/* the small wave under Käive goes: the day chart is right below, and on a white tile it read as a stripe over the % */
+html body.os93 .kpis92 .kpi.main .wave17{display:none!important}
+html body.os93 .kpis92 .kpi.main{padding:14px 14px 12px!important}
+html body.os93.v-punktid .band .h58-eur{display:none!important}
