@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.73.0 — 2026-12-22 (Дизайн: один шрифт, готовая карточка как все, без пустого, цифры OS)
+Owner 22.12: «А по дизайну что предложишь» → «1, 2, 4, 5» from the pack of six (3 chip colours and 6 KASTMED/JOOGID labels not taken). Main-screen layout and the green/blue/yellow frames unchanged. Nothing new is sent to peetripizza.ee.
+- (1) The ready copy in «Valmis · ootab» (`#pp1711-pickup`) looks like the cards in work: same padding and corners, sum small and grey (was 30 px) on the left next to «Üle antud», MAKSTUD like KAART, button 60 px like «Valmis».
+- (2) One font on the kitchen: Inter (`assets/os-v1900/inter-latin*.woff2`, the file Robinsoni OS already uses). Before, Manrope / DM Sans / Inter / system-ui were asked for and none is installed on the Android tablet or Windows, so parts were Roboto and parts Arial/Segoe. Text on the order screen from one scale 12 · 15 · 17 · 19 · 22 · 28 · 36 px (was ~20 sizes). Phone keeps its compact timer and «Alusta».
+- (4) Empty «Valmis · üle antud» (nothing handed over, no older days) is one line instead of a card with «0 tellimust · 0,00 €». Phone: no «Uued tellimused 1» heading under the tabs «Uued 1 / Valmistamisel 1».
+- (5) Robinsoni OS: Aruanne tiles Käive / Tellimusi / Pitsasid one look (Käive was dark with its % in dark green on dark green; the small wave goes, the day chart is below). Täna: «€ täna» not repeated in the header. The «now» number on the Täna chart goes left of the dot when the dot is at the top (it sat on the dot).
+- Files: `assets/design-v19730.css` (last in `dashboard.php`), `assets/os-design-v19730.css` (owner, own line in `omanik.php`), `auth/os-v1896.php`. Tests: browser `v19.73`, new `tests/api/v19730.py`.
+
 ## 19.72.0 — 2026-12-22 (Шесть исправлений после полной проверки кода)
 Owner 22.12: «Проверь весь сайт на ошибки и код весь проверь» → «Чинить все шесть». No change in how the screens look.
 - (1) Retseptid and «remove examples» in Robinsoni OS: a random id of digits only became an int key and stopped the page (TypeError). ~2% per recipe.
