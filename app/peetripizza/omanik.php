@@ -72,7 +72,7 @@ require_once __DIR__.'/auth/os-ready-v19430.php'; // v19.43: Frantsiisitasu note
 require_once __DIR__.'/auth/os-health-v19440.php'; // v19.44: Tervis — is everything working (read only)
 require_once __DIR__.'/auth/os-showcase-v19480.php'; // v19.48: Esitlus partnerile
 require_once __DIR__.'/auth/os-memo-v19480.php'; require_once __DIR__.'/auth/os-head-v19590.php'; require_once __DIR__.'/auth/os-org-v19670.php'; // v19.59: header in one line // v19.48: Meelespea — the owner's own reminders (Täna)
-require_once __DIR__.'/auth/os-kaebused-v19530.php'; // v19.53: Kaebused — complaints from Gmail, replies, codes, Aruanne
+require_once __DIR__.'/auth/os-kaebused-v19530.php'; require_once __DIR__.'/auth/os-tidy-v19740.php'; // v19.74: OS in order // v19.53: Kaebused — complaints from Gmail, replies, codes, Aruanne
 require_once __DIR__.'/auth/os-photo-v19360.php'; require_once __DIR__.'/auth/os-menu-v19450.php'; // v19.45: Menüü + «Pildista neid» // v19.36: «Pildista» on recipes, lessons and offers // v19.32: Frantsiisitasu, kuud, tootegrupid, lisandid, partneritele, pitseeria kuuaruanne // v19.28: Frantsiis (Koolitus, Lepingud, Partnerid, Pakkumised)
 $GLOBALS['pp19100_who']='omanik'; // every change made through the OS is the owner's (a Juhataja changes nothing)
 // v18.94: the platform has its own address; the old link (kitchen menu, phone icon, bookmarks) forwards there.
@@ -454,6 +454,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v19.67 owner 20.12 «Организуем админку»: menu of five, sub-tabs, order on Täna / Aruanne / Pitseeriad, full width on the computer ?><link rel="stylesheet" href="../assets/os-org-v19670.css?v=19.67.0"><?php endif; ?>
 <?php if($owner): // v19.71 security pack: logins, Andmed, Logi tahvlid välja ?><link rel="stylesheet" href="../assets/os-security-v19710.css?v=19.71.0"><?php endif; ?>
 <?php if($owner): // v19.73 owner 22.12 «по дизайну» 5: Aruanne tiles one look, no «€ täna» twice on Täna ?><link rel="stylesheet" href="../assets/os-design-v19730.css?v=19.73.0"><?php endif; ?>
+<?php if($org67): // v19.74 owner 23.12 «организуем все»: one look, simpler Täna rows, Tervis inside Pitseeriad ?><link rel="stylesheet" href="../assets/os-tidy-v19740.css?v=19.74.0"><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -785,7 +786,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   <section class="panel wide pz92">
    <header><h2><?= pp1895_ico('chart') ?><?= $aWeek?'Käive nädalate kaupa':'Käive päevade kaupa' ?></h2></header>
    <?php if($S['m']>0): ?>
-    <div class="chartwrap90"><?= pp1861_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81) ?></div>
+    <div class="chartwrap90"><?= pp1861_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81) ?><?= $org67?pp1861_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81,560,'tall74'):'' // v19.74 (5): taller copy for the phone (CSS shows one of the two) ?></div>
     <?php if(count($aSer)>1): // v19.57 (3): which colour is which pizzeria ?><ul class="leg90 leg570"><?php foreach($aTot as $k=>$v): if($v<=0)continue; ?><li class="<?= $k ?>"><i></i><?= $e($aNames[$k]) ?> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
     <p class="sum90"><span>keskmiselt <b><?= $e(pp1881_eur0((int)round($S['m']/max(1,$aDays)))) ?></b> päevas</span><?php if($aBest): $bd=new DateTimeImmutable($aBest.' 12:00',$tz); ?><span>parim <?= $aWeek?'nädal ':'' ?><b><?= $e(($aWeek?'':PP1861_WD[(int)$bd->format('N')].' ').$bd->format('j.n')) ?></b> <?= $e(pp1881_eur0($aBestV)) ?></span><?php endif; ?></p>
    <?php else: ?><p class="empty">Selles perioodis pole veel tellimusi.</p><?php endif; ?>
@@ -1256,7 +1257,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <span class="site70"><?php if($sr||$clk37): ?><?php if(($closedNow||$closeUntil)&&!($clk37&&!$clk37['open'])): ?><b class="kinni70">KINNI<?= $closeUntil?' kuni '.$e($hmT($closeUntil)):'' ?></b><?php elseif($clk37&&!$clk37['open']): ?><b class="off37"><?= $e(pp19390_text($clk37)) ?></b><?php else: ?><b class="lahti70"><?= $e($clk37?pp19390_text($clk37):'Lahti') ?></b><?php if($wNow): ?><small><?= (int)$wNow ?> min</small><?php endif; ?><?php endif; ?><?php endif; ?></span>
      <span class="chev81" aria-hidden="true"></span></summary>
     <div class="k70b">
-    <?php if($dv['tabs']&&$k['st']!=='ok'): ?>
+    <?= $org67?pp19740_health((int)$id,$pts[$id],$nowT):'' // v19.74 (2): Tervis inside the row ?>
+    <?php if(!$org67&&$dv['tabs']&&$k['st']!=='ok'): ?>
     <dl class="f93">
      <?php if($k['on']>0): ?><div><dt>Tahvleid võrgus</dt><dd><?= $k['on'] ?> / <?= count($dv['tabs']) ?></dd></div><?php endif; ?>
      <div><dt><?= $k['st']==='bad'?'Viimati võrgus':'Viimati nägi tellimusi' ?></dt><dd class="<?= $k['st']!=='bad'&&($dv['live_ago']===null||$dv['live_ago']>300)?'warn':'' ?>"><?= $e($dv['live_ago']===null?'—':$ago($dv['live_ago'])) ?></dd></div>
@@ -1346,7 +1348,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   </div>
   <?= $org67?pp19670_hours($ids,$nameOf,$brandChip,$nowT):'' // v19.67 (4): opening hours moved here from Täna ?>
   <?php // v19.39 (5): the tables for all pizzerias come after the pizzerias ?>
-  <?php if($boss&&$K93): // v19.10 (owner 16.12, 1 + 2): every switch of every pizzeria side by side, and who changed what
+  <?php if($boss&&$K93&&!$org67): // v19.74 (3): with the new menu this is Seaded → Lülitid. v19.10 (owner 16.12, 1 + 2): every switch of every pizzeria side by side, and who changed what
    $mu19=pp19100_read(null,40);$hm19=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('j.n H:i'); ?>
   <div class="t19100">
    <details class="lt19100" id="lulitid"><summary>Lülitid kõrvuti</summary>
@@ -1512,7 +1514,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    $sec19['seadmed']=['device','Seadmed',count($devs).' '.(count($devs)===1?'seade':'seadet').' meeles'];
    $log71=pp19710_login_rows(15);$bad71=count(array_filter($log71,static fn($r)=>empty($r['ok'])&&(int)($r['at']??0)>$now-86400)); // v19.71 (3)
    if($bad71)$sec19['seadmed'][2].=' · '.$bad71.' vale parool täna';
-   $sec19['andmed']=['lock','Andmed','mida hoiame ja kui kaua']; // v19.71 (6)
+   if($org67)$sec19['lulitid']=['switch','Lülitid',pp19740_switch_count(array_keys($conf))]; // v19.74 (3): was under the Pitseeriad list
+   $sec19['andmed']=['lock','Andmed',$org67?'server, näidised, mida hoiame':'mida hoiame ja kui kaua']; // v19.71 (6); v19.74 (2)(6)
    $head19=static fn(string $k,string $p):string=>'<header class="st19-head"><a class="st19-back" href="?v=pitseeriad" data-st19-back>‹ Seaded</a><span class="st19-ico">'.pp19190_ico($sec19[$k][0]).'</span><div><h2>'.$sec19[$k][1].'</h2><p>'.$p.'</p></div></header>'; ?>
   <div class="st19<?= $open19!==''?' has19':'' ?>" id="st19" data-open="<?= $e($open19) ?>">
    <nav class="st19-nav" aria-label="Seaded">
@@ -1666,6 +1669,12 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   </section>
 
   <?php // v19.71 (6): what we keep, where and for how long — also for showing to partners ?>
+  <?php if($org67): // v19.74 (3) ?>
+  <section class="panel wide st19-sec sw74<?= $open19==='lulitid'?' on':'' ?>" id="lulitid74">
+   <?= $head19('lulitid','Kõigi pitseeriate lülitid kõrvuti ja kes mida muutis. Pitseeria nimi avab selle seaded.') ?>
+   <?= pp19740_switches_html(array_keys($conf),static fn(int $i):string=>(string)($conf[$i]['name']??('Pitseeria '.$i)),$tz) ?>
+  </section>
+  <?php endif; ?>
   <section class="panel wide st19-sec<?= $open19==='andmed'?' on':'' ?>" id="andmed">
    <?= $head19('andmed','Mida Robinsoni OS ja köögi tahvlid serveris hoiavad ja millal see kustub.') ?>
    <div class="tbl71"><table class="d71">
@@ -1677,6 +1686,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <div><dt>Krüpteerimise võti</dt><dd><?= pp19710_key()===null?'puudub (server ei luba)':(pp19710_key_outside()?'väljaspool saidi kausta':'saidi privaatses kaustas (server ei luba kõrgemale)') ?></dd></div>
     <div><dt>Viimane koristus</dt><dd><?= is_array($cl71)&&(int)($cl71['at']??0)>0?$e((new DateTimeImmutable('@'.(int)$cl71['at']))->setTimezone($tz)->format('j.n H:i')):'—' ?></dd></div>
    </dl>
+   <?php if($org67): echo pp19740_server_html(); echo pp19740_demo_html(pp_csrf()); endif; // v19.74 (2) server lines from Tervis, (6) examples in one place ?>
   </section>
 
    </div>

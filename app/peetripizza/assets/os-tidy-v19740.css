@@ -1,0 +1,78 @@
+/* 19.74 owner 23.12 «Улучшим дизайн os, организуем все» — «Го все». Loaded last for the owner and Juhataja (body.org67).
+   Only overrides; the old layers stay. Colours: ok #1e8a55, warn #b7791f, off #c9d2cc, line #e4ebe6. */
+
+/* ---------- 1 Täna: a pizzeria row = name + dot, the problem, money ---------- */
+html body.os93.org67.v-punktid .points .point.r02 .rk02,
+html body.os93.org67.v-punktid .points .point.r02 .sp02,
+html body.os93.org67.v-punktid .points .point.r02>svg{display:none!important}
+html body.os93.org67.v-punktid .points .point.r02:not(.b-pappa) .nm .bl95{display:none!important}
+html body.os93.org67.v-punktid .points article.point.r02{grid-template-columns:minmax(0,1fr) auto 150px!important;column-gap:18px!important}
+html body.os93.org67.v-punktid .points article.point.r02>.nm{grid-column:1!important;grid-row:1!important}
+html body.os93.org67.v-punktid .points article.point.r02>.f90l{grid-column:2!important;grid-row:1!important}
+html body.os93.org67.v-punktid .points article.point.r02>.today{grid-column:3!important;grid-row:1!important}
+@media (max-width:760px){
+ html body.os93.org67.v-punktid .points article.point.r02{grid-template-columns:minmax(0,1fr) auto!important;column-gap:12px!important;row-gap:2px!important}
+ html body.os93.org67.v-punktid .points article.point.r02>.f90l{grid-column:1!important;grid-row:2!important}
+ html body.os93.org67.v-punktid .points article.point.r02>.today{grid-column:2!important;grid-row:1/span 2!important}
+}
+
+/* ---------- 2 Tervis lines inside an opened Pitseeriad row; server lines in Seaded → Andmed ---------- */
+html body.os93.org67 .k70b>.tv74{grid-column:1/-1}
+html body.os93.org67 .tv74{list-style:none;margin:0 0 14px;padding:0;border:1px solid #e4ebe6;border-radius:14px;background:#fff}
+html body.os93.org67 .tv74 li{display:grid;grid-template-columns:10px 110px minmax(0,1fr);align-items:baseline;gap:10px;padding:10px 14px;font-size:14px;line-height:1.35}
+html body.os93.org67 .tv74 li+li{border-top:1px solid #eef2ee}
+html body.os93.org67 .tv74 li i{width:9px;height:9px;border-radius:50%;background:#1e8a55;align-self:center}
+html body.os93.org67 .tv74 li.warn i{background:#b7791f}
+html body.os93.org67 .tv74 li.off i{background:#c9d2cc}
+html body.os93.org67 .tv74 li b{font-weight:700;color:#13241b}
+html body.os93.org67 .tv74 li span{color:#3d4f45;min-width:0}
+html body.os93.org67 .tv74 li.warn span{color:#7a4b00;font-weight:650}
+@media (max-width:520px){html body.os93.org67 .tv74 li{grid-template-columns:10px 84px minmax(0,1fr);padding:10px 12px}}
+html body.os93.org67 .h74{margin:22px 0 8px}
+html body.os93.org67 .muted74{margin:0 0 10px;color:#56655c;font-size:14px}
+
+/* ---------- 6 examples in one place: Seaded → Andmed ---------- */
+html body.os93.org67 .demo74{list-style:none;margin:0;padding:0;border:1px solid #e4ebe6;border-radius:14px;background:#fff}
+html body.os93.org67 .demo74 li{display:flex;align-items:center;gap:12px;padding:10px 14px}
+html body.os93.org67 .demo74 li+li{border-top:1px solid #eef2ee}
+html body.os93.org67 .demo74 li>span{flex:1;min-width:0;display:flex;flex-direction:column}
+html body.os93.org67 .demo74 li small{color:#56655c;font-size:13px}
+html body.os93.org67 .demo74 form{margin:0}
+html body.os93.org67 .demo74 button{min-height:44px;min-width:96px;padding:0 16px;border-radius:12px;border:1px solid #cfd9d2;background:#fff;color:#13241b;font:inherit;font-weight:700;cursor:pointer}
+/* the old buttons on the working pages are hidden (same forms are in Andmed) */
+html body.os93.org67 form.demo47,html body.os93.org67 form.fr280-demo{display:none!important}
+/* Kaebused with nothing yet: one line, no «0 lahti», no row of empty filters */
+html body.os93.org67 .kb47sum.empty74>p:not(.tools47){display:none!important}
+html body.os93.org67 .none74{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:16px 18px;background:#fff;border:1px solid #e4ebe6;border-radius:16px;font-size:16px;font-weight:700;color:#13241b}
+html body.os93.org67 .none74 i{width:10px;height:10px;border-radius:50%;background:#1e8a55;flex:none}
+
+/* ---------- 4 one look: white cards, one fold style, small dots ---------- */
+/* folds under the Pitseeriad list (Lahtiolekuajad) and in Seaded → Lülitid: white, like every other card */
+html body.os93.org67 details.aj67,
+html body.os93.org67 .t74 details.lt19100,
+html body.os93.org67 .t74 details.mu19100{background:#fff!important;border:1px solid #e4ebe6!important;border-radius:16px!important;box-shadow:none!important}
+html body.os93.org67 .t74 details{margin:0 0 12px;padding:0 14px}
+html body.os93.org67 .t74 details>summary{min-height:48px;padding:12px 0;box-sizing:border-box;font-weight:750;cursor:pointer}
+/* Tervis cards (?v=tervis still opens): no coloured stripe on the left, the dots say it */
+html body.os93.org67 .tv44p,html body.os93.org67 .tv44p.warn,html body.os93.org67 .tv44p.off{border-left:1px solid #e4ebe6!important}
+/* Kaebused filters: the same segmented control as the sub-tabs (was black pills) */
+html body.os93.org67 .f47{display:inline-flex!important;gap:2px!important;padding:4px!important;background:#dfe8e1;border-radius:14px;max-width:100%;box-sizing:border-box}
+html body.os93.org67 .f47 a{border:0!important;background:transparent!important;color:#3d4f45!important;border-radius:11px!important;min-height:44px!important}
+html body.os93.org67 .f47 a[aria-current]{background:#fff!important;color:#13241b!important;box-shadow:0 1px 0 #c9d5cc,0 4px 12px -6px rgba(8,38,25,.45)}
+/* Frantsiis «Valmis 6.01?»: text with a dot instead of orange / green pills */
+html body.os93.org67 .rdy430 .m a.n,html body.os93.org67 .rdy430 .m em.y{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:10px;
+ background:transparent!important;border:1px solid #e4ebe6!important;color:#3d4f45!important;font-style:normal;font-weight:650;font-size:13px;text-decoration:none}
+html body.os93.org67 .rdy430 .m em.y{color:#1e6b3f!important;background:#f3f8f4!important}
+html body.os93.org67 .rdy430>summary span{color:#56655c!important}
+
+/* ---------- 5 Aruanne on the phone: tiles in one row, taller chart ---------- */
+html body.os93.org67 svg.cols.tall74{display:none}
+@media (max-width:640px){
+ html body.os93.org67 .kpis92.t-all:has(>.kpi:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body.os93.org67 .kpis92.t-all:has(>.kpi:nth-child(3):last-child)>.kpi.main{grid-column:1/-1}
+ html body.os93.org67.v-aruanne .chartwrap90 svg.cols:not(.tall74){display:none}
+ html body.os93.org67.v-aruanne .chartwrap90 svg.cols.tall74{display:block;width:100%;height:auto}
+}
+
+/* 1 also in the Pitseeriad list and Aruanne ranking: the brand logo only where it says something (Pappa) */
+html body.os93.org67 img.bl95[src*="brand-peetri"]{display:none!important}

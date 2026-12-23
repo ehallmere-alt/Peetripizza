@@ -42,8 +42,9 @@ for f in [LOG]+glob.glob(PD+'/official-switch-v1843-65.json'):
 open(A+'/mode.txt','w').write('ok')
 subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_export(["hash"=>password_hash("omanik-test-123",PASSWORD_DEFAULT)],true).";");',OWNER],check=True)
 o={};c,html,_=req(o,'os/');c,_,_=req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
-c,html,_=req(o,'os/?v=kohad');t=csrf(html)
-check('Pitseeriad has «Lülitid kõrvuti» and «Muudatused», closed',c==200 and '<details class="lt19100" id="lulitid">' in html and '<details class="mu19100" id="muudatused">' in html,c)
+c,html,_=req(o,'os/?v=pitseeriad');t=csrf(html)
+# v19.74 (3): the two tables moved from Pitseeriad to Seaded → Lülitid (open inside their own section)
+check('Seaded → Lülitid has «Lülitid kõrvuti» and «Muudatused»',c==200 and '<details class="lt19100" id="lulitid" open>' in html and '<details class="mu19100" id="muudatused" open>' in html and 'id="lulitid74"' in html,c)
 check('empty journal says so','30 päeva jooksul muudatusi pole.' in html,'empty')
 check('switch table: pizzeria 65 row links to its settings, all off',re.search(r'<a href="\?v=kohad&amp;open=65#s7065">',html) and 'class="y19100"' not in html.split('id="lulitid"')[1].split('</table>')[0],'row')
 check('own css loaded',os_css(html,'os-v19100.css'),'css')
@@ -74,12 +75,13 @@ c,txt,_=req(k,'api/official-wait-switch-v1852.php',{'what':'wait','on':True},for
 r=rows()
 check('kitchen switch is logged as köök',c==200 and r[-1]['w']=='sw:wait' and r[-1]['by']=='köök',(c,txt,r[-1:]))
 # page shows it all
-c,html,_=req(o,'os/?v=kohad&open=65')
+c,html,_=req(o,'os/?v=pitseeriad')
 mu=html.split('id="muudatused"')[1].split('</details>')[0]
 check('Muudatused shows the lines, newest first','Ooteaeg saidile: sees' in mu and mu.index('Ooteaeg saidile: sees')<mu.index('Tellimused saidile: sees') and 'Pane kinni 1 tund' in mu and 'Ooteaeg 40 min' in mu and 'Bränd: Pappa Pizza' in mu,mu[:400])
 check('who: köök and omanik','<small>köök</small>' in mu and '<small>omanik</small>' in mu,'who')
 tb=html.split('id="lulitid"')[1].split('</table>')[0]
 check('switch table shows the two switches on',tb.count('class="y19100"')==2,tb.count('class="y19100"'))
+c,html,_=req(o,'os/?v=kohad&open=65')
 own=html.split('id="s7065"')[1].split('</details>\n    <?php')[0] if 'id="s7065"' in html else ''
 check('the pizzeria\'s own Seaded has its Muudatused','<div class="mu19100 own"><h4>Muudatused</h4>' in own,'own')
 raw=open(LOG).read()
@@ -96,7 +98,7 @@ secs=re.findall(r'<section class="panel wide[^"]*st19-sec[^"]*" id="([a-z]+)">',
 check('Seaded has its sections (19.29: SMS kliendile always; 19.71: Andmed), none open by default',secs==['koogile','kontaktid','juhatajad','lisa','sms','seadmed','andmed'] and not re.search(r'st19-sec[^"]* on"',html) and 'data-open=""' in html,secs)
 check('old anchors still there (redirects use them)',all('id="'+x+'"' in html for x in ['koogile','kontaktid','juhatajad','lisa','seadmed']),'anchors')
 nav=html.split('<nav class="st19-nav"')[1].split('</nav>')[0] if '<nav class="st19-nav"' in html else ''
-check('menu: a line with an icon for every section + Päevapakkumised + Kui midagi ei tööta',nav.count('data-st19=')==7 and nav.count('<svg class="i19"')==9 and 'href="?v=video"' in nav and 'Päevapakkumised' in nav and 'href="../abi.php"' in nav,nav[:300])
+check('menu: a line with an icon for every section + Päevapakkumised + Kui midagi ei tööta',nav.count('data-st19=')==8 and nav.count('<svg class="i19"')==10 and 'data-st19="lulitid"' in nav and 'href="?v=video"' in nav and 'Päevapakkumised' in nav and 'href="../abi.php"' in nav,nav[:300])
 c,html,_=req(o,'os/?v=pitseeriad&ok=contacts')
 check('after saving contacts Kontaktid is open','data-open="kontaktid"' in html and 'st19-sec on" id="kontaktid"' in html and 'st19-sec on" id="lisa"' not in html,'open')
 c,html,_=req(o,'os/?v=pitseeriad&ok=forgot')

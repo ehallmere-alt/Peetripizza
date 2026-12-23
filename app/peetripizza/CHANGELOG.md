@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.74.0 — 2026-12-23 (Robinsoni OS: порядок и один вид)
+Owner 23.12: «Улучшим дизайн os, организуем все» → «Го все» on the pack of six. Kitchen not touched. Nothing new is sent to peetripizza.ee. Nothing deleted: old blocks stay behind `$org67 === false` or are hidden by CSS.
+- (1) Täna: a pizzeria row is name + status dot, the problem («Printer ei vasta»), money. Medal 1-2-3 and the 7-day bars hidden (medals stay in Aruanne). The brand logo shows only for Pappa (here, in Pitseeriad and the Aruanne ranking).
+- (2) Tervis inside Pitseeriad: an opened row starts with Tahvel · Printer · Peetri sait (· Wolt, kitchen errors) in words, same as the Tervis page. Sub-tabs Pitseeriad · Tooted · Tainas; `?v=tervis` still opens (lit as Pitseeriad). Server lines (free space, program files, data folder) are in Seaded → Andmed.
+- (3) Names: the first Seaded sub-tab is «Üldine» (was «Seaded» inside Seaded). «Lülitid kõrvuti» and «Muudatused» moved from under the Pitseeriad list to their own Seaded section «Lülitid» (same ids `#lulitid`, `#muudatused`).
+- (4) One look: folds white like the other cards, Tervis cards without the coloured stripe, Kaebused filters as the same segmented control as the sub-tabs, Frantsiis «Valmis 6.01?» chips quiet (✓ green text, ✗ plain).
+- (5) Numbers without repeats: the Täna forecast «~N õhtuks» once (title), no «0» over the dot before the first order. Aruanne on the phone: Tellimusi / Pitsasid side by side (was a hole), a taller copy of the day chart.
+- (6) Kaebused with nothing yet = one line «Kaebusi pole» (no «0 lahti», no row of empty filters). «Lisa 3 näidiskaebust» and «Lisa näidised» (Frantsiis) are together in Seaded → Andmed → Näidised (same actions); the old buttons are hidden.
+- Files: new `auth/os-tidy-v19740.php`, `assets/os-tidy-v19740.css` (last OS line in `omanik.php`); small edits in `omanik.php`, `auth/os-org-v19670.php`, `auth/os-kaebused-v19530.php`, `auth/os-v1896.php`, `auth/owner-v1861.php` (`pp1861_days_svg` height/class), `auth/os-seaded-v19190.php` (icon). Tests: new `tests/api/v19740.py`; v19100, v19390, v19440, v19530, v19570, v19730 follow the new places.
+
 ## 19.73.0 — 2026-12-22 (Дизайн: один шрифт, готовая карточка как все, без пустого, цифры OS)
 Owner 22.12: «А по дизайну что предложишь» → «1, 2, 4, 5» from the pack of six (3 chip colours and 6 KASTMED/JOOGID labels not taken). Main-screen layout and the green/blue/yellow frames unchanged. Nothing new is sent to peetripizza.ee.
 - (1) The ready copy in «Valmis · ootab» (`#pp1711-pickup`) looks like the cards in work: same padding and corners, sum small and grey (was 30 px) on the left next to «Üle antud», MAKSTUD like KAART, button 60 px like «Valmis».

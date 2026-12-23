@@ -73,7 +73,7 @@ check('(2) KINNI inside its hours stays red','class="kinni70">KINNI' in summ(65)
 check('(2) closed by the clock is grey, not red','class="off37">Kinni' in summ(50) and 'kinni70' not in summ(50),summ(50)[-300:])
 i_idle=html.find('id="idle37"')
 check('(1) not-started pizzerias folded at the bottom',i_idle>html.find('id="k50"') and html.find('id="k88"')>i_idle and 'Alustamata <b>1</b>' in html,i_idle)
-check('(5) Lülitid kõrvuti and Muudatused after the list',html.find('id="lulitid"')>html.find('id="k88"')>0 and html.find('id="muudatused"')>html.find('id="k88"'),'order')
+check('(5) v19.74: Lülitid kõrvuti and Muudatused are not under the list any more (Seaded → Lülitid)','id="lulitid"' not in html and 'id="muudatused"' not in html,'order')
 k47=html[html.find('id="k47"'):html.find('id="k65"') if html.find('id="k65"')>html.find('id="k47"') else len(html)]
 q=k47.find('class="b70 q37"')
 check('(3) call, KINNI switch and Ooteaeg in the first block',q>0 and k47.find('href="tel:+37255555555"')>q and k47.find('class="row70 off37f"')>q and k47.find('class="w37">Ooteaeg')>q and q<k47.find('aria-label="Köök"'),q)

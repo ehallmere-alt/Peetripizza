@@ -175,13 +175,13 @@ function pp1861_race_svg(array $today,array $before,int $nowHour,string $beforeL
  * Revenue per day as columns. $series = ['peetri'=>[day=>cents], 'pappa'=>[...]] stacked in fixed order with a 2px gap.
  */
 /** v18.81: $notes = [Y-m-d => owner's day note] → a small marker over that day and the note in the tooltip. */
-function pp1861_days_svg(array $daysList,array $series,array $names,array $notes=[]): string {
+function pp1861_days_svg(array $daysList,array $series,array $names,array $notes=[],int $H=300,string $cls=''): string { // v19.74 (5): $H, $cls for a taller phone copy
     $n=count($daysList);if(!$n)return '';
     $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
     $max=pp1861_nice(max(1,max($tot))/100)*100;
-    $W=900;$H=300;$l=70;$r=10;$t=26;$b=34;$pw=$W-$l-$r;$ph=$H-$t-$b;$slot=$pw/$n;$bw=min(64,max(4,$slot*.62)); // v18.95: wider columns when there are few days
+    $W=900;$l=70;$r=10;$t=26;$b=34;$pw=$W-$l-$r;$ph=$H-$t-$b;$slot=$pw/$n;$bw=min(64,max(4,$slot*.62)); // v18.95: wider columns when there are few days
     $y=static fn(float $v)=>$t+$ph-$v*$ph/$max;
-    $o='<svg class="cols" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive päevade kaupa">';
+    $o='<svg class="cols'.($cls!==''?' '.$cls:'').'" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive päevade kaupa">';
     for($i=0;$i<=4;$i++){$v=$max*$i/4;$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.pp1861_e(pp1861_eur($v,true)).'</text>';}
     $best=$tot?array_search(max($tot),$tot,true):null;$step=max(1,(int)ceil($n/7)); // v18.92: fewer date labels, they overlapped on the phone
     foreach($daysList as $i=>$d){
