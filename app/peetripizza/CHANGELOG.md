@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.81.0 — 2026-12-23 (Сообщение клиента на отданной карточке)
+Owner 23.12, photo of Kolde (order 261223-6, Hawaij Pizza): «Тут была замена соуса, клиент написал сообщение, сообщение тоже пиши» — the swap was not an option in the order, only the customer's message. The card in work and the ticket already showed it (⚑ note / MÄRKUS); the handed-over card in «Valmis · üle antud» lost it, because our server did not keep the note.
+- `assets/valmis-v1868.js`: the handed-over snapshot takes the note, and the card is drawn with it (same grey ⚑ line as on the card in work).
+- `api/handed-v1868.php` keeps the note (max 400 characters, 31 days, only this pizzeria's kitchen, like the first name). A phone-like number in it is replaced with «…». Robinsoni OS → Seaded → Andmed says so (`auth/security-v19710.php`).
+- Orders handed over before this update have no note stored; from now on they do. Nothing is sent to peetripizza.ee.
+- Tests: new browser test v19.81 (note on the card in work, on the ticket, stored without the phone, on the handed-over card).
 ## 19.80.0 — 2026-12-23 (Robinsoni OS: график пиццерии с переключателями)
 Owner 23.12, photo of `?v=koht&id=13`: «График можно сделать информативнее, с переключателями и чтобы было видно все», then «Делаем все» (all six). Robinsoni OS only; the kitchen screen is not touched; nothing is sent to peetripizza.ee.
 - The pizzeria page chart «Täna päeva jooksul» is now «Päev kella kaupa» with four switches (plain links, the 20 s live refresh keeps them): **Päev** Täna · Eile · 7 päeva (average day of the last 7 full days vs the 7 before), **Vaade** Kokku (orders adding up, as before) · Tunnid (bars per hour, value on top), **Ühik** Tellimused · €, **Võrdle** Eelmine <weekday> · Eile/Üleeile · 4 nädala keskm. (average of the 4 same weekdays before).

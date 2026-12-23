@@ -1918,6 +1918,32 @@ await test('v19.78: «Valmis · üle antud» cards drawn like the cards in work 
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });
+await test('v19.81: the customer note («Palun BBQ kaste…») is on the card in work, on the ticket and on the handed-over card (without a phone number)',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:800}});await p.addInitScript(fakePrint);
+ const NOTE='Palun BBQ kaste tomati asemel';
+ const o1={...liveOrder(1,'active'),note:NOTE+'. Helista 5123 4567',items:[['Hawaij Pizza (small) — Põhi: thick; Äär: Cheese',1]]};
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1],updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);await p.click('#shift-later').catch(()=>{});
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
+ const work=await p.evaluate(()=>{const c=[...document.querySelectorAll('#activeOrders .ordercard')].find(x=>/Hawaij/.test(x.textContent));const n=c?.querySelector('.customer-note');return n&&n.getClientRects().length?n.innerText:null;});
+ assert(work&&work.includes('Palun BBQ kaste tomati asemel'),'note not on the card in work: '+work);
+ await p.evaluate(o=>window.PPPrint169.printManual({id:o.id,number:o.number,created:Date.now(),items:o.items,note:o.note}),o1);
+ await p.waitForFunction(()=>window.__printed.length===1,null,{timeout:5000});
+ const html=await p.evaluate(()=>window.__printed[0]);
+ assert(/MÄRKUS/.test(html)&&html.includes('Palun BBQ kaste tomati asemel'),'note not on the ticket');
+ const ok=await p.evaluate(async n=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
+  const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
+   body:JSON.stringify({key:'demo:demo-19810',handed_at:iso(t-60e3),order:{number:'261223-6',customerName:'Margus Märkus',note:n+'. Helista +372 5123 4567',amount:8.54,serving:'takeaway',payment:'online',
+    created_at:iso(t-40*60e3),ready_at:iso(t-10*60e3),items:[['Hawaij Pizza (small) — Põhi: thick; Äär: Cheese',1]]}})});
+  const j=await r.json();const d=await (await fetch('api/handed-v1868.php?day='+new Date(t-60e3).toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'}),{credentials:'same-origin'})).json();
+  return {ok:j.ok,stored:(d.orders||[]).find(x=>x.key==='demo:demo-19810')?.note};},NOTE);
+ assert(ok.ok&&ok.stored&&ok.stored.startsWith(NOTE)&&!/5123|4567/.test(ok.stored),'stored note: '+JSON.stringify(ok));
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="demo"],#pp172-mode [data-mode="offline"]')?.click());
+ await p.unroute('**/api/live.php*');await p.reload();await p.waitForTimeout(3500);
+ const h=await p.evaluate(()=>{const c=[...document.querySelectorAll('#pp1868-month .pp19780-handed')].find(x=>/Margus Märkus/.test(x.textContent));const n=c?.querySelector('.customer-note');return c?{note:n&&n.getClientRects().length?n.innerText:null}:null;});
+ assert(h&&h.note&&h.note.includes('Palun BBQ kaste tomati asemel')&&!/5123/.test(h.note),'note not on the handed-over card: '+JSON.stringify(h));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
