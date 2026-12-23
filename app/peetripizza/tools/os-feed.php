@@ -9,6 +9,8 @@ require dirname(__DIR__).'/auth/bootstrap.php';
 require dirname(__DIR__).'/auth/os-feed-v1901.php';
 $quiet=in_array('-q',$argv,true);
 $ids=[];foreach(glob(pp1901_dir().'/*.json')?:[] as $f)if(preg_match('~/(\d+)\.json$~',$f,$m))$ids[]=(int)$m[1];
+// v19.75: pizzerias with a password saved in Robinsoni OS («OS loeb ise») are read even before any tablet
+require_once dirname(__DIR__).'/auth/os-pass-v19750.php';foreach(array_keys(pp19750_all()) as $pid)$ids[]=(int)$pid;$ids=array_values(array_unique($ids));
 $n=pp1901_poll($ids,true);
 if($quiet)exit(0);
 fwrite(STDOUT,"Loetud: $n\n");

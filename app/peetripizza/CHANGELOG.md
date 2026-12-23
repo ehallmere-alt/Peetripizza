@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.75.0 — 2026-12-23 (Robinsoni OS: сумма точек всегда, даже когда точка закрыта)
+Owner 23.12: logged in to Kose, Peetri, Haabersti, Kolde Magistral, but Robinsoni OS showed them under «võrgust väljas» — «Надо сделать так чтобы они всегда показывали сумму и работали даже когда точки закрыты», then chose «Да, пароль в зашифрованном виде». Kitchen not touched. Nothing is written to peetripizza.ee.
+- Why it happened: a pizzeria was «in network» only while its kitchen screen was open (heartbeat, 3 min). The server's own read of the site (19.1) used only the login a tablet left behind; when that login expired, the pizzeria went silent until a tablet logged in again. One browser holds one kitchen login, so logging in to points one after another on a phone keeps only the last one.
+- «OS loeb ise» (Pitseeriad → a pizzeria, owner only): type the pizzeria password once. Kept only encrypted with the 19.71 vault key (`pp19710_seal`), never shown back, never logged; no vault key = nothing saved. The server logs in (`POST /api/pizzeria-login`) only when the kept login is missing or expired, at most once per pizzeria per 15 min and 3 per OS refresh, then reads `GET /api/orders` as before. Wrong password = marked, never tried again until typed anew (cannot lock the pizzeria). «Kustuta parool» removes it.
+- Täna: every pizzeria in the list with its money; offline ones last, no «N pitseeriat võrgust väljas» fold. A pizzeria the server reads itself is shown («Töötab · andmed kodulehelt») even if it never had a tablet (was hidden as «Pole veel alustanud»).
+- Seaded → Andmed: new row «Pitseeria parool „OS loeb ise”». Muudatused: «parool salvestatud / kustutatud».
+- Files: new `auth/os-pass-v19750.php`; edits in `auth/os-feed-v1901.php` (poll logs in again), `omanik.php`, `auth/security-v19710.php`, `auth/os-log-v19100.php`. Test: new `tests/api/v19750.py`.
+
 ## 19.74.0 — 2026-12-23 (Robinsoni OS: порядок и один вид)
 Owner 23.12: «Улучшим дизайн os, организуем все» → «Го все» on the pack of six. Kitchen not touched. Nothing new is sent to peetripizza.ee. Nothing deleted: old blocks stay behind `$org67 === false` or are hidden by CSS.
 - (1) Täna: a pizzeria row is name + status dot, the problem («Printer ei vasta»), money. Medal 1-2-3 and the 7-day bars hidden (medals stay in Aruanne). The brand logo shows only for Pappa (here, in Pitseeriad and the Aruanne ranking).

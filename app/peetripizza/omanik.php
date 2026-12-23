@@ -187,6 +187,7 @@ const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Pe
  'r70close'=>'KINNI saadetud. Köögi tahvel paneb pitseeria kodulehel kinni umbes minuti jooksul.','r70open'=>'Avamine saadetud. Köögi tahvel avab pitseeria kodulehel umbes minuti jooksul.',
  'r70wait'=>'Ooteaeg saadetud. Köögi tahvel võtab selle 30 sekundi jooksul.','r70reload'=>'Tahvel värskendab ennast 30 sekundi jooksul.','r70test'=>'Proovitšekk saadetud. Printer prindib selle 30 sekundi jooksul.',
  'r70phone'=>'Köögi telefon salvestatud.','r70kout'=>'Kõik selle pitseeria tahvlid on välja logitud. Köök logib parooliga uuesti sisse.',
+ 'r75set'=>'Parool salvestatud krüpteeritult. OS loeb tellimused kodulehelt ise.','r75del'=>'Parool kustutatud. OS loeb kodulehelt ainult siis, kui tahvel on sees olnud.','r75bad'=>'Parooli ei saanud salvestada (võti puudub või parool tühi).',
  'osout'=>'Kõik seadmed on välja logitud. See seade jäi sisse.','r70task'=>'Saadetud. Köök näeb seda tahvlil 2 minuti jooksul ja vajutab „Tehtud”.',
  'memo'=>'Lisatud meelespeale.','memo0'=>'Tehtud, eemaldatud.','memobad'=>'Kirjuta, mida meelde tuletada.','memomany'=>'Meelespeal on juba 30 rida.','memofail'=>'Ei saanud salvestada (private_data).',
  'mgrpw'=>'Parool peab olema vähemalt 10 märki.','mgrids'=>'Vali vähemalt üks pitseeria.','mgrsame'=>'See parool on juba kasutusel. Vali teine.','mgrmany'=>'Juhatajaid on juba 20.','mgrbad'=>'Ei saanud salvestada (private_data).'];
@@ -231,6 +232,17 @@ if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='r70'){
         elseif($code==='r70wait')pp19100_log($id,'wait',(string)(int)($_POST['m']??0));
     }
     if(($_POST['back']??'')==='tervis'){header('Location: ./?v=tervis'.($code!==''?'&ok='.$code:'').($id>0?'#t'.$id:''),true,303);exit;} // v19.44: Proovitšekk from Tervis
+    header('Location: ./?v=kohad'.($id>0?'&open='.$id:'').($code!==''?'&ok='.$code:'').($id>0?'#k'.$id:''),true,303);exit;
+}
+// v19.75 owner 23.12: the pizzeria password for «OS loeb ise» (encrypted, owner only, auth/os-pass-v19750.php)
+if($boss&&!$mgr&&$post&&$csrfOk&&($_POST['action']??'')==='r75'){
+    require_once __DIR__.'/auth/os-pass-v19750.php';
+    $id=(int)($_POST['id']??0);$code='';
+    if($id>0&&in_array($id,array_map(static fn($l)=>(int)$l['id'],pp_locations()),true)){
+        if(($_POST['what']??'')==='del'){$code=pp19750_del($id)?'r75del':'';if($code)pp19100_log($id,'pass_del');}
+        else{$code=pp19750_set($id,(string)($_POST['password']??''))?'r75set':'r75bad';if($code==='r75set')pp19100_log($id,'pass_set');}
+    }
+    unset($_POST['password']);
     header('Location: ./?v=kohad'.($id>0?'&open='.$id:'').($code!==''?'&ok='.$code:'').($id>0?'#k'.$id:''),true,303);exit;
 }
 // v18.71 (owner 12.12 «массовое подключение»): add many pizzerias from the Peetri list at once, each with its brand
@@ -535,10 +547,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   foreach($ids as $id){$p=$pts[$id];
    $liveAgo=$p['live_at']?$now-$p['live_at']:null;
    $state=$p['devices_online']===0?'bad':(($liveAgo===null||$liveAgo>300)?'warn':'ok');
-   if($p['devices']===0)$state='idle';
+   $fd01=function_exists('pp1901_state')?pp1901_state($id):['at'=>0,'dead'=>false,'has'=>false];
+   // v19.75: a pizzeria whose orders the server reads itself is never «not started», even with no tablet at all
+   if($p['devices']===0&&!($fd01['at']&&$now-$fd01['at']<=180))$state='idle';
    $why=$state==='bad'?'Tahvel pole võrgus':($state==='warn'?'Tahvel ei näe uusi tellimusi':($state==='idle'?'Pole veel alustanud':'Töötab')); // v19.2.1 human words
    // v19.1: tablet closed, but the server itself read the site in the last 3 min -> the numbers are live anyway
-   $fd01=function_exists('pp1901_state')?pp1901_state($id):['at'=>0,'dead'=>false,'has'=>false];
    if($state!=='ok'&&$fd01['at']&&$now-$fd01['at']<=180){$state='ok';$why='Töötab · andmed kodulehelt';}
    elseif($state!=='ok'&&$state!=='idle'&&$fd01['dead'])$why.=' · saidi sisselogimine aegunud';
    $cards[]=['id'=>$id,'p'=>$p,'state'=>$state,'why'=>$why,'liveAgo'=>$liveAgo];}
@@ -637,10 +650,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    // v19.2.1: biggest money first, the rest (0 €) by name
    // v19.4 (2) owner 15.12: offline pizzerias with nothing sold today go under one line «N pitseeriat võrgust väljas»
    $fold22=static fn(array $c):bool=>$c['state']==='bad'&&!isset($m99[$c['id']]);$nFold22=count(array_filter($cards,$fold22));if($nFold22===count($cards))$nFold22=0;
-   usort($cards,static fn($a,$b)=>[$nFold22&&$fold22($a)?1:0,-($m99[$a['id']]??0),mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$nFold22&&$fold22($b)?1:0,-($m99[$b['id']]??0),mb_strtolower($nameOf($b['id']),'UTF-8')]);$folded22=false; ?>
+   usort($cards,static fn($a,$b)=>[$nFold22&&$fold22($a)?1:0,-($m99[$a['id']]??0),mb_strtolower($nameOf($a['id']),'UTF-8')]<=>[$nFold22&&$fold22($b)?1:0,-($m99[$b['id']]??0),mb_strtolower($nameOf($b['id']),'UTF-8')]);$folded22=false;
+   $noFold75=true; // v19.75 owner 23.12 «всегда показывали сумму»: every pizzeria in the list with its money, offline ones last, no fold ?>
   <div class="points">
   <?php foreach($cards as $c): $id=$c['id'];$p=$c['p'];$r=$rows[(string)$id]??null;$br=pp1848_brand($id);
-   if($nFold22&&!$folded22&&$fold22($c)){$folded22=true;echo '</div><details class="fold22" id="fold22"><summary><i aria-hidden="true"></i>'.$nFold22.' '.($nFold22===1?'pitseeria':'pitseeriat').' võrgust väljas</summary><div class="points">';}
+   if($nFold22&&!$folded22&&$fold22($c)&&!$noFold75){$folded22=true;echo '</div><details class="fold22" id="fold22"><summary><i aria-hidden="true"></i>'.$nFold22.' '.($nFold22===1?'pitseeria':'pitseeriat').' võrgust väljas</summary><div class="points">';}
    $seenAgo=$p['last_seen']?$now-$p['last_seen']:null;$hours=$r?pp1847_today_hours($r['hours']):null;
    $siteWait=$r&&$r['wait']!==null?(int)$r['wait']:null;$ourWait=$p['wait']?:null;
    $old=[];if($release!=='')foreach($p['versions'] as $v)if(version_compare($v,$release,'<'))$old[]=$v;
@@ -1303,6 +1317,21 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <h3>Köök</h3>
      <form method="post" class="msg70 m37"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="task"><input name="text" maxlength="160" placeholder="Kirjuta köögile…" aria-label="Sõnum köögile"><button type="submit" class="primary">Saada</button></form>
      <?php if($lastTask): $dd=(array)($lastTask['done']??[]);$dx=$dd[(string)$id]??null; ?><p class="note70">„<?= $e(mb_strimwidth((string)$lastTask['t'],0,60,'…','UTF-8')) ?>” · <?= is_array($dx)?'✓ tehtud '.$e($hmT((int)$dx['at'])).((string)($dx['by']??'')!==''?' · '.$e((string)$dx['by']):''):'ootab' ?></p><?php endif; ?>
+    </section>
+    <?php endif; ?>
+
+    <?php if($boss&&!$mgr&&$inConf): require_once __DIR__.'/auth/os-pass-v19750.php';$ps75=pp19750_status((int)$id);$fd75=function_exists('pp1901_state')?pp1901_state((int)$id):['at'=>0]; // v19.75 ?>
+    <section class="b70 os75" aria-label="OS loeb ise">
+     <h3>OS loeb ise</h3>
+     <p class="muted70">Summa ja tellimused kodulehelt ka siis, kui pitseeria on kinni ja tahvel väljas. Parool hoitakse krüpteeritult, OS ainult loeb.</p>
+     <?php if($ps75['s']==='none'): ?>
+     <form method="post" class="msg70 m37"><?= $hid70('r75',$id) ?><input type="password" name="password" maxlength="256" autocomplete="off" placeholder="Pitseeria parool" aria-label="Pitseeria parool" required><button type="submit" class="primary">Salvesta</button></form>
+     <?php if(!pp19750_ready()): ?><p class="warn">Võti puudub serveris: parooli ei saa praegu salvestada.</p><?php endif; ?>
+     <?php else: ?>
+     <p class="note70"><?= $ps75['s']==='bad'?'Koduleht ei võtnud parooli vastu. Kirjuta uus.':($ps75['s']==='net'?'Koduleht ei vastanud, proovib uuesti.':($ps75['s']==='ok'?'Sees':'Salvestatud, esimene lugemine kohe')) ?><?= !empty($fd75['at'])?' · viimati loetud '.$e($hmT((int)$fd75['at'])):'' ?></p>
+     <?php if($ps75['s']==='bad'): ?><form method="post" class="msg70 m37"><?= $hid70('r75',$id) ?><input type="password" name="password" maxlength="256" autocomplete="off" placeholder="Uus parool" aria-label="Pitseeria parool" required><button type="submit" class="primary">Salvesta</button></form><?php endif; ?>
+     <form method="post"><?= $hid70('r75',$id) ?><input type="hidden" name="what" value="del"><button type="submit">Kustuta parool</button></form>
+     <?php endif; ?>
     </section>
     <?php endif; ?>
 
