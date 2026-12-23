@@ -67,7 +67,7 @@ check('(2) ?v=tervis still opens, lit as Pitseeriad',c==200 and 'class="tv44sum"
 c,h,_=req(o,'os/?v=pitseeriad')
 sub=h.split('<nav class="sub67"')[1].split('</nav>')[0]
 check('(3) first Seaded sub-tab is «Üldine»','>Üldine</a>' in sub and '>Seaded</a>' not in sub,sub)
-check('(3) Seaded → Lülitid in the menu with a count','data-st19="lulitid"' in h and '<b>Lülitid</b><small>0 / 18 sees</small>' in h,re.findall(r'data-st19="lulitid".{0,300}',h))
+check('(3) Seaded → Lülitid in the menu with a count','data-st19="lulitid"' in h and '<b>Lülitid</b><small>0 / 20 sees</small>' in h,re.findall(r'data-st19="lulitid".{0,300}',h))
 check('(3) Lülitid section holds both tables, open','id="lulitid74"' in h and '<details class="lt19100" id="lulitid" open>' in h and '<details class="mu19100" id="muudatused" open>' in h)
 an=h[h.find('id="andmed"'):]
 check('(2) Andmed: server lines','<b>Server</b><span>Vaba ruumi ' in an and '<b>Programmi failid</b>' in an and '<b>Andmekaust</b>' in an,an[:300])

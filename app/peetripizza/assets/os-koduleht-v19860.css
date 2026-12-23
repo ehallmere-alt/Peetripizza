@@ -1,0 +1,85 @@
+/* 19.86 owner 23.12 «управление сайтом», «Берем все»: Robinsoni OS → Pitseeriad → Koduleht (+ ✓ / ✗ in Pitseeriad rows).
+   Own layer, not in the OS bundle. Colours as 19.74: ok #1e8a55, warn #b7791f, bad #b42318, off #c9d2cc, line #e4ebe6. No animation. */
+
+html body.os93 .kl86 header,html body.os93 .mk86 header,html body.os93 .ot86 header,html body.os93 .hn86 header{display:block}
+html body.os93 .kl86 header p,html body.os93 .mk86 header p,html body.os93 .ot86 header p{margin:4px 0 0;color:#3d4f45;font-size:14px;line-height:1.4}
+html body.os93 .sum86 b{font-weight:800;color:#13241b}
+html body.os93 .sum86 b.k86{color:#b42318}
+html body.os93 .q86{color:#7a8a80;font-weight:600}
+
+/* 1 every pizzeria in one row */
+html body.os93 .list86{list-style:none;margin:12px 0 0;padding:0;border:1px solid #e4ebe6;border-radius:14px;background:#fff}
+html body.os93 .list86 .r86{display:grid;grid-template-columns:minmax(0,1.6fr) 120px 92px 110px 130px minmax(0,1.4fr);align-items:center;gap:12px;padding:12px 14px;font-size:14px;line-height:1.3}
+html body.os93 .list86 .r86+.r86{border-top:1px solid #eef2ee}
+html body.os93 .list86 .n86{display:flex;align-items:center;gap:8px;min-width:0;color:#13241b;text-decoration:none}
+html body.os93 .list86 .n86 b{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.os93 .list86 .l86{color:#1e8a55;font-weight:800}
+html body.os93 .list86 .k86{color:#b42318;font-weight:800;letter-spacing:.02em}
+html body.os93 .list86 .wt86{font-variant-numeric:tabular-nums;font-weight:700;color:#13241b}
+html body.os93 .list86 .wt86 small{display:block;font-weight:500;color:#7a8a80;font-size:12px}
+html body.os93 .list86 .ot86{color:#3d4f45}
+html body.os93 .list86 .ot86.has86{color:#7a4b00;font-weight:700}
+html body.os93 .list86 .sd86{font-size:13px;color:#3d4f45}
+html body.os93 .list86 .sd86.os86{color:#1e8a55;font-weight:700}
+html body.os93 .list86 .sd86.nologin86,html body.os93 .list86 .sd86.none86{color:#7a4b00}
+html body.os93 .ck86{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0}
+html body.os93 .k70b .ck86{margin:8px 0 0}
+html body.os93 .b86{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:650;line-height:1.3;border:1px solid #e4ebe6;background:#f6f8f6;color:#3d4f45;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.os93 .b86 i{font-style:normal;font-weight:800}
+html body.os93 .b86.ok86{background:#eaf5ee;border-color:#cfe6d8;color:#17643f}
+html body.os93 .b86.bad86{background:#fdecea;border-color:#f6cfca;color:#8f1d13}
+html body.os93 .hint86{margin:8px 2px 0;color:#7a8a80;font-size:13px}
+html body.os93 .msg86{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fff7e6;border:1px solid #f2dfb3;color:#7a4b00;font-weight:650}
+html body.os93 .msg86.ok{background:#eaf5ee;border-color:#cfe6d8;color:#17643f}
+@media (max-width:900px){
+ html body.os93 .list86 .r86{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+ html body.os93 .list86 .n86{grid-column:1}
+ html body.os93 .list86 .st86{grid-column:2;grid-row:1;text-align:right}
+ html body.os93 .list86 .wt86,html body.os93 .list86 .ot86,html body.os93 .list86 .sd86{grid-column:1/-1;display:inline}
+ html body.os93 .list86 .r86>.wt86,html body.os93 .list86 .r86>.ot86,html body.os93 .list86 .r86>.sd86{grid-column:auto}
+ html body.os93 .list86 .r86{grid-template-columns:repeat(3,auto);justify-content:space-between}
+ html body.os93 .list86 .n86{grid-column:1/3}
+ html body.os93 .list86 .st86{grid-column:3}
+ html body.os93 .list86 .wt86 small{display:inline;margin-left:4px}
+ html body.os93 .list86 .ck86{grid-column:1/-1}
+}
+
+/* 4 + 3 forms */
+html body.os93 .f86{display:grid;gap:14px;margin-top:12px}
+html body.os93 .who86{border:0;margin:0;padding:0;min-width:0}
+html body.os93 .who86 legend{font-size:13px;font-weight:700;color:#3d4f45;margin-bottom:6px;padding:0}
+html body.os93 .seg86{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid #d8e2db;border-radius:12px;overflow:hidden;background:#fff}
+html body.os93 .seg86 label{position:relative;cursor:pointer}
+html body.os93 .seg86 input{position:absolute;opacity:0;pointer-events:none}
+html body.os93 .seg86 span{display:block;padding:10px 16px;min-height:44px;box-sizing:border-box;font-weight:700;color:#3d4f45;line-height:24px}
+html body.os93 .seg86 label+label span{border-left:1px solid #e4ebe6}
+html body.os93 .seg86 input:checked+span{background:#13241b;color:#fff}
+html body.os93 .seg86 input:focus-visible+span{outline:2px solid #1e8a55;outline-offset:-3px}
+html body.os93 .pick86{display:none;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:10px}
+html body.os93 .who86:has(input[value="valitud"]:checked) .pick86{display:grid}
+html body.os93 .pick86 label{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:44px;box-sizing:border-box;border:1px solid #e4ebe6;border-radius:12px;background:#fff;cursor:pointer}
+html body.os93 .pick86 label span{display:flex;align-items:center;gap:6px;min-width:0;font-weight:650;color:#13241b}
+html body.os93 .pick86 label input{width:20px;height:20px;flex:none;accent-color:#1e8a55}
+html body.os93 .pick86 label.off86{opacity:.55;cursor:default}
+html body.os93 .pick86 label small{margin-left:auto;color:#7a8a80;font-size:12px;white-space:nowrap}
+html body.os93 .sure86{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:#13241b}
+html body.os93 .sure86 input{width:20px;height:20px;accent-color:#1e8a55}
+html body.os93 .btn86{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body.os93 .btn86 .lbl86{font-weight:700;color:#3d4f45;margin-right:2px}
+html body.os93 .btn86 button{min-height:44px;padding:0 18px;border-radius:12px;font-weight:750}
+html body.os93 .it86{display:grid;gap:6px;max-width:460px}
+html body.os93 .it86 span{font-size:13px;font-weight:700;color:#3d4f45}
+html body.os93 .it86 select{min-height:44px;border-radius:12px;padding:0 12px;font-size:15px}
+
+/* what we put otsas → one tap back */
+html body.os93 .ours86{margin-top:16px;border-top:1px solid #eef2ee;padding-top:12px}
+html body.os93 .ours86 summary{font-weight:750;color:#13241b;cursor:pointer;min-height:32px}
+html body.os93 .ours86>ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+html body.os93 .ours86 p{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+html body.os93 .ch86{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+html body.os93 .ch86 form{display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border:1px solid #f2dfb3;background:#fff7e6;border-radius:999px;margin:0}
+html body.os93 .ch86 span{font-weight:650;color:#7a4b00}
+html body.os93 .ch86 button{min-height:36px;padding:0 12px;border-radius:999px;font-weight:700;font-size:13px}
+
+/* honest box */
+html body.os93 .hn86 p{margin:8px 0 0;color:#3d4f45;line-height:1.45;max-width:720px}

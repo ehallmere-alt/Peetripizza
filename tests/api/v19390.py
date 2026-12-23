@@ -78,7 +78,7 @@ k47=html[html.find('id="k47"'):html.find('id="k65"') if html.find('id="k65"')>ht
 q=k47.find('class="b70 q37"')
 check('(3) call, KINNI switch and Ooteaeg in the first block',q>0 and k47.find('href="tel:+37255555555"')>q and k47.find('class="row70 off37f"')>q and k47.find('class="w37">Ooteaeg')>q and q<k47.find('aria-label="Köök"'),q)
 check('(3) phone number not repeated on the call button','Helista +372' not in k47 and 'Helista köögile' in k47,'tel')
-check('(4) Seaded: «N / 9 lülitit sees» and two groups','0 / 9 lülitit sees' in k47 and k47.count('class="g37"')==2 and 'Kodulehele' in k47 and '>Muu ' in k47,'groups')
+check('(4) Seaded: «N / 10 lülitit sees» (19.86: + OS saadab ise) and two groups','0 / 10 lülitit sees' in k47 and k47.count('class="g37"')==2 and 'Kodulehele' in k47 and '>Muu ' in k47,'groups')
 check('(4) all 9 switches still there',k47.count('class="switches g37l"')==2 and len(re.findall(r'name="what" value="(status|wait|wolt|dough|bonus|pause|reopen|otsas|notify)"',k47.split('class="g37"',1)[1]))==9,'switches')
 check('(4) setup block shown while setup is not done','class="pp1865-own"' in k47,'setup')
 # switch on from the quick block → back to the pizzeria, then KINNI buttons show
@@ -87,7 +87,7 @@ c,_,hd=req(o,'os/',{'csrf':t,'action':'switch','id':'47','what':'pause','on':'1'
 check('«Lülita sisse» comes back to the pizzeria',c==303 and hd.get('Location','').startswith('./?v=kohad&open=47'),hd.get('Location'))
 c,html,_=req(o,'os/?v=kohad&open=47');k47=html[html.find('id="k47"'):html.find('id="k65"')]
 check('(3) with the switch on: Pane kinni 30 min / 1 tund / Täna','class="row70 kin37"' in k47 and 'value="close30"' in k47 and 'off37f' not in k47,'kin37')
-check('(4) the count follows the switches','1 / 9 lülitit sees' in k47,'1/9')
+check('(4) the count follows the switches','1 / 10 lülitit sees' in k47,'1/9')
 req(o,'os/',{'csrf':t,'action':'switch','id':'47','what':'pause','on':'0','back':'kohad'})
 # (6) one open at a time + sticky name — in a phone browser
 js=r'''

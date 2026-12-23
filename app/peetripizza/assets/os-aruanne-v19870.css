@@ -23,7 +23,8 @@ html body.os93.org67.v-aruanne section.ar87 svg.c830{width:100%!important;min-wi
 html body.os93.org67.v-aruanne section.ar87 svg.c830.n830{display:none}
 html body.os93.org67.v-aruanne section.ar87 svg.c830 .tick{display:inline!important;fill:#9fc3ae!important;font-size:15px!important}
 html body.os93.org67.v-aruanne section.ar87 svg.c830 .grid{stroke:rgba(255,255,255,.1)!important;stroke-dasharray:none}
-html body.os93.org67.v-aruanne section.ar87 svg.c830 .lbl{fill:#fff!important;font-size:16px!important;font-weight:800}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .lbl{fill:#fff!important;font-size:16px!important;font-weight:800;paint-order:stroke;stroke:#123d2a;stroke-width:5px;stroke-linejoin:round}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .we870{fill:rgba(255,255,255,.05)}
 html body.os93.org67.v-aruanne section.ar87 svg.c830 .now830{opacity:.5}
 html body.os93.org67.v-aruanne section.ar87 svg.c830 .avg830{stroke:#e9c46a;stroke-width:1.5;stroke-dasharray:5 5}
 html body.os93.org67.v-aruanne section.ar87 svg.c830 .hit{fill:transparent;cursor:pointer}

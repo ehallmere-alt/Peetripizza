@@ -51,6 +51,7 @@ check('(1) old period bar and white Käive tile gone','class="pbar69"' not in h 
 check('(1) Käive big = 7 × 400 € = 2 800 €','<b class="big">2 800 €</b>' in hero,hero[:1500])
 check('(1) «enne» with the same week before (= 0%)','enne 2 800 €' in hero and '= 0%' in hero,hero[:1500])
 check('(2) money chart inside the hero, wide + phone copy','svg class="cols c830 w830"' in hero and 'svg class="cols c830 n830"' in hero and 'data-tip=' in hero)
+check('(2) weekend behind the columns (2 days × 2 copies)',hero.count('class="we870"')==4,hero.count('class="we870"'))
 check('(2) Keskm. päevas + Peetri legend','Keskm. päevas' in hero and 'Parim päev' in hero)
 kp=cut(h,'<section class="kp87"','</section>')
 check('(3) three numbers in a row','>Tellimusi<' in kp and '>Pitsasid<' in kp and '>Hinne<' in kp and '<b>140</b>' in kp,kp)

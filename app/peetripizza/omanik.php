@@ -56,6 +56,7 @@ require_once __DIR__.'/auth/os-v1941.php'; // v19.4.1: dough ordered on the Peet
 require_once __DIR__.'/auth/os-v19180.php'; // v19.18: dough in tubs (vann), last order days from the Peetri site
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
+require_once __DIR__.'/auth/os-koduleht-v19860.php'; // v19.86: Koduleht + «OS saadab ise»
 require_once __DIR__.'/auth/os-kohad-v19390.php'; // v19.39: Pitseeriad — Lahti/Kinni by the clock
 require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
 require_once __DIR__.'/auth/os-courier-v19120.php'; // v19.12: Kuller ootab (Täna)
@@ -166,7 +167,7 @@ $kbScope=$boss?array_map(static fn($l)=>(int)$l['id'],pp_locations()):($mgr?arra
 if($post&&$csrfOk&&$owner&&str_starts_with((string)($_POST['action']??''),'kb-')){$kbGo=pp19530_post($boss,$kbScope,$boss?'omanik':(string)$mgr['name']);if($kbGo!==null){header('Location: '.$kbGo,true,303);exit;}}
 if($post&&!$boss&&$csrfOk&&$mgr!==null){header('Location: ./',true,303);exit;} // a manager never changes anything
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
-$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','menuu','frantsiis','fr','fr-file','muuk','tervis','esitlus','kaebused','kaebus','kb-img'],true))$view='punktid';
+$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','menuu','frantsiis','fr','fr-file','muuk','tervis','esitlus','kaebused','kaebus','kb-img','koduleht'],true))$view='punktid';
 if($mgr&&in_array($view,['pitseeriad','video'],true))$view='punktid';
 if($view==='excel'&&!$owner)$view='punktid';
 if($owner&&$view==='rc-img')pp19251_send_img((string)($_GET['r']??'')); // v19.25: recipe photo, logged-in only
@@ -205,6 +206,7 @@ const PP1861_SWITCHES=[
  'reopen'=>['Ava ise 15 min pärast','Kui pitseeria on lahtiolekuajal kodulehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg (näiteks Peetri paneelist), avab köögi tahvel selle 15 minuti pärast ise uuesti.'],
  'otsas'=>['Otsas kodulehele','Kui köök märgib Tooted lehel lisandi, dipi või joogi „Otsas”, ei saa klient seda kodulehel tellida. „Saadaval” lubab jälle.'],
  'notify'=>['SMS kliendile','„Võta vastu” saadab kliendile SMS-i: kinnitatud, valmib umbes kell … ja link, kus näeb olekut. „Valmis” saadab: tellimus on valmis. Kulleriga tellimusel ainult kinnitus. SMS maksab (Seaded → SMS kliendile).'],
+ 'ossend'=>['OS saadab ise','Robinsoni OS saadab kodulehele ise, ilma köögi tahvlita: Pane kinni, Ava, Ooteaeg, Lahtiolekuaeg ja Otsas. Kasutab „OS loeb ise” parooli või tahvli sisselogimist. Iga lüliti (Pitseeria kodulehel, Ooteaeg, Otsas) peab ka ise sees olema.'], // v19.86
 ];
 // v19.7 (owner 15.12 «Pitseeriad … сделать полезным»): per-pizzeria settings live in Pitseeriad now. Their forms carry
 // back=kohad, so every old handler below (switch, brand, rename, hide, sched-save, copy-switches) returns to that pizzeria there.
@@ -233,9 +235,16 @@ if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='r70'){
         if($code==='r70close')pp19100_log($id,'close',substr($w,5)==='30'?'30':(substr($w,5)==='60'?'60':'day'));
         elseif($code==='r70open')pp19100_log($id,'open');
         elseif($code==='r70wait')pp19100_log($id,'wait',(string)(int)($_POST['m']??0));
+        // v19.86: ✓ / ✗ «Kas klient näeb?» and «OS saadab ise» carries it out at once (only with that switch ON)
+        if(in_array($code,['r70close','r70open','r70wait'],true)){pp19860_check_add($id,$code==='r70close'?'close':($code==='r70open'?'open':'wait'),$code==='r70wait'?(int)($_POST['m']??0):null);pp19860_now([$id]);}
     }
     if(($_POST['back']??'')==='tervis'){header('Location: ./?v=tervis'.($code!==''?'&ok='.$code:'').($id>0?'#t'.$id:''),true,303);exit;} // v19.44: Proovitšekk from Tervis
     header('Location: ./?v=kohad'.($id>0?'&open='.$id:'').($code!==''?'&ok='.$code:'').($id>0?'#k'.$id:''),true,303);exit;
+}
+// v19.86 owner 23.12 «управление сайтом», «Берем все»: Koduleht — KINNI / Ava for many, Otsas from OS
+if($boss&&!$mgr&&$post&&$csrfOk&&($_POST['action']??'')==='r86'){
+    $q86=pp19860_post($_POST,pp1894_scope(array_map(static fn($l)=>(int)$l['id'],pp_locations())));
+    header('Location: ./?v=koduleht&'.$q86.'#koduleht86',true,303);exit;
 }
 // v19.75 owner 23.12: the pizzeria password for «OS loeb ise» (encrypted, owner only, auth/os-pass-v19750.php)
 if($boss&&!$mgr&&$post&&$csrfOk&&($_POST['action']??'')==='r75'){
@@ -472,6 +481,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v19.74 owner 23.12 «организуем все»: one look, simpler Täna rows, Tervis inside Pitseeriad ?><link rel="stylesheet" href="../assets/os-tidy-v19740.css?v=19.74.0"><?php endif; ?>
 <?php if($org67): // v19.75 owner's iPhone screenshot: bottom menu five equal columns, Kaebused count on its icon, Täna list as wide as the cards ?><link rel="stylesheet" href="../assets/os-phone-v19750.css?v=19.75.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['kaebused','kaebus'],true)): // v19.79 owner 23.12 «Сделаем красивее»: Kaebused one line per complaint, white cards, two columns on the computer ?><link rel="stylesheet" href="../assets/os-kaebused-v19790.css?v=19.79.0"><?php endif; ?>
+<?php if($owner&&in_array($view,['koduleht','kohad'],true)): // v19.86: Koduleht (+ ✓ / ✗ in Pitseeriad) ?><link rel="stylesheet" href="../assets/os-koduleht-v19860.css?v=19.86.0"><?php endif; ?>
 <?php if($owner&&$view==='koht'): // v19.80: pizzeria day chart with switches ?><link rel="stylesheet" href="../assets/os-chart-v19800.css?v=19.80.0"><?php endif; ?>
 <?php if($org67): // v19.83 owner 23.12 «Этот график тоже сделай информативнее и выровняй все», «верни иконки точек» ?><link rel="stylesheet" href="../assets/os-hero-v19830.css?v=19.83.0"><?php endif; ?>
 <?php if($org67&&$owner&&$view==='aruanne'): // v19.87 owner 23.12 «Aruanne должно быть просто супер вау» (all 6): green hero, three numbers, shares, one bottom row ?><link rel="stylesheet" href="../assets/os-aruanne-v19870.css?v=19.87.0"><?php endif; ?>
@@ -531,6 +541,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
  // v19.1 (owner 14.12): OS reads the orders from peetripizza.ee itself (≤ 1×/min per pizzeria, read-only), so the numbers
  // keep moving when the kitchen tablet is closed. Never breaks the page.
  try{require_once __DIR__.'/auth/os-feed-v1901.php';pp1901_poll($ids);}catch(Throwable $e){}
+ if($owner){try{pp19860_background($ids);pp19860_refresh_public($ids,time());}catch(Throwable $e){}} // v19.86: «OS saadab ise» (only pizzerias with that switch ON)
  if($boss){try{pp19710_cleanup();}catch(Throwable $e){}} // v19.71 (6): once a day, what is past its time
  $pts=[];foreach($ids as $id)$pts[$id]=pp1847_point($id);
  $brandsUsed=[];foreach($ids as $id)$brandsUsed[pp1848_brand($id)]=true;$twoBrands=count($brandsUsed)>1;
@@ -827,7 +838,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    </div>
    <figure class="chart chart90">
     <?php if($S['m']>0): ?>
-     <div class="chartwrap90 cw830"><?= pp19830_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81,$now87,$aWeek,false) ?><?= pp19830_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81,$now87,$aWeek,true) ?></div>
+     <div class="chartwrap90 cw830"><?= pp19830_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81,$now87,$aWeek,false,true) ?><?= pp19830_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81,$now87,$aWeek,true,true) ?></div>
      <ul class="sum830"><li class="avg"><span><i aria-hidden="true"></i>Keskm. <?= $aWeek?'nädalas':'päevas' ?></span><b><?= $e(pp1881_eur0((int)round($S['m']/max(1,$aDays)))) ?></b></li><?php if($aBest): $bd=new DateTimeImmutable($aBest.' 12:00',$tz); ?><li><span>Parim <?= $aWeek?'nädal':'päev' ?></span><b><?= $e(($aWeek?'':PP1861_WD[(int)$bd->format('N')].' ').$bd->format('j.n')) ?> · <?= $e(pp1881_eur0($aBestV)) ?></b></li><?php endif; ?></ul>
      <?php if(count($aSer)>1): ?><ul class="leg90 leg87"><?php foreach($aTot as $k=>$v): if($v<=0)continue; ?><li class="<?= $k ?>"><i></i><span><?= $e(in_array($k,['bp','bq'],true)?str_replace(' Pizza','',$aNames[$k]):$aNames[$k]) ?></span> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
     <?php else: ?><p class="empty90"><b>Selles perioodis tellimusi pole.</b> Vali pikem periood, näiteks „30 päeva” või „Kõik”.</p><?php endif; ?>
@@ -1301,6 +1312,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    </ul>
    <p class="note44">Loeb ainult meie serveri andmeid. Peetri lehele midagi ei saadeta.</p>
   </section>
+ <?php elseif($view==='koduleht'): // v19.86: the site of every pizzeria on one screen ?>
+  <?= pp19860_page(['ids'=>$ids,'nameOf'=>$nameOf,'brandChip'=>$brandChip,'boss'=>$boss&&!$mgr,'csrf'=>pp_csrf(),'now'=>time(),'tz'=>$tz,'twoBrands'=>$twoBrands,'get'=>$_GET]) ?>
  <?php elseif($view==='kohad'): // v18.94 (5): tablets, printer, versions and LIVE of every pizzeria on one page
   $K93=[];foreach($ids as $id){$dv=pp1894_devices($id,$pts[$id],$now);
    $tabsOn=0;foreach($dv['tabs'] as $t)if($t['ago']<=180)$tabsOn++;
@@ -1378,7 +1391,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
       <?php $res=(array)($rm['res']??[]);$dn=(array)($rm['done']??[]);
        if($ovw==='open')$st70=($res['open']??'')!==''&&(int)($rm['res_at']??0)>=(int)$rm['open']['at']?'Tahvel ei saanud avada: '.($res['open']==='kitchen_session_required'?'köögis tuleb uuesti sisse logida.':'kodulehe viga.'):($tabOk?'Ootab tahvlit (kuni 1 min)…':'Tahvel pole võrgus: avab, kui tuleb võrku.');
        elseif($ovw==='closed')$st70=(int)($dn['close']??0)>=(int)($rm['close']['at']??PHP_INT_MAX)?'Kinni pandud '.$hmT((int)$dn['close']).', avab ise '.$hmT($closeUntil).'.':(($res['close']??'')!==''&&(int)($rm['res_at']??0)>=(int)$rm['close']['at']?'Tahvel ei saanud kinni panna: '.($res['close']==='kitchen_session_required'?'köögis tuleb uuesti sisse logida.':'kodulehe viga.'):($tabOk?'Ootab tahvlit (kuni 1 min)…':'Tahvel pole võrgus: paneb kinni, kui tuleb võrku.'));
-       else $st70=!empty($dn['open'])&&$now-(int)$dn['open']<3600?'Avatud '.$hmT((int)$dn['open']).'.':''; ?>
+       else $st70=!empty($dn['open'])&&$now-(int)$dn['open']<3600?'Avatud '.$hmT((int)$dn['open']).'.':'';
+       if(!empty($sw['ossend']))$st70=str_replace(['Ootab tahvlit (kuni 1 min)…','Tahvel pole võrgus: avab, kui tuleb võrku.','Tahvel pole võrgus: paneb kinni, kui tuleb võrku.','Tahvel ei saanud'],['OS saadab…','OS saadab…','OS saadab…','Ei saanud'],$st70); // v19.86 ?>
       <?php if($st70!==''): ?><p class="note70"><?= $e($st70) ?></p><?php endif; ?>
       <?php endif; ?>
      <h3 class="w37">Ooteaeg</h3>
@@ -1387,6 +1401,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <?php $pw=is_array($rm['wait']??null)?(int)$rm['wait']['m']:0; ?>
      <?php if($pw): ?><p class="note70"><?= $tabOk?'Ootab tahvlit: '.$pw.' min…':'Tahvel pole võrgus: '.$pw.' min läheb, kui tuleb võrku.' ?></p>
      <?php elseif(!$sw['wait']): ?><p class="muted70">Ainult köögi päisesse („Ooteaeg saidile” väljas).</p><?php endif; ?>
+     <?php $ck86=pp19860_checks((int)$id,$rm,$sr,(int)(pp1847_site_rows()['at']??0),$now); if($ck86): // v19.86 (5): does the customer see it? ?><p class="ck86"><?php foreach($ck86 as $kk86=>$cc86)echo pp19860_badge($cc86,pp19860_label((string)$kk86,(array)($rm['chk'][$kk86]??[]),pp19580_names())); ?></p><?php endif; ?>
      <?php endif; ?>
     </section>
 
