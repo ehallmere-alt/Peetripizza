@@ -2,7 +2,7 @@
 /** Auto-generated 19.77.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => '7fac19c98835606668910f9cd0045f83165a9934a3f324d8f9b67e752b5f08e2',
+    'CHANGELOG.md' => '5b9f2d176fcab44a84cb23a85df3c1a1b9cc878385bb10aa3c8c2f12813dedb4',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -575,7 +575,7 @@ return [
     'auth/os-brand-v19250.php' => '51a51e92b19e695436d4b0f5b8e1ac8ad65d336983bf6e2e0c8a9ef85b24828c',
     'auth/os-courier-v19120.php' => '8e1077b2ea217d5b9182d69e836268f08f8a01ddaa6d93fc3d793336c0e3f56c',
     'auth/os-feed-v1901.php' => 'beb402a6f469b7d726f34871d932e01744b910def6070357519df85ae27b9c2e',
-    'auth/os-franchise-v19280.php' => '42d58d7171266b6018ed8c28b3efa5183ec1f9fa6abc08b23746b35347077f12',
+    'auth/os-franchise-v19280.php' => 'f7a96cef5a8c081a55de304ed90ec27ed1ece5d3ad66ba62cbf4540bee225a6a',
     'auth/os-head-v19590.php' => '875c449c9db22a85824bdd8b34cbaec40ccdc69192d7ee3042368a86e5e797f1',
     'auth/os-health-v19440.php' => '717d4a52d813f449ca3d0848c35e76051ad0f983175b75ceb48d513945a018f9',
     'auth/os-kaebused-v19530.php' => 'abce00a56e0f16dda8c6bb6800dc8eee069165e1045decb4c064680d5d37ea86',

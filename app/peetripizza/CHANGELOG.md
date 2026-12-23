@@ -4,6 +4,7 @@
 Owner 23.12, photo of a POS-58 ticket from Kolde: «Kaasa ettetellimus и время съехало. И иконки замены и половинки не видно». Only the kitchen ticket (`assets/print-v169.js`) changes; the card on screen and the site are not touched.
 - Pre-order: «KAASA ETTETELLIMUS 19:15» did not fit 58 mm in one row, the time was cut at the right edge, and «Alusta» hung under the box. Now the box has two rows: «KAASA … 19:15» (time big on the right), then «ETTETELLIMUS · Alusta 18:55» across the box. Normal orders keep «KAASA · Valmis 19:15» as before.
 - Signs before the lines (½, ⇄, +, −) were white on a black square and smudged on thermal paper. Now black on white in a thin frame, like the SÕ chip; the swap sign is two drawn arrows (SVG), not a font glyph that the printer font may not have.
+- Robinsoni OS → Frantsiis «Lisa näidised»: an existing partner whose id is digits only (about 1 in 40) was linked from the example offer as a number, not as text (`auth/os-franchise-v19280.php`). Found by api test v19280 in CI.
 - Tests: v19.21 and v19.52 follow the new markup; new browser test v19.77 (58 mm: time inside the box, sign black on white).
 
 ## 19.76.0 — 2026-12-23 (Robinsoni OS: сумма точек всегда, даже когда точка закрыта)
