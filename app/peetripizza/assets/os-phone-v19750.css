@@ -1,0 +1,9 @@
+/* 19.75 iPhone screenshot from the owner 23.12 (Robinsoni OS on the phone):
+   - the bottom menu was a grid of 6 columns for 5 tabs → empty space on the right; now as many equal columns as tabs;
+   - the Kaebused count sat over «Seaded» (absolute, but placed after the text) → it sits on the Kaebused icon;
+   - the Täna pizzeria list was 8 px wider than the cards under it (margin 0 -4px) → same width. */
+@media (max-width:720px){
+ html body.os93.org67 .band nav.tabs67{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}
+ html body.os93.org67 .band nav.tabs67 a.t67 .n47{left:50%!important;top:4px!important;right:auto!important;bottom:auto!important;transform:translateX(6px)!important}
+ html body.os93.org67.v-punktid main .points{margin-left:0!important;margin-right:0!important}
+}
