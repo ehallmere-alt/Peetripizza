@@ -102,9 +102,13 @@ function pp1901_tablet_live(int $id,int $now): bool {
  */
 function pp1901_poll(array $ids,bool $wait=false): int {
     if(!function_exists('curl_multi_init'))return 0;
-    $now=time();$due=[];
+    $now=time();$due=[];$need=[];
+    // v19.75: a pizzeria with a password saved in Robinsoni OS (auth/os-pass-v19750.php) logs in again by itself
+    if(!function_exists('pp19750_has')&&is_file(__DIR__.'/os-pass-v19750.php'))require_once __DIR__.'/os-pass-v19750.php';
+    $pass=function_exists('pp19750_has');
     foreach($ids as $id){$id=(int)$id;if($id<1)continue;
-        $r=pp1901_read($id);if(!is_string($r['t']??null)||!empty($r['dead']))continue;
+        $r=pp1901_read($id);
+        if(!is_string($r['t']??null)||!empty($r['dead'])){if($pass&&!pp1901_hidden($id)&&pp19750_has($id))$need[]=$id;continue;}
         if(pp1901_hidden($id)){@unlink(pp1901_file($id));continue;}
         $last=max((int)($r['ok']??0),(int)($r['saved']??0));
         if($now-$last>PP1901_FORGET){@unlink(pp1901_file($id));continue;}
@@ -112,9 +116,11 @@ function pp1901_poll(array $ids,bool $wait=false): int {
         if(pp1901_tablet_live($id,$now))continue;
         $due[$id]=$r;
     }
-    if(!$due)return 0;
+    if(!$due&&!$need)return 0;
     $lock=@fopen(pp1901_dir().'/poll.lock','c');
     if(!$lock||!flock($lock,LOCK_EX|($wait?0:LOCK_NB))){if($lock)fclose($lock);return 0;}
+    if($need)foreach(pp19750_relogin($need) as $id){$r=pp1901_read($id);if(is_string($r['t']??null)&&empty($r['dead']))$due[$id]=$r;}
+    if(!$due){flock($lock,LOCK_UN);fclose($lock);return 0;}
     $mh=curl_multi_init();$hs=[];
     foreach($due as $id=>$r){
         $r['try']=$now;pp1901_write($id,$r);$due[$id]=$r; // even if the read fails, wait a minute before the next one

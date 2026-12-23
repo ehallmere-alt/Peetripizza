@@ -6,8 +6,8 @@
 
 | Где | Версия | Чем подтверждено |
 | --- | --- | --- |
-| GitHub main | 19.75.0 после мержа | `<meta name="peetri-release">` (23.12.2026, Robinsoni OS на телефоне: нижнее меню из пяти ровно, кружок Kaebused на месте, ширина списка Täna) |
-| GitHub Release / update-latest | v19.74.0 → v19.75.0 после мержа | собирает `ssh-patch.yml` сам |
+| GitHub main | 19.76.0 после мержа | `<meta name="peetri-release">` (23.12.2026, Robinsoni OS: «OS loeb ise» — пароль точки зашифрованно, сумма всех точек без планшета, без свёртки «võrgust väljas») |
+| GitHub Release / update-latest | v19.75.0 → v19.76.0 после мержа | собирает `ssh-patch.yml` сам |
 | Production (crestudio.ee) | не подтверждено | последнее подтверждение в истории — 18.59.0 (07.12.2026). Проверять в Seaded → Versioon или `api/version.php` |
 
 С 15.12 по 19.12 вышло 19.9–19.65 (кухня «на миллион», OS-шапка, Kaebused, чеки по фото POS-58, Boonused пиццей, точка вместо OFFLINE | LIVE). Подробно — CHANGELOG.md.

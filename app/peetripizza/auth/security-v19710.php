@@ -205,6 +205,7 @@ function pp19710_data_rows(): array {
     return [
         ['Pitseeriate paroolid','ei hoita','Iga tahvel sisestab ise. Meelde jäetud tahvlil krüpteeritud, võti ainult tahvlis.','30 päeva kasutamata'],
         ['Peetri saidi sisselogimised (tahvlid, OS)','krüpteeritud','Võti väljaspool saidi kausta.','3 päeva kasutamata'],
+        ['Pitseeria parool „OS loeb ise”','krüpteeritud','Ainult kui omanik selle sisestas. Ainult lugemiseks, ei näidata kunagi.','kuni kustutad'], // v19.75
         ['Omaniku ja juhatajate paroolid','ainult räsi','Parooli ennast ei salvestata.','kuni kustutad'],
         ['SMS-i, Gmaili ja AI võtmed','väljaspool saidi kausta','SMS-i parool krüpteeritud.','kuni kustutad'],
         ['Kliendi telefon ja aadress','ei hoita','Ainult köögi ekraanil ja tšekis. Tšekk kustub pärast printimist.','30 min'],
