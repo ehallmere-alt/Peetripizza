@@ -15,6 +15,7 @@ const PP19190_ICONS=[
  'video'=>'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/>',
  'help'=>'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.01"/>',
  'plus'=>'<path d="M12 5v14M5 12h14"/>',
+ 'switch'=>'<rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="3"/>', // v19.74: Lülitid
  'lock'=>'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>', // v19.71: Andmed
 ];
 function pp19190_ico(string $k): string {

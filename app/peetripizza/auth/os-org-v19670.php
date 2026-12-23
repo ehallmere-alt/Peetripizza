@@ -41,8 +41,9 @@ function pp19670_nav(array $tabs,string $view,bool $mgr): string {
 /** Small sub-tabs under the header for the groups that hold more than one page. '' for the rest. */
 function pp19670_subnav(string $view,bool $mgr): string {
     $g=pp19670_group($view,$mgr);
-    if($g==='kohad')$S=['kohad'=>['Pitseeriad',['kohad','muuk']],'tooted'=>['Tooted',['tooted']],'tainas'=>['Tainas',['tainas']],'tervis'=>['Tervis',['tervis']]];
-    elseif($g==='pitseeriad'&&!$mgr)$S=['pitseeriad'=>['Seaded',['pitseeriad','video','veel']],'frantsiis'=>['Frantsiis',['frantsiis','fr','brand','retseptid','retsept','menuu','esitlus']]];
+    // v19.74 (2)(3): Tervis is inside the Pitseeriad rows (?v=tervis still opens, lit as Pitseeriad); the first Seaded sub-tab is «Üldine»
+    if($g==='kohad')$S=['kohad'=>['Pitseeriad',['kohad','muuk','tervis']],'tooted'=>['Tooted',['tooted']],'tainas'=>['Tainas',['tainas']]];
+    elseif($g==='pitseeriad'&&!$mgr)$S=['pitseeriad'=>['Üldine',['pitseeriad','video','veel']],'frantsiis'=>['Frantsiis',['frantsiis','fr','brand','retseptid','retsept','menuu','esitlus']]];
     else return '';
     $o='<nav class="sub67" aria-label="Alamvaated">';
     foreach($S as $k=>[$label,$vs])$o.='<a href="?v='.$k.'"'.(in_array($view,$vs,true)?' aria-current="page"':'').'>'.$label.'</a>';

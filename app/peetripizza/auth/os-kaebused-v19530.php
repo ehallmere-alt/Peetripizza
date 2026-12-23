@@ -514,11 +514,12 @@ function pp19530_list_html(array $c): string {
     $e='pp19530_e';$f=(string)($_GET['f']??'lahti');if(!in_array($f,['lahti','vastatud','suletud','koik'],true))$f='lahti';
     $all=pp19530_visible($c['boss'],$c['scope']);$cnt=['lahti'=>0,'vastatud'=>0,'suletud'=>0,'koik'=>count($all)];$late=0;
     foreach($all as $t){$g=in_array($t['st'],['uus','toos'],true)?'lahti':$t['st'];$cnt[$g]++;if(pp19530_left($t)[0]==='late')$late++;}
-    $o='<section class="kb47sum"><h1>Kaebused</h1><p><b>'.$cnt['lahti'].'</b> lahti'.($late?' · <span class="w47">'.$late.' tähtaeg möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
+    $o='<section class="kb47sum'.($cnt['koik']?'':' empty74').'"><h1>Kaebused</h1><p><b>'.$cnt['lahti'].'</b> lahti'.($late?' · <span class="w47">'.$late.' tähtaeg möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
     if($c['boss'])$o.='<p class="tools47"><a href="?v=kaebused&amp;seaded=1">Seaded</a>'.(pp19530_gmail_ready()?'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kb-poll"><button type="submit">Kontrolli postkasti</button></form>':'').'</p>';
     $o.='</section>';
     if($c['boss']&&!pp19530_gmail_ready())$o.='<p class="note47">Gmail pole veel ühendatud. <a href="?v=kaebused&amp;seaded=1#gmail">Ühenda</a> või vaata näidiseid.</p>';
     $st=pp19530_state();if($c['boss']&&pp19530_gmail_ready()&&$st['err']!==''&&time()-$st['err_at']<3600)$o.='<p class="note47 w">'.($st['err']==='gauth'?'Gmail ei lase sisse: ühenda uuesti (Seaded).':'Gmail ei vastanud. Proovin minuti pärast uuesti.').'</p>';
+    if(!$cnt['koik'])return $o.'<p class="none74"><i aria-hidden="true"></i>Kaebusi pole</p>'.pp19530_demo_form($c,false); // v19.74 (6): nothing yet = one calm line
     $o.='<nav class="f47" aria-label="Filter">';foreach(['lahti'=>'Lahti','vastatud'=>'Vastatud','suletud'=>'Suletud','koik'=>'Kõik'] as $k=>$v)$o.='<a href="?v=kaebused&amp;f='.$k.'"'.($k===$f?' aria-current="page"':'').'>'.$v.' <b>'.$cnt[$k].'</b></a>';$o.='</nav>';
     $rows=array_filter($all,static fn($t)=>$f==='koik'||($f==='lahti'?in_array($t['st'],['uus','toos'],true):$t['st']===$f));
     if($f==='lahti')uasort($rows,static fn($a,$b)=>(int)$a['due']<=>(int)$b['due']);
@@ -529,9 +530,13 @@ function pp19530_list_html(array $c): string {
             .'<small class="m47">'.$e((int)$t['pid']>0?($c['nameOf'])((int)$t['pid']):'Pitseeria valimata').($t['cat']!==''?' · '.$e(PP19530_CATS[$t['cat']]??''):'').($ph?' · '.$ph.' foto'.($ph>1?'t':''):'').'</small></span>'
             .'<span class="t47"><small>'.$e(pp19530_when((int)$t['at'])).'</small>'.($lt!==''?'<small class="l47">'.$e($lt).'</small>':'').'</span></a></li>';}
         $o.='</ul>';}
-    if($c['boss']){$hasDemo=false;foreach($all as $t)if(!empty($t['demo']))$hasDemo=true;
-        $o.='<form method="post" class="demo47"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="'.($hasDemo?'kb-demo-del':'kb-demo-add').'"><button type="submit">'.($hasDemo?'Eemalda näidised':'Lisa 3 näidiskaebust').'</button></form>';}
-    return $o;
+    $hasDemo=false;foreach($all as $t)if(!empty($t['demo']))$hasDemo=true;
+    return $o.pp19530_demo_form($c,$hasDemo);
+}
+/** The examples button (v19.74: hidden by CSS with the new menu, the same buttons are in Seaded → Andmed). */
+function pp19530_demo_form(array $c,bool $hasDemo): string {
+    if(!$c['boss'])return '';$e='pp19530_e';
+    return '<form method="post" class="demo47"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="'.($hasDemo?'kb-demo-del':'kb-demo-add').'"><button type="submit">'.($hasDemo?'Eemalda näidised':'Lisa 3 näidiskaebust').'</button></form>';
 }
 function pp19530_ticket_html(array $c,string $id,array $t): string {
     $e='pp19530_e';$nameOf=$c['nameOf'];$s=pp19530_settings();[$lc,$lt]=pp19530_left($t);$csrf='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="k" value="'.$e($id).'">';

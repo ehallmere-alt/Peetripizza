@@ -40,7 +40,8 @@ check('(5) «€ täna» hidden only on Täna','body.os93.v-punktid .band .h58-e
 # (5) the «now» number on the Täna chart: data at the top of the chart -> left of the dot, not on it
 c,h=req(o,'os/')
 m=re.search(r'<circle class="dot" cx="([\d.]+)" cy="([\d.]+)" r="5"/>',h);t=re.search(r'<text class="lbl now96" x="([\d.]+)" y="([\d.]+)" text-anchor="(\w+)">',h)
-check('(5) Täna chart has the dot and its number',m and t,h[:200])
+# 19.74 (5): before the first order of the day (dot on the 0 line, y=192) the number «0» is not drawn
+check('(5) Täna chart has the dot and its number',m and (t or float(m[2])==192.0),h[:200])
 if m and t:
     cx,cy,tx,ty,anc=float(m[1]),float(m[2]),float(t[1]),float(t[2]),t[3]
     ok=(anc=='end' and tx<=cx-8) or (anc=='middle' and ty<=cy-10)
