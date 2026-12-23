@@ -1,0 +1,8 @@
+/* 19.84 Robinsoni OS → Aruanne «Tagasilükatud» (owner 23.12): the old «Tühistatud» fold as a list per pizzeria,
+   same rows as «Käive tunnis» (.t24), red bar = share of the most refused pizzeria, money under the count.
+   «Käive tunnis»: pizzerias with no orders read are grey with «—» (were 0 €/h). */
+html body.os93 .tl84 .t24r .bar24 .fg{fill:#c4453a}
+html body.os93 .tl84 .t24r .v24 .m84{font-size:12.5px;font-weight:700;color:#b42318;font-variant-numeric:tabular-nums}
+html body.os93 .tl84 .t24l ul.xl13 li{grid-template-columns:minmax(0,1fr) auto}
+html body.os93 .tl84 .t24l .w13 .brand95,html body.os93 .tl84 .t24l .w13 img{width:18px;height:18px;flex:none}
+html body.os93 .tl84 .empty{margin:4px 0 0;color:#5d6d64}
