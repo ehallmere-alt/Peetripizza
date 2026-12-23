@@ -55,9 +55,9 @@ check('row: v19.17 «eile» under today (yesterday 217 €)','<small class="y17"
 check('row: sum + «tell.» in the right column',re.search(r'class="today t13"><b>346 €</b><span class="s13">.*?13 tell\.',row),row[-300:])
 check('new CSS linked',os_css(html,'os-v19130.css'),'')
 c,html=req(o,'os/?v=aruanne')
-x=html.split('id="tuhistatud"')[1].split('</section>')[0] if 'id="tuhistatud"' in html else ''
+x=html.split('id="tagasilukatud"')[1].split('</section>')[0] if 'id="tagasilukatud"' in html else '' # v19.84: «Tühistatud» → «Tagasilükatud»
 check('Aruanne opens',c==200 and 'Fatal' not in html and 'Warning' not in html,html[:300])
-check('Tühistatud: one summary line, no tiles',x and 'class="sum13"' in x and 'kpis81' not in x and 'Köök keeldus' in x and '12,09' in x,x[:500])
+check('Tagasilükatud: one summary line, no tiles',x and 'class="avg24">Kokku' in x and 'kpis81' not in x and 'Köök keeldus' in x and '12,09' in x,x[:500])
 check('v19.17 Aruanne: no «Keskmine tšekk» / «Valmistamine»','Keskmine tšekk' not in html and 'Valmistamine' not in html,'')
 check('v19.17 Aruanne: wave on the Käive tile','class="kpi main w17"' in html and 'class="wave17"' in html,'')
 check('v19.17 Aruanne: Päevade tabel above Populaarsemad pitsad',0<html.find('Päevade tabel')<html.find('Populaarsemad pitsad'),'')
@@ -79,6 +79,6 @@ check('Kellele: one line «Kõik pitseeriad (2)», boxes folded, all checked',k.
 os.remove(LOC)
 for f in [PD+'/orders-v1881-65.json',PD+'/owner-site-v1847.json']:os.remove(f)
 c,html=req(o,'os/?v=aruanne')
-check('no cancels → no Tühistatud block',c==200 and 'id="tuhistatud"' not in html,'')
+check('no cancels → one short line (v19.84)',c==200 and 'Selles perioodis ei lükatud ühtegi tellimust tagasi.' in html,'')
 if os.path.exists(OWNER):os.remove(OWNER)
 print(f'{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)
