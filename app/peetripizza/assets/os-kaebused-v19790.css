@@ -1,0 +1,74 @@
+/* Peetri Pizza v19.79 — Robinsoni OS «Kaebused» (owner 23.12 «Сделаем красивее»): white cards like the rest of OS,
+   one line per complaint (status dot, name, Näidis, date), short «Möödas» with a clock, filter full width, header in one line,
+   open complaint in the same look and two columns on the computer. Overrides os-kaebused-v19530 + os-tidy-v19740. No animation. */
+html body.os93 .i79{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+
+/* (3) header: «3 lahti · 3 möödas» left, gear right, no empty gap above, Gmail as a thin line */
+html body.os93 .kb47sum{margin:2px 0 10px!important;display:flex;flex-wrap:nowrap;align-items:center;gap:12px}
+html body.os93 .kb47sum>p:first-of-type{margin:0;min-width:0;font-size:17px;color:#13241b}
+html body.os93 .kb47sum .w47{color:#8a5a0b}
+html body.os93 .kb47sum .sla47{display:block;margin-top:1px;font-size:13px;font-weight:400;color:#6b7a71}
+html body.os93 .tools47{flex:none;margin:0 0 0 auto!important}
+html body.os93 .tools47 a.set79{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;box-sizing:border-box;border:1px solid #e4ebe6;border-radius:12px;background:#fff;color:#13241b!important;font-size:14px}
+html body.os93 .tools47 a.set79 .i79{width:18px;height:18px}
+@media(max-width:520px){html body.os93 .tools47 a.set79{padding:0}html body.os93 .tools47 a.set79 span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+html body.os93 .note47{margin:0 0 10px;padding:0;border:0;background:transparent;font-size:14px;color:#5d6e64}
+html body.os93 .note47.w{padding:8px 12px;border:1px solid #f0d9ad;border-radius:12px;background:#fff7e8;color:#6b4a12}
+
+/* (4) filter: four equal parts, full width */
+html body.os93.org67 .f47{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin:0 0 12px!important;overflow:visible}
+html body.os93.org67 .f47 a{justify-content:center;padding:0 6px!important;gap:5px;min-width:0;white-space:nowrap}
+@media(max-width:380px){html body.os93.org67 .f47 a{font-size:13px}}
+
+/* (1)(2)(5) list row: no thick stripe, no status pill on top */
+html body.os93 .kb47l{gap:8px}
+html body.os93 .kb47l li a{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:2px 12px;align-items:start;padding:13px 16px!important;border:1px solid #e4ebe6!important;border-radius:16px!important;background:#fff;box-shadow:none}
+html body.os93 .kb47l li a:hover{border-color:#c9d5cc!important}
+html body.os93 .kb47l .w47l{display:grid;gap:3px;min-width:0}
+html body.os93 .kb47l b.n79{display:flex!important;align-items:center;gap:8px;min-width:0;font-size:17px;line-height:1.25;white-space:nowrap}
+html body.os93 .kb47l .nm79{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body.os93 .dot79{flex:none;width:9px;height:9px;border-radius:50%;background:#c9d2cc}
+html body.os93 .st-uus .dot79{background:#1e8a55}
+html body.os93 .st-toos .dot79{background:#2f5fa8}
+html body.os93 .st-vastatud .dot79{background:#8fb5a0}
+html body.os93 .kb47l .d47{flex:none;margin:0;vertical-align:0;padding:1px 7px;border-radius:6px;font-size:11px;line-height:16px}
+html body.os93 .kb47l .w47l>small{font-size:15px;color:#13241b;line-height:1.35}
+html body.os93 .kb47l small.m47{display:block;margin:0;font-size:13px;color:#6b7a71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93 .kb47l small.m47 .p47{display:inline;padding:0;border-radius:0;background:none!important;color:#3d4f45!important;font-size:13px;font-weight:700}
+html body.os93 .kb47l .ph79{display:inline-flex;align-items:center;gap:3px;vertical-align:top}
+html body.os93 .kb47l .ph79 .i79{width:14px;height:14px;vertical-align:0}
+html body.os93 .kb47l .t47{display:grid;justify-items:end;gap:3px;padding-top:2px}
+html body.os93 .kb47l .t47 small{font-size:13px;color:#6b7a71}
+html body.os93 .kb47l .t47 .l47{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#3d4f45}
+html body.os93 .kb47l li.late .t47 .l47,html body.os93 .kb47l li.soon .t47 .l47{color:#8a5a0b}
+html body.os93 .kb47l .t47 .l47 .i79{width:14px;height:14px;vertical-align:0}
+
+/* (6) one complaint: same look; letter + facts left, answer right on the computer */
+html body.os93 .kb47t{gap:12px}
+html body.os93 .kb47t .c79l{display:grid;gap:12px;min-width:0;align-content:start}
+@media(min-width:1100px){html body.os93 .kb47t{grid-template-columns:minmax(0,1fr) minmax(380px,.85fr);align-items:start;gap:16px}
+ html body.os93 .kb47t .rep47{position:sticky;top:16px}}
+html body.os93 .kb47t header{padding:14px 16px;border:1px solid #e4ebe6;border-radius:16px;background:#fff}
+html body.os93 .kb47t header h1{font-size:20px;margin:0 0 6px}
+html body.os93 .kb47t header .p47{display:inline-flex;align-items:center;gap:7px;padding:0;background:none!important;color:#13241b!important;font-size:14px;font-weight:700}
+html body.os93 .kb47t header .p47::before{content:"";width:9px;height:9px;border-radius:50%;background:#c9d2cc}
+html body.os93 .kb47t.st-uus header .p47::before{background:#1e8a55}
+html body.os93 .kb47t.st-toos header .p47::before{background:#2f5fa8}
+html body.os93 .kb47t.st-vastatud header .p47::before{background:#8fb5a0}
+html body.os93 .kb47t header .d47{margin:0;vertical-align:0}
+html body.os93 .kb47t header .l47{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#3d4f45}
+html body.os93 .kb47t header .l47.late,html body.os93 .kb47t header .l47.soon{color:#8a5a0b;font-weight:700}
+html body.os93 .kb47t .who47{font-size:14px}
+html body.os93 .kb47t .who47 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.os93 .kb47t .who47 .lg79{padding:1px 7px;border-radius:6px;background:#eef2ef;color:#3d4f45;font-size:11px;font-style:normal;font-weight:800}
+html body.os93 .kb47t .sum47{margin:10px 0 0!important;background:#f3f6f4!important}
+html body.os93 .msgs47 li{border-radius:16px 16px 16px 6px!important;border-color:#e4ebe6!important}
+html body.os93 .msgs47 li.out{border-radius:16px 16px 6px 16px!important;background:#f2f8f4!important}
+html body.os93 .meta47 fieldset{border-color:#e4ebe6!important;border-radius:16px!important;padding:14px 16px 16px!important}
+@media(min-width:521px){html body.os93 .meta47 fieldset{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body.os93 .meta47 select,html body.os93 .meta47 input{font-size:15px!important;font-weight:600}
+html body.os93 .ord47,html body.os93 .rep47{border-color:#e4ebe6!important;border-radius:16px!important;padding:14px 16px!important}
+html body.os93 .rep47 h2{font-size:17px!important}
+html body.os93 .tpl47 a,html body.os93 .lang47 a{min-height:40px!important;border-color:#e4ebe6!important;background:#fff}
+html body.os93 .tpl47 a[aria-current],html body.os93 .lang47 a[aria-current]{background:#13241b!important;border-color:#13241b!important;color:#fff!important}
+html body.os93 .send47 textarea{min-height:180px}
