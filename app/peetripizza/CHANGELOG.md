@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.89.0 — 2026-12-23 (отдельная красная страница входа Pappa Pizza)
+Owner 23.12: «Да хочу» — a separate red kitchen login only for Pappa Pizza. Same passwords and the same login through peetripizza.ee; the common page /peetripizza/ keeps its look. Nothing new is sent to peetripizza.ee.
+- New address `/peetripizza/pappa/` (`pappa/index.php` → the same `index.php` with `PP1989_PAPPA_PAGE`): Pappa logo, red panel, Pappa title, tab and home-screen icons, only the Pappa points. A Pappa point = the owner's choice in Robinsoni OS (Pitseeriad), else the shared pappapizza.ee list `PP1921_PAPPA_PLACES` / `pp1921_pappa_guess()` (the same one OS uses). «Peetri» set in OS wins. A logged-in or remembered tablet goes straight to the kitchen.
+- A wrong password on the Pappa page stays red (hidden `brand=pappa`); «Logi välja» of a Pappa point goes back to `/pappa/`; «Sessioon aegus» form of a Pappa point is red.
+- The kitchen of a point the owner never marked now follows the same list (`pp1989_kitchen_pappa()` in `pp1848_brand`, only for the logged-in pizzeria), so a Pappa point opens red at once, whichever page it logged in from (also Taigna tellimine, juhend, abi). Before, only Robinsoni OS used the list.
+- The common page marks Pappa tiles from the list too. Last green bits on the Pappa login (card shadow, the chosen tile, text tint) are red/neutral: `assets/login-pappa-v1989.css`; `login-v1848.js` keeps the Pappa page red with no point chosen.
+- Tests: new api test v19.89.
+
 ## 19.86.0 — 2026-12-23 (Robinsoni OS: управление сайтом — Koduleht и «OS saadab ise»)
 Owner 23.12: «Надо еще добавить управление сайтом», «Да все» (open/close, products, prices, offers), then «Берем все» for the six. Robinsoni OS only; the kitchen screen is not changed. Nothing new is tried on peetripizza.ee: only the requests the official Peetri kitchen panel uses and the tablet already sends. Every new write is behind a switch that is OFF by default.
 - New switch per pizzeria «OS saadab ise» (`ossend`, Pitseeriad → <pizzeria> → Seaded → Kodulehele, Lülitid). With it ON the server itself carries out KINNI 30 min / 1 h / täna, Ava, Ooteaeg, Lahtiolekuaeg and «Ava ise 15 min» with the pizzeria's own site login (the one a tablet left, or a new one with the encrypted «OS loeb ise» password; ≤ 1 login / 15 min, a wrong password is never retried). Before, a button in OS only waited for the kitchen tablet. The old switches (Pitseeria kodulehel, Ooteaeg saidile, Otsas kodulehele) still have to be ON as well. `auth/os-site-v19860.php`.

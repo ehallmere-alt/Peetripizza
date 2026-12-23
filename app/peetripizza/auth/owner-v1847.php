@@ -16,7 +16,16 @@ function pp1848_brand(int $id): string {
     if(isset($b[$id]))return $b[$id]==='pappa'?'pappa':'peetri';
     // v19.4.1 (owner 15.12 «не видно папа пиццерий»): in Robinsoni OS a pizzeria the owner never set gets Pappa from his
     // pappapizza.ee list (pp1941_brand_names). The kitchen never registers names, so it keeps the stored brand only.
-    return isset($GLOBALS['pp1941_pappa_auto'][$id])?'pappa':'peetri';
+    if(isset($GLOBALS['pp1941_pappa_auto'][$id]))return 'pappa';
+    // v19.89 (owner 23.12 «отдельный вход Pappa»): the kitchen of a pizzeria the owner never set looks at the same
+    // pappapizza.ee list as Robinsoni OS, so a Pappa point is red on the tablet too (kitchen = OS). «Peetri» set in OS wins.
+    return pp1989_kitchen_pappa($id)?'pappa':'peetri';
+}
+/** v19.89: the logged-in kitchen pizzeria (its own session) is on the Pappa list (pp1921_pappa_guess, shared with OS). */
+function pp1989_kitchen_pappa(int $id): bool {
+    if($id<1||session_status()!==PHP_SESSION_ACTIVE||(int)($_SESSION['pp_pizzeria']['id']??0)!==$id)return false;
+    require_once __DIR__.'/os-v1900.php';
+    return function_exists('pp1921_pappa_guess')&&pp1921_pappa_guess((string)($_SESSION['pp_pizzeria']['name']??''));
 }
 function pp1941_brand_names(array $names): void {
     if(!function_exists('pp1921_pappa_guess'))return;
