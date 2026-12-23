@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.82.0 — 2026-12-23 (Проверка перед показом)
+Owner 23.12: «Просмотри все, чтобы все работало быстро, ошибок не было, ничто нигде не накладывалось. Чтобы я не позорился». Full check of main 19.81 (kitchen at 1280/1024/820/390/360 px, rush hour of 8 orders, Köögi juhend, Robinsoni OS pages, JS errors, speed with CPU ×4). Only fixes; nothing new on the screen, nothing sent to peetripizza.ee.
+- Kitchen card: the whole-grain chip read «ÄISTERA» (19.73 set every size chip word to 22 px). «Väike / Suur täistera» fits again (`assets/check-v19820.css`).
+- The orange «N tellimust töös · Tõsta 30 min?» hint covered the «Vahetuse algus» strip (Hiljem / Ava seaded) on the tablet and the phone; the strip moves down while the hint shows.
+- Phone: with that hint the page was 484 px wide on a 390 px phone (hidden Ooteaeg caption/select outside the screen), so it could be dragged sideways. Fixed without removing them.
+- Red allergy words in the customer note without the gap before «:» / «!».
+- Köögi juhend on the phone: «Märgid kaardil» was forced to five columns (19.14), the words stood one letter per line. Five columns only on a wide screen again; «Gluteeni-vaba» in two lines (`assets/juhend-v19820.css`).
+- Köögi juhend text (ET/RU/EN) as the kitchen is now: the dot next to the clock instead of OFFLINE / LIVE (19.64), ⇄ on the name line instead of the VAHETUS chip (19.78), no «Wolt · kuller» line (19.66).
+- Tests: browser test v19.82; api test v19.73 no longer fails in the evening (after the last chart hour the number stands at the right edge by design).
 ## 19.81.0 — 2026-12-23 (Сообщение клиента на отданной карточке)
 Owner 23.12, photo of Kolde (order 261223-6, Hawaij Pizza): «Тут была замена соуса, клиент написал сообщение, сообщение тоже пиши» — the swap was not an option in the order, only the customer's message. The card in work and the ticket already showed it (⚑ note / MÄRKUS); the handed-over card in «Valmis · üle antud» lost it, because our server did not keep the note.
 - `assets/valmis-v1868.js`: the handed-over snapshot takes the note, and the card is drawn with it (same grey ⚑ line as on the card in work).
