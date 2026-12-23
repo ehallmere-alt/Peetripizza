@@ -1879,12 +1879,14 @@ await test('v19.78: «Valmis · üle antud» cards drawn like the cards in work 
    plus:c.querySelectorAll('.pp177-mod.pp1728-plus').length,minus:c.querySelectorAll('.pp177-mod.pp1728-minus').length,
    half:c.querySelectorAll('.pp19680-half-mark').length,drink:!!c.querySelector('.pp1837-grp-drink'),
    sum:!!c.querySelector('.cardfoot .pp1835-sum .pp1728-pay-cash'),box:vis(c.querySelector('.pp19780-handed-at')),pad:cs.paddingLeft,rad:cs.borderTopLeftRadius,
-   over:c.scrollWidth>c.clientWidth+1,onlySwap:(()=>{const l=[...c.querySelectorAll('.product-line')].find(x=>/Margherita/.test(x.querySelector('.pp177-name')?.textContent||'')&&x.querySelector('.pp177-name[data-pp19780-swap]'));return l?{swap:l.querySelector('.pp177-name').dataset.pp19780Swap,row:!!vis(l.querySelector('.pp177-mods'))}:null})()}});
+   over:c.scrollWidth>c.clientWidth+1,onlySwap:(()=>{const l=[...c.querySelectorAll('.product-line')].find(x=>/Margherita/.test(x.querySelector('.pp177-name')?.textContent||'')&&x.querySelector('.pp177-name[data-pp19780-swap]'));return l?{swap:l.querySelector('.pp177-name').dataset.pp19780Swap,row:!!vis(l.querySelector('.pp177-mods'))}:null})(),phone:(()=>{const l=[...c.querySelectorAll('.product-line')].find(x=>/Mafioso/.test(x.textContent));if(!l)return null;const R=e=>e.getBoundingClientRect();const code=R(l.querySelector('.pp119-code')),name=R(l.querySelector('.pp177-name')),sw=l.querySelector('.pp177-mods>.pp1870-cheese'),pl=l.querySelector('.pp177-mods>.pp1728-plus');if(!sw||!vis(sw)||!pl)return {sw:!!sw};const s=R(sw);return {sameLine:Math.abs((name.top+name.bottom)/2-(code.top+code.bottom)/2)<8,swapLines:Math.round(s.height/Math.max(1,R(pl).height)),swapLeft:Math.round(s.left),plusLeft:Math.round(Math.min(...[...l.querySelectorAll('.pp177-mods>.pp1728-plus')].map(x=>R(x).left)))};})()}});
  assert(r,'no handed-over card drawn like a card in work ('+vp.width+')');
  assert(!r.old,'old handed-over card still drawn');
  assert(!r.id&&r.buttons===0,'handed-over card has an order id or buttons: '+JSON.stringify(r));
  assert(r.codes.join(',')==='VÕ,VÕ,VÕ','size chips: '+r.codes);
- assert(r.onlySwap&&/VEGAN/.test(r.onlySwap.swap)&&!r.onlySwap.row,'pizza with only a cheese swap: '+JSON.stringify(r.onlySwap));
+ // tablet: swap on the name line, no empty chip row; phone (≤620): the swap is the first chip of the row under the name, one line
+ assert(r.onlySwap&&/VEGAN/.test(r.onlySwap.swap)&&r.onlySwap.row===(vp.width<=620),'pizza with only a cheese swap: '+JSON.stringify(r.onlySwap));
+ if(vp.width<=620)assert(r.phone&&r.phone.sameLine&&r.phone.swapLines===1&&r.phone.swapLeft<=r.phone.plusLeft+1,'phone: name not on the size line or swap not one line under it: '+JSON.stringify(r.phone));
  assert(r.swap,'no cheese swap on the name line like in work');
  assert(r.plus>=2&&r.minus>=1,'+ / − chips: '+JSON.stringify(r));
  assert(/Pooleks/.test(r.text)&&!/Half and half/i.test(r.text)&&r.half===2,'halves: '+r.text);

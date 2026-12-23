@@ -24,6 +24,17 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods>.pp1870-cheese.pp19780-moved{display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods:not(:has(>:not(.pp19780-moved,[hidden],.pp1900-gone))){display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-name[data-pp19780-swap]::after{content:attr(data-pp19780-swap);display:inline-block;margin:2px 0 2px 12px;padding:3px 10px;border:2px solid #34443a;border-radius:8px;background:#fff;color:#16231c;font-size:15px;font-weight:800;letter-spacing:.3px;line-height:1.25;white-space:pre-wrap;vertical-align:middle}
-@media (max-width:520px){
-html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-name[data-pp19780-swap]::after{display:table;margin:4px 0 0}
+/* Phone (owner 23.12 «разбежалось все»): the name column is too narrow for the chip — the name rose above the size chip and
+ * «JUUST MOZZARELLA» broke in two. Here: 1× · size · name stay on one line; the swap is the first chip of the row under them
+ * (same left edge as + / −), calm, one line; the chip row uses the full card width (from under «1×») and the chips are tighter,
+ * so «+ HAPUKURK  + JALAPEÑO» stand side by side instead of one per row. */
+@media (max-width:620px){
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-name[data-pp19780-swap]::after{content:none!important;display:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods:has(>.pp19780-moved){display:flex!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods>.pp1870-cheese.pp19780-moved{display:inline-flex!important;align-items:center!important;gap:5px!important;order:-3!important;flex:0 1 auto!important;max-width:100%!important;min-height:0!important;padding:3px 8px!important;border:2px solid #34443a!important;border-radius:8px!important;background:#fff!important;color:#16231c!important;white-space:normal!important;box-shadow:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods>.pp1870-cheese.pp19780-moved :is(i,small,b){display:inline!important;font-size:15px!important;font-weight:800!important;letter-spacing:.2px!important;color:#16231c!important;background:none!important;padding:0!important;margin:0!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .product-line>.product-name>.pp177-mods{grid-column:1/-1!important;gap:6px!important;margin-top:6px!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods>.pp177-mod:not(.pp1870-cheese){padding:3px 8px!important;letter-spacing:0!important}
+/* the size counter «2 SP · 1 VÕ · 1 Pere Õ · 1 RULL» wraps instead of being cut at the card edge */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1830-sizes{flex-wrap:wrap!important;row-gap:2px!important;height:auto!important;max-width:100%!important}
 }
