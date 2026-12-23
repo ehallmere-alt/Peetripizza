@@ -65,6 +65,9 @@ c,h,_=req(o,'os/?v=punktid')
 lst=h.split('class="sect"')[1] if 'class="sect"' in h else ''
 check('Täna: Kose shown as working (server reads the site)','class="point r02 ok b-peetri"><a class="go22" href="?v=koht&amp;id=65"' in lst,lst[:800])
 check('Täna: no «võrgust väljas» fold','id="fold22"' not in h)
+c,h,_=req(o,'os/?v=kohad&open=65')
+idl=h.split('id="idle37"')[1].split('</details>\n  </div>')[0] if 'id="idle37"' in h else ''
+check('Pitseeriad: Kose read by the server is not folded under «Alustamata»','id="k65"' in h and 'id="k65"' not in idl,idl[:300])
 st=passes().get('65',{})
 check('status ok',st.get('ok',0)>=now and not st.get('bad'),st)
 

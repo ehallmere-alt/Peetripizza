@@ -1232,7 +1232,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    $pOk=$dv['printer']&&$dv['printer']['ago']<=60&&$dv['printer']['err']==='';
    $old93=[];if($release!=='')foreach($dv['tabs'] as $t)if($t['ago']<=86400&&$t['version']!==''&&version_compare($t['version'],$release,'<'))$old93[$t['version']]=true;
    $st='ok';$why=[];
-   if(!$dv['tabs']){$st='idle';$why[]='Pole veel alustanud';}
+   if(!$dv['tabs']){$fd75=function_exists('pp1901_state')?pp1901_state((int)$id):['at'=>0];
+    if(!empty($fd75['at'])&&$now-(int)$fd75['at']<=180){$st='ok';$why[]='Andmed kodulehelt';} // v19.76: read by the server itself, no tablet needed
+    else{$st='idle';$why[]='Pole veel alustanud';}}
    else{if($tabsOn===0){$st='bad';$why[]='Tahvel pole võrgus';}
     elseif($dv['live_ago']===null||$dv['live_ago']>300){$st='warn';$why[]='Tahvel ei näe uusi tellimusi';}
     if($dv['printer']&&!$pOk){if($st==='ok')$st='warn';$why[]='Printer ei vasta';}
@@ -1255,7 +1257,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   <div class="k93grid r21"><?php // v19.2.1: one row per pizzeria, no duplicate text, offline = grey ?>
   <?php $idle37=false;$nIdle37=$cnt93['idle']; foreach($K93 as $k): $dv=$k['dv'];$id=$k['id']; ?>
    <?php if($k['st']==='idle'&&!$idle37): $idle37=true; // v19.39 (1): pizzerias without a tablet yet, folded at the bottom ?>
-   <details class="idle37" id="idle37"><summary>Alustamata <b><?= (int)$nIdle37 ?></b><span class="chev81" aria-hidden="true"></span></summary><div class="idle37b">
+   <details class="idle37" id="idle37"<?php $op76=(int)($_GET['open']??0);foreach($K93 as $k76)if($k76['st']==='idle'&&$k76['id']===$op76)echo ' open'; // v19.76: the pizzeria just opened («OS loeb ise» saved) stays visible ?>><summary>Alustamata <b><?= (int)$nIdle37 ?></b><span class="chev81" aria-hidden="true"></span></summary><div class="idle37b">
    <?php endif; ?>
    <?php // v19.7 owner 15.12 «Pitseeriad … сделать полезным»: tap a pizzeria → act on it (site, Ooteaeg, kitchen, tablet, settings)
     $inConf=isset($conf70[$id]);$sw=pp1843_switches($id);$sr=$site70[(string)$id]??null;$rm=pp1970_get($id);$ovw=pp1970_want($rm,$now);
