@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 15
     environment: peetri-production
     env:
+      CRE_DEPLOY: ${{ secrets.CRE_DEPLOY }}
       PP_SSH_HOST: ${{ secrets.PP_SSH_HOST }}
       PP_SSH_USER: ${{ secrets.PP_SSH_USER }}
       PP_SSH_PORT: ${{ secrets.PP_SSH_PORT }}
@@ -43,6 +44,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # One bundle made on the server replaces the separate PP_* secrets (they stay as a fallback).
+          if [[ -n "${CRE_DEPLOY:-}" ]]; then
+            raw="$(printf '%s' "$CRE_DEPLOY" | tr -d ' \r\n\t')"; [[ "${raw:0:20}" == *:* ]] && raw="${raw#*:}"
+            dec="$(printf '%s' "$raw" | base64 -d 2>/dev/null)" || { echo '::error::CRE_DEPLOY is damaged'; exit 1; }
+            get() { printf '%s\n' "$dec" | sed -n "s/^$1=//p" | head -1; }
+            PP_SSH_HOST="$(get H)"; PP_SSH_USER="$(get U)"; PP_SSH_PORT="$(get P)"; PP_APP_PATH="$(get D)/peetripizza"
+            PP_SSH_PRIVATE_KEY="$(get K | base64 -d)"; PP_SSH_KNOWN_HOSTS="$(get N | base64 -d)"
+          fi
           for key in PP_SSH_HOST PP_SSH_USER PP_SSH_PRIVATE_KEY PP_SSH_KNOWN_HOSTS PP_APP_PATH; do
             if [[ -z "${!key:-}" ]]; then
               echo "::error::Missing GitHub environment/repository secret: $key"
@@ -64,13 +73,13 @@ jobs:
           [[ -s "$HOME/.ssh/known_hosts" ]] || { echo '::error::Empty known_hosts'; exit 1; }
           [[ -s patches/update-latest-ssh.txt ]] || { echo '::error::Missing deploy patch'; exit 1; }
           bash -n .github/scripts/peetri-remote-guard.sh
-          echo "PP_PORT=$PORT" >> "$GITHUB_ENV"
+          { echo "PP_PORT=$PORT"; echo "PP_H=$PP_SSH_HOST"; echo "PP_U=$PP_SSH_USER"; echo "PP_DIR=$PP_APP_PATH"; } >> "$GITHUB_ENV"
 
       - name: Check server / deploy approved patch
         shell: bash
         run: |
           set -euo pipefail
-          target=$(printf '%q' "$PP_APP_PATH")
+          target=$(printf '%q' "$PP_DIR")
           opts=(
             -T
             -i "$HOME/.ssh/peetri_deploy_key"
@@ -83,11 +92,16 @@ jobs:
             -o ConnectionAttempts=1
           )
           if [[ '${{ inputs.operation }}' == 'check' ]]; then
-            ssh "${opts[@]}" "$PP_SSH_USER@$PP_SSH_HOST" "bash -se -- $target" < .github/scripts/peetri-remote-guard.sh
+            ssh "${opts[@]}" "$PP_U@$PP_H" "bash -se -- $target" < .github/scripts/peetri-remote-guard.sh
             echo 'Connection and project-path check passed. No files changed.' >> "$GITHUB_STEP_SUMMARY"
           elif [[ '${{ inputs.operation }}' == 'deploy' ]]; then
             cat .github/scripts/peetri-remote-guard.sh patches/update-latest-ssh.txt \
-              | ssh "${opts[@]}" "$PP_SSH_USER@$PP_SSH_HOST" "bash -se -- $target"
+              | ssh "${opts[@]}" "$PP_U@$PP_H" "bash -se -- $target"
+            # the server must now report the version from main
+            want=$(grep -oE 'name="peetri-release" content="[0-9.]+"' app/peetripizza/dashboard.php | head -n 1 | cut -d '"' -f 4)
+            got=$(ssh "${opts[@]}" "$PP_U@$PP_H" "bash -se -- $target" < .github/scripts/peetri-remote-guard.sh | sed -n 's/^Current app version: //p')
+            [[ "$got" == "$want" ]] || { echo "::error::Version on the server is $got, expected $want"; exit 1; }
+            echo "Version on the server: $got" >> "$GITHUB_STEP_SUMMARY"
             echo 'Deploy command finished. Review the job log for version and application checks.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo '::error::Unknown operation'
