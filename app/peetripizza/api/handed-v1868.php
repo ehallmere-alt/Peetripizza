@@ -77,6 +77,9 @@ else{
   'ready_at'=>$iso($o['ready_at']??null),
   'handed_at'=>$handed,
   'rating'=>$rating,
+  // v19.81 owner 23.12: «клиент написал сообщение, сообщение тоже пиши» — the customer's note, as on the card in work and the ticket.
+  // Kitchen data like the name (31 days). A phone-like number in it is not kept.
+  'note'=>trim((string)preg_replace('/\+?\d[\d \-]{5,}\d/u','…',$str($o['note']??'',400))),
  ];
 }
 // keep 31 days, at most 9000 orders

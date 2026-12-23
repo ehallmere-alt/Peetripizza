@@ -52,9 +52,10 @@
  function refreshOrders(){try{if(typeof shownOrders==='function'){orders=new Map(shownOrders().map(o=>[String(o.id),o]));}}catch(_){}}
  const iso=v=>{const n=Number(v);return n>0?new Date(n).toISOString():null;};
  function snapshot(o){return {number:o.number,customerName:o.customerName,items:(o.items||[]).map(x=>[String(x[0]),Number(x[1])||1]),amount:Number(o.amount)||0,
-  serving:o.serving,dineIn:!!o.dineIn,payment:o.payment,created_at:iso(o.created),ready_at:iso(o.completed),rating:o.rating&&typeof o.rating==='object'?o.rating:null};}
+  serving:o.serving,dineIn:!!o.dineIn,payment:o.payment,created_at:iso(o.created),ready_at:iso(o.completed),rating:o.rating&&typeof o.rating==='object'?o.rating:null,
+  note:(()=>{const v=o.note??o.notes??o.comment??o.customerNote??'';return typeof v==='string'?v.trim().slice(0,400):'';})()};} // v19.81: the customer's note
  function rowFromOrder(key,o,handed){const s=snapshot(o);return {key,number:s.number,name:s.customerName,items:s.items,amount:s.amount,
-  serving:s.serving==='delivery'?'delivery':(s.dineIn?'dinein':'takeaway'),payment:s.payment,created_at:s.created_at,ready_at:s.ready_at,handed_at:handed,rating:s.rating};}
+  serving:s.serving==='delivery'?'delivery':(s.dineIn?'dinein':'takeaway'),payment:s.payment,created_at:s.created_at,ready_at:s.ready_at,handed_at:handed,rating:s.rating,note:s.note};}
 
  async function getJSON(q){const r=await fetch('api/handed-v1868.php?'+q,{credentials:'same-origin',cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function post(body){const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},body:JSON.stringify(body)});
@@ -175,7 +176,7 @@
   const t=v=>{const n=Date.parse(v);return isNaN(n)?0:n;};
   const created=t(r.created_at)||t(r.handed_at),done=t(r.ready_at)||t(r.handed_at);
   const o={id:'pp19780',number:r.number,status:'active',customerName:r.name||'',customerPhone:'',items,amount:Number(r.amount)||0,
-   serving:r.serving==='delivery'?'delivery':'takeaway',dineIn:r.serving==='dinein',payment:r.payment,created,completed:done,minutes:20,note:''};
+   serving:r.serving==='delivery'?'delivery':'takeaway',dineIn:r.serving==='dinein',payment:r.payment,created,completed:done,minutes:20,note:typeof r.note==='string'?r.note:''}; // v19.81 owner 23.12: «сообщение тоже пиши»
   let h;try{h=card(o);}catch(_){return '';}
   const tpl=document.createElement('template');tpl.innerHTML=h.trim();const a=tpl.content.firstElementChild;if(!a)return '';
   a.removeAttribute('data-order-id');a.classList.remove('urgent','urgency-soon','urgency-late','pp118-new');a.classList.add('pp19780-handed');

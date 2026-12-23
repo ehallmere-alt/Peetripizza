@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.81.0 — 2026-12-23 (Сообщение клиента на отданной карточке)
+Owner 23.12, photo of Kolde (order 261223-6, Hawaij Pizza): «Тут была замена соуса, клиент написал сообщение, сообщение тоже пиши» — the swap was not an option in the order, only the customer's message. The card in work and the ticket already showed it (⚑ note / MÄRKUS); the handed-over card in «Valmis · üle antud» lost it, because our server did not keep the note.
+- `assets/valmis-v1868.js`: the handed-over snapshot takes the note, and the card is drawn with it (same grey ⚑ line as on the card in work).
+- `api/handed-v1868.php` keeps the note (max 400 characters, 31 days, only this pizzeria's kitchen, like the first name). A phone-like number in it is replaced with «…». Robinsoni OS → Seaded → Andmed says so (`auth/security-v19710.php`).
+- Orders handed over before this update have no note stored; from now on they do. Nothing is sent to peetripizza.ee.
+- Tests: new browser test v19.81 (note on the card in work, on the ticket, stored without the phone, on the handed-over card).
+
 ## 19.78.0 — 2026-12-23 (Отданные заказы как карточки в работе, замена сыра без «светофора»)
 Owner 23.12, photo of the Kolde tablet: «Сделаем карточки уже отданных одинаковыми как на всех». Kitchen screen only; nothing is sent to peetripizza.ee, nothing new is stored.
 - «Valmis · üle antud» (31 days) had its own card since 18.70 (`valmis-v1868.js` rowHtml): yellow bar on the left, small lower-case chips («− paprika», «Juust: Mozzarella»), «Half and half», a different head. Now every handed-over order is drawn by the same `card()` as the cards in work, so the same layers decorate it: big name and number, KAASA/KULLERIGA, size chip (SÕ/VÕ/SP… with JUUSTUÄÄR inside), yellow «⇄ JUUST MOZZARELLA», «+ X» green and «− X» red in capitals, Pooleks with ½ lines, KASTMED/JOOGID, the sum with MAKSTUD/SULARAHA under it.

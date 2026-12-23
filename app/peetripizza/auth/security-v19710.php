@@ -209,7 +209,7 @@ function pp19710_data_rows(): array {
         ['Omaniku ja juhatajate paroolid','ainult räsi','Parooli ennast ei salvestata.','kuni kustutad'],
         ['SMS-i, Gmaili ja AI võtmed','väljaspool saidi kausta','SMS-i parool krüpteeritud.','kuni kustutad'],
         ['Kliendi telefon ja aadress','ei hoita','Ainult köögi ekraanil ja tšekis. Tšekk kustub pärast printimist.','30 min'],
-        ['Kliendi eesnimi ja tellimus (Valmis · üle antud)','köögi andmed','Ainult selle pitseeria köök.','31 päeva'],
+        ['Kliendi eesnimi, märkus ja tellimus (Valmis · üle antud)','köögi andmed','Ainult selle pitseeria köök. Telefoninumbrit märkusest ei hoita.','31 päeva'], // v19.81: note
         ['Kaebused (e-post, nimi, tekst, foto)','privaatne kaust','Omanik ja selle pitseeria juhataja. Foto kustub kaebuse sulgemisel.',$kaebDays.' päeva pärast sulgemist'],
         ['Tellimuste numbrid, summad, makseviis','ilma kliendita','Statistika ja aruanded.','70 päeva'],
         ['Hinded (tähed)','ainult numbrid','','viimased 5000'],
