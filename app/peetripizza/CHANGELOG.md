@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.87.0 — 2026-12-23 (Robinsoni OS Aruanne «супер вау»)
+Owner 23.12: «Aruanne должно быть просто супер вау», picked all 6 from the iPhone mock-up. Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- (1) Green hero like Täna: the five periods inside it, «Käive · 25.11–24.12», the sum big, ▲▼ and «enne N €» (only when the period before is comparable, same 60 % rule as Täna 19.83). The separate period bar and the white Käive tile are gone from Aruanne.
+- (2) The money chart sits inside the hero (same `pp19830_days_svg` as Täna: euros on the left in even steps, dates, dashed average, best day and today written, tap a column for the day and the brands, phone copy). Under it «Keskm. päevas» and «Parim päev» tiles and Peetri / Pappa with their sums.
+- (3) Tellimusi · Pitsasid · Hinne in one row with ▲▼ chips; «Klientide hinne» no longer cut on the phone. The star ▲▼ is a difference in points («▼ 0,1»), not percent.
+- (4) Pitseeriad: logo, name, money, ▲▼; a bar in the brand colour and the share of the money in %, «N tell. · ★». No medals, no minutes.
+- (5) Populaarsemad pitsad: top 5 with the share of all pizzas; the rest behind «Kõik N pitsat ja muud tooted →».
+- (6) One row at the bottom: Päevade tabel (opens below, `&t87=1`, no JS) · Kuu A4 · Excel. «Lisa päevale märge» under it. Käive tunnis, Tagasilükatud and the rest stay in «Veel aruandeid».
+- New `auth/os-aruanne-v19870.php`, `assets/os-aruanne-v19870.css` (Aruanne with the 19.67 menu only). Tests: new api test v19.87.
+
 ## 19.85.0 — 2026-12-23 (Robinsoni OS → Seaded: Lülitid снова открывается)
 Owner 23.12, iPhone: «Не открывается lulitid». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
 - Since 19.74 the Lülitid line in Seaded did nothing on the phone (and on the computer opened the first section instead). The menu key is «lulitid», but the section is `#lulitid74` because the switch table inside keeps the old id `#lulitid`; `os-v19190.js` looked for a section with id «lulitid» and found none.

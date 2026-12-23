@@ -59,8 +59,8 @@ x=html.split('id="tagasilukatud"')[1].split('</section>')[0] if 'id="tagasilukat
 check('Aruanne opens',c==200 and 'Fatal' not in html and 'Warning' not in html,html[:300])
 check('Tagasilükatud: one summary line, no tiles',x and 'class="avg24">Kokku' in x and 'kpis81' not in x and 'Köök keeldus' in x and '12,09' in x,x[:500])
 check('v19.17 Aruanne: no «Keskmine tšekk» / «Valmistamine»','Keskmine tšekk' not in html and 'Valmistamine' not in html,'')
-check('v19.17 Aruanne: wave on the Käive tile','class="kpi main w17"' in html and 'class="wave17"' in html,'')
-check('v19.17 Aruanne: Päevade tabel above Populaarsemad pitsad',0<html.find('Päevade tabel')<html.find('Populaarsemad pitsad'),'')
+check('v19.17→19.87 Aruanne: Käive in the green hero (the wave tile is gone)','<section class="hero ar87"' in html and 'class="wave17"' not in html,'')
+check('v19.17→19.87 Aruanne: Päevade tabel in the bottom row under Populaarsemad pitsad',0<html.find('Populaarsemad pitsad')<html.find('Päevade tabel'),'')
 c,h2=req(o,'os/?v=kuu');check('v19.17 Kuu aruanne A4: no «Keskmine tšekk» / «Valmistamine»',c==200 and 'Fatal' not in h2 and 'Keskmine tšekk' not in h2 and 'Valmistamine' not in h2,h2[:300])
 check('«Millal klient tellida ei saanud» gone','id="kinni"' not in html and 'Millal klient tellida ei saanud' not in html,'')
 # Tooted: one line per pizzeria, chips inside; Seaded → Köögile: «Kellele» is one line

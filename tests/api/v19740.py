@@ -85,7 +85,7 @@ check('(6) Andmed now offers «Eemalda» for Kaebused','value="kb-demo-del"' in 
 req(o,'os/?v=pitseeriad',{'csrf':csrf(h),'action':'kb-demo-del'})
 # (5) Aruanne: a taller copy of the day chart for the phone
 c,h,_=req(o,'os/?v=aruanne')
-check('(5) Aruanne has the tall phone chart','<svg class="cols tall74" viewBox="0 0 900 560"' in h and h.count('<svg class="cols')>=2)
+check('(5) Aruanne has a phone chart (19.87: the hero phone copy)','<svg class="cols c830 n830"' in h and h.count('<svg class="cols')>=2)
 check('(5) CSS: one of the two charts at a time, tiles in one row','svg.cols.tall74{display:none}' in CSS and '.kpis92.t-all:has(>.kpi:nth-child(3):last-child)' in CSS)
 # a Juhataja: no Seaded, no Lülitid
 c,h,_=req(o,'os/?v=pitseeriad');req(o,'os/',{'csrf':csrf(h),'action':'mgr-add','name':'Mari','password':'juhataja-12345','mgr_ids':['65']})
