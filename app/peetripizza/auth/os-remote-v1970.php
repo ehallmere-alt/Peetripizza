@@ -87,3 +87,20 @@ function pp1970_phone_save(int $id,string $p): bool {
 }
 /** tel: link value (digits and +), or ''. */
 function pp1970_tel(string $p): string {return preg_replace('/[^0-9+]/','',$p)??'';}
+
+/** v19.86: save the Ooteaeg the owner chose (like api/wait-time.php, AUTO off) and send it to the site through the «Ooteaeg saidile»
+ *  switch with $token. Used by the kitchen tablet (api/os-remote-v1970.php) and by «OS saadab ise» (auth/os-site-v19860.php). */
+function pp1970_apply_wait(int $id,int $wait,?string $token): string {
+    if($id<1||!in_array($wait,PP1970_WAITS,true))return 'bad';
+    $now=time();$dir=pp1970_dir();$file=$dir.'/wait-'.$id.'.json';$lock=@fopen($dir.'/wait-'.$id.'.lock','c');
+    if($lock&&flock($lock,LOCK_EX)){
+        $rec=['minutes'=>$wait,'updated_at'=>date(DATE_ATOM),'auto'=>false,'by'=>'os'];$tmp=@tempnam($dir,'wait-tmp-');
+        if($tmp&&@file_put_contents($tmp,json_encode($rec,JSON_UNESCAPED_UNICODE))!==false&&@rename($tmp,$file))@chmod($file,0600);elseif($tmp)@unlink($tmp);
+        flock($lock,LOCK_UN);
+    }
+    require_once dirname(__DIR__).'/api/official-wait-v1852.php';
+    $site=pp1852_push_wait($id,$wait,$token);
+    pp1970_update($id,static function(array $j)use($now,$site){$j['done']['wait']=$now;$j['res']['wait']=$site;return $j;});
+    if($site==='sent'){foreach(['site-control-'.$id.'.json','site-status-'.$id.'.json','owner-site-v1847.json'] as $n)@unlink($dir.'/'.$n);}
+    return $site;
+}
