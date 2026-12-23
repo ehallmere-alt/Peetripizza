@@ -53,7 +53,7 @@ check('(3) Boonused still there (inside the fold)','id="boonused410"' in fold)
 c,h=req(o,'os/?v=kohad')
 c2,h2=req(o,'os/?v=pitseeriad') # v19.74 (3): Lülitid kõrvuti lives in Seaded → Lülitid
 check('(4) Lülitid kõrvuti cells carry their label',c2==200 and h2.count('<td data-l="')>=2 and 'id="lulitid"' in h2 and 'id="lulitid"' not in h,'')
-check('(4) Tervis inside the Pitseeriad rows (v19.74)','class="tv74"' in h)
+check('(4) v19.74: old short list gone from Pitseeriad rows (Tervis lines take its place, see v19740)','<dl class="f93">' not in h,'')
 # 19.57.1 owner 19.12 «Seaded практически не видно»: Seaded / Seadmed rows show a chevron
 css=open(WEB+'/assets/os-million-v19570.css',encoding='utf-8').read()
 check('(19.57.1) chevron on Seaded, Seadmed and QR rows','details.set70>summary::after' in css and 'details.t93>summary::after' in css and 'details.qr70>summary::after' in css)

@@ -1656,6 +1656,22 @@ await test('v19.59: Robinsoni OS header in one line — fits 360 px, 44 px taps,
   assert((w<=720)===(r.q!=='none'),w+': Tainas/Kaebused/Frantsiis row on the phone only');}
  await p.close();
 });
+await test('v19.74: Robinsoni OS in order — Täna row = name + problem + money (no medal, no bars, no Peetri logo), Tervis lines in a row, Kaebused filters segmented, nothing wider than the phone',async()=>{
+ const p=await browser.newPage({viewport:{width:390,height:740}});await p.goto(BASE+'assets/os-tidy-v19740.css');
+ await p.setContent('<meta charset="utf-8"><body class="pp1861-owner os93 hd59 org67 v-punktid"><main class="in"><div class="points">'
+  +'<article class="point r02 ok b-peetri"><a class="go22"></a><span class="rk02"><b>1</b></span><div class="nm"><img class="bl95" src="../assets/brand-peetri-v1895.png" width="20" height="20"><div><div class="n13"><h3>Kolde <span class="lw13">Selver</span></h3></div></div></div><svg class="sp02" width="70" height="30"></svg><ul class="f90l"><li class="bad"><b>Printer ei vasta</b></li></ul><div class="today t13"><b>540 €</b></div></article>'
+  +'</div><ul class="tv74"><li class="warn"><i></i><b>Printer</b><span>Ei vasta</span></li></ul><nav class="f47"><a aria-current="page">Lahti <b>1</b></a><a>Kõik <b>3</b></a></nav></main>');
+ for(const f of ['os-base-a-v19650.css','os-base-b-v19650.css','os-kaebused-v19530.css','os-million-v19570.css','os-org-v19670.css','os-design-v19730.css','os-tidy-v19740.css'])await p.addStyleTag({url:BASE+'assets/'+f});
+ for(const w of [390,1440]){await p.setViewportSize({width:w,height:740});
+  const r=await p.evaluate(()=>{const v=s=>{const e=document.querySelector(s);return e&&e.getClientRects().length>0};
+   const nm=document.querySelector('.point .nm').getBoundingClientRect(),mo=document.querySelector('.point .today').getBoundingClientRect();
+   return {w:document.documentElement.scrollWidth,rk:v('.rk02'),sp:v('.sp02'),logo:v('img.bl95'),f90:v('.f90l'),side:mo.left>=nm.right-1,
+    dot:getComputedStyle(document.querySelector('.tv74 li.warn i')).backgroundColor,seg:getComputedStyle(document.querySelector('.f47 a[aria-current]')).backgroundColor}});
+  assert(r.w<=w,w+': wider than the screen '+r.w);assert(!r.rk&&!r.sp&&!r.logo,w+': medal/bars/logo still shown '+JSON.stringify(r));
+  assert(r.f90&&r.side,w+': problem or money misplaced '+JSON.stringify(r));
+  assert(r.dot==='rgb(183, 121, 31)'&&r.seg==='rgb(255, 255, 255)',w+': Tervis dot / filter look '+JSON.stringify(r));}
+ await p.close();
+});
 await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the phone, Tervis line in a Pitseeriad row, nothing wider than the screen',async()=>{
  const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-org-v19670.css');
  const ico='<svg viewBox="0 0 24 24"></svg>';
