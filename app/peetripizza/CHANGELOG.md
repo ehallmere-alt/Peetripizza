@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.77.0 — 2026-12-23 (Чек предзаказа: время не обрезано, значки ½ и ⇄ видно)
+Owner 23.12, photo of a POS-58 ticket from Kolde: «Kaasa ettetellimus и время съехало. И иконки замены и половинки не видно». Only the kitchen ticket (`assets/print-v169.js`) changes; the card on screen and the site are not touched.
+- Pre-order: «KAASA ETTETELLIMUS 19:15» did not fit 58 mm in one row, the time was cut at the right edge, and «Alusta» hung under the box. Now the box has two rows: «KAASA … 19:15» (time big on the right), then «ETTETELLIMUS · Alusta 18:55» across the box. Normal orders keep «KAASA · Valmis 19:15» as before.
+- Signs before the lines (½, ⇄, +, −) were white on a black square and smudged on thermal paper. Now black on white in a thin frame, like the SÕ chip; the swap sign is two drawn arrows (SVG), not a font glyph that the printer font may not have.
+- Tests: v19.21 and v19.52 follow the new markup; new browser test v19.77 (58 mm: time inside the box, sign black on white).
+
 ## 19.76.0 — 2026-12-23 (Robinsoni OS: сумма точек всегда, даже когда точка закрыта)
 Owner 23.12: logged in to Kose, Peetri, Haabersti, Kolde Magistral, but Robinsoni OS showed them under «võrgust väljas» — «Надо сделать так чтобы они всегда показывали сумму и работали даже когда точки закрыты», then chose «Да, пароль в зашифрованном виде». Kitchen not touched. Nothing is written to peetripizza.ee.
 - Why it happened: a pizzeria was «in network» only while its kitchen screen was open (heartbeat, 3 min). The server's own read of the site (19.1) used only the login a tablet left behind; when that login expired, the pizzeria went silent until a tablet logged in again. One browser holds one kitchen login, so logging in to points one after another on a phone keeps only the last one.
