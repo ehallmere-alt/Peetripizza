@@ -39,7 +39,7 @@ function pp19480_aruanne_html(array $c): string {
     uasort($T,static fn($a,$b)=>[$b[0],$b[1]]<=>[$a[0],$a[1]]);
     $tot=0;foreach($T as [$n])$tot+=$n;
     $ico='<svg class="i95" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>';
-    $o='<section class="panel wide pay480" id="makseviis"><header><h2>'.$ico.'Kuidas makstakse</h2><p>'.$e($c['plabel']).'. Tühistatud tellimused ei ole sees.</p></header>';
+    $o='<section class="panel wide pay480" id="makseviis"><header><h2>'.$ico.'Kuidas makstakse</h2><p>'.$e($c['plabel']).'. Tagasilükatud tellimused ei ole sees.</p></header>';
     if(!$tot){
         $o.='<p class="empty">Selles perioodis makseviisi veel pole.</p>';
     }else{

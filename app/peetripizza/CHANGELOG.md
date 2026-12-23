@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.84.0 — 2026-12-23 (Robinsoni OS Aruanne: Tagasilükatud, Käive tunnis)
+Owner 23.12, iPhone photo of Aruanne: «Tagasilükatud сделаем», then «Давай käive tunnis». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- «Tühistatud tellimused» (18.81, shown only when there were any) is now «Tagasilükatud» in the style of «Käive tunnis»: total line (count · € · % of orders), one row per pizzeria with a red bar, «köök N · saidil N · %», money under the count, «Viimased» fold with the kitchen's reason. No refusals → one short line instead of nothing. Same data as before (`orders-v1881-*`); «saidil» = cancelled on peetripizza.ee (customer or the Peetri panel, the site does not say which). No % for a pizzeria with no sales read.
+- Same word in the Kuu A4 report, the Excel file (Tagasilükatud tk / €) and «Kuidas makstakse».
+- «Tõhusus» renamed «Käive tunnis» (Aruanne and Kuu A4 for one pizzeria).
+- Käive tunnis: pizzerias with no orders read in the period were «0 €/h» and pulled «Keskmine … tunnis» down (photo: 8 € while every row was 20–65 €). Now they are grey with «—» and «tellimusi pole», and the average counts only pizzerias with orders.
+- New `assets/os-reject-v19840.css`. Tests: new api test v19.84; v19.13 and v19.34 follow the new words.
+
 ## 19.83.0 — 2026-12-23 (Robinsoni OS Täna: график выручки информативнее и ровно, иконки точек)
 Owner 23.12, iPhone photo of Täna on «Kuu»: «Этот график тоже сделай информативнее и выровняй все», then «И верни иконки точек». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
 - Money by day (Nädal / Kuu / Kogu aeg) has its own chart (`auth/os-hero-v19830.php`): euro amounts on the left with even steps, a dashed average line, the value on every column for a week and on the best day (and today when apart) for longer periods, the last date always written, today's unfinished column lighter, tap a column for the day (+ brands). A separate phone copy (380 wide) so the numbers are readable (on the phone the old one had no amounts and one label).
