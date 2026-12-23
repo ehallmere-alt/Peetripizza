@@ -1,5 +1,10 @@
 # Changelog
 
+## 19.85.0 — 2026-12-23 (Robinsoni OS → Seaded: Lülitid снова открывается)
+Owner 23.12, iPhone: «Не открывается lulitid». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- Since 19.74 the Lülitid line in Seaded did nothing on the phone (and on the computer opened the first section instead). The menu key is «lulitid», but the section is `#lulitid74` because the switch table inside keeps the old id `#lulitid`; `os-v19190.js` looked for a section with id «lulitid» and found none.
+- The section now names its menu key (`data-st19-sec="lulitid"`), and `os-v19190.js` matches by that key (else by id). Ids stay as they were, old links `#lulitid` / `#muudatused` keep working. The other Seaded lines were checked: their keys equal their ids.
+- Tests: api test v19.85 (menu key and section match).
 ## 19.84.0 — 2026-12-23 (Robinsoni OS Aruanne: Tagasilükatud, Käive tunnis)
 Owner 23.12, iPhone photo of Aruanne: «Tagasilükatud сделаем», then «Давай käive tunnis». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
 - «Tühistatud tellimused» (18.81, shown only when there were any) is now «Tagasilükatud» in the style of «Käive tunnis»: total line (count · € · % of orders), one row per pizzeria with a red bar, «köök N · saidil N · %», money under the count, «Viimased» fold with the kitchen's reason. No refusals → one short line instead of nothing. Same data as before (`orders-v1881-*`); «saidil» = cancelled on peetripizza.ee (customer or the Peetri panel, the site does not say which). No % for a pizzeria with no sales read.
