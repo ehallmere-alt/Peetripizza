@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.75.0 — 2026-12-23 (Robinsoni OS на телефоне: нижнее меню, кружок, ширина)
+Owner's iPhone screenshot 23.12. Phone only (≤720 px), nothing else changes.
+- Bottom menu: was a grid of 6 columns for 5 tabs (empty space on the right) — now one equal column per tab.
+- The Kaebused count sat over «Seaded» — now on the Kaebused icon.
+- Täna: the pizzeria list was 8 px wider than the cards under it — same width now.
+- Files: `assets/os-phone-v19750.css` (own line after 19.74 in `omanik.php`). Tests: new `tests/api/v19750.py`, v19740 layer order.
+
 ## 19.74.0 — 2026-12-23 (Robinsoni OS: порядок и один вид)
 Owner 23.12: «Улучшим дизайн os, организуем все» → «Го все» on the pack of six. Kitchen not touched. Nothing new is sent to peetripizza.ee. Nothing deleted: old blocks stay behind `$org67 === false` or are hidden by CSS.
 - (1) Täna: a pizzeria row is name + status dot, the problem («Printer ei vasta»), money. Medal 1-2-3 and the 7-day bars hidden (medals stay in Aruanne). The brand logo shows only for Pappa (here, in Pitseeriad and the Aruanne ranking).
