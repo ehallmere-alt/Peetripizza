@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.85.0 — 2026-12-23 (Robinsoni OS → Seaded: Lülitid снова открывается)
+Owner 23.12, iPhone: «Не открывается lulitid». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- Since 19.74 the Lülitid line in Seaded did nothing on the phone (and on the computer opened the first section instead). The menu key is «lulitid», but the section is `#lulitid74` because the switch table inside keeps the old id `#lulitid`; `os-v19190.js` looked for a section with id «lulitid» and found none.
+- The section now names its menu key (`data-st19-sec="lulitid"`), and `os-v19190.js` matches by that key (else by id). Ids stay as they were, old links `#lulitid` / `#muudatused` keep working. The other Seaded lines were checked: their keys equal their ids.
+- Tests: api test v19.85 (menu key and section match).
+
 ## 19.83.0 — 2026-12-23 (Robinsoni OS Täna: график выручки информативнее и ровно, иконки точек)
 Owner 23.12, iPhone photo of Täna on «Kuu»: «Этот график тоже сделай информативнее и выровняй все», then «И верни иконки точек». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
 - Money by day (Nädal / Kuu / Kogu aeg) has its own chart (`auth/os-hero-v19830.php`): euro amounts on the left with even steps, a dashed average line, the value on every column for a week and on the best day (and today when apart) for longer periods, the last date always written, today's unfinished column lighter, tap a column for the day (+ brands). A separate phone copy (380 wide) so the numbers are readable (on the phone the old one had no amounts and one label).

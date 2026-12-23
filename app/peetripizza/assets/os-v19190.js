@@ -8,11 +8,14 @@
   var wide=window.matchMedia('(min-width: 900px)');
   var secs=Array.prototype.slice.call(box.querySelectorAll('.st19-sec'));
   var links=Array.prototype.slice.call(box.querySelectorAll('[data-st19]'));
-  function has(id){for(var i=0;i<secs.length;i++)if(secs[i].id===id)return true;return false;}
+  // v19.85: a section can name its menu key in data-st19-sec when its id is taken by a table inside it
+  // (Lülitid: section #lulitid74, menu key «lulitid», the table keeps #lulitid). Without this Lülitid never opened.
+  function key(s){return s.getAttribute('data-st19-sec')||s.id;}
+  function has(id){for(var i=0;i<secs.length;i++)if(key(secs[i])===id)return true;return false;}
   function show(id){
     if(!has(id))id='';
-    if(!id&&wide.matches&&secs.length)id=secs[0].id;
-    secs.forEach(function(s){s.classList.toggle('on',s.id===id);});
+    if(!id&&wide.matches&&secs.length)id=key(secs[0]);
+    secs.forEach(function(s){s.classList.toggle('on',key(s)===id);});
     links.forEach(function(a){var on=a.getAttribute('data-st19')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
     box.classList.toggle('has19',!!id);
     return id;
