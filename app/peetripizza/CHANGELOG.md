@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.83.0 — 2026-12-23 (Robinsoni OS Täna: график выручки информативнее и ровно, иконки точек)
+Owner 23.12, iPhone photo of Täna on «Kuu»: «Этот график тоже сделай информативнее и выровняй все», then «И верни иконки точек». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- Money by day (Nädal / Kuu / Kogu aeg) has its own chart (`auth/os-hero-v19830.php`): euro amounts on the left with even steps, a dashed average line, the value on every column for a week and on the best day (and today when apart) for longer periods, the last date always written, today's unfinished column lighter, tap a column for the day (+ brands). A separate phone copy (380 wide) so the numbers are readable (on the phone the old one had no amounts and one label).
+- «Kokku · keskmiselt · parim» was a wrapping text line; now three tiles (Kokku, Keskm. päevas with the dashed mark, Parim päev with its amount).
+- ▲▼ % only when the period before is comparable: pizzeria-days with orders before must be at least 60 % of now. Before the pizzerias were connected «Kuu» showed «▲ 856%»; now «eelmise perioodi kohta andmeid pole» and no percents on Tellimusi / Pitsasid. Täna vs the same weekday: same rule by pizzerias that had orders.
+- Even widths: the period switch (Täna · Nädal · Kuu · Kogu aeg) and the Tellimusi / Pitsasid tiles reach the right edge; ▲▼ light on the dark green (was dark green on dark green).
+- Täna on the phone: a readable copy of the day line (same drawing as the pizzeria page 19.80, numbers per hour under it); the computer keeps the old line.
+- Brand logos (Peetri / Pappa) back in front of every pizzeria name; 19.74 had hidden the Peetri one. Medals and mini-bars stay hidden.
+- New `assets/os-hero-v19830.css` (owner and Juhataja). Tests: new api test v19.83.
+
 ## 19.82.0 — 2026-12-23 (Проверка перед показом)
 Owner 23.12: «Просмотри все, чтобы все работало быстро, ошибок не было, ничто нигде не накладывалось. Чтобы я не позорился». Full check of main 19.81 (kitchen at 1280/1024/820/390/360 px, rush hour of 8 orders, Köögi juhend, Robinsoni OS pages, JS errors, speed with CPU ×4). Only fixes; nothing new on the screen, nothing sent to peetripizza.ee.
 - Kitchen card: the whole-grain chip read «ÄISTERA» (19.73 set every size chip word to 22 px). «Väike / Suur täistera» fits again (`assets/check-v19820.css`).

@@ -1,0 +1,71 @@
+<?php
+declare(strict_types=1);
+/**
+ * v19.83 Robinsoni OS, Täna (owner 23.12, iPhone photo of the green block on «Kuu»: «Этот график тоже сделай
+ * информативнее и выровняй все»). The money-by-day chart of the hero: euro amounts on the left with even steps,
+ * a dashed average line, the value on the best day and on today, the last date always written, today's bar marked
+ * as unfinished; a separate phone copy so the numbers stay readable. Plus: ▲▼ % only when the period before had
+ * enough data to compare (before the pizzerias were connected it gave «▲ 856%»).
+ * Reads only our own analytics files. Nothing goes to peetripizza.ee. No customer data.
+ */
+
+/**
+ * Is the period before comparable? Counts «pizzeria-days with orders» in both periods; when the one before has less
+ * than 60 % of now (pizzerias not connected yet, a new point, a gap in data) a percent would only mislead.
+ * $cur/$prev = [[id => list of [day => ['n'=>..]]]] built by the caller from pp1861_sum()['days'].
+ */
+function pp19830_comparable(int $curPD,int $prevPD): bool {
+    return $curPD>0&&$prevPD>0&&$prevPD>=0.6*$curPD;
+}
+/** Days with orders in a pp1861_sum() result. */
+function pp19830_active_days(array $S): int {
+    $c=0;foreach((array)($S['days']??[]) as $x)if((int)($x['n']??0)>0)$c++;return $c;
+}
+
+/** Short money for the narrow axis: 2500 → «2,5k», 800 → «800». Euros, not cents. */
+function pp19830_k(float $eur): string {
+    if($eur>=1000){$k=$eur/1000;return (abs($k-round($k))<0.05?(string)(int)round($k):number_format($k,1,',','')).'k';}
+    return (string)(int)round($eur);
+}
+
+/**
+ * Stacked columns of money per day (or week). Same series keys/classes as pp1861_days_svg (bar p0…/bp/bq), so the
+ * brand colours stay. $today = the key of the unfinished day/week (drawn lighter), '' for none.
+ */
+function pp19830_days_svg(array $daysList,array $series,array $names,array $notes,string $today,bool $week,bool $narrow): string {
+    $n=count($daysList);if(!$n)return '';
+    $tz=new DateTimeZone('Europe/Tallinn');
+    $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
+    $act=array_filter($tot,static fn($v)=>$v>0);$avg=$act?array_sum($act)/count($act):0.0;
+    [$step,$max]=pp19800_axis(max(1.0,max($tot)/100));
+    $W=$narrow?380:900;$H=$narrow?240:300;$l=$narrow?38:66;$r=$narrow?6:10;$t=28;$b=30;$pw=$W-$l-$r;$ph=$H-$t-$b;
+    $slot=$pw/$n;$bw=min($narrow?30:56,max(3,$slot*.64));
+    $y=static fn(float $cents)=>$t+$ph-($cents/100)*$ph/$max;$f=static fn(float $v)=>round($v,1);
+    $o='<svg class="cols c830 '.($narrow?'n830':'w830').'" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive '.($week?'nädalate':'päevade').' kaupa">';
+    for($v=0;$v<=$max+1e-9;$v+=$step){$yy=$f($t+$ph-$v*$ph/$max);
+        $o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-6).'" y="'.($yy+4).'" text-anchor="end">'.pp1861_e($narrow?pp19830_k($v):number_format($v,0,',',' ').' €').'</text>';}
+    // which dates get a label: always the last one, then every $ds-th going back
+    $ds=$n<=8?1:max(1,(int)ceil($n/($narrow?5:8)));
+    $best=$act?array_search(max($act),$tot,true):null;$last=$daysList[$n-1];
+    $bi=$best===null?-99:(int)array_search($best,$daysList,true);if($n-1-$bi<=($narrow?3:2))$last=$best; // the two numbers would overlap: only the best one
+    foreach($daysList as $i=>$d){
+        $cx=$l+$slot*$i+$slot/2;$x0=$f($cx-$bw/2);$acc=0;$keys=array_keys($series);$top=null;
+        foreach($keys as $k)if((int)($series[$k][$d]??0)>0)$top=$k;
+        foreach($keys as $k){$v=(int)($series[$k][$d]??0);if($v<=0)continue;
+            $y1=$y($acc+$v);$y0=$y($acc);$h=max(1.0,$y0-$y1-($acc>0?1.5:0));
+            $o.='<rect class="bar '.$k.($d===$today?' now830':'').'" x="'.$x0.'" y="'.$f($y1).'" width="'.$f($bw).'" height="'.$f($h).'"'.($k===$top?' rx="'.($narrow?2:4).'"':'').'/>';
+            $acc+=$v;}
+        $dt=new DateTimeImmutable($d.' 12:00',$tz);
+        if(($n-1-$i)%$ds===0)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="'.($i===$n-1&&$n>8?'end':($i===0&&$n>8?'start':'middle')).'">'.($n<=8&&!$week?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
+        // value on top: every column when there are few, else the best one and the last one
+        $show=$tot[$d]>0&&($n<=($narrow?7:10)||$d===$best||$d===$last);
+        if($show)$o.='<text class="lbl'.($d===$best?' best830':'').'" x="'.$f($i===$n-1&&$n>8?$cx+$bw/2:$cx).'" y="'.$f($y($tot[$d])-6).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.pp1861_e($narrow?pp19830_k($tot[$d]/100):pp1861_eur($tot[$d],true)).'</text>';
+        $tip=($week?'Nädal alates ':PP1861_WD_LONG[(int)$dt->format('N')].' ').$dt->format('j.n').': '.pp1861_eur($tot[$d]).($d===$today?' (pooleli)':'');
+        if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.$f($cx-5).' '.($t-16).' h10 l-5 7 z"/>';$tip.=' · „'.$notes[$d].'”';}
+        if(count($series)>1)foreach($series as $k=>$v)$tip.=', '.($names[$k]??$k).' '.pp1861_eur((int)($v[$d]??0));
+        $o.='<rect class="hit" x="'.$f($l+$slot*$i).'" y="'.$t.'" width="'.$f($slot).'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';
+    }
+    // average as a dashed line only; its amount is the «Keskm.» tile under the chart (same dashed mark there)
+    if($avg>0){$ya=$f($y($avg));$o.='<line class="avg830" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$ya.'" y2="'.$ya.'"/>';}
+    return $o.'</svg>';
+}
