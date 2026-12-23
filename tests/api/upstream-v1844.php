@@ -26,6 +26,26 @@ if(is_file(__DIR__.'/gw-v19720.json')){
         ['number'=>'HALF-1','total'=>6,'timeClosed'=>'2026-12-01T10:10:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5]]],
         ['number'=>'HALF-3','total'=>18,'timeClosed'=>'2026-12-01T10:20:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5],['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5],['description'=>'Suur','quantity'=>2,'totalSlices'=>2]]]]);
 }
+// 19.86: «OS saadab ise» — several mock pizzerias, each with its own login 'tok-<id>-xxxxxxxx', only while tests/api/v19860.py runs.
+// mode «site86-down» = /api/pizzeria answers 503; «list86-stale» = the public list ignores what was changed.
+if(is_file(__DIR__.'/site-v19860.json')){
+    $S=mock_read('site-v19860.json',['pz'=>[],'puts'=>[]]);$m=($_SERVER['REQUEST_METHOD']??'GET');
+    $tok=(string)($_SERVER['HTTP_X_SESSION_ID']??'');$pid=preg_match('/^tok-(\d+)-/',$tok,$mm)?$mm[1]:'';
+    if($path==='/api/pizzeria-login'&&$m==='POST'){$b=json_decode((string)file_get_contents('php://input'),true);$i=(string)($b['pizzeriaId']??'');
+        if(isset($S['pz'][$i])&&($b['password']??'')==='right-pass'){$S['logins'][]=$i;mock_write('site-v19860.json',$S);mock_reply(200,['success'=>true,'sessionId'=>'tok-'.$i.'-'.bin2hex(random_bytes(4))]);}
+        mock_reply(401,['error'=>'bad']);}
+    if($path==='/api/pizzeria-list'){$o=[];$base=$S['public']??$S['pz'];foreach(($mode==='list86-stale'?$base:$S['pz']) as $i=>$z)$o[]=['id'=>(int)$i,'name'=>'P'.$i,'wait_time_minutes'=>$z['wait_time_minutes'],'is_temporarily_closed'=>$z['is_temporarily_closed'],'missingToppingIds'=>$z['missingToppingIds'],'missingSimpleProductIds'=>$z['missingSimpleProductIds'],'opening_hours'=>[]];mock_reply(200,$o);}
+    if($path==='/api/orders'&&$pid!==''){if(!isset($S['pz'][$pid])||in_array($tok,$S['dead']??[],true))mock_reply(401,['error'=>'session']);mock_reply(200,['orders'=>[]]);}
+    if(in_array($path,['/api/pizzeria','/api/missing-toppings','/api/missing-simple-products'],true)){
+        if($pid===''||!isset($S['pz'][$pid])||in_array($tok,$S['dead']??[],true))mock_reply(401,['error'=>'session']);
+        if($path==='/api/pizzeria'&&$mode==='site86-down')mock_reply(503,['error'=>'down']);
+        if($m==='PUT'){$b=json_decode((string)file_get_contents('php://input'),true);if(!is_array($b))mock_reply(422,['error'=>'json']);
+            foreach(['is_temporarily_closed','wait_time_minutes','missingToppingIds','missingSimpleProductIds'] as $k)if(array_key_exists($k,$b))$S['pz'][$pid][$k]=$b[$k];
+            $S['puts'][]=['id'=>$pid,'path'=>$path,'body'=>$b];mock_write('site-v19860.json',$S);mock_reply(200,['success'=>true]);}
+        if($path==='/api/pizzeria')mock_reply(200,['id'=>(int)$pid]+$S['pz'][$pid]);
+        mock_reply(405,['error'=>'method']);
+    }
+}
 // 19.36: PUT missing toppings / simple products of the same mock pizzeria. mode «missing-ignored» = 200 but nothing kept (read-back test)
 if(in_array($path,['/api/missing-toppings','/api/missing-simple-products'],true)&&($_SERVER['REQUEST_METHOD']??'GET')==='PUT'&&is_file(__DIR__.'/pizzeria-v1970.json')){
     if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);

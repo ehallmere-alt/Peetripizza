@@ -8,7 +8,7 @@
      <form method="post" class="seg" aria-label="Bränd"><?= $hid('brand',$id) ?><?php foreach(PP1848_BRANDS as $k=>$v): ?><button type="submit" name="brand" value="<?= $k ?>" class="<?= $k ?>"<?= $k===$br?' aria-pressed="true"':' aria-pressed="false"' ?>><?= $e($v) ?></button><?php endforeach; ?></form>
     </header>
     <?php // v19.39 (4): two short groups — what goes to the site, and the rest
-     $grp37=['Kodulehele'=>['status','wait','pause','reopen','otsas','notify'],'Muu'=>['wolt','dough','bonus']];
+     $grp37=['Kodulehele'=>['status','wait','pause','reopen','otsas','notify','ossend'],'Muu'=>['wolt','dough','bonus']];
      $grp37['Muu']=array_merge($grp37['Muu'],array_values(array_diff(array_keys($SW92),$grp37['Kodulehele'],$grp37['Muu'])));
      foreach($grp37 as $gName37=>$gKeys37): $gOn37=0;foreach($gKeys37 as $kk)if(isset($SW92[$kk])&&!empty($sw[$kk]))$gOn37++; ?>
     <h4 class="g37"><?= $e($gName37) ?> <small><?= $gOn37 ?> / <?= count(array_filter($gKeys37,static fn($kk)=>isset($SW92[$kk]))) ?></small></h4>

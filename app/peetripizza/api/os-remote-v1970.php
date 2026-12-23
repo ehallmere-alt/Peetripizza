@@ -31,15 +31,5 @@ pp1970_update($id,static function(array $j)use($now,&$wait,&$test,&$reload){
     if(is_array($j['reload']??null)&&$now-(int)($j['reload']['at']??0)<=600){$reload=(string)($j['reload']['n']??'');if(empty($j['done']['reload'])||(int)$j['done']['reload']<(int)$j['reload']['at']){$j['done']['reload']=$now;$ch=true;}}
     return $ch?$j:null;
 });
-if($wait!==null&&in_array($wait,PP1970_WAITS,true)){
-    $dir=pp1970_dir();$file=$dir.'/wait-'.$id.'.json';$lock=@fopen($dir.'/wait-'.$id.'.lock','c');
-    if($lock&&flock($lock,LOCK_EX)){
-        $rec=['minutes'=>$wait,'updated_at'=>date(DATE_ATOM),'auto'=>false,'by'=>'os'];$tmp=@tempnam($dir,'wait-tmp-');
-        if($tmp&&@file_put_contents($tmp,json_encode($rec,JSON_UNESCAPED_UNICODE))!==false&&@rename($tmp,$file))@chmod($file,0600);elseif($tmp)@unlink($tmp);
-        flock($lock,LOCK_UN);
-    }
-    require_once __DIR__.'/official-wait-v1852.php';
-    $site=pp1852_push_wait($id,$wait,$token);
-    pp1970_update($id,static function(array $j)use($now,$site){$j['done']['wait']=$now;$j['res']['wait']=$site;return $j;});
-}
+if($wait!==null&&in_array($wait,PP1970_WAITS,true))pp1970_apply_wait($id,$wait,$token); // v19.86: same code for «OS saadab ise»
 pp1970_reply(200,['ok'=>true,'wait'=>$wait,'test'=>$test,'reload'=>$reload!==''?$reload:null]);
