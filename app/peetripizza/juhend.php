@@ -50,6 +50,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 <link rel="stylesheet" href="assets/juhend-v1847.css?v=18.46.1">
 <link rel="stylesheet" href="assets/juhend-v19140.css?v=19.14.0">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
+<link rel="stylesheet" href="assets/juhend-v19820.css?v=19.82.0">
 <script src="assets/juhend-v1834.js?v=18.34.0" defer></script>
 <script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
 <?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=18.62.0"><?php endif; ?>
@@ -124,7 +125,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
       ['1×','SP<small>JUUSTUÄÄR</small>','g rim','Peetri Pizza','<span class="minus">− sibul</span>'],
       ['1×','Pere Õ','g','Mafioso',''],
       ['1×','Suur täistera','g fit','Fit Lap Kanaga',''],
-      ['1×','Gluteenivaba','g fit','Margherita',''],
+      ['1×','Gluteeni&shy;vaba','g fit','Margherita',''],
     ];
     if($pp1862)foreach($pp1862['rows'] as $i=>[$n,$m]){$EX[$i][3]=$n;$EX[$i][4]=$m;} ?>
     <h4 class="pp1847-exh"><?= $e('ex_h') ?></h4>

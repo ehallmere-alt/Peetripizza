@@ -1944,6 +1944,31 @@ await test('v19.81: the customer note («Palun BBQ kaste…») is on the card in
  assert(h&&h.note&&h.note.includes('Palun BBQ kaste tomati asemel')&&!/5123/.test(h.note),'note not on the handed-over card: '+JSON.stringify(h));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.82: check before the show — whole-grain chip not cut, Ooteaeg hint does not cover «Vahetuse algus», phone page not wider than the screen, Köögi juhend on the phone',async()=>{
+ const orders=[1,2,3,4,5,6,7].map(i=>({...liveOrder(i,i<4?'new':'active'),items:[[i===1?'Hawaii (small) — Põhi: whole grain':i===2?'Hawaii (large) — Põhi: whole grain':'Margherita (large) — Põhi: thin',1]]}));
+ for(const vp of [{width:1280,height:800},{width:390,height:844}]){
+  const p=await page(browser,{viewport:vp});
+  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders,updated_at:Math.floor(Date.now()/1000)})}));
+  await p.goto(url);await p.waitForTimeout(1200);
+  await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3000);
+  const r=await p.evaluate(()=>{const hint=document.getElementById('pp1718-wait-hint'),inv=document.getElementById('shift-invite');
+   const h=hint.getBoundingClientRect(),i=inv.getBoundingClientRect();
+   const fit=[...document.querySelectorAll('#ordersPage .ordercard .pp1755-fit')].filter(e=>e.getClientRects().length).map(e=>({t:e.textContent,sw:e.scrollWidth,cw:e.clientWidth}));
+   return {hint:!hint.hidden,inv:!inv.hidden,overlap:!hint.hidden&&!inv.hidden&&h.bottom>i.top&&h.top<i.bottom,docW:document.documentElement.scrollWidth,vw:innerWidth,fit};});
+  assert(r.hint&&r.inv,'hint or shift strip not shown: '+JSON.stringify(r));
+  assert(!r.overlap,'Ooteaeg hint covers «Vahetuse algus»');
+  assert(r.docW<=r.vw,'page wider than the screen: '+r.docW+' > '+r.vw);
+  assert(r.fit.length===2&&r.fit.every(x=>x.sw<=x.cw+1),'whole-grain chip cut: '+JSON.stringify(r.fit));
+  await p.click('#shift-later');
+  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
+ const q=await page(browser,{viewport:{width:390,height:844}});await q.goto(BASE+'juhend.php');await q.waitForTimeout(1200);
+ const j=await q.evaluate(()=>({docW:document.documentElement.scrollWidth,cols:getComputedStyle(document.querySelector('.pp1847-chiplist')).gridTemplateColumns.split(' ').length,
+  txt:document.body.innerText,dot:!!document.querySelector('.pp19820-dot')}));
+ assert(j.docW<=390&&j.cols===2,'juhend on the phone: '+j.docW+' px, '+j.cols+' columns');
+ assert(j.dot&&!/OFFLINE|VAHETUS|Wolt · kuller/.test(j.txt),'juhend still tells about OFFLINE / VAHETUS / Wolt line');
+ assert(!q.errors.length,q.errors.join(' | '));await q.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
