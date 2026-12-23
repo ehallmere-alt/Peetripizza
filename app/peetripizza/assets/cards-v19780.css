@@ -18,3 +18,12 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage article.pp19780-handed .pp19780-handed-at{min-width:96px!important;padding:6px 10px 8px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage article.pp19780-handed .pp19780-handed-at b{font-size:22px!important}
 }
+
+/* 19.78 owner 23.12 «Замену сыра как-то можно в другое место а то там светофор»: the swap goes to the name line (swap-v19780.js).
+ * Calm: white with a dark outline and dark text, not yellow next to green and red. Same size on the ready copy and the handed-over card. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods>.pp1870-cheese.pp19780-moved{display:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-mods:not(:has(>:not(.pp19780-moved,[hidden],.pp1900-gone))){display:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-name[data-pp19780-swap]::after{content:attr(data-pp19780-swap);display:inline-block;margin:2px 0 2px 12px;padding:3px 10px;border:2px solid #34443a;border-radius:8px;background:#fff;color:#16231c;font-size:15px;font-weight:800;letter-spacing:.3px;line-height:1.25;white-space:pre-wrap;vertical-align:middle}
+@media (max-width:520px){
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp177-name[data-pp19780-swap]::after{display:table;margin:4px 0 0}
+}

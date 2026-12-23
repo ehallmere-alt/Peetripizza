@@ -1,11 +1,12 @@
 # Changelog
 
-## 19.78.0 — 2026-12-23 (Отданные заказы выглядят как карточки в работе)
+## 19.78.0 — 2026-12-23 (Отданные заказы как карточки в работе, замена сыра без «светофора»)
 Owner 23.12, photo of the Kolde tablet: «Сделаем карточки уже отданных одинаковыми как на всех». Kitchen screen only; nothing is sent to peetripizza.ee, nothing new is stored.
 - «Valmis · üle antud» (31 days) had its own card since 18.70 (`valmis-v1868.js` rowHtml): yellow bar on the left, small lower-case chips («− paprika», «Juust: Mozzarella»), «Half and half», a different head. Now every handed-over order is drawn by the same `card()` as the cards in work, so the same layers decorate it: big name and number, KAASA/KULLERIGA, size chip (SÕ/VÕ/SP… with JUUSTUÄÄR inside), yellow «⇄ JUUST MOZZARELLA», «+ X» green and «− X» red in capitals, Pooleks with ½ lines, KASTMED/JOOGID, the sum with MAKSTUD/SULARAHA under it.
-- It is only a picture: no order id (like the ready copies of ops-v1711), no timer, no buttons. In place of the JÄÄNUD box a grey «ÜLE ANTUD 17:18» box; Saabus and Valmis times in the foot. Grey frame = done. New `assets/handed-v19780.css`.
+- It is only a picture: no order id (like the ready copies of ops-v1711), no timer, no buttons. In place of the JÄÄNUD box a grey «ÜLE ANTUD 17:18» box; Saabus and Valmis times in the foot. Grey frame = done. New `assets/cards-v19780.css`.
+- Owner 23.12, second photo: «Замену сыра как-то можно в другое место а то там светофор 🚥». The swap chip (⇄ JUUST MOZZARELLA / ⇄ KASTE BBQ) was yellow in one row with green «+ X» and red «− X». Now it stands on the pizza name line, after the name: white with a dark outline, dark text («Mafioso  [⇄ JUUST MOZZARELLA]»). New `assets/swap-v19780.js` only sets `data-pp19780-swap` on the name and hides the old chip (CSS `::after` draws it, name text untouched); a pizza with only a swap has no empty topping row. Extra sauce «+ KASTE» stays in the row. On the phone the swap goes under the name. The kitchen ticket is not changed.
 - `ops-v1728.js` (and the same line in `app-b-v1767.js`) exports `build()`, so the handed-over card gets the same «Lisaks», size counter and pay chip. The old row is kept as a fallback if `card()` is missing.
-- Tests: v18.70, v19.22 and v19.66 follow the new card; new browser test v19.78 (tablet and phone).
+- Tests: v18.70, v19.22 and v19.66 follow the new card and the swap on the name line; new browser test v19.78 (tablet and phone, handed-over card, swap-only pizza).
 
 ## 19.77.0 — 2026-12-23 (Чек предзаказа: время не обрезано, значки ½ и ⇄ видно)
 Owner 23.12, photo of a POS-58 ticket from Kolde: «Kaasa ettetellimus и время съехало. И иконки замены и половинки не видно». Only the kitchen ticket (`assets/print-v169.js`) changes; the card on screen and the site are not touched.
