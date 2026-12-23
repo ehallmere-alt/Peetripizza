@@ -103,5 +103,5 @@
  window.addEventListener('pp145:orders',()=>queueMicrotask(tick));
  setInterval(tick,5000);setTimeout(tick,150);
 
- window.PP1728={tick,payChip};
+ window.PP1728={tick,payChip,build}; // 19.78: build() also draws the handed-over cards (valmis-v1868)
 })();

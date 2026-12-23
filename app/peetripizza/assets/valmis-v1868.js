@@ -165,7 +165,34 @@
   if(drinks.length)h+='<div class="pp1872-grp pp1872-grp-drink">JOOGID</div>'+drinks.map(x=>itemHtml(x,'drink')).join('');
   return h;
  }
+ // 19.78 owner 23.12 (photo of Kolde): «Сделаем карточки уже отданных одинаковыми как на всех».
+ // A handed-over order is drawn by the same card() as the cards in work, so the name, the size chip, the cheese swap,
+ // «+ X» / «− X», Pooleks, KASTMED/JOOGID and the sum look exactly the same. It is only a picture: no data-order-id
+ // (like the ready copies of ops-v1711), no timer, no buttons; the foot shows Saabus / Valmis / Üle antud instead.
+ function cardHtml(r){
+  if(typeof card!=='function')return '';
+  const items=Array.isArray(r.items)?r.items:[];
+  const t=v=>{const n=Date.parse(v);return isNaN(n)?0:n;};
+  const created=t(r.created_at)||t(r.handed_at),done=t(r.ready_at)||t(r.handed_at);
+  const o={id:'pp19780',number:r.number,status:'active',customerName:r.name||'',customerPhone:'',items,amount:Number(r.amount)||0,
+   serving:r.serving==='delivery'?'delivery':'takeaway',dineIn:r.serving==='dinein',payment:r.payment,created,completed:done,minutes:20,note:''};
+  let h;try{h=card(o);}catch(_){return '';}
+  const tpl=document.createElement('template');tpl.innerHTML=h.trim();const a=tpl.content.firstElementChild;if(!a)return '';
+  a.removeAttribute('data-order-id');a.classList.remove('urgent','urgency-soon','urgency-late','pp118-new');a.classList.add('pp19780-handed');
+  a.dataset.pp1728='1';try{window.PP1728?.build?.(a,o);}catch(_){} // the same «Lisaks», size counter and pay chip as in work
+  a.querySelector('.prep-meter')?.remove();a.querySelector('.pp118-order-time')?.remove();a.querySelectorAll('.pp177-boxes').forEach(x=>x.remove());
+  a.querySelectorAll('button,[data-action],[data-kitchen-action]').forEach(x=>x.remove());
+  const foot=a.querySelector('.cardfoot'),pay=a.querySelector('.pp117-identity-line .pp1728-pay');
+  if(foot){if(pay)foot.append(pay); // card-v1834 puts it under the sum, as on the cards in work
+   const times=[['Saabus',r.created_at],['Valmis',r.ready_at]].map(([k,v])=>[k,v?hm(v):'']).filter(([,v])=>v);
+   foot.insertAdjacentHTML('beforeend','<span class="pp19780-times">'+times.map(([k,v])=>'<span><small>'+k+'</small><b>'+esc(v)+'</b></span>').join('')+'</span>');}
+  const st=stars(r.rating);if(st)a.querySelector('.pp117-identity-line')?.insertAdjacentHTML('beforeend',st);
+  // where the card in work has its JÄÄNUD box: the same grey box with the time it was handed over
+  a.querySelector('.cardtop')?.insertAdjacentHTML('beforeend','<div class="pp19780-handed-at"><small>ÜLE ANTUD</small><b>'+esc(hm(r.handed_at))+'</b></div>');
+  return '<li class="pp19780-li">'+a.outerHTML+'</li>';
+ }
  function rowHtml(r){
+  const c=cardHtml(r);if(c)return c;
   const items=Array.isArray(r.items)?r.items:[];
   const sv=r.serving==='delivery'?'car':r.serving==='dinein'?'dine':'bag';
   const tag=ICO[sv]+'<span>'+(sv==='car'?'KULLERIGA':sv==='dine'?'KOHAPEAL':'KAASA')+'</span>';
