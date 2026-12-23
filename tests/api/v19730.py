@@ -41,7 +41,8 @@ check('(5) «€ täna» hidden only on Täna','body.os93.v-punktid .band .h58-e
 c,h=req(o,'os/')
 m=re.search(r'<circle class="dot" cx="([\d.]+)" cy="([\d.]+)" r="5"/>',h);t=re.search(r'<text class="lbl now96" x="([\d.]+)" y="([\d.]+)" text-anchor="(\w+)">',h)
 # 19.74 (5): before the first order of the day (dot on the 0 line, y=192) the number «0» is not drawn
-check('(5) Täna chart has the dot and its number',m and (t or float(m[2])==192.0),h[:200])
+# 19.82: after the last chart hour (evening) the number stands at the right edge («Täna N», class today-l), not over the dot
+check('(5) Täna chart has the dot and its number',m and (t or float(m[2])==192.0 or 'class="lbl today-l"' in h),h[:200])
 if m and t:
     cx,cy,tx,ty,anc=float(m[1]),float(m[2]),float(t[1]),float(t[2]),t[3]
     ok=(anc=='end' and tx<=cx-8) or (anc=='middle' and ty<=cy-10)

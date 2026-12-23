@@ -85,16 +85,16 @@ check('known ?ok= code shows its fixed message',c==200 and 'Peidetud sisselogimi
 # 18.47: juhend shows the pizza labels in every language
 for lg,word in (('et','väike õhuke'),('ru','маленькая тонкая'),('en','small thin')):
     c,html,_=req({},'juhend.php?lang='+lg)
-    check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'Gluteenivaba' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html and '− sibul' in html and 'Fit Lap Kanaga' in html,c)
+    check('juhend '+lg+': pizza labels (VÕ … GLUTEENIVABA)',c==200 and word in html and 'Gluteeni&shy;vaba' in html and 'Pere P' in html and 'JUUSTUÄÄR' in html and '− sibul' in html and 'Fit Lap Kanaga' in html,c)
 # 18.49: owner phone remembered 30 days; Pappa juhend
 c,html,_=req({},'juhend.php?brand=pappa')
 check('Pappa juhend: Pappa logo, no Peetri pizza names',c==200 and 'pappa-logo-96-v1848.png' in html and 'Fit Lap Kanaga' not in html and 'Mafioso' not in html,c)
 c,html,_=req({},'juhend.php')
 check('Peetri juhend unchanged',c==200 and 'Fit Lap Kanaga' in html and 'pappa-logo' not in html,c)
-# 19.14: juhend follows the kitchen of 19.12 (every language, Pappa without «Peetri panel»)
+# 19.14: juhend follows the kitchen of 19.12 (19.82: the dot next to the clock instead of OFFLINE / LIVE, «Gluteeni-vaba» in two lines) (every language, Pappa without «Peetri panel»)
 for lg in ('et','ru','en'):
     c,html,_=req({},'juhend.php?lang='+lg)
-    check('juhend '+lg+': 19.14 sections',c==200 and all(w in html for w in ('OFFLINE','Kodulehel KINNI','ETTETELLIMUS','Keeldu tellimusest','Tšekk ootab','Prindi uuesti','RULL','TASKU','PASTA','Kullerile antud','abi.php?lang='+lg,'juhend-v19140.css')) and 'DEMO' not in html,c)
+    check('juhend '+lg+': 19.14 sections',c==200 and all(w in html for w in ('pp19820-dot','Kodulehel KINNI','ETTETELLIMUS','Keeldu tellimusest','Tšekk ootab','Prindi uuesti','RULL','TASKU','PASTA','Kullerile antud','abi.php?lang='+lg,'juhend-v19140.css')) and 'DEMO' not in html,c)
 c,html,_=req({},'juhend.php?brand=pappa&lang=et')
 check('Pappa juhend: no «Peetri paneel»',c==200 and 'Peetri paneel' not in html and 'ametlikku paneeli' in html,c)
 # 18.71: add many pizzerias at once from the Peetri list, brand per row
