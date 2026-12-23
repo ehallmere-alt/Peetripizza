@@ -11,6 +11,12 @@ on:
           - check
           - deploy
         default: check
+  # 19.79: after every merge with a new version, the "SSH patch" workflow builds the patch, then this one installs it.
+  # The owner's word «мержи» is the go-ahead. Turn off: repository variable PP_AUTO_DEPLOY = off.
+  workflow_run:
+    workflows: ["SSH patch"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -21,8 +27,10 @@ concurrency:
 
 jobs:
   production:
-    name: ${{ inputs.operation == 'deploy' && 'Deploy Peetri Pizza' || 'Check Peetri Pizza connection' }}
-    if: github.ref == 'refs/heads/main'
+    name: ${{ (github.event_name == 'workflow_run' || inputs.operation == 'deploy') && 'Deploy Peetri Pizza' || 'Check Peetri Pizza connection' }}
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && vars.PP_AUTO_DEPLOY != 'off'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: peetri-production
@@ -34,6 +42,7 @@ jobs:
       PP_SSH_PRIVATE_KEY: ${{ secrets.PP_SSH_PRIVATE_KEY }}
       PP_SSH_KNOWN_HOSTS: ${{ secrets.PP_SSH_KNOWN_HOSTS }}
       PP_APP_PATH: ${{ secrets.PP_APP_PATH }}
+      PP_OP: ${{ github.event_name == 'workflow_run' && 'deploy' || inputs.operation }}
     steps:
       - name: Checkout pinned main
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -91,17 +100,24 @@ jobs:
             -o ConnectTimeout=15
             -o ConnectionAttempts=1
           )
-          if [[ '${{ inputs.operation }}' == 'check' ]]; then
+          if [[ "$PP_OP" == 'check' ]]; then
             ssh "${opts[@]}" "$PP_U@$PP_H" "bash -se -- $target" < .github/scripts/peetri-remote-guard.sh
             echo 'Connection and project-path check passed. No files changed.' >> "$GITHUB_STEP_SUMMARY"
-          elif [[ '${{ inputs.operation }}' == 'deploy' ]]; then
+          elif [[ "$PP_OP" == 'deploy' ]]; then
+            want=$(grep -oE 'name="peetri-release" content="[0-9.]+"' app/peetripizza/dashboard.php | head -n 1 | cut -d '"' -f 4)
+            # the patch must be built for this version (SSH patch adds it to update-latest), else nothing to install
+            grep -qF "$want" patches/update-latest-ssh.txt || { echo "::warning::update-latest has no patch for $want yet, the next run installs it"; exit 0; }
+            was=$(ssh "${opts[@]}" "$PP_U@$PP_H" "bash -se -- $target" < .github/scripts/peetri-remote-guard.sh | sed -n 's/^Current app version: //p')
+            if [[ "$was" == "$want" ]]; then
+              echo "Server already has $want. Nothing changed." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             cat .github/scripts/peetri-remote-guard.sh patches/update-latest-ssh.txt \
               | ssh "${opts[@]}" "$PP_U@$PP_H" "bash -se -- $target"
             # the server must now report the version from main
-            want=$(grep -oE 'name="peetri-release" content="[0-9.]+"' app/peetripizza/dashboard.php | head -n 1 | cut -d '"' -f 4)
             got=$(ssh "${opts[@]}" "$PP_U@$PP_H" "bash -se -- $target" < .github/scripts/peetri-remote-guard.sh | sed -n 's/^Current app version: //p')
             [[ "$got" == "$want" ]] || { echo "::error::Version on the server is $got, expected $want"; exit 1; }
-            echo "Version on the server: $got" >> "$GITHUB_STEP_SUMMARY"
+            echo "Version on the server: $was -> $got" >> "$GITHUB_STEP_SUMMARY"
             echo 'Deploy command finished. Review the job log for version and application checks.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo '::error::Unknown operation'
