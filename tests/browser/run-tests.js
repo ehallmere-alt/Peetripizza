@@ -1671,6 +1671,25 @@ await test('v19.74: Robinsoni OS in order — Täna row = name + problem + money
   assert(r.dot==='rgb(183, 121, 31)'&&r.seg==='rgb(255, 255, 255)',w+': Tervis dot / filter look '+JSON.stringify(r));}
  await p.close();
 });
+await test('v19.79: Kaebused — dot, name and Näidis on one line, «Möödas» beside the date, filter full width, thin border, nothing wider than the phone',async()=>{
+ const p=await browser.newPage({viewport:{width:390,height:740}});await p.goto(BASE+'assets/os-kaebused-v19790.css');
+ const row=(st,late,nm)=>'<li class="st-'+st+(late?' late':'')+'"><a><span class="w47l"><b class="n79"><i class="dot79"></i><span class="nm79">'+nm+'</span><em class="d47">Näidis</em></b><small>Pitsad tulid külmana, karp märg</small><small class="m47"><span class="p47">Töös</span> · Kolde Selver · Külm toit · <span class="ph79"><svg class="i79" viewBox="0 0 24 24"></svg>1</span></small></span><span class="t47"><small>T 15.12 08:19</small><small class="l47">'+(late?'<svg class="i79" viewBox="0 0 24 24"></svg>Möödas':'2 tööpäeva')+'</small></span></a></li>';
+ await p.setContent('<meta charset="utf-8"><body class="pp1861-owner os93 hd59 org67 v-kaebused"><main class="in"><section class="kb47sum"><h1>Kaebused</h1><p><b>3</b> lahti · <span class="w47">3 möödas</span><span class="sla47">Vastus 3 tööpäeva jooksul</span></p><p class="tools47"><a class="set79"><svg class="i79" viewBox="0 0 24 24"></svg><span>Seaded</span></a></p></section>'
+  +'<nav class="f47"><a aria-current="page">Lahti <b>3</b></a><a>Vastatud <b>0</b></a><a>Suletud <b>0</b></a><a>Kõik <b>3</b></a></nav><ul class="kb47l">'+row('toos',1,'Ольга')+row('uus',0,'Christopher-Alexander Väga-Pikk-Nimi')+'</ul></main>');
+ for(const f of ['os-base-a-v19650.css','os-base-b-v19650.css','os-kaebused-v19530.css','os-million-v19570.css','os-org-v19670.css','os-design-v19730.css','os-tidy-v19740.css','os-phone-v19750.css','os-kaebused-v19790.css'])await p.addStyleTag({url:BASE+'assets/'+f});
+ for(const w of [360,390,1440]){await p.setViewportSize({width:w,height:740});
+  const r=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect();const li=document.querySelectorAll('.kb47l li a');const out=[];
+   for(const a of li){const n=R(a.querySelector('.nm79')),d=R(a.querySelector('.d47')),dot=R(a.querySelector('.dot79')),t=R(a.querySelector('.t47 small')),l=R(a.querySelector('.l47')),m=a.querySelector('.m47');
+    out.push({oneLine:Math.abs((n.top+n.bottom)/2-(d.top+d.bottom)/2)<4&&Math.abs((dot.top+dot.bottom)/2-(n.top+n.bottom)/2)<4,lateBeside:Math.abs(l.right-t.right)<2&&l.top>=t.bottom-1,
+     metaOne:m.scrollHeight<=Math.ceil(parseFloat(getComputedStyle(m).lineHeight)||20)+2,left:getComputedStyle(a).borderLeftWidth,right:R(a).right})}
+   const f=R(document.querySelector('.f47')),ul=R(document.querySelector('.kb47l'));
+   return {w:document.documentElement.scrollWidth,rows:out,fw:Math.abs(f.width-ul.width)<2,gear:R(document.querySelector('.set79')).height,late:getComputedStyle(document.querySelector('li.late .l47')).color}});
+  assert(r.w<=w,w+': wider than the screen '+r.w);assert(r.fw,w+': filter not as wide as the list');assert(r.gear>=44,w+': gear under 44 px');
+  assert(r.late==='rgb(138, 90, 11)',w+': «Möödas» not amber '+r.late);
+  for(const x of r.rows){assert(x.oneLine,w+': dot / name / Näidis not on one line '+JSON.stringify(x));assert(x.lateBeside,w+': deadline not under the date '+JSON.stringify(x));
+   assert(x.metaOne,w+': grey line wraps');assert(x.left==='1px',w+': thick stripe back '+x.left);assert(x.right<=w,w+': row wider than the screen');}}
+ await p.close();
+});
 await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the phone, Tervis line in a Pitseeriad row, nothing wider than the screen',async()=>{
  const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-org-v19670.css');
  const ico='<svg viewBox="0 0 24 24"></svg>';

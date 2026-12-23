@@ -6,6 +6,24 @@ Owner 23.12, photo of Kolde (order 261223-6, Hawaij Pizza): «Тут была з
 - `api/handed-v1868.php` keeps the note (max 400 characters, 31 days, only this pizzeria's kitchen, like the first name). A phone-like number in it is replaced with «…». Robinsoni OS → Seaded → Andmed says so (`auth/security-v19710.php`).
 - Orders handed over before this update have no note stored; from now on they do. Nothing is sent to peetripizza.ee.
 - Tests: new browser test v19.81 (note on the card in work, on the ticket, stored without the phone, on the handed-over card).
+## 19.80.0 — 2026-12-23 (Robinsoni OS: график пиццерии с переключателями)
+Owner 23.12, photo of `?v=koht&id=13`: «График можно сделать информативнее, с переключателями и чтобы было видно все», then «Делаем все» (all six). Robinsoni OS only; the kitchen screen is not touched; nothing is sent to peetripizza.ee.
+- The pizzeria page chart «Täna päeva jooksul» is now «Päev kella kaupa» with four switches (plain links, the 20 s live refresh keeps them): **Päev** Täna · Eile · 7 päeva (average day of the last 7 full days vs the 7 before), **Vaade** Kokku (orders adding up, as before) · Tunnid (bars per hour, value on top), **Ühik** Tellimused · €, **Võrdle** Eelmine <weekday> · Eile/Üleeile · 4 nädala keskm. (average of the 4 same weekdays before).
+- Seen at once: what came in each hour under the line, tap/hover an hour for both days («18–19 · Täna 3 · Eelmine K 1»), and a summary row: Kokku with ▲▼ vs the compare day at the same hour, Tipptund, Esimene · viimane order time (from the 35-day order list), Prognoos õhtuks (today).
+- Cleaner: even axis steps (1/2/5/10…, was 0·3·5·8·10), no outline under the green area (the «wall» at «now»), bigger legend, a separate phone copy of the chart (380 wide) so the numbers stay readable.
+- € per hour: the analytics store (`auth/analytics-store-v1901.php`) now also keeps `hm` (cents per hour) next to `h` in `analytics-days-<id>.json`. Days are recomputed from the 35-day order list on every tablet/OS sync, so the last 35 days get it right away; older days spread the day's money like its orders.
+- New `auth/os-chart-v19800.php`, `assets/os-chart-v19800.css` (only on `?v=koht`). The Täna page chart (`pp1896_cum_svg`) is unchanged.
+- Tests: new api test v19.80 (switches, labels, numbers per hour, €, fallbacks, `hm` in the store).
+## 19.79.0 — 2026-12-23 (Robinsoni OS: Kaebused красивее)
+Owner 23.12, iPhone screenshot of Kaebused: «Сделаем красивее». Robinsoni OS only; the kitchen is not touched, nothing is sent to peetripizza.ee, nothing new is stored.
+- One line per complaint: a status dot (Uus green, Töös blue), the name and «Näidis» side by side. The status pill on its own row and the thick coloured stripe on the left are gone; white cards with a thin border like the rest of OS.
+- Right column: the date, under it a short deadline. «Tähtaeg möödas» in every card became «Möödas» with a clock (amber), «2 tööpäeva vastata» became «2 tööpäeva».
+- Grey line without wraps: status word · pizzeria · short category («Külm toit», «Vale tellimus», `PP19790_CATS_SHORT`) · camera icon with the photo count instead of «1 foto». The full category stays on the open complaint.
+- Header in one line: «3 lahti · 3 möödas» on the left, the Seaded link as a 44 px icon button on the right (word hidden on the phone), less space above. «Gmail pole veel ühendatud» is a thin line, not a box.
+- Lahti / Vastatud / Suletud / Kõik: four equal parts across the full width.
+- Open complaint in the same look: header card with the status dot, language as a small chip (EN), letters as bubbles, Kaebus fields two per row. On a computer (≥1100 px) two columns: letter and facts on the left, «Vasta kliendile» on the right and stays in view.
+- New `assets/os-kaebused-v19790.css` (only on ?v=kaebused / ?v=kaebus), small markup changes in `auth/os-kaebused-v19530.php`.
+- Tests: new API test v19790 (in `run-all.sh`), new browser test v19.79 (360/390/1440).
 
 ## 19.78.0 — 2026-12-23 (Отданные заказы как карточки в работе, замена сыра без «светофора»)
 Owner 23.12, photo of the Kolde tablet: «Сделаем карточки уже отданных одинаковыми как на всех». Kitchen screen only; nothing is sent to peetripizza.ee, nothing new is stored.
