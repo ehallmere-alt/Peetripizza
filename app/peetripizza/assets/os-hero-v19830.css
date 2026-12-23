@@ -1,0 +1,58 @@
+/* v19.83 Robinsoni OS (owner 23.12, iPhone photo of Täna on «Kuu»: «Этот график тоже сделай информативнее и выровняй все»,
+   «верни иконки точек»). Täna hero: full-width period switch and tiles, readable ▲▼ on dark green, own money chart
+   (euros left, average line, best + today written, phone copy), Kokku / Keskmiselt / Parim as three tiles.
+   Brand logos back on the pizzeria rows (19.74 hid the Peetri one). Only overrides; older layers stay. */
+
+/* ---------- even widths ---------- */
+html body.os93.org67.v-punktid section.hero .money{min-width:0}
+html body.os93.org67.v-punktid section.hero nav.seg90{display:grid!important;grid-template-columns:repeat(4,1fr);width:100%!important;max-width:none!important;box-sizing:border-box}
+html body.os93.org67.v-punktid section.hero nav.seg90 a{justify-content:center;text-align:center;min-height:44px;display:flex;align-items:center;padding-left:4px!important;padding-right:4px!important}
+html body.os93.org67.v-punktid section.hero dl.facts{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:100%!important;max-width:none!important}
+html body.os93.org67.v-punktid section.hero dl.facts>div{min-width:0;width:auto!important;box-sizing:border-box}
+
+/* ---------- ▲▼ readable on the dark green ---------- */
+html body.os93.org67.v-punktid section.hero .d69{color:#a6f0c4!important;background:rgba(134,220,170,.16)!important;font-weight:800}
+html body.os93.org67.v-punktid section.hero .d69.down{color:#ffb4aa!important;background:rgba(255,140,125,.16)!important}
+html body.os93.org67.v-punktid section.hero .d69.flat{color:#d9e7df!important;background:rgba(255,255,255,.1)!important}
+html body.os93.org67.v-punktid section.hero .vs69{color:#cfe2d7}
+
+/* ---------- chart ---------- */
+html body.os93.org67.v-punktid section.hero .cw830{width:100%}
+html body.os93.org67.v-punktid section.hero svg.c830{width:100%!important;max-width:none!important;height:auto!important;display:block}
+html body.os93.org67.v-punktid section.hero svg.c830.n830{display:none}
+html body.os93.org67.v-punktid section.hero svg.c830 .tick{display:inline!important;fill:#9fc3ae!important;font-size:17px!important}
+html body.os93.org67.v-punktid section.hero svg.c830 .grid{stroke:rgba(255,255,255,.1);stroke-dasharray:none}
+html body.os93.org67.v-punktid section.hero svg.c830 .lbl{fill:#fff!important;font-size:18px!important;font-weight:800}
+html body.os93.org67.v-punktid section.hero svg.c830 .now830{opacity:.5}
+html body.os93.org67.v-punktid section.hero svg.c830 .avg830{stroke:#e9c46a;stroke-width:1.5;stroke-dasharray:5 5}
+html body.os93.org67.v-punktid section.hero svg.c830 .hit:hover{fill:rgba(255,255,255,.06)}
+@media (max-width:720px){
+ html body.os93.org67.v-punktid section.hero svg.c830.w830,html body.os93.org67.v-punktid section.hero svg.cols.w830{display:none!important}
+ html body.os93.org67.v-punktid section.hero svg.c830.n830{display:block!important}
+ html body.os93.org67.v-punktid section.hero svg.n830 .tick{font-size:12px!important}
+ html body.os93.org67.v-punktid section.hero svg.n830 .lbl{font-size:13px!important}
+}
+
+/* ---------- Täna: phone copy of the day line (same drawing as the pizzeria page, dark colours) ---------- */
+html body.os93.org67.v-punktid section.hero svg.ch800.n800{display:none}
+@media (max-width:720px){
+ html body.os93.org67.v-punktid section.hero figure>svg.cum96:not(.ch800){display:none!important}
+ html body.os93.org67.v-punktid section.hero svg.ch800.n800{display:block!important;width:100%!important;height:auto!important}
+}
+html body.os93.org67.v-punktid section.hero svg.ch800 .tick{fill:#9fc3ae!important;font-size:12.5px!important}
+html body.os93.org67.v-punktid section.hero svg.ch800 .area.a800{stroke:none!important}
+html body.os93.org67.v-punktid section.hero svg.ch800 .hv800{fill:#a6f0c4;font-size:12px;font-weight:750}
+html body.os93.org67.v-punktid section.hero svg.ch800 .now96{fill:#fff!important;font-size:15px!important;font-weight:800}
+
+/* ---------- Kokku · Keskmiselt · Parim ---------- */
+html body.os93.org67.v-punktid section.hero .sum830{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+html body.os93.org67.v-punktid section.hero .sum830 li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+html body.os93.org67.v-punktid section.hero .sum830 span{font-size:12px;color:#a9c7b6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.org67.v-punktid section.hero .sum830 b{font-size:16px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.org67.v-punktid section.hero .sum830 .avg i{display:inline-block;width:14px;height:0;border-top:2px dashed #e9c46a;vertical-align:middle;margin-right:6px}
+@media (max-width:520px){html body.os93.org67.v-punktid section.hero .sum830{grid-template-columns:1fr 1fr}html body.os93.org67.v-punktid section.hero .sum830 li:nth-child(3){grid-column:1/-1}}
+
+/* ---------- brand logos back (19.74 hid the Peetri one) ---------- */
+html body.os93.org67.v-punktid .points .point.r02:not(.b-pappa) .nm img.bl95,
+html body.os93.org67.v-punktid .points .point.r02 .nm img.bl95,
+html body.os93.org67 main img.bl95[src*="brand-peetri"]{display:inline-block!important}

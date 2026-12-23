@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.83.0 — 2026-12-23 (Robinsoni OS Täna: график выручки информативнее и ровно, иконки точек)
+Owner 23.12, iPhone photo of Täna on «Kuu»: «Этот график тоже сделай информативнее и выровняй все», then «И верни иконки точек». Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- Money by day (Nädal / Kuu / Kogu aeg) has its own chart (`auth/os-hero-v19830.php`): euro amounts on the left with even steps, a dashed average line, the value on every column for a week and on the best day (and today when apart) for longer periods, the last date always written, today's unfinished column lighter, tap a column for the day (+ brands). A separate phone copy (380 wide) so the numbers are readable (on the phone the old one had no amounts and one label).
+- «Kokku · keskmiselt · parim» was a wrapping text line; now three tiles (Kokku, Keskm. päevas with the dashed mark, Parim päev with its amount).
+- ▲▼ % only when the period before is comparable: pizzeria-days with orders before must be at least 60 % of now. Before the pizzerias were connected «Kuu» showed «▲ 856%»; now «eelmise perioodi kohta andmeid pole» and no percents on Tellimusi / Pitsasid. Täna vs the same weekday: same rule by pizzerias that had orders.
+- Even widths: the period switch (Täna · Nädal · Kuu · Kogu aeg) and the Tellimusi / Pitsasid tiles reach the right edge; ▲▼ light on the dark green (was dark green on dark green).
+- Täna on the phone: a readable copy of the day line (same drawing as the pizzeria page 19.80, numbers per hour under it); the computer keeps the old line.
+- Brand logos (Peetri / Pappa) back in front of every pizzeria name; 19.74 had hidden the Peetri one. Medals and mini-bars stay hidden.
+- New `assets/os-hero-v19830.css` (owner and Juhataja). Tests: new api test v19.83.
+
 ## 19.81.0 — 2026-12-23 (Сообщение клиента на отданной карточке)
 Owner 23.12, photo of Kolde (order 261223-6, Hawaij Pizza): «Тут была замена соуса, клиент написал сообщение, сообщение тоже пиши» — the swap was not an option in the order, only the customer's message. The card in work and the ticket already showed it (⚑ note / MÄRKUS); the handed-over card in «Valmis · üle antud» lost it, because our server did not keep the note.
 - `assets/valmis-v1868.js`: the handed-over snapshot takes the note, and the card is drawn with it (same grey ⚑ line as on the card in work).

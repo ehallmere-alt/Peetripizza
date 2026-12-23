@@ -35,7 +35,8 @@ require_once __DIR__.'/auth/bootstrap.php';
 require_once __DIR__.'/auth/pizzeria-list-v1815.php';
 require_once __DIR__.'/auth/official-v1843.php';
 require_once __DIR__.'/auth/owner-v1861.php';
-require_once __DIR__.'/auth/os-chart-v19800.php'; // v19.80: pizzeria day chart with switches
+require_once __DIR__.'/auth/os-chart-v19800.php';
+require_once __DIR__.'/auth/os-hero-v19830.php'; // v19.83: Täna money chart, fair ▲▼ // v19.80: pizzeria day chart with switches
 require_once __DIR__.'/auth/owner-v1869.php';
 require_once __DIR__.'/auth/owner-v1871.php';
 require_once __DIR__.'/auth/owner-v1881.php';
@@ -471,6 +472,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v19.75 owner's iPhone screenshot: bottom menu five equal columns, Kaebused count on its icon, Täna list as wide as the cards ?><link rel="stylesheet" href="../assets/os-phone-v19750.css?v=19.75.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['kaebused','kaebus'],true)): // v19.79 owner 23.12 «Сделаем красивее»: Kaebused one line per complaint, white cards, two columns on the computer ?><link rel="stylesheet" href="../assets/os-kaebused-v19790.css?v=19.79.0"><?php endif; ?>
 <?php if($owner&&$view==='koht'): // v19.80: pizzeria day chart with switches ?><link rel="stylesheet" href="../assets/os-chart-v19800.css?v=19.80.0"><?php endif; ?>
+<?php if($org67): // v19.83 owner 23.12 «Этот график тоже сделай информативнее и выровняй все», «верни иконки точек» ?><link rel="stylesheet" href="../assets/os-hero-v19830.css?v=19.83.0"><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -577,27 +579,32 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      $gDaysN=max(1,min(730,(int)(new DateTimeImmutable($first,$tz))->diff(new DateTimeImmutable($todayK,$tz))->days+1));}
     else $gDaysN=(int)$g90;
     $gFrom=$nowT->modify('-'.($gDaysN-1).' days')->format('Y-m-d');$gPrevFrom=$nowT->modify('-'.(2*$gDaysN-1).' days')->format('Y-m-d');
-    $HT=pp1861_empty();$HP=pp1861_empty();$hBrand=[];
-    foreach($ids as $id){$x=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);$HT=pp1861_merge($HT,$x);
-     if($g90!=='all')$HP=pp1861_merge($HP,pp1861_sum($pts[$id]['days'],$gPrevFrom,$gFrom));
+    $HT=pp1861_empty();$HP=pp1861_empty();$hBrand=[];$pdC=0;$pdP=0; // v19.83: pizzeria-days with orders, now and before
+    foreach($ids as $id){$x=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);$HT=pp1861_merge($HT,$x);$pdC+=pp19830_active_days($x);
+     if($g90!=='all'){$xp=pp1861_sum($pts[$id]['days'],$gPrevFrom,$gFrom);$HP=pp1861_merge($HP,$xp);$pdP+=pp19830_active_days($xp);}
      $br=pp1848_brand($id);$hBrand[$br]=['m'=>($hBrand[$br]['m']??0)+$x['m'],'n'=>($hBrand[$br]['n']??0)+$x['n']];}
     $hK=['7'=>'Käive · 7 päeva','30'=>'Käive · 30 päeva','all'=>'Käive · kogu aeg'][$g90];
     $hVs=$g90==='all'?'alates '.(new DateTimeImmutable($gFrom,$tz))->format('j.n.Y'):'vs eelmised '.$gDaysN.' päeva';
-   }else{$HT=$T;$HP=$L;$hBrand=$byBrand;$hK='Käive täna';$hVs=null;}
+    $cmp83=$g90!=='all'&&pp19830_comparable($pdC,$pdP);
+    if($g90!=='all'&&!$cmp83)$hVs='eelmise perioodi kohta andmeid pole'; // v19.83: was «▲ 856%» before the pizzerias were connected
+   }else{$HT=$T;$HP=$L;$hBrand=$byBrand;$hK='Käive täna';$hVs=null;
+    $pdC=0;$pdP=0;foreach($pts as $id=>$p){if(pp1861_sum($p['days'],$todayK,$tomorrowK)['n']>0)$pdC++;if(pp1861_sum($p['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d'))['n']>0)$pdP++;}
+    $cmp83=pp19830_comparable($pdC,$pdP);}
+   $dl83=static fn(float $a,float $b):string=>$cmp83?pp1869_delta($a,$b):'';
   ?>
   <section class="hero" aria-label="<?= $e($hK) ?>">
    <div class="money">
     <?= $seg90 ?>
     <span class="k"><?= $e($hK) ?></span>
     <b class="big"><?= $e(pp1881_eur0($HT['m'])) ?></b>
-    <?php if($g90===''): ?><span class="vs69"><?php if($Bsofar>0): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php endif; // v19.4.1 owner «много текста не хочу» ?></span>
+    <?php if($g90===''): ?><span class="vs69"><?php if($Bsofar>0&&$cmp83): ?><?= pp1869_delta($T['m'],$L['m']) ?> vs eelmine <?= $e(PP1861_WD[(int)$nowT->format('N')]) ?> samal ajal<?php endif; // v19.4.1 owner «много текста не хочу» ?></span>
     <?php $yK41=$nowT->modify('-1 day')->format('Y-m-d');$yM41=0;foreach($ids as $id)$yM41+=pp1861_sum($pts[$id]['days'],$yK41,$todayK)['m']; // v19.4.1 owner 15.12: yesterday, small ?>
     <span class="eile41">Eile <?= $e(pp1881_eur0($yM41)) ?></span>
-    <?php else: ?><span class="vs69"><?= $g90!=='all'?pp1869_delta($HT['m'],$HP['m']).' ':'' ?><?= $e($hVs) ?></span><?php endif; ?>
+    <?php else: ?><span class="vs69"><?= $g90!=='all'?$dl83($HT['m'],$HP['m']).' ':'' ?><?= $e($hVs) ?></span><?php endif; ?>
     <dl class="facts">
-     <div><dt>Tellimusi</dt><dd><?= $e(number_format((int)$HT['n'],0,',',' ')) ?> <?= pp1869_delta($HT['n'],$HP['n']) ?></dd></div>
+     <div><dt>Tellimusi</dt><dd><?= $e(number_format((int)$HT['n'],0,',',' ')) ?> <?= $dl83($HT['n'],$HP['n']) ?></dd></div>
      <?php // v19.17 owner 17.12 «уберем везде keskmine tšekk ja valmistamine» ?>
-     <div><dt>Pitsasid</dt><dd><?= $e(number_format((int)$HT['p'],0,',',' ')) ?> <?= pp1869_delta($HT['p'],$HP['p']) ?></dd></div>
+     <div><dt>Pitsasid</dt><dd><?= $e(number_format((int)$HT['p'],0,',',' ')) ?> <?= $dl83($HT['p'],$HP['p']) ?></dd></div>
     </dl>
     <?php if($twoBrands): ?><div class="brandsplit"><?php foreach(PP1848_BRANDS as $bk=>$bn): if(!isset($hBrand[$bk]))continue; ?><span class="bs <?= $bk ?>"><i></i><?= $e($bn) ?> <b><?= $e(pp1881_eur0($hBrand[$bk]['m'])) ?></b> <small><?= (int)$hBrand[$bk]['n'] ?> tell.</small></span><?php endforeach; ?></div><?php endif; ?>
    </div>
@@ -606,6 +613,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <?php $fc96=pp1896_forecast($T['h'],$B['h'],$hNow); // v18.96 owner 14.12 chose «C»: growing line + forecast ?>
     <figcaption><span>Tellimused päeva jooksul</span><?php if($fc96!==null): ?><span class="fc96c">prognoos <b>~<?= $fc96 ?></b> õhtuks</span><?php endif; ?></figcaption>
     <?= pp1896_cum_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')]) ?>
+    <?= pp19800_svg($T['h'],$B['h'],$hNow,'Täna','Eelmine '.PP1861_WD[(int)$nowT->format('N')],false,false,true,true)[0] // v19.83: phone copy, readable numbers ?>
     <ul class="leg96"><li class="t"><i></i>Täna</li><?php if($fc96!==null): ?><li class="f"><i></i>Prognoos</li><?php endif; ?><li class="b"><i></i>Eelmine <?= $e(PP1861_WD_LONG[(int)$nowT->format('N')]) ?></li></ul>
     <?php else:
      $gList=[];for($i=$gDaysN-1;$i>=0;$i--)$gList[]=$nowT->modify('-'.$i.' days')->format('Y-m-d');
@@ -626,8 +634,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      $gBestDt=$gBest?new DateTimeImmutable($gBest.' 12:00',$tz):null; ?>
     <figcaption><span><?= $gWeek?'Käive nädalate kaupa':'Käive päevade kaupa' ?></span></figcaption>
     <?php if($gSum>0): ?>
-     <div class="chartwrap90"><?= pp1861_days_svg($gList,$gSer,$gNames,$DN81) ?></div>
-     <p class="sum90"><span>Kokku <b><?= $e(pp1881_eur0($gSum)) ?></b></span><span>keskmiselt <b><?= $e(pp1881_eur0((int)round($gSum/max(1,$gDays)))) ?></b> <?= $gWeek?'nädalas':'päevas' ?></span><?php if($gBestDt): ?><span>parim <b><?= $e(PP1861_WD[(int)$gBestDt->format('N')].' '.$gBestDt->format('j.n')) ?></b></span><?php endif; ?></p>
+     <?php $gNow83=$gWeek?$wk($todayK):$todayK; // v19.83: own chart (euros left, average line, best + today written, phone copy) ?>
+     <div class="chartwrap90 cw830"><?= pp19830_days_svg($gList,$gSer,$gNames,$DN81,$gNow83,$gWeek,false) ?><?= pp19830_days_svg($gList,$gSer,$gNames,$DN81,$gNow83,$gWeek,true) ?></div>
+     <ul class="sum830"><li><span>Kokku</span><b><?= $e(pp1881_eur0($gSum)) ?></b></li><li class="avg"><span><i aria-hidden="true"></i>Keskm. <?= $gWeek?'nädalas':'päevas' ?></span><b><?= $e(pp1881_eur0((int)round($gSum/max(1,$gDays)))) ?></b></li><?php if($gBestDt): ?><li><span>Parim <?= $gWeek?'nädal':'päev' ?></span><b><?= $e(($gWeek?'':PP1861_WD[(int)$gBestDt->format('N')].' ').$gBestDt->format('j.n')) ?> · <?= $e(pp1881_eur0($gBestV)) ?></b></li><?php endif; ?></ul>
      <?php if(count($gSer)>1): ?><ul class="leg90"><?php foreach($gTot as $k=>$v): if($v<=0)continue; ?><li class="<?= $k ?>"><i></i><?= $e($gNames[$k]) ?> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
     <?php else: ?><p class="empty90">Selles perioodis pole veel tellimusi.</p><?php endif; ?>
     <?php endif; ?>
