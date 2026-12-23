@@ -117,7 +117,7 @@ check('kuu: fee table','<h3>Frantsiisitasu</h3>' in k and 'Robinsoni Restoranid'
 check('kuu: pizzeria picker','class="pick320"' in k and '?v=kuu&amp;m=' in k)
 c,k=req(o,'os/?v=kuu&id=47')
 check('kuu one: title',re.search(r'<h2>Kolde Selver</h2><p>Pitseeria kuuaruanne',k),k[:300])
-check('kuu one: Tõhusus + fee','Tõhusus ja frantsiisitasu' in k and 'Tellimusi tunnis' in k)
+check('kuu one: Käive tunnis + fee','Käive tunnis ja frantsiisitasu' in k and 'Tellimusi tunnis' in k)
 check('kuu one: no other pizzerias','<h3>Pitseeriad</h3>' not in k and '>Kose<' not in k[k.index('<article'):])
 check('kuu one: month links keep id','&amp;id=47' in k)
 check('kuu one: no Excel','Excel raamatupidajale' not in k)

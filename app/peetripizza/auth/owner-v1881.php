@@ -247,7 +247,7 @@ function pp1881_csv(array $pts,callable $nameOf,string $mFrom,string $mTo): stri
     foreach(array_keys($pays) as $k)if(!in_array($k,$payKeys,true))$payKeys[]=$k;
     $head=['Kuupäev','Pitseeria','Bränd','Tellimusi','Käive €','Keskmine tšekk €','Pitsasid','Kaasa','Kuller','Kohapeal'];
     foreach($payKeys as $k)$head[]=pp1881_pay_name((string)$k).' €';
-    $head[]='Tühistatud tk';$head[]='Tühistatud €';
+    $head[]='Tagasilükatud tk';$head[]='Tagasilükatud €';
     $rows=[$head];$tot=[];
     $tz=new DateTimeZone('Europe/Tallinn');
     foreach($pts as $id=>$p){
@@ -277,7 +277,7 @@ function pp1881_csv(array $pts,callable $nameOf,string $mFrom,string $mTo): stri
     foreach($payKeys as $pk){$v=$G['pay'][$pk]??0;$row[]=$v?$num($v):'';}
     $row[]=$G['xn']?:'';$row[]=$G['xm']?$num($G['xm']):'';$rows[]=$row;
     $rows[]=[];
-    $rows[]=['Allikas: Robinsoni Restoranid OS (köögi tahvli LIVE andmed peetripizza.ee lehelt), mitte kassa. Tühistatud tellimused ei ole käibes. Makseviis loetakse alates versioonist 18.81.'];
+    $rows[]=['Allikas: Robinsoni Restoranid OS (köögi tahvli LIVE andmed peetripizza.ee lehelt), mitte kassa. Tagasilükatud tellimused ei ole käibes. Makseviis loetakse alates versioonist 18.81.'];
     $out="\xEF\xBB\xBF"; // UTF-8 BOM so Excel shows õ ä ö ü
     foreach($rows as $r){
         $out.=implode(';',array_map(static function($v):string{$v=(string)$v;

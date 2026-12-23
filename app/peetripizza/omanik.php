@@ -448,7 +448,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($owner&&in_array($view,['aruanne','koht'],true)): // v19.42: See nädal ja eelmine, Pitsad pitseeriate kaupa ?><link rel="stylesheet" href="../assets/os-week-v19420.css?v=19.42.0"><?php endif; ?>
 <?php if($boss&&$view==='punktid'): // v19.48: Meelespea ?><link rel="stylesheet" href="../assets/os-memo-v19480.css?v=19.48.0"><?php endif; ?>
 <?php if($owner&&$view==='tervis'): // v19.44: Tervis ?><link rel="stylesheet" href="../assets/os-health-v19440.css?v=19.44.0"><?php endif; ?>
-<?php if($owner&&$view==='aruanne'): // v19.24: Tõhusus ?><link rel="stylesheet" href="../assets/os-tohusus-v19240.css?v=19.24.0"><link rel="stylesheet" href="../assets/os-tohusus-v19360.css?v=19.36.0"><link rel="stylesheet" href="../assets/os-bonus-v19410.css?v=19.41.0"><link rel="stylesheet" href="../assets/os-pay-v19480.css?v=19.48.0"><?php endif; ?>
+<?php if($owner&&$view==='aruanne'): // v19.24: Tõhusus ?><link rel="stylesheet" href="../assets/os-tohusus-v19240.css?v=19.24.0"><link rel="stylesheet" href="../assets/os-tohusus-v19360.css?v=19.36.0"><link rel="stylesheet" href="../assets/os-bonus-v19410.css?v=19.41.0"><link rel="stylesheet" href="../assets/os-pay-v19480.css?v=19.48.0"><link rel="stylesheet" href="../assets/os-reject-v19840.css?v=19.84.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['pitseeriad','video'],true)): // v19.19: Seaded menu ?><link rel="stylesheet" href="../assets/os-v19190.css?v=19.20.0"><script src="../assets/os-v19190.js?v=19.85.0" defer></script><?php endif; ?>
 <?php if($owner): // v19.25: Bränd / Retseptid (the file also hides the Retseptid tab on the phone, it lives in «Veel») ?><link rel="stylesheet" href="../assets/os-brand-v19250.css?v=19.36.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retsept','retseptid','fr'],true)): // v19.28: also Frantsiis forms (photo made smaller); v19.45: + Retseptid list, square recipe photos ?><script src="../assets/os-recipes-v19250.js?v=19.25.0" defer></script><script src="../assets/os-photo-v19450.js?v=19.45.0" defer></script><?php endif; ?>
@@ -860,53 +860,31 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   <?= pp19420_points_pz_html($perPt,$nameOf,$brandChip,$plabel,$pk!=='koik') // v19.42 (4)(5) ?>
   <?= $org67?pp19120_panel($ids,$nowT,$nameOf,$brandChip):'' // v19.67 (2): «Kuller ootab» moved here from Täna ?>
 
-  <?php // v18.81 (3) cancelled / refused
-   $X=['n'=>0,'m'=>0,'k'=>0,'s'=>0,'list'=>[]];$XP=[];
-   foreach($ids as $id){$c=pp1881_cancels($id,$from,$to);$XP[$id]=$c;foreach(['n','m','k','s'] as $q)$X[$q]+=$c[$q];$X['list']=array_merge($X['list'],$c['list']);
-}
-   usort($X['list'],static fn($a,$b)=>$b['at']<=>$a['at']);
-   $allN81=$S['n']+$X['n'];
-  ?>
-  <?php // v19.4.1: the «all good» sentence removed; nothing shown = nothing happened ?>
-  <?php if($X['n']): ?>
-  <section class="panel wide x81" id="tuhistatud">
-   <header><h2><?= pp1895_ico('x') ?>Tühistatud tellimused</h2><p><?= $e($plabel) ?>. Need ei ole käibes.</p></header>
-   <?php if($X['n']): ?>
-    <?php // v19.13 owner 16.12 «компактнее»: one summary line, per-pizzeria lines only when they add something, one order = one row
-     $xPts13=array_filter($XP,static fn($c)=>$c['n']>0);uasort($xPts13,static fn($a,$b)=>$b['m']<=>$a['m']); ?>
-    <p class="sum13"><b><?= (int)$X['n'] ?></b> tühistatud<span class="m13"><?= $e(pp1881_eur0($X['m'])) ?></span><?php if($allN81): ?><span><?= $e(number_format($X['n']*100/$allN81,1,',','')) ?>% tellimustest</span><?php endif; ?><?php if($X['k']): ?><span class="k13"><?= (int)$X['k'] ?> köök keeldus</span><?php endif; ?></p>
-    <?php if(count($ids)>1&&count($xPts13)>1&&$X['n']>count($xPts13)): ?><ul class="xp13"><?php foreach($xPts13 as $id=>$c): $tot81=pp1861_sum($pts[$id]['days'],$from,$to)['n']+$c['n']; ?><li><span class="w13"><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></span><span><?= (int)$c['n'] ?> · <?= $e(pp1861_eur($c['m'])) ?><?= $tot81?' · '.$e(number_format($c['n']*100/$tot81,1,',','')).'%':'' ?></span></li><?php endforeach; ?></ul><?php endif; ?>
-    <ul class="xl13"><?php foreach(array_slice($X['list'],0,12) as $r): $tm=$r['at']?(new DateTimeImmutable('@'.intdiv($r['at'],1000)))->setTimezone($tz):new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
-     <li><span class="w13"><?= count($ids)>1?$e($nameOf($r['id'])):($r['n']!==''?'#'.$e($r['n']):'—') ?></span><b><?= $r['m']!==null?$e(pp1861_eur((int)$r['m'])):'—' ?></b><small><?= $e(PP1861_WD[(int)$tm->format('N')].' '.$tm->format('j.n'.($r['at']?' H:i':''))) ?><?php if(count($ids)>1&&$r['n']!==''): ?> · #<?= $e($r['n']) ?><?php endif; ?> · <span class="<?= $r['w']==='k'?'k13':'' ?>"><?= $r['w']==='k'?'Köök keeldus':'Saidil' ?></span></small><?php if($r['r']!==''): ?><p class="rc">„<?= $e($r['r']) ?>”</p><?php endif; ?></li>
-    <?php endforeach; ?></ul>
-   <?php endif; ?>
-  </section>
-  <?php endif; ?>
-
   <?php // v19.24 owner 17.12 «в статистике показывать эффективность точки» (picked 4 + 5): Tõhusus ranking + who closed the pizzeria
    $sr24=pp1847_site_rows()['rows']??[];$T24=[];
    foreach($pts as $id=>$p){ // hours count from the pizzeria's first order day, not before it joined
     $fd24=array_keys(array_filter((array)$p['days'],static fn($v)=>is_array($v)&&(int)($v['n']??0)>0));$st24=$fd24?max($from,(string)min($fd24)):$from;
     $r24=pp19240_point((int)$id,(array)($sr24[(string)$id]['hours']??[]),$perPt[$id][0]??[],$st24,$to,$nowT);
+    if($r24['n']===0){$r24['mh']=null;$r24['nh']=null;} // v19.84: no orders read = no data (it was 0 €/h and pulled the average down)
     if($r24['work']>0||$r24['n']>0)$T24[$id]=$r24;}
    uasort($T24,static fn($a,$b)=>[$b['mh']===null?-1:$b['mh'],$a['pct']??0]<=>[$a['mh']===null?-1:$a['mh'],$b['pct']??0]);
    // v19.36 owner 17.12 «Улучшим» (all 6): one line per pizzeria, bar vs the best, Ise kinni only when it happened, ▲▼ vs the previous period,
    // network average on top, «h päevas» instead of the total
    $P24=[];foreach($T24 as $id=>$r){$fd24=array_keys(array_filter((array)$pts[$id]['days'],static fn($v)=>is_array($v)&&(int)($v['n']??0)>0));$ps24=$fd24?max($pfrom,(string)min($fd24)):$pfrom;
     if($pk!=='koik'&&$ps24<$pto){$q=pp19240_point((int)$id,(array)($sr24[(string)$id]['hours']??[]),$perPt[$id][1]??[],$ps24,$pto,$nowT);if($q['mh']!==null)$P24[$id]=$q['mh'];}}
-   $best24=0.0;$sw24=0.0;$sm24=0;$sn24=0;foreach($T24 as $r){if($r['mh']!==null)$best24=max($best24,$r['mh']);if($r['work']>=60){$sw24+=$r['work'];$sm24+=$r['m'];$sn24+=$r['n'];}}
+   $best24=0.0;$sw24=0.0;$sm24=0;$sn24=0;foreach($T24 as $r){if($r['mh']!==null)$best24=max($best24,$r['mh']);if($r['work']>=60&&$r['n']>0){$sw24+=$r['work'];$sm24+=$r['m'];$sn24+=$r['n'];}}
    $avg24=$sw24>=60?$sm24/($sw24/60):null;$avgN24=$sw24>=60?$sn24/($sw24/60):null;
    $L24=pp19240_latest(array_keys($pts),$from,$to,$nowT,15);$X24=false;foreach($T24 as $r)if($r['ise']>=1||$r['kuller']>=1)$X24=true; ?>
   <?php if($T24&&(array_filter($T24,static fn($r)=>$r['mh']!==null)||$L24)): // v19.57 (3): not a list of dashes ?>
   <section class="panel wide t24" id="tohusus">
-   <header><h2><?= pp1895_ico('rank') ?>Tõhusus</h2><p><?= $e($plabel) ?>. Lahtiolekuaja järgi.</p></header>
+   <header><h2><?= pp1895_ico('rank') ?>Käive tunnis</h2><p><?= $e($plabel) ?>. Lahtiolekuaja järgi.</p></header>
    <?php if($avg24!==null): ?><p class="avg24">Keskmine <b><?= $e(pp1881_eur0((int)round($avg24))) ?></b> tunnis · <?= $e(number_format((float)$avgN24,1,',','')) ?> tell.</p><?php endif; ?>
    <ol class="t24r">
-   <?php $i24=0;foreach($T24 as $id=>$r): $i24++;$low24=$avg24!==null&&$r['mh']!==null&&$r['mh']<$avg24*0.95; ?>
+   <?php $i24=0;foreach($T24 as $id=>$r): $i24++;$low24=$r['mh']===null||($avg24!==null&&$r['mh']<$avg24*0.95); ?>
     <li class="<?= $low24?'low24':'' ?><?= $r['ise']>=1?' ise24':'' ?>">
      <span class="n24"><?= $i24 ?></span>
      <span class="w24"><b><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></b>
-      <small><?= $r['hpd']!==null?$e(number_format($r['hpd'],1,',','')).' h päevas':'—' ?><?= $r['nh']!==null?' · '.$e(number_format($r['nh'],1,',','')).' tell./h':'' ?></small>
+      <small><?= $r['hpd']!==null?$e(number_format($r['hpd'],1,',','')).' h päevas':'—' ?><?= $r['nh']!==null?' · '.$e(number_format($r['nh'],1,',','')).' tell./h':' · tellimusi pole' ?></small>
       <?php if($r['ise']>=1): ?><em class="x24">kinni <?= $e(pp19240_min($r['ise'])) ?> · <?= (int)$r['n_ise'] ?>×</em><?php endif; ?>
       <?php if($r['kuller']>=1): ?><em class="x24">kuller väljas <?= $e(pp19240_min($r['kuller'])) ?></em><?php endif; ?>
       <?php if($r['mh']!==null&&$best24>0): ?><svg class="bar24" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="4" rx="2" class="bg"/><rect width="<?= max(2,round($r['mh']*100/$best24,1)) ?>" height="4" rx="2" class="fg"/></svg><?php endif; ?>
@@ -919,6 +897,41 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <details class="t24l" id="kinni24"<?= isset($_GET['k24'])?' open':'' ?>><summary>Kinni panemised <span><?= count($L24) ?></span></summary>
     <ul><?php foreach($L24 as $c): $a24=(new DateTimeImmutable('@'.intdiv($c['a'],1000)))->setTimezone($tz);$b24=(new DateTimeImmutable('@'.intdiv($c['b'],1000)))->setTimezone($tz); ?>
      <li class="by-<?= $e($c['by']) ?>"><span class="w24"><?= $brandChip($c['id']) ?><?= $e($nameOf($c['id'])) ?></span><small><?= $e(PP1861_WD[(int)$a24->format('N')].' '.$a24->format('j.n H:i')) ?>–<?= $c['now']?'praegu':$e($b24->format('H:i')) ?></small><b><?= $e(pp19240_min(($c['b']-$c['a'])/60000)) ?></b><span class="by24"><?= $e(PP19240_BY[$c['by']]) ?></span></li>
+    <?php endforeach; ?></ul>
+   </details>
+   <?php endif; ?>
+  </section>
+  <?php endif; ?>
+
+  <?php // v19.84 owner 23.12 «Tagasilükatud сделаем»: the old «Tühistatud» fold (v18.81) as a list per pizzeria in the style of «Käive tunnis».
+   // Same data (private_data/orders-v1881-*): k = our kitchen refused («Keeldu»), s = cancelled on peetripizza.ee (customer or the Peetri panel, the site does not say which).
+   $X=['n'=>0,'m'=>0,'k'=>0,'s'=>0,'list'=>[]];$XP=[];
+   foreach($ids as $id){$c=pp1881_cancels($id,$from,$to);if($c['n']>0)$XP[$id]=$c;foreach(['n','m','k','s'] as $q)$X[$q]+=$c[$q];$X['list']=array_merge($X['list'],$c['list']);}
+   usort($X['list'],static fn($a,$b)=>$b['at']<=>$a['at']);
+   uasort($XP,static fn($a,$b)=>[$b['n'],$b['m']]<=>[$a['n'],$a['m']]);
+   $allN84=$S['n']+$X['n'];$mx84=$XP?max(array_map(static fn($c)=>$c['n'],$XP)):0;
+  ?>
+  <?php if($ids): ?>
+  <section class="panel wide t24 x81 tl84" id="tagasilukatud">
+   <header><h2><?= pp1895_ico('x') ?>Tagasilükatud</h2><p><?= $e($plabel) ?>. Need ei ole käibes.</p></header>
+   <?php if(!$X['n']): ?><p class="empty">Selles perioodis ei lükatud ühtegi tellimust tagasi.</p>
+   <?php else: ?>
+   <p class="avg24">Kokku <b><?= (int)$X['n'] ?></b> · <b><?= $e(pp1881_eur0($X['m'])) ?></b><?php if($allN84): ?> · <?= $e(number_format($X['n']*100/$allN84,1,',','')) ?>% tellimustest<?php endif; ?></p>
+   <ol class="t24r">
+   <?php $i84=0;foreach($XP as $id=>$c): $i84++;$ok84=pp1861_sum($pts[$id]['days']??[],$from,$to)['n'];$tot84=$ok84>0?$ok84+$c['n']:0; // no sales read = no honest % ?>
+    <li>
+     <span class="n24"><?= $i84 ?></span>
+     <span class="w24"><b><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></b>
+      <small><?= implode(' · ',array_filter([$c['k']?'köök '.(int)$c['k']:'',$c['s']?'saidil '.(int)$c['s']:'',$tot84?$e(number_format($c['n']*100/$tot84,1,',','')).'%':''])) ?></small>
+      <svg class="bar24" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="4" rx="2" class="bg"/><rect width="<?= max(2,round($c['n']*100/max(1,$mx84),1)) ?>" height="4" rx="2" class="fg"/></svg>
+     </span>
+     <span class="v24"><b><?= (int)$c['n'] ?><small>tk</small></b><span class="m84"><?= $e(pp1881_eur0((int)$c['m'])) ?></span></span>
+    </li>
+   <?php endforeach; ?></ol>
+   <p class="hint t24h">„köök” = köök vajutas „Keeldu”. „saidil” = tühistati peetripizza.ee lehel (klient või Peetri paneel, leht ei ütle kumb). % = osa pitseeria tellimustest.</p>
+   <details class="t24l" id="viimased84"><summary>Viimased <span><?= min(12,count($X['list'])) ?></span></summary>
+    <ul class="xl13"><?php foreach(array_slice($X['list'],0,12) as $r): $tm=$r['at']?(new DateTimeImmutable('@'.intdiv($r['at'],1000)))->setTimezone($tz):new DateTimeImmutable($r['d'].' 12:00',$tz); ?>
+     <li><span class="w13"><?= count($ids)>1?$brandChip($r['id']).$e($nameOf($r['id'])):($r['n']!==''?'#'.$e($r['n']):'—') ?></span><b><?= $r['m']!==null?$e(pp1861_eur((int)$r['m'])):'—' ?></b><small><?= $e(PP1861_WD[(int)$tm->format('N')].' '.$tm->format('j.n'.($r['at']?' H:i':''))) ?><?php if(count($ids)>1&&$r['n']!==''): ?> · #<?= $e($r['n']) ?><?php endif; ?> · <span class="<?= $r['w']==='k'?'k13':'' ?>"><?= $r['w']==='k'?'Köök keeldus':'Saidil' ?></span></small><?php if($r['r']!==''): ?><p class="rc">„<?= $e($r['r']) ?>”</p><?php endif; ?></li>
     <?php endforeach; ?></ul>
    </details>
    <?php endif; ?>
@@ -1470,7 +1483,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     $fee320=$boss?pp19320_fees(array_map(static fn($r)=>(int)$r['x']['m'],$mPer),$mFrom,$mTo,true):[];
     if($one): $sr320=pp1847_site_rows()['rows']??[];$fd320=array_keys(array_filter((array)$pts[$one]['days'],static fn($v)=>is_array($v)&&(int)($v['n']??0)>0));
      $t320=pp19240_point($one,(array)($sr320[(string)$one]['hours']??[]),$mPer[$one]['x'],$fd320?max($mFrom,(string)min($fd320)):$mFrom,$mTo,$nowT); ?>
-   <h3>Tõhusus<?= isset($fee320[$one])?' ja frantsiisitasu':'' ?></h3>
+   <h3>Käive tunnis<?= isset($fee320[$one])?' ja frantsiisitasu':'' ?></h3>
    <table class="a4t"><tbody>
     <tr><th>Lahti</th><td><?= $t320['work']>0?$e(pp19240_min($t320['work'])):'—' ?></td></tr>
     <tr><th>Ise kinni</th><td><?= !$t320['seen']?'—':($t320['ise']<1?'0':$e(pp19240_min($t320['ise'])).' ('.$e(number_format((float)$t320['pct'],1,',','')).'%)') ?></td></tr>
@@ -1496,7 +1509,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <?php $topM=array_slice($MS['z'],0,15,true); ?>
      <?php if($topM): ?><table class="a4t"><tbody><?php foreach($topM as $nmz=>$q): ?><tr><th><?= $e((string)$nmz) ?></th><td><?= (int)$q ?></td></tr><?php endforeach; ?></tbody></table><?php else: ?><p class="empty">Andmeid pole.</p><?php endif; ?>
      <?php $mX=['n'=>0,'m'=>0];foreach(array_keys($pts) as $id){$c=pp1881_cancels($id,$mFrom,$mTo);$mX['n']+=$c['n'];$mX['m']+=$c['m'];} ?>
-     <h3>Tühistatud</h3>
+     <h3>Tagasilükatud</h3>
      <p><?= $mX['n']?(int)$mX['n'].' tellimust, '.$e(pp1861_eur($mX['m'])).' (ei ole käibes)':'Ei ühtegi.' ?></p>
      <h3>Halvad hinded</h3>
      <p><?= $mLow?count($mLow).' tellimust alla 4 ★: '.$e(implode(', ',array_map(static fn($r)=>($r['n']!==''?'#'.$r['n']:'—').' '.$nameOf($r['id']),array_slice($mLow,0,8)))).(count($mLow)>8?' …':''):'Ei ühtegi.' ?></p>
