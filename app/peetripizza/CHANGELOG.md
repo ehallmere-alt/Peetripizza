@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.80.0 — 2026-12-23 (Robinsoni OS: график пиццерии с переключателями)
+Owner 23.12, photo of `?v=koht&id=13`: «График можно сделать информативнее, с переключателями и чтобы было видно все», then «Делаем все» (all six). Robinsoni OS only; the kitchen screen is not touched; nothing is sent to peetripizza.ee.
+- The pizzeria page chart «Täna päeva jooksul» is now «Päev kella kaupa» with four switches (plain links, the 20 s live refresh keeps them): **Päev** Täna · Eile · 7 päeva (average day of the last 7 full days vs the 7 before), **Vaade** Kokku (orders adding up, as before) · Tunnid (bars per hour, value on top), **Ühik** Tellimused · €, **Võrdle** Eelmine <weekday> · Eile/Üleeile · 4 nädala keskm. (average of the 4 same weekdays before).
+- Seen at once: what came in each hour under the line, tap/hover an hour for both days («18–19 · Täna 3 · Eelmine K 1»), and a summary row: Kokku with ▲▼ vs the compare day at the same hour, Tipptund, Esimene · viimane order time (from the 35-day order list), Prognoos õhtuks (today).
+- Cleaner: even axis steps (1/2/5/10…, was 0·3·5·8·10), no outline under the green area (the «wall» at «now»), bigger legend, a separate phone copy of the chart (380 wide) so the numbers stay readable.
+- € per hour: the analytics store (`auth/analytics-store-v1901.php`) now also keeps `hm` (cents per hour) next to `h` in `analytics-days-<id>.json`. Days are recomputed from the 35-day order list on every tablet/OS sync, so the last 35 days get it right away; older days spread the day's money like its orders.
+- New `auth/os-chart-v19800.php`, `assets/os-chart-v19800.css` (only on `?v=koht`). The Täna page chart (`pp1896_cum_svg`) is unchanged.
+- Tests: new api test v19.80 (switches, labels, numbers per hour, €, fallbacks, `hm` in the store).
+
 ## 19.78.0 — 2026-12-23 (Отданные заказы как карточки в работе, замена сыра без «светофора»)
 Owner 23.12, photo of the Kolde tablet: «Сделаем карточки уже отданных одинаковыми как на всех». Kitchen screen only; nothing is sent to peetripizza.ee, nothing new is stored.
 - «Valmis · üle antud» (31 days) had its own card since 18.70 (`valmis-v1868.js` rowHtml): yellow bar on the left, small lower-case chips («− paprika», «Juust: Mozzarella»), «Half and half», a different head. Now every handed-over order is drawn by the same `card()` as the cards in work, so the same layers decorate it: big name and number, KAASA/KULLERIGA, size chip (SÕ/VÕ/SP… with JUUSTUÄÄR inside), yellow «⇄ JUUST MOZZARELLA», «+ X» green and «− X» red in capitals, Pooleks with ½ lines, KASTMED/JOOGID, the sum with MAKSTUD/SULARAHA under it.
