@@ -442,7 +442,7 @@ function pp19280_demo_add(array $ids): void {
     $part=[['Nõo Lihatööstus','Lihatooted: pepperoni, sink, kebabiliha',"Tellimine: esmaspäeval ja neljapäeval kella 12-ni.\nTarne: järgmisel tööpäeval hommikul.\nMinimaalne tellimus: 200 €.\n\nKvaliteet: kui pakend on katki või temperatuur vale, ära võta vastu. Tee pilt ja kirjuta juhatajale.\n\nHinnad kehtivad kõigile Peetri ja Pappa pitseeriatele ühtemoodi. Hinnakiri lisa siia PDF-ina."],
         ['Pepsi','Joogid: Pepsi, 7UP, Lipton',"Tellimine: kord nädalas.\nKülmik ja reklaam: tasuta, kui müük on üle 20 kasti kuus.\n\nKülmikus on ainult lepingu joogid. Hoia esiküljel 0,5 l pudelid, need müüvad kõige paremini.\n\nMüük on näha: Tooted → Partneritele."],
         ['Balbino','Jäätis ja magustoidud',"Tarne: kaks korda kuus.\nJäätisekülmik: tasuta lepingu ajaks.\n\nKülmik −18 °C. Kui külmik ei külmuta, helista kohe tarnijale, jäätis ei tohi üles sulada.\n\nSuvel (juuni–august) tellige rohkem: jäätise müük kahekordistub."]];
-    $have=[];foreach(pp19280_all('partnerid') as $pid=>$p)$have[mb_strtolower($p['title'],'UTF-8')]=$pid;
+    $have=[];foreach(pp19280_all('partnerid') as $pid=>$p)$have[mb_strtolower($p['title'],'UTF-8')]=(string)$pid; // v19.77: an id of digits only («12345678») is an int key in PHP — keep it a string in «partner»
     pp19280_write(static function(array $j)use($kool,$part,$have,$ids,$d,$t,$nid){
         foreach(array_keys(PP19280_SECTIONS) as $s)$j[$s]=is_array($j[$s]??null)?$j[$s]:[];
         foreach($kool as $k=>[$ti,$tx,$im]){$id=$nid();$j['koolitus'][$id]=['title'=>$ti,'text'=>$tx,'video'=>'','photo'=>pp19280_demo_photo($im,pp19280_path('koolitus',$id,'photo')),'at'=>$t+$k,'demo'=>1];}

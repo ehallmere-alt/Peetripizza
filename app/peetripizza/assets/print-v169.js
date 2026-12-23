@@ -63,7 +63,10 @@ function html(details,kind){
   // v19.8 owner 15.12: «на чеке сделаем ilma (−) а lisa (+)» — every left-out item is its own «− sibul» line, every added one «+ jalapeno».
   const sign={ILMA:'−',LISA:'+',VAHETUS:'⇄'};
   for(const k of ['ILMA','LISA']){const n=new Map();for(const x of rows[k]){const y=String(x).replace(/^\s*(\d+)\s*x\s+/i,''),c=Number((String(x).match(/^\s*(\d+)\s*x\s+/i)||[])[1])||1;n.set(y,(n.get(y)||0)+c);}rows[k]=[...n].map(([y,c])=>c>1?`${c}x ${y}`:y);} // two same toppings = «+ 2x pepperoni»
-  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>(sign[k]||k==='POOL')?v.map(x=>`<div class="mod sg"><b>${sign[k]||'½'}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
+  // v19.77 owner 23.12 (photo POS-58): «иконки замены и половинки не видно» — a white glyph on a black square smudges on thermal paper,
+ // so the signs are black on white in a thin frame (like the SÕ chip); the swap sign is drawn as two arrows (SVG), not a font glyph.
+ const SWAP='<svg viewBox="0 0 16 16" width="14" height="14" aria-label="⇄"><path d="M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>(sign[k]||k==='POOL')?v.map(x=>`<div class="mod sg"><b class="s-${k.toLowerCase()}">${k==='VAHETUS'?SWAP:sign[k]||'½'}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
   const nmTx=/^half\s*(and|&|n)\s*half$/i.test(String(p.name).trim())?'Pooleks':text(p.name); // v19.47 (12); v19.68 owner 20.12: «Pooleks», same word as the card
   const sub=p.food?p.codeTitle:''; // v19.47 (7): «SUUR · PANNI» repeats the SP chip; RULL/TASKU keep their size
   const simple=!p.code&&!mods&&!karp;
@@ -110,8 +113,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .meta{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;margin:5px 0 0;background:#fff;color:#000;border:3px solid #000;border-radius:4px;padding:1px 4px}
 .type{font-weight:900;font-size:14px;letter-spacing:.03em;white-space:nowrap}
 .due{font-size:11px;font-weight:700;white-space:nowrap}.due b{font-size:17px;font-weight:900}
-.due.pre{font-weight:900;margin-left:auto}
-.start{text-align:right;font-size:11px;font-weight:700;margin:1px 0 0}
+.meta.pre{flex-wrap:wrap;row-gap:0}.meta.pre .pre-row{flex:1 0 100%;border-top:1.5px solid #000;padding:1px 0 0;font-size:10px;font-weight:900;letter-spacing:0;white-space:nowrap;text-align:center}.meta.pre .pre-row b{font-size:12px}
 .allergy{margin:4px 0 0;padding:2px 4px;border:2px solid #000;font-size:12px;font-weight:900;text-transform:uppercase}
 .allergy.hard{background:#000;color:#fff;font-size:15px;padding:4px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sec{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:5px 0 0}
@@ -127,7 +129,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .karp{font-style:normal;display:inline-block;border:1.5px solid #000;border-radius:3px;padding:0 3px;line-height:12px;margin-left:4px;font-size:9px;font-weight:900;letter-spacing:.04em}.karp.solo{margin-left:0}
 .mods{margin:3px 0 0}.mod{display:flex;gap:4px;align-items:flex-start;margin:0 0 2px;font-size:12px;line-height:15px;font-weight:700}
 .mod b{flex:none;width:15mm;background:#000;color:#fff;font-size:9px;letter-spacing:.06em;text-align:center;border-radius:2px;line-height:15px}.mod span{flex:1;min-width:0}
-.mod.sg{font-size:13px;line-height:16px}.mod.sg b{width:16px;height:16px;font-size:15px;line-height:16px;letter-spacing:0;border-radius:3px}
+.mod.sg{font-size:13px;line-height:18px}.mod.sg b{display:flex;align-items:center;justify-content:center;width:18px;height:18px;background:#fff;color:#000;border:1.5px solid #000;font-size:15px;font-weight:900;line-height:1;letter-spacing:0;border-radius:3px}.mod.sg b svg{display:block}.mod.sg b.s-pool{font-size:14px}
 .total{margin:5px 0 0;padding:3px 0 0;border-top:1.5px solid #000;font-size:12px;font-weight:900;text-align:right}
 .stub{margin:10px 0 0;padding:5px 0 0;border-top:2px dashed #000;text-align:center}.stub .sn{font-size:16px;line-height:1.15;font-weight:900}.stub .st{font-size:12px;font-weight:900;letter-spacing:.06em}.stub .st small{font-size:12px;font-weight:700;letter-spacing:0}
 .rule{border-top:1.5px solid #000;margin:4px 0 3px}
@@ -142,7 +144,10 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
   `<div class="num">${num}</div>`+
   (name?`<div class="name">${esc(name)}</div>`:'')+
   (phone?`<div class="phone">${esc(phone)}</div>`:'')+
-  `<div class="meta"><span class="type">${type}</span>${due?`<span class="due${preO?' pre':''}">${preO?'ETTETELLIMUS':'Valmis'} <b>${esc(due)}</b></span>`:''}</div>`+(preO&&startTx?`<div class="start">Alusta ${esc(startTx)}</div>`:'')+
+  // v19.77 owner 23.12: «KAASA ETTETELLIMUS 19:1» — on 58 mm the time was cut at the right edge. A pre-order box is two rows:
+  // «KAASA … 15:30» (type left, customer time big right), then «ETTETELLIMUS · Alusta 15:10» across the box.
+  (preO?`<div class="meta pre"><span class="type">${type}</span>${due?`<span class="due"><b>${esc(due)}</b></span>`:''}<span class="pre-row">ETTETELLIMUS${startTx?` · Alusta <b>${esc(startTx)}</b>`:''}</span></div>`
+   :`<div class="meta"><span class="type">${type}</span>${due?`<span class="due">Valmis <b>${esc(due)}</b></span>`:''}</div>`)+
   allergy+
   (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(text(details.note))}</p></div>`:'')+ // v19.47 (1): before the products
   (entries?entries:'<p>Kontrolli tooteid originaaltellimusest.</p>')+

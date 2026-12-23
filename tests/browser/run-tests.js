@@ -404,7 +404,7 @@ await test('v19.21: «Half and half» — each half is its own «½» chip on th
  assert(await p.evaluate(()=>/^SÕ/.test(document.querySelector('#ordersPage .ordercard .pp177-code')?.textContent.trim()||'')),'size code lost');
  await p.waitForFunction(()=>window.PPPrint169,null,{timeout:8000});
  const t=await p.evaluate(h=>window.PPPrint169.html({id:'demo-h',number:'7',created:Date.now(),items:[[h,1]]}),HALF);
- assert(/<b>½<\/b><span>Margherita \+ Jalapeño<\/span>/.test(t)&&/<b>½<\/b><span>Pepperoni − Sibul<\/span>/.test(t),'ticket halves missing');
+ assert(/<b class="s-pool">½<\/b><span>Margherita \+ Jalapeño<\/span>/.test(t)&&/<b class="s-pool">½<\/b><span>Pepperoni − Sibul<\/span>/.test(t),'ticket halves missing'); // 19.77: class on the sign
  assert(!/MUU/.test(t),'half went to MUU on the ticket');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
@@ -419,7 +419,7 @@ await test('v19.52: simpler ticket — Märkus first, merged lines, KASTMED/JOOG
  assert(/<b class="q">3×<\/b>[\s\S]*?Küüslaugukaste/.test(t)&&(t.match(/Küüslaugukaste/g)||[]).length===1,'same sauce not merged');
  assert(/2×<\/b>[\s\S]{0,120}Margherita/.test(t)&&(t.match(/Margherita<\/strong>/g)||[]).length===1,'same pizza rows not merged');
  assert(at('>KASTMED<')>at('Kebabirull')&&at('>JOOGID<')>at('>KASTMED<')&&!/>LISAKS</.test(t)&&!/TELLIMUS/.test(t),'groups wrong');
- assert(/<b>⇄<\/b><span>kaste: bbq<\/span>/.test(t)&&!/VAHETUS/.test(t),'swap sign');
+ assert(/<b class="s-vahetus"><svg[^>]*aria-label="⇄"[\s\S]*?<\/svg><\/b><span>kaste: bbq<\/span>/.test(t)&&!/VAHETUS/.test(t),'swap sign'); // 19.77: arrows drawn, not a font glyph
  assert(/Pooleks/.test(t)&&!/Half and half/.test(t),'half and half not Estonian'); // 19.68: «Pooleks» like the card
  assert(!/SUUR · PANNI|VÄIKE · ÕHUKE/.test(t),'size line still printed');
  assert(/class="total">5 pitsat · 3 kastet · 2 jooki · 1 muu</.test(t),'total line: '+(t.match(/class="total">[^<]*/)||['none'])[0]); // v19.60 (4)
@@ -1776,6 +1776,17 @@ await test('v19.70: cards pack — action row sticky only on a tall card, quiete
  assert(roll[0].title==='VÄIKE'&&roll[0].name==='Kebabirull kanaga'&&roll[1].title==='SUUR'&&roll[1].name==='Kebabirull veisega'&&roll[2].name==='Kebabirull kanaga','roll size: '+JSON.stringify(roll)); // owner 20.12 «Rull тоже есть маленький и большой»
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v19.77: pre-order ticket — time not cut on 58 mm (two-row box), ½ and ⇄ signs black on white',async()=>{
+ const p=await page(browser);await p.goto(url);await p.waitForFunction(()=>window.PPPrint169,null,{timeout:15000});
+ const t=await p.evaluate(()=>{const n=Date.now();return window.PPPrint169.html({id:'live-pre',number:'261223-2',created:n,customerName:'Viktor Tenosaar',serving:'takeAway',preorder:true,deadline:n+7200e3,startAt:n+6000e3,items:[['Half and half (small) — Põhi: thin; ½: Margherita; ½: Francescana; Juust: mozzarella',1]]})});
+ assert(/class="meta pre"/.test(t)&&/class="pre-row">ETTETELLIMUS · Alusta <b>\d\d:\d\d<\/b>/.test(t)&&!/class="start"/.test(t),'pre-order box rows');
+ const q=await browser.newPage({viewport:{width:184,height:700}});await q.emulateMedia({media:'print'});await q.setContent(t);
+ const r=await q.evaluate(()=>{const m=document.querySelector('.meta'),b=m.getBoundingClientRect(),out=[...m.querySelectorAll('.due b,.pre-row b')].map(e=>e.getBoundingClientRect().right-b.right);const s=getComputedStyle(document.querySelector('.mod.sg b'));return {out,bg:s.backgroundColor,fg:s.color}});
+ assert(r.out.length===2&&r.out.every(x=>x<=0),'time cut at the right edge '+JSON.stringify(r.out));
+ assert(r.bg==='rgb(255, 255, 255)'&&r.fg==='rgb(0, 0, 0)','sign still white on black '+JSON.stringify(r));
+ await q.close();assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+
 await test('v19.73: design — one font (Inter99) and sizes from the scale on the order screen, ready copy like a card in work (small grey sum next to «Üle antud»), empty «Valmis · üle antud» is one line, no list heading under the phone tabs',async()=>{
  const scale=[0,12,15,17,19,22,28,36];
  const look=()=>{const fam=new Set(),odd=[];document.querySelectorAll('#ordersPage *').forEach(e=>{if(!e.getClientRects().length||![...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim()))return;const s=getComputedStyle(e);fam.add(s.fontFamily.split(',')[0]);
