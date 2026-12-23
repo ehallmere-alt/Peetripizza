@@ -22,6 +22,11 @@ declare(strict_types=1);
 const PP19530_STATUS=['uus'=>'Uus','toos'=>'Töös','vastatud'=>'Vastatud','suletud'=>'Suletud'];
 const PP19530_CATS=['kulm'=>'Külm või vale temperatuur','vale'=>'Vale või puudulik tellimus','kvaliteet'=>'Maitse ja kvaliteet',
     'ootamine'=>'Ootamine ja tarne','teenindus'=>'Teenindus','hind'=>'Hind ja makse','muu'=>'Muu'];
+// v19.79 owner 23.12 «Сделаем красивее»: short category for the list row, so it fits one line on the phone
+const PP19790_CATS_SHORT=['kulm'=>'Külm toit','vale'=>'Vale tellimus','kvaliteet'=>'Maitse','ootamine'=>'Ootamine','teenindus'=>'Teenindus','hind'=>'Hind','muu'=>'Muu'];
+const PP19790_ICONS=['clock'=>'<svg class="i79" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    'cam'=>'<svg class="i79" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.2h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></svg>',
+    'gear'=>'<svg class="i79" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>'];
 const PP19530_LANGS=['et'=>'Eesti','en'=>'English','ru'=>'Русский'];
 const PP19530_TPL_NAMES=['vabandus'=>'Vabandus','tapsustus'=>'Küsi tellimuse numbrit','lahendatud'=>'Lahendatud'];
 const PP19530_CODE_KINDS=['pitsa'=>'Tasuta pitsa','soodus'=>'Soodustus'];
@@ -514,8 +519,8 @@ function pp19530_list_html(array $c): string {
     $e='pp19530_e';$f=(string)($_GET['f']??'lahti');if(!in_array($f,['lahti','vastatud','suletud','koik'],true))$f='lahti';
     $all=pp19530_visible($c['boss'],$c['scope']);$cnt=['lahti'=>0,'vastatud'=>0,'suletud'=>0,'koik'=>count($all)];$late=0;
     foreach($all as $t){$g=in_array($t['st'],['uus','toos'],true)?'lahti':$t['st'];$cnt[$g]++;if(pp19530_left($t)[0]==='late')$late++;}
-    $o='<section class="kb47sum'.($cnt['koik']?'':' empty74').'"><h1>Kaebused</h1><p><b>'.$cnt['lahti'].'</b> lahti'.($late?' · <span class="w47">'.$late.' tähtaeg möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
-    if($c['boss'])$o.='<p class="tools47"><a href="?v=kaebused&amp;seaded=1">Seaded</a>'.(pp19530_gmail_ready()?'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kb-poll"><button type="submit">Kontrolli postkasti</button></form>':'').'</p>';
+    $o='<section class="kb47sum'.($cnt['koik']?'':' empty74').'"><h1>Kaebused</h1><p><b>'.$cnt['lahti'].'</b> lahti'.($late?' · <span class="w47">'.$late.' möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
+    if($c['boss'])$o.='<p class="tools47"><a href="?v=kaebused&amp;seaded=1" class="set79" aria-label="Kaebuste seaded">'.PP19790_ICONS['gear'].'<span>Seaded</span></a>'.(pp19530_gmail_ready()?'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kb-poll"><button type="submit">Kontrolli postkasti</button></form>':'').'</p>';
     $o.='</section>';
     if($c['boss']&&!pp19530_gmail_ready())$o.='<p class="note47">Gmail pole veel ühendatud. <a href="?v=kaebused&amp;seaded=1#gmail">Ühenda</a> või vaata näidiseid.</p>';
     $st=pp19530_state();if($c['boss']&&pp19530_gmail_ready()&&$st['err']!==''&&time()-$st['err_at']<3600)$o.='<p class="note47 w">'.($st['err']==='gauth'?'Gmail ei lase sisse: ühenda uuesti (Seaded).':'Gmail ei vastanud. Proovin minuti pärast uuesti.').'</p>';
@@ -525,10 +530,12 @@ function pp19530_list_html(array $c): string {
     if($f==='lahti')uasort($rows,static fn($a,$b)=>(int)$a['due']<=>(int)$b['due']);
     if(!$rows)$o.='<p class="empty47">'.($f==='lahti'?'Kõik kaebused on vastatud.':'Siin pole midagi.').'</p>';
     else{$o.='<ul class="kb47l">';foreach($rows as $id=>$t){[$lc,$lt]=pp19530_left($t);$ph=0;foreach($t['msgs'] as $m)$ph+=count($m['ph']);
-        $o.='<li class="st-'.$e($t['st']).($lc!==''?' '.$lc:'').'"><a href="?v=kaebus&amp;k='.$e($id).'"><span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span>'
-            .'<span class="w47l"><b>'.$e($t['name']!==''?$t['name']:$t['email']).'</b>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'').'<small>'.$e($t['sum']!==''?$t['sum']:$t['subj']).'</small>'
-            .'<small class="m47">'.$e((int)$t['pid']>0?($c['nameOf'])((int)$t['pid']):'Pitseeria valimata').($t['cat']!==''?' · '.$e(PP19530_CATS[$t['cat']]??''):'').($ph?' · '.$ph.' foto'.($ph>1?'t':''):'').'</small></span>'
-            .'<span class="t47"><small>'.$e(pp19530_when((int)$t['at'])).'</small>'.($lt!==''?'<small class="l47">'.$e($lt).'</small>':'').'</span></a></li>';}
+        // v19.79: one line «● Name Näidis … date», status word in the grey line, «möödas» short next to the date
+        $lt79=$lc==='late'?'Möödas':($lc==='soon'?'Vasta täna':str_replace(' vastata','',$lt));
+        $o.='<li class="st-'.$e($t['st']).($lc!==''?' '.$lc:'').'"><a href="?v=kaebus&amp;k='.$e($id).'">'
+            .'<span class="w47l"><b class="n79"><i class="dot79" aria-hidden="true"></i><span class="nm79">'.$e($t['name']!==''?$t['name']:$t['email']).'</span>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'').'</b><small>'.$e($t['sum']!==''?$t['sum']:$t['subj']).'</small>'
+            .'<small class="m47"><span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span> · '.$e((int)$t['pid']>0?($c['nameOf'])((int)$t['pid']):'Pitseeria valimata').($t['cat']!==''?' · '.$e(PP19790_CATS_SHORT[$t['cat']]??''):'').($ph?' · <span class="ph79" title="'.$ph.' foto'.($ph>1?'t':'').'">'.PP19790_ICONS['cam'].$ph.'</span>':'').'</small></span>'
+            .'<span class="t47"><small>'.$e(pp19530_when((int)$t['at'])).'</small>'.($lt79!==''?'<small class="l47">'.($lc==='late'?PP19790_ICONS['clock']:'').$e($lt79).'</small>':'').'</span></a></li>';}
         $o.='</ul>';}
     $hasDemo=false;foreach($all as $t)if(!empty($t['demo']))$hasDemo=true;
     return $o.pp19530_demo_form($c,$hasDemo);
@@ -540,10 +547,10 @@ function pp19530_demo_form(array $c,bool $hasDemo): string {
 }
 function pp19530_ticket_html(array $c,string $id,array $t): string {
     $e='pp19530_e';$nameOf=$c['nameOf'];$s=pp19530_settings();[$lc,$lt]=pp19530_left($t);$csrf='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="k" value="'.$e($id).'">';
-    $o='<p class="back47"><a href="?v=kaebused">← Kaebused</a></p><article class="kb47t st-'.$e($t['st']).'">';
+    $o='<p class="back47"><a href="?v=kaebused">← Kaebused</a></p><article class="kb47t st-'.$e($t['st']).($lc!==''?' '.$lc:'').'"><div class="c79l">'; // v19.79: left = letter + facts, right = answer (computer)
     $o.='<header><h1>'.$e($t['subj']!==''?$t['subj']:'Kaebus').'</h1><p><span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'')
-        .($lt!==''?'<span class="l47 '.$lc.'">'.$e($lt).'</span>':'').'</p>'
-        .'<p class="who47"><b>'.$e($t['name']!==''?$t['name']:'Klient').'</b> <span>'.$e($t['email']).'</span> · '.$e(PP19530_LANGS[$t['lang']]??'').'</p>';
+        .($lt!==''?'<span class="l47 '.$lc.'">'.($lc==='late'?PP19790_ICONS['clock']:'').$e($lt).'</span>':'').'</p>'
+        .'<p class="who47"><b>'.$e($t['name']!==''?$t['name']:'Klient').'</b> <span>'.$e($t['email']).'</span><em class="lg79" title="'.$e(PP19530_LANGS[$t['lang']]??'').'">'.$e(strtoupper((string)$t['lang'])).'</em></p>';
     $same=0;foreach(pp19530_visible($c['boss'],$c['scope']) as $k=>$x)if($k!==$id&&$x['email']===$t['email'])$same++;
     if($same)$o.='<p class="hint47">Selle kliendi '.($same===1?'1 varasem kaebus':$same.' varasemat kaebust').': <a href="?v=kaebused&amp;f=koik">vaata</a></p>';
     if($t['sum']!=='')$o.='<p class="sum47">'.$e($t['sum']).'</p>';
@@ -571,7 +578,7 @@ function pp19530_ticket_html(array $c,string $id,array $t): string {
     $lang=isset($_GET['keel'])&&isset(PP19530_LANGS[$_GET['keel']])?(string)$_GET['keel']:$t['lang'];$mall=(string)($_GET['mall']??'');
     $code=$t['comp']?(string)end($t['comp'])['code']:'';
     $text=$t['draft']!==''?$t['draft']:(isset($s['tpl'][$mall][$lang])?pp19530_fill($s['tpl'][$mall][$lang],$t,$code,$nameOf):'');
-    $o.='<section class="rep47" id="vastus"><h2>Vasta kliendile</h2>';
+    $o.='</div><section class="rep47" id="vastus"><h2>Vasta kliendile</h2>';
     $o.='<p class="tpl47">';foreach(PP19530_TPL_NAMES as $k=>$v)$o.='<a href="?v=kaebus&amp;k='.$e($id).'&amp;mall='.$k.'&amp;keel='.$e($lang).'#vastus"'.($k===$mall?' aria-current="true"':'').'>'.$e($v).'</a>';$o.='</p>';
     $o.='<p class="lang47">';foreach(PP19530_LANGS as $k=>$v)$o.='<a href="?v=kaebus&amp;k='.$e($id).'&amp;mall='.$e($mall!==''?$mall:'vabandus').'&amp;keel='.$k.'#vastus"'.($k===$lang?' aria-current="true"':'').'>'.strtoupper($k).'</a>';$o.='</p>';
     $o.='<div class="comp47b"><span>Hüvitis ühe vajutusega:</span>';foreach(PP19530_CODE_KINDS as $k=>$v){$left=count($s['codes'][$k]);
