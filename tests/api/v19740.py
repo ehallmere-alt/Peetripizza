@@ -44,7 +44,8 @@ o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','pass
 CSS=open(WEB+'/assets/os-tidy-v19740.css',encoding='utf-8').read()
 for v in ['punktid','aruanne','kohad','kaebused','pitseeriad','frantsiis','tervis']:
     c,h,_=req(o,'os/?v='+v)
-    check(v+': opens, 19.74 layer last',c==200 and not bad(h) and 'os-tidy-v19740.css?v=19.74.0' in h and h.rfind('<link rel="stylesheet"')==h.find('os-tidy-v19740.css')-len('<link rel="stylesheet" href="../assets/'),c)
+    # 19.75: the phone fix layer comes right after this one
+    check(v+': opens, 19.74 layer after all older OS layers',c==200 and not bad(h) and 'os-tidy-v19740.css?v=19.74.0' in h and h.rfind('<link rel="stylesheet"',0,h.rfind('<link rel="stylesheet"',0,h.find('os-phone-v19750.css')))==h.find('os-tidy-v19740.css')-len('<link rel="stylesheet" href="../assets/'),c)
 # (1) Täna: medal, 7-day bars and the Peetri logo hidden, the rest stays in the markup
 c,h,_=req(o,'os/?v=punktid')
 check('(1) markup kept (rank cell, name, money)','class="rk02"' in h and 'class="today t13"' in h)
