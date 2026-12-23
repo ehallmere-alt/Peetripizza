@@ -1157,16 +1157,17 @@ await test('v18.70: Valmis · üle antud — bigger card: each product on its ow
   return (await r.json()).ok;});
  assert(ok,'could not save a handed-over order');
  await p.reload();await p.waitForTimeout(3000);
- const r=await p.evaluate(()=>{const c=document.querySelector('#pp1868-month .pp1870-card');if(!c)return null;
-  return {text:c.innerText.replace(/\s+/g,' '),items:c.querySelectorAll('.pp1870-item').length,code:c.querySelector('.pp1870-code')?.textContent,
-   plus:[...c.querySelectorAll('.pp1870-plus')].map(x=>x.textContent),minus:[...c.querySelectorAll('.pp1870-minus')].map(x=>x.textContent),
-   name:parseFloat(getComputedStyle(c.querySelector('.pp1868-who b')).fontSize),item:parseFloat(getComputedStyle(c.querySelector('.pp1870-item')).fontSize),visible:!!c.getClientRects().length};});
- assert(r,'no bigger card in Valmis · üle antud');
- assert(r.items===2&&r.code==='SÕ','products not one per line / no code: '+JSON.stringify(r));
- assert(r.plus.join('|')==='+ 2x pepperoni|+ jalapeno'&&r.minus.join('|')==='− sibul','changes wrong: '+JSON.stringify(r));
- assert(/Test Klient/.test(r.text)&&/#261211-7/.test(r.text)&&/KULLER/.test(r.text)&&/MAKSTUD/.test(r.text)&&/Juustuäär/.test(r.text)&&/Saabus \d\d:\d\d/.test(r.text)&&/Üle antud \d\d:\d\d/.test(r.text)&&/3 toodet/.test(r.text),'card text: '+r.text);
+ // 19.78: the handed-over card is drawn by card() like the cards in work (same chips, rim in the size chip, drinks under JOOGID)
+ const r=await p.evaluate(()=>{const c=document.querySelector('#pp1868-month .pp19780-handed');if(!c)return null;
+  return {text:c.innerText.replace(/\s+/g,' '),items:c.querySelectorAll('.product-line:not(.pp1728-moved)').length,code:c.querySelector('.pp119-code b')?.textContent,
+   plus:[...c.querySelectorAll('.pp177-mod.pp1728-plus:not(.pp1836-rim-moved)')].map(x=>x.textContent.trim()),minus:[...c.querySelectorAll('.pp177-mod.pp1728-minus')].map(x=>x.textContent.trim()),
+   name:parseFloat(getComputedStyle(c.querySelector('.pp92-customer')).fontSize),visible:!!c.getClientRects().length};});
+ assert(r,'no card in Valmis · üle antud');
+ assert(r.items===1&&r.code==='SÕ','pizza line / code: '+JSON.stringify(r));
+ assert(r.plus.join('|')==='2x pepperoni|jalapeno'&&r.minus.join('|')==='sibul','changes wrong: '+JSON.stringify(r));
+ assert(/Test Klient/.test(r.text)&&/261211-7/.test(r.text)&&/KULLER/.test(r.text)&&/MAKSTUD/.test(r.text)&&/JUUSTUÄÄR/i.test(r.text)&&/JOOGID/.test(r.text)&&/Saabus \d\d:\d\d/.test(r.text)&&/ÜLE ANTUD \d\d:\d\d/i.test(r.text),'card text: '+r.text);
  assert(!/hilin|hilja/i.test(r.text),'lateness on the card: '+r.text);
- assert(r.name>=21&&r.item>=17,'not bigger: '+JSON.stringify(r));
+ assert(r.name>=21,'name not big: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v19.22: toppings − / + without the round badge; Valmis · üle antud chips full width; «Pere Õ» fits',async()=>{
@@ -1182,12 +1183,10 @@ await test('v19.22: toppings − / + without the round badge; Valmis · üle ant
  const r=await p.evaluate(()=>{
   const chips=[...document.querySelectorAll('#ordersPage .ordercard .pp177-mod:is(.pp1728-plus,.pp1728-minus)')].filter(x=>x.getClientRects().length);
   const badge=chips.map(x=>{const b=getComputedStyle(x,'::before');return {c:b.content,bg:b.backgroundColor,r:b.borderTopLeftRadius};});
-  const c=document.querySelector('#pp1868-month .pp1870-card');const mods=c?.querySelector('.pp1888-mods'),qty=c?.querySelector('.pp1870-qty'),code=c?.querySelector('.pp1870-code.pp19220-long');
-  return {n:chips.length,badge,modsLeft:mods&&qty?Math.round(mods.getBoundingClientRect().left-qty.getBoundingClientRect().left):null,
-   code:code?.textContent,fits:code?code.scrollWidth<=code.clientWidth+1:null};});
+  const c=document.querySelector('#pp1868-month .pp19780-handed');const code=[...(c?.querySelectorAll('.pp119-code')||[])].find(x=>/Pere/.test(x.textContent));
+  return {n:chips.length,badge,code:code?.querySelector('b')?.textContent,fits:code?code.scrollWidth<=code.clientWidth+1:null};});
  assert(r.n>0,'no topping chips on the cards');
  assert(r.badge.every(b=>/[+−]/.test(b.c)&&(b.bg==='rgba(0, 0, 0, 0)'||b.bg==='transparent')&&b.r==='0px'),'round badge is back: '+JSON.stringify(r.badge));
- assert(r.modsLeft!==null&&Math.abs(r.modsLeft)<=2,'Valmis chips do not start under the qty: '+JSON.stringify(r));
  assert(r.code==='Pere Õ'&&r.fits,'«Pere Õ» cut: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
@@ -1740,7 +1739,7 @@ await test('v19.66: cards — swap chip first (JUUST/KASTE, compact), then «+ X
   return (await r.json()).ok;});
  assert(ok,'could not save a handed-over order');
  await p.reload();await p.waitForTimeout(3000);
- const v=await p.evaluate(()=>{const c=[...document.querySelectorAll('#pp1868-month .pp1870-card')].find(x=>/Pluss Klient/.test(x.textContent));return c?[...c.querySelectorAll('.pp1870-plus,.pp1870-minus')].map(x=>x.classList.contains('pp1870-plus')?'+':'-').join(''):null;});
+ const v=await p.evaluate(()=>{const c=[...document.querySelectorAll('#pp1868-month .pp19780-handed')].find(x=>/Pluss Klient/.test(x.textContent));return c?[...c.querySelectorAll('.pp177-mod:is(.pp1728-plus,.pp1728-minus)')].filter(x=>x.getClientRects().length).map(x=>[x.getBoundingClientRect(),x.classList.contains('pp1728-plus')?'+':'-']).sort((a,b)=>Math.round(a[0].top-b[0].top)||a[0].left-b[0].left).map(v=>v[1]).join(''):null;});
  assert(v==='+-','Valmis · üle antud order: '+v);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
@@ -1857,6 +1856,43 @@ await test('v19.69: calmer sounds — Seaded offers Pehme/Tavaline/Vali (Pehme d
   if(b)b.click();window.PPSound.play=old;return {found:!!b,n}});
  assert(c.found,'no Alusta/Valmis button in the demo');assert(c.n.includes('tap'),'no tap click: '+c.n.join(','));
  assert(!p.errors.length,p.errors.join(' | '));
+});
+await test('v19.78: «Valmis · üle antud» cards drawn like the cards in work — same size chip, cheese swap, «+ / −», Pooleks, JOOGID, sum under it; ÜLE ANTUD box, no buttons, no order id',async()=>{
+ for(const vp of [{width:1280,height:800},{width:390,height:844}]){
+ const p=await page(browser,{viewport:vp});
+ await p.goto(url);await p.waitForTimeout(2000);await p.click('#shift-later').catch(()=>{});
+ const ok=await p.evaluate(async()=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
+  const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
+   body:JSON.stringify({key:'demo:demo-19780',handed_at:iso(t-60e3),order:{number:'261223-3',customerName:'Viljar Kivi',amount:26.69,serving:'takeaway',payment:'cash',
+    created_at:iso(t-40*60e3),ready_at:iso(t-10*60e3),items:[['Mafioso (small) — Põhi: thin; Juust: Mozzarella; Ilma: paprika; Lisandid: Hapukurk, Jalapeño',1],
+     ['Half and half (small) — Põhi: thin; ½: Margherita + jalapeno − sibul; ½: Pepperoni',1],['Pepsi 0,5l',1]]}})});
+  return (await r.json()).ok;});
+ assert(ok,'could not save a handed-over order');
+ await p.reload();await p.waitForTimeout(3500);
+ const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#pp1868-month article.ordercard.pp19780-handed')].find(x=>/Viljar Kivi/.test(x.textContent));if(!c)return null;
+  const vis=e=>e&&e.getClientRects().length;const cs=getComputedStyle(c);
+  const sw=c.querySelector('.pp177-mods>.pp1870-cheese');
+  return {text:c.innerText.replace(/\s+/g,' '),id:c.hasAttribute('data-order-id'),buttons:c.querySelectorAll('button').length,old:!!document.querySelector('#pp1868-month .pp1870-card'),
+   codes:[...c.querySelectorAll('.pp119-code b')].map(x=>x.textContent),swap:!!(sw&&vis(sw)),
+   plus:c.querySelectorAll('.pp177-mod.pp1728-plus').length,minus:c.querySelectorAll('.pp177-mod.pp1728-minus').length,
+   half:c.querySelectorAll('.pp19680-half-mark').length,drink:!!c.querySelector('.pp1837-grp-drink'),
+   sum:!!c.querySelector('.cardfoot .pp1835-sum .pp1728-pay-cash'),box:vis(c.querySelector('.pp19780-handed-at')),pad:cs.paddingLeft,rad:cs.borderTopLeftRadius,
+   over:c.scrollWidth>c.clientWidth+1}});
+ assert(r,'no handed-over card drawn like a card in work ('+vp.width+')');
+ assert(!r.old,'old handed-over card still drawn');
+ assert(!r.id&&r.buttons===0,'handed-over card has an order id or buttons: '+JSON.stringify(r));
+ assert(r.codes.join(',')==='VÕ,VÕ','size chips: '+r.codes);
+ assert(r.swap,'no cheese swap chip like in work');
+ assert(r.plus>=2&&r.minus>=1,'+ / − chips: '+JSON.stringify(r));
+ assert(/Pooleks/.test(r.text)&&!/Half and half/i.test(r.text)&&r.half===2,'halves: '+r.text);
+ assert(r.drink,'no JOOGID group');
+ assert(r.sum,'sum with SULARAHA not in the foot');
+ assert(r.box&&/ÜLE ANTUD \d\d:\d\d/i.test(r.text)&&/Saabus \d\d:\d\d/.test(r.text),'times: '+r.text);
+ assert(!/JÄÄNUD|Valmis\s*$|Alusta/i.test(r.text),'timer or action on a handed-over card: '+r.text);
+ assert(!r.over,'card content wider than the card ('+vp.width+')');
+ if(vp.width>=1000)assert(r.pad==='24px'&&r.rad==='22px','frame not like a card in work: '+JSON.stringify(r));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);
