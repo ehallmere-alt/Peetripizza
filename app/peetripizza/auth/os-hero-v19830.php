@@ -30,9 +30,10 @@ function pp19830_k(float $eur): string {
 
 /**
  * Stacked columns of money per day (or week). Same series keys/classes as pp1861_days_svg (bar p0…/bp/bq), so the
- * brand colours stay. $today = the key of the unfinished day/week (drawn lighter), '' for none.
+ * brand colours stay. $cal (v19.87, Aruanne): Saturdays and Sundays lighter behind the columns, dates on Mondays, amounts
+ * written above the average line instead of under it. $today = the key of the unfinished day/week (drawn lighter), '' for none.
  */
-function pp19830_days_svg(array $daysList,array $series,array $names,array $notes,string $today,bool $week,bool $narrow): string {
+function pp19830_days_svg(array $daysList,array $series,array $names,array $notes,string $today,bool $week,bool $narrow,bool $cal=false): string {
     $n=count($daysList);if(!$n)return '';
     $tz=new DateTimeZone('Europe/Tallinn');
     $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
@@ -48,6 +49,13 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
     $ds=$n<=8?1:max(1,(int)ceil($n/($narrow?5:8)));
     $best=$act?array_search(max($act),$tot,true):null;$last=$daysList[$n-1];
     $bi=$best===null?-99:(int)array_search($best,$daysList,true);if($n-1-$bi<=($narrow?3:2))$last=$best; // the two numbers would overlap: only the best one
+    $wdOf=static fn(string $d):int=>(int)(new DateTimeImmutable($d.' 12:00',$tz))->format('N');
+    $mon=[];$txt='';$hits='';$days=$cal&&!$week;
+    if($days)foreach($daysList as $i=>$d){$wd=$wdOf($d);
+        if($wd>=6)$o.='<rect class="we870" x="'.$f($l+$slot*$i).'" y="'.$t.'" width="'.$f($slot).'" height="'.$ph.'"/>';
+        if($wd===1)$mon[]=$i;}
+    // every Monday, or every 2nd/3rd one when they would not fit; short periods keep a date under every column
+    if($days&&$n>8&&count($mon)>1){$ms=(int)ceil(count($mon)/($narrow?5:10));$mon=array_values(array_filter($mon,static fn($k)=>$k%$ms===0,ARRAY_FILTER_USE_KEY));}else $mon=[];
     foreach($daysList as $i=>$d){
         $cx=$l+$slot*$i+$slot/2;$x0=$f($cx-$bw/2);$acc=0;$keys=array_keys($series);$top=null;
         foreach($keys as $k)if((int)($series[$k][$d]??0)>0)$top=$k;
@@ -56,16 +64,21 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
             $o.='<rect class="bar '.$k.($d===$today?' now830':'').'" x="'.$x0.'" y="'.$f($y1).'" width="'.$f($bw).'" height="'.$f($h).'"'.($k===$top?' rx="'.($narrow?2:4).'"':'').'/>';
             $acc+=$v;}
         $dt=new DateTimeImmutable($d.' 12:00',$tz);
-        if(($n-1-$i)%$ds===0)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="'.($i===$n-1&&$n>8?'end':($i===0&&$n>8?'start':'middle')).'">'.($n<=8&&!$week?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
+        if($mon){if(in_array($i,$mon,true)){$half=$narrow?22:30;$an=$cx+$half>$W?'end':'middle';
+            $o.='<text class="tick" x="'.$f($an==='end'?$W-1:$cx).'" y="'.($H-8).'" text-anchor="'.$an.'">E '.$dt->format('j.n').'</text>';}}
+        elseif($days&&$narrow&&$n<=8)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="middle">'.PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j').'</text>';
+        elseif(($n-1-$i)%$ds===0)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="'.($i===$n-1&&$n>8?'end':($i===0&&$n>8?'start':'middle')).'">'.($n<=8&&!$week?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
         // value on top: every column when there are few, else the best one and the last one
         $show=$tot[$d]>0&&($n<=($narrow?7:10)||$d===$best||$d===$last);
-        if($show)$o.='<text class="lbl'.($d===$best?' best830':'').'" x="'.$f($i===$n-1&&$n>8?$cx+$bw/2:$cx).'" y="'.$f($y($tot[$d])-6).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.pp1861_e($narrow?pp19830_k($tot[$d]/100):pp1861_eur($tot[$d],true)).'</text>';
+        if($show)$txt.='<text class="lbl'.($d===$best?' best830':'').'" x="'.$f($i===$n-1&&$n>8?$cx+$bw/2:$cx).'" y="'.$f($y($tot[$d])-6).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.pp1861_e($narrow?pp19830_k($tot[$d]/100):pp1861_eur($tot[$d],true)).'</text>';
+        if(!$cal){$o.=$txt;$txt='';}
         $tip=($week?'Nädal alates ':PP1861_WD_LONG[(int)$dt->format('N')].' ').$dt->format('j.n').': '.pp1861_eur($tot[$d]).($d===$today?' (pooleli)':'');
         if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.$f($cx-5).' '.($t-16).' h10 l-5 7 z"/>';$tip.=' · „'.$notes[$d].'”';}
         if(count($series)>1)foreach($series as $k=>$v)$tip.=', '.($names[$k]??$k).' '.pp1861_eur((int)($v[$d]??0));
-        $o.='<rect class="hit" x="'.$f($l+$slot*$i).'" y="'.$t.'" width="'.$f($slot).'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';
+        $hit='<rect class="hit" x="'.$f($l+$slot*$i).'" y="'.$t.'" width="'.$f($slot).'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';
+        if($cal)$hits.=$hit;else $o.=$hit;
     }
     // average as a dashed line only; its amount is the «Keskm.» tile under the chart (same dashed mark there)
     if($avg>0){$ya=$f($y($avg));$o.='<line class="avg830" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$ya.'" y2="'.$ya.'"/>';}
-    return $o.'</svg>';
+    return $o.$txt.$hits.'</svg>';
 }

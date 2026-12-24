@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.1 — Robinsoni OS reads the pizzerias' orders from peetripizza.ee by itself (owner 14.12:
  * OS numbers must not freeze when the kitchen tablet is closed).

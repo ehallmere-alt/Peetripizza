@@ -26,6 +26,22 @@ if(is_file(__DIR__.'/gw-v19720.json')){
         ['number'=>'HALF-1','total'=>6,'timeClosed'=>'2026-12-01T10:10:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5]]],
         ['number'=>'HALF-3','total'=>18,'timeClosed'=>'2026-12-01T10:20:00+02:00','slicesEarnedBy'=>null,'rows'=>[['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5],['description'=>'Väike','quantity'=>1,'totalSlices'=>0.5],['description'=>'Suur','quantity'=>2,'totalSlices'=>2]]]]);
 }
+// 19.91: two sites with the SAME pizzeria numbers, only while tests/api/v19890.py runs (two-sites-v19890.json = {site:{id:{name,..}}}).
+// Every call is written to two-sites-v19890.log as JSON lines: site, method, path, body, login.
+if(is_file(__DIR__.'/two-sites-v19890.json')&&preg_match('~^(/pappa)?(/api/.*)$~',$path,$mm)){
+    $site=$mm[1]!==''?'pappa':'peetri';$ap=$mm[2];$m=$_SERVER['REQUEST_METHOD']??'GET';$tok=(string)($_SERVER['HTTP_X_SESSION_ID']??'');
+    $b=json_decode((string)file_get_contents('php://input'),true);$S=mock_read('two-sites-v19890.json');
+    file_put_contents(__DIR__.'/two-sites-v19890.log',json_encode(['site'=>$site,'m'=>$m,'path'=>$ap,'body'=>$b,'tok'=>$tok])."\n",FILE_APPEND|LOCK_EX);
+    if($mode==='pappa-down'&&$site==='pappa')mock_reply(503,['error'=>'down']);
+    if($ap==='/api/pizzeria-list'){$o=[];foreach($S[$site] as $i=>$n)$o[]=['id'=>(int)$i,'name'=>$n,'region'=>['name'=>'Tallinn'],'wait_time_minutes'=>$site==='pappa'?40:20,'is_temporarily_closed'=>false,'missingToppingIds'=>[3],'missingSimpleProductIds'=>[],'opening_hours'=>[]];mock_reply(200,$o);}
+    if($ap==='/api/pizzeria-login'){$i=(string)($b['pizzeriaId']??'');if(isset($S[$site][$i])&&($b['password']??'')===$site.'-pass')mock_reply(200,['success'=>true,'sessionId'=>'tok-'.$site.'-'.$i.'-'.bin2hex(random_bytes(4))]);mock_reply(401,['error'=>'bad']);}
+    if(!preg_match('/^tok-'.$site.'-(\d+)-/',$tok,$tm))mock_reply(401,['error'=>'session']);
+    if($ap==='/api/orders')mock_reply(200,['orders'=>[['id'=>9001,'order_number'=>strtoupper($site[0].$site[1]).'-1','status'=>'pending','time_sent'=>date('c',time()-300),'estimated_minutes'=>20,'total_amount'=>$site==='pappa'?31:15,'customer_name'=>$site==='pappa'?'Pappa Klient':'Peetri Klient','products'=>[['name'=>'Pepperoni (large)','quantity'=>1,'addedToppings'=>[['id'=>3,'name'=>'Topping']]]],'delivery_type'=>'takeaway']]]);
+    if($ap==='/api/pizzeria'){if($m!=='GET')mock_reply(200,['success'=>true]);mock_reply(200,['id'=>(int)$tm[1],'name'=>$S[$site][$tm[1]],'wait_time_minutes'=>$site==='pappa'?40:20,'is_temporarily_closed'=>false,'missingToppingIds'=>[3],'missingSimpleProductIds'=>[],'opening_hours'=>[]]);}
+    if($ap==='/api/toppings')mock_reply(200,[['id'=>3,'name'=>$site==='pappa'?'Pappa juust':'Peetri sink']]);
+    if($ap==='/api/simple-products')mock_reply(200,[['id'=>11,'name'=>$site==='pappa'?'Pappa limonaad':'Coca-Cola 0,5l']]);
+    mock_reply($m==='GET'?404:200,['success'=>true]);
+}
 // 19.88: public pages of peetripizza.ee and (under /pappa) pappapizza.ee, only while tests/api/v19880.py runs. Files menu88/<brand>-<page>.html;
 // every hit goes to menu88/hits.log (method, path, cookie, session header). mode «menu88-down» = 503 for both.
 if(is_dir(__DIR__.'/menu88')&&preg_match('~^(/pappa)?/(telli|kampaania|p%C3%BCsisoodustused|pizzeria/([a-z0-9-]+))$~',$path,$mm)||(is_dir(__DIR__.'/menu88')&&preg_match('~^(/pappa)/(api/pizzeria-list)$~',$path,$mm))){

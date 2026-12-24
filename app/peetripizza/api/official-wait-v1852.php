@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__).'/auth/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v18.52 — Ooteaeg → peetripizza.ee (pizzeria wait time).
  *

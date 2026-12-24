@@ -1,12 +1,15 @@
 # Changelog
 
-## 19.89.0 — 2026-12-23 (отдельная красная страница входа Pappa Pizza)
-Owner 23.12: «Да хочу» — a separate red kitchen login only for Pappa Pizza. Same passwords and the same login through peetripizza.ee; the common page /peetripizza/ keeps its look. Nothing new is sent to peetripizza.ee.
-- New address `/peetripizza/pappa/` (`pappa/index.php` → the same `index.php` with `PP1989_PAPPA_PAGE`): Pappa logo, red panel, Pappa title, tab and home-screen icons, only the Pappa points. A Pappa point = the owner's choice in Robinsoni OS (Pitseeriad), else the shared pappapizza.ee list `PP1921_PAPPA_PLACES` / `pp1921_pappa_guess()` (the same one OS uses). «Peetri» set in OS wins. A logged-in or remembered tablet goes straight to the kitchen.
-- A wrong password on the Pappa page stays red (hidden `brand=pappa`); «Logi välja» of a Pappa point goes back to `/pappa/`; «Sessioon aegus» form of a Pappa point is red.
-- The kitchen of a point the owner never marked now follows the same list (`pp1989_kitchen_pappa()` in `pp1848_brand`, only for the logged-in pizzeria), so a Pappa point opens red at once, whichever page it logged in from (also Taigna tellimine, juhend, abi). Before, only Robinsoni OS used the list.
-- The common page marks Pappa tiles from the list too. Last green bits on the Pappa login (card shadow, the chosen tile, text tint) are red/neutral: `assets/login-pappa-v1989.css`; `login-v1848.js` keeps the Pappa page red with no point chosen.
-- Tests: new api test v19.89.
+## 19.91.0 — 2026-12-24 (отдельная красная страница входа Pappa Pizza; точки Pappa работают через pappapizza.ee)
+Owner 23.12: «Да хочу» — a separate red kitchen login only for Pappa Pizza. Owner 24.12: Pappa kitchens open their panel on pappapizza.ee, a separate site with its own points, numbers and passwords.
+- New address `/peetripizza/pappa/` (`pappa/index.php` → the same `index.php` with `PP1989_PAPPA_PAGE`): Pappa logo, red panel, Pappa title, tab and home-screen icons, only the Pappa points. A logged-in or remembered tablet goes straight to the kitchen. The common page has the Pappa points too, with the Pappa logo.
+- Every address is now made from the point's own number in our system (`pp19900_site_url()`): login, LIVE, products, Ooteaeg, KINNI, Otsas, order statuses, dough, bonus, «OS loeb ise» and «OS saadab ise» of a Pappa point go to pappapizza.ee with its number there; a Peetri point stays on peetripizza.ee. A password or login of one site never goes to the other one. The Pappa numbers are 900000 + the site's number, so private_data of «2» on both sites never mixes.
+- Every write switch of a Pappa point is OFF, as for any new point. One product switched off for many points in OS (Koduleht → Otsas) skips Pappa: the product numbers there are different. «Kopeeri need lülitid teistele» copies only inside one site.
+- Topping and product names are kept per site (`site-catalog-pappa-v19910.json`). Robinsoni OS shows the Pappa points in Pitseeriad like the others (Lahti / KINNI, hours, Ooteaeg from their site). If pappapizza.ee is silent, the page waits for it at most once in 5 minutes.
+- A Pappa point is red in the kitchen and in OS by itself; «Peetri» set by hand in OS changes only the look, not the site.
+- A wrong password on the Pappa page stays red; «Logi välja» of a Pappa point goes back to `/pappa/`; so does «Sessioon aegus». Last green bits on the Pappa login are red/neutral: `assets/login-pappa-v1989.css`.
+- Not checked on the real site yet: the login itself (`pappapizza.ee/api/pizzeria-login`, the same program as Peetri).
+- Tests: api test v19.89.
 
 ## 19.90.0 — 2026-12-24 (Robinsoni OS: точки Pappa Pizza; Koduleht → Menüü ja hinnad)
 Owner 24.12: «Все акции, меню и цены пока бери с сайта», «И давай подключим papa pizza», «Я про админку». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to the sites.
@@ -16,6 +19,18 @@ Owner 24.12: «Все акции, меню и цены пока бери с са
 - Source: the public pages a customer opens, `/telli`, `/pizzeria/<slug>` (the JSON `window.initialReactState`), `/kampaania`, `/püsisoodustused` on peetripizza.ee and pappapizza.ee. GET only, no login, no cookies. Kept 24 h / 1 h / 6 h in `private_data/site-menu-v19880/`. A page is asked only when somebody opens this view and the copy is old. No answer: the last copy with its time, the site is left alone for 5 minutes.
 - The site shows only the lowest pizza price on these pages, so prices per size are not shown.
 - Seaded → Andmed: a line for the kept menu (public data). Tests: new api test v19.88; `setup.sh` points pappapizza.ee to the mock too.
+
+## 19.87.0 — 2026-12-23 (Robinsoni OS Aruanne «супер вау»)
+Owner 23.12: «Aruanne должно быть просто супер вау», picked all 6 from the iPhone mock-up. Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- (1) Green hero like Täna: the five periods inside it, «Käive · 25.11–24.12», the sum big, ▲▼ and «enne N €» (only when the period before is comparable, same 60 % rule as Täna 19.83). The separate period bar and the white Käive tile are gone from Aruanne.
+- (2) The money chart sits inside the hero (same `pp19830_days_svg` as Täna: euros on the left in even steps, dates on Mondays, weekends lighter behind the columns, dashed average, best day and today written, tap a column for the day and the brands, phone copy). Under it «Keskm. päevas» and «Parim päev» tiles and Peetri / Pappa with their sums.
+- (3) Tellimusi · Pitsasid · Hinne in one row with ▲▼ chips; «Klientide hinne» no longer cut on the phone. The star ▲▼ is a difference in points («▼ 0,1»), not percent.
+- (4) Pitseeriad: logo, name, money, ▲▼; a bar in the brand colour and the share of the money in %, «N tell. · ★». No medals, no minutes.
+- (5) Populaarsemad pitsad: top 5 with the share of all pizzas; the rest behind «Kõik N pitsat ja muud tooted →».
+- (6) One row at the bottom: Päevade tabel (opens below, `&t87=1`, no JS) · Kuu A4 · Excel. «Lisa päevale märge» under it. Käive tunnis, Tagasilükatud and the rest stay in «Veel aruandeid».
+- `pp19830_days_svg` got an optional last argument for the Monday dates and weekends; Täna does not pass it and draws as before.
+- New `auth/os-aruanne-v19870.php`, `assets/os-aruanne-v19870.css` (Aruanne with the 19.67 menu only). Tests: new api test v19.87.
+
 ## 19.86.0 — 2026-12-23 (Robinsoni OS: управление сайтом — Koduleht и «OS saadab ise»)
 Owner 23.12: «Надо еще добавить управление сайтом», «Да все» (open/close, products, prices, offers), then «Берем все» for the six. Robinsoni OS only; the kitchen screen is not changed. Nothing new is tried on peetripizza.ee: only the requests the official Peetri kitchen panel uses and the tablet already sends. Every new write is behind a switch that is OFF by default.
 - New switch per pizzeria «OS saadab ise» (`ossend`, Pitseeriad → <pizzeria> → Seaded → Kodulehele, Lülitid). With it ON the server itself carries out KINNI 30 min / 1 h / täna, Ava, Ooteaeg, Lahtiolekuaeg and «Ava ise 15 min» with the pizzeria's own site login (the one a tablet left, or a new one with the encrypted «OS loeb ise» password; ≤ 1 login / 15 min, a wrong password is never retried). Before, a button in OS only waited for the kitchen tablet. The old switches (Pitseeria kodulehel, Ooteaeg saidile, Otsas kodulehele) still have to be ON as well. `auth/os-site-v19860.php`.

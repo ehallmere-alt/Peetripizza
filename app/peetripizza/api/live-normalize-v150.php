@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__).'/auth/site-ids-v19900.php'; // v19.91
 /** Read-only Peetri Pizza kitchen DTO. No credentials or raw records. v17.7: customer phone is passed to the signed-in kitchen only (customerPhone), never logged. */
 function pp150_text(mixed $v,int $max=150): string {
     if (!is_scalar($v)) return '';
@@ -20,7 +21,7 @@ function pp1846_et_name(mixed $t): string {
     static $cats=[]; // v19.91: by site
     $v=pp150_label($t);
     if(is_array($t)){
-        if(function_exists('pp19910_catalog_file'))$f=pp19910_catalog_file(pp19910_order_id());else $f=dirname(__DIR__).'/private_data/site-catalog-v1842.json';
+        $f=pp19910_catalog_file(pp19910_order_id());
         if(!isset($cats[$f])){$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$cats[$f]=is_array($j)&&is_array($j['toppings']??null)?$j['toppings']:[];}
         $cat=$cats[$f];
         foreach(['topping_id','toppingId','id'] as $k){if(isset($t[$k])&&is_scalar($t[$k])&&isset($cat[(string)$t[$k]])&&is_string($cat[(string)$t[$k]])&&$cat[(string)$t[$k]]!==''){$v=pp150_text($cat[(string)$t[$k]]);break;}}

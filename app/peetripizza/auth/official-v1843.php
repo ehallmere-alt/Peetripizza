@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v18.45 — owner: «надо сделать чтобы работало, тесто заказываем через приложение» + real bonuses.
  * Shared helpers for the two things we now SEND to peetripizza.ee, each behind its own per-pizzeria switch

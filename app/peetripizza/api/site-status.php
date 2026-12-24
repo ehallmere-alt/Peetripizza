@@ -90,7 +90,7 @@ function pp1740_collect(mixed $v,array &$out,int $depth=0): void {
     if(!array_is_list($v))foreach($v as $k=>$x)if(is_string($x)&&(is_int($k)||ctype_digit((string)$k))&&(int)$k>0&&preg_match('/\p{L}/u',$x)&&!isset($out[(string)$k]))$out[(string)$k]=function_exists('mb_substr')?mb_substr(trim($x),0,80,'UTF-8'):substr(trim($x),0,80);
     foreach($v as $child)if(is_array($child))pp1740_collect($child,$out,$depth+1);
 }
-$catFile=pp19910_catalog_file($id); // v19.91: one catalog per site; // v18.42: new file, so the old catalog without topping names is not used for another hour
+$catFile=pp19910_catalog_file($id); // v19.91: one catalog per site. v18.42: new file, so the old catalog without topping names is not used for another hour
 if(is_file($catFile)){$c=json_decode((string)@file_get_contents($catFile),true);if(is_array($c)&&empty($c['toppings'])&&empty($c['products'])&&time()-(int)($c['_at']??0)>300)@unlink($catFile);}
 $pp19350_fetch=static function()use($token):?array{
     $out=['toppings'=>[],'products'=>[],'_shape'=>[]];$any=false;

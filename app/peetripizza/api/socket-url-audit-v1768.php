@@ -86,7 +86,7 @@ function get43(string $endpoint, string $token): array {
 try {
     $official = get43('pizzeria', $token);
 
-    if ((int)($official['id'] ?? 0) !== $id) {
+    if ((int)($official['id'] ?? 0) !== pp19900_site_id($id)) {
         out43(403, ['error'=>'branch_mismatch']);
     }
 

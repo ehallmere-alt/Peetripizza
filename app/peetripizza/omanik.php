@@ -36,7 +36,8 @@ require_once __DIR__.'/auth/pizzeria-list-v1815.php';
 require_once __DIR__.'/auth/official-v1843.php';
 require_once __DIR__.'/auth/owner-v1861.php';
 require_once __DIR__.'/auth/os-chart-v19800.php';
-require_once __DIR__.'/auth/os-hero-v19830.php'; // v19.83: Täna money chart, fair ▲▼ // v19.80: pizzeria day chart with switches
+require_once __DIR__.'/auth/os-hero-v19830.php';require_once __DIR__.'/auth/os-aruanne-v19870.php'; // v19.87: Aruanne «супер вау»
+// // v19.83: Täna money chart, fair ▲▼ // v19.80: pizzeria day chart with switches
 require_once __DIR__.'/auth/owner-v1869.php';
 require_once __DIR__.'/auth/owner-v1871.php';
 require_once __DIR__.'/auth/owner-v1881.php';
@@ -484,6 +485,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($owner&&in_array($view,['koduleht','kohad'],true)): // v19.90: Koduleht → Menüü ja hinnad + Pappa Pizza points ?><link rel="stylesheet" href="../assets/os-menuu-v19880.css?v=19.90.0"><?php endif; ?>
 <?php if($owner&&$view==='koht'): // v19.80: pizzeria day chart with switches ?><link rel="stylesheet" href="../assets/os-chart-v19800.css?v=19.80.0"><?php endif; ?>
 <?php if($org67): // v19.83 owner 23.12 «Этот график тоже сделай информативнее и выровняй все», «верни иконки точек» ?><link rel="stylesheet" href="../assets/os-hero-v19830.css?v=19.83.0"><?php endif; ?>
+<?php if($org67&&$owner&&$view==='aruanne'): // v19.87 owner 23.12 «Aruanne должно быть просто супер вау» (all 6): green hero, three numbers, shares, one bottom row ?><link rel="stylesheet" href="../assets/os-aruanne-v19870.css?v=19.87.0"><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -786,10 +788,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $at='all'; ?>
   <?php // v19.6 owner 15.12 «полоса на всех страницах»: the big period bar only on Aruanne; Tooted and Tainas get small chips on the panels that use the period
    $pmini60=static function(string $anchor)use($e,$view,$pk):string{$o='<nav class="pmini60" aria-label="Periood">';foreach(['7'=>'7 päeva','30'=>'30 päeva','kuu'=>'See kuu'] as $k=>$v)$o.='<a href="?v='.$e($view).'&amp;p='.$k.'#'.$anchor.'"'.((string)$k===$pk?' aria-current="true"':'').'>'.$v.'</a>';return $o.'</nav>';}; ?>
-  <?php if($view==='aruanne'): ?><div class="pbar69"><nav class="periods" aria-label="Periood"><?php foreach(PP1861_PERIODS as $k=>$v): ?><a href="?v=<?= $e($view) ?>&amp;p=<?= $k ?>"<?= (string)$k===$pk?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav><?php if($org67&&$prevName!==''): // v19.67 (3): every ▲▼ on this page compares with the same thing ?><span class="vs67">▲▼ võrreldes <?= $e($prevName) ?></span><?php endif; ?></div><?php endif; ?>
+  <?php if($view==='aruanne'&&!$org67): // v19.87 (1): periods live in the green hero ?><div class="pbar69"><nav class="periods" aria-label="Periood"><?php foreach(PP1861_PERIODS as $k=>$v): ?><a href="?v=<?= $e($view) ?>&amp;p=<?= $k ?>"<?= (string)$k===$pk?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav><?php if($org67&&$prevName!==''): // v19.67 (3): every ▲▼ on this page compares with the same thing ?><span class="vs67">▲▼ võrreldes <?= $e($prevName) ?></span><?php endif; ?></div><?php endif; ?>
   <?php if($view==='aruanne'): // v18.96 ?>
-  <?php if(!$S['n']): // v19.4 (6) ?><p class="empty22 big"><?= pp1895_ico('table') ?><span><b>Selles perioodis tellimusi pole.</b>Vali üleval pikem periood, näiteks „30 päeva” või „Kogu aeg”.</span></p><?php endif; ?>
+  <?php if(!$S['n']&&!$org67): // v19.4 (6); v19.87: in the hero ?><p class="empty22 big"><?= pp1895_ico('table') ?><span><b>Selles perioodis tellimusi pole.</b>Vali üleval pikem periood, näiteks „30 päeva” või „Kogu aeg”.</span></p><?php endif; ?>
   <?php // v18.92: each part shows only its own numbers; «—» tiles are not shown ?>
+  <?php if(!$org67): // v19.87 (3): own tiles under the hero ?>
   <section class="kpis kpis92 t-all" aria-label="<?= $e($plabel) ?>">
    <?php // v19.17 owner 17.12 «на зелёной плашке маленький график для красоты волной»: money per day of the period, smooth line, no numbers
     $wv17=array_map(static fn($d)=>(int)($S['days'][$d]['m']??0),$daysList);if(count($wv17)>40){$ch17=(int)ceil(count($wv17)/30);$wv17=array_map('array_sum',array_chunk($wv17,$ch17));}
@@ -803,6 +806,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <?php if($stars): ?><div class="kpi"><span class="k">Klientide hinne</span><b><span class="star" aria-hidden="true">★</span> <?= $e(number_format($stars['avg'],1,',','')) ?></b><?= $starsP?pp1861_delta($stars['avg'],$starsP['avg']):'<span class="dl flat">'.(int)$stars['n'].' hinnangut</span>' ?></div><?php endif; ?>
    <?php // v19.17 owner 17.12: «Keskmine tšekk» and «Valmistamine» tiles removed everywhere ?>
   </section>
+  <?php endif; ?>
   <?php // v19.4.1: «7 päeva · ▲▼ võrreldes …» removed (owner: less text) ?>
 
   <?php if(true): // v18.93 one page ?>
@@ -822,6 +826,31 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    $aDays=0;foreach($daysList as $d)if((int)($S['days'][$d]['m']??0)>0)$aDays++;
    $aBest=null;$aBestV=0;foreach($aList as $d){$v=0;foreach($aSer as $sx)$v+=(int)($sx[$d]??0);if($v>$aBestV){$aBestV=$v;$aBest=$d;}}
    $DN81=pp1881m_daynotes();$dnP81=array_filter($DN81,static fn($v,$k)=>$k>=$from&&$k<$to,ARRAY_FILTER_USE_BOTH); ?>
+  <?php if($org67): // v19.87 (1)(2)(3) owner 23.12 «Aruanne должно быть просто супер вау»: green hero like Täna + three numbers
+   $cmp87=$pk!=='koik'&&pp19830_comparable(pp19870_pdays($perPt,0),pp19870_pdays($perPt,1));
+   $tdK87=$nowT->format('Y-m-d');$now87=$aWeek?$aWk($tdK87):$tdK87;$now87=$to>$tdK87?$now87:'';
+   $fromDt87=new DateTimeImmutable($from.' 12:00',$tz);$toDt87=(new DateTimeImmutable($to.' 12:00',$tz))->modify('-1 day');if($toDt87>$nowT)$toDt87=$nowT; ?>
+  <section class="hero ar87" aria-label="Käive, <?= $e($plabel) ?>">
+   <div class="money">
+    <nav class="seg90 seg87" aria-label="Periood"><?php foreach(PP1861_PERIODS as $k=>$v): ?><a href="?v=aruanne&amp;p=<?= $k ?>"<?= (string)$k===$pk?' aria-current="true"':'' ?>><?= $e($k==='eelmine'?'Eelm. kuu':($k==='koik'?'Kõik':$v)) ?></a><?php endforeach; ?></nav>
+    <span class="k">Käive · <?= $e($fromDt87->format('j.n').'–'.$toDt87->format('j.n')) ?></span>
+    <b class="big"><?= $e(pp1881_eur0($S['m'])) ?></b>
+    <?php if($cmp87&&$P['m']>0): ?><span class="vs69"><?= pp1869_delta($S['m'],$P['m']) ?> enne <?= $e(pp1881_eur0($P['m'])) ?></span><?php endif; ?>
+   </div>
+   <figure class="chart chart90">
+    <?php if($S['m']>0): ?>
+     <div class="chartwrap90 cw830"><?= pp19830_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81,$now87,$aWeek,false,true) ?><?= pp19830_days_svg($aList,$aSer?:['p0'=>[]],$aNames?:['p0'=>''],$aWeek?[]:$DN81,$now87,$aWeek,true,true) ?></div>
+     <ul class="sum830"><li class="avg"><span><i aria-hidden="true"></i>Keskm. <?= $aWeek?'nädalas':'päevas' ?></span><b><?= $e(pp1881_eur0((int)round($S['m']/max(1,$aDays)))) ?></b></li><?php if($aBest): $bd=new DateTimeImmutable($aBest.' 12:00',$tz); ?><li><span>Parim <?= $aWeek?'nädal':'päev' ?></span><b><?= $e(($aWeek?'':PP1861_WD[(int)$bd->format('N')].' ').$bd->format('j.n')) ?> · <?= $e(pp1881_eur0($aBestV)) ?></b></li><?php endif; ?></ul>
+     <?php if(count($aSer)>1): ?><ul class="leg90 leg87"><?php foreach($aTot as $k=>$v): if($v<=0)continue; ?><li class="<?= $k ?>"><i></i><span><?= $e(in_array($k,['bp','bq'],true)?str_replace(' Pizza','',$aNames[$k]):$aNames[$k]) ?></span> <b><?= $e(pp1881_eur0($v)) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
+    <?php else: ?><p class="empty90"><b>Selles perioodis tellimusi pole.</b> Vali pikem periood, näiteks „30 päeva” või „Kõik”.</p><?php endif; ?>
+   </figure>
+  </section>
+  <section class="kp87" aria-label="<?= $e($plabel) ?>">
+   <div><span>Tellimusi</span><b><?= $e(number_format((int)$S['n'],0,',',' ')) ?></b><?= pp19870_delta((float)$S['n'],(float)$P['n'],$cmp87) ?></div>
+   <div><span>Pitsasid</span><b><?= $e(number_format((int)$S['p'],0,',',' ')) ?></b><?= pp19870_delta((float)$S['p'],(float)$P['p'],$cmp87) ?></div>
+   <div><span>Hinne</span><b><?= $stars?'<i aria-hidden="true">★</i> '.$e(number_format($stars['avg'],1,',','')):'—' ?></b><?= pp19870_dstar($stars?:null,$starsP?:null,$cmp87) ?></div>
+  </section>
+  <?php else: ?>
   <section class="panel wide pz92">
    <header><h2><?= pp1895_ico('chart') ?><?= $aWeek?'Käive nädalate kaupa':'Käive päevade kaupa' ?></h2></header>
    <?php if($S['m']>0): ?>
@@ -837,10 +866,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <button type="submit" class="primary">Salvesta</button></form>
    </details>
   </section>
+  <?php endif; // v19.87 ?>
 
   <?= $org67?'':pp19420_week_html($ids,$pts,$nameOf,$brandChip,$nowT) // v19.42 (1)(2)(3); v19.67 (3): not on Aruanne any more — a second, different comparison on the same page (still on the pizzeria page) ?>
 
-  <?php if(true): ?>
+  <?php if(!$org67): // v19.87 (6): table, A4 and Excel in one row at the bottom ?>
   <details class="panel wide daystable"><summary><h2><?= pp1895_ico('table') ?>Päevade tabel</h2></summary>
    <div class="tablewrap"><table class="report">
     <thead><tr><th>Päev</th><th>Käive</th><th>Tellimusi</th><th>Märge</th></tr></thead><tbody>
@@ -850,12 +880,12 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     </tbody></table></div>
   </details>
   <?php endif; ?>
-  <div class="dl92"><span>Lae alla</span><span class="pbtn81"><a class="a4btn69" href="?v=kuu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Kuu aruanne A4</a><a class="a4btn69 xl81" href="?v=excel<?= $pk==='eelmine'?'&amp;m='.$e($nowT->modify('first day of last month')->format('Y-m')):'' ?>" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Excel raamatupidajale</a></span></div>
+  <?php if(!$org67): ?><div class="dl92"><span>Lae alla</span><span class="pbtn81"><a class="a4btn69" href="?v=kuu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Kuu aruanne A4</a><a class="a4btn69 xl81" href="?v=excel<?= $pk==='eelmine'?'&amp;m='.$e($nowT->modify('first day of last month')->format('Y-m')):'' ?>" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Excel raamatupidajale</a></span></div><?php endif; ?>
 
   <?php if(count($ids)>1): $cmp=[];foreach($perPt as $id=>[$x,$y])$cmp[$id]=['x'=>$x,'y'=>$y,'st'=>pp1861_stars($RR[$id]??[],$from,$to)]; ?>
   <section class="panel wide pz92">
-   <header><h2><?= pp1895_ico('rank') ?>Pitseeriad</h2></header>
-   <?= pp1892_rank($cmp,$nameOf,$brandChip,$aCol) ?>
+   <header><h2><?= pp1895_ico('rank') ?>Pitseeriad</h2><?= $org67?'<p class="r87">osa käibest</p>':'' ?></header>
+   <?= $org67?pp19870_points($cmp,$nameOf,$brandChip,$cmp87):pp1892_rank($cmp,$nameOf,$brandChip,$aCol) // v19.87 (4) ?>
   </section>
   <?php endif; ?>
 
@@ -863,10 +893,32 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    $pz21=pp1922_pizzas($S['z']);$pzSum21=array_sum($S['z'])?:1;$pzMx21=$pz21?max($pz21):1; ?>
   <section class="panel wide pop21">
    <header><h2><?= pp1895_ico('pizza') ?>Populaarsemad pitsad</h2></header>
-   <?php if($pz21): // v19.42 (5): ▲▼ in pieces vs the previous period ?><?= pp19420_pz_list($pz21,$pk!=='koik'&&$P['n']>0?$P['z']:null) ?>
-   <p class="more21"><a href="?v=tooted&amp;p=<?= $e($pk) ?>">Kõik tooted →</a></p>
+   <?php if($pz21): // v19.42 (5): ▲▼ in pieces vs the previous period; v19.87 (5): top 5 with the share ?><?= $org67?pp19870_pizzas($pz21,$pk!=='koik'&&$P['n']>0?$P['z']:null):pp19420_pz_list($pz21,$pk!=='koik'&&$P['n']>0?$P['z']:null) ?>
+   <p class="more21"><a href="?v=tooted&amp;p=<?= $e($pk) ?>"><?= $org67&&count($pz21)>5?'Kõik '.count($pz21).' pitsat ja muud tooted':'Kõik tooted' ?> →</a></p>
    <?php else: ?><p class="empty">Selles perioodis pole veel pitsasid müüdud.</p><?php endif; ?>
   </section>
+  <?php if($org67): $t87=isset($_GET['t87']); // v19.87 (6) ?>
+  <?= pp19870_bottom($pk,$t87,'?v=excel'.($pk==='eelmine'?'&amp;m='.$e($nowT->modify('first day of last month')->format('Y-m')):'')) ?>
+  <?php if($t87): ?>
+  <section class="panel wide daystable tb87" id="tabel87"><header><h2><?= pp1895_ico('table') ?>Päevade tabel</h2></header>
+   <div class="tablewrap"><table class="report">
+    <thead><tr><th>Päev</th><th>Käive</th><th>Tellimusi</th><th>Märge</th></tr></thead><tbody>
+    <?php foreach(array_reverse($daysList) as $d): $x=$S['days'][$d]??['n'=>0,'m'=>0];$dt=new DateTimeImmutable($d.' 12:00',$tz); ?>
+     <tr<?= $x['n']?'':' class="empty"' ?>><th><?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('d.m')) ?></th><td data-l="Käive"><?= $x['n']?$e(pp1861_eur($x['m'])):'—' ?></td><td data-l="Tellimusi"><?= (int)$x['n'] ?></td><td data-l="Märge"><?= isset($DN81[$d])?$e($DN81[$d]):'' ?></td></tr>
+    <?php endforeach; ?>
+    </tbody></table></div>
+  </section>
+  <?php endif; ?>
+  <section class="dn87">
+   <?php if($dnP81): ?><ul class="dn81list"><?php foreach(array_reverse($dnP81,true) as $d=>$t): $dt=new DateTimeImmutable($d.' 12:00',$tz); ?><li><span class="when"><?= $e(PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j.n')) ?></span><?= $e($t) ?></li><?php endforeach; ?></ul><?php endif; ?>
+   <details class="act dnf81" id="paevad"><summary>Lisa päevale märge</summary>
+    <form method="post" class="inline"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="daynote"><input type="hidden" name="p" value="<?= $e($pk) ?>">
+     <input type="date" name="day" value="<?= $e($nowT->format('Y-m-d')) ?>" max="<?= $e($nowT->modify('+60 days')->format('Y-m-d')) ?>" aria-label="Päev" required>
+     <input name="text" maxlength="80" placeholder="Nt: kampaania 2 pitsat, jõulud, lumi" aria-label="Märge">
+     <button type="submit" class="primary">Salvesta</button></form>
+   </details>
+  </section>
+  <?php endif; ?>
   <?php // v19.57 (3) owner 18.12 «на миллион»: the main six stay on top, the rest under one «Veel aruandeid» ?>
   <details class="panel wide more570" id="veel570"><summary><h2><?= pp1895_ico('table') ?>Veel aruandeid</h2><span class="chev81" aria-hidden="true"></span></summary><div class="more570b">
   <?= pp19420_points_pz_html($perPt,$nameOf,$brandChip,$plabel,$pk!=='koik') // v19.42 (4)(5) ?>

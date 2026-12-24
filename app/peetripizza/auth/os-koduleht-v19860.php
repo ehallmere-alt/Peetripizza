@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.86 — Robinsoni OS → Pitseeriad → Koduleht: the site of every pizzeria on one screen
  * (owner 23.12 «Надо еще добавить управление сайтом», «Берем все»).

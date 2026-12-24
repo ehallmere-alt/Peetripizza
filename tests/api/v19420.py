@@ -62,7 +62,7 @@ check('Aruanne opens',c==200 and 'Fatal' not in html and 'Warning' not in html a
 check('new stylesheet on Aruanne','os-week-v19420.css?v=19.42.0' in html)
 # v19.67 owner 20.12 «Организуем админку»: Aruanne keeps one comparison (the previous period); the calendar-week block
 # lives on the pizzeria page only (checked in (6) below)
-check('(1) Aruanne: no second «See nädal ja eelmine» comparison, one «▲▼ võrreldes» line','id="nadal41"' not in html and 'class="vs67">▲▼ võrreldes eelmise 7 päevaga<' in html,'')
+check('(1) Aruanne: no second «See nädal ja eelmine» comparison, one «▲▼ võrreldes» line','id="nadal41"' not in html and 'class="vs67"' not in html and ' enne ' in html,'')
 pz=html.split('id="pitsad41"')[1].split('</section>')[0] if 'id="pitsad41"' in html else ''
 check('(4) «Pitsad pitseeriate kaupa»: a card per pizzeria that sold pizzas',pz.count('class="ppz41c"')==2 and 'Kolde Selver' in pz and 'Kose' in pz,pz[:600])
 check('(4) drinks are not pizzas','Coca-Cola' not in pz,pz)

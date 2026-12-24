@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.24 — «Запрет на выключение состояния точки, и в статистике показывать эффективность точки» (owner 17.12,
  * picked 1, 4, 5: the kitchen no longer has the «Pitseeria kodulehel» switch, a journal of closings, «Tõhusus» in Aruanne).

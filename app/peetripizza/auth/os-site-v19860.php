@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.86 — «OS saadab ise»: Robinsoni OS sends to peetripizza.ee by itself, without the kitchen tablet
  * (owner 23.12 «Надо еще добавить управление сайтом», «Да все», then «Берем все» for the six).

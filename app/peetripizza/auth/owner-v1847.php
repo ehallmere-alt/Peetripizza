@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v18.46 — Omaniku keskus helpers (owner 05.12: «как следить за пиццериями, добавлять новые»).
  * - Owner password: only a hash, in peetri_owner_auth.php OUTSIDE the web folder (next to peetri_staff_auth.php).

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v18.15 — all pizzerias for the login screen.
  * Source: the public list https://peetripizza.ee/api/pizzeria-list (the same list the customer site uses,

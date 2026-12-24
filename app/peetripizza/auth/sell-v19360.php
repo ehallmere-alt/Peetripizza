@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /* Peetri Pizza v19.38 (built as 19.36) — owner 17.12: «в админке сделаем включатели и выключатели начинок и товаров (в разных точках продают
  * разный товар, и в тех точках где его нет он не нужен!)».
  * Robinsoni OS → Tooted → «Mida pitseeria müüb» → Muuda: per pizzeria «Müüme / Ei müü» for every topping and product of the
