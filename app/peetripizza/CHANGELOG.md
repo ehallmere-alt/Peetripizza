@@ -8,6 +8,16 @@ Owner 24.12: «Добавь все фото с сайта и пиццы по м�
 - A Juhataja is not asked to confirm a pizza that has no grams yet. «Prindi kõik» prints only written recipes.
 - New: `auth/os-kodufoto-v20500.php`, `auth/os-kodufoto-andmed-v20500.php`, `assets/os-kodufoto-v20500.css`, `assets/menuu-v20500/`. Test: `tests/api/v20500.py`.
 
+## 20.3.0 — 2026-12-24 (Robinsoni OS: пакет 4 — сначала главное, формы короче)
+Same owner request, fourth pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
+- Kaebus: pizzeria, order, category and status are one line «Muuda», so the answer comes right after the letter. Open by itself while the pizzeria or the category is not known.
+- Pitseeriad, opened row: «OS loeb ise» is one line with its state (väljas, sees, vale parool); no empty space under Seadmed and Seaded.
+- Uus kampaania: name, offer, price, dates, pizzerias first; usual price, picture, cost and profit behind «Veel». An edited campaign that uses them opens it.
+- Arved: without contracts a button to Lepingud; «Minu ettevõte» opens by itself only when there is something to invoice.
+- Esitlus on the phone: buttons in one row, no hole in the numbers, «Mida partner saab» is one list.
+- Video: own name in the header, buttons in one line, even picture tiles.
+- New: `auth/os-vormid-v20300.php`, `assets/os-vormid-v20300.css` (last OS layer). Test: `tests/api/v20300.py`.
+
 ## 20.2.0 — 2026-12-24 (Robinsoni OS: пакет 3 — вход и Seaded на телефоне)
 Same owner request, third pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - Login: one calm green page with the icon; «Näita» shows the typed password.
