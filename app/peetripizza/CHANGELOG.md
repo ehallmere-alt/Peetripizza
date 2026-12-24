@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.92.0 — 2026-12-24 (кухня: дизайн-пакет из шести)
+## 19.94.0 — 2026-12-24 (кухня: дизайн-пакет из шести)
 Owner 24.12: «Что дальше по дизайну кухни», then «Давай все 6 а там если что уберем». Kitchen screen only; nothing new is sent to peetripizza.ee.
 - Every point has its own switch: a word in the class of `<html>` in `dashboard.php` (`pp-k2` … `pp-k6`). Delete the word and only that point is gone.
 - (1) Fix: kebabirull, kebabitasku and pasta lost their changes on the card («− tomat», «+ …», «⇄ kaste», cheese); only the ticket had them. `kitchenProductLabel()` drew just the name. Now the same chips as on a pizza. A roll no longer gets a pizza box («KARBID 1× SUUR» on the card, «KARPI» on the ticket).
@@ -11,6 +11,13 @@ Owner 24.12: «Что дальше по дизайну кухни», then «Да
 - (6) `pp-k6` − 20 min + is no longer cut under the header while scrolling; «N tellimust töös · Tõsta 30 min?» is a row above the orders, so it does not cover cards or, on the phone, «Ava seaded» / «Hiljem». It scrolls away with the page and shows only on the orders page.
 - A cheese or sauce swap is never broken in the middle («⇄ JUUST MOZZARELLA» stays together).
 - New `assets/kitchen-v19920.css`, `assets/kitchen-v19920.js`. Tests: new browser test v19.92; v19.66 reads the swap with non-breaking spaces.
+
+## 19.93.0 — 2026-12-24 («OS saadab ise» не теряет команды; установка на сервер ждёт тестов)
+Owner 24.12: «Да» to both fixes after the check of 19.91. The kitchen screen is not changed; no new kind of request to the sites. (19.92.0 was kept for PR #247, which shipped as 19.94.0.)
+- «OS saadab ise»: when the kept site login had expired (401), an Ooteaeg or Otsas from Robinsoni OS was marked failed and dropped. Now the server logs in again with the saved password («OS loeb ise», still at most once in 15 min) and sends it at once. No password or too early: the command stays in the queue, the row shows ✗ «Kodulehe sisselogimine puudub, proovin uuesti», and the next runs send it for up to 30 min. KINNI / Ava also go out at once instead of at the next run.
+- An Ooteaeg / Otsas older than 30 min is never sent late («Aegus, saada uuesti»). If the kitchen changed the Ooteaeg itself after the owner's press, the late one does not overwrite it.
+- Deploy: the automatic install waits for «release check» (all API suites) of the same code. Before, it started after the patch was built, about 2 minutes before the tests ended. Failed tests → nothing is installed. A manual deploy in Actions does not wait. `.github/scripts/peetri-deploy-gate.sh`.
+- Tests: new api test v19.93.
 
 ## 19.91.0 — 2026-12-24 (отдельная красная страница входа Pappa Pizza; точки Pappa работают через pappapizza.ee)
 Owner 23.12: «Да хочу» — a separate red kitchen login only for Pappa Pizza. Owner 24.12: Pappa kitchens open their panel on pappapizza.ee, a separate site with its own points, numbers and passwords.

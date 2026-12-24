@@ -34,6 +34,7 @@ const PP19860_BG_MAX=4;        // pizzerias per background run
 const PP19860_TICK_EVERY=55;   // seconds between two schedule ticks of one pizzeria by the server
 const PP19860_CHECK_FAIL=300;  // done, but the public list still does not show it after this many seconds → ✗
 const PP19860_CHECK_KEEP=1800; // a ✓ / ✗ is shown this long after the press
+const PP19930_RETRY=1800;      // v19.93: an Ooteaeg / Otsas that could not be sent for lack of a login is tried again this long
 const PP19860_OTSAS_MAX=40;    // queued Otsas commands per pizzeria
 
 function pp19860_dir(): string {return dirname(__DIR__).'/private_data';}
@@ -131,6 +132,12 @@ function pp19860_otsas(int $id,string $token,string $type,int $pid,bool $missing
 
 /* ---------------- the runner ---------------- */
 
+/** v19.93: the kitchen itself (or its AUTO) set another Ooteaeg after the owner's press → a late retry must not overwrite it. */
+function pp19930_kitchen_wait_newer(int $id,int $at): bool {
+    $f=pp19860_dir().'/wait-'.$id.'.json';$w=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
+    return is_array($w)&&($w['by']??'')!=='os'&&(int)strtotime((string)($w['updated_at']??''))>$at;
+}
+
 /** Something waits for this pizzeria in os-remote-<id>.json (KINNI / Ava not done yet, Ooteaeg, Otsas). */
 function pp19860_pending(array $rm,int $now): bool {
     $w=pp1970_want($rm,$now);$dn=(array)($rm['done']??[]);
@@ -155,32 +162,53 @@ function pp19860_run(int $id,bool $tick=true): string {
             pp1970_update($id,static function(array $j)use($now){$j['os']=['res'=>'no_login','at'=>$now];return $j;});
             flock($lk,LOCK_UN);fclose($lk);return 'no_login';
         }
+        // v19.93: the site said 401 (the kept login had expired without us knowing): log in again with the saved password, once per step.
+        // No new login now → what is not sent goes back to the queue and the next runs try it again (≤ PP19930_RETRY).
+        $again=static function()use($id,&$token):bool{
+            if(!function_exists('pp1901_read'))require_once __DIR__.'/os-feed-v1901.php';
+            if((pp1901_read($id)['t']??null)===$token)pp19860_dead($id); // a tablet may have left a newer login meanwhile: keep that one
+            $t=pp19860_token($id);if($t===null||$t===$token)return false;$token=$t;return true;};
+        $lost=false;
         // 1. KINNI / Ava / Lahtiolekuaeg: the tablet's own tick (same state file, same lock)
         $pend=pp19860_pending($rm,$now);$tres=null;
         if($tick||$pend){
             if(!function_exists('pp1898_tick'))require_once __DIR__.'/schedule-tick-v19860.php';
-            [,$b]=pp1898_tick($id,$token);$tres=(string)($b['error']??($b['action']??'ok'));
-            if(($b['error']??'')==='kitchen_session_required'){pp19860_dead($id);}
+            $no=static fn(array $b):bool=>($b['error']??'')==='kitchen_session_required'||(int)($b['http']??0)===401;
+            [,$b]=pp1898_tick($id,$token);
+            if($no($b)){if($again())[,$b]=pp1898_tick($id,$token);else $lost=true;} // the command itself stays in the file
+            $tres=(string)($b['error']??($b['action']??'ok'));
         }
         // 2. Ooteaeg
         $wait=null;
-        pp1970_update($id,static function(array $j)use($now,&$wait){
+        if(!$lost)pp1970_update($id,static function(array $j)use($now,&$wait){
             if(!is_array($j['wait']??null))return null;
-            if($now-(int)($j['wait']['at']??0)<=1800)$wait=(int)($j['wait']['m']??0);unset($j['wait']);return $j;});
-        if($wait!==null)pp1970_apply_wait($id,$wait,$token);
+            if($now-(int)($j['wait']['at']??0)<=PP19930_RETRY)$wait=$j['wait'];unset($j['wait']);return $j;});
+        if($wait!==null&&pp19930_kitchen_wait_newer($id,(int)$wait['at'])){
+            pp1970_update($id,static function(array $j)use($now){$j['done']['wait']=$now;$j['res']['wait']='kitchen_newer';return $j;});$wait=null;}
+        if($wait!==null){
+            $r=pp1970_apply_wait($id,(int)($wait['m']??0),$token);
+            if($r==='no_session'&&$again())$r=pp1970_apply_wait($id,(int)($wait['m']??0),$token);
+            if($r==='no_session'){$lost=true;
+                pp1970_update($id,static function(array $j)use($wait){if(!is_array($j['wait']??null)){$j['wait']=$wait;unset($j['done']['wait'],$j['res']['wait']);}return $j;});}
+        }
         // 3. Otsas
         $q=[];
-        pp1970_update($id,static function(array $j)use(&$q){if(empty($j['otsas']))return null;$q=(array)$j['otsas'];unset($j['otsas']);return $j;});
-        $ores=[];
-        foreach($q as $x){if(!is_array($x))continue;$t=(string)($x['t']??'');$p=(int)($x['p']??0);if(!in_array($t,['topping','product'],true)||$p<1)continue;
-            $r=pp19860_otsas($id,$token,$t,$p,!empty($x['m']));$ores[$t.':'.$p]=['r'=>$r,'at'=>time(),'m'=>!empty($x['m'])];
-            if($r==='no_login'){$tok2=pp19860_token($id);if($tok2===null)break;$token=$tok2;}}
-        pp1970_update($id,static function(array $j)use($now,$ores,$tres){
+        if(!$lost)pp1970_update($id,static function(array $j)use(&$q){if(empty($j['otsas']))return null;$q=array_values((array)$j['otsas']);unset($j['otsas']);return $j;});
+        $ores=[];$rest=[];
+        foreach($q as $i=>$x){if(!is_array($x))continue;$t=(string)($x['t']??'');$p=(int)($x['p']??0);if(!in_array($t,['topping','product'],true)||$p<1)continue;
+            if($now-(int)($x['at']??0)>PP19930_RETRY)$r='expired'; // never an old Otsas hours later
+            else{$r=pp19860_otsas($id,$token,$t,$p,!empty($x['m']));if($r==='no_login'&&$again())$r=pp19860_otsas($id,$token,$t,$p,!empty($x['m']));}
+            if($r==='no_login'){$lost=true;$rest=array_slice($q,$i);break;}
+            $ores[$t.':'.$p]=['r'=>$r,'at'=>time(),'m'=>!empty($x['m'])];}
+        pp1970_update($id,static function(array $j)use($now,$ores,$tres,$rest,$lost){
+            if($rest){ // back to the queue, before anything the owner pressed meanwhile; his newer choice for the same item wins
+                $new=array_values(array_filter((array)($j['otsas']??[]),'is_array'));$k=static fn(array $x):string=>($x['t']??'').':'.(int)($x['p']??0);$have=array_map($k,$new);
+                $j['otsas']=array_slice([...array_filter($rest,static fn($x)=>is_array($x)&&!in_array($k($x),$have,true)),...$new],-PP19860_OTSAS_MAX);}
             foreach($ores as $k=>$v)$j['otsas_res'][$k]=$v;
             if(is_array($j['otsas_res']??null)&&count($j['otsas_res'])>60)$j['otsas_res']=array_slice($j['otsas_res'],-60,null,true);
-            $j['os']=['res'=>'ok','at'=>$now,'tick'=>$tres];return $j;});
+            $j['os']=['res'=>$lost?'no_login':'ok','at'=>$now,'tick'=>$tres];return $j;});
         flock($lk,LOCK_UN);fclose($lk);
-        return 'done';
+        return $lost?'no_login':'done';
     }catch(Throwable $e){error_log('[Robinsoni OS v19.86] '.get_class($e));return 'busy';}
 }
 
@@ -265,6 +293,8 @@ function pp19860_checks(int $id,array $rm,?array $row,int $rowAt,int $now): arra
                 elseif($now-$doneAt>=PP19860_CHECK_FAIL){$s='bad';$why='Kodulehel ei paista';}
             }
         }else continue;
+        // v19.93: Ooteaeg / Otsas still in the queue because there is no login: say so, but keep trying (not a final ✗)
+        if($s==='wait'&&$k!=='close'&&$k!=='open'&&(string)($rm['os']['res']??'')==='no_login'&&(int)($rm['os']['at']??0)>=$at){$s='bad';$why='Kodulehe sisselogimine puudub, proovin uuesti';$soft=true;}
         $out[$k]=['s'=>$s,'why'=>$why,'at'=>$at];
         if($s!=='wait'&&!$soft)$save[$k]=['at'=>$at,'s'=>$s,'why'=>$why]+(isset($c['m'])?['m'=>$c['m']]:[]);
     }
@@ -278,6 +308,8 @@ function pp19860_why(string $r): string {
         'rejected','site_refused'=>'Koduleht ei võtnud vastu',
         'site_not_applied'=>'Koduleht ei jätnud meelde',
         'not_ours'=>'Seda ei pannud otsa meie',
+        'expired'=>'Aegus, saada uuesti',
+        'kitchen_newer'=>'Köök muutis ooteaega ise',
         'off'=>'Lüliti väljas',
         'not_on_site'=>'Kodulehel sellist aega pole',
         default=>'Ei õnnestunud',
