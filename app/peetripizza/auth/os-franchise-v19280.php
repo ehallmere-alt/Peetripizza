@@ -269,6 +269,7 @@ function pp19280_hub(array $c): string {
      ['retseptid','?v=retseptid','Retseptid',$rcN.' retsepti'.($rcN&&$boss?' · '.pp19280_confirmed('retseptid',$ids).' / '.$n.' kinnitanud':''),false],
      ['koolitus','?v=fr&s=koolitus','Koolitus',count($kl).' õppetundi',false],
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
+     ...($boss&&defined('PP19965_FILE')?[['lepingud','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
      ['pakkumised','?v=fr&s=pakkumised','Pakkumised',count($of).' kehtivat',false],
     ];

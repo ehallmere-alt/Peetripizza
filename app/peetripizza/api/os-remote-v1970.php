@@ -32,4 +32,5 @@ pp1970_update($id,static function(array $j)use($now,&$wait,&$test,&$reload){
     return $ch?$j:null;
 });
 if($wait!==null&&in_array($wait,PP1970_WAITS,true))pp1970_apply_wait($id,$wait,$token); // v19.86: same code for «OS saadab ise»
+require_once dirname(__DIR__).'/auth/owner-more-v1881.php';require_once dirname(__DIR__).'/auth/os-kiri-v19960.php';pp19964_after_response(); // v19.96: Monday letter to the owner, after this answer
 pp1970_reply(200,['ok'=>true,'wait'=>$wait,'test'=>$test,'reload'=>$reload!==''?$reload:null]);

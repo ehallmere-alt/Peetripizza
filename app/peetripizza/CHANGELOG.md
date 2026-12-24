@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.96.0 — 2026-12-24 (Robinsoni OS: шесть помощников к акциям и франшизе)
+Owner 24.12: «Го все» on the six ideas after 19.95. Nothing new is written to peetripizza.ee or pappapizza.ee. The kitchen screen is not changed; the ticket changes only for a pizzeria that switches the Google QR on.
+- (1) Poster QR counter: the QR on the campaign poster goes through `q.php`, which counts and sends the client on to the site. No cookie, no IP, no client data; bots, link previews and HEAD are not counted. Only the two brand sites are possible targets. The campaign page shows how many times and for which pizzeria. If our server is down, that QR does not open.
+- (2) Kampaaniad → Omahind (`auth/os-omahind-v19960.php`): € per kg × recipe grams + box per size = cost of a pizza without VAT. A campaign with a chosen pizza shows cost, what is left per pizza and an estimated total. A missing price or gram says «puudub», it is never counted as 0. VAT is a setting (24 %).
+- (3) Tainas → «Kui palju tellida» (`auth/os-prognoos-v19960.php`): balls and tubs for the next order days (Mon/Wed/Fri), mean of the same weekdays of 4 weeks + 10 %, 15 balls in a tub. An order covers the next day up to and including the next order day. Advice only, nothing is ordered.
+- (4) Seaded → Esmaspäeva kiri (`auth/os-kiri-v19960.php`): last week by e-mail to the owner through the Gmail connected in Kaebused. OFF by default. Once a week even when several tablets are open; at most 3 tries after an error.
+- (5) Frantsiis → Arved (`auth/os-arved-v19960.php`, `auth/pdf-v19960.php`): franchise fee per month as a PDF. Number YYYY-NNN, an issued invoice does not change, a void one keeps its number, one valid invoice per pizzeria and month. Owner only. Nothing is sent by itself.
+- (6) Seaded → Google’i hinnang (`auth/google-v19960.php`): QR only, no text (owner 24.12), at the end of the ticket to the Google review link of the pizzeria (`print-v169.js` `googleQr()`). Link and switch per pizzeria, OFF by default.
+- New files in `private_data/`: see Seaded → Andmed (three new lines). Tests: new api test v19.96.
+
 ## 19.95.0 — 2026-12-24 (Robinsoni OS: Kampaaniad, Reklaam, Uus pitseeria)
 Owner 24.12: «В админку добавь акции, реклама, создание новых точек». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to peetripizza.ee or pappapizza.ee.
 - Pitseeriad → Kampaaniad (`?v=kampaaniad`, `auth/os-kampaania-v19950.php`): offer, price, dates, pizzerias, ad cost; Käib / Tulemas / Lõppenud. «Saada köökidele» puts one task on the chosen kitchen tablets (the existing Ülesanded); sending again replaces it, deleting the campaign removes it. The price on the site is NOT changed (only Peetri Pizza can), the form says so.

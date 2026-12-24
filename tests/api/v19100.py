@@ -95,10 +95,10 @@ check('a Juhataja sees neither table nor journal',c==200 and 'id="lulitid"' not 
 # 6 → 19.19: Seaded = one menu of sections with icons, one section per anchor; the section with the answer opens after a save
 c,html,_=req(o,'os/?v=pitseeriad')
 secs=re.findall(r'<section class="panel wide[^"]*st19-sec[^"]*" id="([a-z]+)">',html)
-check('Seaded has its sections (19.29: SMS kliendile always; 19.71: Andmed), none open by default',secs==['koogile','kontaktid','juhatajad','lisa','sms','seadmed','andmed'] and not re.search(r'st19-sec[^"]* on"',html) and 'data-open=""' in html,secs)
+check('Seaded has its sections (19.29: SMS kliendile always; 19.71: Andmed; 19.96: kiri, google), none open by default',secs==['koogile','kontaktid','juhatajad','lisa','sms','seadmed','kiri','google','andmed'] and not re.search(r'st19-sec[^"]* on"',html) and 'data-open=""' in html,secs)
 check('old anchors still there (redirects use them)',all('id="'+x+'"' in html for x in ['koogile','kontaktid','juhatajad','lisa','seadmed']),'anchors')
 nav=html.split('<nav class="st19-nav"')[1].split('</nav>')[0] if '<nav class="st19-nav"' in html else ''
-check('menu: a line with an icon for every section + Päevapakkumised + Kui midagi ei tööta',nav.count('data-st19=')==8 and nav.count('<svg class="i19"')==10 and 'data-st19="lulitid"' in nav and 'href="?v=video"' in nav and 'Päevapakkumised' in nav and 'href="../abi.php"' in nav,nav[:300])
+check('menu: a line with an icon for every section + Päevapakkumised + Kui midagi ei tööta',nav.count('data-st19=')==10 and nav.count('<svg class="i19"')==12 and 'data-st19="lulitid"' in nav and 'href="?v=video"' in nav and 'Päevapakkumised' in nav and 'href="../abi.php"' in nav,nav[:300])
 c,html,_=req(o,'os/?v=pitseeriad&ok=contacts')
 check('after saving contacts Kontaktid is open','data-open="kontaktid"' in html and 'st19-sec on" id="kontaktid"' in html and 'st19-sec on" id="lisa"' not in html,'open')
 c,html,_=req(o,'os/?v=pitseeriad&ok=forgot')

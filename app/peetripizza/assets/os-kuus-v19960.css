@@ -1,0 +1,58 @@
+/* 19.96 owner 24.12 «Го все»: Omahind, dough advice, Monday letter, invoices, Google QR settings. On top of os-kasv-v19950.css. No animation. */
+html body.os93 .msg96{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#fdecea;color:#8c1d18;font-weight:700}
+html body.os93 .msg96.ok{background:#eaf5ee;color:#17643f}
+html body.os93 .say96{margin:12px 0 0;padding:12px 16px;border-radius:12px;background:#fff7e6;color:#5f3b00;font-size:15px;line-height:1.45;font-weight:650}
+html body.os93 .say96 a{color:inherit}
+html body.os93 .qr96{margin:0;font-size:15.5px;color:#13241b}
+html body.os93 .qr96 b{font-size:20px}
+html body.os93 .qr96 small{display:block;margin-top:2px;font-size:13.5px;color:#5d6e64}
+html body.os93 .k95 .res95 .neg96 dd{color:#a3231c}
+html body.os93 .k95 .res95 .pos96 dd{color:#17643f}
+html body.os93 .tw96{overflow-x:auto;margin-top:8px}
+html body.os93 .oh96{width:100%;border-collapse:collapse;font-size:15px}
+html body.os93 .oh96 th,html body.os93 .oh96 td{padding:12px 10px;border-bottom:1px solid #eef2ee;text-align:right;color:#13241b;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.os93 .oh96 th:first-child{padding-left:0;text-align:left;font-weight:700;white-space:normal}
+html body.os93 .oh96 thead th{font-size:13px;font-weight:700;color:#5d6e64;vertical-align:bottom;background:none}
+html body.os93 .oh96 th a{color:#13241b;font-weight:700}
+html body.os93 .oh96 small{display:block;font-size:13px;font-weight:500;color:#5d6e64}
+html body.os93 .oh96 .no96{color:#7a4b00;font-size:13.5px}
+html body.os93 .pr96{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 24px}
+html body.os93 .pr96 label{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#13241b}
+html body.os93 .pr96 span{overflow-wrap:anywhere}
+html body.os93 .pr96 input:not([type=hidden]){width:96px;min-height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #d8e2db;border-radius:10px;background:#fff;color:#13241b;font-size:16px;text-align:right}
+html body.os93 .oh96f .hint95{margin:0 0 10px}
+html body.os93 .ml96{max-width:640px;padding:16px;border:1px solid #e4ebe6;border-radius:14px;background:#fff}
+html body.os93 .ml96 pre{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;line-height:1.5;color:#13241b}
+html body.os93 .go96 ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #e4ebe6}
+html body.os93 .go96 li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid #eef2ee}
+html body.os93 .go96 .t96{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:12px}
+html body.os93 .go96 .t96 input{width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:0 12px;border:1px solid #d8e2db;border-radius:10px;background:#fff;color:#13241b;font-size:16px}
+html body.os93 .go96 .bad input[type=url]{border-color:#a3231c}
+html body.os93 .chk96{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:650;color:#13241b}
+html body.os93 .chk96 input{width:22px;height:22px;accent-color:#17643f}
+html body.os93 .iv96{border-bottom:1px solid #eef2ee}
+html body.os93 .iv96 summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 130px;align-items:center;gap:12px;min-height:60px;cursor:pointer;list-style:none;color:#13241b}
+html body.os93 .iv96 summary::-webkit-details-marker{display:none}
+html body.os93 .iv96 summary b{display:block;font-size:16px;font-weight:750}
+html body.os93 .iv96 summary small{font-size:13.5px;color:#5d6e64}
+html body.os93 .iv96 summary strong{font-variant-numeric:tabular-nums}
+html body.os93 .iv96 summary em{font-style:normal;text-align:center}
+html body.os93 .iv96 summary:focus-visible,html body.os93 .me96 summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+html body.os93 .iv96 form{margin:4px 0 18px}
+html body.os93 .iv96 .vd96{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px}
+html body.os93 .iv96 .vd96 button{min-height:44px;padding:0 16px;border:1px solid #e6c4c1;border-radius:12px;background:#fff;color:#a3231c;font-weight:700}
+html body.os93 .iv96 .vd96 p{flex-basis:100%;margin:0}
+html body.os93 .al96 a{grid-template-columns:minmax(0,1fr) auto}
+html body.os93 .me96 summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}
+html body.os93 .me96 summary h2{margin:0}
+html body.os93 .dp96 .oh96 tbody th>*{display:inline-block;vertical-align:middle;margin:0 8px 0 0}
+html body.os93 .ml96{margin-top:10px}
+@media (max-width:760px){
+ html body.os93 .pr96{grid-template-columns:minmax(0,1fr)}
+ html body.os93 .go96 li{grid-template-columns:minmax(0,1fr);gap:2px}
+ html body.os93 .go96 .t96{grid-template-columns:minmax(0,1fr);gap:6px}
+ html body.os93 .iv96 summary{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 0}
+ html body.os93 .iv96 summary em{grid-column:2/-1;justify-self:start}
+ html body.os93 .oh96 th,html body.os93 .oh96 td{padding:10px 6px}
+ html body.os93 .dp96 .oh96 thead small{white-space:normal}
+}
