@@ -1,7 +1,19 @@
 # Changelog
 
+## 19.94.0 — 2026-12-24 (кухня: дизайн-пакет из шести)
+Owner 24.12: «Что дальше по дизайну кухни», then «Давай все 6 а там если что уберем». Kitchen screen only; nothing new is sent to peetripizza.ee.
+- Every point has its own switch: a word in the class of `<html>` in `dashboard.php` (`pp-k2` … `pp-k6`). Delete the word and only that point is gone.
+- (1) Fix: kebabirull, kebabitasku and pasta lost their changes on the card («− tomat», «+ …», «⇄ kaste», cheese); only the ticket had them. `kitchenProductLabel()` drew just the name. Now the same chips as on a pizza. A roll no longer gets a pizza box («KARBID 1× SUUR» on the card, «KARPI» on the ticket).
+- (2) `pp-k2` Lower cards: name on the first line; number, phone, KAASA and sizes on the second; the word JÄÄNUD is gone («17 min» says it); KASTMED / JOOGID stand on the line of their chips.
+- (3) `pp-k3` Valmistamisel in two columns when the columns are at least 1280 px wide (Kolde tablet at 70 %); new orders stay on the left. The two most urgent are always on top, the next card goes under the shorter column. Not with «Valmis eraldi veerus», not on the phone or a 1280 px screen. DOM order is unchanged (`assets/kitchen-v19920.js` writes only grid places). «Alusta valmistamist» is «Alusta» there.
+- (4) `pp-k4` Even card foot: sum, print and the button always at the same place and in the same order (print used to land left or right of the button).
+- (5) `pp-k5` Ready card laid out like a card in work: number and KAASA in one row, same size chip, «Tühista valmis» white («↶ Tühista» in a narrow card, «↶» on the phone), no «Valmis ainult köögis».
+- (6) `pp-k6` − 20 min + is no longer cut under the header while scrolling; «N tellimust töös · Tõsta 30 min?» is a row above the orders, so it does not cover cards or, on the phone, «Ava seaded» / «Hiljem». It scrolls away with the page and shows only on the orders page.
+- A cheese or sauce swap is never broken in the middle («⇄ JUUST MOZZARELLA» stays together).
+- New `assets/kitchen-v19920.css`, `assets/kitchen-v19920.js`. Tests: new browser test v19.92; v19.66 reads the swap with non-breaking spaces.
+
 ## 19.93.0 — 2026-12-24 («OS saadab ise» не теряет команды; установка на сервер ждёт тестов)
-Owner 24.12: «Да» to both fixes after the check of 19.91. The kitchen screen is not changed; no new kind of request to the sites. (19.92.0 is taken by PR #247.)
+Owner 24.12: «Да» to both fixes after the check of 19.91. The kitchen screen is not changed; no new kind of request to the sites. (19.92.0 was kept for PR #247, which shipped as 19.94.0.)
 - «OS saadab ise»: when the kept site login had expired (401), an Ooteaeg or Otsas from Robinsoni OS was marked failed and dropped. Now the server logs in again with the saved password («OS loeb ise», still at most once in 15 min) and sends it at once. No password or too early: the command stays in the queue, the row shows ✗ «Kodulehe sisselogimine puudub, proovin uuesti», and the next runs send it for up to 30 min. KINNI / Ava also go out at once instead of at the next run.
 - An Ooteaeg / Otsas older than 30 min is never sent late («Aegus, saada uuesti»). If the kitchen changed the Ooteaeg itself after the owner's press, the late one does not overwrite it.
 - Deploy: the automatic install waits for «release check» (all API suites) of the same code. Before, it started after the patch was built, about 2 minutes before the tests ended. Failed tests → nothing is installed. A manual deploy in Actions does not wait. `.github/scripts/peetri-deploy-gate.sh`.

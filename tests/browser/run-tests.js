@@ -1743,8 +1743,8 @@ await test('v19.66: cards — swap on the name line (19.78), then «+ X», then 
  // 19.78 owner 23.12 «светофор»: the swap is no longer a yellow chip in the + / − row, it stands on the name line (calm outline)
  const sw=await p.evaluate(()=>{const c=[...document.querySelectorAll('#ordersPage .ordercard')].find(x=>x.getClientRects().length&&/Peetri Pepperone/.test(x.textContent));
   const n=c.querySelector('.pp177-name[data-pp19780-swap]');const a=n?getComputedStyle(n,'::after'):null;const wolt=c.querySelector('.pp1874-wolt');
-  return {inRow:[...c.querySelectorAll('.pp177-mods>.pp1870-cheese')].filter(x=>x.getClientRects().length).length,swap:n?n.dataset.pp19780Swap:null,name:n?n.textContent:null,
-   after:a?a.content:null,bg:a?a.backgroundColor:null,wolt:!!wolt&&!!wolt.getClientRects().length};});
+  return {inRow:[...c.querySelectorAll('.pp177-mods>.pp1870-cheese')].filter(x=>x.getClientRects().length).length,swap:n?n.dataset.pp19780Swap.replace(/\u00a0/g,' '):null,name:n?n.textContent:null,
+   after:a?a.content.replace(/\u00a0/g,' '):null,bg:a?a.backgroundColor:null,wolt:!!wolt&&!!wolt.getClientRects().length};});
  assert(sw.swap==='⇄ JUUST MOZZARELLA   ⇄ KASTE BBQ'&&/JUUST MOZZARELLA/.test(sw.after||''),'swap not on the name line: '+JSON.stringify(sw));
  assert(sw.inRow===0&&sw.name==='Peetri Pepperone','swap still in the + / − row or name text changed: '+JSON.stringify(sw));
  assert(sw.bg==='rgb(255, 255, 255)','swap chip not calm: '+JSON.stringify(sw));
@@ -1968,6 +1968,54 @@ await test('v19.82: check before the show — whole-grain chip not cut, Ooteaeg 
  assert(j.docW<=390&&j.cols===2,'juhend on the phone: '+j.docW+' px, '+j.cols+' columns');
  assert(j.dot&&!/OFFLINE|VAHETUS|Wolt · kuller/.test(j.txt),'juhend still tells about OFFLINE / VAHETUS / Wolt line');
  assert(!q.errors.length,q.errors.join(' | '));await q.ctx.close();
+});
+// 19.92 owner 24.12 «Давай все 6 а там если что уберем»: every point has its own word in <html class>.
+await test('v19.92: kitchen design pack — kebab changes on the card, two columns in work without overlap, even foot, white undo on the ready card, Ooteaeg whole while scrolling, hint in its own row, a point can be switched off alone',async()=>{
+ const act=(i,name,items,x)=>({...liveOrder(i,'active'),customerName:name,items,created:Date.now()-60000*(16-i),deadline:Date.now()+60000*(i*3+8),...x});
+ const orders=[{...liveOrder(20,'new'),customerName:'Liis',payment:'cash',items:[['Kebabirull (large) — Kaste: BBQ kaste; Ilma: tomat; Lisandid: jalapeno',1]]},
+  act(1,'Esimene',[['Mafioso (large) — Põhi: thin; Ilma: paprika; Lisandid: Hapukurk',2],['Bolognese (small) — Põhi: thin',1],['Küüslaugukaste',1],['Pepsi 0,5l',1]],{payment:'cash',amount:41.2}),
+  act(2,'Teine',[['Margherita (small) — Põhi: thin',1]],{customerPhone:'+372 5555 0101'}),
+  act(3,'Kolmas Pikanimeline-Kasutaja',[['Peetri (large) — Põhi: thick',1]]),
+  act(4,'Neljas',[['Peetri (large) — Põhi: thin',1],['Vesi',1]]),act(5,'Viies',[['Peetri (large) — Põhi: thin',1]])];
+ const live=async vp=>{const p=await page(browser,{viewport:vp});
+  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders,updated_at:Math.floor(Date.now()/1000)})}));
+  await p.goto(url);await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
+  await p.waitForSelector('#activeOrders .ordercard[data-order-id^="live-"]',{state:'attached',timeout:15000});await p.waitForTimeout(2500);
+  await p.addStyleTag({content:'.ordercard,.pp112-done-card{content-visibility:visible!important}'});return p;};
+ const look=p=>p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),vis=e=>!!e&&e.getClientRects().length>0;
+  const cs=[...document.querySelectorAll('#activeOrders .ordercard')].filter(vis),all=[...document.querySelectorAll('.columns :is(.ordercard,.pp112-done-card)')].filter(vis);
+  let overlap=0;all.forEach((a,i)=>all.slice(i+1).forEach(b=>{const x=R(a),y=R(b);if(x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1)overlap++;}));
+  return {xs:[...new Set(cs.map(c=>Math.round(R(c).left)))].length,names:cs.slice(0,2).map(c=>[c.querySelector('.pp1733-name').textContent,Math.round(R(c).top)]),overlap,
+   foot:[...new Set(cs.map(c=>[...c.querySelectorAll('.cardfoot>button')].filter(vis).sort((a,b)=>R(a).left-R(b).left).map(b=>(b.className.includes('pp1917')?'P':'B')+Math.round(R(b).left-R(c).left)).join())) ],
+   wide:document.documentElement.scrollWidth-innerWidth,jaanud:[...document.querySelectorAll('.columns .pp1728-due>i')].filter(vis).length};});
+ const p=await live({width:1524,height:900});
+ const kebab=await p.evaluate(()=>{const c=[...document.querySelectorAll('#newOrders .ordercard')].find(x=>/Kebabirull/.test(x.textContent));const v=e=>e&&e.getClientRects().length>0;
+  return {text:[...c.querySelectorAll('.pp177-mods>*,.pp177-extras>*')].filter(v).map(x=>x.textContent.trim()).join('|'),swap:c.querySelector('.pp177-name').dataset.pp19780Swap||'',box:!!v(c.querySelector('.pp177-boxes'))};});
+ assert(/tomat/i.test(kebab.text)&&/jalapeno/i.test(kebab.text)&&/KASTE.BBQ/.test(kebab.swap)&&!kebab.box,'kebab changes: '+JSON.stringify(kebab));
+ let r=await look(p);
+ assert(r.xs===2&&r.overlap===0&&r.wide<=0,'two columns: '+JSON.stringify(r));
+ assert(r.names[0][0]==='Esimene'&&r.names[1][0]==='Teine'&&r.names[0][1]===r.names[1][1],'the two most urgent are not on top: '+JSON.stringify(r));
+ assert(r.foot.length===1&&/^P\d+,B\d+$/.test(r.foot[0]),'foot not even: '+JSON.stringify(r.foot));assert(r.jaanud===0,'word JÄÄNUD still there');
+ // ready card
+ await p.evaluate(()=>{const c=[...document.querySelectorAll('#activeOrders .ordercard')].find(x=>/Teine/.test(x.textContent));[...c.querySelectorAll('button')].find(b=>/Valmis/.test(b.textContent)).click();});
+ await p.waitForSelector('#pp1711-pickup .pp112-done-card button.pp154-handover',{timeout:8000});await p.waitForTimeout(1200);
+ const ready=await p.evaluate(()=>{const c=document.querySelector('#pp1711-pickup .pp112-done-card'),u=c.querySelector('.pp153-local-btn'),h=c.querySelector('.pp154-handover');return {undo:getComputedStyle(u).backgroundColor,cut:h.scrollWidth>h.clientWidth+1||h.getBoundingClientRect().right>c.getBoundingClientRect().right};});
+ assert(ready.undo==='rgb(255, 255, 255)'&&!ready.cut,'ready card: '+JSON.stringify(ready));
+ r=await look(p);assert(r.xs===2&&r.overlap===0,'after Valmis: '+JSON.stringify(r));
+ // header while scrolling
+ await p.evaluate(()=>scrollTo(0,400));await p.waitForTimeout(500);
+ const head=await p.evaluate(()=>{const h=document.querySelector('header.topbar').getBoundingClientRect().bottom;return ['pp1754-wminus','pp1722-wait','pp1754-wplus'].map(i=>Math.round(h-document.getElementById(i).getBoundingClientRect().bottom));});
+ assert(head.every(x=>x>=0),'Ooteaeg cut under the scrolled header: '+head);
+ // one point off, the others stay
+ await p.evaluate(()=>{scrollTo(0,0);document.documentElement.classList.remove('pp-k3');window.PP19920.layout();});await p.waitForTimeout(400);
+ r=await look(p);assert(r.xs===1&&r.overlap===0&&r.foot.length===1&&r.jaanud===0,'pp-k3 off: '+JSON.stringify(r));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ // phone: the hint is a row above the tabs, «Hiljem» can be pressed
+ await resetServer();orders.push(act(6,'Kuues',[['Peetri (large) — Põhi: thin',1]]),act(7,'Seitsmes',[['Peetri (large) — Põhi: thin',1]]));
+ const m=await live({width:390,height:844});
+ const hint=await m.evaluate(()=>{const h=document.getElementById('pp1718-wait-hint');if(h.hidden)return null;const b=document.getElementById('shift-later')?.getBoundingClientRect();return {own:h.parentElement.id,pos:getComputedStyle(h).position,hit:b&&b.height?document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.id:'shift-later',wide:document.documentElement.scrollWidth};});
+ assert(hint&&hint.own==='ordersPage'&&hint.pos==='static'&&hint.hit==='shift-later'&&hint.wide<=390,'hint on the phone: '+JSON.stringify(hint));
+ assert(!m.errors.length,m.errors.join(' | '));await m.ctx.close();
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);
