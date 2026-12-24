@@ -295,10 +295,12 @@ function pp19280_list(string $sec,array $c): string {
             .'<span>Alusta kolmest: Nõo, Pepsi, Balbino. Kontaktid lisad pärast.</span><button type="submit" class="primary">Lisa need kolm</button></form>';
     if(!$list)return $o.'<div class="rc251-empty"><b>Siin on veel tühi.</b><span>'.($boss?'Vajuta «'.$e($S['new']).'».':'Omanik lisab need varsti.').'</span></div></section>';
     $done=$sec==='koolitus'?pp19280_done():[];$partners=pp19280_all('partnerid');
+    $none=$sec==='koolitus'&&pp20400_nobody($list,$done,$c['ids']); // v20.4 (6): said once, not on every line
+    if($none)$o.='<p class="no204">Ühtegi õppetundi pole veel läbitud.</p>';
     $o.='<ul class="fr280-list">';
     foreach($list as $id=>$r){
         $title=$sec==='lepingud'?($c['nameOf'])($r['pid']):$r['title'];$sub='';$cls='';
-        if($sec==='koolitus'){$k=0;foreach($done[$id]??[] as $x)if(in_array($x['p'],array_map('intval',$c['ids']),true))$k++;$sub=$k?$k.' läbinud':'Keegi pole veel läbinud';if(!$k)$cls='warn';}
+        if($sec==='koolitus'){$k=0;foreach($done[$id]??[] as $x)if(in_array($x['p'],array_map('intval',$c['ids']),true))$k++;$sub=$k?$k.' läbinud':'Keegi pole veel läbinud';if(!$k)$cls='warn';if($none){$sub='';$cls='';}}
         if($sec==='lepingud'){$d=pp19280_days($r['end'],$today);
             $sub=$r['end']===''?'Kuupäev puudub':($d<0?'Lõppenud '.pp19280_date($r['end']):'Kehtib kuni '.pp19280_date($r['end']).($d<=PP19280_SOON?' · '.$d.' päeva':''));
             if($d!==null&&$d<=PP19280_SOON)$cls=$d<0?'bad':'warn';}
@@ -308,7 +310,7 @@ function pp19280_list(string $sec,array $c): string {
         if($sec==='partnerid'){$mark=mb_strtoupper(mb_substr($title,0,2,'UTF-8'),'UTF-8');$chip=($r['photo']??'')!==''?'<img class="fr280-brand-img" src="?v=fr-file&amp;s=partnerid&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i class="fr280-brand-mark" aria-hidden="true">'.$e($mark).'</i>';}
         elseif($sec==='pakkumised'){$chip=($r['photo']??'')!==''?'<img class="fr280-offer-img" src="?v=fr-file&amp;s=pakkumised&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';}
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
-        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b><small>'.$e($sub).'</small></span><em aria-hidden="true">→</em></a></li>';
+        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true">→</em></a></li>';
     }
     return $o.'</ul></section>';
 }

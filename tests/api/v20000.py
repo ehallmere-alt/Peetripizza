@@ -44,7 +44,7 @@ bad=lambda h:any(w in h for w in ['Fatal','Warning:','Notice:','Deprecated:'])
 o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 def page(q):
     c,h,_=req(o,'os/'+q);return c,h
-c,h=page('');check('Täna opens, new layer is the last OS stylesheet',c==200 and not bad(h) and re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-vormid-v20300',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-2:])
+c,h=page('');check('Täna opens, new layer is the last OS stylesheet',c==200 and not bad(h) and re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-reklaam-v20400',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-2:])
 g=h[h.find('class="race cum96"'):];g=g[:g.find('</svg>')]
 ax=[int(x) for x in re.findall(r'class="tick" x="26" y="[\d.]+" text-anchor="end">(\d+)<',g)]
 check('chart: even round steps from 0',len(ax)>=3 and ax[0]==0 and len({b-a for a,b in zip(ax,ax[1:])})==1 and (ax[1] % 5==0 or ax[1] in (1,2)),ax)

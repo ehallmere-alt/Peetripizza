@@ -74,6 +74,6 @@ function pp19430_ready(array $c): string {
           .(isset($all[4])?'':$mark($ok,'Kinnitatud','?v=brand#kinnitus')).'</span></li>';
     }
     if($rows)$o.='</ul>';
-    if(function_exists('pp19280_has_demo')&&pp19280_has_demo())$o.='<p class="demo">Näidised on veel sees. Enne alustamist vajuta all «Eemalda näidised».</p>';
+    if(function_exists('pp19280_has_demo')&&pp19280_has_demo())$o.='<p class="demo">Näidised on veel sees. Enne alustamist eemalda need: <a href="?v=pitseeriad#andmed">Seaded, Andmed</a>.</p>';
     return $o.'</details>';
 }

@@ -60,6 +60,7 @@ require_once __DIR__.'/auth/os-koduleht-v19860.php'; // v19.86: Koduleht + «OS 
 require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Reklaam, Uus pitseeria
 require_once __DIR__.'/auth/os-korras-v20000.php'; // v20.0
 require_once __DIR__.'/auth/os-rida-v20100.php'; // v20.1: OS pack 2 — another pizzeria in one tap, one period in Tooted, month report
+require_once __DIR__.'/auth/os-reklaam-v20400.php'; // v20.4: OS pack 5 — ads, campaign, prices, Frantsiis forms
 require_once __DIR__.'/auth/os-vormid-v20300.php'; // v20.3: OS pack 4 — answer first, shorter forms
 require_once __DIR__.'/auth/os-seaded-v20200.php'; // v20.2: OS pack 3 — login, Seaded on the phone, Frantsiis page names
 require_once __DIR__.'/auth/os-prognoos-v19960.php';require_once __DIR__.'/auth/os-kiri-v19960.php';require_once __DIR__.'/auth/os-arved-v19960.php';require_once __DIR__.'/auth/google-v19960.php'; // v19.96 «Го все»: dough advice, Monday letter, franchise invoices, Google QR on the ticket
@@ -515,6 +516,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v20.1 owner 24.12, pack 2 ?><link rel="stylesheet" href="../assets/os-rida-v20100.css?v=20.1.0"><?php endif; ?>
 <?php if($org67): // v20.2 owner 24.12, pack 3 ?><link rel="stylesheet" href="../assets/os-seaded-v20200.css?v=20.2.0"><?php else: ?><link rel="stylesheet" href="../assets/os-login-v20200.css?v=20.2.0"><script src="../assets/os-login-v20200.js?v=20.2.0" defer></script><?php endif; ?>
 <?php if($org67): // v20.3 owner 24.12, pack 4 ?><link rel="stylesheet" href="../assets/os-vormid-v20300.css?v=20.3.0"><?php endif; ?>
+<?php if($org67): // v20.4 owner 24.12, pack 5 ?><link rel="stylesheet" href="../assets/os-reklaam-v20400.css?v=20.4.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v20.5 owner 24.12: website photos ?><link rel="stylesheet" href="../assets/os-kodufoto-v20500.css?v=20.5.0"><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
@@ -1701,7 +1703,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <nav class="st19-nav" aria-label="Seaded">
     <?php foreach($sec19 as $k=>$s): ?><a href="#<?= $k ?>" data-st19="<?= $k ?>"<?= $k===$open19?' class="on" aria-current="true"':'' ?>><span class="st19-ico"><?= pp19190_ico($s[0]) ?></span><span class="st19-t"><b><?= $e($s[1]) ?></b><small><?= $e($s[2]) ?></small></span><i class="st19-go" aria-hidden="true"></i></a><?php endforeach; ?>
     <span class="st19-sep" aria-hidden="true"></span>
-    <a href="?v=video" class="st19-out"><span class="st19-ico"><?= pp19190_ico('video') ?></span><span class="st19-t"><b>Päevapakkumised</b><small>video Facebooki ja Instagrami</small></span><i class="st19-go" aria-hidden="true"></i></a>
+    <a href="?v=video" class="st19-out"><span class="st19-ico"><?= pp19190_ico('video') ?></span><span class="st19-t"><b>Päevapakkumise video</b><small>video Facebooki ja Instagrami</small></span><i class="st19-go" aria-hidden="true"></i></a>
     <a href="../abi.php" class="st19-out"><span class="st19-ico"><?= pp19190_ico('help') ?></span><span class="st19-t"><b>Kui midagi ei tööta</b><small>abi 5 sammuga</small></span><i class="st19-go" aria-hidden="true"></i></a>
    </nav>
    <div class="st19-body">

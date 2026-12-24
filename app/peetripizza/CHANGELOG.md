@@ -8,6 +8,16 @@ Owner 24.12: «Добавь все фото с сайта и пиццы по м�
 - A Juhataja is not asked to confirm a pizza that has no grams yet. «Prindi kõik» prints only written recipes.
 - New: `auth/os-kodufoto-v20500.php`, `auth/os-kodufoto-andmed-v20500.php`, `assets/os-kodufoto-v20500.css`, `assets/menuu-v20500/`. Test: `tests/api/v20500.py`.
 
+## 20.4.0 — 2026-12-24 (Robinsoni OS: пакет 5 — реклама, кампания, цены, формы Frantsiis)
+Same owner request, fifth pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
+- Reklaam: Peetri and Pappa side by side on the computer, the whole post text is visible, even buttons on the phone.
+- One campaign: «Tee reklaam» and «Muuda» right under the offer (they were at the bottom), Kasum and Plakat side by side.
+- Omahind: a pizza that cannot be counted names the missing prices once instead of «puudub» for every size. Size prices in two columns on the phone.
+- Frantsiis forms (partner, contract, lesson, offer): two columns on the computer, dates side by side on the phone.
+- Bränd: the colour cards were cut at the bottom; logos and colours in even rows of four.
+- Fixed: «Valmis 6.01?» told to press «Eemalda näidised» below, but that button lives in Seaded → Andmed; now it is a link. Koolitus says «nobody yet» once. Even KINNI buttons on Koduleht. Space under the complaint line on Täna. «Päevapakkumised» is called «Päevapakkumise video» like its page.
+- New: `auth/os-reklaam-v20400.php`, `assets/os-reklaam-v20400.css` (last OS layer). Test: `tests/api/v20400.py`.
+
 ## 20.3.0 — 2026-12-24 (Robinsoni OS: пакет 4 — сначала главное, формы короче)
 Same owner request, fourth pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - Kaebus: pizzeria, order, category and status are one line «Muuda», so the answer comes right after the letter. Open by itself while the pizzeria or the category is not known.

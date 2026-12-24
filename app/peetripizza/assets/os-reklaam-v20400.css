@@ -1,0 +1,60 @@
+/* v20.4 Robinsoni OS, pack 5 (owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп»). Last OS layer, only overrides.
+   ink #13241b, quiet #56655c, line #e4ebe6, green #17643f. No animation. */
+
+/* ---------- 1 Reklaam ---------- */
+html body.os93.org67 .ads204{display:grid;gap:24px}
+html body.os93.org67 .ads204 .ad95b{margin:0;padding:0;border:0;min-width:0}
+html body.os93.org67 .ads204 .tx95{max-width:none;field-sizing:content;resize:vertical}
+@media (min-width:1000px){html body.os93.org67 .ads204.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+ html body.os93.org67 .ads204 .ad95b+.ad95b{padding-top:20px;border-top:1px solid #e4ebe6}
+ html body.os93.org67 .ads204 .act95{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html body.os93.org67 .ads204 .act95>*{width:auto;margin:0}
+ html body.os93.org67 .ads204 .act95>:first-child{grid-column:1/-1}
+}
+
+/* ---------- 2 One campaign ---------- */
+html body.os93.org67 .top204{margin:16px 0 4px}
+@media (min-width:1000px){html body.os93.org67 .rs204{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}}
+
+/* ---------- 3 Omahind ---------- */
+html body.os93 .oh96 td.ms204{white-space:normal;text-align:left}
+@media (max-width:760px){
+ html body.os93.org67 .pr204{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+ html body.os93.org67 .pr204 label{grid-template-columns:minmax(0,1fr) 84px}
+ html body.os93.org67 .pr204 input:not([type=hidden]){width:84px}
+}
+
+/* ---------- 4 Frantsiis forms ---------- */
+html body.os93.org67 .fr280-form:not(.es480-form){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html body.os93.org67 .fr280-form:not(.es480-form)>*{grid-column:1/-1}
+html body.os93.org67 .fr280-form:not(.es480-form)>label:has([type=date]){grid-column:auto}
+html body.os93.org67 .fr280-form:not(.es480-form)>label{display:block}
+html body.os93.org67 .fr280-form:not(.es480-form)>label>small{margin-left:6px;font-size:13px}
+html body.os93.org67 .fr280-form:not(.es480-form)>label>:is(input,select,textarea){margin-top:6px}
+html body.os93.org67 .fr280-form fieldset.ph{padding:14px 16px}
+html body.os93.org67 .fr280-form fieldset.ph legend{float:left;width:100%;padding:0;margin:0 0 8px;font-size:15px}
+html body.os93.org67 .fr280-form fieldset.ph legend~*{clear:both}
+html body.os93.org67 .fr280-form fieldset.ph .hint{display:block;margin:6px 0 0}
+html body.os93.org67 .fr280-form fieldset.ph .hint:empty{display:none}
+@media (min-width:760px){
+ html body.os93.org67 .fr280-form:not(.es480-form){grid-auto-flow:dense}
+ html body.os93.org67 .fr280-form:not(.es480-form)>label:not(:has(textarea)),html body.os93.org67 .fr280-form:not(.es480-form)>fieldset{grid-column:auto}
+ html body.os93.org67 .fr280-form:has(>[name=s]:is([value=koolitus],[value=pakkumised]))>label:has([name=title]){grid-column:1/-1}
+}
+
+/* ---------- 5 Bränd ---------- */
+html body.os93.org67 .bb99-color{height:auto!important;min-height:0!important;padding:10px 10px 14px!important;justify-content:flex-start!important;line-height:1.35}
+html body.os93.org67 .bb99-color i{width:100%;flex:none}
+@media (min-width:1000px){html body.os93.org67 .bb99-logos,html body.os93.org67 .bb99-colors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html body.os93.org67 #kinnitus:has(>.no202)>summary{margin-bottom:0;min-height:36px}
+html body.os93.org67 #kinnitus>.no202{margin:4px 0 8px!important;padding:0!important}
+
+/* ---------- 6 Small ---------- */
+html body.os93.org67 .kb47tana{margin:0 0 14px}
+html body.os93.org67 .no204{margin:0;font-size:15px;color:#56655c}
+@media (max-width:640px){
+ html body.os93.org67 .mk86 .btn86{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ html body.os93.org67 .mk86 .btn86>*{margin:0;width:auto}
+ html body.os93.org67 .mk86 .btn86>.lbl86,html body.os93.org67 .mk86 .btn86>.primary{grid-column:1/-1}
+}
