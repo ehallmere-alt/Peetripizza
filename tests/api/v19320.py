@@ -65,7 +65,7 @@ close=(now+datetime.timedelta(minutes=20));ch=close.hour+(1 if close.minute>0 el
 endH=(now+datetime.timedelta(minutes=40)).hour if (now+datetime.timedelta(minutes=40)).minute<30 else (now+datetime.timedelta(minutes=40)).hour
 k={};c,html,_=req(k,'');req(k,'',{'csrf':csrf(html),'pizzeria_id':'65','password':'right-pass'})
 c,html,_=req(k,'dashboard.php');tok=re.search(r'name="pp-wait-csrf" content="([^"]+)"',html).group(1)
-check('kitchen release marker present (19.32+)',re.search(r'name="peetri-release" content="19\.(3[2-9]|[4-9]\d)\.\d+"',html),'') # 19.34: not pinned
+check('kitchen release marker present (19.32+)',re.search(r'name="peetri-release" content="(19\.(3[2-9]|[4-9]\d)|[2-9]\d\.\d+)\.\d+"',html),'') # 19.34: not pinned
 nxt=(now.replace(minute=0,second=0,microsecond=0)+datetime.timedelta(hours=1))
 mins=(nxt-now).total_seconds()/60
 if 1<mins<29:

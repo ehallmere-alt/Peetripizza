@@ -43,10 +43,10 @@ function pp19963_html(array $c): string {
     if($rows){
         uasort($rows,static fn($a,$b)=>($b[0]['v']??0)<=>($a[0]['v']??0));
         $o.='<div class="tw96"><table class="oh96"><thead><tr><th>Pitseeria</th>';
-        foreach($O as $x){$l=end($x['cover']);$o.='<th>Telli '.$e($wd($x['day'])).($x['day']===$today?' · täna':'').'<small>päevadeks '.$e($wd($x['cover'][0]).'–'.$wd($l)).'</small></th>';}
+        foreach($O as $x){$l=end($x['cover']);$o.='<th>Telli '.$e($wd($x['day'])).($x['day']===$today?' · täna':'').'<small><i>päevadeks </i>'.$e($wd($x['cover'][0]).'–'.$wd($l)).'</small></th>';}
         $o.='</tr></thead><tbody>';
         foreach($rows as $id=>$r){$o.='<tr><th scope="row">'.($c['brandChip'])($id).$e(($c['nameOf'])($id)).'</th>';
-            foreach($r as $x)$o.='<td>'.($x?'<b>'.$e(pp19180_vanni($x['v'])).'</b><small>või '.($x['f']===1?'1 kast':$x['f'].' kasti').' külmutatud</small><small>u '.$x['p'].' pitsat</small>':'—').'</td>';$o.='</tr>';}
+            foreach($r as $x)$o.='<td>'.($x?'<b>'.$e(pp19180_vanni($x['v'])).'</b><small>või '.($x['f']===1?'1 kast':$x['f'].' kasti').'<i> külmutatud</i></small><small class="pz20">u '.$x['p'].' pitsat</small>':'—').'</td>';$o.='</tr>';}
         $o.='</tbody></table></div>';
     }
     if($few)$o.='<p class="hint95">Vähe müügiandmeid: '.$e(implode(', ',$few)).'.</p>';

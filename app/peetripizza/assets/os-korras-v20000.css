@@ -1,0 +1,99 @@
+/* v20.0 Robinsoni OS, pack 1 (owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп»). Last OS layer, only overrides.
+   ink #13241b, quiet #56655c, line #e4ebe6, green #1e8a55, amber #8a5a12. No animation. */
+
+/* ---------- 1 Täna: one pizzeria = one line (computer), two short lines (phone) ---------- */
+html body.os93.org67.v-punktid main .points article.point.r02>.today{display:contents!important}
+html body.os93.org67.v-punktid main .points article.point.r02 .s13{display:contents!important}
+html body.os93.org67.v-punktid main .points article.point.r02>.today>b{font-variant-numeric:tabular-nums;text-align:right;margin:0}
+html body.os93.org67.v-punktid main .points article.point.r02 .s13>span:last-child,
+html body.os93.org67.v-punktid main .points article.point.r02 .y17{margin:0;font-size:13.5px;color:#56655c;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+html body.os93.org67.v-punktid main .points article.point.r02 .d69{white-space:nowrap;text-align:right;font-size:13.5px}
+html body.os93.org67.v-punktid main .points article.point.r02 .nm .st13{margin:0;white-space:nowrap}
+@media (min-width:761px){
+ html body.os93.org67.v-punktid main .points article.point.r02{grid-template-columns:minmax(0,1fr) auto 78px 78px 104px 104px!important;column-gap:16px!important;align-items:center!important;min-height:56px;padding-top:6px!important;padding-bottom:6px!important}
+ html body.os93.org67.v-punktid main .points article.point.r02 .nm>div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+ html body.os93.org67.v-punktid main .points article.point.r02 .nm .st13{order:1}
+ html body.os93.org67.v-punktid main .points article.point.r02 .nm .state{order:2;margin:0}
+ html body.os93.org67.v-punktid main .points article.point.r02 .s13>span:last-child{grid-column:3;grid-row:1}
+ html body.os93.org67.v-punktid main .points article.point.r02 .d69{grid-column:4;grid-row:1}
+ html body.os93.org67.v-punktid main .points article.point.r02 .y17{grid-column:5;grid-row:1}
+ html body.os93.org67.v-punktid main .points article.point.r02>.today>b{grid-column:6;grid-row:1}
+}
+@media (max-width:760px){
+ html body.os93.org67.v-punktid main .points article.point.r02{grid-template-columns:minmax(0,1fr) auto auto!important;column-gap:10px!important;row-gap:3px!important;align-items:baseline!important;min-height:60px;padding-top:11px!important;padding-bottom:11px!important}
+ html body.os93.org67.v-punktid main .points article.point.r02>.nm{grid-column:1!important;grid-row:1!important;align-items:flex-start}
+ html body.os93.org67.v-punktid main .points article.point.r02 .nm>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+ html body.os93.org67.v-punktid main .points article.point.r02 .nm .st13{order:1}
+ html body.os93.org67.v-punktid main .points article.point.r02 .nm .state{order:2;flex-basis:100%;margin:0}
+ html body.os93.org67.v-punktid main .points article.point.r02>.today>b{grid-column:2/-1;grid-row:1}
+ html body.os93.org67.v-punktid main .points article.point.r02 .s13>span:last-child{grid-column:1;grid-row:2;text-align:left;padding-left:34px}
+ html body.os93.org67.v-punktid main .points article.point.r02 .d69{grid-column:2;grid-row:2}
+ html body.os93.org67.v-punktid main .points article.point.r02 .y17{grid-column:3;grid-row:2}
+ html body.os93.org67.v-punktid main .points article.point.r02>.f90l{grid-column:1/-1!important;grid-row:3!important;padding-left:34px!important}
+}
+
+/* ---------- 3 pizzeria page: pairs side by side, short reviews ---------- */
+html body.os93.org67 .two20{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin:16px 0 0}
+html body.os93.org67 .two20>.panel{margin:0!important;grid-column:auto!important;min-width:0}
+@media (min-width:1000px){html body.os93.org67 .two20{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body.os93.org67 .rv20{list-style:none;margin:0;padding:0}
+html body.os93.org67 .rv20 li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #eef2ee}
+html body.os93.org67 section>.rv20 li:first-child{border-top:0}
+html body.os93.org67 .rv20 .m20{font-size:17px;font-weight:800;color:#13241b;font-variant-numeric:tabular-nums}
+html body.os93.org67 .rv20 .m20 i{margin-left:3px;font-style:normal;font-size:13px;color:#c08a1e}
+html body.os93.org67 .rv20 .lo20 .m20{color:#a3231c}
+html body.os93.org67 .rv20 p{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px;color:#13241b}
+html body.os93.org67 .rv20 small{font-size:13px;color:#56655c}
+html body.os93.org67 .rv20 q{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:#2c3d33;quotes:"„" "”";overflow-wrap:anywhere}
+html body.os93.org67 .rv20 em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;font-weight:650;color:#a3231c}
+html body.os93.org67 .rm20>summary{display:flex;align-items:center;min-height:44px;border-top:1px solid #eef2ee;cursor:pointer;list-style:none;font-weight:700;color:#17643f}
+html body.os93.org67 .rm20>summary::-webkit-details-marker{display:none}
+html body.os93.org67 .rm20>summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93.org67 .rm20[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+html body.os93.org67 .rm20>summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+
+@media (max-width:640px){html body.os93.org67.v-koht .kh22 .set22 span{display:none}} /* the link has an aria-label */
+
+/* ---------- 4 Pitseeriad ---------- */
+html body.os93.org67.v-kohad .k93sum{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:0 0 14px}
+html body.os93.org67.v-kohad .k93sum p{margin:0}
+html body.os93.org67.v-kohad .k93sum .new95{order:2}
+html body.os93.org67.v-kohad .k93sum .btn95{width:auto;min-height:44px;background:#fff;border:1px solid #cfd9d2;color:#17643f}
+html body.os93.org67.v-kohad .r21 details.k70>summary h2{margin-left:0!important;padding-left:0!important}
+html body.os93.org67.v-kohad .r21 details.k70>summary h2::before{content:none!important}
+html body.os93.org67.v-kohad .r21 details.k70.ok>summary h2::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1e8a55;align-self:center}
+html body.os93.org67.v-kohad .r21 details.k70>summary .st93{margin:2px 0 0!important;padding-left:28px}
+html body.os93.org67.v-kohad .r21 details.k70>summary{min-height:56px;row-gap:0!important;align-content:center}
+html body.os93.org67 .k70b .tv74{margin:0}
+html body.os93.org67 .k93 .b70 details.k71,html body.os93.org67 .k93 .b70 details.t93{grid-column:auto!important;justify-self:auto!important;margin:0!important}
+html body.os93.org67 .k93 .b70 details.k71>summary{display:flex;align-items:center;min-height:48px}
+html body.os93.org67 .k93 .b70 details.k71{margin-top:8px!important;border-top:1px solid #e4ebe6}
+html body.os93.org67 .k93 .b70 details.t93{border-top:1px solid #e4ebe6}
+@media (min-width:1000px){
+ html body.os93.org67 .k70b:has(>.os75){grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body.os93.org67 .k70b:has(>.os75)>.tv74{grid-column:1}
+ html body.os93.org67 .k70b:has(>.os75)>.q37{grid-column:2/-1}
+ html body.os93.org67 .k70b:has(>.os75)>.set70{grid-column:1/-1}
+}
+
+/* ---------- 5 Tainas: dough advice ---------- */
+html body.os93.org67 .dp96 .oh96 i{font-style:normal}
+html body.os93.org67 .dp96 .oh96 td b{font-size:17px}
+@media (max-width:760px){
+ html body.os93.org67 .dp96 .oh96 thead i,html body.os93.org67 .dp96 .oh96 td i,html body.os93.org67 .dp96 .oh96 .pz20{display:none}
+ html body.os93.org67 .dp96 .oh96 small{white-space:nowrap}
+ html body.os93.org67 .dp96 .oh96 tbody th{position:relative;padding-left:28px;font-size:14.5px;line-height:1.3}
+ html body.os93.org67 .dp96 .oh96 tbody th>*{position:absolute;left:0;top:50%;width:20px;height:20px;margin:-10px 0 0}
+}
+
+/* ---------- 6 names and empty pages ---------- */
+html body.os93.org67 main section.sell36e{display:block!important}
+html body.os93.org67.v-kaebused .kb47sum.empty74{float:right;margin:0 0 0 12px!important;width:auto}
+html body.os93.org67.v-kaebused .kb47sum.empty74 .tools47{margin:0}
+html body.os93.org67.v-kaebused .kb47sum.empty74~.none74{min-height:48px;box-sizing:border-box;margin:0;padding:10px 18px;overflow:hidden}
+html body.os93.org67.v-kaebused .kb47sum.empty74~.note47{clear:both}
+/* «Valmis 6.01?»: only what is missing; a ready pizzeria shows its four marks */
+html body.os93.org67 .rdy430 .m:has(a.n) em.y{display:none!important}
+html body.os93.org67 .rdy430 li{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:6px 0!important}
+html body.os93.org67 .rdy430 .m{display:flex!important;flex-wrap:wrap;gap:0 14px;width:auto!important}
+html body.os93.org67 .rdy430 .m a.n{min-height:44px!important;padding:0!important;border:0!important;color:#8a5a12!important;width:auto!important}
