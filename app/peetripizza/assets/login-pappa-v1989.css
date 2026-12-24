@@ -1,0 +1,8 @@
+/* Peetri Pizza v19.89 — Pappa Pizza login (the /peetripizza/pappa/ page, and the common page when a Pappa point is chosen):
+ * no green left (owner: on Pappa screens only «+ lisand» may be green). Card shadow and the chosen tile were still greenish. */
+html.pl1848-pappa body .pl-card{box-shadow:0 18px 50px rgba(122,11,20,.10)!important}
+html.pl1848-pappa body .pl-place input:checked+.pl-place-box{background:#fdf1f3!important;border-color:#c8102e!important;box-shadow:0 0 0 3px rgba(200,16,46,.16)!important}
+html.pl1848-pappa body .pl-place-box:hover{background:#fdf7f8}
+html.pl1989-pappa body{background:#fdf5f5}
+html.pl1848-pappa body .pl-brand{color:#fff4f4!important}
+html.pl1848-pappa body.pl-body{color:#22161a}

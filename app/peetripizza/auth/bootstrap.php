@@ -3,6 +3,7 @@ declare(strict_types=1);
 // v17.48: login lasts 14 days, or 2 days without any use (was 12 h / 1 h idle).
 const PP_SESSION_MAX=1209600;
 const PP_SESSION_IDLE=172800;
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91: which site (peetripizza.ee / pappapizza.ee) a pizzeria belongs to
 require_once __DIR__.'/security-v19710.php'; // v19.71: vault, per-account limit, logins, tablets out, clean-up
 function pp_start(): void {
     if (session_status() === PHP_SESSION_ACTIVE) return;
@@ -109,8 +110,8 @@ function pp_upstream_login(int $id,string $password): ?string {
     // v17.5: remember WHY a login failed (wrong password vs. peetripizza.ee unreachable) for a clearer message.
     $GLOBALS['pp_login_fail']='network';
     if(!function_exists('curl_init'))return null;
-    $h=curl_init('https://peetripizza.ee/api/pizzeria-login');
-    curl_setopt_array($h,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>json_encode(['pizzeriaId'=>(string)$id,'password'=>$password]),CURLOPT_HTTPHEADER=>['Accept: application/json','Content-Type: application/json'],CURLOPT_RETURNTRANSFER=>true,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>12,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
+    $h=curl_init(pp19900_site_url($id).'/api/pizzeria-login');
+    curl_setopt_array($h,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>json_encode(['pizzeriaId'=>(string)pp19900_site_id($id),'password'=>$password]),CURLOPT_HTTPHEADER=>['Accept: application/json','Content-Type: application/json'],CURLOPT_RETURNTRANSFER=>true,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>12,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
     $body=curl_exec($h);$status=curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
     if(!$err&&in_array($status,[400,401,403,404,422],true))$GLOBALS['pp_login_fail']='denied';
     if($err||$status!==200||!is_string($body)||strlen($body)>8192)return null;

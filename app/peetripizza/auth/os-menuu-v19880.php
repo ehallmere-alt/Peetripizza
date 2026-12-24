@@ -187,11 +187,13 @@ function pp19900_points_html(array $ids,callable $nameOf,DateTimeZone $tz,int $n
     $r=pp19880_cached('pappa','points','points','/api/pizzeria-list','pp19900_parse_points',$now);$P=$r['d']??[];
     $as=[];foreach($P as $k=>$x)$as[$k]=['n'=>$x['n']];
     foreach($ids as $id)if(pp1848_brand((int)$id)==='pappa'&&($k=pp19880_match([$nameOf((int)$id)],$as,true))!==null)unset($P[(int)$k]);
+    // v19.91: Pappa points are ordinary pizzerias of OS now; here only one OS does not show yet, never a hidden one
+    foreach(pp1847_overrides()['hidden'] as $h)foreach($P as $k=>$x)if((int)$x['id']===(int)$h)unset($P[$k]);
     if($r&&!$P)return '';
     $o='<section class="panel wide pp90" id="pappa90"><header><h2><img class="bl95" src="../assets/brand-pappa-v1895.png" alt="" width="20" height="20">Pappa Pizza <small>'.count($P).'</small></h2></header>';
     if(!$r)return $o.'<p class="empty">Pappa Pizza koduleht ei vastanud. Proovime 5 minuti pärast uuesti.</p></section>';
     $list=pp19880_list('pappa',$now);$t=(new DateTimeImmutable('@'.$now))->setTimezone($tz);
-    $o.='<p class="nt88">Seis kodulehelt pappapizza.ee'.($r['stale']?', '.$e((new DateTimeImmutable('@'.$r['at']))->setTimezone($tz)->format('d.m H:i')):'').'. Tellimused ja käive pole veel ühendatud.</p><ul>';
+    $o.='<p class="nt88">Seis kodulehelt pappapizza.ee'.($r['stale']?', '.$e((new DateTimeImmutable('@'.$r['at']))->setTimezone($tz)->format('d.m H:i')):'').'.</p><ul>';
     foreach($P as $x){[$open,$hr]=pp19900_hours($x['hours'],$t);
         $slug=pp19880_match([$x['n']],$list,false);
         $st=$x['closed']?'<b class="k90">KINNI</b>':($open?'<b class="l90">Lahti</b>':'<b class="s90">Suletud</b>');

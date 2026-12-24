@@ -69,14 +69,14 @@ foreach(['toppings'=>'toppings','products'=>'products'] as $key=>$module){
 // v18.41: what this pizzeria has switched off on the site (missingToppingIds / missingSimpleProductIds),
 // from its own endpoint, the public list as a fallback. Those are shown as Otsas.
 function pp1839_get(string $path,string $token): ?array {
-    $h=curl_init('https://peetripizza.ee/api/'.$path);
+    $h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/'.$path);
     $hd=['Accept: application/json'];if($token!=='')$hd[]='x-session-id: '.$token;
     curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>10,CURLOPT_HTTPHEADER=>$hd,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchenReadOnly/18.41']);
     $b=curl_exec($h);$c=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$e=curl_errno($h);curl_close($h);
     if($e||$c!==200||!is_string($b)||strlen($b)>3000000)return null;$j=json_decode($b,true);return is_array($j)?$j:null;
 }
 $id=(int)$loc['id'];$p=pp1839_get('pizzeria',$token);
-if(!is_array($p)||(int)($p['id']??0)!==$id){$p=null;$all=pp1839_get('pizzeria-list','');if(is_array($all))foreach(pp1839_list($all) as $row)if((int)($row['id']??0)===$id){$p=$row;break;}}
+if(!is_array($p)||(int)($p['id']??0)!==pp19900_site_id($id)){$p=null;$all=pp1839_get('pizzeria-list','');if(is_array($all))foreach(pp1839_list($all) as $row)if((int)($row['id']??0)===pp19900_site_id($id)){$p=$row;break;}}
 $ints=static fn($v)=>is_array($v)?array_map('strval',array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
 $miss=['toppings'=>$ints($p['missingToppingIds']??null),'products'=>$ints($p['missingSimpleProductIds']??null)];
 // v18.84: what OUR kitchen switched off on the site (Tooted «Otsas» → site) stays in the list as Otsas, so it can be switched back on.

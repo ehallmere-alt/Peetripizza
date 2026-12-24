@@ -42,7 +42,7 @@ session_write_close();
 if(!function_exists('curl_init'))
  respond(503,['ok'=>false,'error'=>'curl_unavailable']);
 
-$h=curl_init('https://peetripizza.ee/api/orders');
+$h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/orders');
 curl_setopt_array($h,[
  CURLOPT_RETURNTRANSFER=>true,
  CURLOPT_FOLLOWLOCATION=>false,

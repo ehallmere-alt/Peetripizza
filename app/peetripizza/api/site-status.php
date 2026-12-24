@@ -25,7 +25,7 @@ $dir=dirname(__DIR__).'/private_data';
 if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp176_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 
 function pp176_get(string $path,string $token): ?array {
-    $h=curl_init('https://peetripizza.ee/api/'.$path);
+    $h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/'.$path);
     $headers=['Accept: application/json'];
     if($token!=='')$headers[]='x-session-id: '.$token;
     curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>10,
@@ -59,9 +59,9 @@ function pp176_cache(string $file,int $ttl,callable $fetch): array {
 // 1) This pizzeria: own endpoint first, public list as a fallback.
 $status=pp176_cache($dir.'/site-status-'.$id.'.json',60,static function()use($id,$token):?array{
     $p=$token!==''?pp176_get('pizzeria',$token):null;
-    if(!is_array($p)||(int)($p['id']??0)!==$id){
+    if(!is_array($p)||(int)($p['id']??0)!==pp19900_site_id($id)){
         $all=pp176_get('pizzeria-list',$token);$p=null;
-        if(is_array($all))foreach(pp176_list($all) as $row)if(is_array($row)&&(int)($row['id']??0)===$id){$p=$row;break;}
+        if(is_array($all))foreach(pp176_list($all) as $row)if(is_array($row)&&(int)($row['id']??0)===pp19900_site_id($id)){$p=$row;break;}
     }
     if(!is_array($p))return null;
     $ints=static fn($v)=>is_array($v)?array_values(array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
@@ -90,7 +90,7 @@ function pp1740_collect(mixed $v,array &$out,int $depth=0): void {
     if(!array_is_list($v))foreach($v as $k=>$x)if(is_string($x)&&(is_int($k)||ctype_digit((string)$k))&&(int)$k>0&&preg_match('/\p{L}/u',$x)&&!isset($out[(string)$k]))$out[(string)$k]=function_exists('mb_substr')?mb_substr(trim($x),0,80,'UTF-8'):substr(trim($x),0,80);
     foreach($v as $child)if(is_array($child))pp1740_collect($child,$out,$depth+1);
 }
-$catFile=$dir.'/site-catalog-v1842.json'; // v18.42: new file, so the old catalog without topping names is not used for another hour
+$catFile=pp19910_catalog_file($id); // v19.91: one catalog per site. v18.42: new file, so the old catalog without topping names is not used for another hour
 if(is_file($catFile)){$c=json_decode((string)@file_get_contents($catFile),true);if(is_array($c)&&empty($c['toppings'])&&empty($c['products'])&&time()-(int)($c['_at']??0)>300)@unlink($catFile);}
 $pp19350_fetch=static function()use($token):?array{
     $out=['toppings'=>[],'products'=>[],'_shape'=>[]];$any=false;

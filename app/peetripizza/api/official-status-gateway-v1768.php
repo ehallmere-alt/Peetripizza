@@ -215,7 +215,7 @@ function officialGet68(
     string $token
 ): array {
     $ch=curl_init(
-        'https://peetripizza.ee/api/'.$path
+        pp19900_site_url(pp19910_session_id()).'/api/'.$path
     );
 
     curl_setopt_array($ch,[
@@ -286,7 +286,7 @@ function officialPut68(
         ? 'confirmed'
         : ($action==='cancel'?'cancelled':($action==='complete'?($inDelivery?'inDelivery':'completed'):'ready'));
 
-    $url='https://peetripizza.ee/api/orders/'.
+    $url=pp19900_site_url(pp19910_session_id()).'/api/orders/'.
         rawurlencode($secureId).'/'.$endpoint;
 
     $headers=[
@@ -360,7 +360,7 @@ function officialPut68(
  */
 function officialWoltPromise57(string $secureId,int $cookingTime,string $token): ?string {
     if (!preg_match('/^[A-Za-z0-9_-]{1,256}$/D',$secureId)) return null;
-    $ch=curl_init('https://peetripizza.ee/api/orders/'.rawurlencode($secureId).'/wolt-shipment-promise');
+    $ch=curl_init(pp19900_site_url(pp19910_session_id()).'/api/orders/'.rawurlencode($secureId).'/wolt-shipment-promise');
     curl_setopt_array($ch,[
         CURLOPT_RETURNTRANSFER=>true,
         CURLOPT_POST=>true,
@@ -405,7 +405,7 @@ try {
 
     $officialBranch=officialGet68('pizzeria',$token);
 
-    if ((int)($officialBranch['id']??0)!==$branchId) {
+    if ((int)($officialBranch['id']??0)!==pp19900_site_id($branchId)) {
         respond68(403,[
             'ok'=>false,
             'error'=>'branch_mismatch'

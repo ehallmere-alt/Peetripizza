@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.91.0 — 2026-12-24 (отдельная красная страница входа Pappa Pizza; точки Pappa работают через pappapizza.ee)
+Owner 23.12: «Да хочу» — a separate red kitchen login only for Pappa Pizza. Owner 24.12: Pappa kitchens open their panel on pappapizza.ee, a separate site with its own points, numbers and passwords.
+- New address `/peetripizza/pappa/` (`pappa/index.php` → the same `index.php` with `PP1989_PAPPA_PAGE`): Pappa logo, red panel, Pappa title, tab and home-screen icons, only the Pappa points. A logged-in or remembered tablet goes straight to the kitchen. The common page has the Pappa points too, with the Pappa logo.
+- Every address is now made from the point's own number in our system (`pp19900_site_url()`): login, LIVE, products, Ooteaeg, KINNI, Otsas, order statuses, dough, bonus, «OS loeb ise» and «OS saadab ise» of a Pappa point go to pappapizza.ee with its number there; a Peetri point stays on peetripizza.ee. A password or login of one site never goes to the other one. The Pappa numbers are 900000 + the site's number, so private_data of «2» on both sites never mixes.
+- Every write switch of a Pappa point is OFF, as for any new point. One product switched off for many points in OS (Koduleht → Otsas) skips Pappa: the product numbers there are different. «Kopeeri need lülitid teistele» copies only inside one site.
+- Topping and product names are kept per site (`site-catalog-pappa-v19910.json`). Robinsoni OS shows the Pappa points in Pitseeriad like the others (Lahti / KINNI, hours, Ooteaeg from their site); «Alustamata» is open while a Pappa point has no tablet yet, so they are seen at once. If pappapizza.ee is silent, the page waits for it at most once in 5 minutes.
+- A Pappa point is red in the kitchen and in OS by itself; «Peetri» set by hand in OS changes only the look, not the site.
+- A wrong password on the Pappa page stays red; «Logi välja» of a Pappa point goes back to `/pappa/`; so does «Sessioon aegus». Last green bits on the Pappa login are red/neutral: `assets/login-pappa-v1989.css`.
+- Not checked on the real site yet: the login itself (`pappapizza.ee/api/pizzeria-login`, the same program as Peetri).
+- Tests: api test v19.89.
+
 ## 19.90.0 — 2026-12-24 (Robinsoni OS: точки Pappa Pizza; Koduleht → Menüü ja hinnad)
 Owner 24.12: «Все акции, меню и цены пока бери с сайта», «И давай подключим papa pizza», «Я про админку». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to the sites.
 - Owner 24.12 «Не вижу в админке вообще папа пицц». Cause: Robinsoni OS read the pizzeria list only from peetripizza.ee (49, all Peetri). pappapizza.ee is a separate site with its own list (9) and its OWN numbers (2 = Nõmme there, Saaremaa on peetripizza.ee). Pitseeriad and Koduleht now show the Pappa points from that public list: Lahti / Suletud / KINNI, hours today, Ooteaeg, link to the menu. They are shown by name only and never enter `pp_locations()` / `$ids`, because private_data is kept by number. Orders, login, sales and the site switches of Pappa are NOT connected yet.
@@ -8,6 +19,7 @@ Owner 24.12: «Все акции, меню и цены пока бери с са
 - Source: the public pages a customer opens, `/telli`, `/pizzeria/<slug>` (the JSON `window.initialReactState`), `/kampaania`, `/püsisoodustused` on peetripizza.ee and pappapizza.ee. GET only, no login, no cookies. Kept 24 h / 1 h / 6 h in `private_data/site-menu-v19880/`. A page is asked only when somebody opens this view and the copy is old. No answer: the last copy with its time, the site is left alone for 5 minutes.
 - The site shows only the lowest pizza price on these pages, so prices per size are not shown.
 - Seaded → Andmed: a line for the kept menu (public data). Tests: new api test v19.88; `setup.sh` points pappapizza.ee to the mock too.
+
 ## 19.87.0 — 2026-12-23 (Robinsoni OS Aruanne «супер вау»)
 Owner 23.12: «Aruanne должно быть просто супер вау», picked all 6 from the iPhone mock-up. Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
 - (1) Green hero like Täna: the five periods inside it, «Käive · 25.11–24.12», the sum big, ▲▼ and «enne N €» (only when the period before is comparable, same 60 % rule as Täna 19.83). The separate period bar and the white Käive tile are gone from Aruanne.

@@ -51,7 +51,7 @@ if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1884_reply(503,['ok'=>false,'error'=
 function pp1884_call(string $method,string $path,string $token,?array $body=null): array {
     if(!function_exists('curl_init'))return [0,null,-1];
     if($token==='')return [401,null,0];
-    $h=curl_init('https://peetripizza.ee/api/'.$path);
+    $h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/'.$path);
     $hd=['Accept: application/json','X-Session-Id: '.$token];
     $opt=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>10,
           CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchen/18.84'];
@@ -73,7 +73,7 @@ function pp1884_site(int $id,string $token,bool $fresh=false): ?array {
     $f=dirname(__DIR__).'/private_data/site-control-'.$id.'.json';
     if(!$fresh&&is_file($f)){$c=json_decode((string)@file_get_contents($f),true);if(is_array($c)&&time()-(int)($c['_at']??0)<20)return $c;}
     [$code,$p]=pp1884_call('GET','pizzeria',$token);
-    if($code!==200||!is_array($p)||(int)($p['id']??0)!==$id)return null;
+    if($code!==200||!is_array($p)||(int)($p['id']??0)!==pp19900_site_id($id))return null;
     $s=['closed'=>!empty($p['is_temporarily_closed']),'delivery'=>!empty($p['delivery_available']),
         'toppings'=>pp1884_ints($p['missingToppingIds']??null),'products'=>pp1884_ints($p['missingSimpleProductIds']??null),'_at'=>time()];
     $tmp=$f.'.'.bin2hex(random_bytes(6)).'.tmp';

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /* Peetri Pizza v19.38 (built as 19.36) — owner 17.12: «в админке сделаем включатели и выключатели начинок и товаров (в разных точках продают
  * разный товар, и в тех точках где его нет он не нужен!)».
  * Robinsoni OS → Tooted → «Mida pitseeria müüb» → Muuda: per pizzeria «Müüme / Ei müü» for every topping and product of the
@@ -39,8 +40,8 @@ function pp19360_set(int $id,array $toppings,array $products): bool {
 const PP19360_DRINK='/pepsi|cola|fanta|sprite|7\s*up|mirinda|vesi|water|mahl|juice|jäätee|ice\s*tea|fuze|lipton|red\s*bull|limonaad|neptunas|kali|õlu|beer|\d+[.,]?\d*\s*l\b|0[.,]\d+\s*l|jook|drink/iu';
 
 /** The catalog in three groups for the editor: [title => [id => name]] (names sorted). */
-function pp19360_catalog(): array {
-    $f=dirname(__DIR__).'/private_data/site-catalog-v1842.json';
+function pp19360_catalog(int $id=0): array {
+    $f=pp19910_catalog_file($id); // v19.91: of the pizzeria's own site
     $c=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$c=is_array($c)?$c:[];
     $clean=static function(mixed $m):array{$o=[];if(is_array($m))foreach($m as $k=>$v){$k=(int)$k;$v=is_string($v)?trim($v):'';if($k>0&&$v!==''&&preg_match('/\p{L}/u',$v))$o[$k]=$v;}
         uasort($o,static fn($a,$b)=>strcoll(mb_strtolower($a,'UTF-8'),mb_strtolower($b,'UTF-8')));return $o;};
@@ -62,7 +63,7 @@ function pp19360_list_html(array $ids,callable $nameOf,callable $brandChip): str
 /** The editor for one pizzeria: checkboxes «Müüme», one Salvesta. Not in the 20-second live views, so a half-done form is never swapped. */
 function pp19360_edit_html(int $id,string $name,string $chip,string $csrf,bool $saved,bool $otsasOn,array $siteMissing): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES,'UTF-8');
-    $cat=pp19360_catalog();$off=pp19360_get($id);
+    $cat=pp19360_catalog($id);$off=pp19360_get($id);
     $h='<p class="back22"><a href="?v=kohad#s70'.$id.'">← Pitseeriad</a></p><section class="panel wide sell36e" id="muuk36e"><header><h2>'.$chip.$e($name).' · mida müüme</h2>';
     $h.='<p>Linnuke = müüme. Ilma linnukeseta toodet köök Tootes ei näe.'.($otsasOn?' Ka kodulehel ei saa klient seda tellida (tahvel saadab selle kodulehele).':' Kodulehte see ei muuda: „Otsas kodulehele” on selle pitseeria Seadetes väljas.').'</p></header>';
     if($saved)$h.='<p class="ok36" role="status">✓ Salvestatud. Tahvel näeb seda 10 minuti jooksul (kohe, kui leht uuesti avatakse).</p>';
