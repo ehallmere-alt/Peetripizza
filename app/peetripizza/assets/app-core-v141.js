@@ -239,7 +239,8 @@ function pp178Parse(raw){
  }
  const pack=(text.match(/Pakend\s*:\s*([^;]+)/i)||[])[1]||'';
  const boxLabel={small:'VÄIKE',medium:'KESKMINE',large:'SUUR',family:'PERE'}[size]||null;
- const box=!boxLabel||/^(none|no|ilma|puudub|ei)$/i.test(pack.trim())?null:(/brand|bränd/i.test(pack)?'BRÄNDI '+boxLabel:boxLabel);
+ // v19.92: a kebab roll / pocket / pasta is not a pizza — no pizza box for it (the site sends its size too, so it got «KARBID 1× SUUR»)
+ const box=!boxLabel||(!code&&/kebab\w*\s*-?\s*(rull|tasku)|pasta/i.test(main))||/^(none|no|ilma|puudub|ei)$/i.test(pack.trim())?null:(/brand|bränd/i.test(pack)?'BRÄNDI '+boxLabel:boxLabel);
  return {name,code,codeTitle,mods,extras,size,box,badge,gf};
 }
 const PP178_BOX_ORDER=['VÄIKE','KESKMINE','SUUR','PERE','BRÄNDI VÄIKE','BRÄNDI KESKMINE','BRÄNDI SUUR','BRÄNDI PERE'];
@@ -270,8 +271,12 @@ window.PPOrderInfo={parse:pp178Parse,boxes:pp178BoxCounts,boxOrder:PP178_BOX_ORD
 function kitchenProductLabel(raw){
  const {name,code,codeTitle,mods,extras,badge,gf}=pp178Parse(raw);
  const food=code?null:pp1876Food(raw);
- if(food)return `<strong class="pp94-pizza"><span class="pp1876-code" data-food="${food.code}"${food.title?'':' data-one="1"'}><b>${escapeHtml(food.code)}</b>${food.title?`<small>${escapeHtml(food.title)}</small>`:''}</span> <span class="pp177-name">${escapeHtml(food.name)}</span></strong>`;
- return `<strong class="pp94-pizza">${code?`<span class="pp119-code pp177-code${badge?' pp1755-fit':''}${gf?' pp1846-gf':''}${gf&&badge?' pp19250-gfcode':''}" data-size="${code[0]}" data-dough="${gf?'G':code.slice(-1)}" title="${escapeHtml(codeTitle+' põhi')}"><b>${gf&&badge?escapeHtml(code):escapeHtml(badge||code)}</b><small>${escapeHtml(codeTitle)}</small>${gf&&badge?'<i class="pp19250-gf">GLUTEENIVABA</i>':''}</span> `:''}<span class="pp177-name">${escapeHtml(name)}</span></strong>${mods.length?`<span class="pp94-specs pp177-mods">${mods.map(([t,k])=>`<em class="pp177-mod pp177-mod-${k}">${escapeHtml(t)}</em>`).join('')}</span>`:''}${extras.length?`<span class="pp94-extras pp177-extras"><b>+ LISA</b>${extras.map(x=>`<em>${escapeHtml(x)}</em>`).join('')}</span>`:''}`;
+ // v19.92: kebab / pasta keep their changes on the screen too («− tomat», «+ juust», «⇄ kaste»): before only the ticket had them.
+ // Their dough is not a choice, so «õhuke põhi» is not shown.
+ const own=food?mods.filter(([t])=>!/ põhi$/i.test(t)):mods;
+ const changes=`${own.length?`<span class="pp94-specs pp177-mods">${own.map(([t,k])=>`<em class="pp177-mod pp177-mod-${k}">${escapeHtml(t)}</em>`).join('')}</span>`:''}${extras.length?`<span class="pp94-extras pp177-extras"><b>+ LISA</b>${extras.map(x=>`<em>${escapeHtml(x)}</em>`).join('')}</span>`:''}`;
+ if(food)return `<strong class="pp94-pizza"><span class="pp1876-code" data-food="${food.code}"${food.title?'':' data-one="1"'}><b>${escapeHtml(food.code)}</b>${food.title?`<small>${escapeHtml(food.title)}</small>`:''}</span> <span class="pp177-name">${escapeHtml(food.name)}</span></strong>${changes}`;
+ return `<strong class="pp94-pizza">${code?`<span class="pp119-code pp177-code${badge?' pp1755-fit':''}${gf?' pp1846-gf':''}${gf&&badge?' pp19250-gfcode':''}" data-size="${code[0]}" data-dough="${gf?'G':code.slice(-1)}" title="${escapeHtml(codeTitle+' põhi')}"><b>${gf&&badge?escapeHtml(code):escapeHtml(badge||code)}</b><small>${escapeHtml(codeTitle)}</small>${gf&&badge?'<i class="pp19250-gf">GLUTEENIVABA</i>':''}</span> `:''}<span class="pp177-name">${escapeHtml(name)}</span></strong>${changes}`;
 }
 // v17.7: which pizza boxes this order needs (from pizza size + "Pakend" in the order).
 function pp177Boxes(o,items){

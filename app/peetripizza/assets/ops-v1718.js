@@ -63,7 +63,7 @@
  let hintSnooze=0;
  const hint=document.createElement('div');hint.id='pp1718-wait-hint';hint.hidden=true;hint.setAttribute('role','status');
  hint.innerHTML='<span id="pp1718-wait-text"></span><button type="button" id="pp1718-wait-yes"></button><button type="button" id="pp1718-wait-no" aria-label="Mitte praegu">✕</button>';
- function place(){const s=waitSel();const box=s&&(s.closest('.pp158-wait')||s.parentElement);if(box&&hint.parentElement!==box){box.style.position=box.style.position||'relative';box.appendChild(hint);}return box;}
+ function place(){const s=waitSel();const box=s&&(s.closest('.pp158-wait')||s.parentElement);if(box&&document.documentElement.classList.contains('pp-k6')){const pg=$('ordersPage');if(pg){if(hint.parentElement!==pg)pg.prepend(hint);return box;}} /* 19.92: own row above the orders, not over them */ if(box&&hint.parentElement!==box){box.style.position=box.style.position||'relative';box.appendChild(hint);}return box;}
  function suggestion(n,current){if(n>=10&&current<40)return 40;if(n>=6&&current<30)return 30;return 0;}
  function waitTick(){
   const s=waitSel();const box=place();if(!s||!box)return 0;

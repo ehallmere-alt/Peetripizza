@@ -14,7 +14,7 @@
    const name=m.closest('.product-line')?.querySelector('.pp177-name');if(!name)continue;
    const t=[m.querySelector('small')?.textContent,m.querySelector('b')?.textContent].map(v=>String(v||'').trim()).filter(Boolean).join(' ').toLocaleUpperCase('et-EE');
    if(!t)continue;
-   if(!byName.has(name))byName.set(name,[]);byName.get(name).push('⇄ '+t);
+   if(!byName.has(name))byName.set(name,[]);byName.get(name).push('⇄\u00a0'+t.replace(/ /g,'\u00a0')); // 19.92: one swap never breaks in two lines
    if(!m.classList.contains('pp19780-moved'))m.classList.add('pp19780-moved');
   }
   for(const [name,list] of byName){const v=list.join('   ');if(name.dataset.pp19780Swap!==v)name.dataset.pp19780Swap=v;}

@@ -52,6 +52,7 @@
 - `assets/kitchen-release-v166.css` и `app-v1767.css` огромные, тысячи `!important`. Не трогать, перекрывать новым файлом с усиленным селектором (`html body #ordersPage#ordersPage …`).
 - `live-status-v155.js` ловит клики в document capture со `stopImmediatePropagation`: свои обработчики ставить на `window` в capture.
 - Карточка заказа: `assets/app-core-v141.js` `card()`. Чек: только `assets/print-v169.js` `html()` (его берут Chrome, print hub и Windows-агент).
+- Дизайн-пакет 19.92 (`kitchen-v19920.css/.js`): каждый пункт включён своим словом в классе `<html>` (`pp-k2` ниже карточки, `pp-k3` Valmistamisel в две колонки от 1280 px, `pp-k4` низ карточки, `pp-k5` готовая карточка, `pp-k6` шапка и подсказка Ooteaeg). Владелец просит убрать пункт — удалить слово в `dashboard.php`, остальное не трогать.
 - `settle-v1873.js` — первый скрипт в head, собирает слои-декораторы в один кадр. Не добавлять пульсации и мигания.
 - Valmis-копии (`ops-v1711`, `#pp1711-pickup`) — единственное место, где видны готовые заказы. Любое скрытие CSS проверять на них.
 - Не трогать ops-v1714 / ops-v1719: они шлют данные в kitchen-analytics, без них пустая Statistika.
