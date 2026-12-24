@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.13.0 — 2026-12-24 (Robinsoni OS: пакет 11 — короткие отчёты, вопрос кухне одной кнопкой)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites or to the customer.
+- Aruanne → Veel aruandeid: one line per report with its main number, a tap opens it (phone page 10 500 → 2 900 px on the example data).
+- Bad and latest ratings are one short list. «Saada kööki» on a bad rating makes a normal kitchen task: order number, day, low marks; no name, no comment.
+- Pitsad pitseeriate kaupa: table with the share of every pizza; coloured where a pizzeria sells clearly more or less of it.
+- Tainas: pizzas per tub are a line inside «Kes kui palju tellis», the separate block is gone.
+- Kaebus: a new complaint opens with the apology in the customer's language (still sent only by a tap); «Küsi köögilt» sends order and category to the pizzeria.
+- New: `auth/os-read-v201300.php`, `assets/os-read-v201300.css` (last OS layer). Test: `tests/api/v201300.py`.
+
 ## 20.11.0 — 2026-12-24 (Robinsoni OS: пакет 10 — верные группы товаров, конец месяца, итоги года)
 Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed; nothing is stored or sent.
 - Fixed: Mirinda and 7 UP were counted as pizzas in Tooted, Retseptid and the lists; the pizza Bolognese was also counted as pasta; «Fantaasia» of Pappa was taken for a Fanta. What is a pizza is now decided by the menu of the website.
