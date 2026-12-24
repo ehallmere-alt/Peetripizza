@@ -57,3 +57,25 @@ html body.os93 .fe88{margin:18px 0 0;font-size:14px;color:#3d4f45}
  html body.os93 .pf88 select{flex:1}
  html body.os93 .it88{grid-template-columns:minmax(0,1fr)}
 }
+
+/* 19.90 Pappa Pizza points (its own site) in Pitseeriad and Koduleht */
+html body.os93 .pp90{margin-bottom:14px}
+html body.os93 .pp90 header h2{display:flex;align-items:center;gap:8px;margin:0}
+html body.os93 .pp90 header h2 small{font-size:14px;font-weight:600;color:#5d6e64}
+html body.os93 .pp90 .nt88{margin:4px 0 0;color:#5d6e64;font-size:14px;line-height:1.4}
+html body.os93 .pp90 ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #e4ebe6}
+html body.os93 .pp90 li{display:grid;grid-template-columns:minmax(0,1fr) 170px 70px 76px;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #eef2ee;font-size:15px}
+html body.os93 .pp90 li:last-child{border-bottom:0}
+html body.os93 .pp90 .n90 b{font-weight:750;color:#13241b}
+html body.os93 .pp90 li small{margin-left:8px;font-size:13px;font-weight:500;color:#5d6e64}
+html body.os93 .pp90 .l90{color:#13241b;font-weight:800}
+html body.os93 .pp90 .k90{color:#b42318;font-weight:800}
+html body.os93 .pp90 .s90{color:#5d6e64;font-weight:700}
+html body.os93 .pp90 .w90{font-variant-numeric:tabular-nums;font-weight:700;color:#13241b}
+html body.os93 .pp90 li a{display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;color:#13241b;font-weight:700}
+@media (max-width:760px){
+ html body.os93 .pp90 li{grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px;padding:8px 0}
+ html body.os93 .pp90 .n90{grid-column:1/-1}
+ html body.os93 .pp90 .n90 small{display:none}
+ html body.os93 .pp90 .st90 small{margin-left:6px}
+}

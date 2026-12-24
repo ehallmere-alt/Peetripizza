@@ -69,7 +69,7 @@ check('Koduleht: one row per pizzeria, all Lahti',all('Lahti' in row(h,i) for i 
 check('who sends: Kose/Kolde «OS saadab ise», Pappa «parool puudub»','OS saadab ise' in row(h,65) and 'OS saadab ise' in row(h,47) and 'OS: parool puudub' in row(h,61),[row(h,i)[-300:] for i in (65,47,61)])
 check('v19.88: Juhtimine | Menüü ja hinnad on top','href="?v=koduleht" aria-current="page">Juhtimine' in h and 'osa=menuu' in h)
 check('forms: KINNI for many with «Kinnitan» required, Otsas with the catalog','name="sure" value="1" required' in h and 'value="t:3">Jalapeño' in h and 'value="p:12">Pepsi 0,5l' in h)
-check('the CSS layer is linked','os-koduleht-v19860.css?v=19.88.0' in h)
+check('the CSS layer is linked','os-koduleht-v19860.css?v=19.90.0' in h)
 
 # 2. one pizzeria from Pitseeriad, no tablet: the server sends it at once
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r70','id':'65','what':'close30','back':'kohad'})

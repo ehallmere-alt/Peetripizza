@@ -119,6 +119,7 @@ function pp19860_page(array $c): string {
         if($s)$msg.=' '.$s.' jäi vahele (lüliti väljas).';
         $o.='<p class="msg86'.($n&&!$s?' ok':'').'" role="status">'.$e(trim($msg)).'</p>';}
 
+    if($boss)$o.=pp19900_points_html($ids,$nameOf,$tz,$now); // v19.90: Pappa Pizza has its own site and numbers
     // 1. every pizzeria
     $cnt=['open'=>0,'closed'=>0];$list='';
     foreach($ids as $id){

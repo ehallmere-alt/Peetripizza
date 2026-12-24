@@ -28,10 +28,10 @@ if(is_file(__DIR__.'/gw-v19720.json')){
 }
 // 19.88: public pages of peetripizza.ee and (under /pappa) pappapizza.ee, only while tests/api/v19880.py runs. Files menu88/<brand>-<page>.html;
 // every hit goes to menu88/hits.log (method, path, cookie, session header). mode «menu88-down» = 503 for both.
-if(is_dir(__DIR__.'/menu88')&&preg_match('~^(/pappa)?/(telli|kampaania|p%C3%BCsisoodustused|pizzeria/([a-z0-9-]+))$~',$path,$mm)){
+if(is_dir(__DIR__.'/menu88')&&preg_match('~^(/pappa)?/(telli|kampaania|p%C3%BCsisoodustused|pizzeria/([a-z0-9-]+))$~',$path,$mm)||(is_dir(__DIR__.'/menu88')&&preg_match('~^(/pappa)/(api/pizzeria-list)$~',$path,$mm))){
     file_put_contents(__DIR__.'/menu88/hits.log',$_SERVER['REQUEST_METHOD'].' '.$path.' cookie='.($_SERVER['HTTP_COOKIE']??'').' sid='.($_SERVER['HTTP_X_SESSION_ID']??'')."\n",FILE_APPEND|LOCK_EX);
     if($mode==='menu88-down'){http_response_code(503);echo 'down';exit;}
-    $f=__DIR__.'/menu88/'.($mm[1]!==''?'pappa':'peetri').'-'.($mm[3]??($mm[2]==='telli'?'telli':($mm[2]==='kampaania'?'kampaania':'pysi'))).'.html';
+    $f=__DIR__.'/menu88/'.($mm[1]!==''?'pappa':'peetri').'-'.($mm[3]??($mm[2]==='telli'?'telli':($mm[2]==='api/pizzeria-list'?'points':($mm[2]==='kampaania'?'kampaania':'pysi')))).'.html';
     if(!is_file($f)){http_response_code(404);echo 'no';exit;}
     header('Content-Type: text/html; charset=utf-8');readfile($f);exit;
 }

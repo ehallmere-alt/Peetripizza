@@ -56,11 +56,23 @@ for b in ('peetri','pappa'):
     put(b+'-kampaania',text('Kampaania!','<p>Dipikastmete hind kodulehel on 0,89&euro;<br><img src="x.png"></p>'))
     put(b+'-pysi',text('Püsisoodustused','<h3>Palju õnne</h3><h3>sünnipäevaks!</h3><p>Neljas pizza tasuta</p>'))
 
+allday=[{'days':[1,2,3,4,5,6,7],'mode':'range','fromHour':0,'toHour':24}]
+def pt(i,n,t,closed=False,wait=30,hours=allday):return {'id':i,'name':n,'region':{'name':t},'is_temporarily_closed':closed,'wait_time_minutes':wait,'opening_hours':hours}
+put('pappa-points',json.dumps([pt(2,'Mere pst','Tallinn'),pt(3,'Riia 7','Tartu'),pt(4,'Riia 71','Tartu',True,15),pt(47,'Randvere <b>','Randvere',False,20,[{'days':[1,2,3,4,5,6,7],'mode':'closed'}])]))
+
 o={};c,h=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 c,h=req(o,'os/?v=koduleht')
-check('Juhtimine: 200, link to the menu, the public pages are not asked',c==200 and not bad(h) and 'osa=menuu' in h and hits()==[],hits())
+check('Juhtimine: 200, link to the menu, only the Pappa list is asked',c==200 and not bad(h) and 'osa=menuu' in h and sorted(x.split()[1] for x in hits())==['/pappa/api/pizzeria-list','/pappa/telli'],hits())
+b=h[h.find('id="pappa90"'):];b=b[:b.find('</section>')]
+check('Pappa points by name: Lahti, KINNI, Suletud, Ooteaeg, link to the menu','Mere pst' in b and b.count('Lahti')==1 and b.count('KINNI')==1 and b.count('Suletud')==1 and '15 min' in b and 'br=pappa&amp;p=mere-pst' in b and 'Randvere &lt;b&gt;' in b,b)
+check('… «Riia 7» is already ours, so not twice','>Riia 7<' not in b and 'Pappa Pizza <small>3' in b,b)
+c,h=req(o,'os/?v=kohad')
+check('Pitseeriad shows them too, and Pappa number 47 never becomes our 47 (Kolde)',c==200 and not bad(h) and 'id="pappa90"' in h and h.count('id="k47"')==1 and 'Randvere' not in h[h.find('id="k47"'):][:800] and 'id="k2"' not in h)
+ids=[x['id'] for x in json.load(open(C+'/pappa-points.json'))['d']]
+check('Pappa numbers are kept in their own range',ids==[900002,900003,900004,900047],ids)
+open(M+'/hits.log','w').close()
 c,h=req(o,'os/?v=koduleht&osa=menuu&br=peetri&p=kolde-selver')
-check('menu: 200, no PHP warnings, own CSS',c==200 and not bad(h) and 'os-menuu-v19880.css?v=19.88.0' in h,h[:300])
+check('menu: 200, no PHP warnings, own CSS',c==200 and not bad(h) and 'os-menuu-v19880.css?v=19.90.0' in h,h[:300])
 check('pizza: name, toppings, label, «alates» price','<b>Mafioso</b><span class="lb88">Popp</span><p>Juust, Peekon</p>' in h and 'alates</small> 6,50 €' in h)
 check('Pool ja pool, Oma Pizza said in words','Kaks pitsat' in h and 'Juust, 4 lisandit kliendi valikul' in h)
 check('groups in the order of the site: Kebab, then Joogid',0<h.find('Kebab <small>')<h.find('Joogid <small>') and '8,50 €' in h and '−10%' in h and '2,50 €' in h)
@@ -113,7 +125,7 @@ c,h=req(o,'os/?v=pitseeriad');T=csrf(h)
 c,_=req(o,'os/',{'csrf':T,'action':'mgr-add','name':'Mari','password':'juhataja-pass-1','mgr_ids[]':['65']})
 m={};c,h=req(m,'os/');req(m,'os/',{'csrf':csrf(h),'action':'owner-login','password':'juhataja-pass-1'})
 c,h=req(m,'os/?v=koduleht&osa=menuu&br=pappa&p=kolde-selver')
-check('Juhataja: his Kose, no Pappa, no other pizzeria',c==200 and not bad(h) and 'Kose eri' in h and 'class="br88"' not in h and 'Kolde Selver' not in h,h[h.find('menuu88'):][:500])
+check('Juhataja: his Kose, no Pappa, no other pizzeria',c==200 and not bad(h) and 'Kose eri' in h and 'class="br88"' not in h and 'pappa90' not in h and 'Kolde Selver' not in h,h[h.find('menuu88'):][:500])
 shutil.rmtree(M)
 print('%d/%d passed'%(sum(res),len(res)))
 sys.exit(0 if all(res) else 1)

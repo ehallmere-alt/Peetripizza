@@ -1,12 +1,13 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v19.88 — Robinsoni OS → Pitseeriad → Koduleht → «Menüü ja hinnad»
+ * Peetri Pizza v19.90 — Robinsoni OS → Pitseeriad → Koduleht → «Menüü ja hinnad»
  * (owner 24.12 «Все акции, меню и цены пока бери с сайта», «давай подключим papa pizza», «Я про админку»).
  *
  * READ ONLY. The server opens the same public pages a customer opens, without a login and without keeping cookies:
  *   /telli                 — the list of pizzerias (name → page address)          kept 24 h
  *   /pizzeria/<slug>       — menu, prices and kombos of that one pizzeria         kept 1 h
+ *   /api/pizzeria-list    — Pappa Pizza only: open / KINNI, Ooteaeg, hours        kept 5 min
  *   /kampaania, /püsisoodustused — the text of the campaign and the discounts     kept 6 h
  * on peetripizza.ee and pappapizza.ee (the same platform, two brands). Nothing is ever sent, no cart is touched.
  * The menu itself is the JSON «window.initialReactState» inside the pizzeria page; what we do not know is left out.
@@ -14,8 +15,9 @@ declare(strict_types=1);
  * Live shops: a page is asked only when somebody looks at it and our copy is old. When a site does not answer, it is left
  * alone for 5 minutes and the last good copy is shown with its time. No customer data anywhere.
  */
+require_once __DIR__.'/site-ids-v19900.php';
 const PP19880_SITES=['peetri'=>'https://peetripizza.ee','pappa'=>'https://pappapizza.ee'];
-const PP19880_TTL=['list'=>86400,'menu'=>3600,'offers'=>21600];
+const PP19880_TTL=['points'=>300,'list'=>86400,'menu'=>3600,'offers'=>21600];
 const PP19880_DOWN=300;        // a site that did not answer is not asked again for this many seconds
 const PP19880_KEEP=30*86400;   // a copy nobody refreshed is deleted after this
 
@@ -36,7 +38,7 @@ function pp19880_get(string $brand,string $path,?bool &$gone=null): ?string {
     $gone=false;if(!function_exists('curl_init')||!isset(PP19880_SITES[$brand]))return null;
     $h=curl_init(PP19880_SITES[$brand].$path);
     curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>7,CURLOPT_ENCODING=>'',
-        CURLOPT_HTTPHEADER=>['Accept: text/html','Accept-Language: et'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'RobinsoniOS/19.88 (read only)']);
+        CURLOPT_HTTPHEADER=>['Accept: text/html, application/json','Accept-Language: et'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'RobinsoniOS/19.90 (read only)']);
     $b=curl_exec($h);$c=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
     if(!$err&&($c===404||$c===410||($c>=300&&$c<400))){$gone=true;return null;}
     return !$err&&$c===200&&is_string($b)&&strlen($b)<4000000?$b:null;
@@ -153,6 +155,49 @@ function pp19880_match(array $names,array $list,bool $loose): ?string {
         foreach($list as $slug=>$r){$x=$k($r['n']);if(preg_match('/'.preg_quote($n,'/').'(?!\d)/u',$x)||preg_match('/'.preg_quote($x,'/').'(?!\d)/u',$n))return (string)$slug;}
     }
     return null;
+}
+
+/* ---------------- Pappa Pizza points (owner 24.12 «Не вижу в админке вообще папа пицц») ---------------- */
+/*
+ * pappapizza.ee is a separate site with its OWN pizzeria numbers: 2 is Nõmme there and Saaremaa on peetripizza.ee. Everything
+ * in private_data/ is kept by number, so a Pappa number must NEVER get into pp_locations() / $ids as it is. Here the points
+ * are only shown, from the public list, by name.
+ */
+/** /api/pizzeria-list → [['id' (ours),'n','r','closed','wait','hours'],…] */
+function pp19900_parse_points(string $raw): ?array {
+    $j=json_decode($raw,true);if(is_array($j['data']??null))$j=$j['data'];if(!is_array($j))return null;$o=[];
+    foreach(array_slice($j,0,200) as $r){
+        if(!is_array($r)||($n=pp19880_txt($r['name']??null,100))===''||(int)($r['id']??0)<1)continue;
+        $o[]=['id'=>pp19900_our_id('pappa',(int)$r['id']),'n'=>$n,'r'=>pp19880_txt($r['region']['name']??null,60),'closed'=>!empty($r['is_temporarily_closed']),
+            'wait'=>isset($r['wait_time_minutes'])?(int)$r['wait_time_minutes']:null,'hours'=>is_array($r['opening_hours']??null)?$r['opening_hours']:[]];
+    }
+    return $o?:null;
+}
+/** Today by the clock: [open now, «11–22» | «suletud» | «»] */
+function pp19900_hours(array $hours,DateTimeImmutable $t): array {
+    $d=(int)$t->format('N');$h=(int)$t->format('G')+(int)$t->format('i')/60;
+    foreach($hours as $x){if(!is_array($x)||!in_array($d,array_map('intval',(array)($x['days']??[])),true))continue;
+        if(($x['mode']??'')!=='range')return [false,'suletud'];
+        $a=(float)($x['fromHour']??0);$b=(float)($x['toHour']??0);return [$h>=$a&&$h<$b,(int)$a.'–'.(int)$b];}
+    return [false,''];
+}
+/** The Pappa points that are not in Robinsoni OS as pizzerias yet (owner only). */
+function pp19900_points_html(array $ids,callable $nameOf,DateTimeZone $tz,int $now): string {
+    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES,'UTF-8');
+    $r=pp19880_cached('pappa','points','points','/api/pizzeria-list','pp19900_parse_points',$now);$P=$r['d']??[];
+    $as=[];foreach($P as $k=>$x)$as[$k]=['n'=>$x['n']];
+    foreach($ids as $id)if(pp1848_brand((int)$id)==='pappa'&&($k=pp19880_match([$nameOf((int)$id)],$as,true))!==null)unset($P[(int)$k]);
+    if($r&&!$P)return '';
+    $o='<section class="panel wide pp90" id="pappa90"><header><h2><img class="bl95" src="../assets/brand-pappa-v1895.png" alt="" width="20" height="20">Pappa Pizza <small>'.count($P).'</small></h2></header>';
+    if(!$r)return $o.'<p class="empty">Pappa Pizza koduleht ei vastanud. Proovime 5 minuti pärast uuesti.</p></section>';
+    $list=pp19880_list('pappa',$now);$t=(new DateTimeImmutable('@'.$now))->setTimezone($tz);
+    $o.='<p class="nt88">Seis kodulehelt pappapizza.ee'.($r['stale']?', '.$e((new DateTimeImmutable('@'.$r['at']))->setTimezone($tz)->format('d.m H:i')):'').'. Tellimused ja käive pole veel ühendatud.</p><ul>';
+    foreach($P as $x){[$open,$hr]=pp19900_hours($x['hours'],$t);
+        $slug=pp19880_match([$x['n']],$list,false);
+        $st=$x['closed']?'<b class="k90">KINNI</b>':($open?'<b class="l90">Lahti</b>':'<b class="s90">Suletud</b>');
+        $o.='<li><span class="n90"><b>'.$e($x['n']).'</b>'.($x['r']!==''&&!str_contains($x['n'],$x['r'])?'<small>'.$e($x['r']).'</small>':'').'</span><span class="st90">'.$st.($hr!==''&&$hr!=='suletud'?'<small>täna '.$e($hr).'</small>':'').'</span>'
+            .'<span class="w90">'.($x['wait']!==null?$x['wait'].' min':'—').'</span>'.($slug!==null?'<a href="?v=koduleht&amp;osa=menuu&amp;br=pappa&amp;p='.$e($slug).'">Menüü</a>':'<span></span>').'</li>';}
+    return $o.'</ul></section>';
 }
 
 /* ---------------- the page ---------------- */
