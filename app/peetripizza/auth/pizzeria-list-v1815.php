@@ -8,36 +8,27 @@ declare(strict_types=1);
  * configured on the server (peetri_locations.php) are shown — exactly as before.
  * Reading only. The password is still checked by peetripizza.ee itself (pizzeria-login), per pizzeria.
  */
-function pp1815_fetch_list(): ?array {
-    if(!function_exists('curl_init'))return null;
-    $h=curl_init('https://peetripizza.ee/api/pizzeria-list');
-    curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>5,
-        CURLOPT_HTTPHEADER=>['Accept: application/json'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchenReadOnly/18.15']);
-    $body=curl_exec($h);$code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
-    if($err||$code!==200||!is_string($body)||strlen($body)>2000000)return null;
-    $j=json_decode($body,true);
-    if(!is_array($j))return null;
-    if(isset($j['data'])&&is_array($j['data']))$j=$j['data'];
+function pp1815_fetch_list(string $brand='peetri'): ?array {
     $out=[];
-    foreach($j as $row){
-        if(!is_array($row))continue;
-        $id=filter_var($row['id']??null,FILTER_VALIDATE_INT);
+    foreach(pp19910_list($brand)??[] as $row){ // ids are ours (v19.91)
         $name=is_string($row['name']??null)?trim(preg_replace('/\s+/u',' ',$row['name'])??''):'';
-        if(!$id||$id<1||$name===''||strlen($name)>=100)continue;
+        if($name===''||strlen($name)>=100)continue;
         $region=is_array($row['region']??null)&&is_string($row['region']['name']??null)?trim($row['region']['name']):'';
-        $out[]=['id'=>$id,'name'=>$name,'region'=>strlen($region)<60?$region:''];
+        $out[]=['id'=>$row['id'],'name'=>$name,'region'=>strlen($region)<60?$region:''];
     }
     return count($out)>0?$out:null;
 }
-function pp1815_upstream_list(): array {
+/** v19.91: both sites, every pizzeria with our id (Pappa Pizza numbers in their own range, auth/site-ids-v19900.php). */
+function pp1815_upstream_list(): array {return array_merge(pp19910_site_list('peetri'),pp19910_site_list('pappa'));}
+function pp19910_site_list(string $brand): array {
     $dir=dirname(__DIR__).'/private_data';
-    $file=$dir.'/pizzeria-list.json';
+    $file=$dir.($brand==='pappa'?'/pizzeria-list-pappa.json':'/pizzeria-list.json');
     $old=null;
     if(is_file($file)){
         $old=json_decode((string)@file_get_contents($file),true);
         if(is_array($old)&&is_array($old['items']??null)&&time()-(int)($old['at']??0)<21600)return $old['items'];
     }
-    $new=pp1815_fetch_list();
+    $new=pp1815_fetch_list($brand);
     if($new!==null){
         if(is_dir($dir)||@mkdir($dir,0700,true)){
             $tmp=$file.'.'.bin2hex(random_bytes(6)).'.tmp';
@@ -51,6 +42,8 @@ function pp1815_upstream_list(): array {
         @file_put_contents($file,json_encode($old,JSON_UNESCAPED_UNICODE));
         return $old['items'];
     }
+    // v19.91: Pappa never read yet and its site is silent: the login page must not wait for it on every load
+    if($brand==='pappa'&&(is_dir($dir)||@mkdir($dir,0700,true))){@file_put_contents($file,json_encode(['at'=>time()-21600+300,'items'=>[]]));@chmod($file,0600);}
     return [];
 }
 /** Configured locations first (their names stay as set on the server), then every other pizzeria by name. */

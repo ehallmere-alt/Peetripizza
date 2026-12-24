@@ -76,7 +76,7 @@ function pp1941_dough_poll(array $ids): void {
     if(!$lock||!flock($lock,LOCK_EX|LOCK_NB)){if($lock)fclose($lock);return;}
     $mh=curl_multi_init();$hs=[];
     foreach(array_slice($due,0,30,true) as $id=>$t){
-        $h=curl_init('https://peetripizza.ee/api/internal-orders/todays-orders');
+        $h=curl_init(pp19900_site_url((int)$id).'/api/internal-orders/todays-orders');
         curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>8,
             CURLOPT_HTTPHEADER=>['Accept: application/json','x-session-id: '.$t],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,
             CURLOPT_MAXREDIRS=>0,CURLOPT_USERAGENT=>'RobinsoniOSReadOnly/1.0']);

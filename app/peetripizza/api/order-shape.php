@@ -46,7 +46,7 @@ function shape(array $order):array{
  }
  return $out;
 }
-$h=curl_init('https://peetripizza.ee/api/orders');
+$h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/orders');
 curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>12,CURLOPT_HTTPHEADER=>['Accept: application/json','x-session-id: '.$token],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchenReadOnly/1.0']);
 $body=curl_exec($h);$code=curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
 if($err||$code!==200||!is_string($body)||strlen($body)>4000000){http_response_code(502);echo '{"ok":false,"error":"upstream_unavailable"}';exit;}

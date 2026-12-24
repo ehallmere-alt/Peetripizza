@@ -51,10 +51,10 @@ function pp1843_set_switch(int $loc,string $what,bool $on): bool {
     }
 }
 
-/** One HTTPS call to peetripizza.ee. Returns [httpCode, decodedJson|null, curlErrorNo]. */
-function pp1843_call(string $method,string $path,array $headers=[],?array $body=null): array {
+/** One HTTPS call to the pizzeria's own site ($id = our id, default: the logged-in kitchen). Returns [httpCode, decodedJson|null, curlErrorNo]. */
+function pp1843_call(string $method,string $path,array $headers=[],?array $body=null,?int $id=null): array {
     if(!function_exists('curl_init'))return [0,null,-1];
-    $h=curl_init('https://peetripizza.ee'.$path);
+    $h=curl_init(pp19900_site_url($id??pp19910_session_id()).$path);
     $hd=array_merge(['Accept: application/json'],$headers);
     $opt=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>12,
           CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchen/18.45'];
@@ -81,7 +81,7 @@ function pp1843_site_message(?array $j): string {
 
 /** Bonus login with the pizzeria's password (same as the panel). Returns the bonus session id or null. */
 function pp1843_bonus_login(int $id,string $password): ?string {
-    [$code,$j]=pp1843_call('POST','/api/bonus/login',[],['id'=>$id,'password'=>$password]);
+    [$code,$j]=pp1843_call('POST','/api/bonus/login',[],['id'=>pp19900_site_id($id),'password'=>$password],$id);
     $sid=is_array($j)?($j['sessionId']??null):null;
     return $code===200&&is_string($sid)&&strlen($sid)>=8&&strlen($sid)<=512?$sid:null;
 }

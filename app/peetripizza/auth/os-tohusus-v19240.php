@@ -195,16 +195,16 @@ function pp19240_reopen(int $id,string $token,?int $nowMs=null): string {
         if($nowMs-(int)($st['try']??0)<300000){$done($st);return 'later';}
         $st['try']=$nowMs;
         if($token===''){$st['res']='kitchen_session_required';$done($st);return 'kitchen_session_required';}
-        $call=static function(string $m,?array $body)use($token):array{
+        $call=static function(string $m,?array $body)use($token,$id):array{
             if(!function_exists('curl_init'))return [0,null,-1];
-            $c=curl_init('https://peetripizza.ee/api/pizzeria');$hd=['Accept: application/json','X-Session-Id: '.$token];
+            $c=curl_init(pp19900_site_url($id).'/api/pizzeria');$hd=['Accept: application/json','X-Session-Id: '.$token];
             $opt=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>10,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchen/19.24'];
             if($m!=='GET'){$opt[CURLOPT_CUSTOMREQUEST]=$m;$hd[]='Content-Type: application/json';$opt[CURLOPT_POSTFIELDS]=json_encode($body);}
             $opt[CURLOPT_HTTPHEADER]=$hd;curl_setopt_array($c,$opt);
             $raw=curl_exec($c);$code=(int)curl_getinfo($c,CURLINFO_RESPONSE_CODE);$err=curl_errno($c);curl_close($c);
             $j=(!$err&&is_string($raw)&&$raw!==''&&strlen($raw)<3000000)?json_decode($raw,true):null;return [$code,is_array($j)?$j:null,$err];};
         [$code,$p]=$call('GET',null);
-        if($code!==200||!is_array($p)||(int)($p['id']??0)!==$id){$st['res']=$code===401?'kitchen_session_required':'site_unavailable';$done($st);return $st['res'];}
+        if($code!==200||!is_array($p)||(int)($p['id']??0)!==pp19900_site_id($id)){$st['res']=$code===401?'kitchen_session_required':'site_unavailable';$done($st);return $st['res'];}
         if(empty($p['is_temporarily_closed'])){$st['res']='already_open';$done($st);return 'already_open';}
         [$c2,,$e2]=$call('PUT',['is_temporarily_closed'=>false]);
         $ok=!$e2&&$c2>=200&&$c2<300;$res=$ok?'sent':($c2===401?'kitchen_session_required':($e2?'official_action_unavailable':'rejected'));

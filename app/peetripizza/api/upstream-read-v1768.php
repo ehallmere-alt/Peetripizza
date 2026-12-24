@@ -95,7 +95,7 @@ final class PPUpstreamRead1768
 
         // A branch response must belong to the logged-in pizzeria.
         if ($module === 'branch') {
-            if ((int)($data['id'] ?? 0) !== $this->branchId) {
+            if ((int)($data['id'] ?? 0) !== pp19900_site_id($this->branchId)) {
                 throw new RuntimeException('branch_mismatch');
             }
         }
@@ -109,7 +109,7 @@ final class PPUpstreamRead1768
             throw new RuntimeException('curl_unavailable');
         }
 
-        $url = 'https://peetripizza.ee/api/' . $path;
+        $url = pp19900_site_url($this->branchId).'/api/' . $path;
 
         $ch = curl_init($url);
 

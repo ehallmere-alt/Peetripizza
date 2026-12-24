@@ -550,7 +550,6 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 
  <?php if($view==='punktid'):
   $site=pp1847_site_rows();$rows=$site['rows'];
-  $cat=pp1847_json(pp1847_dir().'/site-catalog-v1842.json')??[];$tn=(array)($cat['toppings']??[]);$pn=(array)($cat['products']??[]);
   $nm=static function(array $list,array $map):array{$o=[];$unknown=0;foreach($list as $i){$n=$map[(string)$i]??'';if($n==='')$unknown++;else $o[]=$n;}sort($o);return [$o,$unknown];};
   $todayK=$nowT->format('Y-m-d');$wkK=$nowT->modify('-7 days')->format('Y-m-d');$tomorrowK=$nowT->modify('+1 day')->format('Y-m-d');
   $T=pp1861_empty();$B=pp1861_empty();$byBrand=[];
@@ -683,6 +682,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    $seenAgo=$p['last_seen']?$now-$p['last_seen']:null;$hours=$r?pp1847_today_hours($r['hours']):null;
    $siteWait=$r&&$r['wait']!==null?(int)$r['wait']:null;$ourWait=$p['wait']?:null;
    $old=[];if($release!=='')foreach($p['versions'] as $v)if(version_compare($v,$release,'<'))$old[]=$v;
+   $cat=pp1847_json(pp19910_catalog_file((int)$id))??[];$tn=(array)($cat['toppings']??[]);$pn=(array)($cat['products']??[]); // v19.91: names of its own site
    [$tops,$tu]=$r?$nm($r['toppings'],$tn):[[],0];[$prods,$pu]=$r?$nm($r['products'],$pn):[[],0];$off=array_merge($tops,$prods);$offUnknown=$tu+$pu;
    $pt=pp1861_sum($p['days'],$todayK,$tomorrowK);$pl=pp1869_lastweek_sofar(pp1861_sum($p['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d')),$hNow);
    $st=pp1861_stars(pp1861_ratings($id),$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK);
@@ -1017,7 +1017,6 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 
   <?php if($view==='tooted'): // v18.96: products tab
    $site=pp1847_site_rows();$rows=$site['rows'];
-   $cat=pp1847_json(pp1847_dir().'/site-catalog-v1842.json')??[];$tn=(array)($cat['toppings']??[]);$pn=(array)($cat['products']??[]);
    $nm=static function(array $list,array $map):array{$o=[];$unknown=0;foreach($list as $i){$n=$map[(string)$i]??'';if($n==='')$unknown++;else $o[]=$n;}sort($o);return [$o,$unknown];}; ?>
   <?php // v19.58 (owner 19.12 «Го все»): 1–3 «Täna otsas» one line on top, 5 order: Täna otsas → Mida müüdi → Tootegrupid; «Mida pitseeria müüb» lives in Pitseeriad → Seaded
    $since58=pp19580_since($rows);$ok58=isset($_GET['ok58'])?((int)$_GET['ok58']>0?(int)$_GET['ok58'].' toodet läks „Ei müü” alla.':'Midagi polnud vaja muuta.'):''; ?>
@@ -1098,7 +1097,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $k7f=$nowT->modify('-6 days')->format('Y-m-d');$k7=pp1861_sum($p['days'],$k7f,$tomorrowK);$k7p=pp1861_sum($p['days'],$nowT->modify('-13 days')->format('Y-m-d'),$k7f);
   $kDv=pp1894_devices($kid,$p,$now);$kOn=0;foreach($kDv['tabs'] as $t)if($t['ago']<=180)$kOn++;
   $kSt=pp1861_stars(pp1861_ratings($kid),$k7f,$tomorrowK);
-  $site=pp1847_site_rows();$kr=$site['rows'][(string)$kid]??null;$cat=pp1847_json(pp1847_dir().'/site-catalog-v1842.json')??[];
+  $site=pp1847_site_rows();$kr=$site['rows'][(string)$kid]??null;$cat=pp1847_json(pp19910_catalog_file((int)$kid))??[];
   $kOff=[];$kOffU=0;if($kr){foreach([['toppings',(array)($cat['toppings']??[])],['products',(array)($cat['products']??[])]] as [$f,$map])foreach((array)$kr[$f] as $i){$n=$map[(string)$i]??'';if($n==='')$kOffU++;else $kOff[]=$n;}sort($kOff);}
   $kState=!$kDv['tabs']?'idle':($kOn===0?'bad':(($kDv['live_ago']===null||$kDv['live_ago']>300)?'warn':'ok'));
   $kWhy=['ok'=>'Töötab','warn'=>'Tahvel ei näe uusi tellimusi','bad'=>'Tahvel pole võrgus','idle'=>'Pole veel alustanud'][$kState];
@@ -1351,7 +1350,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <?php $pw=is_array($rm['wait']??null)?(int)$rm['wait']['m']:0; ?>
      <?php if($pw): ?><p class="note70"><?= $tabOk?'Ootab tahvlit: '.$pw.' min…':'Tahvel pole võrgus: '.$pw.' min läheb, kui tuleb võrku.' ?></p>
      <?php elseif(!$sw['wait']): ?><p class="muted70">Ainult köögi päisesse („Ooteaeg saidile” väljas).</p><?php endif; ?>
-     <?php $ck86=pp19860_checks((int)$id,$rm,$sr,(int)(pp1847_site_rows()['at']??0),$now); if($ck86): // v19.86 (5): does the customer see it? ?><p class="ck86"><?php foreach($ck86 as $kk86=>$cc86)echo pp19860_badge($cc86,pp19860_label((string)$kk86,(array)($rm['chk'][$kk86]??[]),pp19580_names())); ?></p><?php endif; ?>
+     <?php $ck86=pp19860_checks((int)$id,$rm,$sr,(int)(pp1847_site_rows()['at']??0),$now); if($ck86): // v19.86 (5): does the customer see it? ?><p class="ck86"><?php foreach($ck86 as $kk86=>$cc86)echo pp19860_badge($cc86,pp19860_label((string)$kk86,(array)($rm['chk'][$kk86]??[]),pp19580_names((int)$id))); ?></p><?php endif; ?>
      <?php endif; ?>
     </section>
 

@@ -47,7 +47,7 @@ if (!function_exists('curl_init')) {
 
 function get43(string $endpoint, string $token): array {
     $ch = curl_init(
-        'https://peetripizza.ee/api/'.$endpoint
+        pp19900_site_url(pp19910_session_id()).'/api/'.$endpoint
     );
 
     curl_setopt_array($ch, [

@@ -17,10 +17,12 @@ function pp150_label(mixed $v): string {
  *  (Pineapple, Sweet pepper) and added ones in Estonian (Rukola). One language on the card: the pizzeria's own
  *  topping list (id → Estonian name, cached by api/site-status.php) first, then a fixed English → Estonian list. */
 function pp1846_et_name(mixed $t): string {
-    static $cat=null;
+    static $cats=[]; // v19.91: by site
     $v=pp150_label($t);
     if(is_array($t)){
-        if($cat===null){$f=dirname(__DIR__).'/private_data/site-catalog-v1842.json';$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$cat=is_array($j)&&is_array($j['toppings']??null)?$j['toppings']:[];}
+        if(function_exists('pp19910_catalog_file'))$f=pp19910_catalog_file(pp19910_order_id());else $f=dirname(__DIR__).'/private_data/site-catalog-v1842.json';
+        if(!isset($cats[$f])){$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$cats[$f]=is_array($j)&&is_array($j['toppings']??null)?$j['toppings']:[];}
+        $cat=$cats[$f];
         foreach(['topping_id','toppingId','id'] as $k){if(isset($t[$k])&&is_scalar($t[$k])&&isset($cat[(string)$t[$k]])&&is_string($cat[(string)$t[$k]])&&$cat[(string)$t[$k]]!==''){$v=pp150_text($cat[(string)$t[$k]]);break;}}
     }
     static $EN=['pineapple'=>'Ananass','sweet pepper'=>'Paprika','bell pepper'=>'Paprika','pepper'=>'Paprika','paprika'=>'Paprika','red pepper'=>'Punane paprika',

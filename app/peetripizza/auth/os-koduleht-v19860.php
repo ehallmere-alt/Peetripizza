@@ -136,7 +136,7 @@ function pp19860_page(array $c): string {
         $list.='<span class="wt86" title="Ooteaeg kodulehel">'.($siteWait!==null?(int)$siteWait.' min':'—').($wait!==null&&$siteWait!==null&&(int)$wait!==(int)$siteWait?'<small>köögis '.(int)$wait.'</small>':'').'</span>';
         $list.='<span class="ot86'.($miss?' has86':'').'">'.($miss?$miss.' otsas':'kõik müügil').'</span>';
         $list.='<span class="sd86 '.$sk.'86">'.$e($st).'</span>';
-        if($chk){$list.='<span class="ck86">';foreach(array_slice($chk,-3,null,true) as $kk=>$cc)$list.=pp19860_badge($cc,pp19860_label((string)$kk,(array)($rm['chk'][$kk]??[]),$N));$list.='</span>';}
+        if($chk){$list.='<span class="ck86">';foreach(array_slice($chk,-3,null,true) as $kk=>$cc)$list.=pp19860_badge($cc,pp19860_label((string)$kk,(array)($rm['chk'][$kk]??[]),function_exists('pp19580_names')?pp19580_names($id):$N));$list.='</span>';}
         $list.='</li>';
     }
     $o.='<section class="panel wide kl86" id="koduleht86"><header><h2>'.pp1895_ico('shop').'Kodulehel praegu</h2><p class="sum86"><b>'.$cnt['open'].'</b> lahti · <b'.($cnt['closed']?' class="k86"':'').'>'.$cnt['closed'].'</b> kinni'.(!empty($site['stale'])?' · <span class="q86">koduleht ei vastanud, vana seis</span>':'').'</p></header>';
@@ -151,7 +151,7 @@ function pp19860_page(array $c): string {
     $o.='<div class="btn86"><span class="lbl86">Kinni</span><button type="submit" name="what" value="close30">30 min</button><button type="submit" name="what" value="close60">1 tund</button><button type="submit" name="what" value="closeday">Täna</button><button type="submit" name="what" value="open" class="primary">Ava</button></div></form></section>';
 
     // 3. Otsas from OS
-    $otsOk=static function(int $id):bool{$s=pp1843_switches($id);return !empty($s['ossend'])&&!empty($s['otsas']);};
+    $otsOk=static function(int $id):bool{if(pp19900_site_brand($id)==='pappa')return false;$s=pp1843_switches($id);return !empty($s['ossend'])&&!empty($s['otsas']);};
     $nOts=count(array_filter($ids,$otsOk));
     $o.='<section class="panel wide ot86" id="otsas86"><header><h2>'.pp1895_ico('bag').'Otsas kodulehel</h2><p>Klient ei saa seda tellida. Töötab, kui pitseerial on sees „OS saadab ise” ja „Otsas kodulehele”'.($nOts?' ('.$nOts.' / '.count($ids).')':'').'.</p></header>';
     $cat=function_exists('pp19360_catalog')?pp19360_catalog():['toppings'=>[],'products'=>[]];

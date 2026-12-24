@@ -13,6 +13,7 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $root = dirname(__DIR__);
 $priv = $root . '/private_data';
 require_once $root . '/auth/security-v19710.php';
+require_once $root . '/auth/site-ids-v19900.php'; // v19.91
 $out = static function (string $s = ''): void { fwrite(STDOUT, $s . "\n"); };
 
 /* ---------- 1: JS errors ---------- */
@@ -41,22 +42,22 @@ $out();
 
 /* ---------- 2: LIVE order structure ---------- */
 $out('=== 2. LIVE tellimuse ehitus (ainult väljade nimed) ===');
-$token = null; $newest = 0;
+$token = null; $newest = 0; $pid = 0;
 foreach (glob($priv . '/sessions/sess_*') ?: [] as $sf) {
     $mt = (int)@filemtime($sf); if ($mt <= $newest) continue;
     $raw = pp19710_open((string)@file_get_contents($sf)); // v19.72: sessions are encrypted since 19.71
     if (!preg_match('/pp_upstream_session\|s:(\d+):"/', $raw, $m, PREG_OFFSET_CAPTURE)) continue;
     $len = (int)$m[1][0]; $t = substr($raw, $m[0][1] + strlen($m[0][0]), $len);
-    if (strlen($t) >= 12) { $token = $t; $newest = $mt; }
+    if (strlen($t) >= 12) { $token = $t; $newest = $mt; $pid = preg_match('/pp_pizzeria\|a:\d+:\{s:2:"id";i:(\d+);/', $raw, $im) ? (int)$im[1] : 0; } // v19.91: the login goes only to its own site
 }
 if (!$token) { $out('Ühtegi sisse logitud tahvlit ei leitud. Ava tahvlis töölaud (LIVE) ja käivita uuesti.'); exit(0); }
 if (!function_exists('curl_init')) { $out('PHP curl puudub.'); exit(0); }
-$h = curl_init('https://peetripizza.ee/api/orders');
+$h = curl_init(pp19900_site_url($pid) . '/api/orders');
 curl_setopt_array($h, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 12,
     CURLOPT_HTTPHEADER => ['Accept: application/json', 'x-session-id: ' . $token], CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_USERAGENT => 'PeetriKitchenReadOnly/1.0']);
 $body = curl_exec($h); $code = (int)curl_getinfo($h, CURLINFO_RESPONSE_CODE); curl_close($h);
 unset($token);
-if ($code !== 200 || !is_string($body)) { $out('peetripizza.ee vastas koodiga ' . $code . ' (tahvli sessioon võib olla aegunud).'); exit(0); }
+if ($code !== 200 || !is_string($body)) { $out(pp19900_site_url($pid) . ' vastas koodiga ' . $code . ' (tahvli sessioon võib olla aegunud).'); exit(0); }
 $data = json_decode($body, true);
 $list = is_array($data) ? ($data['orders'] ?? $data['data'] ?? $data) : null;
 if (!is_array($list)) { $out('Vastus ei ole tellimuste nimekiri.'); exit(0); }

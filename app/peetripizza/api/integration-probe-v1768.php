@@ -42,7 +42,7 @@ $checks = [
 $results = [];
 
 foreach ($checks as $module => $path) {
-    $curl = curl_init('https://peetripizza.ee/api/'.$path);
+    $curl = curl_init(pp19900_site_url(pp19910_session_id()).'/api/'.$path);
     curl_setopt_array($curl, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => false,

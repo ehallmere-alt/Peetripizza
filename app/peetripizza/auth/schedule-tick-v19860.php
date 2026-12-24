@@ -39,10 +39,10 @@ function pp1898_tick(int $id,string $token): array {
         $save($state);return pp1898_r(200,['ok'=>true,'want'=>$want,'action'=>null]);}
 
     /** One call to peetripizza.ee with the kitchen's panel session. [http, json|null, curlErr] */
-    $call=static function(string $method,array|null $body)use($token):array{
+    $call=static function(string $method,array|null $body)use($token,$id):array{
         if(!function_exists('curl_init'))return [0,null,-1];
         if($token==='')return [401,null,0];
-        $c=curl_init('https://peetripizza.ee/api/pizzeria');
+        $c=curl_init(pp19900_site_url($id).'/api/pizzeria');
         $hd=['Accept: application/json','X-Session-Id: '.$token];
         $opt=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>10,
               CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchen/18.98'];
@@ -64,7 +64,7 @@ function pp1898_tick(int $id,string $token): array {
 
     $fail=static function(string $err)use($id,$ovw):void{if($ovw!==null)pp1970_update($id,static function(array $j)use($ovw,$err){$j['res'][$ovw==='open'?'open':'close']=$err;$j['res_at']=time();return $j;});};
     [$code,$p]=$call('GET',null);
-    if($code!==200||!is_array($p)||(int)($p['id']??0)!==$id){ // try again next minute, the edge is not used up
+    if($code!==200||!is_array($p)||(int)($p['id']??0)!==pp19900_site_id($id)){ // try again next minute, the edge is not used up
         $fail($token===''||$code===401?'kitchen_session_required':'site_unavailable');
         fclose($h);return pp1898_r(200,['ok'=>false,'want'=>$want,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);
     }

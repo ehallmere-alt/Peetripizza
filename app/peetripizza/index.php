@@ -3,7 +3,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/auth/bootstrap.php';
 require_once __DIR__ . '/auth/pizzeria-list-v1815.php';
 require_once __DIR__ . '/auth/official-v1843.php';
-require_once __DIR__ . '/auth/os-v1900.php'; // v19.89: the Pappa Pizza list (pp1921_pappa_guess), the same one Robinsoni OS uses
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
@@ -11,7 +10,7 @@ header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
 pp_start();
 // v19.89 (owner 23.12 «отдельная красная страница входа для Pappa»): /peetripizza/pappa/ opens this same form in red, with
-// only the Pappa Pizza points. Same passwords, same login (peetripizza.ee). A logged-in or remembered tablet goes to the kitchen.
+// only the Pappa Pizza points; their password is checked by pappapizza.ee (pp_upstream_login). A logged-in or remembered tablet goes to the kitchen.
 $pp1989_page=defined('PP1989_PAPPA_PAGE');
 if ($pp1989_page && ($_SERVER['REQUEST_METHOD']??'GET')==='GET' && !isset($_GET['parool']) && (pp_authenticated()||pp1846_remembered())) {header('Location: /peetripizza/',true,303);exit;}
 $pp1989_pappa=$pp1989_page||(string)($_POST['brand']??'')==='pappa';
@@ -84,9 +83,7 @@ function pp_norm_name(string $v): string {
     return function_exists('mb_strtolower')?mb_strtolower($v,'UTF-8'):strtolower($v);
 }
 $configured=pp1815_locations();
-// v19.89: points the owner never marked get their brand from the shared Pappa list (as in Robinsoni OS), so Pappa tiles
-// have the Pappa logo on the common page too; the Pappa page shows only them.
-if(function_exists('pp1941_brand_names')){$pp1989_n=[];foreach($configured as $loc)$pp1989_n[(int)$loc['id']]=(string)$loc['name'];pp1941_brand_names($pp1989_n);}
+// v19.91: the Pappa page shows only the Pappa points (pappapizza.ee, or marked Pappa in Robinsoni OS)
 if($pp1989_pappa)$configured=array_values(array_filter($configured,static fn($l)=>function_exists('pp1848_brand')&&pp1848_brand((int)$l['id'])==='pappa'));
 // v18.15: the list has every pizzeria; if exactly one is set up on this server, it is chosen by default.
 $own=array_values(array_filter($configured,static fn($l)=>!empty($l['configured'])));

@@ -124,7 +124,7 @@ function pp1901_poll(array $ids,bool $wait=false): int {
     $mh=curl_multi_init();$hs=[];
     foreach($due as $id=>$r){
         $r['try']=$now;pp1901_write($id,$r);$due[$id]=$r; // even if the read fails, wait a minute before the next one
-        $h=curl_init('https://peetripizza.ee/api/orders');
+        $h=curl_init(pp19900_site_url((int)$id).'/api/orders');
         curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>8,
             CURLOPT_HTTPHEADER=>['Accept: application/json','x-session-id: '.$r['t']],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,
             CURLOPT_MAXREDIRS=>0,CURLOPT_USERAGENT=>'RobinsoniOSReadOnly/1.0']);
@@ -157,6 +157,7 @@ function pp1901_store(int $id,string $body): void {
     require_once $base.'/api/customer-name.php';
     require_once $base.'/api/live-normalize-v150.php';
     require_once __DIR__.'/analytics-store-v1901.php';
+    pp19910_order_id($id); // v19.91: topping names from this pizzeria's own site
     $all=[];$safe=[];$seen=[];
     foreach($list as $o){if(!is_array($o))continue;
         $c=pp150_clean_order($o);
