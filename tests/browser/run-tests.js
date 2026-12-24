@@ -1112,11 +1112,11 @@ await test('v18.47: print queue accepts a day summary (numbers only) and the kit
  assert(s.orders===5&&s.prep_avg===12.3&&!('customerPhone' in s)&&!('items' in r.next.job.details),'summary not cleaned: '+JSON.stringify(r.next.job.details));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v18.47: Kui midagi ei tööta page has 5 steps in ET/RU/EN, opens from Seaded, and Halduskeskus pages share one look',async()=>{
+await test('v18.47: Kui midagi ei tööta page has 8 cards in ET/RU/EN, opens from Seaded, and Halduskeskus pages share one look',async()=>{
  const p=await page(browser);
- for(const [l,word] of [['et','Pole internetti'],['ru','Нет интернета'],['en','No internet']]){
+ for(const [l,word] of [['et','Uusi tellimusi ei tule'],['ru','Новые заказы не приходят'],['en','New orders do not come']]){
   await p.goto(BASE+'abi.php?lang='+l);await p.waitForTimeout(300);
-  assert(await p.locator('.steps>li').count()===5,'not 5 steps in '+l);
+  assert(await p.locator('.steps>li').count()===8,'not 8 cards in '+l);
   assert((await p.textContent('#net h2')).includes(word),'wrong text in '+l);
  }
  await p.goto(BASE+'abi.php?lang=et');
@@ -1975,6 +1975,9 @@ await test('v19.82: check before the show — whole-grain chip not cut, Ooteaeg 
  const j=await q.evaluate(()=>({docW:document.documentElement.scrollWidth,cols:getComputedStyle(document.querySelector('.pp1847-chiplist')).gridTemplateColumns.split(' ').length,
   txt:document.body.innerText,dot:!!document.querySelector('.pp19820-dot')}));
  assert(j.docW<=390&&j.cols===2,'juhend on the phone: '+j.docW+' px, '+j.cols+' columns');
+ // 20.17: the words stay inside their box
+ const out=await q.evaluate(()=>[...document.querySelectorAll('.box .legend dd,.box .legend dt')].filter(e=>e.getBoundingClientRect().right>e.closest('.box').getBoundingClientRect().right).length);
+ assert(out===0,'juhend on the phone: '+out+' texts stick out of the box');
  assert(j.dot&&!/OFFLINE|VAHETUS|Wolt · kuller/.test(j.txt),'juhend still tells about OFFLINE / VAHETUS / Wolt line');
  assert(!q.errors.length,q.errors.join(' | '));await q.ctx.close();
 });

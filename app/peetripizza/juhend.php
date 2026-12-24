@@ -8,7 +8,8 @@ declare(strict_types=1);
    v18.47 owner: «В juhend добавь плашки (võ, sõ, vp, sp, juustuäär, pere õ, pere panni, väike/suur täistera, gluteenivaba)».
    v19.14 owner 16.12: «Приведи Köögi juhend в порядок, чтобы всё было и понятно» → the sheet follows the kitchen of 19.12:
    steps 3–4 = Valmis · ootab üleandmist / Valmis · üle antud, new boxes «Ülemine riba» and «Erijuhud», card legend and menu
-   from the text file, RULL/TASKU/PASTA, a short fix table with a link to abi.php. Prints on two A4 pages. */
+   from the text file, RULL/TASKU/PASTA, a short fix table with a link to abi.php. Prints on two A4 pages.
+   v20.17 owner 24.12 «Обновим koogijuhend»: texts and sample cards follow the kitchen of 20.14 (see juhend-text-v1846.php). */
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
@@ -55,6 +56,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 <script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
 <?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=18.62.0"><?php endif; ?>
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
+<link rel="stylesheet" href="assets/juhend-v20170.css?v=20.17.0">
 </head>
 <body data-lang="<?= $lang ?>"<?= $pp18490_pappa?' class="pp18490-pappa"':'' ?>>
 <header class="top"><div>
@@ -74,16 +76,16 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
     <div class="col">
       <h2><i>1</i> <?= $e('c1') ?></h2>
       <div class="oc new">
-        <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer"><small>JÄÄNUD</small><strong>18 min</strong></div></div>
+        <div class="row"><div><div class="who">Mari</div><div class="num">12 · <b>KAASA</b></div></div><div class="timer"><strong>18 min</strong><small>valmis 19:45</small></div></div>
         <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
-        <div class="btn">▶ Alusta valmistamist</div>
+        <div class="btn">Alusta valmistamist</div>
         <div class="note"><?= $e('n1') ?></div>
       </div>
     </div>
     <div class="col">
       <h2><i>2</i> <?= $e('c2') ?></h2>
-      <div class="oc">
-        <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer"><small>JÄÄNUD</small><strong>9 min</strong></div></div>
+      <div class="oc pp20170-work">
+        <div class="row"><div><div class="who">Mari</div><div class="num">12 · <b>KAASA</b></div></div><div class="timer"><strong>9 min</strong><small>valmis 19:45</small></div></div>
         <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">✓ Valmis</div>
         <div class="note"><?= $e('n2') ?></div>
@@ -91,8 +93,8 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
     </div>
     <div class="col">
       <h2><i>3</i> <?= $e('c3') ?></h2>
-      <div class="oc">
-        <div class="row"><div><div class="who">Mari</div><div class="num">#12 · kaasa</div></div><div class="timer ok"><small>VALMIS</small><strong>19:45</strong></div></div>
+      <div class="oc pp20170-ready">
+        <div class="row"><div><div class="who">Mari</div><div class="num">12 · <b>KAASA</b></div></div><div class="timer ok"><small>VALMIS</small><strong>19:45</strong></div></div>
         <div class="pp1847-line pp18461-pz"><b class="q">1×</b><span class="pp1847-c g">SP</span><b class="n">Pepperoni</b></div>
         <div class="btn">✓ Üle antud</div>
         <div class="note"><?= $e('n3') ?></div>
@@ -152,7 +154,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
     <section class="box warn">
       <h3><?= $e('h_fix') ?></h3>
       <table class="fix"><?php foreach($t['fix'] as [$th,$td]): ?><tr><th><?= $th ?></th><td><?= $td ?></td></tr><?php endforeach; ?></table>
-      <p class="pp19140-more"><a href="abi.php?lang=<?= $lang ?>"><?= $e('fix_more') ?></a></p>
+      <p class="pp19140-more"><a href="abi.php?lang=<?= $lang ?><?= $pp18490_pappa?'&amp;brand=pappa':'' ?>"><?= $e('fix_more') ?></a></p>
     </section>
   </div>
 

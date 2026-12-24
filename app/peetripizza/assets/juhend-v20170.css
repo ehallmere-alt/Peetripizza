@@ -1,0 +1,27 @@
+/* Peetri Pizza v20.17 — Köögi juhend follows the kitchen of 20.14 (owner 24.12 «Обновим koogijuhend»).
+   Sample cards: frame colours as on the board (green new, blue in work, yellow ready), time first and «valmis 19:45» under it. */
+.oc.pp20170-work{border:3px solid #2f6fdb}
+.oc.pp20170-ready{border:3px solid #e0a800;background:#fffdf2}
+.oc .timer strong{display:block}
+.oc .timer:not(.ok) small{margin-top:2px;font-weight:600}
+.oc .btn{font-size:clamp(14px,1.35vw,18px);text-align:center}
+.legend dt .minus{white-space:nowrap}
+.pp19140-top dt{display:flex;flex-wrap:wrap;gap:4px;align-content:center}
+/* the longest word group («MAKSTUD · KAART · SULARAHA») may wrap: the explanation column was too narrow */
+.legend dt{overflow-wrap:break-word}
+@media(min-width:761px){.grid2 .legend{grid-template-columns:minmax(0,38%) minmax(0,1fr)}}
+/* phone: the sign on its own line, the words under it at full width (the words used to run out of the box) */
+@media(max-width:760px){
+ .oc .btn{font-size:17px}
+ html body .grid2 .legend{display:block}
+ .grid2 .legend dt{white-space:normal}
+ .grid2 .legend dd{margin:3px 0 12px}
+ .grid2 .legend dd:last-child{margin-bottom:0}
+}
+@media print{.oc.pp20170-work,.oc.pp20170-ready{border-width:2px}html body .oc .btn{font-size:12px}}
+/* the two printed pages had a third of the paper empty and 9–10 px words: same layout, bigger */
+@media print{html body .wrap{zoom:1.14}}
+/* Pappa: the frame of a new order is green on the board too (a status colour, brand-pappa-v1848.css), and the text says so */
+body.pp18490-pappa .oc.new{border-color:#1f9d55}
+.oc .timer{flex:0 0 auto}.oc .timer small,.oc .num{white-space:nowrap}
+@media print{html body .oc .row{gap:4px}html body .oc .timer{padding:3px 6px}html body .oc .timer strong{font-size:14px}html body .oc .timer small{font-size:8px}html body .oc .num{font-size:10px}}

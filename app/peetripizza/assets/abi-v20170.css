@@ -1,0 +1,18 @@
+/* Peetri Pizza v20.17 — «Kui midagi ei tööta»: eight cards in two even columns, one A4 page in print, Pappa in red. */
+.steps .step:last-child{grid-column:auto}
+.step .n{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.step .sign{color:#3f4d45}
+html.pp-brand-pappa{--pp-green:#b3132a;--pp-green-ink:#8c0f1c;--pp-soft:#fbeef0;--pp-soft-press:#f5dde1;--pp-line:#efe0e2;--pp-bg:#f8f4f4}
+html.pp-brand-pappa .step .sign{color:#5e4a48}
+@media print{
+ @page{size:A4;margin:10mm}
+ html body>main h1{font-size:22px!important;margin:0 0 4px!important}
+ html body>main .intro{font-size:12px!important;margin:0 0 10px!important}
+ .steps{grid-template-columns:1fr 1fr!important;gap:8px}
+ .step{padding:10px 12px;gap:10px;border-radius:10px}
+ .step .n{flex-basis:26px;height:26px;font-size:14px;border-radius:8px}
+ html body>main .step h2{font-size:14px;margin:3px 0 2px}
+ .step .sign{font-size:11px;margin-bottom:5px}
+ .step ul{font-size:12px;line-height:1.35}
+ .step li+li{margin-top:3px}
+}

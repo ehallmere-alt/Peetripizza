@@ -12,7 +12,7 @@ return [
   ],
   'et'=>[
     'ex'=>['kaks väikest panni Margheritat, peale lisajuust','suur õhuke Pepperoni, pepperoni kaks korda juurde','suur panni Quattro Stagioni juustuäärega, ilma šampinjonideta','pere õhuke Mexicana','suur täisterapõhjaga Fitlap Pizza kanaga','suur Margherita gluteenivabal põhjal'],
-    'swap'=>['Peetri paneelis'=>'ametlikus paneelis','Peetri paneeli'=>'ametlikku paneeli'],
+    'swap'=>['Peetri paneelist'=>'ametlikust paneelist','Peetri paneelis'=>'ametlikus paneelis','Peetri paneeli'=>'ametlikku paneeli'],
   ],
   'ru'=>[
     'ex'=>['две маленькие панни Margherita, сверху ещё сыр','большая тонкая Pepperoni, пепперони добавить дважды','большая панни Quattro Stagioni с сырным бортиком, без шампиньонов','семейная тонкая Mexicana','большая цельнозерновая Fitlap Pizza kanaga','большая Margherita на тесте без глютена'],

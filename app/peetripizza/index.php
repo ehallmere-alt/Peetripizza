@@ -146,7 +146,7 @@ $pp1989_name=$pp1989_pappa?'Pappa Pizza':'Peetri Pizza';
   <?php if(pp1846_available()): ?><label class="pl1846-remember"><input type="checkbox" name="remember" value="1" checked><span><b>Jäta see seade meelde</b><small>Ei pea iga päev uuesti sisse logima. Ainult köögi seadmetes.</small></span></label><?php endif; ?>
   <button type="submit" class="pl-submit" id="pl-submit"><span class="pl-submit-text">Ava köögi töölaud</span><span class="pl-spin" aria-hidden="true"></span></button>
   <p class="pl-foot">🔒 Iga pitseeria parool on eraldi. Seadet meelde jättes hoitakse parool serveris krüpteeritult, võti on ainult selles seadmes. „Logi välja“ unustab seadme.</p>
-  <p class="pl1884-help"><a class="pl1834-guide" href="<?= $pp1989_pappa?'juhend.php?brand=pappa':'juhend.php' ?>">Köögi juhend</a><a class="pl1834-guide" href="abi.php">Kui midagi ei tööta</a></p>
+  <p class="pl1884-help"><a class="pl1834-guide" href="<?= $pp1989_pappa?'juhend.php?brand=pappa':'juhend.php' ?>">Köögi juhend</a><a class="pl1834-guide" href="<?= $pp1989_pappa?'abi.php?brand=pappa':'abi.php' ?>">Kui midagi ei tööta</a></p>
  </form>
 </section>
 </main>
