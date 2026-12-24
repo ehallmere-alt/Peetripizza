@@ -33,3 +33,8 @@
  .os93 .fd205 b{font-size:11.5px}
  .os93 .fd205 small{font-size:10px}
 }
+/* the whole pizza is seen in the list; the brand switch is as wide as its text */
+.os93 .rc251-grid .pic{aspect-ratio:1;background:#fff}
+.os93 .rc251 .nav205{display:flex;width:fit-content;max-width:100%}
+.os93 .fd205 b{hyphens:auto;-webkit-hyphens:auto}
+@media print{.os93.v-menuu .sub67{display:none!important}}

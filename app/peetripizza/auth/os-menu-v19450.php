@@ -92,7 +92,7 @@ function pp19450_brands(bool $boss,array $ids): array {
 /** Points 3, 4, 6: the menu page. $all = every recipe; $brand from pp19450_brands(); $a3 = A3 poster. */
 function pp19450_menu(array $all,string $brand,array $brands,bool $boss,bool $a3): string {
     $e='pp19450_e';[$bName,$logo]=PP19450_BRANDS[$brand];
-    $mine=pp19251_for_brands($all,[$brand]);
+    $mine=pp20500_sort(pp19251_for_brands($all,[$brand]),$brand);
     $show=array_filter($mine,'pp19450_own');$wait=count($mine)-count($show);
     $q=static fn(string $b,bool $big):string=>'?v=menuu&amp;b='.$b.($big?'&amp;paber=a3':'');
     $o=function_exists('pp19280_crumb')?pp19280_crumb():'';

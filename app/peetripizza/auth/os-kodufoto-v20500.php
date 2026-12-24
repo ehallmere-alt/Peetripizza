@@ -21,11 +21,18 @@ function pp20500_filled(array $r): bool {
     foreach($r['rows'] as $x)foreach($x['g'] as $v)if($v!=='')return true;
     return empty($r['site'])&&(bool)$r['rows'];
 }
-/** A special of one or two pizzerias. */
-function pp20500_rare(array $r,string $brand): bool {
+/** In how many pizzerias of the brand the website has this pizza; null = not on the website. */
+function pp20500_count(array $r,string $brand): ?int {
     static $k=null;
     if($k===null){$k=[];foreach(pp20500_data()['pizzas'] as $p)$k[$p[0].'|'.pp19450_low($p[1])]=$p[4];}
-    return ($k[$brand.'|'.pp19450_low((string)$r['name'])]??PP20500_COMMON)<PP20500_COMMON;
+    return $k[$brand.'|'.pp19450_low((string)$r['name'])]??null;
+}
+/** A special of one or two pizzerias. */
+function pp20500_rare(array $r,string $brand): bool {return (pp20500_count($r,$brand)??PP20500_COMMON)<PP20500_COMMON;}
+/** Own names first, then the pizzas most pizzerias have; the same count stays in ABC order. */
+function pp20500_sort(array $list,string $brand): array {
+    uasort($list,static fn($a,$b)=>(pp20500_count($b,$brand)??999)<=>(pp20500_count($a,$brand)??999));
+    return $list;
 }
 /** A new recipe from the website: toppings without grams. */
 function pp20500_recipe(array $p): array {
