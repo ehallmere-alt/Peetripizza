@@ -7,10 +7,11 @@ declare(strict_types=1);
  *  4. Pane kinni / Ava for several pizzerias at once: all, only Peetri, only Pappa, or ticked ones.
  *  3. Otsas / Jälle saadaval for one topping or product, at one pizzeria or many (needs «OS saadab ise» + «Otsas kodulehele»).
  *  5. ✓ / ✗ = what the public peetripizza.ee list shows a customer (auth/os-site-v19860.php pp19860_checks).
- * Prices, menu, photos and offers: peetripizza.ee gives us no request for them — said honestly on the page.
+ * Prices, menu and offers: read only, from the public pages (v19.88, auth/os-menuu-v19880.php, ?v=koduleht&osa=menuu).
  * A Juhataja sees the rows of his own pizzerias, no buttons.
  */
 require_once __DIR__.'/os-site-v19860.php';
+require_once __DIR__.'/os-menuu-v19880.php'; // v19.88: Menüü ja hinnad
 
 /** Who carries out a command now: ['os'|'tab'|'none'|'nologin', text]. */
 function pp19860_sender(int $id,array $sw,int $now): array {
@@ -102,13 +103,14 @@ function pp19860_who_html(string $f,array $ids,callable $nameOf,callable $brandC
 function pp19860_page(array $c): string {
     $ids=array_map('intval',$c['ids']);$nameOf=$c['nameOf'];$brandChip=$c['brandChip'];$boss=(bool)$c['boss'];$now=(int)$c['now'];$tz=$c['tz'];
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES,'UTF-8');
+    if(($c['get']['osa']??'')==='menuu')return pp19880_page($c); // v19.88
     $hm=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('H:i');
     pp19860_refresh_public($ids,$now);
     $site=pp1847_site_rows();$rows=(array)($site['rows']??[]);$rowAt=(int)($site['at']??0);
     $N=function_exists('pp19580_names')?pp19580_names():['t'=>[],'p'=>[]];
     $since=function_exists('pp19580_since')?pp19580_since($rows):[];
     $hid=static fn(string $w=''):string=>'<input type="hidden" name="csrf" value="'.$e((string)$c['csrf']).'"><input type="hidden" name="action" value="r86">'.($w!==''?'<input type="hidden" name="what" value="'.$e($w).'">':'');
-    $o='';
+    $o=pp19880_tabs(false);
     // result of the last button
     $g=(array)$c['get'];$k86=(string)($g['ok86']??'');
     if($k86!==''){$n=(int)($g['n']??0);$s=(int)($g['s']??0);
@@ -138,7 +140,7 @@ function pp19860_page(array $c): string {
     }
     $o.='<section class="panel wide kl86" id="koduleht86"><header><h2>'.pp1895_ico('shop').'Kodulehel praegu</h2><p class="sum86"><b>'.$cnt['open'].'</b> lahti · <b'.($cnt['closed']?' class="k86"':'').'>'.$cnt['closed'].'</b> kinni'.(!empty($site['stale'])?' · <span class="q86">koduleht ei vastanud, vana seis</span>':'').'</p></header>';
     $o.='<ul class="list86">'.$list.'</ul><p class="hint86">✓ = klient näeb seda kodulehel. ✗ = koduleht ei võtnud vastu või ei paista. Nimi avab pitseeria.</p></section>';
-    if(!$boss)return $o.pp19860_honest_html();
+    if(!$boss)return $o;
 
     // 4. KINNI / Ava for many
     $pauseOk=static fn(int $id):bool=>!empty(pp1843_switches($id)['pause']);
@@ -169,11 +171,5 @@ function pp19860_page(array $c): string {
         if($chips!=='')$back.='<li><p>'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></p><ul class="ch86">'.$chips.'</ul></li>';}
     if($back!=='')$o.='<details class="ours86" open><summary>Meie pandud otsa</summary><ul>'.$back.'</ul></details>';
     $o.='</section>';
-    return $o.pp19860_honest_html();
-}
-
-/** (6) Said honestly: what the site does not give us. */
-function pp19860_honest_html(): string {
-    return '<section class="panel wide hn86" id="hinnad86"><header><h2>'.pp1895_ico('alert').'Hinnad, menüü ja pakkumised</h2></header>'
-        .'<p>Neid koduleht meile ei anna: hinnad, nimed, pildid, menüü ja pakkumised muudab praegu ainult Peetri Pizza ise. Uurime, kas Peetri haldusest saab neid ka siit muuta.</p></section>';
+    return $o;
 }

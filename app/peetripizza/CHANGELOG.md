@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.88.0 — 2026-12-24 (Robinsoni OS: Koduleht → Menüü ja hinnad)
+Owner 24.12: «Все акции, меню и цены пока бери с сайта», «И давай подключим papa pizza», «Я про админку». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to the sites.
+- Koduleht has two parts now: Juhtimine (as in 19.86) and Menüü ja hinnad (`?v=koduleht&osa=menuu`, `auth/os-menuu-v19880.php`, `assets/os-menuu-v19880.css`). The box «Hinnad, menüü ja pakkumised: the site does not give them» is gone.
+- Peetri Pizza and Pappa Pizza, any pizzeria of the brand (own ones first; a Juhataja only his own): kombos with the old price, Kampaania, Püsisoodustused, pizzas with toppings and the «alates» price, the other groups (Kebab, Pastad, Joogid …), delivery and service fee. Read only.
+- Source: the public pages a customer opens, `/telli`, `/pizzeria/<slug>` (the JSON `window.initialReactState`), `/kampaania`, `/püsisoodustused` on peetripizza.ee and pappapizza.ee. GET only, no login, no cookies. Kept 24 h / 1 h / 6 h in `private_data/site-menu-v19880/`. A page is asked only when somebody opens this view and the copy is old. No answer: the last copy with its time, the site is left alone for 5 minutes.
+- The site shows only the lowest pizza price on these pages, so prices per size are not shown.
+- Seaded → Andmed: a line for the kept menu (public data). Tests: new api test v19.88; `setup.sh` points pappapizza.ee to the mock too.
 ## 19.86.0 — 2026-12-23 (Robinsoni OS: управление сайтом — Koduleht и «OS saadab ise»)
 Owner 23.12: «Надо еще добавить управление сайтом», «Да все» (open/close, products, prices, offers), then «Берем все» for the six. Robinsoni OS only; the kitchen screen is not changed. Nothing new is tried on peetripizza.ee: only the requests the official Peetri kitchen panel uses and the tablet already sends. Every new write is behind a switch that is OFF by default.
 - New switch per pizzeria «OS saadab ise» (`ossend`, Pitseeriad → <pizzeria> → Seaded → Kodulehele, Lülitid). With it ON the server itself carries out KINNI 30 min / 1 h / täna, Ava, Ooteaeg, Lahtiolekuaeg and «Ava ise 15 min» with the pizzeria's own site login (the one a tablet left, or a new one with the encrypted «OS loeb ise» password; ≤ 1 login / 15 min, a wrong password is never retried). Before, a button in OS only waited for the kitchen tablet. The old switches (Pitseeria kodulehel, Ooteaeg saidile, Otsas kodulehele) still have to be ON as well. `auth/os-site-v19860.php`.

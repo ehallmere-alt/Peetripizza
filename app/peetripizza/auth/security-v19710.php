@@ -213,6 +213,7 @@ function pp19710_data_rows(): array {
         ['Kaebused (e-post, nimi, tekst, foto)','privaatne kaust','Omanik ja selle pitseeria juhataja. Foto kustub kaebuse sulgemisel.',$kaebDays.' päeva pärast sulgemist'],
         ['Tellimuste numbrid, summad, makseviis','ilma kliendita','Statistika ja aruanded.','70 päeva'],
         ['Hinded (tähed)','ainult numbrid','','viimased 5000'],
+        ['Kodulehe menüü ja hinnad','avalik info','Loetud avalikult kodulehelt. Kliendi andmeid pole.','30 päeva uuendamata'], // v19.88
         ['Logid (staatused, sait, sisselogimised)','ilma telefoni ja tokenita','','viimased 1000–2000 rida'],
         ['Köögi varukoopiad','privaatne kaust','','14 päeva'],
         ['Uuenduste varukoopiad (~/peetri-backups)','ainult kood','',PP19710_BACKUP_DAYS.' päeva'],
