@@ -38,3 +38,5 @@ tests/api/pizzeria-v1970.json
 tests/api/sms-v19290.json
 tests/api/mock-kb-*.json
 peetri_kaebused_auth.json
+tests/api/menu88/
+tests/api/site-v19860.json

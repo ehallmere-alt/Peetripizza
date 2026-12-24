@@ -19,7 +19,7 @@ if [[ "$WHAT" == all || "$WHAT" == api ]]; then
   # each server suite gets a clean copy; v1845 builds on v1844's leftovers on purpose, so they share one copy
   fresh_api; run "api/battery.py" python3 "$HERE/api/battery.py"
   fresh_api; run "api/v1844.py" python3 "$HERE/api/v1844.py"; run "api/v1845.py" python3 "$HERE/api/v1845.py"
-  for t in v1846 v1847 v1865 v1901 v1970 v1990 v19100 v19120 v19130 v19180 v19210 v19240 v19250 v19280 v19290 v19320 v19340 v19350 v19360 v19370 v19390 v19410 v19420 v19430 v19440 v19450 v19470 v19480 v19490 v19500 v19510 v19530 v19570 v19580 v19590 v19710 v19720 v19730 v19740 v19750 v19760 v19790 v19800 v19830 v19840 v19850 v19860 v19870; do fresh_api; run "api/$t.py" python3 "$HERE/api/$t.py"; done
+  for t in v1846 v1847 v1865 v1901 v1970 v1990 v19100 v19120 v19130 v19180 v19210 v19240 v19250 v19280 v19290 v19320 v19340 v19350 v19360 v19370 v19390 v19410 v19420 v19430 v19440 v19450 v19470 v19480 v19490 v19500 v19510 v19530 v19570 v19580 v19590 v19710 v19720 v19730 v19740 v19750 v19760 v19790 v19800 v19830 v19840 v19850 v19860 v19870 v19880; do fresh_api; run "api/$t.py" python3 "$HERE/api/$t.py"; done
   stop_servers
 fi
 if [[ "$WHAT" == all || "$WHAT" == browser ]]; then

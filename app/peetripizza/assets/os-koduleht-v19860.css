@@ -1,7 +1,7 @@
 /* 19.86 owner 23.12 «управление сайтом», «Берем все»: Robinsoni OS → Pitseeriad → Koduleht (+ ✓ / ✗ in Pitseeriad rows).
    Own layer, not in the OS bundle. Colours as 19.74: ok #1e8a55, warn #b7791f, bad #b42318, off #c9d2cc, line #e4ebe6. No animation. */
 
-html body.os93 .kl86 header,html body.os93 .mk86 header,html body.os93 .ot86 header,html body.os93 .hn86 header{display:block}
+html body.os93 .kl86 header,html body.os93 .mk86 header,html body.os93 .ot86 header{display:block}
 html body.os93 .kl86 header p,html body.os93 .mk86 header p,html body.os93 .ot86 header p{margin:4px 0 0;color:#3d4f45;font-size:14px;line-height:1.4}
 html body.os93 .sum86 b{font-weight:800;color:#13241b}
 html body.os93 .sum86 b.k86{color:#b42318}
@@ -80,6 +80,3 @@ html body.os93 .ch86{list-style:none;margin:0;padding:0;display:flex;flex-wrap:w
 html body.os93 .ch86 form{display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border:1px solid #f2dfb3;background:#fff7e6;border-radius:999px;margin:0}
 html body.os93 .ch86 span{font-weight:650;color:#7a4b00}
 html body.os93 .ch86 button{min-height:36px;padding:0 12px;border-radius:999px;font-weight:700;font-size:13px}
-
-/* honest box */
-html body.os93 .hn86 p{margin:8px 0 0;color:#3d4f45;line-height:1.45;max-width:720px}
