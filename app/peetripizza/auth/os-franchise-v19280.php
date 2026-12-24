@@ -282,7 +282,7 @@ function pp19280_hub(array $c): string {
 }
 
 function pp19280_crumb(string $sec=''): string {
-    return '<p class="rc251-back fr280-crumb"><a href="?v=frantsiis">← Frantsiis</a>'.($sec!==''?' <span>/</span> <a href="?v=fr&amp;s='.$sec.'">'.pp19280_e(PP19280_SECTIONS[$sec]['t']).'</a>':'').'</p>';
+    return '<p class="rc251-back fr280-crumb">'.pp19980_back('?v=frantsiis','Frantsiis').''.($sec!==''?' <span>/</span> <a href="?v=fr&amp;s='.$sec.'">'.pp19280_e(PP19280_SECTIONS[$sec]['t']).'</a>':'').'</p>';
 }
 
 function pp19280_list(string $sec,array $c): string {

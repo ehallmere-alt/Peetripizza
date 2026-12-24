@@ -135,14 +135,17 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
         else{$B=pp19800_hours($days,$day($back+7),$eur);$bL='Eelmine '.$wdS($d0);}
     }
     $sumA=array_sum($A);$sumB=array_sum($B);
-    $sw=static function(string $key,array $opts,string $aria)use($o,$q,$e):string{
-        $h='<nav class="sw800" aria-label="'.$e($aria).'">';
+    $sw=static function(string $key,array $opts,string $aria,string $cls='sw800')use($o,$q,$e):string{
+        $h='<nav class="'.$cls.'" aria-label="'.$e($aria).'">';
         foreach($opts as $v=>$txt){$v=(string)$v;$p=$o;$p[$key]=$v;$href='?v=koht&amp;id='.(int)($q['id']??0);foreach($p as $k=>$pv)$href.='&amp;'.$k.'='.rawurlencode($pv);
             $h.='<a href="'.$href.'#graafik"'.($o[$key]===$v?' aria-current="true"':'').'>'.$e($txt).'</a>';}
         return $h.'</nav>';};
-    $out='<div class="sws800">'.$sw('kd',['t'=>'Täna','e'=>'Eile','7'=>'7 päeva'],'Päev').$sw('kv',['k'=>'Kokku','t'=>'Tunnid'],'Vaade').$sw('ku',['n'=>'Tellimused','e'=>'€'],'Ühik');
-    if($o['kd']!=='7'){$wd=$wdS($day($o['kd']==='e'?1:0));$out.=$sw('kc',['n'=>'Eelmine '.$wd,'e'=>$o['kd']==='e'?'Üleeile':'Eile','4'=>'4 nädala keskm.'],'Võrdle');}
-    $out.='</div>';
+    $out='<div class="sws800">'.$sw('kd',['t'=>'Täna','e'=>'Eile','7'=>'7 päeva'],'Päev').$sw('kv',['k'=>'Kokku','t'=>'Tunnid'],'Vaade');
+    if($o['kd']!=='7'){$wd=$wdS($day($o['kd']==='e'?1:0));$kc=['n'=>'Eelmine '.$wd,'e'=>$o['kd']==='e'?'Üleeile':'Eile','4'=>'4 nädala keskm.'];
+        // v19.98 owner 24.12 «компактнее»: the compare choice is one button that opens a short list (no JS; the id keeps it open over the 20 s refresh)
+        $out.='<details class="cmp98" id="vordle98"><summary><small>Võrdle</small><b>'.$e($kc[$o['kc']]).'</b></summary>'.$sw('kc',$kc,'Võrdle','cl98').'</details>';}
+    else $out.='<span class="cmp98 off98"><small>Võrdlus</small><b>'.$e($bL).'</b></span>';
+    $out.=$sw('ku',['n'=>'Tellimused','e'=>'€'],'Ühik').'</div>';
     if($sumA<=0&&$sumB<=0)return $out.'<p class="empty22"><svg viewBox="0 0 24 24" aria-hidden="true" class="i95"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'.($o['kd']==='t'?'Täna pole siin veel tellimusi olnud.':'Selle päeva kohta andmeid pole.').'</span></p>';
     [$svg,$fEnd]=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$o['kv']==='k'&&$o['kd']==='t');
     $svg.=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$o['kv']==='k'&&$o['kd']==='t',true)[0];

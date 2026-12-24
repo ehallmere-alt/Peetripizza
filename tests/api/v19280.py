@@ -63,7 +63,7 @@ check('Frantsiis under Seaded, no Bränd / Retseptid tabs',c==200 and 'Fatal' no
 tiles=re.findall(r'<a href="([^"]+)" class="t-(\w+)">',html)
 check('hub: eight tiles (v19.45 + Menüü, v19.96 + Arved)',[k for _,k in tiles]==['brand','menuu','retseptid','koolitus','lepingud','lepingud','partnerid','pakkumised'],tiles)
 check('owner: no «Sinu ülesanded»','Sinu ülesanded' not in html,'')
-c,html=req(o,'os/?v=brand');check('Bränd still opens, with «← Frantsiis», sub-tab active','← Frantsiis' in html and 'class="bb99"' in html and '<a href="?v=frantsiis" aria-current="page">Frantsiis</a>' in html,'')
+c,html=req(o,'os/?v=brand');check('Bränd still opens, with «← Frantsiis», sub-tab active','class="bk98" href="?v=frantsiis"' in html and 'class="bb99"' in html and '<a href="?v=frantsiis" aria-current="page">Frantsiis</a>' in html,'')
 c,html=req(o,'os/?v=veel');check('phone «Veel»: Frantsiis line, no Bränd line','href="?v=frantsiis"' in html and '<b>Bränd</b>' not in html,'')
 # (4) Partnerid
 c,html=req(o,'os/?v=fr&s=partnerid')

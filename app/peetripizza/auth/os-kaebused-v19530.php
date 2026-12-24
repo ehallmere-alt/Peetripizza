@@ -547,7 +547,7 @@ function pp19530_demo_form(array $c,bool $hasDemo): string {
 }
 function pp19530_ticket_html(array $c,string $id,array $t): string {
     $e='pp19530_e';$nameOf=$c['nameOf'];$s=pp19530_settings();[$lc,$lt]=pp19530_left($t);$csrf='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="k" value="'.$e($id).'">';
-    $o='<p class="back47"><a href="?v=kaebused">← Kaebused</a></p><article class="kb47t st-'.$e($t['st']).($lc!==''?' '.$lc:'').'"><div class="c79l">'; // v19.79: left = letter + facts, right = answer (computer)
+    $o='<p class="back47">'.pp19980_back('?v=kaebused','Kaebused').'</p><article class="kb47t st-'.$e($t['st']).($lc!==''?' '.$lc:'').'"><div class="c79l">'; // v19.79: left = letter + facts, right = answer (computer)
     $o.='<header><h1>'.$e($t['subj']!==''?$t['subj']:'Kaebus').'</h1><p><span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'')
         .($lt!==''?'<span class="l47 '.$lc.'">'.($lc==='late'?PP19790_ICONS['clock']:'').$e($lt).'</span>':'').'</p>'
         .'<p class="who47"><b>'.$e($t['name']!==''?$t['name']:'Klient').'</b> <span>'.$e($t['email']).'</span><em class="lg79" title="'.$e(PP19530_LANGS[$t['lang']]??'').'">'.$e(strtoupper((string)$t['lang'])).'</em></p>';
@@ -593,7 +593,7 @@ function pp19530_settings_html(array $c): string {
     $e='pp19530_e';$a=pp19530_auth();$s=pp19530_settings();$st=pp19530_state();$csrf='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'">';
     $sw=static function(string $w,bool $on,string $title,string $sub) use ($csrf,$e): string {return '<form method="post" class="sw47">'.$csrf.'<input type="hidden" name="action" value="kb-switch"><input type="hidden" name="w" value="'.$w.'">'.($on?'':'<input type="hidden" name="on" value="1">')
         .'<span><b>'.$e($title).'</b><small>'.$e($sub).'</small></span><button type="submit" class="'.($on?'on':'off').'" aria-pressed="'.($on?'true':'false').'">'.($on?'Sees':'Väljas').'</button></form>';};
-    $o='<p class="back47"><a href="?v=kaebused">← Kaebused</a></p><h1 class="h47">Kaebuste seaded</h1>';
+    $o='<p class="back47">'.pp19980_back('?v=kaebused','Kaebused').'</p><h1 class="h47">Kaebuste seaded</h1>';
     $o.='<section class="set47" id="gmail"><h2>Gmail</h2>';
     if(pp19530_gmail_ready($a))$o.='<p class="okline47">Ühendatud: <b>'.$e($a['email']!==''?$a['email']:'postkast').'</b>'.($st['at']?' · viimati loetud '.$e(pp19530_when($st['at'])):'').'</p>'
         .'<form method="post" class="inl47">'.$csrf.'<input type="hidden" name="action" value="kb-gmail-off"><button type="submit">Ühenda lahti</button></form>';

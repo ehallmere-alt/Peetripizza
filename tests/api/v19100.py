@@ -104,6 +104,6 @@ check('after saving contacts Kontaktid is open','data-open="kontaktid"' in html 
 c,html,_=req(o,'os/?v=pitseeriad&ok=forgot')
 check('after «Unusta» Seadmed is open','data-open="seadmed"' in html,'open')
 c,html,_=req(o,'os/?v=video')
-check('the video page has «‹ Seaded»','<p class="st19-backlink"><a href="?v=pitseeriad">' in html and 'os-v19190.css?v=19.20.0' in html,'video')
+check('the video page has «‹ Seaded»','<p class="st19-backlink"><a class="bk98" href="?v=pitseeriad">' in html and 'os-v19190.css?v=19.20.0' in html,'video')
 print('ok' if all(res) else 'FAILED',sum(res),'/',len(res))
 sys.exit(0 if all(res) else 1)

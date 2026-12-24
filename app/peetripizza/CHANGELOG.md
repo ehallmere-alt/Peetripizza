@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.98.0 — 2026-12-24 (Robinsoni OS: кнопка «назад», график на плитке точки, компактные переключатели)
+Owner 24.12, two iPhone photos of `?v=koht`: «Кнопку назад сделай красивее везде», «На плитке добавь график», «На второй фото надо как-то компактнее». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to the sites. (19.97 = Tainas, PR #251.)
+- One back button on every OS page: `pp19980_back()` (`auth/os-koht-v19980.php`), white pill with a round arrow, 44 px. New pages use it too, no more «←» / «‹» text links.
+- Green tile of a pizzeria: money of the last 7 days as columns with whole euros, today lighter; three numbers in one row on the phone; bigger logo; ▲▼ readable on dark green; «Seaded» is an icon on the phone.
+- «Päev kella kaupa»: switches take two rows instead of three on the phone, one row on the computer. Võrdle is one button with a short list. All choices and links are the same as in 19.80.
+- Fix: the pizzeria page said «Pole veel alustanud» for a pizzeria without a tablet although the server reads its orders itself; now «Töötab · andmed kodulehelt», the same rule as on Täna (19.75).
+- Tests: new api test v19.98.
+
 ## 19.97.0 — 2026-12-24 (Tainas: ванны и замороженные ящики)
 Owner 24.12: «В ванне 15 шаров, в заморозке в ящике 60 шаров». The advice in «Kui palju tellida» was counted in chilled tubs only.
 - Next to the tubs it now says the same need in frozen crates («7 vanni» / «või 2 kasti külmutatud»), one or the other. The number of tubs is not changed. Packs are the same as in Taigna tellimine (`api/dough.php`). Still advice only.

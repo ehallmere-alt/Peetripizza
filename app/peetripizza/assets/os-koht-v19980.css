@@ -1,0 +1,67 @@
+/* v19.98 Robinsoni OS (owner 24.12, iPhone photos of ?v=koht): «Кнопку назад сделай красивее везде», «На плитке добавь
+   график», «На второй фото надо как-то компактнее». Only overrides; older layers stay. */
+
+/* ---------- back button, the same on every page ---------- */
+html body.os93.os93 main a.bk98{box-sizing:border-box;align-items:center;gap:9px;min-height:44px;padding:5px 16px 5px 6px;border-radius:999px;background:#fff;border:1px solid #dfe8e2;box-shadow:0 1px 2px rgba(8,38,25,.06),0 6px 16px -10px rgba(8,38,25,.35);color:#0f3d2a;font-size:15px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+html body.os93.os93 main a.bk98:not(.st19-back){display:inline-flex}
+html body.os93.os93 main a.bk98 i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#e4f1e9;color:#1f7a4f}
+html body.os93.os93 main a.bk98 svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.os93 main a.bk98:active{background:#eef5f0}
+html body.os93.os93 main a.bk98:focus-visible{outline:3px solid #86dcaa;outline-offset:2px}
+@media (hover:hover){html body.os93.os93 main a.bk98:hover{border-color:#b9d3c4}html body.os93.os93 main a.bk98:hover i{background:#1f7a4f;color:#fff}}
+
+html body.os93.os93 main a.bk98 span{color:inherit}
+html body.os93.os93 main a.bk98.st19-back{min-height:44px;color:#0f3d2a!important;font-weight:700}
+html body.os93.os93 main .fr280-crumb,html body.os93.os93 main .rc251-back,html body.os93.os93 main .st19-backlink,html body.os93.os93 main .back47{margin-bottom:12px}
+html body.os93.v-koht main .back22{margin-top:0}
+@media (max-width:899px){html body.os93.os93 .st19.js19 .st19-head{padding-top:54px}}
+
+/* ---------- green pizzeria tile ---------- */
+html body.os93.v-koht .kh22 .kt22{gap:12px;padding-right:124px}
+html body.os93.v-koht .kh22 .kt22>div{min-width:0}
+html body.os93.v-koht .kh22 .kt22 img.bl95{width:44px!important;height:44px!important;border-radius:12px;flex:none;margin:0}
+html body.os93.v-koht .kh22 .kn22 .d69{display:inline-block;margin:4px 0 0;padding:2px 7px;border-radius:999px;color:#a6f0c4!important;background:rgba(134,220,170,.16)!important;font-weight:800;white-space:nowrap}
+html body.os93.v-koht .kh22 .kn22 .d69.down{color:#ffb4aa!important;background:rgba(255,140,125,.16)!important}
+html body.os93.v-koht .kh22 .kn22 .d69.flat{color:#d9e7df!important;background:rgba(255,255,255,.1)!important}
+html body.os93.v-koht .kh22 .kn22 b{display:block;white-space:nowrap}
+html body.os93.v-koht .kh22 .wk98{margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12)}
+html body.os93.v-koht .kh22 .wk98 figcaption{margin:0 0 6px;padding:0;font-size:12.5px;font-weight:600;color:#b9d6c6;text-align:left}
+html body.os93.v-koht .kh22 .wk98 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+html body.os93.v-koht .kh22 .wk98 li{margin:0;padding:0;min-width:0;min-height:98px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+html body.os93.v-koht .kh22 .wk98 li svg{display:block;width:100%;max-width:64px;background:#4f9f78;border-radius:6px 6px 2px 2px}
+html body.os93.v-koht .kh22 .wk98 li.now98 svg{background:#a6f0c4}
+html body.os93.v-koht .kh22 .wk98 li b{font-size:12.5px;line-height:1.2;font-weight:700;color:#dcebe2;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.os93.v-koht .kh22 .wk98 li small{font-size:12.5px;line-height:1.2;color:#b9d6c6;white-space:nowrap}
+html body.os93.v-koht .kh22 .wk98 li.now98 b,html body.os93.v-koht .kh22 .wk98 li.now98 small{color:#fff;font-weight:800}
+
+/* ---------- chart switches: one row on the computer, two on the phone ---------- */
+html body.os93 #graafik .sws800{gap:8px;margin:2px 0 10px}
+html body.os93 #graafik .sw800 a{position:relative;min-height:34px;padding:0 13px;font-size:13.5px}
+html body.os93 #graafik .sw800 a::after{content:"";position:absolute;inset:-5px 0} /* 44 px to the finger, 40 px to the eye */
+html body.os93 #graafik .cmp98{position:relative;display:block;min-width:0;font-size:13.5px;color:#0f3d2a}
+html body.os93 #graafik .cmp98>summary,html body.os93 #graafik span.cmp98{box-sizing:border-box;display:flex;align-items:center;gap:6px;height:40px;min-height:40px;margin:0;padding:0 12px;border-radius:12px;background:#fff;border:1px solid #dbe5de;list-style:none;cursor:pointer}
+html body.os93 #graafik span.cmp98{background:transparent;cursor:default}
+html body.os93 #graafik .cmp98>summary::-webkit-details-marker{display:none}
+html body.os93 #graafik .cmp98>summary::before{content:"";position:absolute;inset:-2px 0}
+html body.os93 #graafik .cmp98>summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 2px 0 auto;border:solid #1f7a4f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93 #graafik .cmp98[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+html body.os93 #graafik .cmp98 small{font-size:12.5px;color:#56655c;font-weight:600}
+html body.os93 #graafik .cmp98 b{margin-right:4px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93 #graafik .cl98{position:absolute;z-index:5;top:46px;left:0;min-width:100%;box-sizing:border-box;padding:4px;border-radius:14px;background:#fff;border:1px solid #dbe5de;box-shadow:0 14px 34px -12px rgba(8,38,25,.45);display:grid}
+html body.os93 #graafik .cl98 a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#0f3d2a;font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+html body.os93 #graafik .cl98 a[aria-current]{background:#e4f1e9;font-weight:800}
+@media (max-width:640px){
+ html body.os93.v-koht .kh22{padding:14px}
+ html body.os93.v-koht .kh22 .kt22{padding-right:52px}
+ html body.os93.v-koht .kh22 .kt22 h2{font-size:19px}
+ html body.os93.v-koht .kh22 .state{font-size:12.5px}
+ html body.os93.v-koht .kh22 .set22{top:14px;right:14px;width:44px;height:44px;padding:0;justify-content:center}
+ html body.os93.v-koht .kh22 .set22 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html body.os93.v-koht .kh22 .kn22{grid-template-columns:1fr .9fr 1.25fr;gap:6px;margin-top:12px}
+ html body.os93.v-koht .kh22 .kn22:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.os93.v-koht .kh22 .kn22>div{padding:8px 10px;min-width:0}
+ html body.os93.v-koht .kh22 .kn22 b{font-size:19px}
+ html body.os93 #graafik .sws800{display:grid;grid-template-columns:auto auto;justify-content:stretch}
+ html body.os93 #graafik .sw800,html body.os93 #graafik .sw800[aria-label="Vaade"],html body.os93 #graafik .sw800[aria-label="Ühik"]{width:auto}
+ html body.os93 #graafik .sw800 a{flex:1 1 auto;min-height:34px;padding:0 8px;font-size:13.5px}
+}

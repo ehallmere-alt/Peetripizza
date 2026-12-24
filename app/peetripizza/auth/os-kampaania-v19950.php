@@ -211,7 +211,7 @@ function pp19950_page(array $c): string {
     }
     if($r){ // one campaign
         $st=pp19950_state($r,$today);
-        $o.='<p class="st19-backlink"><a href="?v=kampaaniad">‹ Kõik kampaaniad</a></p><section class="panel wide k95"><header><h2>'.$e($r['t']).'</h2><span class="s95 '.$st.'95">'.$ST[$st].'</span></header>'
+        $o.='<p class="st19-backlink">'.pp19980_back('?v=kampaaniad','Kõik kampaaniad').'</p><section class="panel wide k95"><header><h2>'.$e($r['t']).'</h2><span class="s95 '.$st.'95">'.$ST[$st].'</span></header>'
             .'<p class="off95">'.($r['p']!==''?'<b>'.$e($r['p']).'</b>'.($r['was']!==''?' <s>'.$e($r['was']).'</s>':'').' · ':'').$e(pp19950_range($r['from'],$r['to'])).'</p>'.($r['d']!==''?'<p>'.nl2br($e($r['d']),false).'</p>':'')
             .'<ul class="pt95">';foreach($r['ids'] as $id)$o.='<li>'.($c['brandChip'])($id).$e($nameOf($id)).'</li>';$o.='</ul>';
         $o.='<h3>Tulemus</h3>'.pp19950_result_html($r,$c['pts'],$today,$boss);
