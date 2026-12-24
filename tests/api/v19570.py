@@ -40,8 +40,8 @@ check('(2) Täna chart caption','<figcaption><span>Tellimused päeva jooksul</sp
 # (3) Aruanne
 c,h=req(o,'os/?v=aruanne&p=7')
 check('(3) Aruanne opens',c==200 and not bad(h),h[:300])
-check('(3) legend under the chart, one line per pizzeria','class="leg90 leg570"' in h and h.count('<li class="p0"><i></i>')>=1 and '<li class="p1"><i></i>' in h,'')
-check('(3) Päevade tabel closed','<details class="panel wide daystable"><summary>' in h and '<details class="panel wide daystable" open>' not in h)
+check('(3) legend under the chart, one line per pizzeria (19.87: in the hero)','class="leg90 leg87"' in h and h.count('<li class="p0"><i></i>')>=1 and '<li class="p1"><i></i>' in h,'')
+check('(3) Päevade tabel closed (19.87: a button in the bottom row)','id="tabel87"' not in h and 'Päevade tabel' in h)
 i=h.find('id="veel570"')
 check('(3) «Veel aruandeid» after Populaarsemad pitsad',i>0 and h.find('Populaarsemad pitsad')<i and 'Veel aruandeid' in h)
 fold=h[i:h.find('<p class="note">Ainult meie',i)] if i>0 else ''

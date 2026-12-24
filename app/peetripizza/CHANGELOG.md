@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.87.0 — 2026-12-23 (Robinsoni OS Aruanne «супер вау»)
+Owner 23.12: «Aruanne должно быть просто супер вау», picked all 6 from the iPhone mock-up. Robinsoni OS only; the kitchen is not touched; nothing is sent to peetripizza.ee.
+- (1) Green hero like Täna: the five periods inside it, «Käive · 25.11–24.12», the sum big, ▲▼ and «enne N €» (only when the period before is comparable, same 60 % rule as Täna 19.83). The separate period bar and the white Käive tile are gone from Aruanne.
+- (2) The money chart sits inside the hero (same `pp19830_days_svg` as Täna: euros on the left in even steps, dates on Mondays, weekends lighter behind the columns, dashed average, best day and today written, tap a column for the day and the brands, phone copy). Under it «Keskm. päevas» and «Parim päev» tiles and Peetri / Pappa with their sums.
+- (3) Tellimusi · Pitsasid · Hinne in one row with ▲▼ chips; «Klientide hinne» no longer cut on the phone. The star ▲▼ is a difference in points («▼ 0,1»), not percent.
+- (4) Pitseeriad: logo, name, money, ▲▼; a bar in the brand colour and the share of the money in %, «N tell. · ★». No medals, no minutes.
+- (5) Populaarsemad pitsad: top 5 with the share of all pizzas; the rest behind «Kõik N pitsat ja muud tooted →».
+- (6) One row at the bottom: Päevade tabel (opens below, `&t87=1`, no JS) · Kuu A4 · Excel. «Lisa päevale märge» under it. Käive tunnis, Tagasilükatud and the rest stay in «Veel aruandeid».
+- `pp19830_days_svg` got an optional last argument for the Monday dates and weekends; Täna does not pass it and draws as before.
+- New `auth/os-aruanne-v19870.php`, `assets/os-aruanne-v19870.css` (Aruanne with the 19.67 menu only). Tests: new api test v19.87.
+
 ## 19.86.0 — 2026-12-23 (Robinsoni OS: управление сайтом — Koduleht и «OS saadab ise»)
 Owner 23.12: «Надо еще добавить управление сайтом», «Да все» (open/close, products, prices, offers), then «Берем все» for the six. Robinsoni OS only; the kitchen screen is not changed. Nothing new is tried on peetripizza.ee: only the requests the official Peetri kitchen panel uses and the tablet already sends. Every new write is behind a switch that is OFF by default.
 - New switch per pizzeria «OS saadab ise» (`ossend`, Pitseeriad → <pizzeria> → Seaded → Kodulehele, Lülitid). With it ON the server itself carries out KINNI 30 min / 1 h / täna, Ava, Ooteaeg, Lahtiolekuaeg and «Ava ise 15 min» with the pizzeria's own site login (the one a tablet left, or a new one with the encrypted «OS loeb ise» password; ≤ 1 login / 15 min, a wrong password is never retried). Before, a button in OS only waited for the kitchen tablet. The old switches (Pitseeria kodulehel, Ooteaeg saidile, Otsas kodulehele) still have to be ON as well. `auth/os-site-v19860.php`.

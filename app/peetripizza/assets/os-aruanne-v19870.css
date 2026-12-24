@@ -1,0 +1,120 @@
+/* v19.87 Robinsoni OS → Aruanne (owner 23.12 «Aruanne должно быть просто супер вау», all 6 from the mock-up).
+   (1) green hero like Täna: periods, Käive, ▲▼ «enne N €»; (2) the money chart inside it (pp19830_days_svg);
+   (3) Tellimusi · Pitsasid · Hinne in one row; (4) pizzerias as a share; (5) top 5 pizzas with %; (6) one bottom row.
+   Only on ?v=aruanne with the 19.67 menu. Only overrides; older layers stay. No animation. */
+
+/* ---------- (1) hero ---------- */
+html body.os93.org67.v-aruanne section.hero.ar87{display:block!important;margin:0 0 12px!important;padding:16px 18px 18px!important;background:linear-gradient(160deg,#174b34 0%,#0d3021 100%)!important;border-radius:22px!important;box-shadow:0 12px 30px rgba(10,40,25,.18)}
+html body.os93.org67.v-aruanne section.ar87 .money{display:block;min-width:0}
+html body.os93.org67.v-aruanne section.ar87 nav.seg87{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%!important;max-width:none!important;box-sizing:border-box;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;margin:0 0 14px}
+html body.os93.org67.v-aruanne section.ar87 nav.seg87 a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:0 4px!important;border-radius:10px;color:#d6e8dd!important;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;background:none}
+html body.os93.org67.v-aruanne section.ar87 nav.seg87 a[aria-current]{background:#fff!important;color:#123d2a!important}
+html body.os93.org67.v-aruanne section.ar87 .k{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#a9c7b6;font-weight:700}
+html body.os93.org67.v-aruanne section.ar87 .big{margin:4px 0 6px!important;font-size:clamp(42px,9vw,64px)!important}
+html body.os93.org67.v-aruanne section.ar87 .vs69{display:flex;align-items:center;gap:8px;color:#cfe2d7;font-size:14.5px;max-width:none}
+html body.os93.org67.v-aruanne section.ar87 .d69{color:#a6f0c4!important;background:rgba(134,220,170,.16)!important;font-weight:800;border-radius:8px;padding:2px 8px}
+html body.os93.org67.v-aruanne section.ar87 .d69.down{color:#ffb4aa!important;background:rgba(255,140,125,.16)!important}
+html body.os93.org67.v-aruanne section.ar87 .d69.flat{color:#d9e7df!important;background:rgba(255,255,255,.1)!important}
+
+/* ---------- (2) chart inside the hero ---------- */
+html body.os93.org67.v-aruanne section.ar87 figure.chart{margin:14px 0 0!important;min-width:0}
+html body.os93.org67.v-aruanne section.ar87 .cw830{width:100%;overflow:visible}
+html body.os93.org67.v-aruanne section.ar87 svg.c830{width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;display:block}
+html body.os93.org67.v-aruanne section.ar87 svg.c830.n830{display:none}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .tick{display:inline!important;fill:#9fc3ae!important;font-size:15px!important}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .grid{stroke:rgba(255,255,255,.1)!important;stroke-dasharray:none}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .lbl{fill:#fff!important;font-size:16px!important;font-weight:800;paint-order:stroke;stroke:#123d2a;stroke-width:5px;stroke-linejoin:round}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .we870{fill:rgba(255,255,255,.05)}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .now830{opacity:.5}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .avg830{stroke:#e9c46a;stroke-width:1.5;stroke-dasharray:5 5}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .hit{fill:transparent;cursor:pointer}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .hit:hover{fill:rgba(255,255,255,.06)}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .bar.bp{fill:#5fd39a}
+html body.os93.org67.v-aruanne section.ar87 svg.c830 .bar.bq{fill:#ff8a7a}
+html body.os93.org67.v-aruanne section.ar87 .sum830{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.os93.org67.v-aruanne section.ar87 .sum830 li,
+html body.os93.org67.v-aruanne section.ar87 .leg87 li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px;min-width:0}
+html body.os93.org67.v-aruanne section.ar87 .sum830 li{display:flex;flex-direction:column;gap:2px}
+html body.os93.org67.v-aruanne section.ar87 .sum830 span{font-size:12px;color:#a9c7b6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.org67.v-aruanne section.ar87 .sum830 b{font-size:16px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.org67.v-aruanne section.ar87 .sum830 .avg i{display:inline-block;width:14px;height:0;border-top:2px dashed #e9c46a;vertical-align:middle;margin-right:6px}
+html body.os93.org67.v-aruanne section.ar87 ul.leg87{list-style:none;margin:8px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+html body.os93.org67.v-aruanne section.ar87 .leg87 li{display:flex;align-items:center;gap:7px;color:#d9e7df;font-size:13.5px}
+html body.os93.org67.v-aruanne section.ar87 .leg87 li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.org67.v-aruanne section.ar87 .leg87 li b{margin-left:auto;color:#fff;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body.os93.org67.v-aruanne section.ar87 .leg87 li i{flex:none;width:10px;height:10px;border-radius:3px}
+html body.os93.org67.v-aruanne section.ar87 .leg87 .bp i{background:#5fd39a!important}
+html body.os93.org67.v-aruanne section.ar87 .leg87 .bq i{background:#ff8a7a!important}
+html body.os93.org67.v-aruanne section.ar87 .empty90{color:#cfe2d7;font-size:15px;margin:6px 0 0}
+html body.os93.org67.v-aruanne section.ar87 .empty90 b{color:#fff;display:block;margin-bottom:2px}
+@media (max-width:720px){
+ html body.os93.org67.v-aruanne section.hero.ar87{padding:12px 12px 14px!important;border-radius:20px!important}
+ html body.os93.org67.v-aruanne section.ar87 nav.seg87 a{font-size:12.5px;min-height:42px}
+ html body.os93.org67.v-aruanne section.ar87 svg.c830.w830{display:none!important}
+ html body.os93.org67.v-aruanne section.ar87 svg.c830.n830{display:block!important}
+ html body.os93.org67.v-aruanne section.ar87 svg.n830 .tick{font-size:12px!important}
+ html body.os93.org67.v-aruanne section.ar87 svg.n830 .lbl{font-size:13px!important}
+}
+
+/* ---------- (3) three numbers in a row ---------- */
+html body.os93.org67.v-aruanne section.kp87{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+html body.os93.org67.v-aruanne section.kp87>div{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(16,40,28,.06);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+html body.os93.org67.v-aruanne section.kp87 span{font-size:13px;color:#5d6f65;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body.os93.org67.v-aruanne section.kp87 b{font-size:24px;font-weight:800;color:#14231b;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
+html body.os93.org67.v-aruanne section.kp87 b i{font-style:normal;color:#d4a017}
+html body.os93.org67.v-aruanne .d69{display:inline-block;font-weight:800;font-size:13px;line-height:1.3;padding:2px 8px;border-radius:8px;white-space:nowrap;background:#e3f3ea;color:#1f7a4d}
+html body.os93.org67.v-aruanne .d69.down{background:#fbe9e6;color:#c0392b}
+html body.os93.org67.v-aruanne .d69.flat{background:#eef1ef;color:#5d6f65}
+@media (max-width:520px){
+ html body.os93.org67.v-aruanne section.kp87{gap:8px}
+ html body.os93.org67.v-aruanne section.kp87>div{padding:10px 11px;border-radius:14px}
+ html body.os93.org67.v-aruanne section.kp87 b{font-size:21px}
+ html body.os93.org67.v-aruanne section.kp87 .d69{font-size:12px;padding:2px 6px}
+}
+
+/* ---------- (4) pizzerias as a share ---------- */
+html body.os93.org67.v-aruanne .pz92 header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+html body.os93.org67.v-aruanne .pz92 header p.r87{display:block!important;margin:0;font-size:13px;color:#6b7c72;font-weight:600}
+html body.os93.org67.v-aruanne ol.pt87{list-style:none;margin:0;padding:0}
+html body.os93.org67.v-aruanne ol.pt87>li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:11px 0;border-top:1px solid #eef1ef}
+html body.os93.org67.v-aruanne ol.pt87>li:first-child{border-top:0;padding-top:4px}
+html body.os93.org67.v-aruanne ol.pt87 .lg87{display:flex;align-items:center;justify-content:center}
+html body.os93.org67.v-aruanne ol.pt87 .lg87 img{width:28px!important;height:28px!important;border-radius:8px;display:block!important;margin:0!important}
+html body.os93.org67.v-aruanne ol.pt87 .nm87{font-size:16px;font-weight:700;color:#14231b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.org67.v-aruanne ol.pt87 .v87{display:flex;align-items:center;gap:6px;white-space:nowrap}
+html body.os93.org67.v-aruanne ol.pt87 .v87>b{font-size:16.5px;font-weight:800;color:#14231b;font-variant-numeric:tabular-nums}
+html body.os93.org67.v-aruanne ol.pt87 .s87{grid-column:2/4;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#6b7c72;min-width:0}
+html body.os93.org67.v-aruanne ol.pt87 svg.bar87{flex:1 1 auto;min-width:60px;height:6px;display:block}
+html body.os93.org67.v-aruanne ol.pt87 svg.bar87 .bg{fill:#edf1ee}
+html body.os93.org67.v-aruanne ol.pt87 svg.bar87 .fg{fill:#2f9a63}
+html body.os93.org67.v-aruanne ol.pt87 li.b-pappa svg.bar87 .fg{fill:#e0475a}
+html body.os93.org67.v-aruanne ol.pt87 .sh87{color:#14231b;font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+html body.os93.org67.v-aruanne ol.pt87 small{font-size:12.5px;white-space:nowrap;flex:none;min-width:8.6em;text-align:right}
+
+/* ---------- (5) top 5 pizzas with the share ---------- */
+html body.os93.org67.v-aruanne ol.pz87{list-style:none;margin:0;padding:0}
+html body.os93.org67.v-aruanne ol.pz87>li{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(70px,1.1fr) 5.4em 38px 46px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #eef1ef;font-size:15.5px}
+html body.os93.org67.v-aruanne ol.pz87>li:first-child{border-top:0}
+html body.os93.org67.v-aruanne ol.pz87 .n87{color:#6b7c72;font-weight:700;font-size:13.5px}
+html body.os93.org67.v-aruanne ol.pz87 .nm87{font-weight:650;color:#14231b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93.org67.v-aruanne ol.pz87 svg.hb{width:100%;height:8px;display:block}
+html body.os93.org67.v-aruanne ol.pz87 svg.hb .tr{fill:#edf1ee}
+html body.os93.org67.v-aruanne ol.pz87 svg.hb .fl{fill:#2f9a63}
+html body.os93.org67.v-aruanne ol.pz87 b{font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body.os93.org67.v-aruanne ol.pz87 .sh87{color:#6b7c72;font-weight:700;font-size:13.5px;text-align:right}
+html body.os93.org67.v-aruanne ol.pz87 li>:last-child:not(.sh87){font-size:13px;text-align:right;white-space:nowrap}
+@media (max-width:520px){
+ html body.os93.org67.v-aruanne ol.pz87>li{grid-template-columns:16px minmax(0,1fr) 50px 4.9em 32px 36px;gap:7px;font-size:14.5px}
+}
+
+/* ---------- (6) one bottom row ---------- */
+html body.os93.org67.v-aruanne nav.dl87{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 12px}
+html body.os93.org67.v-aruanne nav.dl87 a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(16,40,28,.06);color:#1f6b45;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;padding:0 8px}
+html body.os93.org67.v-aruanne nav.dl87 a[aria-current]{background:#123d2a;color:#fff}
+html body.os93.org67.v-aruanne nav.dl87 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.org67.v-aruanne section.dn87{margin:0 0 12px;padding:0 4px}
+html body.os93.org67.v-aruanne section.dn87 .dn81list{margin:0 0 8px}
+@media (max-width:520px){
+ html body.os93.org67.v-aruanne nav.dl87{gap:8px}
+ html body.os93.org67.v-aruanne nav.dl87 a{font-size:13.5px;gap:6px;flex-direction:column;min-height:60px;padding:8px 4px}
+}
