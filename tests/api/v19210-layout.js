@@ -1,5 +1,6 @@
 // 19.21: used by tests/api/v19210.py. Opens every Robinsoni OS tab on 5 screen sizes and prints one line per problem:
 // "<size> <tab> OVERLAP|OFFSCREEN|PAGE WIDER …". Text in a block that scrolls sideways on purpose is fine.
+// 20.1: .jump201 («Teine pitseeria») is a list that opens over the page on purpose, so it stays closed here.
 const {chromium,devices}=require('playwright');
 const BASE='http://127.0.0.1:8097/peetripizza/os/';
 const views='punktid,punktid&c=7,aruanne,aruanne&p=30,tooted,tainas,kohad,pitseeriad,kuu,brand,veel,koht&id=47,video'.split(',');
@@ -9,7 +10,7 @@ for(const sz of Object.keys(sizes)){const ctx=await b.newContext({...sizes[sz],d
  await p.goto(BASE);await p.fill('input[name=password]','omanik-test-123');await p.press('input[name=password]','Enter');await p.waitForLoadState('networkidle');
  if(await p.$('body.locked')){console.log('LOGIN FAILED');process.exit(2);}
  for(const v of views){await p.goto(BASE+'?v='+v,{waitUntil:'networkidle'});await p.waitForTimeout(2600);
-  await p.evaluate(()=>document.querySelectorAll('details:not(.confirm)').forEach(d=>d.open=true));await p.waitForTimeout(300);
+  await p.evaluate(()=>document.querySelectorAll('details:not(.confirm):not(.jump201)').forEach(d=>d.open=true));await p.waitForTimeout(300);
   const r=await p.evaluate(()=>{
    const vis=el=>{for(let d=el.closest('details:not([open])');d;d=d.parentElement&&d.parentElement.closest('details:not([open])')){const sm=d.querySelector(':scope>summary');if(!sm||!sm.contains(el))return false;}
     for(let e=el;e&&e!==document.body;e=e.parentElement){const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||s.opacity==='0')return false;}return true;};
