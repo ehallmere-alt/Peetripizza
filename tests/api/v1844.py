@@ -47,7 +47,7 @@ CS={'X-CSRF-Token':match.group(1)}
 code,payload=req('api/dough-send-v1843.php')
 check('18.44 dough switch defaults OFF',code==200 and payload.get('enabled') is False,(code,payload))
 code,payload=req('api/dough-send-v1843.php','POST',{'action':'switch','on':True},CS)
-check('20.9.1 the kitchen cannot switch dough sending (only Robinsoni OS)',code==403 and payload.get('error')=='only_in_os',(code,payload))
+check('20.12.0 the kitchen cannot switch dough sending (only Robinsoni OS)',code==403 and payload.get('error')=='only_in_os',(code,payload))
 def dough_switch(on): subprocess.run(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php','dough','1' if on else '0'],check=True)
 dough_switch(True)
 code,payload=req('api/dough-send-v1843.php')

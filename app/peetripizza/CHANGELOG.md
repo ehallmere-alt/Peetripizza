@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.9.1 — 2026-12-24 (кухня: настоящая история заказов теста, без выключателя и без плашки настройки)
+## 20.12.0 — 2026-12-24 (кухня: настоящая история заказов теста, без выключателя и без плашки настройки)
 
 Владелец 24.12: «На кухню добавь реальную историю заказов, убери выключатель (его только в админке)», «И убери эту настройку планшета, раздражает».
 
@@ -10,7 +10,18 @@
 - «Eelmine: N» под товаром берётся из настоящих заказов.
 - Выключатель «Saada Peetri Pizzale» с кухни убран, остался в Robinsoni OS → Lülitid; `api/dough-send-v1843.php` больше не принимает `switch`.
 - Плашка «Seadista see töökoht» сама не появляется (на телефоне её не закрывало и «Hiljem»). Настройка рабочего места осталась в Seaded.
-- Новое: `auth/dough-real-v20910.php`. Тест: `tests/api/v20910.py`.
+- Новое: `auth/dough-real-v201200.php`. Тест: `tests/api/v201200.py`.
+
+## 20.10.0 — 2026-12-24 (Robinsoni OS: пакет 9 — помощь в решениях и большой экран)
+Owner 24.12 «Продолжаем улучшать». Robinsoni OS only; the kitchen is not changed; nothing is stored or sent.
+- Suur ekraan (`?v=ekraan`): today's numbers for a TV or a projector, live every 20 s; «Peida raha» shows it without euros. Link under Täna on the computer.
+- Täna → «Päeva kokkuvõte»: a ready text to copy or share. Before 10:00 it is about yesterday.
+- Aruanne (7 / 30 päeva) → «Miks käive muutus»: number of orders, money per order, pizzeria and day, by full days.
+- Omahind → «Mis siis, kui hind tõuseb»: € per pizza → money in 28 days and how much sales may fall. No price is changed.
+- Pizzeria page → «Mitu inimest köögis»: weekday × time, from the busiest hour of the last 28 days.
+- Pitseeriad → «Pühad»: Estonian holidays of the next 14 days, hours on the site, dough order days.
+- Tooted → «Partneritele» (owner's iPhone photo 24.12): logos of Nõo, Balbiino and Pepsi, one row per product with share, whole products and extra toppings apart, ▲▼ against the period before, one drink under two names is one row, dough as rows (the long line ran off the screen). Same logos in Frantsiis → Partnerid; an uploaded logo wins.
+- New: `auth/os-partner-v201000.php`, `assets/partner-*-v201000.png`, `auth/os-otsus-v201000.php`, `assets/os-otsus-v201000.css` (last OS layer), `assets/os-otsus-v201000.js`. Test: `tests/api/v201000.py`.
 
 ## 20.9.0 — 2026-12-24 (Robinsoni OS: 4-juustu и Caesari в основном меню)
 

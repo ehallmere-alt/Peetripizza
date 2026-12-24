@@ -57,7 +57,7 @@ await test('18.28 workstation setup, routed test ticket and location isolation',
  assert(!await p.isVisible('#shift-invite'),'completed setup offered again');
  await p.setExtraHTTPHeaders({'X-PP-Test-Location':'100'});
  await p.goto(url+'?second=1');
- assert(!await p.isVisible('#shift-invite'),'20.9.1: the setup strip must not show by itself');
+ assert(!await p.isVisible('#shift-invite'),'20.12.0: the setup strip must not show by itself');
  await p.evaluate(()=>document.querySelector('[data-open-setup]').click());
  await p.waitForFunction(()=>!document.querySelector('#shift-role').disabled);
  assert(await p.inputValue('#shift-role')==='local','another location inherited hub');
@@ -2026,7 +2026,7 @@ await test('v19.92: kitchen design pack — kebab changes on the card, two colum
  assert(hint&&hint.own==='ordersPage'&&hint.pos==='static'&&hint.wide<=390,'hint on the phone: '+JSON.stringify(hint));
  assert(!m.errors.length,m.errors.join(' | '));await m.ctx.close();
 });
-await test('v20.9.1: dough page shows the real Peetri orders, no sending switch; the setup strip never shows on the phone',async()=>{
+await test('v20.12.0: dough page shows the real Peetri orders, no sending switch; the setup strip never shows on the phone',async()=>{
  const p=await page(browser,{viewport:{width:390,height:844}});
  const day=n=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Tallinn'}).format(new Date(Date.now()-n*86400000));
  const own=(id,n,x)=>({id:id.repeat(16),created_at:new Date(Date.now()-n*86400000).toISOString(),delivery_date:day(n-1),status:'Kinnitatud',revision:1,editable:false,items:[{key:'chilled',name:'Jahutatud pitsapall',packages:77}],history:[],...x});
@@ -2035,7 +2035,7 @@ await test('v20.9.1: dough page shows the real Peetri orders, no sending switch;
   j.real=[{day:day(1),orders:1,time:'13:46',items:[{key:'chilled',name:'Jahutatud pitsapall',packages:10}]},{day:day(40),orders:2,time:'14:39',items:[{key:'frozen',name:'Külmutatud pitsapall',packages:3}]}];
   return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});});
  await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(2000);await p.click('#pp144-history-toggle');
- const d=await p.evaluate(()=>({real:[...document.querySelectorAll('#history .pp20910-real')].map(x=>x.innerText),own:[...document.querySelectorAll('#history article:not(.pp20910-real)')].map(x=>x.innerText),sw:!!document.querySelector('#pp1843-send'),prev:[...document.querySelectorAll('.pp1913-prev')].map(x=>x.textContent),w:document.documentElement.scrollWidth}));
+ const d=await p.evaluate(()=>({real:[...document.querySelectorAll('#history .pp201200-real')].map(x=>x.innerText),own:[...document.querySelectorAll('#history article:not(.pp201200-real)')].map(x=>x.innerText),sw:!!document.querySelector('#pp1843-send'),prev:[...document.querySelectorAll('.pp1913-prev')].map(x=>x.textContent),w:document.documentElement.scrollWidth}));
  assert(d.real.length===2&&/13:46/.test(d.real[0])&&/10/.test(d.real[0])&&/2 tellimust/.test(d.real[1]),'real history: '+JSON.stringify(d.real));
  assert(d.own.length===1&&/saatmata/.test(d.own[0]),'own rows: '+JSON.stringify(d.own));
  assert(!d.sw,'sending switch still in the kitchen');assert(d.prev.length===1&&/Eelmine: 10 /.test(d.prev[0]),'Eelmine: '+d.prev);assert(d.w<=390,'wider than the phone '+d.w);

@@ -1,4 +1,4 @@
-# 20.9.1: the dough page history = real Peetri Pizza orders per day; the sending switch is only in Robinsoni OS.
+# 20.12.0: the dough page history = real Peetri Pizza orders per day; the sending switch is only in Robinsoni OS.
 import urllib.request,urllib.parse,urllib.error,json,re,os,datetime,sys
 from zoneinfo import ZoneInfo
 BASE='http://127.0.0.1:8097/peetripizza/'
@@ -48,4 +48,4 @@ code,t=req('api/dough-send-v1843.php',{'action':'switch','on':True},headers={'X-
 os.remove(PD+'/dough-site-days-65.json');os.remove(PD+'/dough-65.json')
 code,t=req('api/dough.php');check('nothing yet = empty list',json.loads(t)['real']==[],t[:200])
 for f in ('dough-site-days-47.json',):os.remove(PD+'/'+f)
-print('v20910:',bad,'failed');sys.exit(1 if bad else 0)
+print('v201200:',bad,'failed');sys.exit(1 if bad else 0)

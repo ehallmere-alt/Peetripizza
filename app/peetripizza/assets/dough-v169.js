@@ -34,12 +34,12 @@ function setHistoryOpen(open){historyOpen=open;$('pp144-history-body').hidden=!o
 const wd=['P','E','T','K','N','R','L'];
 function niceDay(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)return 'Tarnepäev määramata';const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12));return wd[d.getUTCDay()]+', '+(+m[3])+'.'+(+m[2]);}
 const madeFmt=new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
-/* 20.9.1 (owner 24.12 «реальная история заказов»): the list is what was really ordered at Peetri Pizza (d.real, per day).
+/* 20.12.0 (owner 24.12 «реальная история заказов»): the list is what was really ordered at Peetri Pizza (d.real, per day).
    Our own rows stay only while they still need the kitchen: editable, sending result not certain, or saved here in the
    last 7 days and never sent. Older rows of this app are not deleted, only not shown. */
 const DAY=86400000,age=o=>Date.now()-(Date.parse(o.created_at)||0);
 function localShown(o){if(o.site_status==='sent'||state(o.status)==='Tühistatud')return false;if(o.site_status==='sending'||o.site_status==='unknown')return age(o)<14*DAY;return canEditNow(o)||age(o)<7*DAY;}
-const realCard=x=>`<article class="historyorder pp1890-order pp20910-real"><div class="pp169-history-top"><strong>${safe(niceDay(x.day))}</strong></div><small class="pp1890-made">${x.orders>1?safe(x.orders)+' tellimust'+(x.time?', viimane kell '+safe(x.time):''):x.time?'Tellitud kell '+safe(x.time):'Tellitud'}</small><ul class="pp1890-items">${(x.items||[]).map(i=>`<li><span>${safe(i.name)}</span><b>${safe(i.packages)}</b></li>`).join('')}</ul></article>`;
+const realCard=x=>`<article class="historyorder pp1890-order pp201200-real"><div class="pp169-history-top"><strong>${safe(niceDay(x.day))}</strong></div><small class="pp1890-made">${x.orders>1?safe(x.orders)+' tellimust'+(x.time?', viimane kell '+safe(x.time):''):x.time?'Tellitud kell '+safe(x.time):'Tellitud'}</small><ul class="pp1890-items">${(x.items||[]).map(i=>`<li><span>${safe(i.name)}</span><b>${safe(i.packages)}</b></li>`).join('')}</ul></article>`;
 function renderHistory(){const status=$('pp169-history-status').value,date=$('pp169-history-date').value;
  const rows=records.filter(localShown).filter(o=>(!status||state(o.status)===status)&&(!date||o.delivery_date===date)).slice().sort((a,b)=>(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0));
  const from=moveDay(localDay(),-6),week=real.filter(x=>x.day>=from),count=week.reduce((n,x)=>n+(Number(x.orders)||1),0);const per={};for(const o of week)for(const i of o.items||[])per[i.name]=(per[i.name]||0)+(Number(i.packages)||0);
