@@ -1,0 +1,81 @@
+/* 19.88 owner 24.12 «Все акции, меню и цены пока бери с сайта»: Robinsoni OS → Koduleht → Menüü ja hinnad (read only).
+   Own layer, not in the OS bundle. Colours as 19.74 / 19.86; Pappa red, never green there. No animation. */
+html body.os93 .tabs88,html body.os93 .br88{display:inline-flex;flex-wrap:wrap;border:1px solid #d8e2db;border-radius:12px;overflow:hidden;background:#fff}
+html body.os93 .tabs88{display:flex;width:fit-content;margin:0 0 14px}
+html body.os93 .br88{margin:14px 12px 0 0;vertical-align:bottom}
+html body.os93 .tabs88 a,html body.os93 .br88 a{display:block;padding:10px 16px;min-height:44px;box-sizing:border-box;line-height:24px;font-weight:700;font-size:15px;color:#3d4f45;text-decoration:none}
+html body.os93 .tabs88 a+a,html body.os93 .br88 a+a{border-left:1px solid #e4ebe6}
+html body.os93 .tabs88 a[aria-current]{background:#13241b;color:#fff}
+html body.os93 .br88 a.peetri88[aria-current]{background:#17643f;color:#fff}
+html body.os93 .br88 a.pappa88[aria-current]{background:#b3201a;color:#fff}
+html body.os93 .tabs88 a:focus-visible,html body.os93 .br88 a:focus-visible{outline:2px solid #13241b;outline-offset:-4px}
+
+html body.os93 .mn88 header{display:block}
+html body.os93 .mn88 .nt88{margin:4px 0 0;color:#3d4f45;font-size:14px;line-height:1.4}
+html body.os93 .pf88{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;max-width:100%}
+html body.os93 .pf88 label{font-size:13px;font-weight:700;color:#3d4f45}
+html body.os93 .pf88 select{min-height:44px;min-width:0;max-width:300px;background:#fff;border:1px solid #d8e2db;color:#13241b;border-radius:12px;padding:0 12px;font-size:16px}
+html body.os93 .pf88 button{min-height:44px;padding:0 18px;border-radius:12px;font-weight:750}
+
+html body.os93 .hd88{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #e4ebe6}
+html body.os93 .hd88 h3{margin:0;font-size:20px;font-weight:800;color:#13241b}
+html body.os93 .hd88 p{margin:0;font-size:14px;color:#5d6e64}
+html body.os93 .hd88 a{display:inline-block;padding:10px 0;color:#13241b;font-weight:700}
+html body.os93 .hd88 .old88{color:#7a4b00;font-weight:700}
+html body.os93 .t88{margin:22px 0 8px;font-size:16px;font-weight:800;color:#13241b}
+html body.os93 .t88 small{font-size:13px;font-weight:600;color:#5d6e64}
+
+html body.os93 .cb88{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+html body.os93 .cb88 li{display:flex;flex-direction:column;padding:14px;border:1px solid #e4ebe6;border-radius:14px;background:#fff}
+html body.os93 .cb88 b{font-size:15px;font-weight:800;color:#13241b}
+html body.os93 .cb88 p{margin:6px 0 12px;font-size:14px;line-height:1.45;color:#3d4f45}
+html body.os93 .pr88{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+html body.os93 .pr88 strong{font-size:20px;font-weight:800;color:#13241b}
+html body.os93 .pr88 s{color:#5d6e64;font-size:14px}
+html body.os93 .pr88 span{font-size:13px;font-weight:700;color:#7a4b00}
+html body.os93 .kp88,html body.os93 .ps88{margin-top:10px;padding:12px 14px;border:1px solid #e4ebe6;border-radius:14px;background:#fff;color:#3d4f45;font-size:14px;line-height:1.45}
+html body.os93 .kp88 b,html body.os93 .ps88 summary{font-weight:800;color:#13241b;font-size:15px}
+html body.os93 .kp88 p,html body.os93 .ps88 p{margin:4px 0 0;max-width:760px}
+html body.os93 .ps88{padding:0}
+html body.os93 .ps88 summary{padding:12px 14px;min-height:44px;box-sizing:border-box;cursor:pointer}
+html body.os93 .ps88 div{padding:0 14px 14px}
+html body.os93 .ps88 h4{margin:12px 0 0;font-size:14px;font-weight:800;color:#13241b}
+
+html body.os93 .it88{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;border-top:1px solid #e4ebe6}
+html body.os93 .it88 li{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #eef2ee}
+html body.os93 .it88 div{min-width:0}
+html body.os93 .it88 b{font-size:15px;font-weight:750;color:#13241b;margin-right:8px}
+html body.os93 .it88 p{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:#5d6e64}
+html body.os93 .it88 .lb88{font-size:12.5px;font-weight:650;color:#7a4b00}
+html body.os93 .it88 .c88{flex:none;font-size:15px;font-weight:800;color:#13241b;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body.os93 .it88 .c88 small{font-size:12.5px;font-weight:500;color:#5d6e64}
+html body.os93 .fe88{margin:18px 0 0;font-size:14px;color:#3d4f45}
+@media (max-width:760px){
+ html body.os93 .tabs88,html body.os93 .br88{display:flex;width:auto;margin-right:0}
+ html body.os93 .tabs88 a,html body.os93 .br88 a{flex:1;text-align:center;padding:10px 8px}
+ html body.os93 .pf88{display:flex}
+ html body.os93 .pf88 select{flex:1}
+ html body.os93 .it88{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 19.90 Pappa Pizza points (its own site) in Pitseeriad and Koduleht */
+html body.os93 .pp90{margin-bottom:14px}
+html body.os93 .pp90 header h2{display:flex;align-items:center;gap:8px;margin:0}
+html body.os93 .pp90 header h2 small{font-size:14px;font-weight:600;color:#5d6e64}
+html body.os93 .pp90 .nt88{margin:4px 0 0;color:#5d6e64;font-size:14px;line-height:1.4}
+html body.os93 .pp90 ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #e4ebe6}
+html body.os93 .pp90 li{display:grid;grid-template-columns:minmax(0,1fr) 170px 70px 76px;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #eef2ee;font-size:15px}
+html body.os93 .pp90 li:last-child{border-bottom:0}
+html body.os93 .pp90 .n90 b{font-weight:750;color:#13241b}
+html body.os93 .pp90 li small{margin-left:8px;font-size:13px;font-weight:500;color:#5d6e64}
+html body.os93 .pp90 .l90{color:#13241b;font-weight:800}
+html body.os93 .pp90 .k90{color:#b42318;font-weight:800}
+html body.os93 .pp90 .s90{color:#5d6e64;font-weight:700}
+html body.os93 .pp90 .w90{font-variant-numeric:tabular-nums;font-weight:700;color:#13241b}
+html body.os93 .pp90 li a{display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;color:#13241b;font-weight:700}
+@media (max-width:760px){
+ html body.os93 .pp90 li{grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px;padding:8px 0}
+ html body.os93 .pp90 .n90{grid-column:1/-1}
+ html body.os93 .pp90 .n90 small{display:none}
+ html body.os93 .pp90 .st90 small{margin-left:6px}
+}
