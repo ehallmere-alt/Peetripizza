@@ -26,11 +26,11 @@ function pp1896_cum_svg(array $today,array $before,int $nowHour,string $beforeLa
     $k=$bNow>0?max(0.3,min(3.0,$aNow/$bNow)):1.0;
     $F=[];if($endToday<$to&&$B[$to]>$bNow)for($h=$endToday;$h<=$to;$h++)$F[$h]=$aNow+($B[$h]-$bNow)*$k;
     $fEnd=$F?(int)round($F[$to]):null;
-    $max=pp1861_nice(max(4,max($B),$aNow,$fEnd??0));
+    [$step,$max]=pp19800_axis((float)max(4,max($B),$aNow,$fEnd??0)); // v20.0: even steps (was max/4: 63, 125, 188)
     $W=640;$H=220;$l=34;$r=112;$t=14;$b=28;$pw=$W-$l-$r;$ph=$H-$t-$b;
     $x=static fn(float $h)=>$l+($h-$from)*$pw/max(1,$to-$from);$y=static fn(float $v)=>$t+$ph-$v*$ph/$max;
     $o='<svg class="race cum96" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Tellimusi täna kella kaupa, prognoos ja '.pp1861_e($beforeLabel).'">';
-    for($i=0;$i<=4;$i++){$v=$max*$i/4;$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.(int)round($v).'</text>';}
+    for($v=0;$v<=$max+1e-9;$v+=$step){$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.(int)round($v).'</text>';}
     for($h=$from;$h<=$to;$h+=2)$o.='<text class="tick" x="'.round($x($h),1).'" y="'.($H-8).'" text-anchor="middle">'.sprintf('%02d',$h%24).'</text>';
     $path=static function(array $C)use($x,$y):string{$p='';foreach($C as $h=>$v)$p.=($p===''?'M':'L').round($x($h),1).' '.round($y($v),1).' ';return trim($p);};
     $o.='<path class="before" d="'.$path($B).'"/>';

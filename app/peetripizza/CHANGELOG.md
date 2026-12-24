@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.0.0 — 2026-12-24 (Robinsoni OS: пакет 1 — ровно, короче, без пустых мест)
+Owner 24.12: «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
+- Täna: a pizzeria is one even line on the computer (orders, ▲▼, yesterday, today in columns) and two short lines on the phone. The chart has even steps on the left (0 50 100, was 63 125 188).
+- Pizzeria page: about a third shorter. The second list of the same seven days is gone (they are on the green tile), reviews are short with only the low marks named, three shown and the rest behind «Veel N», pairs side by side on the computer.
+- Pitseeriad: a green dot by the name when all is fine, words only when something is wrong; «+ Uus pitseeria» is a small button next to the summary; the opened row has no holes on the computer.
+- Tainas: «Kui palju tellida» comes first and fits the phone.
+- Fixed: «Mida müüme» was an empty page when the product list had not arrived yet; the Koduleht page was called «Robinsoni OS»; «Seaded» text stuck out of the screen on the pizzeria page (phone).
+- Kaebused with nothing yet: one line with the settings button. «Valmis 6.01?»: only what is missing.
+- New: `auth/os-korras-v20000.php`, `assets/os-korras-v20000.css` (last OS layer). Test: `tests/api/v20000.py`.
+
 ## 19.99.0 — 2026-12-24 (кухня: такая же кнопка «назад» на боковых страницах)
 Owner 24.12: «Да» to the same back buttons on the kitchen side. The kitchen main screen is not changed; nothing is sent to the sites.
 - Halduskeskus, Tahvlid ja server, Süsteemi tervis, Statistika, Peetri Pizza sait, Köögi kontroll, Köögi juhend, «Kui midagi ei tööta» and Taigna tellimine opened as a page: the white pill with a round arrow from 19.98, 44 px, Pappa Pizza in red (`auth/back-v19990.php`, `assets/back-v19990.css`). Links, ids and classes are the same, so the scripts work as before.
