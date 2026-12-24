@@ -45,7 +45,8 @@ bal=lambda h:all(h.count('<'+t)==h.count('</'+t+'>') for t in('section','details
 
 c,h=page('');check('Täna: day text and the link to the big screen',c==200 and not bad(h) and 'id="kokku10"' in h and 'href="?v=ekraan"' in h and 'os-otsus-v201000.js' in h and bal(h),h[-300:])
 t=re.search(r'<pre id="kokku10t">(.*?)</pre>',h,re.S);t=t.group(1) if t else ''
-check('(2) text: money, orders, pizzerias, pizzas; no customer data','Käive ' in t and 'Tellimusi ' in t and 'Kolde Selver: 1 500 €' in t and 'Kose: 1 500 €' in t.replace('\xa0',' ') and 'Margherita 60' in t,t)
+# before 10:00 the text is about yesterday (Kolde sold less on days 1–7)
+check('(2) text: money, orders, pizzerias, pizzas; no customer data','Käive ' in t and 'Tellimusi ' in t and ('Kolde Selver: 1 440 €' if t.startswith('Eile, ') else 'Kolde Selver: 1 500 €') in t and 'Kose: 1 500 €' in t.replace('\xa0',' ') and 'Margherita 60' in t,t)
 
 c,h=page('?v=ekraan');S=h[h.find('class="ek10"'):]
 check('(1) big screen: money, orders, pizzas, both pizzerias, live',c==200 and not bad(h) and '3 000 €' in S and '<b>200</b>' in S and '<b>300</b>' in S and 'Kolde Selver' in S and 'Kose' in S and 'os-live-v1894.js' in h and bal(h),([x for x in('3 000 €','<b>200</b>','<b>300</b>','Kolde Selver','Kose') if x not in S],[(t,h.count('<'+t),h.count('</'+t+'>')) for t in('section','details','ul','div','table')]))
