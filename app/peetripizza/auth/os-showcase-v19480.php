@@ -108,6 +108,7 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
     $e='pp19480_e';$c=pp19480_get();
     $miss=pp19480_missing($c);
     $o='<div class="es480-bar">'.pp19980_back('?v=frantsiis','Frantsiis').'<a class="rc251-btn" href="?v=esitlus&amp;muuda=1">Muuda</a>'
+        .'<button type="button" class="es15-go" data-sl15 hidden>Näita slaididena</button>' // v20.15 (1)
         .'<button type="button" class="es480-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Salvesta PDF</button></div>';
     if($okMsg!=='')$o.='<p class="es480-note ok">'.$e($okMsg).'</p>';
     if($miss)$o.='<p class="es480-note">Täitmata ja seepärast peidetud: '.$e(implode(', ',$miss)).'. <a href="?v=esitlus&amp;muuda=1">Täida →</a></p>';

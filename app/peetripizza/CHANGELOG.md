@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.15.0 — 2026-12-24 (Robinsoni OS: пакет 12 — показ партнёру слайдами, порядок в Frantsiis)
+Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed; nothing is sent.
+- Esitlus partnerile: «Näita slaididena» shows the page as slides on the whole screen (arrows, clicker, tap, swipe, Esc). The page and the PDF are the same as before.
+- Esitlus on the phone: concepts, offer and steps are rows; numbers in two lines.
+- Koolitus / Lepingud / Pakkumised / Partnerid: one quiet line with the button instead of the dark block.
+- Lepingud: how many pizzerias have a valid contract, how many end within 60 days, links for those without one (form opens with the pizzeria chosen), the fee in the row.
+- Koolitus: lessons done by pizzeria; a tap says which are missing.
+- Pizzeria page: «Täna otsas» and «Tahvlid ja printer» are one line while everything works; any trouble brings both blocks back.
+- New: `auth/os-naita-v201500.php`, `assets/os-naita-v201500.css` (last OS layer), `assets/os-naita-v201500.js`. Test: `tests/api/v201500.py`.
+
 ## 20.13.0 — 2026-12-24 (Robinsoni OS: пакет 11 — короткие отчёты, вопрос кухне одной кнопкой)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites or to the customer.
 - Aruanne → Veel aruandeid: one line per report with its main number, a tap opens it (phone page 10 500 → 2 900 px on the example data).
