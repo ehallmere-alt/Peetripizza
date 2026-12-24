@@ -216,10 +216,10 @@ function pp19950_page(array $c): string {
         $o.='<p class="st19-backlink">'.pp19980_back('?v=kampaaniad','Kõik kampaaniad').'</p><section class="panel wide k95"><header><h2>'.$e($r['t']).'</h2><span class="s95 '.$st.'95">'.$ST[$st].'</span></header>'
             .'<p class="off95">'.($r['p']!==''?'<b>'.$e($r['p']).'</b>'.($r['was']!==''?' <s>'.$e($r['was']).'</s>':'').' · ':'').$e(pp19950_range($r['from'],$r['to'])).'</p>'.($r['d']!==''?'<p>'.nl2br($e($r['d']),false).'</p>':'')
             .'<ul class="pt95">';foreach($r['ids'] as $id)$o.='<li>'.($c['brandChip'])($id).$e($nameOf($id)).'</li>';$o.='</ul>';
+        $o.='<div class="act95 top204"><a class="btn95 primary" href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">Tee reklaam</a>'.($boss?'<a class="btn95" href="?v=kampaaniad&amp;uus=1&amp;k='.$k.'">Muuda</a>':'').'</div>'; // v20.4 (2): the buttons first, they were under everything
         $o.='<h3>Tulemus</h3>'.pp19950_result_html($r,$c['pts'],$today,$boss);
-        if($boss)$o.='<h3>Kasum</h3>'.pp19962_campaign_html($r,pp19950_result($r,$c['pts'],$today));
-        $o.='<h3>Plakat</h3>'.pp19961_html($k,$c['ids'],$nameOf);
-        $o.='<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">Tee reklaam</a>'.($boss?'<a class="btn95" href="?v=kampaaniad&amp;uus=1&amp;k='.$k.'">Muuda</a>':'').'</div>';
+        $o.='<div class="rs204">'.($boss?'<div><h3>Kasum</h3>'.pp19962_campaign_html($r,pp19950_result($r,$c['pts'],$today)).'</div>':'')
+            .'<div><h3>Plakat</h3>'.pp19961_html($k,$c['ids'],$nameOf).'</div></div>';
         if($boss){$t=$r['task']!==''?(pp1881m_tasks()[$r['task']]??null):null;
             $o.='<p class="hint95">'.($t?'Köök: '.count((array)($t['done']??[])).' / '.count($r['ids']).' vajutas „Tehtud”.':'Köökidele pole saadetud.').'</p>'
               .'<details class="act danger"><summary>Kustuta kampaania</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="del"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="sure" value="1"><button type="submit" class="danger">Jah, kustuta</button></form></details>';}
@@ -242,10 +242,11 @@ function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $r=$L[$k];
     $o='<section class="panel wide k95"><header><h2>Reklaam: '.$e($r['t']).'</h2></header>';
     if(count($L)>1){$o.='<nav class="pk95" aria-label="Kampaania">';foreach($L as $id=>$x)$o.='<a href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$id.'"'.((string)$id===$k?' aria-current="page"':'').'>'.$e($x['t']).'</a>';$o.='</nav>';}
-    foreach(pp19950_brands($r['ids']) as $br=>$ids){
+    $B=pp19950_brands($r['ids']);$o.='<div class="ads204'.(count($B)>1?' two':'').'">';
+    foreach($B as $br=>$ids){
         [,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$n=$br==='pappa'?'Pappa Pizza':'Peetri Pizza';
-        $o.='<div class="ad95b"><h3>'.$n.' <small>'.count($ids).' '.(count($ids)===1?'pitseeria':'pitseeriat').'</small></h3><label for="tx95'.$br.'">Postitus Facebooki või Instagrami</label><textarea id="tx95'.$br.'" class="tx95" rows="'.min(16,9+count($ids)).'">'.$e(pp19950_post_text($r,$br,$ids,$c['nameOf'],$url)).'</textarea>'
+        $o.='<div class="ad95b"><h3>'.$n.' <small>'.count($ids).' '.(count($ids)===1?'pitseeria':'pitseeriat').'</small></h3><label for="tx95'.$br.'">Postitus Facebooki või Instagrami</label><textarea id="tx95'.$br.'" class="tx95" rows="'.min(18,11+count($ids)).'">'.$e(pp19950_post_text($r,$br,$ids,$c['nameOf'],$url)).'</textarea>'
             .'<div class="act95"><button type="button" class="primary" data-copy95="tx95'.$br.'">Kopeeri tekst</button><a class="btn95" href="?v=plakat&amp;k='.$k.'&amp;br='.$br.'">Plakat A4 + QR</a>'.($boss?'<a class="btn95" href="?v=video&amp;k='.$k.'&amp;br='.$br.'">Video</a>':'').'</div></div>';
     }
-    return $o.'<p class="hint95">Midagi ei postitata ise. Kopeeri tekst ja lisa see Facebookis või Instagramis koos video või plakatiga.</p></section>';
+    return $o.'</div><p class="hint95">Midagi ei postitata ise. Kopeeri tekst ja lisa see Facebookis või Instagramis koos video või plakatiga.</p></section>';
 }

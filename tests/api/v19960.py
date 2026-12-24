@@ -50,11 +50,11 @@ c,h,_=req(o,'os/?v=kampaaniad&osa=omahind');T=re.search(r'name="csrf" value="([^
 tab=lambda h:re.findall(r'<table class="oh96".*?</table>',h,re.S)
 
 # 2 Omahind
-check('(2) page: no prices → «puudub», no wrong number',c==200 and not bad(h) and h.count('class="no96"')==3 and 'value="mozzarella"' in h and h.count('value="tainas"')==1,tab(h))
+check('(2) page: no prices → «puudub», no wrong number',c==200 and not bad(h) and h.count('class="no96"')==2 and h.count('class="ms204"')==2 and 'value="mozzarella"' in h and h.count('value="tainas"')==1,tab(h))
 _,_,l=P(action='o96',**{'n[0]':'Tainas','c[0]':'1,20','n[1]':'mozzarella','c[1]':'8.00 €','n[2]':'kaste','c[2]':'abc','fix[0]':'0,25','vat':'24'})
 j=J('os-omahind-v19960.json');check('(2) saved, a bad number is refused','ok95=ohbad' in l and j['p']=={'tainas':120,'mozzarella':800} and j['fix']=={'0':25},(l,j))
 c,h,_=req(o,'os/?v=kampaaniad&osa=omahind')
-check('(2) 250 g × 1,20 + 120 g × 8 + 0,25 = 1,51 €; a scoop is «puudub»','1,51 €' in h.replace('\u00a0',' ') and h.count('class="no96"')==2 and not bad(h),tab(h))
+check('(2) 250 g × 1,20 + 120 g × 8 + 0,25 = 1,51 €; a scoop is «puudub»','1,51 €' in h.replace('\u00a0',' ') and h.count('class="no96"')==1 and 'puudub: Kaste' in h and not bad(h),tab(h))
 camp={'action':'k95','what':'save','t':'Suur nädal','d':'Kõik suured','p':'6,20','was':'9,92','from':D(-3),'to':D(8),'grp':'valitud','ids[]':['65','47'],'pic':'pepperoni','cost':'50','rc':'aabbccdd:0'}
 _,_,l=P(**camp);k=re.search(r'k=([a-f0-9]{8})',l).group(1);c,h,_=req(o,'os/?v=kampaaniad&k='+k);hx=h.replace('\u00a0',' ')
 # 6,20/1,24 − 1,51 = 3,49; 9,92/1,24 − 1,51 = 6,49 (1,9 ×); 50/3,49 → 15; 3×100/1,24 − 30×1,51 − 50 = 146,64
