@@ -34,7 +34,8 @@
     invite.hidden = true;
     setup.open = false;
   };
-  try { invite.hidden = !!localStorage.getItem(key) || !!sessionStorage.getItem(key); } catch { invite.hidden = false; }
+  // v20.9.1 (owner 24.12 «убери эту настройку планшета, раздражает»): the strip never shows by itself; the setup stays in Seaded.
+  invite.hidden = true;
   document.querySelector('[data-open-setup]').onclick = openSetup;
   if (window.location.hash === '#seadistus') window.addEventListener('load', openSetup, {once:true});
   role.onchange = () => {

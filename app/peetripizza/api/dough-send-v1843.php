@@ -4,7 +4,7 @@ declare(strict_types=1);
  * Peetri Pizza v18.45 — safely send a saved dough order to Peetri Pizza (the same request the official kitchen app makes):
  *   POST https://peetripizza.ee/api/internal-orders  {"items":[{"product_id":"kylmutatud","quantity":2}]}
  * GET                      → {ok, enabled}
- * POST {action:"switch",on} → turn sending on/off for this pizzeria (OFF by default)
+ * The switch itself is only in Robinsoni OS (v20.9.1, owner 24.12): {action:"switch"} from the kitchen is refused.
  * POST {action:"send",id}   → send our saved order <id> once (only when ON, only a new order, never twice)
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
@@ -36,9 +36,7 @@ if(!is_array($in))pp1843d_reply(422,['ok'=>false,'error'=>'invalid_request']);
 $action=$in['action']??'';
 
 if($action==='switch'){
-    $on=($in['on']??null)===true;
-    if(!pp1843_set_switch($id,'dough',$on))pp1843d_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
-    pp1843d_reply(200,['ok'=>true,'enabled'=>$on]);
+    pp1843d_reply(403,['ok'=>false,'error'=>'only_in_os']);
 }
 if($action!=='send')pp1843d_reply(422,['ok'=>false,'error'=>'invalid_action']);
 if(!pp1843_switches($id)['dough'])pp1843d_reply(409,['ok'=>false,'error'=>'sending_off']);
