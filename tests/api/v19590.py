@@ -51,7 +51,7 @@ c,h=req(o,'os/?v=brand');check('(menu) Bränd lights Seaded and the Frantsiis su
 c,h=req(o,'os/?v=frantsiis')
 check('(6) Frantsiis: one line, no long text, no pills','Standardid, retseptid, koolitus ja lepingud.' in h and 'Ühtne juhtimiskeskus' not in h and 'fr280-points' not in h and 'ROBINSONI RESTORANID · PEETRI PIZZA' not in h,h[:200])
 c,h=req(o,'os/?v=kuu')
-check('kuu (A4): old header kept (hidden in print)',c==200 and 'class="h58"' not in h and not bad(h))
+check('kuu (A4): the same header as every page (20.1), hidden in print',c==200 and 'class="h58"' in h and '<h1>Kuu aruanne</h1>' in h and not bad(h))
 os.remove(PD+'/heartbeat-65.json')
 c,h=req(o,'os/?v=punktid');check('all started pizzerias work -> green','data-st="1/1 töötab"' in h and 'bad58' not in h,re.findall(r'<b class="os94-live[^>]*>',h))
 for f in [PD+'/analytics-days-65.json',PD+'/analytics-days-47.json',PD+'/heartbeat-47.json',LOC,OWNER]:
