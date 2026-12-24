@@ -61,7 +61,7 @@ function pp19740_switches_html(array $ids,callable $nameOf,DateTimeZone $tz): st
         $o.='<tr><th scope="row"><a href="?v=kohad&amp;open='.$id.'#s70'.$id.'">'.$e($nameOf($id)).'</a></th>';
         foreach(PP19100_SW as $k=>$v)$o.='<td data-l="'.$e($v).'" class="'.($sw[$k]?'y19100':'n19100').'"><span aria-hidden="true">'.($sw[$k]?'●':'·').'</span><span class="sr">'.($sw[$k]?'sees':'väljas').'</span></td>';
         $o.='</tr>';}
-    $o.='</tbody></table></div></details><details class="mu19100" id="muudatused" open><summary>Muudatused</summary>';
+    $o.='</tbody></table></div>'.(function_exists('pp20200_switch_list')?pp20200_switch_list($ids,$nameOf):'').'</details><details class="mu19100" id="muudatused" open><summary>Muudatused</summary>';
     $mu=pp19100_read(null,40);
     if($mu){$o.='<ul>';foreach($mu as $r)$o.='<li><span class="t">'.$e($hm((int)$r['t'])).'</span><span>'.($r['id']?'<b>'.$e($nameOf((int)$r['id'])).'</b> · ':'').$e(pp19100_text($r)).'</span><small>'.($r['by']==='köök'?'köök':'omanik').'</small></li>';$o.='</ul>';}
     else $o.='<p class="muted70">30 päeva jooksul muudatusi pole.</p>';

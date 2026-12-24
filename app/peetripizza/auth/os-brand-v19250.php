@@ -76,12 +76,12 @@ function pp19250_mgr_box(array $mgr,string $csrf,string $doc='brand'): string {
 function pp19250_owner_box(array $ids,callable $nameOf,callable $chip,string $doc='brand'): string {
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $v=pp19250_version($doc);$rows=pp19250_rows($doc);$mgrs=pp1894_managers();
-    $list='';$okN=0;
+    $list='';$okN=0;$any=false;
     foreach($ids as $id){
         $id=(int)$id;$has=false;$best=null;
         foreach($mgrs as $k=>$m){
             if(!in_array($id,$m['ids'],true))continue; // v19.71 (5): no pizzerias = none
-            $has=true;$r=$rows[$k]??null;
+            $has=$any=true;$r=$rows[$k]??null;
             if($r&&$r['v']===$v&&(!$best||$r['at']<$best['at']))$best=$r+['name'=>$m['name']];
         }
         if($best){$okN++;$st='<span class="ok">'.$e($best['name']).' · '.$e(pp19250_when($best['at'])).'</span>';$cls='ok';}
@@ -91,5 +91,5 @@ function pp19250_owner_box(array $ids,callable $nameOf,callable $chip,string $do
     }
     $n=count($ids);$what=$doc==='brand'?'brand book':'retseptid';
     return '<details class="bb250 owner" id="kinnitus"'.($doc==='brand'?' open':'').'><summary class="h"><b>Kinnitused</b><span>'.$okN.' / '.$n.' pitseeriat</span></summary>'
-        .'<ul>'.$list.'</ul><p>Juhataja kinnitab oma parooliga. Kui '.$what.' muutub, küsitakse kinnitust uuesti.</p></details>';
+        .($any||$n<2?'<ul>'.$list.'</ul>':'<p class="no202">Ühelgi pitseerial pole juhatajat.<a href="?v=pitseeriad#juhatajad">Lisa juhataja</a></p>').'<p>Juhataja kinnitab oma parooliga. Kui '.$what.' muutub, küsitakse kinnitust uuesti.</p></details>';
 }
