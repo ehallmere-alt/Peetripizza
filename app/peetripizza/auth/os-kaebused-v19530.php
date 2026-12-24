@@ -562,12 +562,12 @@ function pp19530_ticket_html(array $c,string $id,array $t): string {
         $o.='</li>';}
     $o.='</ol>';
     // where it belongs
-    $o.='<form method="post" class="meta47">'.$csrf.'<input type="hidden" name="action" value="kb-save"><fieldset><legend>Kaebus</legend>';
+    $o.=pp20300_meta_open($t,$nameOf).'<form method="post" class="meta47">'.$csrf.'<input type="hidden" name="action" value="kb-save"><fieldset><legend>Kaebus</legend>';
     $o.='<label>Pitseeria<select name="pid"><option value="0">Valimata</option>';foreach($c['ids'] as $pid)$o.='<option value="'.(int)$pid.'"'.((int)$pid===(int)$t['pid']?' selected':'').'>'.$e($nameOf((int)$pid)).'</option>';$o.='</select></label>';
     $o.='<label>Tellimus<input name="ord" maxlength="20" value="'.$e($t['ord']).'" placeholder="nt 241218-15" autocomplete="off"></label>';
     $o.='<label>Kategooria<select name="cat"><option value="">Valimata</option>';foreach(PP19530_CATS as $k=>$v)$o.='<option value="'.$k.'"'.($k===$t['cat']?' selected':'').'>'.$e($v).($k===$t['cat_ai']?' · AI':'').'</option>';$o.='</select></label>';
     $o.='<label>Staatus<select name="st">';foreach(PP19530_STATUS as $k=>$v)$o.='<option value="'.$k.'"'.($k===$t['st']?' selected':'').'>'.$e($v).'</option>';$o.='</select></label>';
-    $o.='<button type="submit">Salvesta</button></fieldset></form>';
+    $o.='<button type="submit">Salvesta</button></fieldset></form></details>';
     if(pp19530_ai_ready($s)&&empty($t['demo'])&&$t['cat_ai']==='')$o.='<form method="post" class="ai47">'.$csrf.'<input type="hidden" name="action" value="kb-ai"><button type="submit">Küsi AI soovitust</button></form>';
     if($t['ord']!==''){$want=pp19530_order_in(preg_match('/^\d+$/',$t['ord'])?'#'.$t['ord']:$t['ord']);$ord=$t['ord_ok']?pp19530_find_order($want,(int)$t['pid']>0?[(int)$t['pid']]:$c['ids']):null;
         if($ord){$sv=['d'=>'Kuller','k'=>'Kaasa','h'=>'Kohapeal'][$ord['s']]??'';$items=[];foreach(array_slice($ord['z'],0,8,true) as $nm=>$q)$items[]=($q>1?$q.'× ':'').$nm;

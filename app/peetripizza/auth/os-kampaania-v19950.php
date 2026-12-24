@@ -198,13 +198,15 @@ function pp19950_page(array $c): string {
         $o.='<section class="panel wide k95"><header><h2>'.($r?'Muuda kampaaniat':'Uus kampaania').'</h2></header><form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="save"><input type="hidden" name="k" value="'.$k.'">'
             .'<label class="w95">Nimi<input name="t" maxlength="50" required value="'.$e($v['t']).'" placeholder="Nt: Jaanuari suur pitsa"></label>'
             .'<label class="w95">Mida pakume<textarea name="d" maxlength="240" rows="3" placeholder="Nt: kõik suured õhukesed pitsad E–R 11–15">'.$e($v['d']).'</textarea></label>'
-            .'<label>Hind<input name="p" maxlength="24" value="'.$e($v['p']).'" placeholder="Nt: 7,90"></label><label>Tavahind<input name="was" maxlength="24" value="'.$e($v['was']).'" placeholder="võib jätta tühjaks"></label>'
+            .'<label class="w95 pr203">Hind<input name="p" maxlength="24" value="'.$e($v['p']).'" placeholder="Nt: 7,90"></label>'
             .'<label>Algus<input type="date" name="from" required value="'.$e($v['from']).'"></label><label>Lõpp<input type="date" name="to" required value="'.$e($v['to']).'"></label>'
+            .'<div class="w95">'.$who.'</div>'
+            .pp20300_more_open($v,(bool)$r).'<label>Tavahind<input name="was" maxlength="24" value="'.$e($v['was']).'" placeholder="Nt: 9,90"></label>'
             .'<label>Pilt plakatil ja videos<select name="pic"><option value="">Ilma pildita</option>';
         foreach(PP1883_PIZZAS as $pk=>$pn)$o.='<option value="'.$pk.'"'.($pk===$v['pic']?' selected':'').'>'.$e($pn).'</option>';
         $o.='</select></label><label>Reklaami kulu, €<input name="cost" inputmode="decimal" maxlength="10" value="'.($v['cost']?$e(number_format($v['cost']/100,2,',','')):'').'" placeholder="võib lisada hiljem"></label>'
-            .'<label>Kasumi arvutus: pitsa<select name="rc">'.pp19962_options($v['rc']).'</select></label>'
-            .'<div class="w95">'.$who.'</div><label class="chk95 w95"><input type="checkbox" name="kitchen" value="1"> '.($v['task']!==''?'Saada köökidele uuesti':'Saada köökidele ülesandena').'</label>'
+            .'<label>Kasumi arvutus: pitsa<select name="rc">'.pp19962_options($v['rc']).'</select></label></div></details>'
+            .'<label class="chk95 w95"><input type="checkbox" name="kitchen" value="1"> '.($v['task']!==''?'Saada köökidele uuesti':'Saada köökidele ülesandena').'</label>'
             .'<p class="hint95 w95">Kodulehe hinda see ei muuda. Selle paneb paika Peetri Pizza.</p>'
             .'<div class="w95 act95"><button type="submit" class="primary">Salvesta</button><a href="?v=kampaaniad'.($k!==''?'&amp;k='.$k:'').'">Loobu</a></div></form></section>';
         return $o;
