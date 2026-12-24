@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
 pp_require_login(false); // 18.28: expired session → login page, not JSON
-require_once __DIR__.'/auth/admin-v1890.php'; // v18.90: Halduskeskus with state, Minu pitseeria, Teated ja kontaktid
+require_once __DIR__.'/auth/admin-v1890.php';require_once __DIR__.'/auth/back-v19990.php'; // v18.90: Halduskeskus with state, Minu pitseeria, Teated ja kontaktid
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -25,11 +25,12 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <link rel="stylesheet" href="assets/admin-million-v19570.css?v=19.57.0"><!-- 19.57: even tiles, no empty boxes -->
 <script src="assets/admin-v1890.js?v=18.90.0" defer></script>
+<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
 </head>
 <body>
 <header>
   <div class="top">
-    <a class="back pp1828-back" href="dashboard.php">← Tellimused</a>
+    <a class="back pp1828-back bk99" href="dashboard.php"><?= pp19990_back('Tellimused') ?></a>
     <span class="brand pp19480-brand"><?= pp19480_logo(true) ?><b>OS</b></span>
   </div>
 </header>

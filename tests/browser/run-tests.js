@@ -1637,6 +1637,16 @@ await test('v19.57: Halduskeskus — three tiles in one row on the tablet, «Kod
  const w=await p.evaluate(()=>document.documentElement.scrollWidth);assert(w<=390,'wider than the phone: '+w);
  await p.close();
 });
+await test('v19.99: one back button on the side pages — white pill, arrow, 44 px, nothing wider than the phone; not on the kitchen screen',async()=>{
+ const p=await browser.newPage({viewport:{width:390,height:800}});
+ for(const u of ['settings-pro-v1795','health-v1795','devices-v1795','analytics-pro-v1795','site-sync-v1833','abi','check','juhend','dough']){
+  await p.goto(BASE+u+'.php');
+  const r=await p.evaluate(()=>{const a=document.querySelector('a.bk99');if(!a)return null;const q=a.getBoundingClientRect();return {t:a.innerText.trim(),h:q.height,r:q.right,bg:getComputedStyle(a).backgroundColor,svg:!!a.querySelector('i svg path'),w:document.documentElement.scrollWidth};});
+  assert(r&&/^(Tellimused|Halduskeskus|Tagasi)$/.test(r.t)&&r.h>=44&&r.r<=390&&r.svg&&r.bg==='rgb(255, 255, 255)'&&r.w<=390,u+' '+JSON.stringify(r));
+ }
+ await p.goto(BASE+'dashboard.php');assert(await p.locator('.bk99').count()===0,'bk99 on the kitchen screen');
+ await p.close();
+});
 await test('v19.59: Robinsoni OS header in one line — fits 360 px, 44 px taps, sticks on the phone; Tainas/Kaebused/Frantsiis row; Frantsiis one line',async()=>{
  const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-head-v19590.css');
  await p.setContent('<meta charset="utf-8"><body class="os93 hd59"><header class="band"><div class="in"><div class="h58"><span class="h58-logo"><img alt="" width="40" height="40"></span>'

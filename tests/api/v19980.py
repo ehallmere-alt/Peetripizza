@@ -60,4 +60,10 @@ json.dump({'days':{}},open(PD+'/analytics-days-47.json','w'))
 c,h=page('?v=koht&id=47');check('no money yet: no empty chart',c==200 and not bad(h) and 'class="wk98"' not in h)
 for q,to in [('?v=koht&id=47','?v=punktid'),('?v=koht&id=999','?v=punktid'),('?v=kuu','?v=aruanne'),('?v=fr&s=lepingud','?v=frantsiis'),('?v=esitlus','?v=frantsiis'),('?v=arved','?v=frantsiis'),('?v=muuk&id=47','?v=kohad#s7047'),('?v=uus','?v=kohad'),('?v=video','?v=pitseeriad'),('?v=pitseeriad','?v=pitseeriad'),('?v=kaebused&seaded=1','?v=kaebused'),('?v=brand','?v=frantsiis')]:
     c,h=page(q);check('back button: '+q,c==200 and not bad(h) and re.search(r'<a class="bk98[^"]*" href="'+re.escape(to)+'"',h) and not re.search(r'>\s*(←|‹) (Täna|Aruanne|Frantsiis|Pitseeriad|Seaded|Kaebused)',h),re.findall(r'<a class="bk98.*?</a>',h)[:2])
+# 19.99: the same button on the kitchen's side pages (abi and juhend open without a login)
+for f,label in [('abi.php','Tellimused'),('juhend.php','Tagasi')]:
+    c,h,_=req({},f);check('19.99 back button: '+f,c==200 and not bad(h) and re.search(r'<a [^>]*bk99[^>]*><i aria-hidden="true"><svg.*?</i><span>'+label+'</span></a>',h) and '← ' not in h and 'back-v19990.css?v=19.99.0' in h,re.findall(r'<a [^>]*bk99.*?</a>',h))
+for f in ['settings-pro-v1795','health-v1795','devices-v1795','analytics-pro-v1795','site-sync-v1833','check','dough']:
+    src=open(WEB+'/'+f+'.php',encoding='utf-8').read();check('19.99 back button: '+f,'pp19990_back(' in src and 'back-v19990.css?v=19.99.0' in src and '>← ' not in src)
+check('19.99 the kitchen main screen does not load it','back-v19990' not in open(WEB+'/dashboard.php',encoding='utf-8').read())
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

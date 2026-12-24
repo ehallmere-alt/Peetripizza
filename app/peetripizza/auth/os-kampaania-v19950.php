@@ -154,11 +154,11 @@ function pp19950_reel(array $r,array $ids): array {
 /** The A4 poster (?v=plakat&k=…&br=…). */
 function pp19950_poster(array $c): string {
     $e='pp19950_e';$k=(string)($c['get']['k']??'');$r=pp19950_visible($c['ids'])[$k]??null;
-    if(!$r)return '<section class="panel wide"><p class="empty">Kampaaniat ei leitud.</p><p><a href="?v=kampaaniad">‹ Kampaaniad</a></p></section>';
+    if(!$r)return '<section class="panel wide"><p class="empty">Kampaaniat ei leitud.</p><p>'.pp19980_back('?v=kampaaniad','Kampaaniad').'</p></section>';
     $B=pp19950_brands($r['ids']);$br=isset($B[$c['get']['br']??''])?(string)$c['get']['br']:(string)array_key_first($B);$ids=$B[$br];
     $one=(int)($c['get']['p']??0);if(in_array($one,$ids,true))$ids=[$one];else $one=0;
     [$site,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$con=pp1883_site_contacts();
-    $o='<div class="bar95 noprint"><a href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">‹ Reklaam</a>';
+    $o='<div class="bar95 noprint">'.pp19980_back('?v=kampaaniad&osa=reklaam&k='.$k,'Reklaam').'';
     if(count($B[$br])>1){$o.='<form method="get"><input type="hidden" name="v" value="plakat"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="br" value="'.$br.'"><label for="pp95">Pitseeria</label><select id="pp95" name="p"><option value="0">Kõik koos</option>';
         foreach($B[$br] as $id)$o.='<option value="'.$id.'"'.($id===$one?' selected':'').'>'.$e(($c['nameOf'])($id)).'</option>';$o.='</select><button type="submit">Näita</button></form>';}
     $o.='<button type="button" class="primary" data-pp1869-print>Prindi või salvesta PDF</button></div>';

@@ -1,0 +1,15 @@
+/* v19.99 (owner 24.12): one back button on the kitchen's side pages, the same as in Robinsoni OS 19.98: white pill, round
+   arrow, 44 px. Pappa Pizza in red. The kitchen main screen does not load this file. */
+html body a.bk99.bk99.bk99.bk99{display:inline-flex!important;box-sizing:border-box;flex:none;align-items:center;gap:9px;width:auto;min-width:0;min-height:44px!important;margin:0;padding:5px 16px 5px 6px!important;border-radius:999px!important;background:#fff!important;border:1px solid #dfe8e2!important;box-shadow:0 1px 2px rgba(8,38,25,.06),0 6px 16px -10px rgba(8,38,25,.35)!important;color:#0f3d2a!important;font-size:15px!important;font-weight:700!important;line-height:1.1;letter-spacing:0;text-decoration:none!important;text-transform:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+html body a.bk99.bk99 i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#e4f1e9;color:#1f7a4f}
+html body a.bk99.bk99 svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html body a.bk99.bk99 span{display:inline!important;color:inherit}
+html body a.bk99.bk99.bk99.bk99:active{background:#eef5f0!important}
+html body a.bk99.bk99.bk99.bk99:focus-visible{outline:3px solid #86dcaa;outline-offset:2px}
+@media (hover:hover){html body a.bk99.bk99:hover i{background:#1f7a4f;color:#fff}}
+html.pp-brand-pappa body a.bk99.bk99.bk99.bk99,html body a.bk99.bk99.bk99.bk99.bkp{border-color:#efdcdc!important;color:#3a1214!important}
+html.pp-brand-pappa body a.bk99.bk99 i,html body a.bk99.bk99.bkp i{background:#fbe6e8;color:#c8102e}
+html.pp-brand-pappa body a.bk99.bk99.bk99.bk99:active,html body a.bk99.bk99.bk99.bk99.bkp:active{background:#fdf3f3!important}
+@media (hover:hover){html.pp-brand-pappa body a.bk99.bk99:hover i,html body a.bk99.bk99.bkp:hover i{background:#c8102e;color:#fff}}
+@media print{html body a.bk99.bk99.bk99.bk99{display:none!important}}
+@media (max-width:480px){html body a.bk99.bk99.bk99.bk99{gap:7px;padding-right:12px!important;font-size:14px!important}}
