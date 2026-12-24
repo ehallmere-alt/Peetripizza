@@ -54,5 +54,5 @@ html body.os93 .ml96{margin-top:10px}
  html body.os93 .iv96 summary{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 0}
  html body.os93 .iv96 summary em{grid-column:2/-1;justify-self:start}
  html body.os93 .oh96 th,html body.os93 .oh96 td{padding:10px 6px}
- html body.os93 .dp96 .oh96 thead small{white-space:normal}
+ html body.os93 .dp96 .oh96 small{white-space:normal}
 }
