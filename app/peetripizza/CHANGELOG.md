@@ -8,6 +8,10 @@ Owner 24.12, two iPhone photos of `?v=koht`: «Кнопку назад сдел�
 - Fix: the pizzeria page said «Pole veel alustanud» for a pizzeria without a tablet although the server reads its orders itself; now «Töötab · andmed kodulehelt», the same rule as on Täna (19.75).
 - Tests: new api test v19.98.
 
+## 19.97.0 — 2026-12-24 (Tainas: ванны и замороженные ящики)
+Owner 24.12: «В ванне 15 шаров, в заморозке в ящике 60 шаров». The advice in «Kui palju tellida» was counted in chilled tubs only.
+- Next to the tubs it now says the same need in frozen crates («7 vanni» / «või 2 kasti külmutatud»), one or the other. The number of tubs is not changed. Packs are the same as in Taigna tellimine (`api/dough.php`). Still advice only.
+
 ## 19.96.0 — 2026-12-24 (Robinsoni OS: шесть помощников к акциям и франшизе)
 Owner 24.12: «Го все» on the six ideas after 19.95. Nothing new is written to peetripizza.ee or pappapizza.ee. The kitchen screen is not changed; the ticket changes only for a pizzeria that switches the Google QR on.
 - (1) Poster QR counter: the QR on the campaign poster goes through `q.php`, which counts and sends the client on to the site. No cookie, no IP, no client data; bots, link previews and HEAD are not counted. Only the two brand sites are possible targets. The campaign page shows how many times and for which pizzeria. If our server is down, that QR does not open.

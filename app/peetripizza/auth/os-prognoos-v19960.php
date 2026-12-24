@@ -3,10 +3,11 @@ declare(strict_types=1);
 /*
  * Peetri Pizza v19.96 (3) — owner 24.12 «Го все»: how much dough to order on Monday, Wednesday and Friday.
  * Pizzas of the same weekdays in the last 4 weeks → what the days until the next order day need. An order covers the day after it up to
- * and including the next order day (Mon → Tue, Wed; Wed → Thu, Fri; Fri → Sat, Sun, Mon). One pizza = one ball, 15 balls = one tub,
- * 10 % on top, rounded up. Advice only: nothing is ordered, sent or changed; what is in the fridge is not known here.
+ * and including the next order day (Mon → Tue, Wed; Wed → Thu, Fri; Fri → Sat, Sun, Mon). One pizza = one ball. Owner 24.12:
+ * chilled = tub (vann) of 15 balls, frozen = crate (kast) of 60 balls, same packs as in api/dough.php. 10 % on top, rounded up. Advice only: nothing is ordered, sent or changed; what is in the fridge is not known here.
  */
 const PP19963_BALLS=15;
+const PP19963_FROZEN=60;
 const PP19963_SPARE=1.10;
 
 /** The next order days: ['day'=>Y-m-d,'cover'=>[Y-m-d…]]. Today counts until 15:05. */
@@ -26,10 +27,10 @@ function pp19963_usual(array $days,string $day,string $today): ?float {
         if((int)($days[$k]['n']??0)>0)$n[]=(int)($days[$k]['p']??0);}
     return count($n)>=2&&array_sum($n)>0?array_sum($n)/count($n):null;
 }
-/** ['p'=>pizzas,'v'=>tubs] or null when a day of the span has too little history. */
+/** ['p'=>pizzas,'v'=>chilled tubs,'f'=>frozen crates that hold the same need] or null when a day of the span has too little history. */
 function pp19963_need(array $days,array $cover,string $today): ?array {
     $s=0.0;foreach($cover as $d){$u=pp19963_usual($days,$d,$today);if($u===null)return null;$s+=$u;}
-    return ['p'=>(int)round($s),'v'=>(int)ceil(round($s*PP19963_SPARE/PP19963_BALLS,4))];
+    return ['p'=>(int)round($s),'v'=>(int)ceil(round($s*PP19963_SPARE/PP19963_BALLS,4)),'f'=>(int)ceil(round($s*PP19963_SPARE/PP19963_FROZEN,4))];
 }
 /** $c: ids, pts, nameOf, brandChip, now (DateTimeImmutable, Tallinn) */
 function pp19963_html(array $c): string {
@@ -45,7 +46,7 @@ function pp19963_html(array $c): string {
         foreach($O as $x){$l=end($x['cover']);$o.='<th>Telli '.$e($wd($x['day'])).($x['day']===$today?' · täna':'').'<small>päevadeks '.$e($wd($x['cover'][0]).'–'.$wd($l)).'</small></th>';}
         $o.='</tr></thead><tbody>';
         foreach($rows as $id=>$r){$o.='<tr><th scope="row">'.($c['brandChip'])($id).$e(($c['nameOf'])($id)).'</th>';
-            foreach($r as $x)$o.='<td>'.($x?'<b>'.$e(pp19180_vanni($x['v'])).'</b><small>u '.$x['p'].' pitsat</small>':'—').'</td>';$o.='</tr>';}
+            foreach($r as $x)$o.='<td>'.($x?'<b>'.$e(pp19180_vanni($x['v'])).'</b><small>või '.($x['f']===1?'1 kast':$x['f'].' kasti').' külmutatud</small><small>u '.$x['p'].' pitsat</small>':'—').'</td>';$o.='</tr>';}
         $o.='</tbody></table></div>';
     }
     if($few)$o.='<p class="hint95">Vähe müügiandmeid: '.$e(implode(', ',$few)).'.</p>';
@@ -53,5 +54,5 @@ function pp19963_html(array $c): string {
     $a=$O[0]['cover'][0];$l=end($O);$b=end($l['cover']);$k=[];
     foreach(pp19950_visible($c['ids']) as $x)if($x['from']<=$b&&$x['to']>=$a)$k[]=$x['t'];
     if($k)$o.='<p class="say96">Neil päevadel käib kampaania: '.$e(implode(', ',array_slice(array_values(array_unique($k)),0,4))).'. Vaja võib minna rohkem.</p>';
-    return $o.'<p class="hint95">Samade nädalapäevade keskmine viimasest 4 nädalast, 10% varuga, vannis 15 palli. Lahuta see, mis külmkapis alles on. Pühi see ei arvesta ja midagi ei tellita ise.</p></section>';
+    return $o.'<p class="hint95">Samade nädalapäevade keskmine viimasest 4 nädalast, 10% varuga, jahutatud vannis 15 palli, külmutatud kastis 60. Telli üks või teine, mitte mõlemad. Lahuta see, mis külmkapis alles on. Pühi see ei arvesta ja midagi ei tellita ise.</p></section>';
 }

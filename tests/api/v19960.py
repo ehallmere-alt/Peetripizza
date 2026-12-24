@@ -80,8 +80,8 @@ R=php('$f=static fn($s)=>array_map(static fn($x)=>$x["day"]." ".implode(",",$x["
 a,b2,f2='2026-12-21 2026-12-22,2026-12-23','2026-12-23 2026-12-24,2026-12-25','2026-12-25 2026-12-26,2026-12-27,2026-12-28'
 check('(3) order days and what they cover',R==json.dumps([[a,b2],[b2,f2],['2026-12-28 2026-12-29,2026-12-30','2026-12-30 2026-12-31,2027-01-01']],separators=(',',':')),R)
 R=php('$d=[];for($i=1;$i<=28;$i++)$d[(new DateTimeImmutable("2026-12-21 12:00"))->modify("-$i days")->format("Y-m-d")]=["n"=>9,"p"=>30];$d["2026-12-21"]=["n"=>1,"p"=>1];echo json_encode([pp19963_need($d,["2026-12-22","2026-12-23"],"2026-12-21"),pp19963_need($d,["2026-12-28"],"2026-12-21"),pp19963_need(["2026-12-15"=>["n"=>5,"p"=>9]],["2026-12-22"],"2026-12-21")]);')
-check('(3) 60 pizzas +10 % = 5 tubs; today left out; one day is too little',R=='[{"p":60,"v":5},{"p":30,"v":3},null]',R)
-c,h,_=req(o,'os/?v=tainas');check('(3) on Tainas: Kose has a number, Kolde too little data, campaign named',c==200 and not bad(h) and 'id="prognoos96"' in h and ' vanni</b>' in h and 'Vähe müügiandmeid: ' in h and 'Suur nädal' in h,re.findall(r'id="prognoos96".*?</section>',h,re.S))
+check('(3) 60 pizzas +10 % = 66 balls = 5 tubs of 15 or 2 crates of 60; today left out; one day is too little',R=='[{"p":60,"v":5,"f":2},{"p":30,"v":3,"f":1},null]',R)
+c,h,_=req(o,'os/?v=tainas');check('(3) on Tainas: Kose has a number, Kolde too little data, campaign named',c==200 and not bad(h) and 'id="prognoos96"' in h and ' vanni</b><small>või ' in h and ' külmutatud</small>' in h and 'Vähe müügiandmeid: ' in h and 'Suur nädal' in h,re.findall(r'id="prognoos96".*?</section>',h,re.S))
 
 # 4 letter
 _,_,l=P(action='m96',what='save',to='omanik@example.com',on='1');check('(4) no Gmail: can not be switched on','ok96=gmail' in l and not os.path.exists(PD+'/os-kiri-v19960.json'),l)
