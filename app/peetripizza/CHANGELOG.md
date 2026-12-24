@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.93.0 — 2026-12-24 («OS saadab ise» не теряет команды; установка на сервер ждёт тестов)
+Owner 24.12: «Да» to both fixes after the check of 19.91. The kitchen screen is not changed; no new kind of request to the sites. (19.92.0 is taken by PR #247.)
+- «OS saadab ise»: when the kept site login had expired (401), an Ooteaeg or Otsas from Robinsoni OS was marked failed and dropped. Now the server logs in again with the saved password («OS loeb ise», still at most once in 15 min) and sends it at once. No password or too early: the command stays in the queue, the row shows ✗ «Kodulehe sisselogimine puudub, proovin uuesti», and the next runs send it for up to 30 min. KINNI / Ava also go out at once instead of at the next run.
+- An Ooteaeg / Otsas older than 30 min is never sent late («Aegus, saada uuesti»). If the kitchen changed the Ooteaeg itself after the owner's press, the late one does not overwrite it.
+- Deploy: the automatic install waits for «release check» (all API suites) of the same code. Before, it started after the patch was built, about 2 minutes before the tests ended. Failed tests → nothing is installed. A manual deploy in Actions does not wait. `.github/scripts/peetri-deploy-gate.sh`.
+- Tests: new api test v19.93.
+
 ## 19.91.0 — 2026-12-24 (отдельная красная страница входа Pappa Pizza; точки Pappa работают через pappapizza.ee)
 Owner 23.12: «Да хочу» — a separate red kitchen login only for Pappa Pizza. Owner 24.12: Pappa kitchens open their panel on pappapizza.ee, a separate site with its own points, numbers and passwords.
 - New address `/peetripizza/pappa/` (`pappa/index.php` → the same `index.php` with `PP1989_PAPPA_PAGE`): Pappa logo, red panel, Pappa title, tab and home-screen icons, only the Pappa points. A logged-in or remembered tablet goes straight to the kitchen. The common page has the Pappa points too, with the Pappa logo.
