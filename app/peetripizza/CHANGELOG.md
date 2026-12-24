@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.2.0 — 2026-12-24 (Robinsoni OS: пакет 3 — вход и Seaded на телефоне)
+Same owner request, third pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
+- Login: one calm green page with the icon; «Näita» shows the typed password.
+- Seaded → Andmed on the phone: every line is readable (the last column was cut off, names were one word per row).
+- Seaded → Lülitid: on the phone one row per switch («kõigis sees», «2 / 6 sees» with names) instead of 60 rows; on the computer the last column fits.
+- Seaded → SMS: no zero counters and no empty «Viimased» until the account is set up.
+- Frantsiis pages: the header names the page (Lepingud, Koolitus, Partnerid …), the green block no longer repeats it.
+- Retseptid: recipes first, «Pildista neid» after. Bränd: one line when no pizzeria has a Juhataja.
+- New: `auth/os-seaded-v20200.php`, `assets/os-seaded-v20200.css` (last OS layer), `assets/os-login-v20200.css/.js`. Test: `tests/api/v20200.py`.
+
 ## 20.1.0 — 2026-12-24 (Robinsoni OS: пакет 2 — быстрее между точками, отчёты в порядке)
 Same owner request, second pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - Pizzeria page: «Teine pitseeria» opens another pizzeria directly. On the phone the facts under the chart have no hole.

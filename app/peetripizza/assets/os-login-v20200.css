@@ -1,0 +1,25 @@
+/* v20.2 Robinsoni OS login (owner 24.12, pack 3). Loaded only before login. No animation. */
+html body.os93.locked{box-sizing:border-box;min-height:100vh;min-height:100dvh;margin:0;padding:24px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#14503a,#0b3022 70%)}
+html body.os93.locked .band{position:static;margin:0;padding:0;background:none;box-shadow:none;border:0}
+html body.os93.locked .band::before,html body.os93.locked .band::after{content:none}
+html body.os93.locked .band .in{display:flex;flex-direction:column;align-items:center;max-width:none;padding:0}
+html body.os93.locked .band .bar{display:block;padding:0;border:0}
+html body.os93.locked .os93-mark{display:block;font-size:0;gap:0}
+html body.os93.locked .os93-mark img{display:block;width:72px;height:72px;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+html body.os93.locked .os93-mark .os94-live{display:none}
+html body.os93.locked .band .title{display:block;padding:16px 0 0;text-align:center}
+html body.os93.locked .band .title h1{margin:0;font-size:30px;line-height:1.1;color:#fff}
+html body.os93.locked .band .title p{display:none}
+html body.os93.locked main.in{flex:none;width:100%;max-width:420px;box-sizing:border-box;margin:0 auto;padding:22px 0 0!important}
+html body.os93.locked main .login{max-width:none;margin:0;padding:24px;border:0;border-radius:24px;box-shadow:0 24px 60px -24px rgba(0,0,0,.6)}
+html body.os93.locked main .login::before{content:none}
+html body.os93.locked main .loginform{gap:12px}
+html body.os93.locked .pw202{position:relative}
+html body.os93.locked .loginform .pw202 input{box-sizing:border-box;width:100%;height:54px;padding:0 84px 0 14px;border:1.5px solid #c8d3cb;border-radius:12px;font-size:17px;background:#fbfcfb}
+html body.os93.locked .loginform .pw202 input:focus-visible{outline:3px solid #86dcaa;outline-offset:1px}
+html body.os93.locked .pw202 button{position:absolute;right:5px;top:5px;height:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:#17643f;font:inherit;font-weight:700;cursor:pointer}
+html body.os93.locked .pw202 button[hidden]{display:none}
+html body.os93.locked .pw202 button:focus-visible{outline:3px solid #1f7a4f}
+html body.os93.locked .loginform .remember{display:flex;align-items:flex-start;gap:12px;min-height:44px;font-size:15px}
+html body.os93.locked .loginform .remember input{flex:none;width:22px;height:22px;margin:0;accent-color:#17643f}
+html body.os93.locked .loginform .primary{min-height:52px;font-size:17px}

@@ -60,6 +60,7 @@ require_once __DIR__.'/auth/os-koduleht-v19860.php'; // v19.86: Koduleht + «OS 
 require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Reklaam, Uus pitseeria
 require_once __DIR__.'/auth/os-korras-v20000.php'; // v20.0
 require_once __DIR__.'/auth/os-rida-v20100.php'; // v20.1: OS pack 2 — another pizzeria in one tap, one period in Tooted, month report
+require_once __DIR__.'/auth/os-seaded-v20200.php'; // v20.2: OS pack 3 — login, Seaded on the phone, Frantsiis page names
 require_once __DIR__.'/auth/os-prognoos-v19960.php';require_once __DIR__.'/auth/os-kiri-v19960.php';require_once __DIR__.'/auth/os-arved-v19960.php';require_once __DIR__.'/auth/google-v19960.php'; // v19.96 «Го все»: dough advice, Monday letter, franchise invoices, Google QR on the ticket
 require_once __DIR__.'/auth/os-kohad-v19390.php'; // v19.39: Pitseeriad — Lahti/Kinni by the clock
 require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
@@ -440,6 +441,7 @@ $kbOpen=$owner?pp19530_open_count($boss,$kbScope):0;
 // v19.67 owner 20.12 «Организуем админку»: one menu of five, sub-tabs (auth/os-org-v19670.php)
 $org67=(bool)$owner;
 $hd59=$owner&&($view!=='kuu'||$org67)?pp19590_data($view,(bool)$boss,(int)$kbOpen):null; // v19.59 owner 19.12 «шапку солиднее и функциональнее»
+if($hd59&&($t202=pp20200_fr_title($view,(string)($_GET['s']??'')))!=='')$hd59['title']=$t202; // v20.2 (5)
 $tabs=array_slice($tabs,0,array_search('kohad',array_keys($tabs),true)+1,true)+['kaebused'=>'Kaebused'.($kbOpen?' <b class="n47">'.$kbOpen.'</b>':'')]+$tabs;
 // v18.81 (5): one month for the accountant as a file Excel opens (CSV with «;» and decimal comma, UTF-8 BOM)
 if($owner&&$view==='excel'){
@@ -508,6 +510,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($owner): // v19.98 owner 24.12: one back button everywhere, chart on the pizzeria tile, compact chart switches ?><link rel="stylesheet" href="../assets/os-koht-v19980.css?v=19.98.0"><?php endif; ?>
 <?php if($org67): // v20.0 owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», pack 1 ?><link rel="stylesheet" href="../assets/os-korras-v20000.css?v=20.0.0"><?php endif; ?>
 <?php if($org67): // v20.1 owner 24.12, pack 2 ?><link rel="stylesheet" href="../assets/os-rida-v20100.css?v=20.1.0"><?php endif; ?>
+<?php if($org67): // v20.2 owner 24.12, pack 3 ?><link rel="stylesheet" href="../assets/os-seaded-v20200.css?v=20.2.0"><?php else: ?><link rel="stylesheet" href="../assets/os-login-v20200.css?v=20.2.0"><script src="../assets/os-login-v20200.js?v=20.2.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -539,13 +542,13 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <main class="in">
 <?php if(!$owner): ?>
  <section class="login">
-  <p class="lead">Kõik pitseeriad, raha ja seaded ühel lehel. Omaniku või juhataja parooliga.</p>
+  <p class="lead">Sisene omaniku või juhataja parooliga.</p>
   <?php if(!$hasPassword): ?>
    <div class="msg warn"><b>Parool on veel määramata.</b> Käivita serveris SSH-is üks kord:<br><code>cd peetripizza && php tools/omanik-seadista.php</code></div>
   <?php else: ?>
    <?php if($msg): ?><div class="msg<?= $bad?' bad':'' ?>" role="alert"><?= $e($msg) ?></div><?php endif; ?>
    <form method="post" class="loginform"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="owner-login">
-    <label for="opw">Parool</label><input id="opw" name="password" type="password" autocomplete="current-password" required maxlength="256">
+    <label for="opw">Parool</label><div class="pw202"><input id="opw" name="password" type="password" autocomplete="current-password" required maxlength="256"><button type="button" id="opw-show" aria-pressed="false" hidden>Näita</button></div>
     <label class="remember"><input type="checkbox" name="remember" value="1" checked><span>Jäta see seade meelde 30 päevaks<small>Ainult oma telefonis. „Lukusta” unustab seadme. Juhataja jääb sisse 14 päevaks.</small></span></label>
     <button type="submit" class="primary">Ava</button></form>
   <?php endif; ?>
@@ -1274,8 +1277,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <?= pp19280_crumb() ?>
    <?php if($boss&&$rcAll): ?><?= pp19250_owner_box($ids,$nameOf,$brandChip,'retseptid') ?><?php endif; ?>
    <?php $rcSug=[];if($boss){$z=[];foreach($pts as $p)foreach(pp1861_sum($p['days'],'2000-01-01','2100-01-01')['z'] as $n=>$q)$z[$n]=($z[$n]??0)+$q;$rcSug=array_keys(pp1922_pizzas($z,60));} ?>
+   <?= pp19251_list($rcAll,$boss,pp_csrf(),$rcSug) // v20.2 (6): recipes first ?>
    <?php if($boss): ?><?= pp19450_snap_box($rcAll,$rcSug,(string)($_GET['foto']??'')) // v19.45 ?><?php endif; ?>
-   <?= pp19251_list($rcAll,$boss,pp_csrf(),$rcSug) ?>
    <?php if($mgr&&$rcAll): ?><?= pp19250_mgr_box($mgr,pp_csrf(),'retseptid') ?><?php endif; ?>
   <?php else: ?>
    <p class="rc251-back"><?= pp19980_back('?v=retseptid','Kõik retseptid') ?></p>
@@ -1789,8 +1792,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <p class="hint">„Võta vastu”: kinnitatud + kellaaeg + link olekule. „Valmis”: tellimus on valmis (kulleriga tellimusel ei saadeta). Köögis valmis kaardil „✓ SMS”. Sisse lülitad iga pitseeria juures.</p>
    <dl class="sys">
     <div><dt>SMS konto</dt><dd><?= pp1875_sms_ready($smsS)?'Messente, seadistatud':'seadistamata' ?></dd></div>
-    <div><dt>Sees</dt><dd><?= $onCount ?> / <?= count($conf) ?> pitseeriat</dd></div>
-    <div><dt>See kuu</dt><dd><?= $mon29['sms'] ?> SMS<?= $price29!==null?' · umbes '.$e(number_format($mon29['sms']*$price29,2,',',' ')).' €':'' ?></dd></div>
+    <?php if(pp1875_sms_ready($smsS)||$smsRows): // v20.2 (4) ?><div><dt>Sees</dt><dd><?= $onCount ?> / <?= count($conf) ?> pitseeriat</dd></div>
+    <div><dt>See kuu</dt><dd><?= $mon29['sms'] ?> SMS<?= $price29!==null?' · umbes '.$e(number_format($mon29['sms']*$price29,2,',',' ')).' €':'' ?></dd></div><?php endif; ?>
     <?php if(count($mon29['by'])>1): ?><div><dt>Pitseeriati</dt><dd><?= $e(implode(' · ',array_map(static fn($k,$v)=>$nameOf($k).' '.$v,array_keys($mon29['by']),$mon29['by']))) ?></dd></div><?php endif; ?>
     <?php if($seen): ?><div><dt>Viimased <?= count($seen) ?> sammu</dt><dd>telefon olemas <?= $seenPh ?>, e-post olemas <?= $seenEm ?></dd></div><?php endif; ?>
    </dl>
@@ -1814,8 +1817,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <?php if(pp1875_sms_ready($smsS)): ?>
    <form method="post" class="inline sms75t"><input type="hidden" name="csrf" value="<?= $e(pp_csrf()) ?>"><input type="hidden" name="action" value="sms-test"><input name="to" inputmode="tel" maxlength="20" placeholder="Sinu telefon" aria-label="Proov-SMS number" value="<?= $e($smsS['test_phone']) ?>"><button type="submit">Saada proov-SMS</button></form>
    <?php endif; ?>
-   <h3 class="h3">Viimased</h3>
-   <?php if(!$smsRows): ?><p class="empty">Veel midagi pole saadetud.</p><?php else: ?>
+   <?php if($smsRows||pp1875_sms_ready($smsS)): // v20.2 (4) ?><h3 class="h3">Viimased</h3><?php endif; ?>
+   <?php if(!$smsRows): ?><?php if(pp1875_sms_ready($smsS)): ?><p class="empty">Veel midagi pole saadetud.</p><?php endif; ?><?php else: ?>
    <ul class="sms75j"><?php foreach(array_slice($smsRows,0,25) as $r): $t=strtotime((string)($r['at']??''));$res=(string)($r['r']??''); ?>
     <li class="r-<?= $e($res) ?>"><span class="t"><?= $t?$e((new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('j.n H:i')):'' ?></span><span><?= $r['loc']?$e($nameOf($r['loc'])):'—' ?> <?= ($r['n']??'')!==''&&($r['n']??'')!=='proov'?'#'.$e($r['n']):'' ?> · <?= $e($actTxt[$r['a']??'']??'') ?></span><span><?= $e(strtoupper((string)($r['ch']??''))) ?> <?= $e((string)($r['to']??'')) ?></span><b><?= $e($resTxt[$res]??$res) ?><?= ($r['e']??'')!==''?' · '.$e($r['e']):'' ?></b></li>
    <?php endforeach; ?></ul>

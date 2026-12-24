@@ -1,0 +1,44 @@
+/* v20.2 Robinsoni OS, pack 3 (owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп»). Last OS layer, only overrides.
+   ink #13241b, quiet #56655c, line #e4ebe6, green #17643f. No animation. */
+
+/* ---------- 2 Andmed on the phone: one block per line ---------- */
+@media (max-width:640px){
+ html body.os93.org67 .tbl71{overflow:visible}
+ html body.os93.org67 .d71,html body.os93.org67 .d71 tbody{display:block}
+ html body.os93.org67 .d71 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html body.os93.org67 .d71 tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:14px 0;border-bottom:1px solid #e4ebe6}
+ html body.os93.org67 .d71 th,html body.os93.org67 .d71 td{display:block;padding:0;border:0;overflow-wrap:anywhere}
+ html body.os93.org67 .d71 tbody th{grid-column:1/-1;font-size:15.5px;line-height:1.35}
+ html body.os93.org67 .d71 tbody th small{font-size:13.5px;line-height:1.4}
+ html body.os93.org67 .d71 td{font-size:14.5px;line-height:1.35;color:#13241b}
+ html body.os93.org67 .d71 td::before{display:block;font-size:12.5px;color:#56655c;content:"Kuidas"}
+ html body.os93.org67 .d71 td+td::before{content:"Kustub"}
+}
+
+/* ---------- 3 Lülitid on the phone: one row per switch ---------- */
+html body.os93.org67 .sl202,html body.os93.org67 .sl202h{display:none}
+@media (max-width:760px){
+ html body.os93.org67 .t74 .sl202~.sc19100,html body.os93.org67 .t74 .sc19100:has(~.sl202){display:none!important}
+ html body.os93.org67 .sl202{display:block;list-style:none;margin:0;padding:0}
+ html body.os93.org67 .sl202 li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:48px;margin:0;padding:4px 0;border-top:1px solid #e4ebe6}
+ html body.os93.org67 .sl202 b{font-size:15px;font-weight:700;color:#13241b}
+ html body.os93.org67 .sl202 span{padding:4px 10px;border-radius:999px;font-size:13.5px;font-weight:700;background:#e4f1e9;color:#17643f;white-space:nowrap}
+ html body.os93.org67 .sl202 .no b{font-weight:500;color:#56655c}
+ html body.os93.org67 .sl202 .no span{background:none;color:#56655c;font-weight:500}
+ html body.os93.org67 .sl202 p{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 16px;margin:0}
+ html body.os93.org67 .sl202 p a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:650;color:#17643f}
+ html body.os93.org67 .sl202h{display:block;margin:4px 0 12px;padding-top:12px;border-top:1px solid #e4ebe6;font-size:14px;color:#56655c}
+}
+
+/* ---------- 5 Frantsiis pages: the header already names the page ---------- */
+html body.os93.org67.v-fr .fr280>.rc251-head,html body.os93.org67.v-retseptid .rc251>.rc251-head{align-items:center;padding:16px 20px;border-radius:20px;gap:12px 16px}
+html body.os93.org67.v-fr .fr280>.rc251-head .eyebrow,html body.os93.org67.v-fr .fr280>.rc251-head h2,
+html body.os93.org67.v-retseptid .rc251>.rc251-head .eyebrow,html body.os93.org67.v-retseptid .rc251>.rc251-head h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+html body.os93.org67.v-fr .fr280>.rc251-head>div,html body.os93.org67.v-retseptid .rc251>.rc251-head>div:first-child{flex:1 1 220px;min-width:0}
+
+/* ---------- 6 Retseptid, Bränd ---------- */
+html body.os93.org67.v-retseptid .rc251+.mn450-snap{margin-top:16px}
+html body.os93.org67 .bb250 .no202{margin:0;padding:6px 0;font-size:15px;color:#13241b}
+html body.os93.org67 .bb250 .no202 a{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;font-weight:700;color:#17643f}
+/* the computer: all ten switches fit, the last column was cut off */
+@media (min-width:761px){html body.os93.org67 .t74 .sc19100 th,html body.os93.org67 .t74 .sc19100 td{padding:8px 3px}html body.os93.org67 .t74 .sc19100 thead th{min-width:0}html body.os93.org67 .t74 .sc19100 tr>:first-child{padding-left:0;background:#fff}}
