@@ -10,7 +10,7 @@
  const csrf=()=>window.PP_DOUGH_CSRF||'';
  const post=b=>fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(b)}).then(async r=>{let j={};try{j=await r.json();}catch(_){}return j;}).catch(()=>({ok:false,error:b&&b.action==='send'?'result_unknown':'site_unreachable'}));
  const ERR={sending_off:'saatmine on välja lülitatud',site_login_needed:'logi rakendusest välja ja uuesti sisse',after_cutoff_chilled:'jahutatud tainast saab tellida kuni 15:05',already_sent:'see tellimus on juba saadetud',too_old:'saata saab ainult just salvestatud tellimust',not_order_day:'Peetri Pizzale saab tellida ainult esmaspäeval, kolmapäeval ja reedel',site_unreachable:'Peetri Pizza ei vasta',site_refused:'Peetri Pizza ei võtnud vastu',result_unknown:'Saatmise tulemus pole kindel. Kontrolli Peetri Pizza tellimusi enne uut katset.',order_not_sendable:'Seda tellimust ei saa enam tarnijale saata.'};
- // v20.12.0 (owner 24.12): the «Saada Peetri Pizzale» switch is only in Robinsoni OS, the kitchen page has no row for it.
+ // v20.14.0 (owner 24.12): the «Saada Peetri Pizzale» switch is only in Robinsoni OS, the kitchen page has no row for it.
  function paint(){
   const d=document.querySelector('.disclaimer');if(d)d.textContent=enabled?'Pärast salvestamist küsitakse, kas saata tellimus Peetri Pizzale.':'Tellimus salvestatakse ainult sellesse rakendusse. Tarnijale seda ei saadeta.';}
  fetch(API,{credentials:'same-origin',cache:'no-store'}).then(r=>r.json()).then(j=>{enabled=!!(j&&j.enabled);orderDay=!(j&&j.order_day===false);paint();}).catch(()=>{});

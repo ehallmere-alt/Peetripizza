@@ -57,7 +57,7 @@ await test('18.28 workstation setup, routed test ticket and location isolation',
  assert(!await p.isVisible('#shift-invite'),'completed setup offered again');
  await p.setExtraHTTPHeaders({'X-PP-Test-Location':'100'});
  await p.goto(url+'?second=1');
- assert(!await p.isVisible('#shift-invite'),'20.12.0: the setup strip must not show by itself');
+ assert(!await p.isVisible('#shift-invite'),'20.14.0: the setup strip must not show by itself');
  await p.evaluate(()=>document.querySelector('[data-open-setup]').click());
  await p.waitForFunction(()=>!document.querySelector('#shift-role').disabled);
  assert(await p.inputValue('#shift-role')==='local','another location inherited hub');
@@ -2026,7 +2026,7 @@ await test('v19.92: kitchen design pack — kebab changes on the card, two colum
  assert(hint&&hint.own==='ordersPage'&&hint.pos==='static'&&hint.wide<=390,'hint on the phone: '+JSON.stringify(hint));
  assert(!m.errors.length,m.errors.join(' | '));await m.ctx.close();
 });
-await test('v20.12.0: dough page shows the real Peetri orders, no sending switch; the setup strip never shows on the phone',async()=>{
+await test('v20.14.0: dough page shows the real Peetri orders, no sending switch; the setup strip never shows on the phone',async()=>{
  const p=await page(browser,{viewport:{width:390,height:844}});
  const day=n=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Tallinn'}).format(new Date(Date.now()-n*86400000));
  const own=(id,n,x)=>({id:id.repeat(16),created_at:new Date(Date.now()-n*86400000).toISOString(),delivery_date:day(n-1),status:'Kinnitatud',revision:1,editable:false,items:[{key:'chilled',name:'Jahutatud pitsapall',packages:77}],history:[],...x});

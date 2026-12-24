@@ -34,7 +34,7 @@
     invite.hidden = true;
     setup.open = false;
   };
-  // v20.12.0 (owner 24.12 «убери эту настройку планшета, раздражает»): the strip never shows by itself; the setup stays in Seaded.
+  // v20.14.0 (owner 24.12 «убери эту настройку планшета, раздражает»): the strip never shows by itself; the setup stays in Seaded.
   invite.hidden = true;
   document.querySelector('[data-open-setup]').onclick = openSetup;
   if (window.location.hash === '#seadistus') window.addEventListener('load', openSetup, {once:true});

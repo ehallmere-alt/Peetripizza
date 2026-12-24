@@ -50,7 +50,7 @@
   if(open()){e.preventDefault();e.stopPropagation();}
  },true);
  window.addEventListener('resize',fit);
- // v20.12.0: the site only tells today's dough orders, so the kitchen reads them now and then (GET api/dough-site.php keeps
+ // v20.14.0: the site only tells today's dough orders, so the kitchen reads them now and then (GET api/dough-site.php keeps
  // the day for the history) — also when nobody opens this page or the order went in after the 14:00 reminder.
  const keepDay=()=>{fetch('api/dough-site.php',{credentials:'same-origin',cache:'no-store'}).catch(()=>{});};
  setTimeout(keepDay,20000);setInterval(keepDay,30*60000);

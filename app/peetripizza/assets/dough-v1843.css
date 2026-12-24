@@ -2,7 +2,7 @@
 html.pp1843-embed .pp1740-top,html.pp1843-embed .intro{display:none!important}
 html.pp1843-embed body{background:transparent!important}
 html.pp1843-embed .wrap{padding-top:14px!important;max-width:none!important}
-/* v18.43: send result (the switch is only in Robinsoni OS since 20.12.0) */
+/* v18.43: send result (the switch is only in Robinsoni OS since 20.14.0) */
 .pp1843-sent{margin-top:6px;font-weight:700}.pp1843-sent.ok{color:#14683f}.pp1843-sent.bad{color:#9a5b00}
 
 /* 18.46.5: the full-width header (margin calc(50% - 50vw)) made the page 10 px wider than the window where the scrollbar takes space (desktop) */

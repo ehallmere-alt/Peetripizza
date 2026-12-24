@@ -1,0 +1,69 @@
+/* Peetri Pizza v20.13 — Robinsoni OS pack 11: last OS layer. See auth/os-read-v201300.php. */
+/* 1 rows */
+html body.os93.org67 details.more570>.more570b.r13{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;grid-auto-flow:dense}
+html body.os93.org67 .r13>.grid2{display:contents}
+html body.os93.org67 .rp13{min-width:0;border:1px solid #e3e9e5;border-radius:14px;background:#fff}
+html body.os93.org67 .rp13[open]{grid-column:1/-1}
+html body.os93.org67 .rp13>summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 16px;cursor:pointer;list-style:none}
+html body.os93.org67 .rp13>summary::-webkit-details-marker{display:none}
+html body.os93.org67 .rp13>summary .h13{flex:1;min-width:0;display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;color:#14241b}
+html body.os93.org67 .rp13>summary>b{font-size:14px;font-weight:600;color:#56655c;white-space:nowrap}
+html body.os93.org67 .rp13>summary .chev81{flex:none;width:9px;height:9px;border-right:2px solid #7a8a80;border-bottom:2px solid #7a8a80;transform:rotate(45deg) translate(-2px,-2px)}
+html body.os93.org67 .rp13[open]>summary .chev81{transform:rotate(-135deg) translate(-2px,-2px)}
+html body.os93.org67 .rp13>summary:focus-visible{outline:2px solid #17643f;outline-offset:-2px;border-radius:14px}
+html body.os93.org67 .rp13>section.panel{margin:0!important;border:0!important;box-shadow:none!important;border-radius:0 0 14px 14px;padding-top:2px!important}
+html body.os93.org67 .rp13>section.panel>header h2{display:none}
+html body.os93.org67 .r13>details.fold81{margin:0!important;box-shadow:none!important;border:1px solid #e3e9e5;border-radius:14px}
+/* 2 ratings */
+.rv13{list-style:none;margin:0;padding:0}
+.rv13 li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #edf1ee}
+.rv13 li:first-child{border-top:0}
+.sc13{font-size:18px;font-weight:800;color:#17643f;text-align:center}
+.sc13.warn{color:#8a5a00}.sc13.bad{color:#a3261c}
+.rv13 p{margin:0}
+.w13r{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14.5px}
+.w13r small{font-size:13px;color:#56655c}
+.c13{margin-top:3px!important;font-size:14px;line-height:1.4;color:#26352c;overflow-wrap:anywhere}
+.lo13{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px!important;font-size:13px;color:#8f2c22}
+.a13 button,.kt13 button{min-height:44px;padding:0 14px;border:1px solid #cfdad3;border-radius:10px;background:#fff;color:#17643f;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.a13 button:hover,.kt13 button:hover:not(:disabled){background:#eef5f0}
+.kt13 button:disabled{color:#6b786f;cursor:default}
+.ok13,.wt13{font-size:13px;font-weight:700;color:#17643f;white-space:nowrap}
+.wt13{color:#56655c}
+.none13{margin:4px 0;font-size:14.5px;color:#56655c}
+.m13>summary{display:flex;align-items:center;min-height:46px;cursor:pointer;font-size:14.5px;font-weight:700;color:#17643f}
+/* 4 table */
+.mx13{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.mx13 th,.mx13 td{padding:9px 6px;border-top:1px solid #edf1ee;text-align:right;font-weight:500}
+.mx13 thead th{border-top:0;font-size:12.5px;font-weight:600;color:#56655c;vertical-align:bottom}
+.mx13 th:first-child{text-align:left}
+.mx13 tbody a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-weight:700}
+.mx13 .all13 th,.mx13 .all13 td{color:#56655c}
+.mx13 td.hi13{background:#dff0e5;color:#0f4f30;font-weight:700}
+.mx13 td.lw13{background:#fbeedb;color:#7a4c00;font-weight:700}
+.k13 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.k13 span{white-space:nowrap;margin-left:8px}.k13 i.lw13{background:#f3d7a8}.k13 i.hi13{background:#a9d8ba}
+/* 5 dough */
+html body.os93.org67 .dq41l .pv13{display:block;margin-top:2px;font-size:13px;color:#56655c}
+html body.os93.org67 .dq41l .pv13 b{color:#14241b}
+html body.os93.org67 .dq41l .pv13.lo,html body.os93.org67 .dq41l .pv13.lo b{color:#8a5a00}
+/* 6 complaint */
+.kt13{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 16px;border:1px solid #e3e9e5;border-radius:14px;background:#fff}
+.kt13>span:first-child{flex:1;min-width:0}
+.kt13 b{display:block;font-size:14.5px}
+.kt13 small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#56655c}
+@media (max-width:760px){
+ html body.os93.org67 details.more570>.more570b.r13{grid-template-columns:minmax(0,1fr);gap:8px;padding:2px 10px 12px}
+ html body.os93.org67 .rp13>summary{padding:4px 14px}
+ html body.os93.org67 .rp13>section.panel{padding-left:14px!important;padding-right:14px!important}
+ .rv13 li{grid-template-columns:38px minmax(0,1fr)}
+ .rv13 .a13{grid-column:2}
+ .mx13{table-layout:fixed;font-size:14px}
+ .mx13 th:first-child{width:31%}
+ html body.os93.org67 #pitsad41 .mx13w{margin:0 -6px}
+ .mx13 th,.mx13 td{padding:9px 2px}
+ .mx13 thead th{font-size:12px}
+ .mx13 tr>:nth-child(n+5){display:none}
+ .mx13 tbody a{gap:5px;font-size:13.5px}
+}
+@media (max-width:374px){.mx13 thead th{font-size:11px}}

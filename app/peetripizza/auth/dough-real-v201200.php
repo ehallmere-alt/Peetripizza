@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.12.0 (owner 24.12 «На кухню добавь реальную историю заказов»).
+ * Peetri Pizza v20.14.0 (owner 24.12 «На кухню добавь реальную историю заказов»).
  * The dough page history = what the pizzeria really ordered at Peetri Pizza, per day. Source: dough-site-days-<id>.json
  * (auth/os-v1941.php keeps every answer of todays-orders, 120 days; the site itself only answers for today).
  * A day the site was not read on is filled from our own orders that Peetri Pizza accepted (site_status sent).

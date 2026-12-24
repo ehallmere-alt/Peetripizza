@@ -41,7 +41,7 @@ function pp_dough_editable(array $row,DateTimeImmutable $now): bool {
  $until=pp_dough_edit_until($row);
  return $until!==null&&$now<new DateTimeImmutable($until);
 }
-require_once dirname(__DIR__).'/auth/dough-real-v201200.php'; // v20.12.0: real history
+require_once dirname(__DIR__).'/auth/dough-real-v201200.php'; // v20.14.0: real history
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','POST'],true))pp_dough_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
 if($method==='POST'){

@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.12.0 — 2026-12-24 (кухня: настоящая история заказов теста, без выключателя и без плашки настройки)
+## 20.14.0 — 2026-12-24 (кухня: настоящая история заказов теста, без выключателя и без плашки настройки)
 
 Владелец 24.12: «На кухню добавь реальную историю заказов, убери выключатель (его только в админке)», «И убери эту настройку планшета, раздражает».
 
@@ -11,6 +11,15 @@
 - Выключатель «Saada Peetri Pizzale» с кухни убран, остался в Robinsoni OS → Lülitid; `api/dough-send-v1843.php` больше не принимает `switch`.
 - Плашка «Seadista see töökoht» сама не появляется (на телефоне её не закрывало и «Hiljem»). Настройка рабочего места осталась в Seaded.
 - Новое: `auth/dough-real-v201200.php`. Тест: `tests/api/v201200.py`.
+
+## 20.13.0 — 2026-12-24 (Robinsoni OS: пакет 11 — короткие отчёты, вопрос кухне одной кнопкой)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites or to the customer.
+- Aruanne → Veel aruandeid: one line per report with its main number, a tap opens it (phone page 10 500 → 2 900 px on the example data).
+- Bad and latest ratings are one short list. «Saada kööki» on a bad rating makes a normal kitchen task: order number, day, low marks; no name, no comment.
+- Pitsad pitseeriate kaupa: table with the share of every pizza; coloured where a pizzeria sells clearly more or less of it.
+- Tainas: pizzas per tub are a line inside «Kes kui palju tellis», the separate block is gone.
+- Kaebus: a new complaint opens with the apology in the customer's language (still sent only by a tap); «Küsi köögilt» sends order and category to the pizzeria.
+- New: `auth/os-read-v201300.php`, `assets/os-read-v201300.css` (last OS layer). Test: `tests/api/v201300.py`.
 
 ## 20.11.0 — 2026-12-24 (Robinsoni OS: пакет 10 — верные группы товаров, конец месяца, итоги года)
 Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed; nothing is stored or sent.

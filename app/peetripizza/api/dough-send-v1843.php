@@ -4,7 +4,7 @@ declare(strict_types=1);
  * Peetri Pizza v18.45 — safely send a saved dough order to Peetri Pizza (the same request the official kitchen app makes):
  *   POST https://peetripizza.ee/api/internal-orders  {"items":[{"product_id":"kylmutatud","quantity":2}]}
  * GET                      → {ok, enabled}
- * The switch itself is only in Robinsoni OS (v20.12.0, owner 24.12): {action:"switch"} from the kitchen is refused.
+ * The switch itself is only in Robinsoni OS (v20.14.0, owner 24.12): {action:"switch"} from the kitchen is refused.
  * POST {action:"send",id}   → send our saved order <id> once (only when ON, only a new order, never twice)
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';

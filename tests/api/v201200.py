@@ -1,4 +1,4 @@
-# 20.12.0: the dough page history = real Peetri Pizza orders per day; the sending switch is only in Robinsoni OS.
+# 20.14.0: the dough page history = real Peetri Pizza orders per day; the sending switch is only in Robinsoni OS.
 import urllib.request,urllib.parse,urllib.error,json,re,os,datetime,sys
 from zoneinfo import ZoneInfo
 BASE='http://127.0.0.1:8097/peetripizza/'

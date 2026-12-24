@@ -46,7 +46,7 @@ def page(q,j=None):
     c,h,_=req(o if j is None else j,'os/'+q);return c,h
 st=lambda h:set(re.findall(r'class="nd206 nd206-([a-z]+)"',h))
 P={'?v=kampaaniad':{'kampaania'},'?v=kampaaniad&osa=reklaam':{'reklaam'},'?v=kampaaniad&osa=omahind':{'omahind'},'?v=arved':{'arved'},
-   '?v=pitseeriad':{'teade','ulesanne','juhataja','kontakt'},'?v=tainas':{'tainas','tainaspitsa'},'?v=tooted':{'lisandid'},'?v=kaebused':{'kaebus'},
+   '?v=pitseeriad':{'teade','ulesanne','juhataja','kontakt'},'?v=tainas':{'tainas'},'?v=tooted':{'lisandid'},'?v=kaebused':{'kaebus'},
    '?v=uus':{'uus'},**{'?v=fr&s='+k:{k} for k in ('koolitus','partnerid','pakkumised','lepingud')}}
 before=sorted(glob.glob(PD+'/**',recursive=True))
 for q,w in P.items():
