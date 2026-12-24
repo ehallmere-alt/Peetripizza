@@ -24,7 +24,7 @@
 
   const THEMES = {
     peetri: { bg: '#ffd200', ink: '#141414', chip: '#141414', chipInk: '#ffd200', price: '#007a3d', priceInk: '#ffffff', band: '#007a3d', bandInk: '#ffffff', logo: A + 'peetri-logo-green.png', site: 'PEETRIPIZZA.EE', siteLow: 'peetripizza.ee', name: 'Peetri Pizza', round: 0 },
-    pappa: { bg: '#c8102e', ink: '#ffffff', chip: '#3b0d0a', chipInk: '#ffffff', price: '#ffffff', priceInk: '#c8102e', band: '#3b0d0a', bandInk: '#ffffff', logo: A + 'pappa-logo.jpg', site: 'PEETRIPIZZA.EE', siteLow: 'peetripizza.ee', name: 'Pappa Pizza', round: 34 }
+    pappa: { bg: '#c8102e', ink: '#ffffff', chip: '#3b0d0a', chipInk: '#ffffff', price: '#ffffff', priceInk: '#c8102e', band: '#3b0d0a', bandInk: '#ffffff', logo: A + 'pappa-logo.jpg', site: 'PAPPAPIZZA.EE', siteLow: 'pappapizza.ee', name: 'Pappa Pizza', round: 34 }
   };
   const HEADS = {
     louna: { label: 'Lõuna pakkumine', lines: [['Lõuna', 'PAKKUMINE']] },
@@ -52,6 +52,11 @@
   let S;
   try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { S = null; }
   if (!S || !Array.isArray(S.offers) || !S.offers.length) S = { head: 'louna', offers: [blankOffer(POINTS[0])] };
+  // 19.95: opened from a campaign (Kampaaniad → Reklaam → Video): its text, price, dates and pizzerias are filled in
+  try {
+    const pre = JSON.parse(root.dataset.prefill || 'null');
+    if (pre && pre.offers.length) S = { head: pre.head, offers: pre.offers.map(o => Object.assign(blankOffer(POINTS.find(p => p.id === o.pid)), o)) };
+  } catch (_) {}
   if (!HEADS[S.head]) S.head = 'louna';
   function save() {
     // an uploaded photo can be big: keep it only while it fits

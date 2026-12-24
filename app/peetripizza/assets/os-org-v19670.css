@@ -12,6 +12,9 @@ html body.os93.org67 main .sub67 a:focus-visible{outline:3px solid #1f7a4f;outli
 @media (max-width:720px){
  html body.os93.org67 main .sub67{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;margin-bottom:14px}
  html body.os93.org67 main .sub67 a{padding:0 6px;font-size:14px}
+ /* 19.95: five sub-tabs (+ Kampaaniad) are as wide as their words, the row slides sideways on a narrow phone */
+ html body.os93.org67 main .sub67[data-five95]{grid-auto-columns:max-content;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+ html body.os93.org67 main .sub67[data-five95] a{padding:0 5px;font-size:13px}
  /* the phone header lost its second row (Tainas · Kaebused · Frantsiis are in the menu now) */
  html body.os93.hd59.org67{--hd59:calc(64px + env(safe-area-inset-top))}
  html:has(body.os93.hd59.org67){scroll-padding-top:calc(74px + env(safe-area-inset-top))}

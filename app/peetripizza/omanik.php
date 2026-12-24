@@ -57,6 +57,7 @@ require_once __DIR__.'/auth/os-v19180.php'; // v19.18: dough in tubs (vann), las
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
 require_once __DIR__.'/auth/os-koduleht-v19860.php'; // v19.86: Koduleht + «OS saadab ise»
+require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Reklaam, Uus pitseeria
 require_once __DIR__.'/auth/os-kohad-v19390.php'; // v19.39: Pitseeriad — Lahti/Kinni by the clock
 require_once __DIR__.'/auth/os-log-v19100.php'; // v19.10: Muudatused + Lülitid kõrvuti
 require_once __DIR__.'/auth/os-courier-v19120.php'; // v19.12: Kuller ootab (Täna)
@@ -167,8 +168,8 @@ $kbScope=$boss?array_map(static fn($l)=>(int)$l['id'],pp_locations()):($mgr?arra
 if($post&&$csrfOk&&$owner&&str_starts_with((string)($_POST['action']??''),'kb-')){$kbGo=pp19530_post($boss,$kbScope,$boss?'omanik':(string)$mgr['name']);if($kbGo!==null){header('Location: '.$kbGo,true,303);exit;}}
 if($post&&!$boss&&$csrfOk&&$mgr!==null){header('Location: ./',true,303);exit;} // a manager never changes anything
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
-$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','menuu','frantsiis','fr','fr-file','muuk','tervis','esitlus','kaebused','kaebus','kb-img','koduleht'],true))$view='punktid';
-if($mgr&&in_array($view,['pitseeriad','video'],true))$view='punktid';
+$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','menuu','frantsiis','fr','fr-file','muuk','tervis','esitlus','kaebused','kaebus','kb-img','koduleht','kampaaniad','plakat','uus'],true))$view='punktid';
+if($mgr&&in_array($view,['pitseeriad','video','uus'],true))$view='punktid';
 if($view==='excel'&&!$owner)$view='punktid';
 if($owner&&$view==='rc-img')pp19251_send_img((string)($_GET['r']??'')); // v19.25: recipe photo, logged-in only
 if($owner&&$view==='kb-img')pp19530_send_img($boss,$kbScope); // v19.53: complaint photo, own pizzerias only
@@ -245,6 +246,10 @@ if($boss&&$post&&$csrfOk&&($_POST['action']??'')==='r70'){
 if($boss&&!$mgr&&$post&&$csrfOk&&($_POST['action']??'')==='r86'){
     $q86=pp19860_post($_POST,pp1894_scope(array_map(static fn($l)=>(int)$l['id'],pp_locations())));
     header('Location: ./?v=koduleht&'.$q86.'#koduleht86',true,303);exit;
+}
+// v19.95 owner 24.12 «акции, реклама, создание новых точек»: only our own files, nothing goes to the sites
+if($boss&&!$mgr&&$post&&$csrfOk&&in_array($_POST['action']??'',['k95','a95'],true)){
+    header('Location: ./?'.($_POST['action']==='k95'?pp19950_post($_POST,pp19590_ids()):pp19951_post($_POST)),true,303);exit;
 }
 // v19.75 owner 23.12: the pizzeria password for «OS loeb ise» (encrypted, owner only, auth/os-pass-v19750.php)
 if($boss&&!$mgr&&$post&&$csrfOk&&($_POST['action']??'')==='r75'){
@@ -450,8 +455,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <link rel="stylesheet" href="../assets/os-base-a-v19650.css?v=19.65.0"><?php /* v19.65: = owner-v1861/1869/1871/1875/1881/1890.css in this order (tools/os-css-bundle.py) */ ?>
 <?php if($owner): ?><script src="../assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
 <?php if($owner): ?><script src="../assets/owner-v1881.js?v=18.81.0" defer></script><script src="../assets/owner-v1892.js?v=18.92.0" defer></script><?php endif; ?>
-<?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=18.94.0" defer></script><?php endif; ?>
-<?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.7: settings + setup QR live in Pitseeriad too ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
+<?php if($owner&&$view==='video'): ?><link rel="stylesheet" href="../assets/reel-v1883.css?v=18.83.0"><script src="../assets/reel-v1883.js?v=19.95.0" defer></script><?php endif; ?>
+<?php if($owner&&in_array($view,['pitseeriad','kohad','uus'],true)): // v19.7: settings + setup QR live in Pitseeriad too ?><link rel="stylesheet" href="../assets/owner-setup-v1865.css?v=18.65.0"><script src="../assets/owner-setup-v1865.js?v=18.65.0" defer></script><script src="../assets/owner-v1871.js?v=18.71.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-base-b-v19650.css?v=19.65.0"><?php /* v19.65: = os-v1894/1895/1896/1898/1900/1921/1922/1923/1960/1970/19100/19130/19170/19210 + os-dough-v19370.css in this order */ ?><script src="../assets/os-v1900.js?v=19.4.1" defer></script><script src="../assets/os-v19130.js?v=19.13.0" defer></script>
 <?php if($owner&&in_array($view,['pitseeriad','kohad'],true)): // v19.32: Lõpeta tellimine ?><link rel="stylesheet" href="../assets/os-stop-v19320.css?v=19.32.0"><?php endif; ?>
 <?php if($owner&&$view==='kohad'): // v19.39: Pitseeriad on the phone — short rows, Lahti/Kinni by the clock, quick buttons, one open ?><link rel="stylesheet" href="../assets/os-kohad-v19390.css?v=19.39.0"><script src="../assets/os-kohad-v19390.js?v=19.59.0" defer></script><?php endif; ?>
@@ -475,17 +480,18 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($owner): // v19.57 owner 18.12 «админка ровно, кликабельно, на миллион»: 44 px taps, no slide-in, Aruanne short, phone cards ?><link rel="stylesheet" href="../assets/os-million-v19570.css?v=19.57.1"><script src="../assets/os-million-v19570.js?v=19.57.0" defer></script><?php endif; ?>
 <?php if($owner&&in_array($view,['tooted','muuk','koht','kohad'],true)): // v19.58 owner 19.12 «Го все»: Tooted — Täna otsas, Võta kodulehelt, Mida müüdi tabs ?><link rel="stylesheet" href="../assets/os-tooted-v19580.css?v=19.58.0"><?php endif; ?>
 <?php if($hd59): // v19.59: header in one line (page name, pizzerias working, € today, bell, lock icon) ?><link rel="stylesheet" href="../assets/os-head-v19590.css?v=19.58.0"><?php endif; ?>
-<?php if($org67): // v19.67 owner 20.12 «Организуем админку»: menu of five, sub-tabs, order on Täna / Aruanne / Pitseeriad, full width on the computer ?><link rel="stylesheet" href="../assets/os-org-v19670.css?v=19.67.0"><?php endif; ?>
+<?php if($org67): // v19.67 owner 20.12 «Организуем админку»: menu of five, sub-tabs, order on Täna / Aruanne / Pitseeriad, full width on the computer ?><link rel="stylesheet" href="../assets/os-org-v19670.css?v=19.95.0"><?php endif; ?>
 <?php if($owner): // v19.71 security pack: logins, Andmed, Logi tahvlid välja ?><link rel="stylesheet" href="../assets/os-security-v19710.css?v=19.71.0"><?php endif; ?>
 <?php if($owner): // v19.73 owner 22.12 «по дизайну» 5: Aruanne tiles one look, no «€ täna» twice on Täna ?><link rel="stylesheet" href="../assets/os-design-v19730.css?v=19.73.0"><?php endif; ?>
 <?php if($org67): // v19.74 owner 23.12 «организуем все»: one look, simpler Täna rows, Tervis inside Pitseeriad ?><link rel="stylesheet" href="../assets/os-tidy-v19740.css?v=19.74.0"><?php endif; ?>
 <?php if($org67): // v19.75 owner's iPhone screenshot: bottom menu five equal columns, Kaebused count on its icon, Täna list as wide as the cards ?><link rel="stylesheet" href="../assets/os-phone-v19750.css?v=19.75.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['kaebused','kaebus'],true)): // v19.79 owner 23.12 «Сделаем красивее»: Kaebused one line per complaint, white cards, two columns on the computer ?><link rel="stylesheet" href="../assets/os-kaebused-v19790.css?v=19.79.0"><?php endif; ?>
-<?php if($owner&&in_array($view,['koduleht','kohad'],true)): // v19.86: Koduleht (+ ✓ / ✗ in Pitseeriad) ?><link rel="stylesheet" href="../assets/os-koduleht-v19860.css?v=19.90.0"><?php endif; ?>
-<?php if($owner&&in_array($view,['koduleht','kohad'],true)): // v19.90: Koduleht → Menüü ja hinnad + Pappa Pizza points ?><link rel="stylesheet" href="../assets/os-menuu-v19880.css?v=19.90.0"><?php endif; ?>
+<?php if($owner&&in_array($view,['koduleht','kohad','kampaaniad','uus'],true)): // v19.86: Koduleht (+ ✓ / ✗ in Pitseeriad) ?><link rel="stylesheet" href="../assets/os-koduleht-v19860.css?v=19.90.0"><?php endif; ?>
+<?php if($owner&&in_array($view,['koduleht','kohad','kampaaniad'],true)): // v19.90: Koduleht → Menüü ja hinnad + Pappa Pizza points ?><link rel="stylesheet" href="../assets/os-menuu-v19880.css?v=19.90.0"><?php endif; ?>
 <?php if($owner&&$view==='koht'): // v19.80: pizzeria day chart with switches ?><link rel="stylesheet" href="../assets/os-chart-v19800.css?v=19.80.0"><?php endif; ?>
 <?php if($org67): // v19.83 owner 23.12 «Этот график тоже сделай информативнее и выровняй все», «верни иконки точек» ?><link rel="stylesheet" href="../assets/os-hero-v19830.css?v=19.83.0"><?php endif; ?>
 <?php if($org67&&$owner&&$view==='aruanne'): // v19.87 owner 23.12 «Aruanne должно быть просто супер вау» (all 6): green hero, three numbers, shares, one bottom row ?><link rel="stylesheet" href="../assets/os-aruanne-v19870.css?v=19.87.0"><?php endif; ?>
+<?php if($owner&&in_array($view,['kampaaniad','plakat','uus','kohad'],true)): // v19.95: Kampaaniad, Reklaam, Uus pitseeria ?><link rel="stylesheet" href="../assets/os-kasv-v19950.css?v=19.95.0"><script src="../assets/os-kasv-v19950.js?v=19.95.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1314,6 +1320,12 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   </section>
  <?php elseif($view==='koduleht'): // v19.86: the site of every pizzeria on one screen ?>
   <?= pp19860_page(['ids'=>$ids,'nameOf'=>$nameOf,'brandChip'=>$brandChip,'boss'=>$boss&&!$mgr,'csrf'=>pp_csrf(),'now'=>time(),'tz'=>$tz,'twoBrands'=>$twoBrands,'get'=>$_GET]) ?>
+ <?php elseif($view==='kampaaniad'): // v19.95 ?>
+  <?= pp19950_page(['ids'=>$ids,'nameOf'=>$nameOf,'brandChip'=>$brandChip,'boss'=>$boss&&!$mgr,'csrf'=>pp_csrf(),'now'=>$now,'tz'=>$tz,'twoBrands'=>$twoBrands,'pts'=>$pts,'get'=>$_GET]) ?>
+ <?php elseif($view==='plakat'): ?>
+  <?= pp19950_poster(['ids'=>$ids,'nameOf'=>$nameOf,'now'=>$now,'get'=>$_GET]) ?>
+ <?php elseif($view==='uus'): $conf95=[];foreach(pp_locations() as $l)$conf95[(int)$l['id']]=$l; ?>
+  <?= pp19951_page(['conf'=>$conf95,'pts'=>$pts,'csrf'=>pp_csrf(),'now'=>$now,'tz'=>$tz,'get'=>$_GET]) ?>
  <?php elseif($view==='kohad'): // v18.94 (5): tablets, printer, versions and LIVE of every pizzeria on one page
   $K93=[];foreach($ids as $id){$dv=pp1894_devices($id,$pts[$id],$now);
    $tabsOn=0;foreach($dv['tabs'] as $t)if($t['ago']<=180)$tabsOn++;
@@ -1338,6 +1350,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $siteNames70=[];foreach(pp1815_upstream_list() as $u)if(is_array($u))$siteNames70[(int)$u['id']]=(string)$u['name'];
   $hid70=static fn(string $a,int $id):string=>'<input type="hidden" name="csrf" value="'.$e(pp_csrf()).'"><input type="hidden" name="action" value="'.$a.'"><input type="hidden" name="id" value="'.$id.'"><input type="hidden" name="back" value="kohad">';
  ?>
+  <?php if($boss&&!$mgr): $av95=count(array_filter(pp19951_all(),static fn($x)=>!$x['done'])); // v19.95 ?><p class="new95"><a class="btn95 primary" href="?v=uus">+ Uus pitseeria<?= $av95?' <b>'.$av95.' pooleli</b>':'' ?></a></p><?php endif; ?>
   <?php if($boss&&!$mgr)echo pp19900_points_html($ids,$nameOf,$tz,$now); // v19.90 owner 24.12 «Не вижу в админке вообще папа пицц» ?>
   <section class="k93sum" aria-label="Kokkuvõte">
    <p><b><?= count($K93) ?></b> pitseeriat · <b><?= $tabOn93 ?></b> / <?= $tabT93 ?> tahvlit võrgus<?php if($cnt93['warn']): ?> · <span class="w93"><?= $cnt93['warn'] ?> vajab pilku</span><?php elseif(!$cnt93['bad']): ?> · <span class="ok93">kõik korras</span><?php endif; ?></p>
@@ -1491,9 +1504,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   <?php endif; ?>
 
  <?php elseif($view==='video'): // v18.83: offer clip for Facebook / Instagram, drawn and recorded in this browser
-  $vp=pp1883_points(); ?>
-  <p class="st19-backlink"><a href="?v=pitseeriad">‹ Seaded</a></p>
-  <section class="reel83" id="reel83" data-points="<?= $e(json_encode($vp,JSON_UNESCAPED_UNICODE)) ?>" data-pizzas="<?= $e(json_encode(PP1883_PIZZAS,JSON_UNESCAPED_UNICODE)) ?>">
+  $vp=pp1883_points();$pre95=null;$k95=(string)($_GET['k']??'');$r95=$k95!==''?(pp19950_visible($ids)[$k95]??null):null; // v19.95: filled in from a campaign
+  if($r95){$b95=pp19950_brands($r95['ids']);$pre95=pp19950_reel($r95,$b95[(string)($_GET['br']??'')]??reset($b95));} ?>
+  <p class="st19-backlink"><a href="<?= $r95?'?v=kampaaniad&amp;osa=reklaam&amp;k='.$e($k95):'?v=pitseeriad' ?>">‹ <?= $r95?'Reklaam':'Seaded' ?></a></p>
+  <section class="reel83" id="reel83"<?= $pre95&&$pre95['offers']?' data-prefill="'.$e(json_encode($pre95,JSON_UNESCAPED_UNICODE)).'"':'' ?> data-points="<?= $e(json_encode($vp,JSON_UNESCAPED_UNICODE)) ?>" data-pizzas="<?= $e(json_encode(PP1883_PIZZAS,JSON_UNESCAPED_UNICODE)) ?>">
    <header class="reel83-head"><h2>Päevapakkumise video</h2><p>Vali pitseeriad, kirjuta pakkumine ja hind. Video tehakse siinsamas telefonis või arvutis, umbes 10 sekundit ühe pitseeria kohta. Midagi ei saadeta kuhugi.</p></header>
    <div class="reel83-grid">
     <div class="reel83-form" id="reel83-form"><p class="muted">Laen…</p><noscript><p class="msg warn">Video jaoks on vaja JavaScripti.</p></noscript></div>
