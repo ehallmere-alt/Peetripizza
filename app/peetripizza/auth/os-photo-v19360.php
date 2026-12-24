@@ -17,14 +17,14 @@ function pp19360_btn(string $action,array $fields): string {
         .'<noscript><button type="submit" class="rc251-btn">Salvesta foto</button></noscript></form>';
 }
 /** Caption on an example picture. */
-function pp19360_hint(array $r): string {return !empty($r['demo'])?'<figcaption class="ph360">Näidis · asenda oma fotoga</figcaption>':'';}
+function pp19360_hint(array $r): string {if(!empty($r['site']))return '<figcaption class="ph360">Foto kodulehelt</figcaption>'; /* v20.5 */return !empty($r['demo'])?'<figcaption class="ph360">Näidis · asenda oma fotoga</figcaption>':'';}
 
 /** Recipe photo: '' ok, else an error code. */
 function pp19360_rc_photo(string $rid,?array $file): string {
     if(!pp19251_id_ok($rid))return 'rcphoto';$all=pp19251_all();if(!isset($all[$rid])||!$file)return 'rcphoto';
     $h=pp19251_photo($rid,$file);if($h==='')return 'rcphoto';
     $all=pp19251_all();if(!isset($all[$rid]))return 'rcphoto';
-    $all[$rid]['photo']=$h;unset($all[$rid]['demo']);
+    $all[$rid]['photo']=$h;unset($all[$rid]['demo'],$all[$rid]['site']);
     return pp19251_save_all($all)?'':'rcphoto';
 }
 /** Lesson / offer photo: '' ok, 'big', or 'photo'. */

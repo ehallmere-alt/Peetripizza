@@ -1,0 +1,40 @@
+/* Peetri Pizza v20.5 — website photos in Retseptid and Menüü: brand switch, food and drinks, folded specials. */
+.os93 .nav205{margin:0 0 14px}
+.os93 .nav205 small{margin-left:6px;font-weight:700;opacity:.7}
+.os93 .mn450-grid figure{background:#fff}
+.os93 .fd205{padding:0 22px 22px;break-inside:auto}
+.os93 .fd205 h3{margin:0 0 12px;font-size:24px;letter-spacing:-.02em;color:var(--mn-deep)}
+.os93 .fd205 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+.os93 .fd205 li{display:flex;flex-direction:column;gap:3px;background:#fff;border-radius:16px;padding:12px;min-width:0;break-inside:avoid;page-break-inside:avoid}
+.os93 .fd205 img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0 0 6px}
+.os93 .fd205 b{font-size:15px;line-height:1.25;color:var(--mn-deep);overflow-wrap:anywhere}
+.os93 .fd205 small{color:#4a5550;font-size:13px;line-height:1.35}
+.os93 .rest205{margin:16px 0 0}
+.os93 .rest205 summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border:1px solid #e4ebe6;border-radius:16px;background:#fff;color:#13241b;font-weight:750;font-size:15.5px;cursor:pointer}
+.os93 .rest205 summary small{margin-left:auto;color:#5b6b61;font-weight:700}
+.os93 .rest205 summary:focus-visible{outline:2px solid #c9a45c;outline-offset:2px}
+.os93 .rest205[open] summary{margin:0 0 12px}
+.os93 .rest205 .fd205:first-child{padding-top:22px}
+@media (max-width:640px){
+ .os93 .fd205{padding:0 12px 16px}
+ .os93 .fd205 h3{font-size:20px}
+ .os93 .fd205 ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .os93 .fd205 li{padding:8px;border-radius:14px}
+ .os93 .fd205 b{font-size:13px}
+ .os93 .fd205 small{font-size:12px}
+ .os93 .rest205 .fd205:first-child{padding-top:16px}
+}
+@media print{
+ .os93 .rest205{display:none!important}
+ .os93 .fd205{padding:0 14px 12px}
+ .os93 .fd205 h3{font-size:18px;margin:0 0 8px;break-after:avoid;page-break-after:avoid}
+ .os93 .fd205 ul{grid-template-columns:repeat(6,1fr);gap:8px}
+ .os93 .fd205 li{border:1px solid #e6e1d6;padding:8px}
+ .os93 .fd205 b{font-size:11.5px}
+ .os93 .fd205 small{font-size:10px}
+}
+/* the whole pizza is seen in the list; the brand switch is as wide as its text */
+.os93 .rc251-grid .pic{aspect-ratio:1;background:#fff}
+.os93 .rc251 .nav205{display:flex;width:fit-content;max-width:100%}
+.os93 .fd205 b{hyphens:auto;-webkit-hyphens:auto}
+@media print{.os93.v-menuu .sub67{display:none!important}}

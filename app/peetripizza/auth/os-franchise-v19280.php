@@ -489,8 +489,8 @@ function pp19280_demo_remove(): void {
     foreach($gone as [$s,$id]){@unlink(pp19280_path($s,$id,'pdf'));@unlink(pp19280_path($s,$id,'photo'));}
     $kl=array_column(array_filter($gone,static fn($g)=>$g[0]==='koolitus'),1);
     if($kl)pp19280_done_write(static function(array $d)use($kl){foreach($kl as $id)unset($d[$id]);return $d;});
-    $rc=pp19251_all();$n=count($rc);foreach($rc as $id=>$r)if(!empty($r['demo'])){unset($rc[$id]);@unlink(pp19251_img((string)$id));}
-    if(count($rc)!==$n)pp19251_save_all($rc);
+    $rc=pp19251_all();$n=0;foreach($rc as $id=>$r)if(!empty($r['demo'])){$n++;$site=pp20500_undemo($r);if($site)$rc[$id]=$site;else unset($rc[$id]);@unlink(pp19251_img((string)$id));} // v20.5: a pizza of the website stays
+    if($n)pp19251_save_all($rc);
 }
 /** Owner: the panel under the tiles. */
 function pp19280_demo_box(string $csrf): string {

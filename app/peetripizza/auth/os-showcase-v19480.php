@@ -138,7 +138,7 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
     // 6 menu strip
     $ph=pp19480_photos();
     if($ph){$o.='<section class="es480-sec"><h3>Menüü</h3><ul class="es480-menu">';
-        foreach($ph as $id=>$r)$o.='<li><img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt="" loading="lazy"><b>'.$e($r['name']).'</b></li>';
+        foreach($ph as $id=>$r)$o.='<li><img src="'.pp20500_src((string)$id,$r).'" alt="" loading="lazy"><b>'.$e($r['name']).'</b></li>';
         $o.='</ul><p class="es480-more"><a href="?v=menuu">Kogu menüü →</a></p></section>';}
     // 4 offer
     $of=pp19480_lines($c['offer']);
