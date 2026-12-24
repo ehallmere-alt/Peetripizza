@@ -102,15 +102,19 @@ function pp19320_partner_sales(array $z,array $x,array $kw): array {
 /* ---------- 5 Tootegrupid ---------- */
 /** Pieces by group. Pizzas = the pizza count of the orders (size in the name); the rest by name. */
 function pp19320_groups(array $z,int $pizzas): array {
-    $g=['Pitsad'=>$pizzas,'Rullid ja taskud'=>0,'Pasta'=>0,'Joogid'=>0,'Kastmed'=>0,'Magustoidud'=>0,'Muu'=>0];$all=0;
+    $g=['Pitsad'=>$pizzas,'Rullid ja taskud'=>0,'Pasta'=>0,'Joogid'=>0,'Kastmed'=>0,'Magustoidud'=>0,'Muu'=>0];$all=0;$amb=0;$ot=0;
     foreach($z as $nm=>$q){$q=(int)$q;$all+=$q;$l=mb_strtolower((string)$nm,'UTF-8');
+        if(preg_match('/carbonara|bolognese/u',$l)&&!preg_match('/pasta|spaget/u',$l)){$amb+=$q;continue;} // v20.11: on the menu both a pizza and a pasta
+        if(function_exists('pp201100_is_pizza')&&pp201100_is_pizza($l))continue;
         if(preg_match('/rull|tasku|wrap/u',$l))$g['Rullid ja taskud']+=$q;
-        elseif(preg_match('/pasta|spaget|lasanj|carbonara|bolognese/u',$l))$g['Pasta']+=$q;
+        elseif(preg_match('/pasta|spaget|lasanj/u',$l))$g['Pasta']+=$q;
         elseif(preg_match('/dip|kaste|ketšup|ketchup/u',$l))$g['Kastmed']+=$q;
-        elseif(preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|7\s?up|mirinda|lipton|vesi|mahl|limonaad|jook|õlu|siider|kohv|tee\b/u',$l))$g['Joogid']+=$q;
-        elseif(preg_match('/jäätis|tiramisu|kook|muffin|brownie|šokolaad|magustoit|eskimo/u',$l))$g['Magustoidud']+=$q;}
+        elseif(preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|7\s?up|mirinda|lipton|vesi|mahl|limonaad|jook|õlu|siider|kohv|tee\b/u',$l)||preg_match(PP19360_DRINK,$l))$g['Joogid']+=$q;
+        elseif(preg_match('/jäätis|tiramisu|kook|muffin|brownie|šokolaad|magustoit|eskimo/u',$l))$g['Magustoidud']+=$q;
+        elseif(function_exists('pp201100_not_pizza')&&pp201100_not_pizza($l))$ot+=$q;} // salads, snacks: «Muu»
     $known=$g['Rullid ja taskud']+$g['Pasta']+$g['Kastmed']+$g['Joogid']+$g['Magustoidud'];
     $g['Muu']=max(0,$all-$pizzas-$known);
+    $pa=min($amb,max(0,$g['Muu']-$ot));$g['Pasta']+=$pa;$g['Muu']-=$pa; // more pieces than the orders have pizzas = those were pasta
     return array_filter($g,static fn($v)=>$v>0);
 }
 
