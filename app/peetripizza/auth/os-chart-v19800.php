@@ -162,6 +162,6 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
     if($peak!==null)$facts[]=['Tipptund',sprintf('%02d–%02d',$peak,($peak+1)%24).' · '.pp19800_num($A[$peak],$eur),''];
     if($single!==null&&($fl=pp19800_first_last($id,$single)))$facts[]=['Esimene · viimane',$fl[0].' · '.$fl[1],''];
     if($fEnd!==null)$facts[]=['Prognoos õhtuks','~'.pp19800_num($eur?$fEnd:round($fEnd),$eur),''];
-    $out.='<ul class="sum800">';foreach($facts as [$k,$v,$d])$out.='<li><span>'.$e($k).'</span><b>'.$e($v).'</b>'.$d.'</li>';
+    $out.='<ul class="sum800">';foreach($facts as [$k,$v,$d])$out.='<li><span>'.str_replace(' õhtuks','<i class="w208"> õhtuks</i>',$e($k)).'</span><b>'.str_replace(' tellimust','<i class="w208"> tellimust</i>',$e($v)).'</b>'.$d.'</li>'; // v20.8 (3): .w208 is computer only
     return $out.'</ul>';
 }

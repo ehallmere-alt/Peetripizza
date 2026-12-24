@@ -8,6 +8,16 @@
 - Juhataja видит их, только если одна из его точек их продаёт.
 - Список: `PP20900_ONLY` в `auth/os-kodufoto-v20500.php`.
 
+## 20.8.0 — 2026-12-24 (Robinsoni OS: пакет 8 — страница пиццерии, Koduleht, SMS, письмо)
+Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
+- Pizzeria page on the computer: the day chart and the week block side by side.
+- Fixed: day letters under «See nädal ja eelmine» did not stand under their bars on the computer.
+- Pizzeria page on the phone: three even tiles in a row, ▲▼ always under the number.
+- Koduleht: two or more pizzerias the site says nothing about are one line that opens. A pizzeria whose tablet is off or whose password is missing always keeps its row.
+- SMS kliendile: price and e-mail under «Veel» (opens itself when filled); two columns on the computer.
+- Esmaspäeva kiri: preview opens on a tap. Google'i hinnang: link and «Tšekil» in one row on the phone.
+- New: `auth/os-seis-v20800.php`, `assets/os-seis-v20800.css` (last OS layer). Test: `tests/api/v20800.py`.
+
 ## 20.7.0 — 2026-12-24 (Robinsoni OS: пакет 7 — тесто, товары, настройки жалоб, новая точка)
 Same owner request «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - Tainas on the phone: «Viimased tellimused» is one row per pizzeria, the dates once on top.

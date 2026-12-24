@@ -61,6 +61,7 @@ require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Rekla
 require_once __DIR__.'/auth/os-korras-v20000.php'; // v20.0
 require_once __DIR__.'/auth/os-rida-v20100.php'; // v20.1: OS pack 2 — another pizzeria in one tap, one period in Tooted, month report
 require_once __DIR__.'/auth/os-reklaam-v20400.php'; // v20.4: OS pack 5 — ads, campaign, prices, Frantsiis forms
+require_once __DIR__.'/auth/os-seis-v20800.php'; // v20.8: OS pack 8 — pizzeria page, site state, SMS form
 require_once __DIR__.'/auth/os-tainas-v20700.php'; // v20.7: OS pack 7 — dough, products, complaint settings, new pizzeria
 require_once __DIR__.'/auth/os-naidis-v20600.php'; // v20.6: samples in empty sections
 require_once __DIR__.'/auth/os-vormid-v20300.php'; // v20.3: OS pack 4 — answer first, shorter forms
@@ -523,7 +524,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v20.4 owner 24.12, pack 5 ?><link rel="stylesheet" href="../assets/os-reklaam-v20400.css?v=20.4.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v20.5 owner 24.12: website photos ?><link rel="stylesheet" href="../assets/os-kodufoto-v20500.css?v=20.9.0"><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-naidis-v20600.css?v=20.6.0"><?php // v20.6 owner 24.12 «Заглушки» ?>
-<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><?php endif; ?>
+<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1212,11 +1213,12 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    </div>
    <?= pp19980_week($p['days'],$kDays) // v19.98 owner 24.12 «На плитке добавь график» ?>
   </section>
+  <?= $org67?'<div class="ch208">':'' // v20.8 (1) ?>
   <section class="panel wide p800" id="graafik"><?php // v19.80 owner 23.12 «информативнее, с переключателями и чтобы было видно все»: Päev · Kokku/Tunnid · €/tellimused · Võrdle ?>
    <header><h2><?= pp1895_ico('clock') ?>Päev kella kaupa</h2></header>
    <?= pp19800_panel((int)$kid,$p['days'],$_GET,$nowT) ?>
   </section>
-  <?= pp19420_week_html([$kid],$pts,$nameOf,$brandChip,$nowT) // v19.42 (6) ?>
+  <?= pp19420_week_html([$kid],$pts,$nameOf,$brandChip,$nowT) // v19.42 (6) ?><?= $org67?'</div>':'' ?>
   <?php if(!$org67): // v20.0 (3): the same seven days are on the green tile ?>
   <section class="panel wide">
    <header><h2><?= pp1895_ico('table') ?>Viimased 7 päeva</h2></header>
@@ -1825,9 +1827,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <label class="chk"><input type="checkbox" name="accept" value="1"<?= $smsS['accept']?' checked':'' ?>> „Võta vastu”: kinnitatud + kellaaeg</label>
      <label class="chk"><input type="checkbox" name="ready" value="1"<?= $smsS['ready']?' checked':'' ?>> „Valmis”: tellimus on valmis</label>
      <label class="chk"><input type="checkbox" name="link" value="1"<?= $smsS['link']?' checked':'' ?>> Kinnituse SMS-is link, kus klient näeb olekut</label>
+     <details class="mr208"<?= $smsS['price']!==''||$smsS['email_on']||$smsS['email_from']!==''?' open':'' ?>><summary>Veel: hind ja e-kiri</summary><?php // v20.8 (5) ?>
      <label>Ühe SMS-i hind, € (Messente arvelt)<input name="price" inputmode="decimal" maxlength="8" placeholder="0,05" value="<?= $e(str_replace('.',',',$smsS['price'])) ?>"><small>Ainult kuu summa jaoks.</small></label>
      <label class="chk"><input type="checkbox" name="email_on" value="1"<?= $smsS['email_on']?' checked':'' ?>> E-kiri (tasuta), kui telefoni pole ja tellimusel on e-post</label>
      <label>E-kirja saatja aadress<input name="email_from" type="email" maxlength="120" placeholder="tellimus@…" value="<?= $e($smsS['email_from']) ?>"></label>
+     </details>
      <?php if(pp1875_sms_ready($smsS)): ?><label class="chk"><input type="checkbox" name="sms_clear" value="1"> Kustuta SMS konto</label><?php endif; ?>
      <p><button type="submit" class="primary">Salvesta</button></p>
     </form>

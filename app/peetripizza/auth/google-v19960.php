@@ -39,7 +39,7 @@ function pp19966_post(array $p,array $ids): string {
 function pp19966_html(string $csrf,array $ids,callable $nameOf,string $ok,string $bad): string {
     $e='pp19950_e';$G=pp19966_all();$B=array_map('intval',explode('.',$bad));
     $o=isset(PP19966_OK[$ok])?'<p class="msg96'.($ok==='saved'?' ok':'').'" role="status">'.$e(PP19966_OK[$ok]).'</p>':'';
-    $o.='<p class="hint95">Link on Google’i ettevõtteprofiilis: Loe arvustusi → Hangi rohkem arvustusi → kopeeri link. Google keelab arvustuse eest kingitusi lubada.</p>'
+    $o.='<details class="hw208"><summary>Kust link leida</summary><p class="hint95">Link on Google’i ettevõtteprofiilis: Loe arvustusi → Hangi rohkem arvustusi → kopeeri link. Google keelab arvustuse eest kingitusi lubada.</p></details>'
         .'<form method="post" class="k95 go96"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="g96"><ul>';
     foreach($ids as $id){$r=$G[$id]??['url'=>'','on'=>false];
         $o.='<li'.($ok==='bad'&&in_array($id,$B,true)?' class="bad"':'').'><label class="t96"><b>'.$e($nameOf($id)).'</b><input type="url" name="u['.$id.']" maxlength="160" value="'.$e($r['url']).'" placeholder="https://g.page/r/…/review"></label><label class="chk96"><input type="checkbox" name="on['.$id.']" value="1"'.($r['on']?' checked':'').'> Tšekil</label></li>';}
