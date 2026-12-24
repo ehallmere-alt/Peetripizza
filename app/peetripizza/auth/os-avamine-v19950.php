@@ -102,10 +102,10 @@ function pp19951_page(array $c): string {
     if($r){
         $S=pp19951_steps($r,$site,$c['conf'],$c['pts']);$n=count(array_filter($S,static fn($s)=>$s[4]));
         $o.='<section class="panel wide k95"><header><h2>'.$chip($r['b']).$e($r['n']).'</h2><span class="cn95"><b>'.$n.'</b> / '.count($S).'</span></header><p class="off95">'.$e(($r['a']!==''?$r['a'].' · ':'').($r['kind']==='join'&&$r['open']===''?'ühendame Robinsoni OS-iga':$when($r['open']))).'</p>'
-            .'<progress class="pg95" max="'.count($S).'" value="'.$n.'" aria-label="Tehtud '.$n.' / '.count($S).'"></progress>';
+            .'<progress class="pg95" max="'.count($S).'" value="'.$n.'" aria-label="Tehtud '.$n.' / '.count($S).'"></progress>'.($r['done']?'':pp20700_next($S)).'<div class="gs207">'; // v20.7 (5)
         $gr='';
         foreach($S as [$G,$k,$t,$h,$ok,$type,$href]){
-            if($G!==$gr){$o.=($gr!==''?'</ul>':'').'<h3>'.$G.'</h3><ul class="sp95">';$gr=$G;}
+            if($G!==$gr){$o.=($gr!==''?'</ul></div>':'').'<div><h3>'.$G.'</h3><ul class="sp95">';$gr=$G;}
             $o.='<li id="s95-'.$k.'" class="'.($ok?'on':'').'">';
             $in='<i aria-hidden="true">'.($ok?'✓':'').'</i><span><b>'.$e($t).'</b>'.($h!==''&&!$ok?'<small>'.$e($h).'</small>':'').'</span>';
             if($type==='hand')$o.='<form method="post">'.$hid('tick',$id).'<input type="hidden" name="s" value="'.$k.'"><button type="submit" aria-pressed="'.($ok?'true':'false').'">'.$in.'</button></form>';
@@ -116,9 +116,9 @@ function pp19951_page(array $c): string {
                 $o.='<details class="qr70"><summary>Saada seadistuse QR</summary><div class="sendbox">'.pp1865_qr_svg($lk,'QR: '.$r['n'].' seadistus').'<div><input class="lnk" type="text" readonly value="'.$e($lk).'" aria-label="Seadistuse link"><p class="btns"><button type="button" class="primary" data-pp1865-copy="'.$e($lk).'">Kopeeri link</button> <button type="button" data-pp1865-share="'.$e($lk).'" data-title="'.$e($r['n']).'" hidden>Jaga</button></p></div></div></details>';}
             $o.='</li>';
         }
-        $o.='</ul><div class="act95"><form method="post">'.$hid('done',$id).'<button type="submit" class="'.($r['done']?'':'primary').'">'.($r['done']?'Ava nimekiri uuesti':'Avamine tehtud').'</button></form></div>'
-            .'<details class="act"><summary>Muuda andmeid</summary><form method="post" class="f95">'.$hid('edit',$id).'<label>Nimi<input name="n" maxlength="60" required value="'.$e($r['n']).'"></label><label>Aadress või linn<input name="addr" maxlength="120" value="'.$e($r['a']).'"></label><label>Avamine<input type="date" name="open" value="'.$e($r['open']).'"></label><div class="w95 act95"><button type="submit" class="primary">Salvesta</button></div></form></details>'
-            .'<details class="act danger"><summary>Kustuta nimekiri</summary><form method="post">'.$hid('del',$id).'<input type="hidden" name="sure" value="1"><p>Pitseeria ise jääb alles.</p><button type="submit" class="danger">Jah, kustuta</button></form></details></section>';
+        $o.='</ul></div></div><div class="act95"><form method="post">'.$hid('done',$id).'<button type="submit" class="'.($r['done']?'':'primary').'">'.($r['done']?'Ava nimekiri uuesti':'Avamine tehtud').'</button></form></div>'
+            .'<div class="ft207"><details class="act"><summary>Muuda andmeid</summary><form method="post" class="f95">'.$hid('edit',$id).'<label>Nimi<input name="n" maxlength="60" required value="'.$e($r['n']).'"></label><label>Aadress või linn<input name="addr" maxlength="120" value="'.$e($r['a']).'"></label><label>Avamine<input type="date" name="open" value="'.$e($r['open']).'"></label><div class="w95 act95"><button type="submit" class="primary">Salvesta</button></div></form></details>'
+            .'<details class="act danger"><summary>Kustuta nimekiri</summary><form method="post">'.$hid('del',$id).'<input type="hidden" name="sure" value="1"><p>Pitseeria ise jääb alles.</p><button type="submit" class="danger">Jah, kustuta</button></form></details></div></section>';
         return $o;
     }
     $row='';$old='';

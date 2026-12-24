@@ -54,5 +54,5 @@ function pp19963_html(array $c): string {
     $a=$O[0]['cover'][0];$l=end($O);$b=end($l['cover']);$k=[];
     foreach(pp19950_visible($c['ids']) as $x)if($x['from']<=$b&&$x['to']>=$a)$k[]=$x['t'];
     if($k)$o.='<p class="say96">Neil päevadel käib kampaania: '.$e(implode(', ',array_slice(array_values(array_unique($k)),0,4))).'. Vaja võib minna rohkem.</p>';
-    return $o.'<p class="hint95">Samade nädalapäevade keskmine viimasest 4 nädalast, 10% varuga, jahutatud vannis 15 palli, külmutatud kastis 60. Telli üks või teine, mitte mõlemad. Lahuta see, mis külmkapis alles on. Pühi see ei arvesta ja midagi ei tellita ise.</p></section>';
+    return $o.'<details class="how207"><summary>Kuidas arvutatakse</summary><p class="hint95">Samade nädalapäevade keskmine viimasest 4 nädalast, 10% varuga, jahutatud vannis 15 palli, külmutatud kastis 60. Telli üks või teine, mitte mõlemad. Lahuta see, mis külmkapis alles on. Pühi see ei arvesta ja midagi ei tellita ise.</p></details></section>';
 }
