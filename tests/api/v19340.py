@@ -120,7 +120,7 @@ check('kuu one: title',re.search(r'<h2>Kolde Selver</h2><p>Pitseeria kuuaruanne'
 check('kuu one: Käive tunnis + fee','Käive tunnis ja frantsiisitasu' in k and 'Tellimusi tunnis' in k)
 check('kuu one: no other pizzerias','<h3>Pitseeriad</h3>' not in k and '>Kose<' not in k[k.index('<article'):])
 check('kuu one: month links keep id','&amp;id=47' in k)
-check('kuu one: no Excel','Excel raamatupidajale' not in k)
+check('kuu one: no Excel','class="xlbtn81"' not in k)
 c,lc=req(o,'os/?v=fr&s=lepingud&id=aaaa0001')
 check('contract → kuuaruanne link','?v=kuu&amp;id=47' in lc)
 # 7 Juhataja: no fee, own pizzeria only

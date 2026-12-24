@@ -123,10 +123,11 @@ function pp19580_sold_html(array $z,string $tab,string $base,string $pmini): str
     $pz=pp1922_pizzas($z,1000);$g=['pitsad'=>[],'joogid'=>[],'muu'=>[]];
     foreach($z as $nm=>$q){$nm=(string)$nm;if(isset($pz[$nm]))$g['pitsad'][$nm]=(int)$q;elseif(preg_match(PP19360_DRINK,$nm))$g['joogid'][$nm]=(int)$q;else $g['muu'][$nm]=(int)$q;}
     if(!isset($g[$tab]))$tab='pitsad';
+    $have=array_keys(array_filter($g));if($have&&!$g[$tab])$tab=$have[0]; // v20.1: no tab with 0
     $h='<section class="panel wide sold580" id="muudi60"><header><h2>'.pp1895_ico('pizza').'Mida müüdi</h2>'.$pmini.'</header>';
-    $h.='<nav class="tabs580" aria-label="Tooted">';
-    foreach(['pitsad'=>'Pitsad','joogid'=>'Joogid','muu'=>'Muu'] as $k=>$v)$h.='<a href="'.pp19580_e($base.'&mt='.$k).'#muudi60"'.($k===$tab?' aria-current="true"':'').'>'.$v.' <small>'.array_sum($g[$k]).'</small></a>';
-    $h.='</nav>';
+    if(count($have)>1){$h.='<nav class="tabs580" aria-label="Tooted">';
+    foreach(['pitsad'=>'Pitsad','joogid'=>'Joogid','muu'=>'Muu'] as $k=>$v)if($g[$k])$h.='<a href="'.pp19580_e($base.'&mt='.$k).'#muudi60"'.($k===$tab?' aria-current="true"':'').'>'.$v.' <small>'.array_sum($g[$k]).'</small></a>';
+    $h.='</nav>';}
     $l=$g[$tab];arsort($l);$l=array_slice($l,0,40,true);
     if(!$l)return $h.'<p class="empty">'.($z?'Selles perioodis pole siit midagi müüdud.':'Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.').'</p></section>';
     $mx=max($l);$h.='<ol class="top one580">';
