@@ -1,0 +1,165 @@
+/* v20.10 Robinsoni OS, pack 9 (owner 24.12 «Продолжаем улучшать»). Last OS layer. Class suffix «10» = 20.10.
+   ink #13241b, quiet #56655c, line #e4ebe6, green #17643f, dark #0f3d2a. No animation. */
+html body.os93.org67 .nt10{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:#56655c}
+html body.os93.org67 :is(.wy10,.hp10,.st10,.ph10) ul{list-style:none;margin:0;padding:0}
+
+/* 2 Päeva kokkuvõte */
+html body.os93.org67 .fd10{margin-top:16px}
+html body.os93.org67 .fd10:not([open]){padding-top:10px!important;padding-bottom:10px!important}
+html body.os93.org67 .fd10>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+html body.os93.org67 .fd10>summary::-webkit-details-marker{display:none}
+html body.os93.org67 .fd10>summary h2{margin:0!important}
+html body.os93.org67 .fd10>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid #17643f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93.org67 .fd10[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+html body.os93.org67 .fd10>summary>span{margin-left:auto;font-size:14px;color:#56655c}
+html body.os93.org67 .br10 pre{margin:8px 0 14px;padding:14px 16px;border:1px solid #e4ebe6;border-radius:12px;background:#fbfcfb;font:15px/1.5 inherit;font-family:inherit;color:#13241b;white-space:pre-wrap;overflow-wrap:anywhere}
+html body.os93.org67 .br10 .ac10{display:flex;gap:10px}
+html body.os93.org67 .br10 .ac10 button{min-height:44px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+html body.os93.org67 .br10 .ac10 button:not(.primary){border:1px solid #d8e2db;background:#fff;color:#17643f}
+html body.os93.org67 .br10 .ac10 [hidden]{display:none!important}
+
+/* 1 link on Täna, computer only */
+html body.os93.org67 .lk10{display:none}
+@media (min-width:1000px){html body.os93.org67 .lk10{display:flex;justify-content:flex-end;margin:14px 0 0}
+ html body.os93.org67 .lk10 a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #d8e2db;border-radius:12px;background:#fff;color:#17643f;font-size:15px;font-weight:700;text-decoration:none}}
+
+/* 3 Miks käive muutus */
+html body.os93.org67 .wy10{margin-top:16px}
+html body.os93.org67 .wy10 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body.os93.org67 .wy10 header b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+html body.os93.org67 .wy10 li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-top:1px solid #eef2ee}
+html body.os93.org67 .wy10 li span{font-size:15px;color:#56655c}
+html body.os93.org67 .wy10 li em{font-style:normal;font-size:15px;font-weight:650;color:#13241b;overflow-wrap:anywhere}
+html body.os93.org67 .wy10 li b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.os93.org67 .wy10 .up>b,html body.os93.org67 .wy10 b.up{color:#17643f}
+html body.os93.org67 .wy10 .down>b,html body.os93.org67 .wy10 b.down{color:#a3231c}
+
+/* 4 Mis siis, kui hind tõuseb */
+html body.os93.org67 .hp10 form{display:grid;gap:6px;max-width:340px}
+html body.os93.org67 .hp10 form label{font-size:14px;font-weight:700;color:#3d4f45}
+html body.os93.org67 .hp10 form div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+html body.os93.org67 .hp10 form input:not([type=hidden]){width:100%;min-height:46px;box-sizing:border-box;margin:0;padding:0 12px;border:1px solid #d8e2db;border-radius:10px;background:#fff;color:#13241b;font-size:16px}
+html body.os93.org67 .hp10 form button{min-height:46px;margin:0}
+html body.os93.org67 .hp10 .er10{margin:10px 0 0;font-size:14.5px;color:#a3231c}
+html body.os93.org67 .hp10 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0}
+html body.os93.org67 .hp10 dl div{padding:14px;border:1px solid #e4ebe6;border-radius:14px;background:#fbfcfb}
+html body.os93.org67 .hp10 dt{font-size:13.5px;font-weight:650;color:#56655c}
+html body.os93.org67 .hp10 dd{margin:4px 0;font-size:24px;font-weight:800;color:#13241b;font-variant-numeric:tabular-nums}
+html body.os93.org67 .hp10 small{font-size:13px;color:#56655c}
+
+/* 5 Mitu inimest köögis */
+html body.os93.org67 .st10{margin-top:16px}
+html body.os93.org67 .st10 .sw10{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;font-size:14.5px;color:#56655c}
+html body.os93.org67 .st10 .sw10 nav{display:flex;padding:3px;border-radius:12px;background:#eaf0ec}
+html body.os93.org67 .st10 .sw10 a{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:10px;color:#3d4f45;font-weight:700;text-decoration:none}
+html body.os93.org67 .st10 .sw10 a[aria-current]{background:#fff;color:#13241b;box-shadow:0 1px 3px rgba(19,36,27,.16)}
+html body.os93.org67 .st10 table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+html body.os93.org67 .st10 :is(th,td){padding:0;border:0;height:36px;text-align:center;font-variant-numeric:tabular-nums}
+html body.os93.org67 .st10 th{font-size:13.5px;font-weight:650;color:#56655c;background:none}
+html body.os93.org67 .st10 td{border-radius:8px;font-size:16px;font-weight:800;color:#13241b}
+html body.os93.org67 .st10 thead .k10{width:34px;background:none}
+html body.os93.org67 .st10 .n0{color:#8a978f;background:#f6f8f6;font-weight:500}
+html body.os93.org67 .st10 .n1{background:#e6f2ea}
+html body.os93.org67 .st10 .n2{background:#c4e2cf}
+html body.os93.org67 .st10 .n3{background:#8fc9a6}
+html body.os93.org67 .st10 .n4{background:#2f8559;color:#fff}
+html body.os93.org67 .st10 .n5{background:#0f4a30;color:#fff}
+html body.os93.org67 .st10 .tn10 th{color:#13241b;font-weight:800}
+
+/* 6 Pühad */
+html body.os93.org67 .ph10{margin-top:16px}
+html body.os93.org67 .ph10 li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;border-top:1px solid #eef2ee;font-size:15px;color:#13241b}
+html body.os93.org67 .ph10 li b{font-weight:750;font-variant-numeric:tabular-nums}
+html body.os93.org67 .ph10 li small{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#fff7e6;color:#7a4b00;font-size:12.5px;font-weight:650}
+html body.os93.org67 .ph10 li em{font-style:normal;font-size:14px;color:#56655c;white-space:nowrap}
+
+@media (max-width:640px){
+ html body.os93.org67 .wy10 li{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0}
+ html body.os93.org67 .wy10 li span{grid-column:1;font-size:13.5px}
+ html body.os93.org67 .wy10 li em{grid-column:1}
+ html body.os93.org67 .wy10 li b{grid-column:2;grid-row:1/3}
+ html body.os93.org67 .ph10 li{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}
+ html body.os93.org67 .ph10 li small{margin-left:0;display:table}
+}
+
+/* 1 Suur ekraan: one dark page, sizes follow the screen */
+html body.os93.org67.v-ekraan{background:#0c2f20!important;padding:0!important}
+html body.os93.org67.v-ekraan>:is(header.band,nav,footer){display:none!important}
+html body.os93.org67.v-ekraan main.in{width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+.ek10{box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;gap:2.4vh;padding:3vh 3vw 2vh;color:#f2f7f3}
+.ek10 header{display:flex;align-items:center;gap:18px}
+.ek10 header img{border-radius:14px}
+.ek10 header h2{margin:0;font-size:clamp(20px,2.1vw,44px);font-weight:750;color:#fff}
+.ek10 header p{margin:0 0 0 auto;display:flex;align-items:baseline;gap:20px;font-size:clamp(15px,1.4vw,30px);color:#b9d3c4}
+.ek10 header p b{font-size:clamp(20px,2.1vw,44px);color:#fff;font-variant-numeric:tabular-nums}
+.ek10 .nr10{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:3vw}
+.ek10 .nr10 span{display:block;font-size:clamp(15px,1.5vw,32px);color:#b9d3c4}
+.ek10 .nr10 b{display:block;font-size:clamp(38px,6.4vw,140px);line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ek10 .in10{flex:1;display:grid;grid-template-columns:1.5fr 1fr .75fr;gap:3vw;align-items:start;border-top:1px solid rgba(255,255,255,.16);padding-top:2.4vh}
+.ek10 :is(h3,figcaption){margin:0 0 1.4vh;font-size:clamp(15px,1.4vw,30px);font-weight:700;color:#b9d3c4}
+.ek10 figure{margin:0;min-width:0}
+.ek10 figure svg{display:block!important;width:100%;height:auto}
+.ek10 ol{list-style:none;margin:0;padding:0}
+.ek10 li{display:grid;align-items:center;gap:1vw;padding:1.35vh 0;font-size:clamp(15px,1.5vw,32px);color:#fff}
+.ek10 .rk10 li{grid-template-columns:auto minmax(0,1fr) 22% auto}
+.ek10 .pz10 li{grid-template-columns:minmax(0,1fr) auto}
+.ek10 li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ek10 li b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ek10 li img{width:1.6em;height:1.6em}
+.ek10 .hb{width:100%;height:.5em}
+html body.os93 .ek10 .hb .tr{fill:rgba(255,255,255,.14)!important}
+html body.os93 .ek10 .hb .fl{fill:#7fd3a3!important}
+.ek10 .vl10{margin:0;font-size:clamp(14px,1.2vw,26px);color:#b9d3c4}
+.ek10 nav{display:flex;gap:10px;justify-content:flex-end}
+.ek10 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:12px;color:#dbe9e0;font-size:15px;font-weight:650;text-decoration:none}
+.ek10 nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:900px){
+ .ek10 header{flex-wrap:wrap}.ek10 header p{margin:0;width:100%}
+ .ek10 .nr10{grid-template-columns:repeat(2,auto)}
+ .ek10 .nr10 div:first-child{grid-column:1/-1}
+ .ek10 .in10{grid-template-columns:minmax(0,1fr)}
+}
+html body.os93.org67 .fd10>summary{flex-wrap:nowrap!important}
+@media (max-width:640px){html body.os93.org67 .fd10>summary>span{display:none}}
+
+/* Tooted → Partneritele (owner 24.12, iPhone photo) */
+html body.os93.org67 .lg10{display:grid;place-items:center;width:72px;height:44px;box-sizing:border-box;border:1px solid #e4ebe6;border-radius:10px;background:#fff;overflow:hidden;flex:none}
+html body.os93.org67 .lg10 img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+html body.os93.org67 .lg10.full10 img{width:100%;height:100%;object-fit:cover}
+html body.os93.org67 .lg10.tx10{background:#edf4ef;color:#14583a;font-size:16px;font-weight:800}
+html body.os93.org67 .lg10.ic10{background:#fbf6ea}
+html body.os93.org67 .lg10.ic10 svg{width:24px;height:24px;margin:0}
+html body.os93.org67 .pa10{list-style:none;margin:0;padding:0}
+html body.os93.org67 .pa10>li{padding:14px 0;border-top:1px solid #e4ebe6}
+html body.os93.org67 .pa10>li:first-child{padding-top:4px;border-top:0}
+html body.os93.org67 .pa10 .hd10{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;color:inherit;text-decoration:none}
+html body.os93.org67 .pa10 .hd10 .n b{display:block;font-size:17px;font-weight:750;color:#13241b;overflow-wrap:anywhere}
+html body.os93.org67 .pa10 .hd10 .n small{display:block;font-size:13.5px;color:#56655c}
+html body.os93.org67 .pa10 .qq10{display:grid;justify-items:end;gap:2px;white-space:nowrap}
+html body.os93.org67 .pa10 .q{font-size:18px;font-weight:800;color:#13241b;font-variant-numeric:tabular-nums}
+html body.os93.org67 .pa10 .qq10 .d69{font-size:13px}
+html body.os93.org67 .pa10 .q0{font-size:14px;color:#56655c}
+html body.os93.org67 .pa10 .sp10{display:flex;gap:18px;margin:10px 0 0;font-size:14px;color:#56655c}
+html body.os93.org67 .pa10 .sp10 b{color:#13241b;font-variant-numeric:tabular-nums}
+html body.os93.org67 .pa10 ol{list-style:none;margin:6px 0 0;padding:0}
+html body.os93.org67 .pa10 ol li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(40px,1fr) 46px 38px;align-items:center;gap:10px;min-height:34px;font-size:15px;color:#13241b}
+html body.os93.org67 .pa10 ol .nm{overflow-wrap:anywhere;line-height:1.25}
+html body.os93.org67 .pa10 ol .nm i{display:inline-block;padding:0 7px;border-radius:999px;background:#fbf1dc;color:#7a4b00;font-size:12px;font-style:normal;font-weight:650;line-height:19px}
+html body.os93.org67 .pa10 ol svg{width:100%;height:8px}
+html body.os93.org67 .pa10 ol .x10 .fl{fill:#c9a45c!important}
+html body.os93.org67 .pa10 ol b{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+html body.os93.org67 .pa10 ol small{text-align:right;font-size:13px;color:#56655c;font-variant-numeric:tabular-nums}
+html body.os93.org67 .pa10 .mr10 summary{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-size:14.5px;font-weight:700;cursor:pointer}
+html body.os93.org67 .pa10 .mr10 ol{margin:0}
+html body.os93.org67 .pa10 dl{margin:6px 0 0}
+html body.os93.org67 .pa10 dl div{display:flex;justify-content:space-between;gap:12px;min-height:34px;align-items:center;font-size:15px}
+html body.os93.org67 .pa10 dt{color:#13241b}
+html body.os93.org67 .pa10 dd{margin:0;font-weight:750;color:#13241b;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.os93.org67 .par320 .hint{color:#56655c;font-size:13.5px}
+html body.os93.org67 .fr280-list li:has(.lg10) a{grid-template-columns:72px minmax(0,1fr) auto}
+html body.os93.org67 .lg10.ic10 svg{width:40px;height:40px;max-width:none}
+html body.os93.org67 .hd10+ol{margin-top:10px}
+@media (min-width:1000px){
+ html body.os93.org67.v-tooted main.in>.rt207{grid-row:span 30}
+ html body.os93.org67.v-tooted main.in>#lisandid320{grid-column:1!important;align-self:start}
+}

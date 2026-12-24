@@ -187,7 +187,7 @@ function pp19950_page(array $c): string {
     $o='<nav class="tabs88" aria-label="Kampaaniad"><a href="?v=kampaaniad"'.($ad||$oh?'':' aria-current="page"').'>Kampaaniad</a><a href="?v=kampaaniad&amp;osa=reklaam"'.($ad?' aria-current="page"':'').'>Reklaam</a>'
         .($boss?'<a href="?v=kampaaniad&amp;osa=omahind"'.($oh?' aria-current="page"':'').'>Omahind</a>':'').'</nav>';
     $m=(string)($g['ok95']??'');if(isset(PP19950_OK[$m]))$o.='<p class="msg86'.(in_array($m,['saved','sent','del','oh'],true)?' ok':'').'" role="status">'.$e(PP19950_OK[$m]).'</p>';
-    if($oh)return $o.pp19962_page($c);
+    if($oh)return $o.pp19962_page($c).pp201000_price($c); // v20.10 (4)
     if($ad)return $o.pp19950_ads($c,$K,$k,$today);
 
     if($boss&&!empty($g['uus'])){ // the form

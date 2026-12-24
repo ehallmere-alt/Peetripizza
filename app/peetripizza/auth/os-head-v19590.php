@@ -12,7 +12,7 @@ function pp19590_title(string $view): string {
     static $t=['punktid'=>'Täna','koht'=>'Pitseeria','aruanne'=>'Aruanne','kuu'=>'Kuu aruanne','tooted'=>'Tooted','muuk'=>'Mida müüme','koduleht'=>'Koduleht',
         'tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded','video'=>'Seaded','frantsiis'=>'Frantsiis','fr'=>'Frantsiis',
         'brand'=>'Bränd','retseptid'=>'Retseptid','retsept'=>'Retseptid','menuu'=>'Menüü','tervis'=>'Tervis','esitlus'=>'Esitlus',
-        'kaebused'=>'Kaebused','kaebus'=>'Kaebused','veel'=>'Veel','kampaaniad'=>'Kampaaniad','plakat'=>'Plakat','arved'=>'Arved','uus'=>'Uus pitseeria'];
+        'kaebused'=>'Kaebused','kaebus'=>'Kaebused','veel'=>'Veel','kampaaniad'=>'Kampaaniad','plakat'=>'Plakat','arved'=>'Arved','ekraan'=>'Suur ekraan','uus'=>'Uus pitseeria'];
     return $t[$view]??'Robinsoni OS';
 }
 

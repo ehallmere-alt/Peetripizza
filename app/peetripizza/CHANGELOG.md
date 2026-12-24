@@ -1,5 +1,16 @@
 # Changelog
 
+## 20.10.0 — 2026-12-24 (Robinsoni OS: пакет 9 — помощь в решениях и большой экран)
+Owner 24.12 «Продолжаем улучшать». Robinsoni OS only; the kitchen is not changed; nothing is stored or sent.
+- Suur ekraan (`?v=ekraan`): today's numbers for a TV or a projector, live every 20 s; «Peida raha» shows it without euros. Link under Täna on the computer.
+- Täna → «Päeva kokkuvõte»: a ready text to copy or share. Before 10:00 it is about yesterday.
+- Aruanne (7 / 30 päeva) → «Miks käive muutus»: number of orders, money per order, pizzeria and day, by full days.
+- Omahind → «Mis siis, kui hind tõuseb»: € per pizza → money in 28 days and how much sales may fall. No price is changed.
+- Pizzeria page → «Mitu inimest köögis»: weekday × time, from the busiest hour of the last 28 days.
+- Pitseeriad → «Pühad»: Estonian holidays of the next 14 days, hours on the site, dough order days.
+- Tooted → «Partneritele» (owner's iPhone photo 24.12): logos of Nõo, Balbiino and Pepsi, one row per product with share, whole products and extra toppings apart, ▲▼ against the period before, one drink under two names is one row, dough as rows (the long line ran off the screen). Same logos in Frantsiis → Partnerid; an uploaded logo wins.
+- New: `auth/os-partner-v201000.php`, `assets/partner-*-v201000.png`, `auth/os-otsus-v201000.php`, `assets/os-otsus-v201000.css` (last OS layer), `assets/os-otsus-v201000.js`. Test: `tests/api/v201000.py`.
+
 ## 20.9.0 — 2026-12-24 (Robinsoni OS: 4-juustu и Caesari в основном меню)
 
 Владелец 24.12: «Да, только в некоторых точках».
