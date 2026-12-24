@@ -206,11 +206,5 @@ function pp19320_tooted_html(array $c): string {
     if(function_exists('pp1941_days'))foreach($c['ids'] as $id)foreach(pp1941_days((int)$id,$c['from'],$c['to']) as $v)foreach((array)($v['i']??[]) as $k=>$q){
         if(function_exists('pp19180_is_vann')&&pp19180_is_vann((string)$k))$dv+=(int)$q;else{$kk=mb_strtolower(str_replace('_',' ',(string)$k),'UTF-8');$dx[$kk]=($dx[$kk]??0)+(int)$q;}}
     if(!$rows&&!$dv&&!$dx)return $o;
-    $o.='<section class="panel wide par320" id="partner320"><header><h2>'.pp1895_ico('shop').'Partneritele</h2>'.($c['pmini'])('partner320').'</header><ul class="par320l">';
-    $zero=[];foreach($rows as $pid=>$r){if(!$r['s']['n']&&count($rows)>1){$zero[]='<a href="?v=fr&amp;s=partnerid&amp;id='.$e((string)$pid).'">'.$e($r['p']['title']).'</a>';continue;} // v20.7 (3): sold nothing = one line
-        $top=array_slice($r['s']['items'],0,5,true);$t=[];foreach($top as $k=>$q)$t[]=$k.' '.$q;
-        $o.='<li><a href="?v=fr&amp;s=partnerid&amp;id='.$e($pid).'"><span class="n"><b>'.$e($r['p']['title']).'</b>'.($r['p']['what']!==''?'<small>'.$e($r['p']['what']).'</small>':'').'</span><b class="q">'.(int)$r['s']['n'].' tk</b>'
-          .'<small class="t">'.($t?$e(implode(' · ',$t)):'Selles perioodis ei müüdud.').'</small></a></li>';}
-    if($dv||$dx)$o.='<li><a href="?v=tainas&amp;p='.$e($c['pk']).'"><span class="n"><b>Tainas</b><small>Peetri lehelt tellitud</small></span><b class="q">'.$e(function_exists('pp19180_line')?pp19180_line($dv,$dx):(string)$dv).'</b><small class="t">Kõik pitseeriad kokku</small></a></li>';
-    return $o.'</ul>'.($zero?'<p class="no207">Selles perioodis ei müüdud: '.implode(', ',$zero).'</p>':'').'<p class="hint">Partneri tooted leitakse nime järgi. Märksõnad saab muuta: Frantsiis → Partnerid → Muuda.</p></section>';
+    return $o.pp201000_partners($c,$rows,$dv,$dx); // v20.10: auth/os-partner-v201000.php
 }

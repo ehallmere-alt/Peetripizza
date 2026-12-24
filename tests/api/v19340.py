@@ -103,7 +103,7 @@ check('Lisandid + and −','Pepperoni' in l and 'Jalapeno' in l and 'Sibul' in l
 p=tt[tt.index('id="partner320"'):tt.index('</section>',tt.index('id="partner320"'))]
 pep=sum(v['z'].get('Pepsi 0,5 l',0) for d,v in D47.items() if d>=(today-datetime.timedelta(days=6)).isoformat())+1
 check('Pepsi sold (default keywords)',re.search(r'<b>Pepsi</b>.*?<b class="q">%d tk</b>'%pep,p,re.S),p[:800])
-check('Balbino ice cream',re.search(r'<b>Balbino</b>.*?<b class="q">2 tk</b>',p,re.S),p[:800])
+check('Balbino ice cream',re.search(r'<b>Balbiino</b>.*?<b class="q">2 tk</b>',p,re.S),p[:800])
 check('partner without keywords not shown','Pagar' not in p)
 # 5 own keywords
 c,pf=req(o,'os/?v=fr&s=partnerid&id=bbbb0003&muuda=1')

@@ -9,7 +9,7 @@
 
 /** Menu group of a view (the tab that is lit). */
 function pp19670_group(string $view,bool $mgr): string {
-    static $G=['punktid'=>['punktid','koht'],'aruanne'=>['aruanne','kuu','excel'],
+    static $G=['punktid'=>['punktid','koht','ekraan'],'aruanne'=>['aruanne','kuu','excel'],
         'kohad'=>['kohad','koduleht','tooted','tainas','tervis','muuk','kampaaniad','plakat','uus'],'kaebused'=>['kaebused','kaebus'],
         'pitseeriad'=>['pitseeriad','video','frantsiis','fr','fr-file','brand','retseptid','retsept','rc-img','menuu','esitlus','veel','arved']];
     foreach($G as $k=>$vs)if(in_array($view,$vs,true))return $mgr&&$k==='pitseeriad'?'frantsiis':$k;
