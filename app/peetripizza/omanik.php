@@ -61,6 +61,7 @@ require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Rekla
 require_once __DIR__.'/auth/os-korras-v20000.php'; // v20.0
 require_once __DIR__.'/auth/os-rida-v20100.php'; // v20.1: OS pack 2 — another pizzeria in one tap, one period in Tooted, month report
 require_once __DIR__.'/auth/os-reklaam-v20400.php'; // v20.4: OS pack 5 — ads, campaign, prices, Frantsiis forms
+require_once __DIR__.'/auth/os-naidis-v20600.php'; // v20.6: samples in empty sections
 require_once __DIR__.'/auth/os-vormid-v20300.php'; // v20.3: OS pack 4 — answer first, shorter forms
 require_once __DIR__.'/auth/os-seaded-v20200.php'; // v20.2: OS pack 3 — login, Seaded on the phone, Frantsiis page names
 require_once __DIR__.'/auth/os-prognoos-v19960.php';require_once __DIR__.'/auth/os-kiri-v19960.php';require_once __DIR__.'/auth/os-arved-v19960.php';require_once __DIR__.'/auth/google-v19960.php'; // v19.96 «Го все»: dough advice, Monday letter, franchise invoices, Google QR on the ticket
@@ -133,6 +134,8 @@ if($post&&$csrfOk&&$owner&&in_array($_POST['action']??'',['kl-add','kl-del'],tru
     else pp19280_done_del($lid,(int)($_POST['i']??-1),$sc);
     header('Location: ./?v=fr&s=koolitus&id='.(pp19280_id_ok($lid)?$lid:'').'#labinud',true,303);exit;
 }
+// v20.6: show / hide the samples in empty sections
+if($post&&$csrfOk&&$boss&&($_POST['action']??'')==='nd206'){pp20600_set(!empty($_POST['on']));header('Location: ./?v=pitseeriad#andmed',true,303);exit;}
 // v19.28: Frantsiis sections — only the owner writes them
 if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['fr-save','fr-del','fr-seed','fr-demo-add','fr-demo-del'],true)){
     $a=(string)$_POST['action'];$frs=(string)($_POST['s']??'');if(!isset(PP19280_SECTIONS[$frs]))$frs='koolitus';$frid=(string)($_POST['id']??'');
@@ -518,6 +521,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v20.3 owner 24.12, pack 4 ?><link rel="stylesheet" href="../assets/os-vormid-v20300.css?v=20.3.0"><?php endif; ?>
 <?php if($org67): // v20.4 owner 24.12, pack 5 ?><link rel="stylesheet" href="../assets/os-reklaam-v20400.css?v=20.4.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v20.5 owner 24.12: website photos ?><link rel="stylesheet" href="../assets/os-kodufoto-v20500.css?v=20.5.0"><?php endif; ?>
+<link rel="stylesheet" href="../assets/os-naidis-v20600.css?v=20.6.0"><?php // v20.6 owner 24.12 «Заглушки» ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1069,7 +1073,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <?php if($stars): $mx=max(1,max($stars['dist'])); ?>
      <dl class="stars3"><div><dt>Maitse</dt><dd><?= $stars['taste']!==null?$e(number_format($stars['taste'],1,',','')):'—' ?></dd></div><div><dt>Teenindus</dt><dd><?= $stars['service']!==null?$e(number_format($stars['service'],1,',','')):'—' ?></dd></div><div><dt>Tellimine</dt><dd><?= $stars['process']!==null?$e(number_format($stars['process'],1,',','')):'—' ?></dd></div></dl>
      <ul class="dist"><?php for($s5=5;$s5>=1;$s5--): ?><li><span><?= $s5 ?> ★</span><?= pp1861_hbar($stars['dist'][$s5]*100/$mx,'gold') ?><b><?= $stars['dist'][$s5] ?></b></li><?php endfor; ?></ul>
-    <?php else: ?><p class="empty">Hindeid pole veel. Need tulevad peetripizza.ee lehelt, kui klient annab tärnid. </p><?php endif; ?>
+    <?php else: ?><p class="empty">Hindeid pole veel. Need tulevad peetripizza.ee lehelt, kui klient annab tärnid. </p><?= pp20600_never('stars',$ids)?pp20600_stub('hinded'):'' ?><?php endif; ?>
     <?php if(count($RR)>1&&$stars): ?><ul class="perpt"><?php foreach($RR as $rid=>$Ri): $sx=pp1861_stars($Ri,$from,$to); ?><li><span><?= $brandChip($rid) ?><?= $e($nameOf($rid)) ?></span><b><?= $sx?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($sx['avg'],1,',','')):'—' ?></b><small><?= $sx?$sx['n'].' hinnangut':'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>
    </section>
   </div>
@@ -1155,7 +1159,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <?php $v18=0;$x18=[];foreach($r['i'] as $k=>$q){if(pp19180_is_vann((string)$k))$v18+=(int)$q;else $x18[mb_strtolower(str_replace('_',' ',(string)$k),'UTF-8')]=(int)$q;} ?><small><?= $e(pp19180_line($v18,$x18)) ?> · <?= $r['d']===$todayK96?'täna':$e(PP1861_WD[(int)$dt41->format('N')].' '.$dt41->format('j.n')) ?><?= $r['t']!==''?' '.$e($r['t']):'' ?></small></a></li>
     <?php endforeach; ?>
    </ul>
-   <?php else: ?><p class="empty">Selles perioodis pole Peetri lehelt taignatellimusi näha.</p><?php endif; ?>
+   <?php else: ?><p class="empty">Selles perioodis pole Peetri lehelt taignatellimusi näha.</p><?= pp20600_never('dough',$ids)?pp20600_stub('tainas'):'' ?><?php endif; ?>
   </section>
 
   <?php // v18.81 (3): dough ordered vs pizzas sold
@@ -1172,7 +1176,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <div class="dg95f"><span><?= pp1895_ico('dough') ?><?= $a?$e(pp19180_vanni((int)$a)):'tainast ei tellitud' ?></span><span><?= pp1895_ico('pizza') ?><?= (int)$b ?> pitsat</span><?= $low?'<span class="no71">vähem kui teistel</span>':'' ?></div></li>
     <?php endforeach; ?>
    </ul>
-   <?php else: ?><p class="empty">Selles perioodis pole taignatellimusi ega müüki.</p><?php endif; ?>
+   <?php else: ?><p class="empty">Selles perioodis pole taignatellimusi ega müüki.</p><?= pp20600_never('dough',$ids)?pp20600_stub('tainaspitsa'):'' ?><?php endif; ?>
   </section>
 
   <?php endif; // tainas ?>
@@ -1718,7 +1722,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
        <ul class="who81"><?php foreach($tgt as $tid81): $sn=$N81['seen'][(string)$tid81]??null; ?><li class="<?= $sn?'on':'' ?>"><?= $e($nameOf81=($conf[$tid81]['name']??('Pitseeria '.$tid81))) ?><small><?= $sn?'nähtud '.$e((new DateTimeImmutable('@'.(int)$sn))->setTimezone($tz)->format('j.n H:i')):'veel mitte' ?></small></li><?php endforeach; ?></ul>
        <form method="post"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="notice-clear"><button type="submit" class="ghost81">Eemalda teadaanne</button></form></div>
      <?php endif; ?>
-     <?php if(!$N81): ?><p class="empty">Praegu teadaannet pole.</p><?php endif; ?>
+     <?php if(!$N81): ?><p class="empty">Praegu teadaannet pole.</p><?= pp20600_stub('teade') ?><?php endif; ?>
      <details class="st19-add"<?= $ok19==='notice0'?' open':'' ?>><summary><?= pp19190_ico('plus') ?><?= $N81?'Uus teadaanne (asendab praeguse)':'Uus teadaanne' ?></summary>
      <form method="post" class="f81"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="notice-set">
       <label for="nt81">Uus teadaanne<?= $N81?' (asendab praeguse)':'' ?></label><textarea id="nt81" name="text" maxlength="200" rows="2" placeholder="Nt: täna jalapeñot pole, pakkuge paprikat"></textarea>
@@ -1735,7 +1739,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
        <form method="post"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="task-del"><input type="hidden" name="tid" value="<?= $e($tid) ?>"><button type="submit" class="ghost81" aria-label="Kustuta ülesanne">Kustuta</button></form></div>
        <ul class="who81"><?php foreach($tgt as $tid81): $d81=$dn[(string)$tid81]??null; ?><li class="<?= $d81?'on':'' ?>"><?= $e($conf[$tid81]['name']??('Pitseeria '.$tid81)) ?><small><?= $d81?'tehtud '.$e((new DateTimeImmutable('@'.(int)($d81['at']??0)))->setTimezone($tz)->format('j.n H:i')).(($d81['by']??'')!==''?', '.$e($d81['by']):''):'ootab' ?></small></li><?php endforeach; ?></ul></li>
      <?php endforeach; ?></ul><?php endif; ?>
-     <?php if(!$open81): ?><p class="empty">Avatud ülesandeid pole.</p><?php endif; ?>
+     <?php if(!$open81): ?><p class="empty">Avatud ülesandeid pole.</p><?= pp20600_stub('ulesanne') ?><?php endif; ?>
      <details class="st19-add"<?= $ok19==='taskbad'?' open':'' ?>><summary><?= pp19190_ico('plus') ?>Uus ülesanne</summary>
       <form method="post" class="f81"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="task-add">
       <label for="tt81">Uus ülesanne</label><input id="tt81" name="text" maxlength="160" placeholder="Nt: pese ahi läbi" required>
@@ -1754,6 +1758,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <div class="row90"><label>Kes<input name="cn[]" maxlength="60" value="<?= $e($c['n']) ?>" placeholder="<?= $i===0?'Nt: Omanik':($i===1?'Nt: Taigna tarnija':($i===2?'Nt: Printer / IT':'')) ?>"></label><label>Telefon<input name="cp[]" maxlength="20" inputmode="tel" value="<?= $e($c['p']) ?>" placeholder="+372"></label></div>
     <?php endfor; ?>
     <button type="submit" class="primary">Salvesta kontaktid</button></form>
+   <?= $C90?'':pp20600_stub('kontakt') ?>
   </section>
 
   <?php // v18.94 (6): Juhatajad
@@ -1772,7 +1777,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <?php if($M93): ?><ul class="j93list"><?php foreach($M93 as $k=>$m): $sc=array_values(array_filter($m['ids'],static fn($x)=>isset($conf[$x]))); ?>
     <li><span class="nm"><b><?= $e($m['name']) ?></b><small><?= $sc?$e(implode(', ',array_map($nameOf,$sc))):'Ei näe ühtegi pitseeriat — kustuta ja lisa uuesti' ?> · <?= $m['at']?'viimati '.$e($ago($now-$m['at'])):'pole veel sisse tulnud' ?></small></span>
      <details class="act danger"><summary>Kustuta</summary><form method="post"><input type="hidden" name="csrf" value="<?= $csrf93 ?>"><input type="hidden" name="action" value="mgr-del"><input type="hidden" name="key" value="<?= $e($k) ?>"><button type="submit" class="danger">Kustuta <?= $e($m['name']) ?></button></form></details></li>
-   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?php endif; ?>
+   <?php endforeach; ?></ul><?php else: ?><p class="empty">Juhatajaid pole veel.</p><?= pp20600_stub('juhataja') ?><?php endif; ?>
   </section>
 
   <section class="panel wide add71 st19-sec<?= $open19==='lisa'?' on':'' ?>" id="lisa">

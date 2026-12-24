@@ -95,7 +95,7 @@ function pp19962_page(array $c): string {
     $e='pp19950_e';$conf=pp19962_conf();$R=pp19251_all();$ing=[];$sz=[];
     foreach($R as $r)foreach($r['rows'] as $x){$k=pp19962_key((string)$x['i']);if($k==='')continue;
         foreach($x['g'] as $s=>$g)if(trim((string)$g)!==''){$ing[$k]??=['n'=>(string)$x['i'],'u'=>0];$ing[$k]['u']++;$sz[$s]=true;}}
-    if(!$ing)return '<section class="panel wide k95"><header><h2>Omahind</h2></header><p class="empty">Omahind arvutatakse retseptidest. Kirjuta retseptidesse koostisosad ja grammid.</p><div class="act95"><a class="btn95 primary" href="?v=retseptid">Ava retseptid</a></div></section>';
+    if(!$ing)return '<section class="panel wide k95"><header><h2>Omahind</h2></header><p class="empty">Omahind arvutatakse retseptidest. Kirjuta retseptidesse koostisosad ja grammid.</p><div class="act95"><a class="btn95 primary" href="?v=retseptid">Ava retseptid</a></div>'.pp20600_stub('omahind').'</section>';
     uasort($ing,static fn($a,$b)=>strcasecmp($a['n'],$b['n']));ksort($sz);
     $miss=count(array_diff_key($ing,$conf['p']));
     $o='<section class="panel wide k95"><header><h2>Pitsade omahind</h2>'.($miss?'<span class="s95 tulemas95">'.$miss.' '.($miss===1?'hind':'hinda').' puudu</span>':'').'</header>';
@@ -104,7 +104,7 @@ function pp19962_page(array $c): string {
             $t.='<td>'.(!$x?'—':($x['miss']?'<span class="no96" title="'.$e(implode(', ',array_unique($x['miss']))).'">puudub</span>':$e(pp1861_eur($x['c'])))).'</td>';}
         if($any&&!$ok&&count($sz)>1)$t=pp20400_missing($ms,count($sz)); // v20.4 (3)
         if($any)$o.='<tr><th scope="row"><a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a></th>'.$t.'</tr>';}
-    $o.='</tbody></table></div><p class="hint95">Ilma käibemaksuta. „Puudub” tähendab, et mõne koostisosa hind on lisamata või retseptis pole grammid numbrina.</p></section>';
+    $o.='</tbody></table></div><p class="hint95">Ilma käibemaksuta. „Puudub” tähendab, et mõne koostisosa hind on lisamata või retseptis pole grammid numbrina.</p>'.($conf['p']?'':pp20600_stub('omahind')).'</section>';
     $o.='<section class="panel wide k95"><header><h2>Hinnad</h2></header><form method="post" class="oh96f"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="o96">'
         .'<h3>Koostisosad, € kilo (ilma käibemaksuta)</h3><div class="pr96">';
     $i=0;foreach($ing as $k=>$x){$o.='<label><span>'.$e($x['n']).'</span><input type="hidden" name="n['.$i.']" value="'.$e($k).'"><input name="c['.$i.']" inputmode="decimal" maxlength="9" value="'.pp19962_num($conf['p'][$k]??null).'" placeholder="€/kg"></label>';$i++;}

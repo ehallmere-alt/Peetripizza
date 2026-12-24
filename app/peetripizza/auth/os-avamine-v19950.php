@@ -126,6 +126,7 @@ function pp19951_page(array $c): string {
         $li='<li><a href="?v=uus&amp;a='.$k.'"><span class="n95"><b>'.$chip($x['b']).$e($x['n']).'</b><small>'.$e($x['done']?'avatud':($x['kind']==='join'&&$x['open']===''?'ühendame OS-iga':$when($x['open']))).($next!==''&&!$x['done']?' · järgmine: '.$e($next):'').'</small></span><strong>'.$n.' / '.count($S).'</strong></a></li>';
         if($x['done'])$old.=$li;else $row.=$li;}
     if($row!=='')$o.='<section class="panel wide k95"><header><h2>Pooleli</h2></header><ul class="ls95 av95">'.$row.'</ul></section>';
+    elseif($old===''&&($nd=pp20600_stub('uus'))!=='')$o.='<section class="panel wide k95"><header><h2>Pooleli</h2></header>'.$nd.'</section>';
     $o.='<div class="two95"><section class="panel k95"><header><h2>Täiesti uus pitseeria</h2></header><p>Alates ruumist kuni esimese tellimuseni.</p><form method="post" class="f95">'.$hid('new')
         .'<label class="w95">Nimi<input name="n" maxlength="60" required placeholder="Nt: Rakvere Põhjakeskus"></label><label class="w95">Aadress või linn<input name="addr" maxlength="120"></label>'
         .'<fieldset class="who86"><legend>Bränd</legend><div class="seg86"><label><input type="radio" name="b" value="peetri" checked><span>Peetri</span></label><label><input type="radio" name="b" value="pappa"><span>Pappa</span></label></div></fieldset>'

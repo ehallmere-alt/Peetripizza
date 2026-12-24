@@ -525,7 +525,7 @@ function pp19530_list_html(array $c): string {
     if(!$cnt['koik'])$o.='<p class="none74"><i aria-hidden="true"></i>Kaebusi pole</p>'; // v19.74 (6): nothing yet = one calm line; v20.0: first, next to the settings button
     if($c['boss']&&!pp19530_gmail_ready())$o.='<p class="note47">Gmail pole veel ühendatud. <a href="?v=kaebused&amp;seaded=1#gmail">Ühenda</a> või vaata näidiseid.</p>';
     $st=pp19530_state();if($c['boss']&&pp19530_gmail_ready()&&$st['err']!==''&&time()-$st['err_at']<3600)$o.='<p class="note47 w">'.($st['err']==='gauth'?'Gmail ei lase sisse: ühenda uuesti (Seaded).':'Gmail ei vastanud. Proovin minuti pärast uuesti.').'</p>';
-    if(!$cnt['koik'])return $o.pp19530_demo_form($c,false);
+    if(!$cnt['koik'])return $o.pp20600_stub('kaebus').pp19530_demo_form($c,false);
     $o.='<nav class="f47" aria-label="Filter">';foreach(['lahti'=>'Lahti','vastatud'=>'Vastatud','suletud'=>'Suletud','koik'=>'Kõik'] as $k=>$v)$o.='<a href="?v=kaebused&amp;f='.$k.'"'.($k===$f?' aria-current="page"':'').'>'.$v.' <b>'.$cnt[$k].'</b></a>';$o.='</nav>';
     $rows=array_filter($all,static fn($t)=>$f==='koik'||($f==='lahti'?in_array($t['st'],['uus','toos'],true):$t['st']===$f));
     if($f==='lahti')uasort($rows,static fn($a,$b)=>(int)$a['due']<=>(int)$b['due']);

@@ -293,7 +293,7 @@ function pp19280_list(string $sec,array $c): string {
     if($sec==='partnerid'&&$boss&&!$list)
         $o.='<form method="post" class="rc251-add fr280-seed"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fr-seed">'
             .'<span>Alusta kolmest: Nõo, Pepsi, Balbino. Kontaktid lisad pärast.</span><button type="submit" class="primary">Lisa need kolm</button></form>';
-    if(!$list)return $o.'<div class="rc251-empty"><b>Siin on veel tühi.</b><span>'.($boss?'Vajuta «'.$e($S['new']).'».':'Omanik lisab need varsti.').'</span></div></section>';
+    if(!$list)return $o.'<div class="rc251-empty"><b>Siin on veel tühi.</b><span>'.($boss?'Vajuta «'.$e($S['new']).'».':'Omanik lisab need varsti.').'</span></div>'.pp20600_stub($sec).'</section>';
     $done=$sec==='koolitus'?pp19280_done():[];$partners=pp19280_all('partnerid');
     $none=$sec==='koolitus'&&pp20400_nobody($list,$done,$c['ids']); // v20.4 (6): said once, not on every line
     if($none)$o.='<p class="no204">Ühtegi õppetundi pole veel läbitud.</p>';
