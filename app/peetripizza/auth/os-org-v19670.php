@@ -11,7 +11,7 @@
 function pp19670_group(string $view,bool $mgr): string {
     static $G=['punktid'=>['punktid','koht'],'aruanne'=>['aruanne','kuu','excel'],
         'kohad'=>['kohad','koduleht','tooted','tainas','tervis','muuk','kampaaniad','plakat','uus'],'kaebused'=>['kaebused','kaebus'],
-        'pitseeriad'=>['pitseeriad','video','frantsiis','fr','fr-file','brand','retseptid','retsept','rc-img','menuu','esitlus','veel']];
+        'pitseeriad'=>['pitseeriad','video','frantsiis','fr','fr-file','brand','retseptid','retsept','rc-img','menuu','esitlus','veel','arved']];
     foreach($G as $k=>$vs)if(in_array($view,$vs,true))return $mgr&&$k==='pitseeriad'?'frantsiis':$k;
     return 'punktid';
 }
@@ -43,7 +43,7 @@ function pp19670_subnav(string $view,bool $mgr): string {
     $g=pp19670_group($view,$mgr);
     // v19.74 (2)(3): Tervis is inside the Pitseeriad rows (?v=tervis still opens, lit as Pitseeriad); the first Seaded sub-tab is «Üldine»
     if($g==='kohad')$S=['kohad'=>['Pitseeriad',['kohad','muuk','tervis','uus']],'koduleht'=>['Koduleht',['koduleht']],'kampaaniad'=>['Kampaaniad',['kampaaniad','plakat']],'tooted'=>['Tooted',['tooted']],'tainas'=>['Tainas',['tainas']]];
-    elseif($g==='pitseeriad'&&!$mgr)$S=['pitseeriad'=>['Üldine',['pitseeriad','video','veel']],'frantsiis'=>['Frantsiis',['frantsiis','fr','brand','retseptid','retsept','menuu','esitlus']]];
+    elseif($g==='pitseeriad'&&!$mgr)$S=['pitseeriad'=>['Üldine',['pitseeriad','video','veel']],'frantsiis'=>['Frantsiis',['frantsiis','fr','brand','retseptid','retsept','menuu','esitlus','arved']]];
     else return '';
     $o='<nav class="sub67"'.(count($S)>4?' data-five95':'').' aria-label="Alamvaated">';
     foreach($S as $k=>[$label,$vs])$o.='<a href="?v='.$k.'"'.(in_array($view,$vs,true)?' aria-current="page"':'').'>'.$label.'</a>';

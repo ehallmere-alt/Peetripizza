@@ -215,6 +215,9 @@ function pp19710_data_rows(): array {
         ['Hinded (tähed)','ainult numbrid','','viimased 5000'],
         ['Kodulehe menüü ja hinnad','avalik info','Loetud avalikult kodulehelt. Kliendi andmeid pole.','30 päeva uuendamata'], // v19.88
         ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Pakkumised, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95
+        ['Plakatite QR-koodi avamised','ainult arv päevas','IP-aadressi ega seadet ei hoita.','400 päeva'], // v19.96
+        ['Koostisosade hinnad, esmaspäeva kirja aadress, Google’i lingid','ilma kliendita','Ainult omanik näeb ja muudab.','kuni kustutad'],
+        ['Frantsiisiarved','ettevõtete andmed','Nimi, registrikood, summa. Kliendi andmeid pole.','ei kustu ise (raamatupidamine 7 aastat)'],
         ['Logid (staatused, sait, sisselogimised)','ilma telefoni ja tokenita','','viimased 1000–2000 rida'],
         ['Köögi varukoopiad','privaatne kaust','','14 päeva'],
         ['Uuenduste varukoopiad (~/peetri-backups)','ainult kood','',PP19710_BACKUP_DAYS.' päeva'],
