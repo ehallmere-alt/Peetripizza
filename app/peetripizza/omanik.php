@@ -60,6 +60,7 @@ require_once __DIR__.'/auth/os-koduleht-v19860.php'; // v19.86: Koduleht + «OS 
 require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Reklaam, Uus pitseeria
 require_once __DIR__.'/auth/os-korras-v20000.php'; // v20.0
 require_once __DIR__.'/auth/os-rida-v20100.php'; // v20.1: OS pack 2 — another pizzeria in one tap, one period in Tooted, month report
+require_once __DIR__.'/auth/os-vormid-v20300.php'; // v20.3: OS pack 4 — answer first, shorter forms
 require_once __DIR__.'/auth/os-seaded-v20200.php'; // v20.2: OS pack 3 — login, Seaded on the phone, Frantsiis page names
 require_once __DIR__.'/auth/os-prognoos-v19960.php';require_once __DIR__.'/auth/os-kiri-v19960.php';require_once __DIR__.'/auth/os-arved-v19960.php';require_once __DIR__.'/auth/google-v19960.php'; // v19.96 «Го все»: dough advice, Monday letter, franchise invoices, Google QR on the ticket
 require_once __DIR__.'/auth/os-kohad-v19390.php'; // v19.39: Pitseeriad — Lahti/Kinni by the clock
@@ -442,6 +443,7 @@ $kbOpen=$owner?pp19530_open_count($boss,$kbScope):0;
 $org67=(bool)$owner;
 $hd59=$owner&&($view!=='kuu'||$org67)?pp19590_data($view,(bool)$boss,(int)$kbOpen):null; // v19.59 owner 19.12 «шапку солиднее и функциональнее»
 if($hd59&&($t202=pp20200_fr_title($view,(string)($_GET['s']??'')))!=='')$hd59['title']=$t202; // v20.2 (5)
+if($hd59&&$view==='video')$hd59['title']='Video'; // v20.3 (6)
 $tabs=array_slice($tabs,0,array_search('kohad',array_keys($tabs),true)+1,true)+['kaebused'=>'Kaebused'.($kbOpen?' <b class="n47">'.$kbOpen.'</b>':'')]+$tabs;
 // v18.81 (5): one month for the accountant as a file Excel opens (CSV with «;» and decimal comma, UTF-8 BOM)
 if($owner&&$view==='excel'){
@@ -511,6 +513,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v20.0 owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», pack 1 ?><link rel="stylesheet" href="../assets/os-korras-v20000.css?v=20.0.0"><?php endif; ?>
 <?php if($org67): // v20.1 owner 24.12, pack 2 ?><link rel="stylesheet" href="../assets/os-rida-v20100.css?v=20.1.0"><?php endif; ?>
 <?php if($org67): // v20.2 owner 24.12, pack 3 ?><link rel="stylesheet" href="../assets/os-seaded-v20200.css?v=20.2.0"><?php else: ?><link rel="stylesheet" href="../assets/os-login-v20200.css?v=20.2.0"><script src="../assets/os-login-v20200.js?v=20.2.0" defer></script><?php endif; ?>
+<?php if($org67): // v20.3 owner 24.12, pack 4 ?><link rel="stylesheet" href="../assets/os-vormid-v20300.css?v=20.3.0"><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&$view==='kuu'?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1463,7 +1466,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 
     <?php if($boss&&!$mgr&&$inConf): require_once __DIR__.'/auth/os-pass-v19750.php';$ps75=pp19750_status((int)$id);$fd75=function_exists('pp1901_state')?pp1901_state((int)$id):['at'=>0]; // v19.75 ?>
     <section class="b70 os75" aria-label="OS loeb ise">
-     <h3>OS loeb ise</h3>
+     <details class="ls203"<?= $ps75['s']==='bad'?' open':'' ?>><summary><h3>OS loeb ise</h3><span class="<?= $ps75['s']==='ok'?'on':($ps75['s']==='bad'?'bad':'') ?>"><?= $e(pp20300_reads((string)$ps75['s'])) ?></span></summary>
      <p class="muted70">Summa ja tellimused kodulehelt ka siis, kui pitseeria on kinni ja tahvel väljas. Parool hoitakse krüpteeritult, OS ainult loeb.</p>
      <?php if($ps75['s']==='none'): ?>
      <form method="post" class="msg70 m37"><?= $hid70('r75',$id) ?><input type="password" name="password" maxlength="256" autocomplete="off" placeholder="Pitseeria parool" aria-label="Pitseeria parool" required><button type="submit" class="primary">Salvesta</button></form>
@@ -1473,6 +1476,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
      <?php if($ps75['s']==='bad'): ?><form method="post" class="msg70 m37"><?= $hid70('r75',$id) ?><input type="password" name="password" maxlength="256" autocomplete="off" placeholder="Uus parool" aria-label="Pitseeria parool" required><button type="submit" class="primary">Salvesta</button></form><?php endif; ?>
      <form method="post"><?= $hid70('r75',$id) ?><input type="hidden" name="what" value="del"><button type="submit">Kustuta parool</button></form>
      <?php endif; ?>
+     </details>
     </section>
     <?php endif; ?>
 
@@ -1541,7 +1545,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   if($r95){$b95=pp19950_brands($r95['ids']);$pre95=pp19950_reel($r95,$b95[(string)($_GET['br']??'')]??reset($b95));} ?>
   <p class="st19-backlink"><?= $r95?pp19980_back('?v=kampaaniad&osa=reklaam&k='.$k95,'Reklaam'):pp19980_back('?v=pitseeriad','Seaded') ?></p>
   <section class="reel83" id="reel83"<?= $pre95&&$pre95['offers']?' data-prefill="'.$e(json_encode($pre95,JSON_UNESCAPED_UNICODE)).'"':'' ?> data-points="<?= $e(json_encode($vp,JSON_UNESCAPED_UNICODE)) ?>" data-pizzas="<?= $e(json_encode(PP1883_PIZZAS,JSON_UNESCAPED_UNICODE)) ?>">
-   <header class="reel83-head"><h2>Päevapakkumise video</h2><p>Vali pitseeriad, kirjuta pakkumine ja hind. Video tehakse siinsamas telefonis või arvutis, umbes 10 sekundit ühe pitseeria kohta. Midagi ei saadeta kuhugi.</p></header>
+   <header class="reel83-head"><h2>Päevapakkumise video</h2><p>Kirjuta pakkumine ja hind, siis salvesta. Umbes 10 sekundit ühe pitseeria kohta.</p></header>
    <div class="reel83-grid">
     <div class="reel83-form" id="reel83-form"><p class="muted">Laen…</p><noscript><p class="msg warn">Video jaoks on vaja JavaScripti.</p></noscript></div>
     <div class="reel83-side">
