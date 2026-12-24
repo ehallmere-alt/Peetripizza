@@ -61,7 +61,7 @@ check('(4) pizzerias with share %, Kolde first 75 %, Kose 25 %',pt.find('Kolde S
 check('(4) no medals, no minutes','rank92' not in h and ' min ·' not in pt and ' min<' not in pt)
 check('(4) «osa käibest»','osa käibest' in h)
 pz=cut(h,'<ol class="pz87">','</ol>')
-check('(5) top 5 pizzas, 6th not listed, share %',pz.count('<li>')==5 and 'Primavera' not in pz and '>34%<' in pz,pz[:900])
+check('(5) top 5 pizzas, the 6th only on the computer (v20.7), share %',pz.count('<li>')==5 and 0<=pz.find('class="pc207"')<pz.find('Primavera') and '>34%<' in pz,pz[:900])
 check('(5) link to the rest','Kõik 6 pitsat ja muud tooted' in h)
 dl=cut(h,'<nav class="dl87"','</nav>')
 check('(6) bottom row: table, A4, Excel','Päevade tabel' in dl and '?v=kuu' in dl and '?v=excel' in dl,dl)

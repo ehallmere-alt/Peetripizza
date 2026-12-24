@@ -1,0 +1,58 @@
+/* v20.7 Robinsoni OS, pack 7 (owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп»). Last OS layer, only overrides.
+   ink #13241b, quiet #56655c, line #e4ebe6, green #17643f. No animation. */
+
+/* ---------- 1 Tainas, phone: one row per pizzeria ---------- */
+@media (max-width:640px){
+ html body.os93.org67 #tainas81 .report.dt71{display:table!important;width:100%;table-layout:fixed;border-collapse:collapse}
+ html body.os93.org67 #tainas81 .report.dt71 thead{display:table-header-group!important}
+ html body.os93.org67 #tainas81 .report.dt71 tbody{display:table-row-group!important}
+ html body.os93.org67 #tainas81 .report.dt71 tr{display:table-row!important}
+ html body.os93.org67 #tainas81 .report.dt71 :is(th,td){display:table-cell!important;width:auto!important;padding:11px 0!important;border:0!important;border-bottom:1px solid #eef2ee!important;font-size:14px!important;text-align:right!important;vertical-align:middle}
+ html body.os93.org67 #tainas81 .report.dt71 :is(th,td):first-child{width:44%!important;text-align:left!important;white-space:normal!important}
+ html body.os93.org67 #tainas81 .report.dt71 thead th{padding-top:0!important;color:#56655c;font-size:12.5px!important;font-weight:600}
+ html body.os93.org67 #tainas81 .report.dt71 tbody tr:last-child>*{border-bottom:0!important}
+ html body.os93.org67 #tainas81 .report.dt71 tbody td::before{display:none!important;content:none!important}
+}
+
+/* ---------- 2 Tainas ---------- */
+html body.os93.org67 .how207{margin:10px 0 0}
+html body.os93.org67 .how207 summary{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-size:14px;font-weight:700;cursor:pointer}
+html body.os93.org67 .how207 p{margin:0 0 8px}
+html body.os93.org67.v-tainas ul.dg95>li{margin:0;padding:12px 0;border:0;border-top:1px solid #eef2ee;border-radius:0;background:none;box-shadow:none}
+html body.os93.org67.v-tainas ul.dg95>li:first-child{border-top:0}
+html body.os93.org67.v-tainas ul.dg95{gap:0}
+
+/* ---------- 3 Tooted ---------- */
+html body.os93.org67 .rt207{min-width:0}
+html body.os93.org67 .no207{margin:10px 0 0;color:#56655c;font-size:13.5px}
+@media (min-width:1000px){html body.os93.org67.v-tooted main.in>.rt207{grid-column:2}}
+
+/* ---------- 4 Kaebuste seaded ---------- */
+html body.os93.org67 .sw47 button{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;line-height:1}
+html body.os93.org67 .set47{align-content:start;padding:16px 18px;border-radius:18px}
+html body.os93.org67 .set47 .tk207 summary{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-size:14px;font-weight:700;cursor:pointer}
+@media (min-width:1000px){
+ html body.os93.org67 .sg207{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ html body.os93.org67 .sg207 .set47{margin:0}
+ html body.os93.org67 .sg207>div{display:grid;gap:16px;min-width:0}
+}
+
+/* ---------- 5 Uus pitseeria ---------- */
+html body.os93.org67 .nx207{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#e9f5ee;color:#56655c;font-size:14px}
+html body.os93.org67 .nx207 a{display:inline-flex;align-items:center;min-height:32px;color:#17643f;font-size:16px;font-weight:700}
+html body.os93.org67 .sp95>li{scroll-margin-top:90px}
+html body.os93.org67 .ft207{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 20px;margin-top:16px}
+html body.os93.org67 .ft207>*{margin:0}
+html body.os93.org67 .ft207 details[open]{flex-basis:100%}
+@media (min-width:1000px){
+ html body.os93.org67 .gs207{columns:2;column-gap:40px}
+ html body.os93.org67 .gs207>div{break-inside:avoid}
+}
+
+/* ---------- 6 Aruanne ---------- */
+@media (max-width:999px){html body.os93.org67 ol.pz87>li.pc207{display:none!important}}
+@media (min-width:1000px){
+ html body.os93.org67.v-aruanne section.ar87 .fr207{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+ html body.os93.org67.v-aruanne section.ar87 .fr207>ul{margin:0!important}
+ html body.os93.org67.v-aruanne section.ar87 .fr207>ul:only-child{grid-column:1/-1}
+}
