@@ -92,5 +92,5 @@ function pp19964_html(string $csrf,DateTimeImmutable $now,string $ok): string {
         .'<label class="chk95 w95"><input type="checkbox" name="on" value="1"'.($c['on']?' checked':'').($g||$c['on']?'':' disabled').'> Saada igal esmaspäeval kell 8</label>'
         .'<div class="w95 act95"><button type="submit" class="primary" name="what" value="save">Salvesta</button>'.($g?'<button type="submit" name="what" value="test">Saada proovikiri</button>':'').'</div></form>';
     if($c['week']!=='')$o.='<p class="hint95">Viimane kiri: '.(new DateTimeImmutable('@'.$c['at']))->setTimezone($now->getTimezone())->format('j.n H:i').', '.(['ok'=>'saadetud','err'=>'ei läinud','unknown'=>'Gmail ei vastanud, vaata postkasti'][$c['st']]??'').'.</p>';
-    return $o.'<h3 class="h3">Nii see kiri praegu välja näeb</h3><div class="ml96"><b>'.$e($s).'</b><pre>'.$e($t).'</pre></div>';
+    return $o.'<details class="pv208"><summary>Vaata, milline kiri tuleb</summary><div class="ml96"><b>'.$e($s).'</b><pre>'.$e($t).'</pre></div></details>';
 }
