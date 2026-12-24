@@ -214,6 +214,7 @@ function pp19710_data_rows(): array {
         ['Tellimuste numbrid, summad, makseviis','ilma kliendita','Statistika ja aruanded.','70 päeva'],
         ['Hinded (tähed)','ainult numbrid','','viimased 5000'],
         ['Kodulehe menüü ja hinnad','avalik info','Loetud avalikult kodulehelt. Kliendi andmeid pole.','30 päeva uuendamata'], // v19.88
+        ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Pakkumised, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95
         ['Logid (staatused, sait, sisselogimised)','ilma telefoni ja tokenita','','viimased 1000–2000 rida'],
         ['Köögi varukoopiad','privaatne kaust','','14 päeva'],
         ['Uuenduste varukoopiad (~/peetri-backups)','ainult kood','',PP19710_BACKUP_DAYS.' päeva'],

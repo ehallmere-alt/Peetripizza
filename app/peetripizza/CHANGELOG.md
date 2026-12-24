@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.95.0 — 2026-12-24 (Robinsoni OS: Kampaaniad, Reklaam, Uus pitseeria)
+Owner 24.12: «В админку добавь акции, реклама, создание новых точек». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to peetripizza.ee or pappapizza.ee.
+- Pitseeriad → Kampaaniad (`?v=kampaaniad`, `auth/os-kampaania-v19950.php`): offer, price, dates, pizzerias, ad cost; Käib / Tulemas / Lõppenud. «Saada köökidele» puts one task on the chosen kitchen tablets (the existing Ülesanded); sending again replaces it, deleting the campaign removes it. The price on the site is NOT changed (only Peetri Pizza can), the form says so.
+- Result: finished days of the campaign against the same weekdays just before it, only pizzerias and days that have orders on both sides, today left out.
+- Reklaam: a ready post per brand (text, price, addresses, phones, link) with «Kopeeri tekst», an A4 poster with a QR code to the site (`?v=plakat`, print or PDF), and «Video» opened with the campaign filled in. The Pappa video now says pappapizza.ee.
+- Pitseeriad → «+ Uus pitseeria» (`?v=uus`, `auth/os-avamine-v19950.php`): one list from the room to the first order. A completely new pizzeria has 7 steps ticked by hand; the rest ticks itself (site list, Robinsoni OS, contract, tablet, printer + test ticket, sound, password, Juhataja, first order). A pizzeria that already works joins with a short list. The setup link / QR is on the list. The site page of a new pizzeria is still created by Peetri / Pappa Pizza.
+- A Juhataja sees the campaigns of his own pizzerias without the ad cost and changes nothing; «Uus pitseeria» is owner only.
+- New files in `private_data/`: `os-kampaaniad-v19950.json`, `os-avamised-v19950.json` (no customer data; line in Seaded → Andmed). Tests: new api test v19.95.
+
 ## 19.94.0 — 2026-12-24 (кухня: дизайн-пакет из шести)
 Owner 24.12: «Что дальше по дизайну кухни», then «Давай все 6 а там если что уберем». Kitchen screen only; nothing new is sent to peetripizza.ee.
 - Every point has its own switch: a word in the class of `<html>` in `dashboard.php` (`pp-k2` … `pp-k6`). Delete the word and only that point is gone.
