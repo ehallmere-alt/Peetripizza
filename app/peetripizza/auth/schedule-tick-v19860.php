@@ -67,7 +67,7 @@ function pp1898_tick(int $id,string $token): array {
     [$code,$p]=$call('GET',null);
     if($code!==200||!is_array($p)||(int)($p['id']??0)!==pp19900_site_id($id)){ // try again next minute, the edge is not used up
         $fail($token===''||$code===401?'kitchen_session_required':'site_unavailable');
-        fclose($h);return pp1898_r(200,['ok'=>false,'want'=>$want,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);
+        fclose($h);return pp1898_r(200,['ok'=>false,'want'=>$want,'error'=>$token===''||$code===401?'kitchen_session_required':'site_unavailable']);
     }
     $siteClosed=!empty($p['is_temporarily_closed']);
     if($ovw==='open'){ // v19.7: the owner said «Ava»: open the site if it is KINNI, whoever closed it; the schedule waits for its next edge

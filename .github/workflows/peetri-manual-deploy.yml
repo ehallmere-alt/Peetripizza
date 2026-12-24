@@ -12,14 +12,17 @@ on:
           - deploy
         default: check
   # 19.79: after every merge with a new version, the "SSH patch" workflow builds the patch, then this one installs it.
+  # 19.93: and only when "release check" (all API suites) passed too. Whichever of the two ends last starts the install
+  # (.github/scripts/peetri-deploy-gate.sh). A manual "deploy" does not wait for the tests.
   # The owner's word «мержи» is the go-ahead. Turn off: repository variable PP_AUTO_DEPLOY = off.
   workflow_run:
-    workflows: ["SSH patch"]
+    workflows: ["SSH patch", "Peetri Pizza — release check"]
     types: [completed]
     branches: [main]
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: peetri-pizza-production
@@ -49,7 +52,20 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Tests passed for this version?
+        id: gate
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != workflow_run ]]; then echo 'go=1' >> "$GITHUB_OUTPUT"; exit 0; fi
+          out=$(bash .github/scripts/peetri-deploy-gate.sh "$GITHUB_REPOSITORY" "$(git rev-parse HEAD)")
+          echo "$out" >> "$GITHUB_OUTPUT"
+          [[ "$out" == 'go=1' ]] || echo 'Waiting for the release check. Nothing installed yet.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Check configuration and prepare SSH
+        if: steps.gate.outputs.go == '1'
         shell: bash
         run: |
           set -euo pipefail
@@ -85,6 +101,7 @@ jobs:
           { echo "PP_PORT=$PORT"; echo "PP_H=$PP_SSH_HOST"; echo "PP_U=$PP_SSH_USER"; echo "PP_DIR=$PP_APP_PATH"; } >> "$GITHUB_ENV"
 
       - name: Check server / deploy approved patch
+        if: steps.gate.outputs.go == '1'
         shell: bash
         run: |
           set -euo pipefail
