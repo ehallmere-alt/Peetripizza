@@ -97,6 +97,7 @@ $T=[
   ],
   'foot'=>'Peetri Pizza kitchen app. This page changes nothing. Each pizzeria has its own password. „Jäta see seade meelde” keeps the password encrypted on the server; the key is only on this device. „Logi välja” forgets the device.'],
 ];
+require_once __DIR__.'/auth/back-v19990.php';
 $t=$T[$lang];
 // All texts above are fixed strings (no user input); <b> markup is intended.
 ?>
@@ -110,10 +111,11 @@ $t=$T[$lang];
 <link rel="stylesheet" href="assets/abi-v18470.css?v=18.48.1">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <script src="assets/abi-v18470.js?v=18.47.0" defer></script>
+<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
 </head>
 <body data-lang="<?= $lang ?>">
 <header><div class="top">
-  <a class="pp1828-back" href="dashboard.php"><?= $t['back'] ?></a>
+  <a class="pp1828-back bk99<?= $pp19480_pappa?' bkp':'' ?>" href="dashboard.php"><?= pp19990_back($t['back']) ?></a>
   <?php if($pp19480_pappa): ?><img class="pp19480-logo pp19480-tile pp19480-abi" src="assets/pappa-logo-96-v1848.png" alt="Pappa Pizza" width="44" height="44"><?php else: ?><img class="pp19480-logo pp19480-abi" src="assets/peetri-logo-green-160-v19480.png" alt="Peetri Pizza" width="53" height="44"><?php endif; ?>
   <div class="tools">
     <nav class="lang" aria-label="Keel / Язык / Language"><?php foreach(['et'=>'EST','ru'=>'РУС','en'=>'ENG'] as $k=>$v): ?><a href="?lang=<?= $k ?>" data-lang="<?= $k ?>"<?= $k===$lang?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>

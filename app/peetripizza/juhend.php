@@ -16,7 +16,7 @@ header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
 $lang=(string)($_GET['lang']??'');
 if(!in_array($lang,['et','ru','en'],true))$lang='et';
-$T=require __DIR__.'/juhend-text-v1846.php';
+require_once __DIR__.'/auth/back-v19990.php';$T=require __DIR__.'/juhend-text-v1846.php';
 $t=$T[$lang];
 // Texts are fixed strings from juhend-text-v1846.php (no user input); <b>/<span class="k"> markup is intended.
 $e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';
@@ -54,6 +54,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 <script src="assets/juhend-v1834.js?v=18.34.0" defer></script>
 <script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
 <?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=18.62.0"><?php endif; ?>
+<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
 </head>
 <body data-lang="<?= $lang ?>"<?= $pp18490_pappa?' class="pp18490-pappa"':'' ?>>
 <header class="top"><div>
@@ -64,7 +65,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
   </div>
   <div class="tools">
     <nav class="pp1846-lang" aria-label="Keel / Язык / Language"><?php foreach(['et'=>'EST','ru'=>'РУС','en'=>'ENG'] as $k=>$v): ?><a href="?lang=<?= $k ?><?= $pp18490_q ?>" data-lang="<?= $k ?>"<?= $k===$lang?' aria-current="true"':'' ?>><?= $v ?></a><?php endforeach; ?></nav>
-    <a href="./" id="pp1834-back"><?= $e('back') ?></a><button type="button" id="pp1834-print"><?= $e('print') ?></button>
+    <a href="./" id="pp1834-back" class="bk99<?= $pp18490_pappa?' bkp':'' ?>"><?= pp19990_back($e('back')) ?></a><button type="button" id="pp1834-print"><?= $e('print') ?></button>
   </div>
 </div></header>
 

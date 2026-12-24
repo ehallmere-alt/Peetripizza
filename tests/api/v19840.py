@@ -55,7 +55,11 @@ check('Tagasilükatud: latest with the kitchen reason','„pitsa otsas”' in t 
 k=sec(h,'tohusus')
 check('«Käive tunnis» heading','</svg>Käive tunnis</h2>' in k or '>Käive tunnis</h2>' in k,k[:300])
 m=re.search(r'class="avg24">Keskmine <b>(\d+) €</b>',k)
-check('average only over pizzerias with orders (25 € between 30 and 20)',m and 24<=int(m.group(1))<=26,m and m.group(0))
+# 19.99: 2500 € over 2 pizzerias × (5 days × 10 h + the hours already open today, 10–20). Without today's hours the check
+# failed every day after ~13:00 Tallinn (23 €) and stopped the deploy of 19.98. The empty third pizzeria would give ≤ 17 €.
+hh=float(subprocess.run(['php','-r','$n=new DateTimeImmutable("now",new DateTimeZone("Europe/Tallinn"));echo $n->format("G")+$n->format("i")/60;'],capture_output=True,text=True).stdout)
+want=2500/(2*(50+min(10,max(0,hh-10))))
+check('average only over pizzerias with orders (%.1f € between 30 and 20)'%want,m and abs(int(m.group(1))-want)<=1,m and m.group(0))
 check('pizzeria with no orders: «—», grey, «tellimusi pole»','tellimusi pole' in k and 'low24' in k and '<b>0 €<small>/h' not in k,k[-900:])
 for f in glob.glob(PD+'/orders-v1881-*.json'):os.remove(f)
 c,h,_=req(o,'os/?v=aruanne&p=7')

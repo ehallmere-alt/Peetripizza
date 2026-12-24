@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
-require_once __DIR__.'/auth/admin-v1890.php'; // v18.90: brand + one look
+require_once __DIR__.'/auth/admin-v1890.php';require_once __DIR__.'/auth/back-v19990.php'; // v18.90: brand + one look
 pp_require_login(false); // 18.28: expired session → login page, not JSON
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -22,9 +22,10 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
+<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
 </head>
 <body>
-<header class="pp19480-head"><a class="pp1828-back" href="settings-pro-v1795.php">← Halduskeskus</a><?= pp19480_logo() ?></header>
+<header class="pp19480-head"><a class="pp1828-back bk99" href="settings-pro-v1795.php"><?= pp19990_back('Halduskeskus') ?></a><?= pp19480_logo() ?></header>
 <main>
 <div class="eyebrow"><?= pp1890_eyebrow('HALDUSKESKUS') ?></div>
 <h1>Süsteemi tervis</h1>

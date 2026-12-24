@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.99.0 — 2026-12-24 (кухня: такая же кнопка «назад» на боковых страницах)
+Owner 24.12: «Да» to the same back buttons on the kitchen side. The kitchen main screen is not changed; nothing is sent to the sites.
+- Halduskeskus, Tahvlid ja server, Süsteemi tervis, Statistika, Peetri Pizza sait, Köögi kontroll, Köögi juhend, «Kui midagi ei tööta» and Taigna tellimine opened as a page: the white pill with a round arrow from 19.98, 44 px, Pappa Pizza in red (`auth/back-v19990.php`, `assets/back-v19990.css`). Links, ids and classes are the same, so the scripts work as before.
+- Robinsoni OS: the last two text links «‹» (poster, campaign not found) use the same button.
+- Tests: new browser test v19.99, new checks in api test v19.98.
+- Test fix: api test v19.84 did not count the hours of today, so it failed every day after ~13:00 and stopped the deploy of 19.98.
+
 ## 19.98.0 — 2026-12-24 (Robinsoni OS: кнопка «назад», график на плитке точки, компактные переключатели)
 Owner 24.12, two iPhone photos of `?v=koht`: «Кнопку назад сделай красивее везде», «На плитке добавь график», «На второй фото надо как-то компактнее». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to the sites. (19.97 = Tainas, PR #251.)
 - One back button on every OS page: `pp19980_back()` (`auth/os-koht-v19980.php`), white pill with a round arrow, 44 px. New pages use it too, no more «←» / «‹» text links.
