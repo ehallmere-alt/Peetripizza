@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.98.0 — 2026-12-24 (Robinsoni OS: кнопка «назад», график на плитке точки, компактные переключатели)
+Owner 24.12, two iPhone photos of `?v=koht`: «Кнопку назад сделай красивее везде», «На плитке добавь график», «На второй фото надо как-то компактнее». Robinsoni OS only; the kitchen screen is not changed; nothing is sent to the sites. (19.97 = Tainas, PR #251.)
+- One back button on every OS page: `pp19980_back()` (`auth/os-koht-v19980.php`), white pill with a round arrow, 44 px. New pages use it too, no more «←» / «‹» text links.
+- Green tile of a pizzeria: money of the last 7 days as columns with whole euros, today lighter; three numbers in one row on the phone; bigger logo; ▲▼ readable on dark green; «Seaded» is an icon on the phone.
+- «Päev kella kaupa»: switches take two rows instead of three on the phone, one row on the computer. Võrdle is one button with a short list. All choices and links are the same as in 19.80.
+- Fix: the pizzeria page said «Pole veel alustanud» for a pizzeria without a tablet although the server reads its orders itself; now «Töötab · andmed kodulehelt», the same rule as on Täna (19.75).
+- Tests: new api test v19.98.
+
 ## 19.96.0 — 2026-12-24 (Robinsoni OS: шесть помощников к акциям и франшизе)
 Owner 24.12: «Го все» on the six ideas after 19.95. Nothing new is written to peetripizza.ee or pappapizza.ee. The kitchen screen is not changed; the ticket changes only for a pizzeria that switches the Google QR on.
 - (1) Poster QR counter: the QR on the campaign poster goes through `q.php`, which counts and sends the client on to the site. No cookie, no IP, no client data; bots, link previews and HEAD are not counted. Only the two brand sites are possible targets. The campaign page shows how many times and for which pizzeria. If our server is down, that QR does not open.

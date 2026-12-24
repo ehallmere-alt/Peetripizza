@@ -91,7 +91,7 @@ function pp19965_page(array $c): string {
     $e='pp19950_e';$g=(array)$c['get'];$M=pp19965_months($c['today']);$m=in_array($g['m']??'',$M,true)?(string)$g['m']:$M[0];$D=pp19965_data();$F=pp19965_fees($m,$c['pts']);
     $hid='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="i96"><input type="hidden" name="m" value="'.$m.'">';
     $fld=static function(array $S,string $pre,array $v,array $req)use($e):string{$o='';foreach($S as $k=>[$l,$max])$o.='<label'.($k==='addr'?' class="w95"':'').'>'.$l.'<input name="'.$pre.$k.'" maxlength="'.$max.'" value="'.$e($v[$k]??'').'"'.(in_array($k,$req,true)?' required':'').'></label>';return $o;};
-    $ok=(string)($g['ok96']??'');$o='<p class="st19-backlink"><a href="?v=frantsiis">‹ Frantsiis</a></p>';
+    $ok=(string)($g['ok96']??'');$o='<p class="st19-backlink">'.pp19980_back('?v=frantsiis','Frantsiis').'</p>';
     if(isset(PP19965_OK[$ok]))$o.='<p class="msg96'.(in_array($ok,['seller','made','void'],true)?' ok':'').'" role="status">'.$e(PP19965_OK[$ok]).'</p>';
     $i=(int)array_search($m,$M,true);
     $o.='<section class="panel wide k95"><header><h2>Arved: '.$e(pp19965_month_name($m)).'</h2><nav class="pk95" aria-label="Kuu">'.(isset($M[$i+1])?'<a href="?v=arved&amp;m='.$M[$i+1].'">‹ '.PP19965_MON[(int)substr($M[$i+1],5,2)].'</a>':'').($i>0?'<a href="?v=arved&amp;m='.$M[$i-1].'">'.PP19965_MON[(int)substr($M[$i-1],5,2)].' ›</a>':'').'</nav></header>';

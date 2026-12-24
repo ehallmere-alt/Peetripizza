@@ -79,7 +79,7 @@ check('everything fine → one line «✓ Kodulehel saab kõike tellida»','Kodu
 c,h=req(o,'os/?v=kohad')
 check('(5) Pitseeriad: «Mida müüb» line per pizzeria',c==200 and not bad(h) and h.count('class="sell580"')==2 and 'href="?v=muuk&amp;id=47"><span>Mida müüb</span><small class="no">ei müü 3</small>' in h,re.findall(r'<a class="sell580".*?</a>',h)[:2])
 c,h=req(o,'os/?v=muuk&id=47')
-check('(5) editor: back to Pitseeriad',c==200 and not bad(h) and '<a href="?v=kohad#s7047">← Pitseeriad</a>' in h,h[:300])
+check('(5) editor: back to Pitseeriad',c==200 and not bad(h) and '<a class="bk98" href="?v=kohad#s7047">' in h,h[:300])
 # pizzeria page: same rule
 json.dump({'47':{'t1':now-3600}},open(PD+'/site-missing-since-v19580.json','w'))
 json.dump({'at':now+3600,'rows':{'47':row([1],[]),'65':row([],[])}},open(PD+'/owner-site-v1847.json','w'))

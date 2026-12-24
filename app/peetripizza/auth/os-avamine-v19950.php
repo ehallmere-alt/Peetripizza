@@ -96,7 +96,7 @@ function pp19951_page(array $c): string {
     $pick=static function(?string $b)use($site,$c,$all,$e):string{$used=[];foreach($all as $x)$used[$x['pid']]=true;$L=[];
         foreach($site as $pid=>$s)if(!isset($used[$pid])&&($b===null?!isset($c['conf'][$pid]):pp19900_site_brand($pid)===$b||$b==='pappa'))$L[$pid]=$s;
         uasort($L,static fn($x,$y)=>strcasecmp($x['n'],$y['n']));$h='';foreach($L as $pid=>$s)$h.='<option value="'.$pid.'">'.$e($s['n'].($s['r']!==''?' · '.$s['r']:'')).(pp19900_site_brand($pid)==='pappa'?' (Pappa)':'').'</option>';return $h;};
-    $o='<p class="st19-backlink"><a href="'.($r?'?v=uus':'?v=kohad').'">‹ '.($r?'Uued pitseeriad':'Pitseeriad').'</a></p>';
+    $o='<p class="st19-backlink">'.pp19980_back($r?'?v=uus':'?v=kohad',$r?'Uued pitseeriad':'Pitseeriad').'</p>';
     $m=(string)($g['ok95']??'');if(isset(PP19951_OK[$m]))$o.='<p class="msg86'.(in_array($m,['saved','added','del'],true)?' ok':'').'" role="status">'.$e(PP19951_OK[$m]).'</p>';
 
     if($r){
