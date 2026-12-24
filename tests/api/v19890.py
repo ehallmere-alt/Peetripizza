@@ -89,6 +89,7 @@ try:
     o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
     c,h,_=req(o,'os/?v=kohad');T=csrf(h)
     check('OS: Pappa points are in Pitseeriad with our numbers',c==200 and not bad(h) and all('id="k%d"'%(B+i) in h for i in (2,3,4)) and 'Nõmme, Pärnu mnt. 326' in h,(c,h[:300]))
+    check('OS: points without a tablet are not folded away',re.search(r'<details class="idle37" id="idle37" open',h),h[h.find('idle37"')-40:][:120])
     check('OS: no second «Pappa» list','id="pappa90"' not in h)
     c,_,hd=req(o,'os/',[('csrf',T),('action','add-many'),('ids[]','2'),('ids[]',str(B+2)),('brand[2]','peetri'),('brand[%d]'%(B+2),'pappa')])
     ov=json.load(open(PD+'/owner-locations-v1847.json'));check('OS: both «2» can be added',c==303 and {2,B+2}<=set(ov.get('added',[])),ov)
