@@ -2,7 +2,7 @@
 /** Auto-generated 19.96.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => 'c7acb936e311ed87e5d6dd8143db1b020c40d80db644d2c47e4868e4fb179f34',
+    'CHANGELOG.md' => '9af02d9a2d8ef0aada04933e0ae67377dcd35347cffc5579b1a5d5cfd78db7c2',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -489,7 +489,7 @@ return [
     'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
     'assets/print-hub-v1822.js' => '6c6ee78d09fbf855d8a8ce3e8afa0885c77054578cc8b6d8c361958976aa895b',
     'assets/print-monitor-v1714.js' => '89f922dd1f4e806b4226fb150df30f19f4b4b25f5468d967991390cae5e88e90',
-    'assets/print-v169.js' => '4f6b468c2426c441ae897072f3074a2c069f45724926119a44d97248092f2a5b',
+    'assets/print-v169.js' => 'a8054c206b34e5140b8232c4a20e328f5da1d2da3ea7f99c1eb07242e5c5effd',
     'assets/print-v1917.css' => '5d2a518794cb2b04a0c1ce449f060e8cfb42358a468c1d1d6b856659078b16e4',
     'assets/print-v1917.js' => 'f320eefca85415a34535d7085998e643378861772821d189640559f305bf63bf',
     'assets/print-wait-v19100.css' => '1a398a4b560e88a12b5c33e7fe454dc13f31540433304a945761c7e9ca57ac86',

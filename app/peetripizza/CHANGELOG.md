@@ -7,7 +7,7 @@ Owner 24.12: «Го все» on the six ideas after 19.95. Nothing new is writte
 - (3) Tainas → «Kui palju tellida» (`auth/os-prognoos-v19960.php`): balls and tubs for the next order days (Mon/Wed/Fri), mean of the same weekdays of 4 weeks + 10 %, 15 balls in a tub. An order covers the next day up to and including the next order day. Advice only, nothing is ordered.
 - (4) Seaded → Esmaspäeva kiri (`auth/os-kiri-v19960.php`): last week by e-mail to the owner through the Gmail connected in Kaebused. OFF by default. Once a week even when several tablets are open; at most 3 tries after an error.
 - (5) Frantsiis → Arved (`auth/os-arved-v19960.php`, `auth/pdf-v19960.php`): franchise fee per month as a PDF. Number YYYY-NNN, an issued invoice does not change, a void one keeps its number, one valid invoice per pizzeria and month. Owner only. Nothing is sent by itself.
-- (6) Seaded → Google’i hinnang (`auth/google-v19960.php`): QR at the end of the ticket to the Google review link of the pizzeria (`print-v169.js` `googleQr()`). Link and switch per pizzeria, OFF by default.
+- (6) Seaded → Google’i hinnang (`auth/google-v19960.php`): QR only, no text (owner 24.12), at the end of the ticket to the Google review link of the pizzeria (`print-v169.js` `googleQr()`). Link and switch per pizzeria, OFF by default.
 - New files in `private_data/`: see Seaded → Andmed (three new lines). Tests: new api test v19.96.
 
 ## 19.95.0 — 2026-12-24 (Robinsoni OS: Kampaaniad, Reklaam, Uus pitseeria)
