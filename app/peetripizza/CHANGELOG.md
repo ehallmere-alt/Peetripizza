@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.7.0 — 2026-12-24 (Robinsoni OS: пакет 7 — тесто, товары, настройки жалоб, новая точка)
+Same owner request «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
+- Tainas on the phone: «Viimased tellimused» is one row per pizzeria, the dates once on top.
+- Tainas: «Kes kui palju tellis» says the number once («30 vanni»); how the forecast is counted opens on a tap.
+- Tooted on the computer: Partneritele moved to the empty right column; partners that sold nothing are one line.
+- Kaebuste seaded: two columns on the computer, technical text folded; the text in the switches was not centred.
+- Uus pitseeria: the next step on top, steps in two columns on the computer, «Muuda» and «Kustuta» in one row.
+- Aruanne on the computer: average, best day and brands in one row; ten pizzas instead of five.
+- New: `auth/os-tainas-v20700.php`, `assets/os-tainas-v20700.css` (last OS layer). Test: `tests/api/v20700.py`.
+
 ## 20.6.0 — 2026-12-24 (Robinsoni OS: заглушки в пустых местах)
 Owner 24.12 «Демо данные добавь где пусто», «Заглушки». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - An empty section shows a sample marked «Näidis»: Kampaaniad, Reklaam, Omahind, Arved, Teadaanne, Ülesanded, Juhatajad, Kontaktid, Tainas, Kuidas makstakse, Boonused, Klientide hinded, Lisandid, Kaebused, Koolitus, Partnerid, Pakkumised, Lepingud, Uus pitseeria.
