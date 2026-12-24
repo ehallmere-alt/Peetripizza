@@ -43,7 +43,7 @@ function pp19740_demo_html(string $csrf): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);
     $kb=false;try{foreach(pp19530_all() as $t)if(!empty($t['demo'])){$kb=true;break;}}catch(Throwable $x){}
     $fr=false;try{$fr=pp19280_has_demo();}catch(Throwable $x){}
-    $o='<h3 class="h3 h74">Näidised</h3><p class="muted74">Näitamiseks: näidised on märgitud «Näidis» ja neid saab ühe nupuga eemaldada.</p><ul class="demo74">';
+    $o='<h3 class="h3 h74">Näidised</h3><p class="muted74">Näitamiseks: näidised on märgitud «Näidis» ja neid saab ühe nupuga eemaldada.</p><ul class="demo74">'.pp20600_row($csrf);
     $o.='<li><span><b>Kaebused</b><small>'.($kb?'3 näidiskaebust on sees':'3 näidiskaebust').'</small></span><form method="post"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="'.($kb?'kb-demo-del':'kb-demo-add').'"><button type="submit">'.($kb?'Eemalda':'Lisa').'</button></form></li>';
     $o.='<li><span><b>Frantsiis ja retseptid</b><small>'.($fr?'Näidised on sees':'Bränd, retseptid, koolitus, lepingud').'</small></span><form method="post"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="'.($fr?'fr-demo-del':'fr-demo-add').'">'.($fr?'<input type="hidden" name="sure" value="1">':'').'<button type="submit">'.($fr?'Eemalda':'Lisa').'</button></form></li>';
     return $o.'</ul>';

@@ -59,7 +59,7 @@ function pp19410_aruanne_html(array $c): string {
     $kord=static fn(int $n):string=>$n===1?'1 kord':$n.' korda';
     $o='<section class="panel wide bon410" id="boonused410"><header><h2>'.pp1895_ico('star').'Boonused</h2><p>'.$e($c['plabel']).'. Köögi tahvlist: kliendi QR, lõiked tšeki eest ja tasuta pitsad.</p></header>';
     if(!$rows){
-        $o.='<p class="empty">Selles perioodis boonuseid ei antud.</p>';
+        $o.='<p class="empty">Selles perioodis boonuseid ei antud.</p>'.(pp20600_never('bonus',$c['ids'])?pp20600_stub('boonus'):'');
     }else{
         $o.='<p class="sum410"><span class="g410"><b>+'.pp19410_n($T['sl']).'</b> lõiku<small>'.$kord((int)$T['e']).'</small></span>'
            .'<span class="g410"><b class="pz410">'.(int)$T['pz'].'</b> '.($T['pz']===1?'tasuta pitsa':'tasuta pitsat').($T['s']>0?'<small>'.$kord((int)$T['s']).'</small>':'').'</span></p>';

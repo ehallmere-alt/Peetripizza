@@ -95,7 +95,7 @@ function pp19965_page(array $c): string {
     if(isset(PP19965_OK[$ok]))$o.='<p class="msg96'.(in_array($ok,['seller','made','void'],true)?' ok':'').'" role="status">'.$e(PP19965_OK[$ok]).'</p>';
     $i=(int)array_search($m,$M,true);
     $o.='<section class="panel wide k95"><header><h2>Arved: '.$e(pp19965_month_name($m)).'</h2><nav class="pk95" aria-label="Kuu">'.(isset($M[$i+1])?'<a href="?v=arved&amp;m='.$M[$i+1].'">‹ '.PP19965_MON[(int)substr($M[$i+1],5,2)].'</a>':'').($i>0?'<a href="?v=arved&amp;m='.$M[$i-1].'">'.PP19965_MON[(int)substr($M[$i-1],5,2)].' ›</a>':'').'</nav></header>';
-    if(!$F)$o.='<p class="empty">Selle kuu kohta pole kehtivaid lepinguid. Tasu tuleb Frantsiis → Lepingud väljalt „Tasu”, näiteks 5% käibest.</p><div class="act95 go203"><a class="btn95 primary" href="?v=fr&amp;s=lepingud">Ava Lepingud</a></div>';
+    if(!$F)$o.='<p class="empty">Selle kuu kohta pole kehtivaid lepinguid. Tasu tuleb Frantsiis → Lepingud väljalt „Tasu”, näiteks 5% käibest.</p><div class="act95 go203"><a class="btn95 primary" href="?v=fr&amp;s=lepingud">Ava Lepingud</a></div>'.($D['a']?'':pp20600_stub('arved'));
     $full=$D['s']['name']!==''&&$D['s']['reg']!==''&&$D['s']['iban']!=='';
     foreach($F as $id=>$f){$n=pp19965_live($D['a'],$id,$m);$r=$n!==null?$D['a'][$n]:null;
         $o.='<details class="iv96"'.((int)($g['teha']??0)===$id?' open':'').'><summary>'.($c['brandChip'])($id).'<span><b>'.$e(($c['nameOf'])($id)).'</b><small>'.$e($f['pay']!==''?$f['pay']:'tasu kirjas pole').' · käive '.$e(pp1861_eur($f['m'])).'</small></span><strong>'.($r?$e(pp1861_eur($r['sum'])):($f['cents']!==null?$e(pp1861_eur($f['cents'])):'—')).'</strong><em class="s95'.($r?' kaib95':'').'">'.($r?'Arve '.$e($n):'Koosta arve').'</em></summary>';

@@ -226,7 +226,7 @@ function pp19950_page(array $c): string {
         return $o.'</section>';
     }
     $o.='<section class="panel wide k95"><header><h2>'.pp1895_ico('star').'Kampaaniad</h2>'.($boss?'<a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a>':'').'</header>';
-    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>';
+    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.pp20600_stub('kampaania');
     foreach(['kaib','tulemas','labi'] as $s){$li='';
         foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=$s==='tulemas'?null:pp19950_result($x,$c['pts'],$today);
             $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp19950_range($x['from'],$x['to'])).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').'</small></span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
@@ -237,7 +237,7 @@ function pp19950_page(array $c): string {
 function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];
     $L=array_filter($K,static fn($r)=>$r['to']>=$today);if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;
-    if(!$L)return '<section class="panel wide k95"><header><h2>Reklaam</h2></header><p class="empty">Reklaam tehakse kampaaniast. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').'</section>';
+    if(!$L)return '<section class="panel wide k95"><header><h2>Reklaam</h2></header><p class="empty">Reklaam tehakse kampaaniast. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').pp20600_stub('reklaam').'</section>';
     if($k===''){$k=(string)array_key_first($L);foreach($L as $id=>$x)if(pp19950_state($x,$today)==='kaib'){$k=(string)$id;break;}}
     $r=$L[$k];
     $o='<section class="panel wide k95"><header><h2>Reklaam: '.$e($r['t']).'</h2></header>';

@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.6.0 — 2026-12-24 (Robinsoni OS: заглушки в пустых местах)
+Owner 24.12 «Демо данные добавь где пусто», «Заглушки». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
+- An empty section shows a sample marked «Näidis»: Kampaaniad, Reklaam, Omahind, Arved, Teadaanne, Ülesanded, Juhatajad, Kontaktid, Tainas, Kuidas makstakse, Boonused, Klientide hinded, Lisandid, Kaebused, Koolitus, Partnerid, Pakkumised, Lepingud, Uus pitseeria.
+- The sample is drawn only, never stored, so it cannot reach revenue, invoices, letters or the kitchen. It is gone when real data arrives. Not printed, cannot be tapped, only the owner sees it.
+- Seaded → Andmed → Näidised → «Tühjad kohad»: one button hides or shows all samples.
+- New: `auth/os-naidis-v20600.php`, `assets/os-naidis-v20600.css` (last OS layer). Test: `tests/api/v20600.py`.
+
 ## 20.5.0 — 2026-12-24 (Robinsoni OS: фото пицц, еды и напитков с сайта)
 Owner 24.12: «Добавь все фото с сайта и пиццы по меню и напитки также». Robinsoni OS only; the kitchen is not changed; nothing is sent to or asked from the sites.
 - Retseptid: every pizza of peetripizza.ee and pappapizza.ee (public menus of all 58 pizzerias, 24.12) with its photo and toppings, Peetri | Pappa switch. No grams: the site does not have them, such a recipe says «Grammid lisamata».

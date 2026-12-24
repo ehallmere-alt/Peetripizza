@@ -195,7 +195,7 @@ function pp19320_tooted_html(array $c): string {
     $list=static function(array $l,string $cls)use($e):string{if(!$l)return '<p class="empty">Veel pole.</p>';$l=array_slice($l,0,10,true);$mx=max($l);$o='<ol class="top lis320l '.$cls.'">';
         foreach($l as $k=>$q)$o.='<li><span class="nm">'.$e($k).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.(int)$q.'</b></li>';return $o.'</ol>';};
     $o.='<section class="panel wide lis320" id="lisandid320"><header><h2>'.pp1895_ico('pizza').'Lisandid</h2>'.($c['pmini'])('lisandid320').'</header>';
-    if(!$plus&&!$minus)$o.='<p class="empty">Lisandeid hakkame nüüd lugema. Esimesed numbrid tulevad järgmiste tellimustega.</p>';
+    if(!$plus&&!$minus)$o.='<p class="empty">Lisandeid hakkame nüüd lugema. Esimesed numbrid tulevad järgmiste tellimustega.</p>'.pp20600_stub('lisandid');
     else $o.='<div class="lis320c"><div><h3>+ Lisatakse</h3>'.$list($plus,'plus').'</div><div><h3>− Jäetakse ära</h3>'.$list($minus,'minus').'</div></div>';
     $o.='</section>';
     // Partneritele
