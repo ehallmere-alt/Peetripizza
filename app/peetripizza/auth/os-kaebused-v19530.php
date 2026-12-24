@@ -436,7 +436,7 @@ function pp19530_demo_del(): void {pp19530_tx(static function(array &$T): bool {
 function pp19530_post(bool $boss,array $scope,string $who): ?string {
     $a=(string)($_POST['action']??'');if(!str_starts_with($a,'kb-'))return null;
     $id=(string)($_POST['k']??'');$back=static fn(string $q):string=>'./?v='.$q;
-    if(in_array($a,['kb-save','kb-reply','kb-comp','kb-ai'],true)){
+    if(in_array($a,['kb-save','kb-reply','kb-comp','kb-ai','kb-task'],true)){
         $t=pp19530_id_ok($id)?(pp19530_all()[$id]??null):null;
         if(!$t||!pp19530_can($t,$boss,$scope))return $back('kaebused');
         $go=$back('kaebus&k='.$id);
@@ -453,6 +453,7 @@ function pp19530_post(bool $boss,array $scope,string $who): ?string {
                 $x['upd']=time();return true;});
             return $go.'&ok=kbsaved';
         }
+        if($a==='kb-task'){$x13=empty($t['demo'])?pp201300_kb_text($t):'';return $go.($x13!==''&&pp201300_task_once($x13,(int)$t['pid'])?'&ok=r70task':'');} // v20.13 (6)
         if($a==='kb-comp'){
             $kind=(string)($_POST['kind']??'');if(!isset(PP19530_CODE_KINDS[$kind]))return $go;
             $code=!empty($t['demo'])?'NAIDIS-'.strtoupper(bin2hex(random_bytes(3))):pp19530_code_take($kind);
@@ -576,9 +577,10 @@ function pp19530_ticket_html(array $c,string $id,array $t): string {
         elseif(!$t['ord_ok'])$o.='<p class="hint47">Tellimust '.$e($t['ord']).' ei leitud viimase 35 päeva seast. Kontrolli numbrit või pitseeriat.</p>';}
     if($t['comp'])foreach($t['comp'] as $cp)$o.='<p class="comp47">'.$e(PP19530_CODE_KINDS[$cp['kind']]??'').': <b>'.$e($cp['code']).'</b> <small>'.$e(pp19530_when((int)$cp['at'])).'</small></p>';
     // reply
-    $lang=isset($_GET['keel'])&&isset(PP19530_LANGS[$_GET['keel']])?(string)$_GET['keel']:$t['lang'];$mall=(string)($_GET['mall']??'');
+    $lang=isset($_GET['keel'])&&isset(PP19530_LANGS[$_GET['keel']])?(string)$_GET['keel']:$t['lang'];$mall=(string)($_GET['mall']??($t['st']==='uus'?'vabandus':'')); // v20.13 (6): a new complaint starts with the apology
     $code=$t['comp']?(string)end($t['comp'])['code']:'';
     $text=$t['draft']!==''?$t['draft']:(isset($s['tpl'][$mall][$lang])?pp19530_fill($s['tpl'][$mall][$lang],$t,$code,$nameOf):'');
+    $o.=pp201300_kb_html($t,$csrf); // v20.13 (6)
     $o.='</div><section class="rep47" id="vastus"><h2>Vasta kliendile</h2>';
     $o.='<p class="tpl47">';foreach(PP19530_TPL_NAMES as $k=>$v)$o.='<a href="?v=kaebus&amp;k='.$e($id).'&amp;mall='.$k.'&amp;keel='.$e($lang).'#vastus"'.($k===$mall?' aria-current="true"':'').'>'.$e($v).'</a>';$o.='</p>';
     $o.='<p class="lang47">';foreach(PP19530_LANGS as $k=>$v)$o.='<a href="?v=kaebus&amp;k='.$e($id).'&amp;mall='.$e($mall!==''?$mall:'vabandus').'&amp;keel='.$k.'#vastus"'.($k===$lang?' aria-current="true"':'').'>'.strtoupper($k).'</a>';$o.='</p>';
