@@ -74,7 +74,7 @@ with ThreadPoolExecutor(max_workers=3) as pool:
 edit_codes=sorted(x[0] for x in edits)
 check('18.45 three concurrent tablet edits produce one save and two revision conflicts',bool(oid) and edit_codes==[200,409,409],[(x[0],x[1]) for x in edits])
 
-req('api/dough-send-v1843.php','POST',{'action':'switch','on':True},headers=CS1,jar=cookie1)
+subprocess.run(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php','dough','1'],check=True) # 20.14.0: the switch is only in Robinsoni OS
 code,payload=req('api/dough.php','POST',{'action':'create','items':{'frozen':1},'delivery_date':date},headers=CS1,jar=cookie1)
 send_id=payload['order']['id'] if code==201 else ''
 before=len(json.load(open(A+'/internal-orders.json')))
@@ -86,7 +86,7 @@ with ThreadPoolExecutor(max_workers=3) as pool:
 send_codes=sorted(x[0] for x in sends)
 after=len(json.load(open(A+'/internal-orders.json')))
 check('18.45 simultaneous supplier sends allow only one upstream POST',bool(send_id) and send_codes==[200,409,409] and after==before+1,[(x[0],x[1]) for x in sends]+[before,after])
-req('api/dough-send-v1843.php','POST',{'action':'switch','on':False},headers=CS1,jar=cookie1)
+subprocess.run(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php','dough','0'],check=True) # 20.14.0: the switch is only in Robinsoni OS
 
 req('api/bonus-v1843.php','POST',{'action':'switch','on':True},headers=CS1,jar=cookie1)
 before_bonus=len(json.load(open(A+'/bonus-ops.json')))

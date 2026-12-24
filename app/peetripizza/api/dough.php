@@ -41,6 +41,7 @@ function pp_dough_editable(array $row,DateTimeImmutable $now): bool {
  $until=pp_dough_edit_until($row);
  return $until!==null&&$now<new DateTimeImmutable($until);
 }
+require_once dirname(__DIR__).'/auth/dough-real-v201200.php'; // v20.14.0: real history
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','POST'],true))pp_dough_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
 if($method==='POST'){
@@ -67,7 +68,7 @@ if($method==='GET'){
  foreach($list as &$row){if(is_array($row)){$row['editable_until']=pp_dough_edit_until($row);$row['editable']=pp_dough_editable($row,$nowG);}}
  unset($row);
  $ppAnyDayG=PHP_SAPI==='cli-server'&&getenv('PP_DOUGH_ANYDAY')==='1'&&in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true);
- pp_dough_reply(200,['ok'=>true,'order_day'=>$ppAnyDayG||in_array((int)$nowG->format('N'),[1,3,5],true),'order_days'=>[1,3,5],'orders'=>$list,'edit_cutoff'=>PP_DOUGH_EDIT_CUTOFF,'server_time'=>$nowG->format(DATE_ATOM),'catalog'=>$catalog,'status_flow'=>['Tellitud','Kinnitatud','Tarnitud'],'scope'=>'internal_only']);
+ pp_dough_reply(200,['ok'=>true,'order_day'=>$ppAnyDayG||in_array((int)$nowG->format('N'),[1,3,5],true),'order_days'=>[1,3,5],'orders'=>$list,'real'=>pp201200_history((int)$id,$rows,$catalog,$nowG),'edit_cutoff'=>PP_DOUGH_EDIT_CUTOFF,'server_time'=>$nowG->format(DATE_ATOM),'catalog'=>$catalog,'status_flow'=>['Tellitud','Kinnitatud','Tarnitud'],'scope'=>'internal_only']);
 }
 $input=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($input))pp_dough_reply(422,['ok'=>false,'error'=>'invalid_request']);

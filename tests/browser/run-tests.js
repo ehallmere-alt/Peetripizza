@@ -41,7 +41,7 @@ const url=BASE+'dashboard.php';
 await test('18.28 workstation setup, routed test ticket and location isolation', async()=>{
  const p=await page(browser,{viewport:{width:1024,height:768}});
  await p.goto(url);
- await p.click('[data-open-setup]');
+ await p.evaluate(()=>document.querySelector('[data-open-setup]').click());
  await p.waitForFunction(()=>!document.querySelector('#shift-print').disabled);
  await p.selectOption('#shift-text','xl');
  assert(await p.inputValue('#pp145-text-scale')==='xl','text setting not applied');
@@ -57,8 +57,8 @@ await test('18.28 workstation setup, routed test ticket and location isolation',
  assert(!await p.isVisible('#shift-invite'),'completed setup offered again');
  await p.setExtraHTTPHeaders({'X-PP-Test-Location':'100'});
  await p.goto(url+'?second=1');
- await p.waitForSelector('#shift-invite');
- await p.click('[data-open-setup]');
+ assert(!await p.isVisible('#shift-invite'),'20.14.0: the setup strip must not show by itself');
+ await p.evaluate(()=>document.querySelector('[data-open-setup]').click());
  await p.waitForFunction(()=>!document.querySelector('#shift-role').disabled);
  assert(await p.inputValue('#shift-role')==='local','another location inherited hub');
  assert(await waiting()===0,'another location sees queued ticket');
@@ -654,7 +654,7 @@ await test('v17.14 dough: unsaved changes guard, edit window badge, history summ
  await p.click('#pp1714-stay');assert(/dough\.php/.test(p.url()),'left the page');
  p.once('dialog',d=>d.accept());await p.click('#save');await p.waitForFunction(()=>/salvestatud/.test(document.getElementById('message').textContent),null,{timeout:5000});
  assert(await p.evaluate(()=>document.getElementById('pp1714-unsaved').hidden),'unsaved marker stays after save');
- await p.waitForSelector('#history .pp1714-dough-sum',{timeout:4000});
+ await p.waitForSelector('#history .pp1890-order',{timeout:4000});assert(await p.evaluate(()=>/saatmata/.test(document.getElementById('history').textContent)),'own order without the «not sent» line');
  assert(await p.evaluate(()=>!!document.querySelector('#history .pp1714-lock.open')),'no "Muudetav kuni" badge');
  await p.click('#history [data-edit]');await p.waitForSelector('#pp1714-editbar:not([hidden])',{timeout:3000});
  await p.click('#pp1714-edit-cancel');assert(await p.evaluate(()=>document.getElementById('pp1714-editbar').hidden),'edit bar not closed');
@@ -978,7 +978,7 @@ await test('v18.46.5: sound bar — a tap always hides it; if sound stays blocke
 await test('v18.46.6: ready card in Klienti ootavad has Üle antud and it hands the order over',async()=>{
  const p=await page(browser);
  await p.goto(url);await p.waitForTimeout(1500);
- await p.click('#shift-later').catch(()=>{});
+ 
  await p.locator('#ordersPage .ordercard .pp1741-start').first().click();await p.click('#pp1737-sheet [data-min].on');await p.waitForTimeout(800);
  await p.locator('#ordersPage .ordercard .pp1741-done').filter({visible:true}).first().click();await p.waitForTimeout(3000);
  const n=await p.evaluate(()=>document.querySelectorAll('#pp1711-pickup .pp1711-copy button.pp154-handover').length);
@@ -1134,7 +1134,7 @@ await test('v18.47: Kui midagi ei tööta page has 5 steps in ET/RU/EN, opens fr
 });
 await test('v18.69: no lateness anywhere — an order 2 h past its time shows 00:00 / JÄÄNUD 0 min, no HILJA, no Hilinenud, no red late frame',async()=>{
  const p=await page(browser);
- await p.goto(url);await p.waitForTimeout(2500);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(2500);
  await p.evaluate(()=>{const t=Date.now();for(const o of orders)if(o.status==='new'||o.status==='active'){o.created=t-3*3600e3;o.deadline=t-2*3600e3;}
   try{localStorage.setItem(demoKey,JSON.stringify(orders))}catch(_){}renderOrders();window.dispatchEvent(new Event('pp145:orders'));});
  await p.waitForTimeout(3500);
@@ -1149,7 +1149,7 @@ await test('v18.69: no lateness anywhere — an order 2 h past its time shows 00
 });
 await test('v18.70: Valmis · üle antud — bigger card: each product on its own line with + / − / changes, KULLER, how paid, times',async()=>{
  const p=await page(browser);
- await p.goto(url);await p.waitForTimeout(2000);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(2000);
  const ok=await p.evaluate(async()=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
   const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
    body:JSON.stringify({key:'demo:demo-1870',handed_at:iso(t-60e3),order:{number:'261211-7',customerName:'Test Klient',amount:24.5,serving:'delivery',payment:'online',
@@ -1172,7 +1172,7 @@ await test('v18.70: Valmis · üle antud — bigger card: each product on its ow
 });
 await test('v19.22: toppings − / + without the round badge; Valmis · üle antud chips full width; «Pere Õ» fits',async()=>{
  const p=await page(browser);
- await p.goto(url);await p.waitForTimeout(2000);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(2000);
  const ok=await p.evaluate(async()=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
   const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
    body:JSON.stringify({key:'demo:demo-19220',handed_at:iso(t-60e3),order:{number:'261211-9',customerName:'Test Klient',amount:30,serving:'takeAway',payment:'online',
@@ -1319,7 +1319,7 @@ await test('v19.16: two columns as before; a ready order waits in Valmistamisel,
    {id:'demo-501',number:'261217-1',status:'new',customerName:'Uus Klient',items:[['Margherita (large) — Põhi: thin',1]],amount:12,created:t-60000,minutes:20,serving:'takeAway',payment:'online'},
    {id:'demo-502',number:'261217-2',status:'active',customerName:'Teeb Klient',items:[['Hawaii (large) — Põhi: thin',1]],amount:13,created:t-5*60000,minutes:20,serving:'takeAway',payment:'online'},
    {id:'demo-503',number:'261217-3',status:'done',customerName:'Ootab Klient',items:[['Romana (large) — Põhi: thick',1]],amount:14,created:t-20*60000,completed:t-3*60000,minutes:20,serving:'takeAway',payment:'online'}]))});
- await p.goto(url);await p.waitForTimeout(2500);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(2500);
  const geo=()=>p.evaluate(()=>{const cols=[...document.querySelector('#ordersPage .columns').children].filter(e=>e.getClientRects().length);
   const box=document.getElementById('pp1711-pickup');const month=document.getElementById('pp1868-month');
   return {n:cols.length,inWork:!!box&&!!box.closest('.pp1723-col-work')&&box.previousElementSibling?.id==='activeOrders',
@@ -1615,7 +1615,7 @@ await test('v19.61: Taigna tellimine and Boonused in the main-screen style — t
   const p=await page(browser,{viewport:vp});
   await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1200);
   const d=await p.evaluate(()=>{const it=document.querySelector('#items .item'),pn=document.querySelector('main.wrap>section.panel:not(.history)');
-   const small=[...document.querySelectorAll('#items .controls button,#save,#pp1843-send-btn')].filter(b=>b.getBoundingClientRect().height<56).length;
+   const small=[...document.querySelectorAll('#items .controls button,#save')].filter(b=>b.getBoundingClientRect().height<56).length;
    return {r:getComputedStyle(it).borderRadius,panelBg:getComputedStyle(pn).backgroundColor,small,w:document.documentElement.scrollWidth,css:!!document.querySelector('link[href*="dough-v1961.css"]')}});
   assert(d.css,'dough 19.61 css not linked');assert(d.r==='22px','tile radius '+d.r);assert(d.panelBg==='rgba(0, 0, 0, 0)','card in a card: '+d.panelBg);
   assert(!d.small,vp.width+': '+d.small+' dough buttons under 56 px');assert(d.w<=vp.width,vp.width+': dough wider than the screen '+d.w);
@@ -1745,7 +1745,7 @@ await test('v19.66: cards — swap on the name line (19.78), then «+ X», then 
  const p=await page(browser);const o1={...liveOrder(1,'new'),serving:'delivery',customerAddress:'Sõle tn, Tallinn',wolt:{pickup:Date.now()+600000,drop:Date.now()+960000},items:[['Peetri Pepperone (large) — Põhi: thin; Juust: Mozzarella; Kaste: BBQ kaste; Ilma: sibul, paprika; Lisandid: 2x pepperoni, jalapeno',1],['Vesi',1]]};
  await p.addInitScript(fakePrint);
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1],updated_at:Math.floor(Date.now()/1000)})}));
- await p.goto(url);await p.waitForTimeout(1200);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(1200);
  await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const seen=await p.evaluate(()=>{const c=[...document.querySelectorAll('#ordersPage .ordercard')].find(x=>x.getClientRects().length&&/Peetri Pepperone/.test(x.textContent));if(!c)return null;
   return [...c.querySelectorAll('.pp177-mod:is(.pp1728-plus,.pp1728-minus)')].filter(x=>x.getClientRects().length).map(x=>{const b=x.getBoundingClientRect();return {k:x.classList.contains('pp1728-plus')?'+':'-',y:Math.round(b.top),x:Math.round(b.left)}}).sort((a,b)=>a.y-b.y||a.x-b.x).map(v=>v.k).join('');});
@@ -1781,7 +1781,7 @@ await test('v19.70: cards pack — action row sticky only on a tall card, quiete
  const o1={...liveOrder(1,'new'),note:'Allergia: pähklid! Helista',items:[[HALF,1],['Hawaii (large) — Põhi: whole grain',1]]};
  const o2={...liveOrder(2,'new'),items:big},o3={...liveOrder(3,'new'),note:'Palun ilma sibulata',items:[['Margherita (small) — Põhi: thin',1]]};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1,o2,o3],updated_at:Math.floor(Date.now()/1000)})}));
- await p.goto(url);await p.waitForTimeout(1200);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(1200);
  await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3000);
  const r=await p.evaluate(()=>{const card=n=>[...document.querySelectorAll('#ordersPage .ordercard')].find(c=>c.getClientRects().length&&(c.dataset.orderId||'').endsWith(n));
   const c1=card('1'),c2=card('2'),c3=card('3');const pos=c=>getComputedStyle(c.querySelector('.cardfoot')).position;
@@ -1891,7 +1891,7 @@ await test('v19.69: calmer sounds — Seaded offers Pehme/Tavaline/Vali (Pehme d
 await test('v19.78: «Valmis · üle antud» cards drawn like the cards in work — same size chip, cheese swap, «+ / −», Pooleks, JOOGID, sum under it; ÜLE ANTUD box, no buttons, no order id',async()=>{
  for(const vp of [{width:1280,height:800},{width:390,height:844}]){
  const p=await page(browser,{viewport:vp});
- await p.goto(url);await p.waitForTimeout(2000);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(2000);
  const ok=await p.evaluate(async()=>{const t=Date.now(),iso=ms=>new Date(ms).toISOString();
   const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="pp-wait-csrf"]').content},
    body:JSON.stringify({key:'demo:demo-19780',handed_at:iso(t-60e3),order:{number:'261223-3',customerName:'Viljar Kivi',amount:26.69,serving:'takeaway',payment:'cash',
@@ -1933,7 +1933,7 @@ await test('v19.81: the customer note («Palun BBQ kaste…») is on the card in
  const NOTE='Palun BBQ kaste tomati asemel';
  const o1={...liveOrder(1,'active'),note:NOTE+'. Helista 5123 4567',items:[['Hawaij Pizza (small) — Põhi: thick; Äär: Cheese',1]]};
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1],updated_at:Math.floor(Date.now()/1000)})}));
- await p.goto(url);await p.waitForTimeout(1200);await p.click('#shift-later').catch(()=>{});
+ await p.goto(url);await p.waitForTimeout(1200);
  await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
  const work=await p.evaluate(()=>{const c=[...document.querySelectorAll('#activeOrders .ordercard')].find(x=>/Hawaij/.test(x.textContent));const n=c?.querySelector('.customer-note');return n&&n.getClientRects().length?n.innerText:null;});
  assert(work&&work.includes('Palun BBQ kaste tomati asemel'),'note not on the card in work: '+work);
@@ -1965,11 +1965,10 @@ await test('v19.82: check before the show — whole-grain chip not cut, Ooteaeg 
    const h=hint.getBoundingClientRect(),i=inv.getBoundingClientRect();
    const fit=[...document.querySelectorAll('#ordersPage .ordercard .pp1755-fit')].filter(e=>e.getClientRects().length).map(e=>({t:e.textContent,sw:e.scrollWidth,cw:e.clientWidth}));
    return {hint:!hint.hidden,inv:!inv.hidden,overlap:!hint.hidden&&!inv.hidden&&h.bottom>i.top&&h.top<i.bottom,docW:document.documentElement.scrollWidth,vw:innerWidth,fit};});
-  assert(r.hint&&r.inv,'hint or shift strip not shown: '+JSON.stringify(r));
+  assert(r.hint&&!r.inv,'hint not shown, or the setup strip is back: '+JSON.stringify(r));
   assert(!r.overlap,'Ooteaeg hint covers «Vahetuse algus»');
   assert(r.docW<=r.vw,'page wider than the screen: '+r.docW+' > '+r.vw);
   assert(r.fit.length===2&&r.fit.every(x=>x.sw<=x.cw+1),'whole-grain chip cut: '+JSON.stringify(r.fit));
-  await p.click('#shift-later');
   assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
  const q=await page(browser,{viewport:{width:390,height:844}});await q.goto(BASE+'juhend.php');await q.waitForTimeout(1200);
@@ -2020,12 +2019,31 @@ await test('v19.92: kitchen design pack — kebab changes on the card, two colum
  await p.evaluate(()=>{scrollTo(0,0);document.documentElement.classList.remove('pp-k3');window.PP19920.layout();});await p.waitForTimeout(400);
  r=await look(p);assert(r.xs===1&&r.overlap===0&&r.foot.length===1&&r.jaanud===0,'pp-k3 off: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
- // phone: the hint is a row above the tabs, «Hiljem» can be pressed
+ // phone: the hint is a row above the tabs
  await resetServer();orders.push(act(6,'Kuues',[['Peetri (large) — Põhi: thin',1]]),act(7,'Seitsmes',[['Peetri (large) — Põhi: thin',1]]));
  const m=await live({width:390,height:844});
- const hint=await m.evaluate(()=>{const h=document.getElementById('pp1718-wait-hint');if(h.hidden)return null;const b=document.getElementById('shift-later')?.getBoundingClientRect();return {own:h.parentElement.id,pos:getComputedStyle(h).position,hit:b&&b.height?document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.id:'shift-later',wide:document.documentElement.scrollWidth};});
- assert(hint&&hint.own==='ordersPage'&&hint.pos==='static'&&hint.hit==='shift-later'&&hint.wide<=390,'hint on the phone: '+JSON.stringify(hint));
+ const hint=await m.evaluate(()=>{const h=document.getElementById('pp1718-wait-hint');if(h.hidden)return null;return {own:h.parentElement.id,pos:getComputedStyle(h).position,wide:document.documentElement.scrollWidth};});
+ assert(hint&&hint.own==='ordersPage'&&hint.pos==='static'&&hint.wide<=390,'hint on the phone: '+JSON.stringify(hint));
  assert(!m.errors.length,m.errors.join(' | '));await m.ctx.close();
+});
+await test('v20.14.0: dough page shows the real Peetri orders, no sending switch; the setup strip never shows on the phone',async()=>{
+ const p=await page(browser,{viewport:{width:390,height:844}});
+ const day=n=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Tallinn'}).format(new Date(Date.now()-n*86400000));
+ const own=(id,n,x)=>({id:id.repeat(16),created_at:new Date(Date.now()-n*86400000).toISOString(),delivery_date:day(n-1),status:'Kinnitatud',revision:1,editable:false,items:[{key:'chilled',name:'Jahutatud pitsapall',packages:77}],history:[],...x});
+ await p.route('**/api/dough.php*',async r=>{const j=await (await r.fetch()).json();
+  j.orders=[own('a',36),own('b',1,{status:'Tühistatud'}),own('c',1,{site_status:'sent'}),own('d',2)];
+  j.real=[{day:day(1),orders:1,time:'13:46',items:[{key:'chilled',name:'Jahutatud pitsapall',packages:10}]},{day:day(40),orders:2,time:'14:39',items:[{key:'frozen',name:'Külmutatud pitsapall',packages:3}]}];
+  return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});});
+ await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(2000);await p.click('#pp144-history-toggle');
+ const d=await p.evaluate(()=>({real:[...document.querySelectorAll('#history .pp201200-real')].map(x=>x.innerText),own:[...document.querySelectorAll('#history article:not(.pp201200-real)')].map(x=>x.innerText),sw:!!document.querySelector('#pp1843-send'),prev:[...document.querySelectorAll('.pp1913-prev')].map(x=>x.textContent),w:document.documentElement.scrollWidth}));
+ assert(d.real.length===2&&/13:46/.test(d.real[0])&&/10/.test(d.real[0])&&/2 tellimust/.test(d.real[1]),'real history: '+JSON.stringify(d.real));
+ assert(d.own.length===1&&/saatmata/.test(d.own[0]),'own rows: '+JSON.stringify(d.own));
+ assert(!d.sw,'sending switch still in the kitchen');assert(d.prev.length===1&&/Eelmine: 10 /.test(d.prev[0]),'Eelmine: '+d.prev);assert(d.w<=390,'wider than the phone '+d.w);
+ await p.goto(url);await p.waitForTimeout(2000);
+ assert(!await p.isVisible('#shift-invite'),'setup strip on the phone');
+ await p.evaluate(()=>{const a=document.querySelector('#drawer a[href*="dough.php"]');a&&a.click()});await p.waitForTimeout(1500);
+ assert(!await p.isVisible('#shift-invite'),'setup strip above the dough page');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);
