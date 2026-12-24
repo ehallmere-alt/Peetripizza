@@ -92,6 +92,8 @@ MON='$n=new DateTimeImmutable("monday this week 08:05",$tz);';KF=PD+'/os-kiri-v1
 _,_,l=P(action='m96',what='save',to='omanik@example.com');R=php(MON+'pp19964_tick($n);');check('(4) switch OFF: nothing goes out',sent()==[] and 'ok96=saved' in l and R=='',(l,R))
 json.dump({'on':True,'to':'omanik@example.com'},open(KF,'w'))
 php('$n=new DateTimeImmutable("monday this week 07:59",$tz);pp19964_tick($n);');check('(4) not before 8:00',sent()==[])
+# the letter is written on this week's Monday: from Friday on, a campaign that began 3 days ago was not running yet that day
+kj=J('os-kampaaniad-v19950.json');kj['k'][k]['from']=min(D(-3),D(-T0.weekday()));json.dump(kj,open(PD+'/os-kampaaniad-v19950.json','w'))
 ps=[subprocess.Popen(['php','-r',INC+MON+'pp19964_tick($n);',WEB],env=ENV) for _ in range(6)]
 for p in ps:p.wait()
 S=sent();check('(4) six tablets at once: one letter',len(S)==1 and J('os-kiri-v19960.json')['st']=='ok',(len(S),J('os-kiri-v19960.json')))
