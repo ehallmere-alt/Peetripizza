@@ -122,7 +122,7 @@ function pp19860_page(array $c): string {
 
     if($boss)$o.=pp19900_points_html($ids,$nameOf,$tz,$now); // v19.90: Pappa Pizza has its own site and numbers
     // 1. every pizzeria
-    $cnt=['open'=>0,'closed'=>0,'q'=>0];$list='';
+    $cnt=['open'=>0,'closed'=>0,'q'=>0];$L208=[[],[]]; // v20.8 (4): [known, unknown]
     foreach($ids as $id){
         $sw=pp1843_switches($id);$r=$rows[(string)$id]??null;$rm=pp1970_get($id);
         $closeUntil=is_array($rm['close']??null)&&(int)($rm['close']['until']??0)>$now?(int)$rm['close']['until']:0;
@@ -132,16 +132,16 @@ function pp19860_page(array $c): string {
         $miss=function_exists('pp19580_point')?count(pp19580_point($id,$since,$now)['today']):0;
         [$sk,$st]=pp19860_sender($id,$sw,$now);
         $chk=pp19860_checks($id,$rm,$r,$rowAt,$now);
-        $list.='<li class="r86'.($closed?' kinni86':'').'"><a class="n86" href="?v=kohad&amp;open='.$id.'#k'.$id.'">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></a>';
+        $list='<li class="r86'.($closed?' kinni86':'').'"><a class="n86" href="?v=kohad&amp;open='.$id.'#k'.$id.'">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></a>';
         $list.='<span class="st86">'.($r===null?'<b class="q86">seis teadmata</b>':($closed?'<b class="k86">KINNI'.($closeUntil?' kuni '.$e($hm($closeUntil)):'').'</b>':'<b class="l86">Lahti</b>')).'</span>';
         $list.='<span class="wt86" title="Ooteaeg kodulehel">'.($siteWait!==null?(int)$siteWait.' min':'').($wait!==null&&$siteWait!==null&&(int)$wait!==(int)$siteWait?'<small>köögis '.(int)$wait.'</small>':'').'</span>';
         $list.='<span class="ot86'.($miss?' has86':'').'">'.($miss?$miss.' otsas':($r===null?'':'kõik müügil')).'</span>';
         $list.='<span class="sd86 '.$sk.'86">'.$e($st).'</span>';
         if($chk){$list.='<span class="ck86">';foreach(array_slice($chk,-3,null,true) as $kk=>$cc)$list.=pp19860_badge($cc,pp19860_label((string)$kk,(array)($rm['chk'][$kk]??[]),function_exists('pp19580_names')?pp19580_names($id):$N));$list.='</span>';}
-        $list.='</li>';
+        $L208[$r===null&&!$chk&&in_array($sk,['os','tab'],true)?1:0][]=$list.'</li>';
     }
     $o.='<section class="panel wide kl86" id="koduleht86"><header><h2>'.pp1895_ico('shop').'Kodulehel praegu</h2><p class="sum86"><b>'.$cnt['open'].'</b> lahti · <b'.($cnt['closed']?' class="k86"':'').'>'.$cnt['closed'].'</b> kinni'.($cnt['q']?' · <span class="q86">'.$cnt['q'].' teadmata</span>':'').(!empty($site['stale'])?' · <span class="q86">koduleht ei vastanud, vana seis</span>':'').'</p></header>';
-    $o.='<ul class="list86">'.$list.'</ul><p class="hint86">✓ = klient näeb seda kodulehel. ✗ = koduleht ei võtnud vastu või ei paista. Nimi avab pitseeria.</p></section>';
+    $o.=pp20800_site_list($L208[0],$L208[1]).'<p class="hint86">✓ = klient näeb seda kodulehel. ✗ = koduleht ei võtnud vastu või ei paista. Nimi avab pitseeria.</p></section>';
     if(!$boss)return $o;
 
     // 4. KINNI / Ava for many

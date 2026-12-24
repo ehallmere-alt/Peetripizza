@@ -101,7 +101,7 @@ check('(4) right address and numbers, one recipient','To: <omanik@example.com>' 
 R=php('$n=new DateTimeImmutable("wednesday next week 09:00",$tz);echo (int)pp19964_due($n);');check('(4) Wednesday: waits for the next Monday',R=='0',R)
 R=php(MON+'$w=$n->format("o-\\\\WW");foreach([["err",1,3601],["err",1,60],["err",3,9999],["unknown",1,9999]] as [$s,$c,$a]){pp1881m_write(PP19964_FILE,["on"=>true,"to"=>"a@example.com","week"=>$w,"st"=>$s,"n"=>$c,"at"=>$n->getTimestamp()-$a]);echo (int)pp19964_due($n);}')
 check('(4) failed: again after an hour, 3 times at most; no answer: never again',R=='1000',R)
-c,h,_=req(o,'os/?v=pitseeriad&sec=kiri');check('(4) preview in Seaded',c==200 and not bad(h) and 'data-open="kiri"' in h and 'Nii see kiri' in h)
+c,h,_=req(o,'os/?v=pitseeriad&sec=kiri');check('(4) preview in Seaded',c==200 and not bad(h) and 'data-open="kiri"' in h and 'Vaata, milline kiri tuleb' in h)
 
 # 5 invoices
 c,h,_=req(o,'os/?v=arved');check('(5) no contract: says where the fee comes from',c==200 and not bad(h) and 'Lepingud' in h)
