@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.5.0 — 2026-12-24 (Robinsoni OS: фото пицц, еды и напитков с сайта)
+Owner 24.12: «Добавь все фото с сайта и пиццы по меню и напитки также». Robinsoni OS only; the kitchen is not changed; nothing is sent to or asked from the sites.
+- Retseptid: every pizza of peetripizza.ee and pappapizza.ee (public menus of all 58 pizzerias, 24.12) with its photo and toppings, Peetri | Pappa switch. No grams: the site does not have them, such a recipe says «Grammid lisamata».
+- Own photos, own ingredients and deleted recipes are not touched. «Pildista» replaces a website photo any time. The example photos of Margherita and Pepperoni became the website ones.
+- Menüü: website photos count; food and drinks with photo and size. Products of one or two pizzerias and alcohol are folded under the sheet and not printed.
+- A Juhataja is not asked to confirm a pizza that has no grams yet. «Prindi kõik» prints only written recipes.
+- New: `auth/os-kodufoto-v20500.php`, `auth/os-kodufoto-andmed-v20500.php`, `assets/os-kodufoto-v20500.css`, `assets/menuu-v20500/`. Test: `tests/api/v20500.py`.
+
 ## 20.2.0 — 2026-12-24 (Robinsoni OS: пакет 3 — вход и Seaded на телефоне)
 Same owner request, third pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - Login: one calm green page with the icon; «Näita» shows the typed password.

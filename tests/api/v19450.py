@@ -55,7 +55,7 @@ json.dump({'days':{today:{'n':10,'m':30000,'mn':10,'p':8,'late':0,'dl':0,'ps':0,
 c,h,_=req(o,'os/?v=retseptid');req(o,'os/',{'csrf':csrf(h),'action':'rc-add','name':'Pepperoni'})
 pid=byname('Pepperoni')[0]
 c,h,_=req(o,'os/?v=retseptid');box=h[h.index('class="mn450-snap'):h.index('</section>',h.index('class="mn450-snap'))] if 'class="mn450-snap' in h else ''
-check('snap box on Retseptid, 0 / 3 best sellers',c==200 and '0 / 3 pildistatud' in box and '<progress max="3" value="0">' in box,box[:300])
+check('snap box on Retseptid, 0 / 3 best sellers',c==200 and '0 / 3 fotoga' in box and '<progress max="3" value="0">' in box,box[:300])
 check('snap: drinks and dips are left out','Pepsi' not in box and 'Dipikaste' not in box)
 check('snap: recipe without photo → rc-photo + back=list','Foto puudub' in box and 'value="rc-photo"' in box and 'name="back" value="list"' in box and 'value="'+pid+'"' in box)
 check('snap: no recipe yet → mn-snap with the name','Retsepti pole' in box and 'value="mn-snap"' in box and 'name="name" value="Hawaii"' in box)
@@ -71,7 +71,7 @@ check('rc-photo back=list: saved, back to the list',c==303 and 'foto=1#mn450' in
 c,l=mreq(o,'os/',[('csrf',csrf(h)),('action','rc-photo'),('r',pid),('back','list')],{'photo':('x.txt',b'nope','text/plain')})
 check('rc-photo back=list: not a picture → foto=0','foto=0' in l,l)
 c,h,_=req(o,'os/?v=retseptid&foto=1')
-check('snap: 2 / 3, saved note, only Margherita left','2 / 3 pildistatud' in h and 'Foto salvestatud' in h and 'name="name" value="Margherita"' in h and 'value="Hawaii"' not in h)
+check('snap: 2 / 3, saved note, only Margherita left','2 / 3 fotoga' in h and 'Foto salvestatud' in h and 'name="name" value="Margherita"' in h and 'value="Hawaii"' not in h)
 c,h,_=req(o,'os/?v=retseptid&foto=0');check('snap: error note','Foto ei salvestunud' in h)
 # example photo counts as «not own»
 c,h,_=req(o,'os/?v=retseptid');req(o,'os/',{'csrf':csrf(h),'action':'rc-add','name':'Margherita'})

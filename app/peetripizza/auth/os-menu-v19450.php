@@ -6,7 +6,7 @@ declare(strict_types=1);
  *    a pizza without a recipe gets one by the same tap («mn-snap»).
  *  3 «Menüü» page in Robinsoni OS: photo, name, «Kirjeldus» or the toppings from the recipe, sizes. Peetri or Pappa look.
  *  4 Print A4 / A3 (os-menu-v19450.css, os-menu-a3-v19450.css).
- *  6 A Juhataja sees the menu of his pizzerias' brands, read only. Only own photos go to the menu (no «Näidis», no empty).
+ *  6 A Juhataja sees the menu of his pizzerias' brands, read only. Only own photos and (v20.5) photos from the website go to the menu (no «Näidis», no empty).
  * Prices are not shown (they are on peetripizza.ee and can differ by pizzeria).
  */
 
@@ -16,9 +16,9 @@ const PP19450_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9
 const PP19450_BRANDS=['peetri'=>['Peetri Pizza','peetri-logo-square-v185.png'],'pappa'=>['Pappa Pizza','pappa-logo-v1848.png']];
 
 function pp19450_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
-function pp19450_low(string $s): string {return mb_strtolower(trim($s),'UTF-8');}
-/** An own photo: not empty and not the example one. */
-function pp19450_own(array $r): bool {return ($r['photo']??'')!==''&&empty($r['demo']);}
+function pp19450_low(string $s): string {return mb_strtolower(trim(preg_replace('/\s+/u',' ',$s)??$s),'UTF-8');}
+/** A photo for the menu: an own one or (v20.5) the one from the website, not the example one. */
+function pp19450_own(array $r): bool {return ($r['photo']??'')!==''&&(empty($r['demo'])||!empty($r['site']));}
 
 /** Recipe id by name (case does not matter), or ''. */
 function pp19450_find(array $all,string $name): string {
@@ -45,8 +45,8 @@ function pp19450_snap_box(array $all,array $sold,string $ok=''): string {
     if(!$sold||!function_exists('pp19360_btn'))return '';
     $t=pp19450_todo($all,$sold);if(!$t['all'])return '';
     $e='pp19450_e';
-    $o='<section class="mn450-snap'.($t['list']?'':' ok').'" id="mn450" aria-label="Pildista neid"><header><div><b>'.($t['list']?'Pildista neid':'Kõik pitsad on pildistatud').'</b>'
-        .'<small>'.$t['done'].' / '.$t['all'].' pildistatud · enim müüdud pitsad</small></div>'
+    $o='<section class="mn450-snap'.($t['list']?'':' ok').'" id="mn450" aria-label="Pildista neid"><header><div><b>'.($t['list']?'Pildista neid':'Kõigil pitsadel on foto').'</b>'
+        .'<small>'.$t['done'].' / '.$t['all'].' fotoga · enim müüdud pitsad</small></div>'
         .'<progress max="'.$t['all'].'" value="'.$t['done'].'">'.$t['done'].' / '.$t['all'].'</progress></header>';
     if($ok==='1')$o.='<p class="mn450-saved" role="status">Foto salvestatud.</p>';
     elseif($ok!=='')$o.='<p class="mn450-saved bad" role="alert">Foto ei salvestunud. Proovi uuesti.</p>';
@@ -101,18 +101,14 @@ function pp19450_menu(array $all,string $brand,array $brands,bool $boss,bool $a3
     $o.='<nav class="mn450-seg" aria-label="Paber"><a href="'.$q($brand,false).'"'.($a3?'':' aria-current="page"').'>A4</a><a href="'.$q($brand,true).'"'.($a3?' aria-current="page"':'').'>A3</a></nav>';
     if($show)$o.='<button type="button" class="mn450-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi '.($a3?'A3':'A4').'</button>';
     $o.='</div>';
-    if($boss&&$wait>0)$o.='<p class="mn450-wait"><b>'.$wait.' '.($wait===1?'pitsa ootab':'pitsat ootavad').' fotot</b> · menüüs on ainult oma fotoga pitsad. <a href="?v=retseptid#mn450">Pildista →</a></p>';
+    if($boss&&$wait>0)$o.='<p class="mn450-wait"><b>'.$wait.' '.($wait===1?'pitsa ootab':'pitsat ootavad').' fotot</b> · menüüs on ainult fotoga pitsad. <a href="?v=retseptid#mn450">Pildista →</a></p>';
     $o.='<div class="mn450-sheet"><header class="mn450-top"><img src="../assets/'.$logo.'" alt="" width="72" height="72"><div><span>'.$e($bName).'</span><h2>Menüü</h2></div></header>';
     if(!$show){
-        $o.='<p class="mn450-empty">'.($boss?'Siin on pitsad, millel on oma foto. Pildista neid lehel <a href="?v=retseptid#mn450">Retseptid</a>.':'Menüü on veel tegemisel.').'</p>';
+        $o.='<p class="mn450-empty">'.($boss?'Siin on pitsad, millel on foto. Pildista neid lehel <a href="?v=retseptid#mn450">Retseptid</a>.':'Menüü on veel tegemisel.').'</p>';
         return $o.'</div></section>';
     }
-    $o.='<ul class="mn450-grid">';
-    foreach($show as $id=>$r){
-        $sz=[];foreach(pp19251_used_sizes($r) as $s)$sz[]=PP19251_SIZES[$s];
-        $line=pp19450_line($r);
-        $o.='<li><figure><img src="?v=rc-img&amp;r='.$e($id).'&amp;h='.$e($r['photo']).'" alt="'.$e($r['name']).'" loading="lazy"></figure>'
-            .'<b>'.$e($r['name']).'</b>'.($line!==''?'<p>'.$e($line).'</p>':'').($sz?'<small>'.$e(implode(' · ',$sz)).'</small>':'').'</li>';
-    }
-    return $o.'</ul></div></section>';
+    // v20.5: what most pizzerias sell is the menu (and the poster); specials of single pizzerias are folded below, not printed
+    $main=$rare=[];foreach($show as $id=>$r){if(pp20500_rare($r,$brand))$rare[$id]=$r;else $main[$id]=$r;}
+    if($main)$o.='<ul class="mn450-grid">'.pp20500_menu_items($main).'</ul>';
+    return $o.pp20500_food($brand).'</div>'.pp20500_rest($brand,$rare).'</section>';
 }

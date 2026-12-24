@@ -17,6 +17,8 @@ mkdir -p "$W"
 rm -f "$(php -r 'echo sys_get_temp_dir();')"/pp-login-*.json
 cp -r "$SRC" "$W/peetripizza"
 mkdir -p "$W/peetripizza/private_data"
+# 20.5: the website pizzas are added on the first visit; the older suites count their own recipes, so they start with that done
+echo '{"v":"20.5.0","seen":[]}' > "$W/peetripizza/private_data/recipes-site-v20500.json"
 # Replace the entire upstream origin inside the copied app. No production host is contacted.
 grep -rl "https://peetripizza.ee" "$W/peetripizza/api" "$W/peetripizza/auth" | xargs -r sed -i 's#https://peetripizza.ee#http://127.0.0.1:8098#g'
 # 19.88: the second public site (Pappa menu and prices)
