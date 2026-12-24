@@ -1,4 +1,4 @@
-import urllib.request,urllib.parse,urllib.error,json,re,os,datetime,sys
+import urllib.request,urllib.parse,urllib.error,json,re,os,datetime,sys,subprocess
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza'
@@ -47,6 +47,10 @@ CS={'X-CSRF-Token':match.group(1)}
 code,payload=req('api/dough-send-v1843.php')
 check('18.44 dough switch defaults OFF',code==200 and payload.get('enabled') is False,(code,payload))
 code,payload=req('api/dough-send-v1843.php','POST',{'action':'switch','on':True},CS)
+check('20.14.0 the kitchen cannot switch dough sending (only Robinsoni OS)',code==403 and payload.get('error')=='only_in_os',(code,payload))
+def dough_switch(on): subprocess.run(['php',A+'/switch-worker.php',WEB+'/auth/official-v1843.php','dough','1' if on else '0'],check=True)
+dough_switch(True)
+code,payload=req('api/dough-send-v1843.php')
 check('18.44 dough switch can be enabled in test copy',code==200 and payload.get('enabled') is True,(code,payload))
 code,payload=req('api/dough.php')
 frozen=[key for key,value in payload['catalog'].items() if value.get('frozen')]
@@ -76,7 +80,8 @@ third=payload['order']['id'] if code==201 else ''
 code,payload=req('api/dough.php','POST',{'action':'status','id':third,'status':'Kinnitatud','expected_revision':0},CS)
 code,payload=req('api/dough-send-v1843.php','POST',{'action':'send','id':third},CS)
 check('18.44 confirmed dough order cannot be sent',code==409 and payload.get('error')=='order_not_sendable',(code,payload))
-code,payload=req('api/dough-send-v1843.php','POST',{'action':'switch','on':False},CS)
+dough_switch(False)
+code,payload=req('api/dough-send-v1843.php')
 check('18.44 dough switch turned OFF after tests',code==200 and payload.get('enabled') is False,(code,payload))
 
 # Bonus API: POST-only QR lookup, invoice state, balance, deduplication and unknown-result protection.

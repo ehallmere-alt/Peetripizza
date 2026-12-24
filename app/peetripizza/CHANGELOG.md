@@ -10,6 +10,18 @@ Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed
 - Pizzeria page: «Täna otsas» and «Tahvlid ja printer» are one line while everything works; any trouble brings both blocks back.
 - New: `auth/os-naita-v201500.php`, `assets/os-naita-v201500.css` (last OS layer), `assets/os-naita-v201500.js`. Test: `tests/api/v201500.py`.
 
+## 20.14.0 — 2026-12-24 (кухня: настоящая история заказов теста, без выключателя и без плашки настройки)
+
+Владелец 24.12: «На кухню добавь реальную историю заказов, убери выключатель (его только в админке)», «И убери эту настройку планшета, раздражает».
+
+- Taigna tellimine → Tellimuste ajalugu: что пиццерия заказала в Peetri Pizza, по дням (`dough-site-days-<id>.json`, до 120 дней). Сайт отдаёт только сегодняшние заказы, поэтому дни есть с момента, когда мы начали их сохранять.
+- Свои записи видны, только пока требуют внимания: ещё можно менять, результат отправки не ясен или сохранены за 7 дней и не отправлены (подпись «Ainult siin, Peetri Pizzale saatmata»). Старые записи не удалены.
+- Кухня сама читает заказы теста с сайта раз в 30 минут (только GET), чтобы день не потерялся.
+- «Eelmine: N» под товаром берётся из настоящих заказов.
+- Выключатель «Saada Peetri Pizzale» с кухни убран, остался в Robinsoni OS → Lülitid; `api/dough-send-v1843.php` больше не принимает `switch`.
+- Плашка «Seadista see töökoht» сама не появляется (на телефоне её не закрывало и «Hiljem»). Настройка рабочего места осталась в Seaded.
+- Новое: `auth/dough-real-v201200.php`. Тест: `tests/api/v201200.py`.
+
 ## 20.13.0 — 2026-12-24 (Robinsoni OS: пакет 11 — короткие отчёты, вопрос кухне одной кнопкой)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites or to the customer.
 - Aruanne → Veel aruandeid: one line per report with its main number, a tap opens it (phone page 10 500 → 2 900 px on the example data).

@@ -21,16 +21,6 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot :is(button.accept,button[data-action]):not(.pp1917-print){min-height:calc(var(--pp-tap) + 6px)!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp154-handover{min-height:calc(var(--pp-tap) + 6px)!important}
 
-/* «Seadista see töökoht» strip: readable text, real buttons */
-html body #shift-invite.shift-strip strong{font-size:15px!important}
-html body #shift-invite.shift-strip button{min-height:var(--pp-tap)!important;padding:0 18px!important;font-size:15px!important;border-radius:12px!important}
-
-@media (max-width:600px){
- html body #shift-invite.shift-strip{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
- html body #shift-invite.shift-strip strong{flex:1 1 100%!important}
- html body #shift-invite.shift-strip button{flex:1 1 0!important}
-}
-
 /* side menu */
 html body #drawer .navitem,html body #drawer a.navitem,html body #drawer button.navitem{min-height:calc(var(--pp-tap) + 4px)!important}
 html body #drawer #closeDrawer{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
