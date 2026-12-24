@@ -8,6 +8,8 @@ declare(strict_types=1);
  * An own photo, own ingredients and a deleted recipe are never touched. private_data/recipes-site-v20500.json remembers what was added.
  */
 const PP20500_COMMON=3; // a product of at least this many pizzerias is on the menu, the rest is folded
+// v20.9 owner 24.12 «Да, только в некоторых точках»: pizzas of single pizzerias that are on the menu anyway, with the pizzerias under them
+const PP20900_ONLY=['peetri|4-juustu pizza'=>[47=>'Kolde Selver',63=>'Telliskivi'],'peetri|caesari pizza'=>[47=>'Kolde Selver',63=>'Telliskivi']];
 
 function pp20500_data(): array {static $d=null;return $d??=require __DIR__.'/os-kodufoto-andmed-v20500.php';}
 function pp20500_url(string $file): string {return '../assets/menuu-v20500/'.rawurlencode($file).'.webp';}
@@ -28,7 +30,9 @@ function pp20500_count(array $r,string $brand): ?int {
     return $k[$brand.'|'.pp19450_low((string)$r['name'])]??null;
 }
 /** A special of one or two pizzerias. */
-function pp20500_rare(array $r,string $brand): bool {return (pp20500_count($r,$brand)??PP20500_COMMON)<PP20500_COMMON;}
+function pp20500_rare(array $r,string $brand): bool {return !pp20900_only($r,$brand)&&(pp20500_count($r,$brand)??PP20500_COMMON)<PP20500_COMMON;}
+/** [our pizzeria id => name] when the pizza is on the menu but sold only there; [] = no such limit. */
+function pp20900_only(array $r,string $brand): array {return PP20900_ONLY[$brand.'|'.pp19450_low((string)$r['name'])]??[];}
 /** Own names first, then the pizzas most pizzerias have; the same count stays in ABC order. */
 function pp20500_sort(array $list,string $brand): array {
     uasort($list,static fn($a,$b)=>(pp20500_count($b,$brand)??999)<=>(pp20500_count($a,$brand)??999));
@@ -84,12 +88,13 @@ function pp20500_nav(array $all,string $brand): string {
 }
 
 /* ---------- Menüü ---------- */
-function pp20500_menu_items(array $list): string {
+function pp20500_menu_items(array $list,string $brand=''): string {
     $e='pp19450_e';$o='';
     foreach($list as $id=>$r){
         $sz=[];foreach(pp19251_used_sizes($r) as $s)$sz[]=PP19251_SIZES[$s];$line=pp19450_line($r);
         $o.='<li><figure><img src="'.pp20500_src((string)$id,$r).'" alt="'.$e($r['name']).'" loading="lazy"></figure>'
-            .'<b>'.$e($r['name']).'</b>'.($line!==''?'<p>'.$e($line).'</p>':'').($sz?'<small>'.$e(implode(' · ',$sz)).'</small>':'').'</li>';
+            .'<b>'.$e($r['name']).'</b>'.($line!==''?'<p>'.$e($line).'</p>':'').($sz?'<small>'.$e(implode(' · ',$sz)).'</small>':'')
+            .(($at=pp20900_only($r,$brand))?'<em class="at209">Ainult: '.$e(implode(', ',$at)).'</em>':'').'</li>';
     }
     return $o;
 }

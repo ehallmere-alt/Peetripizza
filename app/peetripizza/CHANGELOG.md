@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.9.0 — 2026-12-24 (Robinsoni OS: 4-juustu и Caesari в основном меню)
+
+Владелец 24.12: «Да, только в некоторых точках».
+
+- Menüü: 4-juustu Pizza и Caesari Pizza стоят в основном меню и на плакате с подписью «Ainult: Kolde Selver, Telliskivi». Остальные пиццы одной-двух точек по-прежнему в свёртке.
+- Juhataja видит их, только если одна из его точек их продаёт.
+- Список: `PP20900_ONLY` в `auth/os-kodufoto-v20500.php`.
+
 ## 20.6.0 — 2026-12-24 (Robinsoni OS: заглушки в пустых местах)
 Owner 24.12 «Демо данные добавь где пусто», «Заглушки». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - An empty section shows a sample marked «Näidis»: Kampaaniad, Reklaam, Omahind, Arved, Teadaanne, Ülesanded, Juhatajad, Kontaktid, Tainas, Kuidas makstakse, Boonused, Klientide hinded, Lisandid, Kaebused, Koolitus, Partnerid, Pakkumised, Lepingud, Uus pitseeria.

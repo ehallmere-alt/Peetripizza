@@ -73,6 +73,7 @@ check('next list: only new names',by('Americana') and not by('Siciliana') and js
 c,h,_=req(o,'os/?v=menuu');sheet=h[h.index('class="mn450-sheet"'):h.index('class="rest205"')];rest=h[h.index('class="rest205"'):]
 check('Menüü: pizzas, food, drinks',c==200 and not bad(h) and '>Pepperoni</b>' in sheet and '<h3>Pastad</h3>' in sheet and '<h3>Joogid</h3>' in sheet and '>Pepsi</b><small>0,5 l</small>' in sheet)
 check('Menüü: specials and alcohol only in the fold','>Burgizza</b>' in rest and '>Burgizza</b>' not in sheet and '>Heineken</b>' in rest and '>Heineken</b>' not in sheet and '>Saku Originaal</b>' not in sheet)
+check('Menüü: 4-juustu and Caesari on the sheet with their pizzerias',all(re.search('>'+n+' Pizza</b>(?:(?!</li>).)*Ainult: Kolde Selver, Telliskivi',sheet) for n in ['4-juustu','Caesari']) and sheet.count('at209')==2 and 'at209' not in rest and '>Caesari Pizza</b>' not in rest,sheet.count('at209'))
 c,h,_=req(o,'os/?v=menuu&b=pappa');check('Menüü Pappa: own photos and drinks',not bad(h) and h.count('menuu-v20500/pappa-')>30 and h.count('menuu-v20500/peetri-')==1 and '<h3>Joogid</h3>' in h)
 for q in ['frantsiis','esitlus','kampaaniad&osa=omahind']:
     c,h,_=req(o,'os/?v='+q);check('page opens: '+q,c==200 and not bad(h),c)
@@ -85,6 +86,10 @@ check('to confirm: the written ones only',isinstance(n,int) and 3<=n<=6,n)
 c,h,_=req(o,'os/?v=pitseeriad');req(o,'os/',{'csrf':csrf(h),'action':'fr-demo-del','sure':'1'})
 r=by('Margherita','peetri');check('«Eemalda näidised»: Margherita stays without the example grams',len(r)==1 and 'demo' not in r[0][1] and r[0][1].get('site') and [x['i'] for x in r[0][1]['rows']]==['Juust','Kaste'],r)
 c,h,_=req(m,'os/?v=menuu');check('Juhataja sees the menu',c==200 and not bad(h) and '<h3>Joogid</h3>' in h)
+check('Juhataja of Kose: no pizzas of Kolde and Telliskivi','Caesari Pizza' not in h and '4-juustu' not in h)
+req(o,'os/',{'csrf':t,'action':'mgr-add','name':'Jaan','password':'juhataja-jaan-1','mgr_ids':['47']})
+k={};c,h,_=req(k,'os/');req(k,'os/',{'csrf':csrf(h),'action':'owner-login','password':'juhataja-jaan-1'})
+c,h,_=req(k,'os/?v=menuu');check('Juhataja of Kolde: sees them',c==200 and not bad(h) and '>Caesari Pizza</b>' in h and '>4-juustu Pizza</b>' in h)
 x={};c,h,_=req(x,'os/?v=menuu');check('not logged in: no menu','fd205' not in h)
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
