@@ -90,9 +90,10 @@ function pp19450_brands(bool $boss,array $ids): array {
 }
 
 /** Points 3, 4, 6: the menu page. $all = every recipe; $brand from pp19450_brands(); $a3 = A3 poster. */
-function pp19450_menu(array $all,string $brand,array $brands,bool $boss,bool $a3): string {
+function pp19450_menu(array $all,string $brand,array $brands,bool $boss,bool $a3,array $ids=[]): string {
     $e='pp19450_e';[$bName,$logo]=PP19450_BRANDS[$brand];
     $mine=pp20500_sort(pp19251_for_brands($all,[$brand]),$brand);
+    if(!$boss)$mine=array_filter($mine,static fn($r)=>!($at=pp20900_only($r,$brand))||array_intersect(array_keys($at),array_map('intval',$ids))); // v20.9: a Juhataja sees them only when one of his pizzerias sells them
     $show=array_filter($mine,'pp19450_own');$wait=count($mine)-count($show);
     $q=static fn(string $b,bool $big):string=>'?v=menuu&amp;b='.$b.($big?'&amp;paber=a3':'');
     $o=function_exists('pp19280_crumb')?pp19280_crumb():'';
@@ -109,6 +110,6 @@ function pp19450_menu(array $all,string $brand,array $brands,bool $boss,bool $a3
     }
     // v20.5: what most pizzerias sell is the menu (and the poster); specials of single pizzerias are folded below, not printed
     $main=$rare=[];foreach($show as $id=>$r){if(pp20500_rare($r,$brand))$rare[$id]=$r;else $main[$id]=$r;}
-    if($main)$o.='<ul class="mn450-grid">'.pp20500_menu_items($main).'</ul>';
+    if($main)$o.='<ul class="mn450-grid">'.pp20500_menu_items($main,$brand).'</ul>';
     return $o.pp20500_food($brand).'</div>'.pp20500_rest($brand,$rare).'</section>';
 }
