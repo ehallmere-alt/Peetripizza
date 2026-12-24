@@ -29,7 +29,7 @@ if (isset($_GET['probe'])) {
  if ($branch<1 || !$hasSession) { http_response_code(401); echo json_encode(['ok'=>false,'error'=>'branch_session_required']); exit; }
  if (!function_exists('curl_init')) {http_response_code(503);echo json_encode(['ok'=>false,'error'=>'php_curl_unavailable']);exit;}
  session_write_close();
- $url='https://peetripizza.ee/api/'.$paths[$key]['path'];
+ $url=pp19900_site_url(pp19910_session_id()).'/api/'.$paths[$key]['path'];
  $ch=curl_init($url);
  curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>9,
   CURLOPT_HTTPHEADER=>['Accept: application/json','x-session-id: '.$token],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,

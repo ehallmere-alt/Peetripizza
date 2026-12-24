@@ -25,7 +25,7 @@ $id=(int)$loc['id'];
 $name=substr((string)($loc['name']??''),0,100);
 session_write_close();
 $start=microtime(true);
-$h=curl_init('https://peetripizza.ee/api/orders');
+$h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/orders');
 curl_setopt_array($h,[
  CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_MAXREDIRS=>0,
  CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>12,

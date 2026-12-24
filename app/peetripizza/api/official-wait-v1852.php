@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__).'/auth/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v18.52 — Ooteaeg → peetripizza.ee (pizzeria wait time).
  *
@@ -61,7 +62,7 @@ function pp1852_push_wait(int $branch,int $minutes,?string $token): string {
         if (!in_array($minutes,PP1852_WAIT_SITE_VALUES,true)) { pp1852_wait_journal($branch,$minutes,'not_on_site'); return 'not_on_site'; }
         if (!is_string($token) || strlen($token)<12) { pp1852_wait_journal($branch,$minutes,'kitchen_session_required'); return 'no_session'; }
         if (!function_exists('curl_init')) { pp1852_wait_journal($branch,$minutes,'curl_unavailable'); return 'unknown'; }
-        $ch=curl_init('https://peetripizza.ee/api/pizzeria');
+        $ch=curl_init(pp19900_site_url($branch).'/api/pizzeria');
         curl_setopt_array($ch,[
             CURLOPT_RETURNTRANSFER=>true,
             CURLOPT_CUSTOMREQUEST=>'PUT',

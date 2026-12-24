@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /**
  * v19.0 Robinsoni OS «люкс» (owner 14.12 «сделай все супер люкс, эффекты слайды графики, дорого» + «добавим brand book»):
  *  - pp1900_spark(): small line of today's orders for every pizzeria card (Täna).
@@ -118,8 +119,9 @@ function pp1921_pappa_guess(string $name): bool {
 /** v19.4: pizzas only (drinks, dips and desserts left out by the site catalogue + by volume/name), biggest first. */
 function pp1922_pizzas(array $z,int $limit=10): array {
     static $simple=null;
-    if($simple===null){$simple=[];$cat=function_exists('pp1847_json')?(pp1847_json(pp1847_dir().'/site-catalog-v1842.json')??[]):[];
-        foreach((array)($cat['products']??[]) as $n)if(is_string($n))$simple[mb_strtolower(trim($n),'UTF-8')]=true;}
+    if($simple===null){$simple=[];
+        // v19.91: drinks and dips of both sites
+        if(function_exists('pp1847_json'))foreach([1,PP19900_PAPPA_BASE+1] as $s)foreach((array)((pp1847_json(pp19910_catalog_file($s))??[])['products']??[]) as $n)if(is_string($n))$simple[mb_strtolower(trim($n),'UTF-8')]=true;}
     $o=[];
     foreach($z as $n=>$q){$l=mb_strtolower(trim((string)$n),'UTF-8');
         if($l===''||isset($simple[$l])||preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|vesi|mahl|limonaad|kaste|dip|tiramisu|kook|friikart|jook/u',$l))continue;

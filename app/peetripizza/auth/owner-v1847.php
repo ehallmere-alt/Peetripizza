@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v18.46 — Omaniku keskus helpers (owner 05.12: «как следить за пиццериями, добавлять новые»).
  * - Owner password: only a hash, in peetri_owner_auth.php OUTSIDE the web folder (next to peetri_staff_auth.php).
@@ -16,12 +17,14 @@ function pp1848_brand(int $id): string {
     if(isset($b[$id]))return $b[$id]==='pappa'?'pappa':'peetri';
     // v19.4.1 (owner 15.12 «не видно папа пиццерий»): in Robinsoni OS a pizzeria the owner never set gets Pappa from his
     // pappapizza.ee list (pp1941_brand_names). The kitchen never registers names, so it keeps the stored brand only.
-    return isset($GLOBALS['pp1941_pappa_auto'][$id])?'pappa':'peetri';
+    if(isset($GLOBALS['pp1941_pappa_auto'][$id]))return 'pappa';
+    // v19.91: a point of pappapizza.ee is Pappa (red) in the kitchen and in OS until the owner says otherwise
+    return pp19900_site_brand($id)==='pappa'?'pappa':'peetri';
 }
 function pp1941_brand_names(array $names): void {
     if(!function_exists('pp1921_pappa_guess'))return;
     $b=pp1847_overrides()['brands'];$g=[];
-    foreach($names as $id=>$n)if(!isset($b[(int)$id])&&pp1921_pappa_guess((string)$n))$g[(int)$id]=true;
+    foreach($names as $id=>$n)if(!isset($b[(int)$id])&&(pp19900_site_brand((int)$id)==='pappa'||pp1921_pappa_guess((string)$n)))$g[(int)$id]=true;
     $GLOBALS['pp1941_pappa_auto']=$g;
 }
 function pp1847_owner_file(): string {return dirname(__DIR__,3).'/peetri_owner_auth.php';}
@@ -141,23 +144,12 @@ function pp1847_site_rows(): array {
     $old=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
     if(is_array($old)&&time()-(int)($old['at']??0)<300&&is_array($old['rows']??null))return $old;
     $rows=null;
-    if(function_exists('curl_init')){
-        $h=curl_init('https://peetripizza.ee/api/pizzeria-list');
-        curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>6,
-            CURLOPT_HTTPHEADER=>['Accept: application/json'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchenReadOnly/18.46']);
-        $body=curl_exec($h);$code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
-        $j=!$err&&$code===200&&is_string($body)&&strlen($body)<3000000?json_decode($body,true):null;
-        if(is_array($j)){
-            if(isset($j['data'])&&is_array($j['data']))$j=$j['data'];
-            $ints=static fn($v)=>is_array($v)?array_values(array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
-            $rows=[];
-            foreach($j as $r){
-                if(!is_array($r))continue;$id=(int)($r['id']??0);if($id<1)continue;
-                $rows[(string)$id]=['wait'=>isset($r['wait_time_minutes'])?(int)$r['wait_time_minutes']:null,'closed'=>!empty($r['is_temporarily_closed']),
-                    'hours'=>is_array($r['opening_hours']??null)?$r['opening_hours']:[],'phone'=>is_string($r['phone']??null)?mb_substr($r['phone'],0,30,'UTF-8'):'', /* v19.7 */'toppings'=>$ints($r['missingToppingIds']??null),'products'=>$ints($r['missingSimpleProductIds']??null)];
-            }
-        }
-    }
+    $ints=static fn($v)=>is_array($v)?array_values(array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
+    // v19.91: Pappa Pizza rows too (own site, our ids). Peetri decides if the read was good; a silent Pappa site = no row («—»).
+    $peetri=pp19910_list('peetri',6);
+    if($peetri!==null)foreach(array_merge($peetri,pp19910_list('pappa',4)??[]) as $r)
+        $rows[(string)$r['id']]=['wait'=>isset($r['wait_time_minutes'])?(int)$r['wait_time_minutes']:null,'closed'=>!empty($r['is_temporarily_closed']),
+            'hours'=>is_array($r['opening_hours']??null)?$r['opening_hours']:[],'phone'=>is_string($r['phone']??null)?mb_substr($r['phone'],0,30,'UTF-8'):'', /* v19.7 */'toppings'=>$ints($r['missingToppingIds']??null),'products'=>$ints($r['missingSimpleProductIds']??null)];
     if(is_array($rows)&&$rows){
         $new=['at'=>time(),'rows'=>$rows];
         $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';

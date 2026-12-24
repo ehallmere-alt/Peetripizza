@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /* Peetri Pizza v19.58 — owner 19.12 «надо что-то сделать с товарами» → «Го все» (all six):
  * Robinsoni OS → Tooted showed «Klient ei saa praegu tellida» with 60–155 products per pizzeria: everything the public
  * peetripizza.ee/api/pizzeria-list keeps switched off for the pizzeria, also what it never sells and ids without a name.
@@ -43,13 +44,12 @@ function pp19580_since(array $rows,?int $now=null): array {
 }
 
 /** Product / topping names from the catalog the kitchen fills: ['t'=>[id=>name],'p'=>[id=>name]] (unnamed left out). */
-function pp19580_names(): array {
-    static $n=null;if($n!==null)return $n;
-    $f=dirname(__DIR__).'/private_data/site-catalog-v1842.json';
+function pp19580_names(int $id=0): array { // v19.91: names of the pizzeria's own site
+    static $all=[];$f=pp19910_catalog_file($id);if(isset($all[$f]))return $all[$f];
     $c=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$c=is_array($c)?$c:[];
     $n=['t'=>[],'p'=>[]];
-    foreach(['toppings'=>'t','products'=>'p'] as $k=>$pre)foreach((array)($c[$k]??[]) as $id=>$v){$v=is_string($v)?trim($v):'';if((int)$id>0&&$v!==''&&preg_match('/\p{L}/u',$v))$n[$pre][(int)$id]=$v;}
-    return $n;
+    foreach(['toppings'=>'t','products'=>'p'] as $k=>$pre)foreach((array)($c[$k]??[]) as $pid=>$v){$v=is_string($v)?trim($v):'';if((int)$pid>0&&$v!==''&&preg_match('/\p{L}/u',$v))$n[$pre][(int)$pid]=$v;}
+    return $all[$f]=$n;
 }
 
 /** What the kitchen of this pizzeria marked Otsas in the last 7 days (names, from the Tooted tiles). */
@@ -65,7 +65,7 @@ function pp19580_kitchen(int $id,?int $now=null): array {
 
 /** One pizzeria: ['today'=>[names], 'old'=>['toppings'=>[ids],'products'=>[ids]]]. */
 function pp19580_point(int $id,array $since,?int $now=null): array {
-    $now??=time();$N=pp19580_names();$off=pp19360_get($id);
+    $now??=time();$N=pp19580_names($id);$off=pp19360_get($id);
     $not=['t'=>array_flip($off['toppings']),'p'=>array_flip($off['products'])];
     $today=[];$seen=[];$old=['toppings'=>[],'products'=>[]];
     $notNames=[];foreach(['t','p'] as $pre)foreach($not[$pre] as $i=>$_)if(isset($N[$pre][$i]))$notNames[mb_strtolower($N[$pre][$i],'UTF-8')]=true;

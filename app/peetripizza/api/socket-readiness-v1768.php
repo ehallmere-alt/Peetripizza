@@ -64,7 +64,7 @@ if (!function_exists('curl_init')) {
 
 function upstream40(string $endpoint, string $token): array {
     $ch = curl_init(
-        'https://peetripizza.ee/api/'.$endpoint
+        pp19900_site_url(pp19910_session_id()).'/api/'.$endpoint
     );
 
     curl_setopt_array($ch, [
@@ -117,7 +117,7 @@ try {
 
     $officialId = (int)($official['id'] ?? 0);
 
-    if ($officialId !== $branchId) {
+    if ($officialId !== pp19900_site_id($branchId)) {
         reply40(403, [
             'ok' => false,
             'error' => 'branch_mismatch'

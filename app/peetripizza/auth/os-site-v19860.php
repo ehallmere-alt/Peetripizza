@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.86 — «OS saadab ise»: Robinsoni OS sends to peetripizza.ee by itself, without the kitchen tablet
  * (owner 23.12 «Надо еще добавить управление сайтом», «Да все», then «Берем все» for the six).
@@ -56,10 +57,10 @@ function pp19860_dead(int $id): void {
 }
 
 /** One call to peetripizza.ee/api/<path> with the pizzeria's login. [http, json|null, curlErr] */
-function pp19860_call(string $method,string $path,string $token,?array $body=null): array {
+function pp19860_call(int $id,string $method,string $path,string $token,?array $body=null): array {
     if(!function_exists('curl_init'))return [0,null,-1];
     if($token==='')return [401,null,0];
-    $h=curl_init('https://peetripizza.ee/api/'.$path);
+    $h=curl_init(pp19900_site_url($id).'/api/'.$path);
     $hd=['Accept: application/json','X-Session-Id: '.$token];
     $opt=[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>10,
           CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'RobinsoniOS/19.86'];
@@ -89,6 +90,7 @@ function pp19860_forget(int $id): void {
 
 /** Owner: queue «otsas» ($missing=true) or «tagasi» for one topping / product at one pizzeria. */
 function pp19860_otsas_queue(int $id,string $type,int $pid,bool $missing): bool {
+    if(pp19900_site_brand($id)==='pappa')return false; // v19.91: the product list in OS has peetripizza.ee numbers
     if($id<1||!in_array($type,['topping','product'],true)||$pid<1||$pid>99999999)return false;$now=time();
     return pp1970_update($id,static function(array $j)use($type,$pid,$missing,$now){
         $q=array_values(array_filter((array)($j['otsas']??[]),static fn($x)=>is_array($x)&&!(($x['t']??'')===$type&&(int)($x['p']??0)===$pid)));
@@ -101,9 +103,9 @@ function pp19860_otsas(int $id,string $token,string $type,int $pid,bool $missing
     $path=$type==='topping'?'missing-toppings':'missing-simple-products';$field=$type==='topping'?'missingToppingIds':'missingSimpleProductIds';
     $req='PUT /api/'.$path.' '.($missing?'+':'−').$pid;
     if(!pp1843_switches($id)['otsas']){pp19860_journal($id,'otsas',$req,'would_send');return 'off';}
-    [$c,$p]=pp19860_call('GET','pizzeria',$token);
+    [$c,$p]=pp19860_call($id,'GET','pizzeria',$token);
     if($c===401){pp19860_dead($id);pp19860_journal($id,'otsas',$req,'kitchen_session_required',401);return 'no_login';}
-    if($c!==200||!is_array($p)||(int)($p['id']??0)!==$id){pp19860_journal($id,'otsas',$req,'official_action_unavailable',$c?:null);return 'site_unavailable';}
+    if($c!==200||!is_array($p)||(int)($p['id']??0)!==pp19900_site_id($id)){pp19860_journal($id,'otsas',$req,'official_action_unavailable',$c?:null);return 'site_unavailable';}
     $list=pp19860_ints($p[$field]??null);
     $oursF=pp19860_dir().'/site-otsas-'.$id.'.json';$ours=is_file($oursF)?json_decode((string)@file_get_contents($oursF),true):null;$ours=is_array($ours)?$ours:[];
     $key=$type==='topping'?'toppings':'products';$mine=pp19860_ints($ours[$key]??null);
@@ -111,12 +113,12 @@ function pp19860_otsas(int $id,string $token,string $type,int $pid,bool $missing
     $next=$missing?array_values(array_unique([...$list,$pid])):array_values(array_filter($list,static fn($x)=>$x!==$pid));
     $res='unchanged';
     if($next!==$list){
-        [$c2,,$e2]=pp19860_call('PUT',$path,$token,[$field=>$next]);
+        [$c2,,$e2]=pp19860_call($id,'PUT',$path,$token,[$field=>$next]);
         $ok=!$e2&&$c2>=200&&$c2<300;
         pp19860_journal($id,'otsas',$req,$ok?'sent':($c2===401?'kitchen_session_required':($e2?'official_action_unavailable':'rejected')),$c2?:null);
         if($c2===401)pp19860_dead($id);
         if(!$ok)return $c2===401?'no_login':'rejected';
-        [$c3,$p3]=pp19860_call('GET','pizzeria',$token); // a 2xx alone does not prove the site kept it (v19.36)
+        [$c3,$p3]=pp19860_call($id,'GET','pizzeria',$token); // a 2xx alone does not prove the site kept it (v19.36)
         if($c3!==200||!is_array($p3)||in_array($pid,pp19860_ints($p3[$field]??null),true)!==$missing){pp19860_journal($id,'otsas',$req,'not_applied',$c2?:null);return 'site_not_applied';}
         $res='sent';
     }

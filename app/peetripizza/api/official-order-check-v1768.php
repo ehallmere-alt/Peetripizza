@@ -114,7 +114,7 @@ if (!function_exists('curl_init')) {
 function read1768(string $path, string $token): array
 {
     $ch = curl_init(
-        'https://peetripizza.ee/api/'.$path
+        pp19900_site_url(pp19910_session_id()).'/api/'.$path
     );
 
     curl_setopt_array($ch, [
@@ -164,7 +164,7 @@ function read1768(string $path, string $token): array
 try {
     $officialBranch = read1768('pizzeria', $token);
 
-    if ((int)($officialBranch['id'] ?? 0) !== $branchId) {
+    if ((int)($officialBranch['id'] ?? 0) !== pp19900_site_id($branchId)) {
         reply1768(403, [
             'ok' => false,
             'error' => 'branch_mismatch'

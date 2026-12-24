@@ -43,13 +43,13 @@ require_once __DIR__.'/live-normalize-v150.php';
 require_once __DIR__.'/tracking-store.php';
 
 try {
- try { $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$token]); }
+ try { $json=request_json(pp19900_site_url(pp19910_session_id()).'/api/orders',null,['x-session-id: '.$token]); }
  catch(DomainException $e){
   // v18.46: remembered device -> log in to peetripizza.ee again in the background and read once more.
   pp1990_log($id,'site_401');
   $fresh=pp1846_refresh_upstream($token);
   if($fresh===null){pp1990_log($id,empty($GLOBALS['pp1990_gate'])?'site_401_left':'site_401_gate');throw $e;}
-  $json=request_json('https://peetripizza.ee/api/orders',null,['x-session-id: '.$fresh]);
+  $json=request_json(pp19900_site_url(pp19910_session_id()).'/api/orders',null,['x-session-id: '.$fresh]);
   $token=$fresh;
  }
  $list=orders_list($json);

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * v18.83 (owner 13.12 «Добавим это в omaniku keskus»): Robinsoni OS → «Video» = a short 9:16 clip for Facebook/Instagram
  * with the lunch / week offers of the owner's pizzerias. The clip is drawn and recorded in the owner's own browser
@@ -14,21 +15,9 @@ function pp1883_site_contacts(): array {
     $old=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
     if(is_array($old)&&time()-(int)($old['at']??0)<21600&&is_array($old['rows']??null))return $old['rows'];
     $rows=null;
-    if(function_exists('curl_init')){
-        $h=curl_init('https://peetripizza.ee/api/pizzeria-list');
-        curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>6,
-            CURLOPT_HTTPHEADER=>['Accept: application/json'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchenReadOnly/18.83']);
-        $body=curl_exec($h);$code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
-        $j=!$err&&$code===200&&is_string($body)&&strlen($body)<3000000?json_decode($body,true):null;
-        if(is_array($j)){
-            if(isset($j['data'])&&is_array($j['data']))$j=$j['data'];
-            $rows=[];
-            foreach($j as $r){
-                if(!is_array($r))continue;$id=(int)($r['id']??0);if($id<1)continue;
-                $rows[(string)$id]=['address'=>mb_substr(trim((string)($r['address']??'')),0,120),'phone'=>mb_substr(trim((string)($r['phone']??'')),0,30)];
-            }
-        }
-    }
+    $peetri=pp19910_list('peetri',6); // v19.91: both sites, our ids
+    if($peetri!==null)foreach(array_merge($peetri,pp19910_list('pappa',4)??[]) as $r)
+        $rows[(string)$r['id']]=['address'=>mb_substr(trim((string)($r['address']??'')),0,120),'phone'=>mb_substr(trim((string)($r['phone']??'')),0,30)];
     if(is_array($rows)&&$rows){
         $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
         if(@file_put_contents($tmp,json_encode(['at'=>time(),'rows'=>$rows]))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
