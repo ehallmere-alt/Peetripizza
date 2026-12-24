@@ -236,6 +236,13 @@
     i.addEventListener('input', () => { o[key] = i.value; changed(false); });
     return i;
   }
+  const OPEN = {}; // v20.11: which folds the person opened (render() builds the form again)
+  function fold(key, label, sum, open, kids) {
+    const d = el('details', { class: 'fold83 wide' }, [el('summary', {}, [el('span', { text: label }), el('small', { text: sum })])].concat(kids));
+    if (OPEN[key] === undefined ? open : OPEN[key]) d.open = true;
+    d.addEventListener('toggle', () => { OPEN[key] = d.open; });
+    return d;
+  }
   function render() {
     formBox.textContent = '';
     const head = el('select', { id: 'reel83-head' });
@@ -255,18 +262,18 @@
         changed(true);
       });
       card.appendChild(field('Pitseeria', sel, 'wide'));
-      card.appendChild(field('Nimi videos', textIn(o, 'place', 'KOLDE')));
-      card.appendChild(field('Aadress', textIn(o, 'addr', 'Sõle 31, Tallinn')));
-      card.appendChild(field('Telefon', textIn(o, 'phone', '5191 4888')));
+      card.appendChild(fold(idx + 'k', 'Nimi, aadress, telefon', [o.place, o.addr, o.phone].filter(Boolean).join(' · '), false, [
+        field('Nimi videos', textIn(o, 'place', 'KOLDE')), field('Aadress', textIn(o, 'addr', 'Sõle 31, Tallinn')), field('Telefon', textIn(o, 'phone', '5191 4888'))]));
       card.appendChild(field('Päevad ja kellaaeg', textIn(o, 'time', 'E–R 11.00–15.00')));
       card.appendChild(field('Pakkumine (suurelt)', textIn(o, 'title', 'SUUR ÕHUKE'), 'wide'));
       card.appendChild(field('Kirjeldus (kuni 2 rida)', textIn(o, 'desc', 'Kaste, juust ja kaks vabalt valitud lisandit', true), 'wide'));
       const pr = el('div', { class: 'prices83' }, [
-        field('Hind 1', textIn(o, 'p1v', '6,00 €')), field('Märge', textIn(o, 'p1l', 'SÕ'), 'short'),
-        field('Hind 2', textIn(o, 'p2v', '')), field('Märge', textIn(o, 'p2l', 'SP'), 'short')
+        field('Hind 1', textIn(o, 'p1v', '6,00 €')), field('Märge', textIn(o, 'p1l', 'SÕ'), 'short')
       ]);
       card.appendChild(pr);
-      card.appendChild(field('Lisarida', textIn(o, 'note', '+ 0,5 Pepsi kokku 7,00 €'), 'wide'));
+      card.appendChild(fold(idx + 'p', 'Teine hind ja lisarida', [o.p2v, o.note].filter(Boolean).join(' · '), !!(o.p2v || o.note), [el('div', { class: 'prices83' }, [
+        field('Hind 2', textIn(o, 'p2v', '')), field('Märge', textIn(o, 'p2l', 'SP'), 'short')]),
+        field('Lisarida', textIn(o, 'note', '+ 0,5 Pepsi kokku 7,00 €'), 'wide')]));
       // pizza photo
       const pz = el('div', { class: 'pz83', role: 'radiogroup', 'aria-label': 'Pitsa pilt' });
       Object.entries(PIZZAS).concat([['own', 'Oma pilt'], ['', 'Ilma pildita']]).forEach(([k, name]) => {

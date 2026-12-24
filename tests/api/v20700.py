@@ -50,7 +50,7 @@ def page(q):
 bal=lambda h:all(h.count('<'+t)-h.count('</'+t+'>')==0 for t in('section','details','ul','div'))
 c,h=page('?v=tainas');L=h[h.find('dq41l'):h.find('id="tp60"')]
 check('Tainas: only tubs = the number once',c==200 and not bad(h) and '<b class="q">15 vanni</b>' in L and L.count('15 vanni')==1 and 'viimati' in L,L[:400])
-check('Tainas: other dough still named',re.search(r'<b class="q">6</b>',L) and '4 vanni' in L and 'gluteenivaba' in L,L[:900])
+check('Tainas: other dough still named','<b class="q">4 vanni</b>' in L and 'gluteenivaba' in L,L[:900])
 check('Tainas: explanation folded',h.count('<details class="how207"><summary>Kuidas arvutatakse</summary>')==1 and bal(h))
 req(o,'os/',{'csrf':csrf(h),'action':'fr-seed'})
 c,h=page('?v=tooted');R=h[h.find('class="rt207"'):h.find('id="lisandid320"')]

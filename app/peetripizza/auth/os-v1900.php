@@ -124,7 +124,8 @@ function pp1922_pizzas(array $z,int $limit=10): array {
         if(function_exists('pp1847_json'))foreach([1,PP19900_PAPPA_BASE+1] as $s)foreach((array)((pp1847_json(pp19910_catalog_file($s))??[])['products']??[]) as $n)if(is_string($n))$simple[mb_strtolower(trim($n),'UTF-8')]=true;}
     $o=[];
     foreach($z as $n=>$q){$l=mb_strtolower(trim((string)$n),'UTF-8');
-        if($l===''||isset($simple[$l])||preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|vesi|mahl|limonaad|kaste|dip|tiramisu|kook|friikart|jook/u',$l))continue;
+        if($l===''||isset($simple[$l]))continue;
+        if(!(function_exists('pp201100_is_pizza')&&pp201100_is_pizza($l))&&((function_exists('pp201100_not_pizza')&&pp201100_not_pizza($l))||preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|vesi|mahl|limonaad|kaste|dip|tiramisu|kook|friikart|jook/u',$l)))continue;
         $o[(string)$n]=($o[(string)$n]??0)+(int)$q;}
     arsort($o);
     return array_slice($o,0,$limit,true);
