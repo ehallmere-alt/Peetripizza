@@ -67,7 +67,7 @@ function pp19420_pz(int $q,?array $prevZ,string $name): string {
 /** Numbered list of pizzas with bar and ▲▼ (same look as «Populaarsemad pitsad»). */
 function pp19420_pz_list(array $pz,?array $prevZ,int $from=1): string {
     if(!$pz)return '';$mx=max(1,max($pz));$o='<ol class="pop21l pz41l" start="'.$from.'">';$i=$from-1;
-    foreach($pz as $n=>$q){$i++;$o.='<li><span class="n21">'.$i.'</span><span class="nm21">'.pp19420_e($n).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.(int)$q.' tk'.pp19420_pz((int)$q,$prevZ,(string)$n).'</b></li>';}
+    foreach($pz as $n=>$q){$i++;$o.='<li><span class="n21">'.$i.'</span><span class="nm21">'.pp19420_e($n).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.(int)$q.' tk'.(pp19420_pz((int)$q,$prevZ,(string)$n)?:($prevZ!==null?'<span class="pz41 eq11">=</span>':'')).'</b></li>';}
     return $o.'</ol>';
 }
 

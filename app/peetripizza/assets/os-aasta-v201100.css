@@ -1,0 +1,60 @@
+/* Peetri Pizza v20.11 — Robinsoni OS pack 10: last OS layer. See auth/os-aasta-v201100.php. */
+/* 2 dough: long list of other dough only where there is room */
+html body.os93.org67 .dt71 small .f11,html body.os93.org67 .dt71 small .s11{font-style:normal}
+html body.os93.org67 .dt71 small .s11{display:none}
+@media (max-width:760px){
+ html body.os93.org67 .dt71 small .f11{display:none}
+ html body.os93.org67 .dt71 small .s11{display:block;white-space:nowrap}
+ html body.os93.org67 .dt71 td b{white-space:nowrap}
+}
+/* 3 month end */
+html body.os93.org67 .ml11>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html body.os93.org67 .ml11>header>b{font-size:21px;font-weight:800;color:#13241b;font-variant-numeric:tabular-nums}
+html body.os93.org67 .ml11 ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body.os93.org67 .ml11 li span{display:block;font-size:13.5px;color:#56655c}
+html body.os93.org67 .ml11 li b{font-size:17px;font-weight:750;color:#13241b;font-variant-numeric:tabular-nums}
+/* 4 by pizzeria */
+html body.os93.org67 .rk11{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;color:#13241b}
+html body.os93.org67 .rk11 th,html body.os93.org67 .rk11 td{padding:8px 4px;border-top:1px solid #eef2ee;text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
+html body.os93.org67 .rk11 thead th{border-top:0;font-size:12.5px;font-weight:650;color:#56655c}
+html body.os93.org67 .rk11 thead abbr{text-decoration:none}
+html body.os93.org67 .rk11 th:first-child{text-align:left}
+html body.os93.org67 .rk11 tbody th{width:42%;font-weight:650;white-space:nowrap}
+html body.os93.org67 .rk11 tbody th .n{display:inline-block;vertical-align:middle;margin-left:8px;white-space:normal}
+html body.os93.org67 .rk11 tbody th small{display:block;white-space:nowrap;font-size:12.5px;font-weight:500;color:#56655c}
+html body.os93.org67 .rk11 .lo11{color:#8a4b00;font-weight:750}
+html body.os93.org67 .sv11{list-style:none;margin:14px 0 0;padding:0}
+html body.os93.org67 .sv11 li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(60px,1fr) 44px;align-items:center;gap:12px;min-height:38px;border-top:1px solid #eef2ee;font-size:15px;color:#13241b}
+html body.os93.org67 .sv11 .n{display:flex;align-items:center;gap:8px;min-width:0}
+html body.os93.org67 .sv11 svg{width:100%;height:10px;border-radius:5px}
+html body.os93.org67 .sv11 .s-k{fill:#1f7a4f}
+html body.os93.org67 .sv11 .s-d{fill:#2a6fdb}
+html body.os93.org67 .sv11 .s-h{fill:#c9a45c}
+html body.os93.org67 .sv11 b{text-align:right;font-variant-numeric:tabular-nums}
+/* 5 year */
+html body.os93.org67 .yr11 .k11{margin-top:8px}
+html body.os93.org67 .yr11 .mo11 .bar11{width:55%}
+html body.os93.org67 .yr11 .mo11 svg{display:block;width:100%;height:9px}
+/* 6 video */
+.fold83{grid-column:1/-1;border:1px solid #dfe7e1;border-radius:10px;padding:0 12px}
+.fold83>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-size:14.5px;font-weight:700;color:#17643f}
+.fold83>summary small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:#56655c;text-align:right}
+.fold83>.f83,.fold83>.prices83{margin-bottom:12px}
+html body.os93.org67.v-aruanne nav.dl87{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* holidays: the mark stands beside the name, not under it */
+@media (max-width:760px){html body.os93.org67 .ph10 li small{display:inline-block;margin-left:6px}}
+html body.os93.org67 .nw11{white-space:nowrap}
+html body.os93.org67 .pz41.eq11{color:#56655c}
+@media (max-width:760px){
+ html body.os93.org67 .rk11{table-layout:fixed;font-size:14.5px}
+ html body.os93.org67 .rk11 th:first-child{width:42%;padding-left:0!important}
+ html body.os93.org67 .rk11 td,html body.os93.org67 .rk11 thead th{padding-left:0!important;padding-right:0!important}
+ html body.os93.org67 .rk11 tbody th small{font-size:12px}
+ html body.os93.org67 .rk11 thead th{font-size:11.5px}
+}
+@media (max-width:374px){
+ html body.os93.org67 .rk11 th:first-child{width:32%}
+ html body.os93.org67 .rk11 thead th{font-size:10.5px;letter-spacing:-.01em}
+ html body.os93.org67 .rk11 tbody th>:not(.n){display:none}
+ html body.os93.org67 .rk11 tbody th .n{margin-left:0}
+}

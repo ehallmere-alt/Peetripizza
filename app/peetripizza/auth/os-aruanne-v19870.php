@@ -72,6 +72,7 @@ function pp19870_bottom(string $pk,bool $tableOpen,string $excelHref): string {
     return '<nav class="dl87" id="veel87" aria-label="Rohkem">'
         .'<a href="'.$t.'"'.($tableOpen?' aria-current="true"':'').'>'.$ico('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>').'<span>Päevade tabel</span></a>'
         .'<a href="?v=kuu">'.$ico('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>').'<span>Kuu A4</span></a>'
+        .'<a href="?v=aasta">'.$ico('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>').'<span>Aasta A4</span></a>'
         .'<a href="'.$excelHref.'" download>'.$ico('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>').'<span>Excel</span></a>'
         .'</nav>';
 }

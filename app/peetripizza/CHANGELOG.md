@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.11.0 — 2026-12-24 (Robinsoni OS: пакет 10 — верные группы товаров, конец месяца, итоги года)
+Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed; nothing is stored or sent.
+- Fixed: Mirinda and 7 UP were counted as pizzas in Tooted, Retseptid and the lists; the pizza Bolognese was also counted as pasta; «Fantaasia» of Pappa was taken for a Fanta. What is a pizza is now decided by the menu of the website.
+- Tainas: «Kes kui palju tellis» shows tubs instead of tubs + crates + bags in one number; short rows on the phone.
+- Aruanne «See kuu» → «Kuu lõpuks»: the month if the days left are as usual. An estimate, not a goal.
+- Aruanne → Veel aruandeid: taste, service and ordering by pizzeria; courier share by pizzeria.
+- Aasta kokkuvõte (`?v=aasta`): the year on one A4 page; «Peida raha» hides the euros.
+- Päevapakkumise video: name, address, phone, the second price and the extra line are folded.
+- New: `auth/os-aasta-v201100.php`, `assets/os-aasta-v201100.css` (last OS layer). Test: `tests/api/v201100.py`.
+
 ## 20.10.0 — 2026-12-24 (Robinsoni OS: пакет 9 — помощь в решениях и большой экран)
 Owner 24.12 «Продолжаем улучшать». Robinsoni OS only; the kitchen is not changed; nothing is stored or sent.
 - Suur ekraan (`?v=ekraan`): today's numbers for a TV or a projector, live every 20 s; «Peida raha» shows it without euros. Link under Täna on the computer.
