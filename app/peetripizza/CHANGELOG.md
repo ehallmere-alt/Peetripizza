@@ -1,15 +1,5 @@
 # Changelog
 
-## 20.1.0 — 2026-12-24 (Robinsoni OS: пакет 2 — быстрее между точками, отчёты в порядке)
-Same owner request, second pack. Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
-- Pizzeria page: «Teine pitseeria» opens another pizzeria directly. On the phone the facts under the chart have no hole.
-- Aruanne on the computer: Pitseeriad and Populaarsemad pitsad side by side.
-- Kuu aruanne: the usual header (was the old one), tables use the whole width on the phone, the printed report no longer sends one footer line to a second sheet, no «Andmeid pole» block.
-- Tooted: one period for the whole page (Tootegrupid had its own copy of the same switch), no tabs with 0.
-- Koduleht fixed: a pizzeria the site did not tell about was counted as «lahti» and «kõik müügil»; now «seis teadmata».
-- «Valmis 6.01?»: what every pizzeria is missing is said once.
-- New: `auth/os-rida-v20100.php`, `assets/os-rida-v20100.css` (last OS layer). Test: `tests/api/v20100.py`.
-
 ## 20.0.0 — 2026-12-24 (Robinsoni OS: пакет 1 — ровно, короче, без пустых мест)
 Owner 24.12: «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; the kitchen is not changed; nothing is sent to the sites.
 - Täna: a pizzeria is one even line on the computer (orders, ▲▼, yesterday, today in columns) and two short lines on the phone. The chart has even steps on the left (0 50 100, was 63 125 188).

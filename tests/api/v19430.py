@@ -61,8 +61,7 @@ r=html[html.find('id="valmis"'):];r=r[:r.find('</details>')]
 check('(5) block on the hub for the owner','class="rdy430"' in html and ('Valmis 6.01?' in r or 'Valmis alustamiseks?' in r) and '0 / 4 valmis' in r,r[:400])
 li=lambda n:(re.search(r'<li><b>'+n+r'</b>(.*?)</li>',r) or re.search('x','y') or type('',(),{'group':lambda s,i:''})()).group(1)
 k=li('Kose')
-a=r[r.find('class="all201"'):];a=a[:a.find('</p>')] # 20.1: missing in every pizzeria = said once on top, a pizzeria missing nothing else has no row
-check('(5) Kinnitatud is missing everywhere: once on top, Kose (all the rest done) without a row','Kõigil puudu' in a and 'Kinnitatud' in a and 'Juhataja' not in a and k=='' and r.count('Kinnitatud')==1,(a,k))
+check('(5) Kose: Juhataja, Leping, Tahvel yes; Kinnitatud no','✓ Juhataja' in k and '✓ Leping' in k and '✓ Tahvel' in k and '✗ Kinnitatud' in k,k)
 check('(5) Aardla: no tablet, no contract','✗ Tahvel' in li('Aardla') and '✗ Leping' in li('Aardla') and '✗ Juhataja' in li('Aardla'),li('Aardla'))
 check('(5) missing marks link where to fix it','href="?v=fr&amp;s=lepingud&amp;id=uus"' in li('Keila') and 'href="?v=kohad&amp;open=88"' in li('Aardla'),li('Keila'))
 check('(5) no Näidised line without examples','Näidised on veel sees' not in r,r[-300:])

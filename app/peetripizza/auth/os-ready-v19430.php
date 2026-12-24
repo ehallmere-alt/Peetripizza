@@ -59,21 +59,17 @@ function pp19430_ready(array $c): string {
     }
     usort($rows,static fn($a,$b)=>[$a[5],mb_strtolower($nameOf($a[0]),'UTF-8')]<=>[$b[5],mb_strtolower($nameOf($b[0]),'UTF-8')]);
     $n=count($ids);$title=$today<=PP19430_START?'Valmis 6.01?':'Valmis alustamiseks?';
-    $o='<details class="rdy430" id="valmis"'.($ready<$n?' open':'').'><summary><b>'.$e($title).'</b><span class="'.($ready===$n?'ok':'').'">'.$ready.' / '.$n.' valmis</span></summary>';
+    $o='<details class="rdy430" id="valmis"'.($ready<$n?' open':'').'><summary><b>'.$e($title).'</b><span class="'.($ready===$n?'ok':'').'">'.$ready.' / '.$n.' valmis</span></summary><ul>';
     $mark=static function(bool $y,string $txt,string $href) use($e):string{
         return $y?'<em class="y">✓ '.$e($txt).'</em>':'<a class="n" href="'.$e($href).'">✗ '.$e($txt).'</a>';};
-    $all=function_exists('pp20100_common')?pp20100_common($rows):[]; // v20.1 (6): missing everywhere = said once
-    if($all)$o.='<p class="all201"><span>Kõigil puudu:</span>'.(isset($all[1])?'<a href="?v=pitseeriad#juhatajad">Juhataja</a>':'').(isset($all[2])?'<a href="?v=fr&amp;s=lepingud&amp;id=uus">Leping</a>':'').(isset($all[4])?'<a href="?v=brand#kinnitus">Kinnitatud</a>':'').'</p>';
-    if($all)$rows=array_filter($rows,static fn($r)=>!$r[3]||(!isset($all[1])&&!$r[1])||(!isset($all[2])&&!$r[2])||(!isset($all[4])&&!$r[4]));
-    if($rows)$o.='<ul>';
     foreach($rows as [$id,$mgr,$lep,$tab,$ok]){
         $o.='<li><b>'.$e($nameOf($id)).'</b><span class="m">'
-          .(isset($all[1])?'':$mark($mgr,'Juhataja','?v=pitseeriad#juhatajad'))
-          .(isset($all[2])?'':$mark($lep,'Leping','?v=fr&s=lepingud&id=uus'))
+          .$mark($mgr,'Juhataja','?v=pitseeriad#juhatajad')
+          .$mark($lep,'Leping','?v=fr&s=lepingud&id=uus')
           .$mark($tab,'Tahvel','?v=kohad&open='.$id)
-          .(isset($all[4])?'':$mark($ok,'Kinnitatud','?v=brand#kinnitus')).'</span></li>';
+          .$mark($ok,'Kinnitatud','?v=brand#kinnitus').'</span></li>';
     }
-    if($rows)$o.='</ul>';
+    $o.='</ul>';
     if(function_exists('pp19280_has_demo')&&pp19280_has_demo())$o.='<p class="demo">Näidised on veel sees. Enne alustamist vajuta all «Eemalda näidised».</p>';
     return $o.'</details>';
 }
