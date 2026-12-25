@@ -1,3 +1,3 @@
-/* Peetri Pizza 20.21.0 — owner 25.12: when the Wolt courier comes, one calm line on the card (assets/wolt-v1874.js).
+/* Peetri Pizza 20.22.0 — owner 25.12: when the Wolt courier comes, one calm line on the card (assets/wolt-v1874.js).
  * cards-v19660.css hid this line on 20.12; this file, loaded after it, shows it again. Delete this file's <link> = hidden again. */
 html body #ordersPage#ordersPage .pp1874-wolt{display:block!important;margin:8px 0!important;padding:7px 12px!important;border-radius:8px!important;background:#eef6fb!important;color:#0b4f73!important;font-size:16px!important;font-weight:800!important;line-height:1.3!important;letter-spacing:0!important}

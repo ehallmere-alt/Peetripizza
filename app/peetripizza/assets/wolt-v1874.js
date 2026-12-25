@@ -1,7 +1,7 @@
 /* Peetri Pizza 18.74.0 — Wolt Drive time on a courier (kuller) card.
- * 20.21.0, owner 25.12 «Нам нужно чтобы на заказе было видно через сколько будет курьер и его номер»: one line again,
+ * 20.22.0, owner 25.12 «Нам нужно чтобы на заказе было видно через сколько будет курьер и его номер»: one line again,
  * now in minutes: «Kuller umbes 12 min pärast · 16:25», without the word Wolt (owner 20.12 «вольт там лишний»).
- * Hidden 19.66–20.18, shown by courier-v202100.css. Data: o.wolt.pickup from api/live-normalize-v150.php (woltShipmentPromise). It is Wolt's estimate from Võta vastu, not
+ * Hidden 19.66–20.18, shown by courier-v202200.css. Data: o.wolt.pickup from api/live-normalize-v150.php (woltShipmentPromise). It is Wolt's estimate from Võta vastu, not
  * the courier's position, so the text always says «umbes» and never that he is late.
  * No courier phone: peetripizza.ee does not send one and the Wolt Drive API documentation has no such field.
  * Screen only; nothing is sent anywhere. */
@@ -32,7 +32,7 @@
    if(el.textContent!==tx)el.textContent=tx;
   }
  }
- // 20.21: MO → rAF like the other card layers, so a redrawn card gets its line in the same frame (settle-v1873), no jump.
+ // 20.22: MO → rAF like the other card layers, so a redrawn card gets its line in the same frame (settle-v1873), no jump.
  let queued=false;
  function later(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;try{tick()}catch(_){}});}
  function watch(){const root=document.getElementById('ordersPage');if(!root)return;new MutationObserver(later).observe(root,{childList:true,subtree:true});later();}

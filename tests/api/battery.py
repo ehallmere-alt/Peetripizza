@@ -66,7 +66,7 @@ if c==200:
 c,j,_=req('api/live.php','POST',{},headers=CS);check('live.php POST refused (read-only)',c==405,c)
 c,j,_=req('api/live-health.php');check('live-health ok',c==200 and j['state']=='connected',(c,j))
 c,j,_=req('api/order-shape.php');check('order-shape keys only, no values',c==200 and 'Mari' not in json.dumps(j) and '5555' not in json.dumps(j),(c,str(j)[:200]))
-check('order-shape v20.21: courier part has field names only',isinstance(j.get('courier'),list) and all(v in ('olemas','tühi','list') or isinstance(v,dict) for o in j['courier'] for v in o['fields'].values()),j.get('courier'))
+check('order-shape v20.22: courier part has field names only',isinstance(j.get('courier'),list) and all(v in ('olemas','tühi','list') or isinstance(v,dict) for o in j['courier'] for v in o['fields'].values()),j.get('courier'))
 c,j,_=req('api/system-health.php');check('system-health ok',c==200 and j and j.get('ok') is not None,(c,str(j)[:300]));SH=j
 c,j,_=req('api/customer-bridge.php');check('customer-bridge says writes disabled',c==200 and j['can_write'] is False,j)
 # --- writes
