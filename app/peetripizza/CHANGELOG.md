@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.31.0 — 2026-12-25 (кухня: рецепт по нажатию на название пиццы)
+Owner 25.12 picked 25 and 26 of the 36 ideas. The order card looks the same.
+- A tap on the name of a pizza opens its recipe: grams of the ordered size, oven, steps, confirmed allergens, and the changes of this order with their «+ / −». Only when the owner has written grams or steps; without them the tap marks the pizza made, as before. The number, the size chip and the rest of the line always mark it.
+- ☰ → Retseptid: all recipes of the brand as pictures. No search. Gluten-free and whole grain: all written sizes, none is guessed.
+- ☰: Tooted has the same slice of pizza as in Robinsoni OS (item 3).
+- Köögi juhend: the new row in three languages.
+- New: `api/retseptid-v203100.php` (read-only, logged-in kitchen, own brand), `assets/retseptid-v203100.js/.css`. Test: `tests/api/v203100.py`, browser «v20.31».
+
 ## 20.30.0 — 2026-12-25 (Robinsoni OS: вкладка «Menüü», акции, рецепты, графики)
 Owner 25.12 picked from the 36 ideas: pack 1 whole; 8, 10, 11, 12; 14, 15, 17; 19, 21, 22 (7, 13, 20, 23 were already there). Robinsoni OS only; the kitchen screen looks the same; nothing is written to the sites.
 - Menu: Täna · Aruanne · Menüü · Pitseeriad · Seaded. Menüü = Tooted, Retseptid, Kampaaniad, Hinnad. Kaebused and Meelespea open from the bell.

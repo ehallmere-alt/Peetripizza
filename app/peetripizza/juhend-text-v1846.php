@@ -19,7 +19,7 @@ return [
  'undo'=>'<p><b>Siia jäävad kõik üle antud tellimused 31 päeva.</b> Täna on lahti, vanemad päevad kokku volditud.</p><p><b>Vale nupp?</b> All ribal <span class="k">↶ Tagasi</span>, 10 sekundit. Hiljem kaardil <span class="k">↶ Tühista valmis</span>.</p><p>Tšekk uuesti: <span class="k">⎙</span> kaardil.</p>',
  'h_top'=>'Ülemine riba',
  'top'=>[
-  ['<span class="k">☰</span>','Menüü: Tooted, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
+  ['<span class="k">☰</span>','Menüü: Tooted, Retseptid, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
   ['<span class="k">− OOTEAEG +</span>','Kui kaua klient ootab. Puuduta numbrit: vali <b>15–60 min</b> või <b>AUTO</b> (valib ise järjekorra järgi). Kiirel ajal pakub ekraan ise pikemat aega.'],
   ['<span class="minus">Kodulehel KINNI</span>','Pitseeria on saidil kinni, uusi tellimusi ei tule. Võib enne sulgemist minna kinni ise. Avab omanik.'],
   ['<span class="k"><i class="pp19820-dot"></i></span>','Täpp kella kõrval. Roheline = päris tellimused tulevad. Punane = ühendus puudub.'],
@@ -55,6 +55,7 @@ return [
  'h_menu'=>'Menüü ☰',
  'menu'=>[
   ['Tooted','Kui midagi on otsas: puuduta toodet <b>kaks korda</b> → OTSAS. Tagasi: puuduta uuesti. Võib minna ka kodulehele.'],
+  ['Retseptid','Kõik pitsad piltidega: koostis grammides, ahi ja sammud. Kiiremini: puuduta <b>pitsa nime</b> tellimuse kaardil, siis on kohe selle suuruse grammid. Avaneb siis, kui omanik on grammid lisanud.'],
   ['Statistika','Päeva tellimused ja ajad. Õhtul: <b>Prindi päeva kokkuvõte</b>.'],
   ['Taigna tellimine','Ainult <b>E, K, R</b>. Vali kogused → <b>Salvesta tellimus</b> → küsimusele „Saada Peetri Pizzale?” vasta <b>OK</b>. Tellitud on alles siis, kui näed <b>✓ Saadetud</b>. Jahutatud tainas kuni <b>15:05</b>. Ajaloos on päris tellimused päevade kaupa.'],
   ['Boonused QR','Kaamera avaneb ise, näita kliendi QR. <b>+ Lisa lõigud</b>: kontrolli tšekki, vajuta rohelist nuppu, siis <b>Kinnita</b>. 10 lõiku = tasuta suur õhuke pitsa: <b>Kasuta pitsasid</b>.'],
@@ -92,7 +93,7 @@ return [
  'undo'=>'<p><b>Здесь все выданные заказы за 31 день.</b> Сегодня открыто, прошлые дни свёрнуты.</p><p><b>Нажал не ту кнопку?</b> Внизу <span class="k">↶ Tagasi</span>, 10 секунд. Позже на карточке <span class="k">↶ Tühista valmis</span>.</p><p>Чек ещё раз: <span class="k">⎙</span> на карточке.</p>',
  'h_top'=>'Верхняя панель',
  'top'=>[
-  ['<span class="k">☰</span>','Меню: Tooted, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
+  ['<span class="k">☰</span>','Меню: Tooted, Retseptid, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
   ['<span class="k">− OOTEAEG +</span>','Сколько ждёт клиент. Нажми на число: <b>15–60 мин</b> или <b>AUTO</b> (выбирает само по очереди). Когда заказов много, экран сам предложит время больше.'],
   ['<span class="minus">Kodulehel KINNI</span>','Пиццерия на сайте закрыта, новых заказов не будет. Перед закрытием может закрыться само. Открывает владелец.'],
   ['<span class="k"><i class="pp19820-dot"></i></span>','Точка у часов. Зелёная = настоящие заказы приходят. Красная = нет связи.'],
@@ -128,6 +129,7 @@ return [
  'h_menu'=>'Меню ☰',
  'menu'=>[
   ['Tooted','Если что-то кончилось: нажми на продукт <b>два раза</b> → OTSAS. Вернуть: нажми ещё раз. Может уйти и на сайт.'],
+  ['Retseptid','Все пиццы картинками: состав в граммах, печь и шаги. Быстрее: нажми на <b>название пиццы</b> на карточке заказа, сразу видны граммы для этого размера. Откроется, когда владелец внёс граммы.'],
   ['Statistika','Заказы и время за день. Вечером: <b>Prindi päeva kokkuvõte</b> (итог дня).'],
   ['Taigna tellimine','Тесто только <b>пн, ср, пт</b>. Выбери количество → <b>Salvesta tellimus</b> → на вопрос «Saada Peetri Pizzale?» нажми <b>OK</b>. Заказано, только когда видишь <b>✓ Saadetud</b>. Охлаждённое до <b>15:05</b>. В истории настоящие заказы по дням.'],
   ['Boonused QR','Камера открывается сама, покажи QR клиента. <b>+ Lisa lõigud</b>: проверь чек, нажми зелёную кнопку, потом <b>Kinnita</b>. 10 кусков = бесплатная большая тонкая пицца: <b>Kasuta pitsasid</b>.'],
@@ -165,7 +167,7 @@ return [
  'undo'=>'<p><b>All handed-over orders stay here for 31 days.</b> Today is open, older days are folded.</p><p><b>Wrong button?</b> Bottom bar <span class="k">↶ Tagasi</span>, 10 seconds. Later, on the card: <span class="k">↶ Tühista valmis</span>.</p><p>Ticket again: <span class="k">⎙</span> on the card.</p>',
  'h_top'=>'Top bar',
  'top'=>[
-  ['<span class="k">☰</span>','Menu: Tooted, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
+  ['<span class="k">☰</span>','Menu: Tooted, Retseptid, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
   ['<span class="k">− OOTEAEG +</span>','How long the customer waits. Tap the number: <b>15–60 min</b> or <b>AUTO</b> (picks by the queue). When it is busy, the screen offers a longer time.'],
   ['<span class="minus">Kodulehel KINNI</span>','The pizzeria is closed on the site, no new orders. It may close by itself before closing time. The owner opens it.'],
   ['<span class="k"><i class="pp19820-dot"></i></span>','Dot next to the clock. Green = real orders come in. Red = no connection.'],
@@ -201,6 +203,7 @@ return [
  'h_menu'=>'Menu ☰',
  'menu'=>[
   ['Tooted','Something ran out: tap the product <b>twice</b> → OTSAS. Back: tap again. Can also go to the website.'],
+  ['Retseptid','All pizzas with pictures: grams, oven and steps. Faster: tap the <b>name of the pizza</b> on the order card to see the grams for that size. Opens once the owner has written the grams.'],
   ['Statistika','Orders and times of the day. In the evening: <b>Prindi päeva kokkuvõte</b> (day summary).'],
   ['Taigna tellimine','Dough only <b>Mon, Wed, Fri</b>. Pick amounts → <b>Salvesta tellimus</b> → answer <b>OK</b> to “Saada Peetri Pizzale?”. It is ordered only when you see <b>✓ Saadetud</b>. Chilled dough until <b>15:05</b>. The history shows the real orders by day.'],
   ['Boonused QR','The camera opens by itself, show the customer QR. <b>+ Lisa lõigud</b>: check the receipt, tap the green button, then <b>Kinnita</b>. 10 slices = a free large thin pizza: <b>Kasuta pitsasid</b>.'],

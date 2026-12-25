@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+/* Peetri Pizza v20.31 — owner 25.12 picked 25 and 26 of the six packs: the recipes of Robinsoni OS on the kitchen tablet.
+ * GET            → {ok, sizes:[…], list:[{n name, p photo, f 1 = grams or steps are written, r:[[ingredient,[grams per size]]], b oven, s:[steps], a:[[allergen, svg path]]}]}
+ * GET ?pilt=<id> → an uploaded photo of a recipe.
+ * Only the recipes of the brand of this pizzeria. Read-only, no customer data, nothing is sent to peetripizza.ee.
+ * Allergens only when a person confirmed them in the OS (null = not confirmed). */
+require_once dirname(__DIR__).'/auth/bootstrap.php';
+foreach(['owner-v1847','os-recipes-v19250','os-menu-v19450','os-kodufoto-v20500'] as $f)require_once dirname(__DIR__).'/auth/'.$f.'.php';
+pp_require_login();
+header('X-Content-Type-Options: nosniff');
+function pp203100_reply(int $c,array $b): never {http_response_code($c);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store, private');echo json_encode($b,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
+if(($_SERVER['REQUEST_METHOD']??'GET')!=='GET')pp203100_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
+$loc=$_SESSION['pp_pizzeria']??null;$id=is_array($loc)?(int)($loc['id']??0):0;
+if($id<1)pp203100_reply(403,['ok'=>false,'error'=>'pizzeria_required']);
+session_write_close();
+$all=pp19251_for_brands(pp19251_all(),[pp1848_brand($id)==='pappa'?'pappa':'peetri']);
+if(isset($_GET['pilt'])){$k=is_string($_GET['pilt'])?$_GET['pilt']:'';if(!isset($all[$k])){http_response_code(404);exit;}pp19251_send_img($k);}
+$list=[];
+foreach($all as $k=>$r){
+    $al=pp203000_al_fields($r);
+    $list[]=['n'=>$r['name'],'p'=>!empty($r['site'])?substr(pp20500_url($r['site']),3):($r['photo']!==''?'api/retseptid-v203100.php?pilt='.$k.'&h='.rawurlencode($r['photo']):''),
+        'f'=>pp20500_filled($r)?1:0,'r'=>array_map(static fn($x)=>[$x['i'],array_values($x['g'])],$r['rows']),'b'=>$r['bake'],'s'=>$r['steps'],
+        'a'=>empty($al['alok'])?null:array_map(static fn($a)=>PP203000_AL[$a],$al['al'])];
+}
+pp203100_reply(200,['ok'=>true,'sizes'=>PP19251_SIZES,'list'=>$list]);
