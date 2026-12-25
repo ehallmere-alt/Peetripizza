@@ -781,7 +781,7 @@ return [
     'assets/os-dough-v19370.css' => 'd8557ce2a5f5dd86d164673bc4b6ca7d08a6d70271aff844b7178a0fcea44ddb',
     'assets/os-fix-v19430.css' => 'b59b967b830c6b7bb86ef687e4d2597897198e40323e975aa68f94be8ea922ad',
     'assets/os-franchise-v19280.css' => 'd38eabeaa55320e6c3306d0a23515693c8962f21c512298aff20aa4ad5dcdca5',
-    'assets/os-grammid-v203200.css' => '2fc694a8fd1ff544a2dd5d5aa8c9efe1e1555998494054ab9ce6d2c751133d4d',
+    'assets/os-grammid-v203200.css' => '9b05b30c5c539f814a3557f3cac53a377e59abbedcb3a89fae35a07d169941df',
     'assets/os-grammid-v203200.js' => 'e92e8907303ffe27ae78ae30ed5c60822cdb2eedd0c38d173754a3fba120be89',
     'assets/os-head-v19590.css' => 'fb4925a47556ed8fca996e1dc79e0b12defc81bd598c616a53c2b2806676ea27',
     'assets/os-health-v19440.css' => '7185d77aa4837b5fc2240a1abe7d8dda16422db12b092289b7b528a342bf91cc',
