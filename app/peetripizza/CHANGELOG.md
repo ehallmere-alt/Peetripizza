@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.40.0 — 2026-12-25 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Täna: under the sum «Helista ja küsi» lists the pizzerias that are «pole kindel», with the reason and a phone button. The same button on the page of such a pizzeria. Phone = Seaded → Köögi telefon, otherwise the public one of the site. When the site did not answer at all, the list is not shown.
+- Tervis: a problem card shows the problem and the phone; what works is one line «Korras: …».
+- Grammid and Allergeenid were an empty page for a brand without recipes: now they say so.
+- Koduleht and Menüükaart: the chosen button is green, not black; on a narrow phone the four buttons stay in one row.
+- Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
+- Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
+- New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
+
 ## 20.37.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
 Owner 25.12, item 50. Only the page behind the SMS link (`t.php`); kitchen and Robinsoni OS look the same; nothing new is written to the site.
 - Green (Pappa red) page: order number, what is happening, the time in large digits, four steps Kinnitatud → Valmistamisel → Valmis → Käes.

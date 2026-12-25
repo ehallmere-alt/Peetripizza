@@ -1,0 +1,62 @@
+# 20.40: «Helista ja küsi» on Täna, the phone on one pizzeria and in Tervis, a problem card = the problem.
+# Local files only. Run after tests/api/setup.sh.
+import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
+BASE='http://127.0.0.1:8097/peetripizza/'
+A=os.path.dirname(os.path.abspath(__file__))
+WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
+OWNER=A+'/web/d1/peetri_owner_auth.php';LOC=A+'/web/d1/peetri_locations.php'
+class NR(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*a,**k):return None
+op=urllib.request.build_opener(NR)
+res=[]
+def check(name,cond,info=''):
+    res.append(bool(cond));print(('PASS ' if cond else 'FAIL ')+name+('' if cond else '  -> '+str(info)[:500]))
+def req(jar,path,data=None):
+    h={}
+    if jar.get('c'):h['Cookie']=jar['c']
+    body=urllib.parse.urlencode(data,doseq=True).encode() if data is not None else None
+    if body:h['Content-Type']='application/x-www-form-urlencoded'
+    r=urllib.request.Request(BASE+path,data=body,method='POST' if body else 'GET',headers=h)
+    try:resp=op.open(r);code=resp.status;txt=resp.read().decode();hd=resp.headers
+    except urllib.error.HTTPError as e:code=e.code;txt=e.read().decode();hd=e.headers
+    for v in hd.get_all('Set-Cookie') or []:
+        m=re.match(r'(PEETRI_(?:STAFF|OS)=[^;]*)',v)
+        if m:jar['c']=m.group(1)
+    return code,txt,hd
+csrf=lambda html:re.search(r'name="csrf" value="([^"]+)"',html).group(1)
+for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
+open(A+'/mode.txt','w').write('ok')
+subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_export(["hash"=>password_hash("omanik-test-123",PASSWORD_DEFAULT)],true).";");',OWNER],check=True)
+open(LOC,'w').write("<?php return [['id'=>47,'name'=>'Kolde Selver']];")
+
+bad=lambda h:any(w in h for w in ['Fatal','Warning:','Notice:','Deprecated:'])
+txt=lambda h:re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',h)).replace('\u00a0',' ')
+open(LOC,'w').write("<?php return [['id'=>47,'name'=>'Kolde Selver'],['id'=>65,'name'=>'Kose'],['id'=>66,'name'=>'Aardla']];")
+now=int(time.time());today=subprocess.run(['php','-r','echo (new DateTimeImmutable("now",new DateTimeZone("Europe/Tallinn")))->format("Y-m-d");'],capture_output=True,text=True).stdout
+allday=[{'days':[1,2,3,4,5,6,7],'mode':'range','fromHour':0,'toHour':24}]
+row=lambda c:{'wait':20,'closed':c,'hours':allday,'phone':'+372 5555 0047','toppings':[],'products':[]}
+SITE=PD+'/owner-site-v1847.json'
+json.dump({'at':now,'rows':{'47':row(False),'65':row(False),'66':{**row(False),'phone':''}}},open(SITE,'w'))
+for i in (47,65,66):
+    json.dump({'t':{'seen':now-(20 if i==47 else 9000),'mode':'live','live_at':now-(20 if i==47 else 9000),'version':'20.40.0'}},open(PD+'/heartbeat-%d.json'%i,'w'))
+    json.dump({'days':{today:{'n':5,'m':9000,'mn':5,'p':5,'h':{'12':5}}} if i==47 else {}},open(PD+'/analytics-days-%d.json'%i,'w'))
+o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
+page=lambda q:req(o,'os/'+q)[:2]
+PH=PD+'/os-phones-v1970.json'
+call=lambda h:(re.search(r'<details class="call40".*?</details>',h,re.S) or [''])[0]
+c,h=page('?v=punktid');k=call(h)
+check('Täna: only the two we are not sure about',c==200 and not bad(h) and 'Helista ja küsi 2' in txt(k) and 'Kose' in k and 'Aardla' in k and 'Kolde' not in k,txt(k))
+check('phone of the site, no phone said in words','href="tel:+37255550047"' in k and k.count('class="tel40"')==1 and 'telefoni pole' in k,k)
+json.dump({'66':'+372 600 1234'},open(PH,'w'))
+c,h=page('?v=punktid');check('kitchen phone from Seaded wins','href="tel:+3726001234"' in call(h) and 'telefoni pole' not in call(h),call(h))
+c,h=page('?v=koht&id=66');check('one pizzeria not certain: Helista',c==200 and not bad(h) and h.count('class="tel40"')==1)
+c,h=page('?v=koht&id=47');check('one pizzeria open: no button','class="tel40"' not in h)
+c,h=page('?v=tervis');card=(re.search(r'<article class="tv44p warn" id="t65">.*?</article>',h,re.S) or [''])[0]
+check('Tervis: a problem card has no green lines',c==200 and not bad(h) and '<li class="warn">' in card and '<li class="ok">' not in card and 'class="tel40"' in card,txt(card))
+rows={'47':{**row(False),'closed':False}}
+json.dump({'at':now-4000,'rows':rows,'tried':now},open(SITE,'w'))
+c,h=page('?v=punktid');check('silent site: nobody to call',c==200 and not bad(h) and call(h)=='' and '3 pole kindel' in txt(h))
+c,h=page('?v=allergeenid&b=pappa');check('page without recipes says so',c==200 and not bad(h) and ('class="none40"' in h or 'al32' in h))
+for f in [SITE,LOC,OWNER,PH]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
+    if os.path.exists(f):os.remove(f)
+print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
