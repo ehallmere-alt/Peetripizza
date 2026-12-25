@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.36.0 — 2026-12-25 (кухня загружается быстрее: пока только на планшете, который это включил)
+Owner 25.12 picked 77 from «Ещё 36 идей», with a check on one tablet first. The look, the order of the layers and the scripts are not changed.
+- The kitchen page asked for 84 CSS and 63 JS files on every opening. Now the layers can go out as four glued files. `dashboard.php` still lists every layer; `tools/kitchen-bundle.py` glues them and `auth/kitchen-bundle-v20350.php` swaps the tags when the page is sent.
+- Off by default: only a device that opened `dashboard.php?kiire=1` gets it, `?kiire=0` turns it off. For all kitchens: `PP20350_ALL`.
+- A layer that changed without a rebuild, or a missing glued file: that part goes out as separate files, as before. release-check compares the glued files with their sources.
+- Test: `tests/api/v203500.py`, browser «v20.35».
+
 ## 20.34.0 — 2026-12-25 (Robinsoni OS: «Trükised» — меню, буклет, плакат о бонусах, опрос по QR на коробке)
 Owner 25.12 picked 69, 70 and 72 from «Ещё 36 идей». Kampaaniad → Trükised. Kitchen code is not changed; nothing is sent to the sites.
 - (72) Menüü A4 on both sides and Voldik (A4 in three): pizzas with toppings and prices, food and drinks of one pizzeria from the saved copy of its public page, with address, phone and QR. No alcohol on paper. The price is the smallest size, as on the site, and the sheet says so with the date.

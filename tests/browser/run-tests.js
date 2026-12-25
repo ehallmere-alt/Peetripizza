@@ -1799,6 +1799,14 @@ await test('v20.34: Trükised — a sheet is as wide as the phone, A4 keeps its 
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=360&&[...document.querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=56&&getComputedStyle(b).fontWeight==='700')),'question');
  await p.close();
 });
+await test('v20.35: glued kitchen files — the same CSS rules in the same order, the same page parts, no script error',async()=>{
+ const load=async q=>{const c=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
+  await p.goto(BASE+'dashboard.php?kiire='+q,{waitUntil:'load'});await p.waitForTimeout(3000);
+  const r=await p.evaluate(()=>({rules:[...document.styleSheets].filter(s=>s.ownerNode.tagName==='LINK').flatMap(s=>[...s.cssRules].map(x=>x.cssText)).join('\n'),ids:[...document.querySelectorAll('body [id]')].map(e=>e.id).sort().join(' '),files:document.querySelectorAll('link[rel=stylesheet],script[src]').length}));
+  await c.close();return {...r,er};};
+ const a=await load(0),b=await load(1);
+ assert(a.files>130&&b.files<40,'files '+a.files+' '+b.files);assert(a.rules===b.rules,'css rules differ');assert(a.ids===b.ids,'parts differ');assert(!b.er.length,'errors '+b.er);
+});
 await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices the customer has, ×N, half slices, full pizza at 10+, rules when idle, nothing wider than the phone',async()=>{
  for(const vp of [{width:1180,height:700},{width:375,height:812}]){
   const p=await page(browser,{viewport:vp});let bal=2.5;
