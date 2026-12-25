@@ -1,0 +1,103 @@
+/* Peetri Pizza v20.34 — Kampaaniad → Trükised: menu, folded leaflet, bonus poster, stickers (auth/os-trykis-v203400.php).
+   Every size on a sheet is --m × millimetres: --m is 1 mm of the paper, on the screen the sheet is only smaller. */
+html body.os93 .tr34 form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:12px 0 0}
+html body.os93 .tr34 form label{display:grid;gap:4px;flex:1 1 220px;max-width:360px;font-size:14px;color:#56655c}
+html body.os93 .tr34 form select{width:100%;min-height:46px;padding:0 12px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#13241b}
+html body.os93 .tr34 .sec34{min-height:46px;padding:0 18px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#17643f;font:inherit;font-weight:700}
+html body.os93 .seg34{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0;padding:4px;border-radius:14px;background:#eaf0ec;width:fit-content;max-width:100%}
+html body.os93 .seg34 a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:11px;color:#3c4d43;font-size:15px;font-weight:600;text-decoration:none}
+html body.os93 .seg34 a[aria-current]{background:#fff;color:#13241b;box-shadow:0 1px 3px #0f3d2a26}
+html body.os93 .tr34 .hint30{margin:14px 0}
+html body.os93 .pv34{display:grid;gap:18px;justify-items:center;min-width:0}
+/* the sheets */
+.sh34{container-type:inline-size;width:100%;max-width:720px;aspect-ratio:210/297;overflow:hidden;background:#fff;color:#161616;box-shadow:0 2px 14px #0f3d2a24;--a:#00713a;--y:#ffd200;font-family:inherit}
+.sh34.pappa34{--a:#c8102e;--y:#c8102e}
+.sh34.fo34{max-width:1000px;aspect-ratio:297/210;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sh34>*{--m:calc(100cqw/210)}.sh34.fo34>*{--m:calc(100cqw/297)}
+.sh34 *{box-sizing:border-box}
+html body .sh34 :is(h2,h3,p,b,strong,small,ol,li){margin:0;padding:0;border:0;background:none;letter-spacing:0;text-transform:none;color:inherit}
+.sh34 .q34 svg{display:block;width:100%;height:100%}
+html body .mn34 header{display:flex;align-items:center;gap:calc(var(--m)*6);height:calc(var(--m)*32);padding:0 calc(var(--m)*10);background:var(--y)}
+.pappa34.mn34 header{color:#fff}
+.mn34 header img{height:calc(var(--m)*22);width:auto}
+.mn34 header>div{flex:1}
+html body .mn34 header h2{font-size:calc(var(--m)*12);line-height:1;font-weight:900}
+html body .mn34 header p{margin-top:calc(var(--m)*1.5);font-size:calc(var(--m)*5);line-height:1;font-weight:700}
+.mn34 header .q34{flex:none;width:calc(var(--m)*25);height:calc(var(--m)*25)}
+.cs34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--m)*8);height:calc(var(--m)*244.6);padding:calc(var(--m)*5) calc(var(--m)*10) 0}
+html body .c34 h3{display:flex;align-items:center;height:calc(var(--m)*var(--r)*.8);font-size:calc(var(--m)*min(6,var(--r)*.5));line-height:1;font-weight:900;color:var(--a)}
+.p34,.x34{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:calc(var(--m)*2.5);overflow:hidden;border-bottom:calc(var(--m)*.2) solid #dcdcdc}
+.p34{height:calc(var(--m)*var(--r))}.x34{height:calc(var(--m)*var(--r)*.45)}
+.mn34 .p34{grid-template-columns:calc(var(--m)*(var(--r) - 1.2)) minmax(0,1fr) auto}
+.mn34 .p34 img{width:calc(var(--m)*(var(--r) - 1.2));height:calc(var(--m)*(var(--r) - 1.2));object-fit:contain}
+html body .p34 b{display:block;font-size:calc(var(--m)*min(4.2,var(--r)*.34));line-height:1.1;font-weight:800}
+html body .p34 p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:calc(var(--m)*.3);font-size:calc(var(--m)*min(3,var(--r)*.25));line-height:1.16;color:#444}
+html body .p34 p.l34{-webkit-line-clamp:3;font-size:calc(var(--m)*min(2.6,var(--r)*.2));line-height:1.12}
+html body .p34 strong{font-size:calc(var(--m)*min(4.2,var(--r)*.34));line-height:1;font-weight:800;white-space:nowrap;color:var(--a)}
+html body .x34 b{display:block;overflow:hidden;font-size:calc(var(--m)*min(3.6,var(--r)*.3));line-height:1.2;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+html body .x34 strong{font-size:calc(var(--m)*min(3.6,var(--r)*.3));line-height:1.2;font-weight:700;white-space:nowrap}
+.mn34 footer{display:grid;align-content:center;gap:calc(var(--m)*1);height:calc(var(--m)*20);padding:0 calc(var(--m)*10);background:var(--a);color:#fff}
+html body .mn34 footer b{font-size:calc(var(--m)*4.4);line-height:1.1;font-weight:700}
+html body .mn34 footer small{font-size:calc(var(--m)*2.7);line-height:1.2}
+/* the folded one */
+.fp34{padding:calc(var(--m)*9) calc(var(--m)*7) 0;height:calc(var(--m)*210);overflow:hidden}
+.bk34,.cv34{display:flex;flex-direction:column;align-items:center;text-align:center}
+.bk34{border-left:1px dashed transparent;padding-bottom:calc(var(--m)*9)}
+.bk34 img{width:calc(var(--m)*42);height:auto;margin-top:calc(var(--m)*14)}
+html body .bk34 h3{margin-top:calc(var(--m)*10);font-size:calc(var(--m)*7);line-height:1.1;font-weight:900}
+html body .bk34 p{margin-top:calc(var(--m)*2);font-size:calc(var(--m)*4.2);line-height:1.25}
+html body .bk34 .ph34{font-size:calc(var(--m)*7.5);font-weight:900;color:var(--a)}
+.bk34 .q34{width:calc(var(--m)*38);height:calc(var(--m)*38);margin-top:calc(var(--m)*8)}
+html body .bk34>b{font-size:calc(var(--m)*5);line-height:1.2;font-weight:800}
+html body .bk34 small{margin-top:auto;font-size:calc(var(--m)*2.6);line-height:1.3;color:#444}
+.cv34{justify-content:space-between;padding-bottom:calc(var(--m)*16);background:var(--y)}
+.pappa34 .cv34{color:#fff}
+.cv34 .lg34{width:calc(var(--m)*52);height:auto;margin-top:calc(var(--m)*8)}
+.cv34 .pz34{width:calc(var(--m)*84);height:calc(var(--m)*84);object-fit:contain}
+html body .cv34 h2{font-size:calc(var(--m)*20);line-height:1;font-weight:900}
+html body .cv34 p{margin-top:calc(var(--m)*-10);font-size:calc(var(--m)*6);line-height:1.1;font-weight:700}
+/* bonuses: drawn for A4, the small one is the same at half size */
+.bl34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.bo34{display:flex;flex-direction:column;align-items:center;height:calc(var(--m)*297);background:#ffd200;text-align:center;overflow:hidden}
+.sh34>.sm34{--m:calc(100cqw/420);outline:1px dashed #0003;outline-offset:-1px}
+.bo34 .lg34{height:calc(var(--m)*30);width:auto;margin-top:calc(var(--m)*9)}
+html body .bo34 h2{margin-top:calc(var(--m)*5);padding:0 calc(var(--m)*10);font-size:calc(var(--m)*21);line-height:1.02;font-weight:900;text-wrap:balance}
+.bo34 .ten34{width:calc(var(--m)*112);height:calc(var(--m)*112);margin-top:calc(var(--m)*6)}
+html body .bo34 ol{display:grid;gap:calc(var(--m)*2.6);margin-top:calc(var(--m)*6);width:calc(var(--m)*172);counter-reset:s;list-style:none;text-align:left}
+html body .bo34 li{display:grid;grid-template-columns:calc(var(--m)*11) minmax(0,1fr);column-gap:calc(var(--m)*4);font-size:calc(var(--m)*7);line-height:1.2;counter-increment:s;display:block;position:relative;padding-left:calc(var(--m)*15);min-height:calc(var(--m)*11)}
+.bo34 li::before{content:counter(s);position:absolute;left:0;top:calc(var(--m)*-1);display:grid;place-items:center;width:calc(var(--m)*10.5);height:calc(var(--m)*10.5);border-radius:50%;background:#00713a;color:#fff;font-size:calc(var(--m)*6);font-weight:900}
+.bo34 li b{font-weight:900}
+.bo34 footer{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--m)*8);width:100%;margin-top:auto;padding:calc(var(--m)*4) calc(var(--m)*14);background:#00713a;color:#fff;text-align:left}
+html body .bo34 footer p{font-size:calc(var(--m)*6);line-height:1.25;font-weight:700}
+.bo34 footer .q34{flex:none;width:calc(var(--m)*30);height:calc(var(--m)*30)}
+/* stickers: 3 × 8 labels of 70 × 37 mm, half a millimetre is left at the top and bottom */
+.ls34{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center}
+.lb34{display:grid;grid-template-columns:calc(var(--m)*27) minmax(0,1fr);align-items:center;gap:calc(var(--m)*3);height:calc(var(--m)*37);padding:0 calc(var(--m)*4);outline:1px dashed #0002;outline-offset:-1px}
+.lb34 .q34{width:calc(var(--m)*27);height:calc(var(--m)*27)}
+html body .lb34 p{font-size:calc(var(--m)*3.2);line-height:1.25}
+html body .lb34 b{display:block;margin-bottom:calc(var(--m)*1);font-size:calc(var(--m)*5.4);line-height:1.05;font-weight:900;color:var(--a)}
+html body .lb34 small{display:block;margin-top:calc(var(--m)*1.2);font-size:calc(var(--m)*2.5);line-height:1.3;color:#444}
+/* answers */
+html body.os93 .ky34 ul{margin:0;padding:0;list-style:none}
+html body.os93 .ky34 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid #e4ebe6}
+html body.os93 .ky34 .n34{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+html body.os93 .ky34 .n34 span{color:#56655c;font-size:14.5px}
+html body.os93 .ky34 strong{font-size:20px;color:#13241b}
+html body.os93 .ky34 svg{grid-column:1/-1;width:100%;height:10px;border-radius:5px}
+html body.os93 .ky34 li>small{grid-column:1/-1;color:#56655c;font-size:14px}
+.ky34 .v5{fill:#17643f}.ky34 .v4{fill:#5fae83}.ky34 .v3{fill:#d3ddd6}.ky34 .v2{fill:#f0b85a}.ky34 .v1{fill:#c8412b}
+@media(max-width:640px){
+ html body.os93 .seg34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ html body.os93 .tr34 .btn30{width:100%}
+}
+@media print{
+ body.v-trykised{background:#fff!important}
+ body.v-trykised :is(.band,.noprint,.sub67,.tabs,.tabs88,.msg,#pp1861-tip){display:none!important}
+ html body.v-trykised main.in{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ html body.os93.v-trykised .pv34{display:block}
+ .sh34{width:210mm;max-width:none;height:296.8mm;aspect-ratio:auto;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .sh34+.sh34{break-before:page}
+ .sh34.fo34{width:297mm;height:209.8mm;max-width:none;aspect-ratio:auto}
+ .lb34{outline:0}
+}
+.h34-15{--r:7.5}.h34-16{--r:8}.h34-17{--r:8.5}.h34-18{--r:9}.h34-19{--r:9.5}.h34-20{--r:10}.h34-21{--r:10.5}.h34-22{--r:11}.h34-23{--r:11.5}.h34-24{--r:12}.h34-25{--r:12.5}.h34-26{--r:13}.h34-27{--r:13.5}.h34-28{--r:14}.h34-29{--r:14.5}.h34-30{--r:15}.h34-31{--r:15.5}.h34-32{--r:16}.h34-33{--r:16.5}.h34-34{--r:17}

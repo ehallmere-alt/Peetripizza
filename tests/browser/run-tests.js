@@ -1787,6 +1787,18 @@ await test('v20.32: grams of all pizzas in one table — copy from a similar piz
  await p.locator('.alg30 label').nth(1).click();assert(await p.evaluate(()=>document.querySelector('[data-on32]').textContent==='Piim, Kala'&&!document.querySelector('.ok32 input').checked),'a change takes the tick away');
  assert(!er.length,er.join(' | '));await p.close({runBeforeUnload:false});
 });
+await test('v20.34: Trükised — a sheet is as wide as the phone, A4 keeps its shape, rows and long toppings are not cut; the question on the box fits 360 px',async()=>{
+ const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-trykis-v203400.css');
+ const row=t=>'<div class="p34"><i></i><div><b>Macho Pizza</b><p class="'+(t.length>64?'l34':'')+'">'+t+'</p></div><strong>7,20 €</strong></div>';const long='Küüslauk, Kebab, Juust, Peekon, Hakkliha, Salaami, Jalapeno, Šampinjonid, Oliivid, Kaste, Sibul';
+ for(const w of [360,1280])for(const h of [20,34]){await p.setViewportSize({width:w,height:740});
+  await p.setContent('<meta charset="utf-8"><body class="os93"><main class="in"><div class="pv34"><article class="sh34 mn34 peetri34 h34-'+h+'"><header></header><div class="cs34"><div class="c34"><h3>Pitsad</h3>'+row(long)+row('Juust')+'</div></div><footer></footer></article></div></main>');
+  for(const f of ['os-base-a-v19650','os-base-b-v19650','os-brand-v19250','os-trykis-v203400'])await p.addStyleTag({url:BASE+'assets/'+f+'.css'});
+  const r=await p.evaluate(()=>{const s=document.querySelector('.sh34').getBoundingClientRect(),x=document.querySelector('.p34');return {side:document.documentElement.scrollWidth<=innerWidth,ratio:Math.abs(s.width/s.height-210/297)<.01,row:Math.abs(x.getBoundingClientRect().height/s.width*210),cut:[...document.querySelectorAll('.p34 p')].some(e=>e.scrollHeight>e.clientHeight+2),over:x.scrollHeight>x.clientHeight+2}});
+  assert(r.side&&r.ratio&&Math.abs(r.row-h/2)<.3,'sheet '+w+' '+h+' '+JSON.stringify(r));if(h===34)assert(!r.cut&&!r.over,'cut '+w+' '+JSON.stringify(r));}
+ await p.setViewportSize({width:360,height:640});await p.setContent('<meta charset="utf-8"><body><main><h1>Kuidas maitses?</h1><form>'+[5,4,3,2,1].map(n=>'<button type="button"><span>'+'★'.repeat(n)+'</span>Очень вкусно</button>').join('')+'</form></main>');await p.addStyleTag({url:BASE+'assets/kysitlus-v203400.css'});
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=360&&[...document.querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=56&&getComputedStyle(b).fontWeight==='700')),'question');
+ await p.close();
+});
 await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices the customer has, ×N, half slices, full pizza at 10+, rules when idle, nothing wider than the phone',async()=>{
  for(const vp of [{width:1180,height:700},{width:375,height:812}]){
   const p=await page(browser,{viewport:vp});let bal=2.5;

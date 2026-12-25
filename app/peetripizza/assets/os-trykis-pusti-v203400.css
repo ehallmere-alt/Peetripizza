@@ -1,0 +1,4 @@
+/* Peetri Pizza v20.34 — paper of ?v=trykised (menu, poster, stickers). Its own file: the reports of OS print with margins. */
+@media print{
+ @page{size:A4 portrait;margin:0}
+}

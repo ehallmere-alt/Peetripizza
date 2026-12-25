@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.34.0 — 2026-12-25 (Robinsoni OS: «Trükised» — меню, буклет, плакат о бонусах, опрос по QR на коробке)
+Owner 25.12 picked 69, 70 and 72 from «Ещё 36 идей». Kampaaniad → Trükised. Kitchen code is not changed; nothing is sent to the sites.
+- (72) Menüü A4 on both sides and Voldik (A4 in three): pizzas with toppings and prices, food and drinks of one pizzeria from the saved copy of its public page, with address, phone and QR. No alcohol on paper. The price is the smallest size, as on the site, and the sheet says so with the date.
+- (70) Bonus poster A4 and a leaflet for the box (four on a sheet): 10 lõiku = 1 pitsa, three steps, QR. Peetri Pizza only.
+- (69) Kleebis: 24 labels 70 × 37 mm, every pizzeria has its own code → `k.php`: one question, five buttons, three languages. After a bad answer the phone of the pizzeria. Only numbers per day are kept, at most 30 answers in ten minutes and 300 a day per pizzeria. Result under the sticker and as a row in Aruanne.
+- New: `k.php`, `auth/os-trykis-v203400.php`, `assets/os-trykis-v203400.css`, `os-trykis-pusti-…`, `os-trykis-lai-…`, `assets/kysitlus-v203400.css`. Data: `private_data/os-kysitlus-v203400.json`. Test: `tests/api/v203400.py`.
+
 ## 20.33.0 — 2026-12-25 (Robinsoni OS: видно, открыта ли пиццерия на самом деле)
 Owner 25.12 «Надо чтобы было видно реально открыта ли точка». Before, the green dot and «27/27 töötab» only said that OS can read the orders; a pizzeria with «Kodulehel kinni» had a green dot too. Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Täna: under every name one line: «Lahti kuni 22:00» (green), «Kinni · avab 11:00», «Kodulehel kinni» (red), «Tellimusi veel pole» / «Püha, tellimusi veel pole» / «Köögist infot pole» / «Seis teadmata» (amber ring). Above the list the sum: open, closed, not certain.
