@@ -1,0 +1,28 @@
+/* Peetri Pizza v20.18 — Robinsoni OS pack 13: last OS layer. See auth/os-vordlus-v201800.php. */
+/* 2 dough reminder */
+.rm18{display:flex;margin:12px 0 2px}
+html body.os93.org67 .rm18 button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#17643f!important;color:#fff!important;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+/* 3 Aruanne: the four buttons fit the phone */
+@media (max-width:420px){html body.os93.org67 .dl87 a span{font-size:12px;letter-spacing:-.01em;white-space:normal;text-align:center;line-height:1.15}}
+/* 4 photo box */
+html body.os93.org67 .mn450-snap .m13>summary{margin-top:6px}
+html body.os93.org67 .mn450-snap .m13>ul{margin-top:0}
+/* 5 Andmed */
+.ad18{display:none}
+@media (max-width:640px){
+ html body.os93.org67 #andmed .tbl71{display:none}
+ .ad18{display:block;margin:0 0 14px}
+ .ad18 details{border-bottom:1px solid #e4ebe6}
+ .ad18 summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:12px;align-items:center;min-height:48px;padding:6px 0;cursor:pointer;list-style:none}
+ .ad18 summary::-webkit-details-marker{display:none}
+ .ad18 b{font-size:14.5px;line-height:1.3;color:#13241b}
+ .ad18 summary span{font-size:13.5px;line-height:1.3;color:#56655c;text-align:right}
+ .ad18 p{margin:0 0 12px;font-size:14px;line-height:1.45;color:#33443a}
+ .ad18 em{display:block;font-style:normal;color:#56655c}
+}
+/* 6 Tainas on the computer */
+@media (min-width:1100px){
+ html body.os93.org67.v-tainas main.in>section.dq41{grid-column:1/-1}
+ html body.os93.org67.v-tainas ul.dq41l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+ html body.os93.org67.v-tainas ul.dq41l>li:nth-child(2){border-top:0}
+}

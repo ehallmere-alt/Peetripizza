@@ -39,7 +39,7 @@ now=int(time.time())
 PZ={'Margherita':30,'Pepperoni':20,'Peetri':15,'Bolognese':10,'Mafioso':8,'Primavera':5}
 # 47: 30 000 c a day, 65: 10 000 c a day, both in this week and the week before → comparable, Kolde = 75 %
 for pid,m in ((47,30000),(65,10000)):
-    json.dump({'days':{D(i):{'n':10,'m':m,'mn':10,'p':12,'h':{'12':5,'18':5},'z':PZ,'ps':140,'pn':10} for i in range(0,14)}},open(PD+'/analytics-days-%d.json'%pid,'w'))
+    json.dump({'days':{D(i):{'n':10,'m':m,'mn':10,'p':12,'h':({} if i==7 else {'12':5,'18':5}),'z':PZ,'ps':140,'pn':10} for i in range(0,14)}},open(PD+'/analytics-days-%d.json'%pid,'w'))  # v20.18: day 7 has no hours = compared whole at any time of day
 json.dump({'r':{'live-'+'a'*24:{'d':D(2),'at':(now-2*86400)*1000,'n':'1','t':5,'s':4,'p':4},'live-'+'b'*24:{'d':D(9),'at':(now-9*86400)*1000,'n':'2','t':5,'s':5,'p':5}}},open(PD+'/ratings-47.json','w'))
 bad=lambda h:any(w in h for w in ['Fatal','Warning:','Notice:','Deprecated:'])
 o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
