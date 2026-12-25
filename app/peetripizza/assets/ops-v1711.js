@@ -113,7 +113,8 @@
  // LIVE Võta vastu / Valmis: the undo bar replaces the "Kas tellimus on valmis?" question.
  window.addEventListener('click',e=>{
   const b=e.target.closest?.('button[data-kitchen-action="done"]');if(!b||!live())return;
-  const old=window.confirm;window.confirm=()=>true;setTimeout(()=>{window.confirm=old;},0);
+  // 20.16: two presses before the timer ran left «yes to everything» on until reload (no question on Tühista, Otsas …)
+  const old=window.confirm;if(old.pp1711yes)return;const yes=()=>true;yes.pp1711yes=true;window.confirm=yes;setTimeout(()=>{if(window.confirm===yes)window.confirm=old;},0);
  },true);
  let reverting=false;
  window.addEventListener('pp155:status-saved',e=>{

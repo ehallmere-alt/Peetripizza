@@ -103,7 +103,21 @@ foreach($container as $order){
  }
  if(count($products)>=12)break;
 }
-$result=['ok'=>true,'diagnostic'=>'keys_and_counts_only','pizzeria_id'=>(int)$loc['id'],'total_orders'=>count($container),'samples'=>$sample,'products'=>$products];
+// v20.22 owner 25.12 («через сколько будет курьер и его номер»): what the site really sends about the courier after Võta vastu.
+// Up to 5 courier orders: names of courier / Wolt / tracking fields and whether they are filled. Never a value.
+function pp202200_fields(array $a,int $d=0):array{
+ $out=[];foreach($a as $k=>$v){
+  if(!is_string($k)||!preg_match('/^[A-Za-z][A-Za-z0-9_]{0,48}$/D',$k))continue;
+  if($d===0&&!preg_match('/wolt|courier|driver|track|deliver|shipment/i',$k))continue;
+  $out[$k]=is_array($v)&&$v!==[]&&!array_is_list($v)&&$d<3?pp202200_fields($v,$d+1):($v===null||$v===''||$v===[]?'tühi':(is_array($v)?'list':'olemas'));
+  if(count($out)>=30)break;
+ }return $out;
+}
+$courier=[];foreach($container as $order){
+ if(!is_array($order)||!is_string($order['serving']??null)||stripos($order['serving'],'deliver')===false)continue;
+ $courier[]=['status'=>enum_values($order)['status']??'?','fields'=>pp202200_fields($order)];if(count($courier)>=5)break;
+}
+$result=['ok'=>true,'diagnostic'=>'keys_and_counts_only','pizzeria_id'=>(int)$loc['id'],'total_orders'=>count($container),'courier'=>$courier,'samples'=>$sample,'products'=>$products];
 if(($_GET['view']??'')==='html'){
  header('Content-Type: text/html; charset=utf-8');
  $json=htmlspecialchars(json_encode($result,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT|JSON_INVALID_UTF8_SUBSTITUTE),ENT_QUOTES,'UTF-8');

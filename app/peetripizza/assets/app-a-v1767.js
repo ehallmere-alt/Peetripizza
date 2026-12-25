@@ -478,11 +478,23 @@ function overlay(o){
   completed:internal&&effective==='done'&&rec.ready_at?Date.parse(rec.ready_at)||o.completed:o.completed};
 }
 window.PPKitchenStatus={overlay, ready:()=>connected&&writable(), revision:id=>records[id]?.revision||0, get:id=>records[id], pull};
-async function pull(updateView=true){if(busy)return false;busy=true;
- try{const response=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
-  if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();
+// 20.16: every request has a time limit. One hanging answer (Wi-Fi change) kept «busy» forever and stopped LIVE: new orders did not appear.
+async function timed(url,opt,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(url,{...opt,signal:c.signal});const data=await r.json();return {ok:r.ok,status:r.status,data};}
+ catch(e){throw e&&e.name==='AbortError'?new Error('server ei vasta'):e}finally{clearTimeout(t)}}
+// 20.16: a press whose answer was lost may still be saved. It is kept here until the server list tells; if it was saved, the same
+// steps follow as after a normal answer (ticket, peetripizza.ee), see launch-v1833.
+const unsure=new Map();let writes=0;
+function settle(){for(const [id,u] of unsure){unsure.delete(id);const r=records[id];
+ if(r&&r.status===u.next&&Number(r.revision)===u.expected+1&&Date.now()-u.at<300000){
+  window.dispatchEvent(new CustomEvent('pp201600:recovered',{detail:{id,status:u.next,from:u.from,prep_minutes:u.prep}}));
+  window.dispatchEvent(new CustomEvent('pp155:status-saved',{detail:{id,status:u.next}}));}}}
+async function pull(updateView=true){if(busy)return false;busy=true;const w=writes;
+ try{const response=await timed(endpoint,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}},8000);
+  if(!response.ok)throw new Error('HTTP '+response.status);const data=response.data;
+  if(w!==writes)return true; // 20.16: read before a press was saved, answered after it: old news
   if(!data.ok||!data.records||typeof data.records!=='object'||Array.isArray(data.records))throw new Error('Vigane vastus');
-  const before=JSON.stringify(records);records=data.records;connected=true;
+  const before=JSON.stringify(records);records=data.records;connected=true;settle();
   status('● Serveriga ühendatud · töötajate vahel sünkroonis');
   if(updateView&&before!==JSON.stringify(records)&&enabled())window.pp153UpdateKitchenUI?.();
   return true;
@@ -507,11 +519,24 @@ document.addEventListener('click',async e=>{
  const raw=window.pp153RawLiveOrders?.find(o=>o.id===id);
  if(!raw){status('⚠ Tellimust ei leitud',true);tell('Tellimust ei leitud. Oota 10 sekundit ja proovi uuesti.');report('no-order');return;}
  outstanding.add(id);button.disabled=true;button.dataset.pp155Saving='yes';button.textContent='⌛ Salvestan…';
- try{const response=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({id,status:next,official_status:raw.status,expected_revision:records[id]?.revision||0,...(next==='active'&&Number.isInteger(window.PP1737?.take?.(id))?{prep_minutes:window.PP1737.last}:{})})});
-  const data=await response.json();
-  if(!response.ok){if(response.status===409&&data.records){records=data.records;window.pp153UpdateKitchenUI?.();throw new Error('Teine töötaja muutis tellimust. Andmed värskendatud.')}throw new Error(data.error||'HTTP '+response.status);}
-  records=data.records;status('● Salvestatud köögi serverisse · kliendile EI SAADETA');window.pp153UpdateKitchenUI?.();window.dispatchEvent(new CustomEvent('pp155:status-saved',{detail:{id,status:next}}));
- }catch(error){await pull(false);status('⚠ Muudatuse vastus puudub või ebaõnnestus: '+error.message+'. Serveri olek kontrollitud; vajadusel vaata uuesti.',true);tell('EI SALVESTUNUD: '+error.message+'. Proovi uuesti.');report('fail:'+String(error.message||'').slice(0,40));button.disabled=false;}
+ const expected=records[id]?.revision||0,prep=next==='active'&&Number.isInteger(window.PP1737?.take?.(id))?window.PP1737.last:null,from=overlay(raw).status;let tries=0;
+ try{let response;
+  for(let go=0;;go++){
+   try{response=await timed(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({id,status:next,official_status:raw.status,expected_revision:expected,...(prep!==null?{prep_minutes:prep}:{})})},12000);break;}
+   catch(lost){ // no answer: ask the server what it has, then try once more (the revision number makes a second try safe)
+    writes++;tries++;unsure.set(id,{next,expected,prep,from,at:Date.now()});
+    for(let i=0;busy&&i<40;i++)await sleep(100);
+    const known=await pull(false);
+    if(known&&records[id]?.status===next&&Number(records[id].revision)===expected+1)return; // it was saved: settle() did the rest
+    if(go||!known)throw lost;
+   }
+  }
+  const data=response.data;
+  if(!response.ok){if(response.status===409&&data.records){records=data.records;
+   if(tries&&records[id]?.status===next&&Number(records[id].revision)===expected+1){writes++;unsure.set(id,{next,expected,prep,from,at:Date.now()});settle();return;} // the first try was saved after all
+   window.pp153UpdateKitchenUI?.();throw new Error('Teine töötaja muutis tellimust. Andmed värskendatud')}throw new Error(data.error||'HTTP '+response.status);}
+  writes++;unsure.delete(id);records=data.records;status('● Salvestatud köögi serverisse · kliendile EI SAADETA');window.pp153UpdateKitchenUI?.();window.dispatchEvent(new CustomEvent('pp155:status-saved',{detail:{id,status:next}}));
+ }catch(error){await pull(false);status('⚠ Muudatuse vastus puudub või ebaõnnestus: '+error.message+'. Serveri olek kontrollitud; vajadusel vaata uuesti.',true);tell(unsure.has(id)?'Ühendus katkes. Vaata 10 sekundi pärast, kas tellimus liikus edasi.':'EI SALVESTUNUD: '+error.message+'. Proovi uuesti.');report('fail:'+String(error.message||'').slice(0,40));button.disabled=false;}
  finally{outstanding.delete(id);delete button.dataset.pp155Saving;window.pp153UpdateKitchenUI?.();}
 },true);
 window.addEventListener('pp150:live-stopped',()=>{hud.hidden=true});

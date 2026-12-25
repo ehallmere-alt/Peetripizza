@@ -10,6 +10,48 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Kampaaniad: how many days are left or when it starts.
 - New: `assets/os-aus-v202500.css` (last OS layer). Test: `tests/api/v202500.py`.
 
+## 20.24.0 — 2026-12-25 (кухня: через сколько будет курьер Wolt)
+Owner 25.12 «Нам нужно чтобы на заказе было видно через сколько будет курьер и его номер».
+- Courier card (in work and ready, waiting for the courier): one line «Kuller umbes 12 min pärast · 16:25». More than 90 min away: only the time. Not on handed-over orders. Hidden since 19.66, now back in minutes and without «kliendil».
+- The time is Wolt's estimate from Võta vastu (`woltShipmentPromise.pickup`), so it says «umbes»; whether the site refreshes it later is not known.
+- Courier phone: not shown, the site does not send it and the Wolt Drive API documentation has no such field.
+- `api/order-shape.php`: new part `courier`, names of courier / Wolt / tracking fields of up to 5 courier orders and whether they are filled. No values.
+- `assets/courier-v202200.css` (new), `assets/wolt-v1874.js`. Tests: browser v19.66 and v20.22, `tests/api/battery.py`.
+
+## 20.23.0 — 2026-12-25 (Köögi juhend и «Kui midagi ei tööta» по сегодняшней кухне)
+
+Владелец 24.12: «Обновим koogijuhend и что делать если что-то сломалось». Главный экран кухни не изменён, на сайт ничего не уходит. Peetri и Pappa, эстонский, русский, английский.
+
+- Köögi juhend: карточки-примеры как на экране (время, «valmis 19:45», цвет рамки), новые строки: цвет рамки, ⚠ ALLERGIA, Pooleks ½, ↶ Tühista valmis, EI SALVESTUNUD.
+- Тесто: заказано только после «✓ Saadetud», напоминание в 14:00, в истории настоящие заказы. Boonused: настоящие названия кнопок.
+- «Kui midagi ei tööta»: восемь карточек вместо пяти, по словам, которые кухня на самом деле показывает. Раньше страница говорила о «Võta vastu», «Testi heli» и ↻, которых на экране нет, а при «Sessioon aegus» советовала ждать, хотя уже нужен пароль.
+- Pappa: страница помощи красная, со своим логотипом и без «панели Peetri», ссылка со входа Pappa помнит бренд.
+- По кухне 20.22: «Ühendus katkes» (подожди 10 секунд, потом жми) и красные кнопки и рамка нового заказа у Pappa.
+- Телефон: тексты памятки больше не вылезают из рамки. Печать: памятка два листа A4 крупнее, помощь один лист.
+- Новое: `assets/juhend-v20170.css`, `assets/abi-v20170.css`.
+
+## 20.22.0 — 2026-12-25 (кухня: полная проверка, починены нажатия при плохой связи и обрезанные места; Pappa красная)
+
+Владелец 24.12: «на самой кухне тоже надо проверить все и починить». Готовилось как 20.16, поэтому в именах файлов и пометках стоит 20.16.
+
+Нажатия и связь:
+- «Tagasi» после того, как сайт уже принял заказ: Valmis больше не отказывает («EI SALVESTUNUD» навсегда). Сервер и планшет судят по тому, что дальше: наша отметка или сайт (`api/kitchen-status.php`, `launch-v1833.js`).
+- Зависший запрос больше не останавливает LIVE: у запросов статусов и выдачи есть предел времени (8–12 с), новые заказы показываются.
+- Ответ потерялся, но сервер сохранил: планшет сверяется с сервером и сам доделывает чек и отправку на сайт (событие `pp201600:recovered`). Раньше чек не печатался, на сайт ничего не уходило.
+- «Üle antud» сразу после Valmis: на сайт уходит по очереди, а не одновременно.
+- «Üle antud» с сайта (`handed-site-v1876.js`) при сбое повторяется, а не ждёт перезагрузки.
+- Подмена `window.confirm` при Valmis не снималась (ops-v1711 и ops-v1747 мешали друг другу): вопросы на других кнопках больше не пропадают.
+
+Вид (дизайн не менялся), `kitchen-v20160.css`:
+- «✓ Üle antud» рядом с «Ootab 15 min» не обрезается, при нехватке места кнопка на своей строке.
+- «JUUST PEHME MOZZARELLA» не рвётся посреди слова.
+- «KÖÖGI OLEK · EI JÕUA KLIENDINI» читается (буквы лежали друг на друге).
+- Готовая карточка пишет «Pooleks» с ½, а не «Half and half».
+- «pähkel» узнаётся как аллергия (карточка и чек).
+- Pappa: кнопки, рамка нового заказа, графики, Seaded, тесто и Boonused красные (`brand-pappa-v20160.css`). Зелёные остались «+ добавка» и точка связи.
+
+Тесты: `tests/api/v201600.py`, браузерные v20.16a–e.
+
 ## 20.21.0 — 2026-12-25 (Robinsoni OS: пакет 14 — короче и ровнее, напоминание перед праздником)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Tervis: a pizzeria where everything works is one row, details and Proovitšekk open by a tap; a problem stays a full card on top.
