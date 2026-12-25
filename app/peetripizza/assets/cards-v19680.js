@@ -10,7 +10,7 @@
  'use strict';
  if(window.PP19680)return;
  const HALF_NAME=/^\s*half\s*(and|&|n)\s*half\s*$/i;
- const ALLERGY=/(allerg\p{L}*|аллерг\p{L}*|pähkl\p{L}*|maapähkl\p{L}*|орех\p{L}*|арахис\p{L}*|laktoos\p{L}*|lactose\p{L}*|piimavaba\p{L}*|munavaba\p{L}*|peanut\p{L}*|\bnut\p{L}*)/giu;
+ const ALLERGY=/(allerg\p{L}*|аллерг\p{L}*|pähke?l\p{L}*|maapähke?l\p{L}*|орех\p{L}*|арахис\p{L}*|laktoos\p{L}*|lactose\p{L}*|piimavaba\p{L}*|munavaba\p{L}*|peanut\p{L}*|\bnut\p{L}*)/giu;
  const JUST_ALLERGY=/^(allerg|аллерг)/i;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -53,6 +53,8 @@
    try{allergy(c)}catch(_){}
    try{tall(c)}catch(_){}
   }
+  // 20.16: ready cards (waiting for the customer) say «Pooleks» with the same ½ lines too
+  for(const c of document.querySelectorAll('#ordersPage #pp1711-pickup .pp1711-copy'))try{halves(c)}catch(_){}
  }
  let queued=false;
  function later(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;run();});}

@@ -67,14 +67,17 @@
  }
 
  /* ---------- 6. dry run to peetripizza.ee (nothing is sent) ---------- */
+ const tail=new Map();
  function dryRun(id,action,wait){
   const raw=rawOrder(id),d=details(id);
   const number=String((d&&d.number)||(raw&&raw.number)||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
   const body={id,action,number};
   if(action==='confirm'&&Number.isInteger(wait)&&wait>=5&&wait<=180)body.waitTime=wait;
   // Quiet: the kitchen never waits for this and never sees an error from it.
-  setTimeout(()=>{
-   try{fetch('api/official-status-gateway-v1768.php',{method:'POST',credentials:'same-origin',cache:'no-store',
+  // 20.16: one order — one request at a time. «Üle antud» right after «Valmis» reached the site before «ready» did, was refused
+  // without a word and the order stayed «ready» there.
+  const go=(tail.get(id)||Promise.resolve()).then(()=>new Promise(r=>setTimeout(r,400))).then(()=>{
+   try{return fetch('api/official-status-gateway-v1768.php',{method:'POST',credentials:'same-origin',cache:'no-store',
     headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)})
      // v18.53: when "Tellimused saidile" is ON, tell the kitchen if the site did NOT get it (never when OFF).
      .then(r=>r.json()).then(j=>{
@@ -86,13 +89,22 @@
       else if(j.error==='status_conflict')return;
       else say('Peetri saidile ei läinud'+n+'. Tee see Peetri paneelis.');
      }).catch(()=>{});}catch(_){}
-  },400);
+  });
+  const step=Promise.race([go,new Promise(r=>setTimeout(r,25000))]); // a hanging answer does not hold the next press forever
+  tail.set(id,step);step.then(()=>{if(tail.get(id)===step)tail.delete(id);});
  }
 
  /* ---------- fetch hook: api/kitchen-status.php ---------- */
  const isPickupUrl=u=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/\/api\/pickup\.php$/.test(x.pathname)}catch(_){return false}};
  const isStatusUrl=u=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/\/api\/kitchen-status\.php$/.test(x.pathname)}catch(_){return false}};
+ const RANK={new:0,active:1,done:2};
  const nativeFetch=window.fetch;
+ // 20.16: the answer was lost on the way but the server has the press (live-status-v155, pickup-v155): the same steps as after a normal answer
+ window.addEventListener('pp201600:recovered',e=>{const d=e.detail||{};if(!ID.test(d.id||''))return;
+  if(d.from==='new'&&d.status==='active'){printOnAccept(d.id);dryRun(d.id,'confirm',Number.isInteger(d.prep_minutes)?d.prep_minutes:null);}
+  else if(d.from==='active'&&d.status==='done')dryRun(d.id,'ready',null);
+  else if(d.status==='handed')dryRun(d.id,'complete',null);
+ });
  if(typeof nativeFetch==='function'){
   window.fetch=function(input,init){
    const p=nativeFetch.apply(this,arguments);
@@ -102,7 +114,9 @@
      const method=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
      let body=null;
      if(method==='POST'&&init&&typeof init.body==='string'){try{body=JSON.parse(init.body)}catch(_){body=null}}
-     const prev=body&&ID.test(body.id||'')?(known.get(body.id)||body.official_status||''):'';
+     // 20.16: after «Tagasi» our record is «new» while the site keeps the order accepted; the further one is what the card shows
+     const k=body&&ID.test(body.id||'')?known.get(body.id)||'':'',off=String(body&&body.official_status||'');
+     const prev=body&&ID.test(body.id||'')?(k&&!((RANK[off]||0)>(RANK[k]||0))?k:off):'';
      p.then(r=>r.clone().json().then(j=>{
       if(!r.ok||!j||!j.ok)return;
       if(j.records)remember(j.records);

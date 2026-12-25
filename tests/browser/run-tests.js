@@ -1749,6 +1749,7 @@ await test('v20.22: courier card says in how many minutes the Wolt courier comes
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:list,updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1200);
  await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
+ await p.waitForFunction(()=>document.querySelectorAll('#activeOrders .pp1874-wolt').length===3,null,{timeout:15000});
  if(vp.width<600){await p.click('[data-pp109-tab="active"]');await p.waitForTimeout(500);}
  const r=await p.evaluate(()=>[...document.querySelectorAll('#activeOrders .ordercard[data-order-id]')].map(c=>{const e=c.querySelectorAll('.pp1874-wolt'),b=e[0]&&e[0].getBoundingClientRect(),q=c.getBoundingClientRect();
   return {id:parseInt(c.dataset.orderId.slice(5),16),n:e.length,t:e[0]?e[0].textContent.replace(/\u00a0/g,' '):'',in:!e[0]||(b.height>0&&b.left>=q.left&&b.right<=q.right)}}));
@@ -2063,6 +2064,63 @@ await test('v20.14.0: dough page shows the real Peetri orders, no sending switch
  await p.evaluate(()=>{const a=document.querySelector('#drawer a[href*="dough.php"]');a&&a.click()});await p.waitForTimeout(1500);
  assert(!await p.isVisible('#shift-invite'),'setup strip above the dough page');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+// 20.16.0 owner 24.12 «на самой кухне тоже надо проверить все и починить»: presses must survive a bad connection.
+const kitchen2016=async(orders,o={})=>{const p=await page(browser,{viewport:o.vp||{width:1524,height:900}});
+ p.orders=orders;p.gw=[];p.done=[];p.dialogs=[];p.claims=0;p.gwDelay=0;p.on('dialog',d=>{p.dialogs.push(d.message());d.accept()});
+ p.on('request',r=>{if(/print-log/.test(r.url())&&r.method()==='POST')p.claims++});
+ await p.route('**/api/live.php*',r=>r.fulfill({json:{ok:true,orders:p.orders,updated_at:Math.floor(Date.now()/1000)}}));
+ await p.route('**/official-status-gateway-v1768.php*',async r=>{const a=r.request().postDataJSON().action;p.gw.push(a);await new Promise(z=>setTimeout(z,p.gwDelay));p.done.push(a);await r.fulfill({json:{ok:true,site_sending:true}}).catch(()=>{})});
+ await p.goto(url);await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
+ await p.waitForFunction(n=>typeof shownOrders==='function'&&shownOrders().filter(x=>/^live-/.test(x.id)).length>=n,orders.length,{timeout:15000});await p.waitForTimeout(1500);
+ p.press=(i,a)=>p.evaluate(([id,a])=>{document.querySelector(`#ordersPage button[data-kitchen-action="${a}"][data-id="${id}"]`).click();if(a==='active')document.querySelector('#pp1737-sheet [data-min="20"]')?.click()},[liveOrder(i,'new').id,a]);
+ p.eff=i=>p.evaluate(id=>shownOrders().find(x=>x.id===id)?.status,liveOrder(i,'new').id);
+ p.is=(i,s)=>p.waitForFunction(([id,s])=>shownOrders().find(x=>x.id===id)?.status===s,[liveOrder(i,'new').id,s],{timeout:9000});
+ p.until=async(f,m)=>{for(let i=0;i<60;i++){if(f())return;await p.waitForTimeout(150)}throw new Error(m+': '+JSON.stringify({gw:p.gw,done:p.done,dialogs:p.dialogs,claims:p.claims}))};
+ return p;};
+await test('v20.16a: «Tagasi» after the site already accepted — Valmis still works and goes to the site',async()=>{
+ const p=await kitchen2016([liveOrder(1,'new')]);
+ await p.press(1,'active');await p.is(1,'active');await p.click('#pp1711-undo-btn');await p.is(1,'new');
+ p.orders=[liveOrder(1,'active')];await p.evaluate(()=>refreshLive());await p.is(1,'active');
+ await p.press(1,'done');await p.is(1,'done');await p.until(()=>p.gw.includes('ready'),'ready not sent');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v20.16b: lost answer — Võta vastu prints and goes to the site once, Üle antud is not reported as failed',async()=>{
+ const p=await kitchen2016([liveOrder(1,'new'),{...liveOrder(2,'done'),completed:Date.now()-60000}]);
+ await p.evaluate(()=>localStorage.setItem('pp1833-accept-print:99','1'));
+ for(const u of ['kitchen-status','pickup']){let k=0;await p.route('**/api/'+u+'.php*',async r=>{if(r.request().method()==='POST'&&k++===0){await r.fetch();return r.abort('connectionreset')}return r.continue()});}
+ await p.press(1,'active');await p.is(1,'active');await p.until(()=>p.gw.includes('confirm')&&p.claims>0,'accept lost');await p.waitForTimeout(800);
+ assert(p.claims===1&&p.gw.filter(x=>x==='confirm').length===1,'not once: '+p.claims+' '+p.gw);
+ assert(!await p.evaluate(()=>/EI SALVESTUNUD/.test(document.getElementById('pp18463-msg')?.hidden===false?document.getElementById('pp18463-msg').textContent:'')),'says not saved');
+ await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());await p.until(()=>p.gw.includes('complete'),'complete lost');
+ assert(!p.dialogs.length,'alert: '+p.dialogs);await p.ctx.close();
+});
+await test('v20.16c: a hanging status request does not stop LIVE, new orders still appear',async()=>{
+ const p=await kitchen2016([liveOrder(1,'new')]);
+ await p.route('**/api/kitchen-status.php*',r=>r.request().method()==='GET'?undefined:r.continue());
+ await p.waitForTimeout(6000);p.orders=[liveOrder(1,'new'),liveOrder(2,'new')];
+ await p.waitForFunction(()=>shownOrders().filter(x=>/^live-/.test(x.id)).length===2,null,{timeout:25000});await p.ctx.close();
+});
+await test('v20.16d: Valmis then Üle antud at once — the site gets them one after the other; window.confirm comes back after two quick presses',async()=>{
+ const p=await kitchen2016([liveOrder(1,'active'),liveOrder(2,'active'),liveOrder(3,'active')]);p.gwDelay=2000;
+ await p.press(1,'done');await p.waitForSelector('#pp1711-pickup .pp154-handover',{state:'attached',timeout:8000});await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());
+ await p.until(()=>p.gw.includes('complete'),'complete not sent');assert(p.done[0]==='ready','complete left before ready was answered');
+ const back=await p.evaluate(()=>{const c=window.confirm,b=[...document.querySelectorAll('#activeOrders button[data-kitchen-action="done"]')];b[0].click();b[1].click();return new Promise(r=>setTimeout(()=>r([b.length,window.confirm===c]),400))});
+ assert(back[0]===2&&back[1],'confirm stays replaced '+back);await p.ctx.close();
+});
+await test('v20.16e: nothing cut on the cards — Üle antud beside «Ootab», long swap, Pooleks on a ready card, pähkel in the allergy strip; Pappa buttons are red',async()=>{
+ const o=[{...liveOrder(1,'new'),note:'Allergia: pähkel',items:[['Peetri Pepperone (large) — Põhi: thin; Juust: Pehme mozzarella',1]]},
+  {...liveOrder(5,'active'),items:[['Margherita (large) — Põhi: thin',1]]},
+  {...liveOrder(2,'done'),completed:Date.now()-900000,items:[['Half and half (large) — Põhi: thin; ½: Margherita; ½: Pepperoni',1]]},{...liveOrder(3,'active'),items:[['Margherita (large) — Põhi: thin',1]]}];
+ for(const vp of [{width:1524,height:900},{width:1024,height:768}]){await resetServer();const p=await kitchen2016(o,{vp});
+  await p.addStyleTag({content:'.ordercard,.pp112-done-card{content-visibility:visible!important}'});await p.waitForTimeout(400);
+  const r=await p.evaluate(()=>{const c=document.querySelector('#pp1711-pickup .pp1711-copy'),h=c.querySelector('.pp154-handover'),q=h.getBoundingClientRect(),n=document.querySelector('#newOrders .pp177-name[data-pp19780-swap]');
+   return {cut:h.scrollWidth>h.clientWidth+1||q.right>c.getBoundingClientRect().right-4,wait:/Ootab/.test(c.innerText),half:/Pooleks/.test(c.innerText)&&!/half and half/i.test(c.innerText),swap:n.dataset.pp19780Swap,strip:document.querySelector('#newOrders .ordercard').innerText.slice(0,60),wide:document.documentElement.scrollWidth-innerWidth,green:getComputedStyle(document.querySelector('#activeOrders .pp1741-done')).backgroundColor};});
+  assert(!r.cut&&r.wait&&r.half&&r.wide<=0,JSON.stringify(r));assert(/PEHME MOZZARELLA/.test(r.swap),'swap may not wrap: '+r.swap);assert(/PÄHKEL/i.test(r.strip),'strip: '+r.strip);
+  assert(r.green==='rgb(24, 112, 74)','Peetri button colour changed: '+r.green);
+  await p.evaluate(()=>{document.documentElement.classList.add('pp-brand-pappa');const l=document.createElement('link');l.rel='stylesheet';l.href='assets/brand-pappa-v20160.css';document.body.append(l);});await p.waitForTimeout(700);
+  const red=await p.evaluate(()=>['#newOrders .pp1741-start','#activeOrders .pp1741-done','#pp1711-pickup .pp154-handover'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor));
+  assert(red.every(x=>x==='rgb(179, 18, 42)'),'Pappa buttons: '+red);assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
 });
 await test('v20.15: Esitlus as slides — arrows, buttons, tap and Esc; numbers on the first slide; the page stays as it was; nothing wider than the screen',async()=>{
  for(const [w,h] of [[390,740],[1440,810]]){const p=await browser.newPage({viewport:{width:w,height:h}});await p.goto(BASE+'assets/os-naita-v201500.css');
