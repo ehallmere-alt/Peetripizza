@@ -8,6 +8,16 @@ Owner 25.12 «Нам нужно чтобы на заказе было видно
 - `api/order-shape.php`: new part `courier`, names of courier / Wolt / tracking fields of up to 5 courier orders and whether they are filled. No values.
 - `assets/courier-v202200.css` (new), `assets/wolt-v1874.js`. Tests: browser v19.66 and v20.22, `tests/api/battery.py`.
 
+## 20.21.0 — 2026-12-25 (Robinsoni OS: пакет 14 — короче и ровнее, напоминание перед праздником)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Tervis: a pizzeria where everything works is one row, details and Proovitšekk open by a tap; a problem stays a full card on top.
+- Kuu aruanne on the phone: the days by weeks (a tap opens the days). Paper and computer keep the full table.
+- Pitseeriad → Pühad: before a holiday on a dough day «Meenuta köökidele» makes a kitchen task with the last order day.
+- Bränd on the phone: logos and colours are rows. Aasta: buttons in one row. Frantsiis: tiles of one height.
+- Aruanne on the computer: «Miks käive muutus» in two columns.
+- Suur ekraan: no «Täna enim tellitud» before the first order of the day.
+- New: `auth/os-lihtne-v202100.php`, `assets/os-lihtne-v202100.css` (last OS layer). Test: `tests/api/v202100.py`.
+
 ## 20.18.0 — 2026-12-25 (Robinsoni OS: пакет 13 — честное сравнение, напоминание про тесто)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Aruanne, Tooted: ▲▼ of 7 / 30 päeva and See kuu compare with the period before up to the same time of day. Before, a day that had just begun was compared with a whole one (every morning looked like «−20%»).
