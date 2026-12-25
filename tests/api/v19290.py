@@ -39,6 +39,8 @@ nf=WEB+'/auth/notify-v1875.php';s=open(nf).read()
 check('app talks to Messente over https','https://api.messente.com/v1/omnimessage' in s,'')
 open(nf,'w').write(s.replace('https://api.messente.com','http://127.0.0.1:8098'))
 
+# 20.35: public contacts of the pizzeria from the 6 h cache
+json.dump({'at':int(__import__('time').time()),'rows':{'65':{'address':'Jõe tänav 1b, Kose, Harju maakond, Estonia','phone':'+37255512345'}}},open(PD+'/owner-video-v1883.json','w'))
 LIVE='live-'+'a1b2c3d4e5f6a7b8c9d0e1f2';LIVE2='live-'+'ffffffffffffffffffffffff'
 ORDER={'order_number':'261217-5','serving':'takeaway','customer_phone':'5123 4567','secure_id':'s-1','customer_name':'Mari Maasikas'}
 KULLER={'order_number':'261217-6','serving':'delivery','customer_phone':'5123 4567','secure_id':'s-2','estimated_delivery_minutes':25}
@@ -61,12 +63,16 @@ check('link store keeps a hash, never the token',TOK not in json.dumps(lf) and l
 # (2) the customer page
 c,txt,_=req({},'api/track-status.php?t='+TOK);j=json.loads(txt) if c==200 else {}
 check('track-status: short token works',c==200 and j.get('ok') and j['status']=='new' and j['number']=='261217-5' and j['brand']=='peetri' and j['ready_at'],(c,txt))
+check('track-status: name, address and phone of the pizzeria (20.35)',j.get('place')=={'name':'Kose','address':'Jõe tänav 1b, Kose','phone':'5551 2345'},j.get('place'))
 check('track-status: no phone or name','5123' not in txt and 'Mari' not in txt,txt)
 for bad in ['65.AAAAAAAAAAAA','65.'+TOK.split('.')[1][:11]+'0','66.'+TOK.split('.')[1],'65.'+TOK.split('.')[1]+'x']:
     c,_,_=req({},'api/track-status.php?t='+urllib.parse.quote(bad));check('track-status: wrong token -> 404 ('+bad[:6]+'…)',c==404,c)
 c,html,hd=req({},'t.php?t='+TOK)
 check('t.php renders (Peetri, token, own css/js, no inline style)',c==200 and 'Peetri Pizza' in html and 'data-token="'+TOK+'"' in html and 'tellimus-v1929.js' in html and 'style=' not in html,(c,html[:300]))
 check('t.php: strict CSP, no-store, noindex',"default-src 'none'" in hd.get('Content-Security-Policy','') and 'no-store' in hd.get('Cache-Control','') and 'noindex' in hd.get('X-Robots-Tag',''),dict(hd))
+check('t.php: four steps, address block hidden until known (20.35)',html.count('<li>')==4 and 'Käes' in html and 'id="t29-koht" hidden' in html,html[-900:])
+old=json.load(open(PD+'/tracking-links-65.json'));keep=json.dumps(old);[r.pop('p',None) for r in old['links'].values()];open(PD+'/tracking-links-65.json','w').write(json.dumps(old))
+c,txt,_=req({},'api/track-status.php?t='+TOK);check('link made before 20.35 still works, empty place',c==200 and json.loads(txt)['place']=={'name':'','address':'','phone':''},(c,txt));open(PD+'/tracking-links-65.json','w').write(keep)
 c,html,_=req({},'t.php?t=%3Cscript%3E');check('t.php: bad token → page without token',c==200 and 'data-token=""' in html and '<script>' not in html.split('</title>')[0],html[:200])
 # Pappa point
 php('file_put_contents("'+PD+'/owner-locations-v1847.json",json_encode(["brands"=>[65=>"pappa"]]));')

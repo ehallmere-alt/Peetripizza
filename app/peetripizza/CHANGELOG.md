@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.35.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
+Owner 25.12, item 50. Only the page behind the SMS link (`t.php`); kitchen and Robinsoni OS look the same; nothing new is written to the site.
+- Green (Pappa red) page: order number, what is happening, the time in large digits, four steps Kinnitatud → Valmistamisel → Valmis → Käes.
+- New: name and address of the pizzeria, «Näita teed» (Google Maps) and «Helista». They are saved with the link when the SMS is made (`pp203500_place()`), the page itself asks the site nothing. Not known = the block is not shown.
+- Still no name, phone or address of the customer. A link made before this version works without the block.
+- Test: `tests/api/v19290.py`.
+
 ## 20.33.0 — 2026-12-25 (Robinsoni OS: видно, открыта ли пиццерия на самом деле)
 Owner 25.12 «Надо чтобы было видно реально открыта ли точка». Before, the green dot and «27/27 töötab» only said that OS can read the orders; a pizzeria with «Kodulehel kinni» had a green dot too. Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Täna: under every name one line: «Lahti kuni 22:00» (green), «Kinni · avab 11:00», «Kodulehel kinni» (red), «Tellimusi veel pole» / «Püha, tellimusi veel pole» / «Köögist infot pole» / «Seis teadmata» (amber ring). Above the list the sum: open, closed, not certain.
