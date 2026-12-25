@@ -27,6 +27,18 @@
   if(fromGrid&&title!=='Retseptid'){const b=el('button','pp203100-back','‹ Kõik retseptid');b.type='button';b.dataset.pp203100='grid';h.append(b);}
   h.append(t,x);p.append(h);box.setAttribute('aria-label',title);box.replaceChildren(p);box.hidden=false;document.documentElement.classList.add('pp203100-open');x.focus({preventScroll:true});return p;
  }
+ /* v20.32 (40): the order inside the table. «− sibul» → that row is crossed out; «+ 2x pepperoni» → a new row with the grams of the extra portion × 2
+    (Robinsoni OS → Grammid → Lisandid). What does not match a row stays only in the yellow line above, so nothing is ever lost. */
+ function orderRows(r,changes){
+  const off=new Set(),plus=[];
+  for(const m of changes){
+   if(m[0]==='−'){const k=key(m.slice(1)),x=r.r.find(x=>key(x[0])===k);if(x)off.add(x);continue;}
+   const a=/^\+\s*(?:(\d{1,2})\s*[x×]\s*)?(.+)$/i.exec(m);if(!a)continue;
+   const q=+(a[1]||1),g=(data.extra||{})[key(a[2])]||[];
+   plus.push(['+ '+(q>1?q+'x ':'')+a[2],data.sizes.map((s,i)=>{const v=g[i]||'';if(q===1||!v)return v;return /^\d+(?:[.,]\d+)?$/.test(v)?String(Math.round(parseFloat(v.replace(',','.'))*q*10)/10).replace('.',','):q+' × '+v;})]);
+  }
+  return {off,plus};
+ }
  /* size = 'SÕ', 'Pere P' …; '' = not one of the recipe columns (gluten-free, whole grain), then all sizes are shown */
  function recipe(r,size,changes){
   const p=shell(r.n),b=el('div','pp203100-body');p.append(b);
@@ -39,13 +51,14 @@
   if(r.r.length){
    const t=el('table',cols.length===1?'one':''),hr=el('tr');hr.append(el('th'));for(const i of cols)hr.append(el('th','',data.sizes[i]));
    if(cols.length){const th=el('thead');th.append(hr);t.append(th);}
-   const tb=el('tbody');for(const x of r.r){const tr=el('tr');const n=el('th','',x[0]);n.scope='row';tr.append(n);for(const i of cols){const v=x[1][i];tr.append(el('td','',v===''?'–':/^[\d.,]+$/.test(v)&&cols.length===1?v+' g':v));}tb.append(tr);}
+   const ch=orderRows(r,changes||[]);
+   const tb=el('tbody');for(const x of r.r.concat(ch.plus)){const off=ch.off.has(x),tr=el('tr',off?'pp203200-off':ch.plus.includes(x)?'pp203200-plus':'');const n=el('th','',off?'':x[0]);n.scope='row';if(off)n.append(el('b','','ilma '),el('s','',x[0]));tr.append(n);for(const i of cols){const v=off?'':x[1][i]||'';tr.append(el('td','',off?'':v===''?'–':/^[\d.,]+$/.test(v)&&cols.length===1?v+' g':v));}tb.append(tr);}
    t.append(tb);main.append(t);if(cols.length>1)main.append(el('p','pp203100-note pp203100-g','Kogused grammides.'));
   }
   if(!r.f)main.append(el('p','pp203100-note','Grammid on veel lisamata.'));
   if(r.b){const o=el('p','pp203100-oven');o.append(el('b','','Ahi'),document.createTextNode(' '+r.b));main.append(o);}
   if(r.s.length){const o=el('ol');for(const s of r.s)o.append(el('li','',s));main.append(o);}
-  if(r.a){const u=el('ul','pp203100-al');if(!r.a.length)u.append(el('li','','Allergeene pole'));for(const a of r.a){const l=el('li'),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=a[1];l.append(s,el('span','',a[0]));u.append(l);}main.append(u);}
+  if(r.a){const u=el('ul','pp203100-al');if(!r.a.length)u.append(el('li','','Allergeene pole'));for(const a of r.a){const l=el('li'),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=a[1];l.append(s,el('span','',a[0]));u.append(l);}main.append(u);if((changes||[]).some(m=>m[0]==='+'||m[0]==='⇄'))main.append(el('p','pp203100-note pp203100-g','Lisandite allergeene see ei näita.'));}
  }
  function draw(p){
   p.querySelectorAll('.pp203100-note,.pp203100-grid').forEach(e=>e.remove());

@@ -25,6 +25,11 @@ html.pp203100-open{overflow:hidden}
 #pp203100 .pp203100-mods{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fdf6e2}
 #pp203100 .pp203100-mods span{font-weight:800;text-transform:uppercase}
 #pp203100 .pp203100-mods .minus{color:#b3201a}
+/* v20.32 (40): the order in the table */
+#pp203100 .pp203200-off th{color:#b3201a}
+#pp203100 .pp203200-off s{text-decoration-thickness:3px}
+#pp203100 .pp203200-off b{text-transform:uppercase;font-weight:800}
+#pp203100 .pp203200-plus :is(th,td){background:#e9f5ed;color:#0f5a30;font-weight:800}
 #pp203100 .pp203100-oven{margin:16px 0 0;font-weight:700}
 #pp203100 .pp203100-oven b{color:#4d5d54;font-weight:600}
 #pp203100 ol{margin:14px 0 0;padding:0 0 0 28px;font-size:20px;line-height:1.45}

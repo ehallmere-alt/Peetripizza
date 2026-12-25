@@ -34,6 +34,7 @@ function pp1861_ratings_capture(int $id,array $orders): void {
         // v18.95 (owner «не видно кто написал»): first name only, nothing else about the customer
         $w=pp1895_first_name((string)($o['customerName']??''));if($w!=='')$row['w']=$w;
         foreach(['taste'=>'t','service'=>'s','process'=>'p'] as $k=>$s){$v=$o['rating'][$k]??null;if(is_numeric($v)&&$v>=1&&$v<=5)$row[$s]=round((float)$v,1);}
+        if(!function_exists('pp203200_names'))require_once __DIR__.'/os-nimed-v203200.php';$i=pp203200_names((array)($o['items']??[]));if($i)$row['i']=$i; // v20.32 (41): what was in the order, for the product page
         if(isset($row['t'])||isset($row['s'])||isset($row['p']))$new[$oid]=$row;
     }
     if(!$new)return;

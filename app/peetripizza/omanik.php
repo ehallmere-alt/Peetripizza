@@ -166,6 +166,14 @@ if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['rc-photo','fr-photo','
     if(!isset(PP19280_SECTIONS[$frs]))$frs='koolitus';
     header('Location: ./?v=fr&s='.$frs.'&id='.(pp19280_id_ok($frid)?$frid:'').($err!==''?'&muuda=1&err='.($err==='big'?'frbig':'frfile'):''),true,303);exit;
 }
+// v20.32: allergens and grams of all pizzas, ticks of «Lülitite kontroll» — only the owner
+if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['al-save','g-save','k-save'],true)){
+    $b32=in_array($_POST['b']??'',['peetri','pappa','lisandid'],true)?(string)$_POST['b']:'peetri';
+    if($_POST['action']==='al-save'){header('Location: ./?v=allergeenid&b='.$b32.'&ok='.(pp203200_al_post($_POST)?'1':'0'),true,303);exit;}
+    if($_POST['action']==='g-save'){header('Location: ./?v=grammid&b='.$b32.'&ok='.pp203200_g_post($_POST),true,303);exit;}
+    $ok32=pp203200_k_post($_POST,array_map(static fn($l)=>(int)$l['id'],pp_locations()),(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d'));
+    header('Location: ./?v=kontroll&ok='.($ok32?'1':'0'),true,303);exit;
+}
 // v19.25: Retseptid — only the owner writes them
 if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['rc-add','rc-save','rc-del'],true)){
     $a=(string)$_POST['action'];$rid=(string)($_POST['r']??'');
@@ -180,11 +188,11 @@ $kbScope=$boss?array_map(static fn($l)=>(int)$l['id'],pp_locations()):($mgr?arra
 if($post&&$csrfOk&&$owner&&str_starts_with((string)($_POST['action']??''),'kb-')){$kbGo=pp19530_post($boss,$kbScope,$boss?'omanik':(string)$mgr['name']);if($kbGo!==null){header('Location: '.$kbGo,true,303);exit;}}
 if($post&&!$boss&&$csrfOk&&$mgr!==null){header('Location: ./',true,303);exit;} // a manager never changes anything
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
-$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','menuu','frantsiis','fr','fr-file','muuk','tervis','esitlus','kaebused','kaebus','kb-img','koduleht','kampaaniad','plakat','uus','arved','ekraan','aasta','toode','hinnad'],true))$view='punktid';
+$view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','menuu','frantsiis','fr','fr-file','muuk','tervis','esitlus','kaebused','kaebus','kb-img','koduleht','kampaaniad','plakat','uus','arved','ekraan','aasta','toode','hinnad','grammid','allergeenid','ost','kontroll'],true))$view='punktid';
 if($view==='koduleht'&&($_GET['osa']??'')==='menuu')$view='hinnad'; // v20.30: moved to Menüü, the old address keeps working
-if($mgr&&in_array($view,['pitseeriad','video','uus','arved'],true))$view='punktid';
+if($mgr&&in_array($view,['pitseeriad','video','uus','arved','grammid','allergeenid','kontroll'],true))$view='punktid';
 if($view==='excel'&&!$owner)$view='punktid';
-if($boss&&in_array($view,['retseptid','toode','menuu','frantsiis','esitlus'],true))pp20500_seed(); // v20.5: pizzas and photos of the website, once per release of the list
+if($boss&&in_array($view,['retseptid','toode','menuu','frantsiis','esitlus','grammid','allergeenid'],true))pp20500_seed(); // v20.5: pizzas and photos of the website, once per release of the list
 if($owner&&$view==='rc-img')pp19251_send_img((string)($_GET['r']??'')); // v19.25: recipe photo, logged-in only
 if($boss&&$view==='arved'&&is_string($_GET['pdf']??null)){$nm96=[];foreach(pp_locations() as $l)$nm96[(int)$l['id']]=(string)$l['name'];pp19965_download($_GET['pdf'],static fn(int $i):string=>$nm96[$i]??('Pitseeria '.$i));} // v19.96: invoice PDF
 if($owner&&$view==='kb-img')pp19530_send_img($boss,$kbScope); // v19.53: complaint photo, own pizzerias only
@@ -541,7 +549,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.30.0" defer></script
 <?php if($org67): // v20.4 owner 24.12, pack 5 ?><link rel="stylesheet" href="../assets/os-reklaam-v20400.css?v=20.4.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v20.5 owner 24.12: website photos ?><link rel="stylesheet" href="../assets/os-kodufoto-v20500.css?v=20.9.0"><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-naidis-v20600.css?v=20.6.0"><?php // v20.6 owner 24.12 «Заглушки» ?>
-<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><link rel="stylesheet" href="../assets/os-naita-v201500.css?v=20.15.0"><link rel="stylesheet" href="../assets/os-vordlus-v201800.css?v=20.18.0"><link rel="stylesheet" href="../assets/os-lihtne-v202100.css?v=20.21.0"><link rel="stylesheet" href="../assets/os-aus-v202500.css?v=20.25.0"><link rel="stylesheet" href="../assets/os-periood-v202600.css?v=20.26.0"><link rel="stylesheet" href="../assets/os-kasum-v202700.css?v=20.27.0"><link rel="stylesheet" href="../assets/os-tapp-v202800.css?v=20.28.0"><link rel="stylesheet" href="../assets/os-menuuleht-v203000.css?v=20.30.0"><?php if($view==='plakat'&&($_GET['paber']??'')==='a3'): ?><link rel="stylesheet" href="../assets/os-plakat-a3-v203000.css?v=20.30.0"><?php endif; ?><script src="../assets/os-menuuleht-v203000.js?v=20.30.0" defer></script><?php if($view==='esitlus'): ?><script src="../assets/os-naita-v201500.js?v=20.15.0" defer></script><?php endif; ?><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
+<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><link rel="stylesheet" href="../assets/os-naita-v201500.css?v=20.15.0"><link rel="stylesheet" href="../assets/os-vordlus-v201800.css?v=20.18.0"><link rel="stylesheet" href="../assets/os-lihtne-v202100.css?v=20.21.0"><link rel="stylesheet" href="../assets/os-aus-v202500.css?v=20.25.0"><link rel="stylesheet" href="../assets/os-periood-v202600.css?v=20.26.0"><link rel="stylesheet" href="../assets/os-kasum-v202700.css?v=20.27.0"><link rel="stylesheet" href="../assets/os-tapp-v202800.css?v=20.28.0"><link rel="stylesheet" href="../assets/os-menuuleht-v203000.css?v=20.30.0"><link rel="stylesheet" href="../assets/os-grammid-v203200.css?v=20.32.0"><?php if($view==='plakat'&&($_GET['paber']??'')==='a3'): ?><link rel="stylesheet" href="../assets/os-plakat-a3-v203000.css?v=20.30.0"><?php endif; ?><script src="../assets/os-menuuleht-v203000.js?v=20.30.0" defer></script><?php if(in_array($view,['grammid','allergeenid'],true)): // v20.32 ?><script src="../assets/os-grammid-v203200.js?v=20.32.0" defer></script><?php endif; ?><?php if($view==='esitlus'): ?><script src="../assets/os-naita-v201500.js?v=20.15.0" defer></script><?php endif; ?><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1156,6 +1164,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.30.0" defer></script
    'xok'=>(static function(array $pts,string $f):bool{foreach($pts as $p)foreach((array)$p['days'] as $d=>$x)if($d<=$f&&is_array($x)&&!empty($x['x']))return true;return false;})($pts,$pfrom)]); // v19.32; v20.10: compared with the period before ?>
   <?= $org67?pp20700_tooted($gr207,$rs207):$gr207.$rs207 // v20.7 (3) ?>
   <?= $org67?pp203000_use_html($ids,$pts,$nameOf,$brandChip,$nowT,$boss&&!$mgr):'' // v20.30 (22) ?>
+  <?= $org67&&$ids?pp203000_next('?v=ost','Ostunimekiri nädalaks'):'' // v20.32 (39) ?>
   <?php endif; // tooted ?>
 
   <?php if($view==='tainas'): $todayK96=$nowT->format('Y-m-d'); // v18.96: dough tab ?>
@@ -1339,6 +1348,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.30.0" defer></script
    <?php $rcSug=[];if($boss){$z=[];foreach($pts as $p)foreach(pp1861_sum($p['days'],'2000-01-01','2100-01-01')['z'] as $n=>$q)$z[$n]=($z[$n]??0)+$q;$rcSug=array_keys(pp1922_pizzas($z,60));} ?>
    <?php $rcBr=pp19450_brands($boss,$ids);$rcBn=(string)($_GET['b']??'');if(!in_array($rcBn,$rcBr,true))$rcBn=$rcBr[0]; // v20.5: one brand at a time
     $rcShow=pp20500_sort(count($rcBr)>1?pp19251_for_brands($rcAll,[$rcBn]):$rcAll,$rcBn); ?>
+   <?= $boss&&!$mgr?pp203200_box($rcShow,$rcBn):'' // v20.32 (37)(38) ?>
    <?= pp19251_list($rcShow,$boss,pp_csrf(),$rcSug,array_column($rcAll,'name'),count($rcBr)>1?pp20500_nav($rcAll,$rcBn):'') // v20.2 (6): recipes first ?>
    <?php if($boss): ?><?= pp201800_fold(pp19450_snap_box($rcAll,$rcSug,(string)($_GET['foto']??''))) // v19.45; v20.18 (4) ?><?php endif; ?>
    <?php if($mgr&&$rcAll): ?><?= pp19250_mgr_box($mgr,pp_csrf(),'retseptid') ?><?php endif; ?>
@@ -1421,6 +1431,14 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.30.0" defer></script
   <?= pp19860_page(['ids'=>$ids,'nameOf'=>$nameOf,'brandChip'=>$brandChip,'boss'=>$boss&&!$mgr,'csrf'=>pp_csrf(),'now'=>time(),'tz'=>$tz,'twoBrands'=>$twoBrands,'get'=>$_GET]) ?>
  <?php elseif($view==='hinnad'): // v20.30: the public menu and prices, was Koduleht → Menüü ja hinnad ?>
   <?= pp19880_page(['ids'=>$ids,'nameOf'=>$nameOf,'brandChip'=>$brandChip,'boss'=>$boss&&!$mgr,'csrf'=>pp_csrf(),'now'=>time(),'tz'=>$tz,'twoBrands'=>$twoBrands,'get'=>$_GET]) ?>
+ <?php elseif(in_array($view,['grammid','allergeenid'],true)): // v20.32 (37)(38)(40)
+  $b32=(string)(is_string($_GET['b']??null)?$_GET['b']:'');if(!isset(PP19450_BRANDS[$b32])&&!($view==='grammid'&&$b32==='lisandid'))$b32='peetri';$ok32=is_string($_GET['ok']??null)&&preg_match('/^-?\d{1,5}$/D',$_GET['ok'])?$_GET['ok']:'';
+  $x32=[];if($b32==='lisandid'){foreach($pts as $p32)foreach(pp1861_sum($p32['days'],$nowT->modify('-30 days')->format('Y-m-d'),'2100-01-01')['x'] as $n32=>$q32)if(str_starts_with((string)$n32,'+ ')){$k32=mb_substr((string)$n32,2);$x32[$k32]=($x32[$k32]??0)+$q32;}arsort($x32);} ?>
+  <?= $view==='grammid'?pp203200_g_page(pp19251_all(),$b32,pp_csrf(),$ok32,$x32):pp203200_al_page(pp19251_all(),$b32,pp_csrf(),$ok32) ?>
+ <?php elseif($view==='ost'): // v20.32 (39) ?>
+  <?= pp203200_ost_page(['ids'=>array_map('intval',$ids),'pts'=>$pts,'nameOf'=>$nameOf,'boss'=>$boss&&!$mgr,'now'=>$nowT,'get'=>$_GET]) ?>
+ <?php elseif($view==='kontroll'): // v20.32 (42) ?>
+  <?= pp203200_k_page(array_map('intval',$ids),$nameOf,pp_csrf(),is_string($_GET['ok']??null)?$_GET['ok']:'') ?>
  <?php elseif($view==='toode'): // v20.30 (2)(19) ?>
   <?= pp203000_product(['ids'=>array_map('intval',$ids),'pts'=>$pts,'nameOf'=>$nameOf,'brandChip'=>$brandChip,'boss'=>$boss&&!$mgr,'now'=>$nowT,'name'=>$_GET['n']??'']) ?>
  <?php elseif($view==='kampaaniad'): // v19.95 ?>
@@ -1749,7 +1767,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.30.0" defer></script
    $seenPh=count(array_filter($seen,static fn($r)=>!empty($r['ph'])));$seenEm=count(array_filter($seen,static fn($r)=>!empty($r['em'])));
    $resTxt=['sent'=>'saadetud','fail'=>'ei läinud','skip'=>'jäeti vahele'];$actTxt=['confirm'=>'Võta vastu','ready'=>'Valmis','test'=>'Proov'];
    $onCount=count(array_filter(array_keys($conf),static fn($i)=>pp1843_switches((int)$i)['notify'])); ?>
-  <?php $open19=in_array($_GET['sec']??'',['kiri','google'],true)?(string)$_GET['sec']:pp19190_open($ok19);
+  <?php $open19=in_array($_GET['sec']??'',['kiri','google','lulitid'],true)?(string)$_GET['sec']:pp19190_open($ok19);
    $sec19=[
     'koogile'=>['megaphone','Köögile',$N81||$openN92?trim(($N81?'teadaanne üleval':'').($N81&&$openN92?' · ':'').($openN92?$openN92.' '.($openN92===1?'ülesanne':'ülesannet'):'')):'teade ja ülesanded'],
     'kontaktid'=>['phone','Kontaktid',$C90?count($C90).' '.(count($C90)===1?'number':'numbrit'):'numbreid pole'],
@@ -1923,6 +1941,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.30.0" defer></script
   <?php if($org67): // v19.74 (3) ?>
   <section class="panel wide st19-sec sw74<?= $open19==='lulitid'?' on':'' ?>" id="lulitid74" data-st19-sec="lulitid">
    <?= $head19('lulitid','Kõigi pitseeriate lülitid kõrvuti ja kes mida muutis. Pitseeria nimi avab selle seaded.') ?>
+   <?= pp203000_next('?v=kontroll','Mis on päriselt kontrollitud') // v20.32 (42) ?>
    <?= pp19740_switches_html(array_keys($conf),static fn(int $i):string=>(string)($conf[$i]['name']??('Pitseeria '.$i)),$tz) ?>
   </section>
   <?php endif; ?>

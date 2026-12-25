@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.32.0 — 2026-12-25 (аллергены и граммы одной страницей, закупка, оценки по пиццам, проверка выключателей)
+Owner 25.12 «Все»: items 37–42. The order card of the kitchen looks the same; nothing is written to the sites.
+- 37 Allergeenid (`?v=allergeenid`): filled from the table of the website (allergeenid.pdf, 24.08.2026, 27 pizzas) and from the ingredients. Where they differ the row asks. Shown nowhere until the owner ticks «Õige».
+- 38 Grammid (`?v=grammid`): all pizzas of a brand in one table, «Võta pitsalt» copies the same ingredients, «Arvuta tühjad lahtrid» for all at once. Only changed cells are sent, as one JSON field: PHP takes at most 1000 fields.
+- 39 Ostunimekiri (`?v=ost`, link on Tooted): kilos for a week by pizzeria from the last 7 full days and the grams, 0 / 10 / 20 % spare, print with empty columns for the pen. Says how many pizzas are not counted. Orders nothing.
+- 40 Kitchen, recipe window: a removed ingredient is crossed out, an extra topping is a green row with its grams (× 2 when double). Grams of toppings: Grammid → Lisandid. Unknown = «–».
+- 41 Toode: «Hinded» of the orders that had this product. Names of the products are kept with the rating from this version on; older ratings are not guessed.
+- 42 Kontroll (`?v=kontroll`, from Seaded → Lülitid): each switch with one test and what must be seen. Starts with what the project log confirms (status, wait on Kolde 07.12). Switches nothing.
+- New: `auth/os-allergeenid-…`, `os-grammid-…`, `os-lisandid-…`, `os-ost-…`, `os-nimed-…`, `os-kontroll-v203200.php`, `assets/os-grammid-v203200.css/.js` (last OS layer). New files `os-lisandid-v203200.json`, `os-kontroll-v203200.json`, listed in Seaded → Andmed. Test: `tests/api/v203200.py`, browser «v20.31», «v20.32».
+
 ## 20.31.0 — 2026-12-25 (кухня: рецепт по нажатию на название пиццы)
 Owner 25.12 picked 25 and 26 of the 36 ideas. The order card looks the same.
 - A tap on the name of a pizza opens its recipe: grams of the ordered size, oven, steps, confirmed allergens, and the changes of this order with their «+ / −». Only when the owner has written grams or steps; without them the tap marks the pizza made, as before. The number, the size chip and the rest of the line always mark it.
