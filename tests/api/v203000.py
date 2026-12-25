@@ -109,7 +109,7 @@ check('(11) 7 days: 30 instead of 10 a day',json.loads(r)=={'47':[70,210],'65':[
 r=php('echo json_encode(pp203000_pieces(["tn"=>"Margherita","from"=>"2026-12-14","to"=>"2026-12-20","ids"=>[1],"wd"=>[6,7]],[1=>["days"=>["2026-12-19"=>["n"=>1,"z"=>["Margherita"=>4]],"2026-12-12"=>["n"=>1,"z"=>["Margherita"=>1]],"2026-12-15"=>["n"=>1,"z"=>["Margherita"=>9]],"2026-12-08"=>["n"=>1,"z"=>["Margherita"=>9]]]]],"2026-12-25"));')
 check('(11) only the weekdays of the offer count',json.loads(r)=={'1':[1,4]},r)
 # (10)
-c,h=page('?v=kampaaniad&osa=reklaam&k='+kid);check('(10) picture buttons with the data of the campaign','data-suurus30="1080x1080"' in h and 'data-suurus30="1080x1920"' in h and '&quot;p&quot;:&quot;7,90 €&quot;' in h and bal(h))
+c,h=page('?v=kampaaniad&osa=reklaam&k='+kid);check('(10) the picture is made from the campaign (v20.37)','name="hind" maxlength="24" value="7,90 €"' in h and 'value="Lõuna"' in h and bal(h))
 c,h=page('?v=plakat&k='+kid+'&paber=a3');check('(10) A3 poster has its own sheet',c==200 and 'os-plakat-a3-v203000.css' in h and 'paber=a3" aria-current="true"' in h)
 c,h=page('?v=plakat&k='+kid);check('(10) A4 stays A4','os-plakat-a3-v203000.css' not in h)
 c,h=page('?v=tainas');check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-grammid-v203200')

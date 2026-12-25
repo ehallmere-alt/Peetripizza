@@ -217,6 +217,7 @@ function pp19710_data_rows(): array {
         ['Pitsade läbimõõdud ja lisandite grammid','ainult numbrid','','kuni kustutad'], // v20.30, v20.32
         ['Lülitite kontrolli märked','ilma kliendita','Lüliti, pitseeria ja kuupäev.','kuni võtad tagasi'], // v20.32
         ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Pakkumised, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95
+        ['Postituste plaan','ilma kliendita','Pitsa, hind, tekst ja kuupäev. Midagi ei postitata ise.','120 päeva'], // v20.37
         ['Plakatite QR-koodi avamised','ainult arv päevas','IP-aadressi ega seadet ei hoita.','400 päeva'], // v19.96
         ['Karbi QR-koodi vastused','ainult arv päevas','Nime, telefoni, IP-aadressi ega seadet ei hoita.','400 päeva'], // v20.34
         ['Koostisosade hinnad, esmaspäeva kirja aadress, Google’i lingid','ilma kliendita','Ainult omanik näeb ja muudab.','kuni kustutad'],

@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.37.0 — 2026-12-25 (Robinsoni OS: реклама прямо в OS — картинки, плакат, видео, план и праздники)
+Owner 25.12 picked 85–89 of the pack «Реклама», after the demo. Kampaaniad → Reklaam: «Tee ise», «Plaan», «Pühad». Kitchen code is not changed; nothing is posted and nothing goes to the sites.
+- (85) Tee ise: 1–5 pizzas of the brand (all 107 with a cut-out photo), headline, price, text, colour; post 4:5, story, A3 poster as PDF with a QR code and the screen of a pizzeria (16:9 and upright) are drawn at once. Also filled in from a campaign.
+- (86) The same as a 13 s video for the phone or for a screen, with our own music. The older «Pakkumiste video» with many pizzerias stays.
+- (87) Plaan: four weeks at a time — a best seller on Tuesday, an evening on Friday, holidays three days before, first and last day of a campaign. No price is made up. Every day has the picture, the text, «Avaldatud», another day, delete. Only the owner.
+- (88) Text for the post in Estonian, Russian and English, each short, playful or formal, with price, dates and address. The owner's own words are only in the Estonian one, and the page says so.
+- (89) Pühad: Sõbrapäev, Lihavõtted, Jaanipäev, Halloween, Jõulud for both brands, the next one first.
+- The old picture buttons of a campaign (1:1 and 9:16) are gone, the new pictures stand in their place.
+- New: `auth/os-reklaam-v203700.php`, `assets/reklaam-v203700.js` (drawing, also for the screens of the pizzerias), `assets/os-reklaam-v203700.js/.css`, `assets/reklaam-v203700/` (107 photos, fonts Erica One and Poppins under OFL, music; 5.7 MB). Data: `private_data/os-reklaam-v203700.json`. Test: `tests/api/v203700.py`, browser «v20.37».
+
 ## 20.36.0 — 2026-12-25 (кухня загружается быстрее: пока только на планшете, который это включил)
 Owner 25.12 picked 77 from «Ещё 36 идей», with a check on one tablet first. The look, the order of the layers and the scripts are not changed.
 - The kitchen page asked for 84 CSS and 63 JS files on every opening. Now the layers can go out as four glued files. `dashboard.php` still lists every layer; `tools/kitchen-bundle.py` glues them and `auth/kitchen-bundle-v20350.php` swaps the tags when the page is sent.

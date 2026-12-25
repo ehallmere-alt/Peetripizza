@@ -3,7 +3,7 @@ declare(strict_types=1);
 /*
  * Peetri Pizza v20.30 — Kampaaniad (owner 25.12 picked 8, 10, 11, 12 of the six packs; the page itself is auth/os-kampaania-v19950.php).
  *  8 The form in four steps (what, price, when, where), weekdays and hours, a draft only the owner sees.
- * 10 The poster also as A3 and a picture for Facebook / Instagram (drawn in the browser, nothing is posted).
+ * 10 The poster also as A3 (the picture for Facebook / Instagram is made in auth/os-reklaam-v203700.php since v20.37).
  * 11 How many pieces of the product were sold before and during the campaign, pizzeria by pizzeria.
  * 12 Templates: only the price and the dates are left to fill in.
  * New fields of a campaign, written only when used: wd [1..7], h1/h2 «11:00», dr 1 = draft, tn = product.
@@ -92,10 +92,4 @@ function pp203000_pieces_html(array $r,array $c,string $today): string {
     if(count($P)>1)$o.=$row('Kokku',$s,' class="sum30"');
     foreach($P as $id=>$x)$o.=$row(($c['brandChip'])((int)$id).$e(($c['nameOf'])((int)$id)),$x);
     return $o.'</tbody></table></div>';
-}
-
-/** (10) Buttons of the picture; the drawing is in assets/os-menuuleht-v203000.js. */
-function pp203000_pic(array $r,string $brand,string $site): string {
-    $j=pp19950_e((string)json_encode(['brand'=>$brand,'t'=>$r['t'],'d'=>$r['d'],'p'=>$r['p'],'was'=>$r['was'],'when'=>pp203000_range($r),'pic'=>$r['pic'],'site'=>$site],JSON_UNESCAPED_UNICODE));
-    return '<div class="pc30" data-pilt30="'.$j.'"><b>Pilt postituse jaoks</b><div class="act95"><button type="button" data-suurus30="1080x1080">Ruut 1:1</button><button type="button" data-suurus30="1080x1920">Story 9:16</button></div><canvas hidden width="1080" height="1080" aria-label="Pildi eelvaade"></canvas><a class="btn95 primary" hidden download>Salvesta pilt</a></div>';
 }
