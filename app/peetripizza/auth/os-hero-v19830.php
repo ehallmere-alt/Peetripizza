@@ -22,6 +22,12 @@ function pp19830_active_days(array $S): int {
     $c=0;foreach((array)($S['days']??[]) as $x)if((int)($x['n']??0)>0)$c++;return $c;
 }
 
+/** v20.26 (1): average of the days (weeks) with sales. The unfinished one ($today) counts only while it is the only one. */
+function pp202600_avg(array $tot,string $today): float {
+    $a=array_filter($tot,static fn($v)=>$v>0);if(count($a)>1)unset($a[$today]);
+    return $a?array_sum($a)/count($a):0.0;
+}
+
 /** Short money for the narrow axis: 2500 → «2,5k», 800 → «800». Euros, not cents. */
 function pp19830_k(float $eur): string {
     if($eur>=1000){$k=$eur/1000;return (abs($k-round($k))<0.05?(string)(int)round($k):number_format($k,1,',','')).'k';}
@@ -37,7 +43,7 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
     $n=count($daysList);if(!$n)return '';
     $tz=new DateTimeZone('Europe/Tallinn');
     $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
-    $act=array_filter($tot,static fn($v)=>$v>0);$avg=$act?array_sum($act)/count($act):0.0;
+    $act=array_filter($tot,static fn($v)=>$v>0);$avg=pp202600_avg($tot,$today); // v20.26 (1)
     [$step,$max]=pp19800_axis(max(1.0,max($tot)/100));
     $W=$narrow?380:900;$H=$narrow?240:300;$l=$narrow?38:66;$r=$narrow?6:10;$t=28;$b=30;$pw=$W-$l-$r;$ph=$H-$t-$b;
     $slot=$pw/$n;$bw=min($narrow?30:56,max(3,$slot*.64));
@@ -71,7 +77,6 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
         // value on top: every column when there are few, else the best one and the last one
         $show=$tot[$d]>0&&($n<=($narrow?7:10)||$d===$best||$d===$last);
         if($show)$txt.='<text class="lbl'.($d===$best?' best830':'').'" x="'.$f($i===$n-1&&$n>8?$cx+$bw/2:$cx).'" y="'.$f($y($tot[$d])-6).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.pp1861_e($narrow?pp19830_k($tot[$d]/100):pp1861_eur($tot[$d],true)).'</text>';
-        if(!$cal){$o.=$txt;$txt='';}
         $tip=($week?'Nädal alates ':PP1861_WD_LONG[(int)$dt->format('N')].' ').$dt->format('j.n').': '.pp1861_eur($tot[$d]).($d===$today?' (pooleli)':'');
         if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.$f($cx-5).' '.($t-16).' h10 l-5 7 z"/>';$tip.=' · „'.$notes[$d].'”';}
         if(count($series)>1)foreach($series as $k=>$v)$tip.=', '.($names[$k]??$k).' '.pp1861_eur((int)($v[$d]??0));

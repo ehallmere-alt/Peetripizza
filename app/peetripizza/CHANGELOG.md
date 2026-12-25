@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.26.0 — 2026-12-25 (Robinsoni OS: пакет 16 — среднее без сегодняшнего дня, пиццерии за период, тесто перед праздником)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- «Keskm. päevas» on Täna and Aruanne counts finished days only (today made it too low). Aruanne → Kõik: «Keskm. nädalas» was an average day, now a week.
+- Täna → Nädal, Kuu, Kogu aeg: the pizzeria list shows money, orders and ▲▼ of that period, «täna N €» small. Before, it stayed on today.
+- Täna: the total and the brand sums are written once.
+- Täna chart: amounts are drawn over the average line, the axis amounts are not cut on the computer.
+- Pitseeriad counts «vajab pilku» like Tervis, a tap opens Tervis.
+- Tainas → «Kui palju tellida»: before a holiday on a dough day, tubs per pizzeria if no dough comes that day.
+- New: `auth/os-periood-v202600.php`, `assets/os-periood-v202600.css` (last OS layer). Test: `tests/api/v202600.py`.
+
 ## 20.25.0 — 2026-12-25 (Robinsoni OS: пакет 15 — честные цифры везде, количество теста в напоминании)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Täna (Nädal, Kuu) and the pizzeria page: ▲▼ compare with the period before up to the same time of day (20.18 did it only in Aruanne and Tooted; the pizzeria page said «−25%» every morning).
