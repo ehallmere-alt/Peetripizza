@@ -10,7 +10,7 @@ declare(strict_types=1);
  * An advert ("ad") = ['br','p'=>[names],'t','hind','was','d','silt','varv','kuju','puha','from','to','id'=>pizzeria or 0] + wd/h1/h2 as in a campaign.
  * Data: private_data/os-reklaam-v203700.json {"r":{id:{"o":ad,"date":"2027-01-05"|"","done":0|1}}}. The owner writes, a Juhataja only draws.
  */
-require_once __DIR__.'/owner-v1847.php';require_once __DIR__.'/owner-more-v1881.php';require_once __DIR__.'/owner-video-v1883.php';
+require_once __DIR__.'/owner-v1847.php';require_once __DIR__.'/owner-v1861.php';require_once __DIR__.'/owner-more-v1881.php';require_once __DIR__.'/owner-video-v1883.php';
 require_once __DIR__.'/qr-v1865.php';require_once __DIR__.'/os-kodufoto-v20500.php';require_once __DIR__.'/os-kampaania-v19950.php';
 const PP203700_FILE='os-reklaam-v203700.json';
 const PP203700_MAX=300;
