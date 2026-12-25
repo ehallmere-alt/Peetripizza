@@ -45,7 +45,8 @@ req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'}
 def page(q,j=None):
     c,h,_=req(o if j is None else j,'os/'+q);return c,h
 st=lambda h:set(re.findall(r'class="nd206 nd206-([a-z]+)"',h))
-P={'?v=kampaaniad':{'kampaania'},'?v=kampaaniad&osa=reklaam':{'reklaam'},'?v=kampaaniad&osa=omahind':{'omahind'},'?v=arved':{'arved'},
+idea='id="mida28"' in page('?v=kampaaniad')[1] # v20.28: real hints stand instead of the sample
+P={'?v=kampaaniad':set() if idea else {'kampaania'},'?v=kampaaniad&osa=reklaam':{'reklaam'},'?v=kampaaniad&osa=omahind':{'omahind'},'?v=arved':{'arved'},
    '?v=pitseeriad':{'teade','ulesanne','juhataja','kontakt'},'?v=tainas':{'tainas'},'?v=tooted':{'lisandid'},'?v=kaebused':{'kaebus'},
    '?v=uus':{'uus'},**{'?v=fr&s='+k:{k} for k in ('koolitus','partnerid','pakkumised','lepingud')}}
 before=sorted(glob.glob(PD+'/**',recursive=True))

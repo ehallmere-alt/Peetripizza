@@ -1,7 +1,13 @@
 # Changelog
 
-## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — заметное меню раздела, узкий телефон, удобные нажатия)
-Owner 25.12 «Это меню практически не видно, надо организовать красиво»: sub-tabs (Pitseeriad … Tainas, Üldine / Frantsiis) are a white strip with icons, the open one green. Pitseeriad: three numbers in a row (pizzerias, «töötab praegu» by pizzeria as in the header, «vajavad pilku» opens Tervis). Before, «0 / 8 tahvlit võrgus» counted every phone and computer seen in a week.
+## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — заметное меню раздела, лишнее убрано, полезное добавлено)
+Owner 25.12 «Меню ещё поправить» → picked «Часть шапки»: on a phone the sub-tabs sit in the green header, the open one is white; on the computer they stay a white strip.
+Owner 25.12 «Добавь инфы, лишнюю убери вот где интернет у всех точек»:
+- Kuidas makstakse: one way to pay is one line; pizzerias where everything is that way are one line, only the others are listed.
+- Kampaaniad: «Mida ja millal pakkuda» (quietest weekday and hours, best sellers, 28 finished days) instead of the sample. Reklaam without a campaign: a ready post with the best sellers of each brand.
+- Omahind: three or more missing prices are «N hinda puudu», on top the prices to fill first; no sample table under the real one.
+- Pitseeriad: «N / N saab tellimusi» and why «vajavad pilku» (Tahvel pole võrgus: 4, Printer: 1): orders come from the site also while a tablet sleeps.
+Owner 25.12 «Это меню практически не видно, надо организовать красиво»: sub-tabs (Pitseeriad … Tainas, Üldine / Frantsiis) are a white strip with icons, the open one green. Pitseeriad: three numbers in a row (pizzerias, orders coming by pizzeria as in the header, «vajavad pilku» opens Tervis). Before, «0 / 8 tahvlit võrgus» counted every phone and computer seen in a week.
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Phones 360 px wide: Tainas → «Kui palju tellida» shows both order days (the second was cut); Aruanne shows whole pizza names and the whole «Parim päev» amount (was «Margh…», «5 2…»); the five sub-tabs fit (Tainas was cut).
 - Pizzeria and pizza names in tables and lists have a finger-high tap area (was 17–20 px).

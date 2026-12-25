@@ -51,7 +51,7 @@ c,h=page('?v=pitseeriad');check('… and the button is really there','value="fr-
 c,h=page('?v=fr&s=koolitus');L=h[h.find('class="fr280-list"'):]
 check('Koolitus: nobody yet = said once',c==200 and not bad(h) and h.count('Ühtegi õppetundi pole veel läbitud.')==1 and 'Keegi pole veel läbinud' not in h and L.count('<li')>=2)
 c,h=page('?v=kampaaniad&osa=omahind');n=h.count('class="ms204"')
-check('Omahind: missing prices named once per pizza',c==200 and not bad(h) and n>0 and h.count('class="no96"')==n and 'puudub: ' in h,(n,h.count('class="no96"')))
+check('Omahind: missing prices named once per pizza',c==200 and not bad(h) and n>0 and h.count('class="no96"')==n and ('puudub: ' in h or re.search(r'\d hinda puudu</span></td>',h)),(n,h.count('class="no96"')))
 base={'csrf':csrf(h),'action':'k95','what':'save','k':'','t':'Test pakkumine','d':'','p':'7,90','from':D(0),'to':D(-6),'grp':'all','pic':'pepperoni','cost':'','rc':'','was':''}
 r=req(o,'os/',base);kk=re.search(r'k=([0-9a-z]+)',r[2].get('Location') or '');k=kk.group(1) if kk else ''
 c,h=page('?v=kampaaniad&k='+k);m=h[h.find('Test pakkumine'):]

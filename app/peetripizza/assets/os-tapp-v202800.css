@@ -51,7 +51,38 @@ html body.os93.org67.v-kohad .kt28 .ok28 b{color:#17643f}
  html body.os93.org67.v-kohad .kt28 li:not(.w28),html body.os93.org67.v-kohad .kt28 a{padding:9px 11px}
  html body.os93.org67.v-kohad .k93sum .btn95{display:flex;width:100%;box-sizing:border-box;justify-content:center}
 }
+/* 7, owner 25.12 «Меню ещё поправить»: on a phone the strip belongs to the green header */
+@media (max-width:720px){
+ html body.os93.org67 main.in:has(>.sub67){padding-top:0!important}
+ html body.os93.org67 main .tabs88{border-radius:999px;padding:3px}
+ html body.os93.org67 main .tabs88 a{border:0;border-radius:999px}
+ html body.os93.org67 main .sub67,html body.os93.org67 main .sub67[data-five95]{position:relative;width:auto;max-width:none;margin:0 -14px 16px;padding:4px 9px 12px;background:#123d2a;border:0;border-radius:0 0 20px 20px;box-shadow:0 10px 20px -14px rgba(8,38,25,.6)}
+ html body.os93.org67 main .sub67 a,html body.os93.org67 main .sub67[data-five95] a{color:#d5e7dc}
+ html body.os93.org67 main .sub67 a svg{stroke:#8fd0ab}
+ html body.os93.org67 main .sub67 a:hover{background:rgba(255,255,255,.08)}
+ html body.os93.org67 main .sub67 a[aria-current],html body.os93.org67 main .sub67[data-five95] a[aria-current]{background:#fff;color:#13241b}
+ html body.os93.org67 main .sub67 a[aria-current] svg{stroke:#17643f}
+ html body.os93.org67 main .sub67 a:focus-visible{outline-color:#fff;outline-offset:-3px}
+}
 @media (max-width:385px){
  html body.os93.org67 main .sub67[data-five95] a{padding:0 1px;font-size:11.8px;letter-spacing:-.01em}
  html body.os93.org67.v-kohad .kt28 li:not(.w28),html body.os93.org67.v-kohad .kt28 a{padding:9px 7px}
 }
+/* 8 */
+html body.os93.org67 .one28{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0}
+html body.os93.org67 .one28 b{font-size:19px;color:#13241b}
+html body.os93.org67 .one28 span{color:#56655c;font-size:14.5px;font-variant-numeric:tabular-nums}
+/* 9 */
+html body.os93.org67 .id28 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+html body.os93.org67 .id28 dl>div{padding:12px 14px;background:#f3f7f4;border-radius:14px}
+html body.os93.org67 .id28 dt{font-size:13px;font-weight:600;color:#56655c}
+html body.os93.org67 .id28 dd{margin:2px 0;font-size:19px;font-weight:800;color:#17643f}
+html body.os93.org67 .id28 small{font-size:13.5px;line-height:1.4;color:#56655c}
+/* 10, 11 */
+html body.os93.org67 .ff28{margin:0 0 12px;padding:12px 14px;background:#fff6e2;border-radius:12px;line-height:1.45}
+html body.os93.org67 .ff28 b{margin-right:10px}
+html body.os93.org67 .ff28 a{display:inline-block;padding:8px 0;font-weight:700;color:#17643f}
+html body.os93.org67 .why28{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;color:#56655c;font-size:14px}
+html body.os93.org67 .why28 b{color:#875200}
+@media (max-width:720px){html body.os93.org67 .id28 dl{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media (max-width:385px){html body.os93.org67.hd59 .band .h58-t h1{font-size:18.5px}}

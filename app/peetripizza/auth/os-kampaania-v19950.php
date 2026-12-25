@@ -226,12 +226,13 @@ function pp19950_page(array $c): string {
         return $o.'</section>';
     }
     $o.='<section class="panel wide k95"><header><h2>'.pp1895_ico('star').'Kampaaniad</h2>'.($boss?'<a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a>':'').'</header>';
-    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.pp20600_stub('kampaania');
+    $ideas=pp202800_ideas($c); // v20.28 (9)
+    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.($ideas===''?pp20600_stub('kampaania'):'');
     foreach(['kaib','tulemas','labi'] as $s){$li='';
         foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=$s==='tulemas'?null:pp19950_result($x,$c['pts'],$today);
             $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp19950_range($x['from'],$x['to'])).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').pp202500_left($x,$s,$today).'</small></span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
         if($li!=='')$o.='<h3>'.$ST[$s].'</h3><ul class="ls95">'.$li.'</ul>';}
-    return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=koduleht&amp;osa=menuu">Menüü ja hinnad</a>.</p></section>';
+    return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=koduleht&amp;osa=menuu">Menüü ja hinnad</a>.</p></section>'.$ideas;
 }
 
 /** v20.25 (6): « · lõpeb 6 päeva pärast», « · algab homme». */
@@ -243,7 +244,7 @@ function pp202500_left(array $x,string $state,string $today): string {
 function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];
     $L=array_filter($K,static fn($r)=>$r['to']>=$today);if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;
-    if(!$L)return '<section class="panel wide k95"><header><h2>Reklaam</h2></header><p class="empty">Reklaam tehakse kampaaniast. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').pp20600_stub('reklaam').'</section>';
+    if(!$L)return '<section class="panel wide k95"><header><h2>Reklaam</h2></header><p class="empty">Reklaam tehakse kampaaniast. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').(($post=pp202800_post($c))===''?pp20600_stub('reklaam'):'').'</section>'.$post; // v20.28 (9)
     if($k===''){$k=(string)array_key_first($L);foreach($L as $id=>$x)if(pp19950_state($x,$today)==='kaib'){$k=(string)$id;break;}}
     $r=$L[$k];
     $o='<section class="panel wide k95"><header><h2>Reklaam: '.$e($r['t']).'</h2></header>';

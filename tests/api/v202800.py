@@ -43,7 +43,7 @@ page=lambda q:req(o,'os/'+q)[:2]
 bal=lambda h:all(h.count('<'+t)==h.count('</'+t+'>') for t in('section','details','ul','div','table','tr','form'))
 cut=lambda h,a,b='</section>':h[h.find(a):h.find(b,h.find(a))] if a in h else ''
 def php(code,*a):
-    r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["os-v1895","owner-v1861","owner-v1881","owner-more-v1881","os-v1941","os-kaebused-v19530","os-v19180","os-read-v201300","os-otsus-v201000","os-vordlus-v201800","os-lihtne-v202100","owner-v1847","os-kampaania-v19950","os-prognoos-v19960","os-hero-v19830","os-periood-v202600","os-partner-v201000","os-tapp-v202800"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
+    r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["os-v1895","os-v1900","owner-v1861","owner-v1881","owner-more-v1881","os-v1941","os-kaebused-v19530","os-v19180","os-read-v201300","os-otsus-v201000","os-vordlus-v201800","os-lihtne-v202100","owner-v1847","os-kampaania-v19950","os-prognoos-v19960","os-hero-v19830","os-periood-v202600","os-partner-v201000","os-tapp-v202800"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
 txt=lambda h:re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',h)).replace('\u00a0',' ').replace('\u202f',' ')
 NBSP='\u00a0'
 r=php('echo json_encode(pp202800_names(["Coca Cola or Pepsi"=>2,"Margherita"=>4,"Pepsi or Coca Cola"=>3]),JSON_UNESCAPED_UNICODE),pp202800_n(5059),"|",pp202800_n(12);')
@@ -71,8 +71,20 @@ check('(7) five sub-tabs, each with an icon, one open',c==200 and not bad(h) and
 r=php('echo pp202800_summary(58,["ok"=>0,"all"=>5],5),"@@",pp202800_summary(1,["ok"=>1,"all"=>1],0),"@@",pp202800_summary(3,["ok"=>0,"all"=>0],0);').split('@@')
 check('(7) numbers count pizzerias; a problem opens Tervis','<b>58</b>' in r[0] and '<b>0 / 5</b>' in r[0] and '?v=tervis' in r[0] and 'vajavad pilku' in r[0],r[0])
 check('(7) all well; nothing started = no «0 / 0»','kõik korras' in r[1] and '?v=tervis' not in r[1] and r[2].count('<li')==1,r)
-check('(7) the same «töötab» as in the header',(re.search(r'<b>(\d+) / (\d+)</b><span>töötab',S) or [0])[0]==0 or '%s/%s töötab'%re.search(r'<b>(\d+) / (\d+)</b><span>töötab',S).groups() in txt(h),S)
+check('(7) the same «töötab» as in the header',(re.search(r'<b>(\d+) / (\d+)</b><span>saab tellimusi',S) or [0])[0]==0 or '%s/%s töötab'%re.search(r'<b>(\d+) / (\d+)</b><span>saab tellimusi',S).groups() in txt(h),S)
 c,h=page('?v=pitseeriad');check('(7) Seaded has the same strip',cut(h,'<nav class="sub67"','</nav>').count('<svg')==2)
+# (8)-(11) owner 25.12 «Добавь инфы, лишнюю убери вот где интернет у всех точек»
+r=php('echo pp202800_pay_one("Internet",1200,500000,27);')
+check('(8) one way to pay is one line','Internet 100%' in r and '1 200 tellimust' in txt(r) and '27 pitseeriat' in r and r.count('<p')==1,r)
+c,h=page('?v=kampaaniad');I=cut(h,'id="mida28"')
+check('(9) Kampaaniad: hints from 28 finished days, no sample next to them',c==200 and not bad(h) and bal(h) and 'Vaikseim aeg' in I and 'Enim ostetud' in I and 'Margherita' in I and 'nd206-kampaania' not in h,I)
+r=php('$d=[];$n=new DateTimeImmutable("2026-12-25 12:00",$tz);for($i=0;$i<40;$i++){$x=$n->modify("-$i days");$d[$x->format("Y-m-d")]=["n"=>$x->format("N")==="2"?10:50,"h"=>["12"=>20,"14"=>5,"16"=>9,"18"=>30,"20"=>8],"z"=>["Margherita"=>9,"Pepperoni"=>5,"Hawaii"=>4]];}$c=["now"=>$n->getTimestamp(),"tz"=>$tz,"ids"=>[47],"pts"=>[47=>["days"=>$d]],"nameOf"=>fn($i)=>"Kolde"];echo pp202800_ideas($c);$c["pts"][47]["days"]=array_slice($d,0,5);echo "@@",pp202800_ideas($c);').split('@@')
+check('(9) quietest weekday and hours are right','teisipäev' in r[0] and 'umbes 10 tellimust' in txt(r[0]) and '13–15' in r[0] and 'järgmised: Pepperoni, Hawaii' in r[0],r[0])
+check('(9) less than two weeks: nothing',r[1]=='',r[1])
+r=php('echo pp202800_first(["a"=>["n"=>"Sool <b>","u"=>1],"b"=>["n"=>"Juust","u"=>9]]),"@@",pp202800_first([]);').split('@@')
+check('(10) the most used price first, escaped','Juust, Sool &lt;b&gt;' in r[0] and r[1]=='',r)
+r=php('$p=["idle"=>false,"parts"=>["tahvel"=>["warn","x"],"printer"=>["ok","x"]]];echo pp202800_why([$p,$p,["idle"=>true]+$p]),"@@",pp202800_why([["idle"=>false,"parts"=>["tahvel"=>["ok","x"]]]]);').split('@@')
+check('(11) why «vajavad pilku»','Tahvel pole võrgus: <b>2</b>' in r[0] and 'Printer' not in r[0] and r[1]=='',r)
 c,h=page('?v=tainas')
 check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-tapp-v202800')
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
