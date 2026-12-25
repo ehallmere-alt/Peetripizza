@@ -183,6 +183,14 @@ function pp19950_poster(array $c): string {
 
 /* ---------------- the page ---------------- */
 
+/** Kampaaniad | Reklaam | Trükised (v20.34) | Omahind (owner only). */
+function pp19950_tabs(string $on,bool $boss): string {
+    $o='<nav class="tabs88" aria-label="Kampaaniad">';
+    foreach([''=>['?v=kampaaniad','Kampaaniad'],'reklaam'=>['?v=kampaaniad&amp;osa=reklaam','Reklaam'],'trykised'=>['?v=trykised','Trükised'],'omahind'=>['?v=kampaaniad&amp;osa=omahind','Omahind']] as $k=>[$h,$n])
+        if($k!=='omahind'||$boss)$o.='<a href="'.$h.'"'.($k===$on?' aria-current="page"':'').'>'.$n.'</a>';
+    return $o.'</nav>';
+}
+
 /** $c: ids, nameOf, brandChip, boss, csrf, now, tz, twoBrands, pts, get */
 function pp19950_page(array $c): string {
     $e='pp19950_e';$g=(array)$c['get'];$boss=(bool)$c['boss'];$now=(int)$c['now'];$nameOf=$c['nameOf'];
@@ -190,8 +198,7 @@ function pp19950_page(array $c): string {
     $K=pp19950_visible($c['ids'],$boss);$k=(string)($g['k']??'');$r=$K[$k]??null;if(!$r)$k='';$ad=($g['osa']??'')==='reklaam';$oh=$boss&&($g['osa']??'')==='omahind';
     $hid='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="k95">';
     $ST=['kaib'=>'Käib','mustand'=>'Mustand','tulemas'=>'Tulemas','labi'=>'Lõppenud'];
-    $o='<nav class="tabs88" aria-label="Kampaaniad"><a href="?v=kampaaniad"'.($ad||$oh?'':' aria-current="page"').'>Kampaaniad</a><a href="?v=kampaaniad&amp;osa=reklaam"'.($ad?' aria-current="page"':'').'>Reklaam</a>'
-        .($boss?'<a href="?v=kampaaniad&amp;osa=omahind"'.($oh?' aria-current="page"':'').'>Omahind</a>':'').'</nav>';
+    $o=pp19950_tabs($ad?'reklaam':($oh?'omahind':''),$boss);
     $m=(string)($g['ok95']??'');if(isset(PP19950_OK[$m]))$o.='<p class="msg86'.(in_array($m,['draft','saved','sent','del','oh'],true)?' ok':'').'" role="status">'.$e(PP19950_OK[$m]).'</p>';
     if($oh)return $o.pp19962_page($c).pp201000_price($c); // v20.10 (4)
     if($ad)return $o.pp19950_ads($c,$K,$k,$today);

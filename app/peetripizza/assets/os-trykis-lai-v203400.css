@@ -1,0 +1,4 @@
+/* Peetri Pizza v20.34 — the folded leaflet prints on A4 landscape (?v=trykised&osa=voldik), after os-trykis-v203400.css. */
+@media print{
+ @page{size:A4 landscape;margin:0}
+}
