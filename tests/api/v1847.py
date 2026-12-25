@@ -112,6 +112,8 @@ for lg,bad in (('et','Peetri paneel'),('ru','панел[а-я]* Peetri'),('en','
     for pg in ('abi','juhend'):
         c,html,_=req({},pg+'.php?brand=pappa&lang='+lg)
         check('Pappa '+pg+' '+lg+': own logo, no Peetri panel',c==200 and not re.search(bad,html) and 'pappa-logo-96-v1848.png' in html and 'brand=pappa' in html,c)
+        if pg=='juhend': check('Pappa juhend '+lg+': new order frame and buttons are red (20.16)',not re.search('Roheline = uus|rohelist nuppu|Зелёная = новый|зелёную кнопку|Green = new|green button',html) and re.search('Punane = uus|Красная = новый|Red = new',html),c)
+        check(pg+' '+lg+': lost connection explained','Ühendus katkes' in html,c)
 # 18.71: add many pizzerias at once from the Peetri list, brand per row
 import time as _t
 json.dump({'at':int(_t.time()),'items':[{'id':47,'name':'Kolde','region':'Tallinn'},{'id':9201,'name':'Peetri Test A','region':'Tartu'},{'id':9202,'name':'Pappa Test B','region':'Tallinn'},{'id':9203,'name':'Peetri Test C','region':'Pärnu'}]},open(PD+'/pizzeria-list.json','w'))

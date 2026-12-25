@@ -35,6 +35,7 @@ $T=[
      'Seni tee pitsa ekraanilt: kaardil on kõik sama.']],
    ['save','Nupp ei salvesta','Ekraanil on „EI SALVESTUNUD” või „Peetri saidile ei läinud”.',[
      '<b>EI SALVESTUNUD</b>: kontrolli internetti ja vajuta nuppu uuesti.',
+     '<b>Ühendus katkes</b>: oota 10 sekundit. Kui tellimus edasi ei liikunud, vajuta uuesti.',
      '<b>Peetri saidile ei läinud</b>: tee sama samm kohe Peetri paneelis.',
      '<b>Wolt ei andnud kullerit</b>: võta tellimus vastu Peetri paneelis.']],
    ['sound','Heli ei kosta','Uus tellimus tuleb vaikselt või ekraanil on „Heli on vaigistatud”.',[
@@ -77,6 +78,7 @@ $T=[
      'Пока готовь с экрана: на карточке всё то же самое.']],
    ['save','Кнопка не сохраняет','На экране «EI SALVESTUNUD» или «Peetri saidile ei läinud».',[
      '<b>EI SALVESTUNUD</b> (не сохранилось): проверь интернет и нажми кнопку ещё раз.',
+     '<b>Ühendus katkes</b> (связь прервалась): подожди 10 секунд. Если заказ не перешёл дальше, нажми ещё раз.',
      '<b>Peetri saidile ei läinud</b> (на сайт не ушло): сразу сделай тот же шаг в панели Peetri.',
      '<b>Wolt ei andnud kullerit</b> (Wolt не дал курьера): прими заказ в панели Peetri.']],
    ['sound','Нет звука','Новый заказ приходит тихо или на экране «Heli on vaigistatud».',[
@@ -119,6 +121,7 @@ $T=[
      'Meanwhile cook from the screen: the card has everything.']],
    ['save','A button does not save','The screen says “EI SALVESTUNUD” or “Peetri saidile ei läinud”.',[
      '<b>EI SALVESTUNUD</b> (not saved): check the internet and tap the button again.',
+     '<b>Ühendus katkes</b> (connection lost): wait 10 seconds. If the order did not move on, tap again.',
      '<b>Peetri saidile ei läinud</b> (did not reach the site): do the same step in the Peetri panel right away.',
      '<b>Wolt ei andnud kullerit</b> (no Wolt courier): accept the order in the Peetri panel.']],
    ['sound','No sound','A new order comes in silently, or the screen says “Heli on vaigistatud”.',[
