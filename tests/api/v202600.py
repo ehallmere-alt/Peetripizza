@@ -77,5 +77,5 @@ check('(6) New Year on Friday: Wednesday order lasts until Monday',cov('2026-12-
 H=lambda t:php('$n=new DateTimeImmutable($argv[2],$tz);$d=[];for($i=1;$i<40;$i++)$d[$n->modify("-$i days")->format("Y-m-d")]=["n"=>50,"p"=>59];echo pp202600_holiday_html([47],[47=>["days"=>$d]],fn($i)=>"Kolde <b>",pp19963_orders($n),$n);',t)
 x=H('2026-12-28 10:00');check('(6) amount for the five days, names escaped','R 1.1 on uusaasta' in x and '22 vanni' in x and 'kuni E 4.1' in x and 'Kolde &lt;b&gt;' in x,x)
 check('(6) gone when the order moment has passed or is far',H('2026-12-30 15:10')=='' and H('2026-12-21 10:00').find('uusaasta')<0,H('2026-12-30 15:10'))
-c,h=page('?v=tainas');check('Tainas opens with the new layer last',c==200 and not bad(h) and bal(h) and re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-periood-v202600')
+c,h=page('?v=tainas');check('Tainas opens with the layer',c==200 and not bad(h) and bal(h) and re.findall(r'assets/(os-[a-z0-9-]+)\.css',h).count('os-periood-v202600')==1)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

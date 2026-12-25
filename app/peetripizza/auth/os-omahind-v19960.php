@@ -103,12 +103,11 @@ function pp19962_page(array $c): string {
     foreach($R as $id=>$r){$t='';$any=false;$ms=[];$ok=0;foreach(array_keys($sz) as $s){$x=pp19962_cost($r,$s,$conf);if($x){$any=true;if($x['miss'])$ms=array_merge($ms,$x['miss']);else $ok++;}
             $t.='<td>'.(!$x?'—':($x['miss']?'<span class="no96" title="'.$e(implode(', ',array_unique($x['miss']))).'">puudub</span>':$e(pp1861_eur($x['c'])))).'</td>';}
         if($any&&!$ok&&count($sz)>1)$t=pp20400_missing($ms,count($sz)); // v20.4 (3)
-        if($any)$o.='<tr><th scope="row"><a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a></th>'.$t.'</tr>';}
+        if($any)$o.='<tr><th scope="row"><a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a>'.pp202700_left_html($r,pp19962_cost($r,0,$conf),$conf).'</th>'.$t.'</tr>';}
     $o.='</tbody></table></div><p class="hint95">Ilma käibemaksuta. „Puudub” tähendab, et mõne koostisosa hind on lisamata või retseptis pole grammid numbrina.</p>'.($conf['p']?'':pp20600_stub('omahind')).'</section>';
     $o.='<section class="panel wide k95"><header><h2>Hinnad</h2></header><form method="post" class="oh96f"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="o96">'
-        .'<h3>Koostisosad, € kilo (ilma käibemaksuta)</h3><div class="pr96">';
-    $i=0;foreach($ing as $k=>$x){$o.='<label><span>'.$e($x['n']).'</span><input type="hidden" name="n['.$i.']" value="'.$e($k).'"><input name="c['.$i.']" inputmode="decimal" maxlength="9" value="'.pp19962_num($conf['p'][$k]??null).'" placeholder="€/kg"></label>';$i++;}
-    $o.='</div><h3>Karp ja muu, € ühe pitsa kohta</h3><p class="hint95">Kui retseptis pole tainast kirjas, lisa taignapalli hind siia.</p><div class="pr96 pr204">';
+        .'<h3>Koostisosad, € kilo (ilma käibemaksuta)</h3>'.pp202700_price_fields($ing,$conf['p']); // v20.27 (2)
+    $o.='<h3>Karp ja muu, € ühe pitsa kohta</h3><p class="hint95">Kui retseptis pole tainast kirjas, lisa taignapalli hind siia.</p><div class="pr96 pr204">';
     foreach(PP19251_SIZES as $s=>$n)$o.='<label><span>'.$n.'</span><input name="fix['.$s.']" inputmode="decimal" maxlength="9" value="'.pp19962_num($conf['fix'][$s]??null).'" placeholder="€"></label>';
     return $o.'</div><h3>Käibemaks</h3><div class="pr96"><label><span>Määr, %</span><input name="vat" inputmode="decimal" maxlength="5" value="'.$e(str_replace('.',',',(string)$conf['vat'])).'"></label></div><div class="act95"><button type="submit" class="primary">Salvesta hinnad</button></div></form></section>';
 }

@@ -148,7 +148,7 @@ function pp19860_page(array $c): string {
     $pauseOk=static fn(int $id):bool=>!empty(pp1843_switches($id)['pause']);
     $o.='<section class="panel wide mk86" id="kinni86"><header><h2>'.pp1895_ico('clock').'Pane kinni või ava</h2><p>Mitu pitseeriat korraga. Töötab seal, kus „Pitseeria kodulehel sisse/välja” on sees.</p></header>';
     $o.='<form method="post" class="f86">'.$hid().pp19860_who_html('k',$ids,$nameOf,$brandChip,$pauseOk,(bool)$c['twoBrands']);
-    $o.='<label class="sure86"><input type="checkbox" name="sure" value="1" required> Kinnitan</label>';
+    $o.='<label class="sure86"><input type="checkbox" name="sure" value="1" required> Kinnitan, klient näeb seda kohe</label>';
     $o.='<div class="btn86"><span class="lbl86">Kinni</span><button type="submit" name="what" value="close30">30 min</button><button type="submit" name="what" value="close60">1 tund</button><button type="submit" name="what" value="closeday">Täna</button><button type="submit" name="what" value="open" class="primary">Ava</button></div></form></section>';
 
     // 3. Otsas from OS
