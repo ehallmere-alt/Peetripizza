@@ -71,7 +71,7 @@ check('(7) five sub-tabs, each with an icon, one open',c==200 and not bad(h) and
 r=php('echo pp202800_summary(58,["ok"=>0,"all"=>5],5),"@@",pp202800_summary(1,["ok"=>1,"all"=>1],0),"@@",pp202800_summary(3,["ok"=>0,"all"=>0],0);').split('@@')
 check('(7) numbers count pizzerias; a problem opens Tervis','<b>58</b>' in r[0] and '<b>0 / 5</b>' in r[0] and '?v=tervis' in r[0] and 'vajavad pilku' in r[0],r[0])
 check('(7) all well; nothing started = no «0 / 0»','kõik korras' in r[1] and '?v=tervis' not in r[1] and r[2].count('<li')==1,r)
-check('(7) the same «töötab» as in the header',(re.search(r'<b>(\d+) / (\d+)</b><span>saab tellimusi',S) or [0])[0]==0 or '%s/%s töötab'%re.search(r'<b>(\d+) / (\d+)</b><span>saab tellimusi',S).groups() in txt(h),S)
+check('(7) the same «töötab» as in the header',(re.search(r'<b>(\d+) / (\d+)</b><span>lahti praegu',S) or [0])[0]==0 or '%s/%s lahti'%re.search(r'<b>(\d+) / (\d+)</b><span>lahti praegu',S).groups() in txt(h),S)
 c,h=page('?v=pitseeriad');check('(7) Seaded has the same strip',cut(h,'<nav class="sub67"','</nav>').count('<svg')==2)
 # (8)-(11) owner 25.12 «Добавь инфы, лишнюю убери вот где интернет у всех точек»
 r=php('echo pp202800_pay_one("Internet",1200,500000,27);')
@@ -86,5 +86,5 @@ check('(10) the most used price first, escaped','Juust, Sool &lt;b&gt;' in r[0] 
 r=php('$p=["idle"=>false,"parts"=>["tahvel"=>["warn","x"],"printer"=>["ok","x"]]];echo pp202800_why([$p,$p,["idle"=>true]+$p]),"@@",pp202800_why([["idle"=>false,"parts"=>["tahvel"=>["ok","x"]]]]);').split('@@')
 check('(11) why «vajavad pilku»','Tahvel pole võrgus: <b>2</b>' in r[0] and 'Printer' not in r[0] and r[1]=='',r)
 c,h=page('?v=tainas')
-check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-tapp-v202800')
+check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-lahti-v202900')
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

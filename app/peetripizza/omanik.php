@@ -61,7 +61,7 @@ require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Rekla
 require_once __DIR__.'/auth/os-korras-v20000.php'; // v20.0
 require_once __DIR__.'/auth/os-rida-v20100.php'; // v20.1: OS pack 2 — another pizzeria in one tap, one period in Tooted, month report
 require_once __DIR__.'/auth/os-reklaam-v20400.php'; // v20.4: OS pack 5 — ads, campaign, prices, Frantsiis forms
-require_once __DIR__.'/auth/os-otsus-v201000.php'; require_once __DIR__.'/auth/os-partner-v201000.php'; require_once __DIR__.'/auth/os-aasta-v201100.php'; require_once __DIR__.'/auth/os-read-v201300.php'; require_once __DIR__.'/auth/os-naita-v201500.php'; require_once __DIR__.'/auth/os-vordlus-v201800.php'; require_once __DIR__.'/auth/os-lihtne-v202100.php'; require_once __DIR__.'/auth/os-periood-v202600.php'; require_once __DIR__.'/auth/os-kasum-v202700.php'; require_once __DIR__.'/auth/os-tapp-v202800.php'; // v20.10: pack 9 — big screen, day text, why, price, people, holidays
+require_once __DIR__.'/auth/os-otsus-v201000.php'; require_once __DIR__.'/auth/os-partner-v201000.php'; require_once __DIR__.'/auth/os-aasta-v201100.php'; require_once __DIR__.'/auth/os-read-v201300.php'; require_once __DIR__.'/auth/os-naita-v201500.php'; require_once __DIR__.'/auth/os-vordlus-v201800.php'; require_once __DIR__.'/auth/os-lihtne-v202100.php'; require_once __DIR__.'/auth/os-periood-v202600.php'; require_once __DIR__.'/auth/os-kasum-v202700.php'; require_once __DIR__.'/auth/os-tapp-v202800.php'; require_once __DIR__.'/auth/os-lahti-v202900.php'; // v20.10: pack 9 — big screen, day text, why, price, people, holidays
 require_once __DIR__.'/auth/os-seis-v20800.php'; // v20.8: OS pack 8 — pizzeria page, site state, SMS form
 require_once __DIR__.'/auth/os-tainas-v20700.php'; // v20.7: OS pack 7 — dough, products, complaint settings, new pizzeria
 require_once __DIR__.'/auth/os-naidis-v20600.php'; // v20.6: samples in empty sections
@@ -540,7 +540,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v20.4 owner 24.12, pack 5 ?><link rel="stylesheet" href="../assets/os-reklaam-v20400.css?v=20.4.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v20.5 owner 24.12: website photos ?><link rel="stylesheet" href="../assets/os-kodufoto-v20500.css?v=20.9.0"><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-naidis-v20600.css?v=20.6.0"><?php // v20.6 owner 24.12 «Заглушки» ?>
-<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><link rel="stylesheet" href="../assets/os-naita-v201500.css?v=20.15.0"><link rel="stylesheet" href="../assets/os-vordlus-v201800.css?v=20.18.0"><link rel="stylesheet" href="../assets/os-lihtne-v202100.css?v=20.21.0"><link rel="stylesheet" href="../assets/os-aus-v202500.css?v=20.25.0"><link rel="stylesheet" href="../assets/os-periood-v202600.css?v=20.26.0"><link rel="stylesheet" href="../assets/os-kasum-v202700.css?v=20.27.0"><link rel="stylesheet" href="../assets/os-tapp-v202800.css?v=20.28.0"><?php if($view==='esitlus'): ?><script src="../assets/os-naita-v201500.js?v=20.15.0" defer></script><?php endif; ?><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
+<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><link rel="stylesheet" href="../assets/os-naita-v201500.css?v=20.15.0"><link rel="stylesheet" href="../assets/os-vordlus-v201800.css?v=20.18.0"><link rel="stylesheet" href="../assets/os-lihtne-v202100.css?v=20.21.0"><link rel="stylesheet" href="../assets/os-aus-v202500.css?v=20.25.0"><link rel="stylesheet" href="../assets/os-periood-v202600.css?v=20.26.0"><link rel="stylesheet" href="../assets/os-kasum-v202700.css?v=20.27.0"><link rel="stylesheet" href="../assets/os-tapp-v202800.css?v=20.28.0"><link rel="stylesheet" href="../assets/os-lahti-v202900.css?v=20.29.0"><?php if($view==='esitlus'): ?><script src="../assets/os-naita-v201500.js?v=20.15.0" defer></script><?php endif; ?><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -728,7 +728,9 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 
   <?php // v18.81 design (2): «Tervis» table merged into the pizzeria tiles below (printer, tablets, version, last order) ?>
 
+  <?php $op29=pp202900_all($ids,$pts,$nowT); // v20.29: open or not, not «OS reads the orders» ?>
   <h2 class="sect">Pitseeriad <span><?= count($cards) ?></span></h2>
+  <?= $org67&&$cards?pp202900_sum(pp202900_count(array_intersect_key($op29,array_flip(array_column(array_filter($cards,static fn($c)=>$c['state']!=='idle'),'id'))))):'' ?>
   <?php // v19.0 (5): 1 / 2 / 3 by today's money (only pizzerias that sold something)
    $m99=[];$p26=[];if($g90!=='')foreach($cards as $c)$p26[$c['id']]=pp202600_row((array)$pts[$c['id']]['days'],$g90,$gFrom,$gPrevFrom,$tomorrowK,$nowT); // v20.26 (2): the list follows the period
    foreach($cards as $c){$x=($p26[$c['id']]['x']??pp1861_sum($pts[$c['id']]['days'],$todayK,$tomorrowK))['m'];if($x>0)$m99[$c['id']]=$x;}
@@ -755,13 +757,13 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <span class="rk02"><?= isset($rank99[$id])?pp1900_medal($rank99[$id]):'' ?></span>
     <?php // v19.13 owner 16.12 «красиво, текст выровняем, лишнюю инфу уберем»: a working pizzeria = only a dot by the name; text only when something is wrong; stars small by the name ?>
 <?php $nm13=$nameOf($id);$sp13=mb_strrpos($nm13,' ',0,'UTF-8');$a13=$sp13===false?'':mb_substr($nm13,0,$sp13+1,'UTF-8');$b13=$sp13===false?$nm13:mb_substr($nm13,$sp13+1,null,'UTF-8'); // last word + dot never split ?>
-    <div class="nm"><?= $brandChip($id) ?><div><div class="n13"><h3><?= $e($a13) ?><span class="lw13"><?= $e($b13) ?><?php if($c['state']==='ok'): ?><i class="ok13" role="img" aria-label="Töötab"></i><?php endif; ?></span></h3></div><?php if($c['state']!=='ok'): ?><span class="state"><i aria-hidden="true"></i><?= $e($c['why']) ?></span><?php endif; ?><?php if($st): ?><small class="st13<?= $st['avg']<4?' low':'' ?>">★ <?= $e(number_format($st['avg'],1,',','')) ?></small><?php endif; ?></div></div>
+    <div class="nm"><?= $brandChip($id) ?><div><div class="n13"><h3><?= $e($a13) ?><span class="lw13"><?= $e($b13) ?><?php if(!$org67&&$c['state']==='ok'): ?><i class="ok13" role="img" aria-label="Töötab"></i><?php endif; ?></span></h3></div><?= $org67?pp202900_line($op29[$id]):'' ?><?php if($c['state']!=='ok'&&(!$org67||$c['state']==='warn'||in_array($op29[$id]['k'],['o','q'],true))): // v20.29: a closed or silent pizzeria needs no second line about its tablet ?><span class="state"><i aria-hidden="true"></i><?= $e($c['why']) ?></span><?php endif; ?><?php if($st): ?><small class="st13<?= $st['avg']<4?' low':'' ?>">★ <?= $e(number_format($st['avg'],1,',','')) ?></small><?php endif; ?></div></div>
     <?= pp19130_bars($p['days'],$nowT,$br) // v19.13: money of the last 7 days, today darker (was today's hourly line) ?>
     <?php // v19.2.1 owner 14.12 «пиццерии в ряд … зачем этот текст»: one row, only facts that need attention (+ stars, otsas)
      $f90=[];
      // v19.17 owner 17.12 «уберем 1 tahvlit 2-st võrgus»: the tablet count line is not shown here any more (Pitseeriad still has it)
      if($c['state']==='warn')$f90[]=['Viimati nägi tellimusi',$ago($c['liveAgo']),'warn'];
-     if($r&&$r['closed'])$f90[]=['','Kodulehel kinni','bad'];
+     if(!$org67&&$r&&$r['closed'])$f90[]=['','Kodulehel kinni','bad']; // v20.29: said in the line under the name
      if($p['station_ago']!==null||$p['print_waiting']){$okP=$p['station_ago']!==null&&$p['station_ago']<=60;if(!$okP||$p['print_waiting'])$f90[]=['',$okP?$p['print_waiting'].' tšekki ootab printerit':'Printer ei vasta','bad'];}
      // v19.13: stars moved next to the name; «N toodet otsas» removed here (it is in Tooted)
     ?>
@@ -1242,7 +1244,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   <div class="back22"><?= pp19980_back('?v=punktid','Täna') ?><?= $org67?pp20100_jump($ids,$kid,$nameOf,$brandChip):'' // v20.1 (1) ?></div>
   <section class="kh22 <?= $kState ?>">
    <?php if($boss): // v19.4 (5) owner 15.12: straight to this pizzeria's switches ?><a class="set22" aria-label="Seaded" href="?v=kohad&amp;open=<?= (int)$kid ?>#k<?= (int)$kid ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Seaded</span></a><?php endif; ?>
-   <div class="kt22"><?= $brandChip($kid) ?><div><h2><?= $e($nameOf($kid)) ?></h2><span class="state"><i aria-hidden="true"></i><?= $e($kWhy) ?><?= $kState==='bad'||$kState==='warn'?' · viimati '.$e($ago($kDv['live_ago'])):'' ?></span></div></div>
+   <div class="kt22"><?= $brandChip($kid) ?><div><h2><?= $e($nameOf($kid)) ?></h2><?php $k29=pp202900_state((int)$kid,$kr,(int)($site['at']??0),$p,$nowT); // v20.29 ?><?php if($org67): ?><span class="state op29 o29-<?= $k29['k'] ?>"><i aria-hidden="true"></i><?= $e($k29['t']) ?></span><?php endif; ?><?php if(!$org67||$kState!=='ok'): ?><span class="state"><i aria-hidden="true"></i><?= $e($kWhy) ?><?= $kState==='bad'||$kState==='warn'?' · viimati '.$e($ago($kDv['live_ago'])):'' ?></span><?php endif; ?></div></div>
    <div class="kn22">
     <div><span>Täna</span><b><?= $e(pp1881_eur0($kT['m'])) ?></b><?= $kT['m']>0?pp1869_delta($kT['m'],$kL['m']):'' ?></div>
     <div><span>Tellimusi</span><b><?= (int)$kT['n'] ?></b></div>
@@ -1444,7 +1446,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $cnt93=['ok'=>0,'warn'=>0,'bad'=>0,'idle'=>0];$tabT93=0;$tabOn93=0;foreach($K93 as $k){$cnt93[$k['st']]++;$tabT93+=count($k['dv']['tabs']);$tabOn93+=$k['on'];}
   $stW93=['ok'=>'Töötab','warn'=>'Vaata üle','bad'=>'Tahvel pole võrgus','idle'=>'Pole veel alustanud'];
   // v19.7: what Pitseeriad needs to act on a pizzeria
-  $conf70=[];foreach(pp_locations() as $l)$conf70[(int)$l['id']]=$l;$site70=pp1847_site_rows()['rows']??[];$phones70=pp1970_phones();$tasks70=pp1881m_tasks();$smsS70=pp1875_settings();
+  $conf70=[];foreach(pp_locations() as $l)$conf70[(int)$l['id']]=$l;$s70=pp1847_site_rows();$site70=$s70['rows']??[];$siteAt70=(int)($s70['at']??0);$phones70=pp1970_phones();$tasks70=pp1881m_tasks();$smsS70=pp1875_settings();
   $siteNames70=[];foreach(pp1815_upstream_list() as $u)if(is_array($u))$siteNames70[(int)$u['id']]=(string)$u['name'];
   $hid70=static fn(string $a,int $id):string=>'<input type="hidden" name="csrf" value="'.$e(pp_csrf()).'"><input type="hidden" name="action" value="'.$a.'"><input type="hidden" name="id" value="'.$id.'"><input type="hidden" name="back" value="kohad">';
  ?>
@@ -1472,7 +1474,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     $clk37=pp19390_now($hrs37,pp1898_point($id),(bool)$sw['pause'],pp19320_stop($id),$nowT); // v19.39 (2) ?>
    <details class="k93 k70 <?= $k['st'] ?>" id="k<?= (int)$id ?>"<?= $isOpen?' open':'' ?>>
     <summary><h2><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></h2><?= $org67?pp20000_health_line((int)$id,$pts[$id],$nowT,$k['st']!=='ok'):'' // v19.67 (4); v20.0 (4): only what needs a look ?><?php if($k['st']==='warn'||$k['st']==='bad'): // v19.39 (1): «Töötab» is not written, only what needs a look ?><span class="st93"><i></i><?= $e($k['st']==='warn'&&$k['why']?implode(' · ',$k['why']):$stW93[$k['st']]) ?></span><?php endif; ?>
-     <span class="site70"><?php if($sr||$clk37): ?><?php if(($closedNow||$closeUntil)&&!($clk37&&!$clk37['open'])): ?><b class="kinni70">KINNI<?= $closeUntil?' kuni '.$e($hmT($closeUntil)):'' ?></b><?php elseif($clk37&&!$clk37['open']): ?><b class="off37"><?= $e(pp19390_text($clk37)) ?></b><?php else: ?><b class="lahti70"><?= $e($clk37?pp19390_text($clk37):'Lahti') ?></b><?php if($wNow): ?><small><?= (int)$wNow ?> min</small><?php endif; ?><?php endif; ?><?php endif; ?></span>
+     <span class="site70"><?php if(!$sr&&!$clk37&&$org67&&$k['st']!=='idle'): // v20.29 ?><b class="q29">Seis teadmata</b><?php endif; ?><?php if($sr||$clk37): ?><?php if(($closedNow||$closeUntil)&&!($clk37&&!$clk37['open'])): ?><b class="kinni70">KINNI<?= $closeUntil?' kuni '.$e($hmT($closeUntil)):'' ?></b><?php elseif($clk37&&!$clk37['open']): ?><b class="off37"><?= $e(pp19390_text($clk37)) ?></b><?php elseif(in_array(($o29=pp202900_state((int)$id,$sr,$siteAt70,$pts[$id],$nowT))['k'],['m','q'],true)): // v20.29 ?><b class="q29"><?= $e($o29['t']) ?></b><?php else: ?><b class="lahti70"><?= $e($clk37?pp19390_text($clk37):'Lahti') ?></b><?php if($wNow): ?><small><?= (int)$wNow ?> min</small><?php endif; ?><?php endif; ?><?php endif; ?></span>
      <span class="chev81" aria-hidden="true"></span></summary>
     <div class="k70b">
     <?= $org67?pp19740_health((int)$id,$pts[$id],$nowT):'' // v19.74 (2): Tervis inside the row ?>

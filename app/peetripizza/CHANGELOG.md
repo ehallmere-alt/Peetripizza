@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.29.0 — 2026-12-25 (Robinsoni OS: видно, открыта ли пиццерия на самом деле)
+Owner 25.12 «Надо чтобы было видно реально открыта ли точка». Before, the green dot and «27/27 töötab» only said that OS can read the orders; a pizzeria with «Kodulehel kinni» had a green dot too. Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Täna: under every name one line: «Lahti kuni 22:00» (green), «Kinni · avab 11:00», «Kodulehel kinni» (red), «Tellimusi veel pole» / «Püha, tellimusi veel pole» / «Köögist infot pole» / «Seis teadmata» (amber ring). Above the list the sum: open, closed, not certain.
+- Green only when the site takes orders inside its opening hours and the pizzeria has an order today or a kitchen device that is on. The site's hours do not know public holidays.
+- Header, Pitseeriad (tile and rows), the page of one pizzeria and Koduleht use the same rule.
+- The public list of the sites is not asked again for a minute after it did not answer (was: on every page).
+- New: `auth/os-lahti-v202900.php`, `assets/os-lahti-v202900.css` (last OS layer). Test: `tests/api/v202900.py`.
+
 ## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — заметное меню раздела, лишнее убрано, полезное добавлено)
 Owner 25.12 «Меню ещё поправить» → picked «Часть шапки»: on a phone the sub-tabs sit in the green header, the open one is white; on the computer they stay a white strip.
 Owner 25.12 «Добавь инфы, лишнюю убери вот где интернет у всех точек»:

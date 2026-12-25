@@ -143,6 +143,7 @@ function pp1847_site_rows(): array {
     $f=pp1847_dir().'/owner-site-v1847.json';
     $old=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
     if(is_array($old)&&time()-(int)($old['at']??0)<300&&is_array($old['rows']??null))return $old;
+    if(is_array($old)&&time()-(int)($old['tried']??0)<60)return ['at'=>(int)($old['at']??0),'rows'=>(array)($old['rows']??[]),'stale'=>true]; // v20.29: a silent site is asked once a minute, not on every page
     $rows=null;
     $ints=static fn($v)=>is_array($v)?array_values(array_filter(array_map('intval',$v),static fn($x)=>$x>0)):[];
     // v19.91: Pappa Pizza rows too (own site, our ids). Peetri decides if the read was good; a silent Pappa site = no row («—»).
@@ -156,6 +157,8 @@ function pp1847_site_rows(): array {
         if(@file_put_contents($tmp,json_encode($new))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
         return $new;
     }
+    $try=['at'=>(int)($old['at']??0),'rows'=>(object)($old['rows']??[]),'tried'=>time()];$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
+    if(@file_put_contents($tmp,json_encode($try))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
     if(is_array($old)&&is_array($old['rows']??null))return $old+['stale'=>true];
     return ['at'=>0,'rows'=>[],'stale'=>true];
 }
