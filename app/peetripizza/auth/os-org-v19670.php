@@ -10,15 +10,16 @@
 /** Menu group of a view (the tab that is lit). */
 function pp19670_group(string $view,bool $mgr): string {
     static $G=['punktid'=>['punktid','koht','ekraan'],'aruanne'=>['aruanne','kuu','excel','aasta'],
-        'kohad'=>['kohad','koduleht','tooted','tainas','tervis','muuk','kampaaniad','plakat','uus'],'kaebused'=>['kaebused','kaebus'],
-        'pitseeriad'=>['pitseeriad','video','frantsiis','fr','fr-file','brand','retseptid','retsept','rc-img','menuu','esitlus','veel','arved']];
+        'tooted'=>['tooted','toode','retseptid','retsept','rc-img','kampaaniad','plakat','hinnad','grammid','allergeenid','ost'],'kohad'=>['kohad','koduleht','tainas','tervis','muuk','uus'],'kaebused'=>['kaebused','kaebus'],
+        'pitseeriad'=>['pitseeriad','video','frantsiis','fr','fr-file','brand','menuu','esitlus','veel','arved','kontroll']];
     foreach($G as $k=>$vs)if(in_array($view,$vs,true))return $mgr&&$k==='pitseeriad'?'frantsiis':$k;
     return 'punktid';
 }
 
-/** The five main tabs (a Juhataja has no Seaded: his fifth tab is Frantsiis). Labels come from omanik.php ($tabs). */
+/** The five main tabs (v20.30: Täna, Aruanne, Menüü, Pitseeriad, Seaded; a Juhataja has no Seaded: his fifth tab is Frantsiis). Labels come from omanik.php ($tabs). */
 function pp19670_tabs(array $tabs,bool $mgr): array {
-    $o=[];foreach(['punktid','aruanne','kohad','kaebused'] as $k)if(isset($tabs[$k]))$o[$k]=$tabs[$k];
+    $o=[];foreach(['punktid','aruanne','tooted','kohad'] as $k)if(isset($tabs[$k]))$o[$k]=$tabs[$k];
+    if(isset($o['tooted']))$o['tooted']='Menüü'; // v20.30 (1): Tooted, Retseptid, Kampaaniad, Hinnad; Kaebused opens from the bell
     if($mgr)$o['frantsiis']='Frantsiis';elseif(isset($tabs['pitseeriad']))$o['pitseeriad']=$tabs['pitseeriad'];
     return $o;
 }
@@ -26,6 +27,7 @@ function pp19670_tabs(array $tabs,bool $mgr): array {
 function pp19670_icon(string $k): string {
     if($k==='kaebused')return PP19530_TAB_ICON;
     if($k==='frantsiis')return PP19280_TAB_ICON;
+    if($k==='kohad')return pp202800_sub_ico('kohad'); // v20.30 (3): a shop, not a monitor
     return PP1881_TAB_ICONS[$k]??PP1894_TAB_ICONS[$k]??'';
 }
 
@@ -42,10 +44,11 @@ function pp19670_nav(array $tabs,string $view,bool $mgr): string {
 function pp19670_subnav(string $view,bool $mgr): string {
     $g=pp19670_group($view,$mgr);
     // v19.74 (2)(3): Tervis is inside the Pitseeriad rows (?v=tervis still opens, lit as Pitseeriad); the first Seaded sub-tab is «Üldine»
-    if($g==='kohad')$S=['kohad'=>['Pitseeriad',['kohad','muuk','tervis','uus']],'koduleht'=>['Koduleht',['koduleht']],'kampaaniad'=>['Kampaaniad',['kampaaniad','plakat']],'tooted'=>['Tooted',['tooted']],'tainas'=>['Tainas',['tainas']]];
-    elseif($g==='pitseeriad'&&!$mgr)$S=['pitseeriad'=>['Üldine',['pitseeriad','video','veel']],'frantsiis'=>['Frantsiis',['frantsiis','fr','brand','retseptid','retsept','menuu','esitlus','arved']]];
+    if($g==='kohad')$S=['kohad'=>['Pitseeriad',['kohad','muuk','tervis','uus']],'koduleht'=>['Koduleht',['koduleht']],'tainas'=>['Tainas',['tainas']]];
+    elseif($g==='tooted')$S=['tooted'=>['Tooted',['tooted','toode','ost']],'retseptid'=>['Retseptid',['retseptid','retsept','grammid','allergeenid']],'kampaaniad'=>['Kampaaniad',['kampaaniad','plakat']],'hinnad'=>['Hinnad',['hinnad']]]; // v20.30
+    elseif($g==='pitseeriad'&&!$mgr)$S=['pitseeriad'=>['Üldine',['pitseeriad','video','veel','kontroll']],'frantsiis'=>['Frantsiis',['frantsiis','fr','brand','menuu','esitlus','arved']]];
     else return '';
-    $o='<nav class="sub67"'.(count($S)>4?' data-five95':'').' aria-label="Alamvaated">';
+    $o='<nav class="sub67"'.(count($S)>3?' data-five95':'').' aria-label="Alamvaated">';
     foreach($S as $k=>[$label,$vs])$o.='<a href="?v='.$k.'"'.(in_array($view,$vs,true)?' aria-current="page"':'').'>'.pp202800_sub_ico($k).'<span>'.$label.'</span></a>';
     return $o.'</nav>';
 }

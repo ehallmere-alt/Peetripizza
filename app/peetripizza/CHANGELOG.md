@@ -1,12 +1,42 @@
 # Changelog
 
-## 20.29.0 — 2026-12-25 (Robinsoni OS: видно, открыта ли пиццерия на самом деле)
+## 20.33.0 — 2026-12-25 (Robinsoni OS: видно, открыта ли пиццерия на самом деле)
 Owner 25.12 «Надо чтобы было видно реально открыта ли точка». Before, the green dot and «27/27 töötab» only said that OS can read the orders; a pizzeria with «Kodulehel kinni» had a green dot too. Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Täna: under every name one line: «Lahti kuni 22:00» (green), «Kinni · avab 11:00», «Kodulehel kinni» (red), «Tellimusi veel pole» / «Püha, tellimusi veel pole» / «Köögist infot pole» / «Seis teadmata» (amber ring). Above the list the sum: open, closed, not certain.
 - Green only when the site takes orders inside its opening hours and the pizzeria has an order today or a kitchen device that is on. The site's hours do not know public holidays.
 - Header, Pitseeriad (tile and rows), the page of one pizzeria and Koduleht use the same rule.
 - The public list of the sites is not asked again for a minute after it did not answer (was: on every page).
-- New: `auth/os-lahti-v202900.php`, `assets/os-lahti-v202900.css` (last OS layer). Test: `tests/api/v202900.py`.
+- New: `auth/os-lahti-v202900.php`, `assets/os-lahti-v202900.css`. Test: `tests/api/v202900.py`.
+- Written as 20.29.0, released after 20.32.0.
+
+## 20.32.0 — 2026-12-25 (аллергены и граммы одной страницей, закупка, оценки по пиццам, проверка выключателей)
+Owner 25.12 «Все»: items 37–42. The order card of the kitchen looks the same; nothing is written to the sites.
+- 37 Allergeenid (`?v=allergeenid`): filled from the table of the website (allergeenid.pdf, 24.08.2026, 27 pizzas) and from the ingredients. Where they differ the row asks. Shown nowhere until the owner ticks «Õige».
+- 38 Grammid (`?v=grammid`): all pizzas of a brand in one table, «Võta pitsalt» copies the same ingredients, «Arvuta tühjad lahtrid» for all at once. Only changed cells are sent, as one JSON field: PHP takes at most 1000 fields.
+- 39 Ostunimekiri (`?v=ost`, link on Tooted): kilos for a week by pizzeria from the last 7 full days and the grams, 0 / 10 / 20 % spare, print with empty columns for the pen. Says how many pizzas are not counted. Orders nothing.
+- 40 Kitchen, recipe window: a removed ingredient is crossed out, an extra topping is a green row with its grams (× 2 when double). Grams of toppings: Grammid → Lisandid. Unknown = «–».
+- 41 Toode: «Hinded» of the orders that had this product. Names of the products are kept with the rating from this version on; older ratings are not guessed.
+- 42 Kontroll (`?v=kontroll`, from Seaded → Lülitid): each switch with one test and what must be seen. Starts with what the project log confirms (status, wait on Kolde 07.12). Switches nothing.
+- New: `auth/os-allergeenid-…`, `os-grammid-…`, `os-lisandid-…`, `os-ost-…`, `os-nimed-…`, `os-kontroll-v203200.php`, `assets/os-grammid-v203200.css/.js` (last OS layer). New files `os-lisandid-v203200.json`, `os-kontroll-v203200.json`, listed in Seaded → Andmed. Test: `tests/api/v203200.py`, browser «v20.31», «v20.32».
+
+## 20.31.0 — 2026-12-25 (кухня: рецепт по нажатию на название пиццы)
+Owner 25.12 picked 25 and 26 of the 36 ideas. The order card looks the same.
+- A tap on the name of a pizza opens its recipe: grams of the ordered size, oven, steps, confirmed allergens, and the changes of this order with their «+ / −». Only when the owner has written grams or steps; without them the tap marks the pizza made, as before. The number, the size chip and the rest of the line always mark it.
+- ☰ → Retseptid: all recipes of the brand as pictures. No search. Gluten-free and whole grain: all written sizes, none is guessed.
+- ☰: Tooted has the same slice of pizza as in Robinsoni OS (item 3).
+- Köögi juhend: the new row in three languages.
+- New: `api/retseptid-v203100.php` (read-only, logged-in kitchen, own brand), `assets/retseptid-v203100.js/.css`. Test: `tests/api/v203100.py`, browser «v20.31».
+
+## 20.30.0 — 2026-12-25 (Robinsoni OS: вкладка «Menüü», акции, рецепты, графики)
+Owner 25.12 picked from the 36 ideas: pack 1 whole; 8, 10, 11, 12; 14, 15, 17; 19, 21, 22 (7, 13, 20, 23 were already there). Robinsoni OS only; the kitchen screen looks the same; nothing is written to the sites.
+- Menu: Täna · Aruanne · Menüü · Pitseeriad · Seaded. Menüü = Tooted, Retseptid, Kampaaniad, Hinnad. Kaebused and Meelespea open from the bell.
+- «?» on the logo of every screen: three lines in EST / RUS / ENG. The header says the name of the screen.
+- Toode (`?v=toode&n=…`): photo, price, sales by day and pizzeria, recipe, where it is «otsas». Product names in the reports open it.
+- Uus kampaania: four steps, five templates, draft, days and hours, the product to count. Result in pieces by pizzeria against the same days before. Poster also A3, a picture 1080×1080 / 1080×1920 for Facebook and Instagram (drawn in the browser, posted by nobody).
+- Retseptid: «Arvuta tühjad lahtrid» fills other sizes by area from the diameters the owner writes; 14 allergens are only suggested until a person confirms; «Seinale A4».
+- Aruanne: Joogid ja kastmed per 100 orders. Tooted: ingredients in kg per week from grams and sizes; days before this version have no sizes and are not guessed.
+- New field `y` (sizes by name) in the day counts the kitchen sends: no order numbers, no customer data. New file `os-suurused-v203000.json` (diameters), listed in Seaded → Andmed.
+- New: `auth/os-menuuleht-v203000.php`, `os-abi-…`, `os-retsept-…`, `os-aktsioon-…`, `assets/os-menuuleht-v203000.css/.js` (last OS layer), `assets/os-plakat-a3-v203000.css`. Test: `tests/api/v203000.py`.
 
 ## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — заметное меню раздела, лишнее убрано, полезное добавлено)
 Owner 25.12 «Меню ещё поправить» → picked «Часть шапки»: on a phone the sub-tabs sit in the green header, the open one is white; on the computer they stay a white strip.

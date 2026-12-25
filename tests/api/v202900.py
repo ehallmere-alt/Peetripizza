@@ -71,7 +71,7 @@ c,k=page('?v=koduleht');check('Koduleht opens',c==200 and not bad(k) and 'class=
 # a silent site: nothing is green, asked at most once a minute
 json.dump({'at':now-4000,'rows':{'47':row(False)},'tried':now},open(SITE,'w'))
 c,h=page('?v=punktid');check('old copy of the site: unknown, not green','o29-o"' not in article(h,47) and 'Seis teadmata' in article(h,47) and json.load(open(SITE))['tried']==now,txt(article(h,47)))
-check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-lahti-v202900')
+check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-grammid-v203200' and 'os-lahti-v202900.css' in h)
 for f in [SITE,LOC,OWNER]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
     if os.path.exists(f):os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

@@ -129,9 +129,9 @@ function pp19580_sold_html(array $z,string $tab,string $base,string $pmini): str
     foreach(['pitsad'=>'Pitsad','joogid'=>'Joogid','muu'=>'Muu'] as $k=>$v)if($g[$k])$h.='<a href="'.pp19580_e($base.'&mt='.$k).'#muudi60"'.($k===$tab?' aria-current="true"':'').'>'.$v.' <small>'.pp19580_e(pp202800_n(array_sum($g[$k]))).'</small></a>';
     $h.='</nav>';}
     $l=$g[$tab];arsort($l);$l=array_slice($l,0,40,true);
-    if(!$l)return $h.'<p class="empty">'.($z?'Selles perioodis pole siit midagi müüdud.':'Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.').'</p></section>';
+    if(!$l)return $h.'<p class="empty">'.($z?'Selles perioodis pole siit midagi müüdud.':'Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.').'</p>'.($z?'':pp203000_next('?v=tooted&p=30','Vaata 30 päeva')).'</section>';
     $mx=max($l);$h.='<ol class="top one580">';
-    foreach($l as $nm=>$q)$h.='<li><span class="nm">'.pp19580_e((string)$nm).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.pp19580_e(pp202800_n((int)$q)).'</b></li>';
+    foreach($l as $nm=>$q)$h.='<li><span class="nm">'.pp203000_a((string)$nm).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.pp19580_e(pp202800_n((int)$q)).'</b></li>';
     return $h.'</ol></section>';
 }
 

@@ -1,0 +1,64 @@
+/* Peetri Pizza v20.31 — the recipe window of the kitchen (retseptid-v203100.js). The order card is not styled here. */
+#pp203100{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(12,28,20,.55);font-family:Inter,system-ui,sans-serif;color:#13241b}
+#pp203100[hidden]{display:none}
+html.pp203100-open{overflow:hidden}
+#pp203100 .pp203100-panel{display:flex;flex-direction:column;width:min(980px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:20px;box-sizing:border-box}
+#pp203100 header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 24px;background:#fff;border-bottom:1px solid #e1e8e3}
+#pp203100 h2{flex:1;min-width:0;margin:0;font-size:28px;line-height:1.15;font-weight:800;color:#13241b;overflow-wrap:anywhere}
+#pp203100 header button{flex:none;min-height:56px;padding:0 22px;border:1px solid #cdd8d1;border-radius:14px;background:#fff;color:#13241b;font:700 18px/1 Inter,system-ui,sans-serif;cursor:pointer}
+#pp203100 header .pp203100-x{background:#17643f;border-color:#17643f;color:#fff}
+#pp203100 header .pp203100-back{order:-1;margin-left:-8px}
+#pp203100 .pp203100-body{display:flex;gap:28px;align-items:flex-start;padding:22px 24px 28px}
+#pp203100 .pp203100-pic{flex:none;width:220px;height:220px;object-fit:cover;border-radius:18px;background:#f1f5f2}
+#pp203100 .pp203100-main{flex:1;min-width:0}
+#pp203100 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#pp203100 th,#pp203100 td{padding:9px 6px;border-bottom:1px solid #e1e8e3;font-size:22px;line-height:1.2;color:#13241b;text-align:right;white-space:nowrap}
+#pp203100 tbody th{text-align:left;font-weight:600;white-space:normal}
+#pp203100 td{font-weight:800}
+#pp203100 table.one td{font-size:28px}
+#pp203100 thead th{font-size:18px;font-weight:700;color:#4d5d54}
+#pp203100 table.one thead th{font-size:22px;color:#17643f}
+#pp203100 p{margin:0 0 14px;font-size:19px;line-height:1.4;color:#13241b}
+#pp203100 .pp203100-note{color:#4d5d54}
+#pp203100 .pp203100-g{margin:8px 0 0;font-size:16px}
+#pp203100 .pp203100-panel>.pp203100-note{padding:24px}
+#pp203100 .pp203100-mods{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fdf6e2}
+#pp203100 .pp203100-mods span{font-weight:800;text-transform:uppercase}
+#pp203100 .pp203100-mods .minus{color:#b3201a}
+/* v20.32 (40): the order in the table */
+#pp203100 .pp203200-off th{color:#b3201a}
+#pp203100 .pp203200-off s{text-decoration-thickness:3px}
+#pp203100 .pp203200-off b{text-transform:uppercase;font-weight:800}
+#pp203100 .pp203200-plus :is(th,td){background:#e9f5ed;color:#0f5a30;font-weight:800}
+#pp203100 .pp203100-oven{margin:16px 0 0;font-weight:700}
+#pp203100 .pp203100-oven b{color:#4d5d54;font-weight:600}
+#pp203100 ol{margin:14px 0 0;padding:0 0 0 28px;font-size:20px;line-height:1.45}
+#pp203100 .pp203100-al{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #e1e8e3}
+#pp203100 .pp203100-al li{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:650}
+#pp203100 .pp203100-al svg{width:26px;height:26px;fill:none;stroke:#875200;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#pp203100 .pp203100-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:18px 20px 24px}
+#pp203100 .pp203100-grid button{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:190px;padding:14px 10px;border:1px solid #dfe7e2;border-radius:16px;background:#fff;color:#13241b;font:700 18px/1.2 Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
+#pp203100 .pp203100-grid button:active{background:#e7f3eb}
+#pp203100 .pp203100-grid :is(img,i){width:120px;height:120px;object-fit:cover;border-radius:50%;background:#eef3ef}
+#pp203100 .pp203100-grid small{font-size:15px;font-weight:500;color:#6b5a1c}
+#pp203100 button:focus-visible{outline:3px solid #1f7a3d;outline-offset:2px}
+@media(max-width:700px){
+ #pp203100{padding:0;align-items:stretch}
+ #pp203100 .pp203100-panel{border-radius:0;width:100%}
+ #pp203100 header{flex-wrap:wrap;gap:8px 10px;padding:10px 12px 10px 16px}
+ #pp203100 h2{font-size:22px}
+ #pp203100 header button{min-height:48px;padding:0 16px;font-size:16px}
+ #pp203100 header .pp203100-back{flex:0 0 100%;margin:0;text-align:left}
+ #pp203100 .pp203100-body{flex-direction:column;gap:16px;padding:16px}
+ #pp203100 .pp203100-pic{width:110px;height:110px}
+ #pp203100 .pp203100-main{width:100%}
+ #pp203100 th,#pp203100 td{font-size:18px;padding:8px 4px}
+ #pp203100 table:not(.one) :is(th,td){font-size:15.5px;padding:8px 2px}
+ #pp203100 table:not(.one) thead th{font-size:13px}
+ #pp203100 .pp203100-grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+ #pp203100 .pp203100-grid button{min-height:160px}
+ #pp203100 .pp203100-grid :is(img,i){width:96px;height:96px}
+}
+html.pp-brand-pappa #pp203100 header .pp203100-x{background:#b3201a;border-color:#b3201a}
+html.pp-brand-pappa #pp203100 table.one thead th{color:#b3201a}
+html.pp-brand-pappa #pp203100 .pp203100-grid button:active{background:#fdeceb}

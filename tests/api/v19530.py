@@ -62,7 +62,7 @@ check('(1) due: Good Friday is a holiday (Easter 2027 = 28.3; Thu 25.3 → Wed 3
 o={};c,html,_=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
 c,html,_=req(o,'os/?v=kaebused')
 check('Kaebused opens for the owner',c==200 and 'class="kb47sum' in html and 'Fatal' not in html and 'Warning' not in html,html[:500])
-check('own stylesheet + tab + phone menu link','os-kaebused-v19530.css?v=19.53.0' in html and 'class="t67 t67-kaebused"' in html,'') # v19.67: Kaebused is one of the five tabs, also on the phone
+check('own stylesheet + tab + phone menu link','os-kaebused-v19530.css?v=19.53.0' in html and '<li><a href="?v=kaebused">' in html,'') # v20.30: Kaebused opens from the bell
 check('Gmail not connected → one hint','Gmail pole veel ühendatud' in html,'')
 t=csrf(html)
 
@@ -121,7 +121,7 @@ check('(2) the same letters are not read twice',len(tickets())==2 and 'ok=kbnone
 
 # --- list + ticket ---
 c,html,_=req(o,'os/?v=kaebused')
-check('(1) list: 2 open, both rows, tab badge',html.count('class="st-uus')==2 and '<b>2</b> lahti' in html and 'class="n47">2</b>' in html,re.findall(r'kb47sum.*?</section>',html,re.S))
+check('(1) list: 2 open, both rows, tab badge',html.count('class="st-uus')==2 and '<b>2</b> lahti' in html and '2 ootab vastust' in html,re.findall(r'kb47sum.*?</section>',html,re.S))
 check('(1) Täna shows one quiet line',('<b>2</b> kaebust ootavad vastust' in req(o,'os/?v=punktid')[1]),'')
 c,html,_=req(o,'os/?v=kaebus&k='+k1)
 check('(1)(3) ticket page: letter, photo, order box, AI mark',c==200 and 'Tellimus '+ymd[0]+'-12' in html and 'Pepperoni' in html and '23,90 €' in html and '?v=kb-img&amp;k='+k1 in html and 'Külm või vale temperatuur · AI<' in html,html[html.find('kb47t'):][:600])

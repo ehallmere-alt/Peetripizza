@@ -158,7 +158,7 @@ function pp19860_page(array $c): string {
     $o.='<section class="panel wide ot86" id="otsas86"><header><h2>'.pp1895_ico('bag').'Otsas kodulehel</h2><p>Klient ei saa seda tellida. Töötab, kui pitseerial on sees „OS saadab ise” ja „Otsas kodulehele”'.($nOts?' ('.$nOts.' / '.count($ids).')':'').'.</p></header>';
     $cat=function_exists('pp19360_catalog')?pp19360_catalog():['toppings'=>[],'products'=>[]];
     $opts='';foreach(['toppings'=>'t','products'=>'p'] as $type=>$pre)foreach($cat[$type] as $title=>$items){if(!$items)continue;$opts.='<optgroup label="'.$e($title).'">';foreach($items as $k=>$v)$opts.='<option value="'.$pre.':'.(int)$k.'">'.$e($v).'</option>';$opts.='</optgroup>';}
-    if($opts===''){$o.='<p class="empty">Toodete nimekirja pole veel. See tuleb, kui mõne pitseeria tahvel on sisse logitud.</p>';}
+    if($opts===''){$o.='<p class="empty">Toodete nimekirja pole veel. See tuleb, kui mõne pitseeria tahvel on sisse logitud.</p>'.(function_exists('pp203000_next')?pp203000_next('?v=kohad','Ava pitseeriad'):'');}
     else{
         $o.='<form method="post" class="f86">'.$hid().'<label class="it86"><span>Toode</span><select name="item" required><option value="">Vali…</option>'.$opts.'</select></label>';
         $o.=pp19860_who_html('o',$ids,$nameOf,$brandChip,$otsOk,(bool)$c['twoBrands']);

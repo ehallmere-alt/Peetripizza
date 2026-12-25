@@ -69,9 +69,14 @@ function pp19320_extras(string $spec,int $q): array {
     }
     return $o;
 }
+/** v20.30: «Margherita (large) — Põhi: thin; …» → «SÕ»; '' when size or dough is not plain (gluten-free, whole grain). Same codes as pp178Parse. */
+function pp203000_size(string $raw): string {
+    if(!preg_match('/\((large|small|family)\)\s*(?: — |$)/i',$raw,$m)||!preg_match('/(?: — |; )Põhi\s*:\s*(thin|thick)\s*(?:;|$)/iu',$raw,$d))return '';
+    return ['large'=>['thin'=>'SÕ','thick'=>'SP'],'small'=>['thin'=>'VÕ','thick'=>'VP'],'family'=>['thin'=>'Pere Õ','thick'=>'Pere P']][strtolower($m[1])][strtolower($d[1])];
+}
 /** The same facts the tablet sends (assets/live-push-v1894.js facts()): sum in cents, k/d/h, pizzas, products. */
 function pp1901_facts(array $o): array {
-    $z=[];$x=[];$p=0;
+    $z=[];$x=[];$y=[];$p=0;
     foreach((array)($o['items']??[]) as $it){
         if(!is_array($it))continue;
         $raw=trim((string)($it[0]??''));$q=max(0,min(499,(int)round((float)($it[1]??0))));if(!$q)continue;
@@ -81,12 +86,14 @@ function pp1901_facts(array $o): array {
         if(preg_match('/^kana[\s-]*pesto$/i',$name))$name='Fit Lap Kanaga'; // same as PPOrderInfo.parse
         $name=mb_substr($name,0,60);
         if($pizza)$p+=$q;if($name!=='')$z[$name]=($z[$name]??0)+$q;
+        $sz=pp203000_size($raw);if($sz!==''&&$name!==''){$k=$sz.'|'.$name;$y[$k]=($y[$k]??0)+$q;} // v20.30
         if($cut!==false)foreach(pp19320_extras(substr($raw,$cut+5),$q) as $k=>$n)$x[$k]=($x[$k]??0)+$n; // v19.32 Lisandid
     }
     $m=(float)($o['amount']??-1);
     $f=['s'=>!empty($o['dineIn'])?'h':(($o['serving']??'')==='delivery'?'d':'k'),'p'=>$p,'z'=>$z];
     if(is_finite($m)&&$m>=0)$f['m']=(int)round($m*100);
     if($x){arsort($x);$f['x']=array_slice($x,0,12,true);}
+    if($y){arsort($y);$f['y']=array_slice($y,0,30,true);}
     return $f;
 }
 /** Tablet heartbeat says LIVE worked a moment ago -> the tablet is syncing itself. */

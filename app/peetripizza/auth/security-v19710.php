@@ -214,6 +214,8 @@ function pp19710_data_rows(): array {
         ['Tellimuste numbrid, summad, makseviis','ilma kliendita','Statistika ja aruanded.','70 päeva'],
         ['Hinded (tähed)','ainult numbrid','','viimased 5000'],
         ['Kodulehe menüü ja hinnad','avalik info','Loetud avalikult kodulehelt. Kliendi andmeid pole.','30 päeva uuendamata'], // v19.88
+        ['Pitsade läbimõõdud ja lisandite grammid','ainult numbrid','','kuni kustutad'], // v20.30, v20.32
+        ['Lülitite kontrolli märked','ilma kliendita','Lüliti, pitseeria ja kuupäev.','kuni võtad tagasi'], // v20.32
         ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Pakkumised, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95
         ['Plakatite QR-koodi avamised','ainult arv päevas','IP-aadressi ega seadet ei hoita.','400 päeva'], // v19.96
         ['Koostisosade hinnad, esmaspäeva kirja aadress, Google’i lingid','ilma kliendita','Ainult omanik näeb ja muudab.','kuni kustutad'],

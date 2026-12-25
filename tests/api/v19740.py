@@ -55,7 +55,7 @@ check('(5) no «~N õhtuks» label in the chart','class="lbl fc-l"' not in h)
 # (2) Pitseeriad: no Tervis sub-tab, Tervis lines in the rows, ?v=tervis still works
 c,h,_=req(o,'os/?v=kohad&open=65')
 sub=h.split('<nav class="sub67"')[1].split('</nav>')[0]
-check('(2) sub-tabs Pitseeriad · Tooted · Tainas','>Pitseeriad<' in sub and '>Tooted<' in sub and '>Tainas<' in sub and 'Tervis' not in sub,sub)
+check('(2) sub-tabs Pitseeriad · Koduleht · Tainas','>Pitseeriad<' in sub and '>Koduleht<' in sub and '>Tainas<' in sub and 'Tervis' not in sub,sub)
 k65=h[h.find('id="k65"'):]
 k65=k65[:k65.find('</details>\n')] if '</details>\n' in k65 else k65
 check('(2) Kose row: Tahvel · Printer · Peetri sait in words','<ul class="tv74" aria-label="Tervis">' in k65 and '<b>Printer</b><span>Ei vasta' in k65 and '<b>Peetri sait</b>' in k65,k65[:600])

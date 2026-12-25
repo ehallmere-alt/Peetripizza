@@ -62,7 +62,7 @@ put('pappa-points',json.dumps([pt(2,'Mere pst','Tallinn'),pt(3,'Riia 7','Tartu')
 
 o={};c,h=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 c,h=req(o,'os/?v=koduleht')
-check('Juhtimine: 200, link to the menu, only the public Pappa list is asked',c==200 and not bad(h) and 'osa=menuu' in h and {x.split()[1] for x in hits()}=={'/pappa/api/pizzeria-list'} and len(hits())<=3,hits())
+check('Juhtimine: 200, no menu tabs (v20.30: Menüü → Hinnad), only the public Pappa list is asked',c==200 and not bad(h) and 'class="tabs88"' not in h and {x.split()[1] for x in hits()}=={'/pappa/api/pizzeria-list'} and len(hits())<=3,hits())
 # v19.91: Pappa points are ordinary pizzerias of OS with our numbers (900000 + the site's), not a separate list
 row=lambda i:(re.search(r'<li class="r86[^"]*"><a class="n86" href="\?v=kohad&amp;open=%d#k%d">.*?</li>'%(i,i),h,re.S) or [''])[0]
 check('Pappa points are rows like the others: Lahti, KINNI, Ooteaeg','Mere pst' in row(900002) and 'Lahti' in row(900002) and '30 min' in row(900002) and 'KINNI' in row(900004) and '15 min' in row(900004) and 'Randvere &lt;b&gt;' in row(900047),row(900002)+row(900004))

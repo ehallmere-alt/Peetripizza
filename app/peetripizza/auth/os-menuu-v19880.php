@@ -198,7 +198,7 @@ function pp19900_points_html(array $ids,callable $nameOf,DateTimeZone $tz,int $n
         $slug=pp19880_match([$x['n']],$list,false);
         $st=$x['closed']?'<b class="k90">KINNI</b>':($open?'<b class="l90">Lahti</b>':'<b class="s90">Suletud</b>');
         $o.='<li><span class="n90"><b>'.$e($x['n']).'</b>'.($x['r']!==''&&!str_contains($x['n'],$x['r'])?'<small>'.$e($x['r']).'</small>':'').'</span><span class="st90">'.$st.($hr!==''&&$hr!=='suletud'?'<small>täna '.$e($hr).'</small>':'').'</span>'
-            .'<span class="w90">'.($x['wait']!==null?$x['wait'].' min':'—').'</span>'.($slug!==null?'<a href="?v=koduleht&amp;osa=menuu&amp;br=pappa&amp;p='.$e($slug).'">Menüü</a>':'<span></span>').'</li>';}
+            .'<span class="w90">'.($x['wait']!==null?$x['wait'].' min':'—').'</span>'.($slug!==null?'<a href="?v=hinnad&amp;br=pappa&amp;p='.$e($slug).'">Menüü</a>':'<span></span>').'</li>';}
     return $o.'</ul></section>';
 }
 
@@ -206,6 +206,7 @@ function pp19900_points_html(array $ids,callable $nameOf,DateTimeZone $tz,int $n
 
 /** Juhtimine | Menüü ja hinnad (inside Koduleht). */
 function pp19880_tabs(bool $menu): string {
+    if(function_exists('pp203000_next'))return ''; // v20.30 (1): the menu of the site is Menüü → Hinnad
     return '<nav class="tabs88" aria-label="Koduleht"><a href="?v=koduleht"'.($menu?'':' aria-current="page"').'>Juhtimine</a><a href="?v=koduleht&amp;osa=menuu"'.($menu?' aria-current="page"':'').'>Menüü ja hinnad</a></nav>';
 }
 /** $c as in pp19860_page(). The owner may look at every pizzeria of both brands, a Juhataja only at his own. */
@@ -227,8 +228,8 @@ function pp19880_page(array $c): string {
     $can=$boss?array_keys($list):array_keys($mine);
     $p=is_string($g['p']??null)&&in_array($g['p'],$can,true)?$g['p']:(string)(array_key_first($mine)??($can[0]??''));
 
-    $o.='<section class="panel wide mn88" id="menuu88"><header><h2>'.pp1895_ico('bag').'Menüü ja hinnad kodulehel</h2></header><p class="nt88">Nii näeb klient. Ainult vaatamiseks: menüüd, hindu ja pakkumisi siit muuta ei saa.</p>';
-    if(count($brands)>1){$o.='<nav class="br88" aria-label="Bränd">';foreach(['peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'] as $k=>$v)$o.='<a class="'.$k.'88" href="?v=koduleht&amp;osa=menuu&amp;br='.$k.'"'.($k===$br?' aria-current="page"':'').'>'.$v.'</a>';$o.='</nav>';}
+    $o.='<section class="panel wide mn88" id="menuu88"><header><h2>'.pp1895_ico('pizza').'Menüü ja hinnad kodulehel</h2></header><p class="nt88">Nii näeb klient. Ainult vaatamiseks: menüüd, hindu ja pakkumisi siit muuta ei saa.</p>';
+    if(count($brands)>1){$o.='<nav class="br88" aria-label="Bränd">';foreach(['peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'] as $k=>$v)$o.='<a class="'.$k.'88" href="?v=hinnad&amp;br='.$k.'"'.($k===$br?' aria-current="page"':'').'>'.$v.'</a>';$o.='</nav>';}
     if($p===''){
         $o.='<p class="empty">'.($list?'Selle pitseeria lehte kodulehelt ei leitud.':$bn.' koduleht ei vastanud. Proovime 5 minuti pärast uuesti.').'</p></section>';
         return $o;
@@ -236,7 +237,7 @@ function pp19880_page(array $c): string {
     if(count($can)>1){
         $opt=static function(array $slugs)use($list,$mine,$p,$e):string{$h='';foreach($slugs as $s)$h.='<option value="'.$e((string)$s).'"'.((string)$s===$p?' selected':'').'>'.$e($mine[$s]??$list[$s]['n']).'</option>';return $h;};
         $rest=array_values(array_diff($can,array_keys($mine)));
-        $o.='<form method="get" class="pf88"><input type="hidden" name="v" value="koduleht"><input type="hidden" name="osa" value="menuu"><input type="hidden" name="br" value="'.$br.'"><label for="p88">Pitseeria</label><select id="p88" name="p">'
+        $o.='<form method="get" class="pf88"><input type="hidden" name="v" value="hinnad"><input type="hidden" name="br" value="'.$br.'"><label for="p88">Pitseeria</label><select id="p88" name="p">'
             .($mine&&$rest?'<optgroup label="Minu pitseeriad">'.$opt(array_keys($mine)).'</optgroup><optgroup label="Teised">'.$opt($rest).'</optgroup>':$opt($mine?array_keys($mine):$rest)).'</select><button type="submit">Näita</button></form>';
     }
     $m=pp19880_menu($br,$p,$now);$url=PP19880_SITES[$br].'/pizzeria/'.$p;

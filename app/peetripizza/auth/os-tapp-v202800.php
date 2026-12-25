@@ -37,7 +37,9 @@ function pp202800_holidays(array $ids,DateTimeImmutable $now,string $csrf): stri
 function pp202800_sub_ico(string $k): string {
     $p=['kohad'=>'<path d="M4 10h16l-1-5H5z"/><path d="M5 10v9h14v-9M10 19v-5h4v5"/>',
         'koduleht'=>'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-        'kampaaniad'=>'<path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5M7 14l1.5 5"/>',
+        'kampaaniad'=>'<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.6" cy="8.6" r="1.4"/>', // v20.30 (3): a price tag; the megaphone is only «Köögile»
+        'retseptid'=>'<path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/>',
+        'hinnad'=>'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h6"/>',
         'tooted'=>'<path d="M12 21 3.5 6.5C8.5 4 15.5 4 20.5 6.5z"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="11" r="1.2"/><circle cx="12" cy="15" r="1.2"/>',
         'tainas'=>'<ellipse cx="12" cy="13" rx="8.5" ry="6"/><path d="M8 12c1-1 2-1 3 0M13 14c1-1 2-1 3 0"/>',
         'pitseeriad'=>'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',

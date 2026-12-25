@@ -53,7 +53,7 @@ c,h=page('?v=kuu&m='+(today.replace(day=1)-datetime.timedelta(days=1)).strftime(
 check('Kuu opens, tags closed',c==200 and not bad(h) and bal(h),h[:300])
 T=cut(h,'<h3>Mida müüdi</h3>','</table>');check('(4) Kuu: one line for the drink',T.count('Pepsi')==1 and ' or ' not in T and 'Coca Cola või Pepsi' in T,txt(T))
 check('(4) Kuu: thousands with a space',re.search(r'\d'+NBSP+r'\d{3}</td>',T) and not re.search(r'>\d{4,}<',cut(h,'<article','</article>')),re.findall(r'>\d{4,}<',h))
-c,h=page('?v=tooted&p=30&mt=joogid');S=cut(h,'id="muudi60"');check('(4) Tooted: the same',c==200 and not bad(h) and S.count('Pepsi')==1 and 'Coca Cola või Pepsi' in S and NBSP in S,txt(S))
+c,h=page('?v=tooted&p=30&mt=joogid');S=cut(h,'id="muudi60"');check('(4) Tooted: the same',c==200 and not bad(h) and txt(S).count('Pepsi')==1 and 'Coca Cola või Pepsi' in S and NBSP in S,txt(S))
 check('(4) Tooted: groups have the space too',not re.search(r'>\d{4,} ',cut(h,'id="grupid320"')) and 'id="grupid320"' in h)
 # (5) fixed days: Fri 25.12.2026 is a holiday and a dough day, the next one Fri 1.1.2027
 P='$n=new DateTimeImmutable($argv[2]." 10:00",$tz);echo pp201000_holiday_html([47],$n),"@@",pp202800_holidays([47],$n,"x");'
@@ -67,7 +67,7 @@ c,h=page('?v=tainas&p=7');Q=cut(h,'class="dq41l"','</ul>')
 check('(6) when they ordered: its own line, no dot left',c==200 and not bad(h) and 'nw28">viimati ' in Q and not re.search(r'·\s*<span class="nw11',Q),txt(Q))
 # (7) owner 25.12 «Это меню практически не видно»
 c,h=page('?v=kohad');N=cut(h,'<nav class="sub67"','</nav>');S=cut(h,'class="kt28"','</ul>')
-check('(7) five sub-tabs, each with an icon, one open',c==200 and not bad(h) and bal(h) and N.count('<svg')==5 and N.count('aria-current')==1 and all('<span>%s</span>'%x in N for x in('Pitseeriad','Koduleht','Kampaaniad','Tooted','Tainas')),N)
+check('(7) three sub-tabs (v20.30: the rest is in Menüü), each with an icon, one open',c==200 and not bad(h) and bal(h) and N.count('<svg')==3 and N.count('aria-current')==1 and all('<span>%s</span>'%x in N for x in('Pitseeriad','Koduleht','Tainas')),N)
 r=php('echo pp202800_summary(58,["ok"=>0,"all"=>5],5),"@@",pp202800_summary(1,["ok"=>1,"all"=>1],0),"@@",pp202800_summary(3,["ok"=>0,"all"=>0],0);').split('@@')
 check('(7) numbers count pizzerias; a problem opens Tervis','<b>58</b>' in r[0] and '<b>0 / 5</b>' in r[0] and '?v=tervis' in r[0] and 'vajavad pilku' in r[0],r[0])
 check('(7) all well; nothing started = no «0 / 0»','kõik korras' in r[1] and '?v=tervis' not in r[1] and r[2].count('<li')==1,r)
@@ -86,5 +86,5 @@ check('(10) the most used price first, escaped','Juust, Sool &lt;b&gt;' in r[0] 
 r=php('$p=["idle"=>false,"parts"=>["tahvel"=>["warn","x"],"printer"=>["ok","x"]]];echo pp202800_why([$p,$p,["idle"=>true]+$p]),"@@",pp202800_why([["idle"=>false,"parts"=>["tahvel"=>["ok","x"]]]]);').split('@@')
 check('(11) why «vajavad pilku»','Tahvel pole võrgus: <b>2</b>' in r[0] and 'Printer' not in r[0] and r[1]=='',r)
 c,h=page('?v=tainas')
-check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-lahti-v202900')
+check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-grammid-v203200')
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

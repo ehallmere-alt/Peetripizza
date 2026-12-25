@@ -16,18 +16,20 @@
   }
  }
  function facts(o){ // same as ops-v1719 facts(): sum in cents, kaasa/kuller/kohapeal, pizzas, product counts
-  const parse=window.PPOrderInfo?.parse;const z={},x={};let p=0;
+  const parse=window.PPOrderInfo?.parse;const z={},x={},y={};let p=0;
   for(const it of (Array.isArray(o.items)?o.items:[])){
    const raw=String(it[0]||''),q=Math.max(0,Math.min(499,Math.round(Number(it[1])||0)));if(!q)continue;
    const main=raw.split(' — ')[0];const pizza=/\((large|small|family|medium)\)\s*$/i.test(main);
-   let name='';try{name=(parse?parse(raw).name:main);}catch(_){name=main;}
+   let name='',code='';try{const r=parse?parse(raw):null;name=r?r.name:main;code=r&&r.code||'';}catch(_){name=main;}
    name=String(name||'').replace(/\s*\((large|small|family|medium)\)\s*$/i,'').trim().slice(0,60);
    if(pizza)p+=q;if(name)z[name]=(z[name]||0)+q;
+   if(name&&/^(VÕ|SÕ|VP|SP|Pere Õ|Pere P)$/.test(code)){const k=code+'|'+name;y[k]=(y[k]||0)+q;} // v20.30: size, for «Tooraine kulu» in Robinsoni OS
    const cut=raw.indexOf(' — ');if(cut>=0)extras(raw.slice(cut+3),q,x);
   }
   const m=Number(o.amount);const xs=Object.entries(x).sort((a,b)=>b[1]-a[1]).slice(0,12);
   const f={m:Number.isFinite(m)&&m>=0?Math.round(m*100):undefined,s:o.dineIn?'h':o.serving==='delivery'?'d':'k',p,z};
   if(xs.length)f.x=Object.fromEntries(xs);
+  const ys=Object.entries(y).slice(0,30);if(ys.length)f.y=Object.fromEntries(ys);
   return f;
  }
  let lastSig='',lastAt=0,busy=false,timer=0;
@@ -42,7 +44,8 @@
   busy=true;lastAt=Date.now();
   const list=raw.map(o=>Object.assign({id:o.id,number:String(o.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),created:Number(o.created)||undefined,deadline:Number(o.deadline)||undefined},facts(o)));
   // v19.32: the server takes at most 24 KB; if the toppings would make it bigger, send the list without them as before
-  if(new TextEncoder().encode(JSON.stringify({action:'sync',orders:list})).length>22000)for(const o of list)delete o.x;
+  const big=()=>new TextEncoder().encode(JSON.stringify({action:'sync',orders:list})).length>22000;
+  for(const k of ['y','x'])if(big())for(const o of list)delete o[k];
   try{const r=await fetch('api/kitchen-analytics.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},body:JSON.stringify({action:'sync',orders:list})});
    if(r.ok)lastSig=sig;}catch(_){/* offline: next LIVE refresh tries again */}
   finally{busy=false;}
