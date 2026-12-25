@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.18.0 — 2026-12-25 (Robinsoni OS: пакет 13 — честное сравнение, напоминание про тесто)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Aruanne, Tooted: ▲▼ of 7 / 30 päeva and See kuu compare with the period before up to the same time of day. Before, a day that had just begun was compared with a whole one (every morning looked like «−20%»).
+- Tainas: «Meenuta köögile» makes a kitchen task for pizzerias that have not ordered, on E/K/R before 15:05.
+- Aruanne → Veel aruandeid: the main number also on Pitsad pitseeriate kaupa, Frantsiisitasu, Käive kuude kaupa, Boonused, Kuidas makstakse.
+- Retseptid: «Pildista neid» shows four, the rest under a tap.
+- Seaded → Andmed on the phone: one line per kind of data, details on a tap.
+- Tainas on the computer: «Kes kui palju tellis» in two columns, no empty half.
+- New: `auth/os-vordlus-v201800.php`, `assets/os-vordlus-v201800.css` (last OS layer). Test: `tests/api/v201800.py`.
+
 ## 20.15.0 — 2026-12-24 (Robinsoni OS: пакет 12 — показ партнёру слайдами, порядок в Frantsiis)
 Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed; nothing is sent.
 - Esitlus partnerile: «Näita slaididena» shows the page as slides on the whole screen (arrows, clicker, tap, swipe, Esc). The page and the PDF are the same as before.
