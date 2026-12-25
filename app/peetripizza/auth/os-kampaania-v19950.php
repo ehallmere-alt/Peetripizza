@@ -9,10 +9,10 @@ declare(strict_types=1);
  * Only the owner writes; a Juhataja sees the campaigns of his own pizzerias, without the ad cost. No customer data.
  * Data: private_data/os-kampaaniad-v19950.json. New pizzerias: auth/os-avamine-v19950.php.
  */
-require_once __DIR__.'/os-menuu-v19880.php';
+require_once __DIR__.'/os-menuu-v19880.php';require_once __DIR__.'/os-aktsioon-v203000.php';
 require_once __DIR__.'/os-qr-v19960.php';require_once __DIR__.'/os-omahind-v19960.php'; // v19.96: QR openings, Omahind
 const PP19950_MAX=200;
-const PP19950_OK=['saved'=>'Kampaania salvestatud.','sent'=>'Kampaania salvestatud. Köögid näevad seda ülesandena 2 minuti jooksul.','del'=>'Kampaania kustutatud.',
+const PP19950_OK=['saved'=>'Kampaania salvestatud.','draft'=>'Mustand salvestatud. Seda näed ainult sina.','sent'=>'Kampaania salvestatud. Köögid näevad seda ülesandena 2 minuti jooksul.','del'=>'Kampaania kustutatud.',
     'bad'=>'Kirjuta nimi ja pakkumine, vali kuupäevad ja vähemalt üks pitseeria.','dates'=>'Lõpp ei saa olla enne algust.','long'=>'Kampaania võib kesta kuni 92 päeva.','fail'=>'Ei saanud salvestada (private_data).',
     'oh'=>'Hinnad salvestatud.','ohbad'=>'Salvestatud, aga mõni number oli vigane ja jäi endiseks. Kirjuta näiteks 8,45.'];
 
@@ -37,18 +37,19 @@ function pp19950_all(): array {
     foreach((array)(pp1881m_read('os-kampaaniad-v19950.json')['k']??[]) as $id=>$r){
         if(!is_array($r)||!preg_match('/^[a-f0-9]{8}$/D',(string)$id)||!pp19950_date_ok((string)($r['from']??''))||!pp19950_date_ok((string)($r['to']??'')))continue;
         $o[(string)$id]=['t'=>(string)($r['t']??''),'d'=>(string)($r['d']??''),'p'=>(string)($r['p']??''),'was'=>(string)($r['was']??''),'from'=>$r['from'],'to'=>$r['to'],
-            'ids'=>array_values(array_map('intval',(array)($r['ids']??[]))),'pic'=>(string)($r['pic']??''),'cost'=>max(0,(int)($r['cost']??0)),'task'=>(string)($r['task']??''),'at'=>(int)($r['at']??0),'rc'=>(string)($r['rc']??'')];
+            'ids'=>array_values(array_map('intval',(array)($r['ids']??[]))),'pic'=>(string)($r['pic']??''),'cost'=>max(0,(int)($r['cost']??0)),'task'=>(string)($r['task']??''),'at'=>(int)($r['at']??0),'rc'=>(string)($r['rc']??'')]+pp203000_k_fields($r); // v20.30: days, hours, draft, product
     }
     uasort($o,static fn($a,$b)=>[$b['from'],$b['at']]<=>[$a['from'],$a['at']]);
     return $o;
 }
 /** Only the pizzerias this login sees; a campaign with none of them is left out. */
-function pp19950_visible(array $scope): array {
+function pp19950_visible(array $scope,bool $drafts=false): array {
     $scope=array_map('intval',$scope);$o=[];
-    foreach(pp19950_all() as $id=>$r){$r['ids']=array_values(array_intersect($r['ids'],$scope));if($r['ids'])$o[(string)$id]=$r;}
+    foreach(pp19950_all() as $id=>$r){if(!$drafts&&!empty($r['dr']))continue; // v20.30 (8): a draft is only for the owner
+        $r['ids']=array_values(array_intersect($r['ids'],$scope));if($r['ids'])$o[(string)$id]=$r;}
     return $o;
 }
-function pp19950_state(array $r,string $today): string {return $today<$r['from']?'tulemas':($today>$r['to']?'labi':'kaib');}
+function pp19950_state(array $r,string $today): string {if(!empty($r['dr']))return 'mustand';return $today<$r['from']?'tulemas':($today>$r['to']?'labi':'kaib');}
 /** «6,50» / «6.5 €» → «6,50 €»; other words («2 ühe hinnaga») stay. */
 function pp19950_price(string $s): string {
     $s=pp1881m_text($s,24);
@@ -72,25 +73,27 @@ function pp19950_post(array $p,array $scope): string {
     $r=['t'=>pp19950_text($p['t']??'',50),'d'=>pp19950_text($p['d']??'',240,true),'p'=>pp19950_price((string)($p['p']??'')),'was'=>pp19950_price((string)($p['was']??'')),
         'from'=>(string)($p['from']??''),'to'=>(string)($p['to']??''),'ids'=>pp19860_targets($p,$scope),
         'pic'=>isset(PP1883_PIZZAS[$p['pic']??''])?(string)$p['pic']:'','cost'=>min(100000000,(int)round(100*(float)str_replace([' ',',','€'],['','.',''],(string)($p['cost']??'')))),
-        'task'=>$old['task']??'','at'=>$old['at']??time(),'rc'=>is_string($p['rc']??null)&&pp19962_pick($p['rc'])?$p['rc']:''];
+        'task'=>$old['task']??'','at'=>$old['at']??time(),'rc'=>is_string($p['rc']??null)&&pp19962_pick($p['rc'])?$p['rc']:'']+pp203000_k_fields($p); // v20.30
     $r['cost']=max(0,$r['cost']);
     $back='v=kampaaniad&uus=1'.($id!==''?'&k='.$id:'');
     if($r['t']===''||($r['d']===''&&$r['p']==='')||!pp19950_date_ok($r['from'])||!pp19950_date_ok($r['to'])||!$r['ids'])return $back.'&ok95=bad';
     if($r['to']<$r['from'])return $back.'&ok95=dates';
     if((new DateTimeImmutable($r['from']))->diff(new DateTimeImmutable($r['to']))->days>91)return $back.'&ok95=long';
     if($id==='')$id=bin2hex(random_bytes(4));
-    $sent=false;
-    if(!empty($p['kitchen'])){
+    $sent=false;$gone='';
+    if(!empty($r['dr'])){$gone=$r['task'];$r['task']='';} // v20.30: back to a draft = the kitchens must not keep it
+    elseif(!empty($p['kitchen'])){
         if($r['task']!=='')pp1881m_task_del($r['task']);
         $before=pp1881m_tasks();
-        $txt='Kampaania '.pp19950_range($r['from'],$r['to']).': '.$r['t'].($r['p']!==''?' '.$r['p']:'').($r['d']!==''?'. '.str_replace("\n",' ',$r['d']):'');
+        $txt='Kampaania '.pp203000_range($r).': '.$r['t'].($r['p']!==''?' '.$r['p']:'').($r['d']!==''?'. '.str_replace("\n",' ',$r['d']):'');
         $sent=pp1881m_task_add($txt,$r['from'],$r['ids']);
         $r['task']=$sent?(string)(array_key_first(array_diff_key(pp1881m_tasks(),$before))??''):'';
     }
     $ok=pp19950_update($f,static function(array $j)use($id,$r):?array{
         $j['k']=(array)($j['k']??[]);if(!isset($j['k'][$id])&&count($j['k'])>=PP19950_MAX)return null;$j['k'][$id]=$r;return $j;});
     if(!$ok&&$sent&&$r['task']!=='')pp1881m_task_del($r['task']);
-    return $ok?'v=kampaaniad&k='.$id.'&ok95='.($sent?'sent':'saved'):$back.'&ok95=fail';
+    if($ok&&$gone!=='')pp1881m_task_del($gone);
+    return $ok?'v=kampaaniad&k='.$id.'&ok95='.($sent?'sent':(!empty($r['dr'])?'draft':'saved')):$back.'&ok95=fail';
 }
 
 /**
@@ -103,6 +106,7 @@ function pp19950_result(array $r,array $pts,string $today): ?array {
     $shift=7*(int)ceil(((int)$a->diff($b)->days+1)/7);
     $o=['n'=>0,'m'=>0,'pn'=>0,'pm'=>0,'p'=>0,'pp'=>0,'pz'=>true,'days'=>0,'ids'=>[]];$seen=[];
     for($d=$a;$d<=$b&&$d->format('Y-m-d')<$today;$d=$d->modify('+1 day')){
+        if(!pp203000_day_ok($r,$d))continue; // v20.30: only the days of the offer
         $k=$d->format('Y-m-d');$pk=$d->modify('-'.$shift.' days')->format('Y-m-d');
         foreach($r['ids'] as $id){$x=$pts[$id]['days'][$k]??null;$y=$pts[$id]['days'][$pk]??null;
             if(!is_array($x)||!is_array($y)||(int)($x['n']??0)<1||(int)($y['n']??0)<1)continue;
@@ -137,7 +141,7 @@ function pp19950_post_text(array $r,string $brand,array $ids,callable $nameOf,st
     $c=pp1883_site_contacts();$L=['🍕 '.$r['t']];
     if($r['d']!=='')$L[]=$r['d'];
     if($r['p']!=='')$L[]="\nHind: ".$r['p'].($r['was']!==''?' (tavaliselt '.$r['was'].')':'');
-    $L[]=($r['p']===''?"\n":'').'📅 '.pp19950_range($r['from'],$r['to'])."\n";
+    $L[]=($r['p']===''?"\n":'').'📅 '.pp203000_range($r)."\n";
     foreach($ids as $id){$x=$c[(string)$id]??[];$ad=pp1883_address((string)($x['address']??''));$ph=pp1883_phone((string)($x['phone']??''));
         $L[]='📍 '.$nameOf($id).($ad!==''?', '.$ad:'').($ph!==''?', tel '.$ph:'');}
     $L[]="\nTelli: ".$url;$L[]=$brand==='pappa'?'#PappaPizza #pakkumine':'#PeetriPizza #pakkumine';
@@ -147,28 +151,30 @@ function pp19950_post_text(array $r,string $brand,array $ids,callable $nameOf,st
 function pp19950_reel(array $r,array $ids): array {
     $pt=[];foreach(pp1883_points() as $p)$pt[(int)$p['id']]=$p;$o=[];
     foreach(array_slice($ids,0,10) as $id){$p=$pt[$id]??null;if(!$p)continue;
-        $o[]=['pid'=>$id,'time'=>pp19950_range($r['from'],$r['to']),'title'=>mb_strtoupper($r['t'],'UTF-8'),'desc'=>$r['d'],'p1l'=>'','p1v'=>$r['p'],'p2l'=>'','p2v'=>'','note'=>'','pizza'=>$r['pic']];}
+        $o[]=['pid'=>$id,'time'=>pp203000_range($r),'title'=>mb_strtoupper($r['t'],'UTF-8'),'desc'=>$r['d'],'p1l'=>'','p1v'=>$r['p'],'p2l'=>'','p2v'=>'','note'=>'','pizza'=>$r['pic']];}
     return ['head'=>'paev','offers'=>$o];
 }
 
 /** The A4 poster (?v=plakat&k=…&br=…). */
 function pp19950_poster(array $c): string {
-    $e='pp19950_e';$k=(string)($c['get']['k']??'');$r=pp19950_visible($c['ids'])[$k]??null;
+    $e='pp19950_e';$k=(string)($c['get']['k']??'');$r=pp19950_visible($c['ids'],!empty($c['boss']))[$k]??null;$a3=($c['get']['paber']??'')==='a3';
     if(!$r)return '<section class="panel wide"><p class="empty">Kampaaniat ei leitud.</p><p>'.pp19980_back('?v=kampaaniad','Kampaaniad').'</p></section>';
     $B=pp19950_brands($r['ids']);$br=isset($B[$c['get']['br']??''])?(string)$c['get']['br']:(string)array_key_first($B);$ids=$B[$br];
     $one=(int)($c['get']['p']??0);if(in_array($one,$ids,true))$ids=[$one];else $one=0;
     [$site,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$con=pp1883_site_contacts();
     $o='<div class="bar95 noprint">'.pp19980_back('?v=kampaaniad&osa=reklaam&k='.$k,'Reklaam').'';
-    if(count($B[$br])>1){$o.='<form method="get"><input type="hidden" name="v" value="plakat"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="br" value="'.$br.'"><label for="pp95">Pitseeria</label><select id="pp95" name="p"><option value="0">Kõik koos</option>';
+    if(count($B[$br])>1){$o.='<form method="get"><input type="hidden" name="v" value="plakat"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="br" value="'.$br.'">'.($a3?'<input type="hidden" name="paber" value="a3">':'').'<label for="pp95">Pitseeria</label><select id="pp95" name="p"><option value="0">Kõik koos</option>';
         foreach($B[$br] as $id)$o.='<option value="'.$id.'"'.($id===$one?' selected':'').'>'.$e(($c['nameOf'])($id)).'</option>';$o.='</select><button type="submit">Näita</button></form>';}
+    $q30='?v=plakat&amp;k='.$k.'&amp;br='.$br.($one?'&amp;p='.$one:'');
+    $o.='<nav class="pa30" aria-label="Paber"><a href="'.$q30.'"'.($a3?'':' aria-current="true"').'>A4</a><a href="'.$q30.'&amp;paber=a3"'.($a3?' aria-current="true"':'').'>A3</a></nav>'; // v20.30 (10)
     $o.='<button type="button" class="primary" data-pp1869-print>Prindi või salvesta PDF</button></div>';
-    $len=mb_strlen($r['t'],'UTF-8');
+    $len=mb_strlen($r['t'],'UTF-8');$w30=max(array_map(static fn($w)=>mb_strlen($w,'UTF-8'),preg_split('/[\s\-]+/u',$r['t'])?:['']));$w30=$w30>18?' w30 x30':($w30>12?' w30':''); // v20.30: a long word is made smaller, not broken
     $o.='<article class="pl95 '.$br.'95"><img class="lg95" src="../assets/reel-v1883/'.($br==='pappa'?'pappa-logo.jpg':'peetri-logo-green.png').'" alt="'.($br==='pappa'?'Pappa Pizza':'Peetri Pizza').'">';
-    $o.='<h2 class="'.($len>30?'s95':($len>16?'m95':'')).'">'.$e($r['t']).'</h2>';
+    $o.='<h2 class="'.($len>30?'s95':($len>16?'m95':'')).$w30.'">'.$e($r['t']).'</h2>';
     if($r['pic']!=='')$o.='<img class="pz95" src="../assets/reel-v1883/'.$r['pic'].'.webp" alt="">';
     if($r['d']!=='')$o.='<p class="d95">'.nl2br($e($r['d']),false).'</p>';
     if($r['p']!=='')$o.='<p class="pr95'.(mb_strlen($r['p'],'UTF-8')>10?' long95':'').'"><b>'.$e($r['p']).'</b>'.($r['was']!==''?'<s>'.$e($r['was']).'</s>':'').'</p>';
-    $o.='<p class="dt95">'.$e(pp19950_range($r['from'],$r['to'])).'</p><footer><div class="ad95">';
+    $o.='<p class="dt95">'.$e(pp203000_range($r)).'</p><footer><div class="ad95">';
     if(count($ids)<=6)foreach($ids as $id){$x=$con[(string)$id]??[];$ad=pp1883_address((string)($x['address']??''));$ph=pp1883_phone((string)($x['phone']??''));
         $o.='<p><b>'.$e(($c['nameOf'])($id)).'</b>'.$e(implode(' · ',array_filter([$ad,$ph]))).'</p>';}
     else $o.='<p class="many95"><b>'.$e(implode(', ',array_map($c['nameOf'],$ids))).'</b></p>';
@@ -181,26 +187,27 @@ function pp19950_poster(array $c): string {
 function pp19950_page(array $c): string {
     $e='pp19950_e';$g=(array)$c['get'];$boss=(bool)$c['boss'];$now=(int)$c['now'];$nameOf=$c['nameOf'];
     $today=(new DateTimeImmutable('@'.$now))->setTimezone($c['tz'])->format('Y-m-d');
-    $K=pp19950_visible($c['ids']);$k=(string)($g['k']??'');$r=$K[$k]??null;if(!$r)$k='';$ad=($g['osa']??'')==='reklaam';$oh=$boss&&($g['osa']??'')==='omahind';
+    $K=pp19950_visible($c['ids'],$boss);$k=(string)($g['k']??'');$r=$K[$k]??null;if(!$r)$k='';$ad=($g['osa']??'')==='reklaam';$oh=$boss&&($g['osa']??'')==='omahind';
     $hid='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="k95">';
-    $ST=['kaib'=>'Käib','tulemas'=>'Tulemas','labi'=>'Lõppenud'];
+    $ST=['kaib'=>'Käib','mustand'=>'Mustand','tulemas'=>'Tulemas','labi'=>'Lõppenud'];
     $o='<nav class="tabs88" aria-label="Kampaaniad"><a href="?v=kampaaniad"'.($ad||$oh?'':' aria-current="page"').'>Kampaaniad</a><a href="?v=kampaaniad&amp;osa=reklaam"'.($ad?' aria-current="page"':'').'>Reklaam</a>'
         .($boss?'<a href="?v=kampaaniad&amp;osa=omahind"'.($oh?' aria-current="page"':'').'>Omahind</a>':'').'</nav>';
-    $m=(string)($g['ok95']??'');if(isset(PP19950_OK[$m]))$o.='<p class="msg86'.(in_array($m,['saved','sent','del','oh'],true)?' ok':'').'" role="status">'.$e(PP19950_OK[$m]).'</p>';
+    $m=(string)($g['ok95']??'');if(isset(PP19950_OK[$m]))$o.='<p class="msg86'.(in_array($m,['draft','saved','sent','del','oh'],true)?' ok':'').'" role="status">'.$e(PP19950_OK[$m]).'</p>';
     if($oh)return $o.pp19962_page($c).pp201000_price($c); // v20.10 (4)
     if($ad)return $o.pp19950_ads($c,$K,$k,$today);
 
     if($boss&&!empty($g['uus'])){ // the form
-        $v=$r??['t'=>'','d'=>'','p'=>'','was'=>'','from'=>$today,'to'=>(new DateTimeImmutable($today))->modify('+6 days')->format('Y-m-d'),'ids'=>[],'pic'=>'pepperoni','cost'=>0,'task'=>'','rc'=>''];
+        $ml=$r?'':(string)(is_string($g['mall']??null)?$g['mall']:'');
+        $v=$r??pp203000_mall($ml,$today)??['t'=>'','d'=>'','p'=>'','was'=>'','from'=>$today,'to'=>(new DateTimeImmutable($today))->modify('+6 days')->format('Y-m-d'),'ids'=>[],'pic'=>'pepperoni','cost'=>0,'task'=>'','rc'=>''];
         $who=pp19860_who_html('k95',$c['ids'],$nameOf,$c['brandChip'],static fn(int $id):bool=>true,(bool)$c['twoBrands']);
         $who=str_replace('<legend>Kellele</legend>','<legend>Pitseeriad</legend>',$who);
         if($r){$who=str_replace([' value="all" checked',' value="valitud"'],[' value="all"',' value="valitud" checked'],$who);foreach($v['ids'] as $i)$who=str_replace('name="ids[]" value="'.$i.'"','name="ids[]" value="'.$i.'" checked',$who);}
-        $o.='<section class="panel wide k95"><header><h2>'.($r?'Muuda kampaaniat':'Uus kampaania').'</h2></header><form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="save"><input type="hidden" name="k" value="'.$k.'">'
-            .'<label class="w95">Nimi<input name="t" maxlength="50" required value="'.$e($v['t']).'" placeholder="Nt: Jaanuari suur pitsa"></label>'
-            .'<label class="w95">Mida pakume<textarea name="d" maxlength="240" rows="3" placeholder="Nt: kõik suured õhukesed pitsad E–R 11–15">'.$e($v['d']).'</textarea></label>'
-            .'<label class="w95 pr203">Hind<input name="p" maxlength="24" value="'.$e($v['p']).'" placeholder="Nt: 7,90"></label>'
-            .'<label>Algus<input type="date" name="from" required value="'.$e($v['from']).'"></label><label>Lõpp<input type="date" name="to" required value="'.$e($v['to']).'"></label>'
-            .'<div class="w95">'.$who.'</div>'
+        $o.='<section class="panel wide k95"><header><h2>'.($r?'Muuda kampaaniat':'Uus kampaania').'</h2></header>'.($r?'':pp203000_mall_nav($ml)).'<form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="save"><input type="hidden" name="k" value="'.$k.'">'
+            .pp203000_step(1,'Mida').'<label class="w95">Nimi<input name="t" maxlength="50" required value="'.$e($v['t']).'" placeholder="Nt: Jaanuari suur pitsa"></label>'
+            .'<label class="w95">Mida pakume<textarea name="d" maxlength="240" rows="3" placeholder="Nt: kõik suured õhukesed pitsad E–R 11–15">'.$e($v['d']).'</textarea></label>'.pp203000_product_form($v,$c)
+            .pp203000_step(2,'Hind').'<label class="w95 pr203">Hind<input name="p" maxlength="24" value="'.$e($v['p']).'" placeholder="Nt: 7,90"></label>'
+            .pp203000_step(3,'Millal').'<label>Algus<input type="date" name="from" required value="'.$e($v['from']).'"></label><label>Lõpp<input type="date" name="to" required value="'.$e($v['to']).'"></label>'.pp203000_when_form($v)
+            .pp203000_step(4,'Kus').'<div class="w95">'.$who.'</div>'
             .pp20300_more_open($v,(bool)$r).'<label>Tavahind<input name="was" maxlength="24" value="'.$e($v['was']).'" placeholder="Nt: 9,90"></label>'
             .'<label>Pilt plakatil ja videos<select name="pic"><option value="">Ilma pildita</option>';
         foreach(PP1883_PIZZAS as $pk=>$pn)$o.='<option value="'.$pk.'"'.($pk===$v['pic']?' selected':'').'>'.$e($pn).'</option>';
@@ -208,16 +215,16 @@ function pp19950_page(array $c): string {
             .'<label>Kasumi arvutus: pitsa<select name="rc">'.pp19962_options($v['rc']).'</select></label></div></details>'
             .'<label class="chk95 w95"><input type="checkbox" name="kitchen" value="1"> '.($v['task']!==''?'Saada köökidele uuesti':'Saada köökidele ülesandena').'</label>'
             .'<p class="hint95 w95">Kodulehe hinda see ei muuda. Selle paneb paika Peetri Pizza.</p>'
-            .'<div class="w95 act95"><button type="submit" class="primary">Salvesta</button><a href="?v=kampaaniad'.($k!==''?'&amp;k='.$k:'').'">Loobu</a></div></form></section>';
+            .'<div class="w95 act95"><button type="submit" class="primary">Salvesta</button><button type="submit" name="dr" value="1">Salvesta mustandina</button><a href="?v=kampaaniad'.($k!==''?'&amp;k='.$k:'').'">Loobu</a></div></form></section>';
         return $o;
     }
     if($r){ // one campaign
         $st=pp19950_state($r,$today);
         $o.='<p class="st19-backlink">'.pp19980_back('?v=kampaaniad','Kõik kampaaniad').'</p><section class="panel wide k95"><header><h2>'.$e($r['t']).'</h2><span class="s95 '.$st.'95">'.$ST[$st].'</span></header>'
-            .'<p class="off95">'.($r['p']!==''?'<b>'.$e($r['p']).'</b>'.($r['was']!==''?' <s>'.$e($r['was']).'</s>':'').' · ':'').$e(pp19950_range($r['from'],$r['to'])).'</p>'.($r['d']!==''?'<p>'.nl2br($e($r['d']),false).'</p>':'')
+            .'<p class="off95">'.($r['p']!==''?'<b>'.$e($r['p']).'</b>'.($r['was']!==''?' <s>'.$e($r['was']).'</s>':'').' · ':'').$e(pp203000_range($r)).'</p>'.($r['d']!==''?'<p>'.nl2br($e($r['d']),false).'</p>':'')
             .'<ul class="pt95">';foreach($r['ids'] as $id)$o.='<li>'.($c['brandChip'])($id).$e($nameOf($id)).'</li>';$o.='</ul>';
         $o.='<div class="act95 top204"><a class="btn95 primary" href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">Tee reklaam</a>'.($boss?'<a class="btn95" href="?v=kampaaniad&amp;uus=1&amp;k='.$k.'">Muuda</a>':'').'</div>'; // v20.4 (2): the buttons first, they were under everything
-        $o.='<h3>Tulemus</h3>'.pp19950_result_html($r,$c['pts'],$today,$boss);
+        $o.='<h3>Tulemus</h3>'.($st==='mustand'?'<p class="empty">Mustand. Köök ja juhatajad seda ei näe. Kui kõik on õige, vajuta „Muuda” ja „Salvesta”.</p>':pp19950_result_html($r,$c['pts'],$today,$boss)).pp203000_pieces_html($r,$c,$today); // v20.30 (8)(11)
         $o.='<div class="rs204">'.($boss?'<div><h3>Kasum</h3>'.pp19962_campaign_html($r,pp19950_result($r,$c['pts'],$today)).'</div>':'')
             .'<div><h3>Plakat</h3>'.pp19961_html($k,$c['ids'],$nameOf).'</div></div>';
         if($boss){$t=$r['task']!==''?(pp1881m_tasks()[$r['task']]??null):null;
@@ -225,25 +232,25 @@ function pp19950_page(array $c): string {
               .'<details class="act danger"><summary>Kustuta kampaania</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="del"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="sure" value="1"><button type="submit" class="danger">Jah, kustuta</button></form></details>';}
         return $o.'</section>';
     }
-    $o.='<section class="panel wide k95"><header><h2>'.pp1895_ico('star').'Kampaaniad</h2>'.($boss?'<a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a>':'').'</header>';
+    $o.='<section class="panel wide k95"><header><h2>'.str_replace('<svg ','<svg class="i95" ',pp202800_sub_ico('kampaaniad')).'Kampaaniad</h2>'.($boss&&$K?'<a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a>':'').'</header>';
     $ideas=pp202800_ideas($c); // v20.28 (9)
-    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.($ideas===''?pp20600_stub('kampaania'):'');
-    foreach(['kaib','tulemas','labi'] as $s){$li='';
-        foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=$s==='tulemas'?null:pp19950_result($x,$c['pts'],$today);
-            $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp19950_range($x['from'],$x['to'])).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').pp202500_left($x,$s,$today).'</small></span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
+    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.($boss?pp203000_next('?v=kampaaniad&uus=1','Tee esimene kampaania'):'').($ideas===''?pp20600_stub('kampaania'):'');
+    foreach(['kaib','mustand','tulemas','labi'] as $s){$li='';
+        foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=in_array($s,['tulemas','mustand'],true)?null:pp19950_result($x,$c['pts'],$today);
+            $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp203000_range($x)).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').pp202500_left($x,$s,$today).'</small></span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
         if($li!=='')$o.='<h3>'.$ST[$s].'</h3><ul class="ls95">'.$li.'</ul>';}
-    return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=koduleht&amp;osa=menuu">Menüü ja hinnad</a>.</p></section>'.$ideas;
+    return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=hinnad">Hinnad</a>.</p></section>'.$ideas;
 }
 
 /** v20.25 (6): « · lõpeb 6 päeva pärast», « · algab homme». */
 function pp202500_left(array $x,string $state,string $today): string {
-    if($state==='labi')return '';$to=$state==='kaib'?$x['to']:$x['from'];
+    if($state==='labi'||$state==='mustand')return '';$to=$state==='kaib'?$x['to']:$x['from'];
     $n=(int)(new DateTimeImmutable($today.' 12:00'))->diff(new DateTimeImmutable($to.' 12:00'))->days;
     return ' · '.($state==='kaib'?'lõpeb ':'algab ').($n===0?'täna':($n===1?'homme':$n.' päeva pärast'));
 }
 function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];
-    $L=array_filter($K,static fn($r)=>$r['to']>=$today);if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;
+    $L=array_filter($K,static fn($r)=>$r['to']>=$today&&empty($r['dr']));if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;
     if(!$L)return '<section class="panel wide k95"><header><h2>Reklaam</h2></header><p class="empty">Reklaam tehakse kampaaniast. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').(($post=pp202800_post($c))===''?pp20600_stub('reklaam'):'').'</section>'.$post; // v20.28 (9)
     if($k===''){$k=(string)array_key_first($L);foreach($L as $id=>$x)if(pp19950_state($x,$today)==='kaib'){$k=(string)$id;break;}}
     $r=$L[$k];
@@ -251,9 +258,9 @@ function pp19950_ads(array $c,array $K,string $k,string $today): string {
     if(count($L)>1){$o.='<nav class="pk95" aria-label="Kampaania">';foreach($L as $id=>$x)$o.='<a href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$id.'"'.((string)$id===$k?' aria-current="page"':'').'>'.$e($x['t']).'</a>';$o.='</nav>';}
     $B=pp19950_brands($r['ids']);$o.='<div class="ads204'.(count($B)>1?' two':'').'">';
     foreach($B as $br=>$ids){
-        [,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$n=$br==='pappa'?'Pappa Pizza':'Peetri Pizza';
+        [$site,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$n=$br==='pappa'?'Pappa Pizza':'Peetri Pizza';
         $o.='<div class="ad95b"><h3>'.$n.' <small>'.count($ids).' '.(count($ids)===1?'pitseeria':'pitseeriat').'</small></h3><label for="tx95'.$br.'">Postitus Facebooki või Instagrami</label><textarea id="tx95'.$br.'" class="tx95" rows="'.min(18,11+count($ids)).'">'.$e(pp19950_post_text($r,$br,$ids,$c['nameOf'],$url)).'</textarea>'
-            .'<div class="act95"><button type="button" class="primary" data-copy95="tx95'.$br.'">Kopeeri tekst</button><a class="btn95" href="?v=plakat&amp;k='.$k.'&amp;br='.$br.'">Plakat A4 + QR</a>'.($boss?'<a class="btn95" href="?v=video&amp;k='.$k.'&amp;br='.$br.'">Video</a>':'').'</div></div>';
+            .'<div class="act95"><button type="button" class="primary" data-copy95="tx95'.$br.'">Kopeeri tekst</button><a class="btn95" href="?v=plakat&amp;k='.$k.'&amp;br='.$br.'">Plakat + QR</a>'.($boss?'<a class="btn95" href="?v=video&amp;k='.$k.'&amp;br='.$br.'">Video</a>':'').'</div>'.pp203000_pic($r,$br,$site).'</div>'; // v20.30 (10)
     }
     return $o.'</div><p class="hint95">Midagi ei postitata ise. Kopeeri tekst ja lisa see Facebookis või Instagramis koos video või plakatiga.</p></section>';
 }

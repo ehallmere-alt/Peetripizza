@@ -26,7 +26,7 @@ const PP19280_SECTIONS=[
  'partnerid'=>['t'=>'Partnerid','one'=>'partner','new'=>'Uus partner','sub'=>'Tarnijad, kontaktid ja tingimused.','fields'=>[
    ['title','text','Nimi',60,true],['what','text','Mida tarnib',120,false],['kw','text','Müügi märksõnad',200,false],['contact','text','Kontaktisik',60,false],['phone','text','Telefon',40,false],
    ['email','email','E-post',80,false],['web','url','Koduleht',200,false],['photo','photo','Partneri logo (PNG, JPG või WebP)',0,false],['terms','area','Tingimused',4000,false],['file','pdf','Hinnakiri või leping (PDF)',0,false]]],
- 'pakkumised'=>['t'=>'Pakkumised','one'=>'pakkumine','new'=>'Uus pakkumine','sub'=>'Partnerite pakkumised. Pärast kuupäeva kaovad ise.','fields'=>[
+ 'pakkumised'=>['t'=>'Partnerite pakkumised','one'=>'pakkumine','new'=>'Uus pakkumine','sub'=>'Partnerite pakkumised. Pärast kuupäeva kaovad ise.','fields'=>[
    ['title','text','Pealkiri',80,true],['partner','partner','Partner',0,false],['until','date','Kehtib kuni',0,true],['text','area','Sisu',2000,false],['photo','photo','Foto',0,false]]],
 ];
 const PP19280_SEED=[['Nõo','Lihatooted'],['Pepsi','Joogid'],['Balbino','Jäätis']];
@@ -265,13 +265,13 @@ function pp19280_hub(array $c): string {
     $soon=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
     $tiles=[
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
-     ['menuu','?v=menuu','Menüü',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
+     ['menuu','?v=menuu','Menüükaart',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
      ['retseptid','?v=retseptid','Retseptid',$rcN.' retsepti'.($rcN&&$boss?' · '.pp19280_confirmed('retseptid',$ids).' / '.$n.' kinnitanud':''),false],
      ['koolitus','?v=fr&s=koolitus','Koolitus',count($kl).' õppetundi',false],
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
      ...($boss&&defined('PP19965_FILE')?[['lepingud','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
-     ['pakkumised','?v=fr&s=pakkumised','Pakkumised',count($of).' kehtivat',false],
+     ['pakkumised','?v=fr&s=pakkumised','Partnerite pakkumised',count($of).' kehtivat',false],
     ];
     $o.='<ul class="fr280-tiles">';
     foreach($tiles as [$k,$href,$title,$sub,$warn])$o.='<li><a href="'.$e($href).'" class="t-'.$k.'"><i aria-hidden="true">'.(PP19280_ICONS[$k]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($title).'</b><small'.($warn?' class="warn"':'').'>'.$e($sub).'</small></a></li>';

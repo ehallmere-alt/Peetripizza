@@ -1,0 +1,5 @@
+/* Peetri Pizza v20.30 — the campaign poster on A3 (?v=plakat&paber=a3), after os-kasv-v19950.css. The poster is drawn in cqw, so only the sheet changes. */
+@media print{
+ @page{size:A3 portrait;margin:0}
+ .pl95{width:297mm;height:419mm}
+}
