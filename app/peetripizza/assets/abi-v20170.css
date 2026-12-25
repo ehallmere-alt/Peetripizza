@@ -1,4 +1,4 @@
-/* Peetri Pizza v20.24 — «Kui midagi ei tööta»: eight cards in two even columns, one A4 page in print, Pappa in red. */
+/* Peetri Pizza v20.23 — «Kui midagi ei tööta»: eight cards in two even columns, one A4 page in print, Pappa in red. */
 .steps .step:last-child{grid-column:auto}
 .step .n{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .step .sign{color:#3f4d45}

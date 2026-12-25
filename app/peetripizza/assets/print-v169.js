@@ -97,7 +97,7 @@ function html(details,kind){
  const m=rawNum.match(/^(\d{6}-)(\d{1,5})$/);
  const num=m?`<small>${esc(m[1])}</small>${esc(m[2])}`:esc(rawNum||'—');
  const banner=kind==='copy'?'KOOPIA':kind==='retry'?'KORDUSPRINT':kind==='test'?'TESTPRINT':'';
- const allergy=(()=>{try{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' ; ')+' ; '+String(details.note||'')):[];const hard=f.some(x=>/^(allerg|аллерг|pähkl|maapähkl|орех|арахис|laktoos|lactose|piimavaba|munavaba|peanut|nut)/i.test(String(x)));return f.length?`<div class="allergy${hard?' hard':''}">ALLERGIA: ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
+ const allergy=(()=>{try{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' ; ')+' ; '+String(details.note||'')):[];const hard=f.some(x=>/^(allerg|аллерг|pähke?l|maapähke?l|орех|арахис|laktoos|lactose|piimavaba|munavaba|peanut|nut)/i.test(String(x)));return f.length?`<div class="allergy${hard?' hard':''}">ALLERGIA: ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
  // v18.32: items joined with ' ; ' so "Sibul: ilma" + next item "Garlic dip" no longer reads as allergy "ILMA GARLIC".
  // v18.32 owner: no "MAKSE" line on the receipt.
  // v18.84 (5): boxes are printed on each pizza line now; boxTx is kept only for other callers.

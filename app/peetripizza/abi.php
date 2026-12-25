@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /* v18.47 owner pack item 6: «Короткая страница „Если что-то сломалось“: 5 шагов для повара (нет интернета, не печатает, завис планшет)».
    One screen, one A4 page. Estonian, Russian, English (?lang=et|ru|en). Button names stay in Estonian, as on the screen.
-   v20.24 owner 24.12 «что делать, если что-то сломалось»: eight cards by the words the kitchen really shows since 19.64
+   v20.23 owner 24.12 «что делать, если что-то сломалось»: eight cards by the words the kitchen really shows since 19.64
    (red dot, «Tellimusi ei uuendata», «Tšekk ootab», «EI SALVESTUNUD», «Heli on vaigistatud», «Sessioon aegus»); Pappa in red.
    No login needed (it must open when the app does not), no data, nothing is sent. Opened from Seaded, the login page and the grey printer bar. */
 header('Content-Type: text/html; charset=utf-8');
@@ -13,7 +13,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 $lang=(string)($_GET['lang']??'');
 if(!in_array($lang,['et','ru','en'],true))$lang='et';
 // v19.48: logo in the header. Pappa only if the tablet already has a kitchen session (as juhend.php); never blocks the page.
-// v20.24: or from the Pappa login page (?brand=pappa), like juhend.php.
+// v20.23: or from the Pappa login page (?brand=pappa), like juhend.php.
 $pp19480_pappa=($_GET['brand']??'')==='pappa';
 if(!$pp19480_pappa&&isset($_COOKIE['PEETRI_STAFF'])){try{require_once __DIR__.'/auth/bootstrap.php';pp_start();$pp19480_pid=(int)($_SESSION['pp_pizzeria']['id']??0);session_write_close();
     $pp19480_pappa=$pp19480_pid>0&&function_exists('pp1848_brand')&&pp1848_brand($pp19480_pid)==='pappa';}catch(Throwable $x){$pp19480_pappa=false;}}
@@ -150,7 +150,7 @@ $T=[
 ];
 require_once __DIR__.'/auth/back-v19990.php';
 $t=$T[$lang];
-// v20.24: a Pappa Pizza point has no «Peetri panel» (same words as Köögi juhend); the screen messages in quotes stay as they are.
+// v20.23: a Pappa Pizza point has no «Peetri panel» (same words as Köögi juhend); the screen messages in quotes stay as they are.
 if($pp19480_pappa){$sw=(require __DIR__.'/juhend-pappa-v1862.php')[$lang]['swap'];array_walk_recursive($t,static function(&$x)use($sw){if(is_string($x))$x=strtr($x,$sw);});}
 $pp20170_brand=$pp19480_pappa?'Pappa Pizza':'Peetri Pizza';$pp20170_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 // All texts above are fixed strings (no user input); <b> markup is intended.
@@ -164,9 +164,9 @@ $pp20170_brand=$pp19480_pappa?'Pappa Pizza':'Peetri Pizza';$pp20170_q=($_GET['br
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/abi-v18470.css?v=18.48.1">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
-<script src="assets/abi-v18470.js?v=20.24.0" defer></script>
+<script src="assets/abi-v18470.js?v=20.23.0" defer></script>
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
-<link rel="stylesheet" href="assets/abi-v20170.css?v=20.24.0">
+<link rel="stylesheet" href="assets/abi-v20170.css?v=20.23.0">
 </head>
 <body data-lang="<?= $lang ?>">
 <header><div class="top">

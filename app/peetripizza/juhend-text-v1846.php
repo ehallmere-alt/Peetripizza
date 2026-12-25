@@ -4,7 +4,7 @@ declare(strict_types=1);
    v19.14 owner 16.12 «Приведи Köögi juhend в порядок, чтобы всё было и понятно»: rewritten after 18.47–19.12 —
    Valmis · ootab üleandmist / Valmis · üle antud, OFFLINE/LIVE, top bar (Ooteaeg AUTO, Kodulehel KINNI), RULL/TASKU/PASTA,
    Ettetellimus, Keeldu, ★, Tšekk ootab, Omanikult, Tooted «Otsas», Päeva kokkuvõte, Boonused 18.99, login 19.9.
-   v20.24 owner 24.12 «Обновим koogijuhend»: follows the kitchen of 20.14 — same card head, frame colours, ⚠ ALLERGIA, Pooleks ½,
+   v20.23 owner 24.12 «Обновим koogijuhend»: follows the kitchen of 20.14 — same card head, frame colours, ⚠ ALLERGIA, Pooleks ½,
    «Heli on vaigistatud», «EI SALVESTUNUD», «Sessioon aegus» (2 min), dough is ordered only after «✓ Saadetud», Boonused by real button names.
    Fixed strings only; <b> and <span class="k"> are intended markup. Same buttons as on the screen, nothing invented. */
 return [

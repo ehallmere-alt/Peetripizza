@@ -9,7 +9,7 @@ declare(strict_types=1);
    v19.14 owner 16.12: «Приведи Köögi juhend в порядок, чтобы всё было и понятно» → the sheet follows the kitchen of 19.12:
    steps 3–4 = Valmis · ootab üleandmist / Valmis · üle antud, new boxes «Ülemine riba» and «Erijuhud», card legend and menu
    from the text file, RULL/TASKU/PASTA, a short fix table with a link to abi.php. Prints on two A4 pages.
-   v20.24 owner 24.12 «Обновим koogijuhend»: texts and sample cards follow the kitchen of 20.14 (see juhend-text-v1846.php). */
+   v20.23 owner 24.12 «Обновим koogijuhend»: texts and sample cards follow the kitchen of 20.14 (see juhend-text-v1846.php). */
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
@@ -56,7 +56,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 <script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
 <?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=18.62.0"><?php endif; ?>
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
-<link rel="stylesheet" href="assets/juhend-v20170.css?v=20.24.0">
+<link rel="stylesheet" href="assets/juhend-v20170.css?v=20.23.0">
 </head>
 <body data-lang="<?= $lang ?>"<?= $pp18490_pappa?' class="pp18490-pappa"':'' ?>>
 <header class="top"><div>
