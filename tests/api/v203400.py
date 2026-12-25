@@ -54,7 +54,7 @@ h=page('&osa=voldik&id=47');check('leaflet: two sides, landscape paper, cover',n
 h=page('&id=65');check('no menu from the site: says so, no print button',not bad(h) and 'ei saanud kodulehelt lugeda' in h and 'data-pp1869-print' not in h)
 check('unknown pizzeria and paper fall back',not bad(page('&id=999&osa=zzz')) and not bad(page('&id[]=1&osa[]=2')))
 check('no inline style (CSP)',' style="' not in page('&id=47').split('<main')[1])
-r=php('$L=[["h","A","",1,""]];for($i=0;$i<120;$i++)$L[]=["p","x$i","",1,""];var_dump(pp203400_pack($L,4,234,10,17));').strip();check('too many lines: null, not a broken sheet',r=='NULL',r[:200])
+r=php('$L=[["h","A","",1,""]];for($i=0;$i<120;$i++)$L[]=["p","x$i","",1,""];echo json_encode(pp203400_pack($L,4,234,10,17));').strip();check('too many lines: null, not a broken sheet',r=='null',r[:200])
 # 70 bonuses
 h=page('&osa=boonus');check('bonus poster: rules',not bad(h) and '10 lõiku = 1' in h and 'väike pool lõiku' in h and h.count('class="ten34"')==1)
 check('small leaflet: four on a sheet',page('&osa=boonus&suurus=vaike').count('class="ten34"')==4)
