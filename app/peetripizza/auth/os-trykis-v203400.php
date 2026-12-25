@@ -153,7 +153,7 @@ function pp203400_bonus(bool $small): string {
 /** 24 labels of 70 × 37 mm on one A4, the usual label sheet. */
 function pp203400_labels(int $id): string {
     $c=pp203400_code($id);$base=pp1929_base_url();if($c===''||$base==='')return '<p class="empty">QR-koodi ei õnnestunud teha. Proovi uuesti.</p>';
-    $x='<div class="lb34"><div class="q34">'.pp1865_qr_svg($base.'/k.php?c='.$c,'QR: küsitlus').'</div><p><b>Kuidas maitses?</b>Üks puudutus ja valmis.<small>Понравилось? · How was it?</small></p></div>';
+    $x='<div class="lb34"><div class="q34">'.pp1865_qr_svg($base.'/k.php?c='.$c,'QR: küsitlus').'</div><p><b>Kuidas maitses?</b>Üks puudutus ja valmis.<small>Понравилось?<br>How was it?</small></p></div>';
     return '<article class="sh34 ls34 '.(pp1848_brand($id)==='pappa'?'pappa34':'peetri34').'">'.str_repeat($x,24).'</article>';
 }
 
