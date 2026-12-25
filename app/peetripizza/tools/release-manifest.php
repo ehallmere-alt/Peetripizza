@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 20.30.0 file checksum map; do not include this file itself. */
+/** Auto-generated 20.31.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => '93f892a4e4e3b948bcbbe7e23a4d99fc174745b09a2324282b54c630e96ec221',
+    'CHANGELOG.md' => '0a6b4749f0c418c0cfbaff8bdbf77d92e548fa2a07b973297796c2e9bd27f9f6',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -60,6 +60,7 @@ return [
     'api/ratings-v1861.php' => 'e0e6f6b8dad3fd252da19284a9dd2addab6df662c9c725fb33543b97f1a8ecaa',
     'api/realtime-policy-v1768.php' => 'cf58dbf18a9f80fa334ccb258b39b2642b8db8227eb3fbca0cb868e55f812903',
     'api/release.php' => '3aac494a86f7961c3f7882b9caa6809e7c5cdd5abe9e5839a27d97134a151af1',
+    'api/retseptid-v203100.php' => '08905f930e2a931c2c4960fc07c30ffd13a8682617ca075f04df83d8b2e79898',
     'api/schedule-v1898.php' => '3216ac37a591a89ff336bdf28d1543e320cde9f302f73ccfc13f7d8155db8e5b',
     'api/setup-v1865.php' => 'be16bb81926a5db87de109efcc0d6649e5a9be994d30a1ffed1dadf235584e00',
     'api/site-control-v1884.php' => 'aec5632a9f261ab8414ca2de49b299749aeee0c199a04372f9a326aafe7fc7c4',
@@ -944,6 +945,8 @@ return [
     'assets/reel-v1883/pepperoni.webp' => '050714b2df39a0aca1efd2258e521c349d7fdb87b7cadb5d5ebc358ecaf63686',
     'assets/reel-v1883/primavera.webp' => 'e5974677a2607894dde79816167924c3ea2df8f3496b1f2ad4e45fe9fd969b18',
     'assets/relogin-v1990.css' => 'a57912e4d7d0e1c722491a1972204c31b0164922784a38a1a8856d7ea5798ef7',
+    'assets/retseptid-v203100.css' => 'd0c70bc3e0008531daf5ad50ca897647957fc2864c56793d203265081735c3ea',
+    'assets/retseptid-v203100.js' => '5121d0774520013159ff5f726e7b989690e8fb724f1c077d19d79e448bd592b3',
     'assets/schedule-v1898.js' => '013526041429068d0d1bd6dc3ce8f5450bc5b3884b5fa1115b1fdbbddfe11b36',
     'assets/sell-v19360.css' => '0a3714cafa470042ecf25e9555f55a39dacac8e9339150e930a2f81df17eef45',
     'assets/settings-cleanup-v1782.js' => 'd2cc4d40a81c193530400e44d1e88a5cc341f95969696910fa69d2bb86dd2256',
@@ -1114,13 +1117,13 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => '6fa20fb54c748969bf18b2bd13820be91cf8bc22b19853b6735c996e4d7d1615',
+    'dashboard.php' => 'afc9237650ace81273787146134ac96661a8717e9178b553070243a07ddfc084',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => 'b9e088d2bc3ca841c0f8bfc016670ce6fb34d023b47d83b0dc3fca06867d549d',
     'health-v1795.php' => '3a89d3c50c5b2609906a80e25d706c0780d29421e6db4ab2eb7ba9e4073eafa0',
     'index.php' => '29b86a16d5abab1ae15a54dbcb06e2b19750af799ec9cb9290227b0ba5999b72',
     'juhend-pappa-v1862.php' => '1ae9e34010e94e671910c4fd3fb4d6b22bc5562b61e2ffa90462d2ade060132c',
-    'juhend-text-v1846.php' => '77f79c37b0f4fdda22f720516e88365015813d1bb294092511b8e981912c0bb2',
+    'juhend-text-v1846.php' => '01b5734f719ccd80db69ca996579c0f2184bcc5d54676cfbcac1c1baec666f08',
     'juhend.php' => '4fe8d8b6328520d3555d9e014279818c83b327bf8d58fe9d9f773fcf19c83873',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',

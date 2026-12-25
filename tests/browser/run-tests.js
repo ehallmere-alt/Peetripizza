@@ -1722,6 +1722,48 @@ await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the
   assert(r.hl==='flex'&&r.dot==='rgb(30, 138, 85)',w+': Tervis line '+JSON.stringify(r));}
  await p.close();
 });
+await test('v20.31: a tap on a pizza name opens its recipe with the grams of that size, the rest of the line still marks it made; ☰ → Retseptid as pictures',async()=>{
+ const G=(...v)=>[...v,'','','','','',''].slice(0,6);
+ for(const vp of [{width:1180,height:820},{width:360,height:740}]){
+  const p=await page(browser,{viewport:vp});let list=[];
+  await p.route('**/api/retseptid-v203100.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sizes:['VÕ','SÕ','VP','SP','Pere Õ','Pere P'],list})}));
+  await p.goto(BASE+'dashboard.php?__pp_test_reset=1');await p.goto(BASE+'dashboard.php');await p.waitForTimeout(3000);
+  if(vp.width<700)await p.click('[data-pp109-tab="active"]');
+  const act='#ordersPage .ordercard.pp118-active .product-line:not(.pp1728-moved)',row=n=>p.locator(act,{hasText:n}).first();
+  const before=await row('Mafioso').evaluate(e=>e.outerHTML);
+  await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
+  assert(await row('Mafioso').evaluate(e=>e.classList.contains('pp1956-done'))&&!await visible(p,'#pp203100'),'without a recipe the tap must mark the pizza, as before');
+  await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
+  list=[{n:'Mafioso pizza',p:'',f:1,r:[['Juust',G('90','180','100','200','260','280')],['Salaami',G('40','70','40','70','110')]],b:'300 °C',s:['Kaste','Juust'],a:[['Piim','<path d="M9 3h6"/>']]},{n:'Margherita',p:'',f:1,r:[['Juust',G('100','200')]],b:'',s:[],a:null},{n:'Peetri Pepperone',p:'',f:1,r:[['Juust',G('90')]],b:'',s:[],a:null},{n:'Tühi',p:'',f:0,r:[['Oliiv',G()]],b:'',s:[],a:null}];
+  await p.evaluate(()=>window.PP203100.load());
+  await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
+  let w=await p.evaluate(()=>{const b=document.querySelector('#pp203100'),q=s=>[...b.querySelectorAll(s)];return {on:!b.hidden,t:b.querySelector('h2').textContent,head:q('thead th').map(x=>x.textContent).join('|'),td:q('td').map(x=>x.textContent).join('|'),mods:q('.pp203100-mods span').map(x=>x.textContent).join('|'),al:q('.pp203100-al li').length,wide:document.documentElement.scrollWidth-innerWidth,x:b.querySelector('.pp203100-x').getBoundingClientRect()}});
+  assert(w.on&&w.t==='Mafioso pizza'&&w.head==='|Pere Õ'&&w.td==='260 g|110 g'&&w.mods==='⇄ JUUST Pehme mozzarella|+ Šampinjonid'&&w.al===1,'recipe of the ordered size: '+JSON.stringify(w));
+  assert(w.wide<=0&&w.x.height>=48&&w.x.right<=vp.width,'window: '+JSON.stringify(w));
+  assert(!await row('Mafioso').evaluate(e=>e.classList.contains('pp1956-done')),'opening a recipe must not mark the pizza');
+  await p.click('#pp203100 .pp203100-x');assert(!await visible(p,'#pp203100'),'does not close');
+  assert(await row('Mafioso').evaluate(e=>e.outerHTML)===before,'the card changed');
+  await row('Mafioso').locator('.product-qty').click();await p.waitForTimeout(200);
+  assert(await row('Mafioso').evaluate(e=>e.classList.contains('pp1956-done')),'the number no longer marks the pizza');
+  await row('Margherita').locator('.pp177-name').click();await p.waitForTimeout(200);
+  assert(await p.evaluate(()=>[...document.querySelectorAll('#pp203100 thead th')].map(x=>x.textContent).join('|'))==='|VÕ|SÕ','gluten-free: all written sizes, none guessed');
+  await p.keyboard.press('Escape');assert(!await visible(p,'#pp203100'),'Escape');
+  if(vp.width<700)await p.click('[data-pp109-tab="new"]');
+  await p.locator('#ordersPage .ordercard.pp118-new .pp177-name',{hasText:'Pepperone'}).first().click();await p.waitForTimeout(200);
+  const m=await p.evaluate(()=>[...document.querySelectorAll('#pp203100 .pp203100-mods span')].map(x=>x.textContent).join('|')+' / '+document.querySelector('#pp203100 .pp203100-main').textContent);
+  assert(/^− sibul\|\+ 2x pepperoni\|\+ jalapeno \//.test(m)&&/Suuruse SÕ grammid puuduvad/.test(m),'signs of the changes, missing size said: '+m);
+  await p.keyboard.press('Escape');
+  await p.click('#menuBtn');await p.waitForTimeout(400);
+  const nav=await p.evaluate(()=>[...document.querySelectorAll('#drawer nav .navitem')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim().replace(/\s*\d+$/,'')).join('|'));
+  assert(/Tooted\|Retseptid\|Statistika/.test(nav),'☰: '+nav);
+  await p.click('#pp203100-nav');await p.waitForTimeout(400);
+  assert(await p.evaluate(()=>document.querySelectorAll('#pp203100 .pp203100-grid button').length===4&&!document.querySelector('#pp203100 input')&&document.querySelectorAll('#pp203100 .pp203100-grid small').length===1),'grid');
+  await p.click('#pp203100 .pp203100-grid button:first-child');assert((await p.textContent('#pp203100 thead'))==='VÕSÕVPSPPere ÕPere P','from the grid: all sizes');
+  assert(await p.evaluate(()=>{const b=document.querySelector('#pp203100 .pp203100-panel');return b.scrollWidth<=b.clientWidth}),vp.width+': table wider than the window');
+  await p.click('#pp203100 .pp203100-back');assert(await visible(p,'#pp203100 .pp203100-grid'),'back to all');
+  await p.click('#pp203100 .pp203100-x');assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
+});
 await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices the customer has, ×N, half slices, full pizza at 10+, rules when idle, nothing wider than the phone',async()=>{
  for(const vp of [{width:1180,height:700},{width:375,height:812}]){
   const p=await page(browser,{viewport:vp});let bal=2.5;
