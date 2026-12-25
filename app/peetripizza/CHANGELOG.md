@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — узкий телефон, удобные нажатия, напитки одной строкой)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Phones 360 px wide: Tainas → «Kui palju tellida» shows both order days (the second was cut); Aruanne shows whole pizza names and the whole «Parim päev» amount (was «Margh…», «5 2…»); the five sub-tabs fit (Tainas was cut).
+- Pizzeria and pizza names in tables and lists have a finger-high tap area (was 17–20 px).
+- «Coca Cola or Pepsi» and «Pepsi or Coca Cola» are one Estonian line in Kuu aruanne and everywhere else (20.10 did it only in Partneritele). Thousands in Kuu and Tooted are written «5 059».
+- Pühad: today says «täna», the dough advice is not repeated when the reminder is below.
+- Tainas → «Kes kui palju tellis»: «viimati N 24.12 13:20» on its own line.
+- New: `auth/os-tapp-v202800.php`, `assets/os-tapp-v202800.css` (last OS layer). Test: `tests/api/v202800.py`.
+
 ## 20.27.0 — 2026-12-25 (Robinsoni OS: пакет 17 — сколько остаётся с пиццы, рецепты сверху)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Kampaaniad → Omahind: under a pizza its lowest price on the site and what is left of a small one after VAT and ingredients. Prices come from the copies «Menüü ja hinnad» already keeps, no new requests.

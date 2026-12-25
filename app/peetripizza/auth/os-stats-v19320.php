@@ -188,7 +188,7 @@ function pp19320_groups_html(array $c): string {
     if(!$G)return $o.'<p class="empty">Selles perioodis pole veel midagi müüdud.</p></section>';
     $tot=array_sum($G);$mx=max($G);
     $o.='<ol class="top grp320l">';
-    foreach($G as $k=>$q)$o.='<li><span class="nm">'.$e($k).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.(int)$q.' <small>'.$e((string)round($q*100/$tot)).'%</small></b></li>';
+    foreach($G as $k=>$q)$o.='<li><span class="nm">'.$e($k).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.$e(pp202800_n((int)$q)).' <small>'.$e((string)round($q*100/$tot)).'%</small></b></li>';
     return $o.'</ol><p class="hint">Tükkide järgi. Kodulehelt ei tule iga toote hinda, seega mitte eurodes.</p></section>';
 }
 /** Tooted: Lisandid + Partneritele (after «Mida müüdi»). */

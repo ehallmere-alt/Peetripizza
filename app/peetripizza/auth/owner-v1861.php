@@ -87,6 +87,7 @@ function pp1861_sum(array $days,string $from,string $to): array {
         foreach((array)($x['x']??[]) as $nm=>$q)if(is_string($nm))$T['x'][$nm]=($T['x'][$nm]??0)+(int)$q; // v19.32 Lisandid
         $T['days'][$d]=['n'=>(int)($x['n']??0),'m'=>(int)($x['m']??0)];
     }
+    if(function_exists('pp202800_names'))$T['z']=pp202800_names($T['z']); // v20.28 (4)
     arsort($T['z']);arsort($T['x']);
     return $T;
 }

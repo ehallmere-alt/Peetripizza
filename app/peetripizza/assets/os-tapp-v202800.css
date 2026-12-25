@@ -1,0 +1,26 @@
+/* Peetri Pizza v20.28 — Robinsoni OS pack 18: last OS layer. */
+/* 1, 2: narrow phones */
+@media (max-width:385px){
+ html body.os93.org67.v-tainas .dp96 .oh96 th,html body.os93.org67.v-tainas .dp96 .oh96 td{padding-left:4px;padding-right:0}
+ html body.os93.org67.v-tainas .dp96 .oh96 thead th{font-size:11.5px;padding-left:8px;letter-spacing:-.01em}
+ html body.os93.org67.v-tainas .dp96 .oh96 thead small{font-size:10.8px;letter-spacing:-.03em}
+ html body.os93.org67.v-tainas .dp96 .oh96 tbody th{padding-left:25px;font-size:14px}
+ html body.os93.org67.v-tainas .dp96 .oh96 td b{font-size:16px}
+ html body.os93.org67.v-aruanne ol.pz87>li{grid-template-columns:16px minmax(0,1fr) 4.9em 34px 36px}
+ html body.os93.org67.v-aruanne ol.pz87 svg.hb{display:none}
+ html body.os93.org67.v-aruanne section.ar87 .sum830 li,html body.os93.org67.v-punktid section.hero .sum830 li{padding-left:9px;padding-right:6px}
+ html body.os93.org67.v-aruanne section.ar87 .sum830 b,html body.os93.org67.v-punktid section.hero .sum830 b{font-size:14px;letter-spacing:-.01em}
+ html body.os93.org67 main .sub67[data-five95]{gap:0;padding:4px 3px}
+ html body.os93.org67 main .sub67[data-five95] a{padding:0 4px;font-size:12.2px;letter-spacing:-.01em}
+}
+/* 3: the tap area grows, the row does not */
+html body.os93.org67 main table th>a,html body.os93.org67 main .list86 .n86{position:relative}
+html body.os93.org67 main table th>a::after,html body.os93.org67 main .list86 .n86::after{content:"";position:absolute;inset:-11px -8px}
+html body.os93.org67 main .none37 a{display:inline-block;padding:10px 0;margin:-6px 0}
+/* 5 */
+html body.os93.org67 .ph10 li.tn10>span{padding:7px 0;line-height:1.7}
+html body.os93.org67 .ph10 li.tn10 small{margin:0 6px 0 0}
+html body.os93.org67 .ph10 li.tn10 small.tn28{margin-left:8px}
+html body.os93.org67 .ph10 li small.tn28{background:#dff1e5;color:#17603b}
+/* 6 */
+html body.os93.org67 .dq41l small .nw28{display:block}
