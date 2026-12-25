@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.25.0 — 2026-12-25 (Robinsoni OS: пакет 15 — честные цифры везде, количество теста в напоминании)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Täna (Nädal, Kuu) and the pizzeria page: ▲▼ compare with the period before up to the same time of day (20.18 did it only in Aruanne and Tooted; the pizzeria page said «−25%» every morning).
+- Kuu aruanne: the same for the running month, the note says so.
+- Tainas → «Meenuta köögile»: the task has the amount from «Kui palju tellida» for this pizzeria.
+- Tainas on the computer: «Kui palju tellida» is one line per pizzeria.
+- Phone: whole pizza names on the pizzeria page; day names under the 7-day chart on Täna no longer touch.
+- Kampaaniad: how many days are left or when it starts.
+- New: `assets/os-aus-v202500.css` (last OS layer). Test: `tests/api/v202500.py`.
+
 ## 20.24.0 — 2026-12-25 (кухня: через сколько будет курьер Wolt)
 Owner 25.12 «Нам нужно чтобы на заказе было видно через сколько будет курьер и его номер».
 - Courier card (in work and ready, waiting for the courier): one line «Kuller umbes 12 min pärast · 16:25». More than 90 min away: only the time. Not on handed-over orders. Hidden since 19.66, now back in minutes and without «kliendil».

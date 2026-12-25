@@ -29,6 +29,17 @@ function pp201800_fair(array $days,string $pk,string $pto,DateTimeImmutable $now
 /** (2) */
 function pp201800_dough_open(DateTimeImmutable $now): bool {return in_array((int)$now->format('N'),[1,3,5],true)&&$now->format('H:i')<'15:05';}
 function pp201800_dough_text(DateTimeImmutable $now): string {return 'Tellige tainas täna, '.PP1861_WD[(int)$now->format('N')].' '.$now->format('j.n').', kuni 15:05.';}
+/** v20.25 (3): « Soovitus …» from «Kui palju tellida» of this pizzeria; '' when there is too little history. */
+function pp202500_advice(int $id,DateTimeImmutable $now): string {
+    $O=pp19963_orders($now,1);$d=$now->format('Y-m-d');if(!$O||$O[0]['day']!==$d)return '';
+    $x=pp19963_need((array)(pp1847_point($id)['days']??[]),$O[0]['cover'],$d);
+    return $x?' Soovitus '.pp19180_vanni($x['v']).' või '.($x['f']===1?'1 kast':$x['f'].' kasti').' külmutatud. Lahuta see, mis külmkapis on.':'';
+}
+/** The amount may change during the day, so today's reminder is known by its first sentence. */
+function pp202500_reminded(int $id,DateTimeImmutable $now,array $tasks): bool {
+    $t=pp201800_dough_text($now);foreach($tasks as $x)if(is_array($x)&&str_starts_with((string)($x['t']??''),$t)&&array_map('intval',(array)($x['to']??[]))===[$id])return true;
+    return false;
+}
 /** Of $ids the pizzerias we can see that have not ordered today. */
 function pp201800_dough_missing(array $ids,DateTimeImmutable $now): array {
     if(!pp201800_dough_open($now))return [];$d=$now->format('Y-m-d');
@@ -36,13 +47,13 @@ function pp201800_dough_missing(array $ids,DateTimeImmutable $now): array {
 }
 function pp201800_dough_html(array $ids,DateTimeImmutable $now,string $csrf): string {
     $m=pp201800_dough_missing($ids,$now);if(!$m)return '';
-    $t=pp201800_dough_text($now);$tasks=pp1881m_tasks();$left=array_filter($m,static fn($id)=>pp201300_task_state($t,$id,$tasks)==='');
+    $tasks=pp1881m_tasks();$left=array_filter($m,static fn($id)=>!pp202500_reminded($id,$now,$tasks));
     if(!$left)return '<p class="rm18"><span class="wt13">Meenutus on köögis</span></p>';
     return '<form method="post" class="rm18"><input type="hidden" name="csrf" value="'.pp201800_e($csrf).'"><input type="hidden" name="action" value="dough-remind"><button type="submit">Meenuta köögile'.(count($left)>1?' ('.count($left).')':'').'</button></form>';
 }
 /** POST: the server itself decides who has not ordered. Returns the ok code. */
 function pp201800_dough_post(array $ids,DateTimeImmutable $now): string {
-    $n=0;$t=pp201800_dough_text($now);foreach(pp201800_dough_missing($ids,$now) as $id)if(pp201300_task_once($t,$id))$n++;return $n?'r70task':'';
+    $n=0;foreach(pp201800_dough_missing($ids,$now) as $id)if(pp202500_reminded($id,$now,pp1881m_tasks())||pp1881m_task_add(pp201800_dough_text($now).pp202500_advice($id,$now),'',[$id]))$n++;return $n?'r70task':'';
 }
 
 /** (3) Main numbers of the reports that build their own html. */

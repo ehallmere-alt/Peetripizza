@@ -540,7 +540,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v20.4 owner 24.12, pack 5 ?><link rel="stylesheet" href="../assets/os-reklaam-v20400.css?v=20.4.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v20.5 owner 24.12: website photos ?><link rel="stylesheet" href="../assets/os-kodufoto-v20500.css?v=20.9.0"><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-naidis-v20600.css?v=20.6.0"><?php // v20.6 owner 24.12 «Заглушки» ?>
-<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><link rel="stylesheet" href="../assets/os-naita-v201500.css?v=20.15.0"><link rel="stylesheet" href="../assets/os-vordlus-v201800.css?v=20.18.0"><link rel="stylesheet" href="../assets/os-lihtne-v202100.css?v=20.21.0"><?php if($view==='esitlus'): ?><script src="../assets/os-naita-v201500.js?v=20.15.0" defer></script><?php endif; ?><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
+<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><link rel="stylesheet" href="../assets/os-naita-v201500.css?v=20.15.0"><link rel="stylesheet" href="../assets/os-vordlus-v201800.css?v=20.18.0"><link rel="stylesheet" href="../assets/os-lihtne-v202100.css?v=20.21.0"><link rel="stylesheet" href="../assets/os-aus-v202500.css?v=20.25.0"><?php if($view==='esitlus'): ?><script src="../assets/os-naita-v201500.js?v=20.15.0" defer></script><?php endif; ?><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -652,7 +652,8 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     $gFrom=$nowT->modify('-'.($gDaysN-1).' days')->format('Y-m-d');$gPrevFrom=$nowT->modify('-'.(2*$gDaysN-1).' days')->format('Y-m-d');
     $HT=pp1861_empty();$HP=pp1861_empty();$hBrand=[];$pdC=0;$pdP=0; // v19.83: pizzeria-days with orders, now and before
     foreach($ids as $id){$x=pp1861_sum($pts[$id]['days'],$gFrom,$tomorrowK);$HT=pp1861_merge($HT,$x);$pdC+=pp19830_active_days($x);
-     if($g90!=='all'){$xp=pp1861_sum($pts[$id]['days'],$gPrevFrom,$gFrom);$HP=pp1861_merge($HP,$xp);$pdP+=pp19830_active_days($xp);}
+     if($g90!=='all'){$xp=pp1861_sum(pp201800_fair((array)$pts[$id]['days'],$g90,$gFrom,$nowT),$gPrevFrom,$gFrom); // v20.25 (1): the last day up to this time
+     $HP=pp1861_merge($HP,$xp);$pdP+=pp19830_active_days(pp1861_sum($pts[$id]['days'],$gPrevFrom,$gFrom));} // whole days: is there a period to compare with
      $br=pp1848_brand($id);$hBrand[$br]=['m'=>($hBrand[$br]['m']??0)+$x['m'],'n'=>($hBrand[$br]['n']??0)+$x['n']];}
     $hK=['7'=>'Käive · 7 päeva','30'=>'Käive · 30 päeva','all'=>'Käive · kogu aeg'][$g90];
     $hVs=$g90==='all'?'alates '.(new DateTimeImmutable($gFrom,$tz))->format('j.n.Y'):'vs eelmised '.$gDaysN.' päeva';
@@ -1224,7 +1225,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   if(!isset($pts[$kid])): ?><div class="msg">Seda pitseeriat pole. <?= pp19980_back('?v=punktid','Täna') ?></div><?php else:
   $p=$pts[$kid];$todayK=$nowT->format('Y-m-d');$tomorrowK=$nowT->modify('+1 day')->format('Y-m-d');$wkK=$nowT->modify('-7 days')->format('Y-m-d');$hNow=(int)$nowT->format('G');
   $kT=pp1861_sum($p['days'],$todayK,$tomorrowK);$kB=pp1861_sum($p['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d'));$kL=pp1869_lastweek_sofar($kB,$hNow);
-  $k7f=$nowT->modify('-6 days')->format('Y-m-d');$k7=pp1861_sum($p['days'],$k7f,$tomorrowK);$k7p=pp1861_sum($p['days'],$nowT->modify('-13 days')->format('Y-m-d'),$k7f);
+  $k7f=$nowT->modify('-6 days')->format('Y-m-d');$k7=pp1861_sum($p['days'],$k7f,$tomorrowK);$k7p=pp1861_sum(pp201800_fair((array)$p['days'],'7',$k7f,$nowT),$nowT->modify('-13 days')->format('Y-m-d'),$k7f); // v20.25 (1)
   $kDv=pp1894_devices($kid,$p,$now);$kOn=0;foreach($kDv['tabs'] as $t)if($t['ago']<=180)$kOn++;
   $kSt=pp1861_stars(pp1861_ratings($kid),$k7f,$tomorrowK);
   $site=pp1847_site_rows();$kr=$site['rows'][(string)$kid]??null;$cat=pp1847_json(pp19910_catalog_file((int)$kid))??[];
@@ -1625,7 +1626,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $pA=$mA->modify('first day of last month');$pFrom=$pA->format('Y-m-d');$pTo=$mFrom;$partial=$mk===$nowT->format('Y-m');
   if($partial){$len=(int)$mA->diff($nowT->setTime(0,0)->modify('+1 day'))->days;$pTo=min($mFrom,$pA->modify('+'.$len.' days')->format('Y-m-d'));} // this month so far vs the same days of last month
   $MS=pp1861_empty();$MP=pp1861_empty();$mPer=[];$mBrand=[];$mR=[];$mRR=[];
-  foreach($pts as $id=>$p){$x=pp1861_sum($p['days'],$mFrom,$mTo);$y=pp1861_sum($p['days'],$pFrom,$pTo);$MS=pp1861_merge($MS,$x);$MP=pp1861_merge($MP,$y);
+  foreach($pts as $id=>$p){$x=pp1861_sum($p['days'],$mFrom,$mTo);$y=pp1861_sum($partial?pp201800_fair((array)$p['days'],'kuu',$pTo,$nowT):$p['days'],$pFrom,$pTo);$MS=pp1861_merge($MS,$x);$MP=pp1861_merge($MP,$y);
    $Ri=pp1861_ratings($id);$mRR[$id]=$Ri;$mR=array_merge($mR,array_values($Ri));
    $mPer[$id]=['x'=>$x,'y'=>$y,'st'=>pp1861_stars($Ri,$mFrom,$mTo)];
    $br=pp1848_brand($id);$mBrand[$br]=isset($mBrand[$br])?pp1861_merge($mBrand[$br],$x):$x;}
@@ -1651,7 +1652,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <div><span>Pitsasid</span><b><?= (int)$MS['p'] ?></b><?= pp1869_delta($MS['p'],$MP['p']) ?></div>
     <div><span>Klientide hinne</span><b><?= $mSt?'★ '.$e(number_format($mSt['avg'],1,',','')):'—' ?></b><?= $mSt?'<small>'.(int)$mSt['n'].' hinnangut</small>':'' ?></div>
    </section>
-   <p class="a4note">▲▼ võrreldes eelmise kuuga (<?= $e($months[(int)$pA->format('n')]) ?><?= $partial?', samad päevad 1.–'.(int)(new DateTimeImmutable($pTo,$tz))->modify('-1 day')->format('j'):'' ?>).</p>
+   <p class="a4note">▲▼ võrreldes eelmise kuuga (<?= $e($months[(int)$pA->format('n')]) ?><?= $partial?', samad päevad 1.–'.(int)(new DateTimeImmutable($pTo,$tz))->modify('-1 day')->format('j').', viimane päev sama kellaajani':'' ?>).</p>
    <?php if(count($mBrand)>1): ?>
    <h3>Brändid</h3>
    <table class="a4t"><thead><tr><th>Bränd</th><th>Käive</th><th>Tellimusi</th><th>Pitsasid</th></tr></thead><tbody>

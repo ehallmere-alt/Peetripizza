@@ -66,7 +66,7 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
         $dt=new DateTimeImmutable($d.' 12:00',$tz);
         if($mon){if(in_array($i,$mon,true)){$half=$narrow?22:30;$an=$cx+$half>$W?'end':'middle';
             $o.='<text class="tick" x="'.$f($an==='end'?$W-1:$cx).'" y="'.($H-8).'" text-anchor="'.$an.'">E '.$dt->format('j.n').'</text>';}}
-        elseif($days&&$narrow&&$n<=8)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="middle">'.PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j').'</text>';
+        elseif(!$week&&$narrow&&$n<=8)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="middle">'.PP1861_WD[(int)$dt->format('N')].' '.$dt->format('j').'</text>';
         elseif(($n-1-$i)%$ds===0)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="'.($i===$n-1&&$n>8?'end':($i===0&&$n>8?'start':'middle')).'">'.($n<=8&&!$week?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
         // value on top: every column when there are few, else the best one and the last one
         $show=$tot[$d]>0&&($n<=($narrow?7:10)||$d===$best||$d===$last);
