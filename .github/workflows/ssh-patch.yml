@@ -1,8 +1,7 @@
 # Builds the paste-into-SSH update automatically when a new version lands on main.
 # Trigger: push to main that changes app/peetripizza and raises <meta name="peetri-release"> (compared with main before the push).
-# Output: patches/update-<old>-to-<new>-ssh.txt, patches/update-any-to-<new>-ssh.txt,
-#         patches/update-latest-ssh.txt (= update-any-to-<new>, the permanent one-line URL used in Seaded → Versioon),
-#         git tag v<new> and a GitHub Release with the files attached.
+# Output: patches/update-<old>-to-<new>-ssh.txt, the same step added to patches/update-latest-ssh.txt (from any version,
+#         the permanent one-line URL used in Seaded → Versioon), git tag v<new> and a GitHub Release with the step attached.
 name: SSH patch
 on:
   push:
@@ -43,13 +42,16 @@ jobs:
           FILES=$(git diff --name-only --diff-filter=d "${{ steps.v.outputs.base }}" HEAD -- app/peetripizza | sed 's#^app/peetripizza/##' | grep -v '^tools/release-manifest.php$' | grep -v '\.md$' | grep -v '^private_data/' || true)
           [ -n "$FILES" ] || { echo "No app changes"; exit 0; }
           python3 tools/gen_patch.py /tmp/base/app/peetripizza app/peetripizza "$OLD" "$NEW" "patches/update-$OS-to-$NS-ssh.txt" $FILES
-          PREV_ANY="patches/update-any-to-$OS-ssh.txt"
-          # A chain already committed by the branch (step by step, e.g. 17.50 -> ... -> NEW) is kept: one big OLD->NEW step
-          # would refuse servers that are between OLD and NEW.
-          if [ -f "patches/update-any-to-$NS-ssh.txt" ]; then echo "keeping committed update-any-to-$NS"
-          elif [ -f "$PREV_ANY" ]; then cat "$PREV_ANY" "patches/update-$OS-to-$NS-ssh.txt" > "patches/update-any-to-$NS-ssh.txt"; fi
           # Permanent name: curl .../main/patches/update-latest-ssh.txt always installs the newest version (steps already applied are skipped).
-          if [ -f "patches/update-any-to-$NS-ssh.txt" ]; then cp "patches/update-any-to-$NS-ssh.txt" patches/update-latest-ssh.txt; fi
+          # It is one file that grows by the new step. Until 25.12 every version also left its own copy (update-any-to-<new>): 1.5 GB.
+          LATEST=patches/update-latest-ssh.txt
+          # A chain committed by the branch (step by step, e.g. 17.50 -> ... -> NEW) is kept: one big OLD->NEW step
+          # would refuse servers that are between OLD and NEW.
+          if [ -f "patches/update-any-to-$NS-ssh.txt" ]; then echo "using committed update-any-to-$NS"; cp "patches/update-any-to-$NS-ssh.txt" "$LATEST"
+          else
+            [ "$(grep '^// Peetri Pizza patch ' "$LATEST" | tail -n1 | grep -o -- '-> [0-9.]*[0-9]')" = "-> $OLD" ] || { echo "::error::$LATEST does not end at $OLD"; exit 1; }
+            cat "patches/update-$OS-to-$NS-ssh.txt" >> "$LATEST"
+          fi
           # Self-check: apply the new patch to a copy of the old version.
           cp -r /tmp/base/app/peetripizza /tmp/check && (cd /tmp && HOME=/tmp PP_APP=/tmp/check bash "$GITHUB_WORKSPACE/patches/update-$OS-to-$NS-ssh.txt") | tee /tmp/apply.log
           grep -q "ГОТОВО: версия $NEW" /tmp/apply.log
@@ -57,7 +59,6 @@ jobs:
           git add patches/
           if ! git diff --cached --quiet; then git commit -m "SSH patch $OLD -> $NEW" && git push; fi
           git tag "v$NEW" && git push origin "v$NEW"
-          ASSETS="patches/update-$OS-to-$NS-ssh.txt"; [ -f "patches/update-any-to-$NS-ssh.txt" ] && ASSETS="$ASSETS patches/update-any-to-$NS-ssh.txt patches/update-latest-ssh.txt"
-          gh release create "v$NEW" $ASSETS --title "Peetri Pizza $NEW" --notes "Установка: открыть файл, скопировать целиком и вставить в SSH. update-any подходит для любой старой версии."
+          gh release create "v$NEW" "patches/update-$OS-to-$NS-ssh.txt" --title "Peetri Pizza $NEW" --notes "Файл обновляет только с версии $OLD. С любой старой версии ставит patches/update-latest-ssh.txt в ветке main."
         env:
           GH_TOKEN: ${{ github.token }}

@@ -249,7 +249,7 @@ function pp1929_ready_at(array $o,?int $wait): ?int {
 function pp1929_len(string $t): int {$t=pp1875_gsm($t);return function_exists('mb_strlen')?mb_strlen($t,'UTF-8'):strlen($t);}
 function pp1929_segments(string $t): int {$n=pp1929_len($t);return $n<=160?1:(int)ceil($n/153);}
 
-/** v20.35: public name, address and phone of the pizzeria for the page behind the link. Never stops the SMS: what is not known is ''. */
+/** v20.37: public name, address and phone of the pizzeria for the page behind the link. Never stops the SMS: what is not known is ''. */
 function pp203500_place(int $loc): array {
     $o=['name'=>'','address'=>'','phone'=>''];
     try{

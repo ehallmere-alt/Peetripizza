@@ -1,11 +1,25 @@
 # Changelog
 
-## 20.35.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
+## 20.37.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
 Owner 25.12, item 50. Only the page behind the SMS link (`t.php`); kitchen and Robinsoni OS look the same; nothing new is written to the site.
 - Green (Pappa red) page: order number, what is happening, the time in large digits, four steps Kinnitatud → Valmistamisel → Valmis → Käes.
 - New: name and address of the pizzeria, «Näita teed» (Google Maps) and «Helista». They are saved with the link when the SMS is made (`pp203500_place()`), the page itself asks the site nothing. Not known = the block is not shown.
 - Still no name, phone or address of the customer. A link made before this version works without the block.
 - Test: `tests/api/v19290.py`.
+
+## 20.36.0 — 2026-12-25 (кухня загружается быстрее: пока только на планшете, который это включил)
+Owner 25.12 picked 77 from «Ещё 36 идей», with a check on one tablet first. The look, the order of the layers and the scripts are not changed.
+- The kitchen page asked for 84 CSS and 63 JS files on every opening. Now the layers can go out as four glued files. `dashboard.php` still lists every layer; `tools/kitchen-bundle.py` glues them and `auth/kitchen-bundle-v20350.php` swaps the tags when the page is sent.
+- Off by default: only a device that opened `dashboard.php?kiire=1` gets it, `?kiire=0` turns it off. For all kitchens: `PP20350_ALL`.
+- A layer that changed without a rebuild, or a missing glued file: that part goes out as separate files, as before. release-check compares the glued files with their sources.
+- Test: `tests/api/v203500.py`, browser «v20.35».
+
+## 20.34.0 — 2026-12-25 (Robinsoni OS: «Trükised» — меню, буклет, плакат о бонусах, опрос по QR на коробке)
+Owner 25.12 picked 69, 70 and 72 from «Ещё 36 идей». Kampaaniad → Trükised. Kitchen code is not changed; nothing is sent to the sites.
+- (72) Menüü A4 on both sides and Voldik (A4 in three): pizzas with toppings and prices, food and drinks of one pizzeria from the saved copy of its public page, with address, phone and QR. No alcohol on paper. The price is the smallest size, as on the site, and the sheet says so with the date.
+- (70) Bonus poster A4 and a leaflet for the box (four on a sheet): 10 lõiku = 1 pitsa, three steps, QR. Peetri Pizza only.
+- (69) Kleebis: 24 labels 70 × 37 mm, every pizzeria has its own code → `k.php`: one question, five buttons, three languages. After a bad answer the phone of the pizzeria. Only numbers per day are kept, at most 30 answers in ten minutes and 300 a day per pizzeria. Result under the sticker and as a row in Aruanne.
+- New: `k.php`, `auth/os-trykis-v203400.php`, `assets/os-trykis-v203400.css`, `os-trykis-pusti-…`, `os-trykis-lai-…`, `assets/kysitlus-v203400.css`. Data: `private_data/os-kysitlus-v203400.json`. Test: `tests/api/v203400.py`.
 
 ## 20.33.0 — 2026-12-25 (Robinsoni OS: видно, открыта ли пиццерия на самом деле)
 Owner 25.12 «Надо чтобы было видно реально открыта ли точка». Before, the green dot and «27/27 töötab» only said that OS can read the orders; a pizzeria with «Kodulehel kinni» had a green dot too. Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
