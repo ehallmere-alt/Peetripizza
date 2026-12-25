@@ -53,7 +53,7 @@ html body.os93.org67.v-kohad .kt28 .ok28 b{color:#17643f}
 }
 /* 7, owner 25.12 «Меню ещё поправить»: on a phone the strip belongs to the green header */
 @media (max-width:720px){
- html body.os93.org67 main.in:has(>.sub67){padding-top:0!important}
+ html body.os93.org67 main.in:has(>.sub67){padding:0 14px 48px!important}
  html body.os93.org67 main .tabs88{border-radius:999px;padding:3px}
  html body.os93.org67 main .tabs88 a{border:0;border-radius:999px}
  html body.os93.org67 main .sub67,html body.os93.org67 main .sub67[data-five95]{position:relative;width:auto;max-width:none;margin:0 -14px 16px;padding:4px 9px 12px;background:#123d2a;border:0;border-radius:0 0 20px 20px;box-shadow:0 10px 20px -14px rgba(8,38,25,.6)}

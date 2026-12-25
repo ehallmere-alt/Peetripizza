@@ -834,7 +834,7 @@ return [
     'assets/os-stop-v19320.css' => 'a0163b0eafb6d77d26083a9406bd357eb4c248b77ba793fe3ffe48448844ff2c',
     'assets/os-tabs-v19540.css' => '790a3a66cde0e4bad0cbc795d10b55127b46197b356ac1b9e80ab04a702c1c0b',
     'assets/os-tainas-v20700.css' => '5990987ff90639c07284a982e8b3f963b61b83fdd80cf4a2b17f1cb6b59068fb',
-    'assets/os-tapp-v202800.css' => '3ce52c249f6474c4e834634bcbf116fdbde01ab2a3a3cd2037730e342563e5bc',
+    'assets/os-tapp-v202800.css' => 'bc5bc5c18680e9dc2221b8a043704c52cb271f91e41c6edf0fbbfbf21d7d56f1',
     'assets/os-tidy-v19740.css' => '1794582f7c6c3e41ed622e29d2db4378ebde078fbbc219b8500efa5de7abe5b0',
     'assets/os-tohusus-v19240.css' => '6c5a40f34243f15dc985c673f557b188517d0f6b4d088a451ef84868e53c4fe1',
     'assets/os-tohusus-v19360.css' => '0d9103c05d5741262e706f180b34244ee37c67fe29d7472e161b6c866a7d004c',
