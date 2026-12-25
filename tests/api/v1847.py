@@ -97,7 +97,7 @@ for lg in ('et','ru','en'):
     check('juhend '+lg+': 19.14 sections',c==200 and all(w in html for w in ('pp19820-dot','Kodulehel KINNI','ETTETELLIMUS','Keeldu tellimusest','Tšekk ootab','Prindi uuesti','RULL','TASKU','PASTA','Kullerile antud','abi.php?lang='+lg,'juhend-v19140.css')) and 'DEMO' not in html,c)
 c,html,_=req({},'juhend.php?brand=pappa&lang=et')
 check('Pappa juhend: no «Peetri paneel»',c==200 and 'Peetri paneel' not in html and 'ametlikku paneeli' in html,c)
-# 20.20: both pages use the words the kitchen really shows; Pappa help page without «Peetri panel»
+# 20.24: both pages use the words the kitchen really shows; Pappa help page without «Peetri panel»
 APP_JS=lambda f:open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../app/peetripizza',f),encoding='utf-8').read()
 SHOWN={'Heli on vaigistatud':'assets/ops-v174.js','Lülita heli sisse':'assets/ops-v174.js','Sessioon aegus':'assets/ops-v174.js','Proovi heli':'assets/ui-v1828.js','Tšekk ootab':'assets/print-wait-v19100.js','Prindi uuesti':'assets/print-wait-v19100.js','Köögi printer ei vasta':'assets/printer-bar-v18470.js','Tellimusi ei uuendata':'assets/peetri-v164.js','EI SALVESTUNUD':'assets/live-status-v155.js','Peetri saidile ei läinud':'assets/launch-v1833.js','Wolt ei andnud kullerit':'assets/launch-v1833.js','✓ Saadetud':'assets/dough-send-v1843.js','QR pildilt':'assets/boonused-v1843.js','Kodulehel KINNI':'assets/site-v1884.js','Päris tellimused (LIVE)':'assets/dot-v19640.js','Uus versioon':'assets/ops-v1716.js','Jäta see seade meelde':'index.php','Kellele helistada':'settings-pro-v1795.php'}
 for lg in ('et','ru','en'):

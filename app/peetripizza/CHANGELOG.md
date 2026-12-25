@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.20.0 — 2026-12-25 (Köögi juhend и «Kui midagi ei tööta» по сегодняшней кухне)
+## 20.24.0 — 2026-12-25 (Köögi juhend и «Kui midagi ei tööta» по сегодняшней кухне)
 
 Владелец 24.12: «Обновим koogijuhend и что делать если что-то сломалось». Главный экран кухни не изменён, на сайт ничего не уходит. Peetri и Pappa, эстонский, русский, английский.
 
@@ -8,9 +8,19 @@
 - Тесто: заказано только после «✓ Saadetud», напоминание в 14:00, в истории настоящие заказы. Boonused: настоящие названия кнопок.
 - «Kui midagi ei tööta»: восемь карточек вместо пяти, по словам, которые кухня на самом деле показывает. Раньше страница говорила о «Võta vastu», «Testi heli» и ↻, которых на экране нет, а при «Sessioon aegus» советовала ждать, хотя уже нужен пароль.
 - Pappa: страница помощи красная, со своим логотипом и без «панели Peetri», ссылка со входа Pappa помнит бренд.
-- Вместе с 20.19 (ставить после неё): «Ühendus katkes» (подожди 10 секунд, потом жми) и красные кнопки и рамка нового заказа у Pappa.
+- Вместе с PR 271 (ставить после неё): «Ühendus katkes» (подожди 10 секунд, потом жми) и красные кнопки и рамка нового заказа у Pappa.
 - Телефон: тексты памятки больше не вылезают из рамки. Печать: памятка два листа A4 крупнее, помощь один лист.
 - Новое: `assets/juhend-v20170.css`, `assets/abi-v20170.css`.
+
+## 20.21.0 — 2026-12-25 (Robinsoni OS: пакет 14 — короче и ровнее, напоминание перед праздником)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Tervis: a pizzeria where everything works is one row, details and Proovitšekk open by a tap; a problem stays a full card on top.
+- Kuu aruanne on the phone: the days by weeks (a tap opens the days). Paper and computer keep the full table.
+- Pitseeriad → Pühad: before a holiday on a dough day «Meenuta köökidele» makes a kitchen task with the last order day.
+- Bränd on the phone: logos and colours are rows. Aasta: buttons in one row. Frantsiis: tiles of one height.
+- Aruanne on the computer: «Miks käive muutus» in two columns.
+- Suur ekraan: no «Täna enim tellitud» before the first order of the day.
+- New: `auth/os-lihtne-v202100.php`, `assets/os-lihtne-v202100.css` (last OS layer). Test: `tests/api/v202100.py`.
 
 ## 20.18.0 — 2026-12-25 (Robinsoni OS: пакет 13 — честное сравнение, напоминание про тесто)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
