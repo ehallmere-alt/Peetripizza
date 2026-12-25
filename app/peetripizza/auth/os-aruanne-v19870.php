@@ -59,7 +59,7 @@ function pp19870_pizzas(array $pz,?array $prevZ): string {
     $top=array_slice($pz,0,10,true);$tot=max(1,array_sum($pz));$mx=max(1,max($top));
     $o='<ol class="pz87">';$i=0;
     foreach($top as $n=>$q){$i++;
-        $o.='<li'.($i>5?' class="pc207"':'').'><span class="n87">'.$i.'</span><span class="nm87">'.pp19870_e($n).'</span>'.pp1861_hbar($q*100/$mx)
+        $o.='<li'.($i>5?' class="pc207"':'').'><span class="n87">'.$i.'</span><span class="nm87">'.pp203000_a((string)$n).'</span>'.pp1861_hbar($q*100/$mx)
            .'<b>'.number_format((int)$q,0,',',' ').' tk</b><span class="sh87">'.(int)round($q*100/$tot).'%</span>'.pp19420_pz((int)$q,$prevZ,(string)$n).'</li>';
     }
     return $o.'</ol>';

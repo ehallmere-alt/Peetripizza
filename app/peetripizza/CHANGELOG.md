@@ -1,5 +1,16 @@
 # Changelog
 
+## 20.30.0 — 2026-12-25 (Robinsoni OS: вкладка «Menüü», акции, рецепты, графики)
+Owner 25.12 picked from the 36 ideas: pack 1 whole; 8, 10, 11, 12; 14, 15, 17; 19, 21, 22 (7, 13, 20, 23 were already there). Robinsoni OS only; the kitchen screen looks the same; nothing is written to the sites.
+- Menu: Täna · Aruanne · Menüü · Pitseeriad · Seaded. Menüü = Tooted, Retseptid, Kampaaniad, Hinnad. Kaebused and Meelespea open from the bell.
+- «?» on the logo of every screen: three lines in EST / RUS / ENG. The header says the name of the screen.
+- Toode (`?v=toode&n=…`): photo, price, sales by day and pizzeria, recipe, where it is «otsas». Product names in the reports open it.
+- Uus kampaania: four steps, five templates, draft, days and hours, the product to count. Result in pieces by pizzeria against the same days before. Poster also A3, a picture 1080×1080 / 1080×1920 for Facebook and Instagram (drawn in the browser, posted by nobody).
+- Retseptid: «Arvuta tühjad lahtrid» fills other sizes by area from the diameters the owner writes; 14 allergens are only suggested until a person confirms; «Seinale A4».
+- Aruanne: Joogid ja kastmed per 100 orders. Tooted: ingredients in kg per week from grams and sizes; days before this version have no sizes and are not guessed.
+- New field `y` (sizes by name) in the day counts the kitchen sends: no order numbers, no customer data. New file `os-suurused-v203000.json` (diameters), listed in Seaded → Andmed.
+- New: `auth/os-menuuleht-v203000.php`, `os-abi-…`, `os-retsept-…`, `os-aktsioon-…`, `assets/os-menuuleht-v203000.css/.js` (last OS layer), `assets/os-plakat-a3-v203000.css`. Test: `tests/api/v203000.py`.
+
 ## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — заметное меню раздела, лишнее убрано, полезное добавлено)
 Owner 25.12 «Меню ещё поправить» → picked «Часть шапки»: on a phone the sub-tabs sit in the green header, the open one is white; on the computer they stay a white strip.
 Owner 25.12 «Добавь инфы, лишнюю убери вот где интернет у всех точек»:

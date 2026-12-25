@@ -67,7 +67,7 @@ check('Koduleht: 200, no PHP warnings',c==200 and not bad(h),h[:400])
 check('Koduleht: sub-tab lit under Pitseeriad','href="?v=koduleht" aria-current="page"' in h and 'g67-kohad' in h)
 check('Koduleht: one row per pizzeria, all Lahti',all('Lahti' in row(h,i) for i in (65,47,61)),[row(h,i)[:200] for i in (65,47,61)])
 check('who sends: Kose/Kolde «OS saadab ise», Pappa «parool puudub»','OS saadab ise' in row(h,65) and 'OS saadab ise' in row(h,47) and 'OS: parool puudub' in row(h,61),[row(h,i)[-300:] for i in (65,47,61)])
-check('v19.88: Juhtimine | Menüü ja hinnad on top','href="?v=koduleht" aria-current="page">Juhtimine' in h and 'osa=menuu' in h)
+check('v20.30: the menu of the site moved to Menüü → Hinnad','class="tabs88"' not in h and 'os-menuu-v19880.css' in h)
 check('forms: KINNI for many with «Kinnitan» required, Otsas with the catalog','name="sure" value="1" required' in h and 'value="t:3">Jalapeño' in h and 'value="p:12">Pepsi 0,5l' in h)
 check('the CSS layer is linked','os-koduleht-v19860.css?v=19.90.0' in h)
 

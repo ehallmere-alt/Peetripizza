@@ -8,6 +8,7 @@ declare(strict_types=1);
  * shown only after login through ?v=rc-img. Nothing is sent to peetripizza.ee, the kitchen tablet is untouched.
  */
 
+require_once __DIR__.'/os-retsept-v203000.php'; // v20.30: allergens, sizes, wall sheet
 const PP19251_SIZES=['VÕ','SÕ','VP','SP','Pere Õ','Pere P'];
 const PP19251_BRANDS=['koik'=>'Mõlemad','peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'];
 const PP19251_MAX=300;      // recipes
@@ -34,7 +35,7 @@ function pp19251_all(): array {
             $rows[]=['i'=>(string)($x['i']??''),'g'=>$g];}
         $b=(string)($r['brand']??'koik');
         $out[$id]=['name'=>(string)($r['name']??''),'brand'=>isset(PP19251_BRANDS[$b])?$b:'koik','rows'=>$rows,'bake'=>(string)($r['bake']??''),
-            'steps'=>array_values(array_map('strval',array_slice((array)($r['steps']??[]),0,PP19251_STEPS))),'photo'=>(string)($r['photo']??''),'at'=>(int)($r['at']??0)]+(!empty($r['demo'])?['demo'=>1]:[])+(trim((string)($r['desc']??''))!==''?['desc'=>(string)$r['desc']]:[])+(preg_match('/^[a-z0-9-]{3,60}$/D',(string)($r['site']??''))?['site'=>(string)$r['site']]:[]); // v20.5: 'site' = photo from the website (assets/menuu-v20500); // v19.29: demo flag (Näidis); v19.45: «Kirjeldus» only when set (Juhataja confirmations stay)
+            'steps'=>array_values(array_map('strval',array_slice((array)($r['steps']??[]),0,PP19251_STEPS))),'photo'=>(string)($r['photo']??''),'at'=>(int)($r['at']??0)]+(!empty($r['demo'])?['demo'=>1]:[])+(trim((string)($r['desc']??''))!==''?['desc'=>(string)$r['desc']]:[])+(preg_match('/^[a-z0-9-]{3,60}$/D',(string)($r['site']??''))?['site'=>(string)$r['site']]:[])+pp203000_al_fields($r); // v20.5: 'site' = photo from the website (assets/menuu-v20500); // v19.29: demo flag (Näidis); v19.45: «Kirjeldus» only when set (Juhataja confirmations stay)
     }
     uasort($out,static fn($a,$b)=>strcasecmp($a['name'],$b['name']));
     return $out;
@@ -80,7 +81,7 @@ function pp19251_save(string $id,array $p,?array $file): string {
         foreach(array_keys(PP19251_SIZES) as $s){$v=pp19251_clean((string)($gr[$k][$s]??''),12);$g[$s]=$v;if($v!=='')$any=true;}
         if($i==='')continue;$rows[]=['i'=>$i,'g'=>$g];
     }
-    $r['rows']=$rows;
+    $r['rows']=$rows;$r=pp203000_al_save($r,$list[$id],$p);pp203000_dia_save($p); // v20.30 (15)(14)
     $r['bake']=pp19251_clean((string)($p['bake']??''),80);
     $st=[];foreach(preg_split('/\R/u',(string)($p['steps']??''))?:[] as $line){$line=pp19251_clean(preg_replace('/^\s*\d+[.)]\s*/u','',$line)??'',300);if($line!=='')$st[]=$line;}
     $r['steps']=array_slice($st,0,PP19251_STEPS);
@@ -148,7 +149,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $o='<section class="rc251" aria-label="Retseptid"><header class="rc251-head"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Retseptid</h2>'
         .'<p>Iga pitsa ühtemoodi: koostis grammides, ahi ja sammud.</p></div>'
-        .($full?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').(function_exists('pp19450_menu')?'<a class="bb99-print mn450-go" href="?v=menuu">Menüü</a>':'').'</header>'; // v19.45
+        .($full?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').(function_exists('pp19450_menu')?'<a class="bb99-print mn450-go" href="?v=menuu">Menüükaart</a>':'').'</header>'; // v19.45
     $add='';
     if($boss){
         $have=[];foreach($names??array_column($list,'name') as $hn)$have[mb_strtolower((string)$hn,'UTF-8')]=true;
@@ -182,7 +183,7 @@ function pp19251_card(string $id,array $r,bool $boss,bool $acts=true): string {
     $sz=pp19251_used_sizes($r);
     $o='<article class="rc251-card">';
     $o.='<header><div class="t">'.pp19251_brand_tag($r['brand']).'<h2>'.$e($r['name']).'</h2>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</div>';
-    if($acts)$o.='<span class="rc251-acts"><button type="button" class="rc251-btn" data-bb99-print>Prindi</button>'.($boss?'<a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'&amp;muuda=1">Muuda</a>'.(function_exists('pp19360_btn')?pp19360_btn('rc-photo',['r'=>$id]):''):'').'</span>'; // v19.36 Pildista
+    if($acts)$o.='<span class="rc251-acts"><button type="button" class="rc251-btn" data-bb99-print>Prindi</button><a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'&amp;sein=1">Seinale A4</a>'.($boss?'<a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'&amp;muuda=1">Muuda</a>'.(function_exists('pp19360_btn')?pp19360_btn('rc-photo',['r'=>$id]):''):'').'</span>'; // v19.36 Pildista
     $o.='</header>';
     $o.='<div class="body">';
     if($r['photo']!=='')$o.='<figure class="ph"><img src="'.pp20500_src($id,$r).'" alt="'.$e($r['name']).'">'.($boss&&function_exists('pp19360_hint')?pp19360_hint($r):'').'</figure>';
@@ -193,9 +194,11 @@ function pp19251_card(string $id,array $r,bool $boss,bool $acts=true): string {
         $o.='</tbody></table>';
     }
     if($r['bake']!=='')$o.='<p class="bake"><b>Ahi</b> '.$e($r['bake']).'</p>';
+    $o.=pp203000_al_html($r); // v20.30 (15)
     $o.='</div></div>';
     if($r['steps']){$o.='<h3>Kuidas teha</h3><ol class="steps">';foreach($r['steps'] as $s)$o.='<li>'.$e($s).'</li>';$o.='</ol>';}
-    if(!$r['rows']&&!$r['steps']&&$r['bake']==='')$o.='<p class="rc251-none">Retsept on veel täitmata.</p>';
+    if(!$r['rows']&&!$r['steps']&&$r['bake']==='')$o.='<p class="rc251-none">Retsept on veel täitmata.</p>'.($boss&&$acts?pp203000_next('?v=retsept&r='.$id.'&muuda=1','Täida retsept'):'');
+    elseif($boss&&$acts&&!$sz)$o.=pp203000_next('?v=retsept&r='.$id.'&muuda=1','Lisa grammid'); // v20.30 (4)
     return $o.'</article>';
 }
 
@@ -215,7 +218,7 @@ function pp19251_form(string $id,array $r,string $csrf,string $err): string {
         $o.='<div class="rw"><input name="ing['.$k.']" value="'.$e($x['i']).'" maxlength="50" placeholder="nt Mozzarella" aria-label="Koostisosa '.($k+1).'">';
         foreach(PP19251_SIZES as $s=>$sn)$o.='<input name="g['.$k.']['.$s.']" value="'.$e($x['g'][$s]??'').'" maxlength="12" inputmode="decimal" aria-label="'.$e($sn).'">';
         $o.='</div>';}
-    $o.='</div></fieldset>';
+    $o.='</div>'.pp203000_dia_form().'</fieldset>'.pp203000_al_form($r); // v20.30 (14)(15)
     $o.='<label>Ahi<input name="bake" value="'.$e($r['bake']).'" maxlength="80" placeholder="nt 300 °C · 4 min"></label>';
     $o.='<label>Kuidas teha <small>üks samm reale</small><textarea name="steps" rows="8" placeholder="Venita tainas 30 cm&#10;Kaste: 1 kulp, ringiga&#10;Juust ühtlaselt kuni servani">'.$e(implode("\n",$r['steps'])).'</textarea></label>';
     $o.='<fieldset class="ph"><legend>Foto</legend>';

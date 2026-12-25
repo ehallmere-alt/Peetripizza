@@ -44,6 +44,8 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
    // v19.32: added (+) and removed (−) toppings per order, for «Lisandid» in Robinsoni OS. Only names and counts.
    if(is_array($o['x']??null)){$x=[];foreach(array_slice($o['x'],0,12,true) as $nm=>$q){$nm=is_string($nm)?trim(preg_replace('/[\x00-\x1f<>]+/u','',$nm)):'';if(preg_match('/^[+−] \S/u',$nm)&&is_int($q)&&$q>0&&$q<500)$x[mb_substr($nm,0,40)]=$q;}if($x)$r['x']=$x;}
    if(is_array($o['z']??null)){$z=[];foreach(array_slice($o['z'],0,30,true) as $nm=>$q){$nm=is_string($nm)?trim(preg_replace('/[\x00-\x1f<>]+/u','',$nm)):'';if($nm!==''&&is_int($q)&&$q>0&&$q<500)$z[mb_substr($nm,0,60)]=$q;}if($z)$r['z']=$z;}
+   // v20.30: pizzas by size («SÕ|Margherita»), for «Tooraine kulu» in Robinsoni OS. Only size, name and count.
+   if(is_array($o['y']??null)){$y=[];foreach(array_slice($o['y'],0,30,true) as $nm=>$q){$nm=is_string($nm)?trim(preg_replace('/[\x00-\x1f<>]+/u','',$nm)):'';if(preg_match('/^(?:VÕ|SÕ|VP|SP|Pere Õ|Pere P)\|\S/u',$nm)&&is_int($q)&&$q>0&&$q<500)$y[mb_substr($nm,0,68)]=$q;}if($y)$r['y']=$y;}
    if($r!==$before){$orders[$oid]=$r;$changed=true;}
   }
  }
@@ -89,12 +91,13 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
   if(isset($r['s']))$x['s'][$r['s']]++;
   foreach((array)($r['z']??[]) as $nm=>$q)$x['z'][$nm]=($x['z'][$nm]??0)+(int)$q;
   foreach((array)($r['x']??[]) as $nm=>$q){$x['x'][$nm]=($x['x'][$nm]??0)+(int)$q;} // v19.32
+  foreach((array)($r['y']??[]) as $nm=>$q){$x['y'][$nm]=($x['y'][$nm]??0)+(int)$q;} // v20.30
   if(isset($r['a'],$r['f'])&&$r['f']>=$r['a']&&$r['f']-$r['a']<4*3600000){$x['ps']+=($r['f']-$r['a'])/60000;$x['pn']++;}
   if(isset($r['c'],$r['f'])&&$r['f']>$r['c']&&$r['f']-$r['c']<4*3600000){$x['ts']+=($r['f']-$r['c'])/60000;$x['tn']++;}
   if(isset($r['d'],$r['f'])){$x['dl']++;if($r['f']>$r['d']+60000)$x['late']++;}
   $fresh[$d]=$x;
  }
- foreach($fresh as $d=>$x){arsort($x['z']);$x['z']=array_slice($x['z'],0,40,true);if(!empty($x['x'])){arsort($x['x']);$x['x']=array_slice($x['x'],0,40,true);}$x['ps']=round($x['ps'],1);$x['ts']=round($x['ts'],1);$fresh[$d]=$x;}
+ foreach($fresh as $d=>$x){arsort($x['z']);$x['z']=array_slice($x['z'],0,40,true);if(!empty($x['x'])){arsort($x['x']);$x['x']=array_slice($x['x'],0,40,true);}if(!empty($x['y'])){arsort($x['y']);$x['y']=array_slice($x['y'],0,160,true);}$x['ps']=round($x['ps'],1);$x['ts']=round($x['ts'],1);$fresh[$d]=$x;}
  $dfile=$dir.'/analytics-days-'.$id.'.json';$days=[];
  if(is_file($dfile)){$dj=json_decode((string)@file_get_contents($dfile),true);if(is_array($dj)&&is_array($dj['days']??null))$days=$dj['days'];}
  $oldest=$orders?min(array_map(static fn($r)=>(int)($r['c']??$r['a']??PHP_INT_MAX),$orders)):PHP_INT_MAX;
