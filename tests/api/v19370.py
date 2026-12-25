@@ -59,6 +59,7 @@ early=last==today and now.strftime('%H:%M')<'15:05'
 if early:check('(3) before 15:05 on an order day: grey «Täna kuni 15:05 · tellinud 0/2», no red','class="wait37">Täna kuni 15:05 · tellinud 0/2<' in t and 'tellimata' not in t,t[:500])
 else:check('(3) after the cut-off: red «2 tellimata»','class="miss37">2 tellimata</b>' in t and 'wait37' not in t,t[:500])
 check('(5) plain words in Viimased tellimused','1 gluteenivaba 30 cm · 1 külmutatud' in t and 'gluteenivaba30' not in t and 'kylmutatud' not in t,t)
+k=k.replace('\u00a0',' ') # v20.28: a part is not broken over two lines
 check('(5) plain words in Kes kui palju tellis','10 vanni</b>' in k and '1 gluteenivaba 30 cm · 1 külmutatud' in k and 'kylmutatud' not in k,k)
 check('(1) new stylesheet and fresh ?v= for os-v1923.css',os_css(html,'os-dough-v19370.css') and os_css(html,'os-v1923.css') and 'os-v1923.css?v=19.4.0' not in html)
 css=open(WEB+'/assets/os-dough-v19370.css',encoding='utf-8').read()

@@ -68,7 +68,7 @@ c,h=page('');row=cut(h,'aria-label="Kose"','</article>');check('(2) Täna itself
 # (4)
 c,h=page('?v=punktid&g=7');svg=re.search(r'<svg class="cols c830 n830".*?</svg>',h,re.S)[0];check('(4) amounts are drawn after the average line',svg.index('avg830')<svg.index('class="lbl'))
 # (5) one count
-num=lambda h:(re.search(r'(\d+) vaja(?:b|vad) pilku',h) or [0,'0'])[1]
+num=lambda h:(re.search(r'(\d+) vaja(?:b|vad) pilku',re.sub(r'</b><span>',' ',h)) or [0,'0'])[1]
 a=page('?v=kohad')[1];b=page('?v=tervis')[1];check('(5) Pitseeriad and Tervis agree',num(cut(a,'class="k93sum"'))==num(cut(b,'class="tv44sum"'))=='1',(num(a),num(b)))
 check('(5) grammar',php('echo pp202600_look(1),"|",pp202600_look(2);')=='1 vajab pilku|2 vajavad pilku')
 # (6) the moment is a parameter

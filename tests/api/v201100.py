@@ -49,7 +49,7 @@ check('Tooted: no drinks or salad among the pizzas',not any('>'+x+'<' in L for x
 G=cut(h,'Tootegrupid');check('Tootegrupid: the pizza Bolognese is not pasta','Pasta' not in G and 'Joogid' in G and '>105<' in re.sub(r'\s','',G),G[:900])
 json_z=subprocess.run(['php','-r','chdir($argv[1]);define("PP19360_DRINK","/pepsi|mirinda/iu");require "auth/os-stats-v19320.php";echo json_encode(pp19320_groups(["Margherita"=>10,"Bolognese"=>6],12));',WEB],capture_output=True,text=True).stdout
 check('Tootegrupid: more pieces than pizzas in the orders = pasta',json.loads(json_z or '{}')=={'Pitsad':12,'Pasta':4},json_z)
-c,h=page('?v=tainas');L=cut(h,'dq41l','</ul>')
+c,h=page('?v=tainas');L=cut(h,'dq41l','</ul>').replace('\u00a0',' ')
 check('Tainas: tubs, not a sum of units; most tubs first',c==200 and not bad(h) and re.findall(r'<b class="q">([^<]*)</b>',L)==['9 vanni','5 vanni'] and '9 külmutatud' in L,L[:900])
 c,h=page('?v=aruanne&p=kuu');M=cut(h,'id="kuu11"');last=(today.replace(day=28)+datetime.timedelta(days=4)).replace(day=1)-datetime.timedelta(days=1)
 want=f"{last.day*3000:,}".replace(',','\u00a0');N=re.sub(r'[\s\u00a0\u202f]','',M)

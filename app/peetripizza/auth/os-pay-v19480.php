@@ -40,7 +40,9 @@ function pp19480_aruanne_html(array $c): string {
     $tot=0;foreach($T as [$n])$tot+=$n;
     $ico='<svg class="i95" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>';
     $o='<section class="panel wide pay480" id="makseviis"><header><h2>'.$ico.'Kuidas makstakse</h2><p>'.$e($c['plabel']).'. Tagasilükatud tellimused ei ole sees.</p></header>';
-    if(!$tot){
+    if($tot&&count($T)===1){ // v20.28 (8): one way to pay = one line, no bar and no list of pizzerias that all say the same
+        $o.=pp202800_pay_one(pp1881_pay_name((string)array_key_first($T)),$tot,(int)array_values($T)[0][1],count($per));
+    }elseif(!$tot){
         $o.='<p class="empty">Selles perioodis makseviisi veel pole.</p>'.(pp20600_never('pay',$c['ids'])?pp20600_stub('makse'):'');
     }else{
         $k1=(string)array_key_first($T);
@@ -52,7 +54,9 @@ function pp19480_aruanne_html(array $c): string {
         if(count($c['ids'])>1&&count($per)>1){
             uasort($per,static function($a,$b){$sa=0;foreach($a as [$n])$sa+=$n;$sb=0;foreach($b as [$n])$sb+=$n;return $sb<=>$sa;});
             $o.='<ul class="fee360 pay480p">';
-            foreach($per as $id=>$x){$t=0;foreach($x as [$n])$t+=$n;$parts=[];
+            $same=array_filter($per,static fn($x)=>count($x)===1&&(string)array_key_first($x)===$k1);if(count($same)<2)$same=[];
+            if($same)$o.='<li class="same28"><span class="n"><b>'.count($same).' pitseerias ainult '.$e(pp19480_short($k1)).'</b></span></li>'; // v20.28 (8)
+            foreach(array_diff_key($per,$same) as $id=>$x){$t=0;foreach($x as [$n])$t+=$n;$parts=[];
                 foreach($x as $k=>[$n])$parts[]=pp19480_short((string)$k).' '.pp19480_pct($n,$t).'%';
                 $k0=(string)array_key_first($x);
                 $o.='<li><span class="n"><b>'.$chip($id).$e($nameOf($id)).'</b><small>'.$e(implode(' · ',$parts)).'</small></span><b class="s">'.$e(pp19480_short($k0)).'</b></li>';}

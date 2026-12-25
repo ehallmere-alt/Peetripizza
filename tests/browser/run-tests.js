@@ -1705,11 +1705,11 @@ await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the
  const ico='<svg viewBox="0 0 24 24"></svg>';
  await p.setContent('<meta charset="utf-8"><body class="os93 hd59 org67 v-kohad"><header class="band"><div class="in"><nav class="tabs tabs67">'
   +['punktid|Täna','aruanne|Aruanne','kohad|Pitseeriad','kaebused|Kaebused <b class="n47">2</b>','pitseeriad|Seaded'].map(x=>{const [k,l]=x.split('|');return '<a class="t67 t67-'+k+'"'+(k==='kohad'?' aria-current="page"':'')+'>'+ico+'<span>'+l+'</span></a>'}).join('')
-  +'</nav></div></header><main class="in"><nav class="sub67"><a aria-current="page">Pitseeriad</a><a>Tooted</a><a>Tainas</a><a>Tervis</a></nav>'
+  +'</nav></div></header><main class="in"><nav class="sub67" data-five95>'+['Pitseeriad','Koduleht','Kampaaniad','Tooted','Tainas'].map((x,i)=>'<a'+(i?'':' aria-current="page"')+'>'+ico+'<span>'+x+'</span></a>').join('')+'</nav>'
   +'<div class="k93grid r21"><details class="k93 k70 ok"><summary><h2>Kolde Selver</h2><ul class="hl67"><li class="ok"><i></i>Tahvel</li><li class="off"><i></i>Printer</li><li class="warn"><i></i>Sait</li></ul><span class="site70"><b class="lahti70">Lahti</b></span><span class="chev81"></span></summary></details></div></main>');
  await p.addStyleTag({url:BASE+'assets/os-base-a-v19650.css'});await p.addStyleTag({url:BASE+'assets/os-base-b-v19650.css'});
  await p.addStyleTag({url:BASE+'assets/os-kaebused-v19530.css'});await p.addStyleTag({url:BASE+'assets/os-tabs-v19540.css'});
- await p.addStyleTag({url:BASE+'assets/os-head-v19590.css'});await p.addStyleTag({url:BASE+'assets/os-org-v19670.css'});
+ await p.addStyleTag({url:BASE+'assets/os-head-v19590.css'});await p.addStyleTag({url:BASE+'assets/os-org-v19670.css'});await p.addStyleTag({url:BASE+'assets/os-tapp-v202800.css'}); // v20.28: the open sub-tab is green, white in the header on the phone
  for(const w of [360,390,768,1440]){await p.setViewportSize({width:w,height:740});
   const r=await p.evaluate(()=>({w:document.documentElement.scrollWidth,tabs:[...document.querySelectorAll('nav.tabs67 a')].filter(a=>getComputedStyle(a).display!=='none').length,
    small:[...document.querySelectorAll('.sub67 a')].filter(a=>a.getBoundingClientRect().height<44).length,
@@ -1717,6 +1717,8 @@ await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the
    hl:getComputedStyle(document.querySelector('.hl67')).display,dot:getComputedStyle(document.querySelector('.hl67 li.ok i')).backgroundColor}));
   assert(r.w<=w,w+': wider than the screen '+r.w);assert(r.tabs===5,w+': all five tabs, also Kaebused on the phone: '+r.tabs);
   assert(!r.small,w+': sub-tab under 44 px');assert(r.subTop===1,w+': sub-tabs in one row');
+  const g=await p.evaluate(()=>{const n=document.querySelector('.sub67'),a=n.querySelector('[aria-current]');return {over:n.scrollWidth-n.clientWidth,gap:Math.round(n.getBoundingClientRect().top-document.querySelector('.band').getBoundingClientRect().bottom),full:n.getBoundingClientRect().width>=document.querySelector('.band').getBoundingClientRect().width,bg:getComputedStyle(a).backgroundColor,c:getComputedStyle(a).color}});
+  assert(g.over<=0,w+': sub-tabs do not fit '+g.over);assert(w<=720?g.bg==='rgb(255, 255, 255)'&&g.c==='rgb(19, 36, 27)':g.bg==='rgb(23, 100, 63)'&&g.c==='rgb(255, 255, 255)',w+': open sub-tab '+JSON.stringify(g));if(w<=720)assert(g.gap===0&&g.full,w+': the menu is not one piece with the green header '+JSON.stringify(g));
   assert(r.hl==='flex'&&r.dot==='rgb(30, 138, 85)',w+': Tervis line '+JSON.stringify(r));}
  await p.close();
 });

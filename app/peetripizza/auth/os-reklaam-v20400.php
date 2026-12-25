@@ -15,8 +15,7 @@ declare(strict_types=1);
 /** (3) One table cell for a pizza where no size can be counted: names of the missing prices. */
 function pp20400_missing(array $miss,int $sizes): string {
     $m=array_values(array_unique(array_map('strval',$miss)));$n=count($m);
-    $show=implode(', ',array_slice($m,0,3)).($n>3?' ja veel '.($n-3):'');
-    return '<td colspan="'.$sizes.'" class="ms204"><span class="no96" title="'.pp19950_e(implode(', ',$m)).'">puudub: '.pp19950_e($show).'</span></td>';
+    return '<td colspan="'.$sizes.'" class="ms204"><span class="no96" title="'.pp19950_e(implode(', ',$m)).'">'.($n>2?$n.' hinda puudu':'puudub: '.pp19950_e(implode(', ',$m))).'</span></td>';
 }
 
 /** (6) True when several lessons are listed and nobody in these pizzerias has passed any of them. */

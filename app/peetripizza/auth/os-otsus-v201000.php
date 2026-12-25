@@ -146,6 +146,6 @@ function pp201000_holiday_html(array $ids,DateTimeImmutable $now): string {
     $o='<section class="panel wide ph10" id="puhad10"><header><h2>'.pp1895_ico('clock').'Pühad</h2></header><ul>';$dough=false;
     foreach($H as $k=>[$name,$off]){$d=new DateTimeImmutable($k.' 12:00',$now->getTimezone());$w=(int)$d->format('N');$op=0;$cl=0;foreach($W as $h){if($h[$w]===null)continue;if($h[$w]==='kinni')$cl++;else $op++;}
         $s=$op+$cl===0?'':($cl===0?'kõik lahti':($op===0?'kõik kinni':$op.' lahti, '.$cl.' kinni'));$dg=$off&&in_array($w,[1,3,5],true);$dough=$dough||$dg;
-        $o.='<li'.($k===$from?' class="tn10"':'').'><b>'.pp201000_e(pp201000_day($d)).'</b><span>'.pp201000_e($name).($dg?'<small>tainapäev</small>':'').'</span><em>'.$s.'</em></li>';}
+        $o.='<li'.($k===$from?' class="tn10"':'').'><b>'.pp201000_e(pp201000_day($d)).'</b><span>'.pp201000_e($name).($k===$from?'<small class="tn28">täna</small>':'').($dg?'<small>tainapäev</small>':'').'</span><em>'.$s.'</em></li>';}
     return $o.'</ul><p class="nt10">'.($W?'Lahti ja kinni on kodulehe tavalise nädala järgi. ':'').'Kontrolli, kas pühade aeg on kodulehel õige.'.($dough?' Tainapäeval küsi enne, kas taigen tuleb.':'').'</p></section>';
 }

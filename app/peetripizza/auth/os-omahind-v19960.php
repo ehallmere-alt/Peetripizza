@@ -98,14 +98,14 @@ function pp19962_page(array $c): string {
     if(!$ing)return '<section class="panel wide k95"><header><h2>Omahind</h2></header><p class="empty">Omahind arvutatakse retseptidest. Kirjuta retseptidesse koostisosad ja grammid.</p><div class="act95"><a class="btn95 primary" href="?v=retseptid">Ava retseptid</a></div>'.pp20600_stub('omahind').'</section>';
     uasort($ing,static fn($a,$b)=>strcasecmp($a['n'],$b['n']));ksort($sz);
     $miss=count(array_diff_key($ing,$conf['p']));
-    $o='<section class="panel wide k95"><header><h2>Pitsade omahind</h2>'.($miss?'<span class="s95 tulemas95">'.$miss.' '.($miss===1?'hind':'hinda').' puudu</span>':'').'</header>';
+    $o='<section class="panel wide k95"><header><h2>Pitsade omahind</h2>'.($miss?'<span class="s95 tulemas95">'.$miss.' '.($miss===1?'hind':'hinda').' puudu</span>':'').'</header>'.pp202800_first(array_diff_key($ing,$conf['p']));
     $o.='<div class="tw96"><table class="oh96"><thead><tr><th>Pitsa</th>';foreach(array_keys($sz) as $s)$o.='<th>'.PP19251_SIZES[$s].'</th>';$o.='</tr></thead><tbody>';
     foreach($R as $id=>$r){$t='';$any=false;$ms=[];$ok=0;foreach(array_keys($sz) as $s){$x=pp19962_cost($r,$s,$conf);if($x){$any=true;if($x['miss'])$ms=array_merge($ms,$x['miss']);else $ok++;}
             $t.='<td>'.(!$x?'—':($x['miss']?'<span class="no96" title="'.$e(implode(', ',array_unique($x['miss']))).'">puudub</span>':$e(pp1861_eur($x['c'])))).'</td>';}
         if($any&&!$ok&&count($sz)>1)$t=pp20400_missing($ms,count($sz)); // v20.4 (3)
         if($any)$o.='<tr><th scope="row"><a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a>'.pp202700_left_html($r,pp19962_cost($r,0,$conf),$conf).'</th>'.$t.'</tr>';}
-    $o.='</tbody></table></div><p class="hint95">Ilma käibemaksuta. „Puudub” tähendab, et mõne koostisosa hind on lisamata või retseptis pole grammid numbrina.</p>'.($conf['p']?'':pp20600_stub('omahind')).'</section>';
-    $o.='<section class="panel wide k95"><header><h2>Hinnad</h2></header><form method="post" class="oh96f"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="o96">'
+    $o.='</tbody></table></div><p class="hint95">Ilma käibemaksuta.</p></section>';
+    $o.='<section class="panel wide k95" id="hinnad28"><header><h2>Hinnad</h2></header><form method="post" class="oh96f"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="o96">'
         .'<h3>Koostisosad, € kilo (ilma käibemaksuta)</h3>'.pp202700_price_fields($ing,$conf['p']); // v20.27 (2)
     $o.='<h3>Karp ja muu, € ühe pitsa kohta</h3><p class="hint95">Kui retseptis pole tainast kirjas, lisa taignapalli hind siia.</p><div class="pr96 pr204">';
     foreach(PP19251_SIZES as $s=>$n)$o.='<label><span>'.$n.'</span><input name="fix['.$s.']" inputmode="decimal" maxlength="9" value="'.pp19962_num($conf['fix'][$s]??null).'" placeholder="€"></label>';

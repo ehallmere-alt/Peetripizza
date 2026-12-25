@@ -54,6 +54,7 @@ check('Keila (no data, no login) is not a row, one line instead','Keila' not in 
 now=datetime.datetime.now(tz);early=last==today and now.strftime('%H:%M')<'15:05'
 check('only visible pizzerias counted as tellimata (Kolde on the last day)',('tellinud 1/2' in t) if early else ('1 tellimata</b>' in t),t[:400])
 k=html.split('id="kes60"')[1].split('</section>')[0] if 'id="kes60"' in html else ''
+k=k.replace('\u00a0',' ') # v20.28: a part is not broken over two lines
 check('Kes kui palju tellis: 6 vanni, 1 külmutatud beside (20.11)','<b class="q">6 vanni</b>' in k and '1 külmutatud' in k,k[:600])
 for f in [PD+'/dough-site-days-65.json',PD+'/dough-47.json',LOC,OWNER]:
     if os.path.exists(f):os.remove(f)
