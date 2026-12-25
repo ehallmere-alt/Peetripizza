@@ -29,11 +29,21 @@ function render(){let waiting=0,handed=0;const now=Date.now();
  window.dispatchEvent(new CustomEvent('pp155:pickup-state',{detail:{connected,records}}));
 }
 function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;render()})}
-async function sync(){try{const r=await fetch('api/pickup.php',{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j.ok||typeof j.records!=='object'||!j.records||Array.isArray(j.records))throw Error('Vigane vastus');records=j.records;connected=true;lastError='';$('pp154-pickup-sync').textContent='● Sünkroonis serveriga';render()}catch(e){connected=false;lastError=e.message;$('pp154-pickup-sync').textContent='⚠ Sünkroonimise viga: '+lastError;render()}}
+// 20.16: time limit, and an answer read before a press was saved is not used
+let writes=0;
+async function timed(opt,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch('api/pickup.php',{credentials:'same-origin',cache:'no-store',...opt,signal:c.signal});return {ok:r.ok,status:r.status,j:await r.json()};}
+ catch(e){const x=Error(e&&e.name==='AbortError'?'server ei vasta':e.message);x.lost=true;throw x}finally{clearTimeout(t)}}
+async function sync(){const w=writes;try{const r=await timed({},10000);if(w!==writes)return;if(!r.ok)throw Error('HTTP '+r.status);const j=r.j;if(!j.ok||typeof j.records!=='object'||!j.records||Array.isArray(j.records))throw Error('Vigane vastus');records=j.records;connected=true;lastError='';$('pp154-pickup-sync').textContent='● Sünkroonis serveriga';render()}catch(e){connected=false;lastError=e.message;$('pp154-pickup-sync').textContent='⚠ Sünkroonimise viga: '+lastError;render()}}
 list.addEventListener('click',async e=>{const b=e.target.closest('.pp154-handover');if(!b||!connected)return;const c=b.closest('.pp112-done-card');if(!c)return;const k=keyFor(c);if(!valid(k)||pending.has(k))return;
  const old=records[k]||{},action=old.handed_at?'undo':'handed';if(action==='undo'&&!confirm('Kas tühistada üleandmise märge?'))return;
  pending.add(k);render();const ts=Number(c.dataset.readyAt);const ready=ts>0&&Number.isFinite(ts)?new Date(ts).toISOString():null;
- try{const r=await fetch('api/pickup.php',{method:'POST',credentials:'same-origin',headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({key:k,action,expected_revision:Number(old.revision)||0,ready_at:ready})});const j=await r.json();if(!r.ok){if(r.status===409&&j.records){records=j.records;throw Error('Teine töötaja muutis tellimust. Värskendasin andmed.')}throw Error(j.error||'HTTP '+r.status)}records=j.records;connected=true;$('pp154-pickup-sync').textContent='● Üleandmine salvestatud';}catch(err){alert('Üleandmist ei salvestatud: '+err.message);await sync()}finally{pending.delete(k);render()}
+ const rev=Number(old.revision)||0;
+ try{const r=await timed({method:'POST',headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({key:k,action,expected_revision:rev,ready_at:ready})},12000);const j=r.j;if(!r.ok){if(r.status===409&&j.records){records=j.records;throw Error('Teine töötaja muutis tellimust. Värskendasin andmed.')}throw Error(j.error||'HTTP '+r.status)}writes++;records=j.records;connected=true;$('pp154-pickup-sync').textContent='● Üleandmine salvestatud';}catch(err){
+  // 20.16: the answer was lost — look first what the server has; it may be saved already
+  writes++;await sync();const now=records[k];
+  if(err.lost&&connected&&now&&Number(now.revision)===rev+1&&!!now.handed_at===(action==='handed')){if(action==='handed'&&k.startsWith('live:'))window.dispatchEvent(new CustomEvent('pp201600:recovered',{detail:{id:k.slice(5),status:'handed'}}));}
+  else alert('Üleandmist ei salvestatud: '+err.message);}finally{pending.delete(k);render()}
 });
 $('pp154-pickup-refresh').addEventListener('click',sync);
 $('pp154-pickup-toggle').addEventListener('click',()=>{showHanded=!showHanded;render()});

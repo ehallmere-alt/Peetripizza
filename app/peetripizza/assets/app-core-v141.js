@@ -333,7 +333,7 @@ const pp174Fp=()=>{try{return (document.body.classList.contains('live-active')?'
 // Only a card with changed data is rebuilt; timers keep ticking via refreshTimers(). Set html.pp1716-full-render to go back to the old way.
 // v17.17: allergy / "without" words in the customer note and in product lines are marked red (card, print).
 // Only shows what the order already says; nothing is guessed or sent anywhere.
-const PP1717_RE=/(allerg\w*|gluteen\w*|gluten\w*|laktoos\w*|lactose\w*|piimavaba\w*|munavaba\w*|pähkl\w*|maapähkl\w*|vegan\w*|vegetaar\w*|ilma\s+[\p{L}-]{2,}|without\s+[\p{L}-]{2,}|аллерг\p{L}*|глютен\p{L}*|лактоз\p{L}*|без\s+[\p{L}-]{2,}|орех\p{L}*)/giu;
+const PP1717_RE=/(allerg\w*|gluteen\w*|gluten\w*|laktoos\w*|lactose\w*|piimavaba\w*|munavaba\w*|pähke?l\w*|maapähke?l\w*|vegan\w*|vegetaar\w*|ilma\s+[\p{L}-]{2,}|without\s+[\p{L}-]{2,}|аллерг\p{L}*|глютен\p{L}*|лактоз\p{L}*|без\s+[\p{L}-]{2,}|орех\p{L}*)/giu;
 function pp1717Find(text){const out=[];const seen=new Set();for(const m of String(text||'').matchAll(PP1717_RE)){const k=m[0].toLocaleLowerCase('et-EE');if(!seen.has(k)){seen.add(k);out.push(m[0])}}return out}
 function pp1717Mark(root){
  if(!root||!root.querySelectorAll)return;
@@ -782,7 +782,7 @@ async function refreshLive(){
   liveInitialized=true;liveFailures=0;document.body.classList.remove('live-connection-error');if(document.body.classList.contains('pp19190-resuming'))pp19190Resume(false);delete document.body.dataset.pp154CacheAge;lastLiveSync=Date.now();
   window.pp155LiveFreshAt=Date.now();
   window.pp153RawLiveOrders=incoming;
-  await window.PPKitchenStatus?.pull(false);
+  await Promise.race([window.PPKitchenStatus?.pull(false),new Promise(r=>setTimeout(r,3000))]); // v20.16: a slow status answer never holds back new orders
   if(!liveMode||epoch!==liveEpoch)return;
   previewOrders=incoming.map(o=>window.PPKitchenStatus?.overlay(o)??o);window.pp150LiveConnecting=false;
   // Set LIVE source before render so all subscribers get a consistent LIVE snapshot.

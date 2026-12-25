@@ -42,6 +42,10 @@ $old=$state['records'][$order]??null;
 $revision=is_array($old)?(int)($old['revision']??0):0;
 if($revision!==$expected)pp153_reply(409,['ok'=>false,'error'=>'status_conflict','records'=>(object)pp19720_recent((int)$id,$state['records'])]);
 $from=is_array($old)?($old['status']??$observed):$observed;
+// v20.16: the tablet shows the further of the two (our record / the site). After «Tagasi» our record is «new», but the site keeps the
+// order accepted: the card is in work and «Valmis» was refused for good (invalid_transition). Judge by what the tablet shows.
+$rank=['new'=>0,'active'=>1,'done'=>2];
+if(($rank[$observed]??0)>($rank[$from]??0))$from=$observed;
 $allow=['new'=>['active'],'active'=>['new','done'],'done'=>['active']];
 if(!in_array($next,$allow[$from]??[],true))pp153_reply(422,['ok'=>false,'error'=>'invalid_transition','current_status'=>$from]);
 $time=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format(DATE_ATOM);
