@@ -1,0 +1,51 @@
+/* Peetri Pizza v20.16.0 — Pappa Pizza kitchen: red instead of green (owner 08.12: Pappa main colours are red, not green).
+ * Loaded only for Pappa points (dashboard.php and dough.php). Colours only, no sizes. Green stays on «+ addition» chips and on the connection dot.
+ * :not(#_#_…) only raises the weight of the selector over the layers with many #ordersPage. */
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body button.pp153-local-btn:is(.pp1741-start,.pp1741-done):not(:disabled),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1711-pickup button.pp154-handover:not(:disabled),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp137-category-tabs button.active,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp18470-day-print:not(:disabled),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1800-dashboard .sp-periods button:is(.active,.on,[aria-pressed=true],[aria-selected=true]),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #settingsPage :is(.pp1834-guide,.pp18470-help)>a,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1721-tabs button.on,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #settingsPage .pp1763-seg button.on,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #settingsPage .pp1763-seg button[aria-pressed=true],
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1843b-login button:not(:disabled),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1775-bonus-container button.pp1843b-big:not(:disabled),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body .controls button.plus:not(:disabled),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body button.save:not(:disabled){background:#b3122a!important;background-image:none!important;border-color:#b3122a!important;color:#fff!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body button.pp153-local-btn:is(.pp1741-start,.pp1741-done):not(:disabled):active,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1711-pickup button.pp154-handover:not(:disabled):active{background:#8c0f1c!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #newOrders .ordercard.pp1747-fresh{border-color:#c8102e!important;box-shadow:0 0 0 2px #c8102e!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #ordersPage .ordercard:not(.urgency-soon):not(.urgency-late) .pp1745-bar>span,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1711-pickup .pp1834-num::after,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #sp-chart .sp-bar.sp-top>i,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body .sp-rank .sp-track>i,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body .sp-rank .sp-rank-item:first-child>span::before{background:#c8102e!important;background-image:none!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body .sp-rank .sp-rank-item:first-child>span::before{color:#fff!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body .sp-rank .sp-rank-item:not(:first-child)>span::before{color:#4a1d14!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1737-sheet .pp1737-grid button.on{border-color:#b3122a!important;background:#fdecee!important;box-shadow:inset 0 0 0 1.5px #b3122a!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #cutoff.notice:not(.late){background:#f8f1ec!important;color:#4a1d14!important;border-color:#ead9cf!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #ordersPage .pp1736-call,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #ordersPage .pp1736-call svg,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #ordersPage .pp1736-call svg *{color:#8c0f1c!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1711-pickup .pp112-done-card:not(.pp154-wait-long) .pp112-completed{background:#f3efec!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1711-pickup .pp112-done-card:not(.pp154-wait-long) .pp112-completed :is(span,strong){color:#4a1d14!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp137-category-tabs button:not(.active) span,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1913-allok,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #productList .pp140-card-details::after,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1800-dashboard .sp-periods button:not(.active):not(.on):not([aria-pressed=true]):not([aria-selected=true]),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #sp-peak,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1721-tabs button:not(.on) *,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp1721-tabs button:not(.on),
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #minusMinutes,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #plusMinutes,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #pp174-wakelock-state{color:#4a1d14!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #settingsPage input[type=checkbox]:checked{background-color:#b3122a!important;border-color:#b3122a!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #drawer #navCount,
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #drawer .navitem.active .pp162-nav-icon{background:#f8dfe2!important;color:#8c0f1c!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #drawer .navitem.active :is(svg,svg *){color:#8c0f1c!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #ordersPage .ordercard.pp1745-pre .pp1728-due{background:#f3efec!important;color:#4a1d14!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #ordersPage .ordercard.pp1745-pre .pp1728-due *{color:#4a1d14!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body input[type=range]{accent-color:#b3122a!important}
+html.pp-brand-pappa:not(#_#_#_#_#_#_#_#_#_#_#_#_#_) body #drawer .navitem.active{box-shadow:none!important}

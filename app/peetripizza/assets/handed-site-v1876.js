@@ -27,9 +27,9 @@
    for(const o of due){
     tried.add(String(o.id));
     const ready=Number(o.completed)>0?new Date(Number(o.completed)).toISOString():null;
-    try{await fetch('api/pickup.php',{method:'POST',credentials:'same-origin',cache:'no-store',
+    try{const r=await fetch('api/pickup.php',{method:'POST',credentials:'same-origin',cache:'no-store',
      headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-Token':csrf},
-     body:JSON.stringify({key:'live:'+o.id,action:'handed',expected_revision:0,ready_at:ready,source:o.siteHanded===true?'site':'old'})});}catch(_){}
+     body:JSON.stringify({key:'live:'+o.id,action:'handed',expected_revision:0,ready_at:ready,source:o.siteHanded===true?'site':'old'})});if(r.status>=500)throw Error('server');}catch(_){tried.delete(String(o.id));break;} // 20.16: not saved → again next round (it waited until a reload)
    }
   }finally{busy=false;}
   document.getElementById('pp154-pickup-refresh')?.click(); // pickup-v155 re-reads the records at once (its own refresh button, hidden)

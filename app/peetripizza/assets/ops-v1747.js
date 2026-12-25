@@ -67,7 +67,7 @@
   const id=b.closest('.ordercard')?.dataset.orderId||b.dataset.id;const o=id&&byIdNow(id);
   // one tap: this click's confirm() says yes, then the previous confirm() is back.
   // ops-v1711 does the same for LIVE in an earlier listener, so restore only our own stand-in.
-  const prev=window.confirm,yes=()=>true;window.confirm=yes;setTimeout(()=>{if(window.confirm===yes)window.confirm=prev;},0);
+  const prev=window.confirm;if(!prev.pp1711yes){const yes=()=>true;yes.pp1711yes=true;window.confirm=yes;setTimeout(()=>{if(window.confirm===yes)window.confirm=prev;},0);} // 20.16: one stand-in at a time, else none was taken back
   if(o&&o.status!=='done')showForget(o);
  },true);
 
