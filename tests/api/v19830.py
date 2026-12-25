@@ -53,7 +53,7 @@ check('Nädal: euros on the axis, even steps of 1/2/5×10^k',len(ax)>=3 and ax[0
 check('Nädal: every day written, the value on every column',p.count('class="lbl')>=14 and len(re.findall(r'class="tick"[^>]*>[EKTNRLP] \d',p))>=14,p.count('class="lbl'))
 check('Nädal: average line + tile, today lighter','class="avg830"' in p and '<li class="avg">' in p and 'now830' in p)
 check('Nädal: ▲▼ shown (both periods full)','class="d69' in p)
-check('tiles Kokku · Keskm. · Parim','<ul class="sum830">' in p and '<span>Kokku</span>' in p and 'Parim päev' in p)
+check('tiles Keskm. · Parim (the total is the big number, v20.26)','<ul class="sum830">' in p and '<span>Kokku</span>' not in p and 'Parim päev' in p)
 c,h,p=hero('&g=30')
 check('Kuu: no ▲▼ when the period before had too little data',"class=\"d69" not in p and 'eelmise perioodi kohta andmeid pole' in p,re.findall(r'class="vs69">.{0,200}',p))
 check('Kuu: last date always written',re.search(r'text-anchor="end">%s<'%re.escape('%d.%d'%(today.day,today.month)),p),re.findall(r'class="tick"[^>]*>(\d+\.\d+)<',p)[-3:])
