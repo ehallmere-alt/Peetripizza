@@ -2045,6 +2045,22 @@ await test('v20.14.0: dough page shows the real Peetri orders, no sending switch
  assert(!await p.isVisible('#shift-invite'),'setup strip above the dough page');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v20.15: Esitlus as slides — arrows, buttons, tap and Esc; numbers on the first slide; the page stays as it was; nothing wider than the screen',async()=>{
+ for(const [w,h] of [[390,740],[1440,810]]){const p=await browser.newPage({viewport:{width:w,height:h}});await p.goto(BASE+'assets/os-naita-v201500.css');
+  await p.setContent('<meta charset="utf-8"><body class="os93 hd59 org67 v-esitlus"><main class="in"><div class="es480-bar"><button type="button" class="es15-go" data-sl15 hidden>Näita slaididena</button></div><article class="es480"><header class="es480-hero"><div><h2>Ava oma Peetri Pizza</h2><p>Eesti vanim pitsakett</p></div></header>'
+   +'<ul class="es480-nums"><li><b>1990</b><span>asutatud</span></li><li><b>37+</b><span>aastat</span></li></ul><section class="es480-sec"><h3>Meist</h3><p>Tekst</p><p class="es480-more"><a>Rohkem</a></p></section><footer class="es480-contact"><div><b>Robinsoni</b></div></footer></article></main></body>');
+  for(const f of ['os-showcase-v19480.css','os-vormid-v20300.css','os-naita-v201500.css'])await p.addStyleTag({url:BASE+'assets/'+f});
+  await p.addScriptTag({url:BASE+'assets/os-naita-v201500.js'});
+  const before=await p.$eval('article.es480',e=>e.outerHTML);
+  const st=()=>p.evaluate(()=>{const on=[...document.querySelectorAll('.s15')].filter(e=>e.getClientRects().length);return {n:document.querySelectorAll('.s15').length,on:on.length,i:[...document.querySelectorAll('.s15')].indexOf(on[0]),nums:!!on[0]?.querySelector('.es480-nums'),more:!!document.querySelector('.sl15 .es480-more'),wide:Math.max(document.documentElement.scrollWidth,on[0]?.scrollWidth||0)-innerWidth,small:[...document.querySelectorAll('.bar15 button')].filter(b=>b.getBoundingClientRect().height<44).length}});
+  await p.click('[data-sl15]');let r=await st();assert(r.n===3&&r.on===1&&r.i===0&&r.nums&&!r.more&&r.wide<=0&&!r.small,w+': first slide '+JSON.stringify(r));
+  await p.keyboard.press('ArrowRight');assert((await st()).i===1,w+': arrow');
+  await p.click('.bar15 button[aria-label="Järgmine slaid"]');await p.keyboard.press('PageDown');assert((await st()).i===2,w+': stops at the last');
+  await p.mouse.click(20,h/2);assert((await st()).i===1,w+': tap on the left goes back');await p.mouse.click(w-20,h/2);assert((await st()).i===2,w+': tap on the right');
+  await p.keyboard.press('Escape');assert((await st()).n===0,w+': Esc closes');assert(before===await p.$eval('article.es480',e=>e.outerHTML),w+': page changed');
+  await p.click('[data-sl15]');assert((await st()).i===0&&(await st()).n===3,w+': opens again from the start');await p.click('.x15');assert((await st()).n===0,w+': Sulge');
+  await p.close();}
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

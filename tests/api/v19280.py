@@ -117,7 +117,7 @@ tk=html.split('class="fr280-tasks')[1].split('</div>')[0] if 'class="fr280-tasks
 check('(6) Juhataja lands on Frantsiis with tasks',c==200 and 'Sinu ülesanded' in tk and 'Kinnita brand book' in tk and '1 õppetund ilma läbinuteta' in tk and 'Kose: leping lõpeb 30 päeva pärast' in tk and '1 kehtiv pakkumine' in tk,tk[:600])
 c,html=req(m,'os/?v=fr&s=lepingud')
 check('Juhataja: only the own contract','Kose' in html and 'Kolde Selver' not in html and 'fr280-new' not in html,'')
-c,html=req(m,'os/?v=fr&s=lepingud&id='+lo);check('Juhataja: other contract by link → the list','5% käibest' not in html and 'class="fr280-list"' in html,'')
+c,html=req(m,'os/?v=fr&s=lepingud&id='+lo);check('Juhataja: other contract by link → the list','Kolde Selver' not in html and 'class="fr280-list"' in html,'')
 c,txt=req(m,'os/?v=fr-file&s=lepingud&id='+lo+'&k=pdf');check('Juhataja: other contract PDF → 404',c==404,c)
 r=urllib.request.Request(BASE+'os/?v=fr-file&s=lepingud&id='+lk+'&k=pdf',headers={'Cookie':m['c']});resp=op.open(r)
 check('Juhataja: own contract PDF',resp.headers.get('Content-Type')=='application/pdf' and resp.read(5)==b'%PDF-','')

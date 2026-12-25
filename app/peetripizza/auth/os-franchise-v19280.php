@@ -288,7 +288,7 @@ function pp19280_crumb(string $sec=''): string {
 function pp19280_list(string $sec,array $c): string {
     $e='pp19280_e';$S=PP19280_SECTIONS[$sec];$boss=$c['boss'];$today=$c['today'];
     $list=pp19280_visible($sec,pp19280_all($sec),$boss,$c['ids'],$today);
-    $o=pp19280_crumb().'<section class="fr280"><header class="rc251-head"><div><span class="eyebrow">Frantsiis</span><h2>'.$e($S['t']).'</h2><p>'.$e($S['sub']).'</p></div>'
+    $o=pp19280_crumb().'<section class="fr280"><header class="rc251-head hd15"><div><span class="eyebrow">Frantsiis</span><h2>'.$e($S['t']).'</h2><p>'.$e($S['sub']).'</p></div>'
         .($boss?'<a class="fr280-new" href="?v=fr&amp;s='.$sec.'&amp;id=uus">+ '.$e($S['new']).'</a>':'').'</header>';
     if($sec==='partnerid'&&$boss&&!$list)
         $o.='<form method="post" class="rc251-add fr280-seed"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fr-seed">'
@@ -297,12 +297,14 @@ function pp19280_list(string $sec,array $c): string {
     $done=$sec==='koolitus'?pp19280_done():[];$partners=pp19280_all('partnerid');
     $none=$sec==='koolitus'&&pp20400_nobody($list,$done,$c['ids']); // v20.4 (6): said once, not on every line
     if($none)$o.='<p class="no204">Ühtegi õppetundi pole veel läbitud.</p>';
+    if($sec==='lepingud')$o.=pp201500_contracts($list,$c); // v20.15 (4)
     $o.='<ul class="fr280-list">';
     foreach($list as $id=>$r){
         $title=$sec==='lepingud'?($c['nameOf'])($r['pid']):$r['title'];$sub='';$cls='';
         if($sec==='koolitus'){$k=0;foreach($done[$id]??[] as $x)if(in_array($x['p'],array_map('intval',$c['ids']),true))$k++;$sub=$k?$k.' läbinud':'Keegi pole veel läbinud';if(!$k)$cls='warn';if($none){$sub='';$cls='';}}
         if($sec==='lepingud'){$d=pp19280_days($r['end'],$today);
             $sub=$r['end']===''?'Kuupäev puudub':($d<0?'Lõppenud '.pp19280_date($r['end']):'Kehtib kuni '.pp19280_date($r['end']).($d<=PP19280_SOON?' · '.$d.' päeva':''));
+            if($r['pay']!=='')$sub.=' · '.$r['pay']; // v20.15 (4)
             if($d!==null&&$d<=PP19280_SOON)$cls=$d<0?'bad':'warn';}
         if($sec==='partnerid')$sub=$r['what'];
         if($sec==='pakkumised'){$pn=$partners[$r['partner']]['title']??'';$d=pp19280_days($r['until'],$today);$desc=trim((string)($r['text']??''));$desc=preg_replace('/\\s+/u',' ',$desc)??$desc;$desc=mb_substr($desc,0,105,'UTF-8');
@@ -312,7 +314,7 @@ function pp19280_list(string $sec,array $c): string {
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
         $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true">→</em></a></li>';
     }
-    return $o.'</ul></section>';
+    return $o.'</ul>'.($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
 }
 
 function pp19280_text(string $s): string {

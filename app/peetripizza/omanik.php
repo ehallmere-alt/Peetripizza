@@ -61,7 +61,7 @@ require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Rekla
 require_once __DIR__.'/auth/os-korras-v20000.php'; // v20.0
 require_once __DIR__.'/auth/os-rida-v20100.php'; // v20.1: OS pack 2 — another pizzeria in one tap, one period in Tooted, month report
 require_once __DIR__.'/auth/os-reklaam-v20400.php'; // v20.4: OS pack 5 — ads, campaign, prices, Frantsiis forms
-require_once __DIR__.'/auth/os-otsus-v201000.php'; require_once __DIR__.'/auth/os-partner-v201000.php'; require_once __DIR__.'/auth/os-aasta-v201100.php'; require_once __DIR__.'/auth/os-read-v201300.php'; // v20.10: pack 9 — big screen, day text, why, price, people, holidays
+require_once __DIR__.'/auth/os-otsus-v201000.php'; require_once __DIR__.'/auth/os-partner-v201000.php'; require_once __DIR__.'/auth/os-aasta-v201100.php'; require_once __DIR__.'/auth/os-read-v201300.php'; require_once __DIR__.'/auth/os-naita-v201500.php'; // v20.10: pack 9 — big screen, day text, why, price, people, holidays
 require_once __DIR__.'/auth/os-seis-v20800.php'; // v20.8: OS pack 8 — pizzeria page, site state, SMS form
 require_once __DIR__.'/auth/os-tainas-v20700.php'; // v20.7: OS pack 7 — dough, products, complaint settings, new pizzeria
 require_once __DIR__.'/auth/os-naidis-v20600.php'; // v20.6: samples in empty sections
@@ -530,7 +530,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
 <?php if($org67): // v20.4 owner 24.12, pack 5 ?><link rel="stylesheet" href="../assets/os-reklaam-v20400.css?v=20.4.0"><?php endif; ?>
 <?php if($owner&&in_array($view,['retseptid','retsept','menuu'],true)): // v20.5 owner 24.12: website photos ?><link rel="stylesheet" href="../assets/os-kodufoto-v20500.css?v=20.9.0"><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-naidis-v20600.css?v=20.6.0"><?php // v20.6 owner 24.12 «Заглушки» ?>
-<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
+<?php if($org67): // v20.7 owner 24.12, pack 7 ?><link rel="stylesheet" href="../assets/os-tainas-v20700.css?v=20.7.0"><link rel="stylesheet" href="../assets/os-seis-v20800.css?v=20.8.0"><?php // v20.8 ?><link rel="stylesheet" href="../assets/os-otsus-v201000.css?v=20.10.0"><link rel="stylesheet" href="../assets/os-aasta-v201100.css?v=20.11.0"><link rel="stylesheet" href="../assets/os-read-v201300.css?v=20.13.0"><link rel="stylesheet" href="../assets/os-naita-v201500.css?v=20.15.0"><?php if($view==='esitlus'): ?><script src="../assets/os-naita-v201500.js?v=20.15.0" defer></script><?php endif; ?><?php if($view==='punktid'): ?><script src="../assets/os-otsus-v201000.js?v=20.10.0" defer></script><?php endif; // v20.10 ?><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1265,9 +1265,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
    <?php elseif($kRev): ?><ul class="reviews rv95l"><?php foreach($kRev as $rv): $rv['id']=$kid; ?><?= pp1895_review($rv,$nameOf,$tz) ?><?php endforeach; ?></ul>
    <?php else: ?><p class="empty22"><?= pp1895_ico('star') ?><span>Selle pitseeria kohta pole veel hinnanguid. Need tulevad peetripizza.ee lehelt, kui klient paneb tärnid.</span></p><?php endif; ?>
   </section>
+  <?php $ot15=pp19580_otsas_html([$kid],pp19580_since(pp1847_site_rows()['rows']??[]),$nameOf,$brandChip,pp_csrf(),true);$calm15=$org67?pp201500_calm($kDv,$ot15):''; // v20.15 (6)
+   if($calm15!==''): ?><?= $calm15 ?><?php else: ?>
   <section class="panel wide off21 off580">
    <header><h2><?= pp1895_ico('shop') ?>Täna otsas</h2></header>
-   <?= pp19580_otsas_html([$kid],pp19580_since(pp1847_site_rows()['rows']??[]),$nameOf,$brandChip,pp_csrf(),true) // v19.58: same rule as Tooted ?>
+   <?= $ot15 // v19.58: same rule as Tooted ?>
   </section>
   <section class="panel wide">
    <header><h2><?= pp1895_ico('table') ?>Tahvlid ja printer</h2></header>
@@ -1275,6 +1277,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
     <?php if($kDv['printer']): $pr=$kDv['printer'];$pOk=$pr['ago']<=60&&$pr['err']===''; ?><li class="<?= $pOk?'on':'' ?>"><i aria-hidden="true"></i><span>Printer</span><small><?= $e($pOk?'korras':($pr['err']!==''?'viga':'viimati '.$ago($pr['ago']))) ?><?= $kDv['waiting']?' · '.(int)$kDv['waiting'].' tšekki ootab':'' ?></small></li><?php endif; ?></ul>
    <?php else: ?><p class="empty22"><?= pp1895_ico('table') ?><span>Siin pole veel ühtegi tahvlit olnud. Saada köögile Seadetest „Seadistus” link.</span></p><?php endif; ?>
   </section>
+  <?php endif; // calm15 ?>
   <?= $org67?'</div>':'' ?>
   <?php endif; ?>
  <?php elseif($view==='veel'): // v19.3 (4): phone menu «Veel» ?>
@@ -1291,7 +1294,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=19.59.0" defer></script
   $frC=['boss'=>$boss,'mgr'=>$mgr,'ids'=>array_map('intval',$ids),'nameOf'=>$nameOf,'chip'=>$brandChip,'csrf'=>pp_csrf(),'today'=>pp19280_today(),'rc'=>$frRc];
   $frS=(string)($_GET['s']??'');$frId=(string)($_GET['id']??'');$frErr=(string)($_GET['err']??'');
   if($view==='frantsiis'||!isset(PP19280_SECTIONS[$frS]))echo pp19280_hub($frC);
-  elseif($frId==='uus'&&$boss)echo pp19280_form($frS,'uus',[],$frC,$frErr);
+  elseif($frId==='uus'&&$boss)echo pp19280_form($frS,'uus',pp201500_prefill($frS,$frC['ids']),$frC,$frErr);
   else{$frL=pp19280_visible($frS,pp19280_all($frS),$boss,$frC['ids'],$frC['today']);$frR=$frL[$frId]??null;
    if(!$frR)echo pp19280_list($frS,$frC);
    elseif($boss&&!empty($_GET['muuda']))echo pp19280_form($frS,$frId,$frR,$frC,$frErr);
