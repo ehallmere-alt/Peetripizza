@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.27.0 — 2026-12-25 (Robinsoni OS: пакет 17 — сколько остаётся с пиццы, рецепты сверху)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Kampaaniad → Omahind: under a pizza its lowest price on the site and what is left of a small one after VAT and ingredients. Prices come from the copies «Menüü ja hinnad» already keeps, no new requests.
+- Omahind → Hinnad: missing prices on top (most used first), filled ones under one tap.
+- Retseptid: the recipes come before «Uus retsept».
+- Koduleht: the tick for KINNI / Ava says «Kinnitan, klient näeb seda kohe».
+- Tervis: back button to Pitseeriad.
+- Seaded: «Kui midagi ei tööta» no longer says «5 sammuga» (the page has eight cards since 20.23); Frantsiis opened as `?v=fr` has its style.
+- New: `auth/os-kasum-v202700.php`, `assets/os-kasum-v202700.css` (last OS layer). Test: `tests/api/v202700.py`.
+
 ## 20.26.0 — 2026-12-25 (Robinsoni OS: пакет 16 — среднее без сегодняшнего дня, пиццерии за период, тесто перед праздником)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - «Keskm. päevas» on Täna and Aruanne counts finished days only (today made it too low). Aruanne → Kõik: «Keskm. nädalas» was an average day, now a week.

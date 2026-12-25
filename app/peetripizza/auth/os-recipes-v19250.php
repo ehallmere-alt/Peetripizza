@@ -149,17 +149,18 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
     $o='<section class="rc251" aria-label="Retseptid"><header class="rc251-head"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Retseptid</h2>'
         .'<p>Iga pitsa ühtemoodi: koostis grammides, ahi ja sammud.</p></div>'
         .($full?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').(function_exists('pp19450_menu')?'<a class="bb99-print mn450-go" href="?v=menuu">Menüü</a>':'').'</header>'; // v19.45
+    $add='';
     if($boss){
         $have=[];foreach($names??array_column($list,'name') as $hn)$have[mb_strtolower((string)$hn,'UTF-8')]=true;
         $sug=array_values(array_filter($suggest,static fn($n)=>!isset($have[mb_strtolower($n,'UTF-8')])));
-        $o.='<form method="post" class="rc251-add"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-add">'
+        $add.='<form method="post" class="rc251-add"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-add">'
             .'<label for="rc251-n">Uus retsept</label><div class="row"><input id="rc251-n" name="name" maxlength="60" required placeholder="Pitsa nimi" list="rc251-sug" autocomplete="off">'
             .'<button type="submit" class="primary">Lisa</button></div>';
-        if($sug){$o.='<datalist id="rc251-sug">';foreach(array_slice($sug,0,40) as $n)$o.='<option value="'.$e($n).'">';$o.='</datalist>';}
-        $o.='</form>';
+        if($sug){$add.='<datalist id="rc251-sug">';foreach(array_slice($sug,0,40) as $n)$add.='<option value="'.$e($n).'">';$add.='</datalist>';}
+        $add.='</form>';
     }
     if(!$list){
-        $o.='<div class="rc251-empty"><b>Retsepte veel pole.</b><span>'.($boss?'Kirjuta üles pitsa nimi ja vajuta «Lisa». Grammid, ahi, sammud ja foto lisad järgmisel lehel.':'Omanik lisab need varsti.').'</span></div>';
+        $o.=$add.'<div class="rc251-empty"><b>Retsepte veel pole.</b><span>'.($boss?'Kirjuta üles pitsa nimi ja vajuta «Lisa». Grammid, ahi, sammud ja foto lisad järgmisel lehel.':'Omanik lisab need varsti.').'</span></div>';
         return $o.'</section>';
     }
     $o.=$nav.'<ul class="rc251-grid">';
@@ -169,7 +170,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
         $meta=!empty($r['site'])&&!pp20500_filled($r)?'Grammid lisamata':($nIng||$nSt?($nIng.' koostisosa · '.$nSt.' sammu'):'Täitmata');
         $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.pp19251_brand_tag($r['brand']).'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.(($nIng||$nSt)&&$meta!=='Grammid lisamata'?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
     }
-    $o.='</ul>';
+    $o.='</ul>'.$add; // v20.27 (3): the recipes first
     // print: every recipe on its own page
     $o.='<div class="rc251-printall">';foreach($full as $id=>$r)$o.=pp19251_card((string)$id,$r,false,false) /* v19.72: an id of digits only is an int key */;$o.='</div>';
     return $o.'</section>';
