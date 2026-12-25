@@ -1,17 +1,17 @@
 /* Peetri Pizza v20.28 — Robinsoni OS pack 18: last OS layer. */
 /* 1, 2: narrow phones */
-@media (max-width:385px){
+@media (max-width:430px){
  html body.os93.org67.v-tainas .dp96 .oh96 th,html body.os93.org67.v-tainas .dp96 .oh96 td{padding-left:4px;padding-right:0}
  html body.os93.org67.v-tainas .dp96 .oh96 thead th{font-size:11.5px;padding-left:8px;letter-spacing:-.01em}
  html body.os93.org67.v-tainas .dp96 .oh96 thead small{font-size:10.8px;letter-spacing:-.03em}
  html body.os93.org67.v-tainas .dp96 .oh96 tbody th{padding-left:25px;font-size:14px}
  html body.os93.org67.v-tainas .dp96 .oh96 td b{font-size:16px}
+}
+@media (max-width:385px){
  html body.os93.org67.v-aruanne ol.pz87>li{grid-template-columns:16px minmax(0,1fr) 4.9em 34px 36px}
  html body.os93.org67.v-aruanne ol.pz87 svg.hb{display:none}
  html body.os93.org67.v-aruanne section.ar87 .sum830 li,html body.os93.org67.v-punktid section.hero .sum830 li{padding-left:9px;padding-right:6px}
  html body.os93.org67.v-aruanne section.ar87 .sum830 b,html body.os93.org67.v-punktid section.hero .sum830 b{font-size:14px;letter-spacing:-.01em}
- html body.os93.org67 main .sub67[data-five95]{gap:0;padding:4px 3px}
- html body.os93.org67 main .sub67[data-five95] a{padding:0 4px;font-size:12.2px;letter-spacing:-.01em}
 }
 /* 3: the tap area grows, the row does not */
 html body.os93.org67 main table th>a,html body.os93.org67 main .list86 .n86{position:relative}
@@ -24,3 +24,34 @@ html body.os93.org67 .ph10 li.tn10 small.tn28{margin-left:8px}
 html body.os93.org67 .ph10 li small.tn28{background:#dff1e5;color:#17603b}
 /* 6 */
 html body.os93.org67 .dq41l small .nw28{display:block}
+/* 7: sub-tabs and the numbers of Pitseeriad */
+html body.os93.org67 main .sub67{gap:4px;padding:5px;background:#fff;border:1px solid #cfdad3;border-radius:16px;box-shadow:0 8px 20px -14px rgba(8,38,25,.5)}
+html body.os93.org67 main .sub67 a{gap:8px;border-radius:12px;color:#22362b;font-weight:700}
+html body.os93.org67 main .sub67 a svg{width:20px;height:20px;flex:none;fill:none;stroke:#1c7a4c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.org67 main .sub67 a:hover{background:#edf4ef}
+html body.os93.org67 main .sub67 a[aria-current]{background:#17643f;color:#fff;box-shadow:none}
+html body.os93.org67 main .sub67 a[aria-current] svg{stroke:#fff}
+html body.os93.org67 main .tabs88 a[aria-current]{background:#e3f1e8;color:#17643f}
+html body.os93.org67.v-kohad .kt28{list-style:none;display:flex;gap:10px;margin:0;padding:0}
+html body.os93.org67.v-kohad .kt28 li{display:block;min-width:120px;margin:0;padding:0;background:#fff;border:1px solid #dbe4de;border-radius:14px;overflow:hidden}
+html body.os93.org67.v-kohad .kt28 li:not(.w28),html body.os93.org67.v-kohad .kt28 a{padding:10px 14px;box-sizing:border-box}
+html body.os93.org67.v-kohad .kt28 a{display:block;height:100%;text-decoration:none}
+html body.os93.org67.v-kohad .kt28 b{display:block;font-size:22px;line-height:1.2;font-weight:800;color:#13241b;font-variant-numeric:tabular-nums}
+html body.os93.org67.v-kohad .kt28 span{display:block;font-size:13px;font-weight:600;color:#56655c;white-space:nowrap}
+html body.os93.org67.v-kohad .kt28 .w28{background:#fff6e2;border-color:#ecd6a4}
+html body.os93.org67.v-kohad .kt28 .w28 b,html body.os93.org67.v-kohad .kt28 .w28 span{color:#875200}
+html body.os93.org67.v-kohad .kt28 .ok28 b{color:#17643f}
+@media (max-width:720px){
+ html body.os93.org67 main .sub67 a{min-height:52px}
+ html body.os93.org67 main .sub67[data-five95]{gap:2px;padding:4px;justify-content:stretch;grid-auto-columns:auto}
+ html body.os93.org67 main .sub67[data-five95] a{flex-direction:column;gap:4px;min-height:60px;padding:0 3px;font-size:12.5px}
+ html body.os93.org67.v-kohad .k93sum>*{width:100%}
+ html body.os93.org67.v-kohad .kt28{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+ html body.os93.org67.v-kohad .kt28 li{min-width:0}
+ html body.os93.org67.v-kohad .kt28 li:not(.w28),html body.os93.org67.v-kohad .kt28 a{padding:9px 11px}
+ html body.os93.org67.v-kohad .k93sum .btn95{display:flex;width:100%;box-sizing:border-box;justify-content:center}
+}
+@media (max-width:385px){
+ html body.os93.org67 main .sub67[data-five95] a{padding:0 1px;font-size:11.8px;letter-spacing:-.01em}
+ html body.os93.org67.v-kohad .kt28 li:not(.w28),html body.os93.org67.v-kohad .kt28 a{padding:9px 7px}
+}

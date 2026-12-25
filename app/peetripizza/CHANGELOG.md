@@ -1,6 +1,7 @@
 # Changelog
 
-## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — узкий телефон, удобные нажатия, напитки одной строкой)
+## 20.28.0 — 2026-12-25 (Robinsoni OS: пакет 18 — заметное меню раздела, узкий телефон, удобные нажатия)
+Owner 25.12 «Это меню практически не видно, надо организовать красиво»: sub-tabs (Pitseeriad … Tainas, Üldine / Frantsiis) are a white strip with icons, the open one green. Pitseeriad: three numbers in a row (pizzerias, «töötab praegu» by pizzeria as in the header, «vajavad pilku» opens Tervis). Before, «0 / 8 tahvlit võrgus» counted every phone and computer seen in a week.
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Phones 360 px wide: Tainas → «Kui palju tellida» shows both order days (the second was cut); Aruanne shows whole pizza names and the whole «Parim päev» amount (was «Margh…», «5 2…»); the five sub-tabs fit (Tainas was cut).
 - Pizzeria and pizza names in tables and lists have a finger-high tap area (was 17–20 px).

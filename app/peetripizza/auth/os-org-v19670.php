@@ -46,7 +46,7 @@ function pp19670_subnav(string $view,bool $mgr): string {
     elseif($g==='pitseeriad'&&!$mgr)$S=['pitseeriad'=>['Üldine',['pitseeriad','video','veel']],'frantsiis'=>['Frantsiis',['frantsiis','fr','brand','retseptid','retsept','menuu','esitlus','arved']]];
     else return '';
     $o='<nav class="sub67"'.(count($S)>4?' data-five95':'').' aria-label="Alamvaated">';
-    foreach($S as $k=>[$label,$vs])$o.='<a href="?v='.$k.'"'.(in_array($view,$vs,true)?' aria-current="page"':'').'>'.$label.'</a>';
+    foreach($S as $k=>[$label,$vs])$o.='<a href="?v='.$k.'"'.(in_array($view,$vs,true)?' aria-current="page"':'').'>'.pp202800_sub_ico($k).'<span>'.$label.'</span></a>';
     return $o.'</nav>';
 }
 

@@ -59,11 +59,11 @@ d=lambda n:(today+datetime.timedelta(days=n)).isoformat()
 c,html=req(o,'os/?v=frantsiis')
 nav=html.split('<nav class="tabs')[1].split('</nav>')[0];sub=html.split('<nav class="sub67"')[1].split('</nav>')[0]
 # v19.67: Frantsiis is a sub-tab of Seaded (menu of five); Seaded lit, Frantsiis lit in the sub-tabs
-check('Frantsiis under Seaded, no Bränd / Retseptid tabs',c==200 and 'Fatal' not in html and 'Warning' not in html and 't67-pitseeriad" aria-current="page"' in nav and 'brand' not in nav and 'retseptid' not in nav and '<a href="?v=frantsiis" aria-current="page">Frantsiis</a>' in sub,nav[-600:])
+check('Frantsiis under Seaded, no Bränd / Retseptid tabs',c==200 and 'Fatal' not in html and 'Warning' not in html and 't67-pitseeriad" aria-current="page"' in nav and 'brand' not in nav and 'retseptid' not in nav and re.search(r'<a href="\?v=frantsiis" aria-current="page">(?:<svg.*?</svg>)?<span>Frantsiis<',sub),nav[-600:])
 tiles=re.findall(r'<a href="([^"]+)" class="t-(\w+)">',html)
 check('hub: eight tiles (v19.45 + Menüü, v19.96 + Arved)',[k for _,k in tiles]==['brand','menuu','retseptid','koolitus','lepingud','lepingud','partnerid','pakkumised'],tiles)
 check('owner: no «Sinu ülesanded»','Sinu ülesanded' not in html,'')
-c,html=req(o,'os/?v=brand');check('Bränd still opens, with «← Frantsiis», sub-tab active','class="bk98" href="?v=frantsiis"' in html and 'class="bb99"' in html and '<a href="?v=frantsiis" aria-current="page">Frantsiis</a>' in html,'')
+c,html=req(o,'os/?v=brand');check('Bränd still opens, with «← Frantsiis», sub-tab active','class="bk98" href="?v=frantsiis"' in html and 'class="bb99"' in html and re.search(r'<a href="\?v=frantsiis" aria-current="page"><svg.*?</svg><span>Frantsiis<',html),'')
 c,html=req(o,'os/?v=veel');check('phone «Veel»: Frantsiis line, no Bränd line','href="?v=frantsiis"' in html and '<b>Bränd</b>' not in html,'')
 # (4) Partnerid
 c,html=req(o,'os/?v=fr&s=partnerid')
