@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.19.0 — 2026-12-25 (кухня: полная проверка, починены нажатия при плохой связи и обрезанные места; Pappa красная)
+## 20.22.0 — 2026-12-25 (кухня: полная проверка, починены нажатия при плохой связи и обрезанные места; Pappa красная)
 
 Владелец 24.12: «на самой кухне тоже надо проверить все и починить». Готовилось как 20.16, поэтому в именах файлов и пометках стоит 20.16.
 
@@ -21,6 +21,16 @@
 - Pappa: кнопки, рамка нового заказа, графики, Seaded, тесто и Boonused красные (`brand-pappa-v20160.css`). Зелёные остались «+ добавка» и точка связи.
 
 Тесты: `tests/api/v201600.py`, браузерные v20.16a–e.
+
+## 20.21.0 — 2026-12-25 (Robinsoni OS: пакет 14 — короче и ровнее, напоминание перед праздником)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Tervis: a pizzeria where everything works is one row, details and Proovitšekk open by a tap; a problem stays a full card on top.
+- Kuu aruanne on the phone: the days by weeks (a tap opens the days). Paper and computer keep the full table.
+- Pitseeriad → Pühad: before a holiday on a dough day «Meenuta köökidele» makes a kitchen task with the last order day.
+- Bränd on the phone: logos and colours are rows. Aasta: buttons in one row. Frantsiis: tiles of one height.
+- Aruanne on the computer: «Miks käive muutus» in two columns.
+- Suur ekraan: no «Täna enim tellitud» before the first order of the day.
+- New: `auth/os-lihtne-v202100.php`, `assets/os-lihtne-v202100.css` (last OS layer). Test: `tests/api/v202100.py`.
 
 ## 20.18.0 — 2026-12-25 (Robinsoni OS: пакет 13 — честное сравнение, напоминание про тесто)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.

@@ -74,7 +74,7 @@ check('no customer data, no red alarm','customerPhone' not in html and 'customer
 c,h2,_=req(o,'os/?v=veel');check('Veel menu has Tervis','href="?v=tervis"' in h2)
 c,h3,_=req(o,'os/?v=kohad');check('Pitseeriad rows carry the Tervis lines (v19.74: no Tervis sub-tab)','<ul class="tv74" aria-label="Tervis">' in h3 and '<a href="?v=tervis">Tervis</a>' not in h3,'')
 c,t,hd=req(o,'os/',{'csrf':csrf(html),'action':'r70','id':'47','what':'test','back':'tervis'})
-check('Proovitšekk from Tervis comes back to Tervis',c==303 and hd.get('Location','').startswith('./?v=tervis&ok=r70test#t47'),(c,hd.get('Location')))
+check('Proovitšekk from Tervis comes back to Tervis',c==303 and hd.get('Location','').startswith('./?v=tervis&ok=r70test&t=47#t47'),(c,hd.get('Location')))
 c,t,hd=req(o,'os/',{'csrf':csrf(html),'action':'r70','id':'47','what':'reload'})
 check('Pitseeriad forms still go back to Pitseeriad',c==303 and hd.get('Location','').startswith('./?v=kohad&open=47'),(c,hd.get('Location')))
 c,t,_=req({},'os/?v=tervis');check('locked without login','tv44sum' not in t)
