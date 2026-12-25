@@ -590,8 +590,8 @@ await test('Statistika: server dashboard on top with Täna/Eile/See kuu/Eelmine 
 await test('Statistika LIVE: Kuu shows the server month (money, days chart, top), orders sync without customer data',async()=>{
  const p=await page(browser);
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
- let synced=null;const asked=[];
- await p.route('**/api/kitchen-analytics.php*',r=>{if(r.request().method()==='POST'){synced=JSON.parse(r.request().postData());return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'})}
+ let synced=null;const asked=[],sent=[]; // two scripts sync: ops-v1714 without sums, ops-v1719 with them, in any order
+ await p.route('**/api/kitchen-analytics.php*',r=>{if(r.request().method()==='POST'){const b=JSON.parse(r.request().postData());sent.push(b);if(b.orders?.[0]?.m!==undefined)synced=b;return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'})}
   const per=new URL(r.request().url()).searchParams.get('period');asked.push(per);
   return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,period:per,from:'2026-11-01',to:'2026-11-12',orders:0,hours:Array(24).fill(0),late_list:[],report:fakeReport})})});
  await p.goto(url);await late(p);
@@ -605,7 +605,7 @@ await test('Statistika LIVE: Kuu shows the server month (money, days chart, top)
  assert(r.orders==='120'&&/2\s?500,00\s?€/.test(r.rev)&&/20,83\s?€/.test(r.avg),'numbers '+JSON.stringify(r).slice(0,300));
  assert(r.days===12&&/Margherita/.test(r.txt)&&/Parim päev: 2\. nov · 12 tellimust/.test(r.txt)&&r.pressed==='true','chart/top '+JSON.stringify(r).slice(0,300));
  for(let i=0;i<40&&!synced;i++)await p.waitForTimeout(250);
- assert(synced&&synced.orders[0].m===1250&&synced.orders[0].s==='k'&&synced.orders[0].z&&!('customerName' in synced.orders[0])&&!JSON.stringify(synced).includes('Klient'),'sync payload '+JSON.stringify(synced));
+ assert(synced&&synced.orders[0].m===1250&&synced.orders[0].s==='k'&&synced.orders[0].z&&!('customerName' in synced.orders[0])&&!/Klient|customer/.test(JSON.stringify(sent)),'sync payload '+JSON.stringify(sent));
  await p.click('#pp1800-dashboard [data-period="today"]');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
@@ -1726,7 +1726,7 @@ await test('v20.31: a tap on a pizza name opens its recipe with the grams of tha
  const G=(...v)=>[...v,'','','','','',''].slice(0,6);
  for(const vp of [{width:1180,height:820},{width:360,height:740}]){
   const p=await page(browser,{viewport:vp});let list=[];
-  await p.route('**/api/retseptid-v203100.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sizes:['VÕ','SÕ','VP','SP','Pere Õ','Pere P'],list})}));
+  await p.route('**/api/retseptid-v203100.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sizes:['VÕ','SÕ','VP','SP','Pere Õ','Pere P'],list,extra:{pepperoni:G('10','15,5'),'šampinjonid':G('20','30','','','55')}})}));
   await p.goto(BASE+'dashboard.php?__pp_test_reset=1');await p.goto(BASE+'dashboard.php');await p.waitForTimeout(3000);
   if(vp.width<700)await p.click('[data-pp109-tab="active"]');
   const act='#ordersPage .ordercard.pp118-active .product-line:not(.pp1728-moved)',row=n=>p.locator(act,{hasText:n}).first();
@@ -1734,11 +1734,11 @@ await test('v20.31: a tap on a pizza name opens its recipe with the grams of tha
   await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
   assert(await row('Mafioso').evaluate(e=>e.classList.contains('pp1956-done'))&&!await visible(p,'#pp203100'),'without a recipe the tap must mark the pizza, as before');
   await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
-  list=[{n:'Mafioso pizza',p:'',f:1,r:[['Juust',G('90','180','100','200','260','280')],['Salaami',G('40','70','40','70','110')]],b:'300 °C',s:['Kaste','Juust'],a:[['Piim','<path d="M9 3h6"/>']]},{n:'Margherita',p:'',f:1,r:[['Juust',G('100','200')]],b:'',s:[],a:null},{n:'Peetri Pepperone',p:'',f:1,r:[['Juust',G('90')]],b:'',s:[],a:null},{n:'Tühi',p:'',f:0,r:[['Oliiv',G()]],b:'',s:[],a:null}];
+  list=[{n:'Mafioso pizza',p:'',f:1,r:[['Juust',G('90','180','100','200','260','280')],['Salaami',G('40','70','40','70','110')]],b:'300 °C',s:['Kaste','Juust'],a:[['Piim','<path d="M9 3h6"/>']]},{n:'Margherita',p:'',f:1,r:[['Juust',G('100','200')]],b:'',s:[],a:null},{n:'Peetri Pepperone',p:'',f:1,r:[['Juust',G('90','170')],['Sibul',G('20','35')]],b:'',s:[],a:null},{n:'Tühi',p:'',f:0,r:[['Oliiv',G()]],b:'',s:[],a:null}];
   await p.evaluate(()=>window.PP203100.load());
   await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
   let w=await p.evaluate(()=>{const b=document.querySelector('#pp203100'),q=s=>[...b.querySelectorAll(s)];return {on:!b.hidden,t:b.querySelector('h2').textContent,head:q('thead th').map(x=>x.textContent).join('|'),td:q('td').map(x=>x.textContent).join('|'),mods:q('.pp203100-mods span').map(x=>x.textContent).join('|'),al:q('.pp203100-al li').length,wide:document.documentElement.scrollWidth-innerWidth,x:b.querySelector('.pp203100-x').getBoundingClientRect()}});
-  assert(w.on&&w.t==='Mafioso pizza'&&w.head==='|Pere Õ'&&w.td==='260 g|110 g'&&w.mods==='⇄ JUUST Pehme mozzarella|+ Šampinjonid'&&w.al===1,'recipe of the ordered size: '+JSON.stringify(w));
+  assert(w.on&&w.t==='Mafioso pizza'&&w.head==='|Pere Õ'&&w.td==='260 g|110 g|55 g'&&w.mods==='⇄ JUUST Pehme mozzarella|+ Šampinjonid'&&w.al===1,'recipe of the ordered size: '+JSON.stringify(w));
   assert(w.wide<=0&&w.x.height>=48&&w.x.right<=vp.width,'window: '+JSON.stringify(w));
   assert(!await row('Mafioso').evaluate(e=>e.classList.contains('pp1956-done')),'opening a recipe must not mark the pizza');
   await p.click('#pp203100 .pp203100-x');assert(!await visible(p,'#pp203100'),'does not close');
@@ -1751,7 +1751,8 @@ await test('v20.31: a tap on a pizza name opens its recipe with the grams of tha
   if(vp.width<700)await p.click('[data-pp109-tab="new"]');
   await p.locator('#ordersPage .ordercard.pp118-new .pp177-name',{hasText:'Pepperone'}).first().click();await p.waitForTimeout(200);
   const m=await p.evaluate(()=>[...document.querySelectorAll('#pp203100 .pp203100-mods span')].map(x=>x.textContent).join('|')+' / '+document.querySelector('#pp203100 .pp203100-main').textContent);
-  assert(/^− sibul\|\+ 2x pepperoni\|\+ jalapeno \//.test(m)&&/Suuruse SÕ grammid puuduvad/.test(m),'signs of the changes, missing size said: '+m);
+  assert(/^− sibul\|\+ 2x pepperoni\|\+ jalapeno \//.test(m)&&/Juust170 gilma Sibul\+ 2x pepperoni31 g\+ jalapeno–/.test(m),'the order in the table: crossed out, extra × 2, unknown grams «–»: '+m);
+  assert(await p.evaluate(()=>document.querySelector('#pp203100 .pp203200-off s')?.textContent==='Sibul'&&document.querySelectorAll('#pp203100 .pp203200-plus').length===2),'rows of the order');
   await p.keyboard.press('Escape');
   await p.click('#menuBtn');await p.waitForTimeout(400);
   const nav=await p.evaluate(()=>[...document.querySelectorAll('#drawer nav .navitem')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim().replace(/\s*\d+$/,'')).join('|'));
@@ -1763,6 +1764,28 @@ await test('v20.31: a tap on a pizza name opens its recipe with the grams of tha
   await p.click('#pp203100 .pp203100-back');assert(await visible(p,'#pp203100 .pp203100-grid'),'back to all');
   await p.click('#pp203100 .pp203100-x');assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
+});
+await test('v20.32: grams of all pizzas in one table — copy from a similar pizza, only the changed cells are sent, 360 px without sideways scroll; allergens: a change takes the tick away',async()=>{
+ const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-grammid-v203200.css');const er=[];p.on('pageerror',e=>er.push(String(e)));
+ const rw=(n,v)=>'<div class="rw"><input type="text" class="nm32" value="'+n+'" readonly>'+[0,1,2,3,4,5].map(s=>'<input data-s="'+s+'" value="'+(v[s]||'')+'">').join('')+'</div>';
+ const pz=(id,n,full,r)=>'<fieldset class="pz32" data-id="'+id+'"'+(full?' data-full':'')+'><legend>'+n+'</legend><div class="top32"><label>Võta pitsalt<select data-vota32><option value="">vali…</option></select></label></div><div class="ingt"><div class="hd"><span>Koostisosa</span><span>VÕ</span><span>SÕ</span><span>VP</span><span>SP</span><span>Pere Õ</span><span>Pere P</span></div>'+r+'</div><button type="button" class="sec32" data-rida32>Lisa koostisosa</button></fieldset>';
+ await p.setContent('<meta charset="utf-8"><body class="os93"><main class="in"><form class="rc251-form g32" data-g32><input type="hidden" name="c"><label><input type="checkbox" data-puudu32></label>'
+  +pz('aaaaaaa1','Margherita',1,rw('Juust',['80','160'])+rw('Kaste',['60']))+pz('aaaaaaa2','Pepperoni',0,rw('Pepperoni',[])+rw('juust',['','150'])+rw('Kaste',[]))
+  +'<div class="save32"><button type="submit" class="btn30">Salvesta</button><span data-muut32></span></div></form>'
+  +'<form class="alf32"><p><button type="button" data-koik32 hidden>x</button><span data-koik32-say></span></p><ul><li><details open><summary><b>A</b><span data-on32>Piim</span></summary><div class="alg30"><label><input type="checkbox" checked><span>Piim</span></label><label><input type="checkbox"><span>Kala</span></label></div></details><label class="ok32"><input type="checkbox"></label></li><li class="q32"><label class="ok32"><input type="checkbox"></label></li></ul></form></main>');
+ for(const f of ['os-base-a-v19650','os-base-b-v19650','os-brand-v19250','os-fix-v19430','os-menuuleht-v203000','os-grammid-v203200'])await p.addStyleTag({url:BASE+'assets/'+f+'.css'});
+ await p.addScriptTag({url:BASE+'assets/os-grammid-v203200.js'});
+ await p.evaluate(()=>{window.SENT=null;document.querySelector('.g32').addEventListener('submit',e=>{if(!e.defaultPrevented)window.SENT=JSON.parse(e.target.elements.c.value);e.preventDefault();});});
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=360&&[...document.querySelectorAll('.g32 .rw input[data-s]')].every(i=>{const r=i.getBoundingClientRect();return r.right<=360&&r.height>=44&&r.width>=36})),'cells on the phone');
+ const s=p.locator('.pz32').nth(1).locator('select');await s.focus();
+ assert((await s.locator('option').allTextContents()).join('|')==='vali…|Margherita (2 ühist)','list to copy from');await s.selectOption({index:1});
+ await p.locator('.pz32').nth(1).locator('[data-rida32]').click();await p.keyboard.type('Tainas');await p.keyboard.press('Enter');await p.keyboard.type('250');
+ await p.click('.g32 .btn30');
+ assert(JSON.stringify(await p.evaluate(()=>window.SENT))===JSON.stringify([['aaaaaaa2','juust',0,'80'],['aaaaaaa2','Kaste',0,'60'],['aaaaaaa2','Tainas',0,'250']]),'sent: '+JSON.stringify(await p.evaluate(()=>window.SENT)));
+ await p.check('[data-puudu32]');assert(!await visible(p,'.pz32[data-full]')&&await visible(p,'.pz32:not([data-full])'),'only the empty ones');
+ await p.click('[data-koik32]');assert(await p.evaluate(()=>[...document.querySelectorAll('.ok32 input')].map(i=>i.checked).join())==='true,false','«Õige» only where there is no question');
+ await p.locator('.alg30 label').nth(1).click();assert(await p.evaluate(()=>document.querySelector('[data-on32]').textContent==='Piim, Kala'&&!document.querySelector('.ok32 input').checked),'a change takes the tick away');
+ assert(!er.length,er.join(' | '));await p.close({runBeforeUnload:false});
 });
 await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices the customer has, ×N, half slices, full pizza at 10+, rules when idle, nothing wider than the phone',async()=>{
  for(const vp of [{width:1180,height:700},{width:375,height:812}]){

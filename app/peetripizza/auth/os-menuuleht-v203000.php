@@ -11,6 +11,7 @@ declare(strict_types=1);
 require_once __DIR__.'/os-abi-v203000.php';
 require_once __DIR__.'/os-retsept-v203000.php';
 require_once __DIR__.'/os-aktsioon-v203000.php';
+foreach(['allergeenid','grammid','ost','kontroll'] as $f32)require_once __DIR__.'/os-'.$f32.'-v203200.php'; // v20.32
 
 function pp203000_e(mixed $v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function pp203000_n(int|float $v,int $dec=0): string {return number_format((float)$v,$dec,',',"\u{00a0}");}
@@ -33,8 +34,6 @@ function pp203000_bell(int $kb,?int $memo): string {
 function pp203000_a(string $name): string {
     return '<a class="tl30" href="?v=toode&amp;n='.pp203000_e(rawurlencode($name)).'">'.pp203000_e($name).'</a>';
 }
-/** The same name in recipes, on the site and in orders: lower case, without the word «pizza» at the end. */
-function pp203000_key(string $n): string {return (string)preg_replace('/\s+(?:pizza|pitsa)$/u','',pp19450_low($n));}
 
 /** [recipe id, recipe] of a product for these brands, or null. A recipe of the brand itself wins over a common one. */
 function pp203000_recipe(string $name,array $brands): ?array {
@@ -93,7 +92,8 @@ function pp203000_product(array $c): string {
             if($m)$li.='<li>'.($c['brandChip'])((int)$id).'<b>'.$e(($c['nameOf'])((int)$id)).'</b><span>'.$e(implode(', ',array_unique($m))).'</span></li>';}
         if($li!=='')$o.='<section class="panel wide ot30"><header><h2>'.pp1895_ico('alert').'Täna otsas</h2></header><ul>'.$li.'</ul></section>';
     }
-    if(!$known)return $o.'<section class="panel wide"><p class="empty">Viimase 30 päeva jooksul pole seda müüdud.</p></section>';
+    $hi=$rc||pp1922_pizzas([$name=>1],1)?pp203200_stars($name,$c['ids'],$c['nameOf'],$c['brandChip']):''; // v20.32 (41)
+    if(!$known)return $o.$hi.'<section class="panel wide"><p class="empty">Viimase 30 päeva jooksul pole seda müüdud.</p></section>';
     // ---- 30 days
     $o.='<section class="panel wide gr30" id="paevad30"><header><h2>'.pp1895_ico('chart').'Müük päevade kaupa</h2><p>Viimased 30 päeva, tükki</p></header>'.pp203000_bars($sum).'</section>';
     // ---- by pizzeria
@@ -101,7 +101,7 @@ function pp203000_product(array $c): string {
     $o.='<section class="panel wide pt30"><header><h2>'.pp1895_ico('shop').'Pitseeriate kaupa</h2><p>Tükki ja osa kõigist pitseeria pitsadest</p></header><ol>';
     foreach($pt as $id=>$q){$pz=(int)pp1861_sum((array)$c['pts'][$id]['days'],$from,$to)['p'];$is=(bool)pp1922_pizzas([$name=>1],1);
         $o.='<li>'.($c['brandChip'])((int)$id).'<a href="?v=koht&amp;id='.(int)$id.'">'.$e(($c['nameOf'])((int)$id)).'</a>'.pp1861_hbar($q*100/$mx).'<b>'.$e(pp203000_n($q)).' tk</b><span>'.($is&&$pz>0?(int)round($q*100/$pz).'%':'').'</span></li>';}
-    return $o.'</ol></section>';
+    return $o.'</ol></section>'.$hi;
 }
 /** Bars, one per day; weekends are not coloured differently, the value is in the tip and in the text for screen readers. */
 function pp203000_bars(array $sum): string {

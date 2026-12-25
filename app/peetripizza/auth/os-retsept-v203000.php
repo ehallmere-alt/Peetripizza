@@ -37,6 +37,8 @@ const PP203000_AL_RULES=[
  'seller'=>'/seller/u','sinep'=>'/sinep|burgeri kaste/u','seesam'=>'/seesam|tahini/u','sulfit'=>'/vein|balsamico/u','lupiin'=>'/lupiin/u',
 ];
 
+/** The same name in recipes, on the site and in orders: lower case, without the word «pizza» at the end. */
+function pp203000_key(string $n): string {return (string)preg_replace('/\s+(?:pizza|pitsa)$/u','',pp19450_low($n));}
 /** (15) Allergen keys the ingredients suggest, in the order of the list. A pizza stands on dough, so gluten is always asked. */
 function pp203000_al_suggest(array $rows): array {
     $o=[];$gf=false;
@@ -46,6 +48,8 @@ function pp203000_al_suggest(array $rows): array {
     if($rows&&!$gf)$o['gluteen']=true;
     return array_values(array_filter(array_keys(PP203000_AL),static fn($k)=>isset($o[$k])));
 }
+/** What the form ticks before a person has saved anything. v20.32: also the table of the website (auth/os-allergeenid-v203200.php). */
+function pp203000_al_start(array $r): array {return function_exists('pp203200_al_state')?pp203200_al_state($r)['on']:pp203000_al_suggest($r['rows']);}
 /** Stored fields of a recipe, cleaned: ['al'=>…,'alok'=>1] or [] (then nothing new is written and old confirmations stay valid). */
 function pp203000_al_fields(array $r): array {
     if(!is_array($r['al']??null))return [];
@@ -58,7 +62,7 @@ function pp203000_al_save(array $r,array $old,array $p): array {
     $al=[];foreach((array)($p['al']??[]) as $k)if(is_string($k)&&isset(PP203000_AL[$k]))$al[]=$k;
     $ok=!empty($p['alok']);
     if($ok&&!empty($old['alok'])){$new=array_diff(pp203000_al_suggest($r['rows']),pp203000_al_suggest($old['rows']),$al);if($new)$ok=false;}
-    if(!$ok&&!isset($old['al'])&&$al===pp203000_al_suggest($old['rows']))return $r; // only our own suggestion, not confirmed: nothing to keep
+    if(!$ok&&!isset($old['al'])&&$al===pp203000_al_start($old))return $r; // only our own suggestion, not confirmed: nothing to keep
     return $r+pp203000_al_fields(['al'=>$al,'alok'=>$ok]);
 }
 function pp203000_al_ico(string $k): string {return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'.PP203000_AL[$k][1].'</svg>';}
@@ -71,7 +75,7 @@ function pp203000_al_html(array $r): string {
 }
 /** Part of the edit form. */
 function pp203000_al_form(array $r): string {
-    $f=pp203000_al_fields($r);$sug=pp203000_al_suggest($r['rows']);$on=$f['al']??$sug;$ok=!empty($f['alok']);
+    $f=pp203000_al_fields($r);$on=$f['al']??pp203000_al_start($r);$ok=!empty($f['alok']);
     $o='<fieldset class="alf30" id="allergeenid"><legend>Allergeenid</legend><p class="hint">'.($ok?'Kinnitatud. ':'').'OS pakub koostisosade järgi, õige vastus on toote pakendil. Kuni sa pole kinnitanud, ei näita OS neid kusagil.</p><input type="hidden" name="al_form" value="1"><div class="alg30">';
     foreach(PP203000_AL as $k=>[$n])$o.='<label><input type="checkbox" name="al[]" value="'.$k.'"'.(in_array($k,$on,true)?' checked':'').'><span>'.pp203000_al_ico($k).$n.'</span></label>';
     return $o.'</div><label class="chk"><input type="checkbox" name="alok" value="1"'.($ok?' checked':'').'> Kontrollisin pakenditelt ja kinnitan</label></fieldset>';
