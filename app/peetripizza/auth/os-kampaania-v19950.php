@@ -229,11 +229,17 @@ function pp19950_page(array $c): string {
     if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.pp20600_stub('kampaania');
     foreach(['kaib','tulemas','labi'] as $s){$li='';
         foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=$s==='tulemas'?null:pp19950_result($x,$c['pts'],$today);
-            $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp19950_range($x['from'],$x['to'])).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').'</small></span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
+            $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp19950_range($x['from'],$x['to'])).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').pp202500_left($x,$s,$today).'</small></span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
         if($li!=='')$o.='<h3>'.$ST[$s].'</h3><ul class="ls95">'.$li.'</ul>';}
     return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=koduleht&amp;osa=menuu">Menüü ja hinnad</a>.</p></section>';
 }
 
+/** v20.25 (6): « · lõpeb 6 päeva pärast», « · algab homme». */
+function pp202500_left(array $x,string $state,string $today): string {
+    if($state==='labi')return '';$to=$state==='kaib'?$x['to']:$x['from'];
+    $n=(int)(new DateTimeImmutable($today.' 12:00'))->diff(new DateTimeImmutable($to.' 12:00'))->days;
+    return ' · '.($state==='kaib'?'lõpeb ':'algab ').($n===0?'täna':($n===1?'homme':$n.' päeva pärast'));
+}
 function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];
     $L=array_filter($K,static fn($r)=>$r['to']>=$today);if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;

@@ -1,0 +1,13 @@
+/* Peetri Pizza v20.25 — Robinsoni OS pack 15: last OS layer. */
+/* 4 Tainas on the computer: a pizzeria is one line */
+@media (min-width:1100px){
+ html body.os93.org67.v-tainas .dp96 .oh96 td{padding:0 10px;height:48px}
+ html body.os93.org67.v-tainas .dp96 .oh96 td b{display:inline-block;min-width:86px}
+ html body.os93.org67.v-tainas .dp96 .oh96 td small{display:inline-block;margin-left:12px;min-width:122px}
+ html body.os93.org67.v-tainas .dp96 .oh96 td .pz20{min-width:82px}
+ html body.os93.org67.v-tainas .dp96 .oh96 tbody th{font-size:15.5px}
+}
+/* 5 Pizzeria page on the phone: whole pizza names */
+@media (max-width:640px){
+ html body.os93.org67.v-koht .pop21l li .nm21{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+}
