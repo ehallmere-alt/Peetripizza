@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 20.34.0 file checksum map; do not include this file itself. */
+/** Auto-generated 20.36.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => 'a38f513dd1fc2366d49a8f3cc66761656113ae53e0e956517a19abc9be8d5104',
-    'CHANGELOG.md' => '0efaadc1bd398445967d2b5272f3af4a3034b9bf135750e5885ae53646947cf9',
+    'CHANGELOG.md' => 'ac0e92ebe82e5790b08c7f885d2602e048af3408e6604817a86303dbf16a91e5',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -226,6 +226,10 @@ return [
     'assets/juhend-v19140.css' => 'f16c80b98670f329fb677790c8bbaad5d3ec760720dde8895fb0d19e586eae3a',
     'assets/juhend-v19820.css' => '971106c785cb6146d70cc89936c7593c3382575e8a236b2c7fd4395cdf1ff67f',
     'assets/juhend-v20170.css' => '33542ef4c41bf20091ef18d2bf15cf12e7db36fee68875b76efcbde6cd6f0699',
+    'assets/kitchen-all-a-v20350.css' => 'c840ec403644f889486efb524f2d769687ae356b4fe7b0fe7f26c0feb83b9035',
+    'assets/kitchen-all-b-v20350.css' => '27237df2d5f1cafb323d425cbe8bc6daeaf303b0d8b2ef2612269a354d565ada',
+    'assets/kitchen-all-c-v20350.css' => 'e4a44b58044dcbb7d6611f9cde54d4d78395ef9b4842328aa6fbe4139ae29882',
+    'assets/kitchen-all-js-v20350.js' => '3e9a57547bba3dbfdaaa9aee84066a68f86f5c09585863ba7453443febf1e71a',
     'assets/kitchen-design-switch-v1799.js' => '01d5305dbbdf49c9612439981fb0353d1331bc02c245b8ae82cc1bc43aac4e7c',
     'assets/kitchen-design-two-v1799.css' => '7ce6fb29bacecbeb444f4bf34141fe99029d6958e08ef872bedd42aece707dc9',
     'assets/kitchen-msg-v1881.css' => 'f81951465385889a1d06e487b2c1f62f0f2ec4d4823d2beb945772566185406b',
@@ -1026,6 +1030,8 @@ return [
     'auth/bootstrap.php' => '782485cab01c315a2419881c42aa6de38738978a11543edf7f3410efdd7bb0fc',
     'auth/dough-real-v201200.php' => '1df0fa53afd8e291211986af699d67c1d6f543d3d61dd68dd217f4a9fbbd7186',
     'auth/google-v19960.php' => 'c30a8f92c05bf7285d6e67fb3c5e5a718de97af532afde1bf3914e4d0e39984e',
+    'auth/kitchen-bundle-andmed-v20350.php' => '7a70c706ab2e6692af373268122150c003fdce9a331b09991e5ea9990a0f06a0',
+    'auth/kitchen-bundle-v20350.php' => '3815d1d820ff83931942a94086fb13d78cddcb9d362df06ecf1938b81fea9849',
     'auth/login-log-v1990.php' => '235ed7cdced0f310c1b47d1f6ecd68d5dd29e90c7fc4af6ead9af5e9dc0be69c',
     'auth/notify-v1875.php' => '26fec53dfbc5c0ec49444980ffd4d47eac9ddd093e490c9aff8e0c0aa4acf24f',
     'auth/official-v1843.php' => 'db4ab5232771769e96e124f6c49050cd98200351d7ef27a6b2c7d8a3174680be',
@@ -1132,7 +1138,7 @@ return [
     'auth/stop-v19320.php' => '26e3ff8b964cc1d5f2c200c5c47de4e7752ce4ecb200442803c0c9705fc8e35b',
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => '6fade6c8417320b8c17450a6c0f34e4c1858969b23d726eca23f8a718eb3fe3f',
+    'dashboard.php' => 'a228e32f4b20083c9bf89bb1ab04802e61689e3ce1c5bb87c850f16be28cf3ec',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => 'b9e088d2bc3ca841c0f8bfc016670ce6fb34d023b47d83b0dc3fca06867d549d',
     'health-v1795.php' => '3a89d3c50c5b2609906a80e25d706c0780d29421e6db4ab2eb7ba9e4073eafa0',
