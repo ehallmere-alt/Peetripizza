@@ -9,6 +9,12 @@ Owner 25.12 picked 97 and 98 from «36 идей, пункты 79–114» and ask
 - Files: up to 80 MB a video (H.264), 8 MB a picture, 500 MB together, kept in `private_data/ekraanid-v203800/`, deleted with the last kava that uses them.
 - Ready for the ads of «Reklaam» (`auth/os-reklaam-v203700.php`) when that part is installed.
 - New: `tv.php`, `ekraan-sw-v203800.js`, `auth/os-ekraanid-v203800.php`, `assets/ekraan-v203800.css/.js`, `assets/ekraan-failid-v203800.css/.js`, `assets/os-ekraanid-v203800.css/.js`. Data: `private_data/os-ekraanid-v203800.json`, `os-ekraanid-seis-v203800.json`. Test: `tests/api/v203800.py`, browser «v20.38».
+## 20.37.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
+Owner 25.12, item 50. Only the page behind the SMS link (`t.php`); kitchen and Robinsoni OS look the same; nothing new is written to the site.
+- Green (Pappa red) page: order number, what is happening, the time in large digits, four steps Kinnitatud → Valmistamisel → Valmis → Käes.
+- New: name and address of the pizzeria, «Näita teed» (Google Maps) and «Helista». They are saved with the link when the SMS is made (`pp203500_place()`), the page itself asks the site nothing. Not known = the block is not shown.
+- Still no name, phone or address of the customer. A link made before this version works without the block.
+- Test: `tests/api/v19290.py`.
 
 ## 20.36.0 — 2026-12-25 (кухня загружается быстрее: пока только на планшете, который это включил)
 Owner 25.12 picked 77 from «Ещё 36 идей», with a check on one tablet first. The look, the order of the layers and the scripts are not changed.
