@@ -81,7 +81,12 @@ check('(6) 24.12: five days until 7.1, dough days marked, nothing in November',j
 check('no style attribute in the new code',' style=' not in open(WEB+'/auth/os-otsus-v201000.php').read())
 json.dump({D(1):{'i':{'jahutatud_tainas':129,'kylmutatud':4,'gluteenivaba30':1},'n':1,'t':'13:20'}},open(PD+'/dough-site-days-47.json','w'))
 c,h=page('');req(o,'os/',{'csrf':csrf(h),'action':'fr-seed'})
+# v20.18: the period before counts only up to this time of day; a day without hours counts whole, so the numbers do not depend on the clock
+AD={f:open(f).read() for f in glob.glob(PD+'/analytics-days-*.json')}
+for f,x in AD.items():
+    j=json.loads(x);j['days'][D(7)].pop('h',None);open(f,'w').write(json.dumps(j))
 c,h=page('?v=tooted&p=7');P=h[h.find('id="partner320"'):];P=P[:P.find('</section>')];N=P[P.find('<b>Nõo'):P.find('<b>Pepsi')]
+for f,x in AD.items():open(f,'w').write(x)
 check('Partneritele: three real logos',c==200 and not bad(h) and bal(h) and all('partner-%s-v201000.png'%x in P for x in('noo','pepsi','balbiino')),P[:600])
 check('Partneritele: whole pizzas and toppings apart, share, ▲',all(x in N for x in('<b class="q">350 tk</b>','<b>280</b> toodet','<b>70</b> lisandit','<i>lisand</i>','<small>80%</small>','<small>20%</small>','▲ 4%')),N)
 check('Partneritele: one drink under two names = one row','Coca Cola või Pepsi</span>' in P and ' or ' not in P and P.count('Coca Cola')==1 and '<b>42</b>' in P,P)

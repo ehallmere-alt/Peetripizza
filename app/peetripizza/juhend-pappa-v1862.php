@@ -4,7 +4,7 @@ declare(strict_types=1);
    Pappa menu (pappapizza.ee: Margherita, Pepperoni, Quattro Stagioni, Mexicana, Fitlap Pizza kanaga) instead of Peetri ones.
    Fixed strings only, no input. 'rows' = card line per example (name, extra), 'ex' = explanation per language,
    'swap' = brand words in every text of the sheet (v19.14: the official panel is not called "Peetri" there;
-   v20.17: the kitchen of a Pappa point has red buttons and a red frame on a new order, brand-pappa-v20160.css). */
+   v20.20: the kitchen of a Pappa point has red buttons and a red frame on a new order, brand-pappa-v20160.css). */
 return [
   'rows'=>[
     2=>['Quattro Stagioni','<span class="minus">− šampinjonid</span>'],

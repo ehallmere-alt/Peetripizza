@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.17.0 — 2026-12-25 (Köögi juhend и «Kui midagi ei tööta» по сегодняшней кухне)
+## 20.20.0 — 2026-12-25 (Köögi juhend и «Kui midagi ei tööta» по сегодняшней кухне)
 
 Владелец 24.12: «Обновим koogijuhend и что делать если что-то сломалось». Главный экран кухни не изменён, на сайт ничего не уходит. Peetri и Pappa, эстонский, русский, английский.
 
@@ -8,9 +8,19 @@
 - Тесто: заказано только после «✓ Saadetud», напоминание в 14:00, в истории настоящие заказы. Boonused: настоящие названия кнопок.
 - «Kui midagi ei tööta»: восемь карточек вместо пяти, по словам, которые кухня на самом деле показывает. Раньше страница говорила о «Võta vastu», «Testi heli» и ↻, которых на экране нет, а при «Sessioon aegus» советовала ждать, хотя уже нужен пароль.
 - Pappa: страница помощи красная, со своим логотипом и без «панели Peetri», ссылка со входа Pappa помнит бренд.
-- Вместе с 20.16 (ставить после неё): «Ühendus katkes» (подожди 10 секунд, потом жми) и красные кнопки и рамка нового заказа у Pappa.
+- Вместе с 20.19 (ставить после неё): «Ühendus katkes» (подожди 10 секунд, потом жми) и красные кнопки и рамка нового заказа у Pappa.
 - Телефон: тексты памятки больше не вылезают из рамки. Печать: памятка два листа A4 крупнее, помощь один лист.
 - Новое: `assets/juhend-v20170.css`, `assets/abi-v20170.css`.
+
+## 20.18.0 — 2026-12-25 (Robinsoni OS: пакет 13 — честное сравнение, напоминание про тесто)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Aruanne, Tooted: ▲▼ of 7 / 30 päeva and See kuu compare with the period before up to the same time of day. Before, a day that had just begun was compared with a whole one (every morning looked like «−20%»).
+- Tainas: «Meenuta köögile» makes a kitchen task for pizzerias that have not ordered, on E/K/R before 15:05.
+- Aruanne → Veel aruandeid: the main number also on Pitsad pitseeriate kaupa, Frantsiisitasu, Käive kuude kaupa, Boonused, Kuidas makstakse.
+- Retseptid: «Pildista neid» shows four, the rest under a tap.
+- Seaded → Andmed on the phone: one line per kind of data, details on a tap.
+- Tainas on the computer: «Kes kui palju tellis» in two columns, no empty half.
+- New: `auth/os-vordlus-v201800.php`, `assets/os-vordlus-v201800.css` (last OS layer). Test: `tests/api/v201800.py`.
 
 ## 20.15.0 — 2026-12-24 (Robinsoni OS: пакет 12 — показ партнёру слайдами, порядок в Frantsiis)
 Owner 24.12 «Го дальше». Robinsoni OS only; the kitchen is not changed; nothing is sent.

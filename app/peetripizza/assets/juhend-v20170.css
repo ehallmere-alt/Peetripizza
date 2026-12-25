@@ -1,4 +1,4 @@
-/* Peetri Pizza v20.17 — Köögi juhend follows the kitchen of 20.14 (owner 24.12 «Обновим koogijuhend»).
+/* Peetri Pizza v20.20 — Köögi juhend follows the kitchen of 20.14 (owner 24.12 «Обновим koogijuhend»).
    Sample cards: frame colours as on the board (green new, blue in work, yellow ready), time first and «valmis 19:45» under it. */
 .oc.pp20170-work{border:3px solid #2f6fdb}
 .oc.pp20170-ready{border:3px solid #e0a800;background:#fffdf2}
@@ -21,7 +21,7 @@
 @media print{.oc.pp20170-work,.oc.pp20170-ready{border-width:2px}html body .oc .btn{font-size:12px}}
 /* the two printed pages had a third of the paper empty and 9–10 px words: same layout, bigger */
 @media print{html body .wrap{zoom:1.14}}
-/* Pappa: the frame of a new order is red, as on the board since 20.16 (brand-pappa-v20160.css), and the text says so */
+/* Pappa: the frame of a new order is red, as on the board since 20.19 (brand-pappa-v20160.css), and the text says so */
 body.pp18490-pappa .oc.new{border-color:#c8102e}
 .oc .timer{flex:0 0 auto}.oc .timer small,.oc .num{white-space:nowrap}
 @media print{html body .oc .row{gap:4px}html body .oc .timer{padding:3px 6px}html body .oc .timer strong{font-size:14px}html body .oc .timer small{font-size:8px}html body .oc .num{font-size:10px}}

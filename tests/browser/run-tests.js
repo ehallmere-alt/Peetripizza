@@ -1975,7 +1975,7 @@ await test('v19.82: check before the show — whole-grain chip not cut, Ooteaeg 
  const j=await q.evaluate(()=>({docW:document.documentElement.scrollWidth,cols:getComputedStyle(document.querySelector('.pp1847-chiplist')).gridTemplateColumns.split(' ').length,
   txt:document.body.innerText,dot:!!document.querySelector('.pp19820-dot')}));
  assert(j.docW<=390&&j.cols===2,'juhend on the phone: '+j.docW+' px, '+j.cols+' columns');
- // 20.17: the words stay inside their box
+ // 20.20: the words stay inside their box
  const out=await q.evaluate(()=>[...document.querySelectorAll('.box .legend dd,.box .legend dt')].filter(e=>e.getBoundingClientRect().right>e.closest('.box').getBoundingClientRect().right).length);
  assert(out===0,'juhend on the phone: '+out+' texts stick out of the box');
  assert(j.dot&&!/OFFLINE|VAHETUS|Wolt · kuller/.test(j.txt),'juhend still tells about OFFLINE / VAHETUS / Wolt line');
