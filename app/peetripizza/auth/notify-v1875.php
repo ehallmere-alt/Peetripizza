@@ -249,6 +249,20 @@ function pp1929_ready_at(array $o,?int $wait): ?int {
 function pp1929_len(string $t): int {$t=pp1875_gsm($t);return function_exists('mb_strlen')?mb_strlen($t,'UTF-8'):strlen($t);}
 function pp1929_segments(string $t): int {$n=pp1929_len($t);return $n<=160?1:(int)ceil($n/153);}
 
+/** v20.37: public name, address and phone of the pizzeria for the page behind the link. Never stops the SMS: what is not known is ''. */
+function pp203500_place(int $loc): array {
+    $o=['name'=>'','address'=>'','phone'=>''];
+    try{
+        require_once __DIR__.'/bootstrap.php';require_once __DIR__.'/pizzeria-list-v1815.php';require_once __DIR__.'/owner-video-v1883.php';
+        foreach(array_merge(pp1815_locations(),pp_locations()) as $l)if((int)$l['id']===$loc)$o['name']=mb_substr(trim((string)$l['name']),0,80);
+        $n=pp1847_overrides()['names'][$loc]??'';if(is_string($n)&&$n!=='')$o['name']=mb_substr($n,0,80);
+    }catch(Throwable $e){}
+    try{
+        $c=pp1883_site_contacts()[(string)$loc]??[];$o['address']=pp1883_address((string)($c['address']??''));$o['phone']=pp1883_phone((string)($c['phone']??''));
+    }catch(Throwable $e){}
+    return $o;
+}
+
 /** Short link (12 letters, ~71 bits) into the same store as the old share links (api/tracking-store.php). null = not made. */
 function pp1929_make_link(int $loc,string $liveId,string $num,?int $readyAt,string $siteUrl): ?string {
     if(!preg_match('/^live-[a-f0-9]{24}$/D',$liveId))return null;
@@ -258,12 +272,12 @@ function pp1929_make_link(int $loc,string $liveId,string $num,?int $readyAt,stri
         $b=random_bytes(24);for($i=0;$i<24&&strlen($raw)<12;$i++){$v=ord($b[$i]);if($v<strlen($abc)*4)$raw.=$abc[$v%strlen($abc)];}
         while(strlen($raw)<12)$raw.=$abc[random_int(0,strlen($abc)-1)];
         $token=$loc.'.'.$raw;$hash=hash('sha256',$token);$now=time();
-        $brand=pp1875_brand_name($loc)==='Pappa Pizza'?'pappa':'peetri';
-        pp155_locked($loc,'tracking-links',true,static function(array &$data)use($hash,$liveId,$now,$num,$readyAt,$brand):void{
+        $brand=pp1875_brand_name($loc)==='Pappa Pizza'?'pappa':'peetri';$place=pp203500_place($loc); // before the lock: it may ask the site
+        pp155_locked($loc,'tracking-links',true,static function(array &$data)use($hash,$liveId,$now,$num,$readyAt,$brand,$place):void{
             $all=is_array($data['links']??null)?$data['links']:[];
             $all=array_filter($all,static fn($v)=>is_array($v)&&(int)($v['expires']??0)>$now);
             if(count($all)>=900)throw new RuntimeException('too_many_links');
-            $all[$hash]=['order_id'=>$liveId,'expires'=>$now+86400,'created'=>$now,'n'=>$num,'b'=>$brand,'at'=>$readyAt,'sms'=>true];
+            $all[$hash]=['order_id'=>$liveId,'expires'=>$now+86400,'created'=>$now,'n'=>$num,'b'=>$brand,'at'=>$readyAt,'sms'=>true,'p'=>$place];
             $data=['links'=>$all];
         });
         return $siteUrl.'/t.php?t='.$token;

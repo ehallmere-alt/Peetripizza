@@ -1,19 +1,27 @@
-/* Peetri Pizza v19.29 — customer status page (t.php). Peetri green, Pappa red. No animation. */
-:root{color-scheme:light;--c:#00824a;--soft:#e6f4ec;font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#17251d;background:#f4f6f4}
-body.b-pappa{--c:#c8102e;--soft:#fbe9ec}
-*{box-sizing:border-box}body{margin:0}
-.t29{max-width:460px;margin:0 auto;padding:22px 16px 30px}
-.t29 header{display:flex;align-items:center;gap:12px;margin:0 0 18px}
-.t29 header img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff}
-.t29 header strong{font-size:20px;letter-spacing:-.01em}
-.card{background:#fff;border:1px solid #e1e6e2;border-radius:18px;padding:24px 22px}
-.num{margin:0;color:#5d6b62;font-size:15px;font-weight:700;min-height:1.45em}
-.card h1{margin:6px 0 6px;font-size:32px;line-height:1.15;letter-spacing:-.02em}
-.sub{margin:0;color:#3c4a41;font-size:17px;min-height:1.45em}
-.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.steps li{padding:10px 4px 0;border-top:5px solid #e3e8e4;color:#8a958e;font-size:13px;font-weight:700;text-align:center}
-.card[data-state=cooking] .steps li:nth-child(-n+2),.card[data-state=done] .steps li,.card[data-state=handed] .steps li{border-color:var(--c);color:#17251d}
-.card[data-state=done]{background:var(--soft);border-color:var(--c)}
-.card[data-state=done] h1{color:var(--c)}
-.card[data-state=gone] .steps,.card[data-state=load] .steps{visibility:hidden}
-.foot{margin:12px 2px 0;color:#7a857e;font-size:13px;text-align:center;min-height:1.2em}
+/* Peetri Pizza v20.35 (page from v19.29) — customer status page (t.php), the look of the new ordering site. Peetri green, Pappa red. No animation. */
+:root{color-scheme:light;font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#17251d;background:#fff}
+body{--c:#00824a;--dim:#4da880;--pale:#d5eadf;--dark:#17251d;margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:break-word}
+body.b-pappa{--c:#c8102e;--dim:#d95c70;--pale:#fbdfe3}
+*{box-sizing:border-box}[hidden]{display:none!important}
+.t29{width:100%;flex:1;display:flex;flex-direction:column}
+.t29>*{width:100%;padding-left:max(20px,calc(50% - 300px));padding-right:max(20px,calc(50% - 300px))}
+.t29 header{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:6px;background:var(--c);color:#fff}
+.t29 header img{width:56px;height:56px;object-fit:contain}.b-pappa header img{padding:4px;border-radius:14px;background:#fff}
+.t29 header strong{font-size:19px}
+.card{background:var(--c);color:#fff;padding-top:22px;padding-bottom:34px}
+.num{margin:0;font-size:17px;min-height:1.45em}
+.card h1{margin:4px 0 8px;font-size:clamp(34px,9.4vw,52px);line-height:1.06;letter-spacing:-.025em;font-weight:800}
+.sub{margin:0;font-size:19px;min-height:2.9em}.sub b{font-size:1.6em;line-height:1.2;font-weight:800;white-space:nowrap}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.steps li{position:relative;padding-top:40px;color:var(--pale);font-size:14px;font-weight:500;line-height:1.25;text-align:center}
+.steps li::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:4px;background:var(--dim)}.steps li:first-child::before{display:none}
+.steps li::after{content:"";position:absolute;z-index:1;top:0;left:50%;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--dim)}
+.steps .ok,.steps .now{color:#fff;font-weight:700}.steps .ok::before,.steps .now::before{background:#ffc629}
+.steps .ok::after{content:"✓";background:#ffc629;color:#17251d;font:800 19px/32px system-ui,sans-serif}.steps .now::after{background:#fff;box-shadow:0 0 0 5px #ffc629}
+.card[data-state=gone] .steps,.card[data-state=load] .steps{display:none}
+.koht{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:20px}
+.koht p{margin:0}.koht b{display:block;font-size:21px;line-height:1.25}.koht span{color:#4b5b52}
+.nupud{display:flex;gap:10px;flex:1 1 250px;justify-content:flex-end}.nupud a{flex:1;max-width:220px;min-height:52px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:14px;border:2px solid var(--c);color:var(--c);font-weight:700;text-decoration:none}
+.nupud .tee{background:var(--c);color:#fff}.nupud a:focus-visible{outline:3px solid #ffc629;outline-offset:2px}
+.foot{margin:0;padding-top:8px;padding-bottom:26px;color:#5d6b62;font-size:14px;min-height:1.2em}
+@media(max-width:350px){.steps li{font-size:12px}.steps{margin-left:-8px;margin-right:-8px}}

@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.37.0 — 2026-12-25 (Robinsoni OS: реклама прямо в OS — картинки, плакат, видео, план и праздники)
+## 20.39.0 — 2026-12-25 (Robinsoni OS: реклама прямо в OS — картинки, плакат, видео, план и праздники)
 Owner 25.12 picked 85–89 of the pack «Реклама», after the demo. Kampaaniad → Reklaam: «Tee ise», «Plaan», «Pühad». Kitchen code is not changed; nothing is posted and nothing goes to the sites.
 - (85) Tee ise: 1–5 pizzas of the brand (all 107 with a cut-out photo), headline, price, text, colour; post 4:5, story, A3 poster as PDF with a QR code and the screen of a pizzeria (16:9 and upright) are drawn at once. Also filled in from a campaign.
 - (86) The same as a 13 s video for the phone or for a screen, with our own music. The older «Pakkumiste video» with many pizzerias stays.
@@ -8,7 +8,14 @@ Owner 25.12 picked 85–89 of the pack «Реклама», after the demo. Kampa
 - (88) Text for the post in Estonian, Russian and English, each short, playful or formal, with price, dates and address. The owner's own words are only in the Estonian one, and the page says so.
 - (89) Pühad: Sõbrapäev, Lihavõtted, Jaanipäev, Halloween, Jõulud for both brands, the next one first.
 - The old picture buttons of a campaign (1:1 and 9:16) are gone, the new pictures stand in their place.
-- New: `auth/os-reklaam-v203700.php`, `assets/reklaam-v203700.js` (drawing, also for the screens of the pizzerias), `assets/os-reklaam-v203700.js/.css`, `assets/reklaam-v203700/` (107 photos, fonts Erica One and Poppins under OFL, music; 5.7 MB). Data: `private_data/os-reklaam-v203700.json`. Test: `tests/api/v203700.py`, browser «v20.37».
+- New: `auth/os-reklaam-v203700.php`, `assets/reklaam-v203700.js` (drawing, also for the screens of the pizzerias), `assets/os-reklaam-v203700.js/.css`, `assets/reklaam-v203700/` (107 photos, fonts Erica One and Poppins under OFL, music; 5.7 MB). Data: `private_data/os-reklaam-v203700.json`. Test: `tests/api/v203700.py`, browser «v20.37». Files carry 20.37.0 in their names, released as 20.39.0.
+
+## 20.37.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
+Owner 25.12, item 50. Only the page behind the SMS link (`t.php`); kitchen and Robinsoni OS look the same; nothing new is written to the site.
+- Green (Pappa red) page: order number, what is happening, the time in large digits, four steps Kinnitatud → Valmistamisel → Valmis → Käes.
+- New: name and address of the pizzeria, «Näita teed» (Google Maps) and «Helista». They are saved with the link when the SMS is made (`pp203500_place()`), the page itself asks the site nothing. Not known = the block is not shown.
+- Still no name, phone or address of the customer. A link made before this version works without the block.
+- Test: `tests/api/v19290.py`.
 
 ## 20.36.0 — 2026-12-25 (кухня загружается быстрее: пока только на планшете, который это включил)
 Owner 25.12 picked 77 from «Ещё 36 идей», with a check on one tablet first. The look, the order of the layers and the scripts are not changed.
