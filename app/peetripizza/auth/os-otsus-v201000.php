@@ -22,7 +22,7 @@ function pp201000_screen(array $c): string {
     $day=$now->format('Y-m-d');$next=$now->modify('+1 day')->format('Y-m-d');$b0=$now->modify('-7 days')->format('Y-m-d');$b1=$now->modify('-6 days')->format('Y-m-d');
     $T=pp1861_empty();$B=pp1861_empty();$R=[];
     foreach($c['ids'] as $id){$t=pp1861_sum($c['pts'][$id]['days'],$day,$next);$T=pp1861_merge($T,$t);$B=pp1861_merge($B,pp1861_sum($c['pts'][$id]['days'],$b0,$b1));if($t['n']>0)$R[$id]=$raha?$t['m']:$t['n'];}
-    arsort($R);$h=(int)$now->format('G');$mx=$R?max(1,max($R)):1;$Z=pp1922_pizzas($T['z'],5);
+    arsort($R);$h=(int)$now->format('G');$mx=$R?max(1,max($R)):1;$Z=$T['n']>0?pp1922_pizzas($T['z'],5):[];
     $o='<section class="ek10'.($raha?'':' ilma10').'"><header><img src="../assets/os-icon-192-v1894.png" alt="" width="56" height="56"><h2>Robinsoni Restoranid</h2><p>'.$e(ucfirst(PP1861_WD_LONG[(int)$now->format('N')]).' '.$now->format('j.n.Y')).'<b>'.$now->format('H:i').'</b></p></header>';
     $o.='<div class="nr10">';
     if($raha)$o.='<div><span>Käive täna</span><b>'.$e(pp1881_eur0($T['m'])).'</b></div>';
