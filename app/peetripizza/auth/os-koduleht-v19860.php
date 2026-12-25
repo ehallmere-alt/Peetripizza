@@ -126,14 +126,15 @@ function pp19860_page(array $c): string {
     foreach($ids as $id){
         $sw=pp1843_switches($id);$r=$rows[(string)$id]??null;$rm=pp1970_get($id);
         $closeUntil=is_array($rm['close']??null)&&(int)($rm['close']['until']??0)>$now?(int)$rm['close']['until']:0;
-        $closed=$r?!empty($r['closed']):false;$cnt[$r===null?'q':($closed?'closed':'open')]++; // v20.1: unknown is not «lahti»
+        $closed=$r?!empty($r['closed']):false;$c29=$r&&!$closed?pp202900_state($id,$r,$rowAt,pp1847_point($id),(new DateTimeImmutable('@'.$now))->setTimezone($tz)):null;$shut=$c29&&$c29['k']==='c'; // v20.29: outside the opening hours
+        $cnt[$r===null?'q':($closed||$shut?'closed':'open')]++; // v20.1: unknown is not «lahti»
         $wl=pp1847_json(pp1847_dir().'/wait-'.$id.'.json');$wait=is_array($wl)&&isset($wl['minutes'])?(int)$wl['minutes']:($r['wait']??null);
         $siteWait=$r['wait']??null;
         $miss=function_exists('pp19580_point')?count(pp19580_point($id,$since,$now)['today']):0;
         [$sk,$st]=pp19860_sender($id,$sw,$now);
         $chk=pp19860_checks($id,$rm,$r,$rowAt,$now);
         $list='<li class="r86'.($closed?' kinni86':'').'"><a class="n86" href="?v=kohad&amp;open='.$id.'#k'.$id.'">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></a>';
-        $list.='<span class="st86">'.($r===null?'<b class="q86">seis teadmata</b>':($closed?'<b class="k86">KINNI'.($closeUntil?' kuni '.$e($hm($closeUntil)):'').'</b>':'<b class="l86">Lahti</b>')).'</span>';
+        $list.='<span class="st86">'.($r===null?'<b class="q86">seis teadmata</b>':($closed?'<b class="k86">KINNI'.($closeUntil?' kuni '.$e($hm($closeUntil)):'').'</b>':($shut?'<b class="q86">'.$e($c29['t']).'</b>':'<b class="l86">Lahti</b>'))).'</span>';
         $list.='<span class="wt86" title="Ooteaeg kodulehel">'.($siteWait!==null?(int)$siteWait.' min':'').($wait!==null&&$siteWait!==null&&(int)$wait!==(int)$siteWait?'<small>köögis '.(int)$wait.'</small>':'').'</span>';
         $list.='<span class="ot86'.($miss?' has86':'').'">'.($miss?$miss.' otsas':($r===null?'':'kõik müügil')).'</span>';
         $list.='<span class="sd86 '.$sk.'86">'.$e($st).'</span>';

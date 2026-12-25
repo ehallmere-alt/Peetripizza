@@ -47,7 +47,7 @@ json.dump({'o':{'a1':{'x':1,'d':d1,'at':0,'n':'261214-2','m':1209,'w':'k','r':'J
 c,html=req(o,'os/?v=punktid')
 row=html.split('class="point r02')[1].split('</article>')[0] if 'class="point r02' in html else ''
 check('Täna opens',c==200 and 'Fatal' not in html and 'Warning' not in html,html[:300])
-check('row: working = green dot, no «Töötab» text',row.startswith(' ok') and 'class="ok13"' in row and 'Töötab ·' not in row and 'class="state"' not in row,row[:400])
+check('row: open = green line «Lahti» (20.29), no «Töötab» text',row.startswith(' ok') and 'class="op29 o29-o"' in row and '>Lahti' in row and 'Töötab ·' not in row and 'class="state"' not in row,row[:400])
 bars=re.findall(r'<svg class="bars13 peetri"[^>]*>(.*?)</svg>',row)
 check('row: 7 bars, today marked',len(bars)==1 and bars[0].count('<rect')==7 and bars[0].count('class="t"')==1,bars)
 check('row: no «toodet otsas», no tablet chip',' otsas' not in row and 'tahvlit' not in row,row[-400:])

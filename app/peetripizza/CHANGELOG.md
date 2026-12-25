@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.33.0 — 2026-12-25 (Robinsoni OS: видно, открыта ли пиццерия на самом деле)
+Owner 25.12 «Надо чтобы было видно реально открыта ли точка». Before, the green dot and «27/27 töötab» only said that OS can read the orders; a pizzeria with «Kodulehel kinni» had a green dot too. Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Täna: under every name one line: «Lahti kuni 22:00» (green), «Kinni · avab 11:00», «Kodulehel kinni» (red), «Tellimusi veel pole» / «Püha, tellimusi veel pole» / «Köögist infot pole» / «Seis teadmata» (amber ring). Above the list the sum: open, closed, not certain.
+- Green only when the site takes orders inside its opening hours and the pizzeria has an order today or a kitchen device that is on. The site's hours do not know public holidays.
+- Header, Pitseeriad (tile and rows), the page of one pizzeria and Koduleht use the same rule.
+- The public list of the sites is not asked again for a minute after it did not answer (was: on every page).
+- New: `auth/os-lahti-v202900.php`, `assets/os-lahti-v202900.css`. Test: `tests/api/v202900.py`.
+- Written as 20.29.0, released after 20.32.0.
+
 ## 20.32.0 — 2026-12-25 (аллергены и граммы одной страницей, закупка, оценки по пиццам, проверка выключателей)
 Owner 25.12 «Все»: items 37–42. The order card of the kitchen looks the same; nothing is written to the sites.
 - 37 Allergeenid (`?v=allergeenid`): filled from the table of the website (allergeenid.pdf, 24.08.2026, 27 pizzas) and from the ingredients. Where they differ the row asks. Shown nowhere until the owner ticks «Õige».

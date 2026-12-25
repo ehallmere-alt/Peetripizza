@@ -39,7 +39,7 @@ for v,n in names.items():
     c,h=req(o,'os/?v='+v)
     check('%s: one-line header named «%s», css linked'%(v,n),c==200 and not bad(h) and 'class="h58"' in h and '<h1>%s</h1>'%n in h and 'os-head-v19590.css' in h and 'hd59' in h,(c,h[:300]))
 c,h=req(o,'os/?v=punktid')
-check('(3) 1 of 2 pizzerias working, amber dot','data-st="1/2 töötab"' in h and 'bad58' in h,re.findall(r'<b class="os94-live[^>]*>',h))
+check('(3) 1 of 2 pizzerias open, amber dot','data-st="1/2 lahti"' in h and 'bad58' in h,re.findall(r'<b class="os94-live[^>]*>',h))
 check('(5) € today = 900 € (both pizzerias)',re.search(r'id="h58-eur"[^>]*><b>900 €</b><small>täna</small>',h),re.findall(r'id="h58-eur".{0,80}',h))
 check('(4) bell: 1 Meelespea note, opens it',re.search(r'id="h58-bell"><summary[^>]*aria-label="Teated: 1".*?href="\?v=punktid#meelespea"',h),re.findall(r'id="h58-bell".{0,90}',h))
 check('(2) lock is an icon, still logs out','aria-label="Lukusta"' in h and 'value="owner-logout"' in h and '>Lukusta</button>' not in h)
@@ -53,7 +53,7 @@ check('(6) Frantsiis: one line, no long text, no pills','Standardid, retseptid, 
 c,h=req(o,'os/?v=kuu')
 check('kuu (A4): the same header as every page (20.1), hidden in print',c==200 and 'class="h58"' in h and '<h1>Kuu aruanne</h1>' in h and not bad(h))
 os.remove(PD+'/heartbeat-65.json')
-c,h=req(o,'os/?v=punktid');check('all started pizzerias work -> green','data-st="1/1 töötab"' in h and 'bad58' not in h,re.findall(r'<b class="os94-live[^>]*>',h))
+c,h=req(o,'os/?v=punktid');check('all started pizzerias are open -> green','data-st="1/1 lahti"' in h and 'bad58' not in h,re.findall(r'<b class="os94-live[^>]*>',h))
 for f in [PD+'/analytics-days-65.json',PD+'/analytics-days-47.json',PD+'/heartbeat-47.json',LOC,OWNER]:
     try:os.remove(f)
     except FileNotFoundError:pass

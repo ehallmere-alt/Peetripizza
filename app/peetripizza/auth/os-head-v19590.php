@@ -28,22 +28,22 @@ function pp19590_ids(): array {
     return array_map('intval',pp1894_scope(array_keys($ids)));
 }
 
-/** ['ok'=>working pizzerias, 'all'=>pizzerias that have started, 'cents'=>today's turnover]. Same rule as the Täna rows. */
+/** ['ok'=>open pizzerias, 'all'=>pizzerias that have started, 'cents'=>today's turnover]. Same rule as the Täna rows. */
 function pp19590_stats(array $ids,int $now): array {
     if(!function_exists('pp1901_state')&&is_file(__DIR__.'/os-feed-v1901.php'))require_once __DIR__.'/os-feed-v1901.php';
-    $ok=0;$all=0;$cents=0;
-    foreach($ids as $id){$p=pp1847_point((int)$id);$cents+=(int)$p['today_cents'];
+    $ok=0;$all=0;$cents=0;$started=[];$pts=[];
+    foreach($ids as $id){$p=$pts[(int)$id]=pp1847_point((int)$id);$cents+=(int)$p['today_cents'];
         $fd=function_exists('pp1901_state')?pp1901_state((int)$id):['at'=>0];$feed=!empty($fd['at'])&&$now-(int)$fd['at']<=180;
         if((int)$p['devices']===0&&!$feed)continue; // not started yet: not counted, like «Pole veel alustanud»
-        $all++;
-        $live=$p['live_at']?$now-(int)$p['live_at']:null;
-        if(((int)$p['devices_online']>0&&$live!==null&&$live<=300)||$feed)$ok++;}
-    return ['ok'=>$ok,'all'=>$all,'cents'=>$cents];
+        $all++;$started[]=(int)$id;}
+    // v20.29 owner 25.12 «видно реально открыта ли точка»: open pizzerias, not «OS can read the orders»
+    $n=pp202900_count(pp202900_all($started,$pts,(new DateTimeImmutable('@'.$now))->setTimezone(new DateTimeZone('Europe/Tallinn'))));$ok=$n['o'];
+    return ['ok'=>$ok,'all'=>$all,'cents'=>$cents,'n'=>$n];
 }
 
-/** «2/2 töötab» or '' when nothing has started yet. */
+/** «2/2 lahti» or '' when nothing has started yet. */
 function pp19590_state_text(array $s): string {
-    return $s['all']>0?$s['ok'].'/'.$s['all'].' töötab':'';
+    return $s['all']>0?$s['ok'].'/'.$s['all'].' lahti':'';
 }
 
 /** Header data, or null on any problem (then the page shows the plain header). */
@@ -51,7 +51,7 @@ function pp19590_data(string $view,bool $boss,int $kbOpen): ?array {
     try{
         $s=pp19590_stats(pp19590_ids(),time());
         $memo=$boss&&function_exists('pp19500_list')?count(pp19500_list()):0;
-        return ['title'=>pp19590_title($view),'state'=>pp19590_state_text($s),'good'=>$s['all']===0||$s['ok']===$s['all'],
+        return ['title'=>pp19590_title($view),'state'=>pp19590_state_text($s),'good'=>$s['n']['k']+$s['n']['m']+$s['n']['q']===0,
             'eur'=>pp1861_eur($s['cents'],true),'kb'=>$kbOpen,'memo'=>$memo,
             'bell'=>$kbOpen>0?'?v=kaebused':'?v=punktid#meelespea'];
     }catch(Throwable $e){return null;}

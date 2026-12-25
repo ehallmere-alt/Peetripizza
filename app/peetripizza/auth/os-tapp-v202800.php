@@ -49,7 +49,7 @@ function pp202800_sub_ico(string $k): string {
 /** (7) Pitseeriad: how many, how many work now ($s of pp19590_stats), how many need a look (opens Tervis). */
 function pp202800_summary(int $all,array $s,int $warn): string {
     $o='<ul class="kt28"><li><b>'.$all.'</b><span>'.($all===1?'pitseeria':'pitseeriat').'</span></li>';
-    if($s['all']>0)$o.='<li><b>'.(int)$s['ok'].' / '.(int)$s['all'].'</b><span>saab tellimusi</span></li>';
+    if($s['all']>0)$o.='<li><b>'.(int)$s['ok'].' / '.(int)$s['all'].'</b><span>lahti praegu</span></li>';
     if($warn>0)$o.='<li class="w28"><a href="?v=tervis"><b>'.$warn.'</b><span>'.($warn===1?'vajab':'vajavad').' pilku</span></a></li>';
     elseif($s['all']>0)$o.='<li class="ok28"><b>✓</b><span>kõik korras</span></li>';
     return $o.'</ul>';
