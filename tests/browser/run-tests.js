@@ -1741,7 +1741,26 @@ await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices th
   assert(await p.evaluate(()=>!document.querySelector('.pp19620-svg image')&&/×0/.test(document.querySelector('.pp19620-row').textContent)),'empty pizza wrong');
   assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
 });
-await test('v19.66: cards — swap on the name line (19.78), then «+ X», then «− X»; no Wolt line; same + / − order in Valmis · üle antud and on the ticket',async()=>{
+await test('v20.21: courier card says in how many minutes the Wolt courier comes; pre-order only the time; not on kaasa or without a promise',async()=>{
+ for(const vp of [{width:1280,height:800},{width:390,height:844}]){
+ const p=await page(browser,{viewport:vp});const t=Date.now(),W=m=>({pickup:t+m*60000,drop:t+(m+15)*60000});
+ const list=[{...liveOrder(1,'active'),serving:'delivery',customerName:'A Kuller',wolt:W(12)},{...liveOrder(2,'active'),serving:'delivery',customerName:'B Hiljem',wolt:W(200)},
+  {...liveOrder(3,'active'),serving:'takeAway',customerName:'C Kaasa',wolt:W(12)},{...liveOrder(4,'active'),serving:'delivery',customerName:'D Ilma',wolt:null},{...liveOrder(5,'active'),serving:'delivery',customerName:'E Seisab',wolt:W(-3)}];
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:list,updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2500);
+ if(vp.width<600){await p.click('[data-pp109-tab="active"]');await p.waitForTimeout(500);}
+ const r=await p.evaluate(()=>[...document.querySelectorAll('#activeOrders .ordercard[data-order-id]')].map(c=>{const e=c.querySelectorAll('.pp1874-wolt'),b=e[0]&&e[0].getBoundingClientRect(),q=c.getBoundingClientRect();
+  return {id:parseInt(c.dataset.orderId.slice(5),16),n:e.length,t:e[0]?e[0].textContent.replace(/\u00a0/g,' '):'',in:!e[0]||(b.height>0&&b.left>=q.left&&b.right<=q.right)}}));
+ const of=i=>r.find(x=>x.id===i)||{};
+ assert(r.length===5&&r.every(x=>x.in&&x.n<=1),vp.width+': '+JSON.stringify(r));
+ assert(/^Kuller umbes 1[12] min pärast · \d\d:\d\d$/.test(of(1).t),'minutes: '+JSON.stringify(r));
+ assert(/^Kuller umbes \d\d:\d\d$/.test(of(2).t)&&/^Kuller umbes \d\d:\d\d$/.test(of(5).t),'time only: '+JSON.stringify(r));
+ assert(of(3).n===0&&of(4).n===0,'line on a wrong card: '+JSON.stringify(r));
+ if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'-'+vp.width+'.png'});
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
+});
+await test('v19.66: cards — swap on the name line (19.78), then «+ X», then «− X»; Wolt line (20.21); same + / − order in Valmis · üle antud and on the ticket',async()=>{
  const p=await page(browser);const o1={...liveOrder(1,'new'),serving:'delivery',customerAddress:'Sõle tn, Tallinn',wolt:{pickup:Date.now()+600000,drop:Date.now()+960000},items:[['Peetri Pepperone (large) — Põhi: thin; Juust: Mozzarella; Kaste: BBQ kaste; Ilma: sibul, paprika; Lisandid: 2x pepperoni, jalapeno',1],['Vesi',1]]};
  await p.addInitScript(fakePrint);
  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[o1],updated_at:Math.floor(Date.now()/1000)})}));
@@ -1758,7 +1777,7 @@ await test('v19.66: cards — swap on the name line (19.78), then «+ X», then 
  assert(sw.swap==='⇄ JUUST MOZZARELLA   ⇄ KASTE BBQ'&&/JUUST MOZZARELLA/.test(sw.after||''),'swap not on the name line: '+JSON.stringify(sw));
  assert(sw.inRow===0&&sw.name==='Peetri Pepperone','swap still in the + / − row or name text changed: '+JSON.stringify(sw));
  assert(sw.bg==='rgb(255, 255, 255)','swap chip not calm: '+JSON.stringify(sw));
- assert(!sw.wolt,'Wolt line still shown');
+ assert(sw.wolt,'Wolt line missing (20.21)');
  await p.evaluate(o=>window.PPPrint169.printManual({id:o.id,number:o.number,created:Date.now(),items:o.items}),o1);
  await p.waitForFunction(()=>window.__printed.length===1,null,{timeout:5000});
  const html=await p.evaluate(()=>window.__printed[0]);const iP=html.indexOf('jalapeno'),iM=html.indexOf('sibul');

@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.21.0 — 2026-12-25 (кухня: через сколько будет курьер Wolt)
+Owner 25.12 «Нам нужно чтобы на заказе было видно через сколько будет курьер и его номер».
+- Courier card (in work and ready, waiting for the courier): one line «Kuller umbes 12 min pärast · 16:25». More than 90 min away: only the time. Not on handed-over orders. Hidden since 19.66, now back in minutes and without «kliendil».
+- The time is Wolt's estimate from Võta vastu (`woltShipmentPromise.pickup`), so it says «umbes»; whether the site refreshes it later is not known.
+- Courier phone: not shown, the site does not send it and the Wolt Drive API documentation has no such field.
+- `api/order-shape.php`: new part `courier`, names of courier / Wolt / tracking fields of up to 5 courier orders and whether they are filled. No values.
+- `assets/courier-v202100.css` (new), `assets/wolt-v1874.js`. Tests: browser v19.66 and v20.21, `tests/api/battery.py`.
+
 ## 20.18.0 — 2026-12-25 (Robinsoni OS: пакет 13 — честное сравнение, напоминание про тесто)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Aruanne, Tooted: ▲▼ of 7 / 30 päeva and See kuu compare with the period before up to the same time of day. Before, a day that had just begun was compared with a whole one (every morning looked like «−20%»).
