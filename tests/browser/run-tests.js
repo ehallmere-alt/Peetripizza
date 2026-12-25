@@ -1807,6 +1807,39 @@ await test('v20.35: glued kitchen files — the same CSS rules in the same order
  const a=await load(0),b=await load(1);
  assert(a.files>130&&b.files<40,'files '+a.files+' '+b.files);assert(a.rules===b.rules,'css rules differ');assert(a.ids===b.ids,'parts differ');assert(!b.er.length,'errors '+b.er);
 });
+await test('v20.38: pizzeria screen — four digits first, then the parts one after another by the clock of the server; the internet may go; old JavaScript only',async()=>{
+ const js=await (await fetch(BASE+'assets/ekraan-v203800.js')).text();assert(!/=>|\?\.|\?\?|`|\b(let|const|async|await)\b/.test(js.replace(/\/\*[\s\S]*?\*\//g,'')),'new syntax');
+ for(const vp of [{width:1920,height:1080},{width:1080,height:1920},{width:1366,height:768}]){
+  const c=await browser.newContext({viewport:vp,serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));let net=true,paired=false;
+  const card='<li><img src="assets/reel-v1883/mafioso.webp" alt=""><b>Primavera Vegetariana</b><p>Küüslauk, Kebab, Juust, Peekon, Hakkliha, Salaami, Jalapeno, Šampinjonid</p><strong>17,20 €</strong></li>';
+  const L=[{s:2,a:'',b:'',d:'all',to:'',h:'<section class="pz"><header><h1>Pitsad</h1></header><ul>'+card.repeat(8)+'</ul><footer>x<span>1 / 1</span></footer></section>'},{s:2,a:'11:00',b:'15:00',d:'er',to:'',h:'<section class="tx"><h1>Lõuna</h1></section>'},{s:2,a:'',b:'',d:'all',to:'',h:'<section class="tx"><h1>Pere</h1></section>'}];
+  const sat=Date.UTC(2026,11,26,12)/1000,mon=Date.UTC(2026,11,28,12)/1000;let now=sat;
+  await p.route(/tv\.php\?(nr|j)=/,r=>{const u=r.request().url();if(!net)return r.abort();const J=o=>r.fulfill({contentType:'application/json',body:JSON.stringify(o)});
+   if(/nr=uus/.test(u))return J({n:'4821',t:'a'});if(/nr=/.test(u)){paired=true;return J({c:'e0123456789abcdef'});}return J({v:'1',now,br:'peetri',logo:'assets/reel-v1883/peetri-logo-green.png',l:L});});
+  await p.route(/tv\.php\?c=e0123456789abcdef$/,async r=>{const x=await r.fetch({url:BASE+'tv.php'});r.fulfill({response:x,body:(await x.text()).replace('data-c=""','data-c="e0123456789abcdef"')});});
+  await p.goto(BASE+'tv.php');await p.waitForFunction(()=>document.querySelector('.pr h1')?.textContent==='4821');await p.waitForURL(/c=e0123456789abcdef/,{timeout:9000});
+  await p.waitForSelector('.kiht.on .pz');await p.waitForTimeout(900);
+  const r=await p.evaluate(()=>({n:document.querySelectorAll('.pz li').length,cut:[...document.querySelectorAll('.pz li,.pz section,#lava')].filter(e=>e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2).length,out:[...document.querySelectorAll('.pz li')].some(e=>{const b=e.getBoundingClientRect();return b.right>innerWidth||b.bottom>innerHeight;})}));
+  assert(r.n===8&&!r.cut&&!r.out,'cards '+vp.width+' '+JSON.stringify(r));net=false;
+  const seen=new Set();for(let i=0;i<16;i++){await p.waitForTimeout(300);(await p.$$eval('.kiht.on h1',e=>e.map(x=>x.textContent))).forEach(x=>seen.add(x));}
+  assert([...seen].sort().join()==='Pere,Pitsad','Saturday without internet: '+[...seen]);
+  if(vp.width===1920){net=true;now=mon;await p.reload();await p.waitForFunction(()=>[...document.querySelectorAll('.kiht.on h1')].some(e=>e.textContent==='Lõuna'),null,{timeout:9000});}
+  if(vp.width!==1366){net=true;await p.unroute(/tv\.php\?c=e0123456789abcdef$/);const T=vp.height>vp.width;
+   await p.route(/tv\.php\?failid/,async r=>{const x=await r.fetch({url:BASE+'tv.php'});r.fulfill({response:x,headers:{'content-type':'text/html'},body:'<!doctype html><body data-c="x" data-id="47" data-nimi="kolde"><button id="koik" disabled></button><p id="seis"></p><ul id="failid"></ul><script src="assets/ekraan-failid-v203800.js"></script>'});});
+   await p.goto(BASE+'tv.php?failid=1'+(T?'&pysti=1':''));await p.waitForFunction(()=>/^Valmis: 3 faili\.$/.test(document.getElementById('seis').textContent),null,{timeout:20000});
+   const z=await p.evaluate(async()=>{const i=document.querySelector('li img');await i.decode();const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let red=0,yel=0;for(let k=0;k<d.length;k+=400){if(d[k]>120&&d[k+1]<90&&d[k+2]<70)red++;if(d[k]>240&&d[k+1]>195&&d[k+2]<40)yel++;}return [c.width,c.height,red,yel,document.querySelector('li a').download];});
+   assert(z[0]===vp.width&&z[1]===vp.height&&z[2]>100&&z[3]>2000&&z[4]==='kolde-01.jpg','ready picture '+z);}
+  assert(paired&&!er.length,er.join(' | '));await c.close();}
+});
+await test('v20.38: pizzeria screen keeps its files — without the internet a stored picture comes from the screen, also in pieces, and what the kava no longer has is removed',async()=>{
+ const c=await browser.newContext(),p=await c.newPage();await p.goto(BASE+'tv.php?eel=2');
+ const r=await p.evaluate(async()=>{const g=await navigator.serviceWorker.register('ekraan-sw-v203800.js',{scope:'./tv.php'});await new Promise(ok=>{(function w(){if(g.active&&navigator.serviceWorker.controller)ok();else setTimeout(w,50);})();});
+  const send=async(L,n)=>{g.active.postMessage({failid:L});for(let i=0;i<80;i++){await new Promise(r=>setTimeout(r,50));const k=(await (await caches.open('pp-ekraan-1')).keys()).map(x=>x.url.split('/').pop());if(k.length===n)return k.join();}return 'aeg';};
+  return [g.scope.split('/').pop(),await send(['assets/reel-v1883/mafioso.webp','https://example.org/x.png','assets/reel-v1883/peetri.webp'],2),await send(['assets/reel-v1883/mafioso.webp'],1)];});
+ assert(r.join(' ')==='tv.php mafioso.webp,peetri.webp mafioso.webp',r.join(' '));await c.setOffline(true);
+ const q=await p.evaluate(async()=>{const a=await fetch('assets/reel-v1883/mafioso.webp',{headers:{Range:'bytes=8-11'}});return a.status+' '+await a.text()+' '+await fetch('assets/reel-v1883/peetri.webp').then(()=>'yes',()=>'no');});
+ assert(q==='206 WEBP no',q);await c.close();
+});
 await test('v19.62: Boonused as a pizza of 10 slices — photo for the slices the customer has, ×N, half slices, full pizza at 10+, rules when idle, nothing wider than the phone',async()=>{
  for(const vp of [{width:1180,height:700},{width:375,height:812}]){
   const p=await page(browser,{viewport:vp});let bal=2.5;

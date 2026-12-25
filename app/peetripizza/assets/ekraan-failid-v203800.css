@@ -1,0 +1,13 @@
+/* Peetri Pizza v20.38 — the page with ready pictures for the screens (assets/ekraan-failid-v203800.js). */
+*{box-sizing:border-box}
+body{margin:0;background:#eef2ef;color:#13241b;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 40px}
+h1{margin:0;font-size:26px;line-height:1.2}p{margin:8px 0 0;max-width:68ch}
+.nupud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0}.nupud p{margin:0;font-weight:600}
+button{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#17643f;color:#fff;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+.pysti ul{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+li a{display:block;overflow:hidden;border-radius:14px;background:#fff;color:#17643f;font-weight:700;text-align:center;text-decoration:none}
+li :is(img,video){display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#1c1f1d}.pysti li :is(img,video){aspect-ratio:9/16}
+li span{display:block;padding:11px}
+:focus-visible{outline:3px solid #ffd200;outline-offset:2px}

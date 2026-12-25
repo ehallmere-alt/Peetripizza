@@ -1,0 +1,44 @@
+/* Peetri Pizza v20.38 — Kampaaniad → Ekraanid (auth/os-ekraanid-v203800.php). */
+html body.os93 :is(.ek38,.kv38p) form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:12px 0 0}
+html body.os93 :is(.ek38,.kv38p) form label{display:grid;gap:4px;flex:1 1 150px;min-width:0;font-size:14px;color:#56655c}
+html body.os93 :is(.ek38,.kv38p) form label.w38{flex-basis:100%}
+html body.os93 :is(.ek38,.kv38p) form :is(select,input:not([type=checkbox]):not([type=file]):not([type=hidden])){width:100%;min-width:0;min-height:46px;padding:0 12px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#13241b}
+html body.os93 :is(.ek38,.kv38p) form button:not(.btn30){min-height:46px;padding:0 16px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#17643f;font:inherit;font-weight:700}
+html body.os93 :is(.ek38,.kv38p) form label.ck38{display:flex;align-items:center;gap:10px;min-height:46px;font-size:15px}
+html body.os93 .ck38 input{width:22px;height:22px;accent-color:#17643f}
+html body.os93 :is(.ek38,.kv38p) summary{display:flex;align-items:center;min-height:46px;color:#17643f;font-weight:700;cursor:pointer}
+html body.os93 .sc38{display:grid;margin:8px 0 0;padding:0;list-style:none}
+html body.os93 .sc38>li{padding:10px 0;border-top:1px solid #e3eae5}
+html body.os93 .hd38{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+html body.os93 .hd38 em{margin-left:auto;font-style:normal;font-weight:600}
+html body.os93 .hd38 em.on{color:#17643f}html body.os93 .hd38 em.off{color:#8a5a00}
+html body.os93 .ln38 a{display:inline-flex;align-items:center;min-height:44px}
+html body.os93 .nw38{margin-top:8px;border-top:1px solid #e3eae5}
+html body.os93 .nw38 ol{margin:4px 0 0;padding-left:22px;line-height:1.6}html body.os93 .nw38 ol b{word-break:break-all}
+html body.os93 .two38{display:grid;gap:22px;margin-top:14px}html body.os93 .two38>*{min-width:0}
+html body.os93 .it38{display:grid;margin:0;padding:0;list-style:none}
+html body.os93 .it38>li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:10px 0;border-bottom:1px solid #e3eae5;scroll-margin-top:90px}
+html body.os93 .it38>li.empty{display:block}
+html body.os93 .it38>li>:is(img,.ic38){width:56px;height:40px;border-radius:8px;object-fit:cover}
+html body.os93 .ic38{display:grid;place-items:center;background:#eaf0ec;color:#17643f;font-style:normal;font-weight:800}
+html body.os93 .it38>li>div{display:grid;min-width:0}html body.os93 .it38>li>div :is(b,span){overflow-wrap:anywhere}
+html body.os93 .it38>li>div span{font-size:14px;color:#56655c}
+html body.os93 .it38 form.mv38{flex-wrap:nowrap;gap:4px;margin:0}
+html body.os93 .it38 form.mv38 button{width:44px;min-height:44px;padding:0;font-size:18px}html body.os93 .it38 form.mv38 button:disabled{opacity:.3}
+html body.os93 .it38>li>details{grid-column:2/-1}html body.os93 .it38 details[open]{padding-bottom:10px}
+html body.os93 .kv38p h3{margin:20px 0 0;font-size:17px}
+html body.os93 .ad38{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:10px}
+html body.os93 .kv38p .ad38 form{margin:0}
+html body.os93 .kv38p .ad38 form button:not(.btn30){display:grid;align-content:start;gap:2px;width:100%;height:100%;min-height:64px;padding:12px 16px!important;line-height:1.3;text-align:left}
+html body.os93 .ad38 small{font-size:13px;font-weight:400;color:#56655c}
+html body.os93 .up38 label.btn30{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:46px;color:#fff;font-size:16px;overflow:hidden;cursor:pointer}
+html body.os93 .up38 input[type=file]{position:absolute;inset:0;opacity:0;font-size:100px;cursor:pointer}
+html body.os93 .up38 label:focus-within{outline:3px solid #ffd200;outline-offset:2px}
+html body.os93 .up38 p{flex:1 1 200px;margin:0;font-size:14px;color:#56655c}html body.os93 .up38 p.bad{color:#a3241b;font-weight:600}
+html body.os93 .up38 progress{flex-basis:100%;height:8px;accent-color:#17643f}
+html body.os93 .fr38{position:relative;width:100%;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#ffd200;box-shadow:0 0 0 6px #1c1f1d}
+html body.os93 .fr38.tall{width:62%;margin:0 auto;padding-top:110.2%}
+html body.os93 .fr38 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+html body.os93 .mo38{margin-top:16px;border-top:1px solid #e3eae5}
+@media(min-width:1100px){html body.os93 .two38{grid-template-columns:minmax(0,1fr) minmax(0,520px)}html body.os93 .two38 aside{position:sticky;top:90px;align-self:start}}
+html body.os93 .fl38{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:16px;text-decoration:none}
