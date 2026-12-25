@@ -10,6 +10,6 @@
  try{
   if(asked){localStorage.setItem(KEY,here);return;}
   const saved=localStorage.getItem(KEY);
-  if(saved&&saved!==here&&/^(et|ru|en)$/.test(saved))location.replace('?lang='+saved+location.hash);
+  if(saved&&saved!==here&&/^(et|ru|en)$/.test(saved))location.replace('?lang='+saved+(new URLSearchParams(location.search).get('brand')==='pappa'?'&brand=pappa':'')+location.hash);
  }catch(_){}
 })();
