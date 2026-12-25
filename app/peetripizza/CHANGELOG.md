@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.37.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
+Owner 25.12, item 50. Only the page behind the SMS link (`t.php`); kitchen and Robinsoni OS look the same; nothing new is written to the site.
+- Green (Pappa red) page: order number, what is happening, the time in large digits, four steps Kinnitatud → Valmistamisel → Valmis → Käes.
+- New: name and address of the pizzeria, «Näita teed» (Google Maps) and «Helista». They are saved with the link when the SMS is made (`pp203500_place()`), the page itself asks the site nothing. Not known = the block is not shown.
+- Still no name, phone or address of the customer. A link made before this version works without the block.
+- Test: `tests/api/v19290.py`.
+
 ## 20.36.0 — 2026-12-25 (кухня загружается быстрее: пока только на планшете, который это включил)
 Owner 25.12 picked 77 from «Ещё 36 идей», with a check on one tablet first. The look, the order of the layers and the scripts are not changed.
 - The kitchen page asked for 84 CSS and 63 JS files on every opening. Now the layers can go out as four glued files. `dashboard.php` still lists every layer; `tools/kitchen-bundle.py` glues them and `auth/kitchen-bundle-v20350.php` swaps the tags when the page is sent.
