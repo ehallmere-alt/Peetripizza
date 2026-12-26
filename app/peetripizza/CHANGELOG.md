@@ -9,6 +9,12 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
 - Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
 - New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
+## 20.57.0 — 2026-12-26 (Robinsoni OS: любые даты, прошлый праздник)
+Owner 26.12 picked 247 and 248 of «36 идей, пункты 223–258». Only Robinsoni OS; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
+- 247 Aruanne and Tooted → «Vali kuupäevad»: any days from–to, compared with as many days before, the same dates a year before or days of one's own choice. Panel «Võrdlus»: money, orders, pizzas and the average order side by side. A different number of days: an average day instead of totals, and no ▲▼ of totals anywhere on the page. A period that ends today is compared up to the same hour. Days without data are said in words.
+- 248 Pitseeriad → «Pühad»: under every holiday of the next 14 days how the same holiday went last time: orders, against a usual day, money, hours, pizzas, dough counted from the pizzas, by pizzeria. No data of that holiday: the last holiday we do have.
+- New: `auth/os-kuupaevad-v205700.php`, `assets/os-kuupaevad-v205700.css`. Test: `tests/api/v205700.py`.
+
 ## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
 Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.
 - New public page `kkk.php`: eight questions (gluten, allergens, bonus, payment, courier, ordering ahead, cancelling, discounts) in Estonian, Russian and English. No script, cookie or counting.
