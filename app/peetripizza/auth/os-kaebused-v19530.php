@@ -609,7 +609,7 @@ function pp19530_settings_html(array $c): string {
         $o.='<p class="hint47">Pub/Sub tellimuse (push) aadress: <code>https://'.$e((string)($_SERVER['HTTP_HOST']??'www.crestudio.ee')).'/peetripizza/api/gmail-push-v19530.php?t='.$e($push).'</code></p>';}
     if($rd)$o.='</details>';
     $o.='<details class="tk207"><summary>Kui kiiresti kiri tuleb</summary><p class="hint47">Ilma Pub/Subita loeb OS postkasti kord minutis, kui Kaebused on lahti, või serveri cron: <code>* * * * * php …/peetripizza/tools/kaebused.php -q</code></p></details></section>';
-    $o.='<section class="set47" id="koodid"><h2>Koodid</h2><p class="hint47">Loo koodid Peetri Pizza lehel ja kleebi siia, üks rea kohta. Iga hüvitis võtab järgmise koodi.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-codes">';
+    $o.='<section class="set47" id="koodid"><h2>Koodid</h2><p class="hint47">Loo koodid kodulehel ja kleebi siia, üks rea kohta. Iga hüvitis võtab järgmise koodi.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-codes">';
     foreach(PP19530_CODE_KINDS as $k=>$v)$o.='<label>'.$e($v).' <small>'.count($s['codes'][$k]).' alles</small><textarea name="codes_'.$k.'" rows="4">'.$e(implode("\n",$s['codes'][$k])).'</textarea></label>';
     $o.='<button type="submit">Salvesta</button></form></section>';
     $o.='</div><div>';

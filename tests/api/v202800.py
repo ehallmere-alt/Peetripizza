@@ -86,5 +86,5 @@ check('(10) the most used price first, escaped','Juust, Sool &lt;b&gt;' in r[0] 
 r=php('$p=["idle"=>false,"parts"=>["tahvel"=>["warn","x"],"printer"=>["ok","x"]]];echo pp202800_why([$p,$p,["idle"=>true]+$p]),"@@",pp202800_why([["idle"=>false,"parts"=>["tahvel"=>["ok","x"]]]]);').split('@@')
 check('(11) why «vajavad pilku»','Tahvel pole võrgus: <b>2</b>' in r[0] and 'Printer' not in r[0] and r[1]=='',r)
 c,h=page('?v=tainas')
-check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-2:]==['os-moistlik-v204800','os-menuu-v206000'])
+check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-2:]==['os-pitsa-v206400','os-menuu-v206000'])
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

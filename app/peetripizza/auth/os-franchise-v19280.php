@@ -23,11 +23,11 @@ const PP19280_SECTIONS=[
    ['title','text','Pealkiri',80,true],['text','area','Sisu',4000,false],['video','url','Video link',300,false],['photo','photo','Foto',0,false]]],
  'lepingud'=>['t'=>'Lepingud','one'=>'leping','new'=>'Uus leping','sub'=>'Frantsiisilepingud: kehtib kuni, tasu ja fail.','fields'=>[
    ['pid','pizzeria','Pitseeria',0,true],['start','date','Algus',0,false],['end','date','Kehtib kuni',0,false],['pay','text','Tasu',80,false],['note','area','Märkus',2000,false],['file','pdf','Leping (PDF)',0,false]]],
- 'partnerid'=>['t'=>'Partnerid','one'=>'partner','new'=>'Uus partner','sub'=>'Tarnijad, kontaktid ja tingimused.','fields'=>[
+ 'partnerid'=>['t'=>'Tarnijad','one'=>'tarnija','new'=>'Uus tarnija','sub'=>'Kellelt ostame: kontaktid ja tingimused.','fields'=>[
    ['title','text','Nimi',60,true],['what','text','Mida tarnib',120,false],['kw','text','Müügi märksõnad',200,false],['contact','text','Kontaktisik',60,false],['phone','text','Telefon',40,false],
-   ['email','email','E-post',80,false],['web','url','Koduleht',200,false],['photo','photo','Partneri logo (PNG, JPG või WebP)',0,false],['terms','area','Tingimused',4000,false],['file','pdf','Hinnakiri või leping (PDF)',0,false]]],
- 'pakkumised'=>['t'=>'Partnerite pakkumised','one'=>'pakkumine','new'=>'Uus pakkumine','sub'=>'Partnerite pakkumised. Pärast kuupäeva kaovad ise.','fields'=>[
-   ['title','text','Pealkiri',80,true],['partner','partner','Partner',0,false],['until','date','Kehtib kuni',0,true],['text','area','Sisu',2000,false],['photo','photo','Foto',0,false]]],
+   ['email','email','E-post',80,false],['web','url','Koduleht',200,false],['photo','photo','Tarnija logo (PNG, JPG või WebP)',0,false],['terms','area','Tingimused',4000,false],['file','pdf','Hinnakiri või leping (PDF)',0,false]]],
+ 'pakkumised'=>['t'=>'Tarnijate pakkumised','one'=>'pakkumine','new'=>'Uus pakkumine','sub'=>'Tarnijate pakkumised. Pärast kuupäeva kaovad ise.','fields'=>[
+   ['title','text','Pealkiri',80,true],['partner','partner','Tarnija',0,false],['until','date','Kehtib kuni',0,true],['text','area','Sisu',2000,false],['photo','photo','Foto',0,false]]],
 ];
 const PP19280_SEED=[['Nõo','Lihatooted'],['Pepsi','Joogid'],['Balbino','Jäätis']];
 const PP19280_ICONS=[
@@ -271,7 +271,7 @@ function pp19280_hub(array $c): string {
     $soon=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
     [$tk43,$tl43]=$boss?ppfr_path_count($c['pts']??[]):[0,0]; // v20.47 (146)(150): who comes next, where we are
     $tiles=[
-     ...($boss?[['votjad','?v=votjad','Frantsiisivõtjad',($n59=count(ppfk_all()))?$n59.' lisatud':'Pitseeriad, leping ja arved koos',false]]:[]), // v20.59 (253)
+     ...($boss?[['votjad','?v=votjad','Partnerid',($n59=count(ppfk_all()))?$n59.' lisatud':'Pitseeriad, leping ja arved koos',false]]:[]), // v20.59 (253)
      ...($boss?[['teekond','?v=teekond','Partneri teekond',$tk43?$tk43.' teel'.($tl43?' · '.$tl43.' möödas':''):'Lisa esimene avaldus',$tl43>0],['kaart','?v=kaart','Kaart','Kus oleme ja kus mitte',false]]:[]),
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
      ['menuu','?v=menuu','Menüükaart',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
@@ -283,7 +283,7 @@ function pp19280_hub(array $c): string {
      ...($boss&&defined('PP19965_FILE')?[['lepingud','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ...($boss?[['yleandmine','?v=yleandmine','Üleandmine',($n54=ppyl_count())?$n54.' pooleli':'Kui omanik vahetub',false]]:[]), // v20.54 (221)
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
-     ['pakkumised','?v=fr&s=pakkumised','Partnerite pakkumised',count($of).' kehtivat',false],
+     ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',count($of).' kehtivat',false],
     ];
     $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>'); // v20.60
     if($boss&&function_exists('pp19430_ready'))$o.=pp19430_ready($c); // v19.43 (5): «Valmis 6.01?»
@@ -404,7 +404,7 @@ function pp19280_form(string $sec,string $id,array $r,array $c,string $err): str
                 $o.='<input type="file" name="'.$k.'" accept="'.($t==='photo'?'image/jpeg,image/png,image/webp':'application/pdf').'"'.($t==='photo'?' data-rc251-photo':'').'>'
                     .'<small class="hint">'.($t==='pdf'?'Kuni '.$e(ini_get('upload_max_filesize')).'.':'').'</small></fieldset>';break;
             default:
-                $type=['url'=>'url','email'=>'email'][$t]??'text';$ph=['pay'=>'nt 5% käibest või 300 € kuus','kw'=>'nt pepsi, 7up, mirinda (Tooted → Partneritele)','video'=>'https://youtube.com/…','phone'=>'+372 …'][$k]??'';
+                $type=['url'=>'url','email'=>'email'][$t]??'text';$ph=['pay'=>'nt 5% käibest või 300 € kuus','kw'=>'nt pepsi, 7up, mirinda (Tooted → Tarnijatele)','video'=>'https://youtube.com/…','phone'=>'+372 …'][$k]??'';
                 $o.='<label>'.$e($label).$star.'<input type="'.$type.'" name="'.$k.'" value="'.$e($v).'" maxlength="'.$max.'"'.($req?' required':'').($ph!==''?' placeholder="'.$e($ph).'"':'').'></label>';
         }
     }
@@ -455,7 +455,7 @@ function pp19280_demo_add(array $ids): void {
      ['Pakkimine ja kuller',"Pitsa läheb karpi kohe pärast ahju, et ta ei jahtuks.\n\n1. Lõika 8 tükiks (Pere 10 tükiks), nuga ühe liigutusega.\n2. Kastmed ja joogid kotti eraldi, mitte karbi peale.\n3. Kleebi karbile tellimuse number. Kontrolli tšekilt, kas kõik on olemas.\n4. Vajuta tahvlis «Valmis».\n\nKuller: anna tellimus üle ainult numbri järgi. Kui kuller ootab kauem kui 5 minutit, ütle juhatajale.\n\nKliendi telefon ja aadress on ainult tahvlis. Ära kirjuta neid paberile.",'pakkimine'],
      ['Klient ja kaebus',"Klient on alati viisakalt teenindatud, ka siis, kui ta on pahane.\n\nKui klient kaebab:\n1. Kuula lõpuni, ära vaidle.\n2. Vabanda ja küsi tellimuse numbrit.\n3. Kui pitsa on vale või külm: paku uus pitsa või allahindlus järgmisel korral. Otsustab juhataja.\n4. Kirjuta juhtum juhatajale samal päeval.\n\nHea hinne kodulehel aitab kõiki pitseeriaid. Halb hinne näeb kogu võrk.\n\nÄra kirjuta kliendile oma telefonist.",'klient']];
     $part=[['Nõo Lihatööstus','Lihatooted: pepperoni, sink, kebabiliha',"Tellimine: esmaspäeval ja neljapäeval kella 12-ni.\nTarne: järgmisel tööpäeval hommikul.\nMinimaalne tellimus: 200 €.\n\nKvaliteet: kui pakend on katki või temperatuur vale, ära võta vastu. Tee pilt ja kirjuta juhatajale.\n\nHinnad kehtivad kõigile Peetri ja Pappa pitseeriatele ühtemoodi. Hinnakiri lisa siia PDF-ina."],
-        ['Pepsi','Joogid: Pepsi, 7UP, Lipton',"Tellimine: kord nädalas.\nKülmik ja reklaam: tasuta, kui müük on üle 20 kasti kuus.\n\nKülmikus on ainult lepingu joogid. Hoia esiküljel 0,5 l pudelid, need müüvad kõige paremini.\n\nMüük on näha: Tooted → Partneritele."],
+        ['Pepsi','Joogid: Pepsi, 7UP, Lipton',"Tellimine: kord nädalas.\nKülmik ja reklaam: tasuta, kui müük on üle 20 kasti kuus.\n\nKülmikus on ainult lepingu joogid. Hoia esiküljel 0,5 l pudelid, need müüvad kõige paremini.\n\nMüük on näha: Tooted → Tarnijatele."],
         ['Balbino','Jäätis ja magustoidud',"Tarne: kaks korda kuus.\nJäätisekülmik: tasuta lepingu ajaks.\n\nKülmik −18 °C. Kui külmik ei külmuta, helista kohe tarnijale, jäätis ei tohi üles sulada.\n\nSuvel (juuni–august) tellige rohkem: jäätise müük kahekordistub."]];
     $have=[];foreach(pp19280_all('partnerid') as $pid=>$p)$have[mb_strtolower($p['title'],'UTF-8')]=(string)$pid; // v19.77: an id of digits only («12345678») is an int key in PHP — keep it a string in «partner»
     pp19280_write(static function(array $j)use($kool,$part,$have,$ids,$d,$t,$nid){

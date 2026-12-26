@@ -217,7 +217,7 @@ function pp19710_data_rows(): array {
         ['Kodulehe menüü ja hinnad','avalik info','Loetud avalikult kodulehelt. Kliendi andmeid pole.','30 päeva uuendamata'], // v19.88
         ['Pitsade läbimõõdud ja lisandite grammid','ainult numbrid','','kuni kustutad'], // v20.30, v20.32
         ['Lülitite kontrolli märked','ilma kliendita','Lüliti, pitseeria ja kuupäev.','kuni võtad tagasi'], // v20.32
-        ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Pakkumised, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95
+        ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Kampaaniad, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95
         ['Postituste plaan','ilma kliendita','Pitsa, hind, tekst ja kuupäev. Midagi ei postitata ise.','120 päeva'], // v20.37
         ['Plakatite QR-koodi avamised','ainult arv päevas','IP-aadressi ega seadet ei hoita.','400 päeva'], // v19.96
         ['Hinne tellimuse lehelt (tärnid ja sõna)','ilma kliendita','Tellimuse number ja päev. Nime, telefoni ega IP-aadressi ei hoita.','400 päeva'], // v20.46
@@ -233,7 +233,8 @@ function pp19710_data_rows(): array {
         ['Trükitud hinnad','avalik info','Mis hinnad olid menüül või plakatil printimise päeval.','400 päeva'], // v20.45
         ['Kampaania valmisoleku märked, tellimused trükikojale','ilma kliendita','Mis on väljas, mis tellitud ja mitu tükki.','kuni kustutad / viimased 60'], // v20.53
         ['Frantsiisi kandidaadid (nimi, telefon, e-post)','privaatne kaust','Näeb ainult omanik. Partneri teekond.','kuni kustutad'], // v20.47
-        ['Frantsiisivõtjad (ettevõte, kontaktisik, telefon, e-post)','privaatne kaust','Näeb ainult omanik.','kuni kustutad'], // v20.59
+        ['Partnerid (ettevõte, kontaktisik, telefon, e-post)','privaatne kaust','Näeb ainult omanik.','kuni kustutad'], // v20.59
+        ['Lehtede avamised ja sinu valikud','ainult numbrid','Mitu korda lehte avati, ilma nimeta. Mis lehed ja aruanded sa peitsid.','31 päeva / kuni muudad'], // v20.73
         ['Pitseeria üleandmine','ettevõtte nimi','Kuupäev ja tehtud sammud. Paroole ega telefone pole.','kuni kustutad'], // v20.54
         ['Eksami tulemused','töötaja nimi ja punktid','Omanik ja selle pitseeria juhataja.','viimased 1000'], // v20.47
         ['Standardite raamatu tekstid ja fotod','ilma kliendita','','kuni kustutad'], // v20.47

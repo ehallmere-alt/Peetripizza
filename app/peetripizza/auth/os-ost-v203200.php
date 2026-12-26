@@ -46,9 +46,9 @@ function pp203200_stars(string $name,array $ids,callable $nameOf,callable $chip)
     $o='<section class="panel wide hi32" id="hinded32"><header><h2>'.pp1895_ico('star').'Hinded</h2></header>';
     if(!$R)return $o.'<p class="empty">'.($any?'Selle tootega tellimusi pole veel hinnatud.':'OS seob hindeid toodetega alates sellest uuendusest. Esimesed tulevad järgmiste hinnetega.').'</p></section>';
     $avg=static function(string $f)use($R):?array{$v=array_column($R,$f);return $v?[array_sum($v)/count($v),count($v)]:null;};
-    $o.='<dl>';foreach(['t'=>'Maitse','s'=>'Teenindus','p'=>'Tellimine'] as $f=>$n)if($a=$avg($f))$o.='<div><dt>'.$n.'</dt><dd>'.pp203000_n($a[0],1).' <small>'.$a[1].' hinnangut</small></dd></div>';$o.='</dl>';
+    $o.='<dl>';foreach(['t'=>'Maitse','s'=>'Teenindus','p'=>'Tellimine'] as $f=>$n)if($a=$avg($f))$o.='<div><dt>'.$n.'</dt><dd>'.pp203000_n($a[0],1).' <small>'.$a[1].((int)$a[1]===1?' hinne':' hinnet').'</small></dd></div>';$o.='</dl>';
     usort($R,static fn($a,$b)=>[$b['d'],$b['at']??0]<=>[$a['d'],$a['at']??0]);
     $C=array_slice(array_values(array_filter($R,static fn($r)=>($r['c']??'')!=='')),0,8);
     if($C){$o.='<ul>';foreach($C as $r)$o.='<li><p>'.$e($r['c']).'</p><small>'.$chip($r['id']).$e($nameOf($r['id'])).' · '.(int)substr($r['d'],8,2).'.'.(int)substr($r['d'],5,2).(($r['w']??'')!==''?' · '.$e($r['w']):'').(isset($r['t'])?' · maitse '.pp203000_n((float)$r['t'],0):'').(count($r['i'])>1?' · tellimuses oli ka '.$e(implode(', ',array_slice(array_values(array_filter($r['i'],static fn($n)=>pp203000_key((string)$n)!==$k)),0,3))):'').'</small></li>';$o.='</ul>';}
-    return $o.'<p class="hint30">Tellimused, kus see toode oli. Klient hindab tervet tellimust, mitte ühte pitsat. '.(count($R)<10?'Alla 10 hinnangu põhjal järeldusi veel ära tee.':'').'</p></section>';
+    return $o.'<p class="hint30">Tellimused, kus see toode oli. Klient hindab tervet tellimust, mitte ühte pitsat. '.(count($R)<10?'Alla 10 hinde põhjal järeldusi veel ära tee.':'').'</p></section>';
 }
