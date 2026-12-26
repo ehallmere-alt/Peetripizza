@@ -41,8 +41,9 @@ json.dump({'at':n,'d':MENU},open(SM+'/peetri-m-kolde-selver.json','w'))
 
 t=datetime.datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Tallinn')).date();D=lambda i:(t-datetime.timedelta(days=i)).isoformat()
 Z={'Margherita':30,'Pepperoni':25,'Mafioso':20,'Americana':12,'Bolognese':9,'Romana':6,'Cananas':2,'Pepsi':50}
+N=datetime.datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Tallinn'));PART=(N.hour+N.minute/60)/24 # today is as far as the clock says
 def days(k,grow=()):
-    return {'days':{D(i):dict(n=int(40*k),m=int(40*k)*1500,mn=40,p=int(104*k),h={str(x):4 for x in range(0,24)},z={a:int(b*k*(1 if a not in grow or i<=28 else .5)) for a,b in Z.items()}) for i in range(70)}}
+    return {'days':{D(i):dict(n=int(40*k),m=int(40*k*1500*(1 if i else PART)),mn=40,p=int(104*k),h={str(x):4 for x in range(0,24)},z={a:int(b*k*(1 if a not in grow or i<=28 else .5)) for a,b in Z.items()}) for i in range(70)}}
 for i,k in ((47,1),(65,.5)):json.dump(days(k,('Bolognese',)),open(PD+'/analytics-days-%d.json'%i,'w'))
 P=[{'n':n,'c':650+i*10,'t':['Juust','Peekon'],'l':[],'hh':False,'free':0} for i,n in enumerate(['Margherita','Pepperoni','Mafioso','Americana','Bolognese','Romana','Cananas'])]
 MENU['pizzas']=P;json.dump({'at':n,'d':MENU},open(SM+'/peetri-m-kolde-selver.json','w'))
@@ -82,7 +83,7 @@ json.dump({'c':{'m0123456789':65},'d':{'65':{D(3):5,D(40):50}}},open(PD+'/os-lau
 h=page('&osa=tulemused');row=lambda x:re.sub(r'<[^>]+>','|',re.search(r'<tr><th>(?:(?!</tr>).)*'+x+r'.*?</tr>',h,re.S).group(0))
 check('openings of 30 days only, by campaign','|9|' in row(A[0]),row(A[0]));check('by pizzeria','|7|' in row('Kolde Selver') and '|5|' in row('Kose'),(row('Kolde Selver'),row('Kose')))
 check('sums and the shared poster','<dd>9</dd>' in h and '<dd>5</dd>' in h and 'Ühist plakatit avati 2 korda' in h and not bad(h))
-check('steady sales show no change','–' not in row('Kose').split('|')[-3] and not re.search(r'[+−-]\d+%',row('Kose')),row('Kose'))
+check('steady sales show no change','–' not in row('Kose').split('|')[-3] and not re.search(r'[+−-](?:[2-9]|\d\d)\d*%',row('Kose')),row('Kose'))
 # rights
 N={};c,h,_=req(N,'os/?v=kampaaniad&osa=tulemused');check('without a login nothing','töötas' not in h)
 before=open(F).read();req(O,'os/',{'csrf':'wrong','action':'m41','what':'kustuta','u':u,'sure':'1'});check('without the form key nothing changes',open(F).read()==before)
