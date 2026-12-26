@@ -8,6 +8,25 @@ Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code 
 - Links appear by themselves in the menu behind the QR (`m.php`) and on the order page (`t.php`).
 - New: `auth/os-kkk-v205500.php`, `assets/os-kkk-v205500.css`. Test: `tests/api/v205500.py`.
 
+## 20.54.0 — 2026-12-26 (франшиза: передача пиццерии новому хозяину)
+Owner 26.12 picked 221 of «36 идей, пункты 187–222». Only Robinsoni OS → Frantsiis → Üleandmine, owner only; kitchen code is not changed, nothing is written to the sites.
+- A list per pizzeria: before the handover, on the day, closing the old logins, checking afterwards. What our files know is ticked by itself: both contracts, tablets, the saved password, Juhatajad, the print computer, first orders, open complaints, the buyer on invoices.
+- Buttons that really close something, each for this pizzeria only and with a confirmation: log the tablets out (only after «Kodulehe parool vahetatud», the old password would log in again), delete the password of «OS loeb ise», take a Juhataja's right away, cut off the Windows print computer (it receives names and phones of customers). All in Muudatused.
+- Üleandmise akt: one A4 sheet to fill in by hand and sign; no passwords on it. The day of the handover is in the calendar.
+- New: `auth/os-yleandmine-v205400.php`, `assets/os-yleandmine-v205400.css`, `assets/os-yleandmine-akt-v205400.css`. Data: `os-yleandmine-v205400.json`. Test: `tests/api/v205400.py`.
+
+## 20.53.0 — 2026-12-26 (Robinsoni OS: готова ли акция, заявка в типографию)
+Owner 26.12 picked 206 and 208 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is written to the sites, nothing is sent.
+- (206) The page of a campaign that is coming or running: «Kas kampaania on valmis?» — poster, screens, price on the website, kitchens. Screens and kitchens come from OS, the price from our saved copy of the website menu. «On väljas» and «Vaatasin üle» are the owner's own ticks; a price that changes later takes the tick away. One button sends the campaign to the kitchens. In the list of campaigns «Puudu 2» or «Valmis»; a campaign that starts in 3 days and is not ready is a row of the bell.
+- (208) Trükised → «Tellimus trükikojale» (owner only): sheets, sizes (posters A4, A3, A2), pieces for every pizzeria or its own number. The browser makes one ZIP: a PDF of every sheet with 3 mm extra and crop marks, and the letter with sizes and numbers. OS remembers what was ordered («Saabus»), and the poster row of the campaign shows it.
+- New: `auth/os-valmis-v205300.php`, `auth/os-tellimus-v205300.php`, `assets/os-tellimus-v205300.css/.js`; `private_data/os-valmis-v205300.json`, `os-tellimus-v205300.json` (no customer data). `PPTrykk.sheets()` in `os-trykikoda-v204500.js` is now one for both buttons. Tests: `tests/api/v205300.py`, browser «v20.53».
+
+## 20.52.0 — 2026-12-26 (Robinsoni OS: когда сайт был закрыт, большие и маленькие пиццы)
+Owner 26.12 picked 188 and 189 of «36 идей, пункты 187–222». Only Aruanne → Veel aruandeid; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
+- 188 Millal koduleht oli kinni: every time the site took no orders inside the opening hours, by pizzeria: when, how long, who closed it and how many orders usually come then (same weekday and hour, 8 weeks before; no number with fewer than two such weeks). Uses the closings kept since 19.24. Closings by our own opening hours are only a note. «Kinni panemised» moved here from «Käive tunnis».
+- 189 Suured ja väikesed pitsad: share of small, large and family pizzas by pizzeria, thin and thick base; yellow where large and family are under 70% of the average. Sizes are read since 20.30, a longer period says from which day.
+- New: `auth/os-kinni-v205200.php`, `assets/os-kinni-v205200.css`. Tests: `tests/api/v205200.py`, changed `v19240.py`.
+
 ## 20.50.0 — 2026-12-26 («Что мне взять?» в меню по QR)
 Owner 26.12 picked 158 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
 - The menu behind the QR on a table (`m.php`) has «Ei tea, mida võtta?»: three questions (meat, chicken, fish or none; spicy or not; more cheese, greens or something sweet), then one pizza of this pizzeria with the reason and two more.

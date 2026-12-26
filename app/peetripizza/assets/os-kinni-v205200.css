@@ -1,0 +1,30 @@
+/* v20.52 — Aruanne: «Millal koduleht oli kinni» (188), «Suured ja väikesed pitsad» (189) */
+html body.os93 .tw52{margin:0 0 10px;color:#3c4a42;font-size:15px;line-height:1.45}
+html body.os93 .ok52{padding:12px 0;color:#1f6b45;font-weight:700}
+html body.os93 .kl52{margin:14px 0 4px;border-top:1px solid #e3eae5}
+html body.os93 .kl52 details{border-bottom:1px solid #e3eae5}
+html body.os93 .kl52 summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
+html body.os93 .kl52 summary::-webkit-details-marker{display:none}
+html body.os93 .kl52 .n52{flex:1;color:#13261c;min-width:0;font-weight:700;overflow-wrap:anywhere}
+html body.os93 .kl52 small{display:block;margin-top:2px;color:#56655c;font-size:13px;font-weight:500;line-height:1.35}
+html body.os93 .kl52 summary>b,html body.os93 .kl52 li>b{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.os93 .kl52 ul{margin:0 0 12px;padding:0 0 0 12px;list-style:none;border-left:3px solid #dfe8e2}
+html body.os93 .kl52 li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}
+html body.os93 .kl52 li>b{font-weight:600}
+html body.os93 .kl52 li.mo52{color:#56655c;font-size:13px}
+html body.os93 .st52{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+html body.os93 .st52 div{padding:10px 12px;border-radius:12px;background:#f3f7f4;border-top:5px solid #0f5b3a}
+html body.os93 .st52 dt{margin:0;color:#56655c;font-size:13px}
+html body.os93 .st52 dd{margin:2px 0 0;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+html body.os93 .st52 .z-v{border-top-color:#8fcfab}
+html body.os93 .st52 .z-p{border-top-color:#e0a526}
+html body.os93 .sr52{margin:0 0 12px;padding:0;list-style:none}
+html body.os93 .sr52 li{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:10px 0;border-top:1px solid #e3eae5}
+html body.os93 .sr52 .n52{font-weight:700;overflow-wrap:anywhere}
+html body.os93 .sr52 svg{display:block;width:100%;height:12px;border-radius:6px;overflow:hidden}
+html body.os93 .sr52 .z-v{fill:#8fcfab}
+html body.os93 .sr52 .z-s{fill:#0f5b3a}
+html body.os93 .sr52 .z-p{fill:#e0a526}
+html body.os93 .sr52 small{color:#56655c;font-size:13px;font-variant-numeric:tabular-nums}
+html body.os93 .sr52 .lo52 small{justify-self:start;padding:2px 8px;border-radius:6px;background:#fff6e2;color:#875200;font-weight:700}
+@media(min-width:900px){html body.os93 .sr52 li{grid-template-columns:220px minmax(0,1fr) 270px;align-items:center;gap:16px}html body.os93 .sr52 small{text-align:right}html body.os93 .sr52 .lo52 small{justify-self:end}}

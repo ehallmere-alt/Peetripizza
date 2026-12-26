@@ -1,0 +1,29 @@
+/* Peetri Pizza v20.54 (221): Üleandmise akt, one A4 sheet. --m = 1 mm of the paper. */
+.yl54a{container-type:inline-size;width:100%;max-width:794px;aspect-ratio:210/297;margin:0 auto;box-sizing:border-box;overflow:hidden;background:#fff;color:#161616;box-shadow:0 2px 14px #0f3d2a24;--a:#00713a}
+.yl54a.pappa54{--a:#c8102e}
+.yl54a>*{--m:calc(100cqw/210);margin:0 calc(var(--m)*16)!important}
+html body .yl54a :is(h2,p,dl,dd,dt,th,td,div){letter-spacing:0;text-transform:none}
+html body .yl54a header{display:flex;align-items:center;gap:calc(var(--m)*6);padding:calc(var(--m)*13) 0 calc(var(--m)*5);background:none}
+.yl54a header img{width:calc(var(--m)*19);height:calc(var(--m)*19);object-fit:contain}
+html body .yl54a h2{margin:0;font-size:calc(var(--m)*8.5);line-height:1.1;font-weight:850;color:var(--a)}
+html body .yl54a header p{margin:calc(var(--m)*1.5) 0 0;font-size:calc(var(--m)*5);font-weight:700}
+html body .yl54a dl{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--m)*8);padding:calc(var(--m)*2) 0 calc(var(--m)*5)}
+html body .yl54a dt{font-size:calc(var(--m)*3.6);color:#444}
+html body .yl54a dd{margin:0;min-height:calc(var(--m)*8);border-bottom:calc(var(--m)*.3) solid #161616;font-size:calc(var(--m)*5);line-height:calc(var(--m)*8);font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html body .yl54a table{width:calc(100% - var(--m)*32);table-layout:fixed;border-collapse:collapse;background:none}
+html body .yl54a :is(th,td){height:calc(var(--m)*9.4);box-sizing:border-box;padding:0 calc(var(--m)*2);border:calc(var(--m)*.25) solid #8c8c8c;background:none;color:#161616;font-size:calc(var(--m)*4);line-height:1.15;font-weight:600;text-align:left;vertical-align:middle}
+html body .yl54a thead th{height:calc(var(--m)*8);font-size:calc(var(--m)*3.6);font-weight:800}
+.yl54a th:nth-child(1){width:40%}.yl54a th:nth-child(2){width:14%}.yl54a th:nth-child(3){width:13%}
+.yl54a td i{display:block;width:calc(var(--m)*4.6);height:calc(var(--m)*4.6);margin:0 auto;border:calc(var(--m)*.35) solid #161616}
+html body .yl54a table+dl{padding-top:calc(var(--m)*5)}
+html body .yl54a>p{font-size:calc(var(--m)*3.6);color:#444}
+html body .yl54a footer{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--m)*8);padding-top:calc(var(--m)*17)}
+html body .yl54a footer div{padding-top:calc(var(--m)*1.5);border-top:calc(var(--m)*.3) solid #161616;font-size:calc(var(--m)*3.8)}
+html body.os93 .pr54{margin:0 0 14px}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ body.v-yleandmine{background:#fff!important}
+ body.v-yleandmine :is(.band,.noprint,.sub67,.tabs,.tabs88,.msg,#pp1861-tip){display:none!important}
+ html body.v-yleandmine main.in{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ .yl54a{width:210mm;height:296.5mm;max-width:none;aspect-ratio:auto;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

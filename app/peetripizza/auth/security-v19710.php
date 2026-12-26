@@ -230,7 +230,9 @@ function pp19710_data_rows(): array {
         ['Korduvate küsimuste vastused','avalik info','Sinu kinnitatud tekstid. Kliendi andmeid pole.','kuni muudad'], // v20.55
         ['Minu fotod','ilma kliendita','Asukoht ja kaamera andmed võetakse fotolt maha.','kuni kustutad'], // v20.45
         ['Trükitud hinnad','avalik info','Mis hinnad olid menüül või plakatil printimise päeval.','400 päeva'], // v20.45
+        ['Kampaania valmisoleku märked, tellimused trükikojale','ilma kliendita','Mis on väljas, mis tellitud ja mitu tükki.','kuni kustutad / viimased 60'], // v20.53
         ['Frantsiisi kandidaadid (nimi, telefon, e-post)','privaatne kaust','Näeb ainult omanik. Partneri teekond.','kuni kustutad'], // v20.47
+        ['Pitseeria üleandmine','ettevõtte nimi','Kuupäev ja tehtud sammud. Paroole ega telefone pole.','kuni kustutad'], // v20.54
         ['Eksami tulemused','töötaja nimi ja punktid','Omanik ja selle pitseeria juhataja.','viimased 1000'], // v20.47
         ['Standardite raamatu tekstid ja fotod','ilma kliendita','','kuni kustutad'], // v20.47
         ['Koostisosade hinnad, esmaspäeva kirja aadress, Google’i lingid','ilma kliendita','Ainult omanik näeb ja muudab.','kuni kustutad'],
