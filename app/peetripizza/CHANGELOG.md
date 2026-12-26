@@ -1,11 +1,19 @@
 # Changelog
 
-## 20.69.0 — 2026-12-26 (экраны в залах: без белых плашек)
+## 20.75.0 — 2026-12-26 (экраны в залах: без белых плашек)
 Owner 26.12 with a photo of the preview: white photos and text on white boxes do not look good on the yellow. Only the look of `tv.php`; programmes, times, prices and the kitchen are not changed.
 - Pizzas lie on the yellow (Pappa: red) ground itself: the cut-out photos of `assets/reklaam-v203700/` instead of the small ones with a white square, bigger; the price is a label on the edge of the pizza. A last page with four or fewer pizzas shows them in one big row.
 - Kombod: panels in the colour of the brand with photos of the pizzas the combo names. The old price stands above the new one (with three combos it ran out of the box).
 - Joogid ja muu: lines on the ground; a single column gets a big pizza next to it.
 - «Praegu umbes N min» no longer covers the last line on an upright screen.
+## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
+Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Kõik lehed: an icon for every page, two in a row, the page is half as long.
+- Hinnad, Tooted → Mida müüdi, Aruanne → Populaarsemad pitsad, Omahind: the photo of the pizza (from the website, already in the app) by its name. No photo = a plain pizza, never a photo of another one.
+- Ekraanid → Lisa kavasse: a small drawing of what the screen will show.
+- Kampaaniad (Kuu pitsa, Uus pitsa, Tulemused) and the pages of Postitused: icons.
+- Menüükaart: «back» goes to Retseptid, not to Frantsiis. Omahind: the € sign stays with its number.
+- New: `auth/os-piltidega-v207000.php`, `assets/os-piltidega-v207000.css`. Test: `tests/api/v207000.py`.
 ## 20.65.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
 Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
 - 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.

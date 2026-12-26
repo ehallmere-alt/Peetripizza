@@ -1,4 +1,4 @@
-/* Peetri Pizza v20.38, v20.69 — pizzeria screen (tv.php). 1rem = 10 px of a 1920×1080 screen (set by ekraan-v203800.js), so one drawing fits every
+/* Peetri Pizza v20.38, v20.75 — pizzeria screen (tv.php). 1rem = 10 px of a 1920×1080 screen (set by ekraan-v203800.js), so one drawing fits every
    screen. Only old CSS (flex, no grid / clamp / aspect-ratio / variables): the browser of a TV can be 8 years old. */
 @font-face{font-family:Montserrat;font-weight:800;src:url(reel-v1883/montserrat-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:900;src:url(reel-v1883/montserrat-latin-900-normal.woff2) format("woff2")}
@@ -26,7 +26,7 @@ ul{list-style:none}
 .pappa .leht header h1,.pappa .leht footer{color:#fff}.pappa .leht header em{background:#fff;color:#c8102e}
 .leht strong{white-space:nowrap;font-weight:900;color:#00713a}
 .pappa .leht strong{color:#c8102e}
-/* v20.69 (Eddyk 26.12: white photos and text on white boxes look bad on the yellow): the pizzas lie on the ground itself, cut out and bigger,
+/* v20.75 (Eddyk 26.12: white photos and text on white boxes look bad on the yellow): the pizzas lie on the ground itself, cut out and bigger,
    the price is a label on the edge of the pizza. No white boxes, not for Pappa either. */
 .pz ul,.kb ul,.ht ul{display:flex;flex:1;min-height:0;margin:2.4rem -1.2rem 0}
 .pappa .pz li,.pappa .ht li,.pappa .ls{color:#fff}

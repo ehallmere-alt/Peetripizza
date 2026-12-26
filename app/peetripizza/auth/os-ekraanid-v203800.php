@@ -109,15 +109,15 @@ function pp203800_photo(string $name,string $brand): string {
     $k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if($p[0]===$brand&&$p[3]!==''&&pp203000_key((string)$p[1])===$k)return pp20500_url($p[3]);
     return '';
 }
-/** v20.69: the same pizza cut out, only for the screens: it lies on the yellow or red ground without a white square. No cut-out: the photo of
+/** v20.75: the same pizza cut out, only for the screens: it lies on the yellow or red ground without a white square. No cut-out: the photo of
  *  the site. The menu behind the QR and the sheets keep pp203800_photo(), which has small copies for a phone. */
-function pp206900_photo(string $name,string $brand): string {
+function pp207500_photo(string $name,string $brand): string {
     $s=pp203800_photo($name,$brand);$f='assets/reklaam-v203700/'.basename($s);
     return $s!==''&&is_file(dirname(__DIR__).'/'.$f)?'../'.$f:$s;
 }
-/** v20.69: the pizzas a combo names («2× Rustica»), up to five photos. */
-function pp206900_pics(array $lines,string $brand): string {
-    $o='';$n=0;foreach($lines as $t){$s=$n<5?pp206900_photo((string)preg_replace('/^\s*\d+\s*[×x]\s*/u','',(string)$t),$brand):'';if($s!==''){$n++;$o.='<img src="'.pp203800_e(pp203800_pic($s)).'" alt="">';}}
+/** v20.75: the pizzas a combo names («2× Rustica»), up to five photos. */
+function pp207500_pics(array $lines,string $brand): string {
+    $o='';$n=0;foreach($lines as $t){$s=$n<5?pp207500_photo((string)preg_replace('/^\s*\d+\s*[×x]\s*/u','',(string)$t),$brand):'';if($s!==''){$n++;$o.='<img src="'.pp203800_e(pp203800_pic($s)).'" alt="">';}}
     return $o===''?'':'<div class="ph">'.$o.'</div>';
 }
 /** Six pizzas this pizzeria sold most in 30 days, by the menu of today; the menu order fills the rest. */
@@ -132,7 +132,7 @@ const PP203800_BIG=['pepperoni'=>'pepperoni','margherita'=>'margherita','peetri'
 function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): array {
     $e='pp203800_e';$eur='pp203400_eur';$d=$P['d'];$br=$P['br'];$o=[];
     $head=static fn(string $t):string=>'<header><img src="'.pp203800_pic($P['logo']).'" alt=""><h1>'.$t.'</h1></header>';
-    $pz=static function(array $p,bool $big)use($br,$e,$eur):string{$s=pp206900_photo((string)$p['n'],$br);$k=pp203000_key((string)$p['n']);
+    $pz=static function(array $p,bool $big)use($br,$e,$eur):string{$s=pp207500_photo((string)$p['n'],$br);$k=pp203000_key((string)$p['n']);
         if($big&&$br==='peetri'&&isset(PP203800_BIG[$k])&&is_file(dirname(__DIR__).'/assets/reel-v1883/'.PP203800_BIG[$k].'.webp'))$s='assets/reel-v1883/'.PP203800_BIG[$k].'.webp';
         return '<li>'.($s!==''?'<img src="'.$e(pp203800_pic($s)).'" alt="">':'').'<b>'.$e($p['n']).'</b><p>'.$e(implode(', ',(array)$p['t'])).'</p><strong>'.$eur($p['c']).'</strong></li>';};
     switch($it['t']){
@@ -143,13 +143,13 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
             return $o;
         case 'top3':$x=pp204900_top_slide($P,$id,$now);return $x===''?[]:[$x]; // v20.49 (159)
         case 'kombod':$L=array_values(array_filter((array)($d['combos']??[]),static fn($c)=>$c['c']!==null&&!pp203400_alcohol((string)$c['n'].' '.implode(' ',(array)$c['t']))));
-            foreach(array_chunk($L,3) as $c)$o[]='<section class="kb n'.count($c).'">'.$head('Kombod').'<ul>'.implode('',array_map(static fn($x)=>'<li>'.pp206900_pics((array)$x['t'],$br).'<b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,array_slice((array)$x['t'],0,7))).'</p><strong>'.($x['was']!==null&&$x['was']>$x['c']?'<s>'.$eur($x['was']).'</s> ':'').$eur($x['c']).'</strong></li>',$c)).'</ul></section>';
+            foreach(array_chunk($L,3) as $c)$o[]='<section class="kb n'.count($c).'">'.$head('Kombod').'<ul>'.implode('',array_map(static fn($x)=>'<li>'.pp207500_pics((array)$x['t'],$br).'<b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,array_slice((array)$x['t'],0,7))).'</p><strong>'.($x['was']!==null&&$x['was']>$x['c']?'<s>'.$eur($x['was']).'</s> ':'').$eur($x['c']).'</strong></li>',$c)).'</ul></section>';
             return $o;
         case 'lisad':$C=[[]];$row=static fn($x):string=>'<li><b>'.$e($x['n']).'</b><strong>'.$eur($x['c']).'</strong></li>'; // columns of 9 lines, a group goes on in the next one
             foreach((array)($d['groups']??[]) as $g){$L=array_values(array_filter($g['items'],static fn($x)=>$x['c']!==null&&!pp203400_alcohol((string)$x['n'],(string)$g['n'])));
                 while($L){$k=array_key_last($C);$free=9-count($C[$k]);if($free<min(4,count($L)+1)){$C[]=[];continue;}
                     $C[$k][]='<li class="h">'.$e($g['n']).'</li>';foreach(array_splice($L,0,$free-1) as $x)$C[$k][]=$row($x);}}
-            $pic=pp206900_photo('Pepperoni',$br); // v20.69: a pizza next to a single column
+            $pic=pp207500_photo('Pepperoni',$br); // v20.75: a pizza next to a single column
             foreach(array_chunk(array_filter($C),2) as $c){$one=count($c)<2&&$pic!=='';$o[]='<section class="ls'.($one?' n1':'').'">'.$head('Joogid ja muu').'<div>'.implode('',array_map(static fn($r)=>'<ul>'.implode('',$r).'</ul>',$c)).($one?'<img src="'.$e(pp203800_pic($pic)).'" alt="">':'').'</div></section>';}
             return $o;
         case 'boonus':if($br!=='peetri')return [];
@@ -305,7 +305,7 @@ function pp203800_page(array $c): string {
             .(($m['x']??'')==='mp4'?'':'<label>Sekundeid<select name="sec">'.$opt(array_combine(PP203800_SEC,PP203800_SEC),(string)$it['s']).'</select></label>').'<label>Viimane päev<input type="date" name="to" value="'.$e($it['to']).'"></label><button type="submit" class="btn30">Salvesta</button></form>'
             .'<form method="post">'.$fh.'<button type="submit" name="what" value="item-del">Eemalda kavast</button></form></details></li>';}
     $o.='</ol><h3>Lisa kavasse</h3><div class="ad38">';
-    foreach(['hitid','top3','pitsad','kombod','lisad','boonus'] as $t)$o.='<form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="k" value="'.$k.'"><button type="submit" name="t" value="'.$t.'"><b>'.PP203800_T[$t][0].'</b><small>'.PP203800_T[$t][1].'</small></button></form>';
+    foreach(['hitid','top3','pitsad','kombod','lisad','boonus'] as $t)$o.='<form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="k" value="'.$k.'"><button type="submit" name="t" value="'.$t.'">'.pp207000_screen($t).'<b>'.PP203800_T[$t][0].'</b><small>'.PP203800_T[$t][1].'</small></button></form>';
     $o.='</div><form class="up38" data-ek38="'.$k.'" data-csrf="'.$e($c['csrf']).'"><label class="btn30">Laadi pilt või video<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime"></label><p role="status" aria-live="polite">Pilt või MP4-video, kuni '.(PP203800_VID>>20).' MB. Heli ei mängi.</p><progress max="100" value="0" hidden></progress></form>';
     $o.='<details class="tx38"><summary>+ Oma tekst</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="tekst"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Suur tekst<input name="x1" maxlength="60" required placeholder="Näiteks: Lõuna E–R"></label><label class="w38">Väike tekst<input name="x2" maxlength="140"></label><label>Hind<input name="x3" maxlength="20"></label><button type="submit" class="btn30">Lisa</button></form></details>';
     if($boss&&($f43=pp204500_f_options())!=='')$o.='<details class="tx38"><summary>+ Foto minu kaustast</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="fail"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Foto<select name="f">'.$f43.'</select></label><button type="submit" class="btn30">Lisa</button></form></details>'; // v20.45 (126)

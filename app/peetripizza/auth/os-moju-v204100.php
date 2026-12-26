@@ -209,8 +209,8 @@ function pp204100_entry(array $c): string {
     foreach((array)($J['m']??[]) as $k=>$r)if(is_array($r)&&isset($K[$k])){if($r['m']===$m)$plan=true;if(pp19950_state($K[$k],$n->format('Y-m-d'))==='kaib')$now[]=(string)$r['n'];}
     $a=$now?'Praegu: '.implode(', ',$now):($plan?'Järgmine on valitud':'OS soovitab müügi järgi, üks vajutus teeb kõik valmis');
     $o='<section class="panel wide k95 en41"><ul class="ls95 av95">';
-    if($c['boss']||$now)$o.='<li><a href="?v=kampaaniad&amp;osa=kuupitsa"><span class="n95"><b>Kuu pitsa</b><small>'.$e($a).'</small></span><strong aria-hidden="true">›</strong></a></li>';
+    if($c['boss']||$now)$o.='<li><a class="i70" href="?v=kampaaniad&amp;osa=kuupitsa">'.pp207000_ico('kampaaniad&osa=kuupitsa').'<span class="n95"><b>Kuu pitsa</b><small>'.$e($a).'</small></span><strong aria-hidden="true">›</strong></a></li>';
     if($c['boss']){$u=0;foreach((array)($J['u']??[]) as $r)if(is_array($r)&&($r['dec']??'')==='')$u++;
-        $o.='<li><a href="?v=kampaaniad&amp;osa=uuspitsa"><span class="n95"><b>Uus pitsa</b><small>'.($u?$u.($u===1?' pitsa':' pitsat').' käsil':'Sammud alguseni, 4 nädala pärast jätta või lõpetada').'</small></span><strong aria-hidden="true">›</strong></a></li>';}
-    return $o.'<li><a href="?v=kampaaniad&amp;osa=tulemused"><span class="n95"><b>Tulemused</b><small>Milline reklaam töötas</small></span><strong aria-hidden="true">›</strong></a></li></ul></section>'; // v20.60: was a tab
+        $o.='<li><a class="i70" href="?v=kampaaniad&amp;osa=uuspitsa">'.pp207000_ico('kampaaniad&osa=uuspitsa').'<span class="n95"><b>Uus pitsa</b><small>'.($u?$u.($u===1?' pitsa':' pitsat').' käsil':'Sammud alguseni, 4 nädala pärast jätta või lõpetada').'</small></span><strong aria-hidden="true">›</strong></a></li>';}
+    return $o.'<li><a class="i70" href="?v=kampaaniad&amp;osa=tulemused">'.pp207000_ico('kampaaniad&osa=tulemused').'<span class="n95"><b>Tulemused</b><small>Milline reklaam töötas</small></span><strong aria-hidden="true">›</strong></a></li></ul></section>'; // v20.60: was a tab
 }
