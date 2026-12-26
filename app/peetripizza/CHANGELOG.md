@@ -39,6 +39,12 @@ Owner 26.12: «Надо чтоб помещалось и бонусы и ста�
 - 761–799 px: the menu button and the logo stand together again.
 - Köögi juhend and «Kui midagi ei tööta»: «the dot on the logo», three languages.
 - New: `assets/head-v20630.css`; changed `bonus-head-v19240.js`, `dot-v19640.js`. Test: browser «v19.64/v20.63».
+## 20.76.0 — 2026-12-26 (рецепты на кухне: чем отличаются две пиццы)
+Owner 26.12 picked 272 of «36 идей, пункты 259–294». The main screen of the kitchen is not changed; nothing is stored or sent.
+- Under a recipe: «Sarnased pitsad», up to three pizzas of this pizzeria that are easy to mix up (at least half of the ingredients are the same).
+- A tap puts the two side by side, «Mis vahe on?»: what only one of them has is blue or yellow, what both have is one line below.
+- Opened from an order, it also shows ingredients both have in a different amount, for the ordered size. From the picture list no size is known, so no grams are compared.
+- Test: browser «v20.76».
 
 ## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
 Owner 26.12: «На кухне в рецептах чтобы были только товары именно этой точки».
