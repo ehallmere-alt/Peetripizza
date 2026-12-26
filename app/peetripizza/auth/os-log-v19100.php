@@ -77,6 +77,7 @@ function pp19100_text(array $r): string {
         'sell'=>$b==='0'?'Müüb kõike':'Ei müü '.$b.' toodet', // v19.36
         'mgr-add'=>'Juhataja lisatud: '.$b,
         'mgr-del'=>'Juhataja kustutatud',
+        'mgr-off'=>'Juhataja õigus ära võetud: '.$b,'agent_del'=>'Printeri arvuti ühendus katkestatud', // v20.54
         default=>$w,
     };
 }

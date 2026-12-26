@@ -30,7 +30,7 @@ html body.os93 .kl42>header nav{display:flex;gap:8px}
 html body.os93 .kl42>header nav a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:0 12px;border:1px solid #cfd9d2;border-radius:12px;color:#17643f;font-weight:700;text-decoration:none}
 html body.os93 .ev42{display:flex;align-items:center;gap:8px;min-width:0;color:#13241b;text-decoration:none}
 html body.os93 .ev42 i,html body.os93 .lg42 i{flex:none;width:10px;height:10px;border-radius:3px;background:#56655c}
-html body.os93 .k-kampaania i{background:#17643f}html body.os93 .k-postitus i{background:#2f6fb3}html body.os93 .k-puha i{background:#c0392b}html body.os93 .k-uus i{background:#d79a00}html body.os93 .k-leping i{background:#7a4aa0}html body.os93 .k-tainas i{background:#b98f5a}
+html body.os93 .k-kampaania i{background:#17643f}html body.os93 .k-postitus i{background:#2f6fb3}html body.os93 .k-puha i{background:#c0392b}html body.os93 .k-uus i{background:#d79a00}html body.os93 .k-leping i{background:#7a4aa0}html body.os93 .k-yleandmine i{background:#0f6f78}html body.os93 .k-tainas i{background:#b98f5a}
 html body.os93 .ag42{margin:0;padding:0;list-style:none}
 html body.os93 .ag42>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #e3eae5}
 html body.os93 .ag42 time{display:grid;align-content:start;justify-items:center;padding-top:6px}html body.os93 .ag42 time b{font-size:20px;line-height:1.1}html body.os93 .ag42 time small{font-size:13px;color:#56655c}
@@ -55,7 +55,7 @@ html body.os93 .sr42{position:absolute;width:1px;height:1px;overflow:hidden;clip
  html body.os93 .wk42 .r1{grid-row:2}html body.os93 .wk42 .r2{grid-row:3}html body.os93 .wk42 .r3{grid-row:4}html body.os93 .wk42 .r4{grid-row:5}html body.os93 .wk42 .r5{grid-row:6}html body.os93 .wk42 .r6{grid-row:7}html body.os93 .wk42 .r7{grid-row:8}html body.os93 .wk42 .r8{grid-row:9}html body.os93 .wk42 .r9{grid-row:10}
  html body.os93 .c42{min-width:0;margin:0 6px 4px}html body.os93 .c42.fr42{margin-left:0}html body.os93 .c42.to42{margin-right:0}
  html body.os93 .c42 .ev42{height:28px;padding:0 8px;border-radius:7px;background:#eef3ef;font-size:14px}html body.os93 .c42 .ev42 b{overflow:hidden;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
- html body.os93 .c42 .k-kampaania{background:#dcefe4}html body.os93 .c42 .k-postitus{background:#e1ecf7}html body.os93 .c42 .k-puha{background:#fae4e1}html body.os93 .c42 .k-uus{background:#fdf0cc}html body.os93 .c42 .k-leping{background:#ece2f4}
+ html body.os93 .c42 .k-kampaania{background:#dcefe4}html body.os93 .c42 .k-postitus{background:#e1ecf7}html body.os93 .c42 .k-puha{background:#fae4e1}html body.os93 .c42 .k-uus{background:#fdf0cc}html body.os93 .c42 .k-leping{background:#ece2f4}html body.os93 .c42 .k-yleandmine{background:#dcf0f2}
  html body.os93 .c42.fr42 .ev42{border-top-left-radius:0;border-bottom-left-radius:0}html body.os93 .c42.to42 .ev42{border-top-right-radius:0;border-bottom-right-radius:0}
  html body.os93 .c42 a.ev42:hover{filter:brightness(.96)}
 }
