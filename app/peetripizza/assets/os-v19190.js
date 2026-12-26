@@ -18,6 +18,7 @@
     secs.forEach(function(s){s.classList.toggle('on',key(s)===id);});
     links.forEach(function(a){var on=a.getAttribute('data-st19')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
     box.classList.toggle('has19',!!id);
+    var rare=box.querySelector('.ha48');if(rare&&id&&rare.querySelector('[data-st19="'+id+'"]'))rare.open=true; // v20.48 (172): the open section is never hidden in the fold
     return id;
   }
   function fromHash(){var h=(location.hash||'').replace('#','');return has(h)?h:'';}

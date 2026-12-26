@@ -41,7 +41,7 @@ skeys=[k or i for i,k in secs]
 check('menu has Lülitid','lulitid' in keys,keys)
 check('every menu line has its section',all(k in skeys for k in keys),(keys,skeys))
 check('Lülitid section: own key, table keeps #lulitid','id="lulitid74" data-st19-sec="lulitid"' in h and '<details class="lt19100" id="lulitid" open>' in h)
-check('new script version','os-v19190.js?v=19.85.0' in h)
+check('new script version','os-v19190.js?v=20.48.0' in h)
 JS=open(WEB+'/assets/os-v19190.js',encoding='utf-8').read()
 check('script matches by data-st19-sec',"getAttribute('data-st19-sec')" in JS and 'key(secs[i])===id' in JS and 'key(s)===id' in JS)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
