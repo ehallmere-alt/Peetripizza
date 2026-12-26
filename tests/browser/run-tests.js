@@ -1907,6 +1907,37 @@ await test('v20.38: pizzeria screen — four digits first, then the parts one af
    assert(z[0]===vp.width&&z[1]===vp.height&&z[2]>100&&z[3]>2000&&z[4]==='kolde-01.jpg','ready picture '+z);}
   assert(paired&&!er.length,er.join(' | '));await c.close();}
 });
+await test('v20.44: screens side by side — two screens opened at different moments change on the same second; a tap in the preview shows the next part',async()=>{
+ const c=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'}),er=[];
+ const feed=n=>({v:n,br:'peetri',y:2,logo:'assets/reel-v1883/peetri-logo-green.png',l:[1,2,3].map(i=>({s:9,a:'',b:'',d:'all',to:'',h:'<section class="tx"><h1>'+n+i+'</h1></section>'}))});
+ const open=async(n,eel)=>{const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));
+  await p.addInitScript(()=>{window.__t=[];let was='';setInterval(()=>{const e=document.querySelector('.kiht.on:last-child h1'),x=e?e.textContent:'';if(x&&x!==was){was=x;window.__t.push([Date.now(),x]);}},20);});
+  await p.route(/tv\.php\?j=/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify({...feed(n),now:Date.now()/1000+7200})}));
+  await p.route(/tv\.php\?c=/,async r=>{const x=await r.fetch({url:BASE+'tv.php'});r.fulfill({response:x,body:(await x.text()).replace('data-c=""','data-c="e0123456789abcdef"').replace('data-eel=""','data-eel="'+eel+'"')});});
+  await p.goto(BASE+'tv.php?c=e0123456789abcdef');return p;};
+ const a=await open('A','');await a.waitForTimeout(700);const b=await open('B','');await b.waitForTimeout(9500);
+ const A=(await a.evaluate(()=>window.__t)).slice(1),B=(await b.evaluate(()=>window.__t)).slice(1);
+ assert(B.length>=3,'too few changes '+B.length);for(const [t,x] of B){const y=A.find(z=>Math.abs(z[0]-t)<600);assert(y&&y[1][1]===x[1],'not together: '+x+' '+t+' '+JSON.stringify(A));}
+ const q=await open('C','2');await q.waitForFunction(()=>window.__t.length>0);const n0=await q.evaluate(()=>window.__t[window.__t.length-1][1]);await q.mouse.click(600,300);await q.waitForTimeout(400);
+ assert(n0!==await q.evaluate(()=>window.__t[window.__t.length-1][1]),'a tap shows the next one');assert(!er.length,er.join(' | '));await c.close();
+});
+await test('v20.44: Robinsoni OS — own order of Täna by arrows also after the live refresh, picture of a day with and without money is saved, nothing wider than 360 px',async()=>{
+ const p=await browser.newPage({viewport:{width:360,height:740}}),er=[],A=BASE+'assets/';p.on('pageerror',e=>er.push(e.message));await p.goto(A+'os-tana-v204200.css');
+ const li=k=>'<li><label><input type="checkbox" name="on[]" value="'+k+'" checked>'+k+'</label><span hidden><button type="button" data-m42="-1">↑</button><button type="button" data-m42="1">↓</button></span></li>';
+ const form='<details class="panel wide mu42 fd10" id="muuda42"><summary><h2>Muuda seda lehte</h2></summary><form method="post"><p>x</p><ul>'+['raha','pitseeriad','kokku'].map(li).join('')+'</ul><div class="ac42"><button type="submit" class="primary">Salvesta</button></div></form></details>';
+ await p.setContent('<meta charset="utf-8"><body class="pp1861-owner os93 org67"><main class="in">'+form+'<section class="panel wide pp42"><div class="pv42"><canvas width="1080" height="1350"></canvas><div><label class="ck42"><input type="checkbox" id="ilma42">Ilma rahata</label><button type="button" class="primary" data-s42>Salvesta pilt</button><button type="button" data-j42 hidden>Jaga</button><p role="status"></p></div></div></section></main>');
+ await p.evaluate(a=>{document.querySelector('.pv42').dataset.p42=JSON.stringify({date:'Reede, 25.12.2026',name:'Peetri Pizza',m:'1 436 €',pc:2,vs:'võrreldes eelmise nädalaga',n:87,p:112,top:'Pepperoni',topn:25,pic:a+'reel-v1883/mafioso.webp',pappa:0,tile:1,logo:a+'peetri-logo-green-v19480.png',r:[['Kolde Selver','875 €','53 tell.'],['Kose','561 €','34 tell.']],fonts:[a+'reklaam-v203700/reklaam-pealkiri.woff2',a+'reklaam-v203700/reklaam-tekst.woff2'],file:'paev-2026-12-25'});},A);
+ for(const f of ['os-base-a-v19650','os-base-b-v19650','os-tana-v204200'])await p.addStyleTag({url:A+f+'.css'});await p.addScriptTag({url:A+'os-tana-v204200.js'});
+ const order=()=>p.$$eval('.mu42 input[type=checkbox]',e=>e.map(x=>x.value).join());
+ await p.click('.mu42 summary');await p.waitForSelector('[data-m42="1"]:visible');await p.click('.mu42 li:nth-child(1) [data-m42="1"]');assert(await order()==='pitseeriad,raha,kokku','down '+await order());
+ assert(await p.isDisabled('.mu42 li:first-child [data-m42="-1"]')&&await p.isDisabled('.mu42 li:last-child [data-m42="1"]'),'ends');
+ await p.evaluate(h=>{document.querySelector('.mu42').outerHTML=h;},form);await p.click('.mu42 summary');await p.waitForSelector('[data-m42="1"]:visible');await p.click('.mu42 li:nth-child(3) [data-m42="-1"]');assert(await order()==='raha,kokku,pitseeriad','after the refresh '+await order());
+ const sum=()=>p.evaluate(()=>{const d=document.querySelector('.pv42 canvas').getContext('2d').getImageData(0,180,1080,340).data;let n=0;for(let i=0;i<d.length;i+=40)if(d[i]>240&&d[i+1]>240&&d[i+2]>240)n++;return n;});
+ await p.waitForFunction(()=>document.querySelector('.pv42 canvas').getContext('2d').getImageData(540,700,1,1).data[3]===255,null,{timeout:9000});const w=await sum();
+ const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-s42]')]);assert(/^paev-2026-12-25.*\.jpg$/.test(d.suggestedFilename()),d.suggestedFilename());
+ await p.check('#ilma42');const o=await sum();assert(w>300&&o!==w,'money '+w+' '+o);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'wider than the phone');assert(!er.length,er.join(' | '));await p.close();
+});
 await test('v20.38: pizzeria screen keeps its files — without the internet a stored picture comes from the screen, also in pieces, and what the kava no longer has is removed',async()=>{
  const c=await browser.newContext(),p=await c.newPage();await p.goto(BASE+'tv.php?eel=2');
  const r=await p.evaluate(async()=>{const g=await navigator.serviceWorker.register('ekraan-sw-v203800.js',{scope:'./tv.php'});await new Promise(ok=>{(function w(){if(g.active&&navigator.serviceWorker.controller)ok();else setTimeout(w,50);})();});

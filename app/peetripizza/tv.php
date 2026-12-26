@@ -21,10 +21,10 @@ try{
     if($c!==''){
         $places=array_map(static fn($l)=>(int)$l['id'],pp_locations());$pid=(int)$s('id');if(!in_array($pid,$places,true))$pid=in_array(47,$places,true)?47:(int)($places[0]??0);
         $K=pp203800_by_code($c,$pid);
-        if($K){[$list,$id,$sid]=$K;$known=true;$pappa=pp1848_brand($id)==='pappa';
+        if($K){[$list,$id,$sid,$kava]=$K;$known=true;$pappa=pp1848_brand($id)==='pappa';
             if($s('m')!==''){$has=false;foreach($list as $it)if($it['t']==='fail'&&$it['x']===$s('m'))$has=true;if(!$has){http_response_code(404);exit;}pp203800_send($s('m'));}
             if($s('f')!==''){$has=false;$A=pp203700_items();foreach($list as $it)if($it['t']==='reklaam'&&($A[$it['x']]['o']['foto']??'')===$s('f'))$has=true;if(!$has){http_response_code(404);exit;}pp204500_f_send($s('f'),false);} // v20.45 (126): only a photo of an ad of this programme
-            if($s('j')==='1'){if($sid!==''&&$eel==='')pp203800_seen($sid,min(9999,max(0,(int)$s('w'))),min(9999,max(0,(int)$s('h'))),$t);$json(pp203800_feed($list,$id,$c,$now));}
+            if($s('j')==='1'){if($sid!==''&&$eel==='')pp203800_seen($sid,min(9999,max(0,(int)$s('w'))),min(9999,max(0,(int)$s('h'))),$t);$json(pp203800_feed($list,$id,$c,$now,$kava,$eel==='2'));}
         }elseif($s('j')==='1'||$s('m')!==''||$s('f')!=='')$json(['err'=>'kood'],404);
     }
 }catch(Throwable $x){error_log('[Peetri tv.php] '.get_class($x));if($s('j')!==''||$s('nr')!==''||$s('m')!==''||$s('f')!=='')$json(['err'=>1],500);}

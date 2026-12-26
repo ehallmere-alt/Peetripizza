@@ -222,6 +222,7 @@ function pp19710_data_rows(): array {
         ['Karbi QR-koodi vastused','ainult arv päevas','Nime, telefoni, IP-aadressi ega seadet ei hoita.','400 päeva'], // v20.34
         ['Ekraanide kavad, pildid ja videod','ilma kliendita','Ekraani aadress on salajane. Näitab ainult menüüd ja sinu faile.','kuni kustutad'], // v20.38
         ['Lauamenüü avamised, pühade ajad, brändikausta link','ilma kliendita','Avamistest ainult arv päevas, IP-aadressi ega seadet ei hoita.','400 päeva / kuni kustutad'], // v20.39
+        ['Täna lehe järjekord','ilma kliendita','Iga kasutaja valitud osad.','kuni muudad'], // v20.44
         ['Kuu pitsa ja uue pitsa sammud','ilma kliendita','Pitsa nimi, kuupäev ja otsus.','kuni kustutad'], // v20.41
         ['Minu fotod','ilma kliendita','Asukoht ja kaamera andmed võetakse fotolt maha.','kuni kustutad'], // v20.45
         ['Trükitud hinnad','avalik info','Mis hinnad olid menüül või plakatil printimise päeval.','400 päeva'], // v20.45
