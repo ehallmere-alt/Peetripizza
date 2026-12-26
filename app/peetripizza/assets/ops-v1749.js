@@ -21,9 +21,10 @@
  window.addEventListener('pp150:live-stopped',()=>{liveAt=0;});
  async function beat(){
   if(!dev)return;
+  let bat={};try{const q=await navigator.getBattery();bat={bat:Math.round(q.level*100),chg:!!q.charging};}catch(_){} // v20.48: battery for the bell in Robinsoni OS
   try{
    await fetch('api/heartbeat.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':meta('pp-wait-csrf')},
-    body:JSON.stringify({device:dev,version:meta('peetri-release'),mode:mode(),live_at:liveAt,page:(document.querySelector('.page.active')?.id||'').replace(/Page$/,''),screen:innerWidth+'x'+innerHeight})});
+    body:JSON.stringify({device:dev,version:meta('peetri-release'),mode:mode(),live_at:liveAt,page:(document.querySelector('.page.active')?.id||'').replace(/Page$/,''),screen:innerWidth+'x'+innerHeight,...bat})});
   }catch(_){}
  }
  setTimeout(beat,5000);setInterval(beat,60000);

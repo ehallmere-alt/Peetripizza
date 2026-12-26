@@ -1,0 +1,75 @@
+/* Peetri Pizza v20.48 — Robinsoni OS: Ostetakse koos, Kas viimane tund tasub, Harva vaja, uus tahvel QR-iga, Prindi A4, Menüü kontroll. */
+.sr48{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 152 */
+html body.os93 .kb48{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:14px 16px;border-radius:14px;background:#eaf4ee;color:#13261c}
+html body.os93 .kb48 small{flex-basis:100%;font-size:14px;color:#3d5347}
+html body.os93 .kb48>b{font-size:20px;line-height:1.25}.kb48 i{font-style:normal;color:#1f7a4f}
+html body.os93 .kb48>span{font-size:15px}html body.os93 .kb48 .btn30{margin-left:auto}
+html body.os93 .kp48{margin:14px 0 0;font-size:16px}
+html body.os93 .kl48{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+html body.os93 .kl48 h3{margin:16px 0 4px;font-size:16px}
+html body.os93 .kl48 ol{list-style:none;margin:0;padding:0}
+html body.os93 .kl48 li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid #eef2ee;font-size:15.5px}
+html body.os93 .kl48 em{flex:none;font-style:normal;font-weight:750;font-variant-numeric:tabular-nums}
+html body.os93 .kl48 em small{display:inline-block;min-width:44px;text-align:right;font-weight:500;color:#56655c}
+html body.os93 .none48{margin:0;color:#56655c}
+/* 166: a long line in the bell goes under its title */
+html body.os93.hd59 .band .kell30 a.bat48{display:block;padding:10px 12px}
+html body.os93.hd59 .band .kell30 a.bat48 span{display:block;white-space:normal}
+/* 154 */
+html body.os93 .tw48{margin:0 0 6px;font-size:16px}
+html body.os93 .tb48 h3{margin:16px 0 4px;font-size:16px}
+html body.os93 .tb48 table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+html body.os93 .tb48 :is(th,td){padding:8px 2px;border-top:1px solid #eef2ee;text-align:center;font-size:15px;font-weight:500;background:none}
+html body.os93 .tb48 thead th{border:0;color:#56655c;font-size:14px}
+html body.os93 .tb48 tr>th:first-child{width:22%;text-align:left}
+html body.os93 .tb48 td b{display:inline-block;min-width:32px;padding:2px 4px;border-radius:7px;font-weight:750}
+html body.os93 .tb48 td b.lo48{background:#fbe6cc;color:#6b3f00}
+html body.os93 .tb48 td small{display:block;font-size:12.5px;color:#56655c;white-space:nowrap}
+html body.os93 .tb48 td i{font-style:normal;color:#8a968f}
+/* 172 */
+html body.os93 .ha48{border-top:1px solid #eef2ef}
+html body.os93 .ha48>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px;border-radius:12px;color:#13261c;cursor:pointer;list-style:none}
+html body.os93 .ha48>summary::-webkit-details-marker{display:none}
+html body.os93 .ha48>summary:hover{background:#f4f8f5}
+html body.os93 .ha48>summary .st19-t{flex:1}
+html body.os93 .ha48>summary .chev81{flex:none;margin:-4px 4px 0 0}
+html body.os93 .ha48[open]>summary .chev81{transform:rotate(-135deg);margin-top:4px}
+/* 167 */
+html body.os93 .qr48{margin-top:10px}
+html body.os93 .qr48>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:650}
+html body.os93 .qb48{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:6px 0 12px}
+html body.os93 .qb48 .qr{flex:none;width:220px;height:220px;border:1px solid #e4ebe6;border-radius:12px}
+html body.os93 .qb48>div{flex:1;min-width:200px}html body.os93 .qb48 p{margin:0 0 6px}
+/* 175 */
+html body.os93 .mk48{margin:14px 0 4px;border:1px solid #e4ebe6;border-radius:14px;background:#fff}
+html body.os93 p.mk48{padding:12px 16px;color:#17643f}
+html body.os93 .mk48>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:52px;padding:10px 16px;cursor:pointer}
+html body.os93 .mk48>summary span{color:#6b3f00}
+html body.os93 .mk48 ul{list-style:none;margin:0;padding:0 16px}
+html body.os93 .mk48 li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid #eef2ee;font-size:15.5px}
+html body.os93 .mk48 li small{font-size:14px;color:#56655c}html body.os93 .mk48 .hint{padding:0 16px 12px}
+/* 173 */
+html body.os93 .pr48{margin:20px 0 0;text-align:center}
+html body.os93 .pr48 button{min-height:48px;padding:10px 24px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#13261c;font-family:inherit;font-weight:650;font-size:16px;line-height:1.3;cursor:pointer}
+html body.os93 .pr48 button:hover{background:#f4f8f5}
+html body.os93 .ph48{display:none}
+@media (max-width:640px){
+ html body.os93 .tb48 .w48{display:none}
+ html body.os93 .kl48{grid-template-columns:1fr}html body.os93 .kb48 .btn30{margin-left:0}
+ html body.os93 .qb48 .qr{width:min(100%,260px);height:auto;margin:0 auto}
+}
+/* named page: some OS pages load styles that set the common page margin to 0 (posters) */
+@page leht48{size:A4 portrait;margin:10mm}
+/* the sheet: only what is read, no menus, no buttons, nothing cut off on the right */
+html body.os93.pr48on{background:#fff!important;padding:0!important}
+html body.os93.pr48on :is(.band,.sub67,.periods,.pbar69,.pr48,.nx30,.noprint,.msg,#pp1861-tip,.st19-backlink,.lk42,.chev81,.btn30,.pf88,.br88,.snap360,.bk99,form,button,main video){display:none!important}
+html body.os93.pr48on.pr48on.pr48on main :is(nav,.bk98,.back22,.ts580 .btn,.mu42,.seg87,.seg90){display:none!important}
+html body.os93.pr48on.pr48on.pr48on main .hero :is(b,strong,.big,h2){background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body.os93.pr48on main.in{page:leht48;max-width:none!important;margin:0!important;padding:0!important}
+html body.os93.pr48on .ph48{display:flex!important;margin:0 0 12px;justify-content:space-between;align-items:baseline;gap:16px;padding:0 0 6px;border-bottom:2px solid #13261c}
+html body.os93.pr48on .ph48 b{font-size:24px}
+html body.os93.pr48on main :is(.panel,.tablewrap,.tbl71){overflow:visible!important;max-height:none!important;box-shadow:none!important}
+html body.os93.pr48on main :is(tr,li,.tb48,.kb48){break-inside:avoid}
+html body.os93.pr48on main :is(h2,h3){break-after:avoid}
+html body.os93.pr48on,html body.os93.pr48on *{-webkit-print-color-adjust:exact;print-color-adjust:exact}

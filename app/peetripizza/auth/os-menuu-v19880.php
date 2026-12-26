@@ -88,6 +88,13 @@ function pp19880_parse_list(string $html): ?array {
     return $o?:null;
 }
 
+/** v20.48 (175): true/false = the site shows a real photo / its grey placeholder, null = the page does not say. */
+function pp19880_has_img(array $p): ?bool {
+    if(!array_key_exists('image',$p))return null;
+    $s=is_array($p['image'])?(string)($p['image']['srcset']??''):(string)$p['image'];
+    return $s!==''&&!str_contains($s,'placehold');
+}
+
 /** /pizzeria/<slug> → menu of that pizzeria */
 function pp19880_parse_menu(string $html): ?array {
     $a=strpos($html,'window.initialReactState');if($a===false)return null;
@@ -99,7 +106,7 @@ function pp19880_parse_menu(string $html): ?array {
         if(!is_array($p)||($n=pp19880_txt($p['name']??null))==='')continue;
         $tp=[];foreach((array)($p['originalToppings']??[]) as $x)if(is_array($x)&&($s=pp19880_txt($x['name']??null,60))!=='')$tp[]=$s;
         $lb=[];foreach((array)($p['labels']??[]) as $x)if(is_array($x)&&($s=pp19880_txt($x['name']??null,40))!=='')$lb[]=$s;
-        $o['pizzas'][]=['n'=>$n,'c'=>pp19880_cents($p['minPrice']??null),'t'=>$tp,'l'=>$lb,'hh'=>!empty($p['isHalfAndHalf']),'free'=>(int)($p['freeCustomToppings']??0)];
+        $o['pizzas'][]=['n'=>$n,'c'=>pp19880_cents($p['minPrice']??null),'t'=>$tp,'l'=>$lb,'hh'=>!empty($p['isHalfAndHalf']),'free'=>(int)($p['freeCustomToppings']??0),'img'=>pp19880_has_img($p)];
     }
     if(!$o['pizzas'])return null;
     $cat=[];foreach((array)($j['productCategories']??[]) as $c)if(is_array($c)&&isset($c['id']))$cat[(int)$c['id']]=pp19880_txt($c['name']??null,60);
@@ -107,7 +114,7 @@ function pp19880_parse_menu(string $html): ?array {
     foreach(array_slice((array)($P['simpleProducts']??[]),0,300) as $p){
         if(!is_array($p)||($n=pp19880_txt($p['name']??null))==='')continue;
         $k=(int)($p['categoryId']??0);if(!isset($cat[$k]))$cat[$k]=pp19880_txt($p['categoryName']??null,60)?:'Muu';
-        $G[$k][]=['n'=>$n,'c'=>pp19880_cents($p['unitPrice']??null),'t'=>pp19880_txt($p['description']??null,240),'off'=>(int)round((float)($p['discountPercentage']??0))];
+        $G[$k][]=['n'=>$n,'c'=>pp19880_cents($p['unitPrice']??null),'t'=>pp19880_txt($p['description']??null,240),'off'=>(int)round((float)($p['discountPercentage']??0)),'img'=>pp19880_has_img($p)];
     }
     foreach($G as $k=>$items)if($items)$o['groups'][]=['n'=>$cat[$k]?:'Muu','items'=>$items];
     foreach(array_slice((array)($P['combos']??[]),0,60) as $c){
@@ -245,6 +252,7 @@ function pp19880_page(array $c): string {
 
     // offers: kombos of this pizzeria + the campaign and discount pages of the brand
     $of=pp19880_offers($br,$now);$d=$m['d']??null;
+    if(!empty($m['d'])&&function_exists('pp204800_menu_html'))$o.=pp204800_menu_html($m['d']); // v20.48 (175)
     $o.='<h3 class="t88">Pakkumised</h3>';$n=0;
     if($d&&$d['combos']){$o.='<ul class="cb88">';foreach($d['combos'] as $x){$n++;$save=$x['was']!==null&&$x['c']!==null?$x['was']-$x['c']:0;
         $o.='<li><b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,$x['t'])).'</p><div class="pr88"><strong>'.$e($eur($x['c'])).'</strong>'.($save>0?'<s>'.$e($eur($x['was'])).'</s><span>−'.$e($eur($save)).'</span>':'').'</div></li>';}

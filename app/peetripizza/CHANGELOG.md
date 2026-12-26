@@ -7,6 +7,35 @@ Owner 26.12 picked 158 of «36 идей, пункты 151–186». Kitchen code 
 - A pizza is chosen by its toppings; with a topping we do not know it is never offered as «without meat». No exact match is said in words.
 - New: `auth/menu-help-v205000.php`. Test: `tests/api/v205000.py`.
 
+## 20.49.0 — 2026-12-26 (Robinsoni OS: Meie top 3, плакат «Aitäh!», рецепты на стену A3)
+Owner 26.12 picked 159, 162 and 165 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
+- (159) Trükised → Meie top 3 and Ekraanid → «Meie top 3»: the three pizzas this pizzeria sold most last month, new on the 1st. A pizzeria with fewer than 14 working days last month: the last 30 days. Too little sold: a message, never pizzas of our own choice. The poster has no prices.
+- (162) Trükised → Aitäh!: how many pizzas the pizzeria baked this year, for New Year or a birthday. From 1000 on the number is rounded down («Üle 12 300»). When OS does not know the start of the year, the poster says from which day. The owner may write a number of their own.
+- (165) Trükised → Retseptid A3: the pizzas of the menu of the pizzeria with photo and grams, 24 on a sheet, thin, thick or family crust. Only pizzas with grams, or all of them with a line to write on.
+- Fix: the part «Hitid» on the screens showed the order of the menu, not the sales (`tv.php` did not load the names of products).
+- Fix: messages in place of a sheet on Trükised («menüüd ei saanud lugeda») were hidden by an old layer.
+- New: `auth/os-trykis4-v204900.php`, `assets/os-trykis4-v204900.css`, `assets/os-trykis-a3-v204900.css`. Nothing new in `private_data/`. Tests: `tests/api/v204900.py`, browser «v20.49».
+
+## 20.48.0 — 2026-12-26 (Robinsoni OS: что берут вместе, нужен ли последний час, заряд планшета, вход нового планшета по QR, короче Seaded, печать на A4, проверка меню)
+Owner 26.12 picked 152, 154, 166, 167, 172, 173 and 175 of «36 идей, пункты 151–186». The kitchen screen looks the same; the tablet only adds its battery level to the heartbeat. Nothing is written to the sites.
+- 152 Aruanne → Veel aruandeid → Ostetakse koos: which drink and sauce go with which pizza, orders of the last 30 days, and the strongest set for a combo. No alcohol; fewer than 3 orders is not shown.
+- 154 Aruanne → Kas viimane tund tasub: average turnover of the first and the last opening hour by weekday, last 28 full days. Orange = less than one order in that hour. Days without data are left out, not counted as zero.
+- 166 The bell says «Tahvel tühjeneb» when a tablet has 20% or less and does not charge, or went silent with an almost empty battery. The level is in the list of devices too. An iPad does not give its battery.
+- 167 Pitseeriad → pizzeria → Tahvel → Uus tahvel QR-iga: the new tablet scans, the person presses «Logi sisse», no password to type. Works for 10 minutes and once; the password is not in the code and only a hash of the code is kept. Needs the password saved under «OS loeb ise». New public page `tahvel.php`.
+- 172 Seaded: Köögile, Kontaktid, Juhatajad and Lisa pitseeriad first, the rest under «Harva vaja». Nothing removed, old links open the right place.
+- 173 «Prindi A4» under pages with numbers: no menus and buttons, the page is shrunk to one sheet; a long one goes on as few sheets as possible. Ctrl+P does the same.
+- 175 Hinnad → Menüü kontroll: products without a photo or price, empty composition, repeats and odd names in the public menu, in one list. Read only.
+- A tablet that reports a whole number as its version no longer breaks the page Täna.
+- New: `auth/os-moistlik-v204800.php`, `auth/tahvel-qr-v204800.php`, `tahvel.php`, `assets/os-moistlik-v204800.css/.js`, `assets/tahvel-v204800.css`. Data: `tahvel-qr-v204800.json`. Tests: `tests/api/v204800.py`, browser «v20.48».
+
+## 20.47.0 — 2026-12-26 (франшиза: путь партнёра, экзамен, книга стандартов, карта пиццерий)
+Owner 26.12 picked 146–148 and 150 from «36 идей, пункты 115–150». Only Robinsoni OS → Frantsiis; kitchen code is not changed, nothing is written to the sites.
+- 146 Partneri teekond (owner only): application, meeting, contract, training, opening; a board of who is on which step, the next thing to do and its date. From the contract on, one tap makes the list of «Uus pitseeria». With a pizzeria linked there, the contract, a passed exam and the first order tick themselves.
+- 147 Eksam: ten questions, 8 right by default, graded on the server. The questions are a draft and nobody can take the exam until the owner presses «Kinnita küsimused». A failed worker sees which questions to read again, not the answers. Certificate A4. A Juhataja sees only own pizzerias.
+- 148 Standardite raamat: one PDF per brand from Bränd, Köögi juhend, Koolitus (no examples) and Retseptid. The look of a pizzeria, the uniform and the rules the owner writes (two photos). Pizzas without grams say «Grammid lisanduvad»; the owner sees what is missing with links.
+- 150 Kaart (owner only): all pizzerias of both public lists at their towns; colour = open now (`pp202900_state()`), size = sales of 30 full days where OS knows them, empty dots = towns without a pizzeria within 10 km, with the distance.
+- Files are named `v204400`: `auth/os-teekond-…`, `os-eksam-…`, `os-raamat-…`, `os-kaart-v204400.php`, `assets/os-teekond-…`, `os-tunnistus-…`, `os-raamat-v204400.css`. Data: `os-teekond-`, `os-eksam-`, `os-raamat-v204400.json`. Test: `tests/api/v204400.py`.
+
 ## 20.46.0 — 2026-12-26 (оценка после еды на странице заказа)
 Owner 26.12 picked 137 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites.
 - The page behind the SMS link (`t.php`) asks «Kuidas maitses?» once the order was handed over: five stars, then one ready word (no typing). A second tap changes the answer; one answer per order, while the link works (24 h).

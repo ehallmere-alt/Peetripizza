@@ -1873,6 +1873,20 @@ await test('v20.45: a file for a print shop — stand and poster from Reklaam, a
  const old=await p.evaluate(async u=>(await (await fetch(u)).text()),A+'reklaam-v203700.js');assert(!/=>|\?\.[a-zA-Z(\[]|\?\?|`|\b(let|const|async|await)\b/.test(old.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')),'old televisions read this file');
  assert(!er.length,'errors '+er);await p.close();
 });
+await test('v20.49: Meie top 3, Aitäh! and the A3 recipe sheet — nothing is cut or leaves the sheet, also on 360 px; the file for a print shop is A3',async()=>{
+ const fs=require('fs'),p=await browser.newPage({viewport:{width:1000,height:900}}),er=[],A=BASE+'assets/';p.on('pageerror',e=>er.push(e.message));await p.goto(A+'os-trykis4-v204900.css');
+ const li=(i,n)=>'<li><img src="'+A+'reel-v1883/mafioso.webp"><i>'+i+'</i><div><b>'+n+'</b><p>Juust, peekon, šampinjonid, oliivid ja päikesekuivatatud tomat</p></div></li>',logo=b=>'<img src="'+A+'reel-v1883/'+(b==='pappa'?'pappa-logo.jpg':'peetri-logo-green.png')+'">';
+ const card=(n,y)=>'<section class="y'+y+'"><header><img src="'+A+'reel-v1883/mafioso.webp"><h3>Primavera Vegetariana</h3></header><table><thead><tr><th></th><th>VÕ</th><th>SÕ</th></tr></thead><tbody>'+'<tr><th class="q49">Päikesekuivatatud tomat</th><td>110</td><td>180</td></tr>'.repeat(n)+'</tbody></table><p>250 °C, 6 min</p></section>';
+ for(const b of ['peetri','pappa'])for(const w of [1000,360]){await p.setViewportSize({width:w,height:900});
+  await p.setContent('<meta charset="utf-8"><body class="pp1861-owner os93 v-trykised"><main class="in"><section class="tr34" id="tr34" data-osa="retseptid" data-id="47" data-csrf="x"><button type="button" id="tk43">Fail</button><p id="ts43"></p></section><div class="pv34"><article class="sh34 rs49 '+b+'34"><div class="rw49"><header>'+logo(b)+'<h2>Retseptid</h2><p>Õhuke põhi, grammid</p></header><div class="gd49 c4 r6">'+(card(11,7)+card(5,16)).repeat(12)+'</div><footer>Kolde</footer></div></article><div id="muud"><article class="sh34 to49 '+b+'34"><div class="tp49"><header>'+logo(b)+'<div><h2>Meie top 3</h2><p>Novembri lemmikud</p></div></header><ol>'+li(1,'Fitlap Pizza tuunikalaga')+li(2,'Primavera Vegetariana')+li(3,'Mafioso')+'</ol><footer><b>Kolde Selver</b><b>peetripizza.ee</b></footer></div></article><article class="sh34 th49 '+b+'34"><div class="ta49">'+logo(b)+'<h3>Saame 25-aastaseks!</h3><h2>Aitäh!</h2><p>Alates 30. detsembrist 2025 küpsetasime teile</p><strong class="l49">Üle 123 400</strong><p>pitsa</p><small>Kolde Selver</small></div></article></div></div></main></body>');
+  for(const f of ['os-trykis-v203400','os-trykis3-v204500','os-trykis4-v204900'])await p.addStyleTag({url:A+f+'.css'});await p.waitForLoadState('networkidle');
+  const r=await p.evaluate(()=>{const bad=[],B=e=>e.getBoundingClientRect();for(const s of document.querySelectorAll('.sh34')){const o=B(s);for(const e of s.querySelectorAll('h2,h3,li,b,strong,small,footer,td,section'))if(B(e).right>o.right+1||B(e).bottom>o.bottom+1||B(e).left<o.left-1)bad.push('out '+e.tagName+' '+e.textContent.slice(0,20));}
+   for(const c of document.querySelectorAll('.gd49 section')){if(B(c.querySelector('section>p')).bottom>B(c).bottom+1||B(c.querySelector('tbody tr:last-child')).bottom>B(c.querySelector('section>p')).bottom)bad.push('card is cut');}
+   const L=[...document.querySelectorAll('.tp49 li')].map(B),F=B(document.querySelector('.tp49 footer'));if(L[2].bottom>F.top+1)bad.push('third pizza over the footer');if(document.documentElement.scrollWidth>innerWidth)bad.push('wide page');return [...new Set(bad)];});
+  assert(!r.length,b+' '+w+' '+r.join('; '));}
+ await p.setViewportSize({width:1000,height:900});await p.evaluate(()=>document.getElementById('muud').remove());await p.addScriptTag({url:A+'os-trykikoda-v204500.js'});const [d]=await Promise.all([p.waitForEvent('download'),p.click('#tk43')]),x=fs.readFileSync(await d.path(),'latin1'),m=/TrimBox\[([\d. ]+)\]/.exec(x)[1].split(' ').map(Number);
+ assert(Math.round((m[2]-m[0])/72*25.4)===297&&Math.round((m[3]-m[1])/72*25.4)===420,'A3 '+m);assert(!er.length,'errors '+er);await p.close();
+});
 await test('v20.41: Taigna tellimine with glued files (?kiire=1) — the same CSS rules, the same page, no script error; Peetri and Pappa styles stay',async()=>{
  const load=async q=>{const c=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
   await p.goto(BASE+'dough.php?kiire='+q,{waitUntil:'load'});
@@ -2367,6 +2381,21 @@ await test('v20.15: Esitlus as slides — arrows, buttons, tap and Esc; numbers 
   await p.keyboard.press('Escape');assert((await st()).n===0,w+': Esc closes');assert(before===await p.$eval('article.es480',e=>e.outerHTML),w+': page changed');
   await p.click('[data-sl15]');assert((await st()).i===0&&(await st()).n===3,w+': opens again from the start');await p.click('.x15');assert((await st()).n===0,w+': Sulge');
   await p.close();}
+});
+await test('v20.48: the tablet says its battery with the heartbeat; without a battery it still beats',async()=>{
+ for(const has of [true,false]){const p=await page(browser);let got=null;p.on('request',r=>{if(/api\/heartbeat\.php/.test(r.url())&&r.method()==='POST'&&!got)got=JSON.parse(r.postData());});
+  await p.addInitScript(h=>{Object.defineProperty(navigator,'getBattery',{configurable:true,value:h?async()=>({level:.14,charging:false}):undefined})},has);
+  await p.goto(url);for(let i=0;i<40&&!got;i++)await p.waitForTimeout(250);
+  assert(got&&got.device,'no heartbeat');assert(has?got.bat===14&&got.chg===false:!('bat' in got),JSON.stringify(got));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
+});
+await test('v20.48: «Prindi A4» — one sheet, no menus and buttons on the paper, the page comes back as it was',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:900}});await p.goto(BASE+'assets/os-moistlik-v204800.css');
+ await p.setContent('<meta charset="utf-8"><body class="os93 hd59 org67"><header class="band">menu</header><main class="in"><nav class="sub67">tabs</nav><section class="panel"><h2>Müük</h2><form>f</form><table class="report">'+'<tr><td>Rida</td><td>1</td></tr>'.repeat(50)+'</table></section><p class="pr48"><button type="button" data-pr48>Prindi A4</button></p><header class="ph48"><b>Aruanne</b><span>1.1</span></header></main>');
+ await p.addStyleTag({url:BASE+'assets/os-moistlik-v204800.css'});await p.evaluate(()=>{window.print=()=>{window.__p=(window.__p||0)+1;}});await p.addScriptTag({url:BASE+'assets/os-moistlik-v204800.js'});
+ const st=()=>p.evaluate(()=>{const v=s=>document.querySelector(s).getClientRects().length>0,m=document.querySelector('main');return {band:v('.band'),nav:v('.sub67'),form:v('form'),btn:v('[data-pr48]'),head:v('.ph48'),z:Number(m.style.zoom||1),w:m.style.width,h:m.scrollHeight,p:window.__p||0}});
+ const a=await st();assert(a.band&&a.btn&&!a.head,'before '+JSON.stringify(a));await p.click('[data-pr48]');const r=await st();
+ assert(r.p===1&&r.head&&!r.band&&!r.nav&&!r.form&&!r.btn&&r.z<1&&r.z>=.58&&r.h*r.z<=1011,JSON.stringify(r));
+ await p.waitForTimeout(1700);const b=await st();assert(b.band&&b.btn&&!b.head&&b.z===1&&!b.w,'after '+JSON.stringify(b));await p.ctx.close();
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);

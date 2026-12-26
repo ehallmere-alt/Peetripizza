@@ -191,6 +191,7 @@ function pp19710_cleanup(bool $force=false): array {
     foreach(array_unique([dirname($root,2).'/peetri-backups',dirname($root).'/peetri-backups']) as $bd){
         foreach(glob($bd.'/patch-*',GLOB_ONLYDIR)?:[] as $d)if($now-(int)@filemtime($d)>PP19710_BACKUP_DAYS*86400&&pp19710_rmdir($d))$n['backups']++;
     }
+    $q48=$pd.'/tahvel-qr-v204800.json';if(is_file($q48)&&$now-(int)@filemtime($q48)>3600)@unlink($q48); // v20.48: used up long ago
     @file_put_contents($mark,json_encode(['at'=>$now,'n'=>$n]),LOCK_EX);@chmod($mark,0600);
     return $n;
 }
@@ -223,10 +224,14 @@ function pp19710_data_rows(): array {
         ['Karbi QR-koodi vastused','ainult arv päevas','Nime, telefoni, IP-aadressi ega seadet ei hoita.','400 päeva'], // v20.34
         ['Ekraanide kavad, pildid ja videod','ilma kliendita','Ekraani aadress on salajane. Näitab ainult menüüd ja sinu faile.','kuni kustutad'], // v20.38
         ['Lauamenüü avamised, pühade ajad, brändikausta link','ilma kliendita','Avamistest ainult arv päevas, IP-aadressi ega seadet ei hoita.','400 päeva / kuni kustutad'], // v20.39
+        ['Uue tahvli QR-kood','ainult räsi','Kehtib 10 minutit ja ühe korra. Parooli koodis pole.','1 päev'], // v20.48
         ['Täna lehe järjekord','ilma kliendita','Iga kasutaja valitud osad.','kuni muudad'], // v20.44
         ['Kuu pitsa ja uue pitsa sammud','ilma kliendita','Pitsa nimi, kuupäev ja otsus.','kuni kustutad'], // v20.41
         ['Minu fotod','ilma kliendita','Asukoht ja kaamera andmed võetakse fotolt maha.','kuni kustutad'], // v20.45
         ['Trükitud hinnad','avalik info','Mis hinnad olid menüül või plakatil printimise päeval.','400 päeva'], // v20.45
+        ['Frantsiisi kandidaadid (nimi, telefon, e-post)','privaatne kaust','Näeb ainult omanik. Partneri teekond.','kuni kustutad'], // v20.47
+        ['Eksami tulemused','töötaja nimi ja punktid','Omanik ja selle pitseeria juhataja.','viimased 1000'], // v20.47
+        ['Standardite raamatu tekstid ja fotod','ilma kliendita','','kuni kustutad'], // v20.47
         ['Koostisosade hinnad, esmaspäeva kirja aadress, Google’i lingid','ilma kliendita','Ainult omanik näeb ja muudab.','kuni kustutad'],
         ['Näidised tühjades kohtades','ei salvestata','Joonistatakse ainult ekraanile. Hoitakse ainult valikut „Peida”.','—'], // v20.6
         ['Frantsiisiarved','ettevõtete andmed','Nimi, registrikood, summa. Kliendi andmeid pole.','ei kustu ise (raamatupidamine 7 aastat)'],

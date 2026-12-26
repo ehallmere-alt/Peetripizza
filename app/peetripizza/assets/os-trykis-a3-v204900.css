@@ -1,0 +1,4 @@
+/* Peetri Pizza v20.49 — paper of ?v=trykised&osa=retseptid. Its own file: @page counts for the whole page. */
+@media print{
+ @page{size:A3 portrait;margin:0}
+}
