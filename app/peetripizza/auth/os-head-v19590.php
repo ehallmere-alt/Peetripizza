@@ -12,7 +12,7 @@ function pp19590_title(string $view): string {
     static $t=['punktid'=>'Täna','koht'=>'Pitseeria','aruanne'=>'Aruanne','kuu'=>'Kuu aruanne','aasta'=>'Aasta','tooted'=>'Tooted','muuk'=>'Mida müüme','koduleht'=>'Koduleht',
         'tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded','video'=>'Seaded','frantsiis'=>'Frantsiis','fr'=>'Frantsiis',
         'brand'=>'Bränd','retseptid'=>'Retseptid','retsept'=>'Retsept','menuu'=>'Menüükaart','toode'=>'Toode','hinnad'=>'Hinnad','tervis'=>'Tervis','esitlus'=>'Esitlus',
-        'kaebused'=>'Kaebused','kaebus'=>'Kaebused','veel'=>'Veel','kampaaniad'=>'Kampaaniad','plakat'=>'Plakat','trykised'=>'Trükised','ekraanid'=>'Ekraanid','arved'=>'Arved','ekraan'=>'Suur ekraan','uus'=>'Uus pitseeria','grammid'=>'Grammid','allergeenid'=>'Allergeenid','ost'=>'Ostunimekiri','kontroll'=>'Kontroll','teekond'=>'Teekond','eksam'=>'Eksam','raamat'=>'Raamat','kaart'=>'Kaart'];
+        'kaebused'=>'Kaebused','kaebus'=>'Kaebused','veel'=>'Veel','kampaaniad'=>'Kampaaniad','plakat'=>'Plakat','trykised'=>'Trükised','ekraanid'=>'Ekraanid','arved'=>'Arved','ekraan'=>'Suur ekraan','kalender'=>'Kalender','paevapilt'=>'Päeva pilt','uus'=>'Uus pitseeria','grammid'=>'Grammid','allergeenid'=>'Allergeenid','ost'=>'Ostunimekiri','kontroll'=>'Kontroll','teekond'=>'Teekond','eksam'=>'Eksam','raamat'=>'Raamat','kaart'=>'Kaart'];
     return $t[$view]??'Robinsoni OS';
 }
 
