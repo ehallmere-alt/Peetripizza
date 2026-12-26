@@ -9,7 +9,7 @@ declare(strict_types=1);
  */
 const PPFK_FILE='os-votjad-v205900.json';
 const PPFK_MAX=200;
-const PPFK_OK=['saved'=>'Salvestatud.','del'=>'Frantsiisivõtja kustutatud. Lepingud ja arved jäid alles.','nimi'=>'Kirjuta nimi ja vali vähemalt üks pitseeria.','dup'=>'See pitseeria on juba teise frantsiisivõtja all.','mail'=>'Salvestatud, aga e-post oli vigane ja jäi tühjaks.','fail'=>'Ei saanud salvestada. Proovi uuesti.'];
+const PPFK_OK=['saved'=>'Salvestatud.','del'=>'Partner kustutatud. Lepingud ja arved jäid alles.','nimi'=>'Kirjuta nimi ja vali vähemalt üks pitseeria.','dup'=>'See pitseeria on juba teise partneri all.','mail'=>'Salvestatud, aga e-post oli vigane ja jäi tühjaks.','fail'=>'Ei saanud salvestada. Proovi uuesti.'];
 
 function ppfk_all(): array {
     $o=[];
@@ -118,7 +118,7 @@ function ppfk_page(array $c): string {
             .'<fieldset class="w95 pp59"><legend>Pitseeriad</legend><div>';
         foreach($P as $p=>$n)$o.='<label><input type="checkbox" name="pids[]" value="'.$p.'"'.(in_array($p,$mine,true)?' checked':'').'><span>'.$e($n).'</span></label>';
         return $o.($P?'':'<p>Kõik pitseeriad on juba kellegi all.</p>').'</div></fieldset>';};
-    $o='<p class="rc251-back fr280-crumb">'.pp19980_back($r?'?v=votjad':'?v=frantsiis',$r?'Frantsiisivõtjad':'Frantsiis').'</p>';
+    $o='<p class="rc251-back fr280-crumb">'.pp19980_back($r?'?v=votjad':'?v=frantsiis',$r?'Partnerid':'Frantsiis').'</p>';
     $m=is_string($g['ok59']??null)?$g['ok59']:'';if(isset(PPFK_OK[$m]))$o.='<p class="msg86'.(in_array($m,['saved','del'],true)?' ok':'').'" role="status">'.$e(PPFK_OK[$m]).'</p>';
     if($r){
         $T=ppfk_todo($r,$X);$pids=array_values(array_filter($r['pids'],static fn($p)=>in_array($p,$X['ids'],true)));$np=count($pids);
@@ -151,13 +151,13 @@ function ppfk_page(array $c): string {
             .'<section class="panel wide k95 fk59" id="muuda59"><div class="ft207"><details class="act"'.($m==='nimi'||$m==='dup'||$m==='mail'?' open':'').'><summary>Muuda andmeid</summary><form method="post" class="f95">'.$hid('edit',$id).$fields($r,$id).'<div class="w95 act95"><button type="submit" class="primary">Salvesta</button></div></form></details>'
             .'<details class="act danger"><summary>Kustuta</summary><form method="post">'.$hid('del',$id).'<input type="hidden" name="sure" value="1"><p>Pitseeriad, lepingud ja arved jäävad alles.</p><button type="submit" class="danger">Jah, kustuta</button></form></details></div></section>';
     }
-    $F=ppfk_found($all,$X['ids']);$o.=ppfa_nav().'<section class="panel wide k95 fk59"><header><h2>Frantsiisivõtjad</h2></header>';
+    $F=ppfk_found($all,$X['ids']);$o.=ppfa_nav().'<section class="panel wide k95 fk59"><header><h2>Partnerid</h2></header>';
     $names=static fn(array $P):string=>implode(', ',array_map($name,array_values(array_filter($P,static fn($p)=>in_array($p,$X['ids'],true)))));
     if($all){$o.='<ul class="ls95 av95">';foreach($all as $k=>$x){$n=count(ppfk_todo($x,$X));
         $o.='<li><a href="?v=votjad&amp;f='.$k.'"><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><strong class="'.($n?'wa59':'').'">'.($n?$n.' ootab':'Korras').'</strong></a></li>';}$o.='</ul>';}
     else $o.='<p>Kelle pitseeriad need on, kuni millal kehtib leping, mis arved on tehtud ja kes on koolitatud. Kõik ühel lehel.</p>'.($F?'':pp20600_stub('votjad'));
     if($F){$o.='<h3>OS leidis ise</h3><ul class="fd59">';foreach($F as $k=>$x)$o.='<li><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><form method="post">'.$hid('take').'<input type="hidden" name="k" value="'.$e((string)$k).'"><button type="submit" class="btn95" aria-label="Lisa: '.$e($x['n']).'">Lisa</button></form></li>';$o.='</ul>';}
     $known=$taken;foreach($F as $x)foreach($x['pids'] as $p)$known[$p]=1;$left=[];foreach($X['ids'] as $p)if(!isset($known[$p])&&ppyl_contracts($p))$left[]=$p;
-    if($left)$o.='<p class="hint30">Leping on olemas, aga frantsiisivõtja lisamata: '.$e($names($left)).'.</p>';
-    return $o.'</section><section class="panel wide k95 fk59"><header><h2>Lisa frantsiisivõtja</h2></header><form method="post" class="f95">'.$hid('new').$fields([],'').'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></section>';
+    if($left)$o.='<p class="hint30">Leping on olemas, aga partner lisamata: '.$e($names($left)).'.</p>';
+    return $o.'</section><section class="panel wide k95 fk59"><header><h2>Lisa partner</h2></header><form method="post" class="f95">'.$hid('new').$fields([],'').'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></section>';
 }

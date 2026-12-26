@@ -73,7 +73,7 @@ function pp19860_call(int $id,string $method,string $path,string $token,?array $
 }
 function pp19860_ints(mixed $v): array {return is_array($v)?array_values(array_unique(array_filter(array_map('intval',$v),static fn($x)=>$x>0&&$x<100000000))):[];}
 
-/** Same line as the other site writers (Halduskeskus → Peetri Pizza sait reads it). */
+/** Same line as the other site writers (Halduskeskus → Peetri Pizza koduleht reads it). */
 function pp19860_journal(int $id,string $action,string $request,string $result,?int $http=null): void {
     $file=pp19860_dir().'/official-dryrun-'.$id.'.jsonl';
     $line=json_encode(['at'=>date('c'),'action'=>$action,'number'=>'','wait'=>null,'request'=>$request.' (Robinsoni OS)','site_status'=>null,'serving'=>null,
@@ -280,7 +280,7 @@ function pp19860_checks(int $id,array $rm,?array $row,int $rowAt,int $now): arra
         }elseif($k==='wait'){
             $doneAt=(int)($dn['wait']??0);$r=(string)($res['wait']??'');$m=(int)($c['m']??0);
             if($doneAt>=$at){
-                if($r!=='sent'){$s='bad';$why=$r==='off'?'Ainult köögis („Ooteaeg saidile” väljas)':pp19860_why($r);}
+                if($r!=='sent'){$s='bad';$why=$r==='off'?'Ainult köögis („Ooteaeg kodulehele” väljas)':pp19860_why($r);}
                 elseif($row&&$rowAt>=$doneAt&&(int)($row['wait']??-1)===$m)$s='ok';
                 elseif($now-$doneAt>=PP19860_CHECK_FAIL){$s='bad';$why='Kodulehel ei paista';}
             }

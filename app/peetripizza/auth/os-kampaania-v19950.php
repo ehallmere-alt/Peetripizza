@@ -246,12 +246,12 @@ function pp19950_page(array $c): string {
     $o.=pp207400_start($c,$K,$today); // v20.74 (261): the tab starts with a question
     $o.='<section class="panel wide k95"><header><h2>'.str_replace('<svg ','<svg class="i95" ',pp202800_sub_ico('kampaaniad')).'Kampaaniad</h2>'.'</header>';
     $ideas=pp202800_ideas($c); // v20.28 (9)
-    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.($boss?pp203000_next('?v=kampaaniad&uus=1','Tee esimene kampaania'):'').($ideas===''?pp20600_stub('kampaania'):'');
+    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: tekst, kuupäevad ja pitseeriad.':'').'</p>'.($boss?pp203000_next('?v=kampaaniad&uus=1','Tee esimene kampaania'):'').($ideas===''?pp20600_stub('kampaania'):'');
     foreach(['kaib','mustand','tulemas','labi'] as $s){$li='';
         foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=in_array($s,['tulemas','mustand'],true)?null:pp19950_result($x,$c['pts'],$today);
             $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp203000_range($x)).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').pp202500_left($x,$s,$today).'</small>'.(in_array($s,['kaib','tulemas'],true)?pp205300_chip((string)$id,$x,$c):'').'</span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
         if($li!=='')$o.='<h3>'.$ST[$s].'</h3><ul class="ls95">'.$li.'</ul>';}
-    return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=hinnad">Hinnad</a>.</p></section>'.pp204100_entry($c).$ideas;
+    return $o.'<p class="hint95">Kodulehe praegused kampaaniad: <a href="?v=hinnad">Hinnad</a>.</p></section>'.pp204100_entry($c).$ideas;
 }
 
 /** v20.25 (6): « · lõpeb 6 päeva pärast», « · algab homme». */
@@ -272,7 +272,7 @@ function pp19950_ads(array $c,array $K,string $k,string $today): string {
     foreach($B as $br=>$ids){
         [$site,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$n=$br==='pappa'?'Pappa Pizza':'Peetri Pizza';
         $o.='<div class="ad95b"><h3>'.$n.' <small>'.count($ids).' '.(count($ids)===1?'pitseeria':'pitseeriat').'</small></h3><label for="tx95'.$br.'">Postitus Facebooki või Instagrami</label><textarea id="tx95'.$br.'" class="tx95" rows="'.min(18,11+count($ids)).'">'.$e(pp19950_post_text($r,$br,$ids,$c['nameOf'],$url)).'</textarea>'
-            .'<div class="act95"><button type="button" class="primary" data-copy95="tx95'.$br.'">Kopeeri tekst</button><a class="btn95" href="?v=plakat&amp;k='.$k.'&amp;br='.$br.'">Plakat + QR</a>'.($boss?'<a class="btn95" href="?v=video&amp;k='.$k.'&amp;br='.$br.'">Pakkumiste video</a>':'').'</div></div>'; // v20.37: one picture and the new video are made above
+            .'<div class="act95"><button type="button" class="primary" data-copy95="tx95'.$br.'">Kopeeri tekst</button><a class="btn95" href="?v=plakat&amp;k='.$k.'&amp;br='.$br.'">Plakat + QR</a>'.($boss?'<a class="btn95" href="?v=video&amp;k='.$k.'&amp;br='.$br.'">Kampaania video</a>':'').'</div></div>'; // v20.37: one picture and the new video are made above
     }
     return $o.'</div><p class="hint95">Midagi ei postitata ise. Kopeeri tekst ja lisa see Facebookis või Instagramis koos video või plakatiga.</p></section>';
 }

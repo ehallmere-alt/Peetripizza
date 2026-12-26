@@ -51,6 +51,14 @@ Owner 26.12 picked 261, 289 and 290 of «36 идей, пункты 259–294». 
 - 289 «Aasta pilt» (`?v=aastapilt`, from Aasta and «Kõik lehed»): pizzas, the favourite, the busiest day; a brand, everybody or one pizzeria; 1080 × 1350 and 1920 × 1080. No money. When our data starts later than 7 January the picture says from which day; the owner can write the own number of the year.
 - 290 Trükised → Kalender A3: twelve months for one pizzeria, this year or the next: holidays, days to order dough (E, K, R), first days of campaigns. Also in «Fail trükikojale» and «Tellimus trükikojale».
 
+## 20.73.0 — 2026-12-26 (Robinsoni OS: одна страница на пиццу, только нужные отчёты и страницы, одно слово для одного)
+Owner 26.12 picked 259, 262, 263 and 264 of «36 идей, пункты 259–294» and approved the list of words. Nothing new is written to the sites; the kitchen screen looks and works as before, only the word «sait» became «koduleht».
+- (259) A recipe and a product are one page: price on the site, what is left of a small one, pieces of 7 and 30 days, recipe with grams, allergens, where it is out, ratings, days, pizzerias. A pizza with a recipe of its own in both brands has a switch Peetri / Pappa. «Grammid» and «Allergeenid» left the menu, they open from Retseptid for filling many pizzas at once.
+- (262) «Kõik lehed»: OS counts openings of pages (numbers only, no names, 31 days). After 30 days the pages nobody opened stand on top; «Peida» takes a page out of one's own menu, «Too tagasi» returns it. The address keeps working.
+- (263) Aruanne → Veel aruandeid → «Vali, mida loed»: the other reports lie in one line «Näita kõiki». Every login has its own choice.
+- (264) One word for one thing: kampaania, hinne, koduleht, klient; a franchisee is «partner» (was frantsiisivõtja), a supplier is «tarnija» (was partner). Addresses and stored keys stay.
+- Fixed on the way: «Ostetakse koos» on a tablet cut off the shares; now one list under the other.
+- New: `auth/os-lehed-v206400.php`, `auth/os-pitsa-v206400.php`, `assets/os-pitsa-v206400.css`. Data: `os-lehed-v206400.json`, `os-minu-v206400.json`. Test: `tests/api/v206400.py`.
 ## 20.65.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
 Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
 - 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.

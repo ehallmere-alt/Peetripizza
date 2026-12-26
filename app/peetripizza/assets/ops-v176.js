@@ -25,8 +25,8 @@
   placeBadge();
   if(!site){badge.hidden=true;return;}
   let text='',kind='';
-  if(site.temporarily_closed){text='Saidil SULETUD';kind='danger';}
-  else if(site.wait_time_minutes!=null&&localWait()!=null&&site.wait_time_minutes!==localWait()){text='Saidil '+site.wait_time_minutes+' min';kind='warn';}
+  if(site.temporarily_closed){text='Kodulehel SULETUD';kind='danger';}
+  else if(site.wait_time_minutes!=null&&localWait()!=null&&site.wait_time_minutes!==localWait()){text='Kodulehel '+site.wait_time_minutes+' min';kind='warn';}
   const title=site.temporarily_closed?'Peetri Pizza kodulehel on see pitseeria märgitud ajutiselt suletuks. Kliendid ei saa tellida.':
    'Kliendid näevad kodulehel ooteaega '+site.wait_time_minutes+' min. Siin valitud ooteaeg kehtib ainult selles rakenduses.';
   if(badge.textContent!==text)badge.textContent=text;badge.dataset.kind=kind;badge.title=title;badge.hidden=!text;

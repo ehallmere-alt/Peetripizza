@@ -5,7 +5,7 @@
  *    "Prindi" stays for a copy. Undo (Tagasi) and Valmis never print.
  * 4) Every pizzeria: the name under the logo / in old headers comes from the login, not a fixed "KOLDE".
  * 6) LIVE "Võta vastu" / "Valmis" ask our server what WOULD be sent to peetripizza.ee (dry run, official-status-gateway-v1768.php,
- *    PP1768_OFFICIAL_WRITES=false). The answer is written to the pizzeria's journal (Halduskeskus → Peetri Pizza sait). Nothing is sent.
+ *    PP1768_OFFICIAL_WRITES=false). The answer is written to the pizzeria's journal (Halduskeskus → Peetri Pizza koduleht). Nothing is sent.
  * Hooks into fetch() of api/kitchen-status.php only after a successful save, so LIVE / timers / Valmis work exactly as before. */
 (function(){
  'use strict';
@@ -79,7 +79,7 @@
   const go=(tail.get(id)||Promise.resolve()).then(()=>new Promise(r=>setTimeout(r,400))).then(()=>{
    try{return fetch('api/official-status-gateway-v1768.php',{method:'POST',credentials:'same-origin',cache:'no-store',
     headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)})
-     // v18.53: when "Tellimused saidile" is ON, tell the kitchen if the site did NOT get it (never when OFF).
+     // v18.53: when "Tellimused kodulehele" is ON, tell the kitchen if the site did NOT get it (never when OFF).
      .then(r=>r.json()).then(j=>{
       if(!j||!j.site_sending||j.ok)return;
       const n=number?' #'+number:'';
@@ -87,7 +87,7 @@
       else if(j.error==='wolt_over_60')say('Wolt Drive: aeg üle 60 min'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='wolt_unavailable')say('Wolt ei andnud kullerit'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='status_conflict')return;
-      else say('Peetri saidile ei läinud'+n+'. Tee see Peetri paneelis.');
+      else say('Peetri kodulehele ei läinud'+n+'. Tee see Peetri paneelis.');
      }).catch(()=>{});}catch(_){}
   });
   const step=Promise.race([go,new Promise(r=>setTimeout(r,25000))]); // a hanging answer does not hold the next press forever

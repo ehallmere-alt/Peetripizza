@@ -34,7 +34,7 @@ function pp201000_split(array $items): array {
  */
 function pp201000_partners(array $c,array $rows,int $dv,array $dx): string {
     $e='pp19320_e';$n=static fn(int $v):string=>number_format($v,0,',',' ');$none='';$has=false;$tops=false;
-    $o='<section class="panel wide par320" id="partner320"><header><h2>'.pp1895_ico('shop').'Partneritele</h2>'.($c['pmini'])('partner320').'</header><ul class="pa10">';
+    $o='<section class="panel wide par320" id="partner320"><header><h2>'.pp1895_ico('shop').'Tarnijatele</h2>'.($c['pmini'])('partner320').'</header><ul class="pa10">';
     uasort($rows,static fn($a,$b)=>[$b['s']['n'],$a['p']['title']]<=>[$a['s']['n'],$b['p']['title']]);
     foreach($rows as $pid=>$r){$pid=(string)$pid;$S=pp201000_split($r['s']['items']);$sum=$S['z']+$S['x'];
         $hd='<a class="hd10" href="?v=fr&amp;s=partnerid&amp;id='.$e($pid).'">'.pp201000_logo($pid,$r['p']).'<span class="n"><b>'.$e(preg_replace('/\bBalbino\b/u','Balbiino',(string)$r['p']['title'])).'</b>'.($r['p']['what']!==''?'<small>'.$e($r['p']['what']).'</small>':'').'</span>';
@@ -48,9 +48,9 @@ function pp201000_partners(array $c,array $rows,int $dv,array $dx): string {
         if(count($S['l'])>5)$o.='<details class="mr10"><summary>Veel '.(count($S['l'])-5).'</summary><ol>'.implode('',array_map($row,array_slice($S['l'],5))).'</ol></details>';
         $o.='</li>';}
     if($dv||$dx){arsort($dx);$L=[];if($dv>0)$L[]=['jahutatud',pp19180_vanni($dv)];foreach($dx as $k=>$q)if($q>0)$L[]=[pp19370_name((string)$k),$n((int)$q)];
-        $o.='<li class="dg10"><a class="hd10" href="?v=tainas&amp;p='.$e($c['pk']).'"><span class="lg10 ic10" aria-hidden="true">'.pp1895_ico('dough').'</span><span class="n"><b>Tainas</b><small>Peetri lehelt tellitud</small></span></a><dl>';
+        $o.='<li class="dg10"><a class="hd10" href="?v=tainas&amp;p='.$e($c['pk']).'"><span class="lg10 ic10" aria-hidden="true">'.pp1895_ico('dough').'</span><span class="n"><b>Tainas</b><small>Kodulehelt tellitud</small></span></a><dl>';
         foreach($L as [$k,$v])$o.='<div><dt>'.$e(mb_strtoupper(mb_substr($k,0,1,'UTF-8'),'UTF-8').mb_substr($k,1,null,'UTF-8')).'</dt><dd>'.$e($v).'</dd></div>';$o.='</dl></li>';}
     $o.=$none.'</ul>';
-    if($has)$o.='<p class="hint">Leitakse toote nime järgi. '.($tops?'Toode on terve pitsa või jook, lisand on kliendi juurde valitud. Liha kogust kilodes siit ei näe. ':'').'Märksõnad: Frantsiis → Partnerid.</p>';
+    if($has)$o.='<p class="hint">Leitakse toote nime järgi. '.($tops?'Toode on terve pitsa või jook, lisand on kliendi juurde valitud. Liha kogust kilodes siit ei näe. ':'').'Märksõnad: Frantsiis → Tarnijad.</p>';
     return $o.'</section>';
 }
