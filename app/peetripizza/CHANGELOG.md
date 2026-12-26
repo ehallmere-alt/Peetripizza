@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
+Owner 26.12: «На кухне в рецептах чтобы были только товары именно этой точки».
+- ☰ → Retseptid on the kitchen shows only the pizzas on the menu of that pizzeria (its public page on the site, Peetri and Pappa). Kolde Selver: 30 instead of 61 website pizzas.
+- A recipe the owner added himself that no website menu knows (a sauce, the dough) stays everywhere. No menu from the site: the whole list, as before.
+- A tap on the name of a pizza on an order works as before, also for a pizza that has just left the menu. Robinsoni OS → Retseptid is not changed.
+- The site is only read, from the same saved copies as «Menüü ja hinnad»: at most one new copy an hour per pizzeria, after the tablet has its answer.
+- New: `auth/retseptid-koht-v206200.php`. Tests: `tests/api/v206200.py`, browser «v20.31».
+
 ## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Kõik lehed: an icon for every page, two in a row, the page is half as long.

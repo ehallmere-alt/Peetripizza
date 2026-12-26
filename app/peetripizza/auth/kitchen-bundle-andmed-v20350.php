@@ -87,7 +87,7 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=376a1ce5af5a',[
+ ['kitchen-all-js-v20350.js?v=226f71c5a9be',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -137,7 +137,7 @@ return [
   '<script src="assets/notify-v1929.js?v=19.31.0" defer></script>',
   '<script src="assets/otsas-v19350.js?v=19.35.0" defer></script>',
   '<script src="assets/otsas-sync-v19360.js?v=19.38.0" defer></script>',
-  '<script src="assets/retseptid-v203100.js?v=20.32.0" defer></script>',
+  '<script src="assets/retseptid-v203100.js?v=20.70.1" defer></script>',
   '<script src="assets/raske-v206100.js?v=20.61.0" defer></script>',
   '<script src="assets/million-v1956.js?v=19.56.0" defer></script>',
   '<script src="assets/dot-v19640.js?v=19.64.0" defer></script>',
