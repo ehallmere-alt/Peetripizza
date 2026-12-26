@@ -169,7 +169,7 @@ function pp203700_url(array $o,string $r=''): string {
 }
 function pp203700_nav(string $on,bool $boss): string {
     $o='<nav class="seg37 nav37" aria-label="Reklaam">';
-    foreach([''=>'Tee ise','plaan'=>'Plaan','puhad'=>'Pühad','fotod'=>'Fotod','profiil'=>'Profiil','wolt'=>'Wolt ja Bolt'] as $k=>$n)if($k!=='plaan'||$boss)$o.='<a href="?v=kampaaniad&amp;osa=reklaam'.($k!==''?'&amp;leht='.$k:'').'"'.($k===$on?' aria-current="page"':'').'>'.$n.'</a>';
+    foreach([''=>'Tee ise','plaan'=>'Plaan','puhad'=>'Pühad','fotod'=>'Fotod','profiil'=>'Profiil','wolt'=>'Wolt ja Bolt'] as $k=>$n)if($k!=='plaan'||$boss)$o.='<a href="?v=kampaaniad&amp;osa=reklaam'.($k!==''?'&amp;leht='.$k:'').'"'.($k===$on?' aria-current="page"':'').'>'.pp207000_ico($k===''?'teeise':$k).'<span>'.$n.'</span></a>'; // v20.70 (6)
     return $o.'</nav>';
 }
 /** Names, files and texts for assets/os-reklaam-v203700.js. */
