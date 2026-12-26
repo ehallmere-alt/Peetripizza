@@ -6,6 +6,19 @@ Owner 26.12 picked 206 and 208 of «36 идей, пункты 187–222». Kitch
 - (208) Trükised → «Tellimus trükikojale» (owner only): sheets, sizes (posters A4, A3, A2), pieces for every pizzeria or its own number. The browser makes one ZIP: a PDF of every sheet with 3 mm extra and crop marks, and the letter with sizes and numbers. OS remembers what was ordered («Saabus»), and the poster row of the campaign shows it.
 - New: `auth/os-valmis-v205300.php`, `auth/os-tellimus-v205300.php`, `assets/os-tellimus-v205300.css/.js`; `private_data/os-valmis-v205300.json`, `os-tellimus-v205300.json` (no customer data). `PPTrykk.sheets()` in `os-trykikoda-v204500.js` is now one for both buttons. Tests: `tests/api/v205300.py`, browser «v20.53».
 
+## 20.52.0 — 2026-12-26 (Robinsoni OS: когда сайт был закрыт, большие и маленькие пиццы)
+Owner 26.12 picked 188 and 189 of «36 идей, пункты 187–222». Only Aruanne → Veel aruandeid; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
+- 188 Millal koduleht oli kinni: every time the site took no orders inside the opening hours, by pizzeria: when, how long, who closed it and how many orders usually come then (same weekday and hour, 8 weeks before; no number with fewer than two such weeks). Uses the closings kept since 19.24. Closings by our own opening hours are only a note. «Kinni panemised» moved here from «Käive tunnis».
+- 189 Suured ja väikesed pitsad: share of small, large and family pizzas by pizzeria, thin and thick base; yellow where large and family are under 70% of the average. Sizes are read since 20.30, a longer period says from which day.
+- New: `auth/os-kinni-v205200.php`, `assets/os-kinni-v205200.css`. Tests: `tests/api/v205200.py`, changed `v19240.py`.
+
+## 20.50.0 — 2026-12-26 («Что мне взять?» в меню по QR)
+Owner 26.12 picked 158 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
+- The menu behind the QR on a table (`m.php`) has «Ei tea, mida võtta?»: three questions (meat, chicken, fish or none; spicy or not; more cheese, greens or something sweet), then one pizza of this pizzeria with the reason and two more.
+- Estonian, Russian, English; Peetri and Pappa. Plain links without script or cookie; answers are neither stored nor counted.
+- A pizza is chosen by its toppings; with a topping we do not know it is never offered as «without meat». No exact match is said in words.
+- New: `auth/menu-help-v205000.php`. Test: `tests/api/v205000.py`.
+
 ## 20.49.0 — 2026-12-26 (Robinsoni OS: Meie top 3, плакат «Aitäh!», рецепты на стену A3)
 Owner 26.12 picked 159, 162 and 165 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
 - (159) Trükised → Meie top 3 and Ekraanid → «Meie top 3»: the three pizzas this pizzeria sold most last month, new on the 1st. A pizzeria with fewer than 14 working days last month: the last 30 days. Too little sold: a message, never pizzas of our own choice. The poster has no prices.
