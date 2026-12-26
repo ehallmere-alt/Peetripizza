@@ -12,6 +12,7 @@ require_once __DIR__.'/os-abi-v203000.php';
 require_once __DIR__.'/os-retsept-v203000.php';
 require_once __DIR__.'/os-aktsioon-v203000.php';
 require_once __DIR__.'/os-trykis-v203400.php'; // v20.34
+require_once __DIR__.'/os-ekraanid-v203800.php'; // v20.38
 foreach(['allergeenid','grammid','ost','kontroll'] as $f32)require_once __DIR__.'/os-'.$f32.'-v203200.php'; // v20.32
 
 function pp203000_e(mixed $v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}

@@ -12,6 +12,10 @@ Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=
 <Files "dough.php">
 Header always set X-Frame-Options "SAMEORIGIN"
 </Files>
+# v20.38: the preview of a pizzeria screen inside Robinsoni OS (same site only)
+<Files "tv.php">
+Header always set X-Frame-Options "SAMEORIGIN"
+</Files>
 </IfModule>
 
 # Deny direct HTTP access to local state/temporary files (PHP filesystem access is unaffected).

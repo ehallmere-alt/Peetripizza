@@ -187,7 +187,7 @@ function pp19950_poster(array $c): string {
 /** Kampaaniad | Reklaam | Trükised (v20.34) | Omahind (owner only). */
 function pp19950_tabs(string $on,bool $boss): string {
     $o='<nav class="tabs88" aria-label="Kampaaniad">';
-    foreach([''=>['?v=kampaaniad','Kampaaniad'],'reklaam'=>['?v=kampaaniad&amp;osa=reklaam','Reklaam'],'trykised'=>['?v=trykised','Trükised'],'omahind'=>['?v=kampaaniad&amp;osa=omahind','Omahind']] as $k=>[$h,$n])
+    foreach([''=>['?v=kampaaniad','Kampaaniad'],'reklaam'=>['?v=kampaaniad&amp;osa=reklaam','Reklaam'],'trykised'=>['?v=trykised','Trükised'],'ekraanid'=>['?v=ekraanid','Ekraanid'],'omahind'=>['?v=kampaaniad&amp;osa=omahind','Omahind']] as $k=>[$h,$n])
         if($k!=='omahind'||$boss)$o.='<a href="'.$h.'"'.($k===$on?' aria-current="page"':'').'>'.$n.'</a>';
     return $o.'</nav>';
 }
