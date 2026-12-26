@@ -9,6 +9,14 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
 - Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
 - New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
+## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
+Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.
+- New public page `kkk.php`: eight questions (gluten, allergens, bonus, payment, courier, ordering ahead, cancelling, discounts) in Estonian, Russian and English. No script, cookie or counting.
+- «Ответы утверждаешь ты»: a guest sees only answers the owner has confirmed in Robinsoni OS → Kampaaniad → Küsimused. Until then the page and the links to it are off.
+- Drafts are written from the public pages of the sites (kasutustingimused, püsisoodustused); the bonus answer is only for Peetri Pizza.
+- Links appear by themselves in the menu behind the QR (`m.php`) and on the order page (`t.php`).
+- New: `auth/os-kkk-v205500.php`, `assets/os-kkk-v205500.css`. Test: `tests/api/v205500.py`.
+
 ## 20.54.0 — 2026-12-26 (франшиза: передача пиццерии новому хозяину)
 Owner 26.12 picked 221 of «36 идей, пункты 187–222». Only Robinsoni OS → Frantsiis → Üleandmine, owner only; kitchen code is not changed, nothing is written to the sites.
 - A list per pizzeria: before the handover, on the day, closing the old logins, checking afterwards. What our files know is ticked by itself: both contracts, tablets, the saved password, Juhatajad, the print computer, first orders, open complaints, the buyer on invoices.

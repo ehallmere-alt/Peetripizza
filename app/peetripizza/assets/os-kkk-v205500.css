@@ -1,0 +1,18 @@
+/* Peetri Pizza v20.55 — Robinsoni OS → Kampaaniad → Küsimused. Colours as 20.30. */
+html body.os93 .kk53 .n53{margin:0 0 6px;color:#13241b;font-size:16px;font-weight:700}
+html body.os93 .kk53 .v53{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 6px}
+html body.os93 .kk53 .v53 a{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-weight:700}
+html body.os93 .kk53 details{border-top:1px solid #e4ebe6}
+html body.os93 .kk53 summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 0;box-sizing:border-box;cursor:pointer;list-style:none}
+html body.os93 .kk53 summary::-webkit-details-marker{display:none}
+html body.os93 .kk53 summary b{min-width:0;color:#13241b;font-size:16.5px;overflow-wrap:anywhere}
+html body.os93 .kk53 summary span{flex:none;color:#17643f;font-size:14.5px;font-weight:700}
+html body.os93 .kk53 summary .w53{color:#875200}
+html body.os93 .kk53 fieldset{display:grid;gap:10px;min-width:0;margin:0 0 14px;padding:12px 14px 14px;border:1px solid #d8e2db;border-radius:14px}
+html body.os93 .kk53 legend{padding:0 6px;color:#13241b;font-size:15px;font-weight:700}
+html body.os93 .kk53 label{display:grid;gap:4px;color:#56655c;font-size:14.5px}
+html body.os93 .kk53 :is(input[type=text],textarea){width:100%;min-height:46px;box-sizing:border-box;padding:10px 12px;border:1px solid #b9c8bf;border-radius:10px;background:#fff;color:#13241b;font:inherit;font-size:16px;line-height:1.45;resize:vertical}
+html body.os93 .kk53 :is(input[type=text],textarea,summary,a,button):focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+html body.os93 .kk53 .b53{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+html body.os93 .kk53 .all53{margin-top:16px}
+@media(min-width:900px){html body.os93 .kk53 details form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}html body.os93 .kk53 details form>:is(p,div){grid-column:1/-1}}
