@@ -32,6 +32,7 @@
  let told=false;const tell=()=>{if(told||!['menuu','voldik'].includes(box.dataset.osa))return;told=true;fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:box.dataset.osa,id:box.dataset.id,lisa:box.dataset.lisa})}).catch(()=>{told=false;});};
  window.addEventListener('beforeprint',tell);
  const kind=document.getElementById('silt43');if(kind)kind.addEventListener('change',()=>{document.getElementById('pv43').hidden=kind.value!=='suletud';});
+ const why=document.getElementById('puhul49');if(why)why.addEventListener('change',()=>{document.getElementById('pv49').hidden=why.value!=='synna';});
  if(!btn)return;
  const url=async u=>{const b=await (await fetch(u,{credentials:'same-origin'})).blob();return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});};
  /** Rules of the page that touch the sheet, and its font, as text. */
@@ -62,7 +63,7 @@
  btn.addEventListener('click',async()=>{
   btn.disabled=true;say.textContent='Teen faili…';
   try{
-   const L=[];for(const art of document.querySelectorAll('.pv34 .sh34')){const wide=art.matches('.fo34,.si43'),A=wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s));const style=await css(art);L.push(one?await shot(art,art.querySelector(one[0]),one[1],one[1][0]<100?600:300,style,A):await shot(art,art,A,300,style,A));}
+   const L=[];for(const art of document.querySelectorAll('.pv34 .sh34')){const wide=art.matches('.fo34,.si43'),A=art.matches('.rs49')?[297,420]:wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s));const style=await css(art);L.push(one?await shot(art,art.querySelector(one[0]),one[1],one[1][0]<100?600:300,style,A):await shot(art,art,A,300,style,A));}
    if(!L.length)throw new Error('tühi');const nm=box.dataset.osa+(['boonus','varvi'].includes(box.dataset.osa)?'':'-'+box.dataset.id)+'-trykikoda.pdf';
    save(await pdf(L),nm);tell();const m=L[0].mm;say.textContent='Fail on allalaadimistes: '+String(m[0]).replace('.',',')+' × '+String(m[1]).replace('.',',')+' mm'+(L.length>1?', '+L.length+' lehte':'')+', 3 mm varu ja lõikemärgid.';
   }catch(e){say.textContent='Selles brauseris ei õnnestunud. Ava leht arvutis Chrome’is.';}

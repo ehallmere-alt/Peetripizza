@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.49.0 — 2026-12-26 (Robinsoni OS: Meie top 3, плакат «Aitäh!», рецепты на стену A3)
+Owner 26.12 picked 159, 162 and 165 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
+- (159) Trükised → Meie top 3 and Ekraanid → «Meie top 3»: the three pizzas this pizzeria sold most last month, new on the 1st. A pizzeria with fewer than 14 working days last month: the last 30 days. Too little sold: a message, never pizzas of our own choice. The poster has no prices.
+- (162) Trükised → Aitäh!: how many pizzas the pizzeria baked this year, for New Year or a birthday. From 1000 on the number is rounded down («Üle 12 300»). When OS does not know the start of the year, the poster says from which day. The owner may write a number of their own.
+- (165) Trükised → Retseptid A3: the pizzas of the menu of the pizzeria with photo and grams, 24 on a sheet, thin, thick or family crust. Only pizzas with grams, or all of them with a line to write on.
+- Fix: the part «Hitid» on the screens showed the order of the menu, not the sales (`tv.php` did not load the names of products).
+- Fix: messages in place of a sheet on Trükised («menüüd ei saanud lugeda») were hidden by an old layer.
+- New: `auth/os-trykis4-v204900.php`, `assets/os-trykis4-v204900.css`, `assets/os-trykis-a3-v204900.css`. Nothing new in `private_data/`. Tests: `tests/api/v204900.py`, browser «v20.49».
+
 ## 20.45.0 — 2026-12-26 (Robinsoni OS: свои фото, обложки, картинки для Wolt и Bolt, старые цены, файл для типографии, стенд, табличка, пломба)
 Owner 26.12 picked 121, 122, 125–128, 130, 132 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites, nothing is sent to Facebook, Google, Wolt or Bolt.
 - (126) Reklaam → Fotod: the owner's own photos, loaded once; used in posts, posters, stands, on the screens, in recipes and for Wolt/Bolt. The place and the camera are taken off the file. A screen gets a photo only when its programme uses it (`tv.php?c=…&f=…`).
