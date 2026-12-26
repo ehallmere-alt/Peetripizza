@@ -34,7 +34,8 @@ function pp202700_price_fields(array $ing,array $prices): string {
     uasort($miss,static fn($a,$b)=>[$b['u'],mb_strtolower($a['n'],'UTF-8')]<=>[$a['u'],mb_strtolower($b['n'],'UTF-8')]);
     $row=static function(string $k,array $x)use(&$i,$prices):string{
         $o='<label><span>'.pp19950_e($x['n']).'</span><input type="hidden" name="n['.$i.']" value="'.pp19950_e($k).'"><input name="c['.$i.']" inputmode="decimal" maxlength="9" value="'.pp19962_num($prices[$k]??null).'" placeholder="€/kg"></label>';$i++;return $o;};
-    $o='';if($miss){$o.='<div class="pr96">';foreach($miss as $k=>$x)$o.=$row((string)$k,$x);$o.='</div>';}
+    $o='';if($miss){$o.='<div class="pr96">';$top78=count($miss)>14?array_slice($miss,0,10,true):$miss;foreach($top78 as $k=>$x)$o.=$row((string)$k,$x);$o.='</div>'; // v20.78 (2): the ten most used first
+        if($r78=array_diff_key($miss,$top78)){$o.='<details class="fo78"><summary>Veel '.count($r78).' koostisosa</summary><div class="pr96">';foreach($r78 as $k=>$x)$o.=$row((string)$k,$x);$o.='</div></details>';}}
     if($have){$o.='<details class="hv27"'.($miss?'':' open').'><summary>Hind olemas: '.count($have).'<i class="chev81" aria-hidden="true"></i></summary><div class="pr96">';foreach($have as $k=>$x)$o.=$row((string)$k,$x);$o.='</div></details>';}
     return $o;
 }

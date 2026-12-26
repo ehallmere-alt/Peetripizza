@@ -63,6 +63,7 @@ function pp203200_al_page(array $all,string $b,string $csrf,string $ok): string 
     $o.='<p class="hint30">'.($b==='pappa'?'OS täitis koostisosade järgi.':'OS täitis kodulehe tabeli (allergeenid.pdf, 24.08.2026) ja koostisosade järgi.').' Vaata rida üle, puuduta nime ja paranda, siis märgi „Õige”. Kinnitamata pitsa allergeene ei näe keegi.</p>'
         .'<form method="post" class="alf32"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="al-save"><input type="hidden" name="b" value="'.$b.'"><input type="hidden" name="ids" value="'.$e(implode(',',array_keys($list))).'">'
         .($left?'<p class="tools32"><button type="button" class="sec32" data-koik32 hidden>Märgi „Õige” kõigile, kus küsimusi pole</button><span role="status" data-koik32-say></span></p>':'').'<ul>';
+    $g78=[0=>'',1=>'',2=>''];$c78=0; // v20.78 (3): questions, not confirmed, confirmed
     foreach($list as $id=>$r){$id=(string)$id;$s=pp203200_al_state($r);$q=[];
         if(!$s['ok']){
             if($s['more'])$q[]='Tabelis pole, aga koostisosad viitavad: '.$names($s['more']).'.';
@@ -70,10 +71,11 @@ function pp203200_al_page(array $all,string $b,string $csrf,string $ok): string 
             if(!$s['pdf']&&$b!=='pappa')$q[]='Seda pitsat kodulehe tabelis pole.';
             if(!$r['rows'])$q[]='Koostisosad on lisamata.';
         }
-        $o.='<li'.($q?' class="q32"':'').'><details><summary><b>'.$e($r['name']).'</b><span data-on32>'.($s['on']?$e(implode(', ',array_map(static fn($k)=>PP203000_AL[$k][0],$s['on']))):'Allergeene pole').'</span></summary>'
+        $li='<li'.($q?' class="q32"':'').'><details><summary>'.pp207000_pic((string)$r['name'],[$b]).'<b>'.$e($r['name']).'</b><span data-on32>'.($s['on']?$e(implode(', ',array_map(static fn($k)=>PP203000_AL[$k][0],$s['on']))):'Allergeene pole').'</span></summary>'
             .'<p class="ko32">'.$e(implode(', ',array_column($r['rows'],'i'))).'</p><div class="alg30">';
-        foreach(PP203000_AL as $k=>[$n])$o.='<label><input type="checkbox" name="al['.$id.'][]" value="'.$k.'"'.(in_array($k,$s['on'],true)?' checked':'').'><span>'.pp203000_al_ico($k).$n.'</span></label>';
-        $o.='</div></details><label class="ok32"><input type="checkbox" name="ok['.$id.']" value="1"'.($s['ok']?' checked':'').'><span>Õige<span class="sr">: '.$e($r['name']).'</span></span></label>'
-            .($q?'<p class="kys32">'.$e(implode(' ',$q)).'</p>':'').'</li>';}
-    return $o.'</ul><div class="save32"><button type="submit" class="btn30">Salvesta</button><span>Õige vastus on toote pakendil.</span></div></form></section>';
+        foreach(PP203000_AL as $k=>[$n])$li.='<label><input type="checkbox" name="al['.$id.'][]" value="'.$k.'"'.(in_array($k,$s['on'],true)?' checked':'').'><span>'.pp203000_al_ico($k).$n.'</span></label>';
+        $li.='</div></details><label class="ok32"><input type="checkbox" name="ok['.$id.']" value="1"'.($s['ok']?' checked':'').'><span>Õige<span class="sr">: '.$e($r['name']).'</span></span></label>'
+            .($q?'<p class="kys32">'.$e(implode(' ',$q)).'</p>':'').'</li>';$g78[$s['ok']?2:($q?0:1)].=$li;if($s['ok'])$c78++;}
+    $o.=$g78[0].$g78[1].'</ul>';if($c78)$o.='<details class="fo78"'.($left?'':' open').'><summary>Kinnitatud: '.$c78.'</summary><ul>'.$g78[2].'</ul></details>';
+    return $o.'<div class="save32"><button type="submit" class="btn30">Salvesta</button><span>Õige vastus on toote pakendil.</span></div></form></section>';
 }

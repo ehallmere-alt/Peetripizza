@@ -1,0 +1,29 @@
+/* Peetri Pizza v20.78 — Robinsoni OS, pack 22: long lists become short */
+html body.os93 .fo78>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;box-sizing:border-box;color:#13241b;font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+html body.os93 .fo78>summary::-webkit-details-marker{display:none}
+html body.os93 .fo78>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 5px 0 auto;border:solid #8a978f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93 .fo78[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+html body.os93 .fo78>summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px;border-radius:8px}
+html body.os93 .fo78>summary small{color:#56655c;font-size:14px;font-weight:500}
+html body.os93 .fo78>summary small.w78{color:#875200;font-weight:700}
+/* 1 Grammid */
+html body.os93 .g32 .pz32:has(>.pz78){margin:0;padding:0;border:0;border-top:1px solid #e4ebe6;border-radius:0;background:none}
+html body.os93 .g32 .pz78>summary>span{display:grid;gap:1px;min-width:0;color:#13241b;font-size:16px;font-weight:700}
+html body.os93 .g32 .pz78>.in78{padding:2px 0 16px}
+html body.os93 .g32 .in78>.sec32{margin:12px 0 0}
+/* 2 Omahind */
+html body.os93 .k95 .wt78{border-top:1px solid #e4ebe6}
+html body.os93 .ff28 .gn78{display:block;flex-basis:100%;margin:0;color:inherit;font-size:14.5px}
+/* 3 Allergeenid */
+html body.os93 .alf32 li summary:has(>.ph70){display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center}
+html body.os93 .alf32 li summary>.ph70{grid-row:1/3;width:40px;height:40px}
+html body.os93 .alf32 li summary>.ph70~b{align-self:end}html body.os93 .alf32 li summary>.ph70~span{align-self:start}
+html body.os93 .alf32 .fo78{border-top:1px solid #e4ebe6}
+/* 4 Retseptid */
+html body.os93 .rc251-grid .pic>.ph70{width:100%;height:100%;border-radius:inherit;background:none}
+html body.os93 .rc251-grid .pic>.ph70 svg{width:40%;max-width:56px;height:auto}
+/* 5 Ekraanid */
+html body.os93 .kv38p .fo78{margin:0;border-top:1px solid #e3eae5}
+html body.os93 .kv38p .fo78>.ml42{margin-top:0}
+/* 6 Tainas */
+html body.os93 .sd78{margin:0 0 10px;color:#56655c;font-size:14.5px}

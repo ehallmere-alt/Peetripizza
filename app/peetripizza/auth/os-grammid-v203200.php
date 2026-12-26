@@ -58,7 +58,7 @@ function pp203200_g_page(array $all,string $b,string $csrf,string $ok,array $sol
     if($ok!=='')$o.=$ok==='-1'?'<div class="msg bad" role="alert">Ei salvestunud. Proovi uuesti.</div>':'<div class="msg ok" role="status">'.($ok==='0'?'Midagi polnud muuta.':'Salvestatud: '.(int)$ok.' lahtrit.').'</div>';
     $o.='<p class="hint30">'.($x?'Ühe portsjoni grammid. Kui klient tellib lisandi, näeb köök retsepti aknas selle gramme.':'Täida üks pitsa, siis „Võta pitsalt” kopeerib samade koostisosade grammid teisele. Kollane lahter on kopeeritud või arvutatud: vaata üle.').'</p><noscript><p class="msg bad">Tabel vajab JavaScripti. Ühe pitsa grammid saad lisada selle retsepti lehel.</p></noscript>';
     $o.='<form method="post" class="rc251-form g32" data-g32><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="g-save"><input type="hidden" name="b" value="'.$b.'"><input type="hidden" name="c" value="">';
-    if(!$x)$o.='<p class="tools32"><label class="chk"><input type="checkbox" data-puudu32> Näita ainult täitmata</label></p>';
+    if($left&&$left<count($list))$o.='<p class="tools32"><label class="chk"><input type="checkbox" data-puudu32> Näita ainult täitmata</label></p>';
     $hd='<div class="hd"><span>'.($x?'Lisand':'Koostisosa').'</span>';foreach(PP19251_SIZES as $s)$hd.='<span>'.$e($s).'</span>';$hd.='</div>';
     $row=static function(string $i,array $g,string $who)use($e):string{
         $h='<div class="rw"><input type="text" class="nm32" value="'.$e($i).'" readonly tabindex="-1" aria-hidden="true">';
@@ -75,10 +75,10 @@ function pp203200_g_page(array $all,string $b,string $csrf,string $ok,array $sol
         $o.='</div></fieldset>';
         if($top&&$rest){$o.='<details class="m13"><summary>Veel '.count($rest).'</summary><fieldset class="pz32" data-id=""><legend>Ülejäänud</legend><div class="ingt">'.$hd;foreach($rest as $k=>$n)$o.=$row($n,$have[$k][1]??[],'');$o.='</div></fieldset></details>';}
     }else{
-        foreach($list as $id=>$r){$id=(string)$id;$full=(bool)pp19251_used_sizes($r);
-            $o.='<fieldset class="pz32" data-id="'.$id.'"'.($full?' data-full':'').'><legend>'.$e($r['name']).'</legend><div class="top32"><label>Võta pitsalt<select data-vota32><option value="">vali…</option></select></label><a href="?v=retsept&amp;r='.$id.'&amp;muuda=1">Terve retsept</a></div><div class="ingt">'.$hd;
+        $op78=false;foreach($list as $id=>$r){$id=(string)$id;$full=(bool)pp19251_used_sizes($r);$now78=!$full&&!$op78;if($now78)$op78=true; // v20.78 (1): a row per pizza, the first empty one open
+            $o.='<fieldset class="pz32" data-id="'.$id.'"'.($full?' data-full':'').'><legend class="sr">'.$e($r['name']).'</legend><details class="fo78 pz78"'.($now78?' open':'').'><summary>'.pp207000_pic((string)$r['name'],[$b]).'<span>'.$e($r['name']).pp207800_sizes($r).'</span></summary><div class="in78"><div class="top32"><label>Võta pitsalt<select data-vota32><option value="">vali…</option></select></label><a href="?v=retsept&amp;r='.$id.'&amp;muuda=1">Terve retsept</a></div><div class="ingt">'.$hd;
             foreach($r['rows'] as $w)$o.=$row($w['i'],$w['g'],$r['name'].', ');
-            $o.='</div><button type="button" class="sec32" data-rida32>Lisa koostisosa</button></fieldset>';}
+            $o.='</div><button type="button" class="sec32" data-rida32>Lisa koostisosa</button></div></details></fieldset>';}
         $o.=pp203000_dia_form();
     }
     return $o.'<div class="save32"><button type="submit" class="btn30">Salvesta</button><span role="status" data-muut32></span></div></form></section>';

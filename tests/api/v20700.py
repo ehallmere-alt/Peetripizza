@@ -42,7 +42,7 @@ Z={'Margherita':90,'Pepperoni':80,'Peetri':70,'Bolognese':60,'Mafioso':50,'Prima
 for pid in (47,65):
     json.dump({'days':{D(i):{'n':198,'m':198000,'mn':198,'p':420,'h':{'0':98,'12':100},'z':Z} for i in range(0,40)}},open(PD+'/analytics-days-%d.json'%pid,'w'))
 json.dump({D(1):{'i':{'jahutatud_tainas':15},'n':1,'t':'13:20'}},open(PD+'/dough-site-days-47.json','w'))
-json.dump({D(1):{'i':{'jahutatud_tainas':4,'gluteenivaba':2},'n':1,'t':'09:10'}},open(PD+'/dough-site-days-65.json','w'))
+json.dump({D(2):{'i':{'jahutatud_tainas':4,'gluteenivaba':2},'n':1,'t':'09:10'}},open(PD+'/dough-site-days-65.json','w'))
 o={};c,h,_=req(o,'os/')
 req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 def page(q):
