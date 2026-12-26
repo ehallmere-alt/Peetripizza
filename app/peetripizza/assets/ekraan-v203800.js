@@ -93,7 +93,7 @@ function advert(s,me){
 function store(){
   if(eel)return;try{localStorage.setItem('ppEkraanKava',JSON.stringify({c:code,off:off,f:F}));}catch(e){}
   try{if(!navigator.serviceWorker)return;
-    var L=[],T=JSON.stringify(F),m,re=/(assets\/[^"\\\s)]+|tv\.php\?c=[a-z0-9]+&m=[a-f0-9]+)/g,i,N=document.querySelectorAll('link[rel=stylesheet],script[src]');
+    var L=[],T=JSON.stringify(F),m,re=/(assets\/[^"\\\s)]+|tv\.php\?c=[a-z0-9]+&[mf]=[a-f0-9]+)/g,i,N=document.querySelectorAll('link[rel=stylesheet],script[src]');
     while((m=re.exec(T)))if(L.indexOf(m[1])<0)L.push(m[1]);
     for(i=0;i<N.length;i++)L.push(N[i].getAttribute('href')||N[i].getAttribute('src'));
     L.push('assets/reel-v1883/peetri-logo-green.png','assets/reel-v1883/pappa-logo.jpg','assets/reel-v1883/montserrat-latin-800-normal.woff2','assets/reel-v1883/montserrat-latin-900-normal.woff2');

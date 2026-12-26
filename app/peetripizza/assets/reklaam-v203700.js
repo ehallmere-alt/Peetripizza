@@ -6,7 +6,8 @@
   'use strict';
   var SEC = 13, TAU = Math.PI * 2, CAP = 0.691, H = '"PPReklaam","Arial Black",sans-serif', B = '"PPReklaamT","Arial",sans-serif';
   // [width, height, free at the top, free at the bottom]: buttons of Instagram cover both ends of a story
-  var F = { post: [1080, 1350, 62, 58], story: [1080, 1920, 250, 340], pusti: [1080, 1920, 90, 90], a3: [2480, 3508, 66, 60], ekraan: [1920, 1080, 80, 80] };
+  var F = { post: [1080, 1350, 62, 58], story: [1080, 1920, 250, 340], pusti: [1080, 1920, 90, 90], a3: [2480, 3508, 66, 60], ekraan: [1920, 1080, 80, 80],
+    stend: [2008, 4724, 90, 230], banner: [4724, 2362, 80, 80] }; // v20.45 (130): 850 x 2000 mm and 2000 x 1000 mm at 60 dots an inch
   // bg, headline, its second line, text, price star, price, small star, its word
   var C = {
     peetri: {
@@ -41,7 +42,7 @@
     }));
     return fonts;
   }
-  function ready(d) { return Promise.all([font(d), load(d.logo), load(d.qr)].concat(d.pics.map(function (p) { return load(p.src); }))); }
+  function ready(d) { return Promise.all([font(d), load(d.logo), load(d.qr), load(d.foto)].concat(d.pics.map(function (p) { return load(p.src); }))); }
   function pal(d) {
     var b = d.brand === 'pappa' ? 1 : 0, h = P[d.puha];
     if (h) return h[b] || h[0];
@@ -97,6 +98,11 @@
     var p = d.pics[i % Math.max(1, d.pics.length)], im = p && I[p.src]; if (!im) return;
     x.save(); x.translate(X, Y); x.rotate(r || 0); var s = D / Math.max(im.naturalWidth, im.naturalHeight); x.drawImage(im, -im.naturalWidth * s / 2, -im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s); x.restore();
   }
+  /** A photo that fills a box with round corners, cut around its middle. */
+  function photo(x, im, X, Y, w, h, r) {
+    x.save(); x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); x.clip();
+    var s = Math.max(w / im.naturalWidth, h / im.naturalHeight), a = im.naturalWidth * s, b = im.naturalHeight * s; x.drawImage(im, X + (w - a) / 2, Y + (h - b) / 2, a, b); x.restore();
+  }
   /** Slice from angle a to b (0 = up, clockwise), moved out by o and turned by tw. */
   function slice(x, d, i, X, Y, D, a, b, o, tw, r) {
     var m = (a + b) / 2; x.save(); x.translate(X + o * Math.sin(m), Y - o * Math.cos(m)); x.rotate(tw || 0); x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, D * 0.56, a - TAU / 4, b - TAU / 4); x.closePath(); x.clip(); pizza(x, d, i, 0, 0, D, r); x.restore();
@@ -130,7 +136,13 @@
   }
   /** All pizzas inside the box w x h around X, Y. k = 0…1 how far the parts have come together. */
   function show(x, d, X, Y, w, h, u, bleed, turn) {
-    var n = d.pics.length, D = Math.min(w, h) * (bleed || 1), i; if (!n) return D;
+    var n = d.pics.length, D = Math.min(w, h) * (bleed || 1), i;
+    if (d.foto && I[d.foto]) { photo(x, I[d.foto], X - w * 0.485, Y - h / 2, w * 0.97, h, 34 * u); return Math.min(w, h); } // v20.45 (126): the owner's own photo
+    if (!n) return D;
+    if (n > 1 && h > w * 1.25 && d.kuju !== 'viilud' && !d.puha) { // v20.45: a tall stand, one above another
+      D = Math.min(w * (n > 2 ? 0.72 : 0.94), h / (1 + (n - 1) * 0.8)); var gap = n > 1 ? Math.min(D * 1.02, (h - D) / (n - 1)) : 0, y0 = Y - gap * (n - 1) / 2;
+      for (i = 0; i < n; i++) pizza(x, d, i, X + (n > 2 ? (i % 2 ? 1 : -1) * (w - D) / 2 : 0), y0 + i * gap, D, i * 0.6 + (turn || 0)); return D;
+    }
     if (n === 1) {
       if (d.puha === 'sober') { D = Math.min(w / 1.12, h / 1.0); x.save(); x.translate(X, Y + D * 0.06); heart(x, D * 1.1); x.lineJoin = 'round'; x.lineWidth = D * 0.075; x.strokeStyle = '#c98842'; x.stroke(); x.lineWidth = D * 0.045; x.strokeStyle = '#e0a860'; x.stroke(); x.clip(); pizza(x, d, 0, 0, -D * 0.06, D * 1.36, turn); x.restore(); return D; }
       if (d.puha === 'lihavotted') { D = Math.min(w, h * 0.76); Y += h / 2 - D / 2; ear(x, X - D * 0.2, Y - D * 0.56, D * 0.2, D * 0.62, -0.16); ear(x, X + D * 0.2, Y - D * 0.56, D * 0.2, D * 0.62, 0.2); pizza(x, d, 0, X, Y, D, turn); return D; }
@@ -151,8 +163,8 @@
   /* ---------- pictures ---------- */
   function draw(cv, d, fmt, scale) {
     var f = F[fmt] || F.post, k = scale || 1, W = Math.round(f[0] * k), Hh = Math.round(f[1] * k); if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
-    var x = cv.getContext('2d'), c = pal(d), wide = W > Hh, u = (wide ? Hh : W) / 1080, m = 58 * u, top = f[2] * (fmt === 'a3' ? u : k), bot = f[3] * (fmt === 'a3' ? u : k), hill = d.puha === 'lihavotted' || d.puha === 'jaan';
-    var a3 = fmt === 'a3', L = lines(d), ink = c[3], t, y, i; x.imageSmoothingQuality = 'high';
+    var x = cv.getContext('2d'), c = pal(d), wide = W > Hh, u = (wide ? Hh : W) / 1080, m = 58 * u, big0 = fmt === 'a3' || fmt === 'stend' || fmt === 'banner', top = f[2] * (big0 ? u : k), bot = f[3] * (big0 ? u : k), hill = d.puha === 'lihavotted' || d.puha === 'jaan';
+    var a3 = fmt === 'a3' || fmt === 'stend', stand = fmt === 'stend', L = lines(d), ink = c[3], t, y, i; x.imageSmoothingQuality = 'high';
     if (wide) {
       var cw = W * 0.44, hd = head(x, d, cw, 190 * u, 470 * u); scene(x, d, c, { W: W, H: Hh, u: u }, Hh - 200 * u);
       var X = W * 0.735, D = show(x, d, X, Hh / 2, W * 0.5, Hh * 0.94, u), low = Hh - bot;
@@ -163,12 +175,12 @@
       y = top + hd.h + 66 * u; t = small(x, [d.d, d.when].filter(Boolean).join('\n'), cw, 42 * u, 4, 24 * u); var s0 = hill ? '#1e2332' : ink; if (d.brand === 'pappa' && hill) s0 = '#3b0d0a'; t[1].forEach(function (l, i) { text(x, l, m * 1.4, y + i * t[0] * 1.35, t[0], B, s0); });
       burst(x, X - W * 0.18, Hh * 0.78, 380 * u, c[4], c[5], d.hind, d.was); burst(x, X + W * 0.17, Hh * 0.2, 240 * u, c[6], c[7], d.silt); return cv;
     }
-    var w = W - 2 * m, qr = a3 && I[d.qr] ? 150 * u : 0, lw = (a3 ? 170 : 160) * u, li = I[d.logo], lh = li ? lw * li.naturalHeight / li.naturalWidth : 0, tw2 = w - lw - 30 * u - (qr ? qr + 24 * u : 0);
-    var A = small(x, d.d, tw2, 40 * u, 3, 22 * u), E = small(x, [d.when, L[0]].filter(Boolean).join('\n'), tw2, 28 * u, 4, 18 * u), bh = Math.max(lh, qr, (A[1].length ? A[1].length * A[0] * 1.28 + 12 * u : 0) + (E[1].length ? E[1].length * E[0] * 1.36 + 10 * u : 0) + 44 * u), b0 = Hh - bot - bh;
-    var hh = head(x, d, w, 230 * u, (fmt === 'post' ? 270 : 360) * u), p0 = top + hh.h + 34 * u, p1 = b0 - 30 * u;
+    var w = W - 2 * m, qr = a3 && I[d.qr] ? 150 * u : 0, lw = (stand ? 230 : a3 ? 170 : 160) * u, li = I[d.logo], lh = li ? lw * li.naturalHeight / li.naturalWidth : 0, tw2 = w - lw - 30 * u - (qr ? qr + 24 * u : 0);
+    var A = small(x, d.d, tw2, (stand ? 56 : 40) * u, stand ? 5 : 3, 22 * u), E = small(x, [d.when, L[0]].filter(Boolean).join('\n'), tw2, 28 * u, 4, 18 * u), bh = Math.max(lh, qr, (A[1].length ? A[1].length * A[0] * 1.28 + 12 * u : 0) + (E[1].length ? E[1].length * E[0] * 1.36 + 10 * u : 0) + 44 * u), b0 = Hh - bot - bh;
+    var hh = head(x, d, w, (stand ? 300 : 230) * u, (stand ? 640 : fmt === 'post' ? 270 : 360) * u), p0 = top + hh.h + 34 * u, p1 = b0 - 30 * u;
     scene(x, d, c, { W: W, H: Hh, u: u }, b0 - 60 * u);
-    var big = d.pics.length === 1 && !d.puha && d.kuju !== 'viilud', hgt = p1 - p0, bw = Math.min(W * (big ? 1.02 : 0.93), hgt), cy = p0 + hgt / 2, cx = W / 2 + (big && d.hind && bw < W * 0.9 ? 30 * u : 0);
-    D = show(x, d, cx, cy, W * (big ? 1.02 : 0.93), hgt, u);
+    var big = d.pics.length === 1 && !d.puha && d.kuju !== 'viilud' && !(d.foto && I[d.foto]), hgt = p1 - p0, bs = big ? (stand ? 1.34 : 1.02) : 0.93, bw = Math.min(W * bs, hgt), cy = p0 + hgt / 2, cx = W / 2 + (big && d.hind && bw < W * 0.9 ? 30 * u : 0);
+    D = show(x, d, cx, cy, W * bs, hgt, u);
     hh.l.forEach(function (l, i) { text(x, l.s, m, top + l.y, l.px, H, i ? c[2] : c[1]); });
     burst(x, m + 150 * u, p1 - 145 * u, (a3 ? 400 : 370) * u, c[4], c[5], d.hind, d.was); burst(x, W - m - 95 * u, p0 + 125 * u, 250 * u, c[6], c[7], d.silt);
     var ih = d.brand === 'pappa' && !hill && c[0] === '#fff1e0' ? '#c8102e' : (hill ? '#fff' : c[1]); y = Hh - bot;
@@ -202,12 +214,13 @@
       if (n === 1 && d.silt) burst(x, wide ? X + D * 0.36 : W - 210 * u, wide ? Hh * 0.8 : Y + D * 0.42, 300 * u, a[6] === a[0] ? a[4] : a[6], a[6] === a[0] ? a[5] : a[7], d.silt, '', back((q - 0.5) / 0.28)); return; }
     if (t < 10) { q = t - 7; box(0, own[0]); e = out(q / 0.35); var ti = d.puha ? (n === 1 ? d.pics[0].n : 'Kõik head') : d.t, tt = small(x, [d.d, d.when].filter(Boolean).join('\n'), cw, 44 * u, 3, 26 * u), D2 = D, Y2 = Y;
       if (!wide) { var y0 = top + head(x, { t: ti }, cw, 190 * u, 400 * u).h + (40 + tt[1].length * 62) * u, y1 = Hh - (fmt === 'story' ? 330 : 120) * u; D2 = Math.min(D, y1 - y0); Y2 = Math.max(Math.min(Y, y1 - D2 / 2), y0 + D2 / 2); }
-      x.save(); x.translate(X, Y2); x.scale(1.5 - 0.5 * e, 1.5 - 0.5 * e); x.globalAlpha = clamp(q / 0.08); show(x, { pics: d.pics, kuju: d.kuju, brand: d.brand }, 0, 0, wide ? W * 0.5 : W * 0.94, D2, u, 1, q * 0.03); x.restore();
+      x.save(); x.translate(X, Y2); x.scale(1.5 - 0.5 * e, 1.5 - 0.5 * e); x.globalAlpha = clamp(q / 0.08); show(x, { pics: d.pics, kuju: d.kuju, brand: d.brand, foto: d.foto }, 0, 0, wide ? W * 0.5 : W * 0.94, D2, u, 1, q * 0.03); x.restore();
       y = big(ti, q + 0.2, own[1], own[2]); tt[1].forEach(function (l, i) { hit(l, y + (70 + i * 1.32 * tt[0] / u) * u, tt[0], own[3], q - 0.75, B); });
       burst(x, wide ? X - W * 0.19 : W - 270 * u, wide ? Hh * 0.8 : Math.min(Y2 + D2 * 0.42, Hh - (fmt === 'story' ? 420 : 300) * u), 460 * u * (wide ? 0.86 : 1), own[4], own[5], d.hind, d.was, back((q - 0.5) / 0.28)); return; }
     q = t - 10; box(0, pp ? '#c8102e' : '#00824a'); e = out(q / 0.4); var cl = I[d.logo], lw2 = (pp ? 420 : 640) * u, lh2 = cl ? lw2 * cl.naturalHeight / cl.naturalWidth : 0, my = Hh * (wide ? 0.4 : 0.4);
     x.save(); x.translate(W / 2, my); x.scale(0.8 + 0.2 * e, 0.8 + 0.2 * e); x.globalAlpha = e; logo(x, d, lw2 / 2, lh2 / 2, lw2, true); x.restore(); y = my + lh2 / 2 + 120 * u;
     if (q > 0.5) { x.globalAlpha = out((q - 0.5) / 0.3); text(x, d.site, W / 2, y, 92 * u, B, pp ? '#fff' : '#ffd400', 'center'); if (d.place) { var z = small(x, [d.place.name, d.place.addr, d.place.phone].filter(Boolean).join('\n'), W - 2 * m, 48 * u, 3, 26 * u); z[1].forEach(function (l, i) { text(x, l, W / 2, y + (90 * u + i * z[0] * 1.35), z[0], B, '#fff', 'center'); }); } x.globalAlpha = 1; }
   }
-  window.PPReklaam = { SEC: SEC, F: F, C: C, ready: ready, draw: draw, film: film };
+  window.PPReklaam = { SEC: SEC, F: F, C: C, ready: ready, draw: draw, film: film,
+    T: { H: H, B: B, I: I, pal: pal, text: text, small: small, head: head, pizza: pizza, logo: logo, dark: dark, photo: photo, load: load, font: font, width: width } }; // v20.45: os-pildid-v204500.js draws with the same parts
 })();

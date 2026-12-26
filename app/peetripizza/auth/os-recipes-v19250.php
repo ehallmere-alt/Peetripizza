@@ -90,6 +90,9 @@ function pp19251_save(string $id,array $p,?array $file): string {
     if($file&&(int)($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){
         $h=pp19251_photo($id,$file);
         if($h==='')$err='rcphoto';else{$r['photo']=$h;unset($r['site']);}
+    }elseif(function_exists('pp204500_f_ok')&&pp204500_f_ok($p['foto43']??'')){ // v20.45 (126): from the owner's folder
+        $h=pp19251_photo_put($id,pp204500_f_path((string)$p['foto43']));
+        if($h==='')$err='rcphoto';else{$r['photo']=$h;unset($r['site']);}
     }
     unset($r['demo']); // v19.29: an edited example becomes a real recipe
     $r['at']=time();$list[$id]=$r;
@@ -102,6 +105,9 @@ function pp19251_photo(string $id,array $file): string {
     if((int)($file['error']??1)!==UPLOAD_ERR_OK)return '';
     $tmp=(string)($file['tmp_name']??'');
     if($tmp===''||!is_uploaded_file($tmp))return '';
+    return pp19251_photo_put($id,$tmp);
+}
+function pp19251_photo_put(string $id,string $tmp): string {
     $size=(int)@filesize($tmp);if($size<=0||$size>12*1024*1024)return '';
     if(!function_exists('imagecreatefromstring'))return '';
     $info=@getimagesize($tmp);if(!$info||!in_array((int)$info[2],[IMAGETYPE_JPEG,IMAGETYPE_PNG,IMAGETYPE_WEBP],true))return '';
@@ -225,7 +231,7 @@ function pp19251_form(string $id,array $r,string $csrf,string $err): string {
     $o.='<label>Kuidas teha <small>üks samm reale</small><textarea name="steps" rows="8" placeholder="Venita tainas 30 cm&#10;Kaste: 1 kulp, ringiga&#10;Juust ühtlaselt kuni servani">'.$e(implode("\n",$r['steps'])).'</textarea></label>';
     $o.='<fieldset class="ph"><legend>Foto</legend>';
     if($r['photo']!=='')$o.='<img src="'.pp20500_src($id,$r).'" alt=""><label class="chk"><input type="checkbox" name="photo_del" value="1"> Kustuta foto</label>';
-    $o.='<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-rc251-photo></fieldset>';
+    $o.='<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-rc251-photo>'.(function_exists('pp204500_f_recipe')?pp204500_f_recipe():'').'</fieldset>';
     $o.='<div class="rc251-acts"><button type="submit" class="primary">Salvesta</button><a class="rc251-btn" href="?v=retsept&amp;r='.$e($id).'">Tühista</a></div></form>';
     $o.='<form method="post" class="rc251-del"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-del"><input type="hidden" name="r" value="'.$e($id).'">'
         .'<label class="chk"><input type="checkbox" name="sure" value="1" required> Jah, kustuta see retsept</label><button type="submit" class="rc251-btn danger">Kustuta</button></form>';

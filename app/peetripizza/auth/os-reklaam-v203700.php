@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 require_once __DIR__.'/owner-v1847.php';require_once __DIR__.'/owner-v1861.php';require_once __DIR__.'/owner-more-v1881.php';require_once __DIR__.'/owner-video-v1883.php';
 require_once __DIR__.'/qr-v1865.php';require_once __DIR__.'/os-kodufoto-v20500.php';require_once __DIR__.'/os-kampaania-v19950.php';
+require_once __DIR__.'/os-fotod-v204500.php';require_once __DIR__.'/os-pildid-v204500.php'; // v20.45
 const PP203700_FILE='os-reklaam-v203700.json';
 const PP203700_MAX=300;
 const PP203700_FEW=12; // pizzas shown before «Näita kõiki»
@@ -49,7 +50,7 @@ function pp203700_clean(array $o): array {
     $id=(int)$s('id');if($id<1||pp1848_brand($id)!==$br)$id=0;
     $w=pp203000_k_fields(['wd'=>$o['wd']??[],'h1'=>$o['h1']??'','h2'=>$o['h2']??'']);
     return ['br'=>$br,'p'=>$p,'t'=>pp19950_text($s('t'),40),'hind'=>pp19950_price($s('hind')),'was'=>pp19950_price($s('was')),'d'=>str_replace("\n",' ',pp19950_text($s('d'),120,true)),'silt'=>pp19950_text($s('silt'),16),
-        'varv'=>isset(PP203700_VARV[$br][$s('varv')])?$s('varv'):(string)array_key_first(PP203700_VARV[$br]),'kuju'=>$s('kuju')==='viilud'?'viilud':'','puha'=>isset(PP203700_PUHA[$s('puha')])?$s('puha'):'','from'=>$a,'to'=>$b,'id'=>$id]+$w;
+        'varv'=>isset(PP203700_VARV[$br][$s('varv')])?$s('varv'):(string)array_key_first(PP203700_VARV[$br]),'kuju'=>$s('kuju')==='viilud'?'viilud':'','puha'=>isset(PP203700_PUHA[$s('puha')])?$s('puha'):'','from'=>$a,'to'=>$b,'id'=>$id]+(pp204500_f_ok($s('foto'))&&isset(pp204500_fotod()[$s('foto')])?['foto'=>$s('foto')]:[])+$w; // v20.45 (126)
 }
 /** id => ['o'=>ad,'date'=>'YYYY-MM-DD'|'','done'=>0|1], by date; the ones without a date last. */
 function pp203700_items(): array {
@@ -95,7 +96,7 @@ function pp203700_fonts(): array {return ['../assets/reklaam-v203700/reklaam-pea
 function pp203700_data(array $o): array {
     $o=pp203700_clean($o);$b=PP203700_BR[$o['br']];$P=pp203700_pizzas($o['br']);
     return ['brand'=>$o['br'],'t'=>$o['t']!==''?$o['t']:pp203700_title($o['p']),'d'=>$o['d'],'hind'=>$o['hind'],'was'=>$o['hind']!==''?$o['was']:'','silt'=>$o['silt'],'when'=>pp203700_when($o),'varv'=>$o['varv'],'kuju'=>$o['kuju'],'puha'=>$o['puha'],
-        'site'=>$b[1],'logo'=>$b[2],'qr'=>pp203700_qr($o['br']),'fonts'=>pp203700_fonts(),'place'=>pp203700_place($o['id']),
+        'site'=>$b[1],'logo'=>$b[2],'qr'=>pp203700_qr($o['br']),'foto'=>isset($o['foto'])?pp204500_f_url($o['foto']):'','fonts'=>pp203700_fonts(),'place'=>pp203700_place($o['id']),
         'pics'=>array_map(static fn($n)=>['n'=>$n,'src'=>'../assets/reklaam-v203700/'.$P[$n][2].'.webp'],$o['p'])];
 }
 
@@ -168,23 +169,23 @@ function pp203700_url(array $o,string $r=''): string {
 }
 function pp203700_nav(string $on,bool $boss): string {
     $o='<nav class="seg37 nav37" aria-label="Reklaam">';
-    foreach([''=>'Tee ise','plaan'=>'Plaan','puhad'=>'Pühad'] as $k=>$n)if($k!=='plaan'||$boss)$o.='<a href="?v=kampaaniad&amp;osa=reklaam'.($k!==''?'&amp;leht='.$k:'').'"'.($k===$on?' aria-current="page"':'').'>'.$n.'</a>';
+    foreach([''=>'Tee ise','plaan'=>'Plaan','puhad'=>'Pühad','fotod'=>'Fotod','profiil'=>'Profiil','wolt'=>'Wolt ja Bolt'] as $k=>$n)if($k!=='plaan'||$boss)$o.='<a href="?v=kampaaniad&amp;osa=reklaam'.($k!==''?'&amp;leht='.$k:'').'"'.($k===$on?' aria-current="page"':'').'>'.$n.'</a>';
     return $o.'</nav>';
 }
 /** Names, files and texts for assets/os-reklaam-v203700.js. */
 function pp203700_config(array $c): string {
     $B=[];foreach(PP203700_BR as $b=>[$n,$site,$logo]){$l=[];foreach(pp203700_pizzas($b) as $p)$l[$p[0]]=[$p[2],pp203700_tops($p[1])];$B[$b]=['n'=>$n,'site'=>$site,'logo'=>$logo,'qr'=>pp203700_qr($b),'p'=>$l];}
     $pl=[];foreach($c['ids'] as $id)if($x=pp203700_place((int)$id,(string)($c['nameOf'])((int)$id)))$pl[(int)$id]=$x;
-    return pp19950_e((string)json_encode(['b'=>$B,'pl'=>(object)$pl,'fonts'=>pp203700_fonts(),'dir'=>'../assets/reklaam-v203700/'],JSON_UNESCAPED_UNICODE));
+    return pp19950_e((string)json_encode(['b'=>$B,'pl'=>(object)$pl,'fonts'=>pp203700_fonts(),'dir'=>'../assets/reklaam-v203700/','csrf'=>(string)$c['csrf']],JSON_UNESCAPED_UNICODE));
 }
 /** Top of Kampaaniad → Reklaam. $K = visible campaigns. Returns [html, true when nothing else belongs on the page]. */
 function pp203700_page(array $c,array $K,string $k): array {
-    $g=(array)$c['get'];$boss=(bool)$c['boss'];$c['ids']=array_map('intval',$c['ids']);$l=(string)(is_string($g['leht']??null)?$g['leht']:'');if($l==='plaan'&&!$boss)$l='';if(!in_array($l,['plaan','puhad'],true))$l='';
+    $g=(array)$c['get'];$boss=(bool)$c['boss'];$c['ids']=array_map('intval',$c['ids']);$l=(string)(is_string($g['leht']??null)?$g['leht']:'');if($l==='plaan'&&!$boss)$l='';if(!in_array($l,['plaan','puhad','fotod','profiil','wolt'],true))$l='';
     if(!pp19950_brands($c['ids']))return ['',false];
     pp1883_site_contacts(); // refreshes the saved addresses at most every six hours, as the campaign texts below do
     $today=(new DateTimeImmutable('@'.(int)$c['now']))->setTimezone($c['tz'])->format('Y-m-d');$o=pp203700_nav($l,$boss);
     $m=is_string($g['ok37']??null)?$g['ok37']:'';if(isset(PP203700_OK[$m]))$o.='<p class="msg86'.(in_array($m,['bad','fail'],true)?'':' ok').'" role="status">'.PP203700_OK[$m].'</p>';
-    $h=$l==='plaan'?pp203700_plan_page($c,$today):($l==='puhad'?pp203700_puha_page($c,$today):pp203700_maker($c,$K,$k,$today));
+    $h=$l==='plaan'?pp203700_plan_page($c,$today):match($l){'puhad'=>pp203700_puha_page($c,$today),'fotod'=>pp204500_f_page($c),'profiil'=>pp204500_profile($c),'wolt'=>pp204500_wolt($c),default=>pp203700_maker($c,$K,$k,$today)};
     return ['<div id="r37" data-c37="'.pp203700_config($c).'">'.$o.$h.'</div>',$l!==''];
 }
 
@@ -202,10 +203,10 @@ function pp203700_maker(array $c,array $K,string $k,string $today): string {
     $L=array_filter($K,static fn($x)=>$x['to']>=$today&&empty($x['dr']));
     if($L&&!$it){$o.='<nav class="ch37" aria-label="Võta kampaaniast"><span>Võta kampaaniast:</span>';foreach($L as $id=>$x)$o.='<a href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$id.'"'.((string)$id===$k?' aria-current="true"':'').'>'.$e($x['t']).'</a>';$o.='</nav>';}
     $o.='<div class="w37"><div class="st37"><div class="tab37" role="group" aria-label="Kuhu">';
-    foreach(['post'=>'Postitus','story'=>'Story','a3'=>'Plakat','ekraan'=>'Ekraan','film'=>'Video'] as $f=>$n)$o.='<button type="button" data-f37="'.$f.'" aria-pressed="'.($f==='post'?'true':'false').'"><canvas width="10" height="10" aria-hidden="true"></canvas><span>'.$n.'</span></button>';
+    foreach(['post'=>'Postitus','story'=>'Story','a3'=>'Plakat','ekraan'=>'Ekraan','stend'=>'Stend','film'=>'Video'] as $f=>$n)$o.='<button type="button" data-f37="'.$f.'" aria-pressed="'.($f==='post'?'true':'false').'"><canvas width="10" height="10" aria-hidden="true"></canvas><span>'.$n.'</span></button>';
     $o.='</div><div class="seg37 sub37" id="sub37" role="group" aria-label="Suurus" hidden></div>'
         .'<div class="cv37"><canvas id="cv37" width="540" height="675" role="img" aria-label="Eelvaade"></canvas></div><p class="hint95 sz37" id="sz37"></p>'
-        .'<div class="act95"><button type="button" class="primary" id="dl37">Salvesta pilt</button><button type="button" id="pl37" hidden>Mängi</button><label class="chk95" id="mu37" hidden><input type="checkbox" checked> Muusikaga</label></div>'
+        .'<div class="act95"><button type="button" class="primary" id="dl37">Salvesta pilt</button><button type="button" id="tk37" hidden>Fail trükikojale</button><button type="button" id="pl37" hidden>Mängi</button><label class="chk95" id="mu37" hidden><input type="checkbox" checked> Muusikaga</label></div>'
         .'<p class="hint95" id="ms37" role="status"></p></div>';
     $o.='<form class="f95 fm37" id="fm37"'.($boss?' method="post"':'').'>'.($boss?'<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="r37"><input type="hidden" name="what" value="save"><input type="hidden" name="r" value="'.$r.'">':'');
     if(count($B)>1){$o.='<div class="w95 seg37 rad37" role="radiogroup" aria-label="Bränd">';foreach(array_keys($B) as $b)$o.='<label><input type="radio" name="br" value="'.$b.'"'.($b===$v['br']?' checked':'').'><span>'.PP203700_BR[$b][0].'</span></label>';$o.='</div>';}
@@ -214,6 +215,9 @@ function pp203700_maker(array $c,array $K,string $k,string $today): string {
         $o.='<fieldset class="w95 pz37" data-b37="'.$b.'"'.($on?'':' hidden disabled').'><legend>Pitsa <small>1 kuni 5</small></legend><div class="tl37 few37">';
         foreach($P as $p)$o.='<label'.($n++>=PP203700_FEW?' class="x37"':'').'><input type="checkbox" name="p[]" value="'.$e($p[0]).'"'.($on&&in_array($p[0],$v['p'],true)?' checked':'').'><img src="'.pp20500_url($p[2]).'" alt="" width="96" height="96" loading="lazy"><span>'.$e($p[0]).'</span></label>';
         $o.='</div>'.($n>PP203700_FEW?'<button type="button" class="all37" data-all37>Näita kõiki '.$n.'</button>':'').'</fieldset>';}
+    if($F=pp204500_fotod()){$on=$v['foto']??'';$o.='<fieldset class="w95 of43"><legend>Pilt</legend><div class="tl37"><label><input type="radio" name="foto" value=""'.($on===''?' checked':'').'><i aria-hidden="true">Pitsa</i><span>Pitsa pilt</span></label>'; // v20.45 (126)
+        foreach(array_slice($F,0,40,true) as $x=>$f)$o.='<label><input type="radio" name="foto" value="'.$x.'"'.($x===$on?' checked':'').'><img src="'.$e(pp204500_f_url($x,true)).'" alt="" width="96" height="96" loading="lazy"><span>'.$e($f['n']).'</span></label>';$o.='</div></fieldset>';}
+    elseif($boss)$o.='<p class="w95 hint95">Tahad oma fotot? <a href="?v=kampaaniad&amp;osa=reklaam&amp;leht=fotod">Lisa see kausta Fotod</a>.</p>';
     $o.='<label class="w95">Pealkiri<input name="t" maxlength="40" value="'.$e($v['t']).'" autocomplete="off"></label>'
         .'<label>Hind<input name="hind" maxlength="24" value="'.$e($v['hind']).'" placeholder="Nt: 7,90" autocomplete="off"></label><label>Tavahind<input name="was" maxlength="24" value="'.$e($v['was']).'" placeholder="Nt: 9,90" autocomplete="off"></label>'
         .'<label class="w95">Tekst<textarea name="d" maxlength="120" rows="2">'.$e($v['d']).'</textarea></label>';

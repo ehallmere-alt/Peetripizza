@@ -44,7 +44,7 @@ o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','pass
 page=lambda q:req(o,'os/?v=trykised'+q)[1]
 # 72 menu
 h=page('&id=47')
-check('menu: opens, tab lit, help, no PHP errors',not bad(h) and re.search(r'v=trykised" aria-current="page">Trükised',h) and 'Menüü, voldik, lahtiolekuajad' in h,h[:300])
+check('menu: opens, tab lit, help, no PHP errors',not bad(h) and re.search(r'v=trykised" aria-current="page">Trükised',h) and 'Kõik, mida prindid' in h,h[:300])
 check('menu: name, price, phone, address of this pizzeria',all(x in h for x in['<b>Pepperoni</b>','6,50 €','5191 4888','Sõle 31, Tallinn','Kaks pitsat']))
 check('menu: names are escaped','&lt;b&gt;Bad&lt;/b&gt;' in h and '<b>Bad</b>' not in h)
 check('menu: every pizza once, two sheets',all(h.count('<b>Pitsa %d</b>'%i)==1 for i in range(40)) and h.count('<article class="sh34 mn34')==2,h.count('<article'))

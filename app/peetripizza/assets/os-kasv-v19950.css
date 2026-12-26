@@ -126,3 +126,6 @@ html body.os93 .bar95>.primary{margin-left:auto}
  html body.v-plakat main.in{max-width:none!important;margin:0!important;padding:0!important}
  .pl95{width:210mm;max-width:none;height:296.5mm;aspect-ratio:auto}
 }
+/* 20.45 (125): how many prints have an old price */
+html body.os93 .tabs88 a:has(.n43){position:relative}
+html body.os93 .tabs88 .n43{position:absolute;top:0;right:0;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#ffd76a;color:#4d3700;font-size:12px;font-style:normal;font-weight:800;line-height:1}
