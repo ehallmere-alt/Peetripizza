@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.71.0 — 2026-12-26 (Robinsoni OS on the phone, items 265–270)
+Owner 26.12 «Берём: … 261–270 …», pack «OS в телефоне». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites. Files are named v206500 (the version was reserved before others took it).
+- 265: in a long form the save button stays above the lower menu until the real one is on the screen (phone only).
+- 266: a table that does not fit the phone turns into cards, one per row, with the column names inside. The hours heat map fits as it is.
+- 267: a half-filled form is still there after the phone was locked or the page closed; «Alusta otsast» clears it. Kept only in this browser, 7 days, cleared by «Lukusta». Never kept: passwords, forms with phone or e-mail, complaints, contracts and partners.
+- 268: «back» returns to the same row of the list with the same rows open; a tap in the menu starts at the top as before.
+- 269: after every button one line with the time: «Salvestatud» or «Ei salvestunud». Actions that said nothing now say it; 14 failure messages that were shown green are no longer green.
+- 270: Seaded → Teksti suurus, three sizes, each phone its own (cookie). Kuu aruanne and prints are not enlarged.
+- Fixed on the way: Retseptid table was 6 px wider than a 360 px phone.
+- New: `auth/os-telefon-v206500.php`, `assets/os-telefon-v206500.css/.js`. Test: `tests/api/v206500.py`.
 ## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Trükised (owner 26.12 «Добавь или иконки или эскизы а то не понятно что где»): every sheet is a small picture of itself, Peetri yellow, Pappa red, instead of words in grey strips; the same pictures in Tellimus trükikojale. A tap opens the page at the chosen sheet, not at the top.
