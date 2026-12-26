@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 20.64.0 file checksum map; do not include this file itself. */
+/** Auto-generated 20.71.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '537fb06bfdb1afc40d51d2d5f22140d71138e82b7fcac973220a1c103c72dcb5',
+    'CHANGELOG.md' => '13337436d623800b87af02e8570863765993f9b8782a6bd7dd81cd3f86f2aac8',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -983,6 +983,8 @@ return [
     'assets/os-tana-v204200.js' => 'dfa13dfb69ccace2bbf2c8791e28fcebd0e8655b40eb21ae2f996ca6d61d240d',
     'assets/os-tapp-v202800.css' => 'bc5bc5c18680e9dc2221b8a043704c52cb271f91e41c6edf0fbbfbf21d7d56f1',
     'assets/os-teekond-v204400.css' => '01204bf414748eda8fffea1b34684cbd69b08b304406106f7d299cb30cbf1cf0',
+    'assets/os-telefon-v206500.css' => '2da816a28ec77b1cc3475f4c5c601cc71100639a59786d3658d0ff17856c2f73',
+    'assets/os-telefon-v206500.js' => '8e45b7c36d02797eb73c7ad1f0686a0e1cad1d65344d2aeaea288db1fd7be351',
     'assets/os-tellimus-v205300.css' => '411b653224918376ddf94a5287f45de0faccb8c8499418dc64261337a9f94d96',
     'assets/os-tellimus-v205300.js' => '33529811afdf47cfeb77438e579468a0ffb091a1d57e3588759b5eb596ad0856',
     'assets/os-tidy-v19740.css' => '1794582f7c6c3e41ed622e29d2db4378ebde078fbbc219b8500efa5de7abe5b0',
@@ -1411,6 +1413,7 @@ return [
     'auth/os-tana-v204200.php' => 'dbe33137915310d7b0db09fde2572e9cb4d2af8e2292476b16ed6fd00a3dea7a',
     'auth/os-tapp-v202800.php' => 'e69ef1b7b301f3a793ab1763bc43c1d980cc6c648a712dd483d46d38dc9eb50d',
     'auth/os-teekond-v204400.php' => '90867cbee8f69cd593ca18052d115f001d571bfc2e90fa85333d38e9cce108aa',
+    'auth/os-telefon-v206500.php' => 'c1d3a734fba7a1b4341704a05e29654800204cb460a6b6768ec5e0e43c02f69e',
     'auth/os-tellimus-v205300.php' => '2b21f1fd6fa99ef0c85cef26a389eaf3f24af0c6c7cebe47fa2da529c98b6449',
     'auth/os-tidy-v19740.php' => '4e21eb2f3ec8fe07eb501f70bb2b7d598eda0d6e480efa611ae60a1abe472de9',
     'auth/os-tohusus-v19240.php' => '9354980cbaead399674f0f09abf29888b10aea9bea7e0aa3e3037f7e74b9e40a',
@@ -1458,7 +1461,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => '818a4f8fec9b7ac64ee5aff66680f6bc65666b5107044411830ddc568b72ebad',
+    'dashboard.php' => 'bdcf9e33130ee728aa4a6af9ea9cfaef74dd7b27e277486fc87474cc68a197bf',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => 'dbe3ef44b3d51a31e629c7ff8ff906bdb50ed9fde2f1c40831cbaf678172cc71',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',
@@ -1472,7 +1475,7 @@ return [
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'm.php' => '5b6761c1350a6655b4e3222f6cb190d00e6e72813279698bb78c136ca36b61d1',
-    'omanik.php' => 'e244f3cf101c1cdfc7076ff526f472f3cee8fbdd1e8e7668d02aaf150e062cba',
+    'omanik.php' => '14ac67de8c4f56a8f5d9f0796e01273146a0ddf0fd3408fdc53b4a11465cf783',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'oscss.php' => '0f9f2907df833297c06629728e044692b541ee95dab094f5edd50baef2a6a128',
