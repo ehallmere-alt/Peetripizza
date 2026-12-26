@@ -139,9 +139,9 @@ function pp203000_help_texts(): array {
     'arved'=>['et'=>['Frantsiisitasu arved.','Kontrolli summat ja siis koosta arve.','Koostatud arvet enam muuta ei saa.'],
         'ru'=>['Счета за франшизу.','Проверь сумму и потом выпиши счёт.','Выписанный счёт изменить уже нельзя.'],
         'en'=>['Franchise fee invoices.','Check the amount, then issue the invoice.','An issued invoice can’t be changed.']],
-    'veel'=>['et'=>['Ülejäänud lehed.','Vajuta reale, et leht avada.','Samad lehed on ka alumises menüüs.'],
-        'ru'=>['Остальные страницы.','Нажми на строку, чтобы открыть.','Эти же страницы есть в нижнем меню.'],
-        'en'=>['The other pages.','Tap a line to open the page.','The same pages are in the bottom menu.']],
+    'veel'=>['et'=>['Kõik lehed teemade kaupa.','Vajuta reale, et leht avada.','Pealkirjad on samad mis alumises menüüs.'],
+        'ru'=>['Все страницы по темам.','Нажми на строку, чтобы открыть.','Заголовки те же, что в нижнем меню.'],
+        'en'=>['All pages by topic.','Tap a line to open the page.','The headings match the bottom menu.']],
     'ekraan'=>['et'=>['Suur ekraan kontorisse: tänane päev ühe pilguga.','Numbrid uuenevad ise.','Midagi vajutada pole vaja.'],
         'ru'=>['Большой экран для офиса: сегодняшний день с одного взгляда.','Цифры обновляются сами.','Нажимать ничего не нужно.'],
         'en'=>['A big screen for the office: today at a glance.','The numbers refresh by themselves.','Nothing to press.']],
@@ -163,5 +163,6 @@ function pp203000_help(string $view,string $title,string $logo): string {
     $o.='<div class="k30">';foreach(PP203000_LANG as $k=>$n)$o.='<label for="abi30-'.$k.'">'.$n.'</label>';
     $o.='</div><b class="h30">'.$e($title).'</b>';
     foreach(PP203000_LANG as $k=>$n){$o.='<ol class="t30-'.$k.'" lang="'.$k.'">';foreach($t[$k] as $l)$o.='<li>'.$e($l).'</li>';$o.='</ol>';}
+    if($view!=='veel'&&function_exists('pp206000_all'))$o.='<a class="all60" href="?v=veel">Kõik lehed</a>'; // v20.60
     return $o.'</div></details>';
 }

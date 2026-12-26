@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.60.0 — 2026-12-26 (Robinsoni OS: порядок в меню, тексты не вылезают)
+Owner 26.12 «проверим всё, чтобы ничего не вылезало, повторов чтобы не было, надо подумать как организовать меню» and «Haldus keskus уберем в настройки». Nothing is deleted, every old address keeps working, nothing is sent to the sites.
+- Five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad. Kampaaniad with its seven inner tabs became the tab Reklaam (Kampaaniad, Postitused, Trükised, Ekraanid, Küsimused), Omahind went to Menüü, Tulemused to a line in Kampaaniad, Frantsiis to Pitseeriad.
+- Seaded opens from the icon in the header; Lukusta is its last line. A Juhataja keeps the lock in the header and has the same five tabs.
+- «Kõik lehed» (`?v=veel`, from Seaded and from «?»): every page by its tab. One map for tabs, sub-tabs and this list: `pp206000_map()`.
+- No repeats: Retseptid and Menüükaart are only in Menüü, the video only in Reklaam; Frantsiis tiles stand in four groups.
+- Texts: a long pizza or pizzeria name takes a second line instead of «…», headings of «Veel aruandeid» no longer run into the number beside them, wide tables scroll inside their card, long page names fit the header at 360 px.
+- Kitchen: Halduskeskus moved from ☰ to Seaded; the row in ☰ is hidden, not removed.
+- New: `auth/os-menuu-v206000.php`, `assets/os-menuu-v206000.css`. Test: `tests/api/v206000.py`.
 ## 20.59.0 — 2026-12-26 (франшиза: карточка партнёра)
 Owner 26.12 picked 253 of «36 идей, пункты 223–258». Only Robinsoni OS → Frantsiis → Frantsiisivõtjad, owner only; kitchen code is not changed, nothing is sent.
 - One franchisee on one screen: his pizzerias with contract, fee, exam and lessons, his invoices as PDF, his workers. «Ootab sind» on top lists only what is open: a missing or ending contract, last month without an invoice, nobody passed the exam, lessons nobody passed, a pizzeria that got a new owner.
