@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
+Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Kõik lehed: an icon for every page, two in a row, the page is half as long.
+- Hinnad, Tooted → Mida müüdi, Aruanne → Populaarsemad pitsad, Omahind: the photo of the pizza (from the website, already in the app) by its name. No photo = a plain pizza, never a photo of another one.
+- Ekraanid → Lisa kavasse: a small drawing of what the screen will show.
+- Kampaaniad (Kuu pitsa, Uus pitsa, Tulemused) and the pages of Postitused: icons.
+- Menüükaart: «back» goes to Retseptid, not to Frantsiis. Omahind: the € sign stays with its number.
+- New: `auth/os-piltidega-v207000.php`, `assets/os-piltidega-v207000.css`. Test: `tests/api/v207000.py`.
 ## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Trükised (owner 26.12 «Добавь или иконки или эскизы а то не понятно что где»): every sheet is a small picture of itself, Peetri yellow, Pappa red, instead of words in grey strips; the same pictures in Tellimus trükikojale. A tap opens the page at the chosen sheet, not at the top.

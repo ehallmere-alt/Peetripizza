@@ -131,7 +131,7 @@ function pp19580_sold_html(array $z,string $tab,string $base,string $pmini): str
     $l=$g[$tab];arsort($l);$l=array_slice($l,0,40,true);
     if(!$l)return $h.'<p class="empty">'.($z?'Selles perioodis pole siit midagi müüdud.':'Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.').'</p>'.($z?'':pp203000_next('?v=tooted&p=30','Vaata 30 päeva')).'</section>';
     $mx=max($l);$h.='<ol class="top one580">';
-    foreach($l as $nm=>$q)$h.='<li><span class="nm">'.pp203000_a((string)$nm).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.pp19580_e(pp202800_n((int)$q)).'</b></li>';
+    foreach($l as $nm=>$q)$h.='<li><span class="nm">'.($tab==='pitsad'?pp207000_pic((string)$nm):'').pp203000_a((string)$nm).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.pp19580_e(pp202800_n((int)$q)).'</b></li>';
     return $h.'</ol></section>';
 }
 
