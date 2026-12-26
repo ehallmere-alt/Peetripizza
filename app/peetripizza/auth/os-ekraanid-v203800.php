@@ -18,7 +18,7 @@ const PP203800_PAIR=1800;           // the four digits on a new screen are good 
 const PP203800_IMG=8*1048576;const PP203800_VID=80*1048576;const PP203800_ALL=500*1048576;
 const PP203800_EXT=['jpg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp','mp4'=>'video/mp4'];
 const PP203800_SEC=[6,8,10,12,15,20,30,60];
-const PP203800_T=['pitsad'=>['Kõik pitsad','Fotod, koostis ja hinnad, 8 pitsat korraga',12],'hitid'=>['Hitid','6 enim müüdud pitsat suurelt',10],'kombod'=>['Kombod','Kodulehe kombod ja hinnad',12],
+const PP203800_T=['pitsad'=>['Kõik pitsad','Fotod, koostis ja hinnad, 8 pitsat korraga',12],'hitid'=>['Hitid','6 enim müüdud pitsat suurelt',10],'top3'=>['Meie top 3','Eelmise kuu lemmikud selles pitseerias',12],'kombod'=>['Kombod','Kodulehe kombod ja hinnad',12],
     'lisad'=>['Joogid ja muu','Kõik peale pitsade, ilma alkoholita',12],'boonus'=>['Boonused','10 lõiku = 1 pitsa, ainult Peetri Pizza',10],'tekst'=>['Oma tekst','Suur tekst ja hind',10],'reklaam'=>['Reklaam','Osast Reklaam',10],'fail'=>['Pilt või video','Sinu fail',10],'puha'=>['Püha','Järgmise püha reklaam',10]];
 const PP203800_ICO='<svg class="i95" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
 const PP203800_DAYS=['all'=>'Iga päev','er'=>'E–R','lp'=>'L ja P'];
@@ -130,6 +130,7 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
             return $o;
         case 'hitid':if(!$d)return [];foreach(array_chunk(pp203800_hits($id,$d['pizzas'],$br,$now),3) as $c)if(count($c)===3)$o[]='<section class="ht">'.$head('Meie hitid').'<ul>'.implode('',array_map(static fn($p)=>$pz($p,true),$c)).'</ul><footer>Hind on väikseima suuruse hind<span></span></footer></section>';
             return $o;
+        case 'top3':$x=pp204900_top_slide($P,$id,$now);return $x===''?[]:[$x]; // v20.49 (159)
         case 'kombod':$L=array_values(array_filter((array)($d['combos']??[]),static fn($c)=>$c['c']!==null&&!pp203400_alcohol((string)$c['n'].' '.implode(' ',(array)$c['t']))));
             foreach(array_chunk($L,3) as $c)$o[]='<section class="kb n'.count($c).'">'.$head('Kombod').'<ul>'.implode('',array_map(static fn($x)=>'<li><b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,array_slice((array)$x['t'],0,7))).'</p><strong>'.$eur($x['c']).($x['was']!==null&&$x['was']>$x['c']?' <s>'.$eur($x['was']).'</s>':'').'</strong></li>',$c)).'</ul></section>';
             return $o;
@@ -292,7 +293,7 @@ function pp203800_page(array $c): string {
             .(($m['x']??'')==='mp4'?'':'<label>Sekundeid<select name="sec">'.$opt(array_combine(PP203800_SEC,PP203800_SEC),(string)$it['s']).'</select></label>').'<label>Viimane päev<input type="date" name="to" value="'.$e($it['to']).'"></label><button type="submit" class="btn30">Salvesta</button></form>'
             .'<form method="post">'.$fh.'<button type="submit" name="what" value="item-del">Eemalda kavast</button></form></details></li>';}
     $o.='</ol><h3>Lisa kavasse</h3><div class="ad38">';
-    foreach(['hitid','pitsad','kombod','lisad','boonus'] as $t)$o.='<form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="k" value="'.$k.'"><button type="submit" name="t" value="'.$t.'"><b>'.PP203800_T[$t][0].'</b><small>'.PP203800_T[$t][1].'</small></button></form>';
+    foreach(['hitid','top3','pitsad','kombod','lisad','boonus'] as $t)$o.='<form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="k" value="'.$k.'"><button type="submit" name="t" value="'.$t.'"><b>'.PP203800_T[$t][0].'</b><small>'.PP203800_T[$t][1].'</small></button></form>';
     $o.='</div><form class="up38" data-ek38="'.$k.'" data-csrf="'.$e($c['csrf']).'"><label class="btn30">Laadi pilt või video<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime"></label><p role="status" aria-live="polite">Pilt või MP4-video, kuni '.(PP203800_VID>>20).' MB. Heli ei mängi.</p><progress max="100" value="0" hidden></progress></form>';
     $o.='<details class="tx38"><summary>+ Oma tekst</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="tekst"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Suur tekst<input name="x1" maxlength="60" required placeholder="Näiteks: Lõuna E–R"></label><label class="w38">Väike tekst<input name="x2" maxlength="140"></label><label>Hind<input name="x3" maxlength="20"></label><button type="submit" class="btn30">Lisa</button></form></details>';
     if($boss&&($f43=pp204500_f_options())!=='')$o.='<details class="tx38"><summary>+ Foto minu kaustast</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="fail"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Foto<select name="f">'.$f43.'</select></label><button type="submit" class="btn30">Lisa</button></form></details>'; // v20.45 (126)
