@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.44 (148) — Frantsiis → «Standardite raamat» (owner 26.12): one PDF for a partner, put together from what OS already has:
+ * Peetri Pizza v20.47 (148) — Frantsiis → «Standardite raamat» (owner 26.12): one PDF for a partner, put together from what OS already has:
  * logo, colours and rules (Bränd), the work with orders (Köögi juhend), lessons (Koolitus, no examples) and recipes (Retseptid).
  * How a pizzeria and the uniform look OS did not know: the owner writes that here, with a photo. An empty part is left out of the book.
  * Grams are never invented: a pizza without them says so. Allergens only when a person has confirmed them.

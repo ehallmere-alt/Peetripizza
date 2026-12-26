@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.44 (150) — Frantsiis → «Pitseeriate kaart» (owner 26.12): Estonia with all pizzerias of the public lists of both sites:
+ * Peetri Pizza v20.47 (150) — Frantsiis → «Pitseeriate kaart» (owner 26.12): Estonia with all pizzerias of the public lists of both sites:
  * where it is open now (only pp202900_state() decides), where more is sold (30 full days, only pizzerias whose orders OS reads) and which towns
  * have none. A pizzeria is drawn at its town, not at its street. Owner only, read only, nothing is kept.
  * Outline: Natural Earth 1:10m (public domain). Towns: GeoNames (CC BY 4.0), named under the map.

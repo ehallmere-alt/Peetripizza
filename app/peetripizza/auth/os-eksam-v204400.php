@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.44 (147) — Frantsiis → Koolitus → «Eksam» (owner 26.12): ten questions after the lessons, a result and an A4 certificate.
+ * Peetri Pizza v20.47 (147) — Frantsiis → Koolitus → «Eksam» (owner 26.12): ten questions after the lessons, a result and an A4 certificate.
  * The questions below are a DRAFT: nobody can take the exam until the owner has read them and pressed «Kinnita». Saving a draft closes it again.
  * A Juhataja opens the exam for a worker of own pizzerias. Graded on the server; a failed one sees which questions to read again, not the answers.
  * Data: private_data/os-eksam-v204400.json: questions, and name of the worker, pizzeria, points, date. Nothing is sent anywhere.

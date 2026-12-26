@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.44 (146) — Frantsiis → «Partneri teekond» (owner 26.12): application, meeting, contract, training, opening;
+ * Peetri Pizza v20.47 (146) — Frantsiis → «Partneri teekond» (owner 26.12): application, meeting, contract, training, opening;
  * who is on which step and what comes next. A step is ticked by hand; what our own files already know is ticked by itself
  * (contract in Lepingud, a passed exam, the first order), once the partner has an opening list with a pizzeria.
  * Owner only. Data: private_data/os-teekond-v204400.json: name, place, phone and e-mail of the candidate. Nothing is sent anywhere.

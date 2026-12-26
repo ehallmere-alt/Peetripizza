@@ -1,4 +1,4 @@
-/* Peetri Pizza v20.44: Standardite raamat, on the screen and as an A4 PDF */
+/* Peetri Pizza v20.47: Standardite raamat, on the screen and as an A4 PDF */
 .bk43{--a:#00713a;--y:#ffd200;max-width:900px;margin:18px auto 0;overflow:hidden;border-radius:20px;background:#fff;color:#161616;box-shadow:0 2px 14px #0f3d2a24;font-size:16px;line-height:1.5}
 .bk43.pappa43{--a:#c8102e;--y:#c8102e}
 html body.os93 .bk43 :is(ul,ol,dl,dd,p,h2,h3,h4){margin:0;padding:0}

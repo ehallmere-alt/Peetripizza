@@ -1,4 +1,4 @@
-# 20.44: Frantsiis — Partneri teekond (146), Eksam (147), Standardite raamat (148), Pitseeriate kaart (150). Local files only.
+# 20.47: Frantsiis — Partneri teekond (146), Eksam (147), Standardite raamat (148), Pitseeriate kaart (150). Local files only.
 # Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,subprocess,tempfile,json,datetime,time
 BASE='http://127.0.0.1:8097/peetripizza/'

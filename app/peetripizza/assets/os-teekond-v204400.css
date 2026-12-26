@@ -1,4 +1,4 @@
-/* Peetri Pizza v20.44: Frantsiis — Partneri teekond, Eksam, Standardite raamat (its form), Kaart (auth/os-teekond, os-eksam, os-raamat, os-kaart) */
+/* Peetri Pizza v20.47: Frantsiis — Partneri teekond, Eksam, Standardite raamat (its form), Kaart (auth/os-teekond, os-eksam, os-raamat, os-kaart) */
 html body.os93 :is(.tk43,.ks43,.rb43,.rf43,.ka43) :is(ul,ol){list-style:none;margin:0;padding:0}
 html body.os93 :is(.tk43,.ks43,.rb43,.rf43,.ka43) .act95{margin-top:14px}
 html body.os93 :is(.ks43,.rb43,.ka43) h3{margin:20px 0 8px;font-size:17px}
