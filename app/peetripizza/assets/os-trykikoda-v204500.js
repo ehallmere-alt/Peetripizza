@@ -1,5 +1,5 @@
 /* Peetri Pizza v20.45 (127) — a file for a print shop: a PDF with 3 mm of extra picture on every side, crop marks, TrimBox and BleedBox.
-   window.PPTrykk = {pdf, jpg, save}: also used by Reklaam (poster, stand, banner). On ?v=trykised the button «Fail trükikojale» turns the sheets
+   window.PPTrykk = {pdf, jpg, save, sheets}: also used by Reklaam (poster, stand, banner) and by the order for a print shop (v20.53, 208). On ?v=trykised the button «Fail trükikojale» turns the sheets
    of the page into pictures of 300 dots an inch (labels 600) and puts them into the PDF. Made in this browser, nothing is sent.
    (125): when a menu is printed or saved, OS is told so, and remembers the prices of that day. */
 (()=>{'use strict';
@@ -25,15 +25,7 @@
   const x=n,m=at.length;put('xref\n0 '+m+'\n0000000000 65535 f \n'+at.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+m+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');
   return new Blob(P,{type:'application/pdf'});
  }
- window.PPTrykk={pdf,jpg,save};
 
- /* ---------- ?v=trykised ---------- */
- const box=document.getElementById('tr34'),btn=document.getElementById('tk43'),say=document.getElementById('ts43');if(!box)return;
- let told=false;const tell=()=>{if(told||!['menuu','voldik'].includes(box.dataset.osa))return;told=true;fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:box.dataset.osa,id:box.dataset.id,lisa:box.dataset.lisa})}).catch(()=>{told=false;});};
- window.addEventListener('beforeprint',tell);
- const kind=document.getElementById('silt43');if(kind)kind.addEventListener('change',()=>{document.getElementById('pv43').hidden=kind.value!=='suletud';});
- const why=document.getElementById('puhul49');if(why)why.addEventListener('change',()=>{document.getElementById('pv49').hidden=why.value!=='synna';});
- if(!btn)return;
  const url=async u=>{const b=await (await fetch(u,{credentials:'same-origin'})).blob();return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});};
  /** Rules of the page that touch the sheet, and its font, as text. */
  async function css(art){
@@ -46,24 +38,40 @@
   for(const s of document.styleSheets){let L=null;try{L=s.cssRules;}catch(_){}if(L)await walk(L,s.href||location.href);}
   return o.join('\n')+'\n.tk43 :is(.sm34,.lb34,.lk39){outline:0!important;border-color:transparent!important}';
  }
- /** One sheet, or one card of it, as a picture with 3 mm more on every side. */
- async function shot(art,unit,mm,dpi,style,A){
+ /** One sheet, or one card of it, as a picture with 3 mm more on every side. f: how many times bigger it is printed (A4 → A2 = 2). */
+ async function shot(art,unit,mm,dpi,style,A,f=1){
   const all=[...art.querySelectorAll('*')],at=unit===art?-1:all.indexOf(unit),c=art.cloneNode(true),list=[...c.querySelectorAll('*')],u=at<0?c:list[at],ra=art.getBoundingClientRect(),ru=unit.getBoundingClientRect(),k=A[0]/ra.width;
   if(at>=0)[...u.parentElement.children].forEach(x=>{if(x!==u)x.style.visibility='hidden';});u.classList.add('u43');
   for(const i of c.querySelectorAll('img'))i.setAttribute('src',await url(i.src));for(const i of c.querySelectorAll('image'))i.setAttribute('href',await url(new URL(i.getAttribute('href'),location.href).href));
-  const px=96/25.4,W=mm[0]+2*BLEED,H=mm[1]+2*BLEED,x=(ru.left-ra.left)*k,y=(ru.top-ra.top)*k,S=getComputedStyle(art),X='http://www.w3.org/1999/xhtml';
-  c.style.cssText='position:absolute;max-width:none;aspect-ratio:auto;box-shadow:none;overflow:visible;margin:0;width:'+A[0]*px+'px;height:'+A[1]*px+'px;left:'+(BLEED-x)*px+'px;top:'+(BLEED-y)*px+'px';
+  const px=96/25.4,B=BLEED/f,W=mm[0]+2*B,H=mm[1]+2*B,x=(ru.left-ra.left)*k,y=(ru.top-ra.top)*k,S=getComputedStyle(art),X='http://www.w3.org/1999/xhtml';
+  c.style.cssText='position:absolute;max-width:none;aspect-ratio:auto;box-shadow:none;overflow:visible;margin:0;width:'+A[0]*px+'px;height:'+A[1]*px+'px;left:'+(B-x)*px+'px;top:'+(B-y)*px+'px';
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,"'"),html='<html xmlns="'+X+'"><style>'+esc(style)+'</style><body class="os93 tk43" style="position:relative;margin:0;background:#fff;width:'+W*px+'px;height:'+H*px+'px;overflow:hidden;font-family:'+esc(S.fontFamily)+';line-height:'+S.lineHeight+';color:'+S.color+'">'+new XMLSerializer().serializeToString(c)+'</body></html>'; // text, not elements: the page allows no inline style
-  const pw=Math.round(W/25.4*dpi),ph=Math.round(H/25.4*dpi),svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+pw+'" height="'+ph+'" viewBox="0 0 '+W*px+' '+H*px+'"><foreignObject x="0" y="0" width="'+W*px+'" height="'+H*px+'">'+html+'</foreignObject></svg>';
+  const pw=Math.round(W*f/25.4*dpi),ph=Math.round(H*f/25.4*dpi),svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+pw+'" height="'+ph+'" viewBox="0 0 '+W*px+' '+H*px+'"><foreignObject x="0" y="0" width="'+W*px+'" height="'+H*px+'">'+html+'</foreignObject></svg>';
   const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('svg'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});try{await im.decode();}catch(_){}
   const cv=document.createElement('canvas');cv.width=pw;cv.height=ph;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,pw,ph);g.drawImage(im,0,0,pw,ph);
-  const p={jpg:await jpg(cv),w:pw,h:ph,mm};cv.width=cv.height=1;return p;
+  const p={jpg:await jpg(cv),w:pw,h:ph,mm:f===1?mm:mm.map(x=>Math.round(x*f))};cv.width=cv.height=1;return p;
  }
  const CARD=[['.sm34',[105,148.5]],['.lk39',[105,148.5]],['.lb34',[70,37]],['.pt43',[70,37]]];
+ /** Sheets of a page → pages for pdf(). f: how many times bigger, dpi: for the bigger ones. */
+ async function sheets(arts,f=1,dpi=300){
+  const L=[];
+  for(const art of arts){const wide=art.matches('.fo34,.si43'),A=art.matches('.rs49')?[297,420]:wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s)),style=await css(art);
+   L.push(one?await shot(art,art.querySelector(one[0]),one[1],one[1][0]<100?600:300,style,A):await shot(art,art,A,dpi,style,A,f));}
+  return L;
+ }
+ window.PPTrykk={pdf,jpg,save,sheets};
+
+ /* ---------- ?v=trykised ---------- */
+ const box=document.getElementById('tr34'),btn=document.getElementById('tk43'),say=document.getElementById('ts43');if(!box)return;
+ let told=false;const tell=()=>{if(told||!['menuu','voldik'].includes(box.dataset.osa))return;told=true;fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:box.dataset.osa,id:box.dataset.id,lisa:box.dataset.lisa})}).catch(()=>{told=false;});};
+ window.addEventListener('beforeprint',tell);
+ const kind=document.getElementById('silt43');if(kind)kind.addEventListener('change',()=>{document.getElementById('pv43').hidden=kind.value!=='suletud';});
+ const why=document.getElementById('puhul49');if(why)why.addEventListener('change',()=>{document.getElementById('pv49').hidden=why.value!=='synna';});
+ if(!btn)return;
  btn.addEventListener('click',async()=>{
   btn.disabled=true;say.textContent='Teen faili…';
   try{
-   const L=[];for(const art of document.querySelectorAll('.pv34 .sh34')){const wide=art.matches('.fo34,.si43'),A=art.matches('.rs49')?[297,420]:wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s));const style=await css(art);L.push(one?await shot(art,art.querySelector(one[0]),one[1],one[1][0]<100?600:300,style,A):await shot(art,art,A,300,style,A));}
+   const L=await sheets(document.querySelectorAll('.pv34 .sh34'));
    if(!L.length)throw new Error('tühi');const nm=box.dataset.osa+(['boonus','varvi'].includes(box.dataset.osa)?'':'-'+box.dataset.id)+'-trykikoda.pdf';
    save(await pdf(L),nm);tell();const m=L[0].mm;say.textContent='Fail on allalaadimistes: '+String(m[0]).replace('.',',')+' × '+String(m[1]).replace('.',',')+' mm'+(L.length>1?', '+L.length+' lehte':'')+', 3 mm varu ja lõikemärgid.';
   }catch(e){say.textContent='Selles brauseris ei õnnestunud. Ava leht arvutis Chrome’is.';}

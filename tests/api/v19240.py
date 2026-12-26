@@ -132,7 +132,8 @@ check('v19.36 one line: tell./h under the name, € tunnis big on the right',any
 check('v19.36 network average line and bar vs the best','class="avg24">Keskmine <b>' in t and 'class="bar24"' in t and '<rect width="100" height="4" rx="2" class="fg"/>' in t,t[:900])
 check('v19.36 no table, no «Lahti 76 h» totals','<table' not in t and 'data-l="Lahti"' not in t,'')
 check('Kuller väljas chip: 20 min','<em class="x24">kuller väljas 20 min</em>' in t,t[:900])
-check('Kinni panemised: 3 lines, who shown','Kinni panemised <span>3</span>' in t and 'class="by-kuller"' in t and 'Pitseeria ise' in t and 'Robinsoni OS' in t,t[-900:])
+K=html.split('id="kinni52"')[1].split('</section>')[0] if 'id="kinni52"' in html else '' # v20.52: the list has its own report
+check('Kinni panemised: 3 lines, who shown',K.count('<li class="by-')==3 and 'class="by-kuller"' in K and 'Pitseeria ise' in K and 'Robinsoni OS' in K and 'kinni24' not in html,K[-900:])
 check('no preparation time / average check','Valmistamine' not in t and 'Keskmine tšekk' not in t,'')
 for f in [CL,PD+'/analytics-days-65.json',PD+'/owner-site-v1847.json',PD+'/heartbeat-65.json',OWNER]:
     if os.path.exists(f):os.remove(f)
