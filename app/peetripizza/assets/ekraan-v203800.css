@@ -1,0 +1,84 @@
+/* Peetri Pizza v20.38 — pizzeria screen (tv.php). 1rem = 10 px of a 1920×1080 screen (set by ekraan-v203800.js), so one drawing fits every
+   screen. Only old CSS (flex, no grid / clamp / aspect-ratio / variables): the browser of a TV can be 8 years old. */
+@font-face{font-family:Montserrat;font-weight:800;src:url(reel-v1883/montserrat-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:900;src:url(reel-v1883/montserrat-latin-900-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:#ffd200;font-size:5px}
+body{height:100%;overflow:hidden;background:#ffd200;color:#161616;font-family:Montserrat,Arial,sans-serif;font-weight:800;cursor:none}
+body.pappa{background:#c8102e}
+#lava,.kiht,.lg,.pr{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}
+.kiht{opacity:0;background:#ffd200;transition:opacity .7s}.kiht.on{opacity:1}
+.pappa .kiht{background:#c8102e}
+section{height:100%}
+.lg,.pr{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lg img{width:62rem;height:auto}.pr img{width:28rem;height:auto}
+.pr p{font-size:3.6rem}.pr h1{margin:2rem 0 3rem;font-size:26rem;line-height:1;font-weight:900;letter-spacing:.06em;color:#00713a}
+.pr p:last-child{padding:0 6rem;text-align:center}
+.pilt img,.pilt video,.pilt canvas{display:block;width:100%;height:100%;object-fit:contain}
+ul{list-style:none}
+.leht section{display:flex;flex-direction:column;padding:4rem 5rem}
+.leht header{display:flex;align-items:center;flex:none;height:12rem}
+.leht header img{width:auto;height:11rem;margin-right:4rem}
+.leht header h1{font-size:8.4rem;line-height:1;font-weight:900;color:#00713a}
+.leht footer{display:flex;justify-content:space-between;flex:none;padding-top:1.6rem;font-size:2.4rem}
+.pappa .leht header h1,.pappa .leht footer{color:#fff}
+.leht strong{white-space:nowrap;font-weight:900;color:#00713a}
+.pappa .leht strong{color:#c8102e}
+/* all pizzas: 4 × 2 white cards */
+.pz ul,.kb ul,.ht ul{display:flex;flex:1;min-height:0;margin:2.4rem -1.2rem 0}
+.pz ul{flex-wrap:wrap;align-content:flex-start}
+.pz li{display:flex;flex-direction:column;align-items:center;width:calc(25% - 2.4rem);height:calc(50% - 2.4rem);margin:0 1.2rem 2.4rem;padding:1.2rem 1.8rem 1.6rem;border-radius:2.8rem;background:#fff;text-align:center;overflow:hidden}
+.pz li img{flex:0 1 auto;min-height:0;width:18.4rem;height:18.4rem;object-fit:contain}
+.pz li b{margin-top:.4rem;font-size:3.3rem;line-height:1.05;font-weight:900}
+.pz li p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:.6rem;font:400 2.1rem/1.2 Arial,sans-serif;color:#444}
+.pz li b,.pz li p,.pz li strong{flex:none}
+.pz li strong{margin-top:auto;font-size:4.4rem;line-height:1}
+/* best sellers: three big ones */
+.ht li{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;padding:0 1.6rem;text-align:center}
+.ht li img{width:49rem;height:49rem;object-fit:contain}
+.ht li b{margin-top:1.4rem;font-size:5.6rem;line-height:1;font-weight:900}
+.ht li p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1rem;font:400 3rem/1.2 Arial,sans-serif}
+.ht li strong{margin-top:auto;font-size:7.6rem;line-height:1}
+/* the photos of Pappa have a white ground, so they stand on white cards */
+.pappa .ht li{margin:0 1.2rem;padding:2rem 2rem 2.6rem;border-radius:3.6rem;background:#fff}
+.pz li b:first-child{margin-top:auto}
+/* combos */
+.kb li{display:flex;flex-direction:column;flex:1;min-width:0;margin:0 1.2rem;padding:4rem;border-radius:3.6rem;background:#fff}
+.kb li b{font-size:6.6rem;line-height:1.05;font-weight:900}
+.kb li p{margin-top:2.4rem;font:400 4rem/1.35 Arial,sans-serif}
+.kb li strong{margin-top:auto;font-size:11rem;line-height:1}
+.leht s{font-size:4rem;font-weight:800;color:#555}
+/* drinks and the rest: two columns of lines */
+.ls>div{display:flex;flex:1;min-height:0;margin:2.4rem -1.2rem 0}
+.ls ul{flex:1;min-width:0;margin:0 1.2rem;padding:2rem 4rem;border-radius:3.6rem;background:#fff}
+.ls li{display:flex;align-items:center;justify-content:space-between;height:11.11%}
+.ls li.h{font-size:4.4rem;font-weight:900;color:#00713a}.pappa .ls li.h{color:#c8102e}
+.ls li b{overflow:hidden;margin-right:2rem;font-size:3.4rem;line-height:1.1}
+.ls li strong{font-size:3.8rem}
+/* bonuses, own text */
+.leht .bn{flex-direction:row;align-items:center}
+.bn>div{flex:1;padding-right:6rem}.bn h1{font-size:10rem;line-height:1.02;font-weight:900;color:#00713a}
+.bn p{margin-top:3rem;font-size:3.6rem;line-height:1.25}
+.bn .qr{width:24rem;height:24rem;margin-top:4rem}.bn .qr svg{display:block;width:100%;height:100%}
+.bn>svg{flex:none;width:76rem;height:76rem}
+.leht .tx{align-items:center;justify-content:center;text-align:center}
+.tx img{height:16rem;width:auto;margin-bottom:5rem}
+.tx h1{font-size:15rem;line-height:1.02;font-weight:900;color:#00713a}.tx h1.l{font-size:11rem}.tx h1.s{font-size:7rem}
+.tx p{max-width:150rem;margin-top:3.6rem;font-size:4.8rem;line-height:1.25}
+.tx strong{margin-top:5rem;padding:2.4rem 5rem;border-radius:3rem;background:#fff;font-size:12rem;line-height:1}
+.pappa .tx h1,.pappa .tx p{color:#fff}
+/* a screen that stands upright */
+.pysti .leht section{padding:6rem 5rem}
+.pysti .leht header h1{font-size:9rem}
+.pysti .pz li{flex-direction:column;width:calc(50% - 2.4rem);height:calc(25% - 2.4rem);padding:1.4rem 2rem}
+.pysti .pz li img{width:19rem;height:19rem}
+.pysti .pz li b{font-size:3.6rem}.pysti .pz li p{font-size:2.3rem;-webkit-line-clamp:2}.pysti .pz li strong{font-size:4.8rem}
+.pysti .ht ul,.pysti .kb ul{flex-direction:column;margin:2.4rem 0 0}
+.pysti .ht li{display:block;position:relative;width:100%;padding:6rem 0 0 50rem;text-align:left}
+.pysti .ht li img{position:absolute;top:0;left:0;width:46rem;height:46rem}
+.pysti .ht li p{-webkit-line-clamp:4;font-size:3rem}.pysti .ht li strong{display:block;margin-top:3rem}
+.pappa.pysti .ht li,.pappa .pysti .ht li{margin:0 0 2.4rem;padding:4rem 3rem 3rem 52rem}.pappa.pysti .ht li img,.pappa .pysti .ht li img{top:2rem;left:2rem}
+.pysti .kb li{margin:0 0 2.4rem}
+.pysti .ls>div{flex-direction:column;margin:2.4rem 0 0}.pysti .ls ul{flex:none;height:calc(50% - 2.4rem);margin:0 0 2.4rem}
+.pysti .leht .bn{flex-direction:column;justify-content:center;text-align:center}.pysti .bn>div{flex:none;padding:0}.pysti .bn .qr{margin:4rem auto}
+.pysti .tx h1{font-size:12rem}.pysti .tx h1.l{font-size:8.6rem}.pysti .tx h1.s{font-size:4.6rem}

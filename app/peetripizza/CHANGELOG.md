@@ -9,7 +9,15 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
 - Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
 - New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
-
+## 20.38.0 — 2026-12-25 (Robinsoni OS: «Ekraanid» — экраны в пиццериях)
+Owner 25.12 picked 97 and 98 from «36 идей, пункты 79–114» and asked to manage the ads on the pizzeria screens from OS. Kitchen code is not changed; nothing is written to the sites.
+- Kampaaniad → Ekraanid. A screen opens `tv.php` in its browser and shows four digits; the owner types them in OS, picks the pizzeria and a kava. No login on the screen: its long code only shows what hangs on the wall.
+- Kava = the order: Hitid (6 best sellers of that pizzeria), Kõik pitsad, Kombod, Joogid ja muu (no alcohol), Boonused (Peetri only), own text, picture or MP4. Every part has seconds, hours, days and a last day. One kava serves many screens, each with the menu and prices of its own pizzeria.
+- The screen asks once a minute, changes only between two parts, takes the time from our server and goes on without internet, also after the power was off: `ekraan-sw-v203800.js` keeps the page, pictures and videos of its kava on the screen. Wide and upright screens.
+- Owner 25.12 «Может сделаем свою?»: our own system instead of Wiscreen, first on Mere pst (Pappa, red). The Wiscreen screens stay as they are until then. «Tee pildid alla laadimiseks» makes the parts of a kava as JPG 1920×1080 or 1080×1920 in the browser of the owner, for any system that takes only files.
+- Files: up to 80 MB a video (H.264), 8 MB a picture, 500 MB together, kept in `private_data/ekraanid-v203800/`, deleted with the last kava that uses them.
+- Ready for the ads of «Reklaam» (`auth/os-reklaam-v203700.php`) when that part is installed.
+- New: `tv.php`, `ekraan-sw-v203800.js`, `auth/os-ekraanid-v203800.php`, `assets/ekraan-v203800.css/.js`, `assets/ekraan-failid-v203800.css/.js`, `assets/os-ekraanid-v203800.css/.js`. Data: `private_data/os-ekraanid-v203800.json`, `os-ekraanid-seis-v203800.json`. Test: `tests/api/v203800.py`, browser «v20.38».
 ## 20.37.0 — 2026-12-25 (клиент: страница «Где мой заказ» из SMS в стиле нового сайта)
 Owner 25.12, item 50. Only the page behind the SMS link (`t.php`); kitchen and Robinsoni OS look the same; nothing new is written to the site.
 - Green (Pappa red) page: order number, what is happening, the time in large digits, four steps Kinnitatud → Valmistamisel → Valmis → Käes.
