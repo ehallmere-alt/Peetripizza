@@ -63,6 +63,14 @@ Owner 26.12 «Берём: … 261–270 …», pack «OS в телефоне». 
 - 270: Seaded → Teksti suurus, three sizes, each phone its own (cookie). Kuu aruanne and prints are not enlarged.
 - Fixed on the way: Retseptid table was 6 px wider than a 360 px phone.
 - New: `auth/os-telefon-v206500.php`, `assets/os-telefon-v206500.css/.js`. Test: `tests/api/v206500.py`.
+## 20.72.0 — 2026-12-26 (франшиза: вопрос партнёрам, письма, пакет новой точке)
+Owner 26.12 picked 291, 292 and 293. Only Robinsoni OS → Pitseeriad → Frantsiis → partners, owner only; kitchen code is not changed, OS sends nothing by itself.
+- 291 «Küsimus partneritele»: one question, every partner gets a personal link (`vastus.php`) and answers «Jah» or «Ei» with one tap. OS shows who answered and who did not yet. No login, cookie, script, IP or free text; opening the link changes nothing. The owner closes, opens again or deletes a question.
+- 292 «Kirjad»: greeting, invoice, visit, new campaign, price change, congratulation. The texts are drafts until the owner confirms them; then OS puts in the name, pizzerias, the newest valid invoice or a campaign from Kampaaniad. The owner copies the letter or opens it in the mail program.
+- 293 «Uue pitseeria pakk»: one ZIP made in the browser: the book of standards as one file that opens without internet, logos, colours, font and photos, wall sheets as PDF, recipes A3. A sheet without data is named as left out. The page lists what the book still lacks.
+- `PPTrykk` got `take`, `zip` (moved from «Tellimus trükikojale», which uses them as before) and a plain `pdf()` without the extra edge and marks.
+- New: `auth/os-votjad-v206900.php`, `vastus.php`, `assets/os-votjad-v206900.css/.js`, `assets/vastus-v206900.css`. Data: `os-kysimus-v206900.json`, `os-kirjad-v206900.json`. Test: `tests/api/v206900.py`.
+
 ## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Trükised (owner 26.12 «Добавь или иконки или эскизы а то не понятно что где»): every sheet is a small picture of itself, Peetri yellow, Pappa red, instead of words in grey strips; the same pictures in Tellimus trükikojale. A tap opens the page at the chosen sheet, not at the top.
