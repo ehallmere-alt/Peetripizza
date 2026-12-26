@@ -27,11 +27,10 @@ function boot(){
  new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
  if(s)new MutationObserver(sync).observe(statsPage,{attributes:true,attributeFilter:['class']});
  sync();
- // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg in the middle. Tries, in order:
- // 1 both with labels, 2 both icons, 3 both icons in the logo's place (logo hidden), 4 only the star (original Statistika
- // stays on the right), 5 phone: the star in the logo's place, 6 hidden (the drawer keeps «Boonused QR» and «Statistika»).
+ // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg. 20.63 (owner 26.12 «надо чтоб помещалось и бонусы
+ // и статистика»): both buttons on every screen, and the logo is never covered, it shows the connection. Tries, in order:
+ // 1 both with labels, 2 both icons, 3 both icons without the point name, 4 the same, smaller (phones).
  // Positions are measured on screen; the header can be scaled (Ekraani suurus), so «left» is corrected by that scale.
- const logo=brand.querySelector('.pp116-logo');
  const setX=(el,x)=>{
   const hl=head.getBoundingClientRect().left;
   el.style.setProperty('--pp19240-x',Math.round(x)+'px');
@@ -39,45 +38,26 @@ function boot(){
   if(x>0&&got>0&&Math.abs(got-x)>1)el.style.setProperty('--pp19240-x',Math.round(x*x/got)+'px');
  };
  const fit=()=>{
+  const all=s?[b,s]:[b];
+  head.classList.remove('pp19240-noname');head.classList.toggle('pp19240-pair',!!s);
+  for(const el of all){el.classList.remove('pp19240-icon','pp19240-small');el.hidden=false;}
   const parts=['pp1754-wminus','pp1722-wait'].map($).filter(e=>e&&e.getClientRects().length);
-  head.classList.remove('pp19240-nologo','pp19240-pair');
-  for(const el of [b,s])if(el){el.classList.remove('pp19240-icon','pp19240-onlogo','pp19240-small');el.hidden=false;}
-  if(s)s.hidden=true;
-  const anchors=[...brand.children].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().width>0);
-  if(!anchors.length)return;
-  const hr=head.getBoundingClientRect(),k=(hr.height/head.offsetHeight)||1,gap=14*k;
-  const x0=Math.max(...anchors.map(e=>e.getBoundingClientRect().right))-hr.left+gap;
-  const limit=parts.length?Math.min(...parts.map(e=>e.getBoundingClientRect().left))-4:Infinity;
-  const last=()=>(s&&!s.hidden?s:b).getBoundingClientRect().right;
-  const pair=icon=>{
-   for(const el of [b,s])el.classList.toggle('pp19240-icon',icon);
-   s.hidden=false;head.classList.add('pp19240-pair');
-   setX(b,x0);setX(s,b.getBoundingClientRect().right-hr.left+8*k);
-   return last()<=limit;
+  const hr=head.getBoundingClientRect(),k=(hr.height/head.offsetHeight)||1;
+  const limit=parts.length?Math.min(...parts.map(e=>e.getBoundingClientRect().left))-4*k:Infinity;
+  const put=(gap,between)=>{
+   const right=[...brand.children].filter(e=>e.id!=='pp2063-mark'&&e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0).map(r=>r.right);
+   if(!right.length)return true;
+   let x=Math.max(...right)-hr.left+gap*k;
+   for(const el of all){setX(el,x);x=el.getBoundingClientRect().right-hr.left+between*k;}
+   return all[all.length-1].getBoundingClientRect().right<=limit+1;
   };
-  const onLogo=logo&&logo.getClientRects().length?logo.getBoundingClientRect():null;
-  if(s&&stats.getClientRects().length){
-   if(pair(false)||pair(true))return;
-   if(onLogo){ // narrow tablet: both icons in the logo's place
-    head.classList.add('pp19240-nologo');for(const el of [b,s])el.classList.add('pp19240-onlogo','pp19240-small');
-    const mb=$('menuBtn')?.getBoundingClientRect(),sx=Math.min(onLogo.left,mb&&mb.width?mb.right+6*k:onLogo.left);
-    setX(b,sx-hr.left);setX(s,b.getBoundingClientRect().right-hr.left+4*k);
-    if(last()<=limit+4)return;
-    head.classList.remove('pp19240-nologo');for(const el of [b,s])el.classList.remove('pp19240-onlogo','pp19240-small','pp19240-icon');
-   }
-   s.hidden=true;head.classList.remove('pp19240-pair');
-  }
-  setX(b,x0);
-  if(last()<=limit)return;
-  b.classList.add('pp19240-icon');
-  if(last()<=limit)return;
-  if(onLogo){
-   const lx=onLogo.left-hr.left;
-   head.classList.add('pp19240-nologo');b.classList.add('pp19240-onlogo');setX(b,lx);
-   if(last()<=Math.max(onLogo.right,limit)+1)return;
-   head.classList.remove('pp19240-nologo');b.classList.remove('pp19240-onlogo');
-  }
-  b.hidden=true;
+  if(put(14,8))return;
+  for(const el of all)el.classList.add('pp19240-icon');
+  if(put(14,8))return;
+  head.classList.add('pp19240-noname');
+  if(put(8,6))return;
+  for(const el of all)el.classList.add('pp19240-small');
+  put(5,4);
  };
  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit);};
  addEventListener('resize',later);addEventListener('orientationchange',later);addEventListener('load',later);

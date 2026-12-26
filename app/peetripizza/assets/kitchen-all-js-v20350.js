@@ -4855,11 +4855,10 @@ function boot(){
  new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
  if(s)new MutationObserver(sync).observe(statsPage,{attributes:true,attributeFilter:['class']});
  sync();
- // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg in the middle. Tries, in order:
- // 1 both with labels, 2 both icons, 3 both icons in the logo's place (logo hidden), 4 only the star (original Statistika
- // stays on the right), 5 phone: the star in the logo's place, 6 hidden (the drawer keeps «Boonused QR» and «Statistika»).
+ // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg. 20.63 (owner 26.12 «надо чтоб помещалось и бонусы
+ // и статистика»): both buttons on every screen, and the logo is never covered, it shows the connection. Tries, in order:
+ // 1 both with labels, 2 both icons, 3 both icons without the point name, 4 the same, smaller (phones).
  // Positions are measured on screen; the header can be scaled (Ekraani suurus), so «left» is corrected by that scale.
- const logo=brand.querySelector('.pp116-logo');
  const setX=(el,x)=>{
   const hl=head.getBoundingClientRect().left;
   el.style.setProperty('--pp19240-x',Math.round(x)+'px');
@@ -4867,45 +4866,26 @@ function boot(){
   if(x>0&&got>0&&Math.abs(got-x)>1)el.style.setProperty('--pp19240-x',Math.round(x*x/got)+'px');
  };
  const fit=()=>{
+  const all=s?[b,s]:[b];
+  head.classList.remove('pp19240-noname');head.classList.toggle('pp19240-pair',!!s);
+  for(const el of all){el.classList.remove('pp19240-icon','pp19240-small');el.hidden=false;}
   const parts=['pp1754-wminus','pp1722-wait'].map($).filter(e=>e&&e.getClientRects().length);
-  head.classList.remove('pp19240-nologo','pp19240-pair');
-  for(const el of [b,s])if(el){el.classList.remove('pp19240-icon','pp19240-onlogo','pp19240-small');el.hidden=false;}
-  if(s)s.hidden=true;
-  const anchors=[...brand.children].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().width>0);
-  if(!anchors.length)return;
-  const hr=head.getBoundingClientRect(),k=(hr.height/head.offsetHeight)||1,gap=14*k;
-  const x0=Math.max(...anchors.map(e=>e.getBoundingClientRect().right))-hr.left+gap;
-  const limit=parts.length?Math.min(...parts.map(e=>e.getBoundingClientRect().left))-4:Infinity;
-  const last=()=>(s&&!s.hidden?s:b).getBoundingClientRect().right;
-  const pair=icon=>{
-   for(const el of [b,s])el.classList.toggle('pp19240-icon',icon);
-   s.hidden=false;head.classList.add('pp19240-pair');
-   setX(b,x0);setX(s,b.getBoundingClientRect().right-hr.left+8*k);
-   return last()<=limit;
+  const hr=head.getBoundingClientRect(),k=(hr.height/head.offsetHeight)||1;
+  const limit=parts.length?Math.min(...parts.map(e=>e.getBoundingClientRect().left))-4*k:Infinity;
+  const put=(gap,between)=>{
+   const right=[...brand.children].filter(e=>e.id!=='pp2063-mark'&&e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0).map(r=>r.right);
+   if(!right.length)return true;
+   let x=Math.max(...right)-hr.left+gap*k;
+   for(const el of all){setX(el,x);x=el.getBoundingClientRect().right-hr.left+between*k;}
+   return all[all.length-1].getBoundingClientRect().right<=limit+1;
   };
-  const onLogo=logo&&logo.getClientRects().length?logo.getBoundingClientRect():null;
-  if(s&&stats.getClientRects().length){
-   if(pair(false)||pair(true))return;
-   if(onLogo){ // narrow tablet: both icons in the logo's place
-    head.classList.add('pp19240-nologo');for(const el of [b,s])el.classList.add('pp19240-onlogo','pp19240-small');
-    const mb=$('menuBtn')?.getBoundingClientRect(),sx=Math.min(onLogo.left,mb&&mb.width?mb.right+6*k:onLogo.left);
-    setX(b,sx-hr.left);setX(s,b.getBoundingClientRect().right-hr.left+4*k);
-    if(last()<=limit+4)return;
-    head.classList.remove('pp19240-nologo');for(const el of [b,s])el.classList.remove('pp19240-onlogo','pp19240-small','pp19240-icon');
-   }
-   s.hidden=true;head.classList.remove('pp19240-pair');
-  }
-  setX(b,x0);
-  if(last()<=limit)return;
-  b.classList.add('pp19240-icon');
-  if(last()<=limit)return;
-  if(onLogo){
-   const lx=onLogo.left-hr.left;
-   head.classList.add('pp19240-nologo');b.classList.add('pp19240-onlogo');setX(b,lx);
-   if(last()<=Math.max(onLogo.right,limit)+1)return;
-   head.classList.remove('pp19240-nologo');b.classList.remove('pp19240-onlogo');
-  }
-  b.hidden=true;
+  if(put(14,8))return;
+  for(const el of all)el.classList.add('pp19240-icon');
+  if(put(14,8))return;
+  head.classList.add('pp19240-noname');
+  if(put(8,6))return;
+  for(const el of all)el.classList.add('pp19240-small');
+  put(5,4);
  };
  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit);};
  addEventListener('resize',later);addEventListener('orientationchange',later);addEventListener('load',later);
@@ -5229,6 +5209,8 @@ try{
  * ops-v1716/1722/1741/1749/1750 read its data-state and the menu item clicks its buttons. In its place: one dot,
  * green = LIVE is connected, red = no connection (OFFLINE examples, LIVE error, LIVE silent 3 min, no internet).
  * Seaded → Köök gets a row «Päris tellimused (LIVE)» with a switch that clicks the same hidden buttons (same native read-only LIVE handler).
+ * 20.63 (owner 26.12 «значок Peetri горел зелёным и красным»): the logo tile shows the state (head-v20630.css), the dot is
+ * hidden but stays in the DOM: site-v1884.js places «Kodulehel KINNI» by it. Pappa's logo is red itself, so it gets a mark on its corner.
  * Display only: no requests, no polling of its own, writes only when a value changes, no animation. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -5251,13 +5233,22 @@ function sw(){
  let i=$('pp1964-live');if(i)return i;
  const wl=$('pp174-wakelock'),anchor=wl&&wl.closest('.pp163-setting-row');if(!anchor)return null;
  const row=document.createElement('div');row.id='pp1964-row';row.className='pp163-setting-row pp174-setting-row pp1964-row';
- row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused saidilt, punkt päises roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
+ row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused saidilt, logo päises roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
  anchor.after(row);
  return $('pp1964-live');
 }
+function logo(s){
+ const l=document.querySelector('.shell>header.topbar .brandgroup .pp116-logo');if(!l)return;
+ if(l.dataset.net!==s){l.dataset.net=s;const t=(l.classList.contains('pp1848-logo')?'Pappa Pizza':'Peetri Pizza')+' — '+(s==='ok'?'ühendus olemas':'ühendus puudub');l.alt=t;l.title=t;}
+ if(!l.classList.contains('pp1848-logo'))return;
+ let m=$('pp2063-mark');if(!m){m=document.createElement('span');m.id='pp2063-mark';m.setAttribute('aria-hidden','true');l.after(m);}
+ if(m.dataset.net!==s)m.dataset.net=s;
+ const x=l.offsetLeft+l.offsetWidth-11+'px',y=l.offsetTop+l.offsetHeight-11+'px';
+ if(m.style.left!==x)m.style.left=x;if(m.style.top!==y)m.style.top=y;
+}
 let busy=false;
 function tick(){
- const s=net(),d=dot();
+ const s=net(),d=dot();logo(s);
  if(d&&d.dataset.net!==s){d.dataset.net=s;const t=s==='ok'?'Ühendus olemas':'Ühendus puudub';d.title=t;d.setAttribute('aria-label',t);}
  const i=sw();
  if(i&&!busy&&i.checked!==isLive())i.checked=isLive();
@@ -5275,6 +5266,7 @@ new MutationObserver(tick).observe(document.body,{attributes:true,attributeFilte
 for(const ev of['pp150:live-synced','pp150:live-failed','pp150:live-stopped','online','offline'])window.addEventListener(ev,()=>setTimeout(tick,0));
 const go=()=>{tick();setInterval(tick,1000);};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
+window.addEventListener('resize',()=>requestAnimationFrame(tick));
 window.PP1964={tick,net};
 })();
 }catch(e){setTimeout(function(){throw e;});}
