@@ -96,7 +96,7 @@ function pp19450_menu(array $all,string $brand,array $brands,bool $boss,bool $a3
     if(!$boss)$mine=array_filter($mine,static fn($r)=>!($at=pp20900_only($r,$brand))||array_intersect(array_keys($at),array_map('intval',$ids))); // v20.9: a Juhataja sees them only when one of his pizzerias sells them
     $show=array_filter($mine,'pp19450_own');$wait=count($mine)-count($show);
     $q=static fn(string $b,bool $big):string=>'?v=menuu&amp;b='.$b.($big?'&amp;paber=a3':'');
-    $o=function_exists('pp19280_crumb')?pp19280_crumb():'';
+    $o='<p class="rc251-back">'.pp19980_back('?v=retseptid','Retseptid').'</p>'; // v20.70: Menüükaart lives in Menüü → Retseptid since v20.60
     $o.='<section class="mn450 mn450-'.$brand.($a3?' a3':'').'" aria-label="Menüü"><div class="mn450-bar">';
     if(count($brands)>1){$o.='<nav class="mn450-seg" aria-label="Bränd">';foreach($brands as $b)$o.='<a href="'.$q($b,$a3).'"'.($b===$brand?' aria-current="page"':'').'>'.$e(PP19450_BRANDS[$b][0]).'</a>';$o.='</nav>';}
     $o.='<nav class="mn450-seg" aria-label="Paber"><a href="'.$q($brand,false).'"'.($a3?'':' aria-current="page"').'>A4</a><a href="'.$q($brand,true).'"'.($a3?' aria-current="page"':'').'>A3</a></nav>';

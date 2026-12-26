@@ -55,7 +55,7 @@
  /** Sheets of a page → pages for pdf(). f: how many times bigger, dpi: for the bigger ones. */
  async function sheets(arts,f=1,dpi=300){
   const L=[];
-  for(const art of arts){const wide=art.matches('.fo34,.si43'),A=art.matches('.rs49')?[297,420]:wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s)),style=await css(art);
+  for(const art of arts){const wide=art.matches('.fo34,.si43'),A=art.matches('.rs49,.su61')?[297,420]:wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s)),style=await css(art);
    L.push(one?await shot(art,art.querySelector(one[0]),one[1],one[1][0]<100?600:300,style,A):await shot(art,art,A,dpi,style,A,f));}
   return L;
  }
@@ -63,7 +63,7 @@
 
  /* ---------- ?v=trykised ---------- */
  const box=document.getElementById('tr34'),btn=document.getElementById('tk43'),say=document.getElementById('ts43');if(!box)return;
- let told=false;const tell=()=>{if(told||!['menuu','voldik'].includes(box.dataset.osa))return;told=true;fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:box.dataset.osa,id:box.dataset.id,lisa:box.dataset.lisa})}).catch(()=>{told=false;});};
+ let told=false;const tell=()=>{if(told||!['menuu','voldik','suur'].includes(box.dataset.osa))return;told=true;fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:box.dataset.osa,id:box.dataset.id,lisa:box.dataset.lisa})}).catch(()=>{told=false;});};
  window.addEventListener('beforeprint',tell);
  const kind=document.getElementById('silt43');if(kind)kind.addEventListener('change',()=>{document.getElementById('pv43').hidden=kind.value!=='suletud';});
  const why=document.getElementById('puhul49');if(why)why.addEventListener('change',()=>{document.getElementById('pv49').hidden=why.value!=='synna';});

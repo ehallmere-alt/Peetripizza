@@ -7,6 +7,22 @@ Owner 26.12 picked 278 of «36 идей, пункты 259–294». Kitchen code 
 - One of the three missing, without a price or with an unknown topping: the whole block is not shown.
 - New: `auth/menu-kolm-v206800.php`. Test: `tests/api/v206800.py`. The rules «never suggest» and «spicy» are now shared with the three questions (`pp205000_toppings()`, `pp205000_hot()`).
 
+## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
+Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Kõik lehed: an icon for every page, two in a row, the page is half as long.
+- Hinnad, Tooted → Mida müüdi, Aruanne → Populaarsemad pitsad, Omahind: the photo of the pizza (from the website, already in the app) by its name. No photo = a plain pizza, never a photo of another one.
+- Ekraanid → Lisa kavasse: a small drawing of what the screen will show.
+- Kampaaniad (Kuu pitsa, Uus pitsa, Tulemused) and the pages of Postitused: icons.
+- Menüükaart: «back» goes to Retseptid, not to Frantsiis. Omahind: the € sign stays with its number.
+- New: `auth/os-piltidega-v207000.php`, `assets/os-piltidega-v207000.css`. Test: `tests/api/v207000.py`.
+## 20.65.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
+Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
+- 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.
+- «Правила утверждаешь ты»: the texts in the code are drafts. The owner reads, corrects and confirms every card in Robinsoni OS → Seaded → Raske olukord (also in «Kõik lehed»); there is no «confirm all». What we do not know (free of charge? what to offer? after how many minutes?) is asked there, not made up.
+- The row ☰ → Raske olukord appears only when at least one card is confirmed.
+- 246 Trükised → Suur menüü A3: pizzas and prices only, the biggest letters that hold the menu, one sheet or two; QR to the whole menu. Also in «Fail trükikojale», «Tellimus trükikojale» and «Vanad hinnad».
+- New: `raske.php`, `auth/os-raske-v206100.php`, `auth/os-suurmenuu-v206100.php`, `assets/raske-v206100.css/.js`, `assets/raske-leht-v206100.js`, `assets/os-raske-v206100.css`, `assets/os-suurmenuu-v206100.css`. Data: `os-raske-v206100.json`. Test: `tests/api/v206100.py`.
+
 ## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Trükised (owner 26.12 «Добавь или иконки или эскизы а то не понятно что где»): every sheet is a small picture of itself, Peetri yellow, Pappa red, instead of words in grey strips; the same pictures in Tellimus trükikojale. A tap opens the page at the chosen sheet, not at the top.

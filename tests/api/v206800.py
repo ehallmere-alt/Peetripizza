@@ -1,4 +1,4 @@
-# 20.68 (278): «Kolm pitsat seltskonnale» in m.php: meat, spicy, vegetables of this pizzeria's own menu. Local files only. Run after tests/api/setup.sh.
+# 20.77 (278): «Kolm pitsat seltskonnale» in m.php: meat, spicy, vegetables of this pizzeria's own menu. Local files only. Run after tests/api/setup.sh.
 import urllib.request,urllib.error,re,os,sys,json,time,html
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))

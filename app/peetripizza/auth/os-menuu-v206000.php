@@ -28,7 +28,7 @@ function pp206000_map(): array {
         'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas']]],
         'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Frantsiisivõtjad',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
             ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Partnerid'],['fr&s=pakkumised','Partnerite pakkumised']]]]],
-    'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['pitseeriad#andmed','Andmed',1]]]]],
+    'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['raske','Raske olukord',1],['pitseeriad#andmed','Andmed',1]]]]],
     ];
 }
 /** Views that are opened from another page and are not on the map: view => the page they belong to. */
@@ -72,9 +72,9 @@ function pp206000_tiles(array $tiles,callable $li): string {
 function pp206000_all(bool $mgr): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$o='<div class="koik60">';
     foreach(pp206000_map() as $g=>[$n,$S]){$C=[];
-        foreach($S as $k=>[$sn,,$P])foreach($P as $p)if(!$mgr||empty($p[2]))$C[$k==='frantsiis'?'Frantsiis':$n][]=$p;
+        foreach($S as $k=>[$sn,,$P])foreach($P as $p)if(!$mgr||empty($p[2]))$C[$k==='frantsiis'?'Frantsiis':$n][]=[...array_pad($p,3,0),(string)$k];
         foreach($C as $t=>$P){$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';
-            foreach($P as $p)$o.='<li><a href="?v='.$e($p[0]).'">'.$p[1].'</a></li>';
+            foreach($P as $p)$o.='<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.str_replace(['Päevapakkumise','isivõtjad'],['Päeva&shy;pakku&shy;mise','isi&shy;võtjad'],$p[1]).'</span></a></li>'; // v20.70 (1)
             $o.='</ul></section>';}}
     return $o.'</div>';
 }
