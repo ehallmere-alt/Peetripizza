@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 const PP204500_SILT=['tagasi'=>['Kohe tagasi','Скоро вернёмся','Back soon'],'suletud'=>['Täna suletud','Сегодня закрыто','Closed today'],'koogis'=>['Köök avaneb kell','Кухня откроется в','Kitchen opens at']];
 /** The groups of the page: heading => kinds. */
-const PP204500_GRUPP=['Menüü'=>['menuu','voldik','laud'],'Plakatid'=>['top3','aitah','boonus'],'Uksele'=>['silt','ajad'],'Karbile'=>['pitser','kleebis'],'Kööki'=>['retseptid'],'Muu'=>['varvi']];
+const PP204500_GRUPP=['Menüü'=>['menuu','voldik','laud','suur'],'Plakatid'=>['top3','aitah','boonus'],'Uksele'=>['silt','ajad'],'Karbile'=>['pitser','kleebis'],'Kööki'=>['retseptid'],'Muu'=>['varvi']];
 
 function pp204500_logo(string $br): string {return '<img src="../assets/reel-v1883/'.($br==='pappa'?'pappa-logo.jpg':'peetri-logo-green.png').'" alt="">';}
 function pp204500_seal(int $id): string {

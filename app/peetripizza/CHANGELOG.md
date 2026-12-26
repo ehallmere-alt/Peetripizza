@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.61.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
+Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
+- 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.
+- «Правила утверждаешь ты»: the texts in the code are drafts. The owner reads, corrects and confirms every card in Robinsoni OS → Seaded → Raske olukord; there is no «confirm all». What we do not know (free of charge? what to offer? after how many minutes?) is asked there, not made up.
+- The row ☰ → Raske olukord appears only when at least one card is confirmed.
+- 246 Trükised → Suur menüü A3: pizzas and prices only, the biggest letters that hold the menu, one sheet or two; QR to the whole menu. Also in «Fail trükikojale», «Tellimus trükikojale» and «Vanad hinnad».
+- New: `raske.php`, `auth/os-raske-v206100.php`, `auth/os-suurmenuu-v206100.php`, `assets/raske-v206100.css/.js`, `assets/raske-leht-v206100.js`, `assets/os-raske-v206100.css`, `assets/os-suurmenuu-v206100.css`. Data: `os-raske-v206100.json`. Test: `tests/api/v206100.py`.
+
 ## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
 Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.
 - New public page `kkk.php`: eight questions (gluten, allergens, bonus, payment, courier, ordering ahead, cancelling, discounts) in Estonian, Russian and English. No script, cookie or counting.
