@@ -104,10 +104,16 @@ function pp203800_menu(int $id,int $now): array {
     return pp203400_place_data($id,static fn(int $i):string=>$names[$i]??('Pitseeria '.$i),$now);
 }
 function pp203800_pic(string $src): string {return str_replace('../assets/','assets/',$src);}
-/** Photo of a pizza of this brand only: Bolognese and Carbonara are a pasta too, with a photo of their own. */
+/** Photo of a pizza of this brand only: Bolognese and Carbonara are a pasta too, with a photo of their own.
+ *  v20.69: the cut-out one, so it lies on the yellow or red ground without a white square; without a cut-out the photo of the site. */
 function pp203800_photo(string $name,string $brand): string {
-    $k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if($p[0]===$brand&&$p[3]!==''&&pp203000_key((string)$p[1])===$k)return pp20500_url($p[3]);
+    $k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if($p[0]===$brand&&$p[3]!==''&&pp203000_key((string)$p[1])===$k)return is_file(dirname(__DIR__).'/assets/reklaam-v203700/'.$p[3].'.webp')?'../assets/reklaam-v203700/'.$p[3].'.webp':pp20500_url($p[3]);
     return '';
+}
+/** v20.69: the pizzas a combo names («2× Rustica»), up to five photos. */
+function pp206900_pics(array $lines,string $brand): string {
+    $o='';$n=0;foreach($lines as $t){$s=$n<5?pp203800_photo((string)preg_replace('/^\s*\d+\s*[×x]\s*/u','',(string)$t),$brand):'';if($s!==''){$n++;$o.='<img src="'.pp203800_e(pp203800_pic($s)).'" alt="">';}}
+    return $o===''?'':'<div class="ph">'.$o.'</div>';
 }
 /** Six pizzas this pizzeria sold most in 30 days, by the menu of today; the menu order fills the rest. */
 function pp203800_hits(int $id,array $pizzas,string $brand,DateTimeImmutable $now): array {
@@ -126,19 +132,20 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
         return '<li>'.($s!==''?'<img src="'.$e(pp203800_pic($s)).'" alt="">':'').'<b>'.$e($p['n']).'</b><p>'.$e(implode(', ',(array)$p['t'])).'</p><strong>'.$eur($p['c']).'</strong></li>';};
     switch($it['t']){
         case 'pitsad':if(!$d)return [];$L=array_values(array_filter($d['pizzas'],static fn($p)=>$p['c']!==null&&empty($p['hh'])));if(preg_match('~^([12])/2$~D',(string)$it['x'],$h))$L=array_slice($L,$h[1]==='1'?0:(int)ceil(count($L)/2),(int)ceil(count($L)/2));$n=max(1,(int)ceil(count($L)/8));
-            foreach(array_chunk($L,8) as $i=>$c)$o[]='<section class="pz">'.$head('Pitsad').'<ul>'.implode('',array_map(static fn($p)=>$pz($p,false),$c)).'</ul><footer>Hind on väikseima suuruse hind<span>'.($n>1?($i+1).' / '.$n:'').'</span></footer></section>';
+            foreach(array_chunk($L,8) as $i=>$c)$o[]='<section class="pz'.(count($c)<5?' n4':'').'">'.$head('Pitsad').'<ul>'.implode('',array_map(static fn($p)=>$pz($p,false),$c)).'</ul><footer>Hind on väikseima suuruse hind<span>'.($n>1?($i+1).' / '.$n:'').'</span></footer></section>';
             return $o;
         case 'hitid':if(!$d)return [];foreach(array_chunk(pp203800_hits($id,$d['pizzas'],$br,$now),3) as $c)if(count($c)===3)$o[]='<section class="ht">'.$head('Meie hitid').'<ul>'.implode('',array_map(static fn($p)=>$pz($p,true),$c)).'</ul><footer>Hind on väikseima suuruse hind<span></span></footer></section>';
             return $o;
         case 'top3':$x=pp204900_top_slide($P,$id,$now);return $x===''?[]:[$x]; // v20.49 (159)
         case 'kombod':$L=array_values(array_filter((array)($d['combos']??[]),static fn($c)=>$c['c']!==null&&!pp203400_alcohol((string)$c['n'].' '.implode(' ',(array)$c['t']))));
-            foreach(array_chunk($L,3) as $c)$o[]='<section class="kb n'.count($c).'">'.$head('Kombod').'<ul>'.implode('',array_map(static fn($x)=>'<li><b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,array_slice((array)$x['t'],0,7))).'</p><strong>'.$eur($x['c']).($x['was']!==null&&$x['was']>$x['c']?' <s>'.$eur($x['was']).'</s>':'').'</strong></li>',$c)).'</ul></section>';
+            foreach(array_chunk($L,3) as $c)$o[]='<section class="kb n'.count($c).'">'.$head('Kombod').'<ul>'.implode('',array_map(static fn($x)=>'<li>'.pp206900_pics((array)$x['t'],$br).'<b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,array_slice((array)$x['t'],0,7))).'</p><strong>'.($x['was']!==null&&$x['was']>$x['c']?'<s>'.$eur($x['was']).'</s> ':'').$eur($x['c']).'</strong></li>',$c)).'</ul></section>';
             return $o;
         case 'lisad':$C=[[]];$row=static fn($x):string=>'<li><b>'.$e($x['n']).'</b><strong>'.$eur($x['c']).'</strong></li>'; // columns of 9 lines, a group goes on in the next one
             foreach((array)($d['groups']??[]) as $g){$L=array_values(array_filter($g['items'],static fn($x)=>$x['c']!==null&&!pp203400_alcohol((string)$x['n'],(string)$g['n'])));
                 while($L){$k=array_key_last($C);$free=9-count($C[$k]);if($free<min(4,count($L)+1)){$C[]=[];continue;}
                     $C[$k][]='<li class="h">'.$e($g['n']).'</li>';foreach(array_splice($L,0,$free-1) as $x)$C[$k][]=$row($x);}}
-            foreach(array_chunk(array_filter($C),2) as $c)$o[]='<section class="ls">'.$head('Joogid ja muu').'<div>'.implode('',array_map(static fn($r)=>'<ul>'.implode('',$r).'</ul>',$c)).'</div></section>';
+            $pic=pp203800_photo('Pepperoni',$br); // v20.69: a pizza next to a single column
+            foreach(array_chunk(array_filter($C),2) as $c){$one=count($c)<2&&$pic!=='';$o[]='<section class="ls'.($one?' n1':'').'">'.$head('Joogid ja muu').'<div>'.implode('',array_map(static fn($r)=>'<ul>'.implode('',$r).'</ul>',$c)).($one?'<img src="'.$e(pp203800_pic($pic)).'" alt="">':'').'</div></section>';}
             return $o;
         case 'boonus':if($br!=='peetri')return [];
             return ['<section class="bn"><div><h1>10 lõiku = 1 pitsa tasuta</h1><p>Liitu lehel peetripizza.ee ja näita kassas oma QR-koodi.</p><p>Suur pitsa annab 1 lõigu, väike pool lõiku.</p><div class="qr">'.pp1865_qr_svg('https://peetripizza.ee','QR: peetripizza.ee').'</div></div>'.str_replace('../assets/','assets/',pp203400_pizza()).'</section>'];
