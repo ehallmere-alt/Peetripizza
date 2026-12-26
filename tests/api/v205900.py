@@ -34,6 +34,7 @@ def L(i,name,reg):return {'id':i,'name':name,'region':reg}
 json.dump({'at':n,'items':[L(47,'Kolde Selver','Tallinn'),L(65,'Kose','Kose'),L(9,'Aardla','Tartu'),L(12,'Veeriku','Tartu'),L(64,'Vudila Go','Tartu'),L(2,'Saaremaa (Auriga)','Saaremaa'),L(18,'Viimsi','Viimsi'),L(99,'<b>Uus</b>','Kuu')]},open(PD+'/pizzeria-list.json','w'))
 json.dump({'at':n,'items':[L(900011,'Mere pst','Tallinn')]},open(PD+'/pizzeria-list-pappa.json','w'))
 json.dump({'at':n,'rows':{'47':{'wait':30,'closed':True,'hours':[],'phone':'','toppings':[],'products':[]}}},open(PD+'/owner-site-v1847.json','w'))
+import time as _t;os.environ['TZ']='Europe/Tallinn';_t.tzset() # the OS counts days in Tallinn: between 22:00 and 24:00 UTC it is already tomorrow there
 day=lambda k:(datetime.datetime.now()-datetime.timedelta(days=k)).strftime('%Y-%m-%d')
 json.dump({'days':{day(2):{'n':10,'m':123400,'p':12},day(45):{'n':10,'m':999900}}},open(PD+'/analytics-days-47.json','w'))
 json.dump({'days':{day(3):{'n':2,'m':5000,'p':2}}},open(PD+'/analytics-days-65.json','w'))
