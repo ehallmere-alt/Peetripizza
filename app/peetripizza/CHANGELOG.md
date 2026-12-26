@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.54.0 — 2026-12-26 (франшиза: передача пиццерии новому хозяину)
+Owner 26.12 picked 221 of «36 идей, пункты 187–222». Only Robinsoni OS → Frantsiis → Üleandmine, owner only; kitchen code is not changed, nothing is written to the sites.
+- A list per pizzeria: before the handover, on the day, closing the old logins, checking afterwards. What our files know is ticked by itself: both contracts, tablets, the saved password, Juhatajad, the print computer, first orders, open complaints, the buyer on invoices.
+- Buttons that really close something, each for this pizzeria only and with a confirmation: log the tablets out (only after «Kodulehe parool vahetatud», the old password would log in again), delete the password of «OS loeb ise», take a Juhataja's right away, cut off the Windows print computer (it receives names and phones of customers). All in Muudatused.
+- Üleandmise akt: one A4 sheet to fill in by hand and sign; no passwords on it. The day of the handover is in the calendar.
+- New: `auth/os-yleandmine-v205400.php`, `assets/os-yleandmine-v205400.css`, `assets/os-yleandmine-akt-v205400.css`. Data: `os-yleandmine-v205400.json`. Test: `tests/api/v205400.py`.
+
 ## 20.48.0 — 2026-12-26 (Robinsoni OS: что берут вместе, нужен ли последний час, заряд планшета, вход нового планшета по QR, короче Seaded, печать на A4, проверка меню)
 Owner 26.12 picked 152, 154, 166, 167, 172, 173 and 175 of «36 идей, пункты 151–186». The kitchen screen looks the same; the tablet only adds its battery level to the heartbeat. Nothing is written to the sites.
 - 152 Aruanne → Veel aruandeid → Ostetakse koos: which drink and sauce go with which pizza, orders of the last 30 days, and the strongest set for a combo. No alcohol; fewer than 3 orders is not shown.

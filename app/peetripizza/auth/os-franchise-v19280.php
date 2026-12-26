@@ -40,6 +40,7 @@ const PP19280_ICONS=[
  'teekond'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg>',
  'kaart'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
  'eksam'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H16M14.5 15.5H16"/></svg>',
+ 'yleandmine'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></svg>',
  'raamat'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>'];
 
 function pp19280_file(): string {return pp1847_dir().'/frantsiis-v19280.json';}
@@ -278,6 +279,7 @@ function pp19280_hub(array $c): string {
      ['raamat','?v=raamat','Standardite raamat','Kõik ühes PDF-is',false], // v20.47 (148)
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
      ...($boss&&defined('PP19965_FILE')?[['lepingud','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
+     ...($boss?[['yleandmine','?v=yleandmine','Üleandmine',($n54=ppyl_count())?$n54.' pooleli':'Kui omanik vahetub',false]]:[]), // v20.54 (221)
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
      ['pakkumised','?v=fr&s=pakkumised','Partnerite pakkumised',count($of).' kehtivat',false],
     ];
