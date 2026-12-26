@@ -1,5 +1,5 @@
 /* Peetri Pizza v20.45 (127) — a file for a print shop: a PDF with 3 mm of extra picture on every side, crop marks, TrimBox and BleedBox.
-   window.PPTrykk = {pdf, jpg, save, sheets}: also used by Reklaam (poster, stand, banner) and by the order for a print shop (v20.52, 208). On ?v=trykised the button «Fail trükikojale» turns the sheets
+   window.PPTrykk = {pdf, jpg, save, sheets}: also used by Reklaam (poster, stand, banner) and by the order for a print shop (v20.53, 208). On ?v=trykised the button «Fail trükikojale» turns the sheets
    of the page into pictures of 300 dots an inch (labels 600) and puts them into the PDF. Made in this browser, nothing is sent.
    (125): when a menu is printed or saved, OS is told so, and remembers the prices of that day. */
 (()=>{'use strict';

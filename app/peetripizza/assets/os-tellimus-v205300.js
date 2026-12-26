@@ -1,9 +1,9 @@
-/* Peetri Pizza v20.52 (208) — ?v=trykised&osa=tellimus: the chosen sheets of the chosen pizzerias as PDFs in one ZIP, and the letter for the print shop.
+/* Peetri Pizza v20.53 (208) — ?v=trykised&osa=tellimus: the chosen sheets of the chosen pizzerias as PDFs in one ZIP, and the letter for the print shop.
    Each sheet is taken from its own page of OS (the same one that is printed), so there is no second drawing. Nothing is sent anywhere. */
 (()=>{'use strict';
- const box=document.getElementById('tl52'),K=window.PPTrykk,$=id=>document.getElementById(id);if(!box||!K||!K.sheets)return;
- const go=$('go52'),sum=$('sum52'),tmp=$('tm52'),mx=$('mx52'),SIZE={A4:[210,297,1,300],A3:[297,420,297/210,300],A2:[420,594,2,200]};
- const li=[...box.querySelectorAll('.as52>li')],pl=[...box.querySelectorAll('.ko52 input')],name={};pl.forEach(x=>{name[x.value]=x.closest('label').querySelector('span:last-child').textContent.trim();});
+ const box=document.getElementById('tl53'),K=window.PPTrykk,$=id=>document.getElementById(id);if(!box||!K||!K.sheets)return;
+ const go=$('go53'),sum=$('sum53'),tmp=$('tm53'),mx=$('mx53'),SIZE={A4:[210,297,1,300],A3:[297,420,297/210,300],A2:[420,594,2,200]};
+ const li=[...box.querySelectorAll('.as53>li')],pl=[...box.querySelectorAll('.ko53 input')],name={};pl.forEach(x=>{name[x.value]=x.closest('label').querySelector('span:last-child').textContent.trim();});
  const own={},num=v=>Math.max(0,Math.min(9999,Math.floor(Number(v)||0)));let last=null;
  /** What is chosen: [{a,u,n,w,one,s,c:{pizzeria:pieces}}] */
  const want=()=>{const P=pl.filter(x=>x.checked).map(x=>x.value);
@@ -22,7 +22,7 @@
   if(!mx.children.length)mx.textContent='Vali enne trükised ja pitseeriad.';
  }
  box.addEventListener('input',e=>{const k=e.target.dataset?e.target.dataset.k:'';if(k){if(e.target.value==='')delete own[k];else own[k]=num(e.target.value);}show();});
- $('all52').addEventListener('click',()=>{pl.forEach(x=>{x.checked=true;});show();});$('none52').addEventListener('click',()=>{pl.forEach(x=>{x.checked=false;});show();});
+ $('all53').addEventListener('click',()=>{pl.forEach(x=>{x.checked=true;});show();});$('none53').addEventListener('click',()=>{pl.forEach(x=>{x.checked=false;});show();});
 
  /* ZIP without packing: PDFs are packed already */
  const T=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0;}return t;})();
@@ -46,14 +46,14 @@
  }
  const dim=x=>x.w||(x.s+' ('+SIZE[x.s][0]+' × '+SIZE[x.s][1]+' mm)');
  function letter(W,zipName){
-  const note=$('mk52').value.trim(),L=['Tere!','','Palun hinnapakkumist ja trükki:',''];
+  const note=$('mk53').value.trim(),L=['Tere!','','Palun hinnapakkumist ja trükki:',''];
   W.forEach((x,i)=>{L.push((i+1)+'. '+x.n+', '+dim(x)+', kokku '+total(x.c)+' tk');const c=Object.entries(x.c);
    if(x.one)L.push('   Fail: '+x.f[0][1]);else x.f.forEach(([p,f])=>L.push('   '+name[p]+': '+x.c[p]+' tk, fail '+f));if(c.length>1&&x.one)L.push('   Jaotus: '+c.map(([p,n])=>name[p]+' '+n).join(', '));L.push('');});
   L.push('Failid on pakis '+zipName+': PDF, igal lehel 3 mm varu ja lõikemärgid, värvid RGB.');if(note)L.push('',note);L.push('','Robinsoni Restoranid');return L.join('\n');
  }
  go.addEventListener('click',async()=>{
   const W=want(),all=files(W);if(!all)return;if(all>150){sum.textContent='Korraga kuni 150 faili. Praegu '+all+'. Tee kaks tellimust.';return;}
-  const F=[],miss=[],used={};let n=0;go.disabled=true;box.setAttribute('aria-busy','true');$('ok52').hidden=true;
+  const F=[],miss=[],used={};let n=0;go.disabled=true;box.setAttribute('aria-busy','true');$('ok53').hidden=true;
   for(const x of W){x.f=[];const Z=SIZE[x.s]||[0,0,1,300],P=Object.keys(x.c);
    for(const p of x.one?P.slice(0,1):P){sum.textContent='Teen faile: '+(++n)+' / '+all+'. Ära sulge lehte.';
     try{const A=await take(x.u+p,x.a.startsWith('k-')?'plakat':x.a);if(!A.length){miss.push(x.n+': '+name[p]);delete x.c[p];continue;}
@@ -65,12 +65,12 @@
   tmp.textContent='';box.removeAttribute('aria-busy');const G=W.filter(x=>x.f.length);
   if(!G.length){sum.textContent='Ühtegi faili ei saanud teha. Ava leht arvutis Chrome’is või vali teised trükised.';go.disabled=false;return;}
   const nm='tellimus-'+box.dataset.paev+'.zip',tx=letter(G,nm);F.push(['kiri.txt',new Blob([tx.replace(/\n/g,'\r\n')],{type:'text/plain'})]);last=[await zip(F),nm];K.save(last[0],nm);
-  let ok=false;try{const r=await fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'tl52',csrf:box.dataset.csrf,r:JSON.stringify(G.map(x=>({o:x.a,s:x.s,c:x.c})))})});ok=(await r.json()).ok===true;}catch(_){}
-  $('fi52').textContent='Fail '+nm+' on allalaadimistes: '+(F.length-1)+' PDF ja kirja tekst.'+(ok?'':' Tellimust ei saanud OS-i salvestada, failid on korras.');
-  const ou=$('ou52');ou.textContent='';miss.forEach(m=>{const l=document.createElement('li');l.textContent='Jäi välja, lehte pole: '+m;ou.append(l);});
-  $('tx52').value=tx;$('ok52').hidden=false;$('ok52').scrollIntoView({block:'start'});go.disabled=false;show();
+  let ok=false;try{const r=await fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'tl53',csrf:box.dataset.csrf,r:JSON.stringify(G.map(x=>({o:x.a,s:x.s,c:x.c})))})});ok=(await r.json()).ok===true;}catch(_){}
+  $('fi53').textContent='Fail '+nm+' on allalaadimistes: '+(F.length-1)+' PDF ja kirja tekst.'+(ok?'':' Tellimust ei saanud OS-i salvestada, failid on korras.');
+  const ou=$('ou53');ou.textContent='';miss.forEach(m=>{const l=document.createElement('li');l.textContent='Jäi välja, lehte pole: '+m;ou.append(l);});
+  $('tx53').value=tx;$('ok53').hidden=false;$('ok53').scrollIntoView({block:'start'});go.disabled=false;show();
  });
- $('dl52').addEventListener('click',()=>{if(last)K.save(last[0],last[1]);});
- $('cp52').addEventListener('click',async e=>{const t=$('tx52'),b=e.currentTarget;let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true;}catch(_){t.select();try{ok=document.execCommand('copy');}catch(__){}}b.textContent=ok?'Kopeeritud':'Vali tekst ja kopeeri';setTimeout(()=>{b.textContent='Kopeeri tekst';},2500);});
+ $('dl53').addEventListener('click',()=>{if(last)K.save(last[0],last[1]);});
+ $('cp53').addEventListener('click',async e=>{const t=$('tx53'),b=e.currentTarget;let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true;}catch(_){t.select();try{ok=document.execCommand('copy');}catch(__){}}b.textContent=ok?'Kopeeritud':'Vali tekst ja kopeeri';setTimeout(()=>{b.textContent='Kopeeri tekst';},2500);});
  show();
 })();
