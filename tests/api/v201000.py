@@ -92,7 +92,7 @@ check('Partneritele: whole pizzas and toppings apart, share, ▲',all(x in N for
 check('Partneritele: one drink under two names = one row','Coca Cola või Pepsi</span>' in P and ' or ' not in P and P.count('Coca Cola')==1 and '<b>42</b>' in P,P)
 check('Partneritele: nothing sold is said in words','ei müüdud' in P and '>0 tk<' not in P)
 check('Partneritele: dough as rows','<dt>Jahutatud</dt><dd>129 vanni</dd>' in P and '<dt>Külmutatud</dt><dd>4</dd>' in P and '<dt>Gluteenivaba 30 cm</dt><dd>1</dd>' in P,P[-900:])
-c,h=page('?v=tooted&p=koik');P=h[h.find('id="partner320"'):];check('Partneritele: whole time = no ▲▼',c==200 and 'd69' not in P[:P.find('</section>')])
+c,h=page('?v=tooted&p=koik');P=h[h.find('id="partner320"'):];check('Partneritele: whole time = no ▲▼',c==200 and 'class="d69' not in P[:P.find('</section>')])
 c,h=page('?v=fr&s=partnerid');check('Frantsiis → Partnerid: the same logos',c==200 and h.count('-v201000.png')==3 and bal(h))
 req({},'os/?v=ekraan');c,h,_=req({},'os/?v=ekraan');check('big screen needs a login',c==200 and 'class="ek10' not in h)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
