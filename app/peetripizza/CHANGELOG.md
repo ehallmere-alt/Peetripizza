@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.58.0 — 2026-12-26 («Сколько ждать», «Открыто до скольки», «Отправить меню другу»)
+Owner 26.12 picked 223, 226 and 227. Kitchen code is not changed; nothing is sent to the Peetri site.
+- Menu behind the QR (`m.php`): a strip on top with «Praegu umbes 20 min» and «Lahti kuni 21:00» (or «Kinni, avame …»), in Estonian, Russian and English.
+- Hall screens (`tv.php`): «Praegu umbes 20 min» next to the heading of the menu. The minutes come with every poll and do not restart the programme; without the internet for three minutes they go away. No order numbers.
+- The minutes are the Ooteaeg the kitchen has set (else those of the site), shown only while `pp202900_state()` says the pizzeria is really open. KINNI on the site or unknown hours: nothing is said.
+- Hours of the holidays entered in Trükised → Lahtiolekuajad now act in the menu too. A holiday without them: «Täna on püha, kellaajad võivad erineda.»
+- Button «Saada menüü sõbrale» under the menu: share sheet of the phone, else the link is copied. A shared link is not counted as an opening of the table code.
+- New: `auth/os-praegu-v205800.php`, `assets/lauamenuu-v205800.js`. Test: `tests/api/v205800.py`.
+
 ## 20.57.0 — 2026-12-26 (Robinsoni OS: любые даты, прошлый праздник)
 Owner 26.12 picked 247 and 248 of «36 идей, пункты 223–258». Only Robinsoni OS; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
 - 247 Aruanne and Tooted → «Vali kuupäevad»: any days from–to, compared with as many days before, the same dates a year before or days of one's own choice. Panel «Võrdlus»: money, orders, pizzas and the average order side by side. A different number of days: an average day instead of totals, and no ▲▼ of totals anywhere on the page. A period that ends today is compared up to the same hour. Days without data are said in words.
