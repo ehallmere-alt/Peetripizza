@@ -6,6 +6,8 @@ Owner 26.12 with a photo of the preview: white photos and text on white boxes do
 - Kombod: panels in the colour of the brand with photos of the pizzas the combo names. The old price stands above the new one (with three combos it ran out of the box).
 - Joogid ja muu: lines on the ground; a single column gets a big pizza next to it.
 - «Praegu umbes N min» no longer covers the last line on an upright screen.
+- Owner 26.12 «хочу чтоб можно было добавлять что хочу, любое видео или фото»: own files straight from the card of a screen, several at once, «Lisa menüü vahele» or «Näita ainult minu faile» (a programme of its own for that screen; the menu programme stays in the list). No new screen is needed.
+- A .mov from an iPhone with H.264 inside is taken (before: refused). HEVC is still refused, now with a hint what to choose on the iPhone.
 
 ## 20.78.0 — 2026-12-26 (Robinsoni OS, pack 22: long lists become short)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
