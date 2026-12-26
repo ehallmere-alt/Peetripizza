@@ -9,6 +9,16 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
 - Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
 - New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
+## 20.39.0 — 2026-12-25 (Robinsoni OS: реклама прямо в OS — картинки, плакат, видео, план и праздники)
+Owner 25.12 picked 85–89 of the pack «Реклама», after the demo. Kampaaniad → Reklaam: «Tee ise», «Plaan», «Pühad». Kitchen code is not changed; nothing is posted and nothing goes to the sites.
+- (85) Tee ise: 1–5 pizzas of the brand (all 107 with a cut-out photo), headline, price, text, colour; post 4:5, story, A3 poster as PDF with a QR code and the screen of a pizzeria (16:9 and upright) are drawn at once. Also filled in from a campaign.
+- (86) The same as a 13 s video for the phone or for a screen, with our own music. The older «Pakkumiste video» with many pizzerias stays.
+- (87) Plaan: four weeks at a time — a best seller on Tuesday, an evening on Friday, holidays three days before, first and last day of a campaign. No price is made up. Every day has the picture, the text, «Avaldatud», another day, delete. Only the owner.
+- (88) Text for the post in Estonian, Russian and English, each short, playful or formal, with price, dates and address. The owner's own words are only in the Estonian one, and the page says so.
+- (89) Pühad: Sõbrapäev, Lihavõtted, Jaanipäev, Halloween, Jõulud for both brands, the next one first.
+- The old picture buttons of a campaign (1:1 and 9:16) are gone, the new pictures stand in their place.
+- New: `auth/os-reklaam-v203700.php`, `assets/reklaam-v203700.js` (drawing, also for the screens of the pizzerias), `assets/os-reklaam-v203700.js/.css`, `assets/reklaam-v203700/` (107 photos, fonts Erica One and Poppins under OFL, music; 5.7 MB). Data: `private_data/os-reklaam-v203700.json`. Test: `tests/api/v203700.py`, browser «v20.37». Files carry 20.37.0 in their names, released as 20.39.0.
+
 ## 20.38.0 — 2026-12-25 (Robinsoni OS: «Ekraanid» — экраны в пиццериях)
 Owner 25.12 picked 97 and 98 from «36 идей, пункты 79–114» and asked to manage the ads on the pizzeria screens from OS. Kitchen code is not changed; nothing is written to the sites.
 - Kampaaniad → Ekraanid. A screen opens `tv.php` in its browser and shows four digits; the owner types them in OS, picks the pizzeria and a kava. No login on the screen: its long code only shows what hangs on the wall.
