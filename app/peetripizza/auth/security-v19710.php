@@ -229,6 +229,7 @@ function pp19710_data_rows(): array {
         ['Kuu pitsa ja uue pitsa sammud','ilma kliendita','Pitsa nimi, kuupäev ja otsus.','kuni kustutad'], // v20.41
         ['Minu fotod','ilma kliendita','Asukoht ja kaamera andmed võetakse fotolt maha.','kuni kustutad'], // v20.45
         ['Trükitud hinnad','avalik info','Mis hinnad olid menüül või plakatil printimise päeval.','400 päeva'], // v20.45
+        ['Kampaania valmisoleku märked, tellimused trükikojale','ilma kliendita','Mis on väljas, mis tellitud ja mitu tükki.','kuni kustutad / viimased 60'], // v20.52
         ['Frantsiisi kandidaadid (nimi, telefon, e-post)','privaatne kaust','Näeb ainult omanik. Partneri teekond.','kuni kustutad'], // v20.47
         ['Eksami tulemused','töötaja nimi ja punktid','Omanik ja selle pitseeria juhataja.','viimased 1000'], // v20.47
         ['Standardite raamatu tekstid ja fotod','ilma kliendita','','kuni kustutad'], // v20.47

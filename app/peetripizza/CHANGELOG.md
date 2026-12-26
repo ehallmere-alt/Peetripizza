@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.52.0 — 2026-12-26 (Robinsoni OS: готова ли акция, заявка в типографию)
+Owner 26.12 picked 206 and 208 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is written to the sites, nothing is sent.
+- (206) The page of a campaign that is coming or running: «Kas kampaania on valmis?» — poster, screens, price on the website, kitchens. Screens and kitchens come from OS, the price from our saved copy of the website menu. «On väljas» and «Vaatasin üle» are the owner's own ticks; a price that changes later takes the tick away. One button sends the campaign to the kitchens. In the list of campaigns «Puudu 2» or «Valmis»; a campaign that starts in 3 days and is not ready is a row of the bell.
+- (208) Trükised → «Tellimus trükikojale» (owner only): sheets, sizes (posters A4, A3, A2), pieces for every pizzeria or its own number. The browser makes one ZIP: a PDF of every sheet with 3 mm extra and crop marks, and the letter with sizes and numbers. OS remembers what was ordered («Saabus»), and the poster row of the campaign shows it.
+- New: `auth/os-valmis-v205200.php`, `auth/os-tellimus-v205200.php`, `assets/os-tellimus-v205200.css/.js`; `private_data/os-valmis-v205200.json`, `os-tellimus-v205200.json` (no customer data). `PPTrykk.sheets()` in `os-trykikoda-v204500.js` is now one for both buttons. Tests: `tests/api/v205200.py`, browser «v20.52».
+
 ## 20.49.0 — 2026-12-26 (Robinsoni OS: Meie top 3, плакат «Aitäh!», рецепты на стену A3)
 Owner 26.12 picked 159, 162 and 165 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
 - (159) Trükised → Meie top 3 and Ekraanid → «Meie top 3»: the three pizzas this pizzeria sold most last month, new on the 1st. A pizzeria with fewer than 14 working days last month: the last 30 days. Too little sold: a message, never pizzas of our own choice. The poster has no prices.
