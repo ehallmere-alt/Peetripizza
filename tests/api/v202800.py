@@ -36,7 +36,7 @@ bad=lambda h:any(w in h for w in ['Fatal','Warning:','Notice:','Deprecated:'])
 for pid,k in ((47,1),(65,2)):
     json.dump({'days':{D(i):{'n':50*k,'m':100000*k,'mn':50*k,'p':59*k,'h':{'12':20*k,'18':30*k},'s':{'k':30*k,'d':(20 if pid==47 else 10),'h':0},'z':({'Margherita':30,'Coca Cola or Pepsi':17,'Pepsi or Coca Cola':12} if pid==47 else {'Margherita':110,'Pepsi or Coca Cola':8})} for i in range(0,45)}},open(PD+'/analytics-days-%d.json'%pid,'w'))
     json.dump({'r':{'live-%024d'%j:{'d':D(j%6),'at':(int(time.time())-3600)*1000,'n':str(100+j),'t':(2 if pid==65 else 5),'s':(3 if pid==65 else 5),'p':4,'w':'Mari','c':'Pitsa oli kylm <b>'} for j in range(6)}},open(PD+'/ratings-%d.json'%pid,'w'))
-    json.dump({D(1):{'i':{'jahutatud_tainas':(5 if pid==47 else 9),'kylmutatud':(9 if pid==47 else 1)},'n':1,'t':'13:20'}},open(PD+'/dough-site-days-%d.json'%pid,'w'))
+    json.dump({D(1 if pid==47 else 2):{'i':{'jahutatud_tainas':(5 if pid==47 else 9),'kylmutatud':(9 if pid==47 else 1)},'n':1,'t':'13:20'}},open(PD+'/dough-site-days-%d.json'%pid,'w'))
 o={};c,h,_=req(o,'os/')
 req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 page=lambda q:req(o,'os/'+q)[:2]

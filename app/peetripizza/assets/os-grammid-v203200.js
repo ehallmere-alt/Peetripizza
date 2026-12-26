@@ -33,10 +33,10 @@
   const only=form.querySelector('[data-puudu32]');
   if(only)only.addEventListener('change',()=>sets.forEach(f=>{f.hidden=only.checked&&f.hasAttribute('data-full');}));
   // Enter goes to the next cell, it does not save half a table
-  form.addEventListener('keydown',e=>{if(e.key!=='Enter'||!(e.target instanceof HTMLInputElement))return;e.preventDefault();const l=[...form.querySelectorAll('.rw input:not([readonly])')].filter(i=>i.offsetParent),i=l.indexOf(e.target);if(i>=0&&l[i+1])l[i+1].focus();});
+  form.addEventListener('keydown',e=>{if(e.key!=='Enter'||!(e.target instanceof HTMLInputElement))return;e.preventDefault();const l=[...form.querySelectorAll('.rw input:not([readonly])')].filter(i=>!i.closest('.pz32').hidden),n=l[l.indexOf(e.target)+1];if(!n)return;for(let d=n.closest('details');d;d=d.parentElement.closest('details'))d.open=true;n.focus();});
   form.addEventListener('submit',e=>{
    const lost=all().find(i=>!i.closest('.rw').querySelector('.nm32').value.trim());
-   if(lost){e.preventDefault();lost.closest('.rw').querySelector('.nm32').focus();say.textContent='Kirjuta koostisosa nimi.';return;}
+   if(lost){e.preventDefault();const d=lost.closest('details');if(d)d.open=true;lost.closest('.rw').querySelector('.nm32').focus();say.textContent='Kirjuta koostisosa nimi.';return;}
    form.elements.c.value=JSON.stringify(all().map(i=>[i.closest('.pz32').dataset.id,i.closest('.rw').querySelector('.nm32').value.trim(),+i.dataset.s,i.value.trim()]));sent=true;});
   window.addEventListener('pageshow',()=>{sent=false;count();});
   window.addEventListener('beforeunload',e=>{if(!sent&&(all().length||dia()))e.preventDefault();});

@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.78.0 — 2026-12-26 (Robinsoni OS, pack 22: long lists become short)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Grammid: a pizza is one row with its photo and the sizes already filled, only the first empty one is open. On the phone the page was 22 screens long, now about 4. Enter at the end of a pizza opens the next one.
+- Omahind: pizzas with a cost first, those that wait for a price under one tap; the page says how many pizzas the three most used prices would finish. The ten most used ingredients first, the others under one tap.
+- Allergeenid: photos, pizzas with a question first, confirmed ones under one tap.
+- Retseptid: the photo of the pizza or a plain pizza instead of an empty sheet; «0 sammu» is gone, «grammid puudu» is said.
+- Ekraanid: «Valmis kavad» and «Kava seaded» are two closed rows.
+- Tainas: when all pizzerias ordered last on the same day, it is said once.
+- New: `auth/os-lyhike-v207800.php`, `assets/os-lyhike-v207800.css`. Test: `tests/api/v207800.py`.
+
 ## 20.76.0 — 2026-12-26 (Robinsoni OS, pack 21: the other pages that were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Kalender on the phone: the whole month as a grid with coloured dots, dough days underlined; a tap goes to that day in the list. The computer keeps its big calendar.
