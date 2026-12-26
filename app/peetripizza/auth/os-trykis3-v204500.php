@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 const PP204500_SILT=['tagasi'=>['Kohe tagasi','Скоро вернёмся','Back soon'],'suletud'=>['Täna suletud','Сегодня закрыто','Closed today'],'koogis'=>['Köök avaneb kell','Кухня откроется в','Kitchen opens at']];
 /** The groups of the page: heading => kinds. */
-const PP204500_GRUPP=['Menüü'=>['menuu','voldik','laud'],'Plakatid'=>['top3','aitah','boonus'],'Uksele'=>['silt','ajad'],'Karbile'=>['pitser','kleebis'],'Kööki'=>['retseptid'],'Muu'=>['varvi']];
+const PP204500_GRUPP=['Menüü'=>['menuu','voldik','laud','suur'],'Plakatid'=>['top3','aitah','boonus'],'Uksele'=>['silt','ajad'],'Karbile'=>['pitser','kleebis'],'Kööki'=>['retseptid'],'Muu'=>['varvi']];
 
 function pp204500_logo(string $br): string {return '<img src="../assets/reel-v1883/'.($br==='pappa'?'pappa-logo.jpg':'peetri-logo-green.png').'" alt="">';}
 function pp204500_seal(int $id): string {
@@ -28,7 +28,7 @@ function pp204500_sign(int $id,array $g): string {
     return $o.'</div></article>';
 }
 function pp204500_sign_form(int $id,array $g): string {
-    [$k,$t,$d]=pp204500_sign_args($g);$o='<form method="get" class="sf43"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="silt"><input type="hidden" name="id" value="'.$id.'"><label>Silt<select name="silt" id="silt43">';
+    [$k,$t,$d]=pp204500_sign_args($g);$o='<form method="get" action="#valik64" class="sf43"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="silt"><input type="hidden" name="id" value="'.$id.'"><label>Silt<select name="silt" id="silt43">';
     foreach(PP204500_SILT as $x=>[$n])$o.='<option value="'.$x.'"'.($x===$k?' selected':'').'>'.$n.'</option>';
     return $o.'</select></label><label id="pv43"'.($k==='suletud'?'':' hidden').'>Avame, kuupäev<input type="date" name="paev" value="'.$d.'"></label><label>Kell<input type="time" name="kell" value="'.$t.'"></label><button type="submit" class="sec34">Näita</button></form>';
 }

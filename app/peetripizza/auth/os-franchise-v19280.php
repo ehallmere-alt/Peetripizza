@@ -41,6 +41,7 @@ const PP19280_ICONS=[
  'kaart'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
  'eksam'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H16M14.5 15.5H16"/></svg>',
  'yleandmine'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></svg>',
+ 'votjad'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.5a4 4 0 0 1 0 7M18 14.5c2.5.8 4 3.3 4 6.5"/></svg>',
  'raamat'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>'];
 
 function pp19280_file(): string {return pp1847_dir().'/frantsiis-v19280.json';}
@@ -257,7 +258,7 @@ function pp19280_tasks(array $c): array {
 function pp19280_hub(array $c): string {
     $e='pp19280_e';$boss=$c['boss'];$ids=$c['ids'];$n=count($ids);$today=$c['today'];
     // v19.59 owner 19.12 «франшизы текст огромный»: logo + one line, no eyebrow, no two paragraphs, no three pills
-    $o='<section class="fr280"><header class="rc251-head fr280-hero fr580"><img class="fr280-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><h2>Frantsiis</h2><p>Standardid, retseptid, koolitus ja lepingud.</p></div></header>';
+    $o='<section class="fr280"><header class="rc251-head fr280-hero fr580"><img class="fr280-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><h2>Frantsiis</h2><p>Standardid, koolitus ja lepingud.</p></div></header>';
     if($boss&&function_exists('pp19480_hub_box'))$o.=pp19480_hub_box(); // v19.48: Esitlus partnerile
     if(!$boss&&$c['mgr']){
         $t=pp19280_tasks($c);
@@ -270,6 +271,7 @@ function pp19280_hub(array $c): string {
     $soon=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
     [$tk43,$tl43]=$boss?ppfr_path_count($c['pts']??[]):[0,0]; // v20.47 (146)(150): who comes next, where we are
     $tiles=[
+     ...($boss?[['votjad','?v=votjad','Frantsiisivõtjad',($n59=count(ppfk_all()))?$n59.' lisatud':'Pitseeriad, leping ja arved koos',false]]:[]), // v20.59 (253)
      ...($boss?[['teekond','?v=teekond','Partneri teekond',$tk43?$tk43.' teel'.($tl43?' · '.$tl43.' möödas':''):'Lisa esimene avaldus',$tl43>0],['kaart','?v=kaart','Kaart','Kus oleme ja kus mitte',false]]:[]),
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
      ['menuu','?v=menuu','Menüükaart',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
@@ -283,9 +285,7 @@ function pp19280_hub(array $c): string {
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
      ['pakkumised','?v=fr&s=pakkumised','Partnerite pakkumised',count($of).' kehtivat',false],
     ];
-    $o.='<ul class="fr280-tiles">';
-    foreach($tiles as [$k,$href,$title,$sub,$warn])$o.='<li><a href="'.$e($href).'" class="t-'.$k.'"><i aria-hidden="true">'.(PP19280_ICONS[$k]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($title).'</b><small'.($warn?' class="warn"':'').'>'.$e($sub).'</small></a></li>';
-    $o.='</ul>';
+    $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>'); // v20.60
     if($boss&&function_exists('pp19430_ready'))$o.=pp19430_ready($c); // v19.43 (5): «Valmis 6.01?»
     if($boss)$o.=pp19280_demo_box($c['csrf']); // v19.29
     return $o.'</section>';

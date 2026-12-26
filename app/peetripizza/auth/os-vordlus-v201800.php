@@ -11,11 +11,12 @@ declare(strict_types=1);
  *  6 Tainas on the computer: «Kes kui palju tellis» uses the whole width, two columns.
  * Nothing goes to peetripizza.ee or to a customer. Tasks use the existing store (owner-tasks-v1881.json).
  */
+require_once __DIR__.'/os-kuupaevad-v205700.php';
 function pp201800_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 
 /** (1) $days with the last day before $pto cut to the time of day of $now. Closed periods and days without hours stay whole. */
 function pp201800_fair(array $days,string $pk,string $pto,DateTimeImmutable $now): array {
-    if(!in_array($pk,['7','30','kuu'],true))return $days;
+    if(!in_array($pk,['7','30','kuu'],true)&&!pp205700_fair($pk,$now))return $days; // v20.57 (247)
     $d=(new DateTimeImmutable($pto.' 12:00',$now->getTimezone()))->modify('-1 day')->format('Y-m-d');$x=$days[$d]??null;
     if(!is_array($x))return $days;
     $h=array_map('intval',(array)($x['h']??[]));$all=array_sum($h);if($all<=0)return $days;
