@@ -47,3 +47,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--a);f
 .pr58 b{font:800 21px/1.25 Montserrat,system-ui,sans-serif;color:var(--a)}.pr58 span{font-weight:700}.pr58 small{width:100%;font-size:14px;color:#4a4a4a}
 .sa58{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.sa58 button{min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--a);color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}.sa58 [hidden]{display:none}.sa58 span{overflow-wrap:anywhere;font-weight:600}
 footer dl .sp58{font-weight:600}
+
+/* v20.77 (278): three pizzas for a group */
+.ko68 ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ko68 li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border:0;text-align:center}
+.ko68 li img{width:100%;max-width:170px;height:auto}.ko68 small{margin-top:4px;font-size:14px;color:#4a4a4a}.ko68 h3{font-size:16px;overflow-wrap:anywhere;hyphens:auto}.ko68 li strong{margin-top:auto}
+.ko68>p{padding-bottom:14px;border-bottom:1px solid #e8e8e8;font-size:17px}.ko68>p b{color:var(--a);white-space:nowrap}

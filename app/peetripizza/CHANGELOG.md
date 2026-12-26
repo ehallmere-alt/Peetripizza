@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.77.0 — 2026-12-26 («Три пиццы на компанию» в меню по QR)
+Owner 26.12 picked 278 of «36 идей, пункты 259–294». Kitchen code is not changed; nothing is sent to the Peetri site.
+- Menu behind the QR (`m.php`): «Kolm pitsat seltskonnale» above the menu: one pizza with meat, one spicy, one with vegetables, with photo, price and the sum «Kokku alates». Estonian, Russian, English.
+- All three from the menu of this pizzeria, in each kind the one it sold most in 30 days. Prices are those of the site, no own discount.
+- One of the three missing, without a price or with an unknown topping: the whole block is not shown.
+- New: `auth/menu-kolm-v206800.php`. Test: `tests/api/v206800.py`. The rules «never suggest» and «spicy» are now shared with the three questions (`pp205000_toppings()`, `pp205000_hot()`).
+
 ## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Kõik lehed: an icon for every page, two in a row, the page is half as long.
