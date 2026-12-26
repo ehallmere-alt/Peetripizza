@@ -257,7 +257,7 @@ function pp19280_tasks(array $c): array {
 function pp19280_hub(array $c): string {
     $e='pp19280_e';$boss=$c['boss'];$ids=$c['ids'];$n=count($ids);$today=$c['today'];
     // v19.59 owner 19.12 «франшизы текст огромный»: logo + one line, no eyebrow, no two paragraphs, no three pills
-    $o='<section class="fr280"><header class="rc251-head fr280-hero fr580"><img class="fr280-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><h2>Frantsiis</h2><p>Standardid, retseptid, koolitus ja lepingud.</p></div></header>';
+    $o='<section class="fr280"><header class="rc251-head fr280-hero fr580"><img class="fr280-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><h2>Frantsiis</h2><p>Standardid, koolitus ja lepingud.</p></div></header>';
     if($boss&&function_exists('pp19480_hub_box'))$o.=pp19480_hub_box(); // v19.48: Esitlus partnerile
     if(!$boss&&$c['mgr']){
         $t=pp19280_tasks($c);
@@ -283,9 +283,7 @@ function pp19280_hub(array $c): string {
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
      ['pakkumised','?v=fr&s=pakkumised','Partnerite pakkumised',count($of).' kehtivat',false],
     ];
-    $o.='<ul class="fr280-tiles">';
-    foreach($tiles as [$k,$href,$title,$sub,$warn])$o.='<li><a href="'.$e($href).'" class="t-'.$k.'"><i aria-hidden="true">'.(PP19280_ICONS[$k]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($title).'</b><small'.($warn?' class="warn"':'').'>'.$e($sub).'</small></a></li>';
-    $o.='</ul>';
+    $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>'); // v20.60
     if($boss&&function_exists('pp19430_ready'))$o.=pp19430_ready($c); // v19.43 (5): «Valmis 6.01?»
     if($boss)$o.=pp19280_demo_box($c['csrf']); // v19.29
     return $o.'</section>';

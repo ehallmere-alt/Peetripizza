@@ -65,8 +65,7 @@ c,h,_=req(o,'os/?v=tervis')
 check('(2) ?v=tervis still opens, lit as Pitseeriad',c==200 and 'class="tv44sum"' in h and re.search(r'aria-current="page">(?:<svg.*?</svg>)?<span>Pitseeriad<',h.split('<nav class="sub67"')[1].split('</nav>')[0]))
 # (3) Seaded: «Üldine», Lülitid section; (2) server lines; (6) examples
 c,h,_=req(o,'os/?v=pitseeriad')
-sub=h.split('<nav class="sub67"')[1].split('</nav>')[0]
-check('(3) first Seaded sub-tab is «Üldine»','>Üldine<' in sub and '>Seaded<' not in sub,sub)
+check('v20.60: Seaded has no sub-tabs, Frantsiis is under Pitseeriad','<nav class="sub67"' not in h)
 check('(3) Seaded → Lülitid in the menu with a count','data-st19="lulitid"' in h and '<b>Lülitid</b><small>0 / 20 sees</small>' in h,re.findall(r'data-st19="lulitid".{0,300}',h))
 check('(3) Lülitid section holds both tables, open','id="lulitid74"' in h and '<details class="lt19100" id="lulitid" open>' in h and '<details class="mu19100" id="muudatused" open>' in h)
 an=h[h.find('id="andmed"'):]
