@@ -26,7 +26,7 @@ function pp206000_map(): array {
         'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
         'koduleht'=>['Koduleht','?v=koduleht',[['koduleht','Koduleht']]],
         'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas']]],
-        'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
+        'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Frantsiisivõtjad',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
             ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Partnerid'],['fr&s=pakkumised','Partnerite pakkumised']]]]],
     'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['pitseeriad#andmed','Andmed',1]]]]],
     ];
@@ -61,7 +61,7 @@ function pp206000_old(): string {
 }
 /** Frantsiis tiles by what they are for; a tile that is not named here goes to the last list. $tiles as in pp19280_hub(). */
 function pp206000_tiles(array $tiles,callable $li): string {
-    $G=['Uued partnerid'=>['?v=teekond','?v=kaart'],'Lepingud ja raha'=>['?v=fr&s=lepingud','?v=arved','?v=yleandmine'],
+    $G=['Inimesed ja kohad'=>['?v=votjad','?v=teekond','?v=kaart'],'Lepingud ja raha'=>['?v=fr&s=lepingud','?v=arved','?v=yleandmine'],
         'Õpe ja standard'=>['?v=brand','?v=raamat','?v=fr&s=koolitus','?v=eksam'],'Koostöö'=>['?v=fr&s=partnerid','?v=fr&s=pakkumised']];
     $skip=['?v=retseptid','?v=menuu']; // they live in Menüü → Retseptid
     $by=[];foreach($tiles as $t)if(!in_array($t[1],$skip,true)){$to='Koostöö';foreach($G as $g=>$h)if(in_array($t[1],$h,true))$to=$g;$by[$to][]=$li($t);}
