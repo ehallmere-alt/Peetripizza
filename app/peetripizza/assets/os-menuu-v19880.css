@@ -79,3 +79,5 @@ html body.os93 .pp90 li a{display:inline-flex;align-items:center;justify-content
  html body.os93 .pp90 .n90 small{display:none}
  html body.os93 .pp90 .st90 small{margin-left:6px}
 }
+/* v20.55: seven tabs of Kampaaniad take three lines on a phone, the round ends would cut the words */
+@media(max-width:760px){html body.os93 main .tabs88.tabs88:has(>a:nth-child(7)){border-radius:22px!important}}

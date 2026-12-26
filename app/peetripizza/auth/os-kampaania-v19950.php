@@ -187,8 +187,8 @@ function pp19950_poster(array $c): string {
 /** Kampaaniad | Reklaam | Trükised (v20.34) | Omahind (owner only). */
 function pp19950_tabs(string $on,bool $boss): string {
     $o='<nav class="tabs88" aria-label="Kampaaniad">';
-    foreach([''=>['?v=kampaaniad','Kampaaniad'],'reklaam'=>['?v=kampaaniad&amp;osa=reklaam','Reklaam'],'trykised'=>['?v=trykised','Trükised'],'ekraanid'=>['?v=ekraanid','Ekraanid'],'tulemused'=>['?v=kampaaniad&amp;osa=tulemused','Tulemused'],'omahind'=>['?v=kampaaniad&amp;osa=omahind','Omahind']] as $k=>[$h,$n])
-        if($k!=='omahind'||$boss)$o.='<a href="'.$h.'"'.($k===$on?' aria-current="page"':'').'>'.$n.($k==='trykised'&&function_exists('pp204500_old_count')&&isset($GLOBALS['pp204500_ids'])&&($n43=pp204500_old_count($GLOBALS['pp204500_ids'],time()))?' <em class="n43" title="Vana hinnaga trükised">'.$n43.'</em>':'').'</a>'; // v20.45 (125)
+    foreach([''=>['?v=kampaaniad','Kampaaniad'],'reklaam'=>['?v=kampaaniad&amp;osa=reklaam','Reklaam'],'trykised'=>['?v=trykised','Trükised'],'ekraanid'=>['?v=ekraanid','Ekraanid'],'tulemused'=>['?v=kampaaniad&amp;osa=tulemused','Tulemused'],'omahind'=>['?v=kampaaniad&amp;osa=omahind','Omahind'],'kkk'=>['?v=kkk','Küsimused']] as $k=>[$h,$n])
+        if(!in_array($k,['omahind','kkk'],true)||$boss)$o.='<a href="'.$h.'"'.($k===$on?' aria-current="page"':'').'>'.$n.($k==='trykised'&&function_exists('pp204500_old_count')&&isset($GLOBALS['pp204500_ids'])&&($n43=pp204500_old_count($GLOBALS['pp204500_ids'],time()))?' <em class="n43" title="Vana hinnaga trükised">'.$n43.'</em>':'').'</a>'; // v20.45 (125)
     return $o.'</nav>';
 }
 

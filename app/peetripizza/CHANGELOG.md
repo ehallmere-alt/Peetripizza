@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
+Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.
+- New public page `kkk.php`: eight questions (gluten, allergens, bonus, payment, courier, ordering ahead, cancelling, discounts) in Estonian, Russian and English. No script, cookie or counting.
+- «Ответы утверждаешь ты»: a guest sees only answers the owner has confirmed in Robinsoni OS → Kampaaniad → Küsimused. Until then the page and the links to it are off.
+- Drafts are written from the public pages of the sites (kasutustingimused, püsisoodustused); the bonus answer is only for Peetri Pizza.
+- Links appear by themselves in the menu behind the QR (`m.php`) and on the order page (`t.php`).
+- New: `auth/os-kkk-v205500.php`, `assets/os-kkk-v205500.css`. Test: `tests/api/v205500.py`.
+
 ## 20.50.0 — 2026-12-26 («Что мне взять?» в меню по QR)
 Owner 26.12 picked 158 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
 - The menu behind the QR on a table (`m.php`) has «Ei tea, mida võtta?»: three questions (meat, chicken, fish or none; spicy or not; more cheese, greens or something sweet), then one pizza of this pizzeria with the reason and two more.
