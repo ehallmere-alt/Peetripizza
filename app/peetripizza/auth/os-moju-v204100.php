@@ -181,10 +181,10 @@ function pp204100_results(array $c): string {
     usort($T,static fn($x,$y)=>$y[1]+$y[2]+$y[3]<=>$x[1]+$x[2]+$x[3]);
     $kind=['Plakatid'=>array_sum($Q['p']),'Lauamenüü'=>array_sum(array_column($T,2)),'Küsimus karbil'=>array_sum(array_column($T,3))];
     $o='<section class="panel wide k95 tu41"><header><h2>Milline reklaam töötas</h2><p>QR-koodid ja müük, viimased 30 päeva</p></header><dl class="res95">';
-    foreach($kind as $k=>$v)$o.='<div><dt>'.$k.'</dt><dd>'.pp203000_n($v).'</dd><small>'.($k==='Küsimus karbil'?($v===1?'vastus':'vastust'):($v===1?'avamine':'avamist')).'</small></div>';
+    foreach($kind as $k=>$v)$o.='<div><dt>'.pp207000_ico(['Plakatid'=>'trykised','Lauamenüü'=>'menuu'][$k]??'kkk').$k.'</dt><dd>'.pp203000_n($v).'</dd><small>'.($k==='Küsimus karbil'?($v===1?'vastus':'vastust'):($v===1?'avamine':'avamist')).'</small></div>';
     $o.='</dl>';
-    if($R){$o.='<h3>Kampaaniad</h3><div class="tablewrap"><table class="tb41"><thead><tr><th>Kampaania</th><th>Avamisi</th><th>Käive</th></tr></thead><tbody>';
-        foreach($R as [$t,$w,$q,$x,$k])$o.='<tr><th><a href="?v=kampaaniad&amp;k='.$k.'">'.$e($t).'</a><small>'.$e($w).'</small></th><td><b>'.$q.'</b></td><td>'.($x?(pp1861_delta($x['m'],$x['pm'])?:'sama').'<small>'.pp1861_eur($x['m'],true).', enne '.pp1861_eur($x['pm'],true).'</small>':'<small>andmeid veel pole</small>').'</td></tr>';
+    if($R){$o.='<h3>Kampaaniad</h3><div class="tablewrap"><table class="tb41 km87"><thead><tr><th>Kampaania</th><th>Avamisi</th><th>Käive</th></tr></thead><tbody>';
+        foreach($R as [$t,$w,$q,$x,$k])$o.='<tr><th><a href="?v=kampaaniad&amp;k='.$k.'">'.$e($t).'</a><small>'.$e($w).'</small></th><td data-s="'.($q===1?'avamine':'avamist').'"><b>'.$q.'</b></td><td>'.($x?(pp1861_delta($x['m'],$x['pm'])?:'sama').'<small>'.pp1861_eur($x['m'],true).', enne '.pp1861_eur($x['pm'],true).'</small>':'<small>andmeid veel pole</small>').'</td></tr>';
         $o.='</tbody></table></div>';}
     else $o.='<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud.</p>';
     if($T){$o.='<h3>Pitseeriad</h3><div class="tablewrap"><table class="tb41"><thead><tr><th>Pitseeria</th><th>Plakat</th><th>Laud</th><th>Karp</th><th>Käive</th></tr></thead><tbody>';

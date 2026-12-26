@@ -142,7 +142,7 @@ function pp19860_page(array $c): string {
         $L208[$r===null&&!$chk&&in_array($sk,['os','tab'],true)?1:0][]=$list.'</li>';
     }
     $o.='<section class="panel wide kl86" id="koduleht86"><header><h2>'.pp1895_ico('shop').'Kodulehel praegu</h2><p class="sum86"><b>'.$cnt['open'].'</b> lahti · <b'.($cnt['closed']?' class="k86"':'').'>'.$cnt['closed'].'</b> kinni'.($cnt['q']?' · <span class="q86">'.$cnt['q'].' teadmata</span>':'').(!empty($site['stale'])?' · <span class="q86">koduleht ei vastanud, vana seis</span>':'').'</p></header>';
-    $o.=pp20800_site_list($L208[0],$L208[1]).'<p class="hint86">✓ = klient näeb seda kodulehel. ✗ = koduleht ei võtnud vastu või ei paista. Nimi avab pitseeria.</p></section>';
+    $o.=pp20800_site_list($L208[0],$L208[1]).(str_contains(implode('',array_merge(...$L208)),'class="ck86"')?'<p class="hint86">✓ = klient näeb seda kodulehel. ✗ = koduleht ei võtnud vastu või ei paista.</p>':'').'</section>'; // v20.87: the key only when there are marks
     if(!$boss)return $o;
 
     // 4. KINNI / Ava for many

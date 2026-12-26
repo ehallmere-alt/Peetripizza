@@ -1,0 +1,51 @@
+/* Peetri Pizza v20.87 — Robinsoni OS, pack 26 */
+html body.os93 :is(.xlbtn81,.to69 a,.box32 a,.owner>.h,.res95 dt)>svg{flex:none;width:20px;height:20px;fill:none;stroke:#17643f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 1 Küsimused, Raske olukord */
+html body.os93 .kk53 .sp87{display:flex;align-items:center;gap:8px;margin:18px 0 6px;color:#17643f;font-size:15px;font-weight:800}
+html body.os93 .kk53 .sp87.w87{color:#875200}
+html body.os93 .kk53 .sp87 span{min-width:24px;padding:2px 7px;box-sizing:border-box;border-radius:999px;background:#e6f2ea;font-size:13.5px;text-align:center;font-variant-numeric:tabular-nums}
+html body.os93 .kk53 .sp87.w87 span{background:#fdf0d5}
+html body.os93 .kk53 summary b{flex:1}
+html body.os93 .kk53 summary::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 4px 0;border:solid #6b7c72;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93 .kk53 [open]>summary::after{margin-bottom:-4px;transform:rotate(225deg)}
+/* 2 Omahind on the phone */
+@media(max-width:640px){
+ html body.os93.org67 .k95 .oh96:has([data-s]),html body.os93.org67 .k95 .oh96:has([data-s]) tbody{display:block;width:100%}
+ html body.os93.org67 .k95 .oh96:has([data-s]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html body.os93.org67 .k95 .oh96:has([data-s]) tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;border-bottom:1px solid #eef2ee}
+ html body.os93.org67 .k95 .oh96:has([data-s]) tbody th{display:block;grid-column:1/-1;min-height:44px;padding:0;border:0}
+ html body.os93.org67 .k95 .oh96:has([data-s]) tbody th>.lf27{display:flex;flex-wrap:wrap;gap:0 10px}
+ html body.os93.org67 .k95 .oh96:has([data-s]) tbody td{min-width:0;padding:7px 4px;border:0;border-radius:10px;background:#f4f8f5;font-size:15px;font-weight:650;text-align:center}
+ html body.os93.org67 .k95 .oh96:has([data-s]) tbody td::before{content:attr(data-s);display:block;color:#56655c;font-size:12.5px;font-weight:600}
+ html body.os93.org67 .k95 .oh96:has([data-s]) tbody td[colspan]{grid-column:1/-1;padding:7px 12px;text-align:left;white-space:normal}
+}
+/* 3 Aasta */
+html body.os93 .pi87 .ph70{display:inline-flex;width:28px;height:28px;margin:0 10px 0 0;vertical-align:middle}
+html body.os93 .pi87 .ph70 img{width:28px;height:28px}
+html body.os93 .to69 a{gap:8px}
+@media print{html body.os93 .pi87 .ph70{display:none}}
+@media(max-width:640px){
+ html body.os93.org67.v-aasta .kuubar69{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.os93.org67.v-aasta .kuubar69 .xlbtn81{grid-column:auto}
+ html body.os93.org67.v-aasta .kuubar69 .primary{grid-column:1/-1}
+}
+/* 4 Retseptid */
+html body.os93 .box32 a b{flex:1;min-width:0}
+html body.os93 .bb250.owner>.h:has(>svg){align-items:center}
+html body.os93 .owner>.h:has(>svg) b{flex:1}
+/* 5 Koduleht */
+@media(min-width:761px){html body.os93 .list86 .r86{grid-template-columns:minmax(0,1.6fr) 160px 92px 110px 130px minmax(0,1.4fr)}html body.os93 .list86 .st86{white-space:nowrap}}
+/* 6 Tulemused */
+html body.os93 .tu41 .res95 dt{display:flex;align-items:center;gap:7px}
+html body.os93 .km87 tbody th small{margin-top:-10px;padding-bottom:6px}
+@media(max-width:640px){
+ html body.os93 .tu41 .res95 dt{flex-direction:column;align-items:flex-start;gap:4px;min-height:58px}
+ html body.os93 .km87,html body.os93 .km87 tbody{display:block}
+ html body.os93 .km87 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html body.os93 .km87 tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:6px 0 12px;border-bottom:1px solid #eef2ee}
+ html body.os93 .km87 tbody :is(th,td){padding:0;border:0}
+ html body.os93 .km87 tbody th{grid-column:1/-1}
+ html body.os93 .km87 tbody td{text-align:left}
+ html body.os93 .km87 tbody td[data-s]::after{content:" " attr(data-s);color:#5d6e64}
+ html body.os93 .km87 tbody td:last-child{display:flex;align-items:baseline;gap:8px}
+}

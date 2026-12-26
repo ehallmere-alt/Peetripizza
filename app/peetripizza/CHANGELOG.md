@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.87.0 — 2026-12-27 (Robinsoni OS, pack 26: nothing is confirmed unread)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+1. Fixed: on the phone the button at the bottom of the screen could belong to a closed question in Küsimused (or a closed card in Raske olukord); a tap confirmed an answer nobody had opened. Now only what is open. What waits and what is shown stand under two headings instead of «Kinnitamata» in every row.
+2. Omahind on the phone: photo, name, what is left, the prices of the sizes in one row. At 360 px the page was wider than the screen.
+3. Aasta: icons on the buttons, photos of the pizzas (not on paper). Partnerid: icons on the buttons.
+4. Retseptid: icons on Kinnitused, Grammid and Allergeenid, no logo in every row when the list is of one brand.
+5. Koduleht: the key «✓ = …» only when there are marks; the opening time on one line on the computer.
+6. Tulemused: an icon on each number, a campaign is a row on the phone.
+
 ## 20.85.0 — 2026-12-26 (pack 25: the last three finished pull requests of the second project in one)
 PR #307 (20.70.2, kitchen: dot on the logo, Boonused and Statistika always in the header), #309 (20.77, three pizzas for a company in the QR menu) and #317 (20.76, how two pizzas differ, on the kitchen recipe) on top of 20.83; what each does is in its own part below.
 - «Alusta valmistamist» was cut at both ends on an upright tablet 761–899 px wide; the letters are smaller there. Wider screens as before.

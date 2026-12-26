@@ -29,12 +29,14 @@
   }
  }
 
+ /* v20.87: what is inside a closed <details> still has a box in the browser, but the person has not seen it */
+ const seenBox=n=>n.getClientRects().length>0&&!n.closest('details:not([open])');
  /* 266 */
  const words=c=>{const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT),o=[];while(w.nextNode())if(w.currentNode.parentElement.getClientRects().length)o.push(w.currentNode.data.trim());return o.filter(Boolean).join(', ').replace(/\b([ETKNRLP]) (?=\d)/g,'$1\u00a0');};
  const cards=()=>{
   if(!phone.matches)return;
   main.querySelectorAll('table:not(.tc65)').forEach(t=>{
-   const w=t.parentElement;if(!w||!t.getClientRects().length||t.closest('article,.noprint-sheet'))return;
+   const w=t.parentElement;if(!w||!seenBox(t)||t.closest('article,.noprint-sheet'))return;
    if(w.scrollWidth<=w.clientWidth+2&&t.scrollWidth<=t.clientWidth+2)return;
    if(t.tBodies[0]&&t.tBodies[0].rows[0]&&getComputedStyle(t.tBodies[0].rows[0]).display==='grid')return; // has its own shape for the phone
    const h=t.tHead&&t.tHead.rows[t.tHead.rows.length-1];if(!h)return;
@@ -47,13 +49,13 @@
  /* 265 */
  const bar=el('div','sv65'),go=el('button');go.type='button';bar.append(go);bar.hidden=true;document.body.append(bar);let btn=null;
  go.onclick=()=>{if(btn)btn.click();};
- const submit=f=>{const b=[...f.elements].filter(b=>b.type==='submit'&&!b.disabled&&b.getClientRects().length);
+ const submit=f=>{const b=[...f.elements].filter(b=>b.type==='submit'&&!b.disabled&&seenBox(b));
   return b.find(x=>x.classList.contains('primary'))||b.find(x=>/^(Salvesta|Kinnita|Lisa|Saada)/.test(x.textContent.trim()))||null;};
  const foot=()=>{const n=document.querySelector('.band .tabs');return n&&getComputedStyle(n).position==='fixed'?n.offsetHeight:0;};
  const follow=()=>{
   btn=null;const H=innerHeight,z=foot();
   if(phone.matches)for(const f of main.querySelectorAll('form[method=post]')){
-   const r=f.getBoundingClientRect();if(r.height<H*.9||r.top>H*.55||r.bottom<H*.55)continue;
+   if(!seenBox(f))continue;const r=f.getBoundingClientRect();if(r.height<H*.9||r.top>H*.55||r.bottom<H*.55)continue;
    const b=submit(f);if(!b)continue;const q=b.getBoundingClientRect();if(q.top>H-z-10)btn=b;break;}
   bar.hidden=!btn;document.documentElement.style.setProperty('--n65',(btn?z+82:z?z+12:24)+'px');if(btn){go.textContent=btn.textContent.trim();document.documentElement.style.setProperty('--f65',z+'px');}
  };
