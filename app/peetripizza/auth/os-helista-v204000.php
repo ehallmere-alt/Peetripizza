@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * Peetri Pizza v20.42 — Robinsoni OS, pack 19 (owner 24.12 «Улучшаем … пока не скажу стоп», 25.12 «реально открыта ли точка»).
+ * Peetri Pizza v20.46 — Robinsoni OS, pack 19 (owner 24.12 «Улучшаем … пока не скажу стоп», 25.12 «реально открыта ли точка»).
  *  1 Täna: «Helista ja küsi» lists the pizzerias OS is not sure about, with the reason and the phone. One pizzeria: the same button.
  *  2 Tervis: a problem card shows the problem, the good parts are one line, and the phone.
  * The phone is the one of the kitchen from Seaded, otherwise the public one of the site. Read only, nothing is sent.
