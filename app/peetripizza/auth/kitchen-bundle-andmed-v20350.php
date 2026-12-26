@@ -87,6 +87,10 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
+ ['kitchen-all-d-v20350.css?v=5e6c3dd21645',[
+  '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
+  '<link rel="stylesheet" href="assets/head-v20630.css?v=20.70.2">',
+ ]],
  ['kitchen-all-js-v20350.js?v=56a04c9e118c',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
@@ -133,7 +137,7 @@ return [
   '<script src="assets/kitchen-msg-v1881.js?v=18.81.0" defer></script>',
   '<script src="assets/site-v1884.js?v=20.73.0" defer></script>',
   '<script src="assets/print-wait-v19100.js?v=19.10.0" defer></script>',
-  '<script src="assets/bonus-head-v19240.js?v=19.33.0" defer></script>',
+  '<script src="assets/bonus-head-v19240.js?v=20.70.2" defer></script>',
   '<script src="assets/notify-v1929.js?v=19.31.0" defer></script>',
   '<script src="assets/otsas-v19350.js?v=19.35.0" defer></script>',
   '<script src="assets/otsas-sync-v19360.js?v=19.38.0" defer></script>',

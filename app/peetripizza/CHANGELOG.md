@@ -32,6 +32,13 @@ Owner 26.12 «Добавь или иконки или эскизы а то не 
 - Frantsiis on the phone: rows instead of half-empty tiles; Arved and the tab itself have their own icons.
 - Küsimused: an icon by every question. Seaded: «Raske olukord» and «Kui midagi ei tööta» no longer share one icon.
 - New: `auth/os-margid-v207600.php`, `assets/os-margid-v207600.css`. Test: `tests/api/v207600.py`.
+## 20.70.2 — 2026-12-26 (кухня: точка связи на логотипе, бонусы и статистика всегда в шапке)
+Owner 26.12: «Надо чтоб помещалось и бонусы и статистика. Онлайн … так сохраним место», then «Давай точку на лого».
+- The connection dot moved from the clock to the corner of the logo, Peetri and Pappa alike: green = real orders come in, red = no connection (same rule as 19.64). The old dot is hidden, not removed.
+- Boonused and Statistika stand side by side on every screen from 320 px; the logo is never covered. Before, a phone had only Boonused and below 375 px no logo.
+- 761–799 px: the menu button and the logo stand together again.
+- Köögi juhend and «Kui midagi ei tööta»: «the dot on the logo», three languages.
+- New: `assets/head-v20630.css`; changed `bonus-head-v19240.js`, `dot-v19640.js`. Test: browser «v19.64/v20.63».
 
 ## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
 Owner 26.12: «На кухне в рецептах чтобы были только товары именно этой точки».

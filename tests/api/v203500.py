@@ -23,8 +23,8 @@ files=lambda h:re.findall(r'(?:href|src)="assets/([^"?]+\.(?:css|js))\?',re.sub(
 c,sep,_=req('dashboard.php');S=files(sep)
 check('default: every layer is its own file, as before',c==200 and len(S)>130 and 'kitchen-all-' not in sep,(c,len(S)))
 check('default: no cookie is set','pp_kiire' not in jar)
-c,fast,hd=req('dashboard.php?kiire=1');F=files(fast)
-check('?kiire=1: a few files',c==200 and len(F)<20 and sum('kitchen-all-' in f for f in F)==4,(c,F))
+c,fast,hd=req('dashboard.php?kiire=1');F=files(fast) # 20.63: a fifth glued file, the two layers after the Pappa-only style
+check('?kiire=1: a few files',c==200 and len(F)<20 and sum('kitchen-all-' in f for f in F)==5,(c,F))
 ck=[v for v in hd.get_all('Set-Cookie') or [] if 'pp_kiire' in v]
 check('the device remembers it, for this app only',ck and 'HttpOnly' in ck[0] and 'path=/peetripizza' in ck[0],ck)
 # the glued files hold exactly the layers of the separate page, in the same order
@@ -44,7 +44,7 @@ for f in F:
 p=WEB+'/dashboard.php';old=open(p,encoding='utf-8').read()
 open(p,'w',encoding='utf-8').write(old.replace('assets/otsas-v19350.js?v=19.35.0','assets/otsas-v19350.js?v=99.0.0'))
 c,h,_=req('dashboard.php');G=files(h);open(p,'w',encoding='utf-8').write(old)
-check('a new version of one layer: scripts go out separately, styles stay glued',sorted(spread(G))==sorted(spread(F)) and 'kitchen-all-js' not in h and h.count('kitchen-all-')==3,len(G))
+check('a new version of one layer: scripts go out separately, styles stay glued',sorted(spread(G))==sorted(spread(F)) and 'kitchen-all-js' not in h and h.count('kitchen-all-')==4,len(G))
 b=WEB+'/assets/kitchen-all-b-v20350.css';shutil.move(b,b+'.x');c,h,_=req('dashboard.php');shutil.move(b+'.x',b)
 check('a missing glued file is never asked for','kitchen-all-b-' not in h and sorted(spread(files(h)))==sorted(spread(F)))
 d=WEB+'/auth/kitchen-bundle-andmed-v20350.php';shutil.move(d,d+'.x');c,h,_=req('dashboard.php');shutil.move(d+'.x',d)
