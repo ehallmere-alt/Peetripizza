@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.59.0 — 2026-12-26 (франшиза: карточка партнёра)
+Owner 26.12 picked 253 of «36 идей, пункты 223–258». Only Robinsoni OS → Frantsiis → Frantsiisivõtjad, owner only; kitchen code is not changed, nothing is sent.
+- One franchisee on one screen: his pizzerias with contract, fee, exam and lessons, his invoices as PDF, his workers. «Ootab sind» on top lists only what is open: a missing or ending contract, last month without an invoice, nobody passed the exam, lessons nobody passed, a pizzeria that got a new owner.
+- «OS leidis ise»: buyers on invoices (one register code = one franchisee) and opened pizzerias of Partneri teekond are added with one tap. A pizzeria has one franchisee.
+- Contracts, invoices, exam and lessons are read from their own pages, nothing is copied. Invoices belong to a company by its register code, so those of a former owner stay out. OS does not know whether an invoice is paid and does not say it.
+- New: `auth/os-votjad-v205900.php`, `assets/os-votjad-v205900.css`. Data: `os-votjad-v205900.json`. Test: `tests/api/v205900.py`.
+
 ## 20.58.0 — 2026-12-26 («Сколько ждать», «Открыто до скольки», «Отправить меню другу»)
 Owner 26.12 picked 223, 226 and 227. Kitchen code is not changed; nothing is sent to the Peetri site.
 - Menu behind the QR (`m.php`): a strip on top with «Praegu umbes 20 min» and «Lahti kuni 21:00» (or «Kinni, avame …»), in Estonian, Russian and English.
