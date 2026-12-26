@@ -9,8 +9,9 @@ declare(strict_types=1);
  * Numbers only: no name, phone, IP address, cookie or order. Nothing goes to peetripizza.ee.
  */
 require_once __DIR__.'/os-trykis2-v203900.php'; // v20.39: hours, colouring, table cards
+require_once __DIR__.'/os-trykis3-v204500.php';require_once __DIR__.'/os-hinnad-v204500.php'; // v20.45: seal, door sign, old prices
 const PP203400_FILE='os-kysitlus-v203400.json';
-const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat'];
+const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat','silt'=>'Uksesilt','pitser'=>'Pitser karbile'];
 const PP203400_SLOT=30;   // answers of one pizzeria in 10 minutes and in a day: more is not customers
 const PP203400_DAY=300;
 const PP203400_FACE=[1=>'Halb',2=>'Nii ja naa',3=>'Tavaline',4=>'Hea',5=>'Väga hea'];
@@ -46,16 +47,20 @@ function pp203400_votes(array $ids,string $from): array {
     uasort($o,static fn($a,$b)=>array_sum($b)<=>array_sum($a));return $o;
 }
 function pp203400_avg(array $s): float {$t=0;foreach($s as $i=>$n)$t+=($i+1)*$n;return $t/max(1,array_sum($s));}
+/** One pizzeria: name, number of answers, average and the coloured bar. $small = plain text under it. */
+function pp203400_bar(int $id,array $s,string $small,callable $nameOf,callable $chip): string {
+    $n=array_sum($s);$o='<li><div class="n34">'.$chip($id).'<b>'.pp203400_e($nameOf($id)).'</b><span>'.($n===1?'1 vastus':$n.' vastust').'</span></div><strong>'.number_format(pp203400_avg($s),1,',','').'</strong>'
+        .'<svg viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label="'.pp203400_e(implode(', ',array_map(static fn($i)=>PP203400_FACE[$i+1].' '.$s[$i],[4,3,2,1,0]))).'">';
+    $x=0;foreach([4,3,2,1,0] as $i){$w=100*$s[$i]/$n;if($w>0)$o.='<rect class="v'.($i+1).'" x="'.round($x,2).'" y="0" width="'.round($w,2).'" height="8"/>';$x+=$w;}
+    return $o.'</svg>'.($small!==''?'<small>'.pp203400_e($small).'</small>':'').'</li>';
+}
 /** The report: under the sticker and as a row in Aruanne. '' when nobody has answered and $empty is not asked for. */
 function pp203400_report(array $ids,callable $nameOf,callable $chip,DateTimeImmutable $now,bool $empty): string {
     $R=pp203400_votes($ids,$now->modify('-29 days')->format('Y-m-d'));if(!$R&&!$empty)return '';
     $o='<section class="panel wide ky34 noprint" id="maitse34"><header><h2>'.pp1895_ico('star').'Kuidas maitses</h2><p>Karbi QR-kood, viimased 30 päeva</p></header>';
     if(!$R)return $o.'<p class="empty">Vastuseid pole veel. Need tulevad siia, kui kleebised on karpidel.</p></section>';
     $o.='<ul>';
-    foreach($R as $id=>$s){$n=array_sum($s);$o.='<li><div class="n34">'.$chip($id).'<b>'.pp203400_e($nameOf($id)).'</b><span>'.($n===1?'1 vastus':$n.' vastust').'</span></div><strong>'.number_format(pp203400_avg($s),1,',','').'</strong>'
-        .'<svg viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label="'.pp203400_e(implode(', ',array_map(static fn($i)=>PP203400_FACE[$i+1].' '.$s[$i],[4,3,2,1,0]))).'">';
-        $x=0;foreach([4,3,2,1,0] as $i){$w=100*$s[$i]/$n;if($w>0)$o.='<rect class="v'.($i+1).'" x="'.round($x,2).'" y="0" width="'.round($w,2).'" height="8"/>';$x+=$w;}
-        $o.='</svg><small>Halb või nii ja naa: '.($s[0]+$s[1]).'</small></li>';}
+    foreach($R as $id=>$s)$o.=pp203400_bar($id,$s,'Halb või nii ja naa: '.($s[0]+$s[1]),$nameOf,$chip);
     return $o.'</ul><p class="hint30">5 on väga hea, 1 on halb. Üks inimene võib vastata mitu korda.'.(max(array_map('array_sum',$R))<10?' Alla 10 vastuse põhjal järeldusi veel ära tee.':'').'</p></section>';
 }
 
@@ -123,7 +128,8 @@ function pp203400_fold(array $P,bool $extra,DateTimeZone $tz): string {
     $e='pp203400_e';$K=pp203400_pack(pp203400_lines($P['d'],$P['br'],$extra),4,190,8.5,14);$cut=false;
     if(!$K&&$extra){$K=pp203400_pack(pp203400_lines($P['d'],$P['br'],false),4,190,7.5,14);$cut=true;}
     if(!$K)return '<p class="empty">Menüü ei mahu voldikule.</p>';
-    [$h,$C]=$K;$pic='';foreach(['Pepperoni','Margherita'] as $n)if($pic==='')$pic=pp203000_photo($n,[$P['br']]);
+    [$h,$C]=$K;$pic='';foreach(['Pepperoni','Margherita'] as $n)if($pic===''&&function_exists('pp203700_pizzas')&&($x43=pp203700_pizzas($P['br'])[$n][2]??'')!=='')$pic='../assets/reklaam-v203700/'.$x43.'.webp'; // v20.45: cut out, no white square on the cover
+    foreach(['Pepperoni','Margherita'] as $n)if($pic==='')$pic=pp203000_photo($n,[$P['br']]);
     if($pic==='')foreach($P['d']['pizzas'] as $p)if(($pic=pp203000_photo((string)$p['n'],[$P['br']]))!=='')break;
     $c=static fn(array $x):string=>'<div class="fp34">'.pp203400_col($x,false).'</div>';
     $o=$cut?'<p class="msg bad noprint">Joogid ja muu ei mahtunud voldikule. Siin on ainult pitsad.</p>':'';
@@ -167,8 +173,10 @@ function pp203400_page(array $c): string {
     $extra=($g['lisa']??'1')!=='0';$small=($g['suurus']??'')==='vaike';$now=$c['now']->getTimestamp();
     $q=static fn(array $x):string=>'?'.$e(http_build_query(array_filter(['v'=>'trykised']+$x+['osa'=>$osa,'id'=>$id],static fn($v)=>$v!=='')));
     $o=pp19950_tabs('trykised',(bool)$c['boss']);
-    $o.='<section class="panel wide tr34 noprint"><header><h2>'.pp1895_ico('pizza').'Trükised</h2></header><nav class="seg34" aria-label="Trükis">';
-    foreach(PP203400_OSA as $k=>$n)$o.='<a href="'.$q(['osa'=>$k]).'"'.($k===$osa?' aria-current="page"':'').'>'.$n.'</a>';
+    $o.=pp204500_old_box($c); // v20.45 (125)
+    $o.='<section class="panel wide tr34 noprint" id="tr34" data-osa="'.$osa.'" data-id="'.$id.'" data-lisa="'.($extra?'1':'0').'" data-csrf="'.$e($c['csrf']).'"><header><h2>'.pp1895_ico('pizza').'Trükised</h2></header><nav class="gr43" aria-label="Trükis">';
+    foreach(PP204500_GRUPP as $h=>$G){$o.='<div><b>'.$h.'</b><div class="seg34">';foreach($G as $k)$o.='<a href="'.$q(['osa'=>$k]).'"'.($k===$osa?' aria-current="page"':'').'>'.PP203400_OSA[$k].'</a>';
+        if($h==='Muu')$o.='<a href="?v=kampaaniad&amp;osa=reklaam&amp;tab=stend">Stend ja bänner</a>';$o.='</div></div>';}
     $o.='</nav>';
     if($id<1)return $o.'<p class="empty">Pitseeriaid pole.</p></section>';
     if($osa!=='boonus'&&$osa!=='varvi'&&count($ids)>1){
@@ -196,10 +204,14 @@ function pp203400_page(array $c): string {
         $e9=$small;$br9=($g['brand']??'')==='pappa'?'pappa':'peetri';$o.='<nav class="seg34 two34" aria-label="Leht"><a href="'.$q(['brand'=>$br9]).'"'.($e9?'':' aria-current="true"').'>Värvi ja loe</a><a href="'.$q(['suurus'=>'vaike','brand'=>$br9]).'"'.($e9?' aria-current="true"':'').'>Oma pitsa</a></nav>'
             .'<nav class="seg34 two34" aria-label="Bränd"><a href="'.$q(['suurus'=>$e9?'vaike':'']).'"'.($br9==='pappa'?'':' aria-current="true"').'>Peetri Pizza</a><a href="'.$q(['suurus'=>$e9?'vaike':'','brand'=>'pappa']).'"'.($br9==='pappa'?' aria-current="true"':'').'>Pappa Pizza</a></nav>';
         $sheet=pp203900_colour($e9,$br9);$tip='Must-valge printer sobib. Vastused on lehe all tagurpidi.';
+    }elseif($osa==='pitser'){ // v20.45 (128)
+        $sheet=pp204500_seal($id);$tip='Kleebisepaber 70 × 37 mm, 24 tükki lehel. Pane kleebis üle karbi serva, pool kaanele ja pool küljele.';
+    }elseif($osa==='silt'){ // v20.45 (132)
+        $o.=pp204500_sign_form($id,$g);$sheet=pp204500_sign($id,$g);$tip='Kui jätad kellaaja tühjaks, jääb lehele joon ja aja saab kirjutada markeriga. Kodulehel ja köögis ei muutu midagi.';
     }else{
         $sheet=pp203400_labels($id);$tip='Kleebisepaber 70 × 37 mm, 24 tükki lehel. Igal pitseerial on oma kood.';
     }
-    $o.='<p class="hint30">'.$tip.' Prindi 100% suuruses, ilma veeristeta.</p>'.($ready?'<button type="button" class="btn30" data-pp1869-print>Prindi või salvesta PDF</button>':'').'</section>';
+    $o.='<p class="hint30">'.$tip.' Prindi 100% suuruses, ilma veeristeta.</p>'.($ready?'<button type="button" class="btn30" data-pp1869-print>Prindi või salvesta PDF</button><button type="button" class="sec34 tk43b" id="tk43">Fail trükikojale</button><p class="hint30" id="ts43" role="status">Trükikoja fail on PDF, 3 mm varu ja lõikemärkidega.</p>':'').'</section>';
     if($osa==='kleebis')$o.=pp203400_report($ids,$c['nameOf'],$c['brandChip'],$c['now'],true);
     return $o.'<div class="pv34 '.$osa.'34">'.$sheet.'</div>';
 }

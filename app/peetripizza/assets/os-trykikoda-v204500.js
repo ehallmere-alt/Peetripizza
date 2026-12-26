@@ -1,0 +1,71 @@
+/* Peetri Pizza v20.45 (127) — a file for a print shop: a PDF with 3 mm of extra picture on every side, crop marks, TrimBox and BleedBox.
+   window.PPTrykk = {pdf, jpg, save}: also used by Reklaam (poster, stand, banner). On ?v=trykised the button «Fail trükikojale» turns the sheets
+   of the page into pictures of 300 dots an inch (labels 600) and puts them into the PDF. Made in this browser, nothing is sent.
+   (125): when a menu is printed or saved, OS is told so, and remembers the prices of that day. */
+(()=>{'use strict';
+ const BLEED=3,SLUG=10,PT=72/25.4,F=n=>(Math.round(n*1000)/1000).toString();
+ const save=(blob,file)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);};
+ const jpg=(cv,q)=>new Promise((ok,no)=>cv.toBlob(b=>b?b.arrayBuffer().then(x=>ok(new Uint8Array(x)),no):no(new Error('blob')),'image/jpeg',q||0.93));
+ /** pages: {jpg, w, h: pixels, mm: [width, height] after cutting, mirror}. mirror = the picture has no extra edge: its own edge is turned over; else it already covers the extra 3 mm. */
+ async function pdf(pages){
+  const enc=s=>Uint8Array.from(s,c=>c.charCodeAt(0)),P=[],at=[];let n=0;
+  const put=x=>{const u=typeof x==='string'?enc(x):x;P.push(u);n+=u.length;},obj=(i,s)=>{at[i]=n;put(i+' 0 obj\n'+s+'\nendobj\n');};
+  put('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']/Count '+pages.length+'>>');
+  pages.forEach((p,i)=>{
+   const [w,h]=p.mm.map(x=>x*PT),s=SLUG*PT,b=BLEED*PT,k=3+i*3,box=[s-b,s-b,w+2*b,h+2*b].map(F).join(' ');let c='q '+box+' re W n\n';
+   if(p.mirror)for(const x of [-1,0,1])for(const y of [-1,0,1])c+='q '+F(x?-w:w)+' 0 0 '+F(y?-h:h)+' '+F(s+(x<0?0:x>0?2*w:0))+' '+F(s+(y<0?0:y>0?2*h:0))+' cm /I Do Q\n';
+   else c+='q '+F(w+2*b)+' 0 0 '+F(h+2*b)+' '+F(s-b)+' '+F(s-b)+' cm /I Do Q\n';
+   c+='Q\n0 0 0 1 K 0.25 w\n';const a=PT*1,e=s-b-PT*0.5; // marks stand outside the extra edge
+   for(const x of [s,s+w])c+=F(x)+' '+F(a)+' m '+F(x)+' '+F(e)+' l S '+F(x)+' '+F(2*s+h-a)+' m '+F(x)+' '+F(2*s+h-e)+' l S\n';
+   for(const y of [s,s+h])c+=F(a)+' '+F(y)+' m '+F(e)+' '+F(y)+' l S '+F(2*s+w-a)+' '+F(y)+' m '+F(2*s+w-e)+' '+F(y)+' l S\n';
+   obj(k,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+F(w+2*s)+' '+F(h+2*s)+']/BleedBox['+[s-b,s-b,s+w+b,s+h+b].map(F).join(' ')+']/TrimBox['+[s,s,s+w,s+h].map(F).join(' ')+']/Resources<</XObject<</I '+(k+2)+' 0 R>>>>/Contents '+(k+1)+' 0 R>>');
+   obj(k+1,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');
+   at[k+2]=n;put((k+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.jpg.length+'>>\nstream\n');put(p.jpg);put('\nendstream\nendobj\n');
+  });
+  const x=n,m=at.length;put('xref\n0 '+m+'\n0000000000 65535 f \n'+at.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+m+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');
+  return new Blob(P,{type:'application/pdf'});
+ }
+ window.PPTrykk={pdf,jpg,save};
+
+ /* ---------- ?v=trykised ---------- */
+ const box=document.getElementById('tr34'),btn=document.getElementById('tk43'),say=document.getElementById('ts43');if(!box)return;
+ let told=false;const tell=()=>{if(told||!['menuu','voldik'].includes(box.dataset.osa))return;told=true;fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:box.dataset.osa,id:box.dataset.id,lisa:box.dataset.lisa})}).catch(()=>{told=false;});};
+ window.addEventListener('beforeprint',tell);
+ const kind=document.getElementById('silt43');if(kind)kind.addEventListener('change',()=>{document.getElementById('pv43').hidden=kind.value!=='suletud';});
+ if(!btn)return;
+ const url=async u=>{const b=await (await fetch(u,{credentials:'same-origin'})).blob();return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});};
+ /** Rules of the page that touch the sheet, and its font, as text. */
+ async function css(art){
+  const o=[],font=getComputedStyle(art).fontFamily;
+  const walk=async(L,base)=>{for(const r of L){
+   if(r instanceof CSSStyleRule){let hit=true;const s=r.selectorText.replace(/::?(before|after|first-line|marker|placeholder|selection|backdrop|-webkit-[\w-]+|-moz-[\w-]+)/g,'');try{hit=[...art.querySelectorAll(s)].length>0||art.matches(s);}catch(_){hit=/(^|,)\s*$/.test(s);}if(hit)o.push(r.cssText);}
+   else if(r instanceof CSSMediaRule){if(!/print/.test(r.conditionText)&&matchMedia(r.conditionText).matches)await walk(r.cssRules,base);}
+   else if(r instanceof CSSFontFaceRule&&font.includes(r.style.getPropertyValue('font-family').replace(/["']/g,''))){const m=/url\((["']?)([^"')]+)\1\)/.exec(r.cssText);if(m){const u=new URL(m[2],base).href;o.push(r.cssText.replace(m[0],'url('+await url(u)+')'));}}
+  }};
+  for(const s of document.styleSheets){let L=null;try{L=s.cssRules;}catch(_){}if(L)await walk(L,s.href||location.href);}
+  return o.join('\n')+'\n.tk43 :is(.sm34,.lb34,.lk39){outline:0!important;border-color:transparent!important}';
+ }
+ /** One sheet, or one card of it, as a picture with 3 mm more on every side. */
+ async function shot(art,unit,mm,dpi,style,A){
+  const all=[...art.querySelectorAll('*')],at=unit===art?-1:all.indexOf(unit),c=art.cloneNode(true),list=[...c.querySelectorAll('*')],u=at<0?c:list[at],ra=art.getBoundingClientRect(),ru=unit.getBoundingClientRect(),k=A[0]/ra.width;
+  if(at>=0)[...u.parentElement.children].forEach(x=>{if(x!==u)x.style.visibility='hidden';});u.classList.add('u43');
+  for(const i of c.querySelectorAll('img'))i.setAttribute('src',await url(i.src));for(const i of c.querySelectorAll('image'))i.setAttribute('href',await url(new URL(i.getAttribute('href'),location.href).href));
+  const px=96/25.4,W=mm[0]+2*BLEED,H=mm[1]+2*BLEED,x=(ru.left-ra.left)*k,y=(ru.top-ra.top)*k,S=getComputedStyle(art),X='http://www.w3.org/1999/xhtml';
+  c.style.cssText='position:absolute;max-width:none;aspect-ratio:auto;box-shadow:none;overflow:visible;margin:0;width:'+A[0]*px+'px;height:'+A[1]*px+'px;left:'+(BLEED-x)*px+'px;top:'+(BLEED-y)*px+'px';
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,"'"),html='<html xmlns="'+X+'"><style>'+esc(style)+'</style><body class="os93 tk43" style="position:relative;margin:0;background:#fff;width:'+W*px+'px;height:'+H*px+'px;overflow:hidden;font-family:'+esc(S.fontFamily)+';line-height:'+S.lineHeight+';color:'+S.color+'">'+new XMLSerializer().serializeToString(c)+'</body></html>'; // text, not elements: the page allows no inline style
+  const pw=Math.round(W/25.4*dpi),ph=Math.round(H/25.4*dpi),svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+pw+'" height="'+ph+'" viewBox="0 0 '+W*px+' '+H*px+'"><foreignObject x="0" y="0" width="'+W*px+'" height="'+H*px+'">'+html+'</foreignObject></svg>';
+  const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('svg'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});try{await im.decode();}catch(_){}
+  const cv=document.createElement('canvas');cv.width=pw;cv.height=ph;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,pw,ph);g.drawImage(im,0,0,pw,ph);
+  const p={jpg:await jpg(cv),w:pw,h:ph,mm};cv.width=cv.height=1;return p;
+ }
+ const CARD=[['.sm34',[105,148.5]],['.lk39',[105,148.5]],['.lb34',[70,37]],['.pt43',[70,37]]];
+ btn.addEventListener('click',async()=>{
+  btn.disabled=true;say.textContent='Teen faili…';
+  try{
+   const L=[];for(const art of document.querySelectorAll('.pv34 .sh34')){const wide=art.matches('.fo34,.si43'),A=wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s));const style=await css(art);L.push(one?await shot(art,art.querySelector(one[0]),one[1],one[1][0]<100?600:300,style,A):await shot(art,art,A,300,style,A));}
+   if(!L.length)throw new Error('tühi');const nm=box.dataset.osa+(['boonus','varvi'].includes(box.dataset.osa)?'':'-'+box.dataset.id)+'-trykikoda.pdf';
+   save(await pdf(L),nm);tell();const m=L[0].mm;say.textContent='Fail on allalaadimistes: '+String(m[0]).replace('.',',')+' × '+String(m[1]).replace('.',',')+' mm'+(L.length>1?', '+L.length+' lehte':'')+', 3 mm varu ja lõikemärgid.';
+  }catch(e){say.textContent='Selles brauseris ei õnnestunud. Ava leht arvutis Chrome’is.';}
+  btn.disabled=false;
+ });
+})();

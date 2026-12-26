@@ -149,7 +149,8 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
 /** Everything tv.js needs. $l = parts of a programme. The times are checked on the screen, by our clock. */
 function pp203800_feed(array $l,int $id,string $code,DateTimeImmutable $now,array $kv=[],bool $all=false): array {
     $P=pp203800_menu($id,$now->getTimestamp());$M=pp203800_read()['m'];$S=[];$ads=function_exists('pp203700_items')?pp203700_items():[];$today=$now->format('Y-m-d');
-    $ad=static fn(array $r):array=>json_decode(str_replace('..\/assets\/','assets\/',(string)json_encode(pp203700_data($r))),true);
+    $ad=static function(array $r) use($code):array{$x=json_decode(str_replace('..\/assets\/','assets\/',(string)json_encode(pp203700_data($r))),true);
+        if(($x['foto']??'')!=='')$x['foto']='tv.php?c='.$code.'&f='.$r['foto'];return $x;}; // v20.45 (126): the owner's photo by the code of the screen
     foreach($l as $it){
         if(($it['to']??'')!==''&&$it['to']<$today)continue;
         $w=['s'=>max(4,(int)$it['s']),'a'=>(string)$it['a'],'b'=>(string)$it['b'],'d'=>(string)$it['d'],'to'=>(string)$it['to']];
@@ -214,6 +215,8 @@ function pp203800_post(array $p,array $scope): string {
             case 'add':$t=(string)($p['t']??'');if(!isset($j['k'][$k],PP203800_T[$t])||count($L)>=40){$err='fail';return null;}$x='';
                 if($t==='tekst'){$x=implode("\n",[pp1881m_text((string)($p['x1']??''),60),pp1881m_text((string)($p['x2']??''),140),pp1881m_text((string)($p['x3']??''),20)]);if(str_starts_with($x,"\n")){$err='text';return null;}}
                 if($t==='reklaam'){$x=(string)($p['x']??'');if(!function_exists('pp203700_items')||!isset(pp203700_items()[$x])){$err='fail';return null;}}
+                if($t==='fail'&&pp204500_f_ok($p['f']??'')){$x=pp203800_new(6);if(!isset(pp204500_fotod()[$p['f']])||count($j['m'])>=80||(!is_dir(pp203800_dir())&&!@mkdir(pp203800_dir(),0700,true))||!@copy(pp204500_f_path($p['f']),pp203800_dir().'/'.$x.'.jpg')){$err='fail';return null;} // v20.45 (126): a copy, so the folder can be cleaned
+                    @chmod(pp203800_dir().'/'.$x.'.jpg',0600);$f43=pp204500_fotod()[$p['f']];$j['m'][$x]=['n'=>$f43['n'],'x'=>'jpg','b'=>$f43['b'],'at'=>time()];$p['x']=$x;}
                 if($t==='fail'){$x=(string)($p['x']??'');if(!isset($j['m'][$x])){$err='fail';return null;}}
                 $j['k'][$k]['l'][]=pp203800_item($t,$x);return $j;
             case 'up':case 'down':$b=$at===null?null:$at+($w==='up'?-1:1);if($b===null||!isset($L[$b]))return null;[$L[$at],$L[$b]]=[$L[$b],$L[$at]];$j['k'][$k]['l']=$L;$to='#o'.$i;return $j;
@@ -292,6 +295,7 @@ function pp203800_page(array $c): string {
     foreach(['hitid','pitsad','kombod','lisad','boonus'] as $t)$o.='<form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="k" value="'.$k.'"><button type="submit" name="t" value="'.$t.'"><b>'.PP203800_T[$t][0].'</b><small>'.PP203800_T[$t][1].'</small></button></form>';
     $o.='</div><form class="up38" data-ek38="'.$k.'" data-csrf="'.$e($c['csrf']).'"><label class="btn30">Laadi pilt või video<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime"></label><p role="status" aria-live="polite">Pilt või MP4-video, kuni '.(PP203800_VID>>20).' MB. Heli ei mängi.</p><progress max="100" value="0" hidden></progress></form>';
     $o.='<details class="tx38"><summary>+ Oma tekst</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="tekst"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Suur tekst<input name="x1" maxlength="60" required placeholder="Näiteks: Lõuna E–R"></label><label class="w38">Väike tekst<input name="x2" maxlength="140"></label><label>Hind<input name="x3" maxlength="20"></label><button type="submit" class="btn30">Lisa</button></form></details>';
+    if($boss&&($f43=pp204500_f_options())!=='')$o.='<details class="tx38"><summary>+ Foto minu kaustast</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="fail"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Foto<select name="f">'.$f43.'</select></label><button type="submit" class="btn30">Lisa</button></form></details>'; // v20.45 (126)
     if($ads){$al=[];foreach($ads as $x=>$r)$al[$x]=($r['o']['t']??'')?:implode(', ',(array)($r['o']['p']??[]));$o.='<details class="tx38"><summary>+ Reklaam</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="reklaam"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Reklaam<select name="x">'.$opt($al,'').'</select></label><button type="submit" class="btn30">Lisa</button></form></details>';}
     $o.=pp204200_box($k,$kv,$hid,pp204200_campaigns($pid,$now)); // v20.44
     $row=($kv['g']??'')!==''?array_filter($K,static fn($x)=>($x['g']??'')===$kv['g']):[$k=>$kv]; // screens side by side: the whole row in the preview
