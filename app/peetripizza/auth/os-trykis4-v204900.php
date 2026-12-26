@@ -65,7 +65,7 @@ function pp204900_thanks_sheet(int $id,array $P,array $a,DateTimeImmutable $now)
     return '<article class="sh34 th49 '.$P['br'].'34"><div class="ta49">'.pp204500_logo($P['br']).($top!==''?'<h3>'.$top.'</h3>':'').'<h2>Aitäh!</h2><p>'.$N[1].'</p><strong'.(mb_strlen($N[0],'UTF-8')>8?' class="l49"':'').'>'.$N[0].'</strong><p>'.$N[2].'</p><small>'.$e($P['name']).'</small>'.($pic!==''?'<img class="pz49" src="../assets/reklaam-v203700/'.$e($pic).'.webp" alt="">':'').'</div></article>';
 }
 function pp204900_thanks_form(int $id,array $a): string {
-    $o='<form method="get" class="sf43"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="aitah"><input type="hidden" name="id" value="'.$id.'"><label>Puhul<select name="puhul" id="puhul49">';
+    $o='<form method="get" action="#valik64" class="sf43"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="aitah"><input type="hidden" name="id" value="'.$id.'"><label>Puhul<select name="puhul" id="puhul49">';
     foreach([''=>'Lihtsalt aitäh','aasta'=>'Uus aasta','synna'=>'Pitseeria sünnipäev'] as $k=>$n)$o.='<option value="'.$k.'"'.($k===$a['p']?' selected':'').'>'.$n.'</option>';
     $o.='</select></label><label id="pv49"'.($a['p']==='synna'?'':' hidden').'>Saab aastaseks<input name="saab" inputmode="numeric" maxlength="2" value="'.($a['v']?:'').'"></label><label>Aeg<select name="aeg">';
     foreach($a['Y'] as $y)$o.='<option value="'.$y.'"'.($y===$a['y']?' selected':'').'>'.$y.'</option>';

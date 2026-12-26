@@ -1,0 +1,33 @@
+/* Peetri Pizza v20.64 — Robinsoni OS, pack 19: call a pizzeria, Tervis = the problem, small things. */
+html body.os93.org67 .tel40{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:44px;box-sizing:border-box;padding:0 15px;border-radius:12px;background:#17643f;color:#fff;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+html body.os93.org67 .tel40 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+html body.os93.org67 .tel40:focus-visible{outline:3px solid #c9a45c;outline-offset:2px}
+html body.os93.org67 .kh22>.tel40{margin:12px 0 0;background:#fff;color:#17643f}
+html body.os93.org67.v-tervis .tv44p .ok40{margin:8px 0 0;font-size:14px;color:#56655c}
+html body.os93.org67 .seg86 input:checked+span,html body.os93.org67 .mn450-seg a[aria-current="page"]{background:#17643f;color:#fff}
+html body.os93.org67 main details.fd10:not([open])>summary{margin-bottom:0}
+html body.os93.org67 .none40{margin:0;font-size:15px;color:#33443a}
+html body.os93.org67.v-tervis .tv44p h2>.tel40{margin:-2px 0 -2px auto;overflow:visible;color:#fff}
+html body.os93.org67.v-tervis .tv44p.warn h2{min-height:44px}
+@media(max-width:480px){html body.os93 .seg86{display:flex;flex-wrap:nowrap}html body.os93 .seg86 label{flex:1 1 auto}html body.os93 .seg86 span{padding:10px 6px;text-align:center}}
+@media(max-width:400px){html body.os93.org67 details#tainas81>summary{flex-wrap:nowrap;gap:8px}html body.os93.org67 details#tainas81>summary h2{font-size:16px!important;min-width:0}}
+/* Täna: the phone in the row, above the link that covers the row */
+html body.os93.org67.v-punktid .points .nm>.ic40{position:relative;z-index:2;width:44px;padding:0;margin:0 0 0 auto;border-radius:50%;background:#e3f1e8;color:#17643f}
+/* Koduleht: the words stand in the middle of the button; Tervis: the logo above the dots */
+html body.os93.org67 .seg86 label>span{display:flex;align-items:center;justify-content:center;height:100%;min-height:44px;box-sizing:border-box}
+/* Trükised: a small picture of every sheet */
+html body.os93 .pk64{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:14px}
+html body.os93 .pk64>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:8px}
+html body.os93 .pk64>.n1{grid-column:span 1}html body.os93 .pk64>.n1+.n2{grid-column:span 2}
+html body.os93 .pk64>div>b{grid-column:1/-1;font-size:14px;font-weight:700;color:#56655c}
+html body.os93 .pk64 a{display:flex;flex-direction:column;min-width:0;border-radius:14px;border:2px solid transparent;background:#eef3ef;color:#26382d;font-size:14px;font-weight:600;line-height:1.25;text-align:center;text-decoration:none;overflow:hidden}
+html body.os93 .pk64 a>i{display:flex;align-items:center;justify-content:center;height:112px;padding:10px 8px 0;box-sizing:border-box}
+html body.os93 .pk64 a>i>img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;box-shadow:0 1px 4px #0f3d2a33}
+html body.os93 .pk64 a>i>svg{width:46px;height:46px;fill:none;stroke:#56655c;stroke-width:1.5;stroke-linejoin:round}
+html body.os93 .pk64 a>span{display:flex;align-items:center;justify-content:center;flex:1;min-height:44px;padding:4px 5px;overflow-wrap:break-word;hyphens:manual}
+html body.os93 .pk64 a[aria-current]{border-color:#17643f;background:#fff;color:#17643f;font-weight:700}
+html body.os93 .pk64 a:focus-visible{outline:3px solid #c9a45c;outline-offset:1px}
+html body.os93 .tr34>h3.on64{margin:20px 0 0;padding-top:16px;border-top:1px solid #e4ebe6;font-size:18px;scroll-margin-top:90px}
+@media(min-width:900px){html body.os93 .pk64{display:flex;flex-wrap:wrap;gap:18px 26px}html body.os93 .pk64>div{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:112px}html body.os93 .pk64>div>b{grid-column:1;white-space:nowrap}html body.os93 .pk64>div>a{grid-row:2}}
+html body.os93 .n53>.im64{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:52px}
+html body.os93 .n53>.im64 img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:2px;box-shadow:0 1px 3px #0f3d2a33}

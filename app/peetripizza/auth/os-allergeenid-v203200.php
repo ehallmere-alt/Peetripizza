@@ -56,7 +56,7 @@ function pp203200_al_page(array $all,string $b,string $csrf,string $ok): string 
     $e='pp203000_e';$names=static fn(array $k):string=>mb_strtolower(implode(', ',array_map(static fn($x)=>PP203000_AL[$x][0],$k)),'UTF-8');
     $list=pp20500_sort(pp19251_for_brands($all,[$b]),$b);
     $o='<p class="st19-backlink">'.pp19980_back('?v=retseptid&b='.$b,'Retseptid').'</p>'.pp203200_nav('allergeenid',$all,$b);
-    if(!$list)return $o.'<section class="panel wide"><p class="empty">Retsepte veel pole.</p></section>';
+    if(!$list)return $o.'<section class="panel wide"><p class="none40">Selle brändi retsepte veel pole. Lisa pitsa lehel Retseptid.</p></section>';
     $left=pp203200_al_left($list);
     $o.='<section class="panel wide al32"><header><h2>'.PP203200_ICO.'Allergeenid</h2></header><p class="kes32">'.($left?$left.' / '.count($list).' kinnitamata':'Kõik kinnitatud').'</p>';
     if($ok!=='')$o.=$ok==='1'?'<div class="msg ok" role="status">Salvestatud.</div>':'<div class="msg bad" role="alert">Ei salvestunud. Proovi uuesti.</div>';
