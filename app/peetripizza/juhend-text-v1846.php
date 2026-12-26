@@ -55,7 +55,7 @@ return [
  'h_menu'=>'Menüü ☰',
  'menu'=>[
   ['Tooted','Kui midagi on otsas: puuduta toodet <b>kaks korda</b> → OTSAS. Tagasi: puuduta uuesti. Võib minna ka kodulehele.'],
-  ['Retseptid','Kõik pitsad piltidega: koostis grammides, ahi ja sammud. Kiiremini: puuduta <b>pitsa nime</b> tellimuse kaardil, siis on kohe selle suuruse grammid. Avaneb siis, kui omanik on grammid lisanud.'],
+  ['Retseptid','Sinu pitseeria pitsad piltidega: koostis grammides, ahi ja sammud. Kiiremini: puuduta <b>pitsa nime</b> tellimuse kaardil, siis on kohe selle suuruse grammid. Avaneb siis, kui omanik on grammid lisanud.'],
   ['Statistika','Päeva tellimused ja ajad. Õhtul: <b>Prindi päeva kokkuvõte</b>.'],
   ['Taigna tellimine','Ainult <b>E, K, R</b>. Vali kogused → <b>Salvesta tellimus</b> → küsimusele „Saada Peetri Pizzale?” vasta <b>OK</b>. Tellitud on alles siis, kui näed <b>✓ Saadetud</b>. Jahutatud tainas kuni <b>15:05</b>. Ajaloos on päris tellimused päevade kaupa.'],
   ['Boonused QR','Kaamera avaneb ise, näita kliendi QR. <b>+ Lisa lõigud</b>: kontrolli tšekki, vajuta rohelist nuppu, siis <b>Kinnita</b>. 10 lõiku = tasuta suur õhuke pitsa: <b>Kasuta pitsasid</b>.'],
@@ -129,7 +129,7 @@ return [
  'h_menu'=>'Меню ☰',
  'menu'=>[
   ['Tooted','Если что-то кончилось: нажми на продукт <b>два раза</b> → OTSAS. Вернуть: нажми ещё раз. Может уйти и на сайт.'],
-  ['Retseptid','Все пиццы картинками: состав в граммах, печь и шаги. Быстрее: нажми на <b>название пиццы</b> на карточке заказа, сразу видны граммы для этого размера. Откроется, когда владелец внёс граммы.'],
+  ['Retseptid','Пиццы твоей точки картинками: состав в граммах, печь и шаги. Быстрее: нажми на <b>название пиццы</b> на карточке заказа, сразу видны граммы для этого размера. Откроется, когда владелец внёс граммы.'],
   ['Statistika','Заказы и время за день. Вечером: <b>Prindi päeva kokkuvõte</b> (итог дня).'],
   ['Taigna tellimine','Тесто только <b>пн, ср, пт</b>. Выбери количество → <b>Salvesta tellimus</b> → на вопрос «Saada Peetri Pizzale?» нажми <b>OK</b>. Заказано, только когда видишь <b>✓ Saadetud</b>. Охлаждённое до <b>15:05</b>. В истории настоящие заказы по дням.'],
   ['Boonused QR','Камера открывается сама, покажи QR клиента. <b>+ Lisa lõigud</b>: проверь чек, нажми зелёную кнопку, потом <b>Kinnita</b>. 10 кусков = бесплатная большая тонкая пицца: <b>Kasuta pitsasid</b>.'],
@@ -203,7 +203,7 @@ return [
  'h_menu'=>'Menu ☰',
  'menu'=>[
   ['Tooted','Something ran out: tap the product <b>twice</b> → OTSAS. Back: tap again. Can also go to the website.'],
-  ['Retseptid','All pizzas with pictures: grams, oven and steps. Faster: tap the <b>name of the pizza</b> on the order card to see the grams for that size. Opens once the owner has written the grams.'],
+  ['Retseptid','The pizzas of your pizzeria with pictures: grams, oven and steps. Faster: tap the <b>name of the pizza</b> on the order card to see the grams for that size. Opens once the owner has written the grams.'],
   ['Statistika','Orders and times of the day. In the evening: <b>Prindi päeva kokkuvõte</b> (day summary).'],
   ['Taigna tellimine','Dough only <b>Mon, Wed, Fri</b>. Pick amounts → <b>Salvesta tellimus</b> → answer <b>OK</b> to “Saada Peetri Pizzale?”. It is ordered only when you see <b>✓ Saadetud</b>. Chilled dough until <b>15:05</b>. The history shows the real orders by day.'],
   ['Boonused QR','The camera opens by itself, show the customer QR. <b>+ Lisa lõigud</b>: check the receipt, tap the green button, then <b>Kinnita</b>. 10 slices = a free large thin pizza: <b>Kasuta pitsasid</b>.'],

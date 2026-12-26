@@ -1,0 +1,17 @@
+/* Peetri Pizza v20.61 (238) — raske.php on top of the «Kui midagi ei tööta» look: numbered steps, big enough to read from the wall, one A4 page. */
+.ra61 .step .body{flex:1}
+.ra61 .step ol{margin:10px 0 0;padding:0 0 0 24px;font-size:17px;line-height:1.45}
+.ra61 .step li::marker{color:var(--pp-green);font-weight:800}
+.ra61 .step:last-child{grid-column:auto}
+.ra61 .step:last-child:nth-child(odd){grid-column:1/-1}
+.ra61 h2 em{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;background:#fff0bf;color:#6b4d00;font-size:13px;font-style:normal;font-weight:700;vertical-align:middle}
+@media(max-width:480px){header img.pp19480-logo{display:none}}
+@media(max-width:760px){.ra61 .step{padding:16px 14px;gap:12px}}
+@media print{
+ .steps.ra61{gap:10px}
+ .ra61 .step{padding:14px}
+ html body>main .ra61 .step h2{font-size:20px}
+ .ra61 .step ol{margin-top:6px;padding-left:20px;font-size:16.5px;line-height:1.38}
+ .ra61 .step li+li{margin-top:4px}
+ .ra61 h2 em{border:1px solid #6b4d00}
+}

@@ -199,7 +199,7 @@ function pp204100_results(array $c): string {
 function pp204100_page(array $c,string $osa): string {
     if(!in_array($osa,['kuupitsa','uuspitsa','tulemused'],true)||($osa==='uuspitsa'&&!$c['boss']))return '';
     $c['ids']=array_map('intval',$c['ids']);$m=(string)(is_string($c['get']['ok41']??null)?$c['get']['ok41']:'');
-    $o=$osa==='tulemused'?'':'<p class="st19-backlink">'.pp19980_back('?v=kampaaniad','Kampaaniad').'</p>';
+    $o='<p class="st19-backlink">'.pp19980_back('?v=kampaaniad','Kampaaniad').'</p>';
     if(isset(PP204100_OK[$m]))$o.='<p class="msg86'.(in_array($m,['viga','olemas'],true)?'':' ok').'" role="status">'.PP204100_OK[$m].'</p>';
     return $o.($osa==='tulemused'?pp204100_results($c):($osa==='kuupitsa'?pp204100_kuupitsa($c):pp204100_uuspitsa($c,(string)(is_string($c['get']['u']??null)?$c['get']['u']:''))));
 }
@@ -207,10 +207,10 @@ function pp204100_page(array $c,string $osa): string {
 function pp204100_entry(array $c): string {
     $e='pp19950_e';$n=pp204100_now($c);[$m]=pp204100_month($n);$J=pp1881m_read(PP204100_FILE);$K=pp19950_visible($c['ids'],(bool)$c['boss']);$now=[];$plan=false;
     foreach((array)($J['m']??[]) as $k=>$r)if(is_array($r)&&isset($K[$k])){if($r['m']===$m)$plan=true;if(pp19950_state($K[$k],$n->format('Y-m-d'))==='kaib')$now[]=(string)$r['n'];}
-    if(!$c['boss']&&!$now)return '';
     $a=$now?'Praegu: '.implode(', ',$now):($plan?'Järgmine on valitud':'OS soovitab müügi järgi, üks vajutus teeb kõik valmis');
-    $o='<section class="panel wide k95 en41"><ul class="ls95 av95"><li><a href="?v=kampaaniad&amp;osa=kuupitsa"><span class="n95"><b>Kuu pitsa</b><small>'.$e($a).'</small></span><strong aria-hidden="true">›</strong></a></li>';
+    $o='<section class="panel wide k95 en41"><ul class="ls95 av95">';
+    if($c['boss']||$now)$o.='<li><a class="i70" href="?v=kampaaniad&amp;osa=kuupitsa">'.pp207000_ico('kampaaniad&osa=kuupitsa').'<span class="n95"><b>Kuu pitsa</b><small>'.$e($a).'</small></span><strong aria-hidden="true">›</strong></a></li>';
     if($c['boss']){$u=0;foreach((array)($J['u']??[]) as $r)if(is_array($r)&&($r['dec']??'')==='')$u++;
-        $o.='<li><a href="?v=kampaaniad&amp;osa=uuspitsa"><span class="n95"><b>Uus pitsa</b><small>'.($u?$u.($u===1?' pitsa':' pitsat').' käsil':'Sammud alguseni, 4 nädala pärast jätta või lõpetada').'</small></span><strong aria-hidden="true">›</strong></a></li>';}
-    return $o.'</ul></section>';
+        $o.='<li><a class="i70" href="?v=kampaaniad&amp;osa=uuspitsa">'.pp207000_ico('kampaaniad&osa=uuspitsa').'<span class="n95"><b>Uus pitsa</b><small>'.($u?$u.($u===1?' pitsa':' pitsat').' käsil':'Sammud alguseni, 4 nädala pärast jätta või lõpetada').'</small></span><strong aria-hidden="true">›</strong></a></li>';}
+    return $o.'<li><a class="i70" href="?v=kampaaniad&amp;osa=tulemused">'.pp207000_ico('kampaaniad&osa=tulemused').'<span class="n95"><b>Tulemused</b><small>Milline reklaam töötas</small></span><strong aria-hidden="true">›</strong></a></li></ul></section>'; // v20.60: was a tab
 }

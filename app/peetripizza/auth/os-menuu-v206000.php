@@ -1,0 +1,92 @@
+<?php
+/* Peetri Pizza v20.60 — Robinsoni OS: one map of the menu (owner 26.12 «надо подумать как организовать меню, а то они в разных местах»).
+   Five tabs for everybody: Täna · Aruanne · Menüü · Reklaam · Pitseeriad. Seaded opens from the header (the owner only).
+   Every page has one place: a new page gets one line in pp206000_map(), then the lit tab, the sub-tabs and «Kõik lehed»
+   (?v=veel) know about it. Only links, nothing is stored. */
+
+/** group => [tab name, [sub-tab => [name, href, pages]]]; a page = [address, name, 1 = the owner only].
+ *  A page address is «view» or «view&osa=…»; the sub-tab with no name is a group without a strip. */
+function pp206000_map(): array {
+    static $m=null;
+    return $m??=[
+    'punktid'=>['Täna',[''=>['','?v=punktid',[['punktid','Täna'],['kaebused','Kaebused'],['kalender','Kalender'],['paevapilt','Päeva pilt'],['ekraan','Suur ekraan']]]]],
+    'aruanne'=>['Aruanne',[''=>['','?v=aruanne',[['aruanne','Aruanne'],['kuu','Kuu aruanne'],['aasta','Aasta']]]]],
+    'tooted'=>['Menüü',[
+        'tooted'=>['Tooted','?v=tooted',[['tooted','Tooted'],['ost','Ostunimekiri']]],
+        'retseptid'=>['Retseptid','?v=retseptid',[['retseptid','Retseptid'],['menuu','Menüükaart'],['grammid','Grammid',1],['allergeenid','Allergeenid',1]]],
+        'hinnad'=>['Hinnad','?v=hinnad',[['hinnad','Hinnad kodulehel']]],
+        'omahind'=>['Omahind','?v=kampaaniad&osa=omahind',[['kampaaniad&osa=omahind','Omahind',1]]]]],
+    'kampaaniad'=>['Reklaam',[
+        'kampaaniad'=>['Kampaaniad','?v=kampaaniad',[['kampaaniad','Kampaaniad'],['kampaaniad&osa=kuupitsa','Kuu pitsa'],['kampaaniad&osa=uuspitsa','Uus pitsa',1],['kampaaniad&osa=tulemused','Tulemused']]],
+        'postitused'=>['Postitused','?v=kampaaniad&osa=reklaam',[['kampaaniad&osa=reklaam','Postitused'],['video','Päevapakkumise video',1]]],
+        'trykised'=>['Trükised','?v=trykised',[['trykised','Trükised'],['trykised&osa=tellimus','Tellimus trükikojale',1]]],
+        'ekraanid'=>['Ekraanid','?v=ekraanid',[['ekraanid','Ekraanid']]],
+        'kkk'=>['Küsimused','?v=kkk',[['kkk','Klientide küsimused',1]]]]],
+    'kohad'=>['Pitseeriad',[
+        'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
+        'koduleht'=>['Koduleht','?v=koduleht',[['koduleht','Koduleht']]],
+        'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas']]],
+        'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Frantsiisivõtjad',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
+            ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Partnerid'],['fr&s=pakkumised','Partnerite pakkumised']]]]],
+    'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['raske','Raske olukord',1],['pitseeriad#andmed','Andmed',1]]]]],
+    ];
+}
+/** Views that are opened from another page and are not on the map: view => the page they belong to. */
+const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','veel'=>'pitseeriad'];
+
+/** [group, sub-tab] of a page. */
+function pp206000_place(string $view,string $osa=''): array {
+    $v=$osa!==''?$view.'&osa='.$osa:$view;$try=[$v,$view];if(isset(PP206000_CHILD[$view]))$try[]=PP206000_CHILD[$view];
+    foreach($try as $t)foreach(pp206000_map() as $g=>[,$S])foreach($S as $k=>[,,$P])foreach($P as $p)if(explode('#',$p[0])[0]===$t)return [$g,$k];
+    return ['punktid',''];
+}
+function pp206000_osa(): string {return is_string($_GET['osa']??null)?$_GET['osa']:'';}
+
+/** The five tabs. */
+function pp206000_tabs(): array {
+    $o=[];foreach(pp206000_map() as $g=>[$n])if($g!=='pitseeriad')$o[$g]=$n;return $o;
+}
+/** Sub-tabs of the lit tab, '' when it has only one page. */
+function pp206000_subnav(string $view,bool $mgr): string {
+    [$g,$on]=pp206000_place($view,pp206000_osa());$S=pp206000_map()[$g][1];if(isset($S['']))return '';
+    if($mgr)$S=array_filter($S,static fn($s)=>empty($s[2][0][2]));
+    $o='<nav class="sub67"'.(count($S)>3?' data-five95':'').' data-n60="'.count($S).'" aria-label="Alamvaated">';
+    foreach($S as $k=>[$n,$h])$o.='<a href="'.htmlspecialchars($h,ENT_QUOTES).'"'.($k===$on?' aria-current="page"':'').'>'.pp202800_sub_ico($k).'<span>'.$n.($k==='trykised'?pp206000_old():'').'</span></a>';
+    return $o.'</nav>';
+}
+/** Printed sheets with an old price (v20.45): the number on Trükised. */
+function pp206000_old(): string {
+    $n=function_exists('pp204500_old_count')&&isset($GLOBALS['pp204500_ids'])?pp204500_old_count($GLOBALS['pp204500_ids'],time()):0;
+    return $n?' <em class="n43" title="Vana hinnaga trükised">'.$n.'</em>':'';
+}
+/** Frantsiis tiles by what they are for; a tile that is not named here goes to the last list. $tiles as in pp19280_hub(). */
+function pp206000_tiles(array $tiles,callable $li): string {
+    $G=['Inimesed ja kohad'=>['?v=votjad','?v=teekond','?v=kaart'],'Lepingud ja raha'=>['?v=fr&s=lepingud','?v=arved','?v=yleandmine'],
+        'Õpe ja standard'=>['?v=brand','?v=raamat','?v=fr&s=koolitus','?v=eksam'],'Koostöö'=>['?v=fr&s=partnerid','?v=fr&s=pakkumised']];
+    $skip=['?v=retseptid','?v=menuu']; // they live in Menüü → Retseptid
+    $by=[];foreach($tiles as $t)if(!in_array($t[1],$skip,true)){$to='Koostöö';foreach($G as $g=>$h)if(in_array($t[1],$h,true))$to=$g;$by[$to][]=$li($t);}
+    $o='';foreach($G as $g=>$h)if(!empty($by[$g]))$o.='<h3 class="fg60">'.$g.'</h3><ul class="fr280-tiles">'.implode('',$by[$g]).'</ul>';
+    return $o;
+}
+/** «Kõik lehed»: every page by its tab, for the one who can not find something. */
+function pp206000_all(bool $mgr): string {
+    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$o='<div class="koik60">';
+    foreach(pp206000_map() as $g=>[$n,$S]){$C=[];
+        foreach($S as $k=>[$sn,,$P])foreach($P as $p)if(!$mgr||empty($p[2]))$C[$k==='frantsiis'?'Frantsiis':$n][]=[...array_pad($p,3,0),(string)$k];
+        foreach($C as $t=>$P){$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';
+            foreach($P as $p)$o.='<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.str_replace(['Päevapakkumise','isivõtjad'],['Päeva&shy;pakku&shy;mise','isi&shy;võtjad'],$p[1]).'</span></a></li>'; // v20.70 (1)
+            $o.='</ul></section>';}}
+    return $o.'</div>';
+}
+/** Header: Seaded instead of the lock (the lock is the last line of Seaded). */
+function pp206000_gear(string $view): string {
+    return '<input type="hidden" name="csrf" value="'.pp_csrf().'"><a class="h58-ico gear60" href="?v=pitseeriad" aria-label="Seaded" title="Seaded"'.(pp206000_place($view)[0]==='pitseeriad'?' aria-current="page"':'').'>'
+        .'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>';
+}
+function pp206000_ico(string $k): string {
+    return $k==='koik'?'<svg class="i19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/></svg>':'';
+}
+/** Page name in the header: the sub-tab, when one view shows several of them. */
+function pp206000_title(string $view): string {
+    return ['kampaaniad&osa=omahind'=>'Omahind','kampaaniad&osa=reklaam'=>'Postitused','kampaaniad&osa=tulemused'=>'Tulemused','kampaaniad&osa=kuupitsa'=>'Kuu pitsa','kampaaniad&osa=uuspitsa'=>'Uus pitsa'][$view.'&osa='.pp206000_osa()]??pp19590_title($view);
+}

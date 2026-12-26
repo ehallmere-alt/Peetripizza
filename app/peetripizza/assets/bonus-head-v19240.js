@@ -27,7 +27,7 @@ function boot(){
  new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
  if(s)new MutationObserver(sync).observe(statsPage,{attributes:true,attributeFilter:['class']});
  sync();
- // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg. 20.63 (owner 26.12 «надо чтоб помещалось и бонусы
+ // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg. 20.70.2 (owner 26.12 «надо чтоб помещалось и бонусы
  // и статистика»): both buttons on every screen, and the logo is never covered, it shows the connection. Tries, in order:
  // 1 both with labels, 2 both icons, 3 both icons without the point name, 4 the same, smaller (phones).
  // Positions are measured on screen; the header can be scaled (Ekraani suurus), so «left» is corrected by that scale.

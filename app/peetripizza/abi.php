@@ -56,7 +56,7 @@ $T=[
      'Tellida saab E, K, R. Jahutatud tainast kuni 15:05.',
      'Boonused: vajuta <b>QR pildilt</b> ja pildista kliendi QR.']],
    ['call','Ikka ei tööta','Ükski samm ei aidanud.',[
-     'Helista. Numbrid: <b>☰ → Halduskeskus → Kellele helistada</b>.',
+     'Helista. Numbrid: <b>☰ → Seaded → Halduskeskus → Kellele helistada</b>.',
      'Ütle, mis ekraanil on kirjas ja mis kell see juhtus.',
      'Kui saad, tee ekraanist pilt.']],
   ],
@@ -99,7 +99,7 @@ $T=[
      'Заказывать можно пн, ср, пт. Охлаждённое тесто до 15:05.',
      'Бонусы: нажми <b>QR pildilt</b> и сфотографируй QR клиента.']],
    ['call','Всё равно не работает','Ни один шаг не помог.',[
-     'Позвони. Номера: <b>☰ → Halduskeskus → Kellele helistada</b>.',
+     'Позвони. Номера: <b>☰ → Seaded → Halduskeskus → Kellele helistada</b>.',
      'Скажи, что написано на экране и во сколько это случилось.',
      'Если можешь, сфотографируй экран.']],
   ],
@@ -142,7 +142,7 @@ $T=[
      'Orders only Mon, Wed, Fri. Chilled dough until 15:05.',
      'Bonuses: tap <b>QR pildilt</b> and take a photo of the customer’s QR.']],
    ['call','Still not working','No step helped.',[
-     'Call. Numbers: <b>☰ → Halduskeskus → Kellele helistada</b>.',
+     'Call. Numbers: <b>☰ → Seaded → Halduskeskus → Kellele helistada</b>.',
      'Say what the screen shows and what time it happened.',
      'If you can, take a photo of the screen.']],
   ],

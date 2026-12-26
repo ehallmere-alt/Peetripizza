@@ -10,9 +10,9 @@ declare(strict_types=1);
  */
 require_once __DIR__.'/os-trykis2-v203900.php'; // v20.39: hours, colouring, table cards
 require_once __DIR__.'/os-trykis3-v204500.php';require_once __DIR__.'/os-hinnad-v204500.php'; // v20.45: seal, door sign, old prices
-require_once __DIR__.'/os-trykis4-v204900.php'; // v20.49: top 3, thank you, recipes on the wall
+require_once __DIR__.'/os-trykis4-v204900.php';require_once __DIR__.'/os-trykis-pildid-v204000.php'; // v20.49: top 3, thank you, recipes on the wall
 const PP203400_FILE='os-kysitlus-v203400.json';
-const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat','silt'=>'Uksesilt','pitser'=>'Pitser karbile','top3'=>'Meie top 3','aitah'=>'Aitäh!','retseptid'=>'Retseptid A3'];
+const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat','silt'=>'Uksesilt','pitser'=>'Pitser karbile','top3'=>'Meie top 3','aitah'=>'Aitäh!','retseptid'=>'Retseptid A3','suur'=>'Suur menüü A3'];
 const PP203400_SLOT=30;   // answers of one pizzeria in 10 minutes and in a day: more is not customers
 const PP203400_DAY=300;
 const PP203400_FACE=[1=>'Halb',2=>'Nii ja naa',3=>'Tavaline',4=>'Hea',5=>'Väga hea'];
@@ -173,16 +173,14 @@ function pp203400_page(array $c): string {
     $e='pp203400_e';$g=$c['get'];$ids=array_map('intval',$c['ids']);$osa=is_string($g['osa']??null)&&isset(PP203400_OSA[$g['osa']])?$g['osa']:'menuu';
     $id=is_string($g['id']??null)&&in_array((int)$g['id'],$ids,true)?(int)$g['id']:(in_array(47,$ids,true)?47:(int)($ids[0]??0));
     $extra=($g['lisa']??'1')!=='0';$small=($g['suurus']??'')==='vaike';$now=$c['now']->getTimestamp();
-    $q=static fn(array $x):string=>'?'.$e(http_build_query(array_filter(['v'=>'trykised']+$x+['osa'=>$osa,'id'=>$id],static fn($v)=>$v!=='')));
+    $q=static fn(array $x):string=>'?'.$e(http_build_query(array_filter(['v'=>'trykised']+$x+['osa'=>$osa,'id'=>$id],static fn($v)=>$v!==''))).'#valik64'; // v20.64: the page opens at the chosen sheet
     $o=pp19950_tabs('trykised',(bool)$c['boss']);
     $o.=pp204500_old_box($c); // v20.45 (125)
-    $o.='<section class="panel wide tr34 noprint" id="tr34" data-osa="'.$osa.'" data-id="'.$id.'" data-lisa="'.($extra?'1':'0').'" data-csrf="'.$e($c['csrf']).'"><header><h2>'.pp1895_ico('pizza').'Trükised</h2>'.($c['boss']?'<a class="sec34 te53" href="?v=trykised&amp;osa=tellimus">Tellimus trükikojale</a>':'').'</header><nav class="gr43" aria-label="Trükis">';
-    foreach(PP204500_GRUPP as $h=>$G){$o.='<div><b>'.$h.'</b><div class="seg34">';foreach($G as $k)$o.='<a href="'.$q(['osa'=>$k]).'"'.($k===$osa?' aria-current="page"':'').'>'.PP203400_OSA[$k].'</a>';
-        if($h==='Muu')$o.='<a href="?v=kampaaniad&amp;osa=reklaam&amp;tab=stend">Stend ja bänner</a>';$o.='</div></div>';}
-    $o.='</nav>';
+    $o.='<section class="panel wide tr34 noprint" id="tr34" data-osa="'.$osa.'" data-id="'.$id.'" data-lisa="'.($extra?'1':'0').'" data-csrf="'.$e($c['csrf']).'"><header><h2>'.pp1895_ico('pizza').'Trükised</h2>'.($c['boss']?'<a class="sec34 te53" href="?v=trykised&amp;osa=tellimus">Tellimus trükikojale</a>':'').'</header>';
+    $o.=pp204000_pick($osa,$osa==='varvi'&&($g['brand']??'')==='pappa'?'pappa':($id>0?pp1848_brand($id):'peetri'),static fn(string $k):string=>$q(['osa'=>$k])); // v20.64: pictures instead of words
     if($id<1)return $o.'<p class="empty">Pitseeriaid pole.</p></section>';
     if($osa!=='boonus'&&$osa!=='varvi'&&count($ids)>1){
-        $o.='<form method="get"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="'.$osa.'">'.($extra?'':'<input type="hidden" name="lisa" value="0">').'<label>Pitseeria<select name="id">';
+        $o.='<form method="get" action="#valik64"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="'.$osa.'">'.($extra?'':'<input type="hidden" name="lisa" value="0">').'<label>Pitseeria<select name="id">';
         foreach($ids as $i)$o.='<option value="'.$i.'"'.($i===$id?' selected':'').'>'.$e(($c['nameOf'])($i)).'</option>';$o.='</select></label><button type="submit" class="sec34">Näita</button></form>';}
     $sheet='';$tip='';$ready=true;
     if($osa==='menuu'||$osa==='voldik'){
@@ -191,6 +189,11 @@ function pp203400_page(array $c): string {
         if(!$P['d']){$ready=false;$sheet='<section class="panel wide"><p class="empty">Selle pitseeria menüüd ei saanud kodulehelt lugeda. Proovi 5 minuti pärast uuesti.</p></section>';}
         else $sheet=$osa==='menuu'?pp203400_menu($P,$extra,$c['tz']):pp203400_fold($P,$extra,$c['tz']);
         $tip=($osa==='menuu'?'Prindi mõlemale poole, pööra pikast servast.':'Prindi mõlemale poole, pööra lühikesest servast ja murra kolmeks.').' Hinnad ja koostis tulevad selle pitseeria kodulehelt. Alkoholi trükisele ei panda.';
+    }elseif($osa==='suur'){ // v20.61 (246)
+        $P=pp203400_place_data($id,$c['nameOf'],$now);$two=($g['lehti']??'')==='2';
+        $o.='<nav class="seg34 two34" aria-label="Lehti"><a href="'.$q([]).'"'.($two?'':' aria-current="true"').'>Üks leht</a><a href="'.$q(['lehti'=>'2']).'"'.($two?' aria-current="true"':'').'>Kaks lehte, suurem kiri</a></nav>';
+        $sheet=$P['d']?pp206100_big($P,$two?2:1,$c['tz']):'';$ready=$sheet!=='';if(!$ready)$sheet='<section class="panel wide"><p class="empty">Selle pitseeria menüüd ei saanud kodulehelt lugeda. Proovi 5 minuti pärast uuesti.</p></section>';
+        $tip='A3, saali seinale. Ainult pitsad ja hinnad selle pitseeria kodulehelt, koostis avaneb QR-ist.';
     }elseif($osa==='boonus'){
         $o.='<nav class="seg34 two34" aria-label="Suurus"><a href="'.$q([]).'"'.($small?'':' aria-current="true"').'>Plakat A4</a><a href="'.$q(['suurus'=>'vaike']).'"'.($small?' aria-current="true"':'').'>Leht karpi (4 tk)</a></nav>';
         $sheet=pp203400_bonus($small);$tip='Ainult Peetri Pizza: programm on lehel peetripizza.ee. '.($small?'Lõika leht neljaks.':'Riputa uksele või kassa juurde.');

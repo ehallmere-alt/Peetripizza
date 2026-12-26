@@ -4,7 +4,7 @@
  * ops-v1716/1722/1741/1749/1750 read its data-state and the menu item clicks its buttons. In its place: one dot,
  * green = LIVE is connected, red = no connection (OFFLINE examples, LIVE error, LIVE silent 3 min, no internet).
  * Seaded → Köök gets a row «Päris tellimused (LIVE)» with a switch that clicks the same hidden buttons (same native read-only LIVE handler).
- * 20.63 (owner 26.12 «Давай точку на лого»): the dot is a mark on the corner of the logo (#pp2063-mark, head-v20630.css), Peetri and
+ * 20.70.2 (owner 26.12 «Давай точку на лого»): the dot is a mark on the corner of the logo (#pp2063-mark, head-v20630.css), Peetri and
  * Pappa alike. #pp1964-dot is hidden but stays in the DOM: site-v1884.js places «Kodulehel KINNI» by it.
  * Display only: no requests, no polling of its own, writes only when a value changes, no animation. */
 (()=>{'use strict';

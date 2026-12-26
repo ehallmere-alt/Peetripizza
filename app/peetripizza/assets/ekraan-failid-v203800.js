@@ -6,7 +6,7 @@ const data=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);const b=
 const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u;});
 const seen={};const cached=u=>seen[u]=seen[u]||data(u);
 let css='';
-const style=async()=>{let t=await (await fetch('assets/ekraan-v203800.css?v=20.49.0')).text();for(const m of [...t.matchAll(/url\(([^)"]+)\)/g)])t=t.replace(m[0],'url('+await cached('assets/'+m[1])+')');return t.replace(/([\d.]+)rem/g,(x,n)=>n*10+'px')+'.kiht{transition:none!important}';};
+const style=async()=>{let t=await (await fetch('assets/ekraan-v203800.css?v=20.58.0')).text();for(const m of [...t.matchAll(/url\(([^)"]+)\)/g)])t=t.replace(m[0],'url('+await cached('assets/'+m[1])+')');return t.replace(/([\d.]+)rem/g,(x,n)=>n*10+'px')+'.kiht{transition:none!important}';};
 const canvas=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c;};
 const draw=async(html,br)=>{
   const d=document.implementation.createHTMLDocument('').createElement('div');d.innerHTML=html;

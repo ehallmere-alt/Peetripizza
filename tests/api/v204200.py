@@ -77,7 +77,7 @@ wr(aaaaaaa1=camp(tn='Pepperoni',t='Kuu pitsa'));f=feed(kid);check('116: a campai
 post(what='seade',k=kid,y=0);check('116: switched off for one programme',D()['k'][kid]['ak']==0 and 'Kuu pitsa' not in txt(feed(kid)) and 'Kuu pitsa' in txt(feed(k2)))
 # 117
 l=post(what='rida',n3=3);G=[k for k,x in D()['k'].items() if x.get('g')];fs=[feed(k) for k in G]
-check('117: three programmes with one step',len(G)==3 and [f['y'] for f in fs]==[12,12,12] and isinstance(fs[0]['now'],float),[f.get('y') for f in fs])
+check('117: three programmes with one step',len(G)==3 and [f['y'] for f in fs]==[12,12,12] and isinstance(fs[0]['now'],(int,float)),[f.get('y') for f in fs])
 nm=lambda f:re.findall(r'<b>([^<]+)</b>',''.join(x.get('h','') for x in f['l'] if '"pz' in x.get('h','')))
 al=nm(feed(k2));a,b2=nm(fs[0]),nm(fs[1]);check('117: left and middle have every pizza once',a and b2 and not set(a)&set(b2) and set(a)|set(b2)==set(al),(a,b2,al))
 check('117: the campaign stands only on the right one, last','Kuu pitsa' in json.dumps(fs[2]['l'][-1],ensure_ascii=False) and not any('Kuu pitsa' in txt(f) for f in fs[:2]))

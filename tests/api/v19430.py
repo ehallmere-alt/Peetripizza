@@ -81,7 +81,7 @@ check('(5) Juhataja does not see «Valmis 6.01?»','rdy430' not in html,'')
 c,html=req(o,'os/?v=kohad')
 check('(6) «müüb kõike» calm, «ei müü» marked (19.58: in Pitseeriad)','<small>müüb kõike</small>' in html,re.findall(r'<a class="sell580".*?</a>',html)[:3])
 c,html=req(o,'os/?v=veel')
-check('(6) Veel: Frantsiis icon with the same class',re.search(r'href="\?v=frantsiis"><svg class="i95"',html),'')
+check('(6) v20.60 Kõik lehed: Frantsiis is there',re.search(r'href="\?v=frantsiis">(?:<svg.*?</svg>)?<span>Frantsiis<',html,re.S),'')
 check('css linked last with ?v=19.43.0',re.search(r'os-fix-v19430\.css\?v=19\.43\.0"></head>|os-fix-v19430\.css\?v=19\.43\.0"><\?php',open(WEB+'/omanik.php').read()) or 'os-fix-v19430.css?v=19.43.0' in html,'')
 # (1)(2)(6) phone browser: nothing wider than 390 px, folds have no «+», back links 44 px
 js=r'''

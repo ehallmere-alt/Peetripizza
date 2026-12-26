@@ -103,7 +103,7 @@ function pp19962_page(array $c): string {
     foreach($R as $id=>$r){$t='';$any=false;$ms=[];$ok=0;foreach(array_keys($sz) as $s){$x=pp19962_cost($r,$s,$conf);if($x){$any=true;if($x['miss'])$ms=array_merge($ms,$x['miss']);else $ok++;}
             $t.='<td>'.(!$x?'—':($x['miss']?'<span class="no96" title="'.$e(implode(', ',array_unique($x['miss']))).'">puudub</span>':$e(pp1861_eur($x['c'])))).'</td>';}
         if($any&&!$ok&&count($sz)>1)$t=pp20400_missing($ms,count($sz)); // v20.4 (3)
-        if($any)$o.='<tr><th scope="row"><a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a>'.pp202700_left_html($r,pp19962_cost($r,0,$conf),$conf).'</th>'.$t.'</tr>';}
+        if($any)$o.='<tr><th scope="row" class="th70">'.pp207000_pic((string)$r['name'],in_array($r['brand']??'',['peetri','pappa'],true)?[$r['brand']]:[]).'<a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a>'.pp202700_left_html($r,pp19962_cost($r,0,$conf),$conf).'</th>'.$t.'</tr>';}
     $o.='</tbody></table></div><p class="hint95">Ilma käibemaksuta.</p></section>';
     $o.='<section class="panel wide k95" id="hinnad28"><header><h2>Hinnad</h2></header><form method="post" class="oh96f"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="o96">'
         .'<h3>Koostisosad, € kilo (ilma käibemaksuta)</h3>'.pp202700_price_fields($ing,$conf['p']); // v20.27 (2)

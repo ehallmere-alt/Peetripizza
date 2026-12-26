@@ -1728,7 +1728,7 @@ await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the
  const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-org-v19670.css');
  const ico='<svg viewBox="0 0 24 24"></svg>';
  await p.setContent('<meta charset="utf-8"><body class="os93 hd59 org67 v-kohad"><header class="band"><div class="in"><nav class="tabs tabs67">'
-  +['punktid|Täna','aruanne|Aruanne','tooted|Menüü','kohad|Pitseeriad','pitseeriad|Seaded'].map(x=>{const [k,l]=x.split('|');return '<a class="t67 t67-'+k+'"'+(k==='kohad'?' aria-current="page"':'')+'>'+ico+'<span>'+l+'</span></a>'}).join('')
+  +['punktid|Täna','aruanne|Aruanne','tooted|Menüü','kampaaniad|Reklaam','kohad|Pitseeriad'].map(x=>{const [k,l]=x.split('|');return '<a class="t67 t67-'+k+'"'+(k==='kohad'?' aria-current="page"':'')+'>'+ico+'<span>'+l+'</span></a>'}).join('')
   +'</nav></div></header><main class="in"><nav class="sub67" data-five95>'+['Tooted','Retseptid','Kampaaniad','Hinnad'].map((x,i)=>'<a'+(i?'':' aria-current="page"')+'>'+ico+'<span>'+x+'</span></a>').join('')+'</nav>'
   +'<div class="k93grid r21"><details class="k93 k70 ok"><summary><h2>Kolde Selver</h2><ul class="hl67"><li class="ok"><i></i>Tahvel</li><li class="off"><i></i>Printer</li><li class="warn"><i></i>Sait</li></ul><span class="site70"><b class="lahti70">Lahti</b></span><span class="chev81"></span></summary></details></div></main>');
  await p.addStyleTag({url:BASE+'assets/os-base-a-v19650.css'});await p.addStyleTag({url:BASE+'assets/os-base-b-v19650.css'});
@@ -1758,7 +1758,7 @@ await test('v20.31: a tap on a pizza name opens its recipe with the grams of tha
   await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
   assert(await row('Mafioso').evaluate(e=>e.classList.contains('pp1956-done'))&&!await visible(p,'#pp203100'),'without a recipe the tap must mark the pizza, as before');
   await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
-  list=[{n:'Mafioso pizza',p:'',f:1,r:[['Juust',G('90','180','100','200','260','280')],['Salaami',G('40','70','40','70','110')]],b:'300 °C',s:['Kaste','Juust'],a:[['Piim','<path d="M9 3h6"/>']]},{n:'Margherita',p:'',f:1,r:[['Juust',G('100','200')]],b:'',s:[],a:null},{n:'Peetri Pepperone',p:'',f:1,r:[['Juust',G('90','170')],['Sibul',G('20','35')]],b:'',s:[],a:null},{n:'Tühi',p:'',f:0,r:[['Oliiv',G()]],b:'',s:[],a:null}];
+  list=[{n:'Mafioso pizza',p:'',f:1,r:[['Juust',G('90','180','100','200','260','280')],['Salaami',G('40','70','40','70','110')]],b:'300 °C',s:['Kaste','Juust'],a:[['Piim','<path d="M9 3h6"/>']]},{n:'Margherita',p:'',f:1,r:[['Juust',G('100','200')]],b:'',s:[],a:null},{n:'Peetri Pepperone',p:'',f:1,r:[['Juust',G('90','170')],['Sibul',G('20','35')]],b:'',s:[],a:null},{n:'Tühi',p:'',f:0,r:[['Oliiv',G()]],b:'',s:[],a:null},{n:'Teise koha pitsa',p:'',f:1,r:[['Juust',G('90')]],b:'',s:[],a:null,m:0}]; // v20.70.1: m 0 = not on the menu here
   await p.evaluate(()=>window.PP203100.load());
   await row('Mafioso').locator('.pp177-name').click();await p.waitForTimeout(200);
   let w=await p.evaluate(()=>{const b=document.querySelector('#pp203100'),q=s=>[...b.querySelectorAll(s)];return {on:!b.hidden,t:b.querySelector('h2').textContent,head:q('thead th').map(x=>x.textContent).join('|'),td:q('td').map(x=>x.textContent).join('|'),mods:q('.pp203100-mods span').map(x=>x.textContent).join('|'),al:q('.pp203100-al li').length,wide:document.documentElement.scrollWidth-innerWidth,x:b.querySelector('.pp203100-x').getBoundingClientRect()}});
@@ -1906,6 +1906,29 @@ await test('v20.53: order for a print shop — own numbers, a ZIP with a PDF of 
  const mm=n=>{const m=/TrimBox\[([\d. ]+)\]/.exec(F[n])[1].split(' ').map(Number);return Math.round((m[2]-m[0])/72*25.4)+'x'+Math.round((m[3]-m[1])/72*25.4);};assert(mm('meie-top-3-a2-kose.pdf')==='420x594'&&mm('lahtiolekuajad-a4-kolde-selver.pdf')==='210x297',mm('meie-top-3-a2-kose.pdf'));
  const t=await p.inputValue('#tx53');assert(/A2 \(420 × 594 mm\), kokku 7 tk/.test(t)&&/Kose: 5 tk/.test(t)&&/Lahtiolekuajad.*kokku 1 tk/.test(t)&&/Vaja 5\. jaanuariks/.test(t),t);assert((await p.textContent('#ou53')).includes('Lahtiolekuajad: Kose'),'missing sheet is not said');
  const o=sent.map(x=>new URLSearchParams(x)).find(x=>x.get('action')==='tl53');assert(o&&JSON.stringify(JSON.parse(o.get('r')).map(x=>x.c))==='[{"47":2,"65":5},{"47":1}]','saved '+(o&&o.get('r')));assert(!er.length,'errors '+er);await p.close();
+});
+await test('v20.61: ☰ → Raske olukord only with a confirmed card, the row opens the page, the main screen is the same; big menu A3: nothing over its row, file for a print shop',async()=>{
+ const fs=require('fs'),A=BASE+'assets/';
+ for(const vp of [{width:1180,height:820},{width:360,height:740}])for(const on of [false,true]){
+  const p=await page(browser,{viewport:vp});await p.goto(BASE+'dashboard.php?__pp_test_reset=1');
+  if(on)await p.route(/dashboard\.php$/,async r=>{const x=await r.fetch();return r.fulfill({response:x,body:(await x.text()).replace('pp-k6','pp-k6 ra61')});});
+  await p.goto(BASE+'dashboard.php');await p.waitForTimeout(2500);
+  const n=await p.evaluate(()=>[...document.querySelectorAll('#drawer nav .navitem')].map(x=>x.id));assert(n.includes('pp206100-nav')===on&&n.includes('pp203100-nav'),'row '+on+' '+n);
+  if(!on){await p.close();continue;}
+  assert(n.indexOf('pp206100-nav')===n.indexOf('pp203100-nav')+1,'place '+n);await p.click('#menuBtn');await p.waitForTimeout(500);
+  const g=await p.evaluate(()=>{const a=document.getElementById('pp206100-nav'),b=document.getElementById('pp203100-nav'),i=x=>x.querySelector('svg').getBoundingClientRect().width,r=x=>x.getBoundingClientRect();return {h:[r(a).height,r(b).height],i:[i(a),i(b)],l:[r(a).left,r(b).left]};});
+  assert(Math.abs(g.h[0]-g.h[1])<2&&g.i[0]===g.i[1]&&g.l[0]===g.l[1]&&g.h[0]>=40,'looks different '+JSON.stringify(g));
+  await Promise.all([p.waitForURL(/raske\.php/),p.click('#pp206100-nav')]);assert(await p.evaluate(()=>!!document.querySelector('h1')&&document.documentElement.scrollWidth<=innerWidth),'page');await p.close();}
+ const p=await browser.newPage({viewport:{width:1000,height:900}}),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto(A+'os-suurmenuu-v206100.css');
+ const li=(n,c)=>'<li><b'+(c?' class="l61"':'')+'>'+n+'</b><strong>12,90 €</strong></li>';
+ for(const [k,c,n] of [['c2 r21 f12',15,'Primavera Verde'],['c1 r59 f35',5,'Crazy Pepperoni']]){
+  await p.setContent('<meta charset="utf-8"><body class="pp1861-owner os93 v-trykised"><main class="in"><section id="tr34" data-osa="suur" data-id="47" data-csrf="x"><button type="button" id="tk43">Fail</button><p id="ts43"></p></section><div class="pv34 suur34"><article class="sh34 su61 peetri34"><div class="sw61"><header><div><h2>Pitsad</h2><p>Väikseima suuruse hind</p></div></header><div class="cs61 '+k+'">'+('<ul>'+li(n).repeat(c-1)+li('Capricciosa täistera põhjal ja veel',1)+'</ul>').repeat(+k[1])+'</div><footer><div><b>Kolde</b><small>x</small></div></footer></div></article></div></main></body>');
+  for(const f of ['os-trykis-v203400','os-trykis3-v204500','os-suurmenuu-v206100'])await p.addStyleTag({url:A+f+'.css'});
+  const r=await p.evaluate(()=>{const B=e=>e.getBoundingClientRect(),bad=[];for(const l of document.querySelectorAll('.su61 li')){const b=l.querySelector('b');if(B(b).height>B(l).height+1)bad.push('row '+b.textContent);if(B(b).right>B(l.querySelector('strong')).left)bad.push('price');}
+   const L=[...document.querySelectorAll('.su61 li')].pop();if(B(L).bottom>B(document.querySelector('.su61 footer')).top)bad.push('footer');const s=B(document.querySelector('.su61'));if(Math.abs(s.height/s.width-420/297)>.01)bad.push('A3');return bad;});assert(!r.length,k+' '+r);}
+ const sent=[];await p.route(u=>u.pathname.endsWith('/assets/'),r=>{sent.push(r.request().postData());return r.fulfill({contentType:'application/json',body:'{"ok":true}'});});
+ await p.addScriptTag({url:A+'os-trykikoda-v204500.js'});const [d]=await Promise.all([p.waitForEvent('download'),p.click('#tk43')]),x=fs.readFileSync(await d.path(),'latin1'),m=/TrimBox\[([\d. ]+)\]/.exec(x)[1].split(' ').map(Number);
+ assert(Math.round((m[2]-m[0])/72*25.4)===297&&Math.round((m[3]-m[1])/72*25.4)===420,'A3 '+m);await p.waitForTimeout(200);assert(sent.some(q=>/osa=suur/.test(q||'')),'prices are not remembered');assert(!er.length,'errors '+er);await p.close();
 });
 await test('v20.41: Taigna tellimine with glued files (?kiire=1) — the same CSS rules, the same page, no script error; Peetri and Pappa styles stay',async()=>{
  const load=async q=>{const c=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));

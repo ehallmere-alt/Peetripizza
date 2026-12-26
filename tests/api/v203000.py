@@ -49,8 +49,8 @@ def php(code,*a):
     r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["os-v1895","os-v1900","owner-v1861","owner-v1881","owner-more-v1881","os-v1941","os-kaebused-v19530","os-v19180","os-read-v201300","os-otsus-v201000","os-vordlus-v201800","os-lihtne-v202100","owner-v1847","os-kampaania-v19950","os-prognoos-v19960","os-hero-v19830","os-periood-v202600","os-partner-v201000","os-tapp-v202800","os-recipes-v19250","os-menu-v19450","os-kodufoto-v20500","os-menuuleht-v203000"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
 # (1) menu, bell, old addresses
 c,h=page('?v=tooted');nav=cut(h,'<nav class="tabs tabs67"','</nav>');sub=cut(h,'<nav class="sub67"','</nav>')
-check('(1) five tabs: Täna, Aruanne, Menüü, Pitseeriad, Seaded',re.findall(r'<span>([^<]+)</span></a>',nav)==['Täna','Aruanne','Menüü','Pitseeriad','Seaded'] and 't67-tooted" aria-current="page"' in nav,nav)
-check('(1) Menüü: Tooted, Retseptid, Kampaaniad, Hinnad with icons',re.findall(r'<span>([^<]+)</span></a>',sub)==['Tooted','Retseptid','Kampaaniad','Hinnad'] and sub.count('<svg')==4 and sub.count('aria-current')==1,sub)
+check('(1) v20.60 five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad',re.findall(r'<span>([^<]+)</span></a>',nav)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad'] and 't67-tooted" aria-current="page"' in nav,nav)
+check('(1) Menüü: Tooted, Retseptid, Hinnad, Omahind with icons',re.findall(r'<span>([^<]+)</span></a>',sub)==['Tooted','Retseptid','Hinnad','Omahind'] and sub.count('<svg')==4 and sub.count('aria-current')==1,sub)
 bell=cut(h,'id="h58-bell"','</details>');check('(1) bell always there, opens Kaebused',"kõik vastatud" in bell and 'href="?v=kaebused"' in bell and 'meelespea' in bell and 'class="h58-ico h58-bell"' in bell,bell)
 for v,t in (('retseptid','Retseptid'),('retsept&r=aaaaaaaa','Retseptid'),('kampaaniad','Kampaaniad'),('hinnad','Hinnad'),('koduleht&osa=menuu','Hinnad'),('toode&n=Margherita','Tooted')):
     c,h=page('?v='+v);S=cut(h,'<nav class="sub67"','</nav>');check('(1) %s: opens, lit «%s»'%(v,t),c==200 and not bad(h) and bal(h) and re.search(r'aria-current="page"><svg.*?</svg><span>%s<'%t,S),S)
@@ -112,5 +112,5 @@ check('(11) only the weekdays of the offer count',json.loads(r)=={'1':[1,4]},r)
 c,h=page('?v=kampaaniad&osa=reklaam&k='+kid);check('(10) the picture is made from the campaign (v20.37)','name="hind" maxlength="24" value="7,90 €"' in h and 'value="Lõuna"' in h and bal(h))
 c,h=page('?v=plakat&k='+kid+'&paber=a3');check('(10) A3 poster has its own sheet',c==200 and 'os-plakat-a3-v203000.css' in h and 'paber=a3" aria-current="true"' in h)
 c,h=page('?v=plakat&k='+kid);check('(10) A4 stays A4','os-plakat-a3-v203000.css' not in h)
-c,h=page('?v=tainas');check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-moistlik-v204800')
+c,h=page('?v=tainas');check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-2:]==['os-moistlik-v204800','os-menuu-v206000'])
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

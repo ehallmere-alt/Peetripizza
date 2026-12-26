@@ -4855,7 +4855,7 @@ function boot(){
  new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
  if(s)new MutationObserver(sync).observe(statsPage,{attributes:true,attributeFilter:['class']});
  sync();
- // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg. 20.63 (owner 26.12 «надо чтоб помещалось и бонусы
+ // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg. 20.70.2 (owner 26.12 «надо чтоб помещалось и бонусы
  // и статистика»): both buttons on every screen, and the logo is never covered, it shows the connection. Tries, in order:
  // 1 both with labels, 2 both icons, 3 both icons without the point name, 4 the same, smaller (phones).
  // Positions are measured on screen; the header can be scaled (Ekraani suurus), so «left» is corrected by that scale.
@@ -5038,7 +5038,7 @@ try{
  * 25 A tap on the name of a pizza on a card opens its recipe with the grams of the ordered size. The card itself looks the same.
  *    Only when the recipe has grams or steps in Robinsoni OS; without them a tap marks the pizza made, as before (million-v1956.js).
  *    The number, the size chip and the rest of the line keep marking the pizza made.
- * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search.
+ * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search. v20.70.1: only the pizzas on the menu of this pizzeria.
  * Loaded before million-v1956.js: both listen on window in capture, this one must be first. Reads api/retseptid-v203100.php only. */
 (function(){
  'use strict';
@@ -5098,9 +5098,9 @@ try{
  }
  function draw(p){
   p.querySelectorAll('.pp203100-note,.pp203100-grid').forEach(e=>e.remove());
-  if(!data||!data.list.length){p.append(el('p','pp203100-note',data?'Retsepte veel pole. Need lisatakse Robinsoni OS-is.':'Retsepte ei saanud laadida. Proovi uuesti.'));return;}
+  if(!data||!data.list.some(r=>r.m!==0)){p.append(el('p','pp203100-note',data?'Retsepte veel pole. Need lisatakse Robinsoni OS-is.':'Retsepte ei saanud laadida. Proovi uuesti.'));return;}
   const g=el('div','pp203100-grid');
-  data.list.forEach((r,i)=>{const b=el('button');b.type='button';b.dataset.pp203100=String(i);
+  data.list.forEach((r,i)=>{if(r.m===0)return;const b=el('button');b.type='button';b.dataset.pp203100=String(i);
    if(r.p){const m=el('img');m.src=r.p;m.alt='';m.loading='lazy';m.width=m.height=120;b.append(m);}else b.append(el('i'));
    b.append(el('span','',r.n));if(!r.f)b.append(el('small','','grammid lisamata'));g.append(b);});
   p.append(g);
@@ -5142,6 +5142,22 @@ try{
  document.addEventListener('visibilitychange',fresh);setInterval(fresh,60e3);
  setTimeout(load,1500);
  window.PP203100={load,close};
+})();
+}catch(e){setTimeout(function(){throw e;});}
+/* == raske-v206100.js == */
+try{
+/* Peetri Pizza v20.61 (238) — the row «Raske olukord» in ☰, only when the owner has confirmed at least one card (class «ra61» on <html>).
+ * Added here, not in dashboard.php: older layers count the rows of ☰ to give them icons (as retseptid-v203100.js). The main screen does not change. */
+(()=>{
+ 'use strict';
+ if(!document.documentElement.classList.contains('ra61'))return;
+ const add=()=>{
+  const p=document.getElementById('pp203100-nav')||document.querySelector('#drawer nav [data-page="products"]');if(!p||document.getElementById('pp206100-nav'))return;
+  const b=document.createElement('button'),s=document.createElement('span');b.type='button';b.id='pp206100-nav';b.className='navitem';s.className='pp162-nav-icon';s.setAttribute('aria-hidden','true');
+  s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>';
+  b.append(s,' Raske olukord');b.addEventListener('click',()=>{location.href='raske.php';});p.after(b);
+ };
+ if(document.readyState==='complete')add();else window.addEventListener('load',add,{once:true});
 })();
 }catch(e){setTimeout(function(){throw e;});}
 /* == million-v1956.js == */
@@ -5209,7 +5225,7 @@ try{
  * ops-v1716/1722/1741/1749/1750 read its data-state and the menu item clicks its buttons. In its place: one dot,
  * green = LIVE is connected, red = no connection (OFFLINE examples, LIVE error, LIVE silent 3 min, no internet).
  * Seaded → Köök gets a row «Päris tellimused (LIVE)» with a switch that clicks the same hidden buttons (same native read-only LIVE handler).
- * 20.63 (owner 26.12 «Давай точку на лого»): the dot is a mark on the corner of the logo (#pp2063-mark, head-v20630.css), Peetri and
+ * 20.70.2 (owner 26.12 «Давай точку на лого»): the dot is a mark on the corner of the logo (#pp2063-mark, head-v20630.css), Peetri and
  * Pappa alike. #pp1964-dot is hidden but stays in the DOM: site-v1884.js places «Kodulehel KINNI» by it.
  * Display only: no requests, no polling of its own, writes only when a value changes, no animation. */
 (()=>{'use strict';

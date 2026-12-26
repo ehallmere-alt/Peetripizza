@@ -52,7 +52,7 @@ N=J('tv.php?nr=uus',b'x=1');check('new screen: four digits, waits',re.fullmatch(
 check('number with a wrong key says nothing',J('tv.php?nr=%s&t=zz'%N['n'],b'x=1')=={'new':1})
 o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 page=lambda q='':req(o,'os/?v=ekraanid'+q)[1]
-h=page();T=csrf(h);check('page: opens, tab lit, help, no errors, no inline style',not bad(h) and re.search(r'v=ekraanid" aria-current="page">Ekraanid',h) and 'mida pitseeriate ekraanid' in h and ' style="' not in h.split('<main')[1])
+h=page();T=csrf(h);check('page: opens, tab lit, help, no errors, no inline style',not bad(h) and re.search(r'v=ekraanid" aria-current="page"><svg.*?</svg><span>Ekraanid',h) and 'mida pitseeriate ekraanid' in h and ' style="' not in h.split('<main')[1])
 def post(**k):
     c,_,hd=req(o,'os/',dict({'csrf':T,'action':'ek-save'},**k));return hd.get('Location','')
 kid=list(D()['k'])[0]
