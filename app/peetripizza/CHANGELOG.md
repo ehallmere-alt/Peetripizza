@@ -1,5 +1,9 @@
 # Changelog
 
+## 20.85.0 — 2026-12-26 (pack 25: the last three finished pull requests of the second project in one)
+PR #307 (20.70.2, kitchen: dot on the logo, Boonused and Statistika always in the header), #309 (20.77, three pizzas for a company in the QR menu) and #317 (20.76, how two pizzas differ, on the kitchen recipe) on top of 20.83; what each does is in its own part below.
+- «Alusta valmistamist» was cut at both ends on an upright tablet 761–899 px wide; the letters are smaller there. Wider screens as before.
+
 ## 20.83.0 — 2026-12-26 (Robinsoni OS, pack 24: four finished pull requests in one)
 PR #312 (20.72), #313 (20.71), #314 (20.73) and #315 (20.74) of the second project, put together on top of 20.80; what each does is in its own part below.
 - At the seams: icons for Aasta pilt and the three new Partnerid pages, the new data rows in their groups in Andmed, «Partnerid» everywhere, Kõik lehed / Mida müüdi / the Reklaam tabs with the largest text without broken words.
