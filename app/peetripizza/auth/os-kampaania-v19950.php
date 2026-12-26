@@ -243,7 +243,8 @@ function pp19950_page(array $c): string {
               .'<details class="act danger"><summary>Kustuta kampaania</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="del"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="sure" value="1"><button type="submit" class="danger">Jah, kustuta</button></form></details>';}
         return $o.'</section>';
     }
-    $o.='<section class="panel wide k95"><header><h2>'.str_replace('<svg ','<svg class="i95" ',pp202800_sub_ico('kampaaniad')).'Kampaaniad</h2>'.($boss&&$K?'<a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a>':'').'</header>';
+    $o.=pp207400_start($c,$K,$today); // v20.74 (261): the tab starts with a question
+    $o.='<section class="panel wide k95"><header><h2>'.str_replace('<svg ','<svg class="i95" ',pp202800_sub_ico('kampaaniad')).'Kampaaniad</h2>'.'</header>';
     $ideas=pp202800_ideas($c); // v20.28 (9)
     if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: pakkumine, kuupäevad ja pitseeriad.':'').'</p>'.($boss?pp203000_next('?v=kampaaniad&uus=1','Tee esimene kampaania'):'').($ideas===''?pp20600_stub('kampaania'):'');
     foreach(['kaib','mustand','tulemas','labi'] as $s){$li='';

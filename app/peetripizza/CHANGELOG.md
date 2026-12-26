@@ -45,6 +45,12 @@ Owner 26.12 «Добавь или иконки или эскизы а то не 
 - Kampaaniad (Kuu pitsa, Uus pitsa, Tulemused) and the pages of Postitused: icons.
 - Menüükaart: «back» goes to Retseptid, not to Frantsiis. Omahind: the € sign stays with its number.
 - New: `auth/os-piltidega-v207000.php`, `assets/os-piltidega-v207000.css`. Test: `tests/api/v207000.py`.
+## 20.74.0 — 2026-12-26 (Reklaam с вопроса, итоги года, календарь на стену)
+Owner 26.12 picked 261, 289 and 290 of «36 идей, пункты 259–294». The kitchen is not changed; nothing is stored, nothing is sent to the sites.
+- 261 Reklaam starts with «Mida sa vajad?»: Uus kampaania, Postitus Facebooki, Plakat või menüü, Pilt ekraanile. Each row opens the right page; posters of live and coming campaigns are there by name. Every other block of the page stays; the second button «+ Uus kampaania» right under the row is gone. The maker opens at the right format by `&tab=a3|ekraan|film|stend`.
+- 289 «Aasta pilt» (`?v=aastapilt`, from Aasta and «Kõik lehed»): pizzas, the favourite, the busiest day; a brand, everybody or one pizzeria; 1080 × 1350 and 1920 × 1080. No money. When our data starts later than 7 January the picture says from which day; the owner can write the own number of the year.
+- 290 Trükised → Kalender A3: twelve months for one pizzeria, this year or the next: holidays, days to order dough (E, K, R), first days of campaigns. Also in «Fail trükikojale» and «Tellimus trükikojale».
+
 ## 20.65.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
 Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
 - 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.

@@ -55,7 +55,7 @@
  /** Sheets of a page → pages for pdf(). f: how many times bigger, dpi: for the bigger ones. */
  async function sheets(arts,f=1,dpi=300){
   const L=[];
-  for(const art of arts){const wide=art.matches('.fo34,.si43'),A=art.matches('.rs49,.su61')?[297,420]:wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s)),style=await css(art);
+  for(const art of arts){const wide=art.matches('.fo34,.si43'),A=art.matches('.rs49,.su61,.ka74')?[297,420]:wide?[297,210]:[210,297],one=CARD.find(([s])=>art.querySelector(s)),style=await css(art);
    L.push(one?await shot(art,art.querySelector(one[0]),one[1],one[1][0]<100?600:300,style,A):await shot(art,art,A,dpi,style,A,f));}
   return L;
  }

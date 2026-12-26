@@ -10,7 +10,7 @@ function pp206000_map(): array {
     static $m=null;
     return $m??=[
     'punktid'=>['Täna',[''=>['','?v=punktid',[['punktid','Täna'],['kaebused','Kaebused'],['kalender','Kalender'],['paevapilt','Päeva pilt'],['ekraan','Suur ekraan']]]]],
-    'aruanne'=>['Aruanne',[''=>['','?v=aruanne',[['aruanne','Aruanne'],['kuu','Kuu aruanne'],['aasta','Aasta']]]]],
+    'aruanne'=>['Aruanne',[''=>['','?v=aruanne',[['aruanne','Aruanne'],['kuu','Kuu aruanne'],['aasta','Aasta'],['aastapilt','Aasta pilt']]]]],
     'tooted'=>['Menüü',[
         'tooted'=>['Tooted','?v=tooted',[['tooted','Tooted'],['ost','Ostunimekiri']]],
         'retseptid'=>['Retseptid','?v=retseptid',[['retseptid','Retseptid'],['menuu','Menüükaart'],['grammid','Grammid',1],['allergeenid','Allergeenid',1]]],
