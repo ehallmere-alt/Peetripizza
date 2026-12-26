@@ -1,5 +1,9 @@
 # Changelog
 
+## 20.83.0 — 2026-12-26 (Robinsoni OS, pack 24: four finished pull requests in one)
+PR #312 (20.72), #313 (20.71), #314 (20.73) and #315 (20.74) of the second project, put together on top of 20.80; what each does is in its own part below.
+- At the seams: icons for Aasta pilt and the three new Partnerid pages, the new data rows in their groups in Andmed, «Partnerid» everywhere, Kõik lehed / Mida müüdi / the Reklaam tabs with the largest text without broken words.
+
 ## 20.80.0 — 2026-12-26 (Robinsoni OS, pack 23: settings and pages that said too much at once)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Seaded → Andmed: what we store is in five groups (customers, passwords, partners, menu and ads, logs) instead of one list of 39 rows.

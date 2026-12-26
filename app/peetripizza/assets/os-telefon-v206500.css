@@ -59,3 +59,11 @@ html body.os93:is(.tx1,.tx2) #mx53{grid-template-columns:minmax(0,1fr)}
 html body.os93.v-kuu:is(.tx1,.tx2) main{zoom:1}
 html body.os93:is(.tx1,.tx2) .mon320w{overflow:hidden}
 }
+/* v20.83: larger text next to the pages of 20.70–20.80 */
+@media screen and (max-width:640px){
+ html body.os93.org67.tx1 main .sub67[data-n60="5"]{zoom:.91}
+ html body.os93.org67.tx2 main .sub67[data-n60="5"]{zoom:.834}
+ html body.os93.org67.tx2 .koik60 ul{grid-template-columns:minmax(0,1fr)!important}
+ html body.os93:is(.tx1,.tx2) main .sold580 ol.one580>li svg.hb{display:none}
+ html body.os93:is(.tx1,.tx2) main .sold580 ol.one580>li{grid-template-columns:minmax(0,1fr) auto!important}
+}

@@ -75,7 +75,7 @@ function pp206000_all(bool $mgr,DateTimeImmutable $now,string $csrf): string {
     foreach(pp206000_map() as $g=>[$n,$S]){$C=[];
         foreach($S as $k=>[$sn,,$P])foreach($P as $p)if((!$mgr||empty($p[2]))&&!in_array($p[0],$off,true))$C[$k==='frantsiis'?'Frantsiis':$n][]=[...array_pad($p,3,0),(string)$k];
         foreach($C as $t=>$P){$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';
-            foreach($P as $p)$o.='<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.str_replace(['Päevapakkumise','isivõtjad'],['Päeva&shy;pakku&shy;mise','isi&shy;võtjad'],$p[1]).'</span></a></li>'; // v20.70 (1)
+            foreach($P as $p)$o.='<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.$p[1].'</span></a></li>'; // v20.70 (1)
             $o.='</ul></section>';}}
     return $o.pp206400_bottom($mgr,$csrf).'</div>';
 }
