@@ -87,7 +87,7 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=729b06ccdf8f',[
+ ['kitchen-all-js-v20350.js?v=bb36f9c7ed6e',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -124,7 +124,7 @@ return [
   '<script src="assets/offline-v18461.js?v=18.46.1" defer></script>',
   '<script src="assets/printer-bar-v18470.js?v=18.47.0" defer></script>',
   '<script src="assets/day-summary-v18470.js?v=19.72.0" defer></script>',
-  '<script src="assets/ratings-v1861.js?v=19.5.0" defer></script>',
+  '<script src="assets/ratings-v1861.js?v=20.71.0" defer></script>',
   '<script src="assets/setup-mark-v1865.js?v=18.65.0" defer></script>',
   '<script src="assets/print-agent-v1862.js?v=19.6.1" defer></script>',
   '<script src="assets/settings-v1889.js?v=18.90.0" defer></script>',

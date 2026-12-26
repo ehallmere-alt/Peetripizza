@@ -33,7 +33,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <p class="sub">Siin on näha, mida rakendus saadab või saadaks peetripizza.ee lehele. Iga asi on eraldi lülitiga, algselt VÄLJAS.</p>
 <section class="pp1852-wait" aria-labelledby="pp1853-title">
 <div>
-<small>TELLIMUSED SAIDILE</small>
+<small>TELLIMUSED KODULEHELE</small>
 <h2 id="pp1853-title">Laen…</h2>
 <p>Kui see on sees, läheb „Võta vastu” (koos ooteajaga), „Valmis” ja „Üle antud” ka peetripizza.ee lehele. Kulleriga tellimusel lähevad „Valmis” ja „Üle antud” (kullerile); „Võta vastu” läheb Wolt Drive'iga, kui allolev Wolt lüliti on sees, muidu tee see Peetri paneelis.</p>
 </div>
@@ -49,7 +49,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 </section>
 <section class="pp1852-wait" aria-labelledby="pp1852-title">
 <div>
-<small>OOTEAEG SAIDILE</small>
+<small>OOTEAEG KODULEHELE</small>
 <h2 id="pp1852-title">Laen…</h2>
 <p id="pp1852-why">Kui see on sees, muudab Ooteaeg köögi päises ka aega peetripizza.ee lehel. Köögi valikud 15–60 min on kõik ka kodulehel olemas.</p>
 </div>

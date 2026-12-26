@@ -24,7 +24,7 @@ html body.os93.org67 .vr64 label{display:flex;align-items:center;gap:10px;min-he
 html body.os93.org67 .vr64 input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:#1f7a4f}
 html body.os93.org67 .vr64 form{padding:4px 14px 14px}
 @media print{
- html body.os93.org67.v-retsept :is(.td30,.br64,.st19-backlink,.al64,.ot30,.gr30,.pt30,.hi32,#hinded32){display:none!important}
+ html body.os93.org67.v-retsept :is(.sub67,.td30,.br64,.st19-backlink,.al64,.ot30,.gr30,.pt30,.hi32,#hinded32){display:none!important}
  html body.os93.org67 .nm64{display:inline}html body.os93.org67 .rt64{display:none}
  html body.os93.org67 :is(.vr64,.nk64>summary){display:none!important}
 }
@@ -32,3 +32,5 @@ html body.os93.org67 .vr64 form{padding:4px 14px 14px}
  html body.os93.org67 .td30+.rc251-card .body .ph{display:none}
  html body.os93.org67 .td30+.rc251-card .body{display:block}
 }
+/* «Ostetakse koos»: two lists side by side only where both fit (on a tablet the shares were cut off) */
+html body.os93.org67 #koos48 .kl48{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}

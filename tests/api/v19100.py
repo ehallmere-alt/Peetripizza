@@ -77,7 +77,7 @@ check('kitchen switch is logged as köök',c==200 and r[-1]['w']=='sw:wait' and 
 # page shows it all
 c,html,_=req(o,'os/?v=pitseeriad')
 mu=html.split('id="muudatused"')[1].split('</details>')[0]
-check('Muudatused shows the lines, newest first','Ooteaeg saidile: sees' in mu and mu.index('Ooteaeg saidile: sees')<mu.index('Tellimused saidile: sees') and 'Pane kinni 1 tund' in mu and 'Ooteaeg 40 min' in mu and 'Bränd: Pappa Pizza' in mu,mu[:400])
+check('Muudatused shows the lines, newest first','Ooteaeg kodulehele: sees' in mu and mu.index('Ooteaeg kodulehele: sees')<mu.index('Tellimused kodulehele: sees') and 'Pane kinni 1 tund' in mu and 'Ooteaeg 40 min' in mu and 'Bränd: Pappa Pizza' in mu,mu[:400])
 check('who: köök and omanik','<small>köök</small>' in mu and '<small>omanik</small>' in mu,'who')
 tb=html.split('id="lulitid"')[1].split('</table>')[0]
 check('switch table shows the two switches on',tb.count('class="y19100"')==2,tb.count('class="y19100"'))

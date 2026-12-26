@@ -1,5 +1,24 @@
 # Changelog
 
+## 20.71.0 — 2026-12-26 (Robinsoni OS: одна страница на пиццу, только нужные отчёты и страницы, одно слово для одного)
+Owner 26.12 picked 259, 262, 263 and 264 of «36 идей, пункты 259–294» and approved the list of words. Nothing new is written to the sites; the kitchen screen looks and works as before, only the word «sait» became «koduleht».
+- (259) A recipe and a product are one page: price on the site, what is left of a small one, pieces of 7 and 30 days, recipe with grams, allergens, where it is out, ratings, days, pizzerias. A pizza with a recipe of its own in both brands has a switch Peetri / Pappa. «Grammid» and «Allergeenid» left the menu, they open from Retseptid for filling many pizzas at once.
+- (262) «Kõik lehed»: OS counts openings of pages (numbers only, no names, 31 days). After 30 days the pages nobody opened stand on top; «Peida» takes a page out of one's own menu, «Too tagasi» returns it. The address keeps working.
+- (263) Aruanne → Veel aruandeid → «Vali, mida loed»: the other reports lie in one line «Näita kõiki». Every login has its own choice.
+- (264) One word for one thing: kampaania, hinne, koduleht, klient; a franchisee is «partner» (was frantsiisivõtja), a supplier is «tarnija» (was partner). Addresses and stored keys stay.
+- Fixed on the way: «Ostetakse koos» on a tablet cut off the shares; now one list under the other.
+- New: `auth/os-lehed-v206400.php`, `auth/os-pitsa-v206400.php`, `assets/os-pitsa-v206400.css`. Data: `os-lehed-v206400.json`, `os-minu-v206400.json`. Test: `tests/api/v206400.py`.
+
+## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Trükised (owner 26.12 «Добавь или иконки или эскизы а то не понятно что где»): every sheet is a small picture of itself, Peetri yellow, Pappa red, instead of words in grey strips; the same pictures in Tellimus trükikojale. A tap opens the page at the chosen sheet, not at the top.
+- Täna: a phone button in the row of a pizzeria that is «pole kindel», no second list. The same button on the page of such a pizzeria. Phone = Seaded → Köögi telefon, otherwise the public one of the site. When the site did not answer at all, there are no buttons.
+- Tervis: a problem card shows the problem and the phone; what works is one line «Korras: …».
+- Grammid and Allergeenid were an empty page for a brand without recipes: now they say so.
+- Koduleht and Menüükaart: the chosen button is green, not black; on a narrow phone the four buttons stay in one row.
+- Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
+- Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
+- New: `auth/os-helista-v204000.php`, `auth/os-trykis-pildid-v204000.php`, `assets/os-helista-v204000.css`, `assets/trykis-pisi-v204000/`. Test: `tests/api/v204000.py`.
 ## 20.60.0 — 2026-12-26 (Robinsoni OS: порядок в меню, тексты не вылезают)
 Owner 26.12 «проверим всё, чтобы ничего не вылезало, повторов чтобы не было, надо подумать как организовать меню» and «Haldus keskus уберем в настройки». Nothing is deleted, every old address keeps working, nothing is sent to the sites.
 - Five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad. Kampaaniad with its seven inner tabs became the tab Reklaam (Kampaaniad, Postitused, Trükised, Ekraanid, Küsimused), Omahind went to Menüü, Tulemused to a line in Kampaaniad, Frantsiis to Pitseeriad.

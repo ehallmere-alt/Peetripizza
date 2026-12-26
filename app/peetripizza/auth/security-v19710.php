@@ -233,6 +233,7 @@ function pp19710_data_rows(): array {
         ['Kampaania valmisoleku märked, tellimused trükikojale','ilma kliendita','Mis on väljas, mis tellitud ja mitu tükki.','kuni kustutad / viimased 60'], // v20.53
         ['Frantsiisi kandidaadid (nimi, telefon, e-post)','privaatne kaust','Näeb ainult omanik. Partneri teekond.','kuni kustutad'], // v20.47
         ['Partnerid (ettevõte, kontaktisik, telefon, e-post)','privaatne kaust','Näeb ainult omanik.','kuni kustutad'], // v20.59
+        ['Lehtede avamised ja sinu valikud','ainult numbrid','Mitu korda lehte avati, ilma nimeta. Mis lehed ja aruanded sa peitsid.','31 päeva / kuni muudad'], // v20.71
         ['Pitseeria üleandmine','ettevõtte nimi','Kuupäev ja tehtud sammud. Paroole ega telefone pole.','kuni kustutad'], // v20.54
         ['Eksami tulemused','töötaja nimi ja punktid','Omanik ja selle pitseeria juhataja.','viimased 1000'], // v20.47
         ['Standardite raamatu tekstid ja fotod','ilma kliendita','','kuni kustutad'], // v20.47
