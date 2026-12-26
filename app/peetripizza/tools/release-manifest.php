@@ -937,7 +937,7 @@ return [
     'assets/os-menu-a3-v19450.css' => '186706a77493614aa5c57ded9a0a19b60d10d8bc72399ce54e88b404bc820074',
     'assets/os-menu-v19450.css' => '09855523c06dc190ba62d251373298707350141e93d0f69d25395764b9247e32',
     'assets/os-menuu-v19880.css' => '9b8025d0cf92ac30cbdf01eb5c2126100896f6fac9cb1c6dd787a4d1d3acb36d',
-    'assets/os-menuu-v206000.css' => 'ca3b05a64e126ce6cba26f4614b017b689e824824eb9bbbb245a1895a4833aac',
+    'assets/os-menuu-v206000.css' => '4250ca7d91da46b1060cbd2c726448086e397f4422f8ad9b4025664f2b255458',
     'assets/os-menuuleht-v203000.css' => 'b65bcab6b7c88f4d9b5b3d7cd0b8ae0a2f0dc6ee1ad7fce854efc00bbb8bb6a8',
     'assets/os-menuuleht-v203000.js' => '76a99704a7b241089e4f4f9ae9f7823601b7def85fee9ffaec94f01490dde067',
     'assets/os-million-v19570.css' => '2536ec6b6510e379f00894d9284bb60bbb83b9a5732232972fadd728551b5db3',

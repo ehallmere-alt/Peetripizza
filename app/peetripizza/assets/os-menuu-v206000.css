@@ -65,6 +65,6 @@ html body.os93.org67.v-video .fold83>summary small{white-space:normal;overflow:v
  html body.os93.org67.v-aruanne section.ar87 .leg87 li{min-width:0;padding-left:8px;padding-right:8px;gap:4px;letter-spacing:-.02em}
  html body.os93.org67.v-aruanne section.ar87 .leg87 li span{flex:0 0 auto;overflow:visible;font-size:12.5px}
  html body.os93.org67.v-aruanne section.ar87 .leg87 li b{font-size:13px}
- html body.os93.org67.v-aruanne ol.pz87>li{grid-template-columns:14px minmax(0,1fr) 4.7em 30px 44px;gap:6px}
+ html body.os93.org67.v-aruanne ol.pz87>li{grid-template-columns:14px minmax(0,1fr) max-content minmax(30px,max-content) 44px;gap:6px}
  html body.os93.org67.v-aruanne ol.pz87 .nm87{font-size:13.5px;letter-spacing:-.03em}
 }
