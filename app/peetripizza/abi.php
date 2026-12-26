@@ -3,7 +3,7 @@ declare(strict_types=1);
 /* v18.47 owner pack item 6: «Короткая страница „Если что-то сломалось“: 5 шагов для повара (нет интернета, не печатает, завис планшет)».
    One screen, one A4 page. Estonian, Russian, English (?lang=et|ru|en). Button names stay in Estonian, as on the screen.
    v20.23 owner 24.12 «что делать, если что-то сломалось»: eight cards by the words the kitchen really shows since 19.64
-   (red dot, «Tellimusi ei uuendata», «Tšekk ootab», «EI SALVESTUNUD», «Heli on vaigistatud», «Sessioon aegus»); Pappa in red.
+   (red logo, «Tellimusi ei uuendata», «Tšekk ootab», «EI SALVESTUNUD», «Heli on vaigistatud», «Sessioon aegus»); Pappa in red.
    No login needed (it must open when the app does not), no data, nothing is sent. Opened from Seaded, the login page and the grey printer bar. */
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
@@ -23,9 +23,9 @@ $T=[
   'lead'=>'Leia oma mure ja tee järjest. Tellimused on serveris alles, midagi ei kao.',
   'back'=>'← Tellimused','print'=>'Prindi A4',
   'steps'=>[
-   ['net','Uusi tellimusi ei tule','Täpp kella kõrval on punane või üleval on „Tellimusi ei uuendata”.',[
+   ['net','Uusi tellimusi ei tule','Logo üleval vasakul on punane või üleval on „Tellimusi ei uuendata”.',[
      'Kas tahvli Wi-Fi on ühendatud? Vajuta <b>Proovi uuesti</b> ja oota üks minut.',
-     'Täpp on roheline, aga vaikne? Kui üleval on <b>Kodulehel KINNI</b>, helista omanikule: tema avab.',
+     'Logo on roheline, aga vaikne? Kui üleval on <b>Kodulehel KINNI</b>, helista omanikule: tema avab.',
      'Näed näidistellimusi? <b>Seaded → Köök → Päris tellimused (LIVE)</b> peab olema sees.',
      'Ikka ei tule: vaata tellimusi Peetri paneelist ja tee pitsad. Märgi tahvlis hiljem.']],
    ['printer','Tšekk ei tule printerist','Kaardil on „Tšekk ootab” või üleval hall riba „Köögi printer ei vasta”.',[
@@ -66,9 +66,9 @@ $T=[
   'lead'=>'Найди свою проблему и делай по порядку. Заказы хранятся на сервере, ничего не пропадёт.',
   'back'=>'← Tellimused','print'=>'Печать A4',
   'steps'=>[
-   ['net','Новые заказы не приходят','Точка у часов красная или сверху «Tellimusi ei uuendata».',[
+   ['net','Новые заказы не приходят','Логотип слева вверху красный или сверху «Tellimusi ei uuendata».',[
      'Wi-Fi на планшете подключён? Нажми <b>Proovi uuesti</b> и подожди минуту.',
-     'Точка зелёная, но тихо? Если сверху <b>Kodulehel KINNI</b>, позвони владельцу, открывает только он.',
+     'Логотип зелёный, но тихо? Если сверху <b>Kodulehel KINNI</b>, позвони владельцу, открывает только он.',
      'Видишь заказы-примеры? <b>Seaded → Köök → Päris tellimused (LIVE)</b> должно быть включено.',
      'Всё равно нет: смотри заказы в панели Peetri и готовь. Отметишь на планшете потом.']],
    ['printer','Чек не печатается','На карточке «Tšekk ootab» или сверху серая полоса «Köögi printer ei vasta».',[
@@ -109,9 +109,9 @@ $T=[
   'lead'=>'Find your problem and go in order. Orders are kept on the server, nothing is lost.',
   'back'=>'← Tellimused','print'=>'Print A4',
   'steps'=>[
-   ['net','New orders do not come','The dot next to the clock is red, or “Tellimusi ei uuendata” is at the top.',[
+   ['net','New orders do not come','The logo at the top left is red, or “Tellimusi ei uuendata” is at the top.',[
      'Is the tablet Wi-Fi connected? Tap <b>Proovi uuesti</b> and wait one minute.',
-     'Dot green but silent? If <b>Kodulehel KINNI</b> is at the top, call the owner: they open it.',
+     'Logo green but silent? If <b>Kodulehel KINNI</b> is at the top, call the owner: they open it.',
      'You see example orders? <b>Seaded → Köök → Päris tellimused (LIVE)</b> must be on.',
      'Still nothing: check the Peetri panel for orders and make the pizzas. Mark them on the tablet later.']],
    ['printer','No ticket from the printer','The card says “Tšekk ootab”, or there is a grey bar “Köögi printer ei vasta”.',[

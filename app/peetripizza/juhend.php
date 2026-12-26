@@ -51,10 +51,10 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 <link rel="stylesheet" href="assets/juhend-v1847.css?v=18.46.1">
 <link rel="stylesheet" href="assets/juhend-v19140.css?v=19.14.0">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
-<link rel="stylesheet" href="assets/juhend-v19820.css?v=19.82.0">
+<link rel="stylesheet" href="assets/juhend-v19820.css?v=20.63.0">
 <script src="assets/juhend-v1834.js?v=18.34.0" defer></script>
 <script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
-<?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=18.62.0"><?php endif; ?>
+<?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=20.63.0"><?php endif; ?>
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
 <link rel="stylesheet" href="assets/juhend-v20170.css?v=20.23.0">
 </head>
