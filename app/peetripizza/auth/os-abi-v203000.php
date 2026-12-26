@@ -73,9 +73,9 @@ function pp203000_help_texts(): array {
     'kkk'=>['et'=>['Küsimused, mida külalised kõige rohkem küsivad.','Loe vastus läbi, paranda ja vajuta „Kinnita”. Kõik kolm keelt peavad olema täidetud.','Külaline näeb ainult kinnitatud vastuseid, „Peida” võtab vastuse lehelt ära.'],
         'ru'=>['Вопросы, которые гости задают чаще всего.','Прочитай ответ, поправь и нажми «Kinnita». Все три языка должны быть заполнены.','Гость видит только подтверждённые ответы, «Peida» убирает ответ со страницы.'],
         'en'=>['The questions guests ask most.','Read the answer, correct it and press “Kinnita”. All three languages must be filled in.','A guest sees only confirmed answers, “Peida” takes an answer off the page.']],
-    'ekraanid'=>['et'=>['Siin otsustad, mida pitseeriate ekraanid näitavad.','Valmis kavad: hommik, lõuna, õhtu, püha või mitu ekraani kõrvuti. Käiv kampaania tuleb ekraanile ise.','Muudatus jõuab ekraanile ühe minuti jooksul. Kui ekraan kustub, näitab seda kelluke.'],
-        'ru'=>['Здесь решаешь, что показывают экраны в пиццериях.','Готовые программы: утро, обед, вечер, праздник или несколько экранов рядом. Идущая акция выходит на экран сама.','Изменение доходит до экрана за минуту. Если экран погас, это видно в колокольчике.'],
-        'en'=>['Decide here what the screens in the pizzerias show.','Ready programmes: morning, lunch, evening, holiday or several screens side by side. A running campaign comes by itself.','A change reaches the screen within a minute. The bell tells when a screen goes off.']],
+    'ekraanid'=>['et'=>['Siin otsustad, mida pitseeriate ekraanid näitavad.','Valmis kavad: hommik, lõuna, õhtu, püha või mitu ekraani kõrvuti. Käiv kampaania tuleb ekraanile ise.','Muudatus jõuab ekraanile ühe minuti jooksul. Köögi ooteaeg on menüü juures näha, kui pitseeria on lahti. Kui ekraan kustub, näitab seda kelluke.'],
+        'ru'=>['Здесь решаешь, что показывают экраны в пиццериях.','Готовые программы: утро, обед, вечер, праздник или несколько экранов рядом. Идущая акция выходит на экран сама.','Изменение доходит до экрана за минуту. Время ожидания с кухни видно рядом с меню, пока точка открыта. Если экран погас, это видно в колокольчике.'],
+        'en'=>['Decide here what the screens in the pizzerias show.','Ready programmes: morning, lunch, evening, holiday or several screens side by side. A running campaign comes by itself.','A change reaches the screen within a minute. The waiting time set by the kitchen shows next to the menu while the pizzeria is open. The bell tells when a screen goes off.']],
     'kalender'=>['et'=>['Ühe kuu plaanid koos: kampaaniad, postitused, pühad, uued pitsad ja lepingute lõpud.','Vajuta reale, siis avaneb õige leht.','Midagi eraldi sisestada pole vaja, kõik tuleb OS-ist.'],
         'ru'=>['Планы месяца вместе: акции, посты, праздники, новые пиццы и окончание договоров.','Нажми на строку, откроется нужная страница.','Отдельно ничего вводить не надо, всё берётся из OS.'],
         'en'=>['The plans of a month together: campaigns, posts, holidays, new pizzas and ends of contracts.','Tap a line to open its page.','Nothing to type in, everything comes from OS.']],
@@ -130,15 +130,18 @@ function pp203000_help_texts(): array {
     'yleandmine'=>['et'=>['Mida teha, kui pitseeria saab uue omaniku.','Märgi sammud tehtuks. Mida OS ise teab, selle märgib ta ise.','Enne vaheta kodulehe parool, siis logi tahvlid välja.'],
         'ru'=>['Что делать, когда у пиццерии новый хозяин.','Отмечай шаги сделанными. Что OS знает сама, она отметит сама.','Сначала смени пароль сайта, потом выведи планшеты.'],
         'en'=>['What to do when a pizzeria gets a new owner.','Mark the steps done. What OS knows, it marks by itself.','First change the website password, then log the tablets out.']],
+    'votjad'=>['et'=>['Kelle pitseeriad need on ning tema leping, arved, eksam ja koolitus ühel lehel.','Vajuta nimele. „Ootab sind” näitab, mis on tegemata.','Lepinguid, arveid ja koolitust muudad nende oma lehel.'],
+        'ru'=>['Чьи это пиццерии, и его договор, счета, экзамен и обучение на одной странице.','Нажми на имя. «Ootab sind» показывает, что не сделано.','Договоры, счета и обучение меняются на своих страницах.'],
+        'en'=>['Whose pizzerias these are, with the contract, invoices, exam and training on one page.','Tap a name. “Ootab sind” shows what is not done.','Contracts, invoices and training are changed on their own pages.']],
     'kaart'=>['et'=>['Kõik pitseeriad Eesti kaardil.','Vajuta ringile, et näha selle linna pitseeriaid.','Suurem ring tähendab suuremat müüki, tühi täpp linna, kus meid pole.'],
         'ru'=>['Все пиццерии на карте Эстонии.','Нажми на круг, чтобы увидеть пиццерии города.','Чем больше круг, тем больше продажи, пустая точка это город без нас.'],
         'en'=>['All pizzerias on the map of Estonia.','Tap a circle to see the pizzerias of that town.','A bigger circle means more sales, an empty dot is a town without us.']],
     'arved'=>['et'=>['Frantsiisitasu arved.','Kontrolli summat ja siis koosta arve.','Koostatud arvet enam muuta ei saa.'],
         'ru'=>['Счета за франшизу.','Проверь сумму и потом выпиши счёт.','Выписанный счёт изменить уже нельзя.'],
         'en'=>['Franchise fee invoices.','Check the amount, then issue the invoice.','An issued invoice can’t be changed.']],
-    'veel'=>['et'=>['Ülejäänud lehed.','Vajuta reale, et leht avada.','Samad lehed on ka alumises menüüs.'],
-        'ru'=>['Остальные страницы.','Нажми на строку, чтобы открыть.','Эти же страницы есть в нижнем меню.'],
-        'en'=>['The other pages.','Tap a line to open the page.','The same pages are in the bottom menu.']],
+    'veel'=>['et'=>['Kõik lehed teemade kaupa.','Vajuta reale, et leht avada.','Pealkirjad on samad mis alumises menüüs.'],
+        'ru'=>['Все страницы по темам.','Нажми на строку, чтобы открыть.','Заголовки те же, что в нижнем меню.'],
+        'en'=>['All pages by topic.','Tap a line to open the page.','The headings match the bottom menu.']],
     'ekraan'=>['et'=>['Suur ekraan kontorisse: tänane päev ühe pilguga.','Numbrid uuenevad ise.','Midagi vajutada pole vaja.'],
         'ru'=>['Большой экран для офиса: сегодняшний день с одного взгляда.','Цифры обновляются сами.','Нажимать ничего не нужно.'],
         'en'=>['A big screen for the office: today at a glance.','The numbers refresh by themselves.','Nothing to press.']],
@@ -160,5 +163,6 @@ function pp203000_help(string $view,string $title,string $logo): string {
     $o.='<div class="k30">';foreach(PP203000_LANG as $k=>$n)$o.='<label for="abi30-'.$k.'">'.$n.'</label>';
     $o.='</div><b class="h30">'.$e($title).'</b>';
     foreach(PP203000_LANG as $k=>$n){$o.='<ol class="t30-'.$k.'" lang="'.$k.'">';foreach($t[$k] as $l)$o.='<li>'.$e($l).'</li>';$o.='</ol>';}
+    if($view!=='veel'&&function_exists('pp206000_all'))$o.='<a class="all60" href="?v=veel">Kõik lehed</a>'; // v20.60
     return $o.'</div></details>';
 }
