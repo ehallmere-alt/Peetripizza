@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.52.0 — 2026-12-26 (Robinsoni OS: когда сайт был закрыт, большие и маленькие пиццы)
+Owner 26.12 picked 188 and 189 of «36 идей, пункты 187–222». Only Aruanne → Veel aruandeid; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
+- 188 Millal koduleht oli kinni: every time the site took no orders inside the opening hours, by pizzeria: when, how long, who closed it and how many orders usually come then (same weekday and hour, 8 weeks before; no number with fewer than two such weeks). Uses the closings kept since 19.24. Closings by our own opening hours are only a note. «Kinni panemised» moved here from «Käive tunnis».
+- 189 Suured ja väikesed pitsad: share of small, large and family pizzas by pizzeria, thin and thick base; yellow where large and family are under 70% of the average. Sizes are read since 20.30, a longer period says from which day.
+- New: `auth/os-kinni-v205200.php`, `assets/os-kinni-v205200.css`. Tests: `tests/api/v205200.py`, changed `v19240.py`.
+
 ## 20.48.0 — 2026-12-26 (Robinsoni OS: что берут вместе, нужен ли последний час, заряд планшета, вход нового планшета по QR, короче Seaded, печать на A4, проверка меню)
 Owner 26.12 picked 152, 154, 166, 167, 172, 173 and 175 of «36 идей, пункты 151–186». The kitchen screen looks the same; the tablet only adds its battery level to the heartbeat. Nothing is written to the sites.
 - 152 Aruanne → Veel aruandeid → Ostetakse koos: which drink and sauce go with which pizza, orders of the last 30 days, and the strongest set for a combo. No alcohol; fewer than 3 orders is not shown.
