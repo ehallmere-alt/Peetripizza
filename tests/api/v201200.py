@@ -40,7 +40,7 @@ check('site names as in our catalog',q[D(2)]=={'Jahutatud pitsapall':10,'Gluteen
 check('unknown product keeps its site name',q[D(9)]=={'Jahutatud pitsapall':12,'Külmutatud pitsapall':1,'Uus asi':2},q)
 check('a day missing from the site data is filled from accepted sends',q[D(6)]=={'Jahutatud pitsapall':10} and r[1]['orders']==2,r[1])
 check('day the site knows is not counted twice',r[0]['orders']==1 and r[0]['time']=='13:46',r[0])
-check('another pizzeria is not mixed in','555' not in t,'')
+check('another pizzeria is not mixed in',D(1) not in [x['day'] for x in r] and 555 not in [i['packages'] for x in r+j['orders'] for i in x['items']],r) # not a text search: microseconds can hold 555 too
 check('own rows are still there for editing',len(j['orders'])==4,len(j['orders']))
 code,html=req('dough.php');check('no sending switch on the page','pp1843-send-btn' not in html+open(A+'/web/d1/d2/peetripizza/assets/dough-send-v1843.js').read())
 cs=re.search(r'PP_DOUGH_CSRF="([^"]+)"',html).group(1)
