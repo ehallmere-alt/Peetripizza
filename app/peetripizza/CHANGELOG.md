@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.80.0 — 2026-12-26 (Robinsoni OS, pack 23: settings and pages that said too much at once)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Seaded → Andmed: what we store is in five groups (customers, passwords, partners, menu and ads, logs) instead of one list of 39 rows.
+- Hinnad on the phone: photo, name and price; what is on the pizza with one tap «Näita koostist».
+- Kampaania: Kasum and Plakat are shown only when there is something in them, one hint instead of three, sums from 1000 € without cents.
+- Kaebuste seaded: Gmail, Koodid, AI and Mallid are rows with their state; only what is not connected or was just saved is open.
+- Raske olukord: a picture for every card.
+- Aruanne on the phone: the arrow of a popular pizza stays in its row.
+- New: `auth/os-selge-v208000.php`, `assets/os-selge-v208000.css`. Test: `tests/api/v208000.py`; v20400 follows the new Kampaania.
+
 ## 20.78.0 — 2026-12-26 (Robinsoni OS, pack 22: long lists become short)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Grammid: a pizza is one row with its photo and the sizes already filled, only the first empty one is open. On the phone the page was 22 screens long, now about 4. Enter at the end of a pizza opens the next one.

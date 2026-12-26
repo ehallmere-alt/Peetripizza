@@ -125,9 +125,9 @@ function pp19950_result_html(array $r,array $pts,string $today,bool $boss): stri
     $x=pp19950_result($r,$pts,$today);
     if(!$x)return '<p class="empty">'.($today<=$r['from']?'Tulemus tuleb päev pärast algust.':'Võrdluseks pole veel piisavalt andmeid.').'</p>';
     $diff=$x['m']-$x['pm'];$sg=$diff>=0?'+':'−';
-    $o='<dl class="res95"><div><dt>Käive</dt><dd>'.pp1861_eur($x['m']).' '.pp1861_delta($x['m'],$x['pm']).'</dd><small>enne '.pp1861_eur($x['pm']).'</small></div>'
+    $o='<dl class="res95"><div><dt>Käive</dt><dd>'.pp208000_eur($x['m']).' '.pp1861_delta($x['m'],$x['pm']).'</dd><small>enne '.pp208000_eur($x['pm']).'</small></div>'
         .'<div><dt>Tellimusi</dt><dd>'.$x['n'].' '.pp1861_delta($x['n'],$x['pn']).'</dd><small>enne '.$x['pn'].'</small></div>'
-        .'<div><dt>Käibe muutus</dt><dd>'.$sg.pp1861_eur(abs($diff)).'</dd>'.($boss&&$r['cost']?'<small>reklaam maksis '.pp1861_eur($r['cost']).'</small>':'').'</div></dl>';
+        .'<div><dt>Käibe muutus</dt><dd>'.$sg.pp208000_eur(abs($diff)).'</dd>'.($boss&&$r['cost']?'<small>reklaam maksis '.pp1861_eur($r['cost']).'</small>':'').'</div></dl>';
     return $o.'<p class="hint95">Võrreldud samade nädalapäevadega enne kampaaniat: '.$x['days'].' '.($x['days']===1?'päev':'päeva').', '.$x['ids'].' '.($x['ids']===1?'pitseeria':'pitseeriat').'. Ilm ja pühad mõjutavad ka.</p>';
 }
 
@@ -234,9 +234,10 @@ function pp19950_page(array $c): string {
             .'<ul class="pt95">';foreach($r['ids'] as $id)$o.='<li>'.($c['brandChip'])($id).$e($nameOf($id)).'</li>';$o.='</ul>';
         $o.='<div class="act95 top204"><a class="btn95 primary" href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">Tee reklaam</a>'.($boss?'<a class="btn95" href="?v=kampaaniad&amp;uus=1&amp;k='.$k.'">Muuda</a>':'').'</div>'; // v20.4 (2): the buttons first, they were under everything
         if($st==='tulemas'||$st==='kaib')$o.=pp205300_box($k,$r,$c); // v20.53 (206)
-        $o.='<h3>Tulemus</h3>'.($st==='mustand'?'<p class="empty">Mustand. Köök ja juhatajad seda ei näe. Kui kõik on õige, vajuta „Muuda” ja „Salvesta”.</p>':pp19950_result_html($r,$c['pts'],$today,$boss)).pp203000_pieces_html($r,$c,$today); // v20.30 (8)(11)
-        $o.='<div class="rs204">'.($boss?'<div><h3>Kasum</h3>'.pp19962_campaign_html($r,pp19950_result($r,$c['pts'],$today)).'</div>':'')
-            .'<div><h3>Plakat</h3>'.pp19961_html($k,$c['ids'],$nameOf).'</div></div>';
+        $o.='<h3>Tulemus</h3>'.($st==='mustand'?'<p class="empty">Mustand. Köök ja juhatajad seda ei näe. Kui kõik on õige, vajuta „Muuda” ja „Salvesta”.</p>':pp19950_result_html($r,$c['pts'],$today,$boss)).(empty($r['tn'])?'':pp203000_pieces_html($r,$c,$today)); // v20.30 (8)(11)
+        $qr80=!pp19961_stats($k,$c['ids'])['codes'];$rc80=$r['rc']===''; // v20.80 (3): no heading over an empty place
+        $o.='<div class="rs204">'.($boss&&!$rc80?'<div><h3>Kasum</h3>'.pp19962_campaign_html($r,pp19950_result($r,$c['pts'],$today)).'</div>':'')
+            .($qr80?'':'<div><h3>Plakat</h3>'.pp19961_html($k,$c['ids'],$nameOf).'</div>').'</div>'.pp208000_hint($boss&&empty($r['tn']),$boss&&$rc80,$qr80&&$st!=='labi');
         if($boss){$t=$r['task']!==''?(pp1881m_tasks()[$r['task']]??null):null;
             $o.=(in_array($st,['tulemas','kaib'],true)?'':'<p class="hint95">'.($t?'Köök: '.count((array)($t['done']??[])).' / '.count($r['ids']).' vajutas „Tehtud”.':'Köökidele pole saadetud.').'</p>') // v20.53: the box above says it
               .'<details class="act danger"><summary>Kustuta kampaania</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="del"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="sure" value="1"><button type="submit" class="danger">Jah, kustuta</button></form></details>';}

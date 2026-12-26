@@ -81,6 +81,8 @@ function pp201800_fold(string $html,int $keep=4): string {
 /** (5) Phone copy of the table (CSS shows one of the two). */
 function pp201800_data(array $rows): string {
     $e='pp201800_e';$o='<div class="ad18">';
-    foreach($rows as [$n,$how,$why,$end])$o.='<details><summary><b>'.$e($n).'</b><span>'.$e($end).'</span></summary><p>'.$e($why).($why!==''?' ':'').'<em>Hoitakse: '.$e($how).'</em></p></details>';
+    foreach(pp208000_groups($rows) as $g=>$R){$o.='<details class="fo78 gr80"><summary><span>'.PP208000_GROUPS[$g].' <small>'.count($R).'</small></span></summary>'; // v20.80 (1)
+    foreach($R as [$n,$how,$why,$end])$o.='<details><summary><b>'.$e($n).'</b><span>'.$e($end).'</span></summary><p>'.$e($why).($why!==''?' ':'').'<em>Hoitakse: '.$e($how).'</em></p></details>';
+    $o.='</details>';}
     return $o.'</div>';
 }
