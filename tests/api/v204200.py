@@ -99,9 +99,9 @@ site(True);check('119: the website says closed: no signal',silent('2027-03-03 15
 os.remove(SEEN);check('119: a screen that never worked is not a signal',php('echo "|",json_encode(pp204200_bell([47],new DateTimeImmutable("2027-03-03 15:00",new DateTimeZone("Europe/Tallinn"))));').split('|')[-1]=='[]')
 json.dump({'at':int(time.time()),'rows':{'47':{'wait':30,'closed':False,'hours':[{'days':[1,2,3,4,5,6,7],'mode':'range','fromHour':0,'toHour':24}],'phone':'','toppings':[],'products':[]}}},open(SITE,'w'));json.dump({sid:[int(time.time())-1500,1920,1080]},open(SEEN,'w'))
 h=req(o,'os/')[1];check('119: the bell of the page has the row','Kassa kohal' in h.split('<main')[0] and not bad(h))
-# 139
+# 139 (today has orders too: from 10:00 the summary is about today, and a day without orders has none)
 Y=DAY(-1);day=lambda n,m:{'n':n,'m':m,'mn':n,'p':n+5,'h':{'12':n},'z':{'Pepperoni':9,'Coca Cola or Pepsi':50},'y':{}}
-for i,k in((47,10),(65,4)):json.dump({'days':{Y:day(k,k*1000),DAY(-8):day(k,k*500),DAY(0):day(1,900)}},open(PD+'/analytics-days-%d.json'%i,'w')) # today too: from 10 o'clock «Päeva kokkuvõte» is about today
+for i,k in((47,10),(65,4)):json.dump({'days':{DAY(0):day(k,k*1000),Y:day(k,k*1000),DAY(-8):day(k,k*500)}},open(PD+'/analytics-days-%d.json'%i,'w'))
 TF=PD+'/os-tana-v204200.json';today=lambda jar=None:req(jar if jar is not None else o,'os/?v=punktid')[1];order=lambda h:re.findall(r'data-b42="(\w+)"',h)
 h=today();check('139: the usual order',order(h)==['raha','pitseeriad','kokku','memo'] and 'Muuda seda lehte' in h and not bad(h),order(h))
 def tana(jar,**k):return req(jar,'os/',dict({'csrf':csrf(today(jar)),'action':'tana42'},**k))[2].get('Location','')
