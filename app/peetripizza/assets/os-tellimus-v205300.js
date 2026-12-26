@@ -1,7 +1,7 @@
 /* Peetri Pizza v20.53 (208) — ?v=trykised&osa=tellimus: the chosen sheets of the chosen pizzerias as PDFs in one ZIP, and the letter for the print shop.
    Each sheet is taken from its own page of OS (the same one that is printed), so there is no second drawing. Nothing is sent anywhere. */
 (()=>{'use strict';
- const box=document.getElementById('tl53'),K=window.PPTrykk,$=id=>document.getElementById(id);if(!box||!K||!K.sheets)return;
+ const box=document.getElementById('tl53'),K=window.PPTrykk,$=id=>document.getElementById(id);if(!box||!K||!K.take)return;
  const go=$('go53'),sum=$('sum53'),tmp=$('tm53'),mx=$('mx53'),SIZE={A4:[210,297,1,300],A3:[297,420,297/210,300],A2:[420,594,2,200]};
  const li=[...box.querySelectorAll('.as53>li')],pl=[...box.querySelectorAll('.ko53 input')],name={};pl.forEach(x=>{name[x.value]=x.closest('label').querySelector('span:last-child').textContent.trim();});
  const own={},num=v=>Math.max(0,Math.min(9999,Math.floor(Number(v)||0)));let last=null;
@@ -24,26 +24,7 @@
  box.addEventListener('input',e=>{const k=e.target.dataset?e.target.dataset.k:'';if(k){if(e.target.value==='')delete own[k];else own[k]=num(e.target.value);}show();});
  $('all53').addEventListener('click',()=>{pl.forEach(x=>{x.checked=true;});show();});$('none53').addEventListener('click',()=>{pl.forEach(x=>{x.checked=false;});show();});
 
- /* ZIP without packing: PDFs are packed already */
- const T=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0;}return t;})();
- const crc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
- async function zip(F){
-  const P=[],C=[],d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5);let at=0,cl=0;
-  for(const [n,b] of F){const u=new Uint8Array(await b.arrayBuffer()),nm=new TextEncoder().encode(n),c=crc(u);
-   const h=(len,sig)=>{const v=new DataView(new ArrayBuffer(len));let p=0;const w=(x,s)=>{if(s===4)v.setUint32(p,x,true);else v.setUint16(p,x,true);p+=s;};w(sig,4);if(sig===0x02014b50)w(20,2);w(20,2);w(0x800,2);w(0,2);w(tm,2);w(dt,2);w(c,4);w(u.length,4);w(u.length,4);w(nm.length,2);w(0,2);if(sig===0x02014b50){w(0,2);w(0,2);w(0,2);w(0,4);w(at,4);}return v.buffer;};
-   C.push(h(46,0x02014b50),nm);cl+=46+nm.length;P.push(h(30,0x04034b50),nm,b);at+=30+nm.length+u.length;}
-  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,F.length,true);e.setUint16(10,F.length,true);e.setUint32(12,cl,true);e.setUint32(16,at,true);
-  return new Blob([...P,...C,e.buffer],{type:'application/zip'});
- }
  const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'leht';
- /** Sheets of one page of OS, laid out on this page. */
- async function take(u,cls){
-  const r=await fetch('./?'+u,{credentials:'same-origin'});if(!r.ok)throw new Error('leht');
-  const D=new DOMParser().parseFromString(await r.text(),'text/html'),A=[...D.querySelectorAll('.pv34 .sh34, .pl95')],w=document.createElement('div');if(!A.length)return [];
-  w.className='pv34 '+cls+'34';A.forEach(a=>w.append(document.importNode(a,true)));tmp.textContent='';tmp.append(w);
-  await Promise.all([...w.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));if(document.fonts)await document.fonts.ready;
-  await new Promise(x=>requestAnimationFrame(()=>requestAnimationFrame(x)));return [...w.children];
- }
  const dim=x=>x.w||(x.s+' ('+SIZE[x.s][0]+' × '+SIZE[x.s][1]+' mm)');
  function letter(W,zipName){
   const note=$('mk53').value.trim(),L=['Tere!','','Palun hinnapakkumist ja trükki:',''];
@@ -56,7 +37,7 @@
   const F=[],miss=[],used={};let n=0;go.disabled=true;box.setAttribute('aria-busy','true');$('ok53').hidden=true;
   for(const x of W){x.f=[];const Z=SIZE[x.s]||[0,0,1,300],P=Object.keys(x.c);
    for(const p of x.one?P.slice(0,1):P){sum.textContent='Teen faile: '+(++n)+' / '+all+'. Ära sulge lehte.';
-    try{const A=await take(x.u+p,x.a.startsWith('k-')?'plakat':x.a);if(!A.length){miss.push(x.n+': '+name[p]);delete x.c[p];continue;}
+    try{const A=await K.take(x.u+p,x.a.startsWith('k-')?'plakat':x.a,tmp);if(!A.length){miss.push(x.n+': '+name[p]);delete x.c[p];continue;}
      const f=x.a==='retseptid'?1:Z[2];let b=slug(x.n.replace(/, (kahepoolne|plakat|ainult Peetri).*$/,''))+(SIZE[x.s]?'-'+x.s.toLowerCase():'')+(x.one?'':'-'+slug(name[p]));if(used[b])b+='-'+p;used[b]=1;
      F.push([b+'.pdf',await K.pdf(await K.sheets(A,f,x.a==='retseptid'?300:Z[3]))]);x.f.push([p,b+'.pdf']);
      if(x.a==='menuu'||x.a==='voldik')fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:x.a,id:p,lisa:'1'})}).catch(()=>{}); // (125) remember the prices of this print
@@ -64,7 +45,7 @@
    }}
   tmp.textContent='';box.removeAttribute('aria-busy');const G=W.filter(x=>x.f.length);
   if(!G.length){sum.textContent='Ühtegi faili ei saanud teha. Ava leht arvutis Chrome’is või vali teised trükised.';go.disabled=false;return;}
-  const nm='tellimus-'+box.dataset.paev+'.zip',tx=letter(G,nm);F.push(['kiri.txt',new Blob([tx.replace(/\n/g,'\r\n')],{type:'text/plain'})]);last=[await zip(F),nm];K.save(last[0],nm);
+  const nm='tellimus-'+box.dataset.paev+'.zip',tx=letter(G,nm);F.push(['kiri.txt',new Blob([tx.replace(/\n/g,'\r\n')],{type:'text/plain'})]);last=[await K.zip(F),nm];K.save(last[0],nm);
   let ok=false;try{const r=await fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'tl53',csrf:box.dataset.csrf,r:JSON.stringify(G.map(x=>({o:x.a,s:x.s,c:x.c})))})});ok=(await r.json()).ok===true;}catch(_){}
   $('fi53').textContent='Fail '+nm+' on allalaadimistes: '+(F.length-1)+' PDF ja kirja tekst.'+(ok?'':' Tellimust ei saanud OS-i salvestada, failid on korras.');
   const ou=$('ou53');ou.textContent='';miss.forEach(m=>{const l=document.createElement('li');l.textContent='Jäi välja, lehte pole: '+m;ou.append(l);});

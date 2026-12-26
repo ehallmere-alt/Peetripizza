@@ -1,0 +1,15 @@
+/* Peetri Pizza v20.69 (291) — vastus.php: one question, two buttons */
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#eef2ee;color:#13241b;font:400 18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:100%;max-width:560px;padding:32px 28px;border-radius:24px;background:#fff;box-shadow:0 2px 14px #0f3d2a24}
+.who{color:#56655c;font-size:16px;font-weight:600}
+h1{margin:10px 0 8px;font-size:clamp(26px,6vw,36px);line-height:1.2;overflow-wrap:anywhere}
+.for{color:#56655c}
+.ok,.bad{margin-top:18px;padding:14px 16px;border-radius:14px;background:#e7f3eb}
+.bad{background:#fbe4e1}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+button{display:grid;place-items:center;min-height:96px;border:2px solid #17643f;border-radius:18px;background:#fff;color:#17643f;font:inherit;font-size:28px;line-height:1.2;font-weight:800;cursor:pointer}
+button small{font-size:16px;font-weight:600}
+button.on{background:#17643f;color:#fff}
+main>p:last-child:not(.who,.for,.ok){margin-top:16px}
+:focus-visible{outline:3px solid #ffd200;outline-offset:2px}
