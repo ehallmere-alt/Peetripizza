@@ -87,7 +87,7 @@ function pp1894_scope(array $ids): array {
 function pp1894_devices(int $id,array $point,int $now): array {
     $hb=pp1847_json(pp1847_dir().'/heartbeat-'.$id.'.json')??[];$tabs=[];
     foreach($hb as $dev){if(!is_array($dev))continue;$seen=(int)($dev['seen']??0);if($now-$seen>7*86400)continue;
-        $tabs[]=['name'=>(string)($dev['name']??''),'kind'=>(string)($dev['kind']??''),'version'=>(string)($dev['version']??''),'ago'=>$now-$seen,'live'=>($dev['mode']??'')==='live'];}
+        $tabs[]=['name'=>(string)($dev['name']??''),'kind'=>(string)($dev['kind']??''),'version'=>(string)($dev['version']??''),'ago'=>$now-$seen,'live'=>($dev['mode']??'')==='live']+(isset($dev['bat'])?['bat'=>(int)$dev['bat'],'chg'=>!empty($dev['chg'])]:[]);} // v20.48: battery
     usort($tabs,static fn($a,$b)=>$a['ago']<=>$b['ago']);
     $pq=pp1847_json(pp1847_dir().'/print-queue-'.$id.'.json')??[];
     $ag=is_array($pq['agent']??null)?$pq['agent']:null;$st=is_array($pq['station']??null)?$pq['station']:null;

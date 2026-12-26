@@ -2382,6 +2382,21 @@ await test('v20.15: Esitlus as slides — arrows, buttons, tap and Esc; numbers 
   await p.click('[data-sl15]');assert((await st()).i===0&&(await st()).n===3,w+': opens again from the start');await p.click('.x15');assert((await st()).n===0,w+': Sulge');
   await p.close();}
 });
+await test('v20.48: the tablet says its battery with the heartbeat; without a battery it still beats',async()=>{
+ for(const has of [true,false]){const p=await page(browser);let got=null;p.on('request',r=>{if(/api\/heartbeat\.php/.test(r.url())&&r.method()==='POST'&&!got)got=JSON.parse(r.postData());});
+  await p.addInitScript(h=>{Object.defineProperty(navigator,'getBattery',{configurable:true,value:h?async()=>({level:.14,charging:false}):undefined})},has);
+  await p.goto(url);for(let i=0;i<40&&!got;i++)await p.waitForTimeout(250);
+  assert(got&&got.device,'no heartbeat');assert(has?got.bat===14&&got.chg===false:!('bat' in got),JSON.stringify(got));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
+});
+await test('v20.48: «Prindi A4» — one sheet, no menus and buttons on the paper, the page comes back as it was',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:900}});await p.goto(BASE+'assets/os-moistlik-v204800.css');
+ await p.setContent('<meta charset="utf-8"><body class="os93 hd59 org67"><header class="band">menu</header><main class="in"><nav class="sub67">tabs</nav><section class="panel"><h2>Müük</h2><form>f</form><table class="report">'+'<tr><td>Rida</td><td>1</td></tr>'.repeat(50)+'</table></section><p class="pr48"><button type="button" data-pr48>Prindi A4</button></p><header class="ph48"><b>Aruanne</b><span>1.1</span></header></main>');
+ await p.addStyleTag({url:BASE+'assets/os-moistlik-v204800.css'});await p.evaluate(()=>{window.print=()=>{window.__p=(window.__p||0)+1;}});await p.addScriptTag({url:BASE+'assets/os-moistlik-v204800.js'});
+ const st=()=>p.evaluate(()=>{const v=s=>document.querySelector(s).getClientRects().length>0,m=document.querySelector('main');return {band:v('.band'),nav:v('.sub67'),form:v('form'),btn:v('[data-pr48]'),head:v('.ph48'),z:Number(m.style.zoom||1),w:m.style.width,h:m.scrollHeight,p:window.__p||0}});
+ const a=await st();assert(a.band&&a.btn&&!a.head,'before '+JSON.stringify(a));await p.click('[data-pr48]');const r=await st();
+ assert(r.p===1&&r.head&&!r.band&&!r.nav&&!r.form&&!r.btn&&r.z<1&&r.z>=.58&&r.h*r.z<=1011,JSON.stringify(r));
+ await p.waitForTimeout(1700);const b=await st();assert(b.band&&b.btn&&!b.head&&b.z===1&&!b.w,'after '+JSON.stringify(b));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
