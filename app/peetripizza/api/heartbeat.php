@@ -38,6 +38,8 @@ if($method==='POST'){
     $all[$dev]=['seen'=>$now,'kind'=>$kind,'version'=>$clean($in['version']??'',20),'mode'=>($in['mode']??'')==='live'?'live':'demo',
         'live_at'=>max(0,min($now,(int)(((int)($in['live_at']??0))/1000))),'page'=>$clean($in['page']??'',20),'screen'=>$clean($in['screen']??'',20),
         'name'=>$clean($in['name']??($all[$dev]['name']??''),30),'first'=>(int)($all[$dev]['first']??$now)];
+    // v20.48 (166): battery level, only from browsers that say it (Android Chrome; an iPad does not)
+    if(is_int($in['bat']??null)&&$in['bat']>=0&&$in['bat']<=100){$all[$dev]['bat']=$in['bat'];$all[$dev]['chg']=!empty($in['chg']);}
     ftruncate($h,0);rewind($h);fwrite($h,json_encode($all,JSON_UNESCAPED_UNICODE));fflush($h);
 }
 flock($h,LOCK_UN);fclose($h);

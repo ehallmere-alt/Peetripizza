@@ -65,7 +65,7 @@ function pp19100_text(array $r): string {
         'close'=>'Pane kinni '.($b==='30'?'30 min':($b==='60'?'1 tund':'täna')),
         'open'=>'Ava kodulehel',
         'kout'=>'Tahvlid välja logitud', // v19.71 (4)
-        'pass_set'=>'OS loeb ise: parool salvestatud','pass_del'=>'OS loeb ise: parool kustutatud', // v19.75
+        'pass_set'=>'OS loeb ise: parool salvestatud','pass_del'=>'OS loeb ise: parool kustutatud','tahvel_qr'=>'Uue tahvli QR-kood tehtud', // v19.75
         'osout'=>'Kõik OS-i seadmed välja logitud', // v19.71 (3)
         'wait'=>'Ooteaeg '.$b.' min',
         'kclose'=>'Kodulehel KINNI',

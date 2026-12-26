@@ -1,5 +1,17 @@
 # Changelog
 
+## 20.48.0 — 2026-12-26 (Robinsoni OS: что берут вместе, нужен ли последний час, заряд планшета, вход нового планшета по QR, короче Seaded, печать на A4, проверка меню)
+Owner 26.12 picked 152, 154, 166, 167, 172, 173 and 175 of «36 идей, пункты 151–186». The kitchen screen looks the same; the tablet only adds its battery level to the heartbeat. Nothing is written to the sites.
+- 152 Aruanne → Veel aruandeid → Ostetakse koos: which drink and sauce go with which pizza, orders of the last 30 days, and the strongest set for a combo. No alcohol; fewer than 3 orders is not shown.
+- 154 Aruanne → Kas viimane tund tasub: average turnover of the first and the last opening hour by weekday, last 28 full days. Orange = less than one order in that hour. Days without data are left out, not counted as zero.
+- 166 The bell says «Tahvel tühjeneb» when a tablet has 20% or less and does not charge, or went silent with an almost empty battery. The level is in the list of devices too. An iPad does not give its battery.
+- 167 Pitseeriad → pizzeria → Tahvel → Uus tahvel QR-iga: the new tablet scans, the person presses «Logi sisse», no password to type. Works for 10 minutes and once; the password is not in the code and only a hash of the code is kept. Needs the password saved under «OS loeb ise». New public page `tahvel.php`.
+- 172 Seaded: Köögile, Kontaktid, Juhatajad and Lisa pitseeriad first, the rest under «Harva vaja». Nothing removed, old links open the right place.
+- 173 «Prindi A4» under pages with numbers: no menus and buttons, the page is shrunk to one sheet; a long one goes on as few sheets as possible. Ctrl+P does the same.
+- 175 Hinnad → Menüü kontroll: products without a photo or price, empty composition, repeats and odd names in the public menu, in one list. Read only.
+- A tablet that reports a whole number as its version no longer breaks the page Täna.
+- New: `auth/os-moistlik-v204800.php`, `auth/tahvel-qr-v204800.php`, `tahvel.php`, `assets/os-moistlik-v204800.css/.js`, `assets/tahvel-v204800.css`. Data: `tahvel-qr-v204800.json`. Tests: `tests/api/v204800.py`, browser «v20.48».
+
 ## 20.47.0 — 2026-12-26 (франшиза: путь партнёра, экзамен, книга стандартов, карта пиццерий)
 Owner 26.12 picked 146–148 and 150 from «36 идей, пункты 115–150». Only Robinsoni OS → Frantsiis; kitchen code is not changed, nothing is written to the sites.
 - 146 Partneri teekond (owner only): application, meeting, contract, training, opening; a board of who is on which step, the next thing to do and its date. From the contract on, one tap makes the list of «Uus pitseeria». With a pizzeria linked there, the contract, a passed exam and the first order tick themselves.
