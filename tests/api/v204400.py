@@ -96,7 +96,7 @@ check('Juhataja: questions, results of others and the book stay',open(E).read()=
 check('Juhataja: does not see results of other pizzerias','Jaan Tamm' not in get('eksam',j) and 'Jaan Tamm' not in get('eksam&r='+R,j) and 'Jaan Tamm' not in get('eksam&osa=tunnistus&r='+R,j))
 r=take(j,0,pid=47);check('Juhataja: only own pizzeria',r.endswith('nimi'));r=take(j,0,pid=65,name='Liis');check('Juhataja: exam at own pizzeria','r=' in r and 'Liis' in get('eksam',j) and '10 / 10' in get('eksam',j))
 h=get('raamat&b=pappa',j);check('Juhataja: the book of own brand, no owner notes',not bad(h) and 'bk43 peetri43' in h and 'veel puudu' not in h and 'Muuda tekste' not in h)
-check('nobody without a login',all('43"' not in req({},'os/?v='+x)[1] for x in['teekond','eksam','raamat','kaart']))
+check('nobody without a login',all(not re.search(r'class="[^"]*43[ "]',req({},'os/?v='+x)[1]) for x in['teekond','eksam','raamat','kaart'])) # only classes: the csrf token can end with 43 too
 
 # 148
 h=get('raamat');check('book: parts from OS, the missing ones are said',not bad(h) and all(x in h for x in['Sisukord','Bränd','Töö tellimustega','Raamatus on veel puudu','Pitseeria välimus']) and 'id="o43-2"' not in h,re.findall('id="o43-.*?</h3>',h))
