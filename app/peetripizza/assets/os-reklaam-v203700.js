@@ -181,6 +181,6 @@
   busy=false;dl.disabled=pl.disabled=false;fm.inert=false;show();ms.textContent=m.trim();draw();
  });
 
- if(new URLSearchParams(location.search).get('tab')==='stend')tab=fmt='stend'; // v20.45: from Trükised
+ const want=new URLSearchParams(location.search).get('tab')||'';if(['a3','ekraan','stend','film'].includes(want)){tab=want;fmt=want==='film'?'story':want;} // v20.45: from Trükised; v20.74 (261): from «Mida sa vajad?»
  A=auto(read());limit();show();draw();
 })();

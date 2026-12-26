@@ -11,7 +11,7 @@ const PP205300_SIZE=['A4'=>[210,297,1],'A3'=>[297,420,1.41428571],'A2'=>[420,594
 /** kind => [name, sizes, words of a size that is not A2–A4, one file for all pizzerias] */
 const PP205300_ASI=['menuu'=>['Menüü, kahepoolne',['A4'],'',false],'voldik'=>['Voldik, kahepoolne, kaks murret',['A4'],'',false],'suur'=>['Suur menüü, saali seinale',['A3'],'297 × 420 mm',false],'laud'=>['Menüü lauale',['A6'],'105 × 148,5 mm',false],
     'top3'=>['Meie top 3',['A4','A3','A2'],'',false],'aitah'=>['Aitäh!',['A4','A3','A2'],'',false],'boonus'=>['Boonused, ainult Peetri Pizza',['A4','A3','A2'],'',true],
-    'ajad'=>['Lahtiolekuajad',['A4','A3'],'',false],'kleebis'=>['Kleebis karbile',['kleebis'],'70 × 37 mm',false],'pitser'=>['Pitser karbile',['kleebis'],'70 × 37 mm',false],'retseptid'=>['Retseptid kööki',['A3'],'297 × 420 mm',false]];
+    'ajad'=>['Lahtiolekuajad',['A4','A3'],'',false],'kleebis'=>['Kleebis karbile',['kleebis'],'70 × 37 mm',false],'pitser'=>['Pitser karbile',['kleebis'],'70 × 37 mm',false],'retseptid'=>['Retseptid kööki',['A3'],'297 × 420 mm',false],'kalender'=>['Kalender kööki',['A3'],'297 × 420 mm',false]];
 const PP205300_KEEP=60;
 
 /** @return array<string,array{at:int,got:int,r:list<array>}> newest first */

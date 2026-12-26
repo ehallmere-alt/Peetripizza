@@ -92,6 +92,7 @@ function pp201100_year(array $c): string {
     if(!$Y)return $o.'</div><section class="panel wide"><p class="empty">Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.</p></section>';
     $y=(int)($_GET['y']??0);if(!in_array($y,$Y,true))$y=$Y[0];$q=static fn(int $a,bool $m):string=>'?v=aasta&amp;y='.$a.($m?'':'&amp;raha=0');
     if(count($Y)>1){$o.='<nav class="kmonths69" aria-label="Aasta">';foreach(array_reverse($Y) as $a)$o.=$a===$y?'<b>'.$a.'</b>':'<a href="'.$q($a,$money).'">'.$a.'</a>';$o.='</nav>';}
+    $o.='<a class="xlbtn81" href="?v=aastapilt&amp;y='.$y.'">Aasta pilt</a>'; // v20.74 (289)
     $o.='<a class="xlbtn81" href="'.$q($y,!$money).'">'.($money?'Peida raha':'Näita raha').'</a><button type="button" class="primary" data-pp1869-print>Prindi või salvesta PDF</button></div>';
     $from=$y.'-01-01';$to=($y+1).'-01-01';$S=pp1861_empty();$P=[];$Rall=[];$st=[];$H=array_fill(0,24,0);$M=[];
     foreach($c['ids'] as $id){$x=pp1861_sum($c['pts'][$id]['days'],$from,$to);if((int)$x['n']<=0)continue;$S=pp1861_merge($S,$x);$P[$id]=$x;

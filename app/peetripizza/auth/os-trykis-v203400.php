@@ -12,7 +12,7 @@ require_once __DIR__.'/os-trykis2-v203900.php'; // v20.39: hours, colouring, tab
 require_once __DIR__.'/os-trykis3-v204500.php';require_once __DIR__.'/os-hinnad-v204500.php'; // v20.45: seal, door sign, old prices
 require_once __DIR__.'/os-trykis4-v204900.php';require_once __DIR__.'/os-trykis-pildid-v204000.php'; // v20.49: top 3, thank you, recipes on the wall
 const PP203400_FILE='os-kysitlus-v203400.json';
-const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat','silt'=>'Uksesilt','pitser'=>'Pitser karbile','top3'=>'Meie top 3','aitah'=>'Aitäh!','retseptid'=>'Retseptid A3','suur'=>'Suur menüü A3'];
+const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat','silt'=>'Uksesilt','pitser'=>'Pitser karbile','top3'=>'Meie top 3','aitah'=>'Aitäh!','retseptid'=>'Retseptid A3','suur'=>'Suur menüü A3','kalender'=>'Kalender A3'];
 const PP203400_SLOT=30;   // answers of one pizzeria in 10 minutes and in a day: more is not customers
 const PP203400_DAY=300;
 const PP203400_FACE=[1=>'Halb',2=>'Nii ja naa',3=>'Tavaline',4=>'Hea',5=>'Väga hea'];
@@ -194,6 +194,9 @@ function pp203400_page(array $c): string {
         $o.='<nav class="seg34 two34" aria-label="Lehti"><a href="'.$q([]).'"'.($two?'':' aria-current="true"').'>Üks leht</a><a href="'.$q(['lehti'=>'2']).'"'.($two?' aria-current="true"':'').'>Kaks lehte, suurem kiri</a></nav>';
         $sheet=$P['d']?pp206100_big($P,$two?2:1,$c['tz']):'';$ready=$sheet!=='';if(!$ready)$sheet='<section class="panel wide"><p class="empty">Selle pitseeria menüüd ei saanud kodulehelt lugeda. Proovi 5 minuti pärast uuesti.</p></section>';
         $tip='A3, saali seinale. Ainult pitsad ja hinnad selle pitseeria kodulehelt, koostis avaneb QR-ist.';
+    }elseif($osa==='kalender'){ // v20.74 (290)
+        $y71=pp207400_cal_year($g,$c['now']);$t71=(int)$c['now']->format('Y');$o.='<nav class="seg34 two34" aria-label="Aasta">';foreach([$t71,$t71+1] as $a)$o.='<a href="'.$q(['aasta'=>(string)$a]).'"'.($a===$y71?' aria-current="true"':'').'>'.$a.'</a>';$o.='</nav>';
+        $sheet=pp207400_calendar($id,pp1848_brand($id),($c['nameOf'])($id),$y71,$c['now']);$tip='A3, köögi seinale: pühad, taigna tellimise päevad ja selle pitseeria kampaaniate algus. Uus kampaania tuleb lehele ise, prindi siis uuesti.';
     }elseif($osa==='boonus'){
         $o.='<nav class="seg34 two34" aria-label="Suurus"><a href="'.$q([]).'"'.($small?'':' aria-current="true"').'>Plakat A4</a><a href="'.$q(['suurus'=>'vaike']).'"'.($small?' aria-current="true"':'').'>Leht karpi (4 tk)</a></nav>';
         $sheet=pp203400_bonus($small);$tip='Ainult Peetri Pizza: programm on lehel peetripizza.ee. '.($small?'Lõika leht neljaks.':'Riputa uksele või kassa juurde.');

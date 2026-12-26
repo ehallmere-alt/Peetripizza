@@ -57,7 +57,7 @@
   for(const x of W){x.f=[];const Z=SIZE[x.s]||[0,0,1,300],P=Object.keys(x.c);
    for(const p of x.one?P.slice(0,1):P){sum.textContent='Teen faile: '+(++n)+' / '+all+'. Ära sulge lehte.';
     try{const A=await take(x.u+p,x.a.startsWith('k-')?'plakat':x.a);if(!A.length){miss.push(x.n+': '+name[p]);delete x.c[p];continue;}
-     const a3=['retseptid','suur'].includes(x.a),f=a3?1:Z[2];let b=slug(x.n.replace(/, (kahepoolne|plakat|ainult Peetri).*$/,''))+(SIZE[x.s]?'-'+x.s.toLowerCase():'')+(x.one?'':'-'+slug(name[p]));if(used[b])b+='-'+p;used[b]=1;
+     const a3=['retseptid','suur','kalender'].includes(x.a),f=a3?1:Z[2];let b=slug(x.n.replace(/, (kahepoolne|plakat|ainult Peetri).*$/,''))+(SIZE[x.s]?'-'+x.s.toLowerCase():'')+(x.one?'':'-'+slug(name[p]));if(used[b])b+='-'+p;used[b]=1;
      F.push([b+'.pdf',await K.pdf(await K.sheets(A,f,a3?300:Z[3]))]);x.f.push([p,b+'.pdf']);
      if(['menuu','voldik','suur'].includes(x.a))fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'hd-note',csrf:box.dataset.csrf,osa:x.a,id:p,lisa:'1'})}).catch(()=>{}); // (125) remember the prices of this print
     }catch(_){miss.push(x.n+': '+name[p]);if(x.one)x.c={};else delete x.c[p];}
