@@ -36,7 +36,11 @@ const PP19280_ICONS=[
  'koolitus'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
  'lepingud'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h3"/></svg>',
  'partnerid'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 6-4 4-3-2-3 2z"/></svg>',
- 'pakkumised'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>'];
+ 'pakkumised'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+ 'teekond'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg>',
+ 'kaart'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
+ 'eksam'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H16M14.5 15.5H16"/></svg>',
+ 'raamat'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>'];
 
 function pp19280_file(): string {return pp1847_dir().'/frantsiis-v19280.json';}
 function pp19280_done_file(): string {return pp1847_dir().'/frantsiis-koolitus-v19280.json';}
@@ -263,11 +267,15 @@ function pp19280_hub(array $c): string {
     $rcN=count($c['rc']);$kl=pp19280_all('koolitus');$lp=pp19280_visible('lepingud',pp19280_all('lepingud'),$boss,$ids,$today);
     $pa=pp19280_all('partnerid');$of=pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$ids,$today);
     $soon=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
+    [$tk43,$tl43]=$boss?ppfr_path_count($c['pts']??[]):[0,0]; // v20.47 (146)(150): who comes next, where we are
     $tiles=[
+     ...($boss?[['teekond','?v=teekond','Partneri teekond',$tk43?$tk43.' teel'.($tl43?' · '.$tl43.' möödas':''):'Lisa esimene avaldus',$tl43>0],['kaart','?v=kaart','Kaart','Kus oleme ja kus mitte',false]]:[]),
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
      ['menuu','?v=menuu','Menüükaart',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
      ['retseptid','?v=retseptid','Retseptid',$rcN.' retsepti'.($rcN&&$boss?' · '.pp19280_confirmed('retseptid',$ids).' / '.$n.' kinnitanud':''),false],
      ['koolitus','?v=fr&s=koolitus','Koolitus',count($kl).' õppetundi',false],
+     ['eksam','?v=eksam','Eksam',($x43=ppfr_exam_get())['ok']?(($n43=count(array_filter($x43['r'],static fn($r)=>$r['ok']&&in_array($r['p'],$ids,true))))?$n43.' tehtud':'Keegi pole veel teinud'):($boss?'Kinnita küsimused':'Pole veel avatud'),$boss&&!$x43['ok']], // v20.47 (147)
+     ['raamat','?v=raamat','Standardite raamat','Kõik ühes PDF-is',false], // v20.47 (148)
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
      ...($boss&&defined('PP19965_FILE')?[['lepingud','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
@@ -314,7 +322,7 @@ function pp19280_list(string $sec,array $c): string {
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
         $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true">→</em></a></li>';
     }
-    return $o.'</ul>'.($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
+    return $o.'</ul>'.($sec==='koolitus'?'<p class="act95"><a class="btn95 primary" href="?v=eksam">Eksam pärast õppetunde</a></p>':'').($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
 }
 
 function pp19280_text(string $s): string {
