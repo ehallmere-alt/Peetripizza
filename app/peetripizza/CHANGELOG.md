@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.76.0 — 2026-12-26 (рецепты на кухне: чем отличаются две пиццы)
+Owner 26.12 picked 272 of «36 идей, пункты 259–294». The main screen of the kitchen is not changed; nothing is stored or sent.
+- Under a recipe: «Sarnased pitsad», up to three pizzas of this pizzeria that are easy to mix up (at least half of the ingredients are the same).
+- A tap puts the two side by side, «Mis vahe on?»: what only one of them has is blue or yellow, what both have is one line below.
+- Opened from an order, it also shows ingredients both have in a different amount, for the ordered size. From the picture list no size is known, so no grams are compared.
+- Test: browser «v20.76».
+
 ## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
 Owner 26.12: «На кухне в рецептах чтобы были только товары именно этой точки».
 - ☰ → Retseptid on the kitchen shows only the pizzas on the menu of that pizzeria (its public page on the site, Peetri and Pappa). Kolde Selver: 30 instead of 61 website pizzas.

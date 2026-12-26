@@ -1786,6 +1786,26 @@ await test('v20.31: a tap on a pizza name opens its recipe with the grams of tha
   await p.click('#pp203100 .pp203100-x');assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });
+await test('v20.76: «Sarnased pitsad» under a recipe → two pizzas side by side, the difference is coloured, grams only for the ordered size',async()=>{
+ const G=(...v)=>[...v,'','','','','',''].slice(0,6),R=(n,r,x={})=>({n,p:'',f:1,r,b:'',s:[],a:null,...x}),J=['Juust',G('90','180','90','180','260','280')],K=['Kaste',G('50','90','50','90','120','130')],S=['Sibul',G('20','35','20','35','55')];
+ const list=[R('Mafioso',[J,K,S,['Peekon',G('40','70','40','70','110')]]),R('Romana',[['juust',G('90','180','90','180','240')],K,S,['Sink',G('40')]]),R('Margherita',[J,K]),R('Kalapitsa',[J,['Tuunikala',G('1')],['Kapparid',G('1')],['Sidrun',G('1')]]),R('Teise koha oma',[J,K,S],{m:0})];
+ for(const vp of [{width:1180,height:820},{width:360,height:740}]){
+  const p=await page(browser,{viewport:vp});await p.route('**/api/retseptid-v203100.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sizes:['VÕ','SÕ','VP','SP','Pere Õ','Pere P'],list,extra:{}})}));
+  await p.goto(BASE+'dashboard.php?__pp_test_reset=1');await p.goto(BASE+'dashboard.php');await p.waitForTimeout(3000);await p.evaluate(()=>window.PP203100.load());
+  const get=()=>p.evaluate(()=>{const b=document.querySelector('#pp203100'),q=s=>[...b.querySelectorAll(s)].map(e=>e.textContent).join('|'),n=b.querySelector('.pp203100-panel');return {t:q('h2'),like:q('.pp206700-like button'),a:q('.pp206700-two .a li'),b:q('.pp206700-two .b li'),td:q('.pp206700 tr'),h:q('.pp206700 h4'),both:q('.pp206700>p'),over:n.scrollWidth-n.clientWidth}});
+  if(vp.width<700)await p.click('[data-pp109-tab="active"]');
+  await p.locator('#ordersPage .ordercard.pp118-active .product-line:not(.pp1728-moved)',{hasText:'Mafioso'}).first().locator('.pp177-name').click();await p.waitForTimeout(200);
+  let w=await get();assert(w.like==='Romana','only a similar pizza of this pizzeria: '+JSON.stringify(w));
+  await p.click('#pp203100 .pp206700-like button');w=await get();
+  assert(w.t==='Mis vahe on?'&&w.a==='Peekon'&&w.b==='Sink'&&w.td==='Juust260 g240 g'&&/Pere Õ/.test(w.h)&&w.both==='Kaste, Sibul'&&w.over<=0,'side by side: '+JSON.stringify(w));
+  assert(await p.evaluate(()=>getComputedStyle(document.querySelector('.pp206700-two .a')).backgroundColor!==getComputedStyle(document.querySelector('.pp206700-two .b')).backgroundColor&&document.querySelectorAll('#pp203100 .pp203100-back').length===1),'colours, one way back');
+  await p.click('#pp203100 .pp203100-back');assert((await get()).t==='Mafioso'&&(await p.textContent('#pp203100 thead'))==='Pere Õ','back to the recipe of the ordered size');
+  await p.keyboard.press('Escape');await p.evaluate(()=>document.getElementById('pp203100-nav').click());await p.waitForTimeout(300);
+  await p.click('#pp203100 .pp203100-grid button:first-child');await p.click('#pp203100 .pp206700-like button');w=await get();
+  assert(w.a==='Peekon'&&w.td===''&&w.both==='Juust, Kaste, Sibul','from the pictures: no size, no grams: '+JSON.stringify(w));
+  await p.click('#pp203100 .pp203100-back');await p.click('#pp203100 .pp203100-back');assert(await visible(p,'#pp203100 .pp203100-grid'),'back to all');assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
+});
 await test('v20.32: grams of all pizzas in one table — copy from a similar pizza, only the changed cells are sent, 360 px without sideways scroll; allergens: a change takes the tick away',async()=>{
  const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-grammid-v203200.css');const er=[];p.on('pageerror',e=>er.push(String(e)));
  const rw=(n,v)=>'<div class="rw"><input type="text" class="nm32" value="'+n+'" readonly>'+[0,1,2,3,4,5].map(s=>'<input data-s="'+s+'" value="'+(v[s]||'')+'">').join('')+'</div>';
