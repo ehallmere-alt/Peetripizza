@@ -1,0 +1,55 @@
+/* Peetri Pizza v20.53 — «Kas kampaania on valmis?» (206) and «Tellimus trükikojale» (208) */
+html body.os93 .vl53{margin:18px 0 0}
+html body.os93 .vl53 h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+html body.os93 :is(.w53,.k53){display:inline-block;padding:3px 9px;border-radius:7px;font-size:13px;font-style:normal;font-weight:700;background:#fff0bf;color:#6b4d00}
+html body.os93 .k53{background:#dff1e6;color:#14603c}
+html body.os93 .ls95 .n95 :is(.w53,.k53){justify-self:start;width:max-content;margin-top:4px}
+html body.os93 .vl53 ul,html body.os93 .tl53 ul{list-style:none;margin:10px 0 0;padding:0}
+html body.os93 .vl53 li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid #e4ebe6}
+html body.os93 .vl53 li>i{width:22px;height:22px;box-sizing:border-box;border:2px solid #b9862a;border-radius:50%}
+html body.os93 .vl53 .ok53>i{border-color:#17643f;background:#17643f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+html body.os93 .vl53 .wait53>i{background:linear-gradient(90deg,#b9862a 50%,transparent 50%)}
+html body.os93 .vl53 .info53>i{border-color:#cfd9d2}
+html body.os93 .vl53 li b{display:block;position:relative}
+html body.os93 :is(.vl53,.tl53) small{display:block;color:#56655c;font-size:14px;font-weight:500;line-height:1.35}
+html body.os93 .a53{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+html body.os93 .a53 form{margin:0}
+html body.os93 .a53 :is(button,.btn95){display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin:0;padding:0 14px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#17643f;font:inherit;font-size:15px;font-weight:700;text-decoration:none}
+html body.os93 button.q53,html body.os93 .a53 button.q53{min-height:44px;margin:0;padding:0 8px;border:0;background:none;color:#56655c;font:inherit;font-size:14px;font-weight:600;text-decoration:underline}
+html body.os93 .tr34 header .te53{display:inline-flex;align-items:center;text-decoration:none}
+html body.os93 .tr34>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+/* 208 */
+html body.os93 .tl53 h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:20px 0 0}
+html body.os93 .as53 li{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;align-items:center;gap:14px;min-height:60px;padding:6px 0;border-top:1px solid #e4ebe6}
+html body.os93 .tl53 label{margin:0}
+html body.os93 .n53,html body.os93 .ko53 label{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}
+html body.os93 .tl53 input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:#17643f}
+html body.os93 .s53,html body.os93 .q53n{display:flex;align-items:center;gap:8px;font-size:14px;color:#56655c}
+html body.os93 .tl53 :is(select,input[type=number]){width:88px;min-height:46px;box-sizing:border-box;margin:0;padding:0 10px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#13241b;font:inherit;font-size:16px}
+html body.os93 .as53 li:not(:has(.n53 input:checked)) :is(.s53,.q53n){opacity:.55}
+html body.os93 .ko53{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px}
+html body.os93 .mx53{margin:14px 0 0}
+html body.os93 .mx53 summary{min-height:46px;display:flex;align-items:center;font-weight:700;color:#17643f;cursor:pointer}
+html body.os93 #mx53{margin-bottom:4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+html body.os93 #mx53 fieldset{min-width:0;margin:0;padding:8px 14px 12px;border:1px solid #dfe7e1;border-radius:14px}
+html body.os93 #mx53 legend{padding:0 6px;font-weight:700}
+html body.os93 #mx53 label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:14px}
+html body.os93 .mk53{display:grid;gap:6px;margin:16px 0 0;font-size:14px;color:#56655c}
+html body.os93 .mk53 textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#13241b;font:inherit;font-size:16px;line-height:1.45}
+html body.os93 .sum53{margin:14px 0;font-weight:700}
+html body.os93 .tl53 .btn30:disabled{opacity:.5}
+html body.os93 #ok53 .btn30{margin-top:12px}
+html body.os93 .ou53 li{padding:6px 0;color:#8a5a00;font-weight:600}
+html body.os93 .va53 li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #e4ebe6}
+html body.os93 .va53 li>div:first-child{flex:1 1 300px;min-width:0}
+/* where the sheets are laid out before they become pictures: out of sight, but not display:none */
+html body.os93 .tm53{position:fixed;left:-3000px;top:0;width:794px;pointer-events:none}
+@media(max-width:700px){
+ html body.os93 .as53 li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:8px 0}
+ html body.os93 .as53 .n53{grid-column:1/-1}
+ html body.os93 .as53 .s53{padding-left:36px}
+ html body.os93 .as53 li:not(:has(.n53 input:checked)) :is(.s53,.q53n){display:none}
+ html body.os93 .vl53 li{grid-template-columns:26px minmax(0,1fr)}
+ html body.os93 .vl53 li .a53{grid-column:2;justify-content:flex-start}
+ html body.os93 .tl53 .btn30{width:100%}
+}
