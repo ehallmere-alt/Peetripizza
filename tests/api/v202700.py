@@ -77,5 +77,5 @@ check('(4) the tick says what it does','Kinnitan, klient näeb seda kohe' in pag
 c,h=page('?v=tervis');b=cut(h,'class="tv44bk"','</p>');check('(5) Tervis: back to Pitseeriad',c==200 and '?v=kohad' in b and 'Pitseeriad' in b,b)
 c,h=page('?v=pitseeriad');check('(6) no «5 sammuga»','5 sammuga' not in h and 'mida köögis teha' in h)
 check('Frantsiis by its other address has its style','os-showcase-v19480' in page('?v=fr')[1])
-c,h=page('?v=tainas');check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-grammid-v203200')
+c,h=page('?v=tainas');check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-1]=='os-moistlik-v204800')
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

@@ -11,7 +11,7 @@ $n=max(1,min(500,(int)($argv[1]??40)));
 $what=[
  'login_form'=>'logiti parooliga sisse (seade meelde)','login_form_once'=>'logiti parooliga sisse (EI jäetud meelde)',
  'logout'=>'vajutati „Logi välja”','session_end'=>'oma sessioon lõppes (14 p / 2 p kasutamata)',
- 'restore_ok'=>'tahvel logis ise uuesti sisse','relogin_ok'=>'saidi sisselogimine uuendati taustal',
+ 'restore_ok'=>'tahvel logis ise uuesti sisse','login_qr'=>'uus tahvel logis sisse QR-koodiga','relogin_ok'=>'saidi sisselogimine uuendati taustal',
  'relogin_network'=>'sait ei vastanud uuele sisselogimisele','relogin_denied'=>'sait keeldus (parool? ajutine viga?)',
  'denied_forgotten'=>'sait keeldus 10 min järjest: seade unustati','hidden_forgotten'=>'pitseeria peidetud: seade unustati',
  'site_401'=>'sait: sisselogimine aegus','site_401_gate'=>'sait: aegus, uus katse alles tehti','site_401_left'=>'sait: aegus, uuesti sisse ei saanud',

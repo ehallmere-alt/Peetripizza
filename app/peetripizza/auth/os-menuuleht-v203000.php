@@ -25,11 +25,12 @@ function pp203000_next(string $href,string $label): string {
 }
 
 /** (1) The bell: always there, Kaebused stays reachable when nothing waits. $memo null = a Juhataja (no Meelespea). */
-function pp203000_bell(int $kb,?int $memo,array $scr=[]): string { // $scr: silent screens of the pizzerias (v20.44)
-    $n=$kb+(int)$memo+count($scr);
+function pp203000_bell(int $kb,?int $memo,array $scr=[],array $bat=[]): string { // $scr: silent screens of the pizzerias (v20.44); $bat: [[id, text]] tablets that need a charger (v20.48)
+    $n=$kb+(int)$memo+count($scr)+count($bat);
     $o='<details class="d30 kell30" id="h58-bell"><summary class="h58-ico h58-bell" aria-label="Teated: '.$n.'">'.PP19590_BELL.($n>0?'<b>'.$n.'</b>':'').'</summary><div class="p30"><ul>'
         .'<li><a href="?v=kaebused"><b>Kaebused</b><span'.($kb>0?' class="w30"':'').'>'.($kb>0?$kb.' ootab vastust':'kõik vastatud').'</span></a></li>';
     foreach($scr as $x)$o.='<li><a href="?v=ekraanid"><b>Ekraan ei tööta</b><span class="w30">'.pp203000_e($x).'</span></a></li>';
+    foreach($bat as $x)$o.='<li><a class="bat48" href="?v=kohad&amp;open='.(int)$x[0].'#k'.(int)$x[0].'"><b>Tahvel tühjeneb</b><span class="w30">'.pp203000_e($x[1]).'</span></a></li>';
     if($memo!==null)$o.='<li><a href="?v=punktid#meelespea"><b>Meelespea</b><span'.($memo>0?' class="w30"':'').'>'.($memo>0?$memo.' '.($memo===1?'märge':'märget'):'tühi').'</span></a></li>';
     return $o.'</ul></div></details>';
 }

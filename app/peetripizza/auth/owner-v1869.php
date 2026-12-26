@@ -48,7 +48,7 @@ function pp1869_last_order(int $id): ?int {
 function pp1869_health(array $p,string $release,int $now): array {
     $tab=$p['devices']===0?'none':($p['devices_online']>0?'ok':'bad');
     $pr=$p['station_ago']===null&&!$p['print_waiting']?'none':($p['station_ago']!==null&&$p['station_ago']<=60&&$p['print_waiting']<3?'ok':'bad');
-    $old=[];if($release!=='')foreach($p['versions'] as $v)if(version_compare($v,$release,'<'))$old[]=$v;
+    $old=[];if($release!=='')foreach($p['versions'] as $v)if(version_compare((string)$v,$release,'<'))$old[]=$v;
     $ver=!$p['versions']?'none':($old?'bad':'ok');
     $vtext=!$p['versions']?'—':($old?implode(', ',$old):($release!==''?$release:implode(', ',$p['versions'])));
     $all=[$tab,$pr,$ver];
