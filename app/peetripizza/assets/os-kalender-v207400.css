@@ -1,0 +1,43 @@
+/* Peetri Pizza v20.74 — Trükised → Kalender A3 (290). --m = 1 mm of the paper, as in os-trykis-v203400.css. */
+.sh34.ka74{max-width:1000px;aspect-ratio:297/420}.sh34.ka74>*{--m:calc(100cqw/297)}
+.kw74{--g:#00713a;--t:#cfe8d8;display:flex;flex-direction:column;height:calc(var(--m)*420);background:#fff;color:#161616}
+.pappa34 .kw74{--g:#c8102e;--t:#f3dcc0}
+.kw74>header{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--m)*10);flex:none;height:calc(var(--m)*42);box-sizing:border-box;padding:0 calc(var(--m)*14);background:#ffd200}
+.pappa34 .kw74>header{background:var(--g)}
+.kw74>header img{width:auto;height:calc(var(--m)*32)}
+.pappa34 .kw74>header img{padding:calc(var(--m)*1.5);border-radius:calc(var(--m)*3);background:#fff}
+.kw74>header div{text-align:right}
+html body .kw74 h2{font-size:calc(var(--m)*24);line-height:1;font-weight:900;color:var(--g)}
+html body .kw74>header p{margin-top:calc(var(--m)*1);font-size:calc(var(--m)*7);line-height:1.1;font-weight:800;color:#161616}
+html body .pappa34 .kw74>header :is(h2,p){color:#fff}
+.km74{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:calc(var(--m)*3) calc(var(--m)*9);padding:calc(var(--m)*6) calc(var(--m)*14) 0}
+.km74 section{min-width:0;min-height:0}
+html body .km74 h3{margin:0 0 calc(var(--m)*1);font-size:calc(var(--m)*7);line-height:1.1;font-weight:900;color:var(--g)}
+html body .km74 :is(ol,ul){list-style:none;margin:0;padding:0}
+html body .km74 li{margin:0;padding:0}
+html body .km74 ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--m)*.8)}
+html body .wd74 li{font-size:calc(var(--m)*3.6);line-height:calc(var(--m)*5);font-weight:800;text-align:center;color:#5b665f}
+html body .dd74 li{display:flex;align-items:center;justify-content:center;height:calc(var(--m)*8);box-sizing:border-box;border-radius:calc(var(--m)*1.4)}
+html body .dd74 b{display:flex;align-items:center;justify-content:center;flex:none;width:calc(var(--m)*7.4);height:calc(var(--m)*7.4);border-radius:50%;font-size:calc(var(--m)*5.2);line-height:1;font-weight:700}
+html body .dd74 .v b{color:#c8102e}
+html body .dd74 .t{background:var(--t)}
+html body .dd74 .p b{background:#c8102e;color:#fff;font-size:calc(var(--m)*4.6);font-weight:900}
+html body .dd74 .q b{box-shadow:inset 0 0 0 calc(var(--m)*.6) #c8102e}
+html body .dd74 .k{box-shadow:inset 0 0 0 calc(var(--m)*.8) #161616}
+.dd74 .s2{grid-column-start:2}.dd74 .s3{grid-column-start:3}.dd74 .s4{grid-column-start:4}.dd74 .s5{grid-column-start:5}.dd74 .s6{grid-column-start:6}.dd74 .s7{grid-column-start:7}
+html body .km74 ul{margin-top:calc(var(--m)*1.2)}
+html body .km74 ul li{font-size:calc(var(--m)*3.7);line-height:calc(var(--m)*4.4);font-weight:600;overflow-wrap:anywhere;color:#161616}
+html body .km74 ul li b{color:#c8102e}html body .km74 ul .kn b{color:#161616}html body .km74 ul .kn{font-weight:800}
+.kw74>footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--m)*9);align-items:center;flex:none;height:calc(var(--m)*24);box-sizing:border-box;padding:0 calc(var(--m)*14);background:var(--g);color:#fff}
+html body .kw74>footer p{position:relative;padding-left:calc(var(--m)*13);font-size:calc(var(--m)*5.2);line-height:1.15;font-weight:800;color:#fff}
+html body .kw74>footer small{display:block;margin-top:calc(var(--m)*.8);font-size:calc(var(--m)*3.8);line-height:1.2;font-weight:600;color:#fff}
+.kw74>footer i{position:absolute;left:0;top:50%;width:calc(var(--m)*9);height:calc(var(--m)*9);margin-top:calc(var(--m)*-4.5);box-sizing:border-box;border-radius:calc(var(--m)*1.4);background:#fff}
+.kw74>footer i.t{background:var(--t)}
+.kw74>footer i.p{border-radius:50%;background:#c8102e;border:calc(var(--m)*.8) solid #fff}
+.kw74>footer i.k{border:calc(var(--m)*1.1) solid #161616}
+@media print{
+ .sh34.ka74{width:297mm;height:419.6mm;max-width:none;aspect-ratio:auto}
+}
+/* over the edge of the paper, only in the file for a print shop */
+.tk43 .kw74{box-shadow:0 0 0 var(--b) #fff}.tk43 .kw74>header{box-shadow:0 0 0 var(--b) #ffd200;clip-path:inset(calc(var(--b)*-1) calc(var(--b)*-1) 0)}.tk43 .pappa34 .kw74>header{box-shadow:0 0 0 var(--b) #c8102e}
+.tk43 .kw74>footer{box-shadow:0 0 0 var(--b) var(--g);clip-path:inset(0 calc(var(--b)*-1) calc(var(--b)*-1))}

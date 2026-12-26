@@ -104,12 +104,12 @@ foreach(['pizzas','pizza','menu'] as $path){
 $result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'pizzas'=>$pizzas,'pizzasFrom'=>$pizzaFrom,'missing'=>['toppings'=>count($miss['toppings']),'products'=>count($miss['products'])],'notsold'=>['toppings'=>count($pp19360_off['toppings']),'products'=>count($pp19360_off['products'])],'sync'=>$pp19360_sync,'fields'=>$fields,'shape'=>$shape,'errors'=>$errors];
 if(($_GET['view']??'')==='html'){
     header('Content-Type: text/html; charset=utf-8');
-    $row=fn($p)=>'<li>'.htmlspecialchars($p['name'],ENT_QUOTES,'UTF-8').' <small>'.htmlspecialchars($p['kind']??'',ENT_QUOTES,'UTF-8').(!empty($p['missing'])?' · <b style="color:#b3261e">saidil otsas</b>':'').'</small></li>';
+    $row=fn($p)=>'<li>'.htmlspecialchars($p['name'],ENT_QUOTES,'UTF-8').' <small>'.htmlspecialchars($p['kind']??'',ENT_QUOTES,'UTF-8').(!empty($p['missing'])?' · <b style="color:#b3261e">kodulehel otsas</b>':'').'</small></li>';
     echo '<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Peetri Pizza tooted</title><style>body{font:15px/1.45 system-ui,sans-serif;margin:0;padding:16px;background:#f5f7f5;color:#14231a}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:16px 0 6px}ul{columns:2;margin:0;padding-left:18px}small{color:#6b7a70}pre{background:#fff;border:1px solid #d7e2da;border-radius:10px;padding:10px;white-space:pre-wrap;font-size:12px}a{color:#196a3b;font-weight:700}</style></head><body>';
-    echo '<h1>Selle pitsarestorani tooted Peetri Pizza saidilt</h1>';
+    echo '<h1>Selle pitsarestorani tooted Peetri Pizza kodulehelt</h1>';
     echo '<h2>Lisandid ('.count($out['toppings']).')</h2><ul>'.implode('',array_map($row,$out['toppings'])).'</ul>';
     echo '<h2>Tooted ('.count($out['products']).')</h2><ul>'.implode('',array_map($row,$out['products'])).'</ul>';
-    echo '<h2>Pitsad ('.count($pizzas).')'.($pizzaFrom?' <small>/api/'.htmlspecialchars($pizzaFrom,ENT_QUOTES,'UTF-8').'</small>':' <small>saidilt ei leitud, jääb vana nimekiri</small>').'</h2><ul>'.implode('',array_map($row,$pizzas)).'</ul>';
+    echo '<h2>Pitsad ('.count($pizzas).')'.($pizzaFrom?' <small>/api/'.htmlspecialchars($pizzaFrom,ENT_QUOTES,'UTF-8').'</small>':' <small>kodulehelt ei leitud, jääb vana nimekiri</small>').'</h2><ul>'.implode('',array_map($row,$pizzas)).'</ul>';
     echo '<h2>Väljad</h2><pre>'.htmlspecialchars(json_encode(['fields'=>$fields,'shape'=>$shape,'errors'=>$errors],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),ENT_QUOTES,'UTF-8').'</pre><p><a href="../dashboard.php">← Tagasi töölauale</a></p></body></html>';
     exit;
 }

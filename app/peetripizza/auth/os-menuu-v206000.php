@@ -10,15 +10,15 @@ function pp206000_map(): array {
     static $m=null;
     return $m??=[
     'punktid'=>['Täna',[''=>['','?v=punktid',[['punktid','Täna'],['kaebused','Kaebused'],['kalender','Kalender'],['paevapilt','Päeva pilt'],['ekraan','Suur ekraan']]]]],
-    'aruanne'=>['Aruanne',[''=>['','?v=aruanne',[['aruanne','Aruanne'],['kuu','Kuu aruanne'],['aasta','Aasta']]]]],
+    'aruanne'=>['Aruanne',[''=>['','?v=aruanne',[['aruanne','Aruanne'],['kuu','Kuu aruanne'],['aasta','Aasta'],['aastapilt','Aasta pilt']]]]],
     'tooted'=>['Menüü',[
         'tooted'=>['Tooted','?v=tooted',[['tooted','Tooted'],['ost','Ostunimekiri']]],
-        'retseptid'=>['Retseptid','?v=retseptid',[['retseptid','Retseptid'],['menuu','Menüükaart'],['grammid','Grammid',1],['allergeenid','Allergeenid',1]]],
+        'retseptid'=>['Retseptid','?v=retseptid',[['retseptid','Retseptid'],['menuu','Menüükaart']]],
         'hinnad'=>['Hinnad','?v=hinnad',[['hinnad','Hinnad kodulehel']]],
         'omahind'=>['Omahind','?v=kampaaniad&osa=omahind',[['kampaaniad&osa=omahind','Omahind',1]]]]],
     'kampaaniad'=>['Reklaam',[
         'kampaaniad'=>['Kampaaniad','?v=kampaaniad',[['kampaaniad','Kampaaniad'],['kampaaniad&osa=kuupitsa','Kuu pitsa'],['kampaaniad&osa=uuspitsa','Uus pitsa',1],['kampaaniad&osa=tulemused','Tulemused']]],
-        'postitused'=>['Postitused','?v=kampaaniad&osa=reklaam',[['kampaaniad&osa=reklaam','Postitused'],['video','Päevapakkumise video',1]]],
+        'postitused'=>['Postitused','?v=kampaaniad&osa=reklaam',[['kampaaniad&osa=reklaam','Postitused'],['video','Kampaania video',1]]],
         'trykised'=>['Trükised','?v=trykised',[['trykised','Trükised'],['trykised&osa=tellimus','Tellimus trükikojale',1]]],
         'ekraanid'=>['Ekraanid','?v=ekraanid',[['ekraanid','Ekraanid']]],
         'kkk'=>['Küsimused','?v=kkk',[['kkk','Klientide küsimused',1]]]]],
@@ -26,13 +26,13 @@ function pp206000_map(): array {
         'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
         'koduleht'=>['Koduleht','?v=koduleht',[['koduleht','Koduleht']]],
         'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas']]],
-        'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Frantsiisivõtjad',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
-            ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Partnerid'],['fr&s=pakkumised','Partnerite pakkumised']]]]],
+        'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Partnerid',1],['votjad&osa=kysimus','Küsimus partneritele',1],['votjad&osa=kirjad','Kirjad partneritele',1],['votjad&osa=pakk','Uue pitseeria pakk',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
+            ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Tarnijad'],['fr&s=pakkumised','Tarnijate pakkumised']]]]],
     'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['raske','Raske olukord',1],['pitseeriad#andmed','Andmed',1]]]]],
     ];
 }
 /** Views that are opened from another page and are not on the map: view => the page they belong to. */
-const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','veel'=>'pitseeriad'];
+const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','veel'=>'pitseeriad'];
 
 /** [group, sub-tab] of a page. */
 function pp206000_place(string $view,string $osa=''): array {
@@ -50,6 +50,7 @@ function pp206000_tabs(): array {
 function pp206000_subnav(string $view,bool $mgr): string {
     [$g,$on]=pp206000_place($view,pp206000_osa());$S=pp206000_map()[$g][1];if(isset($S['']))return '';
     if($mgr)$S=array_filter($S,static fn($s)=>empty($s[2][0][2]));
+    $S=array_filter($S,static fn($s,$k)=>$k===$on||!in_array($s[2][0][0],pp206400_hidden(),true),ARRAY_FILTER_USE_BOTH); // v20.73 (262)
     $o='<nav class="sub67"'.(count($S)>3?' data-five95':'').' data-n60="'.count($S).'" aria-label="Alamvaated">';
     foreach($S as $k=>[$n,$h])$o.='<a href="'.htmlspecialchars($h,ENT_QUOTES).'"'.($k===$on?' aria-current="page"':'').'>'.pp202800_sub_ico($k).'<span>'.$n.($k==='trykised'?pp206000_old():'').'</span></a>';
     return $o.'</nav>';
@@ -63,20 +64,20 @@ function pp206000_old(): string {
 function pp206000_tiles(array $tiles,callable $li): string {
     $G=['Inimesed ja kohad'=>['?v=votjad','?v=teekond','?v=kaart'],'Lepingud ja raha'=>['?v=fr&s=lepingud','?v=arved','?v=yleandmine'],
         'Õpe ja standard'=>['?v=brand','?v=raamat','?v=fr&s=koolitus','?v=eksam'],'Koostöö'=>['?v=fr&s=partnerid','?v=fr&s=pakkumised']];
-    $skip=['?v=retseptid','?v=menuu']; // they live in Menüü → Retseptid
+    $skip=['?v=retseptid','?v=menuu',...array_map(static fn($k)=>'?v='.$k,pp206400_hidden())]; // the first two live in Menüü → Retseptid; v20.73 (262)
     $by=[];foreach($tiles as $t)if(!in_array($t[1],$skip,true)){$to='Koostöö';foreach($G as $g=>$h)if(in_array($t[1],$h,true))$to=$g;$by[$to][]=$li($t);}
     $o='';foreach($G as $g=>$h)if(!empty($by[$g]))$o.='<h3 class="fg60">'.$g.'</h3><ul class="fr280-tiles">'.implode('',$by[$g]).'</ul>';
     return $o;
 }
 /** «Kõik lehed»: every page by its tab, for the one who can not find something. */
-function pp206000_all(bool $mgr): string {
-    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$o='<div class="koik60">';
+function pp206000_all(bool $mgr,DateTimeImmutable $now,string $csrf): string {
+    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$off=pp206400_hidden();$o='<div class="koik60">'.pp206400_top($mgr,$now,$csrf); // v20.73 (262)
     foreach(pp206000_map() as $g=>[$n,$S]){$C=[];
-        foreach($S as $k=>[$sn,,$P])foreach($P as $p)if(!$mgr||empty($p[2]))$C[$k==='frantsiis'?'Frantsiis':$n][]=[...array_pad($p,3,0),(string)$k];
+        foreach($S as $k=>[$sn,,$P])foreach($P as $p)if((!$mgr||empty($p[2]))&&!in_array($p[0],$off,true))$C[$k==='frantsiis'?'Frantsiis':$n][]=[...array_pad($p,3,0),(string)$k];
         foreach($C as $t=>$P){$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';
-            foreach($P as $p)$o.='<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.str_replace(['Päevapakkumise','isivõtjad'],['Päeva&shy;pakku&shy;mise','isi&shy;võtjad'],$p[1]).'</span></a></li>'; // v20.70 (1)
+            foreach($P as $p)$o.='<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.$p[1].'</span></a></li>'; // v20.70 (1)
             $o.='</ul></section>';}}
-    return $o.'</div>';
+    return $o.pp206400_bottom($mgr,$csrf).'</div>';
 }
 /** Header: Seaded instead of the lock (the lock is the last line of Seaded). */
 function pp206000_gear(string $view): string {

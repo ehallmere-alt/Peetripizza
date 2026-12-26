@@ -51,7 +51,7 @@ check('Lülitid: one row per switch, all off here',c==200 and not bad(h) and s.c
 check('Lülitid: the table is still there for the computer','<details class="lt19100" id="lulitid" open>' in h and 'class="sc19100"' in h)
 sms=h[h.find('id="sms"'):];sms=sms[:sms.find('</section>')]
 check('SMS without an account: no counters, no empty «Viimased»','seadistamata' in sms and 'See kuu' not in sms and 'Viimased' not in sms and 'name="sms_user"' in sms,sms[:400])
-for q,t in [('fr&s=lepingud','Lepingud'),('fr&s=koolitus','Koolitus'),('fr&s=partnerid','Partnerid'),('fr&s=zzz','Frantsiis')]:
+for q,t in [('fr&s=lepingud','Lepingud'),('fr&s=koolitus','Koolitus'),('fr&s=partnerid','Tarnijad'),('fr&s=zzz','Frantsiis')]:
     c,h=page('?v='+q);check('header name: '+t,not bad(h) and '<h1>'+t+'</h1>' in h,(c,re.findall('<h1>.*?</h1>',h)))
 c,h=page('?v=retseptid');check('Retseptid: recipes before «Pildista neid»',c==200 and not bad(h) and 0<h.find('aria-label="Retseptid"')<h.find('id="mn450"'),(h.find('aria-label="Retseptid"'),h.find('id="mn450"')))
 c,h=page('?v=brand');check('Bränd: no Juhataja anywhere = one line',c==200 and not bad(h) and 'Ühelgi pitseerial pole juhatajat.' in h and 'Juhatajat pole' not in h)

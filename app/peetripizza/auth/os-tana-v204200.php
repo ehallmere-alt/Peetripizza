@@ -8,7 +8,7 @@ declare(strict_types=1);
  * private_data/os-tana-v204200.json {login:[blocks in order]}. No customer data.
  */
 const PP204200_FILE='os-tana-v204200.json';
-const PP204200_BLOCKS=['raha'=>'Käive ja tellimused','pitseeriad'=>'Pitseeriad','kokku'=>'Päeva kokkuvõte','memo'=>'Meelespea','pilk'=>'Vajab pilku','kalender'=>'Järgmised 7 päeva','tainas'=>'Tainas','hinded'=>'Hinnangud','kampaania'=>'Kampaaniad'];
+const PP204200_BLOCKS=['raha'=>'Käive ja tellimused','pitseeriad'=>'Pitseeriad','kokku'=>'Päeva kokkuvõte','memo'=>'Meelespea','pilk'=>'Vajab pilku','kalender'=>'Järgmised 7 päeva','tainas'=>'Tainas','hinded'=>'Hinded','kampaania'=>'Kampaaniad'];
 const PP204200_USUAL=['raha','pitseeriad','kokku','memo'];
 const PP204200_KIND=['kampaania'=>'Kampaania','postitus'=>'Postitus','puha'=>'Püha','uus'=>'Uus pitsa','leping'=>'Leping lõpeb','yleandmine'=>'Üleandmine','tainas'=>'Tainapäev'];
 const PP204200_MON=[1=>'Jaanuar','Veebruar','Märts','Aprill','Mai','Juuni','Juuli','August','September','Oktoober','November','Detsember'];
@@ -58,8 +58,8 @@ function pp204200_block(string $k,array $c): string {
         return pp204200_panel('Tainas','?v=tainas','<p class="'.($miss?'nt42':'ok42').'">Täna tellinud: <b>'.$n.' / '.count($V).'</b>'.($now->format('H:i')<'15:05'?', aega kuni 15:05':', tähtaeg 15:05 on möödas').'.</p>'.($miss?'<p class="nt42">Veel tellimata: '.pp204200_e(implode(', ',array_map($nm,array_slice($miss,0,8))).(count($miss)>8?' ja veel '.(count($miss)-8):'')).'.</p>':''));}
     if($k==='hinded'){$from=$now->modify('-6 days')->format('Y-m-d');$to=$now->modify('+1 day')->format('Y-m-d');$R=[];$low=[];
         foreach($ids as $id){$r=pp1861_ratings($id);$R=array_merge($R,array_values($r));$n=0;foreach(pp1861_reviews($r,$from,$to,500) as $x)if($x['avg']<3)$n++;if($n)$low[$id]=$n;}
-        $s=pp1861_stars($R,$from,$to);arsort($low);if(!$s)return pp204200_panel('Hinnangud','?v=aruanne#hinded13','<p class="nt42">7 päeva jooksul pole hinnanguid tulnud.</p>');
-        return pp204200_panel('Hinnangud','?v=aruanne#hinded13','<p class="nr42"><b>★ '.number_format($s['avg'],1,',','').'</b><span>'.(int)$s['n'].' '.((int)$s['n']===1?'hinnang':'hinnangut').' 7 päevaga</span></p>'.($low?pp204200_rows(array_map(static fn($id,$n)=>[$nm($id),$n.' '.($n===1?'kehv hinnang':'kehva hinnangut'),'w42'],array_slice(array_keys($low),0,4),array_slice($low,0,4))):''));}
+        $s=pp1861_stars($R,$from,$to);arsort($low);if(!$s)return pp204200_panel('Hinded','?v=aruanne#hinded13','<p class="nt42">7 päeva jooksul pole hinnanguid tulnud.</p>');
+        return pp204200_panel('Hinded','?v=aruanne#hinded13','<p class="nr42"><b>★ '.number_format($s['avg'],1,',','').'</b><span>'.(int)$s['n'].' '.((int)$s['n']===1?'hinne':'hinnet').' 7 päevaga</span></p>'.($low?pp204200_rows(array_map(static fn($id,$n)=>[$nm($id),$n.' '.($n===1?'kehv hinne':'kehva hinnet'),'w42'],array_slice(array_keys($low),0,4),array_slice($low,0,4))):''));}
     if($k==='kampaania'){$R=[];$next=[];foreach(array_reverse(pp19950_visible($ids),true) as $x){$st=pp19950_state($x,$today);if($st==='kaib')$R[]=[$x['t'],'käib, '.pp19950_range($x['from'],$x['to']),''];elseif($st==='tulemas')$next[]=[$x['t'],'algab '.pp19950_range($x['from'],$x['from']),''];}
         $L=array_slice([...$R,...array_slice($next,0,3)],0,6);return pp204200_panel('Kampaaniad','?v=kampaaniad',$L?pp204200_rows($L):'<p class="nt42">Praegu ükski kampaania ei käi.</p>');}
     if($k==='kalender'){$L=pp204200_events($today,$now->modify('+6 days')->format('Y-m-d'),$c);$h=pp204200_agenda($L,$today,$now->modify('+6 days')->format('Y-m-d'),$today,true);
@@ -67,7 +67,7 @@ function pp204200_block(string $k,array $c): string {
     return '';
 }
 /** Words of a Tervis row: what is wrong, without the details. */
-function pp204200_why(array $r): array {$o=[];foreach(['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Sait','wolt'=>'Wolt'] as $k=>$n)if(($r['parts'][$k][0]??'')==='warn')$o[]=$n.': '.mb_strtolower(mb_substr(explode(' · ',(string)$r['parts'][$k][1])[0],0,60,'UTF-8'),'UTF-8');return $o;}
+function pp204200_why(array $r): array {$o=[];foreach(['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Koduleht','wolt'=>'Wolt'] as $k=>$n)if(($r['parts'][$k][0]??'')==='warn')$o[]=$n.': '.mb_strtolower(mb_substr(explode(' · ',(string)$r['parts'][$k][1])[0],0,60,'UTF-8'),'UTF-8');return $o;}
 
 /* ---------------- 143 ---------------- */
 /** Everything between two days: ['a'=>first,'b'=>last,'k'=>kind,'t'=>title,'h'=>address]. $c: ids, nameOf, boss */

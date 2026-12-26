@@ -2,7 +2,7 @@
  * 1. Ooteaeg AUTO: the kitchen picks Ooteaeg from the pizzas in work (new + in work, pre-orders only from their start).
  *    Goes up after 1 minute, down only after 5 calm minutes. Choosing a value by hand (tiles, − / +) turns AUTO off.
  *    Saved per pizzeria in api/wait-time.php, so every device of the pizzeria shows the same; it reaches the site
- *    through the existing «Ooteaeg saidile» switch.
+ *    through the existing «Ooteaeg kodulehele» switch.
  * 2. Pitseeria kodulehel: in the Ooteaeg window the pizzeria's state on the site (open / KINNI). Since 19.24 read only:
  *    the owner opens / closes from Robinsoni OS (owner 17.12: workers closed the pizzeria and sat idle). api/site-control-v1884.php, switch 'pause' in Omaniku keskus. While closed: a red chip in the header.
  * 3. Otsas kodulehele: «Otsas» / «Saadaval» on a topping, dip or drink in Tooted also changes the site (switch 'otsas').
@@ -20,7 +20,7 @@
   return {ok:r.ok&&!!(j&&j.ok),status:r.status,j:j||{}};
  }
  const ERR={switch_off:'Omaniku keskuses on see lüliti väljas',kitchen_session_required:'Peetri Pizza sessioon aegus: logi välja ja uuesti sisse',
-  site_unavailable:'Peetri Pizza sait ei vastanud',site_refused:'Peetri Pizza sait ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
+  site_unavailable:'Peetri Pizza koduleht ei vastanud',site_refused:'Koduleht ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
   not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)',
   site_not_applied:'sait vastas, aga ei jätnud meelde'}; // v19.36: the site is read again after every change
  const errText=e=>ERR[e]||'Ei õnnestunud';

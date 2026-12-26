@@ -1,4 +1,4 @@
-# 20.59: Frantsiis — Frantsiisivõtjad (253): one franchisee on one screen. Local files only.
+# 20.59: Frantsiis — Partnerid (253): one franchisee on one screen. Local files only.
 # Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,subprocess,tempfile,json,datetime,time
 BASE='http://127.0.0.1:8097/peetripizza/'
@@ -46,8 +46,8 @@ now0=datetime.datetime.now();prev=(now0.replace(day=1)-datetime.timedelta(days=1
 ahead=lambda k:day(-k)
 F=PD+'/os-votjad-v205900.json';J=lambda f=F:json.load(open(f));main=lambda h:h.split('<main')[1].split('</main')[0]
 W=lambda name,d:json.dump(d,open(PD+'/'+name,'w'))
-h=get('frantsiis');o['t']=csrf(h);check('hub: the tile','?v=votjad"' in h and 'Frantsiisivõtjad' in h)
-h=get('votjad');check('empty: sample, form, no errors',not bad(h) and 'nd206-votjad' in h and 'Lisa frantsiisivõtja' in h and 'style="' not in main(h),h[-600:])
+h=get('frantsiis');o['t']=csrf(h);check('hub: the tile','?v=votjad"' in h and 'Partnerid' in h)
+h=get('votjad');check('empty: sample, form, no errors',not bad(h) and 'nd206-votjad' in h and 'Lisa partner' in h and 'style="' not in main(h),h[-600:])
 check('needs a name and a pizzeria of ours',all(post(o,'fk59',what='new',n=n,**{'pids[]':p}).endswith('ok59=nimi') for n,p in[(' ',['47']),('A',[]),('A',['777'])]) and not os.path.exists(F))
 # what our files know
 W('frantsiis-v19280.json',{'koolitus':{'aaaa0001':{'title':'Hügieen','at':1},'aaaa0002':{'title':'Taigen','at':2},'aaaa0003':{'title':'Näide','at':3,'demo':1}},
@@ -85,7 +85,7 @@ post(o,'fk59',what='edit',f=I,n='Pitsa OÜ',reg='123456',**{'pids[]':['47']})
 check('edited: Kose left, a pizzeria hidden in OS stays',J()['v'][I]['pids']==[47,555] and 'Järgmine OÜ' not in get(P) and not bad(get(P)))
 check('delete asks first','ok59' not in post(o,'fk59',what='del',f=I2) and I2 in J()['v'])
 check('wrong csrf changes nothing',req(o,'os/',{'csrf':'x','action':'fk59','what':'del','f':I2,'sure':'1'}) and I2 in J()['v'])
-check('Andmed names the data','Frantsiisivõtjad (ettevõte' in get('pitseeriad'))
+check('Andmed names the data','Partnerid (ettevõte' in get('pitseeriad'))
 subprocess.run(['php','-r','file_put_contents($argv[1],json_encode(["list"=>[str_repeat("d",12)=>["name"=>"J","hash"=>password_hash("juhataja-99",PASSWORD_DEFAULT),"ids"=>[47],"at"=>0]]]));',PD+'/os-managers-v1894.json'],check=True)
 mj={};c,h,_=req(mj,'os/');req(mj,'os/',{'csrf':csrf(h),'action':'owner-login','password':'juhataja-99'});h=get('frantsiis',mj);mj['t']=csrf(h)
 check('Juhataja: no tile, no page, no writing','votjad' not in main(h) and 'fk59' not in get(P,mj) and post(mj,'fk59',what='del',f=I,sure='1')=='./' and I in J()['v'])

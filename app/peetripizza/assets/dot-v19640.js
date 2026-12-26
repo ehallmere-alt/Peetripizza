@@ -26,7 +26,7 @@ function sw(){
  let i=$('pp1964-live');if(i)return i;
  const wl=$('pp174-wakelock'),anchor=wl&&wl.closest('.pp163-setting-row');if(!anchor)return null;
  const row=document.createElement('div');row.id='pp1964-row';row.className='pp163-setting-row pp174-setting-row pp1964-row';
- row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused saidilt, punkt päises roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
+ row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused kodulehelt, punkt päises roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
  anchor.after(row);
  return $('pp1964-live');
 }

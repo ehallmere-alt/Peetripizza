@@ -21,7 +21,7 @@ return [
  'top'=>[
   ['<span class="k">☰</span>','Menüü: Tooted, Retseptid, Statistika, Taigna tellimine, Boonused QR, Seaded.'],
   ['<span class="k">− OOTEAEG +</span>','Kui kaua klient ootab. Puuduta numbrit: vali <b>15–60 min</b> või <b>AUTO</b> (valib ise järjekorra järgi). Kiirel ajal pakub ekraan ise pikemat aega.'],
-  ['<span class="minus">Kodulehel KINNI</span>','Pitseeria on saidil kinni, uusi tellimusi ei tule. Võib enne sulgemist minna kinni ise. Avab omanik.'],
+  ['<span class="minus">Kodulehel KINNI</span>','Pitseeria on kodulehel kinni, uusi tellimusi ei tule. Võib enne sulgemist minna kinni ise. Avab omanik.'],
   ['<span class="k"><i class="pp19820-dot"></i></span>','Täpp kella kõrval. Roheline = päris tellimused tulevad. Punane = ühendus puudub.'],
   ['<span class="k">Boonused</span> <span class="k">Statistika</span>','Avanevad siit otse, menüüd pole vaja.'],
  ],
@@ -80,7 +80,7 @@ return [
   ['Sessioon aegus','Tahvel proovis ise sisse logida ja ei saanud. Vajuta <b>Logi sisse</b>, vali oma pitseeria, sisesta parool.'],
  ],
  'fix_more'=>'Kõik sammud: Kui midagi ei tööta →',
- 'foot'=>'Kas nupud muudavad ka saidil, otsustab omanik. Kui pole kindel, vaata Peetri paneeli.',
+ 'foot'=>'Kas nupud muudavad ka kodulehel, otsustab omanik. Kui pole kindel, vaata Peetri paneeli.',
 ],
 'ru'=>[
  'title'=>'Памятка для кухни',

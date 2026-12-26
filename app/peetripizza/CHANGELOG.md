@@ -1,5 +1,9 @@
 # Changelog
 
+## 20.83.0 — 2026-12-26 (Robinsoni OS, pack 24: four finished pull requests in one)
+PR #312 (20.72), #313 (20.71), #314 (20.73) and #315 (20.74) of the second project, put together on top of 20.80; what each does is in its own part below.
+- At the seams: icons for Aasta pilt and the three new Partnerid pages, the new data rows in their groups in Andmed, «Partnerid» everywhere, Kõik lehed / Mida müüdi / the Reklaam tabs with the largest text without broken words.
+
 ## 20.80.0 — 2026-12-26 (Robinsoni OS, pack 23: settings and pages that said too much at once)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Seaded → Andmed: what we store is in five groups (customers, passwords, partners, menu and ads, logs) instead of one list of 39 rows.
@@ -45,6 +49,20 @@ Owner 26.12 «Добавь или иконки или эскизы а то не 
 - Kampaaniad (Kuu pitsa, Uus pitsa, Tulemused) and the pages of Postitused: icons.
 - Menüükaart: «back» goes to Retseptid, not to Frantsiis. Omahind: the € sign stays with its number.
 - New: `auth/os-piltidega-v207000.php`, `assets/os-piltidega-v207000.css`. Test: `tests/api/v207000.py`.
+## 20.74.0 — 2026-12-26 (Reklaam с вопроса, итоги года, календарь на стену)
+Owner 26.12 picked 261, 289 and 290 of «36 идей, пункты 259–294». The kitchen is not changed; nothing is stored, nothing is sent to the sites.
+- 261 Reklaam starts with «Mida sa vajad?»: Uus kampaania, Postitus Facebooki, Plakat või menüü, Pilt ekraanile. Each row opens the right page; posters of live and coming campaigns are there by name. Every other block of the page stays; the second button «+ Uus kampaania» right under the row is gone. The maker opens at the right format by `&tab=a3|ekraan|film|stend`.
+- 289 «Aasta pilt» (`?v=aastapilt`, from Aasta and «Kõik lehed»): pizzas, the favourite, the busiest day; a brand, everybody or one pizzeria; 1080 × 1350 and 1920 × 1080. No money. When our data starts later than 7 January the picture says from which day; the owner can write the own number of the year.
+- 290 Trükised → Kalender A3: twelve months for one pizzeria, this year or the next: holidays, days to order dough (E, K, R), first days of campaigns. Also in «Fail trükikojale» and «Tellimus trükikojale».
+
+## 20.73.0 — 2026-12-26 (Robinsoni OS: одна страница на пиццу, только нужные отчёты и страницы, одно слово для одного)
+Owner 26.12 picked 259, 262, 263 and 264 of «36 идей, пункты 259–294» and approved the list of words. Nothing new is written to the sites; the kitchen screen looks and works as before, only the word «sait» became «koduleht».
+- (259) A recipe and a product are one page: price on the site, what is left of a small one, pieces of 7 and 30 days, recipe with grams, allergens, where it is out, ratings, days, pizzerias. A pizza with a recipe of its own in both brands has a switch Peetri / Pappa. «Grammid» and «Allergeenid» left the menu, they open from Retseptid for filling many pizzas at once.
+- (262) «Kõik lehed»: OS counts openings of pages (numbers only, no names, 31 days). After 30 days the pages nobody opened stand on top; «Peida» takes a page out of one's own menu, «Too tagasi» returns it. The address keeps working.
+- (263) Aruanne → Veel aruandeid → «Vali, mida loed»: the other reports lie in one line «Näita kõiki». Every login has its own choice.
+- (264) One word for one thing: kampaania, hinne, koduleht, klient; a franchisee is «partner» (was frantsiisivõtja), a supplier is «tarnija» (was partner). Addresses and stored keys stay.
+- Fixed on the way: «Ostetakse koos» on a tablet cut off the shares; now one list under the other.
+- New: `auth/os-lehed-v206400.php`, `auth/os-pitsa-v206400.php`, `assets/os-pitsa-v206400.css`. Data: `os-lehed-v206400.json`, `os-minu-v206400.json`. Test: `tests/api/v206400.py`.
 ## 20.65.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
 Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
 - 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.
@@ -52,6 +70,24 @@ Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The m
 - The row ☰ → Raske olukord appears only when at least one card is confirmed.
 - 246 Trükised → Suur menüü A3: pizzas and prices only, the biggest letters that hold the menu, one sheet or two; QR to the whole menu. Also in «Fail trükikojale», «Tellimus trükikojale» and «Vanad hinnad».
 - New: `raske.php`, `auth/os-raske-v206100.php`, `auth/os-suurmenuu-v206100.php`, `assets/raske-v206100.css/.js`, `assets/raske-leht-v206100.js`, `assets/os-raske-v206100.css`, `assets/os-suurmenuu-v206100.css`. Data: `os-raske-v206100.json`. Test: `tests/api/v206100.py`.
+
+## 20.71.0 — 2026-12-26 (Robinsoni OS on the phone, items 265–270)
+Owner 26.12 «Берём: … 261–270 …», pack «OS в телефоне». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites. Files are named v206500 (the version was reserved before others took it).
+- 265: in a long form the save button stays above the lower menu until the real one is on the screen (phone only).
+- 266: a table that does not fit the phone turns into cards, one per row, with the column names inside. The hours heat map fits as it is.
+- 267: a half-filled form is still there after the phone was locked or the page closed; «Alusta otsast» clears it. Kept only in this browser, 7 days, cleared by «Lukusta». Never kept: passwords, forms with phone or e-mail, complaints, contracts and partners.
+- 268: «back» returns to the same row of the list with the same rows open; a tap in the menu starts at the top as before.
+- 269: after every button one line with the time: «Salvestatud» or «Ei salvestunud». Actions that said nothing now say it; 14 failure messages that were shown green are no longer green.
+- 270: Seaded → Teksti suurus, three sizes, each phone its own (cookie). Kuu aruanne and prints are not enlarged.
+- Fixed on the way: Retseptid table was 6 px wider than a 360 px phone.
+- New: `auth/os-telefon-v206500.php`, `assets/os-telefon-v206500.css/.js`. Test: `tests/api/v206500.py`.
+## 20.72.0 — 2026-12-26 (франшиза: вопрос партнёрам, письма, пакет новой точке)
+Owner 26.12 picked 291, 292 and 293. Only Robinsoni OS → Pitseeriad → Frantsiis → partners, owner only; kitchen code is not changed, OS sends nothing by itself.
+- 291 «Küsimus partneritele»: one question, every partner gets a personal link (`vastus.php`) and answers «Jah» or «Ei» with one tap. OS shows who answered and who did not yet. No login, cookie, script, IP or free text; opening the link changes nothing. The owner closes, opens again or deletes a question.
+- 292 «Kirjad»: greeting, invoice, visit, new campaign, price change, congratulation. The texts are drafts until the owner confirms them; then OS puts in the name, pizzerias, the newest valid invoice or a campaign from Kampaaniad. The owner copies the letter or opens it in the mail program.
+- 293 «Uue pitseeria pakk»: one ZIP made in the browser: the book of standards as one file that opens without internet, logos, colours, font and photos, wall sheets as PDF, recipes A3. A sheet without data is named as left out. The page lists what the book still lacks.
+- `PPTrykk` got `take`, `zip` (moved from «Tellimus trükikojale», which uses them as before) and a plain `pdf()` without the extra edge and marks.
+- New: `auth/os-votjad-v206900.php`, `vastus.php`, `assets/os-votjad-v206900.css/.js`, `assets/vastus-v206900.css`. Data: `os-kysimus-v206900.json`, `os-kirjad-v206900.json`. Test: `tests/api/v206900.py`.
 
 ## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.

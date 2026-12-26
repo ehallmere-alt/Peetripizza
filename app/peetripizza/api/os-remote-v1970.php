@@ -4,7 +4,7 @@ declare(strict_types=1);
  * Peetri Pizza v19.7 — the kitchen tablet picks up what the owner pressed in Robinsoni OS → Pitseeriad
  * (auth/os-remote-v1970.php). POST {} with X-CSRF-Token from a logged-in kitchen, every 30 s (assets/os-remote-v1970.js).
  *  - Ooteaeg: saved like api/wait-time.php (a person chose it, so AUTO goes off) and sent to peetripizza.ee only through
- *    the existing «Ooteaeg saidile» switch (api/official-wait-v1852.php).
+ *    the existing «Ooteaeg kodulehele» switch (api/official-wait-v1852.php).
  *  - Proovitšekk: handed to ONE tablet (the first that asks); that tablet puts a test ticket in the normal print queue.
  *  - Värskenda: every tablet gets the same code and reloads once (the tablet remembers the code).
  * KINNI / Ava go through api/schedule-v1898.php, not here.
