@@ -39,7 +39,7 @@ function pp203800_save(callable $fn): bool {
 
 /* ---------------- files ---------------- */
 
-/** Extension by the bytes, '' = not a file a screen can show. 'mov' / 'hevc' = a phone video most screens can not play. v20.79: a .mov with
+/** Extension by the bytes, '' = not a file a screen can show. 'mov' / 'hevc' = a phone video most screens can not play. v20.82: a .mov with
  *  H.264 inside (what an iPhone gives to a web page) is taken as mp4. */
 function pp203800_kind(string $path): string {
     $h=(string)@file_get_contents($path,false,null,0,64);
@@ -79,7 +79,7 @@ function pp203800_upload(array $p,array $file,string $kid): array {
     if(!$ok){@unlink($d.'/'.$u.'.'.$x);return $bad('Ei salvestunud. Kavas võib olla kuni 40 osa.');}
     return ['done'=>$u,'k'=>$kid];
 }
-/** v20.79 (Eddyk 26.12 «добавлять что хочу, любое видео или фото»): the screen shows only the owner's files. One programme per screen, made
+/** v20.82 (Eddyk 26.12 «добавлять что хочу, любое видео или фото»): the screen shows only the owner's files. One programme per screen, made
  *  with the first file and found again later; the menu programme it showed before stays in the list. */
 function pp207900_own(array &$j,string $sid,string &$kid): bool {
     if(!isset($j['s'][$sid]))return false;$k='';
@@ -119,13 +119,13 @@ function pp203800_photo(string $name,string $brand): string {
     $k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if($p[0]===$brand&&$p[3]!==''&&pp203000_key((string)$p[1])===$k)return pp20500_url($p[3]);
     return '';
 }
-/** v20.79: the same pizza cut out, only for the screens: it lies on the yellow or red ground without a white square. No cut-out: the photo of
+/** v20.82: the same pizza cut out, only for the screens: it lies on the yellow or red ground without a white square. No cut-out: the photo of
  *  the site. The menu behind the QR and the sheets keep pp203800_photo(), which has small copies for a phone. */
 function pp207500_photo(string $name,string $brand): string {
     $s=pp203800_photo($name,$brand);$f='assets/reklaam-v203700/'.basename($s);
     return $s!==''&&is_file(dirname(__DIR__).'/'.$f)?'../'.$f:$s;
 }
-/** v20.79: the pizzas a combo names («2× Rustica»), up to five photos. */
+/** v20.82: the pizzas a combo names («2× Rustica»), up to five photos. */
 function pp207500_pics(array $lines,string $brand): string {
     $o='';$n=0;foreach($lines as $t){$s=$n<5?pp207500_photo((string)preg_replace('/^\s*\d+\s*[×x]\s*/u','',(string)$t),$brand):'';if($s!==''){$n++;$o.='<img src="'.pp203800_e(pp203800_pic($s)).'" alt="">';}}
     return $o===''?'':'<div class="ph">'.$o.'</div>';
@@ -159,7 +159,7 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
             foreach((array)($d['groups']??[]) as $g){$L=array_values(array_filter($g['items'],static fn($x)=>$x['c']!==null&&!pp203400_alcohol((string)$x['n'],(string)$g['n'])));
                 while($L){$k=array_key_last($C);$free=9-count($C[$k]);if($free<min(4,count($L)+1)){$C[]=[];continue;}
                     $C[$k][]='<li class="h">'.$e($g['n']).'</li>';foreach(array_splice($L,0,$free-1) as $x)$C[$k][]=$row($x);}}
-            $pic=pp207500_photo('Pepperoni',$br); // v20.79: a pizza next to a single column
+            $pic=pp207500_photo('Pepperoni',$br); // v20.82: a pizza next to a single column
             foreach(array_chunk(array_filter($C),2) as $c){$one=count($c)<2&&$pic!=='';$o[]='<section class="ls'.($one?' n1':'').'">'.$head('Joogid ja muu').'<div>'.implode('',array_map(static fn($r)=>'<ul>'.implode('',$r).'</ul>',$c)).($one?'<img src="'.$e(pp203800_pic($pic)).'" alt="">':'').'</div></section>';}
             return $o;
         case 'boonus':if($br!=='peetri')return [];
@@ -273,7 +273,7 @@ function pp203800_label(array $it,array $M,array $ads): array {
 const PP203800_MSG=['pair'=>'Ekraan on lisatud. Pilt ilmub mõne sekundi pärast.','scr'=>'Salvestatud. Ekraan vahetab pilti ühe minuti jooksul.','scr-del'=>'Ekraan on eemaldatud.','kava'=>'Uus kava on valmis.','kava-n'=>'Salvestatud.','kava-del'=>'Kava on kustutatud.',
     'add'=>'Lisatud kava lõppu.','item'=>'Salvestatud.','item-del'=>'Osa on eemaldatud.','mall'=>'Kava on valmis. Vaata üle ja vali see ekraanile.','rida'=>'Kavad on valmis. Vali igale ekraanile oma kava: vasak, keskmine või parem.','seade'=>'Salvestatud.','fail-up'=>'Fail on kavas.'];
 const PP203800_ERR=['num'=>'Sellist numbrit pole. Vaata, mis number on praegu ekraanil.','used'=>'Kava on mõnel ekraanil kasutusel või ainus. Vali ekraanile enne teine kava.','text'=>'Kirjuta suur tekst.','fail'=>'Ei salvestunud. Proovi uuesti.'];
-/** v20.79: own picture or video straight from the card of a screen. $n = how many screens show the same programme. */
+/** v20.82: own picture or video straight from the card of a screen. $n = how many screens show the same programme. */
 function pp207900_box(string $sid,array $s,array $kv,int $n,string $csrf): string {
     $e='pp203800_e';$own=($kv['oma']??'')===$sid;
     return '<form class="up38 om79" data-ek38="'.$e($s['k']).'" data-s="'.$sid.'" data-csrf="'.$e($csrf).'"><h3>Oma pilt või video</h3>'

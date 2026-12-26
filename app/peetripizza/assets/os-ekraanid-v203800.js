@@ -18,7 +18,7 @@ inp.addEventListener('change',async()=>{
   const all=[...(inp.files||[])];if(!all.length)return;
   const one=f.querySelector('[name=ainult]:checked,[name=ainult][type=hidden]'),only=one?one.value:'';let k=f.dataset.ek38,n=0;
   inp.disabled=true;say.className='';bar.hidden=false;
-  try{for(const src of all){ // v20.79: several files, one after another
+  try{for(const src of all){ // v20.82: several files, one after another
     say.textContent='Laadin üles…'+(all.length>1?' '+(n+1)+' / '+all.length:'');bar.value=0;
     const file=await smaller(src),u=[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,'0')).join('');let r={};
     for(let off=0;off<file.size;off+=PIECE){
