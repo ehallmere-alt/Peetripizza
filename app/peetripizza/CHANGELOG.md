@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.50.0 — 2026-12-26 («Что мне взять?» в меню по QR)
+Owner 26.12 picked 158 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
+- The menu behind the QR on a table (`m.php`) has «Ei tea, mida võtta?»: three questions (meat, chicken, fish or none; spicy or not; more cheese, greens or something sweet), then one pizza of this pizzeria with the reason and two more.
+- Estonian, Russian, English; Peetri and Pappa. Plain links without script or cookie; answers are neither stored nor counted.
+- A pizza is chosen by its toppings; with a topping we do not know it is never offered as «without meat». No exact match is said in words.
+- New: `auth/menu-help-v205000.php`. Test: `tests/api/v205000.py`.
+
 ## 20.49.0 — 2026-12-26 (Robinsoni OS: Meie top 3, плакат «Aitäh!», рецепты на стену A3)
 Owner 26.12 picked 159, 162 and 165 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
 - (159) Trükised → Meie top 3 and Ekraanid → «Meie top 3»: the three pizzas this pizzeria sold most last month, new on the 1st. A pizzeria with fewer than 14 working days last month: the last 30 days. Too little sold: a message, never pizzas of our own choice. The poster has no prices.

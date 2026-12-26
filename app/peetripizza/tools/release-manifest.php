@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 20.49.0 file checksum map; do not include this file itself. */
+/** Auto-generated 20.50.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '955c01da8d710e45fb8fa23f864f6fe205380f82f00de466827eeb2e637bb8be',
+    'CHANGELOG.md' => '1abc9a4b740c464d22ff8ef78d27d99cd2e25cba8098e4c378803b5da77a7627',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -252,7 +252,7 @@ return [
     'assets/kitchen-v20160.css' => '51c047d6f5823b24979d3a2e5339c4bb2820473d8ce9cf2baacc3d9232bf0672',
     'assets/kysitlus-v203400.css' => '3f68604572bbb3d5816a32904c949288d932ca414cc6e2721a7807a969c186f7',
     'assets/late-v1714.js' => '2027087abc4ceb28fab7044e7b7cbab401a0ddf18db10cca8566377f4fe2f992',
-    'assets/lauamenuu-v203900.css' => '21a71346446ef028140f4919720a9681f6fa4f77dc95d7f0218fef4529bbdbcb',
+    'assets/lauamenuu-v203900.css' => 'dc6986dfb6f566c3052e55f1e90f26b1b1fde2bf802bdb29cb2e9fe1df5c1f1f',
     'assets/launch-v1833.js' => 'fc336f26d55018564b3ddf3b3d9a5d46724c4f16eb57b88c0a76aab81c70b21c',
     'assets/live-event-bridge-v1768.js' => '32093683b0f3d7a01aeef9017047e1b4f48b2712a0d840cbf6e3cac187262fbd',
     'assets/live-push-v1894.js' => '665b36dbc7c794f0441d1eb8a1593bed3be2b5cf86ebf25295934fba603a6bab',
@@ -1281,6 +1281,7 @@ return [
     'auth/kitchen-bundle-andmed-v20350.php' => '12350927c808fe294faa4ae9990c58a86543616da8a8a92ec8aba5743890a7ea',
     'auth/kitchen-bundle-v20350.php' => '3815d1d820ff83931942a94086fb13d78cddcb9d362df06ecf1938b81fea9849',
     'auth/login-log-v1990.php' => '235ed7cdced0f310c1b47d1f6ecd68d5dd29e90c7fc4af6ead9af5e9dc0be69c',
+    'auth/menu-help-v205000.php' => '4c9f4a010c4fb40e998178d11be8e71be0b8b099db0055e1cb4d80b8034c136b',
     'auth/notify-v1875.php' => '2c6d0c3c5bffa31e53a4c147c040d4b44f7a23b1aa54831734480983f2fa39e7',
     'auth/official-v1843.php' => 'db4ab5232771769e96e124f6c49050cd98200351d7ef27a6b2c7d8a3174680be',
     'auth/order-rating-v204300.php' => '1f1de45988be26eb29884c0d53537b23586c162191c16df322773933f9410595',
@@ -1408,7 +1409,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => 'c050286e9c932f3e366e4773356e8668bd7e39a7c70d61ce348f69a42ce86b9d',
+    'dashboard.php' => '2da40bb91a6d44a1daaf55c50a50b7ad6f4be76a78b4ce7aee4e015d246ac6a6',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => 'dbe3ef44b3d51a31e629c7ff8ff906bdb50ed9fde2f1c40831cbaf678172cc71',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',
@@ -1420,7 +1421,7 @@ return [
     'k.php' => 'bf8cb0a3ddef680caef853ae5d7fa657c59e400acfcfb78ea49f789220c5aac5',
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
-    'm.php' => '9556cea88d66eaea9e3b343207e1ae8a05b45873761a3bc7439cd20cf11b518d',
+    'm.php' => 'a864a020445c5f7514b282b339890ac222247fc9c48c956f14e75d19cf3b07c3',
     'omanik.php' => '4ec6692865b1f60cd55d31f9a7d428c171fde96f886a4a757a46c5f817c7ed65',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
