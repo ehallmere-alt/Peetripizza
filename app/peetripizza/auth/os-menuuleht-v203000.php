@@ -75,7 +75,7 @@ function pp203000_product(array $c): string {
     $e='pp203000_e';$name=pp203000_clean($c['name']);$now=$c['now'];$back='<p class="st19-backlink">'.(isset($c['rc'])?pp19980_back('?v=retseptid','Kõik retseptid'):pp19980_back('?v=tooted','Tooted')).'</p>';
     $from=$now->modify('-29 days')->format('Y-m-d');$to=$now->modify('+1 day')->format('Y-m-d');
     $B=[];foreach($c['ids'] as $id)$B[pp1848_brand((int)$id)==='pappa'?'pappa':'peetri']=true;$B=array_keys($B);
-    $rc=$c['rc']??pp203000_recipe($name,$B); // v20.71 (259): the recipe page and the product page are one page
+    $rc=$c['rc']??pp203000_recipe($name,$B); // v20.73 (259): the recipe page and the product page are one page
     $two=$rc?pp206400_brands($name,$B):[];if(count($two)>1){$B=[$rc[1]['brand']];$c['ids']=array_values(array_filter($c['ids'],static fn($id)=>pp1848_brand((int)$id)===$B[0]));}
     $sum=[];$pt=[];$known=false;$key=pp203000_key($name);
     for($d=$now->modify('-29 days');$d->format('Y-m-d')<$to;$d=$d->modify('+1 day'))$sum[$d->format('Y-m-d')]=0;

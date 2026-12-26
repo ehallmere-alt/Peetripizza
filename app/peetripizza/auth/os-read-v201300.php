@@ -14,7 +14,7 @@ function pp201300_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|E
 
 /** (1) Every report section inside the fold becomes a closed row. $hint[id] = main number on the right (plain text). */
 function pp201300_rows(string $html,array $hint,string $csrf='',string $pk='7'): string {
-    $R=[];$off=$csrf!==''?pp206400_mine('r'):[]; // v20.71 (263): what this login has put away
+    $R=[];$off=$csrf!==''?pp206400_mine('r'):[]; // v20.73 (263): what this login has put away
     $o=(string)preg_replace_callback('~<section class="panel[^>]*>.*?</section>~s',static function(array $m) use ($hint,$off,&$R): string {
         $s=$m[0];if(!preg_match('~<h2>(.*?)</h2>~s',$s,$h))return $s;
         $body=(string)preg_replace('~^.*?</header>~s','',$s);

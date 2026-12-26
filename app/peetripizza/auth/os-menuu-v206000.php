@@ -50,7 +50,7 @@ function pp206000_tabs(): array {
 function pp206000_subnav(string $view,bool $mgr): string {
     [$g,$on]=pp206000_place($view,pp206000_osa());$S=pp206000_map()[$g][1];if(isset($S['']))return '';
     if($mgr)$S=array_filter($S,static fn($s)=>empty($s[2][0][2]));
-    $S=array_filter($S,static fn($s,$k)=>$k===$on||!in_array($s[2][0][0],pp206400_hidden(),true),ARRAY_FILTER_USE_BOTH); // v20.71 (262)
+    $S=array_filter($S,static fn($s,$k)=>$k===$on||!in_array($s[2][0][0],pp206400_hidden(),true),ARRAY_FILTER_USE_BOTH); // v20.73 (262)
     $o='<nav class="sub67"'.(count($S)>3?' data-five95':'').' data-n60="'.count($S).'" aria-label="Alamvaated">';
     foreach($S as $k=>[$n,$h])$o.='<a href="'.htmlspecialchars($h,ENT_QUOTES).'"'.($k===$on?' aria-current="page"':'').'>'.pp202800_sub_ico($k).'<span>'.$n.($k==='trykised'?pp206000_old():'').'</span></a>';
     return $o.'</nav>';
@@ -64,14 +64,14 @@ function pp206000_old(): string {
 function pp206000_tiles(array $tiles,callable $li): string {
     $G=['Inimesed ja kohad'=>['?v=votjad','?v=teekond','?v=kaart'],'Lepingud ja raha'=>['?v=fr&s=lepingud','?v=arved','?v=yleandmine'],
         'Õpe ja standard'=>['?v=brand','?v=raamat','?v=fr&s=koolitus','?v=eksam'],'Koostöö'=>['?v=fr&s=partnerid','?v=fr&s=pakkumised']];
-    $skip=['?v=retseptid','?v=menuu',...array_map(static fn($k)=>'?v='.$k,pp206400_hidden())]; // the first two live in Menüü → Retseptid; v20.71 (262)
+    $skip=['?v=retseptid','?v=menuu',...array_map(static fn($k)=>'?v='.$k,pp206400_hidden())]; // the first two live in Menüü → Retseptid; v20.73 (262)
     $by=[];foreach($tiles as $t)if(!in_array($t[1],$skip,true)){$to='Koostöö';foreach($G as $g=>$h)if(in_array($t[1],$h,true))$to=$g;$by[$to][]=$li($t);}
     $o='';foreach($G as $g=>$h)if(!empty($by[$g]))$o.='<h3 class="fg60">'.$g.'</h3><ul class="fr280-tiles">'.implode('',$by[$g]).'</ul>';
     return $o;
 }
 /** «Kõik lehed»: every page by its tab, for the one who can not find something. */
 function pp206000_all(bool $mgr,DateTimeImmutable $now,string $csrf): string {
-    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$off=pp206400_hidden();$o='<div class="koik60">'.pp206400_top($mgr,$now,$csrf); // v20.71 (262)
+    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$off=pp206400_hidden();$o='<div class="koik60">'.pp206400_top($mgr,$now,$csrf); // v20.73 (262)
     foreach(pp206000_map() as $g=>[$n,$S]){$C=[];
         foreach($S as $k=>[$sn,,$P])foreach($P as $p)if((!$mgr||empty($p[2]))&&!in_array($p[0],$off,true))$C[$k==='frantsiis'?'Frantsiis':$n][]=$p;
         foreach($C as $t=>$P){$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';

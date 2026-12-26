@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.71 (259) — Robinsoni OS: everything about one pizza on one page (owner 26.12).
+ * Peetri Pizza v20.73 (259) — Robinsoni OS: everything about one pizza on one page (owner 26.12).
  * ?v=retsept&r=… and ?v=toode&n=… show the same page (pp203000_product): price on the site, what is left, pieces, recipe with grams,
  * allergens, where it is out, ratings, days, pizzerias. «Grammid» and «Allergeenid» left the menu; they open from Retseptid,
  * where many pizzas are filled at once. Nothing new is stored, the sites are not asked.

@@ -1,4 +1,4 @@
-# 20.71 (259, 262, 263, 264): one page per pizza, pages nobody opens, one's own reports, one word for one thing. Run after tests/api/setup.sh.
+# 20.73 (259, 262, 263, 264): one page per pizza, pages nobody opens, one's own reports, one word for one thing. Run after tests/api/setup.sh.
 import html,urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__));WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'

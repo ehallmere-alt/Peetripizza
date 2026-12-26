@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.71 (262, 263) — Robinsoni OS: fewer pages in front of the eyes (owner 26.12 «страниц много, ничего не найти»).
+ * Peetri Pizza v20.73 (262, 263) — Robinsoni OS: fewer pages in front of the eyes (owner 26.12 «страниц много, ничего не найти»).
  *  262 «Kõik lehed»: OS counts how often a page of the menu is opened. After 30 days the ones nobody opened stand on top; one tap hides a page
  *      from the list, the sub-tabs and the tiles of Frantsiis. The address keeps working and «Too tagasi» brings it back.
  *  263 Aruanne → Veel aruandeid: every login keeps the reports it reads, the rest lie in one line «Näita kõiki». A new report is shown until it is taken away.

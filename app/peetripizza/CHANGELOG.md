@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.71.0 — 2026-12-26 (Robinsoni OS: одна страница на пиццу, только нужные отчёты и страницы, одно слово для одного)
+## 20.73.0 — 2026-12-26 (Robinsoni OS: одна страница на пиццу, только нужные отчёты и страницы, одно слово для одного)
 Owner 26.12 picked 259, 262, 263 and 264 of «36 идей, пункты 259–294» and approved the list of words. Nothing new is written to the sites; the kitchen screen looks and works as before, only the word «sait» became «koduleht».
 - (259) A recipe and a product are one page: price on the site, what is left of a small one, pieces of 7 and 30 days, recipe with grams, allergens, where it is out, ratings, days, pizzerias. A pizza with a recipe of its own in both brands has a switch Peetri / Pappa. «Grammid» and «Allergeenid» left the menu, they open from Retseptid for filling many pizzas at once.
 - (262) «Kõik lehed»: OS counts openings of pages (numbers only, no names, 31 days). After 30 days the pages nobody opened stand on top; «Peida» takes a page out of one's own menu, «Too tagasi» returns it. The address keeps working.
