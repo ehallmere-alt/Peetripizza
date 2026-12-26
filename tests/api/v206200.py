@@ -1,4 +1,4 @@
-# 20.66: ☰ → Retseptid on the kitchen has only the pizzas on the menu of that pizzeria (m 0 = hidden there). The menu comes from the (mock)
+# 20.70.1: ☰ → Retseptid on the kitchen has only the pizzas on the menu of that pizzeria (m 0 = hidden there). The menu comes from the (mock)
 # public page of the site, a copy is kept, and without it the list stays whole. Run after tests/api/setup.sh.
 import glob,json,os,re,shutil,sys,tempfile,time
 import urllib.request,urllib.parse,urllib.error

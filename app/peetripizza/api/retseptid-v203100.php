@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /* Peetri Pizza v20.31 — owner 25.12 picked 25 and 26 of the six packs: the recipes of Robinsoni OS on the kitchen tablet.
  * GET            → {ok, sizes:[…], list:[{n name, p photo, f 1 = grams or steps are written, r:[[ingredient,[grams per size]]], b oven, s:[steps], a:[[allergen, svg path]]}]}
- *                  m 0 = not on the menu of this pizzeria (v20.66): not shown in ☰ → Retseptid, a tap on an order still opens it.
+ *                  m 0 = not on the menu of this pizzeria (v20.70.1): not shown in ☰ → Retseptid, a tap on an order still opens it.
  * GET ?pilt=<id> → an uploaded photo of a recipe.
  * Only the recipes of the brand of this pizzeria. Read-only, no customer data, nothing is written to peetripizza.ee.
  * Allergens only when a person confirmed them in the OS (null = not confirmed). */
@@ -19,7 +19,7 @@ session_write_close();
 $all=pp19251_for_brands(pp19251_all(),[pp1848_brand($id)==='pappa'?'pappa':'peetri']);
 if(isset($_GET['pilt'])){$k=is_string($_GET['pilt'])?$_GET['pilt']:'';if(!isset($all[$k])){http_response_code(404);exit;}pp19251_send_img($k);}
 $now=time();$name=is_string($loc['name']??null)?$loc['name']:'';$hide=[];$saved=null;
-try{ // v20.66: without the menu of the pizzeria the list stays whole
+try{ // v20.70.1: without the menu of the pizzeria the list stays whole
     $saved=pp206200_menu($id,$name,$now,false);
     $hide=pp206200_hide($all,$saved??pp206200_menu($id,$name,$now,true),pp1848_brand($id)==='pappa'?'pappa':'peetri');
 }catch(Throwable $x){error_log('[Peetri retseptid] '.get_class($x));}

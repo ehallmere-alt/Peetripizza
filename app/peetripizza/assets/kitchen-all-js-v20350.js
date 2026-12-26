@@ -5058,7 +5058,7 @@ try{
  * 25 A tap on the name of a pizza on a card opens its recipe with the grams of the ordered size. The card itself looks the same.
  *    Only when the recipe has grams or steps in Robinsoni OS; without them a tap marks the pizza made, as before (million-v1956.js).
  *    The number, the size chip and the rest of the line keep marking the pizza made.
- * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search. v20.66: only the pizzas on the menu of this pizzeria.
+ * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search. v20.70.1: only the pizzas on the menu of this pizzeria.
  * Loaded before million-v1956.js: both listen on window in capture, this one must be first. Reads api/retseptid-v203100.php only. */
 (function(){
  'use strict';

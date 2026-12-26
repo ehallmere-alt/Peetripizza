@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.66 — owner 26.12 «На кухне в рецептах чтобы были только товары именно этой точки».
+ * Peetri Pizza v20.70.1 — owner 26.12 «На кухне в рецептах чтобы были только товары именно этой точки».
  * Which recipes belong to one pizzeria: the pizzas on its own page of the website, from the copies of auth/os-menuu-v19880.php
  * (public page, read only, a new copy at most once an hour). A recipe of the owner that no website menu knows (a sauce, the dough) stays.
  * No copy of the menu → null, and the kitchen shows all recipes of the brand as before.

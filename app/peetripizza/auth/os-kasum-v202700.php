@@ -23,7 +23,7 @@ function pp202700_left_html(array $r,?array $small,array $conf): string {
     $k=pp19962_key((string)$r['name']);$b=(string)($r['brand']??'');$c=$b!=='pappa'?(pp202700_site_prices('peetri')[$k]??null):null;
     if($c===null&&$b!=='peetri')$c=pp202700_site_prices('pappa')[$k]??null;
     if($c===null)return '';
-    $o='kodulehel alates '.pp1861_eur($c);
+    $o='kodulehel alates '.str_replace(' ',' ',pp1861_eur($c));
     if($small&&!$small['miss']){$l=(int)round($c/(1+$conf['vat']/100))-$small['c'];$o.='<b'.($l<=0?' class="neg27"':'').'>VÕ jääb '.($l<0?'−':'').pp1861_eur(abs($l)).'</b>';}
     return '<small class="lf27">'.$o.'</small>';
 }
