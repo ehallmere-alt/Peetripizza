@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.50.0 — 2026-12-26 («Что мне взять?» в меню по QR)
+Owner 26.12 picked 158 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
+- The menu behind the QR on a table (`m.php`) has «Ei tea, mida võtta?»: three questions (meat, chicken, fish or none; spicy or not; more cheese, greens or something sweet), then one pizza of this pizzeria with the reason and two more.
+- Estonian, Russian, English; Peetri and Pappa. Plain links without script or cookie; answers are neither stored nor counted.
+- A pizza is chosen by its toppings; with a topping we do not know it is never offered as «without meat». No exact match is said in words.
+- New: `auth/menu-help-v205000.php`. Test: `tests/api/v205000.py`.
+
 ## 20.44.0 — 2026-12-26 (готовые программы и ряд экранов, сигнал о погасшем экране, своя страница Täna, картинка дня, календарь)
 Owner 26.12 picked 115–117, 119, 139, 141 and 143 from «36 идей, пункты 115–150». Files are named `v204200`. Kitchen code is not changed; nothing is written to the sites.
 - 115 Ekraanid → Valmis kavad: Hommik, Lõuna, Õhtu, Püha. A new programme with the menu around it, or only its parts added to the programme on the page. The holiday advertising comes 7 days before the holiday and goes away by itself.

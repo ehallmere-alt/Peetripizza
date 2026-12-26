@@ -20,9 +20,18 @@ li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center
 li.np{grid-template-columns:minmax(0,1fr) auto}
 li img{width:84px;height:84px;object-fit:contain}
 li h3{font-size:17px;line-height:1.2;overflow-wrap:anywhere}
-li p{margin-top:3px;font-size:15px;line-height:1.35;color:#4a4a4a}li .al{color:#6b4b00}
+li p{margin-top:3px;font-size:15px;line-height:1.35;color:#4a4a4a}li .al,.so50 .al{color:#6b4b00}
 li strong{font-size:18px;white-space:nowrap;color:var(--a)}
 footer{margin-top:26px}footer p{margin-top:12px}footer dl{max-width:320px}footer dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e8e8e8}footer dd{font-weight:700}
 footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--a);font-weight:700}
 .no{padding:40px 0;font-size:19px;text-align:center}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
+
+/* v20.50 (158): three questions → one pizza */
+.ei50{display:block;margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--a);color:#fff;text-decoration:none}.ei50 b{display:block;font:800 19px/1.25 Montserrat,system-ui,sans-serif}.ei50 span{display:block;margin-top:3px}
+.ab50{padding-top:24px}.ab50>h2{margin:2px 0 16px;font-size:27px;color:#161616}.st50{font-weight:700;color:var(--a)}
+.va50{display:flex;align-items:center;min-height:64px;margin-top:10px;padding:10px 20px;border:2px solid var(--a);border-radius:16px;color:#161616;font-weight:700;font-size:19px;line-height:1.25;text-decoration:none}.va50:hover,.va50:active{background:var(--a);color:#fff}
+.ta50{display:inline-flex;align-items:center;min-height:48px;color:var(--a);font-weight:700}.ab50>p>.ta50{margin-top:12px}.lo50{display:flex;flex-wrap:wrap;gap:0 26px}
+.so50{display:grid;justify-items:center;gap:14px;text-align:center}.so50 img{width:min(78vw,320px);height:auto}.so50 h2{margin:0;font-size:32px;color:#161616;overflow-wrap:anywhere}.so50 strong{display:block;margin:4px 0;font-size:24px;color:var(--a)}.so50 .mi50{margin-top:8px;font-weight:600}
+.ka50{margin-top:26px;font-size:20px}
+@media(min-width:640px){.so50{grid-template-columns:320px minmax(0,1fr);align-items:center;text-align:left}}
