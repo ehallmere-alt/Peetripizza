@@ -9,6 +9,18 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
 - Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
 - New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
+## 20.45.0 — 2026-12-26 (Robinsoni OS: свои фото, обложки, картинки для Wolt и Bolt, старые цены, файл для типографии, стенд, табличка, пломба)
+Owner 26.12 picked 121, 122, 125–128, 130, 132 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites, nothing is sent to Facebook, Google, Wolt or Bolt.
+- (126) Reklaam → Fotod: the owner's own photos, loaded once; used in posts, posters, stands, on the screens, in recipes and for Wolt/Bolt. The place and the camera are taken off the file. A screen gets a photo only when its programme uses it (`tv.php?c=…&f=…`).
+- (121) Reklaam → Profiil: Facebook cover, Google cover, avatar and opening hours (post 4:5 and Google 4:3) of one pizzeria, in the colours of the brand.
+- (122) Reklaam → Wolt ja Bolt: the menu of one pizzeria as pictures of one look, white background, no text or logo; one by one or as a ZIP. Small photos of the site are marked. No alcohol.
+- (125) Trükised → Vanad hinnad: OS remembers the prices of the day when a menu, a leaflet or a poster with a price is printed or saved, and says when the site has another price. The number stands on the tab. Prints made before this version are not known.
+- (127) «Fail trükikojale» on every print and on the A3 poster: PDF of 300 dots an inch with 3 mm more on every side, crop marks, TrimBox and BleedBox. RGB. Made in the browser, not on an iPhone.
+- (128) Trükised → Pitser karbile: «Suletud köögis», 24 labels of 70 × 37 mm.   (132) Uksesilt: «Kohe tagasi», «Täna suletud», «Köök avaneb kell» in three languages, the time can be left empty.
+- (130) Reklaam → Stend: stand 850 × 2000 mm and banner 2000 × 1000 mm as a file for a print shop; says when the photo is too small.
+- Trükised are in groups (Menüü, Uksele, Karbile, Muu). The cover of Voldik has a cut-out pizza, no white square.
+- New: `auth/os-fotod-`, `os-hinnad-`, `os-pildid-`, `os-trykis3-v204500.php`, `assets/os-pildid-v204500.js/.css`, `os-trykikoda-v204500.js`, `os-trykis3-v204500.css`. Data: `os-fotod-v204500.json`, `fotod-v204500/`, `os-hinnad-v204500.json`. Tests: `tests/api/v204500.py`, browser «v20.45».
+
 ## 20.44.0 — 2026-12-26 (готовые программы и ряд экранов, сигнал о погасшем экране, своя страница Täna, картинка дня, календарь)
 Owner 26.12 picked 115–117, 119, 139, 141 and 143 from «36 идей, пункты 115–150». Files are named `v204200`. Kitchen code is not changed; nothing is written to the sites.
 - 115 Ekraanid → Valmis kavad: Hommik, Lõuna, Õhtu, Püha. A new programme with the menu around it, or only its parts added to the programme on the page. The holiday advertising comes 7 days before the holiday and goes away by itself.
