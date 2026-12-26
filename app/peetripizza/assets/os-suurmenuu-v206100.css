@@ -1,0 +1,35 @@
+/* Peetri Pizza v20.61 — Trükised → Suur menüü A3 (246). --m = 1 mm of the paper, as in os-trykis-v203400.css. */
+.sh34.su61{max-width:1000px;aspect-ratio:297/420}.sh34.su61>*{--m:calc(100cqw/297)}
+.sw61{--g:#00713a;display:flex;flex-direction:column;height:calc(var(--m)*420);background:#fff;color:#161616}
+.pappa34 .sw61{--g:#c8102e}
+.sw61>header{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--m)*10);flex:none;height:calc(var(--m)*62);box-sizing:border-box;padding:0 calc(var(--m)*14);background:#ffd200}
+.pappa34 .sw61>header{background:var(--g)}
+.sw61>header img{width:auto;height:calc(var(--m)*44)}
+.pappa34 .sw61>header img{padding:calc(var(--m)*2);border-radius:calc(var(--m)*4);background:#fff}
+.sw61>header div{text-align:right}
+html body .sw61 h2{font-size:calc(var(--m)*36);line-height:1;font-weight:900;color:var(--g)}
+html body .sw61>header p{margin-top:calc(var(--m)*2);font-size:calc(var(--m)*9);line-height:1.1;font-weight:700;color:#161616}
+html body .pappa34 .sw61>header :is(h2,p){color:#fff}
+.cs61{flex:1;min-height:0;display:grid;gap:calc(var(--m)*15);align-content:center;padding:0 calc(var(--m)*14)}
+.cs61.c1{padding:0 calc(var(--m)*16);grid-template-columns:minmax(0,1fr)}.cs61.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .cs61 ul{list-style:none;margin:0;padding:0}
+html body .cs61 li{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--m)*4);height:calc(var(--m)*var(--r));margin:0;padding:0;box-sizing:border-box;border-top:calc(var(--m)*.5) solid #cfd8d2}
+html body .cs61 li:first-child{border-top-color:transparent}
+html body .cs61 b{min-width:0;font-size:calc(var(--m)*var(--f));line-height:1;font-weight:900}
+html body .cs61 b.l61{font-size:calc(var(--m)*min(var(--f)*.8,var(--r)*.43))}
+html body .cs61 strong{flex:none;font-size:calc(var(--m)*var(--f));line-height:1;font-weight:900;color:var(--g);white-space:nowrap}
+.sw61>footer{display:flex;align-items:center;gap:calc(var(--m)*6);flex:none;height:calc(var(--m)*34);box-sizing:border-box;padding:0 calc(var(--m)*14);background:var(--g);color:#fff}
+.sw61>footer div{flex:1;min-width:0}
+html body .sw61>footer b{display:block;font-size:calc(var(--m)*10);line-height:1.1;font-weight:900}
+html body .sw61>footer small{display:block;margin-top:calc(var(--m)*1.5);font-size:calc(var(--m)*4.4);line-height:1.25;font-weight:600;color:#fff}
+html body .sw61>footer p{text-align:right;font-size:calc(var(--m)*6);line-height:1.15;font-weight:800;color:#fff}
+.q61{flex:none;width:calc(var(--m)*27);height:calc(var(--m)*27);padding:calc(var(--m)*1.5);box-sizing:border-box;border-radius:calc(var(--m)*2);background:#fff}
+.q61 svg{display:block;width:100%;height:100%}
+.cs61.r8{--r:4}.cs61.r9{--r:4.5}.cs61.r10{--r:5}.cs61.r11{--r:5.5}.cs61.r12{--r:6}.cs61.r13{--r:6.5}.cs61.r14{--r:7}.cs61.r15{--r:7.5}.cs61.r16{--r:8}.cs61.r17{--r:8.5}.cs61.r18{--r:9}.cs61.r19{--r:9.5}.cs61.r20{--r:10}.cs61.r21{--r:10.5}.cs61.r22{--r:11}.cs61.r23{--r:11.5}.cs61.r24{--r:12}.cs61.r25{--r:12.5}.cs61.r26{--r:13}.cs61.r27{--r:13.5}.cs61.r28{--r:14}.cs61.r29{--r:14.5}.cs61.r30{--r:15}.cs61.r31{--r:15.5}.cs61.r32{--r:16}.cs61.r33{--r:16.5}.cs61.r34{--r:17}.cs61.r35{--r:17.5}.cs61.r36{--r:18}.cs61.r37{--r:18.5}.cs61.r38{--r:19}.cs61.r39{--r:19.5}.cs61.r40{--r:20}.cs61.r41{--r:20.5}.cs61.r42{--r:21}.cs61.r43{--r:21.5}.cs61.r44{--r:22}.cs61.r45{--r:22.5}.cs61.r46{--r:23}.cs61.r47{--r:23.5}.cs61.r48{--r:24}.cs61.r49{--r:24.5}.cs61.r50{--r:25}.cs61.r51{--r:25.5}.cs61.r52{--r:26}.cs61.r53{--r:26.5}.cs61.r54{--r:27}.cs61.r55{--r:27.5}.cs61.r56{--r:28}.cs61.r57{--r:28.5}.cs61.r58{--r:29}.cs61.r59{--r:29.5}.cs61.r60{--r:30}.cs61.r61{--r:30.5}.cs61.r62{--r:31}.cs61.r63{--r:31.5}.cs61.r64{--r:32}.cs61.r65{--r:32.5}.cs61.r66{--r:33}.cs61.r67{--r:33.5}.cs61.r68{--r:34}
+.cs61.f4{--f:2}.cs61.f5{--f:2.5}.cs61.f6{--f:3}.cs61.f7{--f:3.5}.cs61.f8{--f:4}.cs61.f9{--f:4.5}.cs61.f10{--f:5}.cs61.f11{--f:5.5}.cs61.f12{--f:6}.cs61.f13{--f:6.5}.cs61.f14{--f:7}.cs61.f15{--f:7.5}.cs61.f16{--f:8}.cs61.f17{--f:8.5}.cs61.f18{--f:9}.cs61.f19{--f:9.5}.cs61.f20{--f:10}.cs61.f21{--f:10.5}.cs61.f22{--f:11}.cs61.f23{--f:11.5}.cs61.f24{--f:12}.cs61.f25{--f:12.5}.cs61.f26{--f:13}.cs61.f27{--f:13.5}.cs61.f28{--f:14}.cs61.f29{--f:14.5}.cs61.f30{--f:15}.cs61.f31{--f:15.5}.cs61.f32{--f:16}.cs61.f33{--f:16.5}.cs61.f34{--f:17}.cs61.f35{--f:17.5}.cs61.f36{--f:18}.cs61.f37{--f:18.5}.cs61.f38{--f:19}.cs61.f39{--f:19.5}.cs61.f40{--f:20}.cs61.f41{--f:20.5}
+@media print{
+ .sh34.su61{width:297mm;height:419.6mm;max-width:none;aspect-ratio:auto}
+}
+/* over the edge of the paper, only in the file for a print shop */
+.tk43 .sw61{box-shadow:0 0 0 var(--b) #fff}.tk43 .sw61>header{box-shadow:0 0 0 var(--b) #ffd200;clip-path:inset(calc(var(--b)*-1) calc(var(--b)*-1) 0)}.tk43 .pappa34 .sw61>header{box-shadow:0 0 0 var(--b) #c8102e}
+.tk43 .sw61>footer{box-shadow:0 0 0 var(--b) var(--g);clip-path:inset(0 calc(var(--b)*-1) calc(var(--b)*-1))}
