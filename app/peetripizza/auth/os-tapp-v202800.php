@@ -46,7 +46,7 @@ function pp202800_sub_ico(string $k): string {
         'tooted'=>'<path d="M12 21 3.5 6.5C8.5 4 15.5 4 20.5 6.5z"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="11" r="1.2"/><circle cx="12" cy="15" r="1.2"/>',
         'tainas'=>'<ellipse cx="12" cy="13" rx="8.5" ry="6"/><path d="M8 12c1-1 2-1 3 0M13 14c1-1 2-1 3 0"/>',
         'pitseeriad'=>'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
-        'frantsiis'=>'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'][$k]??'';
+        'frantsiis'=>'<rect x="9" y="3" width="6" height="5.500" rx="1"/><rect x="3" y="15.500" width="6" height="5.500" rx="1"/><rect x="15" y="15.500" width="6" height="5.500" rx="1"/><path d="M12 8.500V12M6 15.500V12h12v3.500"/>'][$k]??'';
     return $p===''?'':'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'.$p.'</svg>';
 }
 /** (7) Pitseeriad: how many, how many work now ($s of pp19590_stats), how many need a look (opens Tervis). */

@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.76.0 — 2026-12-26 (Robinsoni OS, pack 21: the other pages that were only words)
+Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Kalender on the phone: the whole month as a grid with coloured dots, dough days underlined; a tap goes to that day in the list. The computer keeps its big calendar.
+- Page of a pizzeria (Populaarsemad pitsad), Aruanne by pizzerias and Suur ekraan (Täna enim tellitud): the photo of the pizza.
+- Lülitite kontroll: one short row with an icon per switch, only the first one that waits for a test is open.
+- Frantsiis on the phone: rows instead of half-empty tiles; Arved and the tab itself have their own icons.
+- Küsimused: an icon by every question. Seaded: «Raske olukord» and «Kui midagi ei tööta» no longer share one icon.
+- New: `auth/os-margid-v207600.php`, `assets/os-margid-v207600.css`. Test: `tests/api/v207600.py`.
+
 ## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
 Owner 26.12: «На кухне в рецептах чтобы были только товары именно этой точки».
 - ☰ → Retseptid on the kitchen shows only the pizzas on the menu of that pizzeria (its public page on the site, Peetri and Pappa). Kolde Selver: 30 instead of 61 website pizzas.

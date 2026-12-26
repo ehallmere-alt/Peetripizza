@@ -61,7 +61,7 @@ nav=html.split('<nav class="tabs')[1].split('</nav>')[0];sub=html.split('<nav cl
 # v19.67: v20.60: Frantsiis is a sub-tab of Pitseeriad; Pitseeriad lit, Frantsiis lit in the sub-tabs
 check('Frantsiis under Pitseeriad, no Bränd / Retseptid tabs',c==200 and 'Fatal' not in html and 'Warning' not in html and 't67-kohad" aria-current="page"' in nav and 'brand' not in nav and 'retseptid' not in nav and re.search(r'<a href="\?v=frantsiis" aria-current="page">(?:<svg.*?</svg>)?<span>Frantsiis<',sub),nav[-600:])
 tiles=re.findall(r'<a href="([^"]+)" class="t-(\w+)">',html)
-check('hub: twelve tiles in four groups, Retseptid and Menüükaart only in Menüü (v20.60)',[k for _,k in tiles]==['votjad','teekond','kaart','lepingud','lepingud','yleandmine','brand','koolitus','eksam','raamat','partnerid','pakkumised'],tiles)
+check('hub: twelve tiles in four groups, Retseptid and Menüükaart only in Menüü (v20.60)',[k for _,k in tiles]==['votjad','teekond','kaart','lepingud','arved','yleandmine','brand','koolitus','eksam','raamat','partnerid','pakkumised'],tiles)
 check('owner: no «Sinu ülesanded»','Sinu ülesanded' not in html,'')
 c,html=req(o,'os/?v=brand');check('Bränd still opens, with «← Frantsiis», sub-tab active','class="bk98" href="?v=frantsiis"' in html and 'class="bb99"' in html and re.search(r'<a href="\?v=frantsiis" aria-current="page"><svg.*?</svg><span>Frantsiis<',html),'')
 c,html=req(o,'os/?v=veel');check('«Kõik lehed»: Frantsiis and Bränd are there','href="?v=frantsiis"' in html and 'href="?v=brand"' in html,'')
