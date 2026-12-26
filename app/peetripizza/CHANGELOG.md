@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.68.0 — 2026-12-26 («Три пиццы на компанию» в меню по QR)
+## 20.77.0 — 2026-12-26 («Три пиццы на компанию» в меню по QR)
 Owner 26.12 picked 278 of «36 идей, пункты 259–294». Kitchen code is not changed; nothing is sent to the Peetri site.
 - Menu behind the QR (`m.php`): «Kolm pitsat seltskonnale» above the menu: one pizza with meat, one spicy, one with vegetables, with photo, price and the sum «Kokku alates». Estonian, Russian, English.
 - All three from the menu of this pizzeria, in each kind the one it sold most in 30 days. Prices are those of the site, no own discount.

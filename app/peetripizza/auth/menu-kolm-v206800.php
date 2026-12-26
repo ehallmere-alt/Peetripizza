@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.68 (owner 26.12, item 278) — «Kolm pitsat seltskonnale» in the menu behind the QR (m.php).
+ * Peetri Pizza v20.77 (owner 26.12, item 278) — «Kolm pitsat seltskonnale» in the menu behind the QR (m.php).
  * One pizza with meat, one spicy, one with vegetables, all from the menu of this pizzeria: in each kind the one it sold most in 30 days.
  * No own prices or discounts: the sum is the three prices of the site. Not all three there → nothing is shown.
  */

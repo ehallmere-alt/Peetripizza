@@ -17,7 +17,7 @@ try{
 $T=['et'=>['Korduvad küsimused'],'ru'=>['Частые вопросы'],'en'=>['Common questions']];$t=defined('PP205500_T')?PP205500_T[$l]:$T[$l]+['','','','',''];
 if(!$Q)http_response_code(404);$pp=$br==='pappa';$site=$pp?'pappapizza.ee':'peetripizza.ee';$q=$id>0?'c='.rawurlencode($c):'b='.$br;
 ?><!doctype html>
-<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].' · '.($pp?'Pappa Pizza':'Peetri Pizza')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=20.68.0"></head>
+<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].' · '.($pp?'Pappa Pizza':'Peetri Pizza')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=20.77.0"></head>
 <body class="<?= $br ?>"><header id="top"><img src="assets/<?= $pp?'logo-pappa-v204100.webp':'logo-peetri-v204100.webp' ?>" alt="<?= $pp?'Pappa Pizza':'Peetri Pizza' ?>"><h1><?= $e($t[0]) ?></h1>
 <nav class="lg"><?php foreach(['et'=>'Eesti','ru'=>'Русский','en'=>'English'] as $k=>$n): ?><a lang="<?= $k ?>" href="kkk.php?<?= $e($q.'&l='.$k) ?>"<?= $k===$l?' aria-current="true"':'' ?>><?= $n ?></a><?php endforeach; ?></nav></header><main class="kk53">
 <?php if(!$Q): ?><p class="no"><?= $e($t[3]) ?></p><?php endif;foreach($Q as $x): ?><details><summary><?= $e($x['q'][$l]) ?></summary><p><?= nl2br($e($x['a'][$l]),false) ?></p></details>

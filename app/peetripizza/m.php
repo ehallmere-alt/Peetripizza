@@ -16,14 +16,14 @@ try{
     if($id>0){$now=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));$P=pp203900_menu($id,$l,$now->getTimestamp());
         if(!$pick&&$s('eel')===''&&($_SERVER['REQUEST_METHOD']??'')==='GET')pp203900_open($id,substr((string)($_SERVER['HTTP_USER_AGENT']??''),0,400),$now->format('Y-m-d'));}
     if($P&&!empty($P['d']['pizzas']))$A=pp205000_answers($s('v')); // v20.50 (158): three questions, null = the menu
-    if($A===null&&$P&&!empty($P['d']['pizzas']))$K=pp206800_html($id,$P,$l,$now); // v20.68 (278)
+    if($A===null&&$P&&!empty($P['d']['pizzas']))$K=pp206800_html($id,$P,$l,$now); // v20.77 (278)
     if($P){if($A===null)$N=pp205800_strip(pp205800_now($id,$now),$l);$sp=pp205800_special($id,$now);} // v20.58 (223)(226)
     if($P&&pp205500_public((string)$P['br']))$kk=PP205500_T[$l][0]; // v20.55 (195): only when the owner has confirmed an answer
 }catch(Throwable $x){error_log('[Peetri m.php] '.get_class($x));}
 if($id<1)http_response_code(404);$t=$T[$l];$pp=($P['br']??'')==='pappa';
 $url=static fn(string $v,string $x=''):string=>'m.php?c='.rawurlencode($c).'&l='.($x?:$l).($v!==''?'&v='.$v:'');
 ?><!doctype html>
-<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].($P?' · '.$P['name']:'')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=20.68.0"></head>
+<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].($P?' · '.$P['name']:'')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=20.77.0"></head>
 <body class="<?= $pp?'pappa':'peetri' ?>"><header id="top"><img src="assets/<?= $pp?'logo-pappa-v204100.webp':'logo-peetri-v204100.webp' ?>" alt="<?= $pp?'Pappa Pizza':'Peetri Pizza' ?>"><h1><?= $e($P?$P['name']:$t[0]) ?></h1>
 <?php if($id): ?><nav class="lg"><?php foreach(['et'=>'Eesti','ru'=>'Русский','en'=>'English'] as $k=>$n): ?><a lang="<?= $k ?>" href="<?= $e($url($A===null?'':$s('v'),$k)) ?>"<?= $k===$l?' aria-current="true"':'' ?>><?= $n ?></a><?php endforeach; ?></nav><?php endif; ?><?= $N ?></header>
 <?php if($A===null&&$P&&$P['s']): ?><nav class="gr"><?php foreach($P['s'] as $i=>[$n,$_]): ?><a href="#g<?= $i ?>"><?= $e($n) ?></a><?php endforeach; ?></nav><?php endif; ?><main>
