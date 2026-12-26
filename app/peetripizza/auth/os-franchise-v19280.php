@@ -41,6 +41,7 @@ const PP19280_ICONS=[
  'kaart'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
  'eksam'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H16M14.5 15.5H16"/></svg>',
  'yleandmine'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></svg>',
+ 'votjad'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.5a4 4 0 0 1 0 7M18 14.5c2.5.8 4 3.3 4 6.5"/></svg>',
  'raamat'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>'];
 
 function pp19280_file(): string {return pp1847_dir().'/frantsiis-v19280.json';}
@@ -270,6 +271,7 @@ function pp19280_hub(array $c): string {
     $soon=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
     [$tk43,$tl43]=$boss?ppfr_path_count($c['pts']??[]):[0,0]; // v20.47 (146)(150): who comes next, where we are
     $tiles=[
+     ...($boss?[['votjad','?v=votjad','Frantsiisivõtjad',($n59=count(ppfk_all()))?$n59.' lisatud':'Pitseeriad, leping ja arved koos',false]]:[]), // v20.59 (253)
      ...($boss?[['teekond','?v=teekond','Partneri teekond',$tk43?$tk43.' teel'.($tl43?' · '.$tl43.' möödas':''):'Lisa esimene avaldus',$tl43>0],['kaart','?v=kaart','Kaart','Kus oleme ja kus mitte',false]]:[]),
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
      ['menuu','?v=menuu','Menüükaart',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
