@@ -57,7 +57,7 @@ check('recipe for both brands with an own photo: no copies',len(by('Kebab'))==1 
 new=[r for k,r in J.items() if not k.startswith('aaaaaaa')]
 check('no invented grams',new and all(v=='' for r in new for x in r['rows'] for v in x['g']) and all(not r['steps'] and r['bake']=='' for r in new))
 check('list: one brand, switch, static photo, «Grammid lisamata»','nav205' in h and 'b=pappa' in h and '../assets/menuu-v20500/peetri-' in h and 'menuu-v20500/pappa-' not in h and 'Grammid lisamata' in h)
-c,hp,_=req(o,'os/?v=retseptid&b=pappa');check('list: Pappa',not bad(hp) and hp.count('menuu-v20500/pappa-')>30 and hp.count('menuu-v20500/peetri-')==2,hp.count('menuu-v20500/peetri-')) # both = Romana (written for both brands): list + print copy
+c,hp,_=req(o,'os/?v=retseptid&b=pappa');check('list: Pappa',not bad(hp) and len(re.findall('menuu-v20500/(?:v/)?pappa-',hp))>30 and len(re.findall('menuu-v20500/(?:v/)?peetri-',hp))==2,hp.count('menuu-v20500/peetri-')) # both = Romana (written for both brands): list + print copy
 img=re.search(r'\.\./(assets/menuu-v20500/[^"]+)',h).group(1);c,_,hd=req({},img);check('photo file opens',c==200 and 'webp' in hd.get('Content-Type',''),(c,hd.get('Content-Type')))
 rid=by('Topolino')[0][0]
 c,h,_=req(o,'os/?v=retsept&r='+rid);check('recipe page: photo from the site, Pildista stays',c==200 and not bad(h) and 'Foto kodulehelt' in h and 'value="rc-photo"' in h and 'Ananass' in h)

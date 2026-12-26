@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+// v20.39 (99): the menu behind the QR on a table, in three languages (auth/os-trykis2-v203900.php). Public on purpose: no login, no cookie,
+// nothing about the visitor; one number per day is counted. Prices come from the saved copy of the public page, refreshed once an hour.
+header('Cache-Control: no-store');header('Referrer-Policy: no-referrer');header('X-Robots-Tag: noindex, nofollow');header('X-Content-Type-Options: nosniff');
+header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+$T=['et'=>['Menüü','Lahti','Allergeenid','Hind on väikseima suuruse hind.','Allergeenide kohta küsi meilt.','Menüüd ei saa praegu näidata. Vaata kodulehte.','Seda koodi me ei tunne.','Koduleht','Kinni','alates'],
+    'ru'=>['Меню','Открыто','Аллергены','Цена указана за самый маленький размер.','Об аллергенах спроси у нас.','Сейчас меню показать не получается. Посмотри на сайте.','Мы не знаем этот код.','Сайт','Закрыто','от'],
+    'en'=>['Menu','Open','Allergens','The price is for the smallest size.','Ask us about allergens.','The menu can not be shown right now. Please see the website.','We do not know this code.','Website','Closed','from']];
+$s=static fn(string $k):string=>is_string($_GET[$k]??null)?$_GET[$k]:'';$e=static fn(string $x):string=>htmlspecialchars($x,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+$l=$s('l');$pick=isset($T[$l]);if(!$pick){$l='et';foreach(explode(',',strtolower((string)($_SERVER['HTTP_ACCEPT_LANGUAGE']??''))) as $x){$x=substr(trim($x),0,2);if(isset($T[$x])){$l=$x;break;}}}
+$c=$s('c');$id=0;$P=null;
+try{
+    foreach(['bootstrap','pizzeria-list-v1815','owner-v1847','owner-v1861','owner-more-v1881','owner-video-v1883','stop-v19320','qr-v1865','notify-v1875','os-menu-v19450','os-recipes-v19250','os-kodufoto-v20500','os-tapp-v202800','os-kampaania-v19950','os-menuuleht-v203000'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
+    $id=pp203900_place($c);
+    if($id>0){$now=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));$P=pp203900_menu($id,$l,$now->getTimestamp());
+        if(!$pick&&$s('eel')===''&&($_SERVER['REQUEST_METHOD']??'')==='GET')pp203900_open($id,substr((string)($_SERVER['HTTP_USER_AGENT']??''),0,400),$now->format('Y-m-d'));}
+}catch(Throwable $x){error_log('[Peetri m.php] '.get_class($x));}
+if($id<1)http_response_code(404);$t=$T[$l];$pp=($P['br']??'')==='pappa';
+?><!doctype html>
+<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].($P?' · '.$P['name']:'')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=20.39.0"></head>
+<body class="<?= $pp?'pappa':'peetri' ?>"><header id="top"><img src="assets/<?= $pp?'logo-pappa-v204100.webp':'logo-peetri-v204100.webp' ?>" alt="<?= $pp?'Pappa Pizza':'Peetri Pizza' ?>"><h1><?= $e($P?$P['name']:$t[0]) ?></h1>
+<?php if($id): ?><nav class="lg"><?php foreach(['et'=>'Eesti','ru'=>'Русский','en'=>'English'] as $k=>$n): ?><a lang="<?= $k ?>" href="m.php?c=<?= $e($c) ?>&amp;l=<?= $k ?>"<?= $k===$l?' aria-current="true"':'' ?>><?= $n ?></a><?php endforeach; ?></nav><?php endif; ?></header>
+<?php if($P&&$P['s']): ?><nav class="gr"><?php foreach($P['s'] as $i=>[$n,$_]): ?><a href="#g<?= $i ?>"><?= $e($n) ?></a><?php endforeach; ?></nav><?php endif; ?><main>
+<?php if(!$id||!$P): ?><p class="no"><?= $e($id?$t[5]:$t[6]) ?></p>
+<?php elseif(!$P['s']): ?><p class="no"><?= $e($t[5]) ?></p>
+<?php endif;foreach($P['s']??[] as $i=>[$n,$L]): ?><section id="g<?= $i ?>"><h2><?= $e($n) ?></h2><ul><?php foreach($L as [$a,$b,$p,$f,$al]): ?><li<?= $f===''?' class="np"':'' ?>><?php if($f!==''): ?><img src="<?= $e($f) ?>" alt="" width="96" height="96" loading="lazy"><?php endif; ?><div><h3><?= $e($a) ?></h3><?php if($b!==''): ?><p><?= $e($b) ?></p><?php endif;if($al): ?><p class="al"><?= $e($t[2].': '.implode(', ',$al)) ?></p><?php endif; ?></div><strong><?= $e(pp203400_eur($p)) ?></strong></li><?php endforeach; ?></ul></section>
+<?php endforeach;if($P): ?><footer><?php if($P['s']): ?><p><?= $e($t[3].' '.$t[4]) ?></p><?php endif; ?>
+<?php if($P['h']): ?><h2><?= $e($t[1]) ?></h2><dl><?php foreach($P['h'] as [$a,$b,$h]): ?><div><dt><?= $e(pp203900_days($a,$b,$l)) ?></dt><dd><?= $e($h==='kinni'?$t[8]:$h) ?></dd></div><?php endforeach; ?></dl><?php endif; ?>
+<p><?= $e($P['addr']) ?><?php if($P['phone']!==''): ?><br><a href="tel:+372<?= $e(preg_replace('/\D/','',$P['phone'])) ?>"><?= $e($P['phone']) ?></a><?php endif; ?></p><p><a class="st" href="<?= $e($P['url']) ?>"><?= $e($P['site']) ?></a></p></footer><?php endif; ?></main></body></html>
