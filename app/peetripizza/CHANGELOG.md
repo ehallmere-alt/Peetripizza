@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.55.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
+## 20.56.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Täna: under the sum «Helista ja küsi» lists the pizzerias that are «pole kindel», with the reason and a phone button. The same button on the page of such a pizzeria. Phone = Seaded → Köögi telefon, otherwise the public one of the site. When the site did not answer at all, the list is not shown.
 - Tervis: a problem card shows the problem and the phone; what works is one line «Korras: …».
@@ -9,6 +9,12 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
 - Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
 - New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
+## 20.52.0 — 2026-12-26 (Robinsoni OS: когда сайт был закрыт, большие и маленькие пиццы)
+Owner 26.12 picked 188 and 189 of «36 идей, пункты 187–222». Only Aruanne → Veel aruandeid; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
+- 188 Millal koduleht oli kinni: every time the site took no orders inside the opening hours, by pizzeria: when, how long, who closed it and how many orders usually come then (same weekday and hour, 8 weeks before; no number with fewer than two such weeks). Uses the closings kept since 19.24. Closings by our own opening hours are only a note. «Kinni panemised» moved here from «Käive tunnis».
+- 189 Suured ja väikesed pitsad: share of small, large and family pizzas by pizzeria, thin and thick base; yellow where large and family are under 70% of the average. Sizes are read since 20.30, a longer period says from which day.
+- New: `auth/os-kinni-v205200.php`, `assets/os-kinni-v205200.css`. Tests: `tests/api/v205200.py`, changed `v19240.py`.
+
 ## 20.50.0 — 2026-12-26 («Что мне взять?» в меню по QR)
 Owner 26.12 picked 158 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
 - The menu behind the QR on a table (`m.php`) has «Ei tea, mida võtta?»: three questions (meat, chicken, fish or none; spicy or not; more cheese, greens or something sweet), then one pizza of this pizzeria with the reason and two more.
