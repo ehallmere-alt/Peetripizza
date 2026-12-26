@@ -1488,7 +1488,7 @@ return [
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'm.php' => '5b6761c1350a6655b4e3222f6cb190d00e6e72813279698bb78c136ca36b61d1',
-    'omanik.php' => 'ec9f99f9b1742f815125f7b9fa782bd3796a458d3c0d7e33dc2ec848f91134fb',
+    'omanik.php' => 'dba44f9cdc5e37b7489ebdeebda6e4ebed5d14045e542dc75be91efb20c825a0',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'oscss.php' => '0f9f2907df833297c06629728e044692b541ee95dab094f5edd50baef2a6a128',
