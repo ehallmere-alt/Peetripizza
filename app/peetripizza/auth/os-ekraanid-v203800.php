@@ -9,6 +9,7 @@ declare(strict_types=1);
  * private_data/os-ekraanid-seis-v203800.json {sid:[seen,width,height]}   private_data/ekraanid-v203800/<mid>.<ext> = uploaded files
  * tv.php is public: whoever has the long code sees only what the screen on the wall shows. No customer data, no orders.
  */
+if(is_file(__DIR__.'/os-reklaam-v203700.php'))require_once __DIR__.'/os-reklaam-v203700.php'; // ads made in Kampaaniad → Reklaam
 const PP203800_FILE='os-ekraanid-v203800.json';
 const PP203800_SEEN='os-ekraanid-seis-v203800.json';
 const PP203800_LIVE=600;            // a screen reports every minute, written every 5 minutes; older than this = off

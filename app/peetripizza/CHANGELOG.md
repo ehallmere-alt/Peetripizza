@@ -1,5 +1,20 @@
 # Changelog
 
+## 20.41.0 — 2026-12-25 (часы на дверь, раскраска, меню по QR, папка бренда, пицца месяца, OS быстрее, проверка кухни в браузере)
+Owner 25.12 picked 93, 96, 99, 103–105 and 108–112 from «36 идей, пункты 79–114». Kitchen code is not changed; nothing is written to the sites.
+- 93 Trükised → Lahtiolekuajad: A4 for the door in three languages. The week comes from the site; the hours of holidays the owner fills in, for one pizzeria or for all. They are only on the paper.
+- 96 Trükised → Raskaraamat: a pizza to colour with things to find and count, and an empty pizza to draw. Black and white, Peetri or Pappa logo, answers upside down at the bottom.
+- 99 Trükised → Menüü lauale: four A6 cards with a QR → `m.php`, the menu of this pizzeria in Estonian, Russian and English. Toppings are translated, names of pizzas are not. No beer or wine. Allergens only of recipes the owner confirmed. One number per day is counted.
+- 112 Bränd → Kaust partnerile: the owner makes a link, a partner or a print shop downloads logos, colours, font and photos (`brand.php`), one by one or as a ZIP. Off by default, a new link kills the old one.
+- 103 Robinsoni OS asked for 53–66 files on every page. Its 40–50 stylesheets now go out as up to four files (`oscss.php`, `auth/os-css-v204100.php`): same rules, same order. `omanik.php` still lists them one by one; `?css=eraldi` in the address sends them separately.
+- 104 Photos in the list of Retseptid and in the table menu are 200 px copies (`assets/menuu-v20500/v/`, only for photos over 12 KB); an uploaded photo is made smaller when it is sent. The table menu has a light logo.
+- 105 Taigna tellimine: 32 files → 3, by the same switch as the kitchen (`?kiire=1` on one device, `PP20350_ALL` for all). Off by default.
+- 109 Kampaaniad → Kuu pitsa: three pizzas advised from our own sales (outside the first three, growing ones first); one tap makes the campaign, poster, post and a task for the kitchens; pieces before and during.
+- 110 Kampaaniad → Uus pitsa: steps that tick themselves (recipe, photo, allergens, price on the site, poster), four weeks of sales, advice to keep or stop. The site is never changed.
+- 111 Kampaaniad → Tulemused: openings of QR codes by campaign and by pizzeria next to the change in sales.
+- 108 GitHub opens the kitchen in a real browser and presses the main buttons (all of `tests/browser/run-tests.js`, four parts, job `browser`) before every install; a red test stops it. The tested copy never contacts the real sites. In GitHub a failed test gets one repeat in a fresh browser and leaves a warning.
+- New: `m.php`, `brand.php`, `auth/os-trykis2-v203900.php`, `auth/os-tolge-v203900.php`, `auth/os-brandkaust-v203900.php`, `assets/os-trykis2-…`, `lauamenuu-…`, `brandkaust-v203900.css`. Tests: `tests/api/v203900.py`, `v204100.py`, `v204110.py`, browser «v20.41».
+
 ## 20.38.0 — 2026-12-25 (Robinsoni OS: «Ekraanid» — экраны в пиццериях)
 Owner 25.12 picked 97 and 98 from «36 идей, пункты 79–114» and asked to manage the ads on the pizzeria screens from OS. Kitchen code is not changed; nothing is written to the sites.
 - Kampaaniad → Ekraanid. A screen opens `tv.php` in its browser and shows four digits; the owner types them in OS, picks the pizzeria and a kava. No login on the screen: its long code only shows what hangs on the wall.

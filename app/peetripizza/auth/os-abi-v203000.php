@@ -52,15 +52,24 @@ function pp203000_help_texts(): array {
     'retsept'=>['et'=>['Ühe pitsa retsept suuruste kaupa.','„Muuda”: kirjuta ühe suuruse grammid, teised arvutab OS ette.','„Seinale A4” prindib suure kaardi köögi seinale.'],
         'ru'=>['Рецепт одной пиццы по размерам.','«Muuda»: впиши граммы одного размера, остальные OS предложит.','«Seinale A4» печатает крупную карточку на стену кухни.'],
         'en'=>['One pizza’s recipe by size.','“Muuda”: write the grams of one size, OS suggests the others.','“Seinale A4” prints a large card for the kitchen wall.']],
+    'kuupitsa'=>['et'=>['OS soovitab kolme pitsat sinu müügi järgi, esimene sobib kõige paremini.','„Vali …” teeb kampaania, plakati, postituse ja köökidele ülesande.','Kuu lõpus näed, mitu tükki müüdi enne ja ajal.'],
+        'ru'=>['OS советует три пиццы по твоим продажам, первая подходит лучше всего.','«Vali …» сразу делает акцию, плакат, пост и задачу кухням.','В конце месяца видно, сколько штук продали до и во время.'],
+        'en'=>['OS suggests three pizzas from your sales, the first one fits best.','“Vali …” makes the campaign, the poster, the post and a task for the kitchens.','At the end of the month you see how many were sold before and during.']],
+    'uuspitsa'=>['et'=>['Kirjuta uue pitsa nimi ja esimene müügipäev.','Sammud märgitakse tehtuks ise, nupp viib õigesse kohta.','4 nädala pärast on näha, mitmes ta teiste seas on: jätta või lõpetada.'],
+        'ru'=>['Напиши имя новой пиццы и первый день продажи.','Шаги отмечаются сами, кнопка ведёт в нужное место.','Через 4 недели видно, какая она среди других: оставить или убрать.'],
+        'en'=>['Write the name of the new pizza and its first day of sale.','The steps tick themselves, the button takes you to the right place.','After 4 weeks you see its place among the others: keep it or stop.']],
+    'tulemused'=>['et'=>['Mitu korda plakati ja lauamenüü QR-koodi avati ning mitu vastust tuli karbilt.','Käibe kõrval on muutus võrreldes sama pika ajaga enne.','Avamine pole tellimus, vaata mõlemat numbrit koos.'],
+        'ru'=>['Сколько раз открыли QR-код плаката и меню на столе и сколько ответов пришло с коробок.','Рядом с выручкой изменение к такому же сроку до этого.','Открытие ещё не заказ, смотри на оба числа вместе.'],
+        'en'=>['How often the QR codes of posters and table menus were opened, and answers from the boxes.','Next to the sales: the change against the same length of time before.','An opening is not an order, look at both numbers together.']],
     'kampaaniad'=>['et'=>['Kampaaniad: mis käib, mis tuleb ja mis on lõppenud.','„+ Uus kampaania” avab vormi, valmis mallid on ees.','Mustandit näed ainult sina, kuni vajutad „Salvesta”.'],
         'ru'=>['Акции: что идёт, что скоро и что закончилось.','«+ Uus kampaania» открывает форму, сверху готовые шаблоны.','Черновик видишь только ты, пока не нажмёшь «Salvesta».'],
         'en'=>['Campaigns: running, coming and finished.','“+ Uus kampaania” opens the form with ready templates on top.','Only you see a draft until you press “Salvesta”.']],
     'plakat'=>['et'=>['Kampaania plakat QR-koodiga.','Vali A4 või A3 ja vajuta „Prindi või salvesta PDF”.','Ühe pitseeria plakatil on ainult selle aadress.'],
         'ru'=>['Плакат акции с QR-кодом.','Выбери A4 или A3 и нажми «Prindi või salvesta PDF».','На плакате одной пиццерии только её адрес.'],
         'en'=>['A campaign poster with a QR code.','Choose A4 or A3 and press “Prindi või salvesta PDF”.','A poster of one pizzeria shows only its address.']],
-    'trykised'=>['et'=>['Menüü, voldik, boonuste plakat ja kleebis karbile.','Vali trükis ja pitseeria, siis „Prindi või salvesta PDF”.','Kleebise vastused tulevad siia ja aruandesse.'],
-        'ru'=>['Меню, буклет, плакат о бонусах и наклейка на коробку.','Выбери, что печатать, и пиццерию, потом «Prindi või salvesta PDF».','Ответы с наклейки приходят сюда и в отчёт.'],
-        'en'=>['Menu, folded leaflet, bonus poster and a sticker for the box.','Choose what to print and the pizzeria, then “Prindi või salvesta PDF”.','Answers from the sticker come here and into the report.']],
+    'trykised'=>['et'=>['Menüü, voldik, lahtiolekuajad, menüü lauale, raskaraamat ja kleebis.','Vali trükis ja pitseeria, siis „Prindi või salvesta PDF”.','Kleebise vastused tulevad siia ja aruandesse.'],
+        'ru'=>['Меню, буклет, часы на дверь, меню на стол, раскраска и наклейка.','Выбери, что печатать, и пиццерию, потом «Prindi või salvesta PDF».','Ответы с наклейки приходят сюда и в отчёт.'],
+        'en'=>['Menu, leaflet, opening hours, table cards, a colouring page and a sticker.','Choose what to print and the pizzeria, then “Prindi või salvesta PDF”.','Answers from the sticker come here and into the report.']],
     'ekraanid'=>['et'=>['Siin otsustad, mida pitseeriate ekraanid näitavad.','Kava on järjekord: menüü, hitid, sinu pildid ja videod. Üks kava sobib mitmele ekraanile.','Muudatus jõuab ekraanile ühe minuti jooksul.'],
         'ru'=>['Здесь ты решаешь, что показывают экраны в пиццериях.','Kava это порядок: меню, хиты, твои картинки и видео. Одна kava подходит нескольким экранам.','Изменение доходит до экрана за одну минуту.'],
         'en'=>['Here you decide what the screens in the pizzerias show.','A kava is the order: menu, best sellers, your pictures and videos. One kava can serve many screens.','A change reaches the screen within a minute.']],
@@ -113,6 +122,7 @@ function pp203000_help_texts(): array {
 }
 /** Pages that share a text with another page. */
 function pp203000_help_key(string $view): string {
+    if($view==='kampaaniad'&&in_array($_GET['osa']??'',['kuupitsa','uuspitsa','tulemused'],true))return (string)$_GET['osa']; // v20.41
     return ['kaebus'=>'kaebused','fr'=>'frantsiis','muuk'=>'kohad'][$view]??$view;
 }
 /** The logo with a small «?»: a tap opens the three lines. Works without JS (Estonian first); the JS only remembers the language. */

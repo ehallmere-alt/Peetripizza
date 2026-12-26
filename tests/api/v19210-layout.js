@@ -7,7 +7,7 @@ const views='punktid,punktid&c=7,aruanne,aruanne&p=30,tooted,tainas,kohad,pitsee
 const sizes={phone:devices['iPhone 13'],phoneS:devices['Galaxy S8'],tablet:devices['iPad Mini'],tabletL:devices['iPad Mini landscape'],desktop:{viewport:{width:1440,height:900}}};
 (async()=>{const b=await chromium.launch();let total=0;
 await Promise.all(Object.keys(sizes).map(async sz=>{const ctx=await b.newContext({...sizes[sz],deviceScaleFactor:1});const p=await ctx.newPage();
- await p.goto(BASE);await p.fill('input[name=password]','omanik-test-123');await p.press('input[name=password]','Enter');await p.waitForLoadState('networkidle');
+ await p.goto(BASE);await p.fill('input[name=password]','omanik-test-123');await Promise.all([p.waitForNavigation(),p.press('input[name=password]','Enter')]);await p.waitForLoadState('networkidle');
  if(await p.$('body.locked')){console.log('LOGIN FAILED');process.exit(2);}
  for(const v of views){await p.goto(BASE+'?v='+v,{waitUntil:'networkidle'});await p.waitForTimeout(2600);
   await p.evaluate(()=>document.querySelectorAll('details:not(.confirm):not(.jump201):not(.d30)').forEach(d=>d.open=true));await p.waitForTimeout(300);
