@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.61.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
+## 20.65.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
 Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
 - 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.
 - «Правила утверждаешь ты»: the texts in the code are drafts. The owner reads, corrects and confirms every card in Robinsoni OS → Seaded → Raske olukord (also in «Kõik lehed»); there is no «confirm all». What we do not know (free of charge? what to offer? after how many minutes?) is asked there, not made up.
@@ -8,6 +8,16 @@ Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The m
 - 246 Trükised → Suur menüü A3: pizzas and prices only, the biggest letters that hold the menu, one sheet or two; QR to the whole menu. Also in «Fail trükikojale», «Tellimus trükikojale» and «Vanad hinnad».
 - New: `raske.php`, `auth/os-raske-v206100.php`, `auth/os-suurmenuu-v206100.php`, `assets/raske-v206100.css/.js`, `assets/raske-leht-v206100.js`, `assets/os-raske-v206100.css`, `assets/os-suurmenuu-v206100.css`. Data: `os-raske-v206100.json`. Test: `tests/api/v206100.py`.
 
+## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Trükised (owner 26.12 «Добавь или иконки или эскизы а то не понятно что где»): every sheet is a small picture of itself, Peetri yellow, Pappa red, instead of words in grey strips; the same pictures in Tellimus trükikojale. A tap opens the page at the chosen sheet, not at the top.
+- Täna: a phone button in the row of a pizzeria that is «pole kindel», no second list. The same button on the page of such a pizzeria. Phone = Seaded → Köögi telefon, otherwise the public one of the site. When the site did not answer at all, there are no buttons.
+- Tervis: a problem card shows the problem and the phone; what works is one line «Korras: …».
+- Grammid and Allergeenid were an empty page for a brand without recipes: now they say so.
+- Koduleht and Menüükaart: the chosen button is green, not black; on a narrow phone the four buttons stay in one row.
+- Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
+- Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
+- New: `auth/os-helista-v204000.php`, `auth/os-trykis-pildid-v204000.php`, `assets/os-helista-v204000.css`, `assets/trykis-pisi-v204000/`. Test: `tests/api/v204000.py`.
 ## 20.60.0 — 2026-12-26 (Robinsoni OS: порядок в меню, тексты не вылезают)
 Owner 26.12 «проверим всё, чтобы ничего не вылезало, повторов чтобы не было, надо подумать как организовать меню» and «Haldus keskus уберем в настройки». Nothing is deleted, every old address keeps working, nothing is sent to the sites.
 - Five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad. Kampaaniad with its seven inner tabs became the tab Reklaam (Kampaaniad, Postitused, Trükised, Ekraanid, Küsimused), Omahind went to Menüü, Tulemused to a line in Kampaaniad, Frantsiis to Pitseeriad.

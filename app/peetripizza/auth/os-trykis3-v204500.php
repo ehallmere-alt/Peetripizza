@@ -28,7 +28,7 @@ function pp204500_sign(int $id,array $g): string {
     return $o.'</div></article>';
 }
 function pp204500_sign_form(int $id,array $g): string {
-    [$k,$t,$d]=pp204500_sign_args($g);$o='<form method="get" class="sf43"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="silt"><input type="hidden" name="id" value="'.$id.'"><label>Silt<select name="silt" id="silt43">';
+    [$k,$t,$d]=pp204500_sign_args($g);$o='<form method="get" action="#valik64" class="sf43"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="silt"><input type="hidden" name="id" value="'.$id.'"><label>Silt<select name="silt" id="silt43">';
     foreach(PP204500_SILT as $x=>[$n])$o.='<option value="'.$x.'"'.($x===$k?' selected':'').'>'.$n.'</option>';
     return $o.'</select></label><label id="pv43"'.($k==='suletud'?'':' hidden').'>Avame, kuupäev<input type="date" name="paev" value="'.$d.'"></label><label>Kell<input type="time" name="kell" value="'.$t.'"></label><button type="submit" class="sec34">Näita</button></form>';
 }

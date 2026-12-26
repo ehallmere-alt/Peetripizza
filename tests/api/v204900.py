@@ -50,7 +50,7 @@ c,h,_=req(jar,'os/?v=trykised&osa=top3&id=47');check('too little: a message, no 
 days({'Mafioso':9,'Pepperoni':5,'Margherita':4})
 c,h,_=req(jar,'os/?v=trykised&osa=top3&id=47');s=h[h.find('<article class="sh34 to49'):]
 check('the poster: three in order, no price, no inline style',re.findall(r'<i>(\d)</i><div><b>([^<]+)',s)==[('1','Mafioso'),('2','Pepperoni'),('3','Margherita')] and '€' not in s[:s.find('</article>')] and 'style="' not in s[:s.find('</article>')] and not bad(h),s[:600])
-check('both new prints and the wall sheet are in the groups',all(x in h for x in('>Meie top 3</a>','>Aitäh!</a>','>Retseptid A3</a>')))
+check('both new prints and the wall sheet are in the groups',all(x in h for x in('<span>Meie top 3</span></a>','<span>Aitäh!</span></a>','<span>Retseptid A3</span></a>')))
 
 # the screen
 c,h,_=req(jar,'os/?v=ekraanid');tok=csrf(h);k=re.search(r'name="k" value="([^"]+)"',h).group(1);act=re.search(r'name="action" value="(ek-[^"]+)"',h).group(1)
