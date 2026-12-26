@@ -22,17 +22,18 @@ function pp204500_prices(array $d,bool $extra=true): array {
     if($extra)foreach((array)($d['groups']??[]) as $g)foreach((array)$g['items'] as $x)if(($x['c']??null)!==null&&!pp203400_alcohol((string)$x['n'],(string)$g['n']))$o[(string)$x['n']]??=(int)$x['c']; // Bolognese is a pizza and a pasta: the pizza stays
     return $o;
 }
-/** A print was made. $p: osa menuu | voldik | plakat, id, lisa, and for a poster pz[] and t. true = remembered. */
+/** A print was made. $p: osa menuu | voldik | suur | plakat, id, lisa, and for a poster pz[] and t. true = remembered. */
 function pp204500_note(array $p,array $ids,callable $nameOf,int $now): bool {
-    $osa=(string)(is_string($p['osa']??null)?$p['osa']:'');$id=(int)($p['id']??0);if(!in_array($osa,['menuu','voldik','plakat'],true))return false;$ids=array_map('intval',$ids);
+    $osa=(string)(is_string($p['osa']??null)?$p['osa']:'');$id=(int)($p['id']??0);if(!in_array($osa,['menuu','voldik','suur','plakat'],true))return false;$ids=array_map('intval',$ids);
     if($osa==='plakat'&&$id===0){$br=($p['br']??'')==='pappa'?'pappa':'peetri';$I=pp19950_brands($ids)[$br]??[];$id=in_array(47,$I,true)?47:(int)($I[0]??0);}
     if(!in_array($id,$ids,true)||($sl=pp204500_slug($id,$nameOf,$now))===null)return false;$br=pp1848_brand($id);$d=pp204500_menu($br,$sl,$now,false)['d']??null;if(!$d)return false;
-    $extra=($p['lisa']??'1')!=='0';$P=pp204500_prices($d,$osa!=='plakat'&&$extra);
+    $extra=$osa!=='suur'&&($p['lisa']??'1')!=='0'; // v20.61: the big menu has only pizzas
+    $P=pp204500_prices($d,$osa!=='plakat'&&$extra);
     if($osa==='plakat'){
         $want=[];foreach(array_slice((array)($p['pz']??[]),0,5) as $n)if(is_string($n))$want[pp203000_key($n)]=true;$P=array_filter($P,static fn($n)=>isset($want[pp203000_key((string)$n)]),ARRAY_FILTER_USE_KEY);
         $t=pp1881m_text((string)($p['t']??''),40)?:implode(', ',array_keys($P));$key='p'.substr(hash('sha256',$id.'|'.$t.'|'.implode('|',array_keys($P))),0,10);
         $q=http_build_query(['v'=>'kampaaniad','osa'=>'reklaam','br'=>$br,'p'=>array_map('strval',array_keys($P)),'t'=>$t,'id'=>(int)($p['id']??0)?:null]);$t='Plakat: '.$t;
-    }else{$t=PP203400_OSA[$osa];$key=$osa.$id.($extra?'':'x');$q=http_build_query(['v'=>'trykised','osa'=>$osa,'id'=>$id]+($extra?[]:['lisa'=>'0']));}
+    }else{$t=PP203400_OSA[$osa];$key=$osa.$id.($extra?'':'x');$q=http_build_query(['v'=>'trykised','osa'=>$osa,'id'=>$id]+($extra||$osa==='suur'?[]:['lisa'=>'0']));}
     if(!$P)return false;$r=['o'=>$osa,'id'=>$id,'br'=>$br,'sl'=>$sl,'t'=>$t,'q'=>$q,'at'=>$now,'p'=>$P];
     return pp19950_update(PP204500_HIND,static function(array $j)use($key,$r,$now):array{$j[$key]=$r;$j=array_filter($j,static fn($x)=>is_array($x)&&$now-(int)($x['at']??0)<PP204500_KEEP*86400);uasort($j,static fn($a,$b)=>$b['at']<=>$a['at']);return array_slice($j,0,200,true);});
 }
