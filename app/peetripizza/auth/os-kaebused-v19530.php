@@ -482,7 +482,7 @@ function pp19530_post(bool $boss,array $scope,string $who): ?string {
     if($a==='kb-ai-key'){$k=trim((string)($_POST['ai_key']??''));if($k!==''&&!preg_match('/^[A-Za-z0-9_-]{20,300}$/D',$k))return $set.'&ok=kbkeybad#ai';
         if($k!==''||!empty($_POST['remove']))pp19530_auth_save(['ai_key'=>!empty($_POST['remove'])?'':$k]);return $set.'&ok=kbkey#ai';}
     if($a==='kb-switch'){$s=pp19530_settings();$w=(string)($_POST['w']??'');if(in_array($w,['send','ai'],true)){$s[$w]=!empty($_POST['on']);pp19530_settings_save($s);}
-        if(function_exists('pp19100_log'))pp19100_log(0,'kaebused-'.$w,!empty($_POST['on'])?'on':'off');return $set.'&ok=kbswitch#'.($w==='ai'?'ai':'saada');}
+        if(function_exists('pp19100_log'))pp19100_log(0,'kaebused-'.$w,!empty($_POST['on'])?'on':'off');return $set.'&ok=kbswitch'.($w==='ai'?'&w=ai#ai':'#saada');}
     if($a==='kb-codes'){$s=pp19530_settings();foreach(PP19530_CODE_KINDS as $k=>$_){$raw=(string)($_POST['codes_'.$k]??'');
         $s['codes'][$k]=array_slice(array_values(array_unique(array_filter(array_map(static fn($l)=>preg_replace('/[^A-Za-z0-9_-]/','',trim($l))??'',preg_split('/[\s,;]+/',$raw)?:[])))),0,1000);}
         pp19530_settings_save($s);return $set.'&ok=kbcodes#koodid';}
@@ -597,7 +597,8 @@ function pp19530_settings_html(array $c): string {
     $sw=static function(string $w,bool $on,string $title,string $sub) use ($csrf,$e): string {return '<form method="post" class="sw47">'.$csrf.'<input type="hidden" name="action" value="kb-switch"><input type="hidden" name="w" value="'.$w.'">'.($on?'':'<input type="hidden" name="on" value="1">')
         .'<span><b>'.$e($title).'</b><small>'.$e($sub).'</small></span><button type="submit" class="'.($on?'on':'off').'" aria-pressed="'.($on?'true':'false').'">'.($on?'Sees':'Väljas').'</button></form>';};
     $o='<p class="back47">'.pp19980_back('?v=kaebused','Kaebused').'</p><h1 class="h47">Kaebuste seaded</h1>';
-    $o.='<div class="sg207"><div><section class="set47" id="gmail"><h2>Gmail</h2>';$rd=pp19530_gmail_ready($a); // v20.7 (4)
+    $ok80=is_string($_GET['ok']??null)?$_GET['ok']:'';$rd=pp19530_gmail_ready($a); // v20.80 (4): a row per part with its state
+    $all80=$o.'<div class="sg207"><div><section class="set47" id="gmail">';$o=''; // v20.7 (4)
     if(pp19530_gmail_ready($a))$o.='<p class="okline47">Ühendatud: <b>'.$e($a['email']!==''?$a['email']:'postkast').'</b>'.($st['at']?' · viimati loetud '.$e(pp19530_when($st['at'])):'').'</p>'
         .'<form method="post" class="inl47">'.$csrf.'<input type="hidden" name="action" value="kb-gmail-off"><button type="submit">Ühenda lahti</button></form>';
     $o.=($rd?'<details class="tk207"><summary>Ühenduse seaded</summary>':'').'<ol class="steps47"><li>Google Cloud: loo projekt, lülita sisse <b>Gmail API</b>, loo OAuth klient tüüpi „Web application”.</li><li>Lisa klendile tagasisuunamise aadress: <code>'.$e(pp19530_redirect_uri()).'</code></li><li>Kirjuta siia Client ID ja Client secret, salvesta ja vajuta „Ühenda Gmail”.</li></ol>';
@@ -608,20 +609,21 @@ function pp19530_settings_html(array $c): string {
     if($a['topic']!==''){$push=$a['push'];if($push===''){$push=bin2hex(random_bytes(16));pp19530_auth_save(['push'=>$push]);}
         $o.='<p class="hint47">Pub/Sub tellimuse (push) aadress: <code>https://'.$e((string)($_SERVER['HTTP_HOST']??'www.crestudio.ee')).'/peetripizza/api/gmail-push-v19530.php?t='.$e($push).'</code></p>';}
     if($rd)$o.='</details>';
-    $o.='<details class="tk207"><summary>Kui kiiresti kiri tuleb</summary><p class="hint47">Ilma Pub/Subita loeb OS postkasti kord minutis, kui Kaebused on lahti, või serveri cron: <code>* * * * * php …/peetripizza/tools/kaebused.php -q</code></p></details></section>';
-    $o.='<section class="set47" id="koodid"><h2>Koodid</h2><p class="hint47">Loo koodid Peetri Pizza lehel ja kleebi siia, üks rea kohta. Iga hüvitis võtab järgmise koodi.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-codes">';
+    $o.='<details class="tk207"><summary>Kui kiiresti kiri tuleb</summary><p class="hint47">Ilma Pub/Subita loeb OS postkasti kord minutis, kui Kaebused on lahti, või serveri cron: <code>* * * * * php …/peetripizza/tools/kaebused.php -q</code></p></details>';
+    $all80.=pp208000_part('Gmail',$rd?'ühendatud':'ühendamata',!$rd,!$rd||str_starts_with($ok80,'kbg'),$o).'</section>';
+    $all80.='<section class="set47" id="koodid">';$o='<p class="hint47">Loo koodid Peetri Pizza lehel ja kleebi siia, üks rea kohta. Iga hüvitis võtab järgmise koodi.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-codes">';
     foreach(PP19530_CODE_KINDS as $k=>$v)$o.='<label>'.$e($v).' <small>'.count($s['codes'][$k]).' alles</small><textarea name="codes_'.$k.'" rows="4">'.$e(implode("\n",$s['codes'][$k])).'</textarea></label>';
-    $o.='<button type="submit">Salvesta</button></form></section>';
-    $o.='</div><div>';
-    $o.='<section class="set47" id="saada"><h2>Vastamine</h2>'.$sw('send',$s['send'],'Vasta kliendile päriselt','Väljas: vastus jääb mustandiks, kliendile ei lähe midagi.').'</section>';
-    $o.='<section class="set47" id="ai"><h2>AI kategooria</h2>'.$sw('ai',$s['ai'],'AI soovitab kategooria','Kirja tekst (ilma aadressita) läheb Claude’ile. Inimene kinnitab.')
+    $o.='<button type="submit">Salvesta</button></form>';$n80=array_sum(array_map('count',$s['codes']));
+    $all80.=pp208000_part('Koodid',$n80.' alles',$n80<1,$ok80==='kbcodes',$o).'</section></div><div>';
+    $all80.='<section class="set47" id="saada"><h2>Vastamine</h2>'.$sw('send',$s['send'],'Vasta kliendile päriselt','Väljas: vastus jääb mustandiks, kliendile ei lähe midagi.').'</section>';
+    $all80.='<section class="set47" id="ai">';$o=$sw('ai',$s['ai'],'AI soovitab kategooria','Kirja tekst (ilma aadressita) läheb Claude’ile. Inimene kinnitab.')
         .'<form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-ai-key"><label>Claude API võti<input name="ai_key" type="password" maxlength="300" placeholder="'.($a['ai_key']!==''?'salvestatud':'sk-ant-…').'" autocomplete="new-password"></label><button type="submit">Salvesta</button>'
-        .($a['ai_key']!==''?'<button type="submit" name="remove" value="1" class="ghost47">Eemalda võti</button>':'').'</form></section>';
-    $o.='<section class="set47" id="mallid"><h2>Mallid</h2><p class="hint47">{nimi} = kliendi eesnimi, {pitseeria}, {tellimus}, {kood}, {bränd}. Rida koodiga jääb välja, kui koodi pole.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-tpl">';
+        .($a['ai_key']!==''?'<button type="submit" name="remove" value="1" class="ghost47">Eemalda võti</button>':'').'</form>';
+    $all80.=pp208000_part('AI kategooria',($s['ai']?'sees':'väljas').($a['ai_key']!==''?'':', võti puudub'),$s['ai']&&$a['ai_key']==='',str_starts_with($ok80,'kbkey')||($_GET['w']??'')==='ai',$o).'</section>';
+    $all80.='<section class="set47" id="mallid">';$o='<p class="hint47">{nimi} = kliendi eesnimi, {pitseeria}, {tellimus}, {kood}, {bränd}. Rida koodiga jääb välja, kui koodi pole.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-tpl">';
     foreach(PP19530_TPL_NAMES as $k=>$v){$o.='<details><summary>'.$e($v).'</summary>';foreach(PP19530_LANGS as $l=>$ln)$o.='<label>'.$e($ln).'<textarea name="t_'.$k.'_'.$l.'" rows="6">'.$e($s['tpl'][$k][$l]).'</textarea></label>';$o.='</details>';}
-    $o.='<button type="submit">Salvesta</button></form></section>';
-    $o.='</div></div>';
-    return $o;
+    $o.='<button type="submit">Salvesta</button></form>';
+    return $all80.pp208000_part('Mallid',count(PP19530_TPL_NAMES).' vastust',false,$ok80==='kbtpl',$o).'</section></div></div>';
 }
 /** Aruanne «Kaebused»: per pizzeria, per 100 orders, categories. Examples are not counted. */
 function pp19530_aruanne_html(array $c): string {

@@ -56,7 +56,7 @@ base={'csrf':csrf(h),'action':'k95','what':'save','k':'','t':'Test pakkumine','d
 r=req(o,'os/',base);kk=re.search(r'k=([0-9a-z]+)',r[2].get('Location') or '');k=kk.group(1) if kk else ''
 c,h=page('?v=kampaaniad&k='+k);m=h[h.find('Test pakkumine'):]
 check('Kampaania: buttons once and before the result',c==200 and not bad(h) and 0<m.find('Tee reklaam</a>')<m.find('<h3>Tulemus') and m.count('Tee reklaam</a>')==1 and m.count('>Muuda</a>')==1)
-check('Kampaania: Kasum and Plakat both there',m.count('<h3>Kasum</h3>')==1 and m.count('<h3>Plakat</h3>')==1 and 'Kustuta kampaania' in m)
+check('Kampaania: no heading over an empty Kasum or Plakat, one line says how to get them',m.count('<h3>Kasum</h3>')==0 and m.count('<h3>Plakat</h3>')==0 and m.count('vali „Muuda” all')==1 and 'QR-kood hakkab lugema' in m and 'Kustuta kampaania' in m)
 c,h=page('?v=kampaaniad&osa=reklaam&k='+k);check('Reklaam: text, copy, poster, video',c==200 and not bad(h) and 'class="ads204"' in h and h.count('data-copy95=')==2 and h.count('v=plakat&amp;k=')==1 and h.count('</section>')>=1)
 for s,n in [('partnerid',10),('lepingud',6),('koolitus',4),('pakkumised',5)]:
     c,h=page('?v=fr&s=%s&id=uus'%s);check('Form opens: '+s,c==200 and not bad(h) and 'class="rc251-form fr280-form"' in h)
