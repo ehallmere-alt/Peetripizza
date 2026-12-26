@@ -12,6 +12,13 @@ Owner 26.12 picked 152, 154, 166, 167, 172, 173 and 175 of «36 идей, пун
 - A tablet that reports a whole number as its version no longer breaks the page Täna.
 - New: `auth/os-moistlik-v204800.php`, `auth/tahvel-qr-v204800.php`, `tahvel.php`, `assets/os-moistlik-v204800.css/.js`, `assets/tahvel-v204800.css`. Data: `tahvel-qr-v204800.json`. Tests: `tests/api/v204800.py`, browser «v20.48».
 
+## 20.46.0 — 2026-12-26 (оценка после еды на странице заказа)
+Owner 26.12 picked 137 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites.
+- The page behind the SMS link (`t.php`) asks «Kuidas maitses?» once the order was handed over: five stars, then one ready word (no typing). A second tap changes the answer; one answer per order, while the link works (24 h).
+- `api/track-rating.php` keeps it in `private_data/order-rating-<id>.json`: order number, day, stars, word. No name, phone, address or IP; 400 days.
+- Robinsoni OS → Aruanne → Veel aruandeid → «Hinne pärast söömist»: average and words by pizzeria for 30 days; 1–2 stars with the order number and «Saada kööki» (an ordinary task). Hidden while there are no answers.
+- Works only for customers who got an SMS with a link, so not before the Messente account. Files are named `v204300`. Test: `tests/api/v204300.py`.
+
 ## 20.45.0 — 2026-12-26 (Robinsoni OS: свои фото, обложки, картинки для Wolt и Bolt, старые цены, файл для типографии, стенд, табличка, пломба)
 Owner 26.12 picked 121, 122, 125–128, 130, 132 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites, nothing is sent to Facebook, Google, Wolt or Bolt.
 - (126) Reklaam → Fotod: the owner's own photos, loaded once; used in posts, posters, stands, on the screens, in recipes and for Wolt/Bolt. The place and the camera are taken off the file. A screen gets a photo only when its programme uses it (`tv.php?c=…&f=…`).

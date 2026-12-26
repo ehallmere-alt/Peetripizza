@@ -47,16 +47,20 @@ function pp203400_votes(array $ids,string $from): array {
     uasort($o,static fn($a,$b)=>array_sum($b)<=>array_sum($a));return $o;
 }
 function pp203400_avg(array $s): float {$t=0;foreach($s as $i=>$n)$t+=($i+1)*$n;return $t/max(1,array_sum($s));}
+/** One pizzeria: name, number of answers, average and the coloured bar. $small = plain text under it. */
+function pp203400_bar(int $id,array $s,string $small,callable $nameOf,callable $chip): string {
+    $n=array_sum($s);$o='<li><div class="n34">'.$chip($id).'<b>'.pp203400_e($nameOf($id)).'</b><span>'.($n===1?'1 vastus':$n.' vastust').'</span></div><strong>'.number_format(pp203400_avg($s),1,',','').'</strong>'
+        .'<svg viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label="'.pp203400_e(implode(', ',array_map(static fn($i)=>PP203400_FACE[$i+1].' '.$s[$i],[4,3,2,1,0]))).'">';
+    $x=0;foreach([4,3,2,1,0] as $i){$w=100*$s[$i]/$n;if($w>0)$o.='<rect class="v'.($i+1).'" x="'.round($x,2).'" y="0" width="'.round($w,2).'" height="8"/>';$x+=$w;}
+    return $o.'</svg>'.($small!==''?'<small>'.pp203400_e($small).'</small>':'').'</li>';
+}
 /** The report: under the sticker and as a row in Aruanne. '' when nobody has answered and $empty is not asked for. */
 function pp203400_report(array $ids,callable $nameOf,callable $chip,DateTimeImmutable $now,bool $empty): string {
     $R=pp203400_votes($ids,$now->modify('-29 days')->format('Y-m-d'));if(!$R&&!$empty)return '';
     $o='<section class="panel wide ky34 noprint" id="maitse34"><header><h2>'.pp1895_ico('star').'Kuidas maitses</h2><p>Karbi QR-kood, viimased 30 päeva</p></header>';
     if(!$R)return $o.'<p class="empty">Vastuseid pole veel. Need tulevad siia, kui kleebised on karpidel.</p></section>';
     $o.='<ul>';
-    foreach($R as $id=>$s){$n=array_sum($s);$o.='<li><div class="n34">'.$chip($id).'<b>'.pp203400_e($nameOf($id)).'</b><span>'.($n===1?'1 vastus':$n.' vastust').'</span></div><strong>'.number_format(pp203400_avg($s),1,',','').'</strong>'
-        .'<svg viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label="'.pp203400_e(implode(', ',array_map(static fn($i)=>PP203400_FACE[$i+1].' '.$s[$i],[4,3,2,1,0]))).'">';
-        $x=0;foreach([4,3,2,1,0] as $i){$w=100*$s[$i]/$n;if($w>0)$o.='<rect class="v'.($i+1).'" x="'.round($x,2).'" y="0" width="'.round($w,2).'" height="8"/>';$x+=$w;}
-        $o.='</svg><small>Halb või nii ja naa: '.($s[0]+$s[1]).'</small></li>';}
+    foreach($R as $id=>$s)$o.=pp203400_bar($id,$s,'Halb või nii ja naa: '.($s[0]+$s[1]),$nameOf,$chip);
     return $o.'</ul><p class="hint30">5 on väga hea, 1 on halb. Üks inimene võib vastata mitu korda.'.(max(array_map('array_sum',$R))<10?' Alla 10 vastuse põhjal järeldusi veel ära tee.':'').'</p></section>';
 }
 

@@ -12,6 +12,7 @@ require_once __DIR__.'/os-abi-v203000.php';
 require_once __DIR__.'/os-retsept-v203000.php';
 require_once __DIR__.'/os-aktsioon-v203000.php';
 require_once __DIR__.'/os-trykis-v203400.php'; // v20.34
+require_once __DIR__.'/order-rating-v204300.php'; // v20.46
 require_once __DIR__.'/os-ekraanid-v203800.php'; // v20.38
 require_once __DIR__.'/os-brandkaust-v203900.php'; // v20.39
 foreach(['allergeenid','grammid','ost','kontroll'] as $f32)require_once __DIR__.'/os-'.$f32.'-v203200.php'; // v20.32

@@ -451,6 +451,11 @@ if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='rating-task'){
     $code13=pp201300_post(pp1894_scope(array_map(static fn($l)=>(int)$l['id'],pp_locations())));$p13=(string)($_POST['p']??'7');
     header('Location: ./?v=aruanne&p='.(isset(PP1861_PERIODS[$p13])?$p13:'7').($code13!==''?'&ok='.$code13:'').'#halvad',true,303);exit;
 }
+// v20.46 (137): the same for a bad answer from the order page
+if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='rate43-task'){
+    $code43=pp204300_post(pp1894_scope(array_map(static fn($l)=>(int)$l['id'],pp_locations())));$p43=(string)($_POST['p']??'7');
+    header('Location: ./?v=aruanne&p='.(isset(PP1861_PERIODS[$p43])?$p43:'7').($code43!==''?'&ok='.$code43:'').'#hinne43',true,303);exit;
+}
 // v20.18 (2): «Meenuta köögile» on Tainas
 if($owner&&$post&&$csrfOk&&($_POST['action']??'')==='dough-remind'){
     $code18=pp201800_dough_post(pp1894_scope(array_map(static fn($l)=>(int)$l['id'],pp_locations())),new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')));
@@ -1187,14 +1192,14 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
 
   <?php endif; // org67 ?>
   <?php endif; // kliendid ?>
-  <?php if($org67)echo pp203400_report(array_map('intval',$ids),$nameOf,$brandChip,$nowT,false); // v20.34 (69) ?>
+  <?php if($org67)echo pp203400_report(array_map('intval',$ids),$nameOf,$brandChip,$nowT,false).pp204300_report(array_map('intval',$ids),['nameOf'=>$nameOf,'chip'=>$brandChip,'now'=>$nowT,'csrf'=>pp_csrf(),'pk'=>$pk]); // v20.34 (69), v20.46 (137) ?>
   <?php if($org67){$T48=pp204800_together($ids,$nowT);$H48=pp204800_hours($ids,$pts,$nowT);echo pp204800_together_html($T48,$boss&&!$mgr),pp204800_hours_html($H48,$nameOf);} // v20.48 (152)(154)
    $h13=(string)ob_get_clean(); // v20.13 (1)
    $b48=$org67?pp204800_best($T48):null;$w48=$org67?pp204800_weak($H48):null;
    $hr13=array_fill(0,24,0);foreach((array)$S['wh'] as $x13)foreach((array)$x13 as $k13=>$v13)$hr13[(int)$k13]+=(int)$v13;arsort($hr13);$hk13=(int)array_key_first($hr13);
    echo $org67?pp201300_rows($h13,pp201800_hints($h13,$pts,$nowT)+['koos48'=>$b48?implode(' + ',array_slice($b48[0],0,2)):'','tund48'=>$w48?number_format($w48[3]/100,0,',','').' €':'','joogid30'=>pp203000_extras_hint($perPt),'tohusus'=>isset($avg24)&&$avg24!==null?pp1881_eur0((int)round($avg24)).'/h':'','tagasilukatud'=>!empty($X['n'])?$X['n'].' tk':'',
     'millal13'=>$hr13[$hk13]>0?'kell '.$hk13.'–'.($hk13+1):'','kuidas13'=>$svcT>0?'kuller '.round($svc['d']*100/$svcT).'%':'','hinded13'=>$stars?'★ '.number_format((float)$stars['avg'],1,',',''):'',
-    'halvad'=>!empty($LOW)?count($LOW).' halba':'']):$h13; ?>
+    'halvad'=>!empty($LOW)?count($LOW).' halba':'','hinne43'=>pp204300_hint(array_map('intval',$ids),$nowT)]):$h13; ?>
   </div></details><?php // v19.57 (3) end of «Veel aruandeid» ?>
 
   <?php // v18.96: Mida müüdi → Tooted, Tainas ja pitsad → Tainas; «Mida vähe müüakse» removed (owner 14.12) ?>
@@ -1961,7 +1966,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
      <label>Proovinumber<input name="test_phone" inputmode="tel" maxlength="20" placeholder="tühi = kõik kliendid" value="<?= $e($smsS['test_phone']) ?>"><small>Kui täidetud, saab SMS-i AINULT see number (sinu oma tellimus). Teised jäetakse vahele.</small></label>
      <label class="chk"><input type="checkbox" name="accept" value="1"<?= $smsS['accept']?' checked':'' ?>> „Võta vastu”: kinnitatud + kellaaeg</label>
      <label class="chk"><input type="checkbox" name="ready" value="1"<?= $smsS['ready']?' checked':'' ?>> „Valmis”: tellimus on valmis</label>
-     <label class="chk"><input type="checkbox" name="link" value="1"<?= $smsS['link']?' checked':'' ?>> Kinnituse SMS-is link, kus klient näeb olekut</label>
+     <label class="chk"><input type="checkbox" name="link" value="1"<?= $smsS['link']?' checked':'' ?>> Kinnituse SMS-is link, kus klient näeb olekut ja paneb pärast söömist tärnid</label>
      <details class="mr208"<?= $smsS['price']!==''||$smsS['email_on']||$smsS['email_from']!==''?' open':'' ?>><summary>Veel: hind ja e-kiri</summary><?php // v20.8 (5) ?>
      <label>Ühe SMS-i hind, € (Messente arvelt)<input name="price" inputmode="decimal" maxlength="8" placeholder="0,05" value="<?= $e(str_replace('.',',',$smsS['price'])) ?>"><small>Ainult kuu summa jaoks.</small></label>
      <label class="chk"><input type="checkbox" name="email_on" value="1"<?= $smsS['email_on']?' checked':'' ?>> E-kiri (tasuta), kui telefoni pole ja tellimusel on e-post</label>
