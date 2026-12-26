@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.68.0 — 2026-12-26 («Три пиццы на компанию» в меню по QR)
+Owner 26.12 picked 278 of «36 идей, пункты 259–294». Kitchen code is not changed; nothing is sent to the Peetri site.
+- Menu behind the QR (`m.php`): «Kolm pitsat seltskonnale» above the menu: one pizza with meat, one spicy, one with vegetables, with photo, price and the sum «Kokku alates». Estonian, Russian, English.
+- All three from the menu of this pizzeria, in each kind the one it sold most in 30 days. Prices are those of the site, no own discount.
+- One of the three missing, without a price or with an unknown topping: the whole block is not shown.
+- New: `auth/menu-kolm-v206800.php`. Test: `tests/api/v206800.py`. The rules «never suggest» and «spicy» are now shared with the three questions (`pp205000_toppings()`, `pp205000_hot()`).
+
+
 ## 20.60.0 — 2026-12-26 (Robinsoni OS: порядок в меню, тексты не вылезают)
 Owner 26.12 «проверим всё, чтобы ничего не вылезало, повторов чтобы не было, надо подумать как организовать меню» and «Haldus keskus уберем в настройки». Nothing is deleted, every old address keeps working, nothing is sent to the sites.
 - Five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad. Kampaaniad with its seven inner tabs became the tab Reklaam (Kampaaniad, Postitused, Trükised, Ekraanid, Küsimused), Omahind went to Menüü, Tulemused to a line in Kampaaniad, Frantsiis to Pitseeriad.

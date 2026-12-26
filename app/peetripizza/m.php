@@ -9,27 +9,28 @@ $T=['et'=>['Menüü','Lahti','Allergeenid','Hind on väikseima suuruse hind.','A
     'en'=>['Menu','Open','Allergens','The price is for the smallest size.','Ask us about allergens.','The menu can not be shown right now. Please see the website.','We do not know this code.','Website','Closed','from']];
 $s=static fn(string $k):string=>is_string($_GET[$k]??null)?$_GET[$k]:'';$e=static fn(string $x):string=>htmlspecialchars($x,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 $l=$s('l');$pick=isset($T[$l]);if(!$pick){$l='et';foreach(explode(',',strtolower((string)($_SERVER['HTTP_ACCEPT_LANGUAGE']??''))) as $x){$x=substr(trim($x),0,2);if(isset($T[$x])){$l=$x;break;}}}
-$c=$s('c');$id=0;$P=null;$A=null;$kk='';$N='';$sp=[];
+$c=$s('c');$id=0;$P=null;$A=null;$kk='';$N='';$K='';$sp=[];
 try{
-    foreach(['bootstrap','pizzeria-list-v1815','owner-v1847','owner-v1861','owner-more-v1881','owner-video-v1883','stop-v19320','qr-v1865','notify-v1875','os-menu-v19450','os-recipes-v19250','os-kodufoto-v20500','os-tapp-v202800','os-kampaania-v19950','os-menuuleht-v203000','menu-help-v205000','os-kkk-v205500','os-praegu-v205800'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
+    foreach(['bootstrap','pizzeria-list-v1815','owner-v1847','owner-v1861','owner-more-v1881','owner-video-v1883','stop-v19320','qr-v1865','notify-v1875','os-menu-v19450','os-recipes-v19250','os-kodufoto-v20500','os-partner-v201000','os-tapp-v202800','os-kampaania-v19950','os-menuuleht-v203000','menu-help-v205000','menu-kolm-v206800','os-kkk-v205500','os-praegu-v205800'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
     $id=pp203900_place($c);
     if($id>0){$now=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));$P=pp203900_menu($id,$l,$now->getTimestamp());
         if(!$pick&&$s('eel')===''&&($_SERVER['REQUEST_METHOD']??'')==='GET')pp203900_open($id,substr((string)($_SERVER['HTTP_USER_AGENT']??''),0,400),$now->format('Y-m-d'));}
     if($P&&!empty($P['d']['pizzas']))$A=pp205000_answers($s('v')); // v20.50 (158): three questions, null = the menu
+    if($A===null&&$P&&!empty($P['d']['pizzas']))$K=pp206800_html($id,$P,$l,$now); // v20.68 (278)
     if($P){if($A===null)$N=pp205800_strip(pp205800_now($id,$now),$l);$sp=pp205800_special($id,$now);} // v20.58 (223)(226)
     if($P&&pp205500_public((string)$P['br']))$kk=PP205500_T[$l][0]; // v20.55 (195): only when the owner has confirmed an answer
 }catch(Throwable $x){error_log('[Peetri m.php] '.get_class($x));}
 if($id<1)http_response_code(404);$t=$T[$l];$pp=($P['br']??'')==='pappa';
 $url=static fn(string $v,string $x=''):string=>'m.php?c='.rawurlencode($c).'&l='.($x?:$l).($v!==''?'&v='.$v:'');
 ?><!doctype html>
-<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].($P?' · '.$P['name']:'')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=20.58.0"></head>
+<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].($P?' · '.$P['name']:'')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=20.68.0"></head>
 <body class="<?= $pp?'pappa':'peetri' ?>"><header id="top"><img src="assets/<?= $pp?'logo-pappa-v204100.webp':'logo-peetri-v204100.webp' ?>" alt="<?= $pp?'Pappa Pizza':'Peetri Pizza' ?>"><h1><?= $e($P?$P['name']:$t[0]) ?></h1>
 <?php if($id): ?><nav class="lg"><?php foreach(['et'=>'Eesti','ru'=>'Русский','en'=>'English'] as $k=>$n): ?><a lang="<?= $k ?>" href="<?= $e($url($A===null?'':$s('v'),$k)) ?>"<?= $k===$l?' aria-current="true"':'' ?>><?= $n ?></a><?php endforeach; ?></nav><?php endif; ?><?= $N ?></header>
 <?php if($A===null&&$P&&$P['s']): ?><nav class="gr"><?php foreach($P['s'] as $i=>[$n,$_]): ?><a href="#g<?= $i ?>"><?= $e($n) ?></a><?php endforeach; ?></nav><?php endif; ?><main>
 <?php if(!$id||!$P): ?><p class="no"><?= $e($id?$t[5]:$t[6]) ?></p>
 <?php elseif(!$P['s']): ?><p class="no"><?= $e($t[5]) ?></p>
 <?php elseif($A!==null): ?><?= pp205000_html($P,$l,$A,$url) ?>
-<?php elseif(!empty($P['d']['pizzas'])): ?><a class="ei50" href="<?= $e($url('0')) ?>"><b><?= $e(PP205000_T[$l]['go']) ?></b><span><?= $e(PP205000_T[$l]['go2']) ?></span></a>
+<?php elseif(!empty($P['d']['pizzas'])): ?><a class="ei50" href="<?= $e($url('0')) ?>"><b><?= $e(PP205000_T[$l]['go']) ?></b><span><?= $e(PP205000_T[$l]['go2']) ?></span></a><?= $K ?>
 <?php endif;foreach($A===null?($P['s']??[]):[] as $i=>[$n,$L]): ?><section id="g<?= $i ?>"><h2><?= $e($n) ?></h2><ul><?php foreach($L as [$a,$b,$p,$f,$al]): ?><li<?= $f===''?' class="np"':'' ?>><?php if($f!==''): ?><img src="<?= $e($f) ?>" alt="" width="96" height="96" loading="lazy"><?php endif; ?><div><h3><?= $e($a) ?></h3><?php if($b!==''): ?><p><?= $e($b) ?></p><?php endif;if($al): ?><p class="al"><?= $e($t[2].': '.implode(', ',$al)) ?></p><?php endif; ?></div><strong><?= $e(pp203400_eur($p)) ?></strong></li><?php endforeach; ?></ul></section>
 <?php endforeach;if($P): ?><footer><?php if($P['s']&&$A===null): ?><?= pp205800_share($c,$l,$P['brand'].', '.$P['name']) ?><?php endif; ?><?php if($kk!==''): ?><p><a class="kk53" href="kkk.php?c=<?= $e(rawurlencode($c)) ?>&amp;l=<?= $l ?>"><?= $e($kk) ?></a></p><?php endif;if($P['s']): ?><p><?= $e($t[3].' '.$t[4]) ?></p><?php endif; ?>
 <?php if($P['h']||$sp): ?><h2><?= $e($t[1]) ?></h2><dl><?php foreach($P['h'] as [$a,$b,$h]): ?><div><dt><?= $e(pp203900_days($a,$b,$l)) ?></dt><dd><?= $e($h==='kinni'?$t[8]:$h) ?></dd></div><?php endforeach;foreach($sp as [$a,$h]): ?><div class="sp58"><dt><?= $e($a) ?></dt><dd><?= $e($h==='kinni'?$t[8]:$h) ?></dd></div><?php endforeach; ?></dl><?php endif; ?>
