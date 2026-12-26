@@ -47,6 +47,12 @@ Owner 26.12: «На кухне в рецептах чтобы были толь�
 - A tap on the name of a pizza on an order works as before, also for a pizza that has just left the menu. Robinsoni OS → Retseptid is not changed.
 - The site is only read, from the same saved copies as «Menüü ja hinnad»: at most one new copy an hour per pizzeria, after the tablet has its answer.
 - New: `auth/retseptid-koht-v206200.php`. Tests: `tests/api/v206200.py`, browser «v20.31».
+## 20.77.0 — 2026-12-26 («Три пиццы на компанию» в меню по QR)
+Owner 26.12 picked 278 of «36 идей, пункты 259–294». Kitchen code is not changed; nothing is sent to the Peetri site.
+- Menu behind the QR (`m.php`): «Kolm pitsat seltskonnale» above the menu: one pizza with meat, one spicy, one with vegetables, with photo, price and the sum «Kokku alates». Estonian, Russian, English.
+- All three from the menu of this pizzeria, in each kind the one it sold most in 30 days. Prices are those of the site, no own discount.
+- One of the three missing, without a price or with an unknown topping: the whole block is not shown.
+- New: `auth/menu-kolm-v206800.php`. Test: `tests/api/v206800.py`. The rules «never suggest» and «spicy» are now shared with the three questions (`pp205000_toppings()`, `pp205000_hot()`).
 
 ## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
