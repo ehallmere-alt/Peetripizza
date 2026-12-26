@@ -104,15 +104,20 @@ function pp203800_menu(int $id,int $now): array {
     return pp203400_place_data($id,static fn(int $i):string=>$names[$i]??('Pitseeria '.$i),$now);
 }
 function pp203800_pic(string $src): string {return str_replace('../assets/','assets/',$src);}
-/** Photo of a pizza of this brand only: Bolognese and Carbonara are a pasta too, with a photo of their own.
- *  v20.69: the cut-out one, so it lies on the yellow or red ground without a white square; without a cut-out the photo of the site. */
+/** Photo of a pizza of this brand only: Bolognese and Carbonara are a pasta too, with a photo of their own. */
 function pp203800_photo(string $name,string $brand): string {
-    $k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if($p[0]===$brand&&$p[3]!==''&&pp203000_key((string)$p[1])===$k)return is_file(dirname(__DIR__).'/assets/reklaam-v203700/'.$p[3].'.webp')?'../assets/reklaam-v203700/'.$p[3].'.webp':pp20500_url($p[3]);
+    $k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if($p[0]===$brand&&$p[3]!==''&&pp203000_key((string)$p[1])===$k)return pp20500_url($p[3]);
     return '';
+}
+/** v20.69: the same pizza cut out, only for the screens: it lies on the yellow or red ground without a white square. No cut-out: the photo of
+ *  the site. The menu behind the QR and the sheets keep pp203800_photo(), which has small copies for a phone. */
+function pp206900_photo(string $name,string $brand): string {
+    $s=pp203800_photo($name,$brand);$f='assets/reklaam-v203700/'.basename($s);
+    return $s!==''&&is_file(dirname(__DIR__).'/'.$f)?'../'.$f:$s;
 }
 /** v20.69: the pizzas a combo names («2× Rustica»), up to five photos. */
 function pp206900_pics(array $lines,string $brand): string {
-    $o='';$n=0;foreach($lines as $t){$s=$n<5?pp203800_photo((string)preg_replace('/^\s*\d+\s*[×x]\s*/u','',(string)$t),$brand):'';if($s!==''){$n++;$o.='<img src="'.pp203800_e(pp203800_pic($s)).'" alt="">';}}
+    $o='';$n=0;foreach($lines as $t){$s=$n<5?pp206900_photo((string)preg_replace('/^\s*\d+\s*[×x]\s*/u','',(string)$t),$brand):'';if($s!==''){$n++;$o.='<img src="'.pp203800_e(pp203800_pic($s)).'" alt="">';}}
     return $o===''?'':'<div class="ph">'.$o.'</div>';
 }
 /** Six pizzas this pizzeria sold most in 30 days, by the menu of today; the menu order fills the rest. */
@@ -127,7 +132,7 @@ const PP203800_BIG=['pepperoni'=>'pepperoni','margherita'=>'margherita','peetri'
 function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): array {
     $e='pp203800_e';$eur='pp203400_eur';$d=$P['d'];$br=$P['br'];$o=[];
     $head=static fn(string $t):string=>'<header><img src="'.pp203800_pic($P['logo']).'" alt=""><h1>'.$t.'</h1></header>';
-    $pz=static function(array $p,bool $big)use($br,$e,$eur):string{$s=pp203800_photo((string)$p['n'],$br);$k=pp203000_key((string)$p['n']);
+    $pz=static function(array $p,bool $big)use($br,$e,$eur):string{$s=pp206900_photo((string)$p['n'],$br);$k=pp203000_key((string)$p['n']);
         if($big&&$br==='peetri'&&isset(PP203800_BIG[$k])&&is_file(dirname(__DIR__).'/assets/reel-v1883/'.PP203800_BIG[$k].'.webp'))$s='assets/reel-v1883/'.PP203800_BIG[$k].'.webp';
         return '<li>'.($s!==''?'<img src="'.$e(pp203800_pic($s)).'" alt="">':'').'<b>'.$e($p['n']).'</b><p>'.$e(implode(', ',(array)$p['t'])).'</p><strong>'.$eur($p['c']).'</strong></li>';};
     switch($it['t']){
@@ -144,7 +149,7 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
             foreach((array)($d['groups']??[]) as $g){$L=array_values(array_filter($g['items'],static fn($x)=>$x['c']!==null&&!pp203400_alcohol((string)$x['n'],(string)$g['n'])));
                 while($L){$k=array_key_last($C);$free=9-count($C[$k]);if($free<min(4,count($L)+1)){$C[]=[];continue;}
                     $C[$k][]='<li class="h">'.$e($g['n']).'</li>';foreach(array_splice($L,0,$free-1) as $x)$C[$k][]=$row($x);}}
-            $pic=pp203800_photo('Pepperoni',$br); // v20.69: a pizza next to a single column
+            $pic=pp206900_photo('Pepperoni',$br); // v20.69: a pizza next to a single column
             foreach(array_chunk(array_filter($C),2) as $c){$one=count($c)<2&&$pic!=='';$o[]='<section class="ls'.($one?' n1':'').'">'.$head('Joogid ja muu').'<div>'.implode('',array_map(static fn($r)=>'<ul>'.implode('',$r).'</ul>',$c)).($one?'<img src="'.$e(pp203800_pic($pic)).'" alt="">':'').'</div></section>';}
             return $o;
         case 'boonus':if($br!=='peetri')return [];

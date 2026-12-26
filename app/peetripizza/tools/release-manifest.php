@@ -1341,7 +1341,7 @@ return [
     'auth/os-chart-v19800.php' => '82fb6696deee2fab20087227a486ed44ff379751ee7c47ce56e3a25a10e3f97c',
     'auth/os-courier-v19120.php' => '8e1077b2ea217d5b9182d69e836268f08f8a01ddaa6d93fc3d793336c0e3f56c',
     'auth/os-css-v204100.php' => 'b9fc83c048a98c13b1703ebe15932a8cf7cbc83c155a2771d38b697f1a19f7ad',
-    'auth/os-ekraanid-v203800.php' => 'b7c87ae00997d3f82706008e11df46125716aa305a53c45055e857e056f00ac6',
+    'auth/os-ekraanid-v203800.php' => 'a8dd6f17d13b5ac68ac70579374b2ce29836d907b3938246da85f1450b503d7d',
     'auth/os-ekraanid2-v204200.php' => '778b81abbaff4b9542e723bc8c12c39dd216e3e2c26e1aac875418a98058fa50',
     'auth/os-eksam-v204400.php' => '5bd545c35acd6ed716552c6470dd48b5fe96eb6a8d2d23bb98c29aa3c8e14b5f',
     'auth/os-feed-v1901.php' => 'f64565d38f53aac53ef42a36bfecce13d851287a88abf2484663a0416cebcac4',
