@@ -9,13 +9,24 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 5. Koduleht: the key «✓ = …» only when there are marks; the opening time on one line on the computer.
 6. Tulemused: an icon on each number, a campaign is a row on the phone.
 
+## 20.86.0 — 2026-12-26 (экраны в залах: без белых плашек)
+Owner 26.12 with a photo of the preview: white photos and text on white boxes do not look good on the yellow. Only the look of `tv.php`; programmes, times, prices and the kitchen are not changed.
+- Pizzas lie on the yellow (Pappa: red) ground itself: the cut-out photos of `assets/reklaam-v203700/` instead of the small ones with a white square, bigger; the price is a label on the edge of the pizza. A last page with four or fewer pizzas shows them in one big row.
+- Kombod: panels in the colour of the brand with photos of the pizzas the combo names. The old price stands above the new one (with three combos it ran out of the box).
+- Joogid ja muu: lines on the ground; a single column gets a big pizza next to it.
+- «Praegu umbes N min» no longer covers the last line on an upright screen.
+- Owner 26.12 «хочу чтоб можно было добавлять что хочу, любое видео или фото»: own files straight from the card of a screen, several at once, «Lisa menüü vahele» or «Näita ainult minu faile» (a programme of its own for that screen; the menu programme stays in the list). No new screen is needed.
+- A .mov from an iPhone with H.264 inside is taken (before: refused). HEVC is still refused, now with a hint what to choose on the iPhone.
+
 ## 20.85.0 — 2026-12-26 (pack 25: the last three finished pull requests of the second project in one)
 PR #307 (20.70.2, kitchen: dot on the logo, Boonused and Statistika always in the header), #309 (20.77, three pizzas for a company in the QR menu) and #317 (20.76, how two pizzas differ, on the kitchen recipe) on top of 20.83; what each does is in its own part below.
 - «Alusta valmistamist» was cut at both ends on an upright tablet 761–899 px wide; the letters are smaller there. Wider screens as before.
 
+
 ## 20.83.0 — 2026-12-26 (Robinsoni OS, pack 24: four finished pull requests in one)
 PR #312 (20.72), #313 (20.71), #314 (20.73) and #315 (20.74) of the second project, put together on top of 20.80; what each does is in its own part below.
 - At the seams: icons for Aasta pilt and the three new Partnerid pages, the new data rows in their groups in Andmed, «Partnerid» everywhere, Kõik lehed / Mida müüdi / the Reklaam tabs with the largest text without broken words.
+
 
 ## 20.80.0 — 2026-12-26 (Robinsoni OS, pack 23: settings and pages that said too much at once)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
@@ -27,6 +38,7 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Aruanne on the phone: the arrow of a popular pizza stays in its row.
 - New: `auth/os-selge-v208000.php`, `assets/os-selge-v208000.css`. Test: `tests/api/v208000.py`; v20400 follows the new Kampaania.
 
+
 ## 20.78.0 — 2026-12-26 (Robinsoni OS, pack 22: long lists become short)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Grammid: a pizza is one row with its photo and the sizes already filled, only the first empty one is open. On the phone the page was 22 screens long, now about 4. Enter at the end of a pizza opens the next one.
@@ -36,6 +48,7 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Ekraanid: «Valmis kavad» and «Kava seaded» are two closed rows.
 - Tainas: when all pizzerias ordered last on the same day, it is said once.
 - New: `auth/os-lyhike-v207800.php`, `assets/os-lyhike-v207800.css`. Test: `tests/api/v207800.py`.
+
 
 ## 20.76.0 — 2026-12-26 (Robinsoni OS, pack 21: the other pages that were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
@@ -58,6 +71,7 @@ Owner 26.12 picked 272 of «36 идей, пункты 259–294». The main scre
 - A tap puts the two side by side, «Mis vahe on?»: what only one of them has is blue or yellow, what both have is one line below.
 - Opened from an order, it also shows ingredients both have in a different amount, for the ordered size. From the picture list no size is known, so no grams are compared.
 - Test: browser «v20.76».
+
 
 ## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
 Owner 26.12: «На кухне в рецептах чтобы были только товары именно этой точки».
