@@ -1,4 +1,4 @@
-# 20.50: «Helista ja küsi» on Täna, the phone on one pizzeria and in Tervis, a problem card = the problem.
+# 20.51: «Helista ja küsi» on Täna, the phone on one pizzeria and in Tervis, a problem card = the problem.
 # Local files only. Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
 BASE='http://127.0.0.1:8097/peetripizza/'
@@ -38,7 +38,7 @@ row=lambda c:{'wait':20,'closed':c,'hours':allday,'phone':'+372 5555 0047','topp
 SITE=PD+'/owner-site-v1847.json'
 json.dump({'at':now,'rows':{'47':row(False),'65':row(False),'66':{**row(False),'phone':''}}},open(SITE,'w'))
 for i in (47,65,66):
-    json.dump({'t':{'seen':now-(20 if i==47 else 9000),'mode':'live','live_at':now-(20 if i==47 else 9000),'version':'20.50.0'}},open(PD+'/heartbeat-%d.json'%i,'w'))
+    json.dump({'t':{'seen':now-(20 if i==47 else 9000),'mode':'live','live_at':now-(20 if i==47 else 9000),'version':'20.51.0'}},open(PD+'/heartbeat-%d.json'%i,'w'))
     json.dump({'days':{today:{'n':5,'m':9000,'mn':5,'p':5,'h':{'12':5}}} if i==47 else {}},open(PD+'/analytics-days-%d.json'%i,'w'))
 o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 page=lambda q:req(o,'os/'+q)[:2]

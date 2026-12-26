@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.50.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
+## 20.51.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Täna: under the sum «Helista ja küsi» lists the pizzerias that are «pole kindel», with the reason and a phone button. The same button on the page of such a pizzeria. Phone = Seaded → Köögi telefon, otherwise the public one of the site. When the site did not answer at all, the list is not shown.
 - Tervis: a problem card shows the problem and the phone; what works is one line «Korras: …».
