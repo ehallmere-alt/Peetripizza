@@ -87,11 +87,11 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-d-v20350.css?v=68cd627d5284',[
+ ['kitchen-all-d-v20350.css?v=c8a55aab043f',[
   '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
   '<link rel="stylesheet" href="assets/head-v20630.css?v=20.63.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=e0337732e5ad',[
+ ['kitchen-all-js-v20350.js?v=304f512307bd',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',

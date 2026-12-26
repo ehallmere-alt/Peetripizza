@@ -1,12 +1,12 @@
 # Changelog
 
-## 20.63.0 — 2026-12-26 (кухня: логотип вместо точки, бонусы и статистика всегда в шапке)
-Owner 26.12: «Надо чтоб помещалось и бонусы и статистика. Онлайн сделаем так, чтобы значок Peetri горел зелёным и красным, так сохраним место».
-- The Peetri logo in the kitchen header is the connection light: green = real orders come in, red = no connection (same rule as the dot of 19.64). The dot is hidden, not removed. Pappa's logo is red itself, so it gets a green or red mark on its corner.
+## 20.63.0 — 2026-12-26 (кухня: точка связи на логотипе, бонусы и статистика всегда в шапке)
+Owner 26.12: «Надо чтоб помещалось и бонусы и статистика. Онлайн … так сохраним место», then «Давай точку на лого».
+- The connection dot moved from the clock to the corner of the logo, Peetri and Pappa alike: green = real orders come in, red = no connection (same rule as 19.64). The old dot is hidden, not removed.
 - Boonused and Statistika stand side by side on every screen from 320 px; the logo is never covered. Before, a phone had only Boonused and below 375 px no logo.
 - 761–799 px: the menu button and the logo stand together again.
-- Köögi juhend and «Kui midagi ei tööta»: the logo instead of the dot, three languages, Peetri and Pappa.
-- New: `assets/head-v20630.css`, `assets/peetri-logo-white-v20630.png`; changed `bonus-head-v19240.js`, `dot-v19640.js`. Test: browser «v20.63».
+- Köögi juhend and «Kui midagi ei tööta»: «the dot on the logo», three languages.
+- New: `assets/head-v20630.css`; changed `bonus-head-v19240.js`, `dot-v19640.js`. Test: browser «v20.63».
 
 ## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
 Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.

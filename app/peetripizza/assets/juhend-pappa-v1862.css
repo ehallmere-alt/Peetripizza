@@ -10,6 +10,3 @@ body.pp18490-pappa .pp1847-ex .pp1847-t{color:#5e4a48}
 body.pp18490-pappa .oc .pp18461-pz{border-top-color:#f0e2e0}
 body.pp18490-pappa .timer.ok{background:#fbe3e3;color:#8c0f1c}body.pp18490-pappa .timer.ok small{color:#8c0f1c}
 @media print{body.pp18490-pappa{color:#241414}}
-
-/* 20.63: on the Pappa logo the connection is a round mark */
-html .pp19820-dot{border-radius:50%}

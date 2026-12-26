@@ -1,10 +1,6 @@
-/* Peetri Pizza 20.63 — owner 26.12: «Надо чтоб помещалось и бонусы и статистика. Онлайн сделаем так, чтобы значок Peetri горел
- * зелёным и красным, так сохраним место». The logo tile is the connection light (data-net from dot-v19640.js), the dot is hidden
- * (not removed). No animation. */
+/* Peetri Pizza 20.63 — owner 26.12: «Надо чтоб помещалось и бонусы и статистика», «Давай точку на лого». The connection dot sits
+ * on the corner of the logo (Peetri and Pappa), the old dot by the clock is hidden (not removed). No animation. */
 html body .shell>header.topbar.topbar.topbar.topbar.topbar .top-right #pp1964-dot.pp1964-dot.pp1964-dot{display:none!important}
-html body .shell>header.topbar.topbar.topbar.topbar.topbar .brandgroup.brandgroup.brandgroup img.pp116-logo.pp185-logo[data-net="ok"]:not(.pp1848-logo){background:#0b9a55!important;box-shadow:0 0 0 1.5px #7fe3ae!important}
-html body .shell>header.topbar.topbar.topbar.topbar.topbar .brandgroup.brandgroup.brandgroup img.pp116-logo.pp185-logo[data-net="bad"]:not(.pp1848-logo){background:#d92d20!important;box-shadow:0 0 0 1.5px #ffb4ad!important}
-/* Pappa: the logo is red itself, so a green or red mark sits on its corner */
 html body .shell>header.topbar.topbar #pp2063-mark{position:absolute!important;z-index:3;width:14px;height:14px;box-sizing:content-box;border:2px solid #fff;border-radius:50%;margin:-3px 0 0 -3px;background:#d92d20;pointer-events:none}
 html body .shell>header.topbar.topbar #pp2063-mark[data-net="ok"]{background:#1fa65f}
 /* Boonused + Statistika: Statistika next to Boonused everywhere, without the point name where there is no room */
