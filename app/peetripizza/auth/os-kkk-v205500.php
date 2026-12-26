@@ -13,16 +13,16 @@ const PP205500_T=['et'=>['Korduvad küsimused','Ei leidnud vastust? Helista meil
     'en'=>['Common questions','No answer here? Call us.','Menu','No answers yet.','No answer here? See the website.']];
 /** key => [question and answer per language, what the owner has to look at, only this brand or ''] */
 const PP205500_Q=[
- 'gluteen'=>[['et'=>['Kas saab gluteenivaba pitsat?','Jah. Gluteenivaba põhi on suurel pitsal, vali see tellimisel. Köögis on ka tavaline jahu, seetõttu ei saa me lubada, et pitsas pole gluteeni üldse. Kui sul on tsöliaakia, räägi enne köögiga.'],
-    'ru'=>['Есть ли пицца без глютена?','Да. Безглютеновая основа есть у большой пиццы, выбери её при заказе. На кухне есть и обычная мука, поэтому мы не можем обещать, что глютена нет совсем. Если у тебя целиакия, сначала поговори с кухней.'],
-    'en'=>['Do you have gluten-free pizza?','Yes. The large pizza comes with a gluten-free base, choose it when you order. There is regular flour in the kitchen too, so we can not promise a pizza with no gluten at all. If you have coeliac disease, talk to the kitchen first.']],
-    'Kontrolli: kas gluteenivaba põhi on igas pitseerias?',''],
+ 'gluteen'=>[['et'=>['Kas saab gluteenivaba pitsat?','Jah, igas pitseerias. Gluteenivaba põhi on suurel pitsal, vali see tellimisel. Köögis on ka tavaline jahu, seetõttu ei saa me lubada, et pitsas pole gluteeni üldse. Kui sul on tsöliaakia, räägi enne köögiga.'],
+    'ru'=>['Есть ли пицца без глютена?','Да, в каждой пиццерии. Безглютеновая основа есть у большой пиццы, выбери её при заказе. На кухне есть и обычная мука, поэтому мы не можем обещать, что глютена нет совсем. Если у тебя целиакия, сначала поговори с кухней.'],
+    'en'=>['Do you have gluten-free pizza?','Yes, in every pizzeria. The large pizza can have a gluten-free base, choose it when you order. There is regular flour in the kitchen too, so we can not promise a pizza with no gluten at all. If you have coeliac disease, talk to the kitchen first.']],
+    'Gluteenivaba põhi on igas pitseerias (omanik, 26.12).',''],
  'allergeen'=>[['et'=>['Kust näen allergeene?','Allergeenide tabel on kodulehel. Kui sul on allergia, ütle see köögile enne tellimist.'],
     'ru'=>['Где посмотреть аллергены?','Таблица аллергенов есть на сайте. Если у тебя аллергия, скажи об этом кухне до заказа.'],
     'en'=>['Where can I see the allergens?','There is an allergen table on the website. If you have an allergy, tell the kitchen before you order.']],'Allikas: koduleht, allergeenid.pdf',''],
  'boonus'=>[['et'=>['Kuidas saan tasuta pitsa?','Liitu kodulehel lojaalsusprogrammiga. Suur pitsa annab 1 lõigu, väike pool lõiku. 10 lõiku on üks tasuta pitsa. Lõike saab koguda ja kasutada kõigis Peetri Pizza pitseeriates.'],
     'ru'=>['Как получить бесплатную пиццу?','Вступи в программу лояльности на сайте. Большая пицца даёт 1 кусок, маленькая половину. 10 кусков это одна бесплатная пицца. Собирать и тратить куски можно во всех пиццериях Peetri Pizza.'],
-    'en'=>['How do I get a free pizza?','Join the loyalty programme on the website. A large pizza gives 1 slice, a small one half a slice. 10 slices make one free pizza. You can collect and use slices in every Peetri Pizza.']],'Ainult Peetri Pizza. Kontrolli: kas kõik pitseeriad on programmis?','peetri'],
+    'en'=>['How do I get a free pizza?','Join the loyalty programme on the website. A large pizza gives 1 slice, a small one half a slice. 10 slices make one free pizza. You can collect and use slices in every Peetri Pizza.']],'Ainult Peetri Pizza. Kõik Peetri pitseeriad on programmis (omanik, 26.12).','peetri'],
  'makse'=>[['et'=>['Kuidas saan maksta?','Kui tuled ise järele, saad maksta kodulehel või pitseerias kohapeal. Kulleriga tellimuse eest makstakse kodulehel ette. Kodulehel lisandub teenustasu 0,39 €.'],
     'ru'=>['Как можно заплатить?','Если забираешь сам, плати на сайте или на месте в пиццерии. Заказ с курьером оплачивается на сайте заранее. На сайте добавляется сервисный сбор 0,39 €.'],
     'en'=>['How can I pay?','If you pick it up yourself, pay on the website or at the pizzeria. An order with a courier is paid on the website in advance. The website adds a service fee of 0.39 €.']],'Allikas: kodulehe kasutustingimused. Kui teenustasu muutub, muuda ka siin.',''],

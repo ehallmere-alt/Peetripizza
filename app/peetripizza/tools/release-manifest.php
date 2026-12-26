@@ -1315,7 +1315,7 @@ return [
     'auth/os-kampaania-v19950.php' => '1a45949f1146e631cc04a9be6714dab7e57304fd672784384149849528bac010',
     'auth/os-kasum-v202700.php' => '5f0efd922bb166e7868cf3efc654e2631faacd53f26395bb83c51ccf735a9c52',
     'auth/os-kiri-v19960.php' => '648881f11dd7a00f36e0717f190cff9d1d76de2e7c344ad37e76344a69a368fc',
-    'auth/os-kkk-v205500.php' => 'de2b88f6431322cf322b1986b79aa870f61d025f070b505daa5f6798fba67790',
+    'auth/os-kkk-v205500.php' => '44d21806df47fd1e78220d5a2377d3d1044c850438b5cbfe775df99d911149fe',
     'auth/os-kodufoto-andmed-v20500.php' => '3ccc325d52aafe54c5d27246bd5d038734bfbce539e46eeea62ffb0d4201bbfc',
     'auth/os-kodufoto-v20500.php' => '91fb3bd49793b570bddc6c9a372d9487aa70e7b0cde81bd560887619bd55766b',
     'auth/os-koduleht-v19860.php' => '21fbc0ce60016b77dca38f8159e9d637dd751bac6fb3d0930a8a291cb9a14496',
