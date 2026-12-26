@@ -24,13 +24,18 @@ function pp205000_kind(array $t): ?int {
     foreach($t as $x)if(!isset(PP203900_WORD[$x]))return null;
     return 3;
 }
+/** Toppings in small letters, null = a pizza we never suggest (half and half, own choice, free toppings, kids' meal). */
+function pp205000_toppings(array $p): ?array {
+    $t=array_values(array_unique(array_map(static fn($x)=>trim(mb_strtolower((string)$x,'UTF-8')),(array)($p['t']??[]))));
+    return !empty($p['hh'])||!empty($p['free'])||!$t||in_array('kingitus',$t,true)||preg_match('/^(pool|oma|fantaasia)\b/iu',(string)$p['n'])?null:$t;
+}
+function pp205000_hot(array $p,array $t): bool {return preg_grep(PP205000_HOT,$t)||in_array('Terav',(array)($p['l']??[]),true);}
 /** «Spicy is fine» does not ask for spicy: it only lets those in and prefers them. [exact match?, [[name, toppings, price, big photo, matching toppings],…]] best first, at most three. */
 function pp205000_pick(array $pizzas,string $br,string $l,array $a): array {
     $o=[];
     foreach(array_values($pizzas) as $i=>$p){
-        $t=array_values(array_unique(array_map(static fn($x)=>trim(mb_strtolower((string)$x,'UTF-8')),(array)($p['t']??[]))));
-        if(!empty($p['hh'])||!empty($p['free'])||!$t||in_array('kingitus',$t,true)||preg_match('/^(pool|oma|fantaasia)\b/iu',(string)$p['n'])||pp205000_kind($t)!==$a[0])continue;
-        $h=preg_grep(PP205000_HOT,$t);$hot=$h||in_array('Terav',(array)($p['l']??[]),true);if($hot&&$a[1]===1)continue;
+        $t=pp205000_toppings($p);if($t===null||pp205000_kind($t)!==$a[0])continue;
+        $h=preg_grep(PP205000_HOT,$t);$hot=pp205000_hot($p,$t);if($hot&&$a[1]===1)continue;
         $m=preg_grep(PP205000_TASTE[$a[2]],$t);$why=[...array_values($a[1]===0?$h:[]),...array_values($m)];
         $o[]=[min(3,count($m))*2+($hot?1:0),-$i,(bool)$m,$p,array_unique($why)];
     }

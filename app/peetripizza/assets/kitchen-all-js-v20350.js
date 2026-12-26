@@ -4855,11 +4855,10 @@ function boot(){
  new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
  if(s)new MutationObserver(sync).observe(statsPage,{attributes:true,attributeFilter:['class']});
  sync();
- // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg in the middle. Tries, in order:
- // 1 both with labels, 2 both icons, 3 both icons in the logo's place (logo hidden), 4 only the star (original Statistika
- // stays on the right), 5 phone: the star in the logo's place, 6 hidden (the drawer keeps «Boonused QR» and «Statistika»).
+ // Placed (absolute, like Ooteaeg) after the point name, never touching Ooteaeg. 20.70.2 (owner 26.12 «надо чтоб помещалось и бонусы
+ // и статистика»): both buttons on every screen, and the logo is never covered, it shows the connection. Tries, in order:
+ // 1 both with labels, 2 both icons, 3 both icons without the point name, 4 the same, smaller (phones).
  // Positions are measured on screen; the header can be scaled (Ekraani suurus), so «left» is corrected by that scale.
- const logo=brand.querySelector('.pp116-logo');
  const setX=(el,x)=>{
   const hl=head.getBoundingClientRect().left;
   el.style.setProperty('--pp19240-x',Math.round(x)+'px');
@@ -4867,45 +4866,26 @@ function boot(){
   if(x>0&&got>0&&Math.abs(got-x)>1)el.style.setProperty('--pp19240-x',Math.round(x*x/got)+'px');
  };
  const fit=()=>{
+  const all=s?[b,s]:[b];
+  head.classList.remove('pp19240-noname');head.classList.toggle('pp19240-pair',!!s);
+  for(const el of all){el.classList.remove('pp19240-icon','pp19240-small');el.hidden=false;}
   const parts=['pp1754-wminus','pp1722-wait'].map($).filter(e=>e&&e.getClientRects().length);
-  head.classList.remove('pp19240-nologo','pp19240-pair');
-  for(const el of [b,s])if(el){el.classList.remove('pp19240-icon','pp19240-onlogo','pp19240-small');el.hidden=false;}
-  if(s)s.hidden=true;
-  const anchors=[...brand.children].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().width>0);
-  if(!anchors.length)return;
-  const hr=head.getBoundingClientRect(),k=(hr.height/head.offsetHeight)||1,gap=14*k;
-  const x0=Math.max(...anchors.map(e=>e.getBoundingClientRect().right))-hr.left+gap;
-  const limit=parts.length?Math.min(...parts.map(e=>e.getBoundingClientRect().left))-4:Infinity;
-  const last=()=>(s&&!s.hidden?s:b).getBoundingClientRect().right;
-  const pair=icon=>{
-   for(const el of [b,s])el.classList.toggle('pp19240-icon',icon);
-   s.hidden=false;head.classList.add('pp19240-pair');
-   setX(b,x0);setX(s,b.getBoundingClientRect().right-hr.left+8*k);
-   return last()<=limit;
+  const hr=head.getBoundingClientRect(),k=(hr.height/head.offsetHeight)||1;
+  const limit=parts.length?Math.min(...parts.map(e=>e.getBoundingClientRect().left))-4*k:Infinity;
+  const put=(gap,between)=>{
+   const right=[...brand.children].filter(e=>e.id!=='pp2063-mark'&&e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0).map(r=>r.right);
+   if(!right.length)return true;
+   let x=Math.max(...right)-hr.left+gap*k;
+   for(const el of all){setX(el,x);x=el.getBoundingClientRect().right-hr.left+between*k;}
+   return all[all.length-1].getBoundingClientRect().right<=limit+1;
   };
-  const onLogo=logo&&logo.getClientRects().length?logo.getBoundingClientRect():null;
-  if(s&&stats.getClientRects().length){
-   if(pair(false)||pair(true))return;
-   if(onLogo){ // narrow tablet: both icons in the logo's place
-    head.classList.add('pp19240-nologo');for(const el of [b,s])el.classList.add('pp19240-onlogo','pp19240-small');
-    const mb=$('menuBtn')?.getBoundingClientRect(),sx=Math.min(onLogo.left,mb&&mb.width?mb.right+6*k:onLogo.left);
-    setX(b,sx-hr.left);setX(s,b.getBoundingClientRect().right-hr.left+4*k);
-    if(last()<=limit+4)return;
-    head.classList.remove('pp19240-nologo');for(const el of [b,s])el.classList.remove('pp19240-onlogo','pp19240-small','pp19240-icon');
-   }
-   s.hidden=true;head.classList.remove('pp19240-pair');
-  }
-  setX(b,x0);
-  if(last()<=limit)return;
-  b.classList.add('pp19240-icon');
-  if(last()<=limit)return;
-  if(onLogo){
-   const lx=onLogo.left-hr.left;
-   head.classList.add('pp19240-nologo');b.classList.add('pp19240-onlogo');setX(b,lx);
-   if(last()<=Math.max(onLogo.right,limit)+1)return;
-   head.classList.remove('pp19240-nologo');b.classList.remove('pp19240-onlogo');
-  }
-  b.hidden=true;
+  if(put(14,8))return;
+  for(const el of all)el.classList.add('pp19240-icon');
+  if(put(14,8))return;
+  head.classList.add('pp19240-noname');
+  if(put(8,6))return;
+  for(const el of all)el.classList.add('pp19240-small');
+  put(5,4);
  };
  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit);};
  addEventListener('resize',later);addEventListener('orientationchange',later);addEventListener('load',later);
@@ -5059,12 +5039,13 @@ try{
  *    Only when the recipe has grams or steps in Robinsoni OS; without them a tap marks the pizza made, as before (million-v1956.js).
  *    The number, the size chip and the rest of the line keep marking the pizza made.
  * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search. v20.70.1: only the pizzas on the menu of this pizzeria.
+ * v20.76 (272): «Sarnased pitsad» under a recipe → two pizzas side by side, what only one of them has is coloured.
  * Loaded before million-v1956.js: both listen on window in capture, this one must be first. Reads api/retseptid-v203100.php only. */
 (function(){
  'use strict';
  if(window.PP203100)return;
  const URL_='api/retseptid-v203100.php',AGE=10*60e3;
- let data=null,at=0,busy=null,box=null,back=null,fromGrid=false;
+ let data=null,at=0,busy=null,box=null,back=null,fromGrid=false,cur=null;
  const key=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/ (?:pizza|pitsa)$/,'');
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
  function load(){
@@ -5081,6 +5062,7 @@ try{
   if(!box){box=el('div');box.id='pp203100';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');document.body.append(box);}
   const p=el('div','pp203100-panel'),h=el('header'),t=el('h2','',title),x=el('button','pp203100-x','Sulge');x.type='button';x.dataset.pp203100='close';
   if(fromGrid&&title!=='Retseptid'){const b=el('button','pp203100-back','‹ Kõik retseptid');b.type='button';b.dataset.pp203100='grid';h.append(b);}
+  if(cur&&title==='Mis vahe on?'){const b=el('button','pp203100-back','‹ '+cur.r.n);b.type='button';b.dataset.pp203100='cur';h.querySelector('.pp203100-back')?.remove();h.append(b);}
   h.append(t,x);p.append(h);box.setAttribute('aria-label',title);box.replaceChildren(p);box.hidden=false;document.documentElement.classList.add('pp203100-open');x.focus({preventScroll:true});return p;
  }
  /* v20.32 (40): the order inside the table. «− sibul» → that row is crossed out; «+ 2x pepperoni» → a new row with the grams of the extra portion × 2
@@ -5097,7 +5079,7 @@ try{
  }
  /* size = 'SÕ', 'Pere P' …; '' = not one of the recipe columns (gluten-free, whole grain), then all sizes are shown */
  function recipe(r,size,changes){
-  const p=shell(r.n),b=el('div','pp203100-body');p.append(b);
+  cur={r,size,changes};const p=shell(r.n),b=el('div','pp203100-body');p.append(b);
   if(r.p){const i=el('img','pp203100-pic');i.src=r.p;i.alt='';i.width=i.height=160;b.append(i);}
   const main=el('div','pp203100-main');b.append(main);
   if(changes&&changes.length){const c=el('p','pp203100-mods');c.append(el('b','','Selles tellimuses:'));for(const m of changes)c.append(el('span',m[0]==='−'?'minus':'',m));main.append(c);}
@@ -5115,6 +5097,26 @@ try{
   if(r.b){const o=el('p','pp203100-oven');o.append(el('b','','Ahi'),document.createTextNode(' '+r.b));main.append(o);}
   if(r.s.length){const o=el('ol');for(const s of r.s)o.append(el('li','',s));main.append(o);}
   if(r.a){const u=el('ul','pp203100-al');if(!r.a.length)u.append(el('li','','Allergeene pole'));for(const a of r.a){const l=el('li'),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=a[1];l.append(s,el('span','',a[0]));u.append(l);}main.append(u);if((changes||[]).some(m=>m[0]==='+'||m[0]==='⇄'))main.append(el('p','pp203100-note pp203100-g','Lisandite allergeene see ei näita.'));}
+  const like=similar(r);if(like.length){const w=el('div','pp206700-like');w.append(el('h3','','Sarnased pitsad'));for(const o of like){const k=el('button');k.type='button';k.dataset.pp203100='vs'+data.list.indexOf(o);if(o.p){const i=el('img');i.src=o.p;i.alt='';i.width=i.height=52;k.append(i);}k.append(el('span','',o.n));w.append(k);}main.append(w);}
+ }
+ /* v20.76 (272) */
+ const parts=r=>new Map(r.r.map(x=>[key(x[0]),x]));
+ /* Up to three pizzas of this pizzeria that are easy to mix up: at least two common ingredients and at least half of all of them common. */
+ function similar(r){
+  const a=parts(r);if(a.size<3)return [];
+  return data.list.filter(o=>o!==r&&o.m!==0&&key(o.n)!==key(r.n)).map(o=>{const b=parts(o),n=[...a.keys()].filter(k=>b.has(k)).length;return {o,n,s:n/(a.size+b.size-n)};})
+   .filter(x=>x.n>1&&x.s>=.5&&x.o.r.length>2).sort((x,y)=>y.s-x.s).slice(0,3).map(x=>x.o);
+ }
+ function versus(o){
+  const {r,size}=cur,a=parts(r),b=parts(o),p=shell('Mis vahe on?'),w=el('div','pp206700');p.append(w);
+  const only=(x,y)=>[...x].filter(([k])=>!y.has(k)).map(([,v])=>v[0]),A=only(a,b),B=only(b,a),both=[...a].filter(([k])=>b.has(k));
+  const col=(q,L,c)=>{const d=el('section',c);if(q.p){const i=el('img');i.src=q.p;i.alt='';i.width=i.height=150;d.append(i);}d.append(el('h3','',q.n));if(A.length||B.length){d.append(el('p','','Ainult siin'));const u=el('ul');for(const n of L)u.append(el('li','',n));if(!L.length)u.append(el('li','none','Midagi lisaks pole'));d.append(u);}return d;};
+  const two=el('div','pp206700-two');two.append(col(r,A,'a'),col(o,B,'b'));w.append(two);
+  if(!A.length&&!B.length)w.append(el('p','pp206700-same','Koostisosad on samad.'));
+  // Grams only for the size of the order: from the picture list no size is known, and a guess would mislead.
+  const s=data.sizes.indexOf(size),diff=s<0?[]:both.filter(([k,x])=>x[1][s]&&b.get(k)[1][s]&&x[1][s]!==b.get(k)[1][s]);
+  if(diff.length){const g=v=>/^[\d.,]+$/.test(v)?v+' g':v,t=el('table'),tb=el('tbody');w.append(el('h4','','Mõlemas, aga kogus on erinev · '+size));for(const [k,x] of diff){const tr=el('tr'),n=el('th','',x[0]);n.scope='row';tr.append(n,el('td','a',g(x[1][s])),el('td','b',g(b.get(k)[1][s])));tb.append(tr);}t.append(tb);w.append(t);}
+  const same=both.filter(e=>!diff.includes(e)).map(([,x])=>x[0]);if(same.length)w.append(el('h4','','Mõlemas'),el('p','',same.join(', ')));
  }
  function draw(p){
   p.querySelectorAll('.pp203100-note,.pp203100-grid').forEach(e=>e.remove());
@@ -5138,7 +5140,7 @@ try{
  window.addEventListener('click',e=>{
   const t=e.target instanceof Element?e.target:null;if(!t)return;
   if(box&&!box.hidden&&box.contains(t)){
-   const b=t.closest('[data-pp203100]');if(b){const v=b.dataset.pp203100;if(v==='close')close();else if(v==='grid')grid();else recipe(data.list[+v],'',[]);}
+   const b=t.closest('[data-pp203100]');if(b){const v=b.dataset.pp203100;if(v==='close')close();else if(v==='grid'){cur=null;grid();}else if(v==='cur')recipe(cur.r,cur.size,cur.changes);else if(v.startsWith('vs'))versus(data.list[+v.slice(2)]);else recipe(data.list[+v],'',[]);}
    else if(t===box)close();
    e.stopPropagation();return;
   }
@@ -5245,6 +5247,8 @@ try{
  * ops-v1716/1722/1741/1749/1750 read its data-state and the menu item clicks its buttons. In its place: one dot,
  * green = LIVE is connected, red = no connection (OFFLINE examples, LIVE error, LIVE silent 3 min, no internet).
  * Seaded → Köök gets a row «Päris tellimused (LIVE)» with a switch that clicks the same hidden buttons (same native read-only LIVE handler).
+ * 20.70.2 (owner 26.12 «Давай точку на лого»): the dot is a mark on the corner of the logo (#pp2063-mark, head-v20630.css), Peetri and
+ * Pappa alike. #pp1964-dot is hidden but stays in the DOM: site-v1884.js places «Kodulehel KINNI» by it.
  * Display only: no requests, no polling of its own, writes only when a value changes, no animation. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -5267,13 +5271,21 @@ function sw(){
  let i=$('pp1964-live');if(i)return i;
  const wl=$('pp174-wakelock'),anchor=wl&&wl.closest('.pp163-setting-row');if(!anchor)return null;
  const row=document.createElement('div');row.id='pp1964-row';row.className='pp163-setting-row pp174-setting-row pp1964-row';
- row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused kodulehelt, punkt päises roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
+ row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused kodulehelt, täpp logol roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
  anchor.after(row);
  return $('pp1964-live');
 }
+function logo(s){
+ const l=document.querySelector('.shell>header.topbar .brandgroup .pp116-logo');if(!l)return;
+ if(l.dataset.net!==s){l.dataset.net=s;const t=(l.classList.contains('pp1848-logo')?'Pappa Pizza':'Peetri Pizza')+' — '+(s==='ok'?'ühendus olemas':'ühendus puudub');l.alt=t;l.title=t;}
+ let m=$('pp2063-mark');if(!m){m=document.createElement('span');m.id='pp2063-mark';m.setAttribute('aria-hidden','true');l.after(m);}
+ if(m.dataset.net!==s)m.dataset.net=s;
+ const x=l.offsetLeft+l.offsetWidth-11+'px',y=l.offsetTop+l.offsetHeight-11+'px';
+ if(m.style.left!==x)m.style.left=x;if(m.style.top!==y)m.style.top=y;
+}
 let busy=false;
 function tick(){
- const s=net(),d=dot();
+ const s=net(),d=dot();logo(s);
  if(d&&d.dataset.net!==s){d.dataset.net=s;const t=s==='ok'?'Ühendus olemas':'Ühendus puudub';d.title=t;d.setAttribute('aria-label',t);}
  const i=sw();
  if(i&&!busy&&i.checked!==isLive())i.checked=isLive();
@@ -5291,6 +5303,7 @@ new MutationObserver(tick).observe(document.body,{attributes:true,attributeFilte
 for(const ev of['pp150:live-synced','pp150:live-failed','pp150:live-stopped','online','offline'])window.addEventListener(ev,()=>setTimeout(tick,0));
 const go=()=>{tick();setInterval(tick,1000);};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
+window.addEventListener('resize',()=>requestAnimationFrame(tick));
 window.PP1964={tick,net};
 })();
 }catch(e){setTimeout(function(){throw e;});}

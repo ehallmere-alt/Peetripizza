@@ -23,7 +23,7 @@ $T=[
   'lead'=>'Leia oma mure ja tee järjest. Tellimused on serveris alles, midagi ei kao.',
   'back'=>'← Tellimused','print'=>'Prindi A4',
   'steps'=>[
-   ['net','Uusi tellimusi ei tule','Täpp kella kõrval on punane või üleval on „Tellimusi ei uuendata”.',[
+   ['net','Uusi tellimusi ei tule','Täpp logol on punane või üleval on „Tellimusi ei uuendata”.',[
      'Kas tahvli Wi-Fi on ühendatud? Vajuta <b>Proovi uuesti</b> ja oota üks minut.',
      'Täpp on roheline, aga vaikne? Kui üleval on <b>Kodulehel KINNI</b>, helista omanikule: tema avab.',
      'Näed näidistellimusi? <b>Seaded → Köök → Päris tellimused (LIVE)</b> peab olema sees.',
@@ -66,7 +66,7 @@ $T=[
   'lead'=>'Найди свою проблему и делай по порядку. Заказы хранятся на сервере, ничего не пропадёт.',
   'back'=>'← Tellimused','print'=>'Печать A4',
   'steps'=>[
-   ['net','Новые заказы не приходят','Точка у часов красная или сверху «Tellimusi ei uuendata».',[
+   ['net','Новые заказы не приходят','Точка на логотипе красная или сверху «Tellimusi ei uuendata».',[
      'Wi-Fi на планшете подключён? Нажми <b>Proovi uuesti</b> и подожди минуту.',
      'Точка зелёная, но тихо? Если сверху <b>Kodulehel KINNI</b>, позвони владельцу, открывает только он.',
      'Видишь заказы-примеры? <b>Seaded → Köök → Päris tellimused (LIVE)</b> должно быть включено.',
@@ -109,7 +109,7 @@ $T=[
   'lead'=>'Find your problem and go in order. Orders are kept on the server, nothing is lost.',
   'back'=>'← Tellimused','print'=>'Print A4',
   'steps'=>[
-   ['net','New orders do not come','The dot next to the clock is red, or “Tellimusi ei uuendata” is at the top.',[
+   ['net','New orders do not come','The dot on the logo is red, or “Tellimusi ei uuendata” is at the top.',[
      'Is the tablet Wi-Fi connected? Tap <b>Proovi uuesti</b> and wait one minute.',
      'Dot green but silent? If <b>Kodulehel KINNI</b> is at the top, call the owner: they open it.',
      'You see example orders? <b>Seaded → Köök → Päris tellimused (LIVE)</b> must be on.',

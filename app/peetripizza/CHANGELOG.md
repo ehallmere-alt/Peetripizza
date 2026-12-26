@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.84.0 — 2026-12-26 (экраны в залах: без белых плашек)
+## 20.86.0 — 2026-12-26 (экраны в залах: без белых плашек)
 Owner 26.12 with a photo of the preview: white photos and text on white boxes do not look good on the yellow. Only the look of `tv.php`; programmes, times, prices and the kitchen are not changed.
 - Pizzas lie on the yellow (Pappa: red) ground itself: the cut-out photos of `assets/reklaam-v203700/` instead of the small ones with a white square, bigger; the price is a label on the edge of the pizza. A last page with four or fewer pizzas shows them in one big row.
 - Kombod: panels in the colour of the brand with photos of the pizzas the combo names. The old price stands above the new one (with three combos it ran out of the box).
@@ -8,6 +8,11 @@ Owner 26.12 with a photo of the preview: white photos and text on white boxes do
 - «Praegu umbes N min» no longer covers the last line on an upright screen.
 - Owner 26.12 «хочу чтоб можно было добавлять что хочу, любое видео или фото»: own files straight from the card of a screen, several at once, «Lisa menüü vahele» or «Näita ainult minu faile» (a programme of its own for that screen; the menu programme stays in the list). No new screen is needed.
 - A .mov from an iPhone with H.264 inside is taken (before: refused). HEVC is still refused, now with a hint what to choose on the iPhone.
+
+## 20.85.0 — 2026-12-26 (pack 25: the last three finished pull requests of the second project in one)
+PR #307 (20.70.2, kitchen: dot on the logo, Boonused and Statistika always in the header), #309 (20.77, three pizzas for a company in the QR menu) and #317 (20.76, how two pizzas differ, on the kitchen recipe) on top of 20.83; what each does is in its own part below.
+- «Alusta valmistamist» was cut at both ends on an upright tablet 761–899 px wide; the letters are smaller there. Wider screens as before.
+
 
 ## 20.83.0 — 2026-12-26 (Robinsoni OS, pack 24: four finished pull requests in one)
 PR #312 (20.72), #313 (20.71), #314 (20.73) and #315 (20.74) of the second project, put together on top of 20.80; what each does is in its own part below.
@@ -44,6 +49,19 @@ Owner 26.12 «Добавь или иконки или эскизы а то не 
 - Frantsiis on the phone: rows instead of half-empty tiles; Arved and the tab itself have their own icons.
 - Küsimused: an icon by every question. Seaded: «Raske olukord» and «Kui midagi ei tööta» no longer share one icon.
 - New: `auth/os-margid-v207600.php`, `assets/os-margid-v207600.css`. Test: `tests/api/v207600.py`.
+## 20.70.2 — 2026-12-26 (кухня: точка связи на логотипе, бонусы и статистика всегда в шапке)
+Owner 26.12: «Надо чтоб помещалось и бонусы и статистика. Онлайн … так сохраним место», then «Давай точку на лого».
+- The connection dot moved from the clock to the corner of the logo, Peetri and Pappa alike: green = real orders come in, red = no connection (same rule as 19.64). The old dot is hidden, not removed.
+- Boonused and Statistika stand side by side on every screen from 320 px; the logo is never covered. Before, a phone had only Boonused and below 375 px no logo.
+- 761–799 px: the menu button and the logo stand together again.
+- Köögi juhend and «Kui midagi ei tööta»: «the dot on the logo», three languages.
+- New: `assets/head-v20630.css`; changed `bonus-head-v19240.js`, `dot-v19640.js`. Test: browser «v19.64/v20.63».
+## 20.76.0 — 2026-12-26 (рецепты на кухне: чем отличаются две пиццы)
+Owner 26.12 picked 272 of «36 идей, пункты 259–294». The main screen of the kitchen is not changed; nothing is stored or sent.
+- Under a recipe: «Sarnased pitsad», up to three pizzas of this pizzeria that are easy to mix up (at least half of the ingredients are the same).
+- A tap puts the two side by side, «Mis vahe on?»: what only one of them has is blue or yellow, what both have is one line below.
+- Opened from an order, it also shows ingredients both have in a different amount, for the ordered size. From the picture list no size is known, so no grams are compared.
+- Test: browser «v20.76».
 
 
 ## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
@@ -53,6 +71,12 @@ Owner 26.12: «На кухне в рецептах чтобы были толь�
 - A tap on the name of a pizza on an order works as before, also for a pizza that has just left the menu. Robinsoni OS → Retseptid is not changed.
 - The site is only read, from the same saved copies as «Menüü ja hinnad»: at most one new copy an hour per pizzeria, after the tablet has its answer.
 - New: `auth/retseptid-koht-v206200.php`. Tests: `tests/api/v206200.py`, browser «v20.31».
+## 20.77.0 — 2026-12-26 («Три пиццы на компанию» в меню по QR)
+Owner 26.12 picked 278 of «36 идей, пункты 259–294». Kitchen code is not changed; nothing is sent to the Peetri site.
+- Menu behind the QR (`m.php`): «Kolm pitsat seltskonnale» above the menu: one pizza with meat, one spicy, one with vegetables, with photo, price and the sum «Kokku alates». Estonian, Russian, English.
+- All three from the menu of this pizzeria, in each kind the one it sold most in 30 days. Prices are those of the site, no own discount.
+- One of the three missing, without a price or with an unknown topping: the whole block is not shown.
+- New: `auth/menu-kolm-v206800.php`. Test: `tests/api/v206800.py`. The rules «never suggest» and «spicy» are now shared with the three questions (`pp205000_toppings()`, `pp205000_hot()`).
 
 ## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.

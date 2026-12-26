@@ -170,7 +170,7 @@ await test('Product contract: no kitchen search, no LIVE Engine badges, Ooteaeg 
  assert(!/Köögimeeskond|Tarnekalender/i.test(txt),'removed module text visible');
  const waits=await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.children.length===0&&/^\s*Ooteaeg\s*$/i.test(e.textContent)&&e.getClientRects().length).map(e=>!!e.closest('.topbar')));
  assert(waits.length&&waits.every(Boolean),'Ooteaeg shown outside the header');
- assert(!(await visible(p,'#pp172-mode'))&&await visible(p,'#pp1964-dot'),'19.64: header must show the dot, not the OFFLINE|LIVE switch');
+ assert(!(await visible(p,'#pp172-mode'))&&await visible(p,'.topbar #pp2063-mark'),'20.63: the dot on the logo must show the connection, not the OFFLINE|LIVE switch');
  assert(!(await visible(p,'#ordersPage .pp157-list-header')),'v17.3: row under the header still visible');
  assert(await p.evaluate(()=>!!document.querySelector('button[aria-label="Laadi päris tellimused ainult lugemiseks"]')),'native LIVE button removed from DOM');
  await p.ctx.close();
@@ -225,21 +225,23 @@ await test('LIVE (mocked, read-only): sync, then outage keeps last orders + warn
 
 await test('v19.24/19.32: Boonused and Statistika side by side in the header, never touch Ooteaeg',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForTimeout(1500);
- for(const vp of [{width:1366,height:1024},{width:1280,height:800},{width:1024,height:768},{width:768,height:1024},{width:390,height:844}]){
+ for(const vp of [{width:1366,height:1024},{width:1280,height:800},{width:1024,height:768},{width:768,height:1024},{width:600,height:960},{width:430,height:932},{width:390,height:844},{width:375,height:812},{width:360,height:740},{width:320,height:640}]){
   await p.setViewportSize(vp);await p.waitForTimeout(300);
   const r=await p.evaluate(()=>{const b=document.getElementById('pp19240-bonus');if(!b)return {missing:true};const vis=b.getClientRects().length>0;const br=b.getBoundingClientRect();
    const mid=['pp1754-wminus','pp1722-wait'].map(id=>document.getElementById(id)).filter(e=>e&&e.getClientRects().length).map(e=>e.getBoundingClientRect().left);
    const brand=document.querySelector('.topbar .brandgroup').getBoundingClientRect();
    const st=document.getElementById('pp19240-stats'),sv=!!st&&st.getClientRects().length>0,sr=sv?st.getBoundingClientRect():null;
    const orig=document.getElementById('pp171-stats');
-   return {vis,label:vis&&getComputedStyle(b.querySelector('.pp19240-label')).display!=='none',touch:vis&&mid.length&&Math.max(br.right,sr?sr.right:0)>Math.min(...mid)+2,left:vis&&br.left<brand.left,
+   const lg=document.querySelector('.topbar .pp116-logo'),lr=lg.getBoundingClientRect();
+   return {logo:lr.width>=34&&getComputedStyle(lg).visibility==='visible'&&lr.right<=br.left,wide:document.documentElement.scrollWidth>innerWidth,vis,label:vis&&getComputedStyle(b.querySelector('.pp19240-label')).display!=='none',touch:vis&&mid.length&&Math.max(br.right,sr?sr.right:0)>Math.min(...mid)+2,left:vis&&br.left<brand.left,
     pair:sv&&sr.left>=br.right&&sr.left-br.right<14&&Math.abs(sr.top-br.top)<3,both:sv&&orig.getClientRects().length>0};});
   assert(!r.missing,'Boonused header button missing');
   assert(!r.touch,'Boonused touches Ooteaeg at '+vp.width+'px');
   assert(!r.left,'Boonused not after the point name at '+vp.width+'px');
   assert(r.vis,'Boonused hidden at '+vp.width+'px');
   if(vp.width>=1366)assert(r.label,'Boonused label hidden at '+vp.width+'px');
-  if(vp.width>=768)assert(r.pair,'Boonused and Statistika not side by side at '+vp.width+'px');
+  assert(r.pair,'Boonused and Statistika not side by side at '+vp.width+'px');
+  assert(r.logo&&!r.wide,'v20.63: logo covered or page too wide at '+vp.width+'px');
   assert(!r.both,'two Statistika buttons at '+vp.width+'px');
  }
  await p.setViewportSize({width:1280,height:800});await p.waitForTimeout(300);
@@ -274,24 +276,25 @@ await test('Header shortcuts: Statistika uses the existing navigation (Valmis bu
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
-await test('v19.64: header dot green only when LIVE is connected; Seaded LIVE switch drives the hidden OFFLINE|LIVE switch',async()=>{
+await test('v19.64/v20.63: the dot on the logo is green only when LIVE is connected; Seaded LIVE switch drives the hidden OFFLINE|LIVE switch',async()=>{
  const p=await page(browser);let down=false;
  await p.route('**/api/live.php*',r=>down?r.fulfill({status:500,body:'x'}):r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
  await p.goto(url);await p.waitForTimeout(1500);
  const st=()=>p.evaluate(()=>({dot:document.getElementById('pp1964-dot')?.dataset.net,mode:document.getElementById('pp172-mode')?.dataset.state,sw:document.getElementById('pp1964-live')?.checked}));
- assert(await visible(p,'#pp1964-dot'),'dot not visible');assert(!(await visible(p,'#pp172-mode')),'OFFLINE|LIVE switch still visible');
+ const bg=()=>p.evaluate(()=>{const l=document.querySelector('.topbar #pp2063-mark'),g=document.querySelector('.topbar .pp116-logo').getBoundingClientRect(),r=l.getBoundingClientRect();return (r.width>8&&r.left<g.right&&r.right>g.right-4&&r.top<g.bottom&&r.bottom>g.bottom-4?'':'off the logo ')+l.dataset.net+' '+getComputedStyle(l).backgroundColor});
+ assert(!(await visible(p,'#pp1964-dot')),'20.63: the dot is back');assert(await bg()==='bad rgb(217, 45, 32)','dot on the logo not red without LIVE: '+await bg());assert(!(await visible(p,'#pp172-mode')),'OFFLINE|LIVE switch still visible');
  let s=await st();assert(s.dot==='bad'&&s.mode==='demo'&&s.sw===false,'offline start wrong: '+JSON.stringify(s));
  const anim=await p.evaluate(()=>getComputedStyle(document.getElementById('pp1964-dot')).animationName);assert(anim==='none','dot animated: '+anim);
  await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(600);
  assert(await visible(p,'#pp1964-row'),'LIVE row not in Seaded → Köök');
  await p.click('#pp1964-row label');await p.waitForTimeout(2500);
- s=await st();assert(s.dot==='ok'&&s.mode==='live'&&s.sw===true,'LIVE on wrong: '+JSON.stringify(s));
+ s=await st();assert(s.dot==='ok'&&s.mode==='live'&&s.sw===true,'LIVE on wrong: '+JSON.stringify(s));assert(await bg()==='ok rgb(31, 166, 95)','dot on the logo not green with LIVE: '+await bg());
  down=true;await p.waitForTimeout(24000);
  s=await st();assert(s.dot==='bad','dot not red after LIVE outage: '+JSON.stringify(s));
  await p.click('#pp1964-row label');await p.waitForTimeout(1200);
  s=await st();assert(s.mode==='demo'&&s.sw===false&&s.dot==='bad','LIVE off wrong: '+JSON.stringify(s));
  await p.setViewportSize({width:390,height:844});await p.evaluate(()=>document.querySelector('#drawer [data-page="orders"]')?.click());await p.waitForTimeout(500);
- assert(await visible(p,'#pp1964-dot'),'dot hidden on the phone');
+ assert(await visible(p,'.topbar .pp116-logo')&&/^bad/.test(await bg()),'logo hidden or its dot not red on the phone');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v19.65: kitchen menu no longer says «ei muuda päris tellimusi» (statuses do reach the site); brand line stays',async()=>{
@@ -1786,6 +1789,26 @@ await test('v20.31: a tap on a pizza name opens its recipe with the grams of tha
   await p.click('#pp203100 .pp203100-x');assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });
+await test('v20.76: «Sarnased pitsad» under a recipe → two pizzas side by side, the difference is coloured, grams only for the ordered size',async()=>{
+ const G=(...v)=>[...v,'','','','','',''].slice(0,6),R=(n,r,x={})=>({n,p:'',f:1,r,b:'',s:[],a:null,...x}),J=['Juust',G('90','180','90','180','260','280')],K=['Kaste',G('50','90','50','90','120','130')],S=['Sibul',G('20','35','20','35','55')];
+ const list=[R('Mafioso',[J,K,S,['Peekon',G('40','70','40','70','110')]]),R('Romana',[['juust',G('90','180','90','180','240')],K,S,['Sink',G('40')]]),R('Margherita',[J,K]),R('Kalapitsa',[J,['Tuunikala',G('1')],['Kapparid',G('1')],['Sidrun',G('1')]]),R('Teise koha oma',[J,K,S],{m:0})];
+ for(const vp of [{width:1180,height:820},{width:360,height:740}]){
+  const p=await page(browser,{viewport:vp});await p.route('**/api/retseptid-v203100.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sizes:['VÕ','SÕ','VP','SP','Pere Õ','Pere P'],list,extra:{}})}));
+  await p.goto(BASE+'dashboard.php?__pp_test_reset=1');await p.goto(BASE+'dashboard.php');await p.waitForTimeout(3000);await p.evaluate(()=>window.PP203100.load());
+  const get=()=>p.evaluate(()=>{const b=document.querySelector('#pp203100'),q=s=>[...b.querySelectorAll(s)].map(e=>e.textContent).join('|'),n=b.querySelector('.pp203100-panel');return {t:q('h2'),like:q('.pp206700-like button'),a:q('.pp206700-two .a li'),b:q('.pp206700-two .b li'),td:q('.pp206700 tr'),h:q('.pp206700 h4'),both:q('.pp206700>p'),over:n.scrollWidth-n.clientWidth}});
+  if(vp.width<700)await p.click('[data-pp109-tab="active"]');
+  await p.locator('#ordersPage .ordercard.pp118-active .product-line:not(.pp1728-moved)',{hasText:'Mafioso'}).first().locator('.pp177-name').click();await p.waitForTimeout(200);
+  let w=await get();assert(w.like==='Romana','only a similar pizza of this pizzeria: '+JSON.stringify(w));
+  await p.click('#pp203100 .pp206700-like button');w=await get();
+  assert(w.t==='Mis vahe on?'&&w.a==='Peekon'&&w.b==='Sink'&&w.td==='Juust260 g240 g'&&/Pere Õ/.test(w.h)&&w.both==='Kaste, Sibul'&&w.over<=0,'side by side: '+JSON.stringify(w));
+  assert(await p.evaluate(()=>getComputedStyle(document.querySelector('.pp206700-two .a')).backgroundColor!==getComputedStyle(document.querySelector('.pp206700-two .b')).backgroundColor&&document.querySelectorAll('#pp203100 .pp203100-back').length===1),'colours, one way back');
+  await p.click('#pp203100 .pp203100-back');assert((await get()).t==='Mafioso'&&(await p.textContent('#pp203100 thead'))==='Pere Õ','back to the recipe of the ordered size');
+  await p.keyboard.press('Escape');await p.evaluate(()=>document.getElementById('pp203100-nav').click());await p.waitForTimeout(300);
+  await p.click('#pp203100 .pp203100-grid button:first-child');await p.click('#pp203100 .pp206700-like button');w=await get();
+  assert(w.a==='Peekon'&&w.td===''&&w.both==='Juust, Kaste, Sibul','from the pictures: no size, no grams: '+JSON.stringify(w));
+  await p.click('#pp203100 .pp203100-back');await p.click('#pp203100 .pp203100-back');assert(await visible(p,'#pp203100 .pp203100-grid'),'back to all');assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
+});
 await test('v20.32: grams of all pizzas in one table — copy from a similar pizza, only the changed cells are sent, 360 px without sideways scroll; allergens: a change takes the tick away',async()=>{
  const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-grammid-v203200.css');const er=[];p.on('pageerror',e=>er.push(String(e)));
  const rw=(n,v)=>'<div class="rw"><input type="text" class="nm32" value="'+n+'" readonly>'+[0,1,2,3,4,5].map(s=>'<input data-s="'+s+'" value="'+(v[s]||'')+'">').join('')+'</div>';
@@ -1964,7 +1987,7 @@ await test('v20.38: pizzeria screen — four digits first, then the parts one af
   await p.goto(BASE+'tv.php');await p.waitForFunction(()=>document.querySelector('.pr h1')?.textContent==='4821');await p.waitForURL(/c=e0123456789abcdef/,{timeout:9000});
   await p.waitForSelector('.kiht.on .pz');await p.waitForTimeout(900);
   const r=await p.evaluate(()=>({n:document.querySelectorAll('.pz li').length,cut:[...document.querySelectorAll('.pz li,.pz section,#lava')].filter(e=>e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2).length,out:[...document.querySelectorAll('.pz li')].some(e=>{const b=e.getBoundingClientRect();return b.right>innerWidth||b.bottom>innerHeight;})}));
-  assert(r.n===8&&!r.cut&&!r.out,'cards '+vp.width+' '+JSON.stringify(r));assert(await p.$$eval('.pz li',e=>e.every(x=>{const s=x.querySelector('strong').getBoundingClientRect(),i=x.querySelector('img').getBoundingClientRect(),b=x.querySelector('b').getBoundingClientRect();return getComputedStyle(x).backgroundColor==='rgba(0, 0, 0, 0)'&&s.bottom<=i.bottom&&s.bottom<=b.top;})),'20.84: no white box, the price on the pizza');net=false;
+  assert(r.n===8&&!r.cut&&!r.out,'cards '+vp.width+' '+JSON.stringify(r));assert(await p.$$eval('.pz li',e=>e.every(x=>{const s=x.querySelector('strong').getBoundingClientRect(),i=x.querySelector('img').getBoundingClientRect(),b=x.querySelector('b').getBoundingClientRect();return getComputedStyle(x).backgroundColor==='rgba(0, 0, 0, 0)'&&s.bottom<=i.bottom&&s.bottom<=b.top;})),'20.86: no white box, the price on the pizza');net=false;
   const seen=new Set();for(let i=0;i<16;i++){await p.waitForTimeout(300);(await p.$$eval('.kiht.on h1',e=>e.map(x=>x.textContent))).forEach(x=>seen.add(x));}
   assert([...seen].sort().join()==='Pere,Pitsad','Saturday without internet: '+[...seen]);
   if(vp.width===1920){net=true;now=mon;await p.reload();await p.waitForFunction(()=>[...document.querySelectorAll('.kiht.on h1')].some(e=>e.textContent==='Lõuna'),null,{timeout:9000});}
