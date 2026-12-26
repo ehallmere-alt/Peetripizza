@@ -1,6 +1,6 @@
 /* Peetri Pizza v18.60 — «Keeldu tellimusest» in the order details window (LIVE only).
  * Same as refusing/cancelling in the official Peetri panel: PUT /api/orders/{id}/cancelled {"comment":…}
- * through api/official-status-gateway-v1768.php. Works only when Halduskeskus → Peetri Pizza sait → «Tellimused saidile» is ON.
+ * through api/official-status-gateway-v1768.php. Works only when Halduskeskus → Peetri Pizza koduleht → «Tellimused kodulehele» is ON.
  * The reason is required (like the panel), is never shown to the customer and is never written to our logs. */
 (()=>{'use strict';
 if(window.PP1860)return;window.PP1860=true;
@@ -10,7 +10,7 @@ let current=null,busy=false;
 const box=document.createElement('dialog');box.id='pp1860-decline';
 box.innerHTML='<form method="dialog" class="pp1860-box"><h2>Keeldu tellimusest <span id="pp1860-num"></span></h2>'+
  '<label for="pp1860-why">Põhjus (kohustuslik)</label><textarea id="pp1860-why" maxlength="300" rows="3" placeholder="Nt: pitsa otsas, köök suletud"></textarea>'+
- '<p class="pp1860-warn">Tellimus tühistatakse Peetri Pizza saidil. Klient seda teksti ei näe — <b>helista kliendile</b>. Raha tagastamine: nagu Peetri paneelis.</p>'+
+ '<p class="pp1860-warn">Tellimus tühistatakse Peetri Pizza kodulehel. Klient seda teksti ei näe — <b>helista kliendile</b>. Raha tagastamine: nagu Peetri paneelis.</p>'+
  '<p id="pp1860-msg" role="alert"></p>'+
  '<div class="pp1860-actions"><button type="button" id="pp1860-back" class="secondary">Tagasi</button><button type="button" id="pp1860-go" class="pp1860-go">Keeldu tellimusest</button></div></form>';
 document.body.append(box);
@@ -22,11 +22,11 @@ function addButton(){
  b.hidden=!(current&&/^live-[a-f0-9]{24}$/.test(current.id)&&['new','active','done'].includes(current.status));
 }
 function open(){if(!current)return;$('pp1860-num').textContent=current.number?'#'+current.number:'';$('pp1860-why').value='';$('pp1860-msg').textContent='';$('pp1860-go').disabled=false;box.showModal();$('pp1860-why').focus();}
-const ERR={sending_off:'Saatmine saidile on VÄLJAS (Halduskeskus → Peetri Pizza sait). Keeldu Peetri paneelis.',
- status_conflict:'Saidil ei saa seda tellimust enam tühistada. Vaata Peetri paneeli.',order_not_found:'Tellimust ei leitud saidilt.',
+const ERR={sending_off:'Saatmine kodulehele on VÄLJAS (Halduskeskus → Peetri Pizza koduleht). Keeldu Peetri paneelis.',
+ status_conflict:'Kodulehel ei saa seda tellimust enam tühistada. Vaata Peetri paneeli.',order_not_found:'Tellimust ei leitud kodulehelt.',
  comment_required:'Kirjuta põhjus.',kitchen_session_required:'Logi uuesti sisse.',action_in_progress:'Juba saadetakse…',
- write_rejected:'Peetri sait keeldus. Tee see Peetri paneelis.',write_unknown:'Vastust ei tulnud. Kontrolli Peetri paneelis.',
- not_verified:'Saadetud, aga sait ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Peetri sait ei vastanud. Proovi uuesti või tee paneelis.'};
+ write_rejected:'Koduleht keeldus. Tee see Peetri paneelis.',write_unknown:'Vastust ei tulnud. Kontrolli Peetri paneelis.',
+ not_verified:'Saadetud, aga sait ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Koduleht ei vastanud. Proovi uuesti või tee paneelis.'};
 async function go(){
  if(busy||!current)return;const why=$('pp1860-why').value.trim();
  if(!why){$('pp1860-msg').textContent=ERR.comment_required;return;}

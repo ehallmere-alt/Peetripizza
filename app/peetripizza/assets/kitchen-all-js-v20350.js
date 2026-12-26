@@ -180,7 +180,7 @@ try{
 try{
 /* Peetri Pizza v18.60 — «Keeldu tellimusest» in the order details window (LIVE only).
  * Same as refusing/cancelling in the official Peetri panel: PUT /api/orders/{id}/cancelled {"comment":…}
- * through api/official-status-gateway-v1768.php. Works only when Halduskeskus → Peetri Pizza sait → «Tellimused saidile» is ON.
+ * through api/official-status-gateway-v1768.php. Works only when Halduskeskus → Peetri Pizza koduleht → «Tellimused kodulehele» is ON.
  * The reason is required (like the panel), is never shown to the customer and is never written to our logs. */
 (()=>{'use strict';
 if(window.PP1860)return;window.PP1860=true;
@@ -190,7 +190,7 @@ let current=null,busy=false;
 const box=document.createElement('dialog');box.id='pp1860-decline';
 box.innerHTML='<form method="dialog" class="pp1860-box"><h2>Keeldu tellimusest <span id="pp1860-num"></span></h2>'+
  '<label for="pp1860-why">Põhjus (kohustuslik)</label><textarea id="pp1860-why" maxlength="300" rows="3" placeholder="Nt: pitsa otsas, köök suletud"></textarea>'+
- '<p class="pp1860-warn">Tellimus tühistatakse Peetri Pizza saidil. Klient seda teksti ei näe — <b>helista kliendile</b>. Raha tagastamine: nagu Peetri paneelis.</p>'+
+ '<p class="pp1860-warn">Tellimus tühistatakse Peetri Pizza kodulehel. Klient seda teksti ei näe — <b>helista kliendile</b>. Raha tagastamine: nagu Peetri paneelis.</p>'+
  '<p id="pp1860-msg" role="alert"></p>'+
  '<div class="pp1860-actions"><button type="button" id="pp1860-back" class="secondary">Tagasi</button><button type="button" id="pp1860-go" class="pp1860-go">Keeldu tellimusest</button></div></form>';
 document.body.append(box);
@@ -202,11 +202,11 @@ function addButton(){
  b.hidden=!(current&&/^live-[a-f0-9]{24}$/.test(current.id)&&['new','active','done'].includes(current.status));
 }
 function open(){if(!current)return;$('pp1860-num').textContent=current.number?'#'+current.number:'';$('pp1860-why').value='';$('pp1860-msg').textContent='';$('pp1860-go').disabled=false;box.showModal();$('pp1860-why').focus();}
-const ERR={sending_off:'Saatmine saidile on VÄLJAS (Halduskeskus → Peetri Pizza sait). Keeldu Peetri paneelis.',
- status_conflict:'Saidil ei saa seda tellimust enam tühistada. Vaata Peetri paneeli.',order_not_found:'Tellimust ei leitud saidilt.',
+const ERR={sending_off:'Saatmine kodulehele on VÄLJAS (Halduskeskus → Peetri Pizza koduleht). Keeldu Peetri paneelis.',
+ status_conflict:'Kodulehel ei saa seda tellimust enam tühistada. Vaata Peetri paneeli.',order_not_found:'Tellimust ei leitud kodulehelt.',
  comment_required:'Kirjuta põhjus.',kitchen_session_required:'Logi uuesti sisse.',action_in_progress:'Juba saadetakse…',
- write_rejected:'Peetri sait keeldus. Tee see Peetri paneelis.',write_unknown:'Vastust ei tulnud. Kontrolli Peetri paneelis.',
- not_verified:'Saadetud, aga sait ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Peetri sait ei vastanud. Proovi uuesti või tee paneelis.'};
+ write_rejected:'Koduleht keeldus. Tee see Peetri paneelis.',write_unknown:'Vastust ei tulnud. Kontrolli Peetri paneelis.',
+ not_verified:'Saadetud, aga sait ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Koduleht ei vastanud. Proovi uuesti või tee paneelis.'};
 async function go(){
  if(busy||!current)return;const why=$('pp1860-why').value.trim();
  if(!why){$('pp1860-msg').textContent=ERR.comment_required;return;}
@@ -2798,7 +2798,7 @@ try{
  *    "Prindi" stays for a copy. Undo (Tagasi) and Valmis never print.
  * 4) Every pizzeria: the name under the logo / in old headers comes from the login, not a fixed "KOLDE".
  * 6) LIVE "Võta vastu" / "Valmis" ask our server what WOULD be sent to peetripizza.ee (dry run, official-status-gateway-v1768.php,
- *    PP1768_OFFICIAL_WRITES=false). The answer is written to the pizzeria's journal (Halduskeskus → Peetri Pizza sait). Nothing is sent.
+ *    PP1768_OFFICIAL_WRITES=false). The answer is written to the pizzeria's journal (Halduskeskus → Peetri Pizza koduleht). Nothing is sent.
  * Hooks into fetch() of api/kitchen-status.php only after a successful save, so LIVE / timers / Valmis work exactly as before. */
 (function(){
  'use strict';
@@ -2872,7 +2872,7 @@ try{
   const go=(tail.get(id)||Promise.resolve()).then(()=>new Promise(r=>setTimeout(r,400))).then(()=>{
    try{return fetch('api/official-status-gateway-v1768.php',{method:'POST',credentials:'same-origin',cache:'no-store',
     headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)})
-     // v18.53: when "Tellimused saidile" is ON, tell the kitchen if the site did NOT get it (never when OFF).
+     // v18.53: when "Tellimused kodulehele" is ON, tell the kitchen if the site did NOT get it (never when OFF).
      .then(r=>r.json()).then(j=>{
       if(!j||!j.site_sending||j.ok)return;
       const n=number?' #'+number:'';
@@ -2880,7 +2880,7 @@ try{
       else if(j.error==='wolt_over_60')say('Wolt Drive: aeg üle 60 min'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='wolt_unavailable')say('Wolt ei andnud kullerit'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='status_conflict')return;
-      else say('Peetri saidile ei läinud'+n+'. Tee see Peetri paneelis.');
+      else say('Peetri kodulehele ei läinud'+n+'. Tee see Peetri paneelis.');
      }).catch(()=>{});}catch(_){}
   });
   const step=Promise.race([go,new Promise(r=>setTimeout(r,25000))]); // a hanging answer does not hold the next press forever
@@ -3977,7 +3977,7 @@ try{
   const body=box.querySelector('.r-body');const s=j.stars;
   if(!s){body.innerHTML='<p class="r-empty">'+esc(label[p]?('Hindeid '+label[p]+' pole.'):'Hindeid pole.')+'</p>';return;}
   const bar=(t,v)=>'<li class="'+tone(v)+'"><span>'+t+'</span><i><em data-w="'+(v==null?0:Math.round(v/5*100))+'"></em></i><b>'+esc(num(v))+'</b></li>';
-  let h='<div class="r-top"><div class="r-big '+tone(s.avg)+'"><b>'+esc(num(s.avg))+'</b><div>'+stars(s.avg)+'<small>'+s.n+' '+(s.n===1?'hinnang':'hinnangut')+'</small></div></div>'+
+  let h='<div class="r-top"><div class="r-big '+tone(s.avg)+'"><b>'+esc(num(s.avg))+'</b><div>'+stars(s.avg)+'<small>'+s.n+' '+(s.n===1?'hinne':'hinnet')+'</small></div></div>'+
    '<ul class="r-bars">'+bar('Maitse',s.taste)+bar('Teenindus',s.service)+bar('Tellimine',s.process)+'</ul></div>';
   const rv=Array.isArray(j.reviews)?j.reviews:[];
   if(rv.length){
@@ -4563,7 +4563,7 @@ try{
  * 1. Ooteaeg AUTO: the kitchen picks Ooteaeg from the pizzas in work (new + in work, pre-orders only from their start).
  *    Goes up after 1 minute, down only after 5 calm minutes. Choosing a value by hand (tiles, − / +) turns AUTO off.
  *    Saved per pizzeria in api/wait-time.php, so every device of the pizzeria shows the same; it reaches the site
- *    through the existing «Ooteaeg saidile» switch.
+ *    through the existing «Ooteaeg kodulehele» switch.
  * 2. Pitseeria kodulehel: in the Ooteaeg window the pizzeria's state on the site (open / KINNI). Since 19.24 read only:
  *    the owner opens / closes from Robinsoni OS (owner 17.12: workers closed the pizzeria and sat idle). api/site-control-v1884.php, switch 'pause' in Omaniku keskus. While closed: a red chip in the header.
  * 3. Otsas kodulehele: «Otsas» / «Saadaval» on a topping, dip or drink in Tooted also changes the site (switch 'otsas').
@@ -4581,7 +4581,7 @@ try{
   return {ok:r.ok&&!!(j&&j.ok),status:r.status,j:j||{}};
  }
  const ERR={switch_off:'Omaniku keskuses on see lüliti väljas',kitchen_session_required:'Peetri Pizza sessioon aegus: logi välja ja uuesti sisse',
-  site_unavailable:'Peetri Pizza sait ei vastanud',site_refused:'Peetri Pizza sait ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
+  site_unavailable:'Peetri Pizza koduleht ei vastanud',site_refused:'Koduleht ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
   not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)',
   site_not_applied:'sait vastas, aga ei jätnud meelde'}; // v19.36: the site is read again after every change
  const errText=e=>ERR[e]||'Ei õnnestunud';
@@ -5267,7 +5267,7 @@ function sw(){
  let i=$('pp1964-live');if(i)return i;
  const wl=$('pp174-wakelock'),anchor=wl&&wl.closest('.pp163-setting-row');if(!anchor)return null;
  const row=document.createElement('div');row.id='pp1964-row';row.className='pp163-setting-row pp174-setting-row pp1964-row';
- row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused saidilt, punkt päises roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
+ row.innerHTML='<div><strong>Päris tellimused (LIVE)</strong><small>Sees = tellimused kodulehelt, punkt päises roheline. Väljas = OFFLINE näidised.</small></div><label><input type="checkbox" id="pp1964-live"><span>Sees</span></label>';
  anchor.after(row);
  return $('pp1964-live');
 }

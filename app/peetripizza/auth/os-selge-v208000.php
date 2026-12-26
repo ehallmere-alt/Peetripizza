@@ -16,7 +16,7 @@ function pp208000_group(array $row): string {
     if(preg_match('/^Logid|varukoop/ui',$n))return 'logi';
     if(preg_match('/parool|sisselogimi|võtmed|tahvli QR/ui',$n)||$how==='ainult räsi')return 'parool';
     if(preg_match('/klien|kaebus|tellimuste|hinne|hinded|^karbi/ui',$n))return 'klient';
-    if(preg_match('/frantsiis|üleandmi|eksam|standardite/ui',$n))return 'partner';
+    if(preg_match('/frantsiis|partner|üleandmi|eksam|standardite/ui',$n))return 'partner';
     return 'muu';
 }
 /** group key => rows, in the order of PP208000_GROUPS, without empty ones */

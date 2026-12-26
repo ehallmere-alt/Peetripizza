@@ -72,25 +72,27 @@ function pp203000_days(array $days,string $name,string $from,string $to): array 
 
 /** (2) + (19) The product page. $c: ids, pts, nameOf, brandChip, boss, now(DateTimeImmutable), name */
 function pp203000_product(array $c): string {
-    $e='pp203000_e';$name=pp203000_clean($c['name']);$now=$c['now'];$back='<p class="st19-backlink">'.pp19980_back('?v=tooted','Tooted').'</p>';
+    $e='pp203000_e';$name=pp203000_clean($c['name']);$now=$c['now'];$back='<p class="st19-backlink">'.(isset($c['rc'])?pp19980_back('?v=retseptid','Kõik retseptid'):pp19980_back('?v=tooted','Tooted')).'</p>';
     $from=$now->modify('-29 days')->format('Y-m-d');$to=$now->modify('+1 day')->format('Y-m-d');
     $B=[];foreach($c['ids'] as $id)$B[pp1848_brand((int)$id)==='pappa'?'pappa':'peetri']=true;$B=array_keys($B);
-    $sum=[];$pt=[];$known=false;
+    $rc=$c['rc']??pp203000_recipe($name,$B); // v20.73 (259): the recipe page and the product page are one page
+    $two=$rc?pp206400_brands($name,$B):[];if(count($two)>1){$B=[$rc[1]['brand']];$c['ids']=array_values(array_filter($c['ids'],static fn($id)=>pp1848_brand((int)$id)===$B[0]));}
+    $sum=[];$pt=[];$known=false;$key=pp203000_key($name);
     for($d=$now->modify('-29 days');$d->format('Y-m-d')<$to;$d=$d->modify('+1 day'))$sum[$d->format('Y-m-d')]=0;
     foreach($c['ids'] as $id){$days=(array)($c['pts'][$id]['days']??[]);
-        foreach(pp203000_days($days,$name,$from,$to) as $d=>$q)if($q>0){$sum[$d]=($sum[$d]??0)+$q;$pt[$id]=($pt[$id]??0)+$q;$known=true;}}
-    $rc=pp203000_recipe($name,$B);
+        foreach($rc?pp206400_days($days,$key,$from,$to):pp203000_days($days,$name,$from,$to) as $d=>$q)if($q>0){$sum[$d]=($sum[$d]??0)+$q;$pt[$id]=($pt[$id]??0)+$q;$known=true;}}
     $src=$rc&&$rc[1]['photo']!==''?pp20500_src($rc[0],$rc[1]):pp203000_photo($name,$B);
     if(!$known&&!$rc&&$src==='')return $back.'<section class="panel wide"><p class="empty">Seda toodet ei leitud.</p>'.pp203000_next('?v=tooted','Kõik tooted').'</section>';
     $all=array_sum($sum);$pr=pp203000_prices($name,$B);
     // ---- head: photo, name, price, pieces, recipe
-    $o=$back.'<section class="panel wide td30">'.($src!==''?'<img class="ph30" src="'.$src.'" alt="" width="180" height="180">':'').'<div class="in30"><h2>'.$e($name).'</h2><dl>';
+    $o=$back.(count($two)>1?pp206400_seg($two,$rc[0]):'').'<section class="panel wide td30">'.($src!==''?'<img class="ph30" src="'.$src.'" alt="" width="180" height="180">':'').'<div class="in30"><h2>'.$e($name).'</h2><dl>';
     foreach($pr as $b=>$x)$o.='<div><dt>Hind kodulehel'.(count($pr)>1?', '.($b==='pappa'?'Pappa':'Peetri'):'').'</dt><dd>alates '.$e(pp1861_eur($x)).'</dd></div>';
+    if($rc&&$c['boss'])$o.=pp206400_left($rc[1]);
+    if($rc)$o.='<div><dt>7 päeva</dt><dd>'.$e(pp203000_n(array_sum(array_slice($sum,-7)))).' tk</dd></div>';
     $o.='<div><dt>30 päeva</dt><dd>'.$e(pp203000_n($all)).' tk</dd></div>';
     $o.='</dl>';
-    if($rc){$full=pp20500_filled($rc[1]);$al=pp203000_al_html($rc[1]);
-        $o.=$al.'<p class="ac30"><a class="btn30" href="?v=retsept&amp;r='.$e($rc[0]).(!$full&&$c['boss']?'&amp;muuda=1':'').'">'.(!$full&&$c['boss']?'Lisa grammid':'Ava retsept').'</a></p>';}
-    $o.='</div></section>';
+    if($rc)$o.=pp206400_state($rc[1],$pr);
+    $o.='</div></section>'.($rc?pp206400_recipe($rc[0],$rc[1],$c['boss']):'');
     // ---- where it is out today: the product itself or a topping of its recipe
     if($c['boss']||$c['ids']){
         $since=pp19580_since(pp1847_site_rows()['rows']??[]);$need=[pp203000_key($name)=>$name];

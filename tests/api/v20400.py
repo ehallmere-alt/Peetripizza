@@ -44,7 +44,7 @@ o={};c,h,_=req(o,'os/')
 req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 def page(q):
     c,h,_=req(o,'os/'+q);return c,h
-c,h=page('?v=veel');check('v20.60 Kõik lehed: the video has the name of its page','>Päevapakkumise video</span></a>' in h.replace('&shy;',''))
+c,h=page('?v=veel');check('v20.60 Kõik lehed: the video has the name of its page','>Kampaania video</span></a>' in h.replace('&shy;',''))
 req(o,'os/',{'csrf':csrf(h),'action':'fr-demo-add'})
 c,h=page('?v=frantsiis');check('Valmis 6.01?: examples point to Seaded → Andmed','href="?v=pitseeriad#andmed">Seaded, Andmed</a>' in h and 'vajuta all' not in h)
 c,h=page('?v=pitseeriad');check('… and the button is really there','value="fr-demo-del"' in h[h.find('id="andmed"'):])

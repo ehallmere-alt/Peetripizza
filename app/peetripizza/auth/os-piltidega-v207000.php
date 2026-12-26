@@ -7,6 +7,8 @@ declare(strict_types=1);
  * Photos are those of the website already in assets/menuu-v20500/. No photo = a plain pizza, never the photo of another one.
  */
 const PP207000_ICO=[
+    'aastapilt'=>'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 16v-4M12 16V9M17 16v-6"/>','votjad&osa=kysimus'=>'<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="m9 10.500 2.200 2.200L15.500 8.500"/>',
+    'votjad&osa=kirjad'=>'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>','votjad&osa=pakk'=>'<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>',
     'punktid'=>'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>','kaebused'=>'<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M12 8v3.5M12 13.6v.1"/>',
     'kalender'=>'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>','paevapilt'=>'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m4 16 5-5 4 4 3-3 4 4"/>',
     'ekraan'=>'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4M8 12v-2M12 12V8M16 12V9"/>',

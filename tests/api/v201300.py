@@ -47,11 +47,11 @@ if os.path.exists(TF):os.remove(TF)
 c,h=page('?v=aruanne');F=cut(h,'id="veel570"','<p class="note">')
 check('Aruanne: whole markup balanced',c==200 and not bad(h) and bal(h),{t:(h.count('<'+t),h.count('</'+t+'>')) for t in('section','details','div')})
 rows=re.findall(r'<details class="rp13"><summary><span class="h13">(?:<svg.*?</svg>)?([^<]*)</span><b>([^<]*)</b>',F,re.S);T=dict(rows)
-check('(1) every report is a closed row with its number',all(x in T for x in('Pitsad pitseeriate kaupa','Millal on kõige rohkem tööd','Kuidas telliti','Klientide hinded','Hinnangud')) and T['Hinnangud']=='6 halba' and T['Millal on kõige rohkem tööd']=='kell 18–19' and 'class="rp13" open' not in F,rows)
+check('(1) every report is a closed row with its number',all(x in T for x in('Pitsad pitseeriate kaupa','Millal on kõige rohkem tööd','Kuidas telliti','Klientide hinded','Halvad hinded')) and T['Halvad hinded']=='6 halba' and T['Millal on kõige rohkem tööd']=='kell 18–19' and 'class="rp13" open' not in F,rows)
 out=[x for x in re.findall(r'(?<!</summary>)<section class="panel.*?</section>',F,re.S)]
 check('(1) outside a row only the empty ones (hidden by CSS)',all('class="empty"' in x and '<ul' not in x and '<table' not in x for x in out),[x[:200] for x in out])
 R=cut(h,'id="halvad"')
-check('(2) one list: bad ones first, the latest under a tap','Halvad hinded</h2>' not in h and R.count('Saada kööki</button>')==6 and 'Viimased 12 hinnangut' in R and '&lt;b&gt;' in R and 'Maitse <b>2,0</b>' in R,R[:900])
+check('(2) one list: bad ones first, the latest under a tap',h.count('Halvad hinded</h2>')==1 and R.count('Saada kööki</button>')==6 and 'Viimased 12 hinnet' in R and '&lt;b&gt;' in R and 'Maitse <b>2,0</b>' in R,R[:900])
 check('(4) shares by pizzeria, only clear differences coloured',re.findall(r'<td( class="[a-z]+13")?>(\d+%)</td>',cut(h,'class="mx13"','</table>'))[-4:]==[('','93%'),(' class="lw13"','7%'),(' class="lw13"','51%'),(' class="hi13"','49%')],cut(h,'class="mx13"','</table>')[-700:])
 def field(n,s):return re.search(r'name="'+n+'" value="([^"]*)"',s).group(1)
 fm=cut(R,'<form','</form>');d={k:field(k,fm) for k in('csrf','action','p','id','at','n')}
