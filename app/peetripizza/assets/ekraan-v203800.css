@@ -1,4 +1,4 @@
-/* Peetri Pizza v20.38 — pizzeria screen (tv.php). 1rem = 10 px of a 1920×1080 screen (set by ekraan-v203800.js), so one drawing fits every
+/* Peetri Pizza v20.38, v20.82 — pizzeria screen (tv.php). 1rem = 10 px of a 1920×1080 screen (set by ekraan-v203800.js), so one drawing fits every
    screen. Only old CSS (flex, no grid / clamp / aspect-ratio / variables): the browser of a TV can be 8 years old. */
 @font-face{font-family:Montserrat;font-weight:800;src:url(reel-v1883/montserrat-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:900;src:url(reel-v1883/montserrat-latin-900-normal.woff2) format("woff2")}
@@ -21,45 +21,59 @@ ul{list-style:none}
 .leht header img{width:auto;height:11rem;margin-right:4rem}
 .leht header h1{font-size:8.4rem;line-height:1;font-weight:900;color:#00713a}
 /* v20.58: how long a pizza takes now */
-.leht header em{flex:none;margin-left:auto;padding:1.4rem 3rem;border-radius:2.4rem;background:#fff;color:#161616;font-size:4.2rem;line-height:1.1;font-style:normal;font-weight:900;white-space:nowrap}
+.leht header em{flex:none;margin-left:auto;padding:1.4rem 3rem;border-radius:2.4rem;background:#00713a;color:#fff;font-size:4.2rem;line-height:1.1;font-style:normal;font-weight:900;white-space:nowrap}
 .leht footer{display:flex;justify-content:space-between;flex:none;padding-top:1.6rem;font-size:2.4rem}
-.pappa .leht header h1,.pappa .leht footer{color:#fff}
+.pappa .leht header h1,.pappa .leht footer{color:#fff}.pappa .leht header em{background:#fff;color:#c8102e}
 .leht strong{white-space:nowrap;font-weight:900;color:#00713a}
 .pappa .leht strong{color:#c8102e}
-/* all pizzas: 4 × 2 white cards */
+/* v20.82 (Eddyk 26.12: white photos and text on white boxes look bad on the yellow): the pizzas lie on the ground itself, cut out and bigger,
+   the price is a label on the edge of the pizza. No white boxes, not for Pappa either. */
 .pz ul,.kb ul,.ht ul{display:flex;flex:1;min-height:0;margin:2.4rem -1.2rem 0}
-.pz ul{flex-wrap:wrap;align-content:flex-start}
-.pz li{display:flex;flex-direction:column;align-items:center;width:calc(25% - 2.4rem);height:calc(50% - 2.4rem);margin:0 1.2rem 2.4rem;padding:1.2rem 1.8rem 1.6rem;border-radius:2.8rem;background:#fff;text-align:center;overflow:hidden}
-.pz li img{flex:0 1 auto;min-height:0;width:18.4rem;height:18.4rem;object-fit:contain}
-.pz li b{margin-top:.4rem;font-size:3.3rem;line-height:1.05;font-weight:900}
-.pz li p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:.6rem;font:400 2.1rem/1.2 Arial,sans-serif;color:#444}
+.pappa .pz li,.pappa .ht li,.pappa .ls{color:#fff}
+.pz li strong,.ht li strong{position:absolute;left:50%;border-radius:10rem;background:#00713a;color:#fff;line-height:1}
+.pappa .pz li strong,.pappa .ht li strong{background:#fff;color:#c8102e}
+/* all pizzas: 4 × 2 */
+.pz ul{flex-wrap:wrap;align-content:flex-start;justify-content:center}
+.pz li{position:relative;display:flex;flex-direction:column;align-items:center;width:25%;height:50%;padding:0 1.6rem;text-align:center;overflow:hidden}
+.pz li img{flex:none;width:25.4rem;height:25.4rem;object-fit:contain}
+.pz li b{margin-top:.8rem;font-size:3.4rem;line-height:1.05;font-weight:900}
+.pz li p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:.4rem;font:400 2.4rem/1.2 Arial,sans-serif}
 .pz li b,.pz li p,.pz li strong{flex:none}
-.pz li strong{margin-top:auto;font-size:4.4rem;line-height:1}
+.pz li strong{top:18.4rem;margin-left:3.4rem;padding:1rem 1.8rem;font-size:3.8rem}
+/* the last page with four or fewer: one row, bigger */
+.pz.n4 li{height:100%;padding-top:7rem}.pz.n4 li img{width:42rem;height:42rem}.pz.n4 li b{margin-top:2rem;font-size:4.4rem}
+.pz.n4 li p{margin-top:1rem;font-size:2.8rem;-webkit-line-clamp:3}.pz.n4 li strong{top:39rem;margin-left:.6rem;padding:1.3rem 2.4rem;font-size:4.8rem}
+/* a pizza without a photo */
+.pz li b:first-child{margin-top:auto}.pz li b:first-child~strong{position:static;margin:1.4rem 0 auto}
 /* best sellers: three big ones */
-.ht li{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;padding:0 1.6rem;text-align:center}
-.ht li img{width:49rem;height:49rem;object-fit:contain}
-.ht li b{margin-top:1.4rem;font-size:5.6rem;line-height:1;font-weight:900}
+.ht li{position:relative;display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;padding:0 1.6rem;text-align:center}
+.ht li img{flex:none;width:55rem;height:55rem;object-fit:contain}
+.ht li b{margin-top:2rem;font-size:5.6rem;line-height:1;font-weight:900}
 .ht li p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1rem;font:400 3rem/1.2 Arial,sans-serif}
-.ht li strong{margin-top:auto;font-size:7.6rem;line-height:1}
+.ht li strong{top:42.5rem;margin-left:1rem;padding:1.6rem 3rem;font-size:6.6rem}
 /* v20.49: the three of the month, with a place number */
-.t3 li{position:relative}.t3 li i{position:absolute;top:0;left:2rem;width:11rem;height:11rem;border-radius:50%;background:#00713a;color:#fff;font-size:7rem;line-height:11rem;font-style:normal;font-weight:900;text-align:center}
-.t3 li:first-child i{background:#d8321f}.pappa .t3 li i{top:2rem;background:#c8102e}
-/* the photos of Pappa have a white ground, so they stand on white cards */
-.pappa .ht li{margin:0 1.2rem;padding:2rem 2rem 2.6rem;border-radius:3.6rem;background:#fff}
-.pz li b:first-child{margin-top:auto}
-/* combos */
-.kb li{display:flex;flex-direction:column;flex:1;min-width:0;margin:0 1.2rem;padding:4rem;border-radius:3.6rem;background:#fff}
-.kb li b{font-size:6.6rem;line-height:1.05;font-weight:900}
-.kb li p{margin-top:2.4rem;font:400 4rem/1.35 Arial,sans-serif}
-.kb li strong{margin-top:auto;font-size:11rem;line-height:1}
-.leht s{font-size:4rem;font-weight:800;color:#555}
-/* drinks and the rest: two columns of lines */
-.ls>div{display:flex;flex:1;min-height:0;margin:2.4rem -1.2rem 0}
-.ls ul{flex:1;min-width:0;margin:0 1.2rem;padding:2rem 4rem;border-radius:3.6rem;background:#fff}
-.ls li{display:flex;align-items:center;justify-content:space-between;height:11.11%}
-.ls li.h{font-size:4.4rem;font-weight:900;color:#00713a}.pappa .ls li.h{color:#c8102e}
-.ls li b{overflow:hidden;margin-right:2rem;font-size:3.4rem;line-height:1.1}
-.ls li strong{font-size:3.8rem}
+.t3 li i{position:absolute;z-index:1;top:0;left:2rem;width:11rem;height:11rem;border-radius:50%;background:#00713a;color:#fff;font-size:7rem;line-height:11rem;font-style:normal;font-weight:900;text-align:center}
+.t3 li:first-child i{background:#d8321f}.pappa .t3 li i{background:#fff;color:#c8102e}
+/* combos: panels in the colour of the brand, with the pizzas they name */
+.kb li{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;margin:0 1.2rem;padding:3.6rem 4rem;border-radius:3.6rem;background:#00713a;color:#fff}
+.pappa .kb li{background:#8e0b20}
+.kb .ph{display:flex;flex:0 1 24rem;min-height:0;margin-bottom:2.4rem}
+.kb .ph img{flex:none;width:24rem;height:100%;margin-right:-10rem;object-fit:contain}
+.kb.n3 .ph{flex-basis:18rem}.kb.n3 .ph img{width:18rem;margin-right:-9.8rem}
+.kb li b{flex:none;font-size:6.2rem;line-height:1.05;font-weight:900}
+.kb li p{flex:none;margin:1.8rem 0 1.6rem;font:400 3.7rem/1.3 Arial,sans-serif}
+.kb li strong,.pappa .kb li strong{flex:none;margin-top:auto;color:#ffd200;font-size:10rem;line-height:1}.pappa .kb li strong{color:#fff}
+.kb s{display:block;margin-bottom:.6rem;color:#fff;font-size:4rem;font-weight:800}
+/* drinks and the rest: two columns of lines on the ground */
+.ls>div{display:flex;flex:1;min-height:0;margin-top:2.4rem}
+.ls ul{flex:1;min-width:0}.ls ul+ul{margin-left:8rem}
+.ls li{display:flex;align-items:center;justify-content:space-between;height:11.11%;border-bottom:.3rem solid rgba(0,0,0,.16)}
+.pappa .ls li{border-color:rgba(255,255,255,.32)}
+.ls li.h{align-items:flex-end;padding-bottom:1rem;border-color:#00713a;font-size:4.6rem;font-weight:900;color:#00713a}.pappa .ls li.h{border-color:#fff;color:#fff}
+.ls li b{overflow:hidden;margin-right:2rem;font-size:3.5rem;line-height:1.1}
+.ls li strong,.pappa .ls li strong{font-size:4rem}.pappa .ls li strong{color:#fff}
+/* one column: a big pizza goes over the edge next to it */
+.ls.n1 ul{flex:none;width:96rem}.ls.n1 div>img{flex:none;align-self:center;width:88rem;height:88rem;margin:16rem 0 0 8rem;object-fit:contain}
 /* bonuses, own text */
 .leht .bn{flex-direction:row;align-items:center}
 .bn>div{flex:1;padding-right:6rem}.bn h1{font-size:10rem;line-height:1.02;font-weight:900;color:#00713a}
@@ -70,20 +84,24 @@ ul{list-style:none}
 .tx img{height:16rem;width:auto;margin-bottom:5rem}
 .tx h1{font-size:15rem;line-height:1.02;font-weight:900;color:#00713a}.tx h1.l{font-size:11rem}.tx h1.s{font-size:7rem}
 .tx p{max-width:150rem;margin-top:3.6rem;font-size:4.8rem;line-height:1.25}
-.tx strong{margin-top:5rem;padding:2.4rem 5rem;border-radius:3rem;background:#fff;font-size:12rem;line-height:1}
-.pappa .tx h1,.pappa .tx p{color:#fff}
+.tx strong{margin-top:5rem;padding:2.4rem 5rem;border-radius:10rem;background:#00713a;color:#fff;font-size:12rem;line-height:1}
+.pappa .tx h1,.pappa .tx p{color:#fff}.pappa .leht .tx strong{background:#fff;color:#c8102e}
 /* a screen that stands upright */
-.pysti .leht section{padding:6rem 5rem}
+.pysti .leht section{padding:6rem 5rem}.pysti .leht .kb,.pysti .leht .ls{padding-bottom:13rem}
 .pysti .leht header h1{font-size:9rem}.pysti .leht header em{position:absolute;right:5rem;bottom:4rem;padding:1.4rem 2.4rem;font-size:3.7rem}
-.pysti .pz li{flex-direction:column;width:calc(50% - 2.4rem);height:calc(25% - 2.4rem);padding:1.4rem 2rem}
-.pysti .pz li img{width:19rem;height:19rem}
-.pysti .pz li b{font-size:3.6rem}.pysti .pz li p{font-size:2.3rem;-webkit-line-clamp:2}.pysti .pz li strong{font-size:4.8rem}
+.pysti .pz li,.pysti .pz.n4 li{width:50%;height:25%;padding-top:0}
+.pysti .pz li img,.pysti .pz.n4 li img{width:26rem;height:26rem}
+.pysti .pz li b,.pysti .pz.n4 li b{margin-top:.8rem;font-size:3.6rem}.pysti .pz li p,.pysti .pz.n4 li p{margin-top:.4rem;font-size:2.3rem;-webkit-line-clamp:2}
+.pysti .pz li strong,.pysti .pz.n4 li strong{top:18.6rem;margin-left:3.6rem;padding:1rem 2rem;font-size:4.2rem}
+.pysti .pz.n4 li{height:44%}.pysti .pz.n4 li img{width:42rem;height:42rem}.pysti .pz.n4 li strong{top:32rem;margin-left:1rem;font-size:5rem}
 .pysti .ht ul,.pysti .kb ul{flex-direction:column;margin:2.4rem 0 0}
-.pysti .ht li{display:block;position:relative;width:100%;padding:6rem 0 0 50rem;text-align:left}
-.pysti .ht li img{position:absolute;top:0;left:0;width:46rem;height:46rem}
-.pysti .ht li p{-webkit-line-clamp:4;font-size:3rem}.pysti .ht li strong{display:block;margin-top:3rem}
-.pappa.pysti .ht li,.pappa .pysti .ht li{margin:0 0 2.4rem;padding:4rem 3rem 3rem 52rem}.pappa.pysti .ht li img,.pappa .pysti .ht li img{top:2rem;left:2rem}
+.pysti .ht li{display:block;width:100%;padding:8rem 0 0 53rem;text-align:left}
+.pysti .ht li img{position:absolute;top:0;left:0;width:50rem;height:50rem}
+.pysti .ht li p{-webkit-line-clamp:4;font-size:3rem}.pysti .ht li strong{position:static;display:inline-block;margin:3rem 0 0}
 .pysti .kb li{margin:0 0 2.4rem}
-.pysti .ls>div{flex-direction:column;margin:2.4rem 0 0}.pysti .ls ul{flex:none;height:calc(50% - 2.4rem);margin:0 0 2.4rem}
+.pysti .kb .ph{position:absolute;right:9rem;bottom:3.6rem;height:20rem;margin:0}.pysti .leht .kb .ph img{width:20rem;margin-right:-6rem}
+.pysti .kb .ph img:nth-child(n+4){display:none}
+.pysti .ls>div{flex-direction:column}.pysti .ls ul{flex:none;height:50%}.pysti .ls ul+ul{margin-left:0}
+.pysti .ls.n1 ul{width:100%}.pysti .ls.n1 div>img{width:68rem;height:68rem;margin:5rem 0 0}
 .pysti .leht .bn{flex-direction:column;justify-content:center;text-align:center}.pysti .bn>div{flex:none;padding:0}.pysti .bn .qr{margin:4rem auto}
 .pysti .tx h1{font-size:12rem}.pysti .tx h1.l{font-size:8.6rem}.pysti .tx h1.s{font-size:4.6rem}

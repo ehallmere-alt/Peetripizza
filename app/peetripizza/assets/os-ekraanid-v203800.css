@@ -42,3 +42,9 @@ html body.os93 .fr38 iframe{position:absolute;inset:0;width:100%;height:100%;bor
 html body.os93 .mo38{margin-top:16px;border-top:1px solid #e3eae5}
 @media(min-width:1100px){html body.os93 .two38{grid-template-columns:minmax(0,1fr) minmax(0,520px)}html body.os93 .two38 aside{position:sticky;top:90px;align-self:start}}
 html body.os93 .fl38{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:16px;text-decoration:none}
+/* v20.82: own pictures and videos on the card of a screen */
+html body.os93 .ek38 .om79{padding:14px;border:1px solid #e3eae5;border-radius:14px;background:#f6f9f7}
+html body.os93 .ek38 .om79 h3{flex-basis:100%;margin:0;font-size:17px}
+html body.os93 .ek38 .om79 label.ck38{flex:1 1 220px;justify-content:flex-start;color:#13241b}
+html body.os93 .ek38 form.om79 label.ck38 input:not([type=checkbox]):not([type=file]):not([type=hidden]){flex:none;width:22px;min-width:22px;height:22px;min-height:22px;margin:0;padding:0}
+html body.os93 .ek38 .om79 label.btn30{flex:0 0 auto}

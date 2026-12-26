@@ -65,6 +65,7 @@ f=J('tv.php?j=1&w=1920&h=1080&c='+C);H=''.join(x.get('h','') for x in f['l'])
 check('feed: hits, pizzas, kombos with prices',f['br']=='peetri' and all(x in H for x in['Meie hitid','Pitsad','Kombod','6,50 €','20,00 €','<s>25,00 €']))
 check('feed: names escaped, no half and half','&lt;b&gt;Bad' in H and '<b><b>Bad' not in H and 'Pool ja pool' not in H)
 check('seen is written','Töötab' in page() and list(json.load(open(SEEN)).values())[0][1:]==[1920,1080])
+check('20.82: pizzas are cut out, no photo with a white square',re.search(r'<section class="pz.*?assets/reklaam-v203700/peetri-',H,re.S) and 'menuu-v20500' not in H,H[:400])
 v=f['v'];check('version stays while nothing changes',J('tv.php?j=1&c='+C)['v']==v)
 post(what='add',k=kid,t='lisad');post(what='add',k=kid,t='boonus');post(what='add',k=kid,t='tekst',x1='<i>Lõuna</i>',x2='E–R',x3='7,90 €')
 f=J('tv.php?j=1&c='+C);H=''.join(x.get('h','') for x in f['l']);check('drinks yes, alcohol no; bonus; own text escaped','Pepsi' in H and 'Originaal' not in H and '10 lõiku' in H and 'Lõuna' in H and '<i>Lõuna' not in H and f['v']!=v)
@@ -75,11 +76,11 @@ post(what='item',k=kid,i=i,a='99:99',b='<x>',d='zz',sec=1,to='2020-13-45',x1='L�
 m=len(J('tv.php?j=1&c='+C)['l']);post(what='item',k=kid,i=i,to='2020-01-01',d='all',x1='Lõuna');check('after the last day it is gone',len(J('tv.php?j=1&c='+C)['l'])==m-1)
 post(what='up',k=kid,i=i);check('order changes',D()['k'][kid]['l'][-2]['i']==i)
 # files
-def up(b,name='f.jpg',piece=900000,u=None,tok=None):
+def up(b,name='f.jpg',piece=900000,u=None,tok=None,**more):
     u=u or os.urandom(6).hex();r={}
     for off in range(0,len(b),piece):
         B='xx'+u;d=b''
-        for k,v in dict(csrf=tok or T,action='ek-fail',k=kid,u=u,off=off,size=len(b),name=name).items():d+=('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'%(B,k,v)).encode()
+        for k,v in dict(csrf=tok or T,action='ek-fail',k=kid,u=u,off=off,size=len(b),name=name,**more).items():d+=('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'%(B,k,v)).encode()
         d+=('--%s\r\nContent-Disposition: form-data; name="f"; filename="f"\r\n\r\n'%B).encode()+b[off:off+piece]+('\r\n--%s--\r\n'%B).encode()
         r=json.loads(raw('os/',d,{'Cookie':o['c'],'Content-Type':'multipart/form-data; boundary='+B})[1])
         if 'err' in r:break
@@ -88,7 +89,9 @@ png=open(WEB+'/assets/reel-v1883/peetri-logo-green.png','rb').read()
 r=up(png,'Logo',piece=40000);M=r.get('done','');check('a picture in pieces arrives whole',M and open(PD+'/ekraanid-v203800/'+M+'.png','rb').read()==png,r)
 check('a script is refused','err' in up(b'<?php echo 1;'*300) and 'err' in up(b'<svg onload=x>'*300))
 mp4=lambda brand,codec:b'\0\0\0\x18ftyp'+brand+b'\0'*12+b'\0'*50000+codec+b'\0'*50000
-check('phone video (HEVC, mov) is refused with a hint','H.264' in up(mp4(b'isom',b'hvc1')).get('err','') and 'H.264' in up(mp4(b'qt  ',b'avc1')).get('err',''))
+check('phone video (HEVC, mov) is refused with a hint','H.264' in up(mp4(b'isom',b'hvc1')).get('err','') and 'H.264' in up(mp4(b'qt  ',b'apcn')).get('err',''))
+q=up(mp4(b'qt  ',b'avc1'),'iPhone').get('done','');check('20.82: an iPhone .mov with H.264 is taken as mp4',q and open(PD+'/ekraanid-v203800/'+q+'.mp4','rb').read()[4:12]==b'ftypmp42')
+qi=[x for x in D()['k'][kid]['l'] if x.get('x')==q][0]['i'];post(what='item-del',k=kid,i=qi)
 V=up(mp4(b'isom',b'avc1'),'Film').get('done','');check('mp4 is taken',V)
 check('no pieces are left',not glob.glob(PD+'/ekraanid-v203800/*.part'))
 check('a piece at a wrong place is refused','err' in json.loads(raw('os/',b'action=ek-fail&csrf='+urllib.parse.quote(T).encode()+b'&u=aaaaaaaaaaaa&off=5&size=9',{'Cookie':o['c']})[1]))
@@ -99,6 +102,16 @@ s,b,hd=raw('tv.php?c=%s&m=%s'%(C,V),h={'Range':'bytes=4-11'});check('a video goe
 check('range outside: 416',raw('tv.php?c=%s&m=%s'%(C,V),h={'Range':'bytes=99999999-'})[0]==416)
 check('a file needs a code',raw('tv.php?m='+M)[1][:4]!=png[:4] and raw('tv.php?c=e0123456789abcdef&m='+M)[0]==404 and raw('tv.php?c=%s&m=../x'%C)[0]==404)
 check('the folder is closed by .htaccess','private_data(?:/|$)' in open(WEB+'/.htaccess').read())
+# 20.82: only the owner's files on one screen
+sid=list(D()['s'])[0];h=page();check('20.82: own files from the card of the screen','data-s="'+sid+'"' in h and 'Näita ainult minu faile' in h and not bad(h))
+n0=len(D()['k'][kid]['l']);a1=up(png,'A',s=sid,ainult=1);a2=up(png,'B',s=sid,ainult=1);own=a1.get('k','')
+check('20.82: own programme, made once, the menu one untouched',own and own!=kid and a2.get('k')==own and [x['t'] for x in D()['k'][own]['l']]==['fail','fail'] and D()['s'][sid]['k']==own and len(D()['k'][kid]['l'])==n0,D()['k'].get(own))
+f2=J('tv.php?j=1&c='+C)['l'];check('20.82: the screen shows only them',len(f2)==2 and all('u' in x for x in f2),f2)
+check('20.82: the card of such a screen has no choice','Näita ainult minu faile' not in page())
+post(what='scr',s=sid,k=kid,id=47,n='Kassa');check('20.82: back to the menu',D()['s'][sid]['k']==kid and own in D()['k'])
+check('20.82: a wrong screen changes nothing','err' in up(png,s='zz',ainult=1) and len(D()['k'])==2)
+r=up(png,'C',s=sid,ainult='');check('20.82: between the menu',r.get('k')==kid and len(D()['k'][kid]['l'])==n0+1)
+post(what='item-del',k=kid,i=D()['k'][kid]['l'][-1]['i']);post(what='kava-del',k=own,sure=1);check('20.82: own programme can be deleted',own not in D()['k'] and len(D()['k'])==1)
 # second programme
 post(what='kava',**{'from':kid},n='Vaikne');k2=[k for k in D()['k'] if k!=kid][0];it=[x for x in D()['k'][k2]['l'] if x['t']=='fail']
 check('copy of a programme',D()['k'][k2]['n']=='Vaikne' and len(it)==2 and D()['k'][k2]['c']!=D()['k'][kid]['c'])

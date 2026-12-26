@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.82.0 — 2026-12-26 (экраны в залах: без белых плашек)
+Owner 26.12 with a photo of the preview: white photos and text on white boxes do not look good on the yellow. Only the look of `tv.php`; programmes, times, prices and the kitchen are not changed.
+- Pizzas lie on the yellow (Pappa: red) ground itself: the cut-out photos of `assets/reklaam-v203700/` instead of the small ones with a white square, bigger; the price is a label on the edge of the pizza. A last page with four or fewer pizzas shows them in one big row.
+- Kombod: panels in the colour of the brand with photos of the pizzas the combo names. The old price stands above the new one (with three combos it ran out of the box).
+- Joogid ja muu: lines on the ground; a single column gets a big pizza next to it.
+- «Praegu umbes N min» no longer covers the last line on an upright screen.
+- Owner 26.12 «хочу чтоб можно было добавлять что хочу, любое видео или фото»: own files straight from the card of a screen, several at once, «Lisa menüü vahele» or «Näita ainult minu faile» (a programme of its own for that screen; the menu programme stays in the list). No new screen is needed.
+- A .mov from an iPhone with H.264 inside is taken (before: refused). HEVC is still refused, now with a hint what to choose on the iPhone.
+
 ## 20.80.0 — 2026-12-26 (Robinsoni OS, pack 23: settings and pages that said too much at once)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Seaded → Andmed: what we store is in five groups (customers, passwords, partners, menu and ads, logs) instead of one list of 39 rows.
@@ -9,6 +18,7 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Raske olukord: a picture for every card.
 - Aruanne on the phone: the arrow of a popular pizza stays in its row.
 - New: `auth/os-selge-v208000.php`, `assets/os-selge-v208000.css`. Test: `tests/api/v208000.py`; v20400 follows the new Kampaania.
+
 
 ## 20.78.0 — 2026-12-26 (Robinsoni OS, pack 22: long lists become short)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
@@ -20,6 +30,7 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tainas: when all pizzerias ordered last on the same day, it is said once.
 - New: `auth/os-lyhike-v207800.php`, `assets/os-lyhike-v207800.css`. Test: `tests/api/v207800.py`.
 
+
 ## 20.76.0 — 2026-12-26 (Robinsoni OS, pack 21: the other pages that were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Kalender on the phone: the whole month as a grid with coloured dots, dough days underlined; a tap goes to that day in the list. The computer keeps its big calendar.
@@ -28,6 +39,7 @@ Owner 26.12 «Добавь или иконки или эскизы а то не 
 - Frantsiis on the phone: rows instead of half-empty tiles; Arved and the tab itself have their own icons.
 - Küsimused: an icon by every question. Seaded: «Raske olukord» and «Kui midagi ei tööta» no longer share one icon.
 - New: `auth/os-margid-v207600.php`, `assets/os-margid-v207600.css`. Test: `tests/api/v207600.py`.
+
 
 ## 20.70.1 — 2026-12-26 (рецепты на кухне: только пиццы своей точки)
 Owner 26.12: «На кухне в рецептах чтобы были только товары именно этой точки».

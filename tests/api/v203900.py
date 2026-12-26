@@ -66,6 +66,7 @@ h=page('&osa=laud&id=47');C=re.search(r'm\.php\?c=(m[a-f0-9]{10})',h).group(1);c
 page('&osa=laud&id=47');check('cards: the code stays',list(json.load(open(L))['c'])==[C])
 U={'User-Agent':'Mozilla/5.0 (iPhone)','Accept-Language':'ru-RU,ru;q=0.9'}
 c,b,hd=raw('m.php?c='+C,h=U);b=b.decode();check('m.php: Russian by the phone, no cookie, not indexed',c==200 and not bad(b) and '<html lang="ru"' in b and 'Пепперони, сыр' in b and not hd.get('Set-Cookie') and 'noindex' in hd['X-Robots-Tag'],b[:300])
+check('m.php: small photos, not the big cut-out ones of the screens','menuu-v20500/' in b and 'reklaam-v203700/' not in b)
 check('m.php: prices, drinks, no beer, escaped, hours, phone',all(x in b for x in['6,50 €','Pepsi','Напитки','Пн–Пт','5191 4888','&lt;b&gt;Bad']) and 'Originaal' not in b and '<b>Bad' not in b)
 check('m.php: allergens only after the owner confirmed','Аллергены:' not in b and 'Об аллергенах спроси' in b)
 json.dump({'list':{'aaaaaaa1':{'name':'Pepperoni','brand':'peetri','rows':[{'i':'Juust','g':{}}],'al':['gluteen','piim'],'alok':1},'aaaaaaa2':{'name':'Margherita','brand':'peetri','rows':[{'i':'Juust','g':{}}],'al':['piim']}}},open(php('echo pp19251_file();').strip(),'w'))
