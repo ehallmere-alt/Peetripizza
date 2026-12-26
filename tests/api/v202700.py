@@ -57,7 +57,7 @@ json.dump(menu(margherita=799,Pappa_eri=100),open(SM+'/peetri-m-kose.json','w'))
 json.dump(menu(Pappa_eri=30,Margherita=500),open(SM+'/pappa-m-riia-7.json','w'))
 json.dump({'p':{'tainas':120,'mozzarella':800},'fix':{'0':25},'vat':24},open(PD+'/os-omahind-v19960.json','w'))
 txt=lambda h:re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',h)).replace('\u00a0',' ').replace('\u202f',' ')
-c,h=page('?v=kampaaniad&osa=omahind');T=cut(h,'<table class="oh96"','</table>');R={k:cut(T,'">'+k+'</a>','</th>') for k in('Margherita','Pepperoni','Pappa eri')}
+c,h=page('?v=kampaaniad&osa=omahind');T=cut(h,'<table class="oh96"','</section>');R={k:cut(T,'">'+k+'</a>','</th>') for k in('Margherita','Pepperoni','Pappa eri')}
 check('page opens, tags closed',c==200 and not bad(h) and bal(h),h[:300])
 # 7,99/1,24 = 6,44; 250 g * 1,20 + 100 g * 8 + 0,25 = 1,35
 check('(1) lowest price of the brand and what is left','7,99' in txt(R['Margherita']) and 'jääb 5,09' in txt(R['Margherita']),txt(R['Margherita']))

@@ -104,7 +104,7 @@ function pp202800_post(array $c): string {
 }
 
 /** (10) The missing prices used in most pizzas; filling them opens the most. */
-function pp202800_first(array $miss): string {
+function pp202800_first(array $miss,int $gain=0): string { // $gain: v20.78 (2)
     if(!$miss)return '';uasort($miss,static fn($a,$b)=>[$b['u'],$a['n']]<=>[$a['u'],$b['n']]);
-    return '<p class="ff28">Lisa esmalt: <b>'.pp19950_e(implode(', ',array_column(array_slice($miss,0,3),'n'))).'</b><a href="#hinnad28">Lisa hinnad</a></p>';
+    return '<p class="ff28">Lisa esmalt: <b>'.pp19950_e(implode(', ',array_column(array_slice($miss,0,3),'n'))).'</b><a href="#hinnad28">Lisa hinnad</a>'.($gain?'<small class="gn78">Siis on omahind olemas '.($gain===1?'ühel pitsal':$gain.' pitsal').'.</small>':'').'</p>';
 }
