@@ -1,0 +1,78 @@
+/* Peetri Pizza v20.44 — Robinsoni OS → Täna in the owner's order, Kalender, Päeva pilt (auth/os-tana-v204200.php) and the new parts of
+   Ekraanid (auth/os-ekraanid2-v204200.php). */
+html body.os93 .b42+.b42{margin-top:14px}
+html body.os93 .b42 .panel{margin-bottom:0}
+html body.os93 .lk42{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+html body.os93 .lk42 a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #d8e2db;border-radius:12px;background:#fff;color:#17643f;font-size:15px;font-weight:700;text-decoration:none}
+html body.os93 .pn42>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body.os93 .pn42>header a{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-weight:700}
+html body.os93 .rw42l{margin:0;padding:0;list-style:none}
+html body.os93 .rw42l li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-top:1px solid #e3eae5}
+html body.os93 .rw42l span{color:#56655c}html body.os93 .rw42l .w42 span{color:#8a5a00;font-weight:600}
+html body.os93 .nt42{margin:6px 0 0;color:#56655c;font-size:15px;line-height:1.5}
+html body.os93 .ok42{margin:6px 0 0;color:#17643f;font-weight:600}
+html body.os93 .nr42{display:flex;align-items:baseline;gap:12px;margin:4px 0 12px}html body.os93 .nr42 b{font-size:30px}html body.os93 .nr42 span{color:#56655c}
+/* 139 */
+html body.os93 .mu42{margin-top:14px}
+html body.os93 .mu42 ul{margin:12px 0 0;padding:0;list-style:none}
+html body.os93 .mu42 li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border-top:1px solid #e3eae5}
+html body.os93 .mu42 label{display:flex;flex:1;align-items:center;gap:12px;min-height:48px;font-size:16px;font-weight:600}
+html body.os93 .mu42 input[type=checkbox],html body.os93 .ck42 input{flex:none;width:22px;height:22px;accent-color:#17643f}
+html body.os93 .mu42 li span:not([hidden]){display:flex;gap:6px}
+html body.os93 .mu42 li button{width:44px;min-height:44px;padding:0;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#17643f;font-size:18px;font-weight:700}
+html body.os93 .mu42 li button:disabled{opacity:.3}
+html body.os93 .ac42{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+html body.os93 .ac42 button{min-height:46px;padding:0 18px;border-radius:12px;font-size:16px;font-weight:700}
+html body.os93 .ac42 button:not(.primary),html body.os93 .pp42 button:not(.primary){border:1px solid #cfd9d2;background:#fff;color:#17643f}
+/* 143 */
+html body.os93 .kl42>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body.os93 .kl42>header nav{display:flex;gap:8px}
+html body.os93 .kl42>header nav a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:0 12px;border:1px solid #cfd9d2;border-radius:12px;color:#17643f;font-weight:700;text-decoration:none}
+html body.os93 .ev42{display:flex;align-items:center;gap:8px;min-width:0;color:#13241b;text-decoration:none}
+html body.os93 .ev42 i,html body.os93 .lg42 i{flex:none;width:10px;height:10px;border-radius:3px;background:#56655c}
+html body.os93 .k-kampaania i{background:#17643f}html body.os93 .k-postitus i{background:#2f6fb3}html body.os93 .k-puha i{background:#c0392b}html body.os93 .k-uus i{background:#d79a00}html body.os93 .k-leping i{background:#7a4aa0}html body.os93 .k-tainas i{background:#b98f5a}
+html body.os93 .ag42{margin:0;padding:0;list-style:none}
+html body.os93 .ag42>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #e3eae5}
+html body.os93 .ag42 time{display:grid;align-content:start;justify-items:center;padding-top:6px}html body.os93 .ag42 time b{font-size:20px;line-height:1.1}html body.os93 .ag42 time small{font-size:13px;color:#56655c}
+html body.os93 .ag42 .tn42 time b{color:#17643f}
+html body.os93 .ag42 .old42{opacity:.6}
+html body.os93 .ag42 .ev42{flex-wrap:wrap;min-height:44px;gap:2px 8px}
+html body.os93 .ag42 .ev42 small{font-size:13px;color:#56655c}html body.os93 .ag42 .ev42 b{flex-basis:100%;padding-left:18px;font-weight:650;overflow-wrap:anywhere}
+html body.os93 .lg42{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:#56655c}html body.os93 .lg42 li{display:flex;align-items:center;gap:7px}
+html body.os93 .mo42{display:none}
+html body.os93 .sr42{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){html body.os93 .su42{display:none!important}}
+@media(min-width:821px){
+ html body.os93 .ph42{display:none}html body.os93 .mo42{display:block;margin-top:14px;border:1px solid #dde6e0;border-radius:14px;overflow:hidden}
+ html body.os93 .wd42{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#f1f5f2;color:#56655c;font-size:14px;font-weight:700}html body.os93 .wd42 span{padding:8px 10px}
+ html body.os93 .wk42{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:34px repeat(9,auto) minmax(44px,1fr);border-top:1px solid #dde6e0}
+ html body.os93 .dy42{display:flex;grid-row:1/-1;justify-content:space-between;padding:8px 10px;border-left:1px solid #edf2ee}
+ html body.os93 .dy42.s1{border-left:0}html body.os93 .dy42 time{font-weight:700}html body.os93 .dy42 em{font-size:12px;font-style:normal;color:#8d6a3c}
+ html body.os93 .dy42.out42{background:#f8faf8}html body.os93 .dy42.out42 time{color:#93a199}
+ html body.os93 .dy42.tn42 time{display:grid;place-items:center;width:28px;height:28px;margin:-4px 0 0 -6px;border-radius:50%;background:#17643f;color:#fff}
+ html body.os93 .wk42 .s1{grid-column-start:1}html body.os93 .wk42 .s2{grid-column-start:2}html body.os93 .wk42 .s3{grid-column-start:3}html body.os93 .wk42 .s4{grid-column-start:4}html body.os93 .wk42 .s5{grid-column-start:5}html body.os93 .wk42 .s6{grid-column-start:6}html body.os93 .wk42 .s7{grid-column-start:7}
+ html body.os93 .wk42 .n1{grid-column-end:span 1}html body.os93 .wk42 .n2{grid-column-end:span 2}html body.os93 .wk42 .n3{grid-column-end:span 3}html body.os93 .wk42 .n4{grid-column-end:span 4}html body.os93 .wk42 .n5{grid-column-end:span 5}html body.os93 .wk42 .n6{grid-column-end:span 6}html body.os93 .wk42 .n7{grid-column-end:span 7}
+ html body.os93 .wk42 .r1{grid-row:2}html body.os93 .wk42 .r2{grid-row:3}html body.os93 .wk42 .r3{grid-row:4}html body.os93 .wk42 .r4{grid-row:5}html body.os93 .wk42 .r5{grid-row:6}html body.os93 .wk42 .r6{grid-row:7}html body.os93 .wk42 .r7{grid-row:8}html body.os93 .wk42 .r8{grid-row:9}html body.os93 .wk42 .r9{grid-row:10}
+ html body.os93 .c42{min-width:0;margin:0 6px 4px}html body.os93 .c42.fr42{margin-left:0}html body.os93 .c42.to42{margin-right:0}
+ html body.os93 .c42 .ev42{height:28px;padding:0 8px;border-radius:7px;background:#eef3ef;font-size:14px}html body.os93 .c42 .ev42 b{overflow:hidden;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+ html body.os93 .c42 .k-kampaania{background:#dcefe4}html body.os93 .c42 .k-postitus{background:#e1ecf7}html body.os93 .c42 .k-puha{background:#fae4e1}html body.os93 .c42 .k-uus{background:#fdf0cc}html body.os93 .c42 .k-leping{background:#ece2f4}
+ html body.os93 .c42.fr42 .ev42{border-top-left-radius:0;border-bottom-left-radius:0}html body.os93 .c42.to42 .ev42{border-top-right-radius:0;border-bottom-right-radius:0}
+ html body.os93 .c42 a.ev42:hover{filter:brightness(.96)}
+}
+/* 141 */
+html body.os93 .pp42 form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:8px}
+html body.os93 .pp42 form label{display:grid;flex:1 1 150px;gap:4px;min-width:0;font-size:14px;color:#56655c}
+html body.os93 .pp42 form :is(input,select){width:100%;min-width:0;min-height:46px;padding:0 12px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#13241b}
+html body.os93 .pp42 button{min-height:46px;padding:0 18px;border-radius:12px;font-size:16px;font-weight:700}html body.os93 .pp42 button[hidden]{display:none!important}
+html body.os93 .pv42{display:grid;gap:18px;margin-top:18px}
+html body.os93 .pv42 canvas{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:16px}
+html body.os93 .pv42>div{display:flex;flex-wrap:wrap;align-content:start;align-items:center;gap:10px}html body.os93 .pv42>div p{flex-basis:100%}
+html body.os93 .ck42{display:flex;flex-basis:100%;align-items:center;gap:12px;min-height:46px;font-size:16px;font-weight:600}
+@media(min-width:900px){html body.os93 .pv42{grid-template-columns:440px minmax(0,1fr)}}
+/* Ekraanid 115–117 */
+html body.os93 .ml42{margin:10px 0 0;padding:0;list-style:none}
+html body.os93 .ml42 li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 0;border-top:1px solid #e3eae5}
+html body.os93 .ml42 li>div{display:grid;flex:1 1 200px;min-width:0}html body.os93 .ml42 small{font-size:14px;color:#56655c}
+html body.os93 .kv38p .ml42 form{flex:none;gap:8px;margin:0}
+html body.os93 .rw42{display:grid;gap:8px}html body.os93 .rw42.r2{grid-template-columns:repeat(2,minmax(0,1fr))}html body.os93 .rw42.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.os93 .rw42:is(.r2,.r3) .fr38{width:100%;border-radius:6px;box-shadow:0 0 0 3px #1c1f1d}html body.os93 .rw42:is(.r2,.r3) .fr38.tall{padding-top:177.8%}

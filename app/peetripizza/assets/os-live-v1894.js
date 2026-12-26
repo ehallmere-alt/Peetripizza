@@ -30,6 +30,7 @@
    if(doc.body.classList.contains('locked')){location.reload();return;}
    const fresh=doc.querySelector('main');if(!fresh)throw 0;
    if(main.contains(document.activeElement)&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName))return; // typing: wait
+   if(main.querySelector('#muuda42[open]'))return; // v20.44 (139): the owner is choosing the order of Täna
    keepFolds(fresh);
    if(fresh.innerHTML!==main.innerHTML)main.replaceChildren(...Array.from(fresh.childNodes).map(n=>document.importNode(n,true)));
    head(doc);okAt=Date.now();say(true);

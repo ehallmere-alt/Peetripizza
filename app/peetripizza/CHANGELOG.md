@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.44.0 — 2026-12-26 (готовые программы и ряд экранов, сигнал о погасшем экране, своя страница Täna, картинка дня, календарь)
+Owner 26.12 picked 115–117, 119, 139, 141 and 143 from «36 идей, пункты 115–150». Files are named `v204200`. Kitchen code is not changed; nothing is written to the sites.
+- 115 Ekraanid → Valmis kavad: Hommik, Lõuna, Õhtu, Püha. A new programme with the menu around it, or only its parts added to the programme on the page. The holiday advertising comes 7 days before the holiday and goes away by itself.
+- 116 A running campaign comes to the screens of its pizzerias by itself on its days and hours. With its pizza as a picture, otherwise as words. Drafts and alcohol never. One tick per programme switches it off.
+- 117 Ekraanid kõrvuti: 2 or 3 programmes as one menu; the pictures change on the same second by the clock of our server. The preview shows the whole row.
+- 119 A screen that worked before and is silent for 10 minutes while its pizzeria is open is written in the bell with the name of the pizzeria.
+- 139 Täna → Muuda seda lehte: which blocks and in what order. Every login has its own; Juhataja too. New blocks: Vajab pilku, Järgmised 7 päeva, Tainas, Hinnangud, Kampaaniad.
+- 141 Täna → Päeva pilt: money, orders and the best pizza of a day as a picture, also without the money. Drawn in the browser, OS sends nothing.
+- 143 Täna → Kalender: campaigns, posts, holidays, dough days, new pizzas and ends of contracts of a month.
+
 ## 20.41.0 — 2026-12-25 (часы на дверь, раскраска, меню по QR, папка бренда, пицца месяца, OS быстрее, проверка кухни в браузере)
 Owner 25.12 picked 93, 96, 99, 103–105 and 108–112 from «36 идей, пункты 79–114». Kitchen code is not changed; nothing is written to the sites.
 - 93 Trükised → Lahtiolekuajad: A4 for the door in three languages. The week comes from the site; the hours of holidays the owner fills in, for one pizzeria or for all. They are only on the paper.
