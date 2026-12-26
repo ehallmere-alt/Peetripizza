@@ -1,0 +1,52 @@
+/* v20.57 — «Vali kuupäevad» on Aruanne and Tooted (247), the last time under «Pühad» (248) */
+html body.os93 .dt57{margin:0 0 14px;border:1px solid #dbe5de;border-radius:14px;background:#fff;color:#13261c}
+html body.os93 .dt57>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:4px 14px;cursor:pointer;list-style:none;font-size:15px;font-weight:700}
+html body.os93 .dt57>summary::-webkit-details-marker{display:none}
+html body.os93 .dt57>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 3px 4px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93 .dt57[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+html body.os93 .dt57>summary span{flex:1;min-width:0;overflow-wrap:anywhere}
+html body.os93 .dt57>summary small{display:inline-block;margin-left:4px;font-size:13px;font-weight:500;color:#56655c}
+html body.os93 .dt57>summary i{font-style:normal;font-size:14px;font-weight:600}
+html body.os93 .dt57 form{display:grid;gap:14px;margin:0;padding:6px 14px 14px}
+html body.os93 .dt57 .ab57{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body.os93 .dt57 .ab57 label{display:grid;gap:4px;margin:0;color:#56655c;font-size:13px;font-weight:600}
+html body.os93 .dt57 .ab57 input{width:100%;min-width:0;min-height:46px;box-sizing:border-box;margin:0;padding:0 10px;border:1px solid #bccbc1;border-radius:10px;background:#fff;color:#13261c;font:inherit;font-size:16px}
+html body.os93 .dt57 fieldset{margin:0;padding:0;border:0;min-width:0}
+html body.os93 .dt57 legend{padding:0;color:#13261c;font-size:15px;font-weight:700}
+html body.os93 .dt57 .r57{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;color:#13261c;font-size:15px;font-weight:500;cursor:pointer}
+html body.os93 .dt57 .r57 input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:#0f5b3a}
+html body.os93 .dt57 .cd57{margin-top:4px}
+html body.os93 .dt57 fieldset:not(:has(input[value="oma"]:checked)) .cd57{display:none}
+html body.os93 .dt57 form button[type=submit]{justify-self:start;min-height:46px;margin:0;padding:0 28px;border:0!important;border-radius:12px;background:#0f5b3a!important;color:#fff!important;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+/* in the green hero the closed line belongs to the period buttons */
+html body.os93 .ar87 .dt57:not([open]){border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#d6e8dd}
+html body.os93 .ar87 .dt57:not([open])[data-on]{border-color:#fff;background:#fff;color:#123d2a}
+
+html body.os93 .vs57 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+html body.os93 .vs57 :is(th,td){padding:11px 8px;border-top:1px solid #e3eae5;text-align:right;vertical-align:middle;background:none;font-weight:500}
+html body.os93 .vs57 tr>:first-child{padding-left:0;text-align:left}
+html body.os93 .vs57 tr>:last-child{padding-right:0}
+html body.os93 .vs57 thead th{border-top:0;color:#56655c;font-size:13px;font-weight:600}
+html body.os93 .vs57 tbody th{color:#13261c;font-size:15px!important}
+html body.os93 .vs57 td b{font-weight:800}
+html body.os93 .vs57 td{white-space:nowrap}
+html body.os93 .vs57 .vh57{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body.os93 .nt57{margin:10px 0 0;color:#56655c;font-size:14px;line-height:1.45}
+
+html body.os93.org67 .ph10 li>.pr57{grid-column:1/-1;margin:-4px 0 10px}
+html body.os93 .pr57{min-width:0;border-radius:12px;background:#f3f7f4}
+html body.os93 .pr57>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:4px 12px;cursor:pointer;list-style:none;color:#3c4a42;font-size:14px}
+html body.os93 .pr57>summary::-webkit-details-marker{display:none}
+html body.os93 .pr57>summary::after{content:"";flex:none;width:7px;height:7px;margin:0 3px 3px 0;border:solid #56655c;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93 .pr57[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
+html body.os93 .pr57 dl{margin:0;padding:0 12px}
+html body.os93.org67 .pr57 :is(dl div,ul li){display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:0;padding:8px 0;border-top:1px solid #dfe8e2;font-size:14.5px}
+html body.os93 .pr57 dt{margin:0;color:#56655c;font-weight:500}
+html body.os93 .pr57 dd{flex:none;margin:0;color:#13261c;font-weight:700;font-variant-numeric:tabular-nums}
+html body.os93.org67 .pr57 ul{margin:0;padding:0 12px 4px;list-style:none;border-top:3px solid #dfe8e2}
+html body.os93 .pr57 li span{min-width:0;overflow-wrap:anywhere}
+html body.os93 .pr57 li b{flex:none;font-weight:600;font-size:14px}
+html body.os93 .pr57 p{margin:0;padding:6px 12px 10px;color:#56655c;font-size:13px;line-height:1.45}
+html body.os93 .la57{padding:10px 0 0;border-top:1px solid #eef2ee}
+html body.os93 .la57>p{margin:0 0 8px;color:#56655c;font-size:14px;line-height:1.45}
+@media(max-width:480px){html body.os93 .dt57 .ab57{grid-template-columns:minmax(0,1fr)}html body.os93 .vs57 :is(th,td){padding:10px 4px;font-size:14px}html body.os93 .dt57>summary small{display:block;margin:0}}
