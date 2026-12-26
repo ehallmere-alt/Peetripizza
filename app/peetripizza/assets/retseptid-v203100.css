@@ -42,7 +42,35 @@ html.pp203100-open{overflow:hidden}
 #pp203100 .pp203100-grid :is(img,i){width:120px;height:120px;object-fit:cover;border-radius:50%;background:#eef3ef}
 #pp203100 .pp203100-grid small{font-size:15px;font-weight:500;color:#6b5a1c}
 #pp203100 button:focus-visible{outline:3px solid #1f7a3d;outline-offset:2px}
+/* v20.76 (272): similar pizzas and two of them side by side. Blue and yellow, not red and green: colour-blind people see the difference too. */
+#pp203100 .pp206700-like{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid #e1e8e3}
+#pp203100 .pp206700-like h3{flex:0 0 100%;margin:0;font-size:18px;font-weight:700;color:#4d5d54}
+#pp203100 .pp206700-like button{display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 18px 6px 8px;border:1px solid #cdd8d1;border-radius:16px;background:#fff;color:#13241b;font:700 18px/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+#pp203100 .pp206700-like img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+#pp203100 .pp206700{padding:22px 24px 28px}
+#pp203100 .pp206700-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#pp203100 .pp206700-two section{min-width:0;padding:18px;border-radius:18px;text-align:center}
+#pp203100 .pp206700 .a{background:#e3eefb}
+#pp203100 .pp206700 .b{background:#fff0bf}
+#pp203100 .pp206700-two img{display:block;width:150px;height:150px;margin:0 auto 12px;border-radius:50%;object-fit:cover}
+#pp203100 .pp206700-two h3{margin:0 0 10px;font-size:24px;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
+#pp203100 .pp206700-two p{margin:0 0 6px;font-size:16px;color:#3f4f46}
+#pp203100 .pp206700-two ul{list-style:none;margin:0;padding:0}
+#pp203100 .pp206700-two li{padding:5px 0;font-size:24px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+#pp203100 .pp206700-two li.none{font-size:18px;font-weight:500;color:#3f4f46}
+#pp203100 .pp206700 h4{margin:22px 0 6px;font-size:18px;font-weight:700;color:#4d5d54}
+#pp203100 .pp206700>p{margin:0;font-size:22px;font-weight:600}
+#pp203100 .pp206700>.pp206700-same{margin-top:18px}
+#pp203100 .pp206700 td{width:28%;text-align:center}
 @media(max-width:700px){
+ #pp203100 .pp206700{padding:14px 12px 24px}
+ #pp203100 .pp206700-two{gap:8px}
+ #pp203100 .pp206700-two section{padding:12px 8px}
+ #pp203100 .pp206700-two img{width:96px;height:96px}
+ #pp203100 .pp206700-two h3{font-size:18px}
+ #pp203100 .pp206700-two li{font-size:18px}
+ #pp203100 .pp206700-two li.none{font-size:16px}
+ #pp203100 .pp206700>p{font-size:18px}
  #pp203100{padding:0;align-items:stretch}
  #pp203100 .pp203100-panel{border-radius:0;width:100%}
  #pp203100 header{flex-wrap:wrap;gap:8px 10px;padding:10px 12px 10px 16px}

@@ -109,11 +109,11 @@ function pp203800_photo(string $name,string $brand): string {
     $k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if($p[0]===$brand&&$p[3]!==''&&pp203000_key((string)$p[1])===$k)return pp20500_url($p[3]);
     return '';
 }
-/** Six pizzas this pizzeria sold most in 30 days, by the menu of today; the menu order fills the rest. */
-function pp203800_hits(int $id,array $pizzas,string $brand,DateTimeImmutable $now): array {
+/** The pizzas ($max, usually six) this pizzeria sold most in 30 days, by the menu of today; the menu order fills the rest. */
+function pp203800_hits(int $id,array $pizzas,string $brand,DateTimeImmutable $now,int $max=6): array {
     $by=[];foreach($pizzas as $p)if(empty($p['hh'])&&$p['c']!==null)$by[pp203000_key((string)$p['n'])]=$p;$z=[];
     try{foreach(pp1861_sum((array)(pp1847_point($id)['days']??[]),$now->modify('-30 days')->format('Y-m-d'),$now->modify('+1 day')->format('Y-m-d'))['z'] as $n=>$q){$k=pp203000_key((string)$n);if(isset($by[$k]))$z[$k]=($z[$k]??0)+(int)$q;}}catch(Throwable){}
-    arsort($z);$o=[];foreach([array_keys($z),array_keys($by)] as $K)foreach($K as $k)if(count($o)<6&&!isset($o[$k])&&pp203800_photo((string)$by[$k]['n'],$brand)!=='')$o[$k]=$by[$k];
+    arsort($z);$o=[];foreach([array_keys($z),array_keys($by)] as $K)foreach($K as $k)if(count($o)<$max&&!isset($o[$k])&&pp203800_photo((string)$by[$k]['n'],$brand)!=='')$o[$k]=$by[$k];
     return array_values($o);
 }
 const PP203800_BIG=['pepperoni'=>'pepperoni','margherita'=>'margherita','peetri'=>'peetri','mafioso'=>'mafioso','cananas'=>'cananas','primavera verde'=>'primavera','bolognese'=>'bolognese'];
