@@ -187,7 +187,7 @@ function pp19950_poster(array $c): string {
 /** Kampaaniad | Reklaam | Trükised (v20.34) | Omahind (owner only). */
 function pp19950_tabs(string $on,bool $boss): string {
     $o='<nav class="tabs88" aria-label="Kampaaniad">';
-    foreach([''=>['?v=kampaaniad','Kampaaniad'],'reklaam'=>['?v=kampaaniad&amp;osa=reklaam','Reklaam'],'trykised'=>['?v=trykised','Trükised'],'ekraanid'=>['?v=ekraanid','Ekraanid'],'omahind'=>['?v=kampaaniad&amp;osa=omahind','Omahind']] as $k=>[$h,$n])
+    foreach([''=>['?v=kampaaniad','Kampaaniad'],'reklaam'=>['?v=kampaaniad&amp;osa=reklaam','Reklaam'],'trykised'=>['?v=trykised','Trükised'],'ekraanid'=>['?v=ekraanid','Ekraanid'],'tulemused'=>['?v=kampaaniad&amp;osa=tulemused','Tulemused'],'omahind'=>['?v=kampaaniad&amp;osa=omahind','Omahind']] as $k=>[$h,$n])
         if($k!=='omahind'||$boss)$o.='<a href="'.$h.'"'.($k===$on?' aria-current="page"':'').'>'.$n.'</a>';
     return $o.'</nav>';
 }
@@ -201,6 +201,7 @@ function pp19950_page(array $c): string {
     $ST=['kaib'=>'Käib','mustand'=>'Mustand','tulemas'=>'Tulemas','labi'=>'Lõppenud'];
     $o=pp19950_tabs($ad?'reklaam':($oh?'omahind':''),$boss);
     $m=(string)($g['ok95']??'');if(isset(PP19950_OK[$m]))$o.='<p class="msg86'.(in_array($m,['draft','saved','sent','del','oh'],true)?' ok':'').'" role="status">'.$e(PP19950_OK[$m]).'</p>';
+    if(($p41=pp204100_page($c,(string)(is_string($g['osa']??null)?$g['osa']:'')))!=='')return pp19950_tabs(($g['osa']??'')==='tulemused'?'tulemused':'',$boss).$p41; // v20.41 (109–111)
     if($oh)return $o.pp19962_page($c).pp201000_price($c); // v20.10 (4)
     if($ad){[$h37,$only37]=pp203700_page($c,$K,$k);return $o.$h37.($only37?'':pp19950_ads($c,$K,$k,$today));} // v20.37 (85–89)
 
@@ -247,7 +248,7 @@ function pp19950_page(array $c): string {
         foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=in_array($s,['tulemas','mustand'],true)?null:pp19950_result($x,$c['pts'],$today);
             $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp203000_range($x)).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').pp202500_left($x,$s,$today).'</small></span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
         if($li!=='')$o.='<h3>'.$ST[$s].'</h3><ul class="ls95">'.$li.'</ul>';}
-    return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=hinnad">Hinnad</a>.</p></section>'.$ideas;
+    return $o.'<p class="hint95">Kodulehe praegused pakkumised: <a href="?v=hinnad">Hinnad</a>.</p></section>'.pp204100_entry($c).$ideas;
 }
 
 /** v20.25 (6): « · lõpeb 6 päeva pärast», « · algab homme». */

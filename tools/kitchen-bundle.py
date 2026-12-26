@@ -3,13 +3,16 @@
 dashboard.php keeps every separate tag (that list is the source and the order). This tool reads the tags, glues each
 run into ONE file in the same order and writes auth/kitchen-bundle-andmed-v20350.php; auth/kitchen-bundle-v20350.php
 swaps the tags when the page is sent. A run that no longer matches the page is simply sent as separate files.
+v20.41: the same for the Taigna tellimine page (dough.php).
 Not glued: app-v1767.css, app-a / app-core / app-b (they share global names) and the Pappa-only styles.
 Every JS layer sits in its own try block, so an error in one layer does not stop the next ones (as with separate files).
 usage: kitchen-bundle.py [APP_DIR]          rebuild after changing a layer or its tag
        kitchen-bundle.py --check [APP_DIR]  PASS/FAIL: bundles match their sources (used by release-check)"""
 import hashlib,os,re,sys
 TAG=re.compile(r'<link rel="stylesheet" href="assets/([^"?]+)[^"]*">|<script src="assets/([^"?]+)[^"]*" defer></script>|</head>')
-ALONE=('app-v1767.css','app-a-v1767.js','app-core-v141.js','app-b-v1767.js')
+ALONE=('app-v1767.css','app-a-v1767.js','app-core-v141.js','app-b-v1767.js',
+ 'dough-v169.js') # dough-v169.js starts with a global function
+PAGES=(('dashboard.php','kitchen-all-','-v20350.'),('dough.php','dough-all-','-v204100.'))
 DATA='auth/kitchen-bundle-andmed-v20350.php'
 HEAD='/* Kitchen layers in one file, same order as in dashboard.php (tools/kitchen-bundle.py). Do not edit; edit the sources and rebuild. */\n'
 def groups(html):
@@ -38,15 +41,17 @@ def glue(app,kind,files):
             out.append('/* == '+f+' == */\ntry{\n'+s+'}catch(e){setTimeout(function(){throw e;});}\n')
     return ''.join(out)
 def build(app):
-    html=open(os.path.join(app,'dashboard.php'),encoding='utf-8').read();want={};rows=[];n=0
-    for kind,files in groups(html):
-        for t,_ in files:
-            if html.count(t)!=1:sys.exit('FAIL: this tag must stand in dashboard.php exactly once (also in comments): '+t)
-        n+=kind=='css'
-        name='kitchen-all-'+('abcdef'[n-1] if kind=='css' else 'js')+'-v20350.'+kind
-        body=glue(app,kind,files);want['assets/'+name]=body
-        v=hashlib.sha256(body.encode()).hexdigest()[:12]
-        rows.append(" ['"+name+"?v="+v+"',[\n"+''.join("  '"+t+"',\n" for t,_ in files)+' ]],\n')
+    want={};rows=[]
+    for page,first,last in PAGES:
+        html=open(os.path.join(app,page),encoding='utf-8').read();n=0
+        for kind,files in groups(html):
+            for t,_ in files:
+                if html.count(t)!=1:sys.exit('FAIL: this tag must stand in '+page+' exactly once (also in comments): '+t)
+            n+=kind=='css'
+            name=first+('abcdef'[n-1] if kind=='css' else 'js')+last+kind
+            body=glue(app,kind,files);want['assets/'+name]=body
+            v=hashlib.sha256(body.encode()).hexdigest()[:12]
+            rows.append(" ['"+name+"?v="+v+"',[\n"+''.join("  '"+t+"',\n" for t,_ in files)+' ]],\n')
     want[DATA]='<?php declare(strict_types=1);\n/* Written by tools/kitchen-bundle.py. Do not edit. */\nreturn [\n'+''.join(rows)+'];\n'
     return want
 def main():

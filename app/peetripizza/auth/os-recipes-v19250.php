@@ -124,11 +124,13 @@ function pp19251_delete(string $id): bool {
 }
 
 /** Send the photo (logged-in OS only, checked by the caller). */
-function pp19251_send_img(string $id): void {
+function pp19251_send_img(string $id,bool $small=false): void {
     $f=pp19251_img($id);
     if(!pp19251_id_ok($id)||!is_file($f)){http_response_code(404);exit;}
-    header('Content-Type: image/jpeg');header('Cache-Control: private, max-age=86400');header('Content-Length: '.(string)filesize($f));
-    header('X-Content-Type-Options: nosniff');
+    header('Content-Type: image/jpeg');header('Cache-Control: private, max-age=86400');header('X-Content-Type-Options: nosniff');
+    // v20.41 (104): 200 px for the list. Nothing is stored; without GD or with a strange file the whole photo goes as before.
+    if($small&&function_exists('imagecreatefromjpeg')&&($z=@getimagesize($f))&&$z[2]===IMAGETYPE_JPEG&&$z[0]>240&&$z[0]*$z[1]<=9000000&&($im=@imagecreatefromjpeg($f))&&($t=imagescale($im,200))){imagejpeg($t,null,78);exit;}
+    header('Content-Length: '.(string)filesize($f));
     readfile($f);exit;
 }
 
@@ -166,7 +168,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
     }
     $o.=$nav.'<ul class="rc251-grid">';
     foreach($list as $id=>$r){
-        $pic=$r['photo']!==''?'<img src="'.pp20500_src((string)$id,$r).'" alt="" loading="lazy">':'<i aria-hidden="true">'.PP19251_TAB_ICON.'</i>';
+        $pic=$r['photo']!==''?'<img src="'.pp204100_small(pp20500_src((string)$id,$r)).'" alt="" loading="lazy">':'<i aria-hidden="true">'.PP19251_TAB_ICON.'</i>';
         $nIng=count($r['rows']);$nSt=count($r['steps']);
         $meta=!empty($r['site'])&&!pp20500_filled($r)?'Grammid lisamata':($nIng||$nSt?($nIng.' koostisosa · '.$nSt.' sammu'):'Täitmata');
         $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.pp19251_brand_tag($r['brand']).'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.(($nIng||$nSt)&&$meta!=='Grammid lisamata'?'':' class="empty"').'>'.$e($meta).'</small></a></li>';

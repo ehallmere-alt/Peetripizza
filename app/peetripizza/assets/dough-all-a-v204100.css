@@ -1,0 +1,362 @@
+/* Kitchen layers in one file, same order as in dashboard.php (tools/kitchen-bundle.py). Do not edit; edit the sources and rebuild. */
+/* == dough-v106.css == */
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#17251c;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1260px;margin:auto;padding:20px 24px 65px}.top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-bottom:1px solid #dce5de;padding-bottom:18px}.back{color:#185b35;text-decoration:none;font-weight:750}.brand{font-weight:900;font-size:19px;letter-spacing:-.6px}.brand b{color:#16834b}.brand small{font-weight:500;font-size:11px;color:#66756b}.branch{margin-left:auto;background:#e1eee4;border-radius:99px;padding:9px 16px;font-weight:750}.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:28px 0}.eyebrow{font-size:12px;font-weight:850;color:#16834b;letter-spacing:1.5px}h1{font-size:clamp(32px,4vw,48px);line-height:1.1;margin:9px 0}h1 span{color:#19a45c}.intro p{margin:0;color:#617067}.timebox{font-size:28px;font-weight:850;font-variant-numeric:tabular-nums}.notice{padding:16px 20px;border-radius:15px;background:#e4f4e9;color:#17623a;font-weight:700;margin-bottom:20px}.notice.late{background:#fff0dd;color:#945116}.panel{background:#fff;border:1px solid #e0e9e2;border-radius:22px;padding:24px;box-shadow:0 10px 35px #152e1a0a;margin-bottom:20px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.panelhead h2{margin:0;font-size:24px}.panelhead>span{color:#6c7a70;font-weight:650}.item{display:grid;grid-template-columns:minmax(200px,1fr) auto;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid #eef1ee}.itemname{font-size:20px;font-weight:780}.itemname small{display:block;color:#728075;font-size:14px;font-weight:500;margin-top:4px}.controls{display:flex;align-items:center;gap:8px}.controls button{height:54px;min-width:54px;border:0;border-radius:14px;background:#e5eae6;color:#455a4b;font-size:21px;font-weight:800;cursor:pointer}.controls button.plus{background:#0c8a4b;color:#fff}.controls button:disabled{opacity:.28;cursor:not-allowed}.qty{width:54px;text-align:center;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}.item.disabled .itemname{opacity:.45}.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px}.footer>div span{display:block;color:#6d7a70}.footer strong{font-size:36px}.save{border:0;border-radius:14px;background:#078749;color:white;font-weight:850;font-size:18px;padding:17px 28px;cursor:pointer;min-height:56px}.save:disabled{opacity:.4;cursor:not-allowed}.disclaimer{color:#748178;font-size:13px}.history button{border:1px solid #d5e4da;background:white;padding:10px 14px;border-radius:12px;font-weight:750;cursor:pointer}.historyorder{padding:16px 0;border-top:1px solid #edf0ed}.historyorder strong{font-size:18px}.historyorder small{display:block;color:#657568}.historyorder ul{margin:8px 0 0;padding-left:22px}.empty{color:#68786c}#message{font-weight:700;color:#126e40;min-height:20px}.pp-dough-nav{display:flex;text-decoration:none}@media(max-width:720px){.wrap{padding:14px 12px 40px}.panel{padding:16px;border-radius:16px}.item{grid-template-columns:1fr;gap:10px}.controls{justify-content:space-between;gap:5px}.controls button{min-width:45px;flex:1}.qty{width:48px}.itemname{font-size:19px}.footer{align-items:stretch}.save{padding:14px}.branch{margin-left:0}.intro{padding:20px 0}.timebox{font-size:22px}}
+.history-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.history-actions button{min-height:42px;border:1px solid #c9dfd1;border-radius:10px;padding:9px 14px;background:#edf8f1;color:#076c3c;font-weight:800;cursor:pointer}.history-actions button:disabled{opacity:.4}
+/* == dough-v144.css == */
+/* Peetri Pizza v14.2: compact dough ordering without changing quantities, cutoff or save logic. */
+.wrap{max-width:1020px!important;padding:14px 20px 35px!important}
+.top{gap:12px!important;padding-bottom:10px!important}
+.brand{font-size:17px!important}
+.branch{padding:6px 12px!important;font-size:12px!important}
+.intro{padding:16px 0 11px!important;gap:12px!important}
+.eyebrow{font-size:10px!important;letter-spacing:.1em!important}
+h1{font-size:clamp(26px,3vw,35px)!important;margin:4px 0!important}
+.intro p{font-size:12px!important;line-height:1.3!important}
+.timebox{font-size:22px!important}
+.notice{padding:10px 13px!important;border-radius:11px!important;margin-bottom:12px!important;font-size:13px!important}
+.panel{padding:15px 18px!important;border-radius:14px!important;margin-bottom:12px!important;box-shadow:0 4px 15px #152e1a09!important}
+.panelhead{margin-bottom:6px!important}
+.panelhead h2{font-size:19px!important}
+.panelhead>span{font-size:12px!important}
+.item{grid-template-columns:minmax(170px,1fr) auto!important;gap:10px!important;padding:9px 0!important}
+.itemname{font-size:16px!important;line-height:1.22!important}
+.itemname small{font-size:11px!important;margin-top:3px!important}
+.controls{gap:5px!important}
+.controls button{height:42px!important;min-width:43px!important;border-radius:9px!important;font-size:14px!important}
+.qty{width:43px!important;font-size:20px!important}
+.footer{padding-top:11px!important;gap:13px!important}
+.footer>div span{font-size:12px!important}
+.footer strong{font-size:26px!important}
+.save{min-height:44px!important;padding:10px 17px!important;border-radius:10px!important;font-size:15px!important}
+.disclaimer{font-size:11px!important;margin:8px 0!important;line-height:1.3!important}
+.historyorder{padding:10px 0!important}
+.historyorder strong{font-size:15px!important}
+.historyorder small{font-size:12px!important}
+.historyorder ul{font-size:12px!important;margin:6px 0!important}
+.history-actions{margin-top:8px!important}
+.history-actions button{min-height:40px!important;padding:7px 12px!important;font-size:12px!important}
+#message{font-size:12px!important;min-height:15px!important}
+@media(max-width:690px){
+ .wrap{padding:10px 10px 28px!important}
+ .top{gap:9px!important}
+ .brand{font-size:15px!important}
+ .branch{margin-left:0!important;padding:5px 8px!important}
+ .intro{padding:12px 0 8px!important}
+ h1{font-size:27px!important}
+ .timebox{font-size:18px!important}
+ .panel{padding:12px!important}
+ .item{grid-template-columns:1fr!important;gap:7px!important;padding:9px 0!important}
+ .controls{justify-content:flex-end!important}
+ .controls button{height:44px!important;min-width:44px!important;flex:0 1 50px!important}
+ .controls .qty{flex:0 0 42px!important;width:42px!important}
+ .footer{flex-wrap:wrap!important}
+ .save{flex:1 1 180px!important}
+ .panelhead h2{font-size:17px!important}
+}
+
+/* v14.4: compact, accessible expandable dough order history */
+.pp144-history .panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pp144-history-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pp144-history-actions button{min-height:42px;border-radius:10px;padding:9px 13px;font-weight:800}
+.pp144-history-actions #pp144-history-toggle{background:#e6f2e9;color:#185c36;border:1px solid #bedac6}
+.pp144-history-actions #pp144-history-toggle:focus-visible{outline:3px solid #278657;outline-offset:2px}
+.pp144-history [hidden]{display:none!important}
+@media(max-width:520px){.pp144-history .panelhead{align-items:flex-start}.pp144-history .panelhead h2{font-size:17px}.pp144-history-actions button{padding:8px 10px;font-size:12px}}
+/* == dough-v169.css == */
+/* Separate dough module; kitchen home styles untouched. */
+.pp169-calendar .panelhead{flex-wrap:wrap}.pp169-date-label{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:800;color:#244b30}.pp169-date-label input{font:inherit;min-height:46px;padding:7px 12px;border:1px solid #bfd5c4;border-radius:9px;background:#fff;color:#192c1d}.pp169-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:16px 0}.pp169-day{min-width:0;border:1px solid #d9e4dc;background:#f8fbf9;border-radius:12px;padding:10px 4px;cursor:pointer;color:#26432e}.pp169-day span{display:block;font-weight:800;font-size:12px;white-space:nowrap}.pp169-day small{display:block;color:#6e826f;font-size:10px;margin-top:5px}.pp169-day.active{background:#116c3d;border-color:#116c3d;color:#fff}.pp169-day.active small{color:#e6f8ed}.pp169-date-info{font-size:12px;color:#657a6b;margin-bottom:0}.pp169-history-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:10px 0 14px}.pp169-history-filters label{display:grid;gap:4px;font-size:12px;color:#557161;font-weight:750}.pp169-history-filters select,.pp169-history-filters input{padding:10px;border:1px solid #d7e5da;border-radius:9px;background:white;font:inherit;min-height:42px}.pp169-history-filters button{min-height:42px}.pp169-history-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pp169-history-top strong{font-size:17px}.pp169-state{background:#e6f5ea;border-radius:24px;padding:6px 12px;color:#17663c;font-size:12px;font-weight:800}.pp169-events{margin-top:12px;border-top:1px solid #e7eee8;padding-top:10px;font-size:12px}.pp169-events summary{cursor:pointer;font-weight:800;color:#435f49}.pp169-events li{margin:4px 0;color:#64786b}@media(max-width:720px){.pp169-calendar-days{grid-template-columns:repeat(4,minmax(0,1fr))}.pp169-calendar .panelhead h2{font-size:20px}}
+
+/* v16.9.2: compact date input replaces delivery calendar */
+.pp169-compact-date{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 19px;padding:12px 14px;border:1px solid #dce8df;border-radius:12px;font-size:14px;font-weight:700;color:#245238;background:#f7faf8}
+.pp169-compact-date input{font:inherit;min-height:42px;border:1px solid #cbdccd;border-radius:9px;background:#fff;color:#183d2a;padding:8px 10px;max-width:100%}
+/* == dough-v1712.css == */
+/* Peetri Pizza v17.12 — Tarnekuupäev row hidden at the owner's request. The input stays (hidden) and keeps
+   its automatic value "tomorrow" from dough-v169.js, so saving and editing work exactly as before. */
+.pp169-compact-date{display:none!important}
+/* == dough-v1714.css == */
+/* Peetri Pizza v17.14 — Taigna tellimine 4.0: edit window, unsaved changes, history summary. */
+.pp1714-unsaved{margin:8px 0 0;font-weight:800;color:#b45309}
+.pp1714-unsaved[hidden]{display:none}
+.pp1714-editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff7ed;border:1px solid #f3c46b;font-weight:700}
+.pp1714-editbar[hidden]{display:none}
+.pp1714-editbar button{min-height:44px;padding:0 14px;border-radius:10px}
+.pp1714-lock{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;background:#eef1ee;color:#55625a;font-size:13px;font-weight:700}
+.pp1714-lock.open{background:#eaf7ef;color:#18834a}
+.pp1714-dough-sum{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f5f7f5;border:1px solid #e3e8e4}
+.pp1714-dough-sum strong{display:block;font-size:15px}
+.pp1714-dough-sum span{display:block;font-size:13px;color:#55625a;margin-top:2px}
+.pp1714-leave{border:0;border-radius:18px;padding:20px;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.pp1714-leave::backdrop{background:rgba(10,20,14,.45)}
+.pp1714-leave h3{margin:0 0 8px;font-size:20px}
+.pp1714-leave p{margin:0 0 16px;font-size:16px}
+.pp1714-leave div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.pp1714-leave button{min-height:48px;padding:0 18px;border-radius:12px;font-weight:800}
+.pp1714-leave button.danger{background:#b42318;color:#fff;border:0}
+/* == dough-v1739.css == */
+/* Peetri Pizza v17.39 — Taigna tellimine with the same header as the kitchen app: real logo, location badge. */
+header.top .brand.pp1739-brand{display:flex;align-items:center;gap:10px;font-size:0}
+header.top .brand.pp1739-brand img{height:34px;width:auto;display:block}
+header.top .branch{background:#eef5f0!important;color:#14532d!important;font-weight:900!important;letter-spacing:.045em;text-transform:uppercase;border-radius:8px!important}
+header.top .back{font-weight:800}
+header.top .brand.pp1739-brand img{mix-blend-mode:multiply}
+/* == dough-v1740.css == */
+/* Peetri Pizza v17.40 — #3 Taigna tellimine like the kitchen app: white header bar (back, logo + location, clock),
+ * same green, same buttons, history as cards. Layout only; the dough flow is untouched. */
+body{background:#f3f6f4!important}
+header.top.pp1740-top{position:sticky;top:0;z-index:20;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px;background:#fff;margin:0 calc(50% - 50vw) 18px!important;padding:8px max(16px,calc(50vw - 50% + 0px))!important;border-bottom:1px solid #e3ebe5;box-shadow:0 1px 8px rgba(16,42,26,.05)}
+.pp1740-back{display:inline-flex!important;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 6px;border-radius:12px;background:#eef5f0;color:#14532d!important;font-weight:800;text-decoration:none!important}
+.pp1740-back .pp1740-hamb{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#fff;font-size:18px}
+.pp1740-brandcol{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pp1740-brandcol .brand img{height:36px!important}
+.pp1740-brandcol .branch{font-size:13px!important;padding:1px 8px!important}
+.pp1740-clock{font-size:30px;font-weight:900;color:#0f2117;letter-spacing:-.02em;line-height:1;text-align:right;min-width:120px}
+.pp1740-clock small{display:block;font-size:12px;font-weight:700;color:#5b6f62;letter-spacing:0;margin-top:2px}
+.intro .timebox{display:none!important}
+.controls button{background:#f1f6f2!important;color:#1d4a30!important;border:1px solid #dfe8e2!important;font-weight:800!important}
+.controls button.plus{background:#1f6b3a!important;color:#fff!important;border-color:#1f6b3a!important}
+.controls .qty{font-size:22px!important;font-weight:900!important;color:#0f2117!important;min-width:42px;text-align:center}
+.save{background:#1f6b3a!important;border-radius:12px!important;min-height:52px!important;font-size:17px!important}
+.panel{border-radius:16px!important;border:1px solid #e3ebe5!important;box-shadow:0 2px 10px rgba(16,42,26,.05)!important}
+#history .historyorder{background:#fff;border:1px solid #dfe8e2!important;border-left:6px solid #1f6b3a!important;border-radius:14px;padding:14px 16px!important;margin:0 0 12px;box-shadow:0 2px 8px rgba(16,42,26,.05)}
+#history .historyorder ul{padding-left:18px}
+#history .history-actions button,.pp144-history-actions button,#pp169-filter-clear{min-height:44px;border-radius:12px!important;border:1px solid #cfdcd4!important;background:#f4f8f5!important;color:#1d4a30!important;font-weight:800!important}
+#history .pp169-state{background:#eef5f0;color:#14532d;border-radius:8px;padding:3px 9px;font-weight:800}
+.pp169-history-filters select,.pp169-history-filters input{min-height:44px;border:1px solid #cfdcd4!important;border-radius:12px!important;background:#fff!important;font-weight:700}
+@media(max-width:600px){.pp1740-clock{font-size:22px;min-width:0}.pp1740-back span:last-child{display:none}}
+/* == dough-v1748.css == */
+/* Peetri Pizza v17.48 — "Kodulehel tellitud täna" line on Taigna tellimine. */
+#pp1748-site{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;padding:14px 18px;border-radius:14px;background:#e2f0e5;color:#123e28;font-size:17px;line-height:1.3}
+#pp1748-site[hidden]{display:none}
+#pp1748-site b{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1b7a4b}
+#pp1748-site span{font-weight:600}
+#pp1748-site span strong{font-weight:800;margin-right:4px}
+#pp1748-site[data-state="none"]{background:#f3f5f3;color:#4f5a52}
+#pp1748-site .pp1748-none{color:#4f5a52;font-weight:500}
+/* == dough-v1749.css == */
+/* Peetri Pizza v17.49 — Taigna tellimine in the card look: products as cards, big +/- buttons, total + Salvesta always visible at the bottom. */
+#items.items{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px!important;border:0!important}
+#items .item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:14px 16px!important;border:1px solid #e3e9e4!important;border-radius:16px!important;background:#fff!important;margin:0!important}
+#items .item .itemname{font-size:19px!important;font-weight:700!important;color:#17201a!important;line-height:1.2!important}
+#items .item .itemname small{display:block!important;margin-top:3px!important;font-size:14px!important;font-weight:500!important;color:#5d6a61!important}
+#items .item.disabled{background:#f6f8f6!important}
+#items .item.disabled .itemname{color:#9aa59d!important}
+#items .item .controls{display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 auto!important}
+#items .item .controls button{min-width:52px!important;min-height:52px!important;border-radius:12px!important;font-size:17px!important;font-weight:800!important}
+#items .item .controls .qty{min-width:44px!important;text-align:center!important;font-size:26px!important;font-weight:800!important}
+#items .item:has(.qty:not(:empty)) .qty{color:#17201a}
+.panel .footer{position:sticky!important;bottom:0!important;z-index:5!important;margin:14px -20px -20px!important;padding:14px 20px!important;background:rgba(255,255,255,.96)!important;border-top:1px solid #e3e9e4!important;border-radius:0 0 18px 18px!important;box-shadow:0 -6px 16px rgba(18,62,40,.06)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+.panel .footer #total{font-size:32px!important}
+.panel .footer .save{min-height:58px!important;padding:0 28px!important;font-size:20px!important;border-radius:14px!important}
+@media (max-width:980px){#items.items{grid-template-columns:1fr}}
+/* == dough-v1754.css == */
+/* Peetri Pizza v17.54 — Taigna tellimine simpler (owner picked 5): no kicker/subtitle on top, no history filters. Hidden, not removed. */
+html body .intro .eyebrow,html body .intro p,html body .pp169-history-filters{display:none!important}
+/* == dough-v1761.css == */
+/* Peetri Pizza v17.61 — 6: Taigna history without "Värskenda" (auto refresh every 2 min), empty history hidden. */
+html body #reload{display:none!important}
+html body .pp144-history.pp1761-empty{display:none!important}
+/* == dough-v1767.css == */
+/* Peetri Pizza v17.67 — phone (≤520px): -5 -1 N +1 +5 under the product name, no sideways scroll. */
+@media (max-width:520px){
+ #items .item{flex-wrap:wrap!important;gap:10px!important}
+ #items .item .itemname{flex:1 1 100%!important}
+ #items .item .controls{flex:1 1 100%!important;justify-content:space-between!important;min-width:0!important}
+ #items .item .controls button{flex:1 1 0!important;min-width:0!important}
+ #items .item .controls .qty{flex:0 0 52px!important}
+}
+/* == dough-v1870.css == */
+/* Peetri Pizza v18.7 — Taigna tellimine. Owner 23:16: "Шрифты сделай супер читаемые".
+ * 1) the sticky total bar no longer covers the "salvestatakse ainult…" line under it
+ * 2) small text 14 px+, products closed after 15:05 stay readable (still clearly greyed out) */
+html body .disclaimer{position:relative!important;margin-top:32px!important;font-size:14px!important;color:#4a574f!important}
+html body .item .itemname{font-size:18px!important}
+html body .item .itemname small{font-size:14px!important;color:#4a574f!important}
+html body #items .item.disabled .itemname{color:#6b766f!important;opacity:.85!important}
+html body #items .item.disabled .itemname small{color:#6b766f!important}
+html body .eyebrow{font-size:13px!important;color:#3a463f!important}
+html body .footer span{font-size:14px!important;color:#3a463f!important}
+html body .pp1740-clock small,html body #pp1740-clock small{font-size:13px!important}
+
+/* 18.10 pack 2: 5 — the same square logo as the main screen (was the old wide one); 6 — total bar sits inside the card, no shadow edge */
+html body .pp1739-brand img[src*="peetri-pizza-logo"]{content:url("peetri-logo-square-v185.png");width:44px!important;height:44px!important;max-height:44px!important;object-fit:cover!important;border-radius:11px!important}
+html body .panel.panel.panel>.footer.footer.footer{box-shadow:none!important;border-top:1px solid #e3e9e5!important;margin-left:-19px!important;margin-right:-19px!important;width:calc(100% + 38px)!important;box-sizing:border-box!important}
+@media (max-width:690px){html body .panel.panel.panel>.footer.footer.footer{margin-left:-13px!important;margin-right:-13px!important;width:calc(100% + 26px)!important}}
+/* 18.10 a11y check: pack size under the name was 3.4:1 grey, now 7:1 */
+html body #items#items .item.item:not(.disabled) .itemname.itemname small{color:#3f4a44!important}
+/* == ui-v1913.css == */
+/* Peetri Pizza 18.13 — pack of six (owner "давай" 24.11 21:50). No animation. */
+html body #ordersPage .pp112-done-card .pp1913-allergy{margin:8px 0 2px;padding:8px 12px;border-radius:8px;background:#fdecea;border:2px solid #c62828;color:#9b1c1c;font-size:16px;font-weight:900;letter-spacing:.02em}
+html body #ordersPage .pp112-done-card .pp1913-bag{margin:6px 0 2px;font-size:12.5px;font-weight:900;letter-spacing:.08em;color:#4f5c55}
+html body #ordersPage .pp1913-big{display:inline-flex;align-items:center;height:28px;margin:6px 0 0 6px;padding:0 10px;border-radius:8px;background:#5b2a86;color:#fff;font-size:13.5px;font-weight:900;letter-spacing:.04em;white-space:nowrap;vertical-align:middle}
+html body #ordersPage .customer-note p .pp1913-time{font-weight:900;color:#13251a}
+html body #pp1913-allok{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#e7f3ea;border:1px solid #bfdcc7;color:#1b5e3a;font-size:15px;font-weight:800}
+/* 5 — dough page */
+html body #items .item .pp1913-prev{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#2d5a3f}
+/* == ui-v1914.css == */
+/* Peetri Pizza 18.14 — pack of six (owner "давай" 24.11 21:56). No animation. */
+/* 1 — order number */
+html body .pp1914-num small{font-size:.72em;font-weight:600;opacity:.62;letter-spacing:0}
+html body .pp1914-num b.pp1914-n{font-size:1.35em;font-weight:900;margin-left:1px}
+/* 2 — line icons on ready cards */
+html body #ordersPage .pp1730-type .pp1914-i{width:16px;height:16px;margin-right:5px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 4 — Väljastus: name shows it can be tapped when a phone exists */
+html body .pp155-station-order.pp1914-has-phone .pp178-name{cursor:pointer}
+html body .pp155-station-order.pp1914-has-phone .pp178-name::after{content:" 📞";font-size:.6em;opacity:.55}
+html body .pp155-station-order .pp178-phone[hidden]{display:none!important}
+html body .pp155-station-order .pp155-age{font-size:15px!important;font-weight:800!important}
+/* 5 — location name in the header readable */
+html body header.topbar.topbar .pp114-location.pp114-location{font-size:15px!important;color:#fff!important;opacity:1!important;letter-spacing:.06em!important}
+/* 6 — ETTETELLIMUS strip blue */
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1729-pre.pp1729-pre{background:#dce9fb!important;color:#1d4f91!important;border:1px solid #b5cdf0!important;font-weight:900!important}
+/* 3 — dough page countdown */
+html body #pp1914-close{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:#fff3d6;border:1px solid #f0d08a;color:#6b4a00;font-size:16px;font-weight:900}
+html body #pp1914-close.pp1914-soon{background:#fde3df;border-color:#e9a39a;color:#9b1c1c}
+/* == ui-v1916.css == */
+/* Peetri Pizza 18.16 */
+/* 3 — today's number without the date */
+html body .pp1914-num.pp1916-today>small{display:none!important}
+/* 1 — Väljastus groups */
+html body #pp155-station-list#pp155-station-list.pp1916-grouped{display:flex!important;flex-direction:column!important}
+html body #pp155-station-list.pp1916-grouped>*{order:0}
+html body #pp155-station-list.pp1916-grouped>.pp155-station-order.pp1916-k{order:2}
+html body #pp155-station-list.pp1916-grouped>.pp155-empty{order:3}
+html body #pp155-station-list .pp155-station-order.pp1916-first{position:relative;margin-top:34px!important}
+html body #pp155-station-list .pp155-station-order.pp1916-first::before{content:"KLIENT TULEB";position:absolute;left:2px;top:-26px;font-size:14px;font-weight:900;line-height:1;letter-spacing:.06em;color:#3c4a42}
+html body #pp155-station-list .pp155-station-order.pp1916-first.pp1916-k::before{content:"KULLER";color:#1d4f91}
+/* 6 — empty Väljastus: big and calm */
+html body #pp155-station-list .pp155-empty{font-size:24px!important;font-weight:900!important;color:#1e6b43!important;text-align:center!important;padding:36px 12px!important}
+html body #pp155-station-list .pp155-empty::before{content:"✓ ";}
+/* 5 — ready card wait colours */
+html body #ordersPage#ordersPage .pp112-done-card.pp1916-w0 :is(.pp1730-wait,.pp154-pickup-tag){color:#5d6b63!important}
+html body #ordersPage#ordersPage .pp112-done-card.pp1916-w30 :is(.pp1730-wait,.pp154-pickup-tag){color:#a05a00!important}
+html body #ordersPage#ordersPage .pp112-done-card.pp1916-w60 :is(.pp1730-wait,.pp154-pickup-tag){color:#b3261e!important}
+/* 2 — dough: same as last order */
+#pp1916-same{display:block;width:100%;min-height:48px;margin:0 0 12px;border:2px solid #1e6b43;border-radius:12px;background:#fff;color:#1e6b43;font-size:16px;font-weight:800;cursor:pointer}
+#pp1916-same[hidden]{display:none}
+/* == dough-v1843.css == */
+/* Peetri Pizza v18.43 — dough.php shown inside the kitchen app (?embed=1): the app's own header is above, so the page's header and big title are hidden. */
+html.pp1843-embed .pp1740-top,html.pp1843-embed .intro{display:none!important}
+html.pp1843-embed body{background:transparent!important}
+html.pp1843-embed .wrap{padding-top:14px!important;max-width:none!important}
+/* v18.43: send result (the switch is only in Robinsoni OS since 20.14.0) */
+.pp1843-sent{margin-top:6px;font-weight:700}.pp1843-sent.ok{color:#14683f}.pp1843-sent.bad{color:#9a5b00}
+
+/* 18.46.5: the full-width header (margin calc(50% - 50vw)) made the page 10 px wider than the window where the scrollbar takes space (desktop) */
+html,body{overflow-x:clip}
+/* == dough-v18465.css == */
+/* Peetri Pizza 18.46.5 — dough closed on days other than Mon / Wed / Fri */
+#pp18465-closed{display:grid;gap:4px;margin:0 0 16px;padding:16px 18px;border-radius:16px;background:#f4f7f5;border:2px solid #14683f;color:#13241b;font-size:16px}
+#pp18465-closed strong{font-size:20px}
+html.pp18465-closed #cutoff,html.pp18465-closed #pp1914-close,html.pp18465-closed .pp1843ds,html.pp18465-closed [class*="pp1913-today"]{display:none!important}
+/* == dough-v1849.css == */
+/* Peetri Pizza v18.48.1 — Taigna tellimine look check (owner 06.12).
+ * 1. «Salvesta tellimus» while nothing is chosen was a see-through button: the product cards behind the bottom bar
+ *    showed through it on a phone («0 … +5» inside the button). Now a solid grey button, clearly not active yet.
+ * 2. A Pappa Pizza point sees the Pappa logo at the top (was Peetri). Nothing else changes. */
+html body .save:disabled{opacity:1!important;background:#dfe7e2!important;border-color:#dfe7e2!important;color:#5b6b61!important;box-shadow:none!important}
+html.pp-brand-pappa body .pp1739-brand img[src]{content:url("pappa-logo-96-v1848.png");background:#fff;border:1px solid #f0d5d7;box-sizing:border-box}
+/* == dough-v1873.css == */
+/* Peetri Pizza 18.73 — audit: the sticky «Kokku pakendeid» bar was 96% white, so the products under it showed through. Now solid. */
+html body .panel>.footer.footer{background:#fff!important}
+/* == dough-v1890.css == */
+/* Peetri Pizza 18.90 — Taigna tellimine (owner 14.12: «sama mis eile уберем, kokku pakendeid тоже, историю заказов исправь»).
+ * 1) «Kokku pakendeid» total is hidden (the #total element stays: dough-v169 still writes into it). Salvesta fills the bar.
+ * 2) «Sama mis eelmine» button: its script (dough-v1916.js) is no longer loaded; this hides a leftover button from cache.
+ * 3) History cards: product + amount in two columns, cancelled greyed, quiet "made" line. No animation. */
+html body .panel>.footer.footer>div:first-child{display:none!important}
+html body .panel>.footer.footer{justify-content:flex-end!important}
+html body .panel>.footer.footer>.save{flex:1 1 auto!important;max-width:420px!important;margin-left:auto!important}
+@media (max-width:690px){html body .panel>.footer.footer>.save{max-width:none!important;width:100%!important}}
+#pp1916-same{display:none!important}
+
+#history .pp1890-order .pp169-history-top strong{font-size:19px!important;font-weight:900!important;letter-spacing:.01em}
+#history .pp1890-order .pp1890-made{display:block;margin:2px 0 6px;font-size:13px!important;color:#5d6b63}
+#history .pp1890-order .pp1890-site{display:block;margin:2px 0 6px;font-size:13px;font-weight:700;color:#1e6b43}
+#history .pp1890-order .pp1890-site.warn{color:#9a5a00}
+#history .pp1890-order ul.pp1890-items{list-style:none!important;margin:8px 0 4px!important;padding:0!important;font-size:15px!important;max-width:460px}
+#history .pp1890-order ul.pp1890-items li{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #eef2ef}
+#history .pp1890-order ul.pp1890-items li:last-child{border-bottom:0}
+#history .pp1890-order ul.pp1890-items b{font-weight:900;min-width:2ch;text-align:right}
+#history .pp1890-order.pp1890-st-cancel{border-left-color:#b9c2bd!important;background:#f7f8f7!important}
+#history .pp1890-order.pp1890-st-cancel :is(.pp169-history-top strong,ul.pp1890-items){color:#8a948e!important;text-decoration:line-through}
+#history .pp1890-order.pp1890-st-done{border-left-color:#8fb7a0!important}
+#history .pp1890-order .history-actions:empty{display:none}
+/* == dough-v1956.css == */
+/* Peetri Pizza 19.56 — Taigna tellimine even and finger-sized (owner 18.12: «все ровно, кликабельно»).
+   Before: name and -5 -1 N +1 +5 on one line; a long name («Gluteenivabast jahust põhi») pushed +5 out of the card.
+   Now on every width: name on top, the five controls below across the whole tile, every button the same size.
+   Only layout — no change to amounts, saving, 15:05 rules or sending. */
+#items .item{flex-wrap:wrap!important;align-content:flex-start!important;gap:10px!important}
+#items .item .itemname{flex:1 1 100%!important;min-width:0!important;overflow-wrap:anywhere}
+#items .item .controls{flex:1 1 100%!important;justify-content:space-between!important;min-width:0!important;gap:8px!important}
+#items .item .controls button{flex:1 1 0!important;min-width:0!important;min-height:60px!important;font-size:19px!important}
+#items .item .controls .qty{flex:0 0 56px!important}
+/* == dough-v1961.css == */
+/* Peetri Pizza 19.61 — Taigna tellimine in the same style as the kitchen main screen (owner 19.12, design pack item 2).
+   Same as the order cards: white card, radius 22, soft shadow, 22/24 padding on the page grey; section titles like
+   «Uued tellimused»; buttons like «Valmis» (green #18704a, radius 12, bold) and the print button (white, thin border).
+   Every button at least 56 css px, the main ones 64–70.
+   Only looks — amounts, saving, the 15:05 rule, Mon/Wed/Fri, sending to Peetri and history work as before. No animation. */
+html body main.wrap{--pp61-green:#18704a;--pp61-ink:#163c29;--pp61-line:#dfe6e1;--pp61-bg:#edf1ed;--pp61-shadow:0 6px 18px rgba(0,0,0,.06)}
+html:not(.pp1843-embed) body{background:#edf1ed!important}
+
+/* product block: no «card in a card» — the tiles are the cards, the block is only a title */
+html body main.wrap>section.panel:not(.history){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body main.wrap>section.panel>.panelhead{padding:4px 4px 0!important;margin:6px 0 12px!important;align-items:center!important}
+html body main.wrap>section.panel>.panelhead h2{font-size:24px!important;font-weight:900!important;letter-spacing:-.03em!important;color:var(--pp61-ink)!important}
+html body main.wrap>section.panel:not(.history)>.panelhead>span{display:none!important}
+html body main.wrap>section.panel .pp169-compact-date{padding:0 4px}
+
+/* tiles = order cards */
+html body #items{gap:16px!important}
+html body #items .item{background:#fff!important;border:1px solid var(--pp61-line)!important;border-radius:22px!important;box-shadow:var(--pp61-shadow)!important;padding:20px 22px!important;gap:14px!important}
+html body #items .item .itemname{font-size:21px!important;font-weight:800!important;color:#15392a!important;line-height:1.2!important}
+html body #items .item .itemname small{font-size:15px!important;font-weight:600!important;color:#5d6b63!important;margin-top:2px}
+html body #items .item.disabled{opacity:.55}
+
+/* −5 −1 like the print button, +1 +5 like Valmis */
+html body #items .item .controls button{min-height:64px!important;border-radius:12px!important;font-size:22px!important;font-weight:800!important;background:#fff!important;border:1px solid #cfd8d2!important;color:#1f2a24!important;box-shadow:none!important}
+html body #items .item .controls button.plus{background:var(--pp61-green)!important;border-color:var(--pp61-green)!important;color:#fff!important}
+html body #items .item .controls button:disabled{background:#f6f8f6!important;border-color:#d5ddd8!important;color:#a3b0a8!important}
+html body #items .item .controls button.plus:disabled{background:#dfe7e2!important;border-color:#dfe7e2!important;color:#8fa198!important}
+html body #items .item .controls .qty{font-size:30px!important;font-weight:900!important;color:#15392a!important}
+
+/* notices: same radius, readable text */
+html body #cutoff,html body .notice{border-radius:14px!important;font-size:16px!important;padding:12px 16px!important}
+html body main.wrap [class*="pp1913-today"]{border-radius:14px!important;font-size:15px!important;padding:12px 16px!important}
+html body #pp18465-closed{border-radius:22px!important;background:#fff!important;border:1px solid var(--pp61-line)!important;box-shadow:var(--pp61-shadow)!important;padding:20px 22px!important}
+
+/* Salvesta like Valmis; the sticky bar is the page grey, not a white strip */
+html body main.wrap>.panel.panel.panel>.footer.footer.footer{background:var(--pp61-bg)!important;border-top:0!important;box-shadow:none!important;padding:12px 0!important;margin:14px 0 0!important;width:100%!important;border-radius:0!important}
+html body .panel>.footer.footer>.save{min-height:70px!important;border-radius:12px!important;font-size:23px!important;font-weight:800!important;background:var(--pp61-green)!important;color:#fff!important;border:0!important}
+html body .panel>.footer.footer>.save:disabled{background:#dfe7e2!important;color:#7d8e85!important}
+html body .disclaimer{padding:0 4px;font-size:14px!important}
+html body #message:not(:empty){border-radius:14px!important;font-size:16px!important}
+
+/* history = one card, buttons finger-sized */
+html body main.wrap>section.panel.history{background:#fff!important;border:1px solid var(--pp61-line)!important;border-radius:22px!important;box-shadow:var(--pp61-shadow)!important;padding:18px 22px!important;margin-top:18px!important}
+html body main.wrap>section.panel.history>.panelhead{margin:0 0 4px!important;padding:0!important}
+html body main.wrap>section.panel.history button,html body main.wrap>section.panel.history select,html body main.wrap>section.panel.history input{min-height:56px!important;border-radius:12px!important;font-size:16px!important}
+html body main.wrap>section.panel.history button{padding:0 18px!important;background:#fff!important;border:1px solid #cfd8d2!important;color:#1f2a24!important;font-weight:800!important}
+html body #history .pp1890-order{border-radius:16px!important}
+
+@media (max-width:690px){
+ html body main.wrap>section.panel>.panelhead h2{font-size:22px!important}
+ html body #items .item{padding:16px 16px!important}
+}
+/* == back-v19990.css == */
+/* v19.99 (owner 24.12): one back button on the kitchen's side pages, the same as in Robinsoni OS 19.98: white pill, round
+   arrow, 44 px. Pappa Pizza in red. The kitchen main screen does not load this file. */
+html body a.bk99.bk99.bk99.bk99{display:inline-flex!important;box-sizing:border-box;flex:none;align-items:center;gap:9px;width:auto;min-width:0;min-height:44px!important;margin:0;padding:5px 16px 5px 6px!important;border-radius:999px!important;background:#fff!important;border:1px solid #dfe8e2!important;box-shadow:0 1px 2px rgba(8,38,25,.06),0 6px 16px -10px rgba(8,38,25,.35)!important;color:#0f3d2a!important;font-size:15px!important;font-weight:700!important;line-height:1.1;letter-spacing:0;text-decoration:none!important;text-transform:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+html body a.bk99.bk99 i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#e4f1e9;color:#1f7a4f}
+html body a.bk99.bk99 svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html body a.bk99.bk99 span{display:inline!important;color:inherit}
+html body a.bk99.bk99.bk99.bk99:active{background:#eef5f0!important}
+html body a.bk99.bk99.bk99.bk99:focus-visible{outline:3px solid #86dcaa;outline-offset:2px}
+@media (hover:hover){html body a.bk99.bk99:hover i{background:#1f7a4f;color:#fff}}
+html.pp-brand-pappa body a.bk99.bk99.bk99.bk99,html body a.bk99.bk99.bk99.bk99.bkp{border-color:#efdcdc!important;color:#3a1214!important}
+html.pp-brand-pappa body a.bk99.bk99 i,html body a.bk99.bk99.bkp i{background:#fbe6e8;color:#c8102e}
+html.pp-brand-pappa body a.bk99.bk99.bk99.bk99:active,html body a.bk99.bk99.bk99.bk99.bkp:active{background:#fdf3f3!important}
+@media (hover:hover){html.pp-brand-pappa body a.bk99.bk99:hover i,html body a.bk99.bk99.bkp:hover i{background:#c8102e;color:#fff}}
+@media print{html body a.bk99.bk99.bk99.bk99{display:none!important}}
+@media (max-width:480px){html body a.bk99.bk99.bk99.bk99{gap:7px;padding-right:12px!important;font-size:14px!important}}

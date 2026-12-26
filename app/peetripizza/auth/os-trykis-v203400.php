@@ -8,8 +8,9 @@ declare(strict_types=1);
  * Kept: private_data/os-kysitlus-v203400.json {'c':{code:pizzeria},'d':{pizzeria:{day:[n1,…,n5]}},'w':{pizzeria:[slot,n]}}.
  * Numbers only: no name, phone, IP address, cookie or order. Nothing goes to peetripizza.ee.
  */
+require_once __DIR__.'/os-trykis2-v203900.php'; // v20.39: hours, colouring, table cards
 const PP203400_FILE='os-kysitlus-v203400.json';
-const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile'];
+const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat'];
 const PP203400_SLOT=30;   // answers of one pizzeria in 10 minutes and in a day: more is not customers
 const PP203400_DAY=300;
 const PP203400_FACE=[1=>'Halb',2=>'Nii ja naa',3=>'Tavaline',4=>'Hea',5=>'Väga hea'];
@@ -170,7 +171,7 @@ function pp203400_page(array $c): string {
     foreach(PP203400_OSA as $k=>$n)$o.='<a href="'.$q(['osa'=>$k]).'"'.($k===$osa?' aria-current="page"':'').'>'.$n.'</a>';
     $o.='</nav>';
     if($id<1)return $o.'<p class="empty">Pitseeriaid pole.</p></section>';
-    if($osa!=='boonus'&&count($ids)>1){
+    if($osa!=='boonus'&&$osa!=='varvi'&&count($ids)>1){
         $o.='<form method="get"><input type="hidden" name="v" value="trykised"><input type="hidden" name="osa" value="'.$osa.'">'.($extra?'':'<input type="hidden" name="lisa" value="0">').'<label>Pitseeria<select name="id">';
         foreach($ids as $i)$o.='<option value="'.$i.'"'.($i===$id?' selected':'').'>'.$e(($c['nameOf'])($i)).'</option>';$o.='</select></label><button type="submit" class="sec34">Näita</button></form>';}
     $sheet='';$tip='';$ready=true;
@@ -183,6 +184,18 @@ function pp203400_page(array $c): string {
     }elseif($osa==='boonus'){
         $o.='<nav class="seg34 two34" aria-label="Suurus"><a href="'.$q([]).'"'.($small?'':' aria-current="true"').'>Plakat A4</a><a href="'.$q(['suurus'=>'vaike']).'"'.($small?' aria-current="true"':'').'>Leht karpi (4 tk)</a></nav>';
         $sheet=pp203400_bonus($small);$tip='Ainult Peetri Pizza: programm on lehel peetripizza.ee. '.($small?'Lõika leht neljaks.':'Riputa uksele või kassa juurde.');
+    }elseif($osa==='laud'){ // v20.39
+        $sheet=pp203900_cards($id);$n9=pp203900_opens($id,$c['now']->modify('-29 days')->format('Y-m-d'));$ready=$sheet!=='';
+        $tip='Lõika leht neljaks (A6) ja pane laudadele. Menüü on eesti, vene ja inglise keeles, hinnad tulevad ise kodulehelt.'.($ready?' 30 päevaga avatud: '.$n9.'.</p><p class="hint30"><a href="../m.php?c='.pp203900_code($id).'&amp;eel=1" target="_blank" rel="noopener">Vaata, mida klient näeb</a>.':'');
+    }elseif($osa==='ajad'){
+        $P=pp203400_place_data($id,$c['nameOf'],$now);$sheet=pp203900_hours_sheet($id,$P,$c['now']);$ready=$sheet!=='';if(!$ready)$sheet='<section class="panel wide"><p class="empty">Selle pitseeria lahtiolekuaegu ei saanud kodulehelt lugeda. Proovi 5 minuti pärast uuesti.</p></section>';
+        $ok9=(string)(is_string($g['ok39']??null)?$g['ok39']:'');$m9=['1'=>'Salvestatud.','aeg'=>'Salvestatud, aga ühel pühal jäi kellaaeg täitmata ja seda lehel pole.','viga'=>'Ei salvestunud. Proovi uuesti.'][$ok9]??'';
+        if($m9!=='')$o.='<p class="msg'.($ok9==='1'?'':' bad').'" role="status">'.$m9.'</p>';if($c['boss'])$o.=pp203900_hours_form($id,(string)$c['csrf'],$c['now'],count($ids));
+        $tip='Tavalised ajad tulevad kodulehelt. Pühade ajad paned siin.';
+    }elseif($osa==='varvi'){
+        $e9=$small;$br9=($g['brand']??'')==='pappa'?'pappa':'peetri';$o.='<nav class="seg34 two34" aria-label="Leht"><a href="'.$q(['brand'=>$br9]).'"'.($e9?'':' aria-current="true"').'>Värvi ja loe</a><a href="'.$q(['suurus'=>'vaike','brand'=>$br9]).'"'.($e9?' aria-current="true"':'').'>Oma pitsa</a></nav>'
+            .'<nav class="seg34 two34" aria-label="Bränd"><a href="'.$q(['suurus'=>$e9?'vaike':'']).'"'.($br9==='pappa'?'':' aria-current="true"').'>Peetri Pizza</a><a href="'.$q(['suurus'=>$e9?'vaike':'','brand'=>'pappa']).'"'.($br9==='pappa'?' aria-current="true"':'').'>Pappa Pizza</a></nav>';
+        $sheet=pp203900_colour($e9,$br9);$tip='Must-valge printer sobib. Vastused on lehe all tagurpidi.';
     }else{
         $sheet=pp203400_labels($id);$tip='Kleebisepaber 70 × 37 mm, 24 tükki lehel. Igal pitseerial on oma kood.';
     }

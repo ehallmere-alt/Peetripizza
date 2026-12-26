@@ -13,6 +13,11 @@ const PP20900_ONLY=['peetri|4-juustu pizza'=>[47=>'Kolde Selver',63=>'Telliskivi
 
 function pp20500_data(): array {static $d=null;return $d??=require __DIR__.'/os-kodufoto-andmed-v20500.php';}
 function pp20500_url(string $file): string {return '../assets/menuu-v20500/'.rawurlencode($file).'.webp';}
+/** v20.41 (104): the same photo 200 px wide for lists on the phone, when there is one (assets/menuu-v20500/v/, only photos over 12 KB have it). */
+function pp204100_small(string $src): string {
+    if(str_starts_with($src,'?v=rc-img'))return $src.'&amp;s=1'; // an uploaded photo is made smaller by omanik.php
+    return (string)preg_replace_callback('~(assets/menuu-v20500/)([^/"]+\.webp)$~',static fn($m)=>is_file(dirname(__DIR__).'/assets/menuu-v20500/v/'.rawurldecode($m[2]))?$m[1].'v/'.$m[2]:$m[0],$src);
+}
 /** Address of a recipe photo: from the website or an uploaded one. */
 function pp20500_src(string $id,array $r): string {
     return !empty($r['site'])?pp20500_url($r['site']):'?v=rc-img&amp;r='.htmlspecialchars($id,ENT_QUOTES).'&amp;h='.htmlspecialchars((string)$r['photo'],ENT_QUOTES);
