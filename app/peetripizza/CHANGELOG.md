@@ -1,11 +1,33 @@
 # Changelog
 
-## 20.43.0 — 2026-12-26 (оценка после еды на странице заказа)
+## 20.46.0 — 2026-12-26 (оценка после еды на странице заказа)
 Owner 26.12 picked 137 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites.
 - The page behind the SMS link (`t.php`) asks «Kuidas maitses?» once the order was handed over: five stars, then one ready word (no typing). A second tap changes the answer; one answer per order, while the link works (24 h).
 - `api/track-rating.php` keeps it in `private_data/order-rating-<id>.json`: order number, day, stars, word. No name, phone, address or IP; 400 days.
 - Robinsoni OS → Aruanne → Veel aruandeid → «Hinne pärast söömist»: average and words by pizzeria for 30 days; 1–2 stars with the order number and «Saada kööki» (an ordinary task). Hidden while there are no answers.
-- Works only for customers who got an SMS with a link, so not before the Messente account. Test: `tests/api/v204300.py`.
+- Works only for customers who got an SMS with a link, so not before the Messente account. Files are named `v204300`. Test: `tests/api/v204300.py`.
+
+## 20.45.0 — 2026-12-26 (Robinsoni OS: свои фото, обложки, картинки для Wolt и Bolt, старые цены, файл для типографии, стенд, табличка, пломба)
+Owner 26.12 picked 121, 122, 125–128, 130, 132 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites, nothing is sent to Facebook, Google, Wolt or Bolt.
+- (126) Reklaam → Fotod: the owner's own photos, loaded once; used in posts, posters, stands, on the screens, in recipes and for Wolt/Bolt. The place and the camera are taken off the file. A screen gets a photo only when its programme uses it (`tv.php?c=…&f=…`).
+- (121) Reklaam → Profiil: Facebook cover, Google cover, avatar and opening hours (post 4:5 and Google 4:3) of one pizzeria, in the colours of the brand.
+- (122) Reklaam → Wolt ja Bolt: the menu of one pizzeria as pictures of one look, white background, no text or logo; one by one or as a ZIP. Small photos of the site are marked. No alcohol.
+- (125) Trükised → Vanad hinnad: OS remembers the prices of the day when a menu, a leaflet or a poster with a price is printed or saved, and says when the site has another price. The number stands on the tab. Prints made before this version are not known.
+- (127) «Fail trükikojale» on every print and on the A3 poster: PDF of 300 dots an inch with 3 mm more on every side, crop marks, TrimBox and BleedBox. RGB. Made in the browser, not on an iPhone.
+- (128) Trükised → Pitser karbile: «Suletud köögis», 24 labels of 70 × 37 mm.   (132) Uksesilt: «Kohe tagasi», «Täna suletud», «Köök avaneb kell» in three languages, the time can be left empty.
+- (130) Reklaam → Stend: stand 850 × 2000 mm and banner 2000 × 1000 mm as a file for a print shop; says when the photo is too small.
+- Trükised are in groups (Menüü, Uksele, Karbile, Muu). The cover of Voldik has a cut-out pizza, no white square.
+- New: `auth/os-fotod-`, `os-hinnad-`, `os-pildid-`, `os-trykis3-v204500.php`, `assets/os-pildid-v204500.js/.css`, `os-trykikoda-v204500.js`, `os-trykis3-v204500.css`. Data: `os-fotod-v204500.json`, `fotod-v204500/`, `os-hinnad-v204500.json`. Tests: `tests/api/v204500.py`, browser «v20.45».
+
+## 20.44.0 — 2026-12-26 (готовые программы и ряд экранов, сигнал о погасшем экране, своя страница Täna, картинка дня, календарь)
+Owner 26.12 picked 115–117, 119, 139, 141 and 143 from «36 идей, пункты 115–150». Files are named `v204200`. Kitchen code is not changed; nothing is written to the sites.
+- 115 Ekraanid → Valmis kavad: Hommik, Lõuna, Õhtu, Püha. A new programme with the menu around it, or only its parts added to the programme on the page. The holiday advertising comes 7 days before the holiday and goes away by itself.
+- 116 A running campaign comes to the screens of its pizzerias by itself on its days and hours. With its pizza as a picture, otherwise as words. Drafts and alcohol never. One tick per programme switches it off.
+- 117 Ekraanid kõrvuti: 2 or 3 programmes as one menu; the pictures change on the same second by the clock of our server. The preview shows the whole row.
+- 119 A screen that worked before and is silent for 10 minutes while its pizzeria is open is written in the bell with the name of the pizzeria.
+- 139 Täna → Muuda seda lehte: which blocks and in what order. Every login has its own; Juhataja too. New blocks: Vajab pilku, Järgmised 7 päeva, Tainas, Hinnangud, Kampaaniad.
+- 141 Täna → Päeva pilt: money, orders and the best pizza of a day as a picture, also without the money. Drawn in the browser, OS sends nothing.
+- 143 Täna → Kalender: campaigns, posts, holidays, dough days, new pizzas and ends of contracts of a month.
 
 ## 20.41.0 — 2026-12-25 (часы на дверь, раскраска, меню по QR, папка бренда, пицца месяца, OS быстрее, проверка кухни в браузере)
 Owner 25.12 picked 93, 96, 99, 103–105 and 108–112 from «36 идей, пункты 79–114». Kitchen code is not changed; nothing is written to the sites.

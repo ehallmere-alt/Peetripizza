@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v20.43 (owner 26.12, item 137) — «Оценка после еды»: stars and one ready word from the order page behind the SMS link.
+ * Peetri Pizza v20.46 (owner 26.12, item 137) — «Оценка после еды»: stars and one ready word from the order page behind the SMS link.
  * Kept: private_data/order-rating-<pizzeria>.json {'r':{short hash of the link:{d:day,at,n:1…5,w:word key,o:order number}}}, 400 days, the last 3000.
  * No name, phone, address, IP or free text. Shown in Robinsoni OS → Aruanne. Nothing goes to peetripizza.ee.
  */

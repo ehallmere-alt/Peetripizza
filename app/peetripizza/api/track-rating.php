@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * v20.43 (owner 26.12, item 137): stars and one word from the customer's status page (t.php), after the order was handed over.
+ * v20.46 (owner 26.12, item 137): stars and one word from the customer's status page (t.php), after the order was handed over.
  * POST t=<token of the SMS link>, n=1…5, w=<key of a ready word or ''>. The link is the permission: 24 hours, one order, one answer
  * (a new tap changes it). No free text, no name, no IP address. Kept in our own private_data; nothing goes to peetripizza.ee.
  */

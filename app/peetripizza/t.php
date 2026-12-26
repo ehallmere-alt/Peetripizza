@@ -13,7 +13,7 @@ $valid=is_string($token)&&preg_match('/^([1-9][0-9]{0,6})\.[A-HJ-NP-Za-km-z2-9]{
 $pappa=false;
 if($valid){try{require_once __DIR__.'/auth/owner-v1847.php';$pappa=pp1848_brand((int)$m[1])==='pappa';}catch(Throwable $e){}}
 $name=$pappa?'Pappa Pizza':'Peetri Pizza';$logo=$pappa?'assets/pappa-logo-96-v1848.png':'assets/peetri-logo-square-v185.png';
-?><!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="<?= $pappa?'#c8102e':'#00824a' ?>"><title>Tellimus — <?= $name ?></title><link rel="stylesheet" href="assets/tellimus-v1929.css?v=20.43.0"></head>
+?><!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="<?= $pappa?'#c8102e':'#00824a' ?>"><title>Tellimus — <?= $name ?></title><link rel="stylesheet" href="assets/tellimus-v1929.css?v=20.46.0"></head>
 <body class="b-<?= $pappa?'pappa':'peetri' ?>"><main class="t29">
 <header><img src="<?= $logo ?>" alt="" width="44" height="44"><strong><?= $name ?></strong></header>
 <section class="card" id="t29" data-state="load" aria-live="polite">
@@ -33,4 +33,4 @@ $name=$pappa?'Pappa Pizza':'Peetri Pizza';$logo=$pappa?'assets/pappa-logo-96-v18
  <div class="nupud"><a class="tee" id="t29-tee" target="_blank" rel="noopener noreferrer" hidden>Näita teed</a><a id="t29-tel" hidden>Helista</a></div>
 </section>
 <p class="foot" id="t29-foot"></p>
-</main><script src="assets/tellimus-v1929.js?v=20.43.0" data-token="<?= $valid?htmlspecialchars($token,ENT_QUOTES,'UTF-8'):'' ?>" defer></script></body></html>
+</main><script src="assets/tellimus-v1929.js?v=20.46.0" data-token="<?= $valid?htmlspecialchars($token,ENT_QUOTES,'UTF-8'):'' ?>" defer></script></body></html>

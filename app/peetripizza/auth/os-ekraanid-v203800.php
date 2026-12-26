@@ -10,6 +10,7 @@ declare(strict_types=1);
  * tv.php is public: whoever has the long code sees only what the screen on the wall shows. No customer data, no orders.
  */
 if(is_file(__DIR__.'/os-reklaam-v203700.php'))require_once __DIR__.'/os-reklaam-v203700.php'; // ads made in Kampaaniad → Reklaam
+require_once __DIR__.'/os-ekraanid2-v204200.php'; // v20.44: ready programmes, campaigns by themselves, side by side, silent screens
 const PP203800_FILE='os-ekraanid-v203800.json';
 const PP203800_SEEN='os-ekraanid-seis-v203800.json';
 const PP203800_LIVE=600;            // a screen reports every minute, written every 5 minutes; older than this = off
@@ -18,7 +19,7 @@ const PP203800_IMG=8*1048576;const PP203800_VID=80*1048576;const PP203800_ALL=50
 const PP203800_EXT=['jpg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp','mp4'=>'video/mp4'];
 const PP203800_SEC=[6,8,10,12,15,20,30,60];
 const PP203800_T=['pitsad'=>['Kõik pitsad','Fotod, koostis ja hinnad, 8 pitsat korraga',12],'hitid'=>['Hitid','6 enim müüdud pitsat suurelt',10],'kombod'=>['Kombod','Kodulehe kombod ja hinnad',12],
-    'lisad'=>['Joogid ja muu','Kõik peale pitsade, ilma alkoholita',12],'boonus'=>['Boonused','10 lõiku = 1 pitsa, ainult Peetri Pizza',10],'tekst'=>['Oma tekst','Suur tekst ja hind',10],'reklaam'=>['Reklaam','Osast Reklaam',10],'fail'=>['Pilt või video','Sinu fail',10]];
+    'lisad'=>['Joogid ja muu','Kõik peale pitsade, ilma alkoholita',12],'boonus'=>['Boonused','10 lõiku = 1 pitsa, ainult Peetri Pizza',10],'tekst'=>['Oma tekst','Suur tekst ja hind',10],'reklaam'=>['Reklaam','Osast Reklaam',10],'fail'=>['Pilt või video','Sinu fail',10],'puha'=>['Püha','Järgmise püha reklaam',10]];
 const PP203800_ICO='<svg class="i95" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
 const PP203800_DAYS=['all'=>'Iga päev','er'=>'E–R','lp'=>'L ja P'];
 
@@ -124,7 +125,7 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
         if($big&&$br==='peetri'&&isset(PP203800_BIG[$k])&&is_file(dirname(__DIR__).'/assets/reel-v1883/'.PP203800_BIG[$k].'.webp'))$s='assets/reel-v1883/'.PP203800_BIG[$k].'.webp';
         return '<li>'.($s!==''?'<img src="'.$e(pp203800_pic($s)).'" alt="">':'').'<b>'.$e($p['n']).'</b><p>'.$e(implode(', ',(array)$p['t'])).'</p><strong>'.$eur($p['c']).'</strong></li>';};
     switch($it['t']){
-        case 'pitsad':if(!$d)return [];$L=array_values(array_filter($d['pizzas'],static fn($p)=>$p['c']!==null&&empty($p['hh'])));$n=max(1,(int)ceil(count($L)/8));
+        case 'pitsad':if(!$d)return [];$L=array_values(array_filter($d['pizzas'],static fn($p)=>$p['c']!==null&&empty($p['hh'])));if(preg_match('~^([12])/2$~D',(string)$it['x'],$h))$L=array_slice($L,$h[1]==='1'?0:(int)ceil(count($L)/2),(int)ceil(count($L)/2));$n=max(1,(int)ceil(count($L)/8));
             foreach(array_chunk($L,8) as $i=>$c)$o[]='<section class="pz">'.$head('Pitsad').'<ul>'.implode('',array_map(static fn($p)=>$pz($p,false),$c)).'</ul><footer>Hind on väikseima suuruse hind<span>'.($n>1?($i+1).' / '.$n:'').'</span></footer></section>';
             return $o;
         case 'hitid':if(!$d)return [];foreach(array_chunk(pp203800_hits($id,$d['pizzas'],$br,$now),3) as $c)if(count($c)===3)$o[]='<section class="ht">'.$head('Meie hitid').'<ul>'.implode('',array_map(static fn($p)=>$pz($p,true),$c)).'</ul><footer>Hind on väikseima suuruse hind<span></span></footer></section>';
@@ -146,23 +147,30 @@ function pp203800_slides(array $it,array $P,int $id,DateTimeImmutable $now): arr
     return [];
 }
 /** Everything tv.js needs. $l = parts of a programme. The times are checked on the screen, by our clock. */
-function pp203800_feed(array $l,int $id,string $code,DateTimeImmutable $now): array {
+function pp203800_feed(array $l,int $id,string $code,DateTimeImmutable $now,array $kv=[],bool $all=false): array {
     $P=pp203800_menu($id,$now->getTimestamp());$M=pp203800_read()['m'];$S=[];$ads=function_exists('pp203700_items')?pp203700_items():[];$today=$now->format('Y-m-d');
+    $ad=static function(array $r) use($code):array{$x=json_decode(str_replace('..\/assets\/','assets\/',(string)json_encode(pp203700_data($r))),true);
+        if(($x['foto']??'')!=='')$x['foto']='tv.php?c='.$code.'&f='.$r['foto'];return $x;}; // v20.45 (126): the owner's photo by the code of the screen
     foreach($l as $it){
         if(($it['to']??'')!==''&&$it['to']<$today)continue;
         $w=['s'=>max(4,(int)$it['s']),'a'=>(string)$it['a'],'b'=>(string)$it['b'],'d'=>(string)$it['d'],'to'=>(string)$it['to']];
         if($it['t']==='fail'){$m=$M[$it['x']]??null;if($m)$S[]=$w+['v'=>$m['x']==='mp4'?1:0,'u'=>'tv.php?c='.$code.'&m='.$it['x']];}
-        elseif($it['t']==='reklaam'){$r=$ads[$it['x']]['o']??null;if($r)$S[]=$w+['r'=>json_decode(str_replace('..\/assets\/','assets\/',(string)json_encode(pp203700_data($r))),true)];}
+        elseif($it['t']==='reklaam'){$r=$ads[$it['x']]['o']??null;if($r)$S[]=$w+['r'=>$ad($r)];}
+        elseif($it['t']==='puha'){$r=pp204200_puha($id,$P['br'],(array)($P['d']['pizzas']??[]),$now,$all);if($r)$S[]=$w+['r'=>$ad($r)];}
         else foreach(pp203800_slides($it,$P,$id,$now) as $h)$S[]=$w+['h'=>$h];
     }
-    $o=['br'=>$P['br'],'logo'=>pp203800_pic($P['logo']),'l'=>$S];
-    return ['v'=>substr(hash('sha256',(string)json_encode($o)),0,12),'now'=>$now->getTimestamp()+$now->getOffset()]+$o;
+    // v20.44 (116): running campaigns after the first picture, on screens side by side at the end
+    if($kv['ak']??1){$K=[];foreach(pp204200_campaigns($id,$now) as $x){$w=['s'=>10,'a'=>$x['a'],'b'=>$x['b'],'d'=>'all','to'=>$x['to']];
+            if(isset($x['r']))$K[]=$w+['r'=>$ad($x['r'])];else foreach(pp203800_slides(['t'=>'tekst','x'=>$x['x']],$P,$id,$now) as $h)$K[]=$w+['h'=>$h];}
+        if($K)array_splice($S,empty($kv['y'])?min(1,count($S)):count($S),0,$K);}
+    $o=['br'=>$P['br'],'logo'=>pp203800_pic($P['logo']),'l'=>$S,'y'=>(int)($kv['y']??0)];
+    return ['v'=>substr(hash('sha256',(string)json_encode($o)),0,12),'now'=>round(microtime(true)+$now->getOffset(),3)]+$o; // the clock at the end of the work: screens side by side follow it
 }
-/** [parts, pizzeria, screen id or ''] of a code; null = unknown. A preview code of a programme takes any pizzeria. */
+/** [parts, pizzeria, screen id or '', programme] of a code; null = unknown. A preview code of a programme takes any pizzeria. */
 function pp203800_by_code(string $code,int $pid): ?array {
     if(!preg_match('/^[ev][a-f0-9]{16}$/D',$code))return null;$j=pp203800_read();
-    foreach($j['s'] as $sid=>$s)if(hash_equals((string)$s['c'],$code))return [(array)($j['k'][$s['k']]['l']??[]),(int)$s['id'],(string)$sid];
-    foreach($j['k'] as $k)if(hash_equals((string)$k['c'],$code))return [(array)$k['l'],$pid,''];
+    foreach($j['s'] as $sid=>$s)if(hash_equals((string)$s['c'],$code))return [(array)($j['k'][$s['k']]['l']??[]),(int)$s['id'],(string)$sid,(array)($j['k'][$s['k']]??[])];
+    foreach($j['k'] as $k)if(hash_equals((string)$k['c'],$code))return [(array)$k['l'],$pid,'',$k];
     return null;
 }
 function pp203800_seen(string $sid,int $w,int $h,int $now): void {
@@ -207,6 +215,8 @@ function pp203800_post(array $p,array $scope): string {
             case 'add':$t=(string)($p['t']??'');if(!isset($j['k'][$k],PP203800_T[$t])||count($L)>=40){$err='fail';return null;}$x='';
                 if($t==='tekst'){$x=implode("\n",[pp1881m_text((string)($p['x1']??''),60),pp1881m_text((string)($p['x2']??''),140),pp1881m_text((string)($p['x3']??''),20)]);if(str_starts_with($x,"\n")){$err='text';return null;}}
                 if($t==='reklaam'){$x=(string)($p['x']??'');if(!function_exists('pp203700_items')||!isset(pp203700_items()[$x])){$err='fail';return null;}}
+                if($t==='fail'&&pp204500_f_ok($p['f']??'')){$x=pp203800_new(6);if(!isset(pp204500_fotod()[$p['f']])||count($j['m'])>=80||(!is_dir(pp203800_dir())&&!@mkdir(pp203800_dir(),0700,true))||!@copy(pp204500_f_path($p['f']),pp203800_dir().'/'.$x.'.jpg')){$err='fail';return null;} // v20.45 (126): a copy, so the folder can be cleaned
+                    @chmod(pp203800_dir().'/'.$x.'.jpg',0600);$f43=pp204500_fotod()[$p['f']];$j['m'][$x]=['n'=>$f43['n'],'x'=>'jpg','b'=>$f43['b'],'at'=>time()];$p['x']=$x;}
                 if($t==='fail'){$x=(string)($p['x']??'');if(!isset($j['m'][$x])){$err='fail';return null;}}
                 $j['k'][$k]['l'][]=pp203800_item($t,$x);return $j;
             case 'up':case 'down':$b=$at===null?null:$at+($w==='up'?-1:1);if($b===null||!isset($L[$b]))return null;[$L[$at],$L[$b]]=[$L[$b],$L[$at]];$j['k'][$k]['l']=$L;$to='#o'.$i;return $j;
@@ -216,6 +226,7 @@ function pp203800_post(array $p,array $scope): string {
                 if($L[$at]['t']==='tekst'){$x=implode("\n",[pp1881m_text((string)($p['x1']??''),60),pp1881m_text((string)($p['x2']??''),140),pp1881m_text((string)($p['x3']??''),20)]);if(!str_starts_with($x,"\n"))$L[$at]['x']=$x;}
                 $j['k'][$k]['l']=$L;$to='#o'.$i;return $j;
             case 'item-del':if($at===null)return null;unset($L[$at]);$j['k'][$k]['l']=array_values($L);break;
+            case 'mall':case 'rida':case 'seade':return pp204200_change($w,$p,$j,$k,$err); // v20.44
             default:return null;
         }
         return $j;});
@@ -233,10 +244,11 @@ function pp203800_label(array $it,array $M,array $ads): array {
     if($it['t']==='fail')return [(string)($M[$it['x']]['n']??'Fail puudub'),($M[$it['x']]['x']??'')==='mp4'?'Video':'Pilt'];
     if($it['t']==='tekst')return [explode("\n",$it['x'])[0],'Oma tekst'];
     if($it['t']==='reklaam')return [(string)(($ads[$it['x']]['o']['t']??'')?:implode(', ',(array)($ads[$it['x']]['o']['p']??[]))?:'Reklaam on kustutatud'),'Reklaam'];
+    if($it['t']==='pitsad'&&$it['x']!=='')return ['Pitsad, '.$it['x'][0].'. pool',PP203800_T['pitsad'][1]];
     return [PP203800_T[$it['t']][0],PP203800_T[$it['t']][1]];
 }
 const PP203800_MSG=['pair'=>'Ekraan on lisatud. Pilt ilmub mõne sekundi pärast.','scr'=>'Salvestatud. Ekraan vahetab pilti ühe minuti jooksul.','scr-del'=>'Ekraan on eemaldatud.','kava'=>'Uus kava on valmis.','kava-n'=>'Salvestatud.','kava-del'=>'Kava on kustutatud.',
-    'add'=>'Lisatud kava lõppu.','item'=>'Salvestatud.','item-del'=>'Osa on eemaldatud.','fail-up'=>'Fail on kavas.'];
+    'add'=>'Lisatud kava lõppu.','item'=>'Salvestatud.','item-del'=>'Osa on eemaldatud.','mall'=>'Kava on valmis. Vaata üle ja vali see ekraanile.','rida'=>'Kavad on valmis. Vali igale ekraanile oma kava: vasak, keskmine või parem.','seade'=>'Salvestatud.','fail-up'=>'Fail on kavas.'];
 const PP203800_ERR=['num'=>'Sellist numbrit pole. Vaata, mis number on praegu ekraanil.','used'=>'Kava on mõnel ekraanil kasutusel või ainus. Vali ekraanile enne teine kava.','text'=>'Kirjuta suur tekst.','fail'=>'Ei salvestunud. Proovi uuesti.'];
 /** $c: ids, nameOf, brandChip, boss, csrf, now (DateTimeImmutable), get */
 function pp203800_page(array $c): string {
@@ -283,8 +295,11 @@ function pp203800_page(array $c): string {
     foreach(['hitid','pitsad','kombod','lisad','boonus'] as $t)$o.='<form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="k" value="'.$k.'"><button type="submit" name="t" value="'.$t.'"><b>'.PP203800_T[$t][0].'</b><small>'.PP203800_T[$t][1].'</small></button></form>';
     $o.='</div><form class="up38" data-ek38="'.$k.'" data-csrf="'.$e($c['csrf']).'"><label class="btn30">Laadi pilt või video<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime"></label><p role="status" aria-live="polite">Pilt või MP4-video, kuni '.(PP203800_VID>>20).' MB. Heli ei mängi.</p><progress max="100" value="0" hidden></progress></form>';
     $o.='<details class="tx38"><summary>+ Oma tekst</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="tekst"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Suur tekst<input name="x1" maxlength="60" required placeholder="Näiteks: Lõuna E–R"></label><label class="w38">Väike tekst<input name="x2" maxlength="140"></label><label>Hind<input name="x3" maxlength="20"></label><button type="submit" class="btn30">Lisa</button></form></details>';
+    if($boss&&($f43=pp204500_f_options())!=='')$o.='<details class="tx38"><summary>+ Foto minu kaustast</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="fail"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Foto<select name="f">'.$f43.'</select></label><button type="submit" class="btn30">Lisa</button></form></details>'; // v20.45 (126)
     if($ads){$al=[];foreach($ads as $x=>$r)$al[$x]=($r['o']['t']??'')?:implode(', ',(array)($r['o']['p']??[]));$o.='<details class="tx38"><summary>+ Reklaam</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="add"><input type="hidden" name="t" value="reklaam"><input type="hidden" name="k" value="'.$k.'"><label class="w38">Reklaam<select name="x">'.$opt($al,'').'</select></label><button type="submit" class="btn30">Lisa</button></form></details>';}
-    $o.='</div><aside><div class="fr38'.($tall?' tall':'').'"><iframe src="'.$e('../tv.php?c='.$kv['c'].'&id='.$pid.'&eel=2').'" title="Eelvaade" loading="lazy"></iframe></div><p class="hint30">Vajuta pildile, et näha järgmist. Eelvaade näitab kõiki osi, ka neid, mille aeg pole praegu.</p><nav class="seg34" aria-label="Ekraani asend"><a href="'.$lnk(['pysti'=>'']).'"'.($tall?'':' aria-current="true"').'>Lai</a><a href="'.$lnk(['pysti'=>'1']).'"'.($tall?' aria-current="true"':'').'>Püsti</a></nav>'
+    $o.=pp204200_box($k,$kv,$hid,pp204200_campaigns($pid,$now)); // v20.44
+    $row=($kv['g']??'')!==''?array_filter($K,static fn($x)=>($x['g']??'')===$kv['g']):[$k=>$kv]; // screens side by side: the whole row in the preview
+    $o.='</div><aside><div class="rw42 r'.count($row).'">';foreach($row as $x)$o.='<div class="fr38'.($tall?' tall':'').'"><iframe src="'.$e('../tv.php?c='.$x['c'].'&id='.$pid.'&eel=2').'" title="Eelvaade: '.$e($x['n']).'" loading="lazy"></iframe></div>';$o.='</div><p class="hint30">Vajuta pildile, et näha järgmist. Eelvaade näitab kõiki osi, ka neid, mille aeg pole praegu.</p><nav class="seg34" aria-label="Ekraani asend"><a href="'.$lnk(['pysti'=>'']).'"'.($tall?'':' aria-current="true"').'>Lai</a><a href="'.$lnk(['pysti'=>'1']).'"'.($tall?' aria-current="true"':'').'>Püsti</a></nav>'
         .'<form method="get" class="pv38"><input type="hidden" name="v" value="ekraanid"><input type="hidden" name="k" value="'.$k.'">'.($tall?'<input type="hidden" name="pysti" value="1">':'').'<label>Eelvaate pitseeria<select name="p">'.$opt($pn,(string)$pid).'</select></label><button type="submit">Näita</button></form><a class="btn30 fl38" href="'.$e('../tv.php?'.http_build_query(['c'=>$kv['c'],'id'=>$pid,'eel'=>'2','failid'=>'1']+($tall?['pysti'=>'1']:[]))).'" target="_blank" rel="noopener">Tee pildid alla laadimiseks</a><p class="hint30">Kui ekraan veebilehte ei ava: kava osad piltidena '.($tall?'1080 × 1920':'1920 × 1080').'.</p><p class="hint30">Hinnad ja pitsad tulevad iga ekraani oma pitseeria kodulehelt. '.($used?'Seda kava näitab '.count($used).(count($used)===1?' ekraan.':' ekraani.'):'Seda kava ei näita veel ükski ekraan.').'</p></aside></div>';
     $o.='<details class="mo38"><summary>Uus kava või muuda nime</summary><form method="post">'.$hid.'<input type="hidden" name="what" value="kava"><input type="hidden" name="from" value="'.$k.'"><label>Uue kava nimi<input name="n" maxlength="40" required></label><button type="submit">Tee koopia sellest kavast</button></form>'
         .'<form method="post">'.$hid.'<input type="hidden" name="what" value="kava-n"><input type="hidden" name="k" value="'.$k.'"><label>Selle kava nimi<input name="n" maxlength="40" required value="'.$e($kv['n']).'"></label><button type="submit">Muuda nime</button></form>'

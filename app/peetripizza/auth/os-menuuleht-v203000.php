@@ -12,7 +12,7 @@ require_once __DIR__.'/os-abi-v203000.php';
 require_once __DIR__.'/os-retsept-v203000.php';
 require_once __DIR__.'/os-aktsioon-v203000.php';
 require_once __DIR__.'/os-trykis-v203400.php'; // v20.34
-require_once __DIR__.'/order-rating-v204300.php'; // v20.43
+require_once __DIR__.'/order-rating-v204300.php'; // v20.46
 require_once __DIR__.'/os-ekraanid-v203800.php'; // v20.38
 require_once __DIR__.'/os-brandkaust-v203900.php'; // v20.39
 foreach(['allergeenid','grammid','ost','kontroll'] as $f32)require_once __DIR__.'/os-'.$f32.'-v203200.php'; // v20.32
@@ -26,10 +26,11 @@ function pp203000_next(string $href,string $label): string {
 }
 
 /** (1) The bell: always there, Kaebused stays reachable when nothing waits. $memo null = a Juhataja (no Meelespea). */
-function pp203000_bell(int $kb,?int $memo): string {
-    $n=$kb+(int)$memo;
+function pp203000_bell(int $kb,?int $memo,array $scr=[]): string { // $scr: silent screens of the pizzerias (v20.44)
+    $n=$kb+(int)$memo+count($scr);
     $o='<details class="d30 kell30" id="h58-bell"><summary class="h58-ico h58-bell" aria-label="Teated: '.$n.'">'.PP19590_BELL.($n>0?'<b>'.$n.'</b>':'').'</summary><div class="p30"><ul>'
         .'<li><a href="?v=kaebused"><b>Kaebused</b><span'.($kb>0?' class="w30"':'').'>'.($kb>0?$kb.' ootab vastust':'kõik vastatud').'</span></a></li>';
+    foreach($scr as $x)$o.='<li><a href="?v=ekraanid"><b>Ekraan ei tööta</b><span class="w30">'.pp203000_e($x).'</span></a></li>';
     if($memo!==null)$o.='<li><a href="?v=punktid#meelespea"><b>Meelespea</b><span'.($memo>0?' class="w30"':'').'>'.($memo>0?$memo.' '.($memo===1?'märge':'märget'):'tühi').'</span></a></li>';
     return $o.'</ul></div></details>';
 }

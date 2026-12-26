@@ -15,7 +15,7 @@ function place(p,brand){
  tee.hidden=!p.address;if(p.address)tee.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent((brand==='pappa'?'Pappa Pizza, ':'Peetri Pizza, ')+p.address);
  tel.hidden=d.length<7;if(d.length>=7)tel.href='tel:'+(d.length<=8?'+372':'+')+d;
 }
-// v20.43 (137): five stars and one ready word, only after the order was handed over. The answer goes to our own server (api/track-rating.php).
+// v20.46 (137): five stars and one ready word, only after the order was handed over. The answer goes to our own server (api/track-rating.php).
 const WORDS={good:[['maitsev','Maitsev'],['kuum','Kuum'],['varske','Värske'],['lahke','Lahke köök']],bad:[['jahe','Jahe'],['korbenud','Kõrbenud'],['puudu','Midagi puudu'],['vale','Vale tellimus']]};
 let stars=0,word='',asked=false;
 function paint(){

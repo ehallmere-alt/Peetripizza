@@ -3,7 +3,7 @@
 'use strict';
 const BOX='pp-ekraan-1';
 const own=u=>{const x=new URL(u,self.registration.scope);return x.origin===self.location.origin?x.href:'';};
-const isPage=u=>/\/tv\.php$/.test(u.pathname)&&!u.searchParams.has('j')&&!u.searchParams.has('m')&&!u.searchParams.has('nr')&&!u.searchParams.has('eel');
+const isPage=u=>/\/tv\.php$/.test(u.pathname)&&!u.searchParams.has('j')&&!u.searchParams.has('m')&&!u.searchParams.has('f')&&!u.searchParams.has('nr')&&!u.searchParams.has('eel');
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{

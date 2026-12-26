@@ -1,4 +1,4 @@
-# 20.43 (137): stars and one word from the order page (t.php → api/track-rating.php) and the row in Robinsoni OS → Aruanne.
+# 20.46 (137): stars and one word from the order page (t.php → api/track-rating.php) and the row in Robinsoni OS → Aruanne.
 # Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,hashlib,time
 BASE='http://127.0.0.1:8097/peetripizza/'
