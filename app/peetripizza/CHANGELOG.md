@@ -12,6 +12,14 @@ Owner 26.12 picked 152, 154, 166, 167, 172, 173 and 175 of «36 идей, пун
 - A tablet that reports a whole number as its version no longer breaks the page Täna.
 - New: `auth/os-moistlik-v204800.php`, `auth/tahvel-qr-v204800.php`, `tahvel.php`, `assets/os-moistlik-v204800.css/.js`, `assets/tahvel-v204800.css`. Data: `tahvel-qr-v204800.json`. Tests: `tests/api/v204800.py`, browser «v20.48».
 
+## 20.47.0 — 2026-12-26 (франшиза: путь партнёра, экзамен, книга стандартов, карта пиццерий)
+Owner 26.12 picked 146–148 and 150 from «36 идей, пункты 115–150». Only Robinsoni OS → Frantsiis; kitchen code is not changed, nothing is written to the sites.
+- 146 Partneri teekond (owner only): application, meeting, contract, training, opening; a board of who is on which step, the next thing to do and its date. From the contract on, one tap makes the list of «Uus pitseeria». With a pizzeria linked there, the contract, a passed exam and the first order tick themselves.
+- 147 Eksam: ten questions, 8 right by default, graded on the server. The questions are a draft and nobody can take the exam until the owner presses «Kinnita küsimused». A failed worker sees which questions to read again, not the answers. Certificate A4. A Juhataja sees only own pizzerias.
+- 148 Standardite raamat: one PDF per brand from Bränd, Köögi juhend, Koolitus (no examples) and Retseptid. The look of a pizzeria, the uniform and the rules the owner writes (two photos). Pizzas without grams say «Grammid lisanduvad»; the owner sees what is missing with links.
+- 150 Kaart (owner only): all pizzerias of both public lists at their towns; colour = open now (`pp202900_state()`), size = sales of 30 full days where OS knows them, empty dots = towns without a pizzeria within 10 km, with the distance.
+- Files are named `v204400`: `auth/os-teekond-…`, `os-eksam-…`, `os-raamat-…`, `os-kaart-v204400.php`, `assets/os-teekond-…`, `os-tunnistus-…`, `os-raamat-v204400.css`. Data: `os-teekond-`, `os-eksam-`, `os-raamat-v204400.json`. Test: `tests/api/v204400.py`.
+
 ## 20.46.0 — 2026-12-26 (оценка после еды на странице заказа)
 Owner 26.12 picked 137 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites.
 - The page behind the SMS link (`t.php`) asks «Kuidas maitses?» once the order was handed over: five stars, then one ready word (no typing). A second tap changes the answer; one answer per order, while the link works (24 h).

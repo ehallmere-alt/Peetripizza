@@ -229,6 +229,9 @@ function pp19710_data_rows(): array {
         ['Kuu pitsa ja uue pitsa sammud','ilma kliendita','Pitsa nimi, kuupäev ja otsus.','kuni kustutad'], // v20.41
         ['Minu fotod','ilma kliendita','Asukoht ja kaamera andmed võetakse fotolt maha.','kuni kustutad'], // v20.45
         ['Trükitud hinnad','avalik info','Mis hinnad olid menüül või plakatil printimise päeval.','400 päeva'], // v20.45
+        ['Frantsiisi kandidaadid (nimi, telefon, e-post)','privaatne kaust','Näeb ainult omanik. Partneri teekond.','kuni kustutad'], // v20.47
+        ['Eksami tulemused','töötaja nimi ja punktid','Omanik ja selle pitseeria juhataja.','viimased 1000'], // v20.47
+        ['Standardite raamatu tekstid ja fotod','ilma kliendita','','kuni kustutad'], // v20.47
         ['Koostisosade hinnad, esmaspäeva kirja aadress, Google’i lingid','ilma kliendita','Ainult omanik näeb ja muudab.','kuni kustutad'],
         ['Näidised tühjades kohtades','ei salvestata','Joonistatakse ainult ekraanile. Hoitakse ainult valikut „Peida”.','—'], // v20.6
         ['Frantsiisiarved','ettevõtete andmed','Nimi, registrikood, summa. Kliendi andmeid pole.','ei kustu ise (raamatupidamine 7 aastat)'],
