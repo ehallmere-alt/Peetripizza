@@ -9,6 +9,12 @@ Owner 26.12 picked 223, 226 and 227. Kitchen code is not changed; nothing is sen
 - Button «Saada menüü sõbrale» under the menu: share sheet of the phone, else the link is copied. A shared link is not counted as an opening of the table code.
 - New: `auth/os-praegu-v205800.php`, `assets/lauamenuu-v205800.js`. Test: `tests/api/v205800.py`.
 
+## 20.57.0 — 2026-12-26 (Robinsoni OS: любые даты, прошлый праздник)
+Owner 26.12 picked 247 and 248 of «36 идей, пункты 223–258». Only Robinsoni OS; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
+- 247 Aruanne and Tooted → «Vali kuupäevad»: any days from–to, compared with as many days before, the same dates a year before or days of one's own choice. Panel «Võrdlus»: money, orders, pizzas and the average order side by side. A different number of days: an average day instead of totals, and no ▲▼ of totals anywhere on the page. A period that ends today is compared up to the same hour. Days without data are said in words.
+- 248 Pitseeriad → «Pühad»: under every holiday of the next 14 days how the same holiday went last time: orders, against a usual day, money, hours, pizzas, dough counted from the pizzas, by pizzeria. No data of that holiday: the last holiday we do have.
+- New: `auth/os-kuupaevad-v205700.php`, `assets/os-kuupaevad-v205700.css`. Test: `tests/api/v205700.py`.
+
 ## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
 Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.
 - New public page `kkk.php`: eight questions (gluten, allergens, bonus, payment, courier, ordering ahead, cancelling, discounts) in Estonian, Russian and English. No script, cookie or counting.
