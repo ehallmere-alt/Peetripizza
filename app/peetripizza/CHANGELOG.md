@@ -9,6 +9,12 @@ Owner 24.12 «Улучшаем дизайн и функционал админк
 - Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
 - Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
 - New: `auth/os-helista-v204000.php`, `assets/os-helista-v204000.css`. Test: `tests/api/v204000.py`.
+## 20.53.0 — 2026-12-26 (Robinsoni OS: готова ли акция, заявка в типографию)
+Owner 26.12 picked 206 and 208 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is written to the sites, nothing is sent.
+- (206) The page of a campaign that is coming or running: «Kas kampaania on valmis?» — poster, screens, price on the website, kitchens. Screens and kitchens come from OS, the price from our saved copy of the website menu. «On väljas» and «Vaatasin üle» are the owner's own ticks; a price that changes later takes the tick away. One button sends the campaign to the kitchens. In the list of campaigns «Puudu 2» or «Valmis»; a campaign that starts in 3 days and is not ready is a row of the bell.
+- (208) Trükised → «Tellimus trükikojale» (owner only): sheets, sizes (posters A4, A3, A2), pieces for every pizzeria or its own number. The browser makes one ZIP: a PDF of every sheet with 3 mm extra and crop marks, and the letter with sizes and numbers. OS remembers what was ordered («Saabus»), and the poster row of the campaign shows it.
+- New: `auth/os-valmis-v205300.php`, `auth/os-tellimus-v205300.php`, `assets/os-tellimus-v205300.css/.js`; `private_data/os-valmis-v205300.json`, `os-tellimus-v205300.json` (no customer data). `PPTrykk.sheets()` in `os-trykikoda-v204500.js` is now one for both buttons. Tests: `tests/api/v205300.py`, browser «v20.53».
+
 ## 20.52.0 — 2026-12-26 (Robinsoni OS: когда сайт был закрыт, большие и маленькие пиццы)
 Owner 26.12 picked 188 and 189 of «36 идей, пункты 187–222». Only Aruanne → Veel aruandeid; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
 - 188 Millal koduleht oli kinni: every time the site took no orders inside the opening hours, by pizzeria: when, how long, who closed it and how many orders usually come then (same weekday and hour, 8 weeks before; no number with fewer than two such weeks). Uses the closings kept since 19.24. Closings by our own opening hours are only a note. «Kinni panemised» moved here from «Käive tunnis».

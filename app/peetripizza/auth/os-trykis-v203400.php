@@ -169,13 +169,14 @@ function pp203400_labels(int $id): string {
 
 /** $c: ids, nameOf, brandChip, boss, now (DateTimeImmutable), tz, get */
 function pp203400_page(array $c): string {
+    if(($c['get']['osa']??'')==='tellimus'&&$c['boss'])return pp205300_order_page($c); // v20.53 (208)
     $e='pp203400_e';$g=$c['get'];$ids=array_map('intval',$c['ids']);$osa=is_string($g['osa']??null)&&isset(PP203400_OSA[$g['osa']])?$g['osa']:'menuu';
     $id=is_string($g['id']??null)&&in_array((int)$g['id'],$ids,true)?(int)$g['id']:(in_array(47,$ids,true)?47:(int)($ids[0]??0));
     $extra=($g['lisa']??'1')!=='0';$small=($g['suurus']??'')==='vaike';$now=$c['now']->getTimestamp();
     $q=static fn(array $x):string=>'?'.$e(http_build_query(array_filter(['v'=>'trykised']+$x+['osa'=>$osa,'id'=>$id],static fn($v)=>$v!=='')));
     $o=pp19950_tabs('trykised',(bool)$c['boss']);
     $o.=pp204500_old_box($c); // v20.45 (125)
-    $o.='<section class="panel wide tr34 noprint" id="tr34" data-osa="'.$osa.'" data-id="'.$id.'" data-lisa="'.($extra?'1':'0').'" data-csrf="'.$e($c['csrf']).'"><header><h2>'.pp1895_ico('pizza').'Trükised</h2></header><nav class="gr43" aria-label="Trükis">';
+    $o.='<section class="panel wide tr34 noprint" id="tr34" data-osa="'.$osa.'" data-id="'.$id.'" data-lisa="'.($extra?'1':'0').'" data-csrf="'.$e($c['csrf']).'"><header><h2>'.pp1895_ico('pizza').'Trükised</h2>'.($c['boss']?'<a class="sec34 te53" href="?v=trykised&amp;osa=tellimus">Tellimus trükikojale</a>':'').'</header><nav class="gr43" aria-label="Trükis">';
     foreach(PP204500_GRUPP as $h=>$G){$o.='<div><b>'.$h.'</b><div class="seg34">';foreach($G as $k)$o.='<a href="'.$q(['osa'=>$k]).'"'.($k===$osa?' aria-current="page"':'').'>'.PP203400_OSA[$k].'</a>';
         if($h==='Muu')$o.='<a href="?v=kampaaniad&amp;osa=reklaam&amp;tab=stend">Stend ja bänner</a>';$o.='</div></div>';}
     $o.='</nav>';
