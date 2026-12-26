@@ -73,7 +73,7 @@ ids=[x['id'] for x in json.load(open(C+'/pappa-points.json'))['d']]
 check('Pappa numbers are kept in their own range',ids==[900002,900003,900004,900047],ids)
 open(M+'/hits.log','w').close()
 c,h=req(o,'os/?v=koduleht&osa=menuu&br=peetri&p=kolde-selver')
-check('menu: 200, no PHP warnings, own CSS',c==200 and not bad(h) and 'os-menuu-v19880.css?v=19.90.0' in h,h[:300])
+check('menu: 200, no PHP warnings, own CSS',c==200 and not bad(h) and 'os-menuu-v19880.css?v=20.55.0' in h,h[:300])
 check('pizza: name, toppings, label, «alates» price','<b>Mafioso</b><span class="lb88">Popp</span><p>Juust, Peekon</p>' in h and 'alates</small> 6,50 €' in h)
 check('Pool ja pool, Oma Pizza said in words','Kaks pitsat' in h and 'Juust, 4 lisandit kliendi valikul' in h)
 check('groups in the order of the site: Kebab, then Joogid',0<h.find('Kebab <small>')<h.find('Joogid <small>') and '8,50 €' in h and '−10%' in h and '2,50 €' in h)
