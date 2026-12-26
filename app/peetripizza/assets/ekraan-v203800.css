@@ -39,6 +39,9 @@ ul{list-style:none}
 .ht li b{margin-top:1.4rem;font-size:5.6rem;line-height:1;font-weight:900}
 .ht li p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1rem;font:400 3rem/1.2 Arial,sans-serif}
 .ht li strong{margin-top:auto;font-size:7.6rem;line-height:1}
+/* v20.49: the three of the month, with a place number */
+.t3 li{position:relative}.t3 li i{position:absolute;top:0;left:2rem;width:11rem;height:11rem;border-radius:50%;background:#00713a;color:#fff;font-size:7rem;line-height:11rem;font-style:normal;font-weight:900;text-align:center}
+.t3 li:first-child i{background:#d8321f}.pappa .t3 li i{top:2rem;background:#c8102e}
 /* the photos of Pappa have a white ground, so they stand on white cards */
 .pappa .ht li{margin:0 1.2rem;padding:2rem 2rem 2.6rem;border-radius:3.6rem;background:#fff}
 .pz li b:first-child{margin-top:auto}
