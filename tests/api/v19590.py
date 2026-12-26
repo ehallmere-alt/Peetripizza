@@ -44,7 +44,7 @@ check('(5) € today = 900 € (both pizzerias)',re.search(r'id="h58-eur"[^>]*><
 check('(4) bell: 1 Meelespea note, opens it',re.search(r'id="h58-bell"><summary[^>]*aria-label="Teated: 1".*?href="\?v=punktid#meelespea"',h),re.findall(r'id="h58-bell".{0,90}',h))
 check('(2) lock is an icon, still logs out','aria-label="Lukusta"' in h and 'value="owner-logout"' in h and '>Lukusta</button>' not in h)
 check('(1) no «Robinsoni OS» title + date in the header','<h1>Robinsoni OS</h1>' not in h)
-check('live script cache-busted','os-live-v1894.js?v=20.30.0' in h)
+check('live script cache-busted','os-live-v1894.js?v=20.44.0' in h)
 c,h=req(o,'os/?v=tainas')
 check('(menu) v19.67: five tabs, Tainas under Pitseeriad (lit) with its sub-tab, no phone row, no «Veel»','class="h59-q"' not in h and re.search(r'<nav class="tabs tabs67"[^>]*>.*?t67-punktid.*?t67-aruanne.*?t67-tooted.*?t67-kohad" aria-current="page".*?t67-pitseeriad',h,re.S) and re.search(r'<a href="\?v=tainas" aria-current="page"><svg.*?</svg><span>Tainas<',h) and 'v=veel' not in h.split('</header>')[0],re.findall(r'<nav class="tabs.{0,200}',h))
 c,h=req(o,'os/?v=brand');check('(menu) Bränd lights Seaded and the Frantsiis sub-tab','t67-pitseeriad" aria-current="page"' in h and re.search(r'<a href="\?v=frantsiis" aria-current="page"><svg.*?</svg><span>Frantsiis<',h))
