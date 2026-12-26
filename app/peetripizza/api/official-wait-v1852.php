@@ -10,7 +10,7 @@ require_once dirname(__DIR__).'/auth/site-ids-v19900.php'; // v19.91
  * The official app only offers 10, 15, 20, 30, 40, 50, 60, 70, 80, 90 min; other values are never sent.
  *
  * Sent ONLY when this pizzeria's 'wait' switch is ON (auth/official-v1843.php, file
- * private_data/official-switch-v1843-<id>.json; Halduskeskus → Peetri Pizza sait). OFF by default.
+ * private_data/official-switch-v1843-<id>.json; Halduskeskus → Peetri Pizza koduleht). OFF by default.
  * Every change, sent or not, writes one line to private_data/official-dryrun-<id>.jsonl
  * (no tokens, no customer data).
  */

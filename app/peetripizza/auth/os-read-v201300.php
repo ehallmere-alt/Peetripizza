@@ -13,14 +13,17 @@ declare(strict_types=1);
 function pp201300_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 
 /** (1) Every report section inside the fold becomes a closed row. $hint[id] = main number on the right (plain text). */
-function pp201300_rows(string $html,array $hint): string {
-    return (string)preg_replace_callback('~<section class="panel[^>]*>.*?</section>~s',static function(array $m) use ($hint): string {
+function pp201300_rows(string $html,array $hint,string $csrf='',string $pk='7'): string {
+    $R=[];$off=$csrf!==''?pp206400_mine('r'):[]; // v20.71 (263): what this login has put away
+    $o=(string)preg_replace_callback('~<section class="panel[^>]*>.*?</section>~s',static function(array $m) use ($hint,$off,&$R): string {
         $s=$m[0];if(!preg_match('~<h2>(.*?)</h2>~s',$s,$h))return $s;
         $body=(string)preg_replace('~^.*?</header>~s','',$s);
         if(str_contains($body,'class="empty"')&&substr_count($body,'<p')===1&&!preg_match('~<(ul|ol|table|svg|details|div|article)\b~',$body))return $s; // nothing to read: the CSS of v19.57 hides it
         $id=preg_match('~^<section[^>]* id="([^"]+)"~',$s,$i)?$i[1]:'';
-        return '<details class="rp13"><summary><span class="h13">'.$h[1].'</span><b>'.pp201300_e($hint[$id]??'').'</b><span class="chev81" aria-hidden="true"></span></summary>'.$s.'</details>';
+        $r='<details class="rp13"><summary><span class="h13">'.$h[1].'</span><b>'.pp201300_e($hint[$id]??'').'</b><span class="chev81" aria-hidden="true"></span></summary>'.$s.'</details>';
+        $k=pp206400_report_key($id,$h[1]);$R[$k]=[$h[1],$r];return in_array($k,$off,true)?'':$r;
     },$html);
+    return $csrf!==''?$o.pp206400_reports($R,$csrf,$pk):$o;
 }
 
 /** (3) The task text for a rating: order, day, only the low marks. */
@@ -61,10 +64,10 @@ function pp201300_reviews(array $low,array $last,array $c): string {
             '<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="rating-task"><input type="hidden" name="p" value="'.$e($c['pk']).'"><input type="hidden" name="id" value="'.(int)$rv['id'].'"><input type="hidden" name="at" value="'.(int)$rv['at'].'"><input type="hidden" name="n" value="'.$e($rv['n']).'"><button type="submit">Saada kööki</button></form>').'</div>';
         return $o.'</li>';};
     $list=static fn(array $R,bool $act):string=>'<ul class="rv13">'.implode('',array_map(static fn($r)=>$li($r,$act),$R)).'</ul>';
-    $o='<section class="panel wide low13" id="halvad"><header><h2>'.pp1895_ico('chat').'Hinnangud</h2><p>Alla 4 ★ on ees. „Saada kööki” teeb pitseeriale ülesande.</p></header>';
+    $o='<section class="panel wide low13" id="halvad"><header><h2>'.pp1895_ico('chat').'Halvad hinded</h2><p>Alla 4 ★ on ees. „Saada kööki” teeb pitseeriale ülesande.</p></header>';
     $o.=$low?$list(array_slice($low,0,6),true):'<p class="none13">Selles perioodis halbu hindeid pole.</p>';
     if(count($low)>6)$o.='<details class="m13"><summary>Veel '.(count($low)-6).' halba</summary>'.$list(array_slice($low,6),true).'</details>';
-    if($last)$o.='<details class="m13"><summary>Viimased '.count($last).' hinnangut</summary>'.$list($last,false).'</details>';
+    if($last)$o.='<details class="m13"><summary>Viimased '.count($last).' hinnet</summary>'.$list($last,false).'</details>';
     return $o.'</section>';
 }
 

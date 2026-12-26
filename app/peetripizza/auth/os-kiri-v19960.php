@@ -33,7 +33,7 @@ function pp19964_letter(DateTimeImmutable $now): array {
     $eur=static fn($c):string=>str_replace("\u{a0}",' ',pp1861_eur($c));
     $rng=$a->format('j.m').'–'.$mon->modify('-1 day')->format('j.m.Y');
     $L=['Nädal '.$rng,'','Käive '.$eur($T['m']).$pc($T['m'],$P['m']),'Tellimusi '.(int)$T['n'].$pc($T['n'],$P['n']),'Pitsasid '.(int)$T['p'].$pc($T['p'],$P['p'])];
-    $s=pp1861_stars($st,$a->format($f),$mon->format($f));if($s)$L[]='Klientide hinne '.number_format((float)$s['avg'],1,',','').' ('.(int)$s['n'].' hinnangut'.($low?', alla 4 tärni '.$low:'').')';
+    $s=pp1861_stars($st,$a->format($f),$mon->format($f));if($s)$L[]='Klientide hinne '.number_format((float)$s['avg'],1,',','').' ('.(int)$s['n'].' hinnet'.($low?', alla 4 tärni '.$low:'').')';
     if($R){uasort($R,static fn($x,$y)=>$y[0]['m']<=>$x[0]['m']);$L[]='';$L[]='Pitseeriad';
         foreach($R as $id=>[$x,$y])$L[]='• '.$names[$id].': '.$eur($x['m']).$pc($x['m'],$y['m']).', '.(int)$x['n'].' tellimust';}
     else{$L[]='';$L[]='Selle nädala kohta pole müügiandmeid.';}

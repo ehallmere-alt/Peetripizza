@@ -20,7 +20,7 @@ header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 
 function respond68(int $code,array $data): never {
-    // v18.33: every answer for a real attempt goes to this pizzeria's dry-run journal (Halduskeskus → Peetri Pizza sait).
+    // v18.33: every answer for a real attempt goes to this pizzeria's dry-run journal (Halduskeskus → Peetri Pizza koduleht).
     if (isset($GLOBALS['pp1833_ctx']) && is_array($GLOBALS['pp1833_ctx'])) {
         pp1833_journal($GLOBALS['pp1833_ctx'],$code,$data);
         unset($GLOBALS['pp1833_ctx']);
@@ -185,7 +185,7 @@ $branchId=is_array($branch)
 
 session_write_close();
 
-// v18.53: per-pizzeria switch 'status' (Halduskeskus → Peetri Pizza sait). OFF by default.
+// v18.53: per-pizzeria switch 'status' (Halduskeskus → Peetri Pizza koduleht). OFF by default.
 $GLOBALS['pp1853_switch']=$branchId>0 && pp1843_switches($branchId)['status'];
 
 if ($branchId>0 && is_string($localId) && in_array($action,['confirm','ready','complete','cancel'],true)) {

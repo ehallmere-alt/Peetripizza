@@ -50,5 +50,5 @@ function pp203200_stars(string $name,array $ids,callable $nameOf,callable $chip)
     usort($R,static fn($a,$b)=>[$b['d'],$b['at']??0]<=>[$a['d'],$a['at']??0]);
     $C=array_slice(array_values(array_filter($R,static fn($r)=>($r['c']??'')!=='')),0,8);
     if($C){$o.='<ul>';foreach($C as $r)$o.='<li><p>'.$e($r['c']).'</p><small>'.$chip($r['id']).$e($nameOf($r['id'])).' · '.(int)substr($r['d'],8,2).'.'.(int)substr($r['d'],5,2).(($r['w']??'')!==''?' · '.$e($r['w']):'').(isset($r['t'])?' · maitse '.pp203000_n((float)$r['t'],0):'').(count($r['i'])>1?' · tellimuses oli ka '.$e(implode(', ',array_slice(array_values(array_filter($r['i'],static fn($n)=>pp203000_key((string)$n)!==$k)),0,3))):'').'</small></li>';$o.='</ul>';}
-    return $o.'<p class="hint30">Tellimused, kus see toode oli. Klient hindab tervet tellimust, mitte ühte pitsat. '.(count($R)<10?'Alla 10 hinnangu põhjal järeldusi veel ära tee.':'').'</p></section>';
+    return $o.'<p class="hint30">Tellimused, kus see toode oli. Klient hindab tervet tellimust, mitte ühte pitsat. '.(count($R)<10?'Alla 10 hinde põhjal järeldusi veel ära tee.':'').'</p></section>';
 }

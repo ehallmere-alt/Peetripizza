@@ -9,7 +9,7 @@ declare(strict_types=1);
  *  - KINNI for 30 min / 1 h / the rest of the day, or open again → api/schedule-v1898.php (the minute tick),
  *    only while the «Pitseeria kodulehel sisse/välja» switch ('pause') is ON. «Ava» reopens only what was closed.
  *  - Ooteaeg → api/os-remote-v1970.php saves it like api/wait-time.php (auto off) and sends it to the site
- *    through the existing «Ooteaeg saidile» switch.
+ *    through the existing «Ooteaeg kodulehele» switch.
  *  - Värskenda tahvel (every tablet of the point reloads once) and Proovitšekk (one tablet sends a test ticket
  *    through the normal print queue).
  * File private_data/os-remote-<id>.json:
@@ -88,7 +88,7 @@ function pp1970_phone_save(int $id,string $p): bool {
 /** tel: link value (digits and +), or ''. */
 function pp1970_tel(string $p): string {return preg_replace('/[^0-9+]/','',$p)??'';}
 
-/** v19.86: save the Ooteaeg the owner chose (like api/wait-time.php, AUTO off) and send it to the site through the «Ooteaeg saidile»
+/** v19.86: save the Ooteaeg the owner chose (like api/wait-time.php, AUTO off) and send it to the site through the «Ooteaeg kodulehele»
  *  switch with $token. Used by the kitchen tablet (api/os-remote-v1970.php) and by «OS saadab ise» (auth/os-site-v19860.php). */
 function pp1970_apply_wait(int $id,int $wait,?string $token): string {
     if($id<1||!in_array($wait,PP1970_WAITS,true))return 'bad';

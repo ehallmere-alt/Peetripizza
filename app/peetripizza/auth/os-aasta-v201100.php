@@ -66,7 +66,7 @@ function pp201100_stars(array $R,string $from,string $to,callable $nameOf,callab
     if(!$L)return '';uasort($L,static fn($a,$b)=>[$a['avg'],-$a['n']]<=>[$b['avg'],-$b['n']]);$e='pp201000_e';
     $v=static fn(?float $x):string=>'<td'.($x!==null&&$x<4?' class="lo11"':'').'>'.($x===null?'—':number_format($x,1,',','')).'</td>';
     $o='<table class="rk11"><thead><tr><th>Pitseeria</th><th>Maitse</th><th><abbr title="Teenindus">Teenin.</abbr></th><th><abbr title="Tellimine">Tellim.</abbr></th><th>Kokku</th></tr></thead><tbody>';
-    foreach($L as $id=>$s)$o.='<tr><th scope="row">'.$chip($id).'<span class="n">'.$e($nameOf($id)).'<small>'.$s['n'].' '.($s['n']===1?'hinnang':'hinnangut').'</small></span></th>'.$v($s['taste']).$v($s['service']).$v($s['process']).'<td class="al11'.($s['avg']<4?' lo11':'').'"><b>'.number_format((float)$s['avg'],1,',','').'</b></td></tr>';
+    foreach($L as $id=>$s)$o.='<tr><th scope="row">'.$chip($id).'<span class="n">'.$e($nameOf($id)).'<small>'.$s['n'].' '.($s['n']===1?'hinne':'hinnet').'</small></span></th>'.$v($s['taste']).$v($s['service']).$v($s['process']).'<td class="al11'.($s['avg']<4?' lo11':'').'"><b>'.number_format((float)$s['avg'],1,',','').'</b></td></tr>';
     return $o.'</tbody></table>'.($no?'<p class="nt10">Hindeid pole: '.$e(implode(', ',$no)).'.</p>':'');
 }
 /** Kaasa / kuller / kohapeal by pizzeria. $S = [id => ['k'=>n,'d'=>n,'h'=>n]]. */
@@ -106,7 +106,7 @@ function pp201100_year(array $c): string {
     $o.='<article class="a4 yr11" aria-label="Aasta kokkuvõte '.$y.'"><header class="a4h"><div><h2>Robinsoni Restoranid</h2><p>Aasta kokkuvõte · <b>'.$y.'</b></p></div><p class="a4when">Andmed '.$dt($first).'–'.$dt($last).'</p></header><section class="a4kpis">'
         .($money?$kpi('Käive',$e(pp1881_eur0($S['m']))):$kpi('Pitseeriaid',(string)count($P)))
         .$kpi('Tellimusi',$n($S['n']),$n($S['n']/max(1,count($days))).' päevas').$kpi('Pitsasid',$n($S['p']))
-        .$kpi('Klientide hinne',$star?'★ '.number_format((float)$star['avg'],1,',',''):'—',$star?$n($star['n']).' hinnangut':'').'</section><section class="a4kpis k11">'
+        .$kpi('Klientide hinne',$star?'★ '.number_format((float)$star['avg'],1,',',''):'—',$star?$n($star['n']).' hinnet':'').'</section><section class="a4kpis k11">'
         .$kpi('Kõige kiirem päev',$best!==null?$e(pp201000_day(new DateTimeImmutable($best.' 12:00'))):'—',$best!==null?$n($days[$best]['n']).' tellimust':'')
         .$kpi('Kõige kiirem tund',$H[$hr]>0?$hr.'–'.($hr+1):'—',$H[$hr]>0?(int)round($H[$hr]*100/max(1,array_sum($H))).'% tellimustest':'')
         .$kpi('Lemmikpitsa',$Z?$e((string)array_key_first($Z)):'—',$Z?$n(reset($Z)).' tk':'')
