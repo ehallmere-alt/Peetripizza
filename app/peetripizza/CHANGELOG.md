@@ -8,6 +8,16 @@ Owner 26.12 picked 291, 292 and 293. Only Robinsoni OS → Pitseeriad → Frants
 - `PPTrykk` got `take`, `zip` (moved from «Tellimus trükikojale», which uses them as before) and a plain `pdf()` without the extra edge and marks.
 - New: `auth/os-votjad-v206900.php`, `vastus.php`, `assets/os-votjad-v206900.css/.js`, `assets/vastus-v206900.css`. Data: `os-kysimus-v206900.json`, `os-kirjad-v206900.json`. Test: `tests/api/v206900.py`.
 
+## 20.64.0 — 2026-12-26 (Robinsoni OS, pack 19: call the pizzeria we are not sure about)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 25.12 «Надо чтобы было видно реально открыта ли точка». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Trükised (owner 26.12 «Добавь или иконки или эскизы а то не понятно что где»): every sheet is a small picture of itself, Peetri yellow, Pappa red, instead of words in grey strips; the same pictures in Tellimus trükikojale. A tap opens the page at the chosen sheet, not at the top.
+- Täna: a phone button in the row of a pizzeria that is «pole kindel», no second list. The same button on the page of such a pizzeria. Phone = Seaded → Köögi telefon, otherwise the public one of the site. When the site did not answer at all, there are no buttons.
+- Tervis: a problem card shows the problem and the phone; what works is one line «Korras: …».
+- Grammid and Allergeenid were an empty page for a brand without recipes: now they say so.
+- Koduleht and Menüükaart: the chosen button is green, not black; on a narrow phone the four buttons stay in one row.
+- Tooted: «Ostunimekiri nädalaks» only when recipes have grams (it was a list of nothing).
+- Tainas: the comma no longer starts a line, the arrow stays in the header row; closed «Päeva kokkuvõte» without the extra gap.
+- New: `auth/os-helista-v204000.php`, `auth/os-trykis-pildid-v204000.php`, `assets/os-helista-v204000.css`, `assets/trykis-pisi-v204000/`. Test: `tests/api/v204000.py`.
 ## 20.60.0 — 2026-12-26 (Robinsoni OS: порядок в меню, тексты не вылезают)
 Owner 26.12 «проверим всё, чтобы ничего не вылезало, повторов чтобы не было, надо подумать как организовать меню» and «Haldus keskus уберем в настройки». Nothing is deleted, every old address keeps working, nothing is sent to the sites.
 - Five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad. Kampaaniad with its seven inner tabs became the tab Reklaam (Kampaaniad, Postitused, Trükised, Ekraanid, Küsimused), Omahind went to Menüü, Tulemused to a line in Kampaaniad, Frantsiis to Pitseeriad.
