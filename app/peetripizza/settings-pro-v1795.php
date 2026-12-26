@@ -53,7 +53,7 @@ if($pt['station_ago']!==null){$pr=$pt['station_ago']<=180?'Printeri arvuti ühen
 if($pt['print_waiting']>0){$pr='Printeri järjekorras '.(int)$pt['print_waiting'];$prCls='warn';}
 // site switches
 $siteOn=array_filter(['Tellimused'=>$sw['status'],'Ooteaeg'=>$sw['wait'],'Wolt Drive'=>$sw['wolt']]);
-$siteTxt=$siteOn?'Saidile läheb: '.implode(', ',array_keys($siteOn)):'Saidile ei lähe midagi (kõik VÄLJAS)';
+$siteTxt=$siteOn?'Kodulehele läheb: '.implode(', ',array_keys($siteOn)):'Kodulehele ei lähe midagi (kõik VÄLJAS)';
 $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
 ?>
 <main>
@@ -75,7 +75,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
     </a>
     <a class="card" href="site-sync-v1833.php">
       <?= $ico('<path d="M4 8h14l-3-3M20 16H6l3 3"/>') ?>
-      <span class="body"><strong>Peetri Pizza sait</strong>
+      <span class="body"><strong>Peetri Pizza koduleht</strong>
         <span class="st"><span class="<?= $siteOn?'ok':'' ?>"><?= $e($siteTxt) ?></span><span data-pp1890-closed hidden></span></span></span>
       <?= $arrow ?>
     </a>
@@ -126,7 +126,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
     </section>
   </div>
 
-  <p class="note">Siin ei saa midagi katki teha. Muuta saab ainult „Tagasi müüki” ja Peetri Pizza saidi lülitid.</p>
+  <p class="note">Siin ei saa midagi katki teha. Muuta saab ainult „Tagasi müüki” ja Peetri Pizza kodulehe lülitid.</p>
 </main>
 </body>
 </html>

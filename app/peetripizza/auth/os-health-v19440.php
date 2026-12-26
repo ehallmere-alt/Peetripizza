@@ -4,7 +4,7 @@ declare(strict_types=1);
  * Peetri Pizza v19.44 — Robinsoni OS «Tervis» (owner 18.12 «Да», all six): one calm page, is everything working.
  * Reads only files our own server already writes; nothing is sent to peetripizza.ee, no customer data, no order ids.
  *  - tablets + printer: heartbeat-<id>.json, print-queue-<id>.json (same as Pitseeriad, pp1894_devices)
- *  - Peetri sait + Wolt: the site journal official-dryrun-<id>.jsonl (every Võta vastu / Valmis / Üle antud / Ooteaeg /
+ *  - Koduleht + Wolt: the site journal official-dryrun-<id>.jsonl (every Võta vastu / Valmis / Üle antud / Ooteaeg /
  *    KINNI / Otsas attempt, sent or not; last 300 lines)
  *  - kitchen errors: client-errors-<id>.log (+ .1), lines of the last 24 h (only counted, never shown)
  *  - server: free disk, release files intact, data files near their read limit (as api/system-health.php), cached 5 min
@@ -19,11 +19,11 @@ const PP19440_WHAT=['confirm'=>'Võta vastu','ready'=>'Valmis','complete'=>'Üle
 /** Plain words for a journal problem. */
 function pp19440_why(string $r): string {
     return match(true){
-        $r==='kitchen_session_required'=>'köögis tuleb Peetri lehele uuesti sisse logida',
+        $r==='kitchen_session_required'=>'köögis tuleb kodulehele uuesti sisse logida',
         $r==='wolt_unavailable'=>'Wolt ei andnud kullerit',
         $r==='wolt_over_60'=>'Wolt: ooteaeg üle 60 min',
         $r==='rejected'=>'Peetri leht ei võtnud vastu',
-        $r==='not_on_site'=>'pitseeriat pole Peetri lehel',
+        $r==='not_on_site'=>'pitseeriat pole kodulehel',
         default=>'Peetri leht ei vastanud',
     };
 }
@@ -136,7 +136,7 @@ function pp19440_row(int $id,array $point,DateTimeImmutable $nowT): array {
         $P['printer']=$bits?['warn',implode(' · ',$bits)]:['ok','Korras'.($pr['last']?' · viimane tšekk '.$hm($pr['last']):'')];
         $P['printer'][]=$p['how'];
     }
-    // Peetri sait
+    // Koduleht
     $s=pp19440_site($id,(bool)$sw['wolt'],$nowT);
     $anySw=$sw['status']||$sw['wait']||$sw['pause']||$sw['otsas'];
     if($s['bad'])$P['sait']=['warn',$s['bad'].' ei läinud · '.$s['last_bad']['what'].' '.$hm($s['last_bad']['at']).': '.$s['last_bad']['why']];

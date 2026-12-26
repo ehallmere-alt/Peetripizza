@@ -47,7 +47,7 @@ if(!$tmp||@file_put_contents($tmp,json_encode($record,JSON_UNESCAPED_UNICODE))==
 @chmod($file,0600);
 flock($lock,LOCK_UN);
 if($minutes===null)out(200,['ok'=>true]+$record);
-// v18.52: Ooteaeg → peetripizza.ee. Sent only when the pizzeria's 'wait' switch is ON (Halduskeskus → Peetri Pizza sait), else dry-run journal.
+// v18.52: Ooteaeg → peetripizza.ee. Sent only when the pizzeria's 'wait' switch is ON (Halduskeskus → Peetri Pizza koduleht), else dry-run journal.
 require_once __DIR__.'/official-wait-v1852.php';
 $pp1852_token=$_SESSION['pp_upstream_session']??null;
 session_write_close();

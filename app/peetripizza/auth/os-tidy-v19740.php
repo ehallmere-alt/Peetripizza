@@ -3,7 +3,7 @@ declare(strict_types=1);
 /*
  * Peetri Pizza v19.74 — Robinsoni OS in order (owner 23.12 «Улучшим дизайн os, организуем все», «Го все»).
  *  1 Täna: a pizzeria row = name, status dot, the problem, money (no medal, no 7-day bars, brand logo only for Pappa) — CSS.
- *  2 Tervis lives inside Pitseeriad: an opened row shows Tahvel · Printer · Peetri sait (· Wolt) in words;
+ *  2 Tervis lives inside Pitseeriad: an opened row shows Tahvel · Printer · Koduleht (· Wolt) in words;
  *    the server lines (free space, program files, data folder) are in Seaded → Andmed. ?v=tervis still opens.
  *  3 Names: the first Seaded sub-tab is «Üldine»; «Lülitid kõrvuti» and «Muudatused» are a Seaded section («Lülitid»).
  *  4 One look: white cards, one fold style, small status dots (CSS).
@@ -16,7 +16,7 @@ declare(strict_types=1);
 function pp19740_health(int $id,array $point,DateTimeImmutable $nowT): string {
     try{$r=pp19440_row($id,$point,$nowT);}catch(Throwable $e){return '';}
     if($r['idle'])return '';
-    $L=['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Peetri sait','wolt'=>'Wolt'];$h='htmlspecialchars';
+    $L=['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Koduleht','wolt'=>'Wolt'];$h='htmlspecialchars';
     $o='<ul class="tv74" aria-label="Tervis">';
     foreach($r['parts'] as $k=>$x){if($k==='wolt'&&$x[0]==='off')continue;
         $o.='<li class="'.$h($x[0],ENT_QUOTES).'"><i aria-hidden="true"></i><b>'.$L[$k].'</b><span>'.$h($x[1],ENT_QUOTES).'</span></li>';}

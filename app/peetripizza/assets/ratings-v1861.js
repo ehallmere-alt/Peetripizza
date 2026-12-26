@@ -27,7 +27,7 @@
   const body=box.querySelector('.r-body');const s=j.stars;
   if(!s){body.innerHTML='<p class="r-empty">'+esc(label[p]?('Hindeid '+label[p]+' pole.'):'Hindeid pole.')+'</p>';return;}
   const bar=(t,v)=>'<li class="'+tone(v)+'"><span>'+t+'</span><i><em data-w="'+(v==null?0:Math.round(v/5*100))+'"></em></i><b>'+esc(num(v))+'</b></li>';
-  let h='<div class="r-top"><div class="r-big '+tone(s.avg)+'"><b>'+esc(num(s.avg))+'</b><div>'+stars(s.avg)+'<small>'+s.n+' '+(s.n===1?'hinnang':'hinnangut')+'</small></div></div>'+
+  let h='<div class="r-top"><div class="r-big '+tone(s.avg)+'"><b>'+esc(num(s.avg))+'</b><div>'+stars(s.avg)+'<small>'+s.n+' '+(s.n===1?'hinne':'hinnet')+'</small></div></div>'+
    '<ul class="r-bars">'+bar('Maitse',s.taste)+bar('Teenindus',s.service)+bar('Tellimine',s.process)+'</ul></div>';
   const rv=Array.isArray(j.reviews)?j.reviews:[];
   if(rv.length){

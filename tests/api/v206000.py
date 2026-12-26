@@ -47,7 +47,7 @@ _,h=req(o,'os/?v=kampaaniad&osa=omahind');check('Omahind is in Menüü',lit(h)==
 _,h=req(o,'os/?v=kampaaniad&osa=reklaam');check('Postitused is in Reklaam, one strip of tabs, no old strip',lit(h)=='kampaaniad' and '<h1>Postitused</h1>' in h and 'aria-label="Kampaaniad"' not in h)
 _,h=req(o,'os/?v=pitseeriad');check('Seaded: Kõik lehed and Lukusta, no video',lit(h)=='gear' and 'href="?v=veel"' in h and 'class="lk60"' in h and 'href="?v=video"' not in h)
 _,h=req(o,'os/?v=frantsiis');check('Frantsiis: four groups, no Retseptid / Menüükaart twice',h.count('class="fg60"')==4 and 'class="t-retseptid"' not in h and 'class="t-menuu"' not in h)
-p=subprocess.run(['php','-r','require $argv[1]."/auth/os-menuu-v206000.php";echo pp206000_tiles([["x","?v=uusasi","Uus","",false]],fn($t)=>"<li>".$t[2]);',WEB],capture_output=True,text=True).stdout
+p=subprocess.run(['php','-r','function pp206400_hidden(){return[];}require $argv[1]."/auth/os-menuu-v206000.php";echo pp206000_tiles([["x","?v=uusasi","Uus","",false]],fn($t)=>"<li>".$t[2]);',WEB],capture_output=True,text=True).stdout
 check('a tile nobody grouped is still shown','<li>Uus' in p,p)
 req(o,'os/',{'csrf':csrf(h),'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['65']})
 m=login('juhataja-mari-1');_,h=req(m,'os/')

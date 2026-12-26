@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 const PP19500_FILE='owner-memo-v19480.json';
 const PP19500_MAX=30;
-const PP19500_FIRST=['applepay'=>['t'=>'Apple Pay ja Google Pay kodulehele: küsi saidi arendajatelt, milline makseteenus on kasutusel (kiri on valmis).','at'=>0]];
+const PP19500_FIRST=['applepay'=>['t'=>'Apple Pay ja Google Pay kodulehele: küsi kodulehe arendajatelt, milline makseteenus on kasutusel (kiri on valmis).','at'=>0]];
 
 function pp19500_list(): array {
     $f=pp1881m_file(PP19500_FILE);

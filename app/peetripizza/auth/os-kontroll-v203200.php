@@ -17,7 +17,7 @@ const PP203200_TEST=[
  'dough'=>['Tee köögis järgmine päris taignatellimus nagu tavaliselt (E, K või R, enne 15.05).','Tellimus on Peetri paneelis sama kogusega ja ainult üks kord.','See on päris tellimus. Ära tee proovi, mida pole vaja.'],
  'bonus'=>['Skanni köögis oma kliendi-QR ja lisa üks lõik.','Sinu boonuskontol on üks lõik rohkem.',''],
  'notify'=>['Lisa Messente konto (Seaded → SMS kliendile). Tee proovitellimus oma telefoninumbriga.','SMS jõuab sinu telefoni.','Iga SMS maksab.'],
- 'ossend'=>['Lülita köögi tahvel välja ja muuda OS-is ooteaega.','Koduleht näitab uut aega ka ilma tahvlita.','Vajab ka lülitit „Ooteaeg saidile”.'],
+ 'ossend'=>['Lülita köögi tahvel välja ja muuda OS-is ooteaega.','Koduleht näitab uut aega ka ilma tahvlita.','Vajab ka lülitit „Ooteaeg kodulehele”.'],
 ];
 const PP203200_SEEN=['status'=>['d'=>'2026-12-07','id'=>47],'wait'=>['d'=>'2026-12-07','id'=>47]];
 

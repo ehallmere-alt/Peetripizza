@@ -1,8 +1,8 @@
 <?php
 /**
- * v18.52 — the per-pizzeria switch "Ooteaeg saidile" (Halduskeskus → Peetri Pizza sait).
+ * v18.52 — the per-pizzeria switch "Ooteaeg kodulehele" (Halduskeskus → Peetri Pizza koduleht).
  * GET → {ok, on, status}; POST {on:bool, what?:'wait'|'status'} with X-CSRF-Token → {ok, on, status}.
- * v18.53: also the switch 'status' (Tellimused saidile: Võta vastu / Valmis, kaasa only). Writes only our own private_data switch file.
+ * v18.53: also the switch 'status' (Tellimused kodulehele: Võta vastu / Valmis, kaasa only). Writes only our own private_data switch file.
  */
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';

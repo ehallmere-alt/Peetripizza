@@ -96,7 +96,7 @@ seed2=rec();[r.update(rows=[{'i':w['i'],'g':G()} for w in r['rows']]) for r in s
 # (41)
 out=php('$o=["id"=>"live-".str_repeat("a",24),"created"=>time()*1000,"number"=>"1","customerName"=>"Mari Maasikas","customerPhone"=>"+3725551234","rating"=>["taste"=>4,"service"=>5],"ratingText"=>"Hea <b>","items"=>[["Margherita (large) — Põhi: thin; Lisandid: Oliivid",1],["Coca Cola 0,5 l",2],["Margherita (small)",1]]];pp1861_ratings_capture(47,[$o]);echo json_encode(array_values(pp1861_ratings(47)));')
 r=json.loads(out)[0];check('(41) the rating keeps product names, still nothing about the customer but the first name',r['i']==['Margherita','Coca Cola 0,5 l'] and r['w']=='Mari' and '555' not in out and 'Maasikas' not in out,out)
-c,h=page('?v=toode&n=Margherita');x=txt(cut(h,'id="hinded32"'));check('(41) on the product page: average, text, other products of the order','Maitse 4,0' in x and 'Hea &lt;b&gt;' in x and 'tellimuses oli ka Coca Cola' in x and 'Alla 10 hinnangu' in x,x)
+c,h=page('?v=toode&n=Margherita');x=txt(cut(h,'id="hinded32"'));check('(41) on the product page: average, text, other products of the order','Maitse 4,0' in x and 'Hea &lt;b&gt;' in x and 'tellimuses oli ka Coca Cola' in x and 'Alla 10 hinde' in x,x)
 check('(41) another product has none','pole veel hinnatud' in txt(page('?v=toode&n=Kebab')[1]))
 # (42)
 sw=lambda **k:json.dump(k,open(PD+'/official-switch-v1843-47.json','w'));sw(status=True,otsas=True)

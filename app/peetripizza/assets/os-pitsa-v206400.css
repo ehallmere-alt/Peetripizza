@@ -1,0 +1,36 @@
+/* Peetri Pizza v20.73 — (259) one page per pizza, (262) hidden pages, (263) reports of one's own. Robinsoni OS only. */
+html body.os93.org67 .br64{margin:0 0 12px}
+html body.os93.org67 .st64{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+html body.os93.org67 .st64 li{padding:4px 10px;border-radius:8px;background:#fff4d6;color:#6b4d00;font-size:13.5px;font-weight:650}
+html body.os93.org67 .st64 li.ok{background:#e2f3e8;color:#14603c}
+html body.os93.org67 .td30 dd a{color:inherit;text-decoration:underline;text-decoration-color:#b9cbbf;text-underline-offset:4px}
+html body.os93.org67 .td30 dd.neg27{color:#a5271c}
+html body.os93.org67 .nm64{display:none}
+html body.os93.org67 .td30+.rc251-card{margin:14px 0;max-width:none}
+html body.os93.org67 .al64{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:16px 0 0;padding:14px;border-radius:12px;background:#fff8e6;color:#4d3a06;font-size:14.5px}
+html body.os93.org67 .nt64{margin:0 0 4px;color:#56655c;font-size:14.5px;grid-column:1/-1}
+html body.os93.org67 .un64>p{margin:2px 0 6px;color:#56655c;font-size:14px}
+html body.os93.org67 .un64 li{display:flex;align-items:center;gap:10px}
+html body.os93.org67 .un64 li a{flex:1;min-width:0}
+html body.os93.org67 .un64 form{margin:0;flex:none}
+html body.os93.org67 .un64 button{min-height:44px;padding:0 14px;border:1px solid #cfdcd3;border-radius:10px;background:#fff;color:#14603c;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+html body.os93.org67 .nk64>summary,html body.os93.org67 .vr64>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:12px;cursor:pointer;font-weight:700;color:#14603c}
+html body.os93.org67 .nk64>summary::-webkit-details-marker,html body.os93.org67 .vr64>summary::-webkit-details-marker{display:none}
+html body.os93.org67 .nk64>summary{border:1px solid #dfe8e2;background:#f4f8f5}
+html body.os93.org67 .nk64>summary b{margin-left:auto;color:#56655c;font-size:14px}
+html body.os93.org67 .nk64[open]>div{display:grid;gap:8px;padding-top:8px}
+html body.os93.org67 .vr64 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px}
+html body.os93.org67 .vr64 label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+html body.os93.org67 .vr64 input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:#1f7a4f}
+html body.os93.org67 .vr64 form{padding:4px 14px 14px}
+@media print{
+ html body.os93.org67.v-retsept :is(.sub67,.td30,.br64,.st19-backlink,.al64,.ot30,.gr30,.pt30,.hi32,#hinded32){display:none!important}
+ html body.os93.org67 .nm64{display:inline}html body.os93.org67 .rt64{display:none}
+ html body.os93.org67 :is(.vr64,.nk64>summary){display:none!important}
+}
+@media screen{
+ html body.os93.org67 .td30+.rc251-card .body .ph{display:none}
+ html body.os93.org67 .td30+.rc251-card .body{display:block}
+}
+/* «Ostetakse koos»: two lists side by side only where both fit (on a tablet the shares were cut off) */
+html body.os93.org67 #koos48 .kl48{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}

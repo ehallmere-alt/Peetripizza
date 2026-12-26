@@ -611,7 +611,7 @@ function pp19530_settings_html(array $c): string {
     if($rd)$o.='</details>';
     $o.='<details class="tk207"><summary>Kui kiiresti kiri tuleb</summary><p class="hint47">Ilma Pub/Subita loeb OS postkasti kord minutis, kui Kaebused on lahti, või serveri cron: <code>* * * * * php …/peetripizza/tools/kaebused.php -q</code></p></details>';
     $all80.=pp208000_part('Gmail',$rd?'ühendatud':'ühendamata',!$rd,!$rd||str_starts_with($ok80,'kbg'),$o).'</section>';
-    $all80.='<section class="set47" id="koodid">';$o='<p class="hint47">Loo koodid Peetri Pizza lehel ja kleebi siia, üks rea kohta. Iga hüvitis võtab järgmise koodi.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-codes">';
+    $all80.='<section class="set47" id="koodid">';$o='<p class="hint47">Loo koodid kodulehel ja kleebi siia, üks rea kohta. Iga hüvitis võtab järgmise koodi.</p><form method="post" class="f47s">'.$csrf.'<input type="hidden" name="action" value="kb-codes">';
     foreach(PP19530_CODE_KINDS as $k=>$v)$o.='<label>'.$e($v).' <small>'.count($s['codes'][$k]).' alles</small><textarea name="codes_'.$k.'" rows="4">'.$e(implode("\n",$s['codes'][$k])).'</textarea></label>';
     $o.='<button type="submit">Salvesta</button></form>';$n80=array_sum(array_map('count',$s['codes']));
     $all80.=pp208000_part('Koodid',$n80.' alles',$n80<1,$ok80==='kbcodes',$o).'</section></div><div>';
