@@ -95,10 +95,6 @@ html body.os93 .wd30 input:checked+span{background:#17643f;border-color:#17643f;
 html body.os93 .wd30 input:focus-visible+span{outline:3px solid #1f7a4f;outline-offset:2px}
 html body.os93 .s95.mustand95{background:#e9ecea;color:#3d4f45}
 html body.os93 .tk30 td{text-align:right;font-variant-numeric:tabular-nums}html body.os93 .tk30 thead th+th{text-align:right}
-html body.os93 .pc30{margin:18px 0 0;padding:14px 0 0;border-top:1px solid #e4ebe6}
-html body.os93 .pc30 canvas:not([hidden]){display:block;width:min(100%,300px);height:auto;margin:14px 0;border-radius:12px;border:1px solid #e4ebe6}
-html body.os93 .pc30 [hidden]{display:none!important}
-html body.os93 .pc30 button[aria-pressed=true]{background:#e3f1e8;border-color:#17643f;color:#17643f}
 html body.os93 .pa30{display:inline-flex;border:1px solid #cfdad3;border-radius:12px;overflow:hidden;background:#fff}
 html body.os93 .pa30 a{display:grid;place-items:center;min-width:56px;min-height:44px;color:#13241b;font-weight:750;text-decoration:none}
 html body.os93 .pa30 a[aria-current]{background:#e3f1e8;color:#17643f}

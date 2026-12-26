@@ -11,6 +11,7 @@ declare(strict_types=1);
  */
 require_once __DIR__.'/os-menuu-v19880.php';require_once __DIR__.'/os-aktsioon-v203000.php';
 require_once __DIR__.'/os-qr-v19960.php';require_once __DIR__.'/os-omahind-v19960.php'; // v19.96: QR openings, Omahind
+require_once __DIR__.'/os-reklaam-v203700.php'; // v20.37: Tee reklaam, Plaan, Pühad
 const PP19950_MAX=200;
 const PP19950_OK=['saved'=>'Kampaania salvestatud.','draft'=>'Mustand salvestatud. Seda näed ainult sina.','sent'=>'Kampaania salvestatud. Köögid näevad seda ülesandena 2 minuti jooksul.','del'=>'Kampaania kustutatud.',
     'bad'=>'Kirjuta nimi ja pakkumine, vali kuupäevad ja vähemalt üks pitseeria.','dates'=>'Lõpp ei saa olla enne algust.','long'=>'Kampaania võib kesta kuni 92 päeva.','fail'=>'Ei saanud salvestada (private_data).',
@@ -202,7 +203,7 @@ function pp19950_page(array $c): string {
     $m=(string)($g['ok95']??'');if(isset(PP19950_OK[$m]))$o.='<p class="msg86'.(in_array($m,['draft','saved','sent','del','oh'],true)?' ok':'').'" role="status">'.$e(PP19950_OK[$m]).'</p>';
     if(($p41=pp204100_page($c,(string)(is_string($g['osa']??null)?$g['osa']:'')))!=='')return pp19950_tabs(($g['osa']??'')==='tulemused'?'tulemused':'',$boss).$p41; // v20.41 (109–111)
     if($oh)return $o.pp19962_page($c).pp201000_price($c); // v20.10 (4)
-    if($ad)return $o.pp19950_ads($c,$K,$k,$today);
+    if($ad){[$h37,$only37]=pp203700_page($c,$K,$k);return $o.$h37.($only37?'':pp19950_ads($c,$K,$k,$today));} // v20.37 (85–89)
 
     if($boss&&!empty($g['uus'])){ // the form
         $ml=$r?'':(string)(is_string($g['mall']??null)?$g['mall']:'');
@@ -259,16 +260,16 @@ function pp202500_left(array $x,string $state,string $today): string {
 function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];
     $L=array_filter($K,static fn($r)=>$r['to']>=$today&&empty($r['dr']));if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;
-    if(!$L)return '<section class="panel wide k95"><header><h2>Reklaam</h2></header><p class="empty">Reklaam tehakse kampaaniast. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').(($post=pp202800_post($c))===''?pp20600_stub('reklaam'):'').'</section>'.$post; // v20.28 (9)
+    if(!$L)return '<section class="panel wide k95"><header><h2>Kampaania postitus ja plakat</h2></header><p class="empty">Siia tuleb kampaania tekst kõigi pitseeriate aadressidega ja plakat QR-koodiga. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').(($post=pp202800_post($c))===''?pp20600_stub('reklaam'):'').'</section>'.$post; // v20.28 (9)
     if($k===''){$k=(string)array_key_first($L);foreach($L as $id=>$x)if(pp19950_state($x,$today)==='kaib'){$k=(string)$id;break;}}
     $r=$L[$k];
-    $o='<section class="panel wide k95"><header><h2>Reklaam: '.$e($r['t']).'</h2></header>';
+    $o='<section class="panel wide k95"><header><h2>Kampaania: '.$e($r['t']).'</h2></header>';
     if(count($L)>1){$o.='<nav class="pk95" aria-label="Kampaania">';foreach($L as $id=>$x)$o.='<a href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$id.'"'.((string)$id===$k?' aria-current="page"':'').'>'.$e($x['t']).'</a>';$o.='</nav>';}
     $B=pp19950_brands($r['ids']);$o.='<div class="ads204'.(count($B)>1?' two':'').'">';
     foreach($B as $br=>$ids){
         [$site,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$n=$br==='pappa'?'Pappa Pizza':'Peetri Pizza';
         $o.='<div class="ad95b"><h3>'.$n.' <small>'.count($ids).' '.(count($ids)===1?'pitseeria':'pitseeriat').'</small></h3><label for="tx95'.$br.'">Postitus Facebooki või Instagrami</label><textarea id="tx95'.$br.'" class="tx95" rows="'.min(18,11+count($ids)).'">'.$e(pp19950_post_text($r,$br,$ids,$c['nameOf'],$url)).'</textarea>'
-            .'<div class="act95"><button type="button" class="primary" data-copy95="tx95'.$br.'">Kopeeri tekst</button><a class="btn95" href="?v=plakat&amp;k='.$k.'&amp;br='.$br.'">Plakat + QR</a>'.($boss?'<a class="btn95" href="?v=video&amp;k='.$k.'&amp;br='.$br.'">Video</a>':'').'</div>'.pp203000_pic($r,$br,$site).'</div>'; // v20.30 (10)
+            .'<div class="act95"><button type="button" class="primary" data-copy95="tx95'.$br.'">Kopeeri tekst</button><a class="btn95" href="?v=plakat&amp;k='.$k.'&amp;br='.$br.'">Plakat + QR</a>'.($boss?'<a class="btn95" href="?v=video&amp;k='.$k.'&amp;br='.$br.'">Pakkumiste video</a>':'').'</div></div>'; // v20.37: one picture and the new video are made above
     }
     return $o.'</div><p class="hint95">Midagi ei postitata ise. Kopeeri tekst ja lisa see Facebookis või Instagramis koos video või plakatiga.</p></section>';
 }
