@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.43.0 — 2026-12-26 (оценка после еды на странице заказа)
+Owner 26.12 picked 137 of «36 идей, пункты 115–150». Kitchen code is not changed; nothing is written to the sites.
+- The page behind the SMS link (`t.php`) asks «Kuidas maitses?» once the order was handed over: five stars, then one ready word (no typing). A second tap changes the answer; one answer per order, while the link works (24 h).
+- `api/track-rating.php` keeps it in `private_data/order-rating-<id>.json`: order number, day, stars, word. No name, phone, address or IP; 400 days.
+- Robinsoni OS → Aruanne → Veel aruandeid → «Hinne pärast söömist»: average and words by pizzeria for 30 days; 1–2 stars with the order number and «Saada kööki» (an ordinary task). Hidden while there are no answers.
+- Works only for customers who got an SMS with a link, so not before the Messente account. Test: `tests/api/v204300.py`.
+
 ## 20.41.0 — 2026-12-25 (часы на дверь, раскраска, меню по QR, папка бренда, пицца месяца, OS быстрее, проверка кухни в браузере)
 Owner 25.12 picked 93, 96, 99, 103–105 and 108–112 from «36 идей, пункты 79–114». Kitchen code is not changed; nothing is written to the sites.
 - 93 Trükised → Lahtiolekuajad: A4 for the door in three languages. The week comes from the site; the hours of holidays the owner fills in, for one pizzeria or for all. They are only on the paper.

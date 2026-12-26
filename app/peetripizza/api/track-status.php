@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/tracking-store.php';
+require_once dirname(__DIR__).'/auth/order-rating-v204300.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private, max-age=0');
 header('Referrer-Policy: no-referrer');
@@ -39,6 +40,6 @@ try {
         'fresh'=>$fresh,'updated_at'=>gmdate('c',$changed),'expires_at'=>gmdate('c',(int)$rec['expires']),
         'message'=>'Status shown from kitchen read-only data and internal updates; official customer status is not updated by this app.']
         +(!empty($rec['sms'])?['number'=>is_string($rec['n']??null)?$rec['n']:'','brand'=>($rec['b']??'')==='pappa'?'pappa':'peetri',
-            'ready_at'=>is_int($rec['at']??null)?gmdate('c',$rec['at']):null,
+            'rated'=>$state==='handed'?pp204300_given($tenant,$hash):0,'ready_at'=>is_int($rec['at']??null)?gmdate('c',$rec['at']):null,
             'place'=>['name'=>(string)($rec['p']['name']??''),'address'=>(string)($rec['p']['address']??''),'phone'=>(string)($rec['p']['phone']??'')]]:[]));
 } catch(Throwable $e){trackReply(503,['ok'=>false,'error'=>'temporarily_unavailable']);}

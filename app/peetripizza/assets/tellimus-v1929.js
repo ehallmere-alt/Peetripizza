@@ -15,6 +15,32 @@ function place(p,brand){
  tee.hidden=!p.address;if(p.address)tee.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent((brand==='pappa'?'Pappa Pizza, ':'Peetri Pizza, ')+p.address);
  tel.hidden=d.length<7;if(d.length>=7)tel.href='tel:'+(d.length<=8?'+372':'+')+d;
 }
+// v20.43 (137): five stars and one ready word, only after the order was handed over. The answer goes to our own server (api/track-rating.php).
+const WORDS={good:[['maitsev','Maitsev'],['kuum','Kuum'],['varske','Värske'],['lahke','Lahke köök']],bad:[['jahe','Jahe'],['korbenud','Kõrbenud'],['puudu','Midagi puudu'],['vale','Vale tellimus']]};
+let stars=0,word='',asked=false;
+function paint(){
+ document.querySelectorAll('#t29-tarnid button').forEach(b=>{const n=+b.dataset.n;b.classList.toggle('on',n<=stars);b.setAttribute('aria-pressed',String(n===stars));});
+ const box=$('t29-sonad');box.hidden=!stars;if(!stars)return;
+ const list=stars>3?WORDS.good:WORDS.bad;
+ if(box.dataset.k!==(stars>3?'good':'bad')){box.dataset.k=stars>3?'good':'bad';box.replaceChildren(...list.map(([k,t])=>{const b=document.createElement('button');b.type='button';b.dataset.w=k;b.textContent=t;return b;}));}
+ box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===word)));
+}
+function thanks(){$('t29-aitah').textContent=stars>2?'Aitäh!':'Meil on kahju. Kui midagi oli valesti, helista meile.';}
+let line=Promise.resolve(); // one after another: the last tap must also be the last one saved
+function send(){
+ const body=new URLSearchParams({t:token,n:String(stars),w:word});
+ line=line.then(async()=>{
+  const c=new AbortController(),k=setTimeout(()=>c.abort(),10000);
+  try{const r=await fetch('api/track-rating.php',{method:'POST',body,cache:'no-store',credentials:'omit',signal:c.signal});if(!r.ok)throw new Error('net');thanks();}
+  catch(e){$('t29-aitah').textContent='Vastus ei jõudnud kohale. Vajuta uuesti.';}
+  finally{clearTimeout(k);}
+ });
+}
+function ask(given){
+ if(asked)return;asked=true;stars=given>=1&&given<=5?given:0;$('t29-hinne').hidden=false;paint();if(stars)thanks();
+ $('t29-tarnid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(n>3!==stars>3)word='';stars=n;paint();send();});
+ $('t29-sonad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;word=word===b.dataset.w?'':b.dataset.w;paint();send();});
+}
 async function check(){
  if(busy||stop||document.hidden)return;busy=true;
  try{
@@ -26,7 +52,7 @@ async function check(){
   if(j.number)$('t29-num').textContent='Tellimus #'+j.number;
   place(j.place,j.brand);
   const at=j.ready_at?hm(j.ready_at):'';
-  if(j.status==='handed'){stop=true;show('handed','Head isu!','Tellimus on üle antud.');}
+  if(j.status==='handed'){stop=true;show('handed','Head isu!','Tellimus on üle antud.');ask(j.rated|0);}
   else if(j.status==='done')show('done','Tellimus on valmis!','Ootame sind.');
   else{show('cooking','Valmistame sinu tellimust','Anname SMS-iga teada, kui on valmis.');
    if(at){const b=document.createElement('b');b.textContent=at;$('t29-sub').replaceChildren('Valmib umbes kell ',b,document.createElement('br'),'Anname SMS-iga teada, kui on valmis.');}}

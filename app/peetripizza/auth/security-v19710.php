@@ -219,6 +219,7 @@ function pp19710_data_rows(): array {
         ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Pakkumised, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95
         ['Postituste plaan','ilma kliendita','Pitsa, hind, tekst ja kuupäev. Midagi ei postitata ise.','120 päeva'], // v20.37
         ['Plakatite QR-koodi avamised','ainult arv päevas','IP-aadressi ega seadet ei hoita.','400 päeva'], // v19.96
+        ['Hinne tellimuse lehelt (tärnid ja sõna)','ilma kliendita','Tellimuse number ja päev. Nime, telefoni ega IP-aadressi ei hoita.','400 päeva'], // v20.43
         ['Karbi QR-koodi vastused','ainult arv päevas','Nime, telefoni, IP-aadressi ega seadet ei hoita.','400 päeva'], // v20.34
         ['Ekraanide kavad, pildid ja videod','ilma kliendita','Ekraani aadress on salajane. Näitab ainult menüüd ja sinu faile.','kuni kustutad'], // v20.38
         ['Lauamenüü avamised, pühade ajad, brändikausta link','ilma kliendita','Avamistest ainult arv päevas, IP-aadressi ega seadet ei hoita.','400 päeva / kuni kustutad'], // v20.39
