@@ -65,6 +65,7 @@ function pp1861_stars(array $ratings,string $from,string $to): ?array {
 const PP1861_PERIODS=['7'=>'7 päeva','30'=>'30 päeva','kuu'=>'See kuu','eelmine'=>'Eelmine kuu','koik'=>'Kogu aeg'];
 /** [from Y-m-d, to Y-m-d exclusive, prevFrom, prevTo, label] in Tallinn days. */
 function pp1861_period(string $p): array {
+    if(function_exists('pp205700_period')&&($own=pp205700_period($p)))return $own; // v20.57 (247): «20261201-20261224»
     $tz=new DateTimeZone('Europe/Tallinn');$t=(new DateTimeImmutable('now',$tz))->setTime(0,0);$f='Y-m-d';
     switch($p){
         case '30': $a=$t->modify('-29 days');$b=$t->modify('+1 day');$pa=$a->modify('-30 days');$pb=$a;break;
