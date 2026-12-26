@@ -35,6 +35,7 @@ const PP19280_ICONS=[
  'retseptid'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>',
  'koolitus'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
  'lepingud'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h3"/></svg>',
+ 'arved'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>', // v20.76
  'partnerid'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 6-4 4-3-2-3 2z"/></svg>',
  'pakkumised'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
  'teekond'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg>',
@@ -280,7 +281,7 @@ function pp19280_hub(array $c): string {
      ['eksam','?v=eksam','Eksam',($x43=ppfr_exam_get())['ok']?(($n43=count(array_filter($x43['r'],static fn($r)=>$r['ok']&&in_array($r['p'],$ids,true))))?$n43.' tehtud':'Keegi pole veel teinud'):($boss?'Kinnita küsimused':'Pole veel avatud'),$boss&&!$x43['ok']], // v20.47 (147)
      ['raamat','?v=raamat','Standardite raamat','Kõik ühes PDF-is',false], // v20.47 (148)
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
-     ...($boss&&defined('PP19965_FILE')?[['lepingud','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
+     ...($boss&&defined('PP19965_FILE')?[['arved','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ...($boss?[['yleandmine','?v=yleandmine','Üleandmine',($n54=ppyl_count())?$n54.' pooleli':'Kui omanik vahetub',false]]:[]), // v20.54 (221)
      ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
      ['pakkumised','?v=fr&s=pakkumised','Partnerite pakkumised',count($of).' kehtivat',false],

@@ -92,7 +92,7 @@ function pp204200_chip(array $x,bool $kind=true): string {
 function pp204200_agenda(array $L,string $from,string $to,string $today,bool $dough): string {
     $D=[];foreach($L as $x){$d=max($x['a'],$from);if($x['b']>$x['a'])$x['t'].=($x['a']<$from?' · käib':'').' · kuni '.(int)substr($x['b'],8,2).'.'.(int)substr($x['b'],5,2);$D[$d][]=$x;}
     if($dough)for($d=new DateTimeImmutable($from.' 12:00');$d->format('Y-m-d')<=$to;$d=$d->modify('+1 day'))if(pp204200_dough($d->format('Y-m-d')))$D[$d->format('Y-m-d')][]=['a'=>'','b'=>'','k'=>'tainas','t'=>'Telli tainas kuni 15:05','h'=>'?v=tainas'];
-    ksort($D);$o='';foreach($D as $d=>$X){$t=new DateTimeImmutable($d.' 12:00');$o.='<li'.($d===$today?' class="tn42"':($d<$today?' class="old42"':'')).'><time datetime="'.$d.'"><b>'.(int)$t->format('j').'</b><small>'.($d===$today?'täna':PP1861_WD[(int)$t->format('N')]).'</small></time><div>'.implode('',array_map('pp204200_chip',$X)).'</div></li>';}
+    ksort($D);$o='';foreach($D as $d=>$X){$t=new DateTimeImmutable($d.' 12:00');$o.='<li id="p-'.$d.'"'.($d===$today?' class="tn42"':($d<$today?' class="old42"':'')).'><time datetime="'.$d.'"><b>'.(int)$t->format('j').'</b><small>'.($d===$today?'täna':PP1861_WD[(int)$t->format('N')]).'</small></time><div>'.implode('',array_map('pp204200_chip',$X)).'</div></li>';}
     return $o===''?'':'<ol class="ag42">'.$o.'</ol>';
 }
 /** $c: ids, nameOf, boss, now, get */
@@ -108,7 +108,7 @@ function pp204200_calendar(array $c): string {
             for($r=1;($lane[$r]??0)>=$s;$r++);$lane[$r]=$e;$bars.='<div class="c42 s'.$s.' n'.($e-$s+1).' r'.min(9,$r).($x['a']<$d0?' fr42':'').($x['b']>$d6?' to42':'').'">'.pp204200_chip($x,false).'</div>';}
         $o.='<div class="wk42">';for($i=0;$i<7;$i++){$d=$w->modify('+'.$i.' days');$k=$d->format('Y-m-d');$o.='<div class="dy42 s'.($i+1).($k===$today?' tn42':'').($d->format('Y-m')!==$m?' out42':'').'"><time datetime="'.$k.'">'.(int)$d->format('j').'</time>'.(pp204200_dough($k)?'<em title="Tainapäev">tainas</em>':'').'</div>';}
         $o.=$bars.'</div>';}
-    $o.='</div><div class="ph42">'.(pp204200_agenda($L,$a->format('Y-m-d'),$z->format('Y-m-d'),$today,false)?:'<p class="nt42">Sel kuul pole midagi plaanis.</p>').'<p class="nt42">Tainast tellitakse E, K ja R kuni 15:05.</p></div>';
+    $o.='</div><div class="ph42">'.pp207600_month($G,$g0,$g1,$m,$today).(pp204200_agenda($L,$a->format('Y-m-d'),$z->format('Y-m-d'),$today,false)?:'<p class="nt42">Sel kuul pole midagi plaanis.</p>').'<p class="nt42"><u class="dg76">Tainast</u> tellitakse E, K ja R kuni 15:05.</p></div>';
     $o.='<ul class="lg42">';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&($c['boss']||!in_array($k,['postitus','uus','yleandmine'],true)))$o.='<li class="k-'.$k.'"><i aria-hidden="true"></i>'.$n.'</li>';
     return $o.'</ul></section>'.($c['boss']?'<p class="lk42"><a href="?v=kampaaniad&amp;uus=1">Lisa kampaania</a><a href="?v=kampaaniad&amp;osa=reklaam&amp;leht=plaan">Postituste plaan</a></p>':'');
 }

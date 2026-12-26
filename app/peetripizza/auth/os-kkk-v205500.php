@@ -72,7 +72,7 @@ function pp205500_page(string $csrf,array $get): string {
     $o.='<p class="hint30">Külaline näeb ainult kinnitatud vastuseid. Link tekib ise lauamenüüsse ja tellimuse lehele.</p>';
     if($n)$o.='<p class="v53"><a href="../kkk.php?b=peetri&amp;l=et" target="_blank" rel="noopener">Vaata: Peetri Pizza</a><a href="../kkk.php?b=pappa&amp;l=et" target="_blank" rel="noopener">Vaata: Pappa Pizza</a></p>';
     foreach($A as $k=>$x){
-        $o.='<details id="k-'.$k.'"'.($open===$k?' open':'').'><summary><b>'.$e($x['q']['et']).'</b><span class="'.($x['ok']?'y53">Nähtav':'w53">Kinnitamata').'</span></summary>'.$h.'<input type="hidden" name="k" value="'.$k.'"><p class="hint30">'.$e($x['note']).'</p>';
+        $o.='<details id="k-'.$k.'"'.($open===$k?' open':'').'><summary>'.pp207600_ico((string)$k).'<b>'.$e($x['q']['et']).'</b><span class="'.($x['ok']?'y53">Nähtav':'w53">Kinnitamata').'</span></summary>'.$h.'<input type="hidden" name="k" value="'.$k.'"><p class="hint30">'.$e($x['note']).'</p>';
         foreach(PP205500_L as $l=>$name)$o.='<fieldset><legend>'.$name.'</legend><label>Küsimus<input type="text" lang="'.$l.'" name="q['.$l.']" value="'.$e($x['q'][$l]).'" maxlength="120" required></label><label>Vastus<textarea lang="'.$l.'" name="a['.$l.']" rows="8" maxlength="700" required>'.$e($x['a'][$l]).'</textarea></label></fieldset>';
         $o.='<div class="b53"><button type="submit" name="do" value="ok" class="btn30">'.($x['ok']?'Salvesta':'Kinnita').'</button>'.($x['ok']?'<button type="submit" name="do" value="peida" class="sec32" formnovalidate>Peida</button>':'').'</div></form></details>';}
     if($n<count($A))$o.=$h.'<button type="submit" name="do" value="koik" class="sec32 all53">Kinnita kõik ülejäänud ('.(count($A)-$n).')</button></form>';

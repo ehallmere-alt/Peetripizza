@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.76.0 — 2026-12-26 (Robinsoni OS, pack 21: the other pages that were only words)
+Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+- Kalender on the phone: the whole month as a grid with coloured dots, dough days underlined; a tap goes to that day in the list. The computer keeps its big calendar.
+- Page of a pizzeria (Populaarsemad pitsad), Aruanne by pizzerias and Suur ekraan (Täna enim tellitud): the photo of the pizza.
+- Lülitite kontroll: one short row with an icon per switch, only the first one that waits for a test is open.
+- Frantsiis on the phone: rows instead of half-empty tiles; Arved and the tab itself have their own icons.
+- Küsimused: an icon by every question. Seaded: «Raske olukord» and «Kui midagi ei tööta» no longer share one icon.
+- New: `auth/os-margid-v207600.php`, `assets/os-margid-v207600.css`. Test: `tests/api/v207600.py`.
 ## 20.70.0 — 2026-12-26 (Robinsoni OS, pack 20: a picture where there were only words)
 Owner 26.12 «Добавь или иконки или эскизы а то не понятно что где». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
 - Kõik lehed: an icon for every page, two in a row, the page is half as long.

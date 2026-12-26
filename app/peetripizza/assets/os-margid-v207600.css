@@ -1,0 +1,49 @@
+/* Peetri Pizza v20.76 — Robinsoni OS, pack 21: the pages that were still only words */
+html body.os93 .ic76{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:#e8f2ec;font-style:normal}
+html body.os93 .ic76 svg{width:21px;height:21px;fill:none;stroke:#17643f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 1 Kalender on the phone */
+html body.os93 .mg76{margin:12px 0 14px}
+html body.os93 .mg76 .wd76,html body.os93 .mg76 ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+html body.os93 .mg76 .wd76{margin-bottom:4px;color:#56655c;font-size:13px;font-weight:700;text-align:center}
+html body.os93 .mg76 li>*{display:grid;justify-items:center;align-content:center;gap:7px;height:48px;border-radius:11px;color:#13241b;text-decoration:none}
+html body.os93 .mg76 li>a{background:#f3f7f4}
+html body.os93 .mg76 time{font-size:16px;font-weight:650;line-height:1}
+html body.os93 .mg76 .ds76{display:flex;gap:3px;height:7px}
+html body.os93 .mg76 .ds76 b{display:flex}html body.os93 .mg76 .ds76 i{width:7px;height:7px;border-radius:50%}
+html body.os93 .mg76 .out76{visibility:hidden}
+html body.os93 .mg76 .old76 time{color:#6b7a71}
+html body.os93 .mg76 .dg76 time{text-decoration:underline;text-decoration-color:#c9a45c;text-decoration-thickness:3px;text-underline-offset:4px}
+html body.os93 .mg76 .tn76>*{background:#17643f;color:#fff}html body.os93 .mg76 .tn76 time{color:#fff}
+html body.os93 .mg76 .tn76 .ds76 i{box-shadow:0 0 0 1.5px #fff}
+html body.os93 .mg76 a:focus-visible{outline:3px solid #1f7a4f;outline-offset:1px}
+html body.os93 .ph42 u.dg76{text-decoration-color:#c9a45c;text-decoration-thickness:3px;text-underline-offset:4px}
+html body.os93 .ag42>li[id]{scroll-margin-top:150px}
+html body.os93 .ag42>li:target{background:#eef5f0;border-radius:12px}
+/* 2 photos */
+html body.os93 ol.pop21l .nm21:has(>.ph70){display:flex;align-items:center;gap:9px;min-width:0}
+html body.os93 ol.pop21l .nm21>.tl30{min-width:0}
+html body.os93 ol.pop21l .ph70{width:32px;height:32px}
+html body.os93 .ek10 .pz10 li:has(>.ph70){grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px}
+@media(max-width:640px){html body.os93 ol.pop21l>li:has(.ph70){grid-template-columns:16px minmax(0,1fr) 38px auto;gap:7px}html body.os93 ol.pop21l .ph70{width:30px;height:30px}}
+html body.os93 .ek10 .pz10 .ph70{background:rgba(255,255,255,.1)}
+/* 3 Lülitite kontroll */
+html body.os93 .ko32p li.k76{padding:0}
+html body.os93 .ko32p .k76>details>summary{display:grid;grid-template-columns:38px minmax(0,1fr) 20px;gap:12px;min-height:64px;padding:9px 0;box-sizing:border-box;color:inherit;font-weight:400;list-style:none}
+html body.os93 .ko32p .k76>details>summary::-webkit-details-marker{display:none}
+html body.os93 .ko32p .k76>details>summary::after{content:"";width:9px;height:9px;margin:-4px auto 0;border:solid #8a978f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93 .ko32p .k76>details[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+html body.os93 .ko32p .k76>details>:not(summary){margin-left:50px}
+html body.os93 .ko32p .k76 summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+@media(max-width:600px){html body.os93 .ko32p .k76>details>:not(summary){margin-left:0}html body.os93 .ko32p .k76 .t32{display:grid}}
+/* 4 Frantsiis on the phone: rows */
+@media(max-width:600px){
+ html body.os93.org67 ul.fr280-tiles{display:block;overflow:hidden;border:1px solid #e4ebe6;border-radius:20px;background:#fff}
+ html body.os93.org67 ul.fr280-tiles>li,html body.os93.org67 ul.fr280-tiles>li>a{height:auto}
+ html body.os93.org67 ul.fr280-tiles>li+li{border-top:1px solid #e9efeb}
+ html body.os93.org67 ul.fr280-tiles>li>a{grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;gap:1px 13px;align-content:center;min-height:62px;padding:10px 14px;border:0;border-radius:0;box-shadow:none}
+ html body.os93.org67 ul.fr280-tiles>li>a>i{grid-row:1/3}
+ html body.os93.org67 .fg60{margin:6px 2px -6px}
+}
+/* 5 Küsimused */
+html body.os93 .kk53 summary:has(>.ic76){justify-content:flex-start}
+html body.os93 .kk53 summary>.ic76+b{flex:1}
