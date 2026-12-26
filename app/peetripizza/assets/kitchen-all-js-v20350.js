@@ -5059,12 +5059,13 @@ try{
  *    Only when the recipe has grams or steps in Robinsoni OS; without them a tap marks the pizza made, as before (million-v1956.js).
  *    The number, the size chip and the rest of the line keep marking the pizza made.
  * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search. v20.70.1: only the pizzas on the menu of this pizzeria.
+ * v20.76 (272): «Sarnased pitsad» under a recipe → two pizzas side by side, what only one of them has is coloured.
  * Loaded before million-v1956.js: both listen on window in capture, this one must be first. Reads api/retseptid-v203100.php only. */
 (function(){
  'use strict';
  if(window.PP203100)return;
  const URL_='api/retseptid-v203100.php',AGE=10*60e3;
- let data=null,at=0,busy=null,box=null,back=null,fromGrid=false;
+ let data=null,at=0,busy=null,box=null,back=null,fromGrid=false,cur=null;
  const key=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/ (?:pizza|pitsa)$/,'');
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
  function load(){
@@ -5081,6 +5082,7 @@ try{
   if(!box){box=el('div');box.id='pp203100';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');document.body.append(box);}
   const p=el('div','pp203100-panel'),h=el('header'),t=el('h2','',title),x=el('button','pp203100-x','Sulge');x.type='button';x.dataset.pp203100='close';
   if(fromGrid&&title!=='Retseptid'){const b=el('button','pp203100-back','‹ Kõik retseptid');b.type='button';b.dataset.pp203100='grid';h.append(b);}
+  if(cur&&title==='Mis vahe on?'){const b=el('button','pp203100-back','‹ '+cur.r.n);b.type='button';b.dataset.pp203100='cur';h.querySelector('.pp203100-back')?.remove();h.append(b);}
   h.append(t,x);p.append(h);box.setAttribute('aria-label',title);box.replaceChildren(p);box.hidden=false;document.documentElement.classList.add('pp203100-open');x.focus({preventScroll:true});return p;
  }
  /* v20.32 (40): the order inside the table. «− sibul» → that row is crossed out; «+ 2x pepperoni» → a new row with the grams of the extra portion × 2
@@ -5097,7 +5099,7 @@ try{
  }
  /* size = 'SÕ', 'Pere P' …; '' = not one of the recipe columns (gluten-free, whole grain), then all sizes are shown */
  function recipe(r,size,changes){
-  const p=shell(r.n),b=el('div','pp203100-body');p.append(b);
+  cur={r,size,changes};const p=shell(r.n),b=el('div','pp203100-body');p.append(b);
   if(r.p){const i=el('img','pp203100-pic');i.src=r.p;i.alt='';i.width=i.height=160;b.append(i);}
   const main=el('div','pp203100-main');b.append(main);
   if(changes&&changes.length){const c=el('p','pp203100-mods');c.append(el('b','','Selles tellimuses:'));for(const m of changes)c.append(el('span',m[0]==='−'?'minus':'',m));main.append(c);}
@@ -5115,6 +5117,26 @@ try{
   if(r.b){const o=el('p','pp203100-oven');o.append(el('b','','Ahi'),document.createTextNode(' '+r.b));main.append(o);}
   if(r.s.length){const o=el('ol');for(const s of r.s)o.append(el('li','',s));main.append(o);}
   if(r.a){const u=el('ul','pp203100-al');if(!r.a.length)u.append(el('li','','Allergeene pole'));for(const a of r.a){const l=el('li'),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=a[1];l.append(s,el('span','',a[0]));u.append(l);}main.append(u);if((changes||[]).some(m=>m[0]==='+'||m[0]==='⇄'))main.append(el('p','pp203100-note pp203100-g','Lisandite allergeene see ei näita.'));}
+  const like=similar(r);if(like.length){const w=el('div','pp206700-like');w.append(el('h3','','Sarnased pitsad'));for(const o of like){const k=el('button');k.type='button';k.dataset.pp203100='vs'+data.list.indexOf(o);if(o.p){const i=el('img');i.src=o.p;i.alt='';i.width=i.height=52;k.append(i);}k.append(el('span','',o.n));w.append(k);}main.append(w);}
+ }
+ /* v20.76 (272) */
+ const parts=r=>new Map(r.r.map(x=>[key(x[0]),x]));
+ /* Up to three pizzas of this pizzeria that are easy to mix up: at least two common ingredients and at least half of all of them common. */
+ function similar(r){
+  const a=parts(r);if(a.size<3)return [];
+  return data.list.filter(o=>o!==r&&o.m!==0&&key(o.n)!==key(r.n)).map(o=>{const b=parts(o),n=[...a.keys()].filter(k=>b.has(k)).length;return {o,n,s:n/(a.size+b.size-n)};})
+   .filter(x=>x.n>1&&x.s>=.5&&x.o.r.length>2).sort((x,y)=>y.s-x.s).slice(0,3).map(x=>x.o);
+ }
+ function versus(o){
+  const {r,size}=cur,a=parts(r),b=parts(o),p=shell('Mis vahe on?'),w=el('div','pp206700');p.append(w);
+  const only=(x,y)=>[...x].filter(([k])=>!y.has(k)).map(([,v])=>v[0]),A=only(a,b),B=only(b,a),both=[...a].filter(([k])=>b.has(k));
+  const col=(q,L,c)=>{const d=el('section',c);if(q.p){const i=el('img');i.src=q.p;i.alt='';i.width=i.height=150;d.append(i);}d.append(el('h3','',q.n));if(A.length||B.length){d.append(el('p','','Ainult siin'));const u=el('ul');for(const n of L)u.append(el('li','',n));if(!L.length)u.append(el('li','none','Midagi lisaks pole'));d.append(u);}return d;};
+  const two=el('div','pp206700-two');two.append(col(r,A,'a'),col(o,B,'b'));w.append(two);
+  if(!A.length&&!B.length)w.append(el('p','pp206700-same','Koostisosad on samad.'));
+  // Grams only for the size of the order: from the picture list no size is known, and a guess would mislead.
+  const s=data.sizes.indexOf(size),diff=s<0?[]:both.filter(([k,x])=>x[1][s]&&b.get(k)[1][s]&&x[1][s]!==b.get(k)[1][s]);
+  if(diff.length){const g=v=>/^[\d.,]+$/.test(v)?v+' g':v,t=el('table'),tb=el('tbody');w.append(el('h4','','Mõlemas, aga kogus on erinev · '+size));for(const [k,x] of diff){const tr=el('tr'),n=el('th','',x[0]);n.scope='row';tr.append(n,el('td','a',g(x[1][s])),el('td','b',g(b.get(k)[1][s])));tb.append(tr);}t.append(tb);w.append(t);}
+  const same=both.filter(e=>!diff.includes(e)).map(([,x])=>x[0]);if(same.length)w.append(el('h4','','Mõlemas'),el('p','',same.join(', ')));
  }
  function draw(p){
   p.querySelectorAll('.pp203100-note,.pp203100-grid').forEach(e=>e.remove());
@@ -5138,7 +5160,7 @@ try{
  window.addEventListener('click',e=>{
   const t=e.target instanceof Element?e.target:null;if(!t)return;
   if(box&&!box.hidden&&box.contains(t)){
-   const b=t.closest('[data-pp203100]');if(b){const v=b.dataset.pp203100;if(v==='close')close();else if(v==='grid')grid();else recipe(data.list[+v],'',[]);}
+   const b=t.closest('[data-pp203100]');if(b){const v=b.dataset.pp203100;if(v==='close')close();else if(v==='grid'){cur=null;grid();}else if(v==='cur')recipe(cur.r,cur.size,cur.changes);else if(v.startsWith('vs'))versus(data.list[+v.slice(2)]);else recipe(data.list[+v],'',[]);}
    else if(t===box)close();
    e.stopPropagation();return;
   }

@@ -38,7 +38,7 @@ return [
   '<link rel="stylesheet" href="assets/look-v18491.css?v=18.49.2">',
   '<link rel="stylesheet" href="assets/tooted-v1854.css?v=18.54.0">',
  ]],
- ['kitchen-all-c-v20350.css?v=e4a44b58044d',[
+ ['kitchen-all-c-v20350.css?v=5ca3adbfd444',[
   '<link rel="stylesheet" href="assets/preorder-v1856.css?v=18.58.0">',
   '<link rel="stylesheet" href="assets/decline-v1860.css?v=18.60.0">',
   '<link rel="stylesheet" href="assets/site-notes-v1862.css?v=18.63.0">',
@@ -72,7 +72,7 @@ return [
   '<link rel="stylesheet" href="assets/notify-v1929.css?v=19.31.0">',
   '<link rel="stylesheet" href="assets/otsas-v19350.css?v=19.35.0">',
   '<link rel="stylesheet" href="assets/head-v19540.css?v=19.54.0">',
-  '<link rel="stylesheet" href="assets/retseptid-v203100.css?v=20.32.0">',
+  '<link rel="stylesheet" href="assets/retseptid-v203100.css?v=20.76.0">',
   '<link rel="stylesheet" href="assets/million-v1956.css?v=20.14.0">',
   '<link rel="stylesheet" href="assets/cards-v19620.css?v=19.62.0">',
   '<link rel="stylesheet" href="assets/bonus-v1961.css?v=19.61.0">',
@@ -87,7 +87,7 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=226f71c5a9be',[
+ ['kitchen-all-js-v20350.js?v=e7165a595d68',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -137,7 +137,7 @@ return [
   '<script src="assets/notify-v1929.js?v=19.31.0" defer></script>',
   '<script src="assets/otsas-v19350.js?v=19.35.0" defer></script>',
   '<script src="assets/otsas-sync-v19360.js?v=19.38.0" defer></script>',
-  '<script src="assets/retseptid-v203100.js?v=20.70.1" defer></script>',
+  '<script src="assets/retseptid-v203100.js?v=20.76.0" defer></script>',
   '<script src="assets/raske-v206100.js?v=20.61.0" defer></script>',
   '<script src="assets/million-v1956.js?v=19.56.0" defer></script>',
   '<script src="assets/dot-v19640.js?v=19.64.0" defer></script>',
