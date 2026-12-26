@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.69.0 — 2026-12-26 (франшиза: вопрос партнёрам, письма, пакет новой точке)
+## 20.72.0 — 2026-12-26 (франшиза: вопрос партнёрам, письма, пакет новой точке)
 Owner 26.12 picked 291, 292 and 293. Only Robinsoni OS → Pitseeriad → Frantsiis → partners, owner only; kitchen code is not changed, OS sends nothing by itself.
 - 291 «Küsimus partneritele»: one question, every partner gets a personal link (`vastus.php`) and answers «Jah» or «Ei» with one tap. OS shows who answered and who did not yet. No login, cookie, script, IP or free text; opening the link changes nothing. The owner closes, opens again or deletes a question.
 - 292 «Kirjad»: greeting, invoice, visit, new campaign, price change, congratulation. The texts are drafts until the owner confirms them; then OS puts in the name, pizzerias, the newest valid invoice or a campaign from Kampaaniad. The owner copies the letter or opens it in the mail program.

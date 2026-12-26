@@ -12,7 +12,7 @@ try{
 }catch(Throwable $t){error_log('[Peetri vastus.php] '.get_class($t));$x=null;}
 if(!$x)http_response_code(404);$v=$x?($x[1]['a'][$x[2]]['v']??''):'';
 ?><!doctype html>
-<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $x?'Küsimus · Robinsoni Restoranid':'Link ei tööta' ?></title><link rel="stylesheet" href="assets/vastus-v206900.css?v=20.69.0"></head>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $x?'Küsimus · Robinsoni Restoranid':'Link ei tööta' ?></title><link rel="stylesheet" href="assets/vastus-v206900.css?v=20.72.0"></head>
 <body><main><p class="who">Robinsoni Restoranid</p>
 <?php if(!$x): ?><h1>See link ei tööta</h1><p>Küsi Robinsoni Restoranidest uus link.</p>
 <?php else: ?><h1><?= $e($x[1]['t']) ?></h1><p class="for"><?= $e($x[3]['n']) ?></p>
