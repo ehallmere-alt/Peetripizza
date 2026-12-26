@@ -223,6 +223,9 @@ function pp19710_data_rows(): array {
         ['Ekraanide kavad, pildid ja videod','ilma kliendita','Ekraani aadress on salajane. Näitab ainult menüüd ja sinu faile.','kuni kustutad'], // v20.38
         ['Lauamenüü avamised, pühade ajad, brändikausta link','ilma kliendita','Avamistest ainult arv päevas, IP-aadressi ega seadet ei hoita.','400 päeva / kuni kustutad'], // v20.39
         ['Kuu pitsa ja uue pitsa sammud','ilma kliendita','Pitsa nimi, kuupäev ja otsus.','kuni kustutad'], // v20.41
+        ['Frantsiisi kandidaadid (nimi, telefon, e-post)','privaatne kaust','Näeb ainult omanik. Partneri teekond.','kuni kustutad'], // v20.44
+        ['Eksami tulemused','töötaja nimi ja punktid','Omanik ja selle pitseeria juhataja.','viimased 1000'], // v20.44
+        ['Standardite raamatu tekstid ja fotod','ilma kliendita','','kuni kustutad'], // v20.44
         ['Koostisosade hinnad, esmaspäeva kirja aadress, Google’i lingid','ilma kliendita','Ainult omanik näeb ja muudab.','kuni kustutad'],
         ['Näidised tühjades kohtades','ei salvestata','Joonistatakse ainult ekraanile. Hoitakse ainult valikut „Peida”.','—'], // v20.6
         ['Frantsiisiarved','ettevõtete andmed','Nimi, registrikood, summa. Kliendi andmeid pole.','ei kustu ise (raamatupidamine 7 aastat)'],

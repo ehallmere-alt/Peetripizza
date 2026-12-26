@@ -68,6 +68,7 @@ function pp20600_body(string $k): string {
         case 'pakkumised':return $pics([['liha','Lihatarnija: −10%','Kehtib kuni '.$day(30)],['joogid','Joogid: 2 kasti + 1 tasuta','Kehtib kuni '.$day(40)],['jaatis','Jäätise talvehinnad','Kehtib kuni '.$day(60)]]);
         case 'partnerid':return $rows([['Lihatarnija','Pepperoni, sink, kebabiliha',''],['Joogitarnija','Pudelid ja külmik',''],['Karbid','Pitsakarbid 30, 40 ja 50 cm','']]);
         case 'lepingud':return $rows([['Näidis 1','5% käibest','Kehtib veel 13 kuud'],['Näidis 2','5% käibest','Lõpeb 45 päeva pärast']]);
+        case 'teekond':return $rows([['Näidis 1','Kohtumine · '.$day(5),'2 / 5'],['Näidis 2','Leping · '.$day(12),'3 / 5']]);
         case 'uus':return $rows([['Uus pitseeria','Avamine '.$day(35).' · järgmine: Tahvel kööki','6 / 14']]);
     }
     return '';

@@ -1,0 +1,21 @@
+/* Peetri Pizza v20.44: the certificate of the exam, A4 landscape. --m = 1 mm of the paper. */
+.tn43{container-type:inline-size;width:100%;max-width:980px;aspect-ratio:297/210;margin:0 auto;box-sizing:border-box;overflow:hidden;background:#fff;color:#161616;text-align:center;box-shadow:0 2px 14px #0f3d2a24;--a:#00713a}
+.tn43.pappa43{--a:#c8102e}
+.tn43>*{--m:calc(100cqw/297)}
+html body .tn43 :is(h2,h3,p,strong,b,span){display:block;margin:0;padding:0;letter-spacing:0;text-transform:none}
+.tn43>img{display:block;height:calc(var(--m)*38);width:auto;margin:calc(var(--m)*16) auto 0}
+html body .tn43 h2{margin-top:calc(var(--m)*8);font-size:calc(var(--m)*20);line-height:1;font-weight:900;color:var(--a)}
+html body .tn43 p{margin-top:calc(var(--m)*7);font-size:calc(var(--m)*6);line-height:1.2}
+html body .tn43 h3{margin-top:calc(var(--m)*5);padding:0 calc(var(--m)*20);font-size:calc(var(--m)*14);line-height:1.1;font-weight:800;overflow-wrap:anywhere}
+html body .tn43 strong{margin-top:calc(var(--m)*7);font-size:calc(var(--m)*10);line-height:1;font-weight:800;color:var(--a)}
+.tn43 footer{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--m)*40);margin:calc(var(--m)*10) calc(var(--m)*40) 0}
+html body .tn43 footer b{height:calc(var(--m)*9);border-bottom:calc(var(--m)*.4) solid #161616;font-size:calc(var(--m)*6);line-height:calc(var(--m)*8);font-weight:700}
+html body .tn43 footer span{margin-top:calc(var(--m)*2);font-size:calc(var(--m)*4)}
+html body.os93 .pr43{margin:0 0 14px}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body.v-eksam{background:#fff!important}
+ body.v-eksam :is(.band,.noprint,.sub67,.tabs,.tabs88,.msg,#pp1861-tip){display:none!important}
+ html body.v-eksam main.in{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ .tn43{width:297mm;height:209.8mm;max-width:none;aspect-ratio:auto;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

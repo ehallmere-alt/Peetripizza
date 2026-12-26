@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.44.0 — 2026-12-26 (франшиза: путь партнёра, экзамен, книга стандартов, карта пиццерий)
+Owner 26.12 picked 146–148 and 150 from «36 идей, пункты 115–150». Only Robinsoni OS → Frantsiis; kitchen code is not changed, nothing is written to the sites.
+- 146 Partneri teekond (owner only): application, meeting, contract, training, opening; a board of who is on which step, the next thing to do and its date. From the contract on, one tap makes the list of «Uus pitseeria». With a pizzeria linked there, the contract, a passed exam and the first order tick themselves.
+- 147 Eksam: ten questions, 8 right by default, graded on the server. The questions are a draft and nobody can take the exam until the owner presses «Kinnita küsimused». A failed worker sees which questions to read again, not the answers. Certificate A4. A Juhataja sees only own pizzerias.
+- 148 Standardite raamat: one PDF per brand from Bränd, Köögi juhend, Koolitus (no examples) and Retseptid. The look of a pizzeria, the uniform and the rules the owner writes (two photos). Pizzas without grams say «Grammid lisanduvad»; the owner sees what is missing with links.
+- 150 Kaart (owner only): all pizzerias of both public lists at their towns; colour = open now (`pp202900_state()`), size = sales of 30 full days where OS knows them, empty dots = towns without a pizzeria within 10 km, with the distance.
+- Files: `auth/os-teekond-…`, `os-eksam-…`, `os-raamat-…`, `os-kaart-v204400.php`, `assets/os-teekond-…`, `os-tunnistus-…`, `os-raamat-v204400.css`. Data: `os-teekond-`, `os-eksam-`, `os-raamat-v204400.json`. Test: `tests/api/v204400.py`.
+
 ## 20.41.0 — 2026-12-25 (часы на дверь, раскраска, меню по QR, папка бренда, пицца месяца, OS быстрее, проверка кухни в браузере)
 Owner 25.12 picked 93, 96, 99, 103–105 and 108–112 from «36 идей, пункты 79–114». Kitchen code is not changed; nothing is written to the sites.
 - 93 Trükised → Lahtiolekuajad: A4 for the door in three languages. The week comes from the site; the hours of holidays the owner fills in, for one pizzeria or for all. They are only on the paper.
