@@ -106,7 +106,7 @@ function ppfk_post(array $p,array $ids): string {
 
 /** $c: csrf, ids, nameOf, pts, today, get */
 function ppfk_page(array $c): string {
-    $e='pp19950_e';$g=(array)$c['get'];$all=ppfk_all();$id=is_string($g['f']??null)?$g['f']:'';$r=$all[$id]??null;$name=static fn(int $p):string=>(string)($c['nameOf'])($p);$X=ppfk_ctx($c);
+    $e='pp19950_e';$g=(array)$c['get'];$all=ppfk_all();$id=is_string($g['f']??null)?$g['f']:'';$r=$all[$id]??null;if(is_string($g['osa']??null)&&isset(PPFA_OSA[$g['osa']]))return ppfa_page($g['osa'],$c); /* v20.69 */ $name=static fn(int $p):string=>(string)($c['nameOf'])($p);$X=ppfk_ctx($c);
     $hid=static fn(string $w,string $f=''):string=>'<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fk59"><input type="hidden" name="what" value="'.$w.'">'.($f!==''?'<input type="hidden" name="f" value="'.$f.'">':'');
     $chip=static function(int $p):string{$b=pp1848_brand($p)==='pappa'?'pappa':'peetri';return '<img class="bl95" src="../assets/brand-'.$b.'-v1895.png" alt="'.($b==='pappa'?'Pappa':'Peetri').' Pizza" width="20" height="20">';};
     $taken=ppfk_taken($all);
@@ -125,6 +125,7 @@ function ppfk_page(array $c): string {
         $o.='<section class="panel wide k95 fk59"><header><h2>'.$e($r['n']).'</h2><span class="cn95"><b>'.$np.'</b> '.($np===1?'pitseeria':'pitseeriat').'</span></header>';
         $who=implode(' · ',array_filter([$r['c'],$r['reg']!==''?'reg. '.$r['reg']:'']));if($who!=='')$o.='<p class="off95">'.$e($who).'</p>';
         if($r['ph']!==''||$r['e']!=='')$o.='<p class="ct43">'.($r['ph']!==''?'<a href="tel:'.$e(preg_replace('/[^\d+]/','',$r['ph'])).'">'.$e($r['ph']).'</a>':'').($r['e']!==''?'<a href="mailto:'.$e($r['e']).'">'.$e($r['e']).'</a>':'').'</p>';
+        $o.='<div class="act95"><a class="btn95" href="?v=votjad&amp;osa=kirjad">Kirjuta</a>'.($np===1?'<a class="btn95" href="?v=votjad&amp;osa=pakk&amp;id='.$pids[0].'">Uue pitseeria pakk</a>':'').'</div>'; // v20.69
         if($T){$o.='<div class="td59"><h3>Ootab sind</h3><ul>';foreach($T as [$t,$h])$o.='<li><a href="'.$e($h).'"><span>'.$e($t).'</span><i aria-hidden="true">›</i></a></li>';$o.='</ul></div>';}
         $exam=ppfr_exam_get()['ok']>0;$o.='<h3>Pitseeriad</h3><ul class="pz59">';$staff='';
         foreach($pids as $p){
@@ -150,7 +151,7 @@ function ppfk_page(array $c): string {
             .'<section class="panel wide k95 fk59" id="muuda59"><div class="ft207"><details class="act"'.($m==='nimi'||$m==='dup'||$m==='mail'?' open':'').'><summary>Muuda andmeid</summary><form method="post" class="f95">'.$hid('edit',$id).$fields($r,$id).'<div class="w95 act95"><button type="submit" class="primary">Salvesta</button></div></form></details>'
             .'<details class="act danger"><summary>Kustuta</summary><form method="post">'.$hid('del',$id).'<input type="hidden" name="sure" value="1"><p>Pitseeriad, lepingud ja arved jäävad alles.</p><button type="submit" class="danger">Jah, kustuta</button></form></details></div></section>';
     }
-    $F=ppfk_found($all,$X['ids']);$o.='<section class="panel wide k95 fk59"><header><h2>Frantsiisivõtjad</h2></header>';
+    $F=ppfk_found($all,$X['ids']);$o.=ppfa_nav().'<section class="panel wide k95 fk59"><header><h2>Frantsiisivõtjad</h2></header>';
     $names=static fn(array $P):string=>implode(', ',array_map($name,array_values(array_filter($P,static fn($p)=>in_array($p,$X['ids'],true)))));
     if($all){$o.='<ul class="ls95 av95">';foreach($all as $k=>$x){$n=count(ppfk_todo($x,$X));
         $o.='<li><a href="?v=votjad&amp;f='.$k.'"><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><strong class="'.($n?'wa59':'').'">'.($n?$n.' ootab':'Korras').'</strong></a></li>';}$o.='</ul>';}
