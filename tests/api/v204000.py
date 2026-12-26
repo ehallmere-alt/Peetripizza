@@ -43,20 +43,30 @@ for i in (47,65,66):
 o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 page=lambda q:req(o,'os/'+q)[:2]
 PH=PD+'/os-phones-v1970.json'
-call=lambda h:(re.search(r'<details class="call40".*?</details>',h,re.S) or [''])[0]
-c,h=page('?v=punktid');k=call(h)
-check('Täna: only the two we are not sure about',c==200 and not bad(h) and 'Helista ja küsi 2' in txt(k) and 'Kose' in k and 'Aardla' in k and 'Kolde' not in k,txt(k))
-check('phone of the site, no phone said in words','href="tel:+37255550047"' in k and k.count('class="tel40"')==1 and 'telefoni pole' in k,k)
+row_=lambda h,i:next((x for x in re.findall(r'<article class="point r02.*?</article>',h,re.S) if 'id=%d"'%i in x),'')
+TEL='class="tel40 ic40"'
+c,h=page('?v=punktid')
+check('Täna: the phone stands in the row, only where we are not sure, with the number of the site',c==200 and not bad(h) and h.count(TEL)==1 and TEL in row_(h,65) and 'href="tel:+37255550047"' in row_(h,65) and 'aria-label="Helista: Kose"' in row_(h,65),h.count(TEL))
+check('no second list of the same pizzerias','Helista ja küsi' not in h)
 json.dump({'66':'+372 600 1234'},open(PH,'w'))
-c,h=page('?v=punktid');check('kitchen phone from Seaded wins','href="tel:+3726001234"' in call(h) and 'telefoni pole' not in call(h),call(h))
+c,h=page('?v=punktid');check('kitchen phone from Seaded wins','href="tel:+3726001234"' in row_(h,66) and TEL not in row_(h,47),row_(h,66))
 c,h=page('?v=koht&id=66');check('one pizzeria not certain: Helista',c==200 and not bad(h) and h.count('class="tel40"')==1)
 c,h=page('?v=koht&id=47');check('one pizzeria open: no button','class="tel40"' not in h)
 c,h=page('?v=tervis');card=(re.search(r'<article class="tv44p warn" id="t65">.*?</article>',h,re.S) or [''])[0]
 check('Tervis: a problem card has no green lines',c==200 and not bad(h) and '<li class="warn">' in card and '<li class="ok">' not in card and 'class="tel40"' in card,txt(card))
 rows={'47':{**row(False),'closed':False}}
 json.dump({'at':now-4000,'rows':rows,'tried':now},open(SITE,'w'))
-c,h=page('?v=punktid');check('silent site: nobody to call',c==200 and not bad(h) and call(h)=='' and '3 pole kindel' in txt(h))
+c,h=page('?v=punktid');check('silent site: nobody to call',c==200 and not bad(h) and TEL not in h and '3 pole kindel' in txt(h))
 c,h=page('?v=allergeenid&b=pappa');check('page without recipes says so',c==200 and not bad(h) and ('class="none40"' in h or 'al32' in h))
+# Trükised: a picture of every sheet
+c,h=page('?v=trykised&osa=silt&id=47');k=(re.search(r'<nav class="pk64".*?</nav>',h,re.S) or [''])[0]
+im=re.findall(r'<img src="\.\./(assets/trykis-pisi-v204000/[a-z0-9-]+\.webp)" width="(\d+)" height="(\d+)"',k)
+check('Trükised: every tile has a picture that exists',c==200 and not bad(h) and k.count('<a ')==len(im)>=13 and all(os.path.isfile(WEB+'/'+f) for f,_,_ in im),(k.count('<a '),len(im)))
+check('the chosen one is marked and has its name below','osa=silt&amp;id=47#valik64" aria-current="page"' in k and k.count('aria-current')==1 and 'id="valik64">Uksesilt</h3>' in h,k[:600])
+check('no inline style in the tiles','style=' not in k)
+PHP=subprocess.run(['php','-r','foreach(["bootstrap","owner-v1847","owner-more-v1881","owner-video-v1883","os-kampaania-v19950","os-trykis-v203400"] as $f)require_once "'+WEB+'/auth/$f.php";echo pp204000_pic("pappa","menuu"),"|",pp204000_pic("pappa","boonus"),"|",pp204000_pic("peetri","uuslehtx"),"|",pp204000_pic("peetri","../x");'],capture_output=True,text=True).stdout.split('|')
+check('Pappa has its own pictures; bonuses are Peetri; a new kind gets a plain sheet','pappa-menuu.webp' in PHP[0] and 'peetri-boonus.webp' in PHP[1] and PHP[2].startswith('<svg') and PHP[3].startswith('<svg'),PHP)
+c,h=page('?v=trykised&osa=tellimus');check('order page: the same pictures',c==200 and not bad(h) and h.count('class="im64"><img')>=9,h.count('im64'))
 for f in [SITE,LOC,OWNER,PH]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
     if os.path.exists(f):os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
