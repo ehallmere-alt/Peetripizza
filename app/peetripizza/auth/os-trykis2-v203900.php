@@ -43,7 +43,7 @@ function pp203900_hours_form(int $id,string $csrf,DateTimeImmutable $now,int $co
     foreach(pp203900_holidays($now) as $d=>[$n,$_]){$v=(string)($S[$d]??'');$on=$v===''?'':($v==='kinni'?'kinni':'lahti');[$a,$b]=$on==='lahti'?array_pad(explode('–',$v,2),2,''):['',''];$dt=(new DateTimeImmutable($d))->format('j.m.Y');
         $o.='<li><div><b>'.$dt.'</b><span>'.$e($n).'</span></div><label><span>Lehel</span><select name="m['.$d.']">';foreach([''=>'Ei näita','kinni'=>'Kinni','lahti'=>'Lahti'] as $k=>$t)$o.='<option value="'.$k.'"'.($k===$on?' selected':'').'>'.$t.'</option>';
         $o.='</select></label><label><span>Alates</span><input type="time" name="a['.$d.']" value="'.$e($a).'" aria-label="'.$dt.' alates"></label><label><span>Kuni</span><input type="time" name="b['.$d.']" value="'.$e($b).'" aria-label="'.$dt.' kuni"></label></li>';}
-    return $o.'</ul><p class="hint30">Need ajad on ainult trükisel. Kodulehel ja köögis ei muutu midagi.</p>'.($count>1?'<label class="ck39"><input type="checkbox" name="koik" value="1">Pane samad pühade ajad kõigile pitseeriatele</label>':'').'<button type="submit" class="btn30">Salvesta</button></form></details>';
+    return $o.'</ul><p class="hint30">Need ajad on trükisel ja QR-koodiga menüüs. Kodulehel ja köögis ei muutu midagi.</p>'.($count>1?'<label class="ck39"><input type="checkbox" name="koik" value="1">Pane samad pühade ajad kõigile pitseeriatele</label>':'').'<button type="submit" class="btn30">Salvesta</button></form></details>';
 }
 
 /* ---------------- 96: colouring ---------------- */

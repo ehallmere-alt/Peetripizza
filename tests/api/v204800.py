@@ -110,7 +110,7 @@ c,_,hd=req(n,'tahvel.php',{'k':t,'csrf':csrf(p2)});check('167: second try with t
 z={};check('167: only the owner makes codes',(lambda h:'uus48' not in h)(req(z,'os/?v=kohad&open=47')[1]) and req(z,'os/',{'action':'qr48','id':47,'csrf':'x'})[0] in(200,303,403) and json.load(open(PD+'/tahvel-qr-v204800.json'))['47']['h']==__import__('hashlib').sha256(t.encode()).hexdigest())
 # 172
 h=pg('pitseeriad');nav=h.split('class="st19-nav"')[1].split('</nav>')[0];top,fold=nav.split('<details class="ha48"')
-check('172: four first, the rest in one fold, nothing lost',re.findall('data-st19="(\\w+)"',top)==['koogile','kontaktid','juhatajad','lisa'] and re.findall('data-st19="(\\w+)"',fold.split('</details>')[0])==['sms','seadmed','lulitid','kiri','google','andmed'] and '?v=video' in fold.split('</details>')[0] and 'abi.php' in fold.split('</details>')[1],re.findall('data-st19="(\\w+)"',nav))
+check('172: four first, the rest in one fold, nothing lost',re.findall('data-st19="(\\w+)"',top)==['koogile','kontaktid','juhatajad','lisa'] and re.findall('data-st19="(\\w+)"',fold.split('</details>')[0])==['sms','seadmed','lulitid','kiri','google','andmed'] and '?v=video' not in nav and 'abi.php' in fold.split('</details>')[1],re.findall('data-st19="(\\w+)"',nav))
 check('172: closed by default, open when its section is asked for',fold[:1]=='>' and '<details class="ha48" open' in pg('pitseeriad&sec=kiri'))
 # 173
 no=[v for v in['punktid','aruanne','tooted','tainas','koht&id=47','tervis','hinnad','kalender','koduleht','kohad','kampaaniad&osa=tulemused','kampaaniad&osa=omahind'] if 'data-pr48' not in pg(v)]

@@ -1725,7 +1725,7 @@ await test('v19.67: Robinsoni OS menu of five — sub-tabs 44 px, one row on the
  const p=await browser.newPage({viewport:{width:360,height:740}});await p.goto(BASE+'assets/os-org-v19670.css');
  const ico='<svg viewBox="0 0 24 24"></svg>';
  await p.setContent('<meta charset="utf-8"><body class="os93 hd59 org67 v-kohad"><header class="band"><div class="in"><nav class="tabs tabs67">'
-  +['punktid|Täna','aruanne|Aruanne','tooted|Menüü','kohad|Pitseeriad','pitseeriad|Seaded'].map(x=>{const [k,l]=x.split('|');return '<a class="t67 t67-'+k+'"'+(k==='kohad'?' aria-current="page"':'')+'>'+ico+'<span>'+l+'</span></a>'}).join('')
+  +['punktid|Täna','aruanne|Aruanne','tooted|Menüü','kampaaniad|Reklaam','kohad|Pitseeriad'].map(x=>{const [k,l]=x.split('|');return '<a class="t67 t67-'+k+'"'+(k==='kohad'?' aria-current="page"':'')+'>'+ico+'<span>'+l+'</span></a>'}).join('')
   +'</nav></div></header><main class="in"><nav class="sub67" data-five95>'+['Tooted','Retseptid','Kampaaniad','Hinnad'].map((x,i)=>'<a'+(i?'':' aria-current="page"')+'>'+ico+'<span>'+x+'</span></a>').join('')+'</nav>'
   +'<div class="k93grid r21"><details class="k93 k70 ok"><summary><h2>Kolde Selver</h2><ul class="hl67"><li class="ok"><i></i>Tahvel</li><li class="off"><i></i>Printer</li><li class="warn"><i></i>Sait</li></ul><span class="site70"><b class="lahti70">Lahti</b></span><span class="chev81"></span></summary></details></div></main>');
  await p.addStyleTag({url:BASE+'assets/os-base-a-v19650.css'});await p.addStyleTag({url:BASE+'assets/os-base-b-v19650.css'});

@@ -106,7 +106,7 @@ css=open(WEB+'/assets/os-menu-v19450.css').read()
 pap=re.findall(r'\.mn450-pappa[^{]*\{([^}]*)\}',css)
 check('Pappa CSS has no green',pap and not any(g in ''.join(pap).lower() for g in ['#1f7a4f','#0f3d2a','#082619']),pap)
 cssx=re.sub(r'/\*.*?\*/','',css,flags=re.S);check('no animation in CSS','animation' not in cssx and 'transition' not in cssx)
-c,h,_=req(o,'os/?v=frantsiis');check('Frantsiis: «Menüü» tile, 2 pitsat fotoga','href="?v=menuu"' in h and '2 pitsat fotoga' in h)
+c,h,_=req(o,'os/?v=frantsiis');check('v20.60: Menüükaart is in Menüü → Retseptid, not a second time in Frantsiis','href="?v=menuu"' not in h and 'href="?v=menuu' in req(o,'os/?v=retseptid')[1])
 c,h,_=req(o,'os/?v=retseptid');check('Retseptid: «Menüü» link','class="bb99-print mn450-go" href="?v=menuu"' in h)
 
 # 6 Juhataja (Kose = Pappa): reads only, his brand only

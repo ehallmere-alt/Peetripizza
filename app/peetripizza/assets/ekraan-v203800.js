@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 var B=document.body,stage=document.getElementById('lava'),eel=B.getAttribute('data-eel'),code=B.getAttribute('data-c');
-var F=null,off=0,cur=null,at=-1,timer=0,run=0,bump=0,born=Date.now(),okAt=0;
+var F=null,off=0,cur=null,at=-1,timer=0,run=0,bump=0,born=Date.now(),okAt=0,W=null;
 function size(){var w=window.innerWidth||1,h=window.innerHeight||1,t=h>w;document.documentElement.style.fontSize=(t?Math.min(w/108,h/192):Math.min(w/192,h/108))+'px';B.className=B.className.replace(/ ?pysti/,'')+(t?' pysti':'');}
 window.addEventListener('resize',size);size();
 function keep(v){try{if(v===null){localStorage.removeItem('ppEkraan');localStorage.removeItem('ppEkraanKava');}else if(v)localStorage.setItem('ppEkraan',v);return localStorage.getItem('ppEkraan')||'';}catch(e){return '';}}
@@ -54,12 +54,18 @@ function show(el,src){
   cur={el:el,src:src};el.offsetWidth;el.className+=' on';
   setTimeout(function(){for(var k=0;k<gone.length;k++){var v=gone[k].querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();}if(gone[k].parentNode)gone[k].parentNode.removeChild(gone[k]);}},900);
 }
+/* v20.58 (223): the Ooteaeg of the kitchen next to the heading. Never kept in the saved kava: without the internet for 3 minutes it goes away. */
+function ooteaeg(){
+  var H=stage.querySelectorAll('.leht header'),i,m,t=W!==null&&Date.now()-okAt<180000?'Praegu umbes '+W+' min':'';
+  for(i=0;i<H.length;i++){m=H[i].querySelector('em');if(!t){if(m)H[i].removeChild(m);continue;}if(!m){m=document.createElement('em');H[i].appendChild(m);}if(m.textContent!==t)m.textContent=t;}
+}
+setInterval(ooteaeg,20000);
 function drop(el){if(el.parentNode)el.parentNode.removeChild(el);}
 function skip(el,me){if(me!==run)return;drop(el);clearTimeout(timer);timer=setTimeout(next,F.y?rest(1):F.l.length>1?300:20000);}
 function open(s,me){
   if(s.v)return video(s,me);if(s.r)return advert(s,me);
   var el=layer(s.u?'pilt':'leht'),left=1,done=false;
-  if(s.u){var im=new Image();im.src=s.u;el.appendChild(im);}else el.innerHTML=s.h;
+  if(s.u){var im=new Image();im.src=s.u;el.appendChild(im);}else{el.innerHTML=s.h;ooteaeg();}
   function go(){if(done)return;done=true;if(me!==run){drop(el);return;}show(el,s);timer=setTimeout(next,rest(s.s));}
   function one(){if(--left<1)go();}
   var P=el.querySelectorAll('img');
@@ -103,12 +109,12 @@ function store(){
 function saved(){try{var o=JSON.parse(localStorage.getItem('ppEkraanKava')||'null');if(o&&o.c===code&&o.f&&o.f.l){off=o.off;F=o.f;B.className=B.className.replace(/peetri|pappa/,F.br);next();}}catch(e){}}
 function poll(){
   ask('tv.php?j=1&c='+code+(eel?'&eel='+eel+'&id='+B.getAttribute('data-id'):'&w='+window.innerWidth+'&h='+window.innerHeight),false,function(j,st){
-    if(j&&j.l){okAt=Date.now();off=j.now*1000-okAt;
+    if(j&&j.l){okAt=Date.now();off=j.now*1000-okAt;W=typeof j.o==='number'?j.o:null;delete j.o;
       if(!F||F.v!==j.v){var was=F;F=j;at=-1;B.className=B.className.replace(/peetri|pappa/,j.br);store();if(!was||cur&&cur.src==='logo')next();}
       if(!eel&&okAt-born>72e6&&new Date(okAt+off).getUTCHours()===4){location.reload();return;}
     }else if(st===404&&j&&j.err==='kood'&&!eel){keep(null);location.replace('tv.php');return;}
     else if(!F&&!eel)saved();
-    setTimeout(poll,F&&okAt?60000:15000);
+    ooteaeg();setTimeout(poll,F&&okAt?60000:15000);
   });
 }
 function wake(){try{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen')['catch'](function(){});}catch(e){}}

@@ -3,10 +3,41 @@
 ## 20.61.0 — 2026-12-26 («Трудная ситуация» и меню крупным шрифтом)
 Owner 26.12 picked 238 and 246 of «36 идей, пункты 223–258». The main screen of the kitchen is not changed; nothing is sent to the sites.
 - 238 «Raske olukord» (`raske.php`): five short cards (order mixed up, a guest waits, a pizza fell, no courier, allergy) in Estonian, Russian and English, one A4 page, Peetri and Pappa. Needs the kitchen login; the owner reads and prints the drafts in Robinsoni OS.
-- «Правила утверждаешь ты»: the texts in the code are drafts. The owner reads, corrects and confirms every card in Robinsoni OS → Seaded → Raske olukord; there is no «confirm all». What we do not know (free of charge? what to offer? after how many minutes?) is asked there, not made up.
+- «Правила утверждаешь ты»: the texts in the code are drafts. The owner reads, corrects and confirms every card in Robinsoni OS → Seaded → Raske olukord (also in «Kõik lehed»); there is no «confirm all». What we do not know (free of charge? what to offer? after how many minutes?) is asked there, not made up.
 - The row ☰ → Raske olukord appears only when at least one card is confirmed.
 - 246 Trükised → Suur menüü A3: pizzas and prices only, the biggest letters that hold the menu, one sheet or two; QR to the whole menu. Also in «Fail trükikojale», «Tellimus trükikojale» and «Vanad hinnad».
 - New: `raske.php`, `auth/os-raske-v206100.php`, `auth/os-suurmenuu-v206100.php`, `assets/raske-v206100.css/.js`, `assets/raske-leht-v206100.js`, `assets/os-raske-v206100.css`, `assets/os-suurmenuu-v206100.css`. Data: `os-raske-v206100.json`. Test: `tests/api/v206100.py`.
+
+## 20.60.0 — 2026-12-26 (Robinsoni OS: порядок в меню, тексты не вылезают)
+Owner 26.12 «проверим всё, чтобы ничего не вылезало, повторов чтобы не было, надо подумать как организовать меню» and «Haldus keskus уберем в настройки». Nothing is deleted, every old address keeps working, nothing is sent to the sites.
+- Five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad. Kampaaniad with its seven inner tabs became the tab Reklaam (Kampaaniad, Postitused, Trükised, Ekraanid, Küsimused), Omahind went to Menüü, Tulemused to a line in Kampaaniad, Frantsiis to Pitseeriad.
+- Seaded opens from the icon in the header; Lukusta is its last line. A Juhataja keeps the lock in the header and has the same five tabs.
+- «Kõik lehed» (`?v=veel`, from Seaded and from «?»): every page by its tab. One map for tabs, sub-tabs and this list: `pp206000_map()`.
+- No repeats: Retseptid and Menüükaart are only in Menüü, the video only in Reklaam; Frantsiis tiles stand in four groups.
+- Texts: a long pizza or pizzeria name takes a second line instead of «…», headings of «Veel aruandeid» no longer run into the number beside them, wide tables scroll inside their card, long page names fit the header at 360 px.
+- Kitchen: Halduskeskus moved from ☰ to Seaded; the row in ☰ is hidden, not removed.
+- New: `auth/os-menuu-v206000.php`, `assets/os-menuu-v206000.css`. Test: `tests/api/v206000.py`.
+## 20.59.0 — 2026-12-26 (франшиза: карточка партнёра)
+Owner 26.12 picked 253 of «36 идей, пункты 223–258». Only Robinsoni OS → Frantsiis → Frantsiisivõtjad, owner only; kitchen code is not changed, nothing is sent.
+- One franchisee on one screen: his pizzerias with contract, fee, exam and lessons, his invoices as PDF, his workers. «Ootab sind» on top lists only what is open: a missing or ending contract, last month without an invoice, nobody passed the exam, lessons nobody passed, a pizzeria that got a new owner.
+- «OS leidis ise»: buyers on invoices (one register code = one franchisee) and opened pizzerias of Partneri teekond are added with one tap. A pizzeria has one franchisee.
+- Contracts, invoices, exam and lessons are read from their own pages, nothing is copied. Invoices belong to a company by its register code, so those of a former owner stay out. OS does not know whether an invoice is paid and does not say it.
+- New: `auth/os-votjad-v205900.php`, `assets/os-votjad-v205900.css`. Data: `os-votjad-v205900.json`. Test: `tests/api/v205900.py`.
+
+## 20.58.0 — 2026-12-26 («Сколько ждать», «Открыто до скольки», «Отправить меню другу»)
+Owner 26.12 picked 223, 226 and 227. Kitchen code is not changed; nothing is sent to the Peetri site.
+- Menu behind the QR (`m.php`): a strip on top with «Praegu umbes 20 min» and «Lahti kuni 21:00» (or «Kinni, avame …»), in Estonian, Russian and English.
+- Hall screens (`tv.php`): «Praegu umbes 20 min» next to the heading of the menu. The minutes come with every poll and do not restart the programme; without the internet for three minutes they go away. No order numbers.
+- The minutes are the Ooteaeg the kitchen has set (else those of the site), shown only while `pp202900_state()` says the pizzeria is really open. KINNI on the site or unknown hours: nothing is said.
+- Hours of the holidays entered in Trükised → Lahtiolekuajad now act in the menu too. A holiday without them: «Täna on püha, kellaajad võivad erineda.»
+- Button «Saada menüü sõbrale» under the menu: share sheet of the phone, else the link is copied. A shared link is not counted as an opening of the table code.
+- New: `auth/os-praegu-v205800.php`, `assets/lauamenuu-v205800.js`. Test: `tests/api/v205800.py`.
+
+## 20.57.0 — 2026-12-26 (Robinsoni OS: любые даты, прошлый праздник)
+Owner 26.12 picked 247 and 248 of «36 идей, пункты 223–258». Only Robinsoni OS; the kitchen is not changed, nothing is written to the sites, nothing new is stored.
+- 247 Aruanne and Tooted → «Vali kuupäevad»: any days from–to, compared with as many days before, the same dates a year before or days of one's own choice. Panel «Võrdlus»: money, orders, pizzas and the average order side by side. A different number of days: an average day instead of totals, and no ▲▼ of totals anywhere on the page. A period that ends today is compared up to the same hour. Days without data are said in words.
+- 248 Pitseeriad → «Pühad»: under every holiday of the next 14 days how the same holiday went last time: orders, against a usual day, money, hours, pizzas, dough counted from the pizzas, by pizzeria. No data of that holiday: the last holiday we do have.
+- New: `auth/os-kuupaevad-v205700.php`, `assets/os-kuupaevad-v205700.css`. Test: `tests/api/v205700.py`.
 
 ## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
 Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.

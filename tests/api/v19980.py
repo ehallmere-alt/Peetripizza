@@ -58,7 +58,7 @@ json.dump({'ok':int(time.time())-900},open(PD+'/os-feed/47.json','w'))
 c,h=page('?v=koht&id=47');check('old server data does not count as working','andmed kodulehelt' not in h)
 json.dump({'days':{}},open(PD+'/analytics-days-47.json','w'))
 c,h=page('?v=koht&id=47');check('no money yet: no empty chart',c==200 and not bad(h) and 'class="wk98"' not in h)
-for q,to in [('?v=koht&id=47','?v=punktid'),('?v=koht&id=999','?v=punktid'),('?v=kuu','?v=aruanne'),('?v=fr&s=lepingud','?v=frantsiis'),('?v=esitlus','?v=frantsiis'),('?v=arved','?v=frantsiis'),('?v=muuk&id=47','?v=kohad#s7047'),('?v=uus','?v=kohad'),('?v=video','?v=pitseeriad'),('?v=pitseeriad','?v=pitseeriad'),('?v=kaebused&seaded=1','?v=kaebused'),('?v=brand','?v=frantsiis')]:
+for q,to in [('?v=koht&id=47','?v=punktid'),('?v=koht&id=999','?v=punktid'),('?v=kuu','?v=aruanne'),('?v=fr&s=lepingud','?v=frantsiis'),('?v=esitlus','?v=frantsiis'),('?v=arved','?v=frantsiis'),('?v=muuk&id=47','?v=kohad#s7047'),('?v=uus','?v=kohad'),('?v=video','?v=kampaaniad&amp;osa=reklaam'),('?v=pitseeriad','?v=pitseeriad'),('?v=kaebused&seaded=1','?v=kaebused'),('?v=brand','?v=frantsiis')]:
     c,h=page(q);check('back button: '+q,c==200 and not bad(h) and re.search(r'<a class="bk98[^"]*" href="'+re.escape(to)+'"',h) and not re.search(r'>\s*(←|‹) (Täna|Aruanne|Frantsiis|Pitseeriad|Seaded|Kaebused)',h),re.findall(r'<a class="bk98.*?</a>',h)[:2])
 # 19.99: the same button on the kitchen's side pages (abi and juhend open without a login)
 for f,label in [('abi.php','Tellimused'),('juhend.php','Tagasi')]:

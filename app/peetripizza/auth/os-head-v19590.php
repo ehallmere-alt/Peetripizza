@@ -10,9 +10,9 @@ declare(strict_types=1);
 /** Page name shown in the header. */
 function pp19590_title(string $view): string {
     static $t=['punktid'=>'Täna','koht'=>'Pitseeria','aruanne'=>'Aruanne','kuu'=>'Kuu aruanne','aasta'=>'Aasta','tooted'=>'Tooted','muuk'=>'Mida müüme','koduleht'=>'Koduleht',
-        'tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded','video'=>'Seaded','frantsiis'=>'Frantsiis','fr'=>'Frantsiis',
+        'tainas'=>'Tainas','kohad'=>'Pitseeriad','pitseeriad'=>'Seaded','video'=>'Video','frantsiis'=>'Frantsiis','fr'=>'Frantsiis',
         'brand'=>'Bränd','retseptid'=>'Retseptid','retsept'=>'Retsept','menuu'=>'Menüükaart','toode'=>'Toode','hinnad'=>'Hinnad','tervis'=>'Tervis','esitlus'=>'Esitlus',
-        'kaebused'=>'Kaebused','kaebus'=>'Kaebused','veel'=>'Veel','kampaaniad'=>'Kampaaniad','plakat'=>'Plakat','trykised'=>'Trükised','ekraanid'=>'Ekraanid','kkk'=>'Küsimused','arved'=>'Arved','ekraan'=>'Suur ekraan','kalender'=>'Kalender','paevapilt'=>'Päeva pilt','uus'=>'Uus pitseeria','grammid'=>'Grammid','allergeenid'=>'Allergeenid','ost'=>'Ostunimekiri','kontroll'=>'Kontroll','teekond'=>'Teekond','eksam'=>'Eksam','raamat'=>'Raamat','kaart'=>'Kaart','yleandmine'=>'Üleandmine','raske'=>'Raske olukord'];
+        'kaebused'=>'Kaebused','kaebus'=>'Kaebused','veel'=>'Kõik lehed','kampaaniad'=>'Kampaaniad','plakat'=>'Plakat','trykised'=>'Trükised','ekraanid'=>'Ekraanid','kkk'=>'Küsimused','arved'=>'Arved','ekraan'=>'Suur ekraan','kalender'=>'Kalender','paevapilt'=>'Päeva pilt','uus'=>'Uus pitseeria','grammid'=>'Grammid','allergeenid'=>'Allergeenid','ost'=>'Ostunimekiri','kontroll'=>'Kontroll','teekond'=>'Teekond','eksam'=>'Eksam','raamat'=>'Raamat','kaart'=>'Kaart','yleandmine'=>'Üleandmine','raske'=>'Raske olukord','votjad'=>'Frantsiisivõtjad'];
     return $t[$view]??'Robinsoni OS';
 }
 
@@ -51,7 +51,7 @@ function pp19590_data(string $view,bool $boss,int $kbOpen): ?array {
     try{
         $s=pp19590_stats(pp19590_ids(),time());
         $memo=$boss&&function_exists('pp19500_list')?count(pp19500_list()):0;
-        return ['title'=>pp19590_title($view),'state'=>pp19590_state_text($s),'good'=>$s['n']['k']+$s['n']['m']+$s['n']['q']===0,
+        return ['title'=>function_exists('pp206000_title')?pp206000_title($view):pp19590_title($view),'state'=>pp19590_state_text($s),'good'=>$s['n']['k']+$s['n']['m']+$s['n']['q']===0,
             'eur'=>pp1861_eur($s['cents'],true),'kb'=>$kbOpen,'memo'=>$memo,
             'bell'=>$kbOpen>0?'?v=kaebused':'?v=punktid#meelespea'];
     }catch(Throwable $e){return null;}
