@@ -1,0 +1,60 @@
+/* Peetri Pizza v20.47: Standardite raamat, on the screen and as an A4 PDF */
+.bk43{--a:#00713a;--y:#ffd200;max-width:900px;margin:18px auto 0;overflow:hidden;border-radius:20px;background:#fff;color:#161616;box-shadow:0 2px 14px #0f3d2a24;font-size:16px;line-height:1.5}
+.bk43.pappa43{--a:#c8102e;--y:#c8102e}
+html body.os93 .bk43 :is(ul,ol,dl,dd,p,h2,h3,h4){margin:0;padding:0}
+html body.os93 .bk43 ul{list-style:none}
+.bk43 .cv43{display:grid;justify-items:center;gap:10px;padding:64px 24px;background:var(--y);text-align:center}
+.bk43.pappa43 .cv43{color:#fff}
+.bk43 .cv43 img{width:200px;height:auto;margin-bottom:16px}
+html body.os93 .bk43 .cv43 h2{font-size:clamp(34px,7vw,60px);line-height:1.05;font-weight:900;color:inherit}
+html body.os93 .bk43 .cv43 p{font-size:22px;font-weight:700}
+.bk43 .toc43,.bk43 .ch43{padding:32px 36px}
+html body.os93 .bk43 :is(.toc43,.ch43)>h3{margin-bottom:16px;font-size:28px;line-height:1.15;font-weight:900;color:var(--a)}
+html body.os93 .bk43 .toc43 ol{padding-left:22px}
+.bk43 .toc43 a{display:inline-flex;align-items:center;min-height:40px;color:inherit;font-size:18px;font-weight:650;text-decoration:none}
+.bk43 .ch43{border-top:1px solid #e4ebe6}
+html body.os93 .bk43 .ch43 p+p{margin-top:10px}
+html body.os93 .bk43 .li43{padding-left:22px}
+html body.os93 .bk43 ul.li43{list-style:disc}
+.bk43 .li43 li{padding:4px 0}
+.bk43 .lo43{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bk43 .lo43 li{display:grid;justify-items:center;align-content:space-between;gap:10px;padding:18px;border:1px solid #e4ebe6;border-radius:14px;text-align:center;font-size:14px}
+.bk43 .lo43 img{max-width:100%;height:110px;object-fit:contain}
+.bk43 .co43{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0!important}
+.bk43 .co43 li{display:grid;gap:2px;width:120px}
+.bk43 .co43 svg{width:120px;height:64px;border:1px solid #cfd9d2;border-radius:10px}
+.bk43 .fo43{display:block;max-width:100%;max-height:420px;margin:0 0 14px;border-radius:12px}
+html body.os93 .bk43 .sp43{margin-top:16px}
+.bk43 .sp43 div{padding:10px 0;border-top:1px solid #e4ebe6}
+.bk43 .sp43 dt{font-weight:800}
+.bk43 .ls43+.ls43{margin-top:22px}
+html body.os93 .bk43 h4{margin-bottom:6px;font-size:19px;line-height:1.25;font-weight:800}
+.bk43 .rs43b{columns:2;column-gap:16px}
+.bk43 .rc43{break-inside:avoid;margin:0 0 14px;padding:14px;border:1px solid #e4ebe6;border-radius:14px;font-size:14px;line-height:1.4}
+.bk43 .rc43 header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.bk43 .rc43 header img{flex:none;width:60px;height:60px;object-fit:contain}
+html body.os93 .bk43 .rc43 h4{margin:0;font-size:17px;overflow-wrap:anywhere}
+.bk43 .rc43 table{width:100%;border-collapse:collapse;font-size:13px}
+.bk43 .rc43 :is(th,td){padding:4px 3px;border-top:1px solid #eef2ee;text-align:right;font-variant-numeric:tabular-nums}
+.bk43 .rc43 th:first-child{text-align:left;font-weight:600}
+html body.os93 .bk43 .rc43 ol{padding-left:18px;margin-top:6px}
+html body.os93 .bk43 .no43{color:#8a5200;font-size:13px}
+@media(max-width:620px){.bk43 :is(.toc43,.ch43){padding:24px 18px}.bk43 .rs43b{columns:1}.bk43 .lo43{gap:8px}.bk43 .lo43 li{padding:10px}.bk43 .lo43 img{height:64px}}
+@media print{
+ @page{size:A4 portrait;margin:14mm}
+ @page :first{margin:0}
+ body.v-raamat{background:#fff!important}
+ body.v-raamat :is(.band,.noprint,.sub67,.tabs,.tabs88,.msg,#pp1861-tip){display:none!important}
+ html body.v-raamat main.in{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ .bk43{max-width:none;margin:0;overflow:visible;border-radius:0;box-shadow:none;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .bk43 .cv43{height:296.5mm;box-sizing:border-box;align-content:center}
+ .bk43 .cv43 img{width:70mm}
+ .bk43 :is(.toc43,.ch43){padding:0;border:0;break-inside:auto}
+ .bk43 :is(.toc43,.np43){break-before:page}
+ .bk43 .ch43:not(.np43){margin-top:10mm;break-inside:avoid}
+ .bk43 :is(h3,h4){break-after:avoid}
+ .bk43 .rs43b{columns:2}
+ .bk43 .rc43{font-size:9pt}
+ .bk43 .rc43 table{font-size:8.5pt}
+ .bk43 .ls43{break-inside:avoid}
+}
