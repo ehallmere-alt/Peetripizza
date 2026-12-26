@@ -2,7 +2,7 @@
  * 25 A tap on the name of a pizza on a card opens its recipe with the grams of the ordered size. The card itself looks the same.
  *    Only when the recipe has grams or steps in Robinsoni OS; without them a tap marks the pizza made, as before (million-v1956.js).
  *    The number, the size chip and the rest of the line keep marking the pizza made.
- * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search.
+ * 26 ☰ → Retseptid: all recipes as pictures, a tap opens one. No search. v20.62: only the pizzas on the menu of this pizzeria.
  * Loaded before million-v1956.js: both listen on window in capture, this one must be first. Reads api/retseptid-v203100.php only. */
 (function(){
  'use strict';
@@ -62,9 +62,9 @@
  }
  function draw(p){
   p.querySelectorAll('.pp203100-note,.pp203100-grid').forEach(e=>e.remove());
-  if(!data||!data.list.length){p.append(el('p','pp203100-note',data?'Retsepte veel pole. Need lisatakse Robinsoni OS-is.':'Retsepte ei saanud laadida. Proovi uuesti.'));return;}
+  if(!data||!data.list.some(r=>r.m!==0)){p.append(el('p','pp203100-note',data?'Retsepte veel pole. Need lisatakse Robinsoni OS-is.':'Retsepte ei saanud laadida. Proovi uuesti.'));return;}
   const g=el('div','pp203100-grid');
-  data.list.forEach((r,i)=>{const b=el('button');b.type='button';b.dataset.pp203100=String(i);
+  data.list.forEach((r,i)=>{if(r.m===0)return;const b=el('button');b.type='button';b.dataset.pp203100=String(i);
    if(r.p){const m=el('img');m.src=r.p;m.alt='';m.loading='lazy';m.width=m.height=120;b.append(m);}else b.append(el('i'));
    b.append(el('span','',r.n));if(!r.f)b.append(el('small','','grammid lisamata'));g.append(b);});
   p.append(g);
