@@ -10,8 +10,9 @@ declare(strict_types=1);
  */
 require_once __DIR__.'/os-trykis2-v203900.php'; // v20.39: hours, colouring, table cards
 require_once __DIR__.'/os-trykis3-v204500.php';require_once __DIR__.'/os-hinnad-v204500.php'; // v20.45: seal, door sign, old prices
+require_once __DIR__.'/os-trykis4-v204900.php'; // v20.49: top 3, thank you, recipes on the wall
 const PP203400_FILE='os-kysitlus-v203400.json';
-const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat','silt'=>'Uksesilt','pitser'=>'Pitser karbile'];
+const PP203400_OSA=['menuu'=>'Menüü A4','voldik'=>'Voldik','boonus'=>'Boonused','kleebis'=>'Kleebis karbile','laud'=>'Menüü lauale','ajad'=>'Lahtiolekuajad','varvi'=>'Raskaraamat','silt'=>'Uksesilt','pitser'=>'Pitser karbile','top3'=>'Meie top 3','aitah'=>'Aitäh!','retseptid'=>'Retseptid A3'];
 const PP203400_SLOT=30;   // answers of one pizzeria in 10 minutes and in a day: more is not customers
 const PP203400_DAY=300;
 const PP203400_FACE=[1=>'Halb',2=>'Nii ja naa',3=>'Tavaline',4=>'Hea',5=>'Väga hea'];
@@ -208,6 +209,16 @@ function pp203400_page(array $c): string {
         $sheet=pp204500_seal($id);$tip='Kleebisepaber 70 × 37 mm, 24 tükki lehel. Pane kleebis üle karbi serva, pool kaanele ja pool küljele.';
     }elseif($osa==='silt'){ // v20.45 (132)
         $o.=pp204500_sign_form($id,$g);$sheet=pp204500_sign($id,$g);$tip='Kui jätad kellaaja tühjaks, jääb lehele joon ja aja saab kirjutada markeriga. Kodulehel ja köögis ei muutu midagi.';
+    }elseif($osa==='top3'){ // v20.49 (159)
+        $P=pp203400_place_data($id,$c['nameOf'],$now);$sheet=pp204900_top_sheet($P,pp204900_top3($id,$P['br'],(array)($P['d']['pizzas']??[]),$c['now']));$ready=$sheet!=='';
+        if(!$ready)$sheet='<section class="panel wide"><p class="empty">Müüki on veel vähe. Plakat tuleb siia, kui pitseeria on töötanud vähemalt 7 päeva.</p></section>';
+        $tip='Selle pitseeria eelmise kuu kolm enim müüdud pitsat. Uus plakat on valmis iga kuu 1. päeval. Ekraanile saad sama lisada osast Ekraanid.';
+    }elseif($osa==='aitah'){ // v20.49 (162)
+        $P=pp203400_place_data($id,$c['nameOf'],$now);$a49=pp204900_thanks_args($id,$g,$c['now']);$o.=pp204900_thanks_form($id,$a49);$sheet=pp204900_thanks_sheet($id,$P,$a49,$c['now']);$ready=$sheet!=='';
+        if(!$ready)$sheet='<section class="panel wide"><p class="empty">Selle aja kohta OS-is andmeid pole. Kirjuta oma arv.</p></section>';
+        $tip='OS loeb pitsad oma andmetest ja ümardab alla. Kui tead täpset arvu ka varasema aja kohta, kirjuta see lahtrisse „Oma arv”.';
+    }elseif($osa==='retseptid'){ // v20.49 (165)
+        $P=pp203400_place_data($id,$c['nameOf'],$now);[$x49,$sheet,$tip,$ready]=pp204900_wall_page($P,$g,(bool)$c['boss'],$q,$c['now']);$o.=$x49;
     }else{
         $sheet=pp203400_labels($id);$tip='Kleebisepaber 70 × 37 mm, 24 tükki lehel. Igal pitseerial on oma kood.';
     }

@@ -6,6 +6,15 @@ Owner 26.12 picked 188 and 189 of «36 идей, пункты 187–222». Only 
 - 189 Suured ja väikesed pitsad: share of small, large and family pizzas by pizzeria, thin and thick base; yellow where large and family are under 70% of the average. Sizes are read since 20.30, a longer period says from which day.
 - New: `auth/os-kinni-v205200.php`, `assets/os-kinni-v205200.css`. Tests: `tests/api/v205200.py`, changed `v19240.py`.
 
+## 20.49.0 — 2026-12-26 (Robinsoni OS: Meie top 3, плакат «Aitäh!», рецепты на стену A3)
+Owner 26.12 picked 159, 162 and 165 of «36 идей, пункты 151–186». Kitchen code is not changed; nothing is written to the sites.
+- (159) Trükised → Meie top 3 and Ekraanid → «Meie top 3»: the three pizzas this pizzeria sold most last month, new on the 1st. A pizzeria with fewer than 14 working days last month: the last 30 days. Too little sold: a message, never pizzas of our own choice. The poster has no prices.
+- (162) Trükised → Aitäh!: how many pizzas the pizzeria baked this year, for New Year or a birthday. From 1000 on the number is rounded down («Üle 12 300»). When OS does not know the start of the year, the poster says from which day. The owner may write a number of their own.
+- (165) Trükised → Retseptid A3: the pizzas of the menu of the pizzeria with photo and grams, 24 on a sheet, thin, thick or family crust. Only pizzas with grams, or all of them with a line to write on.
+- Fix: the part «Hitid» on the screens showed the order of the menu, not the sales (`tv.php` did not load the names of products).
+- Fix: messages in place of a sheet on Trükised («menüüd ei saanud lugeda») were hidden by an old layer.
+- New: `auth/os-trykis4-v204900.php`, `assets/os-trykis4-v204900.css`, `assets/os-trykis-a3-v204900.css`. Nothing new in `private_data/`. Tests: `tests/api/v204900.py`, browser «v20.49».
+
 ## 20.48.0 — 2026-12-26 (Robinsoni OS: что берут вместе, нужен ли последний час, заряд планшета, вход нового планшета по QR, короче Seaded, печать на A4, проверка меню)
 Owner 26.12 picked 152, 154, 166, 167, 172, 173 and 175 of «36 идей, пункты 151–186». The kitchen screen looks the same; the tablet only adds its battery level to the heartbeat. Nothing is written to the sites.
 - 152 Aruanne → Veel aruandeid → Ostetakse koos: which drink and sauce go with which pizza, orders of the last 30 days, and the strongest set for a combo. No alcohol; fewer than 3 orders is not shown.

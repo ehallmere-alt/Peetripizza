@@ -1,0 +1,72 @@
+/* Peetri Pizza v20.49 — Trükised: Meie top 3 (159), Aitäh! (162), Retseptid seinale A3 (165). --m = 1 mm of the paper, as in os-trykis-v203400.css. */
+/* 159 */
+.tp49{display:flex;flex-direction:column;height:calc(var(--m)*297);background:#ffd200;color:#161616}
+.pappa34 .tp49{background:#c8102e;color:#fff}
+.tp49>header{height:calc(var(--m)*54);box-sizing:border-box}.tp49 header{display:flex;align-items:center;gap:calc(var(--m)*9);padding:calc(var(--m)*11) calc(var(--m)*12) 0}
+.tp49 header img{width:calc(var(--m)*46);height:auto}
+.pappa34 .tp49 header img{padding:calc(var(--m)*2);border-radius:calc(var(--m)*4);background:#fff}
+.pappa34 .tp49 header img{width:auto;height:calc(var(--m)*42)}
+html body .tp49 h2{font-size:calc(var(--m)*24);line-height:1;font-weight:900;white-space:nowrap;color:#00713a}
+html body .pappa34 .tp49 h2{color:#fff}
+html body .tp49 header p{margin-top:calc(var(--m)*2.5);font-size:calc(var(--m)*8);line-height:1.1;font-weight:700}
+html body .tp49 ol{flex:1;min-height:0;list-style:none;display:grid;grid-template-rows:94fr 64fr 64fr;align-items:center;margin-top:calc(var(--m)*4);padding:0 calc(var(--m)*12)}
+html body .tp49 li{position:relative;display:grid;grid-template-columns:calc(var(--m)*60) minmax(0,1fr);align-items:center;gap:calc(var(--m)*20);min-height:0;padding-left:calc(var(--m)*15)}
+html body .tp49 li:first-child{grid-template-columns:calc(var(--m)*90) minmax(0,1fr);gap:calc(var(--m)*5);padding-left:0}
+.tp49 li img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.tp49 li i{position:absolute;left:calc(var(--m)*7);top:0;display:grid;place-items:center;width:calc(var(--m)*19);height:calc(var(--m)*19);border-radius:50%;background:#00713a;color:#fff;font-size:calc(var(--m)*12);line-height:1;font-style:normal;font-weight:900}
+.tp49 li:first-child i{left:0;width:calc(var(--m)*27);height:calc(var(--m)*27);background:#d8321f;font-size:calc(var(--m)*18)}
+.pappa34 .tp49 li i,.pappa34 .tp49 li:first-child i{background:#fff;color:#c8102e}
+html body .tp49 li b{display:block;font-size:calc(var(--m)*11);line-height:1.02;font-weight:900;overflow-wrap:anywhere}
+html body .tp49 li:first-child b{font-size:calc(var(--m)*14)}
+html body .tp49 li p{margin-top:calc(var(--m)*2.5);font-size:calc(var(--m)*5.4);line-height:1.25;font-weight:500}
+.tp49 footer{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--m)*8);height:calc(var(--m)*21);padding:0 calc(var(--m)*12);background:#00713a;color:#fff}
+.pappa34 .tp49 footer{background:#8f0a20}
+html body .tp49 footer b{font-size:calc(var(--m)*7);line-height:1.1;font-weight:800}
+.pappa34 .tp49 li img,.pappa34 .ta49 .pz49{clip-path:circle(49%)}
+/* 162 */
+.ta49{position:relative;display:flex;flex-direction:column;align-items:center;height:calc(var(--m)*297);padding:calc(var(--m)*13) calc(var(--m)*10) 0;background:#ffd200;color:#161616;text-align:center;overflow:hidden}
+.pappa34 .ta49{background:#c8102e;color:#fff}
+.ta49>img:first-child{width:calc(var(--m)*48);height:auto}
+.pappa34 .ta49>img:first-child{width:auto;height:calc(var(--m)*38);padding:calc(var(--m)*2);border-radius:calc(var(--m)*4);background:#fff}
+html body .ta49 h3{margin-top:calc(var(--m)*7);font-size:calc(var(--m)*11);line-height:1.1;font-weight:800}
+html body .ta49 h2{margin-top:calc(var(--m)*5);font-size:calc(var(--m)*47);line-height:1;font-weight:900;color:#00713a}
+html body .pappa34 .ta49 h2{color:#fff}
+html body .ta49 p{margin-top:calc(var(--m)*5);font-size:calc(var(--m)*9);line-height:1.15;font-weight:700}
+html body .ta49 strong{margin-top:calc(var(--m)*6);font-size:calc(var(--m)*36);line-height:1;font-weight:900;white-space:nowrap}
+html body .ta49 strong.l49{font-size:calc(var(--m)*28)}
+html body .ta49 strong+p{margin-top:calc(var(--m)*1.5);font-size:calc(var(--m)*13);font-weight:900}
+html body .ta49 small{margin-top:calc(var(--m)*4);font-size:calc(var(--m)*6);line-height:1.1;font-weight:700}
+.ta49 .pz49{flex:none;width:calc(var(--m)*182);height:calc(var(--m)*182);margin-top:calc(var(--m)*7);object-fit:contain}
+/* 165, A3 */
+.sh34.rs49{max-width:1000px;aspect-ratio:297/420}.sh34.rs49>*{--m:calc(100cqw/297)}
+.rw49{display:flex;flex-direction:column;height:calc(var(--m)*420);padding:calc(var(--m)*9) calc(var(--m)*10) calc(var(--m)*6)}
+.rw49>header{display:flex;align-items:center;gap:calc(var(--m)*7);height:calc(var(--m)*20)}
+.rw49>header img{height:calc(var(--m)*18);width:auto}
+html body .rw49 h2{flex:1;font-size:calc(var(--m)*14);line-height:1;font-weight:900;color:var(--a)}
+html body .rw49>header p{text-align:right;font-size:calc(var(--m)*5);line-height:1.3;font-weight:700}
+.gd49{flex:1;min-height:0;display:grid;gap:calc(var(--m)*4);margin-top:calc(var(--m)*4);grid-auto-rows:minmax(0,1fr)}
+.gd49.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.gd49.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gd49.r1,.gd49.r2,.gd49.r3{grid-auto-rows:calc(var(--m)*92)}
+.gd49 section{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:calc(var(--m)*2) calc(var(--m)*2.6);border:calc(var(--m)*.35) solid #b9c6be;border-radius:calc(var(--m)*3)}
+.gd49 section header{display:flex;align-items:center;gap:calc(var(--m)*2);flex:none;height:calc(var(--m)*13)}
+.gd49 section header img{flex:none;width:calc(var(--m)*13);height:calc(var(--m)*13);border-radius:50%;object-fit:cover}
+html body .gd49 h3{min-width:0;font-size:calc(var(--m)*5.4);line-height:1.05;font-weight:900;overflow-wrap:anywhere}
+html body .sh34 .gd49 table{width:100%;min-width:0;margin-top:calc(var(--m)*1);border-collapse:collapse;border:0;background:none;box-shadow:none;table-layout:fixed;font-size:calc(var(--m)*min(5,var(--p)*.8))}
+html body.os93 .sh34 .gd49 :is(th,td){height:calc(var(--m)*var(--p))!important;padding:0!important;border:0;border-top:calc(var(--m)*.2) solid #dcdcdc;background:none;color:#161616;font-size:inherit!important;line-height:1;font-weight:600;text-align:left;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:static}
+html body.os93 .sh34 .gd49 thead th{height:calc(var(--m)*4.4)!important;border:0;color:var(--a);font-size:calc(var(--m)*3.5)!important;font-weight:900}
+html body.os93 .sh34 .gd49 :is(td,thead th+th){width:calc(var(--m)*11);text-align:right;font-weight:800}
+html body.os93 .sh34 .gd49 thead th+th{width:calc(var(--m)*11)}
+html body.os93 .sh34 .gd49 th.q49{font-size:.74em!important}
+.gd49 .y6{--p:2.4}.gd49 .y7{--p:2.8}.gd49 .y8{--p:3.2}.gd49 .y9{--p:3.6}.gd49 .y10{--p:4.0}.gd49 .y11{--p:4.4}.gd49 .y12{--p:4.8}.gd49 .y13{--p:5.2}.gd49 .y14{--p:5.6}.gd49 .y15{--p:6.0}.gd49 .y16{--p:6.4}.gd49 .y17{--p:6.8}.gd49 .y18{--p:7.2}
+.gd49 u{display:block;width:calc(var(--m)*9);height:calc(var(--m)*var(--p)*.72);margin-left:auto;border-bottom:calc(var(--m)*.35) solid #161616;text-decoration:none}
+html body .gd49 section p{margin-top:auto;padding-top:calc(var(--m)*.8);font-size:calc(var(--m)*3.3);line-height:1.1;font-weight:700;color:#444}
+html body .rw49>footer{margin-top:calc(var(--m)*4);font-size:calc(var(--m)*4);line-height:1;color:#444}
+@media print{
+ .sh34.rs49{width:297mm;height:419.6mm;max-width:none;aspect-ratio:auto}
+}
+/* over the edge of the paper, only in the file for a print shop */
+.tk43 .tp49{box-shadow:0 0 0 var(--b) #ffd200}.tk43 .pappa34 .tp49{box-shadow:0 0 0 var(--b) #c8102e}
+.tk43 .tp49 footer{box-shadow:0 0 0 var(--b) #00713a;clip-path:inset(0 calc(var(--b)*-1) calc(var(--b)*-1))}.tk43 .pappa34 .tp49 footer{box-shadow:0 0 0 var(--b) #8f0a20}
+.tk43 .ta49{overflow:visible;box-shadow:0 0 0 var(--b) #ffd200}.tk43 .pappa34 .ta49{box-shadow:0 0 0 var(--b) #c8102e}
+/* a message in place of a sheet: an old layer hides panels that hold only such a line */
+html body.os93.v-trykised main .pv34>.panel.wide{display:block;width:100%}
