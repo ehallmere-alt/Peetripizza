@@ -98,7 +98,7 @@ secs=re.findall(r'<section class="panel wide[^"]*st19-sec[^"]*" id="([a-z]+)">',
 check('Seaded has its sections (19.29: SMS kliendile always; 19.71: Andmed; 19.96: kiri, google), none open by default',secs==['koogile','kontaktid','juhatajad','lisa','sms','seadmed','kiri','google','andmed'] and not re.search(r'st19-sec[^"]* on"',html) and 'data-open=""' in html,secs)
 check('old anchors still there (redirects use them)',all('id="'+x+'"' in html for x in ['koogile','kontaktid','juhatajad','lisa','seadmed']),'anchors')
 nav=html.split('<nav class="st19-nav"')[1].split('</nav>')[0] if '<nav class="st19-nav"' in html else ''
-check('menu: a line with an icon for every section + Kui midagi ei tööta, Kõik lehed, Lukusta (v20.60)',nav.count('data-st19=')==10 and nav.count('<svg class="i19"')==14 and 'data-st19="lulitid"' in nav and 'href="?v=video"' not in nav and 'href="?v=veel"' in nav and 'href="../abi.php"' in nav,nav[:300])
+check('menu: a line with an icon for every section + Raske olukord (20.61), Kui midagi ei tööta, Kõik lehed, Lukusta (v20.60)',nav.count('data-st19=')==10 and nav.count('<svg class="i19"')==15 and 'href="?v=raske"' in nav and 'data-st19="lulitid"' in nav and 'href="?v=video"' not in nav and 'href="?v=veel"' in nav and 'href="../abi.php"' in nav,nav[:300])
 c,html,_=req(o,'os/?v=pitseeriad&ok=contacts')
 check('after saving contacts Kontaktid is open','data-open="kontaktid"' in html and 'st19-sec on" id="kontaktid"' in html and 'st19-sec on" id="lisa"' not in html,'open')
 c,html,_=req(o,'os/?v=pitseeriad&ok=forgot')
