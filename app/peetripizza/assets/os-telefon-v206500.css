@@ -1,0 +1,61 @@
+/* v20.65 — Robinsoni OS on the phone: save at hand (265), tables as cards (266), drafts (267), «Salvestatud» (269), text size (270) */
+html body.os93 .sv65{position:fixed;left:0;right:0;bottom:var(--f65,0px);z-index:29;padding:10px 16px;background:#fff;border-top:1px solid #d5dfd8;box-shadow:0 -6px 18px rgba(8,38,25,.1)}
+html body.os93 .sv65[hidden]{display:none}
+html body.os93 .sv65 button{display:block;width:100%;max-width:560px;min-height:50px;margin:0 auto;padding:0 18px;border:0;border-radius:13px;background:#0f5b3a;color:#fff;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer}
+
+html body.os93 .nt65{position:fixed;left:50%;bottom:calc(var(--n65,92px) + env(safe-area-inset-bottom,0px));z-index:70;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:min(560px,calc(100vw - 24px));padding:6px 6px 6px 16px;border-radius:14px;background:#123d2a;color:#fff;font-size:15.5px;font-weight:650;line-height:1.35;box-shadow:0 10px 30px rgba(8,38,25,.35)}
+html body.os93 .nt65::before{content:"✓";flex:none;font-weight:800}
+html body.os93 .nt65.bad{background:#8f2318}
+html body.os93 .nt65.bad::before{content:"!"}
+html body.os93 .nt65 span{min-width:0;padding:6px 0;overflow-wrap:anywhere}
+html body.os93 .nt65 time{flex:none;font-weight:500;font-variant-numeric:tabular-nums;opacity:.9}
+html body.os93 .nt65 button{flex:none;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+
+html body.os93 .dr65{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:12px;background:#fff6e2;color:#4a3300;font-size:14.5px;line-height:1.4;grid-column:1/-1}
+html body.os93 .dr65 span{flex:1 1 180px;min-width:0}
+html body.os93 .dr65 button{min-height:44px;width:auto;margin:0;padding:0 16px;border:1px solid #d9b25a;border-radius:11px;background:#fff;color:#4a3300;font:inherit;font-weight:700;cursor:pointer}
+html body.os93 .dr65 button.x65{border-color:transparent;background:none}
+
+@media(max-width:760px){
+html body.os93 .tw65{overflow:visible!important}
+html body.os93 table.tc65,html body.os93 table.tc65 :is(tbody,tr){display:block!important;width:100%!important;min-width:0!important}
+html body.os93 table.tc65 thead{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+html body.os93 table.tc65 tbody tr{margin:0 0 10px!important;padding:6px 12px!important;border:1px solid #dfe8e2!important;border-radius:12px;background:#fff}
+html body.os93 table.tc65 tbody :is(td,th){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);width:auto!important;min-width:0!important;max-width:none!important;align-items:baseline;gap:0 14px;padding:7px 0!important;border:0!important;border-top:1px solid #eef2ee!important;text-align:right!important;white-space:normal!important;background:none!important;position:static!important}
+html body.os93 table.tc65 tbody tr>:first-child{display:flex!important;align-items:center;gap:8px;border-top:0!important;text-align:left!important;font-weight:700}
+html body.os93.os93 table.tc65 tbody tr>:first-child>*{position:static;margin:0}
+html body.os93 table.tc65 tbody [data-h65]>*{grid-column:2}
+html body.os93 table.tc65 tbody [data-h65]::before{content:attr(data-h65);grid-column:1;grid-row:1/span 6;color:#56655c;font-size:13.5px;font-weight:500;text-align:left}
+html body.os93 table.tc65 tbody [data-h65=""]::before{content:""}
+html body.os93.pp1861-owner .heat{overflow:visible;gap:2px}
+html body.os93.pp1861-owner .heat .hr{min-width:0;gap:2px}
+}
+
+html body.os93 .tx65 p{margin:0 0 12px;color:#56655c;font-size:14.5px}
+html body.os93 .tx65 nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body.os93 .tx65 a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:84px;padding:10px 4px;border:1px solid #cfdad3;border-radius:14px;background:#fff;color:#13261c;text-align:center;text-decoration:none;font-size:14px;line-height:1.25}
+html body.os93 .tx65 a[aria-current]{border-color:#0f5b3a;background:#e6f4ec;font-weight:700}
+html body.os93 .tx65 .s0 b{font-size:18px}html body.os93 .tx65 .s1 b{font-size:23px}html body.os93 .tx65 .s2 b{font-size:29px}
+@media screen{html body.os93.tx1 main{zoom:1.1}html body.os93.tx2 main{zoom:1.2}}
+/* wide things that do not fit when the text is bigger */
+@media(max-width:760px){
+html body.os93.org67.v-retsept main .rc251-card table{table-layout:fixed;width:100%}
+html body.os93.org67.v-retsept main .rc251-card table :is(th,td){padding-left:4px;padding-right:4px;overflow-wrap:anywhere}
+html body.os93:is(.tx1,.tx2) .sws800{flex-wrap:wrap}
+html body.os93:is(.tx1,.tx2) .sw800{flex:1 1 120px;min-width:0}
+html body.os93:is(.tx1,.tx2) .ppz41g{grid-template-columns:minmax(0,1fr)}
+html body.os93:is(.tx1,.tx2) .daystable .report.hrs81 tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body.os93.org67:is(.tx1,.tx2) .brandsplit{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+html body.os93.org67.os93.os93:is(.tx1,.tx2) main .seg90.seg87{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body.os93.org67:is(.tx1,.tx2) .sum830{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+html body.os93.org67:is(.tx1,.tx2) details.k93>summary{grid-template-columns:minmax(0,1fr) auto!important}
+html body.os93.org67:is(.tx1,.tx2) details.k93>summary>h2{grid-column:1;grid-row:1}
+html body.os93.org67:is(.tx1,.tx2) details.k93>summary>.site70{grid-column:1;grid-row:2;justify-self:start!important;margin:4px 0 0 38px!important;display:flex!important;flex-wrap:wrap;flex-direction:row!important;align-items:center!important;justify-content:flex-start;gap:4px 10px;text-align:left}
+html body.os93.org67:is(.tx1,.tx2) details.k93>summary>.chev81{grid-column:2;grid-row:1/span 2;align-self:center}
+html body.os93.org67.tx2 .sv11 li{grid-template-columns:minmax(0,1fr) 78px 40px}
+html body.os93.org67.tx2 :is(.sv11,.pt87) .n,html body.os93.org67.tx2 .pt87 li b{hyphens:auto}
+html body.os93.org67.tx2 .st52{grid-template-columns:minmax(0,1fr)!important}
+html body.os93:is(.tx1,.tx2) #mx53{grid-template-columns:minmax(0,1fr)}
+html body.os93.v-kuu:is(.tx1,.tx2) main{zoom:1}
+html body.os93:is(.tx1,.tx2) .mon320w{overflow:hidden}
+}
