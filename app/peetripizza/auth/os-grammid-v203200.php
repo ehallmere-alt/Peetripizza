@@ -52,7 +52,7 @@ function pp203200_g_post(array $p): int {
 function pp203200_g_page(array $all,string $b,string $csrf,string $ok,array $sold): string {
     $e='pp203000_e';$x=$b==='lisandid';$list=$x?[]:pp20500_sort(pp19251_for_brands($all,[$b]),$b);
     $o='<p class="st19-backlink">'.pp19980_back('?v=retseptid'.($x?'':'&b='.$b),'Retseptid').'</p>'.pp203200_nav('grammid',$all,$b);
-    if(!$x&&!$list)return $o.'<section class="panel wide"><p class="empty">Retsepte veel pole.</p></section>';
+    if(!$x&&!$list)return $o.'<section class="panel wide"><p class="none40">Selle brändi retsepte veel pole. Lisa pitsa lehel Retseptid.</p></section>';
     $left=$x?0:pp203200_g_left($list);
     $o.='<section class="panel wide gr32"><header><h2>'.pp1895_ico('table').($x?'Lisandite grammid':'Grammid').'</h2></header>'.($x?'':'<p class="kes32">'.($left?$left.' / '.count($list).' pitsat täitmata':'Kõik täidetud').'</p>');
     if($ok!=='')$o.=$ok==='-1'?'<div class="msg bad" role="alert">Ei salvestunud. Proovi uuesti.</div>':'<div class="msg ok" role="status">'.($ok==='0'?'Midagi polnud muuta.':'Salvestatud: '.(int)$ok.' lahtrit.').'</div>';
