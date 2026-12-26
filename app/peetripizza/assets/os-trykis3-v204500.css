@@ -1,0 +1,66 @@
+/* Peetri Pizza v20.45 — Trükised: groups of prints, old prices (125), door sign (132), seal (128), extra edge for a print shop (127).
+   Sizes on a sheet: --m = 1 mm of the paper, as in os-trykis-v203400.css. */
+html body.os93 .gr43{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:12px}
+html body.os93 .gr43>div>b{display:block;font-size:14px;font-weight:700;color:#56655c}
+html body.os93 .gr43 .seg34{margin-top:4px}
+html body.os93 .tr34 .btn30{margin-right:10px}
+html body.os93 .tr34 .tk43b{min-height:48px;margin-top:8px}
+/* old prices */
+html body.os93 .vh43 .l43{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
+html body.os93 .vh43 .l43>li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px;border:1px solid #dbe5de;border-radius:14px}
+html body.os93 .vh43 .h43{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+html body.os93 .vh43 .h43 b{min-width:0;font-size:16px;overflow-wrap:anywhere}
+html body.os93 .vh43 em{flex:none;padding:3px 9px;border-radius:7px;font-size:13px;font-style:normal;font-weight:700}
+html body.os93 .vh43 .w43{background:#fff0bf;color:#6b4d00}html body.os93 .vh43 .k43{background:#d8f0e2;color:#14603c}
+html body.os93 .vh43 li b{white-space:nowrap}html body.os93 .vh43 .h43 b{white-space:normal}
+html body.os93 .vh43>details>summary{margin:0;font-size:18px;color:#13241b}html body.os93 .vh43>details{margin:0}
+html body.os93 .vh43 small{color:#56655c;font-size:14px}
+html body.os93 .vh43 .l43 ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}
+html body.os93 .vh43 .a43{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+html body.os93 .vh43 .a43 form{margin:0}
+html body.os93 .vh43 .a43 .btn30{display:inline-flex;align-items:center;min-height:46px;box-sizing:border-box;margin:0;text-decoration:none}
+html body.os93 .vh43 .sec34{min-height:46px;padding:0 14px;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#17643f;font:inherit;font-weight:700}
+html body.os93 .vh43 details{margin-top:12px}html body.os93 .vh43 summary{display:flex;align-items:center;gap:8px;min-height:46px;color:#17643f;font-weight:700;cursor:pointer}
+/* the form of the sign */
+html body.os93 .tr34 .sf43 label{flex:1 1 170px;max-width:260px}
+html body.os93 .tr34 .sf43 label[hidden]{display:none}
+html body.os93 .tr34 .sf43 input{width:100%;min-height:46px;padding:0 12px;box-sizing:border-box;border:1px solid #cfd9d2;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#13241b}
+/* 132 sign for the door, A4 on its side */
+.sh34.si43{max-width:1000px;aspect-ratio:297/210}.sh34.si43>*{--m:calc(100cqw/297)}
+.sg43{display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(var(--m)*210);padding:calc(var(--m)*10) calc(var(--m)*12);background:#00713a;color:#fff;text-align:center}
+.pappa34 .sg43{background:#c8102e}
+.sg43 img{height:calc(var(--m)*24);width:auto;padding:calc(var(--m)*3) calc(var(--m)*5);border-radius:calc(var(--m)*4);background:#fff}
+html body .sg43 h2{margin-top:calc(var(--m)*9);font-size:calc(var(--m)*31);line-height:1;font-weight:900;color:#ffd200;white-space:nowrap}
+html body .pappa34 .sg43 h2{color:#fff}
+html body .sg43 p{margin-top:calc(var(--m)*6);font-size:calc(var(--m)*11);line-height:1.15;font-weight:700}
+html body .sg43 strong{display:block;margin-top:calc(var(--m)*9);font-size:calc(var(--m)*48);line-height:1;font-weight:900}
+html body .sg43 .av43{font-size:calc(var(--m)*30)}
+html body .sg43 .av43 small{display:block;margin-bottom:calc(var(--m)*4);font-size:calc(var(--m)*8.5);font-weight:700}
+.sg43 .ln43{display:block;width:calc(var(--m)*120);height:calc(var(--m)*34);border-radius:calc(var(--m)*3);background:#fff}
+/* 128 the seal: a colour field inside the label, so a printer that is a little off does not show */
+.ps43{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center}
+.pt43{height:calc(var(--m)*37);padding:calc(var(--m)*2.5)}
+.pt43>div{display:grid;grid-template-columns:calc(var(--m)*16) minmax(0,1fr);align-items:center;gap:calc(var(--m)*2.5);height:100%;padding:0 calc(var(--m)*2.5);border-radius:calc(var(--m)*2.5);background:#ffd200;color:#00593a}
+.pappa34 .pt43>div{background:#c8102e;color:#fff}
+.pt43 img{width:100%;height:auto}
+html body .pt43 b{display:block;font-size:calc(var(--m)*6.1);line-height:1;font-weight:900}
+html body .pt43 span{display:block;margin-top:calc(var(--m)*1.6);font-size:calc(var(--m)*2.7);line-height:1.2;font-weight:700}
+.pt43 i{font-style:normal;white-space:nowrap}
+html body .pt43 small{display:block;margin-top:calc(var(--m)*1.8);padding-top:calc(var(--m)*1.5);border-top:calc(var(--m)*.25) dashed currentColor;font-size:calc(var(--m)*2.7);line-height:1.15;font-weight:700}
+@media(max-width:640px){
+ html body.os93 .gr43{gap:12px}html body.os93 .gr43>div{width:100%}
+ html body.os93 .tr34 .tk43b{width:100%}
+ html body.os93 .tr34 .sf43 label{max-width:none;flex-basis:130px}
+}
+@media print{
+ .sh34.si43{width:297mm;height:209.8mm;max-width:none;aspect-ratio:auto}
+}
+/* 127: what touches the edge of the paper goes 3 mm over it. Only inside the file for a print shop. */
+.tk43{--b:11.34px}
+.tk43 .mn34 header,.tk43 .aj39 header{box-shadow:0 0 0 var(--b) var(--y);clip-path:inset(calc(var(--b)*-1) calc(var(--b)*-1) 0)}
+.tk43 .mn34 footer,.tk43 .aj39 footer{box-shadow:0 0 0 var(--b) var(--a);clip-path:inset(0 calc(var(--b)*-1) calc(var(--b)*-1))}
+.tk43 .cv34{box-shadow:0 0 0 var(--b) var(--y);clip-path:inset(calc(var(--b)*-1) calc(var(--b)*-1) calc(var(--b)*-1) 0)}
+.tk43 .sg43{box-shadow:0 0 0 var(--b) #00713a}.tk43 .pappa34 .sg43{box-shadow:0 0 0 var(--b) #c8102e}
+.tk43 .bo34{overflow:visible;box-shadow:0 0 0 var(--b) #ffd200}
+.tk43 .bo34 footer{box-shadow:0 0 0 var(--b) #00713a;clip-path:inset(0 calc(var(--b)*-1) calc(var(--b)*-1))}
+.tk43 .lk39{box-shadow:0 0 0 var(--b) var(--y)}

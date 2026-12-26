@@ -23,19 +23,20 @@ try{
         $K=pp203800_by_code($c,$pid);
         if($K){[$list,$id,$sid]=$K;$known=true;$pappa=pp1848_brand($id)==='pappa';
             if($s('m')!==''){$has=false;foreach($list as $it)if($it['t']==='fail'&&$it['x']===$s('m'))$has=true;if(!$has){http_response_code(404);exit;}pp203800_send($s('m'));}
+            if($s('f')!==''){$has=false;$A=pp203700_items();foreach($list as $it)if($it['t']==='reklaam'&&($A[$it['x']]['o']['foto']??'')===$s('f'))$has=true;if(!$has){http_response_code(404);exit;}pp204500_f_send($s('f'),false);} // v20.45 (126): only a photo of an ad of this programme
             if($s('j')==='1'){if($sid!==''&&$eel==='')pp203800_seen($sid,min(9999,max(0,(int)$s('w'))),min(9999,max(0,(int)$s('h'))),$t);$json(pp203800_feed($list,$id,$c,$now));}
-        }elseif($s('j')==='1'||$s('m')!=='')$json(['err'=>'kood'],404);
+        }elseif($s('j')==='1'||$s('m')!==''||$s('f')!=='')$json(['err'=>'kood'],404);
     }
-}catch(Throwable $x){error_log('[Peetri tv.php] '.get_class($x));if($s('j')!==''||$s('nr')!==''||$s('m')!=='')$json(['err'=>1],500);}
+}catch(Throwable $x){error_log('[Peetri tv.php] '.get_class($x));if($s('j')!==''||$s('nr')!==''||$s('m')!==''||$s('f')!=='')$json(['err'=>1],500);}
 // the same parts as ready pictures, for a screen system that only takes files
 if($known&&$s('failid')==='1'){$nm='';foreach(pp_locations() as $l)if((int)$l['id']===$id)$nm=(string)$l['name'];$file=trim((string)preg_replace('/[^a-z0-9]+/','-',strtr(mb_strtolower($nm,'UTF-8'),['õ'=>'o','ä'=>'a','ö'=>'o','ü'=>'u','š'=>'s','ž'=>'z'])),'-')?:'pitseeria';
 ?><!doctype html>
 <html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pildid ekraanile: <?= $e($nm) ?></title><link rel="stylesheet" href="assets/ekraan-failid-v203800.css?v=20.38.0"></head>
 <body<?= $s('pysti')==='1'?' class="pysti"':'' ?> data-c="<?= $e($c) ?>" data-id="<?= $id ?>" data-nimi="<?= $e($file) ?>"><main><h1>Pildid ekraanile: <?= $e($nm) ?></h1><p>Laadi failid alla ja lisa need ekraanide süsteemi esitusloendisse samas järjekorras. Hinnad on seisuga <?= $now->format('d.m.Y') ?>. Kui hind muutub, tee uued pildid.</p>
 <div class="nupud"><button type="button" id="koik" disabled>Laadi kõik alla</button><p id="seis" role="status">Teen pilte…</p></div><ul id="failid"></ul></main>
-<?php if($ads): ?><script src="assets/reklaam-v203700.js?v=20.37.0"></script><?php endif; ?><script src="assets/ekraan-failid-v203800.js?v=20.38.0"></script></body></html>
+<?php if($ads): ?><script src="assets/reklaam-v203700.js?v=20.45.0"></script><?php endif; ?><script src="assets/ekraan-failid-v203800.js?v=20.38.0"></script></body></html>
 <?php exit;}
 ?><!doctype html>
 <html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $pappa?'Pappa Pizza':'Peetri Pizza' ?></title><link rel="stylesheet" href="assets/ekraan-v203800.css?v=20.38.0"></head>
 <body class="<?= $pappa?'pappa':'peetri' ?>" data-c="<?= $e($known?$c:'') ?>" data-vale="<?= $c!==''&&!$known?'1':'' ?>" data-id="<?= $id ?>" data-eel="<?= $e($eel) ?>"><div id="lava"><section class="lg"><img src="assets/reel-v1883/<?= $pappa?'pappa-logo.jpg':'peetri-logo-green.png' ?>" alt=""></section></div>
-<?php if($ads): ?><script src="assets/reklaam-v203700.js?v=20.37.0"></script><?php endif; ?><script src="assets/ekraan-v203800.js?v=20.38.0"></script></body></html>
+<?php if($ads): ?><script src="assets/reklaam-v203700.js?v=20.45.0"></script><?php endif; ?><script src="assets/ekraan-v203800.js?v=20.45.0"></script></body></html>

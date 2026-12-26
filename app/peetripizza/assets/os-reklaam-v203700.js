@@ -21,7 +21,7 @@
  }
  const when=(o,l)=>[hours(o,l),dates(o,l)].filter(Boolean).join(' · ');
  function data(o){
-  const b=C.b[o.br];return {brand:o.br,t:o.t||title(o.p),d:o.d||'',hind:price(o.hind),was:o.hind?price(o.was):'',silt:o.silt||'',when:when(o,'et'),varv:o.varv,kuju:o.kuju||'',puha:o.puha||'',site:b.site,logo:b.logo,qr:b.qr,fonts:C.fonts,
+  const b=C.b[o.br];return {brand:o.br,t:o.t||title(o.p),d:o.d||'',hind:price(o.hind),was:o.hind?price(o.was):'',silt:o.silt||'',when:when(o,'et'),varv:o.varv,kuju:o.kuju||'',puha:o.puha||'',site:b.site,logo:b.logo,qr:b.qr,foto:o.foto?'?v=ft-img&f='+o.foto:'',fonts:C.fonts,
    place:C.pl[o.id]||null,pics:o.p.filter(n=>b.p[n]).map(n=>({n,src:C.dir+b.p[n][0]+'.webp'}))};
  }
 
@@ -71,7 +71,16 @@
   const x=n;put('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(at[i]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');
   return new Blob(P,{type:'application/pdf'});
  }
- async function picture(o,fmt){const d=data(o),cv=document.createElement('canvas');await R.ready(d);R.draw(cv,d,fmt);if(fmt==='a3')save(await pdf(cv),name(o,'plakat-a3.pdf'));else save(await blob(cv),name(o,fmt+'.jpg'));}
+ /* v20.45 (127)(130): a file for a print shop; the pictures of a stand are drawn at 100 dots an inch, on a small phone at 60 */
+ const MM={a3:[297,420],stend:[850,2000],banner:[2000,1000]};
+ async function shop(o,fmt){
+  const d=data(o),K=window.PPTrykk,[w,h]=MM[fmt];await R.ready(d);let f=null;
+  for(const k of fmt==='a3'?[1]:[5/3,1]){const cv=document.createElement('canvas');try{R.draw(cv,d,fmt,k);f=await K.pdf([{jpg:await K.jpg(cv,0.9),w:cv.width,h:cv.height,mm:[w,h],mirror:true}]);}catch(_){f=null;}cv.width=cv.height=1;if(f)break;}
+  if(!f)throw new Error('mem');K.save(f,name(o,(fmt==='a3'?'plakat-a3':fmt+'-'+w+'x'+h)+'-trykikoda.pdf'));noted(o);
+ }
+ /** (125) A price is on the paper: OS remembers what the site asked that day. */
+ function noted(o){if(!o.hind||!C.csrf)return;const b=new URLSearchParams({action:'hd-note',csrf:C.csrf,osa:'plakat',br:o.br,id:o.id||'0',t:o.t||title(o.p)});o.p.forEach(p=>b.append('pz[]',p));fetch('./',{method:'POST',body:b,credentials:'same-origin'}).catch(()=>{});}
+ async function picture(o,fmt){const d=data(o),cv=document.createElement('canvas');await R.ready(d);R.draw(cv,d,fmt);if(fmt==='a3'){save(await pdf(cv),name(o,'plakat-a3.pdf'));noted(o);}else if(MM[fmt])await shop(o,fmt);else save(await blob(cv),name(o,fmt+'.jpg'));}
 
  /* ---------- small pictures of the plan and of the holidays ---------- */
  const mini=async a=>{const cv=a.querySelector('canvas'),d=data(JSON.parse(a.dataset.o37));await R.ready(d);R.draw(cv,d,'post',cv.width/1080);};
@@ -86,13 +95,13 @@
  /* ---------- (85)(86) the form ---------- */
  const fm=$('fm37');if(!fm)return;
  const cv=$('cv37'),dl=$('dl37'),pl=$('pl37'),mu=$('mu37'),ms=$('ms37'),sz=$('sz37'),sub=$('sub37'),tx=$('tx37');
- const SUB={ekraan:[['ekraan','Lai'],['pusti','Püsti']],film:[['story','Telefon'],['ekraan','Lai ekraan'],['pusti','Püstine ekraan']]};
+ const tk=$('tk37'),SUB={stend:[['stend','Stend 85 × 200 cm'],['banner','Bänner 200 × 100 cm']],ekraan:[['ekraan','Lai'],['pusti','Püsti']],film:[['story','Telefon'],['ekraan','Lai ekraan'],['pusti','Püstine ekraan']]};
  let tab='post',fmt='post',lang='et',tone='a',busy=false,raf=0,seq=0,D=null,O=null;
  const f=n=>fm.querySelector('[name="'+n+'"]:not(:disabled)');
- const radio=n=>{const c=fm.querySelector('fieldset:not([disabled]) [name="'+n+'"]:checked')||fm.querySelector('.rad37 [name="'+n+'"]:checked')||fm.querySelector('[type=hidden][name="'+n+'"]');return c?c.value:'';};
+ const radio=n=>{if(n==='foto'){const q=fm.querySelector('[name="foto"]:checked');return q?q.value:'';}const c=fm.querySelector('fieldset:not([disabled]) [name="'+n+'"]:checked')||fm.querySelector('.rad37 [name="'+n+'"]:checked')||fm.querySelector('[type=hidden][name="'+n+'"]');return c?c.value:'';};
  const val=n=>{const x=f(n);return x?x.value.trim():'';};
  const picked=()=>[...fm.querySelectorAll('fieldset:not([disabled]) [name="p[]"]:checked')];
- function read(){return {br:radio('br'),p:picked().map(x=>x.value),t:val('t'),hind:val('hind'),was:val('was'),d:val('d').replace(/\s+/g,' '),silt:val('silt'),varv:radio('varv'),kuju:val('kuju'),puha:val('puha'),from:val('from'),to:val('to'),id:val('id'),wd:[...fm.querySelectorAll('[name="wd[]"]:checked')].map(x=>x.value),h1:val('h1'),h2:val('h2')};}
+ function read(){return {foto:radio('foto'),br:radio('br'),p:picked().map(x=>x.value),t:val('t'),hind:val('hind'),was:val('was'),d:val('d').replace(/\s+/g,' '),silt:val('silt'),varv:radio('varv'),kuju:val('kuju'),puha:val('puha'),from:val('from'),to:val('to'),id:val('id'),wd:[...fm.querySelectorAll('[name="wd[]"]:checked')].map(x=>x.value),h1:val('h1'),h2:val('h2')};}
  // what the form filled in itself is replaced when the pizza changes; the owner's own words are not
  const auto=o=>({t:o.puha?HI[o.puha][0]:title(o.p),d:o.p.length===1&&!o.puha?C.b[o.br].p[o.p[0]][1]:''});
  let A=null,given=picked().length===1&&!val('r'); // the pizza on the opened page was not chosen by the owner: the first tap changes it, the next ones add
@@ -104,16 +113,21 @@
   const o=read(),n=++seq;if(!o.p.length)return;const d=data(o);await R.ready(d);if(n!==seq||busy)return;O=o;D=d;stop();
   if(tab==='film')R.film(cv,d,8.6,fmt,scale());else R.draw(cv,d,fmt,scale());cv.dataset.on=fmt;
   root.querySelectorAll('[data-f37]').forEach(b=>{const c=b.firstElementChild,x=b.dataset.f37,F=R.F[x==='film'?'story':x],k=112/Math.max(F[0],F[1]);if(x==='film')R.film(c,d,8.6,'story',k);else R.draw(c,d,x,k);});
-  words();
+  words();if(tab==='stend')big();
  }
  function words(){const o=O;if(!o)return;const own=(o.t&&o.t!==title(o.p)&&!o.puha)||(o.d&&o.d!==auto(o).d);tx.value=text(o,lang,tone);$('ow37').hidden=lang==='et'||!own;}
  let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(draw,120);};
  function show(){
   const S=SUB[tab];sub.hidden=!S;sub.textContent='';if(S)S.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.s37=k;b.textContent=n;b.setAttribute('aria-pressed',String(k===fmt));sub.appendChild(b);});
   root.querySelectorAll('[data-f37]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f37===tab)));
-  const F=R.F[fmt];sz.textContent=tab==='a3'?'A3, 297 × 420 mm, QR-koodiga':tab==='film'?R.SEC+' sekundit, '+F[0]+' × '+F[1]:{post:'Facebook ja Instagram',story:'Instagrami ja Facebooki story',ekraan:'Pitseeria ekraan',pusti:'Pitseeria püstine ekraan'}[fmt]+', '+F[0]+' × '+F[1];
-  dl.textContent=tab==='a3'?'Salvesta PDF':tab==='film'?'Salvesta video':'Salvesta pilt';pl.hidden=mu.hidden=tab!=='film';ms.textContent='';
+  const F=R.F[fmt];sz.textContent=tab==='a3'?'A3, 297 × 420 mm, QR-koodiga':tab==='stend'?(fmt==='stend'?'850 × 2000 mm':'2000 × 1000 mm')+', trükikojale 3 mm varu ja lõikemärkidega':tab==='film'?R.SEC+' sekundit, '+F[0]+' × '+F[1]:{post:'Facebook ja Instagram',story:'Instagrami ja Facebooki story',ekraan:'Pitseeria ekraan',pusti:'Pitseeria püstine ekraan'}[fmt]+', '+F[0]+' × '+F[1];
+  tk.hidden=tab!=='a3';dl.textContent=tab==='a3'?'Salvesta PDF':tab==='stend'?'Fail trükikojale':tab==='film'?'Salvesta video':'Salvesta pilt';pl.hidden=mu.hidden=tab!=='film';if(tab!=='stend')ms.textContent='';
   cv.classList.toggle('wide37',F[0]>F[1]);
+ }
+ /** On a big print a small photo is seen: say it before the money is spent. */
+ async function big(){
+  if(tab!=='stend')return;const o=read(),d=data(o);await R.ready(d);if(tab!=='stend'||busy)return;const L=d.foto&&R.T.I[d.foto]?[R.T.I[d.foto]]:d.pics.map(p=>R.T.I[p.src]).filter(Boolean),m=Math.min(...L.map(i=>Math.max(i.naturalWidth,i.naturalHeight)));
+  ms.textContent=m<1600?'Foto on suure trüki jaoks väike ('+m+' punkti) ja lähedalt paistab pehme. Parem on oma foto kaustast Fotod, vähemalt 2500 punkti.':'';
  }
  root.addEventListener('click',e=>{
   const b=e.target instanceof Element?e.target.closest('button'):null;if(!b||busy)return;
@@ -121,6 +135,7 @@
   else if(b.dataset.s37){fmt=b.dataset.s37;show();draw();}
   else if('all37' in b.dataset){b.previousElementSibling.classList.remove('few37');b.remove();}
   else if(b.dataset.v37){const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(g.id==='ke37')lang=b.dataset.v37;else tone=b.dataset.v37;words();}
+  else if(b===tk){dl.dataset.tk='1';dl.click();}
   else if(b===pl&&D){if(raf){stop();R.film(cv,D,8.6,fmt,scale());}else play();}
  });
  fm.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target instanceof HTMLInputElement&&e.target.name!=='date')e.preventDefault();});
@@ -161,10 +176,11 @@
  }
  dl.addEventListener('click',async()=>{
   if(busy)return;const o=read(),d=data(o);busy=true;dl.disabled=pl.disabled=true;ms.textContent=tab==='film'?'Video salvestatakse päris ajas. Hoia see leht lahti.':'';fm.inert=true;let m='';
-  try{await R.ready(d);if(tab==='film')m='Video on allalaadimistes. '+await record(o,d);else{await picture(o,fmt);m=tab==='a3'?'PDF on allalaadimistes.':'Pilt on allalaadimistes.';}}
-  catch(e){m={hidden:'Leht läks vahepeal taustale, video jäi pooleli. Proovi uuesti.',type:'See brauser ei oska videot salvestada. Ava leht arvutis Chrome’is.'}[e&&e.message]||'Salvestamine ei õnnestunud. Proovi uuesti.';}
+  try{await R.ready(d);const kt=dl.dataset.tk;delete dl.dataset.tk;if(tab==='film')m='Video on allalaadimistes. '+await record(o,d);else if(kt){await shop(o,'a3');m='Trükikoja fail on allalaadimistes: PDF, 3 mm varu ja lõikemärgid.';}else{await picture(o,fmt);m=tab==='a3'||tab==='stend'?'PDF on allalaadimistes.':'Pilt on allalaadimistes.';}}
+  catch(e){m={hidden:'Leht läks vahepeal taustale, video jäi pooleli. Proovi uuesti.',mem:'Fail on selle telefoni jaoks liiga suur. Ava leht arvutis.',type:'See brauser ei oska videot salvestada. Ava leht arvutis Chrome’is.'}[e&&e.message]||'Salvestamine ei õnnestunud. Proovi uuesti.';}
   busy=false;dl.disabled=pl.disabled=false;fm.inert=false;show();ms.textContent=m.trim();draw();
  });
 
+ if(new URLSearchParams(location.search).get('tab')==='stend')tab=fmt='stend'; // v20.45: from Trükised
  A=auto(read());limit();show();draw();
 })();
