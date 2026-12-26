@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.58.0 — 2026-12-26 («Сколько ждать», «Открыто до скольки», «Отправить меню другу»)
+Owner 26.12 picked 223, 226 and 227. Kitchen code is not changed; nothing is sent to the Peetri site.
+- Menu behind the QR (`m.php`): a strip on top with «Praegu umbes 20 min» and «Lahti kuni 21:00» (or «Kinni, avame …»), in Estonian, Russian and English.
+- Hall screens (`tv.php`): «Praegu umbes 20 min» next to the heading of the menu. The minutes come with every poll and do not restart the programme; without the internet for three minutes they go away. No order numbers.
+- The minutes are the Ooteaeg the kitchen has set (else those of the site), shown only while `pp202900_state()` says the pizzeria is really open. KINNI on the site or unknown hours: nothing is said.
+- Hours of the holidays entered in Trükised → Lahtiolekuajad now act in the menu too. A holiday without them: «Täna on püha, kellaajad võivad erineda.»
+- Button «Saada menüü sõbrale» under the menu: share sheet of the phone, else the link is copied. A shared link is not counted as an opening of the table code.
+- New: `auth/os-praegu-v205800.php`, `assets/lauamenuu-v205800.js`. Test: `tests/api/v205800.py`.
+
 ## 20.55.0 — 2026-12-26 («Частые вопросы», одна страница на трёх языках)
 Owner 26.12 picked 195 of «36 идей, пункты 187–222». Kitchen code is not changed; nothing is sent to the Peetri site.
 - New public page `kkk.php`: eight questions (gluten, allergens, bonus, payment, courier, ordering ahead, cancelling, discounts) in Estonian, Russian and English. No script, cookie or counting.
