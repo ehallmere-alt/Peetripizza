@@ -41,7 +41,7 @@ c,h,hd=g('kkk.php?b=peetri&l=et');check('nothing confirmed: nothing shown',c==40
 m=g('m.php?c='+C+'&l=et')[1];check('nothing confirmed: no link in the menu',not bad(m) and 'Pepperoni' in m and 'kkk.php' not in m,m[-600:])
 TK='t.php?t=47.ABCDEFGHJKLM';check('nothing confirmed: no link on the order page','kkk.php' not in g(TK)[1])
 c,h,_=req(o,'os/?v=kkk');T=csrf(h);ks=re.findall(r'<details id="k-([a-z]+)"',h)
-check('OS: eight questions in three languages, none confirmed',not bad(h) and len(ks)==8 and '0 / 8 kinnitatud' in h and h.count('<fieldset>')==24 and 'Kinnitamata' in h and 'style="' not in h.split('<main')[1],(ks,h[-500:]))
+check('OS: eight questions in three languages, none confirmed',not bad(h) and len(ks)==8 and '0 / 8 kinnitatud' in h and h.count('<fieldset>')==24 and 'Ootab kinnitust <span>8</span>' in h and 'style="' not in h.split('<main')[1],(ks,h[-500:]))
 def field(k,l,f):
     b=h[h.index('id="k-'+k+'"'):].split('</details>')[0]
     x=re.search((r'name="q\[%s\]" value="([^"]*)"' if f=='q' else r'name="a\[%s\]"[^>]*>([^<]*)<')%l,b).group(1);return html.unescape(x)

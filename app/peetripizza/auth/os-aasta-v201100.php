@@ -92,8 +92,8 @@ function pp201100_year(array $c): string {
     if(!$Y)return $o.'</div><section class="panel wide"><p class="empty">Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.</p></section>';
     $y=(int)($_GET['y']??0);if(!in_array($y,$Y,true))$y=$Y[0];$q=static fn(int $a,bool $m):string=>'?v=aasta&amp;y='.$a.($m?'':'&amp;raha=0');
     if(count($Y)>1){$o.='<nav class="kmonths69" aria-label="Aasta">';foreach(array_reverse($Y) as $a)$o.=$a===$y?'<b>'.$a.'</b>':'<a href="'.$q($a,$money).'">'.$a.'</a>';$o.='</nav>';}
-    $o.='<a class="xlbtn81" href="?v=aastapilt&amp;y='.$y.'">Aasta pilt</a>'; // v20.74 (289)
-    $o.='<a class="xlbtn81" href="'.$q($y,!$money).'">'.($money?'Peida raha':'Näita raha').'</a><button type="button" class="primary" data-pp1869-print>Prindi või salvesta PDF</button></div>';
+    $o.='<a class="xlbtn81" href="?v=aastapilt&amp;y='.$y.'">'.pp207000_ico('aastapilt').'Aasta pilt</a>'; // v20.74 (289)
+    $o.='<a class="xlbtn81" href="'.$q($y,!$money).'">'.pp208700_eye($money).($money?'Peida raha':'Näita raha').'</a><button type="button" class="primary" data-pp1869-print>Prindi või salvesta PDF</button></div>';
     $from=$y.'-01-01';$to=($y+1).'-01-01';$S=pp1861_empty();$P=[];$Rall=[];$st=[];$H=array_fill(0,24,0);$M=[];
     foreach($c['ids'] as $id){$x=pp1861_sum($c['pts'][$id]['days'],$from,$to);if((int)$x['n']<=0)continue;$S=pp1861_merge($S,$x);$P[$id]=$x;
         $r=array_values(pp1861_ratings((int)$id));$st[$id]=pp1861_stars($r,$from,$to);$Rall=array_merge($Rall,$r);
@@ -117,6 +117,6 @@ function pp201100_year(array $c): string {
     $o.='</tbody></table><div class="a4cols"><section><h3>Pitseeriad</h3><table class="a4t"><thead><tr><th>Pitseeria</th>'.($money?'<th>Käive</th>':'').'<th>Tell.</th><th>Hinne</th></tr></thead><tbody>';
     uasort($P,static fn($a,$b)=>$b[$money?'m':'n']<=>$a[$money?'m':'n']);
     foreach($P as $id=>$x)$o.='<tr><th>'.$e(($c['nameOf'])($id)).(pp1848_brand((int)$id)==='pappa'?' <small>Pappa</small>':'').'</th>'.($money?'<td>'.$e(pp1881_eur0($x['m'])).'</td>':'').'<td>'.$n($x['n']).'</td><td>'.($st[$id]?number_format((float)$st[$id]['avg'],1,',',''):'—').'</td></tr>';
-    $o.='</tbody></table></section><section><h3>Enim telliti</h3><table class="a4t"><tbody>';foreach($Z as $k=>$v)$o.='<tr><th>'.$e($k).'</th><td>'.$n($v).'</td></tr>';
+    $o.='</tbody></table></section><section><h3>Enim telliti</h3><table class="a4t pi87"><tbody>';foreach($Z as $k=>$v)$o.='<tr><th>'.pp207000_pic((string)$k).$e($k).'</th><td>'.$n($v).'</td></tr>';
     return $o.'</tbody></table></section></div><footer class="a4f">Ainult meie köögirakenduse andmed alates '.$dt($first).'.'.($money?' Käive = kodulehe tellimuste summa, mitte kassa.':'').'</footer></article>';
 }

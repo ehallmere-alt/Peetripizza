@@ -101,7 +101,7 @@ function pp19962_page(array $c): string {
     $o='<section class="panel wide k95"><header><h2>Pitsade omahind</h2>'.($miss?'<span class="s95 tulemas95">'.$miss.' '.($miss===1?'hind':'hinda').' puudu</span>':'').'</header>'.pp202800_first(array_diff_key($ing,$conf['p']),$miss?pp207800_gain($R,array_diff_key($ing,$conf['p']),$conf):0);
     $hd78='<div class="tw96"><table class="oh96"><thead><tr><th>Pitsa</th>';foreach(array_keys($sz) as $s)$hd78.='<th>'.PP19251_SIZES[$s].'</th>';$hd78.='</tr></thead><tbody>';$ok78=$wt78='';$n78=0; // v20.78 (2): with a cost first, the rest under one tap
     foreach($R as $id=>$r){$t='';$any=false;$ms=[];$ok=0;foreach(array_keys($sz) as $s){$x=pp19962_cost($r,$s,$conf);if($x){$any=true;if($x['miss'])$ms=array_merge($ms,$x['miss']);else $ok++;}
-            $t.='<td>'.(!$x?'—':($x['miss']?'<span class="no96" title="'.$e(implode(', ',array_unique($x['miss']))).'">puudub</span>':$e(pp1861_eur($x['c'])))).'</td>';}
+            $t.='<td data-s="'.PP19251_SIZES[$s].'">'.(!$x?'—':($x['miss']?'<span class="no96" title="'.$e(implode(', ',array_unique($x['miss']))).'">puudub</span>':$e(pp1861_eur($x['c'])))).'</td>';}
         if($any&&!$ok&&count($sz)>1)$t=pp20400_missing($ms,count($sz)); // v20.4 (3)
         if(!$any)continue;
         $tr78='<tr><th scope="row" class="th70">'.pp207000_pic((string)$r['name'],in_array($r['brand']??'',['peetri','pappa'],true)?[$r['brand']]:[]).'<a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a>'.pp202700_left_html($r,pp19962_cost($r,0,$conf),$conf).'</th>'.$t.'</tr>';if($ok)$ok78.=$tr78;else{$wt78.=$tr78;$n78++;}}
