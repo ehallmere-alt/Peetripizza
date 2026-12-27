@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.96.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
+Owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток». Only Robinsoni OS; nothing is published or sent, the kitchen is not changed.
+1. «Kuhu postitad?» under the form: Facebook, Instagram or TikTok, with the files that network takes, each with its size and «Salvesta».
+2. New size `reels` (1080 × 1920): words stay out of the lower 35 % and off the right side, where Reels and TikTok put their own text and buttons. The phone video uses it too, and TikTok gets a picture.
+3. The text follows the network: more # words for Instagram and TikTok, no phone number on TikTok.
+4. On a phone «Jaga» hands the file to the app and copies the text. A browser that cannot make H.264 says so for Instagram, which takes nothing else.
+
 ## 20.93.0 — 2026-12-27 (Robinsoni OS, Reklaam → Profiil: own words, pizzas and photo)
 Owner 27.12 «А тут как менять содержимое и текст?». Only Robinsoni OS; nothing is published or sent to the sites, the kitchen is not changed.
 1. Pictures for Facebook and Google: the big and the small text and the headline of the opening hours can be written over, the pictures change at once.

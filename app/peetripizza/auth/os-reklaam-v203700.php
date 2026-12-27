@@ -232,10 +232,12 @@ function pp203700_maker(array $c,array $K,string $k,string $today): string {
     $o.='</select></label><label>Algus<input type="date" name="from" value="'.$v['from'].'"></label><label>Lõpp<input type="date" name="to" value="'.$v['to'].'"></label>'.pp203000_when_form($v).'</div></details>';
     if($boss)$o.='<div class="w95 pn37"><label>Postita<input type="date" name="date" min="'.$today.'" value="'.($it&&$it['date']!==''?$it['date']:(new DateTimeImmutable($today))->modify('+1 day')->format('Y-m-d')).'"></label><button type="submit">'.($it?'Salvesta plaanis':'Lisa plaani').'</button></div>';
     return $o.'</form></div></section>'
-        .'<section class="panel wide k95 tk37"><header><h2>Tekst postituse juurde</h2></header><div class="se37"><div class="seg37" role="group" aria-label="Keel" id="ke37"><button type="button" data-v37="et" aria-pressed="true">Eesti</button><button type="button" data-v37="ru" aria-pressed="false">Vene</button><button type="button" data-v37="en" aria-pressed="false">Inglise</button></div>'
+        .'<section class="panel wide k95 tk37" id="kuhu96"><header><h2>Kuhu postitad?</h2></header><div class="seg37 ne96" role="group" aria-label="Kuhu postitad" id="ne96">' // v20.96
+        .'<button type="button" data-n96="fb" aria-pressed="true">Facebook</button><button type="button" data-n96="ig" aria-pressed="false">Instagram</button><button type="button" data-n96="tt" aria-pressed="false">TikTok</button></div>'
+        .'<ul class="tl96" id="tl96"></ul><p class="hint95" id="mg96" role="status"></p><h3 class="hd96">Tekst</h3><div class="se37"><div class="seg37" role="group" aria-label="Keel" id="ke37"><button type="button" data-v37="et" aria-pressed="true">Eesti</button><button type="button" data-v37="ru" aria-pressed="false">Vene</button><button type="button" data-v37="en" aria-pressed="false">Inglise</button></div>'
         .'<div class="seg37" role="group" aria-label="Toon" id="to37"><button type="button" data-v37="a" aria-pressed="true">Lühike</button><button type="button" data-v37="b" aria-pressed="false">Lõbus</button><button type="button" data-v37="c" aria-pressed="false">Ametlik</button></div></div>'
         .'<textarea id="tx37" class="tx95" rows="8" aria-label="Tekst postituse juurde"></textarea><p class="hint95" id="ow37" hidden>Sinu oma tekst on ainult eesti keeles. Vene ja inglise keelde lisa see ise.</p>'
-        .'<div class="act95"><button type="button" class="primary" data-copy95="tx37">Kopeeri tekst</button></div><p class="hint95">Midagi ei postitata ise ja kodulehe hinda see ei muuda.</p></section>';
+        .'<div class="act95"><button type="button" class="primary" data-copy95="tx37">Kopeeri tekst</button><a class="btn95" id="go96" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Ava Facebook</a></div><p class="hint95">Midagi ei postitata ise ja kodulehe hinda see ei muuda.</p></section>';
 }
 
 /** (87) */
