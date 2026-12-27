@@ -145,38 +145,63 @@ function pp203000_extras_hint(array $perPt): string {
     return $n?(int)round($d*100/$n).' jooki':'';
 }
 
-/** (22) grams of ingredients of one pizzeria: ['g'=>[name=>grams],'ok'=>pizzas counted,'all'=>pizzas sold,'miss'=>[pizza=>pieces]]. */
+/** v20.99.6: dough is counted on Tainas from real orders, «Lisand 1» is not a product, a toy and a straw are not raw material. */
+function pp209960_skip(string $i): bool {return preg_match('/^(taigen|täistera põhi|gluteenivaba põhi|lisand \d+|kingitus|kõrrejook)$/u',pp19450_low($i))===1;}
+/** Ingredients of a pizza: the recipe in OS, else the list of the website. Example recipes («Näidis») are not ours, so they never count. */
+function pp209960_made(string $name,array $brands): array {
+    $rc=pp203000_recipe($name,$brands);$o=[];
+    if($rc&&empty($rc[1]['demo']))$o=array_column($rc[1]['rows'],'i');
+    if(!$o){$k=pp203000_key($name);foreach(pp20500_data()['pizzas'] as $p)if(in_array($p[0],$brands,true)&&pp203000_key($p[1])===$k){$o=$p[2];break;}}
+    return array_values(array_unique(array_filter(array_map(static fn($i)=>pp209960_name((string)$i),$o),static fn($i)=>$i!==''&&!pp209960_skip($i))));
+}
+/** One spelling of the same product. */
+function pp209960_name(string $i): string {$i=trim($i);return pp19450_low($i)==='jalapeño'?'Jalapeno':$i;}
+
+/** (22) grams of ingredients of one pizzeria: ['g'=>[name=>grams],'gn'=>[name=>pizzas behind the grams],'n'=>[name=>pizzas sold with it],'ok'=>pizzas counted in grams,'all'=>pizzas sold,'miss'=>[pizza=>pieces without grams],'half'=>[pizza=>1 when another size has grams]]. */
 function pp203000_use(int $id,array $days,string $from,string $to): array {
-    $o=['g'=>[],'ok'=>0,'all'=>0,'miss'=>[]];$br=[pp1848_brand($id)==='pappa'?'pappa':'peetri'];
+    $o=['g'=>[],'gn'=>[],'tk'=>[],'n'=>[],'ok'=>0,'all'=>0,'miss'=>[],'half'=>[]];$br=[pp1848_brand($id)==='pappa'?'pappa':'peetri'];$z=[];
     foreach($days as $d=>$x){if(!is_array($x)||$d<$from||$d>=$to)continue;$o['all']+=(int)($x['p']??0);
+        foreach((array)($x['z']??[]) as $n=>$q)$z[$n]=($z[$n]??0)+(int)$q;
         foreach((array)($x['y']??[]) as $k=>$q){[$sz,$n]=explode('|',(string)$k,2)+[1=>''];$s=array_search($sz,PP19251_SIZES,true);$q=(int)$q;if($s===false||$q<1)continue;
-            $rc=pp203000_recipe($n,$br);$add=[];
-            if($rc)foreach($rc[1]['rows'] as $r){$g=pp19962_grams((string)($r['g'][$s]??''));if($g!==null&&trim((string)$r['i'])!=='')$add[(string)$r['i']]=($add[(string)$r['i']]??0)+$g*$q;}
-            if(!$add){$o['miss'][$n]=($o['miss'][$n]??0)+$q;continue;}
-            $o['ok']+=$q;foreach($add as $i=>$g)$o['g'][$i]=($o['g'][$i]??0)+$g;}}
+            $rc=pp203000_recipe($n,$br);$add=[];$tk=[];
+            if($rc&&empty($rc[1]['demo']))foreach($rc[1]['rows'] as $r){$v=(string)($r['g'][$s]??'');$g=pp19962_grams($v);$i=pp209960_name((string)$r['i']);if($i===''||pp209960_skip($i))continue;
+                if($g!==null)$add[$i]=($add[$i]??0)+$g*$q;elseif(preg_match('/^(\d{1,3})\s*tk$/u',trim($v),$m))$tk[$i]=($tk[$i]??0)+(int)$m[1]*$q;} // «14 tk» stays pieces, no weight is made up
+            if(!$add&&!$tk){$o['miss'][$n]=($o['miss'][$n]??0)+$q;if($rc&&empty($rc[1]['demo'])&&pp19251_used_sizes($rc[1]))$o['half'][$n]=1;continue;} // half: grams only for another size
+            $o['ok']+=$q;foreach($tk as $i=>$x)$o['tk'][$i]=($o['tk'][$i]??0)+$x;foreach(array_diff_key($tk,$add) as $i=>$_)$o['gn'][$i]=($o['gn'][$i]??0)+$q;foreach($add as $i=>$g){$o['g'][$i]=($o['g'][$i]??0)+$g;$o['gn'][$i]=($o['gn'][$i]??0)+$q;}}}
+    foreach(pp1922_pizzas($z,999) as $n=>$q)foreach(pp209960_made((string)$n,$br) as $i)$o['n'][$i]=($o['n'][$i]??0)+(int)$q;
     return $o;
 }
-/** The panel on Tooted: the last 7 finished days, kilos. */
-function pp203000_use_html(array $ids,array $pts,callable $nameOf,callable $chip,DateTimeImmutable $now,bool $boss): string {
+/** The panel on Tooted, the last 7 finished days. v20.99.6 owner 27.12 «больше продуктов»: every product of the sold pizzas; kilos where the recipe has grams. */
+function pp203000_use_html(array $ids,array $pts,callable $nameOf,callable $chip,DateTimeImmutable $now,bool $boss,int $room=12): string {
     $e='pp203000_e';$to=$now->format('Y-m-d');$from=$now->modify('-7 days')->format('Y-m-d');
-    $T=['g'=>[],'ok'=>0,'all'=>0,'miss'=>[]];$P=[];$sized=false;
+    $T=['g'=>[],'gn'=>[],'tk'=>[],'n'=>[],'ok'=>0,'all'=>0,'miss'=>[],'half'=>[]];$P=[];
     foreach($ids as $id){$u=pp203000_use((int)$id,(array)($pts[$id]['days']??[]),$from,$to);$T['ok']+=$u['ok'];$T['all']+=$u['all'];
-        foreach(['g','miss'] as $k)foreach($u[$k] as $n=>$v)$T[$k][$n]=($T[$k][$n]??0)+$v;
-        if($u['ok']||$u['miss'])$sized=true;if($u['g'])$P[$id]=$u['g'];}
+        foreach(['g','gn','tk','n','miss','half'] as $k)foreach($u[$k] as $n=>$v)$T[$k][$n]=($T[$k][$n]??0)+$v;
+        $u['n']+=$u['gn'];if($u['n'])$P[$id]=$u;}
     if(!$T['all'])return '';
+    $T['n']+=$T['gn']; // a product only the sized sales know
     $o='<section class="panel wide ku30" id="kulu30"><header><h2>'.pp1895_ico('table').'Tooraine kulu</h2><p>Viimased 7 päeva, müüdud pitsad × retsept</p></header>';
-    if(!$T['g']){
-        $any=(bool)array_filter(pp19251_all(),'pp20500_filled');
-        return $o.'<p class="empty">'.(!$any?'Kulu arvutatakse retseptide grammidest. Need on veel lisamata.':(!$sized?'Alates sellest uuendusest loeb OS ka pitsa suurust. Esimesed numbrid tulevad homme.':'Müüdud pitsade retseptides pole veel gramme.')).'</p>'
-            .($boss&&($sized||!$any)?pp203000_next('?v=retseptid','Lisa grammid retseptidesse'):'').'</section>';
-    }
-    arsort($T['g']);arsort($T['miss']);$mx=max($T['g']);$kg=static fn(float $g):string=>pp203000_n($g/1000,$g<10000?1:0).' kg';
-    $li=static function(array $G)use($e,$kg,$mx):string{$h='';foreach($G as $n=>$g)$h.='<li><span>'.$e($n).'</span>'.pp1861_hbar($g*100/$mx).'<b>'.$e($kg((float)$g)).'</b></li>';return $h;};
-    $o.='<ol class="kg30">'.$li(array_slice($T['g'],0,8,true)).'</ol>';
-    if(count($T['g'])>8)$o.='<details class="m13"><summary>Veel '.(count($T['g'])-8).'</summary><ol class="kg30">'.$li(array_slice($T['g'],8,null,true)).'</ol></details>';
+    if(!$T['n'])return $o.'<p class="empty">Müüdud pitsade koostist OS veel ei tea.</p>'.($boss?pp203000_next('?v=retseptid','Lisa grammid retseptidesse'):'').'</section>';
+    $sort=static function(array $n,array $g):array{uksort($n,static fn($a,$b)=>[$n[$b],$g[$b]??0,(string)$a]<=>[$n[$a],$g[$a]??0,(string)$b]);return $n;};
+    $n=$sort($T['n'],$T['g']);arsort($T['miss']);$mx=max($n);
+    // «≥»: some of these pizzas have no grams or no size yet, so the real use is bigger
+    $kg=static fn(array $u,string $i):string=>isset($u['g'][$i])||isset($u['tk'][$i])?(($u['gn'][$i]??0)<($u['n'][$i]??0)?'≥ ':'').implode(' + ',array_filter([isset($u['g'][$i])?pp203000_n($u['g'][$i]/1000,$u['g'][$i]<10000?1:0).' kg':'',isset($u['tk'][$i])?pp203000_n($u['tk'][$i]).' tk':''])):'';
+    $li=static function(array $L)use($e,$kg,$mx,$T):string{$h='';foreach($L as $i=>$q){$k=$kg($T,(string)$i);$h.='<li><span>'.$e((string)$i).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.$e(pp203000_n($q)).'</b>'.($T['g']?'<em>'.($k!==''?$e($k):'–').'</em>':'').'</li>';}return $h;};
+    $cl=$T['g']?'kg30':'kg30 no31';
+    $o.='<p class="'.$cl.' hd31"><span>Toode</span><span></span><b>Pitsasid</b>'.($T['g']?'<em>Kulu</em>':'').'</p><ol class="'.$cl.'">'.$li(array_slice($n,0,12,true)).'</ol>';
+    // the phone shows 12; the computer as many as fill the column next to it ($room)
+    $more=static fn(int $k,string $w):string=>count($n)>$k?'<details class="m13'.$w.'"><summary>Veel '.(count($n)-$k).'</summary><ol class="'.$cl.'">'.$li(array_slice($n,$k,null,true)).'</ol></details>':'';
+    if($room<=12||count($n)<=12)$o.=$more(12,'');
+    else $o.='<ol class="'.$cl.' wd31">'.$li(array_slice($n,12,$room-12,true)).'</ol>'.$more($room,' wd31').$more(12,' ph31');
     if(count($P)>1){$o.='<details class="m13"><summary>Pitseeriate kaupa</summary>';
-        foreach($P as $id=>$g){arsort($g);$l=[];foreach(array_slice($g,0,8,true) as $n=>$v)$l[]=$e($n).' <b>'.$e($kg((float)$v)).'</b>';$o.='<p class="kp30">'.$chip((int)$id).'<b>'.$e($nameOf((int)$id)).'</b><span>'.implode(' · ',$l).'</span></p>';}
+        foreach($P as $id=>$u){$l=[];foreach(array_slice($sort($u['n'],$u['g']),0,8,true) as $i=>$q){$k=$kg($u,(string)$i);$l[]=$e((string)$i).' <b>'.$e(pp203000_n($q)).($k!==''?' ('.$e($k).')':'').'</b>';}
+            $o.='<p class="kp30">'.$chip((int)$id).'<b>'.$e($nameOf((int)$id)).'</b><span>'.implode(' · ',$l).'</span></p>';}
         $o.='</details>';}
-    $o.='<p class="hint30">Arvestatud '.pp203000_n($T['ok']).' pitsat '.pp203000_n($T['all']).'-st. Lisandeid ja praaki see ei arvesta.'.($T['miss']?' Grammid puuduvad: '.$e(implode(', ',array_slice(array_keys($T['miss']),0,5))).(count($T['miss'])>5?' ja veel '.(count($T['miss'])-5):'').'.':'').'</p>';
+    $names=static fn(string $t,array $m):string=>$m?$t.': '.$e(implode(', ',array_slice(array_keys($m),0,5))).(count($m)>5?' ja veel '.(count($m)-5):'').'. ':'';
+    $no=$T['all']-$T['ok']-array_sum($T['miss']);
+    $o.='<p class="hint30">'.($T['g']?'Kilod: arvestatud '.pp203000_n($T['ok']).' pitsat '.pp203000_n($T['all']).'-st'.($T['ok']<$T['all']?', sellepärast ≥':'').'. ':'Kilod tulevad, kui retseptides on grammid. ')
+        .$names('Grammid puuduvad',array_diff_key($T['miss'],$T['half'])).$names('Ühe suuruse grammid puuduvad',array_intersect_key($T['miss'],$T['half']))
+        .($no>0?pp203000_n($no).' pitsal pole suurus teada. ':'').'Lisandeid ja praaki see ei arvesta.</p>';
+    if($boss&&$T['miss'])$o.=pp203000_next('?v=grammid','Lisa grammid');
     return $o.'</section>';
 }

@@ -62,7 +62,8 @@ def article(h,i):
 c,h=page('?v=punktid')
 check('Täna: open / KINNI / silent, each in its own words',c==200 and not bad(h) and 'o29-o' in article(h,47) and 'Lahti' in article(h,47) and 'o29-k' in article(h,65) and txt(article(h,65)).count('Kodulehel kinni')==1 and 'o29-m' in article(h,66),[txt(article(h,i)) for i in(47,65,66)])
 check('Täna: no green dot that means something else','class="ok13"' not in h)
-check('Täna: the sum','1 online 2 offline 1 vajab parooli' in txt(h),re.findall(r'<p class="sum29">.*?</p>',h))
+G=[txt(x).strip() for x in re.findall(r'<h3 class="gh31.*?</h3>',h)]
+check('Täna: two groups, Online first, the password link by Offline',G==['Online 1','Offline 2 1 vajab parooli'] and h.find('>Online <')<h.find('id=47"')<h.find('>Offline <')<h.find('id=65"') and h.count('<div class="points">')==2 and h.count('<div')==h.count('</div>'),G)
 check('header counts the same','data-st="1/3 online"' in h and 'bad58' in h,re.findall(r'data-st="[^"]*"',h))
 c,k=page('?v=kohad');R=lambda i:(re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%i,k,re.S) or [0,''])[1]
 check('Pitseeriad agrees with Täna',c==200 and not bad(k) and 'lahti70' in R(47) and 'kinni70' in R(65) and 'q29' in R(66) and 'lahti70' not in R(66) and '<b>1 / 3</b><span>online' in k,(R(66)[-200:],re.findall(r'<ul class="kt28">.*?</ul>',k)))
@@ -70,7 +71,7 @@ c,k=page('?v=koht&id=66');check('one pizzeria: the same words',c==200 and not ba
 c,k=page('?v=koduleht');check('Koduleht opens',c==200 and not bad(k) and 'class="kinni70">Offline</b><small>Kodulehel kinni' in k)
 # a silent site: nothing is green, asked at most once a minute
 json.dump({'at':now-4000,'rows':{'47':row(False)},'tried':now},open(SITE,'w'))
-c,h=page('?v=punktid');check('old copy of the site: unknown, not green','o29-o"' not in article(h,47) and 'Offline Koduleht ei vasta' in txt(article(h,47)) and json.load(open(SITE))['tried']==now,txt(article(h,47)))
+c,h=page('?v=punktid');check('old copy of the site: unknown, not green','o29-o"' not in article(h,47) and 'Koduleht ei vasta' in txt(article(h,47)) and 'Offline 3' in txt(h) and json.load(open(SITE))['tried']==now,txt(article(h,47)))
 check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-5:]==['os-retseptifail-v209900','os-uksleht-v209600','os-pitsa-v206400','os-menuu-v206000','os-telefon-v206500'] and 'os-lahti-v202900.css' in h)
 for f in [SITE,LOC,OWNER]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
     if os.path.exists(f):os.remove(f)

@@ -56,7 +56,7 @@ c,h=page('?v=tervis');card=(re.search(r'<article class="tv44p warn" id="t65">.*?
 check('Tervis: a problem card has no green lines',c==200 and not bad(h) and '<li class="warn">' in card and '<li class="ok">' not in card and 'class="tel40"' in card,txt(card))
 rows={'47':{**row(False),'closed':False}}
 json.dump({'at':now-4000,'rows':rows,'tried':now},open(SITE,'w'))
-c,h=page('?v=punktid');check('silent site: nobody to call',c==200 and not bad(h) and TEL not in h and '0 online 3 offline' in txt(h))
+c,h=page('?v=punktid');check('silent site: nobody to call',c==200 and not bad(h) and TEL not in h and 'Offline 3 ' in txt(h) and 'Online' not in txt(h))
 c,h=page('?v=allergeenid&b=pappa');check('page without recipes says so',c==200 and not bad(h) and ('class="none40"' in h or 'al32' in h))
 # Trükised: a picture of every sheet
 c,h=page('?v=trykised&osa=silt&id=47');k=(re.search(r'<nav class="pk64".*?</nav>',h,re.S) or [''])[0]

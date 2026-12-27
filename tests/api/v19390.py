@@ -74,7 +74,8 @@ check('(2) closed by the clock is grey, not red','class="off37">Offline</b><smal
 i_idle=html.find('id="idle37"')
 check('(1) not-started pizzerias folded at the bottom',i_idle>html.find('id="k50"') and html.find('id="k88"')>i_idle and 'Alustamata <b>1</b>' in html,i_idle)
 check('(5) v19.74: Lülitid kõrvuti and Muudatused are not under the list any more (Seaded → Lülitid)','id="lulitid"' not in html and 'id="muudatused"' not in html,'order')
-k47=html[html.find('id="k47"'):html.find('id="k65"') if html.find('id="k65"')>html.find('id="k47"') else len(html)]
+cut47=lambda h:h[h.find('id="k47"'):h.find('<details class="k93',h.find('id="k47"'))] # v20.99.6: the order follows Online / Offline
+k47=cut47(html)
 q=k47.find('class="b70 q37"')
 check('(3) call, KINNI switch and Ooteaeg in the first block',q>0 and k47.find('href="tel:+37255555555"')>q and k47.find('class="row70 off37f"')>q and re.sub(r'<svg class="s91".*?</svg>','',k47).find('class="w37">Ooteaeg')>q and q<k47.find('aria-label="Köök"'),q)
 check('(3) phone number not repeated on the call button','Helista +372' not in k47 and 'Helista köögile' in k47,'tel')
@@ -85,7 +86,7 @@ check('(4) setup block shown while setup is not done','class="pp1865-own"' in k4
 t=csrf(html)
 c,_,hd=req(o,'os/',{'csrf':t,'action':'switch','id':'47','what':'pause','on':'1','back':'kohad'})
 check('«Lülita sisse» comes back to the pizzeria',c==303 and hd.get('Location','').startswith('./?v=kohad&open=47'),hd.get('Location'))
-c,html,_=req(o,'os/?v=kohad&open=47');k47=html[html.find('id="k47"'):html.find('id="k65"')]
+c,html,_=req(o,'os/?v=kohad&open=47');k47=cut47(html)
 check('(3) with the switch on: Pane kinni 30 min / 1 tund / Täna','class="row70 kin37"' in k47 and 'value="close30"' in k47 and 'off37f' not in k47,'kin37')
 check('(4) the count follows the switches','1 / 10 lülitit sees' in k47,'1/9')
 req(o,'os/',{'csrf':t,'action':'switch','id':'47','what':'pause','on':'0','back':'kohad'})
