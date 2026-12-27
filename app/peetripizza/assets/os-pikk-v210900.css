@@ -9,7 +9,8 @@ html body.os93 main [role=status]>time{margin-left:6px;font-weight:500;font-vari
 html body.os93.os93.os93 main :is(.fk59>header>h2,.me96>summary>span,.tt81>b,.bk98,.bk98 *){min-width:0;overflow-wrap:anywhere}
 html body.os93.os93.os93 main .bk98{max-width:100%;white-space:normal;box-sizing:border-box}
 /* 3. captions that were too pale to read in a bright room or on a cash register screen; past days stay grey, but readable */
-html body.os93.os93.os93.os93 main :is(.state,.g37 small,.r87,.s87 small,.n87,.sh87,.wk41t small){color:#56655c}
+html body.os93.os93.os93.os93 main .point .state:not(.op29){color:#56655c}
+html body.os93.os93.os93.os93 main :is(.g37 small,.r87,.s87 small,.n87,.sh87,.wk41t small){color:#56655c}
 html body.os93.os93.os93.os93 main .old42{opacity:1}
 html body.os93.os93.os93.os93 main .old42 :is(b,small,time){color:#5f6e65;opacity:1}
 html body.os93.os93.os93.os93 main .send>summary{color:#a3231c}

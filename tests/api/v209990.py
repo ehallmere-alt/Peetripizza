@@ -89,5 +89,20 @@ check('Kuu aruanne: on the 1st-3rd the month that ended, later and when chosen a
 w=open(WEB+'/assets/os-pikk-v210900.css').read()
 check('long words break only when the line has no room; the layer stands before os-retseptifail','main{overflow-wrap:break-word}' in w and w.count('{')==w.count('}') and x.find('os-tahvel-v210700.css')<x.find('os-pikk-v210900.css')<x.find('os-retseptifail-v209900.css'))
 check('a message that is already on the screen is not repeated below','if(k&&!once)' in open(WEB+'/assets/os-telefon-v206500.js').read())
+# 9. 21.0.13: a new system without a tablet, the morning on the big screen, readable words on green
+keep={}
+for f in glob.glob(PD+'/heartbeat-*.json')+glob.glob(PD+'/analytics-days-*.json')+glob.glob(PD+'/os-feed*')+glob.glob(PD+'/owner-site-v1847.json'):
+    if os.path.isfile(f):keep[f]=open(f,'rb').read();os.remove(f)
+json.dump({'at':now,'tried':now,'rows':{}},open(PD+'/owner-site-v1847.json','w'))
+x=req(o,'os/')[1];check('nothing started: the header says Offline, the page says what to do',re.search(r'id="os94-live"[^>]*data-st="Offline"',x) and 'bad58' in x and 'pole veel alustanud. <a href="?v=uus">' in x,x[x.find('os94-live'):][:200])
+x=req(o,'os/?v=tooted')[1];check('nothing started: no green tick about the website','saab kõike tellida' not in x and 'otsas tooteid pole näha' in x)
+import datetime
+from zoneinfo import ZoneInfo
+y=(datetime.datetime.now(ZoneInfo('Europe/Tallinn')).date()-datetime.timedelta(days=1)).isoformat()
+json.dump({'days':{y:{'n':7,'m':9900,'mn':7,'p':9,'h':{'12':7},'z':{'Margherita':9},'s':{'k':7,'h':0,'d':0}}}},open(PD+'/analytics-days-47.json','w'))
+x=req(o,'os/?v=ekraan')[1];check('big screen before the first order: yesterday, and it says so','Pitseeriad eile' in x and 'Eile enim tellitud' in x and 'Margherita' in x and not bad(x))
+os.remove(PD+'/analytics-days-47.json')
+for f,b in keep.items():open(f,'wb').write(b)
+check('Online / Offline on the green card of a pizzeria keeps its light colour','.point .state:not(.op29)' in w and ':is(.state' not in w)
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

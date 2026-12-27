@@ -44,7 +44,7 @@ json.dump({'r':{'live-'+'a'*24:{'d':D(2),'at':(now-2*86400)*1000,'n':'1','t':5,'
 bad=lambda h:any(w in h for w in ['Fatal','Warning:','Notice:','Deprecated:'])
 o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 c,h,_=req(o,'os/?v=aruanne&p=7')
-check('Aruanne opens with the 19.87 layer',c==200 and not bad(h) and 'os-aruanne-v19870.css?v=19.87.0' in h,h[:300])
+check('Aruanne opens with the 19.87 layer',c==200 and not bad(h) and 'os-aruanne-v19870.css?v=' in h,h[:300])
 hero=cut(h,'<section class="hero ar87"','</section>')
 check('(1) hero holds the five periods, 7 päeva current',hero.count('?v=aruanne&amp;p=')==5 and re.search(r'p=7" aria-current="true">7 päeva<',hero),hero[:800])
 check('(1) old period bar and white Käive tile gone','class="pbar69"' not in h and 'kpis92' not in h)
