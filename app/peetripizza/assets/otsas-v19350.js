@@ -32,8 +32,10 @@
    const want=!!p&&!p.available&&siteOrders(p)===true;
    let e=card.querySelector('.pp19350-local');
    if(!want){if(e)e.remove();continue;}
-   if(!e){e=document.createElement('small');e.className='pp19350-local';e.textContent='Ainult tahvlis · klient saab tellida';
+   if(!e){e=document.createElement('small');e.className='pp19350-local';
     (card.querySelector('.pp140-card-details')||card).append(e);}
+   const text=window.PP209800?.label(p)||'Ainult tahvlis · klient saab tellida'; // v20.98: a pizza may be gone from the site with its topping
+   if(e.textContent!==text)e.textContent=text;
   }
  }
  function tick(){try{menu();tiles();}catch(_){}}

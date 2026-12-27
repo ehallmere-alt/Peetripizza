@@ -1528,6 +1528,52 @@ await test('v19.35: switched-off products seen — «Kodulehel otsas» on top of
  assert(!(await p.locator('#drawer .pp19350-n').count())&&!(await p.locator('.pp19350-local').count()),'marks stay when nothing is Otsas');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v20.98.0: an Otsas pizza says how it leaves the site: the topping and the pizzas that go with it; Juust is never offered; nothing is sent',async()=>{
+ for(const vp of [{width:1180,height:820},{width:390,height:844}]){
+ const p=await page(browser,{viewport:vp});let posts=0,otsas=true,salaami=false;
+ await p.route('**/api/site-control-v1884.php*',r=>{if(r.request().method()==='POST')posts++;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,pause_on:false,otsas_on:otsas,site:null,ours:{toppings:[],products:[]}})});});
+ await p.route('**/api/products-v1839.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,pizzeria_id:47,
+  toppings:[{id:'29',name:'Juust',kind:'topping'},{id:'34',name:'Salaami',kind:'topping',missing:salaami,ours:salaami},{id:'39',name:'Oliivid',kind:'topping'},{id:'23',name:'Ananass',kind:'topping'}],
+  products:[{id:'13',name:'Pepsi 0,5l',kind:'drink'}],pizzas:[]})}));
+ const J=[29,'Juust'],S=[34,'Salaami'],O=[39,'Oliivid'],A=[23,'Ananass'];
+ await p.route('**/api/pitsa-otsas-v209800.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,at:Math.floor(Date.now()/1000),pizzas:[
+  {n:'Margherita',t:[J]},{n:'Americana',t:[J,A,S,O]},{n:'Macho Pizza',t:[J,S,O]},{n:'Mafioso',t:[J,O]},{n:'Cananas',t:[J,A]},{n:'Topolino',t:[J,A]},{n:'Romana',t:[J,A]},{n:'Al Tonno',t:[J,A]},{n:'Frutti Di Mare',t:[J,A]},{n:'Vegetariana',t:[J,A]}]})}));
+ await p.goto(url);
+ await p.waitForFunction(()=>window.PP1839&&window.PP1839.siteIds instanceof Map&&window.PP209800&&window.PP1884.state.otsasOn);
+ await p.evaluate(()=>{document.querySelector('#drawer [data-page="products"]').click();productCategory='Pitsad';renderAux();});
+ const card=n=>p.locator('#productList .pp140-card').filter({has:p.locator('h4',{hasText:new RegExp('^'+n+'$')})});
+ await card('Americana').click();await p.waitForTimeout(100);
+ assert(/OTSAS · ainult tahvlis$/.test(await card('Americana').locator('.pp1723-hint').textContent()),'first tap does not say «ainult tahvlis»');
+ await card('Americana').click();
+ await p.evaluate(()=>{products.find(x=>x.name==='Margherita').available=false;products.find(x=>x.name==='Laste eine').available=false;saveProducts();renderAux();});
+ await card('Americana').locator('.pp209800-how').waitFor();
+ assert(await p.locator('.pp209800-how').count()===2,'buttons: '+await p.locator('.pp209800-how').count());
+ assert(/menüüs seda pole/.test(await card('Laste eine').locator('.pp19350-local').textContent()),'a pizza not on the menu');
+ const hb=await card('Americana').locator('.pp209800-how').boundingBox();assert(hb.height>=44,'touch height '+hb.height);
+ await card('Americana').locator('.pp209800-how').click();
+ const rows=await p.locator('#pp209800 li div').allInnerTexts();
+ assert(rows.length===2&&/^Salaami\s+Kaovad ka: Macho Pizza$/.test(rows[0])&&/^Oliivid\s+Kaovad ka: Macho Pizza, Mafioso$/.test(rows[1]),'ways: '+JSON.stringify(rows));
+ assert(!(await card('Americana').evaluate(c=>c.classList.contains('is-available')||c.classList.contains('pp1723-armed'))),'the button touched the tile');
+ const o=await p.evaluate(()=>{const x=document.querySelector('.pp209800-panel').getBoundingClientRect();return x.left>=0&&x.right<=innerWidth&&x.bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth;});assert(o,'window does not fit '+vp.width);
+ if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/aken-'+vp.width+'.png'});
+ await p.locator('#pp209800 [data-pp209800="Salaami"]').click();
+ await p.waitForFunction(()=>document.querySelector('.pp209800-here h4')?.textContent==='Salaami'&&document.getElementById('pp209800').hidden);
+ assert(await p.evaluate(()=>productCategory==='Lisandid'&&products.find(x=>x.name==='Salaami').available),'«Näita» must only show the topping');
+ assert(posts===0,'something was sent to the site');
+ await p.evaluate(()=>{productCategory='Pitsad';renderAux();});
+ await card('Margherita').locator('.pp209800-how').click();
+ assert(!(await p.locator('#pp209800 li').count())&&/ära võtta ei saa/.test(await p.locator('#pp209800').innerText()),'Margherita must not offer Juust');
+ if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/margherita-'+vp.width+'.png'});
+ await p.keyboard.press('Escape');assert(await p.locator('#pp209800').isHidden(),'Escape');
+ if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/tooted-'+vp.width+'.png'});
+ // our kitchen switched Salaami off → the tile says the pizza is gone, no button
+ await p.evaluate(()=>{window.PP1839.siteIds.get('Salaami').missing=true;});
+ await p.waitForFunction(()=>[...document.querySelectorAll('.pp19350-local')].some(e=>e.textContent==='Kodulehelt läinud: Salaami on otsas'),null,{timeout:6000});
+ await p.waitForFunction(()=>document.querySelectorAll('.pp209800-how').length===1,null,{timeout:6000});
+ // the switch `otsas` is off: no advice about the site
+ await p.evaluate(()=>{window.PP1884.state.otsasOn=false;});await p.waitForFunction(()=>!document.querySelector('.pp209800-how'),null,{timeout:6000});
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
+});
 await test('v19.36: Tooted «Otsas» reaches the other device of the pizzeria; «Ei müü» from Robinsoni OS is not in Tooted',async()=>{
  const mk=async()=>{const p=await page(browser,{viewport:{width:1180,height:820}});
   await p.route('**/api/products-v1839.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,pizzeria_id:47,sync:false,

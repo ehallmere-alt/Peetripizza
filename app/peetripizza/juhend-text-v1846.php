@@ -54,7 +54,7 @@ return [
  ],
  'h_menu'=>'Menüü ☰',
  'menu'=>[
-  ['Tooted','Kui midagi on otsas: puuduta toodet <b>kaks korda</b> → OTSAS. Tagasi: puuduta uuesti. Võib minna ka kodulehele.'],
+  ['Tooted','Kui midagi on otsas: puuduta toodet <b>kaks korda</b> → OTSAS. Tagasi: puuduta uuesti. Lisand ja jook võivad minna ka kodulehele. Pitsa ise ei lähe: vajuta <b>Kuidas kodulehelt ära võtta?</b>'],
   ['Retseptid','Sinu pitseeria pitsad piltidega: koostis grammides, ahi ja sammud. Kiiremini: puuduta <b>pitsa nime</b> tellimuse kaardil, siis on kohe selle suuruse grammid. Avaneb siis, kui omanik on grammid lisanud. All on <b>Sarnased pitsad</b>: puuduta ühte ja näed värviga, mis neil erineb.'],
   ['Statistika','Päeva tellimused ja ajad. Õhtul: <b>Prindi päeva kokkuvõte</b>.'],
   ['Taigna tellimine','Ainult <b>E, K, R</b>. Vali kogused → <b>Salvesta tellimus</b> → küsimusele „Saada Peetri Pizzale?” vasta <b>OK</b>. Tellitud on alles siis, kui näed <b>✓ Saadetud</b>. Jahutatud tainas kuni <b>15:05</b>. Üleval on kirjas, kui palju tainast <b>täna</b> või <b>homme</b> tuleb: tellitud tainas jõuab kohale järgmisel päeval. Ajaloos on päris tellimused päevade kaupa.'],
@@ -128,7 +128,7 @@ return [
  ],
  'h_menu'=>'Меню ☰',
  'menu'=>[
-  ['Tooted','Если что-то кончилось: нажми на продукт <b>два раза</b> → OTSAS. Вернуть: нажми ещё раз. Может уйти и на сайт.'],
+  ['Tooted','Если что-то кончилось: нажми на продукт <b>два раза</b> → OTSAS. Вернуть: нажми ещё раз. Начинка и напиток могут уйти и на сайт. Сама пицца не уходит: нажми <b>Kuidas kodulehelt ära võtta?</b>'],
   ['Retseptid','Пиццы твоей точки картинками: состав в граммах, печь и шаги. Быстрее: нажми на <b>название пиццы</b> на карточке заказа, сразу видны граммы для этого размера. Откроется, когда владелец внёс граммы. Внизу <b>Sarnased pitsad</b> (похожие пиццы): нажми на одну и увидишь цветом, чем они отличаются.'],
   ['Statistika','Заказы и время за день. Вечером: <b>Prindi päeva kokkuvõte</b> (итог дня).'],
   ['Taigna tellimine','Тесто только <b>пн, ср, пт</b>. Выбери количество → <b>Salvesta tellimus</b> → на вопрос «Saada Peetri Pizzale?» нажми <b>OK</b>. Заказано, только когда видишь <b>✓ Saadetud</b>. Охлаждённое до <b>15:05</b>. Вверху написано, сколько теста приедет <b>сегодня</b> или <b>завтра</b>: заказанное привозят на следующий день. В истории настоящие заказы по дням.'],
@@ -202,7 +202,7 @@ return [
  ],
  'h_menu'=>'Menu ☰',
  'menu'=>[
-  ['Tooted','Something ran out: tap the product <b>twice</b> → OTSAS. Back: tap again. Can also go to the website.'],
+  ['Tooted','Something ran out: tap the product <b>twice</b> → OTSAS. Back: tap again. A topping or drink can also go to the website. A pizza itself does not: tap <b>Kuidas kodulehelt ära võtta?</b>'],
   ['Retseptid','The pizzas of your pizzeria with pictures: grams, oven and steps. Faster: tap the <b>name of the pizza</b> on the order card to see the grams for that size. Opens once the owner has written the grams. Below are <b>Sarnased pitsad</b> (similar pizzas): tap one to see in colour what is different.'],
   ['Statistika','Orders and times of the day. In the evening: <b>Prindi päeva kokkuvõte</b> (day summary).'],
   ['Taigna tellimine','Dough only <b>Mon, Wed, Fri</b>. Pick amounts → <b>Salvesta tellimus</b> → answer <b>OK</b> to “Saada Peetri Pizzale?”. It is ordered only when you see <b>✓ Saadetud</b>. Chilled dough until <b>15:05</b>. The top of the page says how much dough comes <b>today</b> or <b>tomorrow</b>: it arrives the day after ordering. The history shows the real orders by day.'],
