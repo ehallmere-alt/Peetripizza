@@ -12,7 +12,9 @@ declare(strict_types=1);
 const PP204800_DAYS=30;
 const PP204800_MIN=3;      // fewer orders than this together is a coincidence, not a habit
 const PP204800_LOW=20;     // battery %, not charging → the bell
-const PP204800_PRINT=['punktid','aruanne','tooted','tainas','koht','tervis','hinnad','kalender','toode','kohad','kampaaniad'];
+const PP204800_PRINT=['punktid','aruanne','tooted','tainas','koht','tervis','hinnad','kalender','toode','kohad','kampaaniad','karbid','kaart'];
+/** v21.0.11 working lists: no button of their own, but Ctrl+P gives a clean sheet with a title instead of the pale app bar. */
+const PP204800_QUIET=['allergeenid','grammid','kkk','kontroll','teekond'];
 
 function pp204800_e(string $s): string {return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 
@@ -135,8 +137,9 @@ function pp204800_bat_text(array $dev): string {return isset($dev['bat'])?' · a
 
 /* ---------- 173 Prindi ---------- */
 function pp204800_print(string $view,string $title,string $sub): string {
-    if(!in_array($view,PP204800_PRINT,true)||$view==='kampaaniad'&&!in_array($_GET['osa']??'',['tulemused','omahind'],true))return '';
-    $e='pp204800_e';
+    $e='pp204800_e';$quiet=in_array($view,PP204800_QUIET,true);
+    if(!$quiet&&(!in_array($view,PP204800_PRINT,true)||$view==='kampaaniad'&&!in_array($_GET['osa']??'',['tulemused','omahind'],true)))return '';
+    if($quiet)return '<header class="ph48 qt48" aria-hidden="true"><b>'.$e($title).'</b><span>'.$e($sub).'</span></header>';
     return '<p class="pr48"><button type="button" data-pr48>Prindi A4</button></p><header class="ph48" aria-hidden="true"><b>'.$e($title).'</b><span>'.$e($sub).'</span></header>';
 }
 
