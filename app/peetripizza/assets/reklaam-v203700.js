@@ -8,7 +8,7 @@
   // [width, height, free at the top, free at the bottom]: buttons of Instagram cover both ends of a story
   var F = { post: [1080, 1350, 62, 58], story: [1080, 1920, 250, 340], pusti: [1080, 1920, 90, 90], reels: [1080, 1920, 270, 680], a3: [2480, 3508, 66, 60], ekraan: [1920, 1080, 80, 80],
     stend: [2008, 4724, 90, 230], banner: [4724, 2362, 80, 80] }; // v20.45 (130): 850 x 2000 mm and 2000 x 1000 mm at 60 dots an inch
-  // v20.96 reels: Reels and TikTok put their own text over the lower 35 % and buttons on the right, words stay out of there (RS = free on the right)
+  // v20.97 reels: Reels and TikTok put their own text over the lower 35 % and buttons on the right, words stay out of there (RS = free on the right)
   var RS = 130;
   // bg, headline, its second line, text, price star, price, small star, its word
   var C = {
@@ -195,7 +195,7 @@
     return cv;
   }
 
-  /** v20.96: one upright picture for TikTok and the cover of a Reel: words on top, the pizza runs down under the buttons of the app. */
+  /** v20.97: one upright picture for TikTok and the cover of a Reel: words on top, the pizza runs down under the buttons of the app. */
   function tall(cv, x, d, c, W, Hh, u, hill) {
     var m = 70 * u, w = W - m - RS * u, y = F.reels[2] * u, end = Hh - F.reels[3] * u, ink = hill ? (d.brand === 'pappa' ? '#3b0d0a' : '#1e2332') : c[3], hh = head(x, d, w, 200 * u, 310 * u);
     var A = small(x, d.d, w, 40 * u, 2, 24 * u), E = small(x, [d.when, lines(d)[0]].filter(Boolean).join('\n'), w, 30 * u, 3, 20 * u), li = I[d.logo], lw = 130 * u, lh = li ? lw * li.naturalHeight / li.naturalWidth : 0;

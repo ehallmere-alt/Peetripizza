@@ -109,7 +109,7 @@ html body.os93 #r37 .kt37.two37{grid-template-columns:repeat(2,minmax(0,1fr));ma
 }
 @media (min-width:1000px) and (max-width:1199px){html body.os93 #r37 .tl37{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-/* v20.96 Kuhu postitad? */
+/* v20.97 Kuhu postitad? */
 html body.os93 #r37 .ne96{margin-top:14px}
 html body.os93 #r37 .tl96{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin:16px 0 0;padding:0}
 html body.os93 #r37 .tl96 li{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0}

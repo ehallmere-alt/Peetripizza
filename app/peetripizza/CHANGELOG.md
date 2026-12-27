@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.96.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
+## 20.97.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
 Owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток». Only Robinsoni OS; nothing is published or sent, the kitchen is not changed.
 1. «Kuhu postitad?» under the form: Facebook, Instagram or TikTok, with the files that network takes, each with its size and «Salvesta».
 2. New size `reels` (1080 × 1920): words stay out of the lower 35 % and off the right side, where Reels and TikTok put their own text and buttons. The phone video uses it too, and TikTok gets a picture.

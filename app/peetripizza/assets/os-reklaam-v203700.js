@@ -30,7 +30,7 @@
  const FUN={sober:['Lilled närtsivad, pitsa süüakse ära.','Цветы завянут, а пиццу съедят.','Flowers fade. Pizza gets eaten.'],lihavotted:['Munad on koksitud, aeg pitsaks.','Яйца уже побились, время пиццы.','The eggs are cracked. Time for pizza.'],jaan:['Lõke põleb, pitsa on soe.','Костёр горит, пицца горячая.','The bonfire is lit, the pizza is hot.'],halloween:['Komm või pomm? Pitsa!','Сладость или гадость? Пицца!','Trick or treat? Pizza!'],joulud:['Täna ei pea keegi pliidi ääres seisma.','Сегодня никому не надо стоять у плиты.','Nobody has to stand at the stove today.'],
   '':[['Viimane viil läheb alati kõige kiiremini.','Последний кусок всегда исчезает быстрее всех.','The last slice always goes first.'],['Sinu köök jääb täna puhtaks.','Твоя кухня сегодня останется чистой.','Your kitchen stays clean today.'],['Kõht ütles oma sõna. Meie kuulasime.','Живот сказал своё слово. Мы услышали.','Your stomach spoke. We listened.'],['Kutsu sõbrad. Või ära ütle kellelegi.','Зови друзей. Или никому не говори.','Invite friends. Or tell no one.']]};
  const and={et:' ja ',ru:' и ',en:' and '},cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
- /** v20.96: `net` fb, ig or tt. Instagram and TikTok do not make an address in the text a link and find posts by the words with #; on TikTok the text is one short piece. */
+ /** v20.97: `net` fb, ig or tt. Instagram and TikTok do not make an address in the text a link and find posts by the words with #; on TikTok the text is one short piece. */
  const tags=(o,l,net)=>{const T=[o.br==='pappa'?'#PappaPizza':'#PeetriPizza',{et:'#pitsa',ru:'#пицца',en:'#pizza'}[l]];if(net!=='fb'){if(l!=='en')T.push('#pizza');o.p.slice(0,3).forEach(n=>T.push('#'+n.replace(/[^\p{L}\p{N}]+/gu,'')));T.push(net==='tt'?'#eestitiktok':'#Eesti');}return [...new Set(T)].join(' ');};
  function text(o,l,tone,net='fb'){
   const i={et:0,ru:1,en:2}[l],b=C.b[o.br],et=l==='et',n=o.p.slice(),last=n.pop(),names=n.length?n.join(', ')+and[l]+last:last,many=n.length>0;
@@ -185,7 +185,7 @@
  });
 
 
- /* ---------- v20.96 (owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток»): what each network takes, its text beside it. The owner posts it, OS sends nothing. ---------- */
+ /* ---------- v20.97 (owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток»): what each network takes, its text beside it. The owner posts it, OS sends nothing. ---------- */
  const tl=$('tl96'),mg=$('mg96'),ne=$('ne96'),go=$('go96');
  const NET={fb:{n:'Facebook',u:'https://www.facebook.com/',i:[['post','Postitus'],['film','Reels, video'],['story','Story']]},ig:{n:'Instagram',u:'https://www.instagram.com/',i:[['post','Postitus'],['film','Reels, video'],['story','Story']]},tt:{n:'TikTok',u:'https://www.tiktok.com/upload',i:[['film','Video'],['reels','Pilt']]}};
  const key=o=>JSON.stringify(o),touch=(()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]});}catch(_){return false;}})(); // a phone hands the file over to the app
