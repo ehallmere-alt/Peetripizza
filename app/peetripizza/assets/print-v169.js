@@ -31,7 +31,7 @@ function html(details,kind){
  const info=window.PPOrderInfo;
  const items=(Array.isArray(details.items)?details.items:[]).slice(0,80).map(x=>Array.isArray(x)?x:[x?.name||x?.title||'Toode',x?.quantity||x?.qty||1]);
  // v19.47 (8): the same product sent as two rows prints once, «2×».
- const same=new Map();for(const [r,n] of items){const k=String(r??'').trim();same.set(k,(same.get(k)||0)+(Number(n)||0));}const lines=[...same].map(([r,n])=>[r,n]);
+ const same=new Map();for(const [r,n] of items){const k=String(r??'').trim();same.set(k,(same.get(k)||0)+(Number(n)||0));}let lines=[...same].map(([r,n])=>[r,n]);if(info&&typeof info.order==='function')lines=info.order(lines); // v21.0: same order as the card, the biggest quantity on top
  const SIDE=/dip|sauce|kaste|cola|fanta|sprite|vesi|water|mahl|juice|jook|drink|limonaad/i,sides=[]; // v18.20 owner: a sauce added to a pizza is printed on its own line under LISAKS
  const entryList=lines.map(([raw,n])=>{
   const q=Math.max(0,Math.min(999,Number(n)||0));

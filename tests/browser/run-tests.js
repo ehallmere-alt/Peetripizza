@@ -2401,6 +2401,22 @@ await test('v21.0: the customer note is visible in full on every stage (new, in 
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });
+await test('v21.0: more than one of a pizza — orange quantity and the biggest quantity on top, on every card and in the same order on the ticket',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:800}});
+ const items=[['Hawaii (large) — Põhi: thin; Ilma: sibul',1],['Pepsi 0,5 l',4],['Margherita (small) — Põhi: thin; Juust: mozzarella',3],['Caesari (family) — Põhi: thin',2],['Vegetariana (large) — Põhi: thin',1]];
+ const orders=['new','active','done'].map((st,i)=>({...liveOrder(i+1,st),customerName:'Test Klient '+(i+1),items,completed:st==='done'?Date.now()-60e3:0}));
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders,updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3500);
+ const r=await p.evaluate(()=>['#newOrders .ordercard','#activeOrders .ordercard','#pp1711-pickup .pp1711-copy'].map(s=>[...document.querySelector(s).querySelectorAll('.product-line,.pp112-product')].filter(l=>l.querySelector('.pp119-code')&&l.getClientRects().length).map(l=>{const q=l.querySelector('.product-qty,.pp112-qty'),c=getComputedStyle(q);
+  return [parseInt(q.textContent,10),l.textContent.match(/Hawaii|Margherita|Caesari|Vegetariana/)[0],c.backgroundColor==='rgb(255, 138, 31)',/sibul/i.test(l.textContent),/mozzarella/i.test(l.textContent)];})));
+ const want=[[3,'Margherita',true,false,true],[2,'Caesari',true,false,false],[1,'Hawaii',false,true,false],[1,'Vegetariana',false,false,false]];
+ r.forEach((x,i)=>assert(JSON.stringify(x)===JSON.stringify(want),['new','active','ready'][i]+': '+JSON.stringify(x)));
+ const html=await p.evaluate(o=>window.PPPrint169.html(o),orders[0]);const at=['Margherita','Caesari','Hawaii','Vegetariana','Pepsi'].map(n=>html.indexOf('<strong>'+n));
+ assert(at.every((x,i)=>x>0&&(!i||x>at[i-1])),'ticket order: '+at);
+ assert((html.match(/class="line multi"/g)||[]).length>=2,'quantity not marked on the ticket');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v19.82: check before the show — whole-grain chip not cut, Ooteaeg hint does not cover «Vahetuse algus», phone page not wider than the screen, Köögi juhend on the phone',async()=>{
  const orders=[1,2,3,4,5,6,7].map(i=>({...liveOrder(i,i<4?'new':'active'),items:[[i===1?'Hawaii (small) — Põhi: whole grain':i===2?'Hawaii (large) — Põhi: whole grain':'Margherita (large) — Põhi: thin',1]]}));
  for(const vp of [{width:1280,height:800},{width:390,height:844}]){

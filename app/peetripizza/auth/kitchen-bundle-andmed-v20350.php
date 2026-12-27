@@ -88,12 +88,12 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-d-v20350.css?v=e436d8185973',[
+ ['kitchen-all-d-v20350.css?v=406a86ebdef4',[
   '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
   '<link rel="stylesheet" href="assets/head-v20630.css?v=20.85.0">',
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=acc129c6559e',[
+ ['kitchen-all-js-v20350.js?v=03029a224ab1',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
