@@ -13,6 +13,7 @@ const PP207000_ICO=[
     'kalender'=>'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>','paevapilt'=>'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m4 16 5-5 4 4 3-3 4 4"/>',
     'ekraan'=>'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4M8 12v-2M12 12V8M16 12V9"/>',
     'aruanne'=>'<path d="M5 20V11M12 20V4M19 20v-6"/>','kuu'=>'<path d="M6 3h9l4 4v14H6z"/><path d="M9 17v-3M12.5 17v-6M16 17v-4"/>','aasta'=>'<path d="M4 20h16M4 16l5-5 4 3 7-8"/><path d="M15.5 6H20v4.5"/>',
+    'karbid'=>'<path d="M3 9.500 6 5h12l3 4.500V19H3zM3 9.500h18M10 5l-.7 4.500M14 5l.7 4.500"/><path d="M9 14h6"/>',
     'ost'=>'<path d="M3 5h3l2 10h10l2-7H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>','menuu'=>'<path d="M12 6c-2-1.5-5-2-8-1.500V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V4.500C17 4 14 4.5 12 6zM12 6v14"/>',
     'grammid'=>'<path d="M5 20h14l-1.5-10h-11zM7 6h10M12 6v4"/><path d="M12 17l1.5-3"/>','allergeenid'=>'<path d="M12 21V9M12 13c-3 0-4.5-1.5-4.5-4.500C10.5 8.5 12 10 12 13zM12 13c3 0 4.5-1.5 4.5-4.500C13.5 8.5 12 10 12 13zM12 9c-2-1.5-2-4 0-6 2 2 2 4.5 0 6z"/>',
     'kampaaniad&osa=kuupitsa'=>'<path d="M12 3.500l2.6 5.4 5.9.8-4.3 4.1 1.1 5.900L12 16.900l-5.3 2.8 1.1-5.900L3.5 9.700l5.9-.8z"/>','kampaaniad&osa=uuspitsa'=>'<path d="M10.5 20 3.5 8c4-2 10-2 14 0l-1 1.7"/><path d="M17 12v8M13 16h8"/>',

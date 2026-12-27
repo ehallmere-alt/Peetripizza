@@ -8,6 +8,13 @@
 4. Kampaaniad: «Mida sa vajad?» в два столбца, Kuu pitsa / Uus pitsa / Tulemused в ряд.
 5. Kalender: длинное название праздника переносится на вторую строку, без «…».
 
+## 21.0.4 — 2026-12-27 (Robinsoni OS: pizza boxes by orders, supplier Kulukaubandus)
+Owner 27.12 «Добавим еще kulukaubandus. Доставляют коробки, будем считать коробки», then «коробки считать по заказам, вводить ничего не буду». Nothing is typed in, ordered or sent; the kitchen screen is not changed.
+1. Tainas → «Karbid»: small, large and family boxes used in a period, in all and by pizzeria. One box for a pizza, none for orders eaten in the pizzeria, none for kebab rolls and pasta.
+2. What is left on the shelf is not shown: without deliveries it cannot be known. The page says that OS does not see all sales. Pizzas without a plain size (gluten-free, whole grain) are named apart.
+3. The day totals (`analytics-days-<id>.json`) get `b` with four numbers; sizes are read since 20.30, earlier days are not made up.
+4. Kulukaubandus is added to Tarnijad once, with its logo, phone, e-mail and website; a deleted one does not come back.
+
 ## 21.0.3 — текст клиента виден и на готовом заказе, несколько пицц оранжевым и сверху
 Eddyk 27.12, фото с планшета: «Не вижу клиента текст».
 1. Готовая карточка (этап «Üle antud») показывает текст клиента так же, как карточка в работе: под именем, над пиццами. Раньше у неё этого блока не было совсем, показывалось только слово об аллергии.
