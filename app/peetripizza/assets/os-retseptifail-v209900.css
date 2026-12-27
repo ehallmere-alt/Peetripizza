@@ -1,0 +1,20 @@
+/* Peetri Pizza v20.99 — Retseptid: recipes from a file and «Muud retseptid» (auth/os-retseptifail-v209900.php). */
+html body.os93 .f99{margin-top:16px}
+html body.os93 .f99 ul{list-style:none;margin:0;padding:0}
+html body.os93 .f99 form>ul>li,html body.os93 section.f99>ul>li{border-top:1px solid #e4ebe6}
+html body.os93 .f99 li>details>summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;min-height:48px;padding:8px 0;box-sizing:border-box;cursor:pointer;list-style:none;font-size:16px;color:#13241b}
+html body.os93 .f99 li>details>summary::-webkit-details-marker{display:none}
+html body.os93 .f99 summary span{color:#56655c;font-size:14.5px}
+html body.os93 .f99 .w99{color:#875200;font-weight:700}
+html body.os93 .f99 summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+html body.os93 .f99 table{width:100%;max-width:520px;border-collapse:collapse;margin:0 0 10px;font-size:15px}
+html body.os93 .f99 table th{text-align:left;font-weight:600;padding:6px 8px 6px 0;border-bottom:1px solid #eef3ef}
+html body.os93 .f99 table td,html body.os93 .f99 .h99 th+th{text-align:right;padding:6px 0 6px 10px;border-bottom:1px solid #eef3ef;font-variant-numeric:tabular-nums}
+html body.os93 .f99 ol{margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5}
+html body.os93 .f99 .d99 li{padding:4px 0;font-size:15px}
+html body.os93 .f99 .chk{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-right:14px}
+html body.os93 .f99 .b99{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+html body.os93 details.f99 form{display:grid;gap:12px;justify-items:start;padding:10px 0}
+html body.os93 details.f99 label{display:grid;gap:8px;font-weight:650;max-width:100%}
+html body.os93 details.f99 input[type=file]{max-width:100%;min-height:46px}
+html body.os93 .f99 .h99 th{color:#56655c;font-size:13.5px}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.99.0 — 2026-12-27 (Robinsoni OS: recipes from a file)
+Owner 27.12 sent photos of the recipe sheets of the kitchen. The repository is public, so the recipes themselves are not in the release.
+1. Retseptid → «Lisa retseptid failist»: the owner picks a file, OS shows every recipe and what would change, nothing is saved before «Lisa retseptid».
+2. Own numbers stay: only empty cells and missing rows are filled. Where the file differs, both numbers are shown and the file wins only with a tick.
+3. «Muud retseptid»: sauces, salads and bruschettas, kept apart from the pizzas (not on menus, posters or in prices). The kitchen sees them in ☰ → Retseptid.
+4. Allergens are not confirmed by the file.
+5. Kitchen: dough is not counted as an ingredient in «Sarnased pitsad» and «Mis vahe on?».
+
 ## 20.95.0 — 2026-12-27 (Robinsoni OS: Tainas in one list, only real orders)
 Owner 27.12 «Тут вообще не понятно что за ванны». Only Robinsoni OS and the text of the dough reminder; nothing is sent to the sites.
 1. Tainas is one list «Taigna tellimused»: the last order of every pizzeria («26 vanni», E 21.12, 390 palli), the ones before it, «tuleb homme» / «tuleb täna». On top: 1 vann = 15 taignapalli.
