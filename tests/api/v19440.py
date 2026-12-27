@@ -64,6 +64,7 @@ check('(2) Kolde site: 2 sent today (switch-off line not counted)','<b>Koduleht<
 check('(3) Kolde Wolt: 1 courier today',re.search(r'<b>Wolt</b><span>1 kullerit täna · viimane \d\d:\d\d</span>',kolde),kolde)
 check('(6) Kolde kitchen errors in 24 h = 3 (old line not counted)','Köögi tahvli vead (24 h): 3' in kolde,kolde)
 check('(4) Proovitšekk only where the tablet and printer work','value="test">Proovitšekk' in kolde and 'Proovitšekk' not in kose)
+html=re.sub(r'<svg class="s91".*?</svg>','',html) # v20.91: icons before the names
 check('(3) Bolt one grey line','<li class="off"><i aria-hidden="true"></i><b>Bolt</b>' in html)
 check('(5) server block for the owner','<b>Server</b><span>Vaba ruumi ' in html and '<b>Programmi failid</b>' in html and '<b>Andmed</b><span>Korras</span>' in html,re.findall(r'tv44more.*?</section>',html,re.S))
 # the test copy has peetripizza.ee replaced by the mock in api/ and auth/ (setup.sh), so only those may differ

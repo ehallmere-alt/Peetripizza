@@ -43,7 +43,7 @@ function pp1941_days_save(int $id,string $day,array $orders): void {
     $sum=[];$last='';
     foreach($orders as $o){if(!is_array($o))continue;if(($o['time']??'')>$last)$last=(string)$o['time'];
         foreach((array)($o['items']??[]) as $it)if(is_array($it)&&($it['product']??'')!=='')$sum[(string)$it['product']]=($sum[(string)$it['product']]??0)+(int)($it['qty']??0);}
-    if(!$sum)return; // v20.90: an empty answer never wipes an order already seen that day (before: it did)
+    if(!$sum)return; // v20.92: an empty answer never wipes an order already seen that day (before: it did)
     $j[$day]=['i'=>$sum,'n'=>count($orders),'t'=>$last];
     ksort($j);$j=array_slice($j,-120,null,true);
     $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';

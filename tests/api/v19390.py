@@ -76,7 +76,7 @@ check('(1) not-started pizzerias folded at the bottom',i_idle>html.find('id="k50
 check('(5) v19.74: Lülitid kõrvuti and Muudatused are not under the list any more (Seaded → Lülitid)','id="lulitid"' not in html and 'id="muudatused"' not in html,'order')
 k47=html[html.find('id="k47"'):html.find('id="k65"') if html.find('id="k65"')>html.find('id="k47"') else len(html)]
 q=k47.find('class="b70 q37"')
-check('(3) call, KINNI switch and Ooteaeg in the first block',q>0 and k47.find('href="tel:+37255555555"')>q and k47.find('class="row70 off37f"')>q and k47.find('class="w37">Ooteaeg')>q and q<k47.find('aria-label="Köök"'),q)
+check('(3) call, KINNI switch and Ooteaeg in the first block',q>0 and k47.find('href="tel:+37255555555"')>q and k47.find('class="row70 off37f"')>q and re.sub(r'<svg class="s91".*?</svg>','',k47).find('class="w37">Ooteaeg')>q and q<k47.find('aria-label="Köök"'),q)
 check('(3) phone number not repeated on the call button','Helista +372' not in k47 and 'Helista köögile' in k47,'tel')
 check('(4) Seaded: «N / 10 lülitit sees» (19.86: + OS saadab ise) and two groups','0 / 10 lülitit sees' in k47 and k47.count('class="g37"')==2 and 'Kodulehele' in k47 and '>Muu ' in k47,'groups')
 check('(4) all 9 switches still there',k47.count('class="switches g37l"')==2 and len(re.findall(r'name="what" value="(status|wait|wolt|dough|bonus|pause|reopen|otsas|notify)"',k47.split('class="g37"',1)[1]))==9,'switches')
