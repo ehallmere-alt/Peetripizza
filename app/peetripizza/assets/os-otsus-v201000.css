@@ -85,6 +85,8 @@ html body.os93.org67.v-ekraan main.in{width:auto!important;max-width:none!import
 .ek10 :is(h3,figcaption){margin:0 0 1.4vh;font-size:clamp(15px,1.4vw,30px);font-weight:700;color:#b9d3c4}
 .ek10 figure{margin:0;min-width:0}
 .ek10 figure svg{display:block!important;width:100%;height:auto}
+/* v21.0.11: read from across the room */
+html body.os93 .ek10 figure svg text{font-size:15px!important}
 .ek10 ol{list-style:none;margin:0;padding:0}
 .ek10 li{display:grid;align-items:center;gap:1vw;padding:1.35vh 0;font-size:clamp(15px,1.5vw,32px);color:#fff}
 .ek10 .rk10 li{grid-template-columns:auto minmax(0,1fr) 22% auto}
