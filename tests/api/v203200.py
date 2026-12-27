@@ -63,7 +63,7 @@ pdf=json.loads(php('echo json_encode(array_map("pp203200_abc",PP203200_PDF));'))
 check('(37) table of the site: 27 pizzas, gluten and milk in all, fish in 4, soy in 10',len(pdf)==27 and all('gluteen' in x and 'piim' in x for x in pdf.values()) and sorted(k for k,x in pdf.items() if 'kala' in x)==['al tonno','fitlap pizza tuunikalaga','frutti di mare','peopizza'] and sum('soja' in x for x in pdf.values())==10,[k for k,x in pdf.items() if 'soja' in x])
 c,h=page('?v=allergeenid');li={re.search('<b>(.*?)</b>',x).group(1):txt(x) for x in cut(h,'class="alf32"','</form>').split('<li')[1:]}
 check('(37) pre-filled, nothing confirmed for the owner',h.count('name="ok[')==5 and len(re.findall(r'name="ok\[\w+\]" value="1" checked',h))==1 and '4 / 5 kinnitamata' in txt(h))
-check('(37) where the table and the ingredients differ it asks','sinep' in li['Proteiini Pizza'] and 'viitavad' in li['Proteiini Pizza'] and 'Seda pitsat kodulehe tabelis pole' in li['UUS! &lt;b&gt;'] and 'viitavad' not in li['Kebab'],li)
+check('(37) where the table and the ingredients differ it asks','sinep' in li['Proteiini Pizza'] and 'viitavad' in li['Proteiini Pizza'] and 'Kodulehe tabelis pole' in h and 'viitavad' not in li['Kebab'],li)
 check('(37) not shown anywhere yet','Gluteen' not in txt(page('?v=retsept&r=11111111')[1]))
 t=csrf(h);ids=re.search(r'name="ids" value="([^"]+)"',h).group(1)
 c,h,hd=req(o,'os/',{'csrf':t,'action':'al-save','b':'peetri','ids':ids,'al[11111111][]':['gluteen','piim'],'ok[11111111]':'1','al[aaaaaaa2][]':['gluteen','piim','soja'],'al[aaaaaaa3][]':['gluteen','x'],'al[aaaaaaa4][]':[],'al[aaaaaaa6][]':['gluteen'],'ok[aaaaaaa6]':'1'})

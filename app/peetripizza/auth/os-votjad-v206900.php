@@ -138,9 +138,9 @@ function ppfa_ask_page(array $c): string {
 }
 
 function ppfa_letters_page(): string {
-    $o='<section class="panel wide k95 fa69"><header><h2>Kirjad</h2></header><p>Loe iga tekst üks kord läbi ja kinnita. Edasi paneb OS nime, summad ja kuupäevad ise sisse, kirja saadad sina.</p><ul class="ls95 av95">';
-    foreach(PPFA_LET as $k=>[$t]){$L=ppfa_letter($k);$o.='<li><a href="?v=votjad&amp;osa=kirjad&amp;k='.$k.'"><span class="n95"><b>'.$t.'</b><small>'.pp19950_e((string)preg_replace('/\{[^}]*\}/','…',$L['s'])).'</small></span><strong class="'.($L['ok']?'':'wa59').'">'.($L['ok']?'Kinnitatud':'Mustand').'</strong></a></li>';}
-    return $o.'</ul></section>';
+    $o='<section class="panel wide k95 fa69"><header><h2>Kirjad</h2></header><p>Loe iga tekst üks kord läbi ja kinnita. Edasi paneb OS nime, summad ja kuupäevad ise sisse, kirja saadad sina.</p><div class="ki89">';$H=['',''];$N=[0,0];
+    foreach(PPFA_LET as $k=>[$t]){$L=ppfa_letter($k);$i=$L['ok']?1:0;$N[$i]++;$H[$i].='<li><a href="?v=votjad&amp;osa=kirjad&amp;k='.$k.'"><i class="ic76" aria-hidden="true">'.pp208900_svg($k).'</i><span class="n95"><b>'.$t.'</b><small>'.pp19950_e((string)preg_replace('/\{[^}]*\}/','…',$L['s'])).'</small></span><strong aria-hidden="true">›</strong></a></li>';}
+    return $o.str_replace('<ul>','<ul class="ls95 av95">',pp208900_group('Mustand, loe läbi ja kinnita',$N[0],$H[0],'w89').pp208900_group('Kinnitatud',$N[1],$H[1])).'</div></section>';
 }
 function ppfa_letter_page(string $k,array $c): string {
     $e='pp19950_e';$g=(array)$c['get'];$s=static fn(string $x):string=>is_string($g[$x]??null)?$g[$x]:'';[$t,,,$F]=PPFA_LET[$k];$L=ppfa_letter($k);$all=ppfk_all();$fid=$s('f');$f=$all[$fid]??null;
@@ -175,7 +175,7 @@ function ppfa_pack_page(array $c): string {
     $o='<section class="panel wide k95 fa69"><header><h2>Uue pitseeria pakk</h2></header><p>Standardite raamat, logod, seinalehed ja retseptid ühes ZIP-failis.</p><form method="get" class="f95"><input type="hidden" name="v" value="votjad"><input type="hidden" name="osa" value="pakk"><label>Pitseeria<select name="id" required><option value="">Vali…</option>';
     $n=[];foreach($ids as $i)$n[$i]=(string)($c['nameOf'])($i);uasort($n,'strcasecmp');foreach($n as $i=>$x)$o.='<option value="'.$i.'"'.($i===$id?' selected':'').'>'.$e($x).'</option>';
     $o.='</select></label><div class="act95 go69"><button type="submit"'.($id?'':' class="primary"').'>Vali</button></div></form>';
-    if(!$id)return $o.'</section>';
+    if(!$id){$o.='<h3>Mis pakis on</h3><ul class="pi89">';foreach(PPFA_PACK as $k=>$x)$o.='<li><i class="im64">'.pp204000_pic('peetri',$k).'</i><span>'.$x[0].($x[3]?'<small>ainult Peetri</small>':'').'</span></li>';return $o.'</ul><p class="hint95">Lisaks standardite raamat, logod, värvid, kiri ja pitsade fotod.</p></section>';} // v20.89 (3)
     $b=pp1848_brand($id)==='pappa'?'pappa':'peetri';$F=[];foreach(pp203900_bk_files($b) as $L)foreach($L as [$f,$x])$F[]=['../assets/'.$f,substr($x,strpos($x,'/')+1)];
     $C='';foreach(PP203900_BK_COLOR[$b] as [$x,$h])$C.=$x.' '.$h."\n";
     $o.='<h3>Mis on pakis</h3><ul class="pk69" id="pk69" data-id="'.$id.'" data-b="'.$b.'" data-n="'.$e($n[$id]).'" data-c="'.$e($C).'" data-f="'.$e((string)json_encode($F,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)).'">';

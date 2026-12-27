@@ -37,7 +37,7 @@ function pp207400_year_data(array $pts,array $S,int $y): ?array {
 }
 function pp207400_picture(array $c): string {
     $e='pp204200_e';$now=$c['now'];$g=$c['get'];$ids=array_map('intval',$c['ids']);$boss=(bool)$c['boss'];$Y=pp201100_years($c['pts']);
-    $o='<section class="panel wide pp42 ap74"><header><h2>Aasta pilt</h2></header>';
+    $o='<p class="st19-backlink">'.pp19980_back('?v=aruanne','Aruanne').'</p><section class="panel wide pp42 ap74"><header><h2>Aasta pilt</h2></header>';
     if(!$Y||!$ids)return $o.'<p class="empty">Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.</p></section>';
     $y=is_string($g['y']??null)&&in_array((int)$g['y'],$Y,true)?(int)$g['y']:$Y[0];
     $B=[];foreach($ids as $i)$B[pp1848_brand($i)==='pappa'?'pappa':'peetri'][]=$i;ksort($B);$B=array_reverse($B,true); // Peetri first
@@ -61,8 +61,8 @@ function pp207400_picture(array $c): string {
         'site'=>$brand!==''?PP203700_BR[$brand][1]:'','fonts'=>pp203700_fonts(),'file'=>'aasta-'.$y];
     $J['over']=$over?1:0;unset($J['sub']);
     return $o.'<div class="pv42" data-p74="'.$e((string)json_encode($J,JSON_UNESCAPED_UNICODE)).'"><canvas width="1080" height="1350" role="img" aria-label="'.$e($y.': '.($over?'üle ':'').$J['num'].' '.$J['unit'].', lemmik '.$d['top'].', kõige kiirem päev '.$J['date']).'"></canvas>'
-        .'<div><div class="fm74" role="group" aria-label="Kuju"><button type="button" data-f74="post" aria-pressed="true">Facebook ja Instagram</button><button type="button" data-f74="lai" aria-pressed="false">Lai, partneritele</button></div>'
-        .'<button type="button" class="primary" data-s74>Salvesta pilt</button><button type="button" data-j74 hidden>Jaga</button>'
+        .'<div><div class="fm74" role="group" aria-label="Kuju"><button type="button" data-f74="post" aria-pressed="true">'.pp208900_svg('post').'Facebook ja Instagram</button><button type="button" data-f74="lai" aria-pressed="false">'.pp208900_svg('lai').'Lai, partneritele</button></div>'
+        .'<button type="button" class="primary" data-s74>'.pp208900_svg('salvesta').'Salvesta pilt</button><button type="button" data-j74 hidden>'.pp208900_svg('jaga').'Jaga</button>'
         .'<p role="status" class="nt42">Raha pildil pole. OS ei saada ise midagi, pilt jääb sinu seadmesse.</p>'.($since!==''?'<p class="nt42">OS loeb pitsasid alates '.$e($since).'. Kui tead kogu aasta arvu, kirjuta see lahtrisse „Oma arv”.</p>':'').'</div></div></section>';
 }
 
