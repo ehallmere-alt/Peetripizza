@@ -1,0 +1,16 @@
+/* Peetri Pizza v21.0.7 — login: Peetri / Pappa switch above the form (owner 27.12). Two plain links, the page itself changes
+ * colour. The brand that is not chosen is grey, so there is no green on the Pappa page and no red on the Peetri page. */
+.pl2107-brand{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 18px;padding:4px;border-radius:16px;background:#eef1ef}
+html body .pl-card .pl2107-brand a{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:52px;padding:0 8px;border:0!important;border-radius:12px;
+ color:#4d5a53!important;font-size:17px;font-weight:800;line-height:1.1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pl2107-brand img{flex:none;width:36px;height:36px;border-radius:9px;object-fit:cover;filter:grayscale(1);opacity:.6}
+.pl2107-brand a[aria-current] img{filter:none;opacity:1}
+html body .pl-card .pl2107-brand a[aria-current]{background:#fff;color:#145232!important;box-shadow:0 1px 4px rgba(20,40,30,.18)}
+html.pl1848-pappa body .pl2107-brand{background:#f5ecec}
+html.pl1848-pappa body .pl-card .pl2107-brand a{color:#6a5558!important}
+html.pl1848-pappa body .pl-card .pl2107-brand a[aria-current]{color:#8f101d!important;box-shadow:0 1px 4px rgba(90,10,20,.18)}
+.pl2107-brand a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (max-width:420px){
+ html body .pl-card .pl2107-brand a{gap:7px;font-size:15px;padding:0 4px}
+ .pl2107-brand img{width:30px;height:30px}
+}

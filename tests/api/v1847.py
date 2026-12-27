@@ -69,7 +69,7 @@ check('"Näita jälle" brings it back',re.search(r'value="65"',html),'')
 c,_,_=req(jar,'os/',{'csrf':t,'action':'brand','id':'47','brand':'pappa'})
 ov=json.load(open(PD+'/owner-locations-v1847.json'))
 check('Pappa Pizza brand saved',ov.get('brands',{}).get('47')=='pappa',ov)
-c,html,_=req({},'')
+c,html,_=req({},'pappa/') # 21.0.7: the common page lists only Peetri points
 check('login tile of a Pappa point has its logo',re.search(r'data-brand="pappa"',html) and 'pappa-logo-96-v1848.png' in html,'')
 c,_,_=req(jar,'os/',{'csrf':t,'action':'brand','id':'47','brand':'nonsense'})
 ov=json.load(open(PD+'/owner-locations-v1847.json'))

@@ -44,6 +44,7 @@ $T=[
      '<b>Seaded → Heli → Proovi heli</b>.']],
    ['login','Tahvel küsib parooli','Punane riba „Sessioon aegus” või avanes sisselogimine.',[
      'Vajuta <b>Logi sisse</b>, vali oma pitseeria, sisesta parool.',
+     'Sinu pitseeriat pole nimekirjas? Vali vormi kohal õige bränd: Peetri või Pappa.',
      '<b>Jäta see seade meelde</b> peab olema sees. Siis logib tahvel edaspidi ise.',
      'Vale parool? Ära proovi palju kordi, helista omanikule.']],
    ['frozen','Tahvel on kinni','Nupud ei reageeri või pilt ei muutu.',[
@@ -87,6 +88,7 @@ $T=[
      '<b>Seaded → Heli → Proovi heli</b>.']],
    ['login','Планшет просит пароль','Красная полоса «Sessioon aegus» или открылась страница входа.',[
      'Нажми <b>Logi sisse</b>, выбери свою пиццерию, введи пароль.',
+     'Своей пиццерии нет в списке? Выбери над формой нужный бренд: Peetri или Pappa.',
      'Галочка <b>Jäta see seade meelde</b> должна стоять. Тогда дальше планшет входит сам.',
      'Пароль не подходит? Не пробуй много раз, позвони владельцу.']],
    ['frozen','Планшет завис','Кнопки не нажимаются или экран не меняется.',[
@@ -130,6 +132,7 @@ $T=[
      '<b>Seaded → Heli → Proovi heli</b>.']],
    ['login','The tablet asks for a password','A red bar “Sessioon aegus”, or the login page opened.',[
      'Tap <b>Logi sisse</b>, pick your pizzeria, enter the password.',
+     'Your pizzeria is not in the list? Pick the right brand above the form: Peetri or Pappa.',
      '<b>Jäta see seade meelde</b> must be ticked. Then the tablet logs in by itself from now on.',
      'Wrong password? Do not try many times, call the owner.']],
    ['frozen','The tablet is stuck','Buttons do nothing or the screen does not change.',[

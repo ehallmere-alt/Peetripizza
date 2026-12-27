@@ -13,13 +13,28 @@ pp_start();
 // only the Pappa Pizza points; their password is checked by pappapizza.ee (pp_upstream_login). A logged-in or remembered tablet goes to the kitchen.
 $pp1989_page=defined('PP1989_PAPPA_PAGE');
 if ($pp1989_page && ($_SERVER['REQUEST_METHOD']??'GET')==='GET' && !isset($_GET['parool']) && (pp_authenticated()||pp1846_remembered())) {header('Location: /peetripizza/',true,303);exit;}
-$pp1989_pappa=$pp1989_page||(string)($_POST['brand']??'')==='pappa';
+// v21.0.7 (owner 27.12 «переключатель Peetri / Pappa»): the form shows one brand, two links above it change the brand. The choice
+// is only a look (which points are listed) and stays in a cookie on this device. It never decides where a password goes:
+// that is always the site of the chosen point's own id (pp_upstream_login). A login and a logout also remember the brand.
+const PP2107_COOKIE='PEETRI_BRAND';
+function pp2107_brand(int $id): string {return $id>0&&function_exists('pp1848_brand')&&pp1848_brand($id)==='pappa'?'pappa':'peetri';}
+function pp2107_save(string $brand): void {
+    setcookie(PP2107_COOKIE,$brand,['expires'=>time()+31536000,'path'=>'/peetripizza/','secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','httponly'=>true,'samesite'=>'Lax']);
+}
+$pp2107_get=($_SERVER['REQUEST_METHOD']??'GET')==='GET';
+$pp2107_saved=(string)(is_string($_COOKIE[PP2107_COOKIE]??null)?$_COOKIE[PP2107_COOKIE]:'');
+if ($pp2107_get && in_array($_GET['brand']??null,['peetri','pappa'],true)) {
+    pp2107_save((string)$_GET['brand']);
+    header('Location: /peetripizza/'.(isset($_GET['parool'])?'?parool=1':''),true,303);exit;
+}
+$pp1989_pappa=$pp1989_page||(string)($_POST['brand']??'')==='pappa'||($pp2107_get&&$pp2107_saved==='pappa');
 if (($_SERVER['REQUEST_METHOD']??'GET')==='POST' && ($_POST['action']??'')==='logout') {
     // v19.89: a Pappa point logs out to the red Pappa page
     $pp1989_out=(int)($_SESSION['pp_pizzeria']['id']??0);
     $pp1989_out=$pp1989_out>0&&function_exists('pp1848_brand')&&pp1848_brand($pp1989_out)==='pappa'?'/peetripizza/pappa/':'/peetripizza/';
     if (pp_csrf_valid((string)($_POST['csrf']??''))) {
         pp1990_log((int)($_SESSION['pp_pizzeria']['id']??0),'logout');
+        if((int)($_SESSION['pp_pizzeria']['id']??0)>0)pp2107_save(pp2107_brand((int)$_SESSION['pp_pizzeria']['id']));
         $_SESSION=[];
         session_regenerate_id(true);
         pp1846_forget(); // v18.46: "Logi välja" also forgets this device
@@ -35,7 +50,7 @@ if (isset($_GET['aegus']) && ($_SERVER['REQUEST_METHOD']??'GET')==='GET' && pp_a
     // (then the session is already fresh) or the site does not answer right now (then the dashboard waits and retries).
     if (pp1846_remembered()) {pp1990_log($pp1990_pid,'aegus_wait');header('Location: /peetripizza/',true,303);exit;}
     pp1990_log($pp1990_pid,'aegus_form');
-    if($pp1990_pid>0&&function_exists('pp1848_brand')&&pp1848_brand($pp1990_pid)==='pappa')$pp1989_pappa=true; // v19.89
+    if($pp1990_pid>0)$pp1989_pappa=pp2107_brand($pp1990_pid)==='pappa'; // v19.89
     unset($_SESSION['pp_staff'],$_SESSION['pp_pizzeria'],$_SESSION['pp_upstream_session'],$_SESSION['pp_bonus_session'],$_SESSION['pp_last_seen'],$_SESSION['pp_logged_in']);
 } elseif (pp_authenticated()) {require __DIR__.'/dashboard.php';exit;}
 // v19.9: a remembered tablet that cannot log in this very moment (site slow, another request just logged in) waits
@@ -70,9 +85,10 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
                 // v18.46: "Jäta see seade meelde" (on by default on the form)
                 if(($_POST['remember']??'')==='1')pp1846_create((int)$location['id'],(string)$location['name'],$password);else pp1846_forget();
                 pp1990_log((int)$location['id'],($_POST['remember']??'')==='1'?'login_form':'login_form_once');
+                pp2107_save(pp2107_brand((int)$location['id']));
                 header('Location: /peetripizza/',true,303);exit;
             }
-            $error=($GLOBALS['pp_login_fail']??'')==='denied'?'Vale parool. Kontrolli ja proovi uuesti.':'Peetri Pizza server ei vasta. Kontrolli internetti ja proovi mõne hetke pärast uuesti.';
+            $error=($GLOBALS['pp_login_fail']??'')==='denied'?'Vale parool. Kontrolli ja proovi uuesti.':(pp2107_brand((int)$location['id'])==='pappa'?'Pappa':'Peetri').' Pizza server ei vasta. Kontrolli internetti ja proovi mõne hetke pärast uuesti.';
             $errorKind=($GLOBALS['pp_login_fail']??'')==='denied'?'password':'network';
         } elseif($error==='') $error='Vali seadistatud pitseeria ja sisesta parool.';
     }
@@ -83,8 +99,15 @@ function pp_norm_name(string $v): string {
     return function_exists('mb_strtolower')?mb_strtolower($v,'UTF-8'):strtolower($v);
 }
 $configured=pp1815_locations();
-// v19.91: the Pappa page shows only the Pappa points (pappapizza.ee, or marked Pappa in Robinsoni OS)
-if($pp1989_pappa)$configured=array_values(array_filter($configured,static fn($l)=>function_exists('pp1848_brand')&&pp1848_brand((int)$l['id'])==='pappa'));
+// v19.91: the Pappa page shows only the Pappa points (pappapizza.ee, or marked Pappa in Robinsoni OS); v21.0.7: the Peetri page only Peetri's
+if($chosen>0&&pp2107_brand($chosen)==='pappa')$pp1989_pappa=true; // an error answer stays with the brand of the point tried
+$pp2107_other=[];$pp2107_mine=[];
+foreach($configured as $l){if((pp2107_brand((int)$l['id'])==='pappa')===$pp1989_pappa)$pp2107_mine[]=$l;else $pp2107_other[]=(int)$l['id'];}
+$configured=$pp2107_mine;
+// A remembered device sees this form only with ?parool, so the switch keeps it. A device that has not chosen yet and last
+// logged in to a point of the other brand is taken there once (login-brand-v21070.js).
+$pp2107_q=isset($_GET['parool'])||pp1846_remembered()?'&amp;parool=1':'';
+$pp2107_auto=$pp2107_get&&!$pp1989_page&&$pp2107_saved===''&&!isset($_GET['aegus']);
 // v18.15: the list has every pizzeria; if exactly one is set up on this server, it is chosen by default.
 $own=array_values(array_filter($configured,static fn($l)=>!empty($l['configured'])));
 if(!$chosen&&count($own)===1)$chosen=(int)$own[0]['id'];
@@ -97,7 +120,7 @@ $pp1989_name=$pp1989_pappa?'Pappa Pizza':'Peetri Pizza';
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="<?= $pp1989_pappa?'#b5121b':'#00824a' ?>">
 <title><?= $pp1989_name ?> — Köögi sisselogimine</title>
 <link rel="stylesheet" href="assets/login-v175.css?v=17.5.0"><link rel="stylesheet" href="assets/login-v1720.css?v=17.20.0">
-<link rel="stylesheet" href="assets/login-v1740.css?v=17.40.0"><link rel="stylesheet" href="assets/guide-v1834.css?v=18.34.0"><?php $pp1989_b=$pp1989_pappa?'pappa':'peetri'; ?><link rel="manifest" href="assets/<?= $pp1989_pappa?'manifest-pappa-v1851.json':'manifest-v1740.json' ?>?v=18.51.0"><link rel="apple-touch-icon" href="assets/icon30-<?= $pp1989_b ?>-180-v1851.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon30-<?= $pp1989_b ?>-192-v1851.png"><link rel="stylesheet" href="assets/login-v1815.css?v=18.15.0"><script src="assets/login-v175.js?v=17.20.0" defer></script><script src="assets/login-v1815.js?v=18.15.0" defer></script><link rel="stylesheet" href="assets/login-v1828.css?v=18.30.0"><script src="assets/login-v1828.js?v=18.30.0" defer></script><link rel="stylesheet" href="assets/login-v1846.css?v=18.46.0"><link rel="stylesheet" href="assets/login-v1848.css?v=18.48.0"><link rel="stylesheet" href="assets/login-v1849.css?v=18.48.1"><script src="assets/login-v1848.js?v=19.89.0" defer></script><link rel="stylesheet" href="assets/login-v1879.css?v=18.80.0"><link rel="stylesheet" href="assets/login-v1884.css?v=18.85.0"><script src="assets/login-v1884.js?v=18.85.0" defer></script><link rel="stylesheet" href="assets/login-pappa-v1989.css?v=19.89.0">
+<link rel="stylesheet" href="assets/login-v1740.css?v=17.40.0"><link rel="stylesheet" href="assets/guide-v1834.css?v=18.34.0"><?php $pp1989_b=$pp1989_pappa?'pappa':'peetri'; ?><link rel="manifest" href="assets/<?= $pp1989_pappa?'manifest-pappa-v1851.json':'manifest-v1740.json' ?>?v=18.51.0"><link rel="apple-touch-icon" href="assets/icon30-<?= $pp1989_b ?>-180-v1851.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon30-<?= $pp1989_b ?>-192-v1851.png"><link rel="stylesheet" href="assets/login-v1815.css?v=18.15.0"><script src="assets/login-v175.js?v=17.20.0" defer></script><script src="assets/login-v1815.js?v=18.15.0" defer></script><link rel="stylesheet" href="assets/login-v1828.css?v=18.30.0"><script src="assets/login-v1828.js?v=18.30.0" defer></script><link rel="stylesheet" href="assets/login-v1846.css?v=18.46.0"><link rel="stylesheet" href="assets/login-v1848.css?v=18.48.0"><link rel="stylesheet" href="assets/login-v1849.css?v=18.48.1"><script src="assets/login-v1848.js?v=19.89.0" defer></script><link rel="stylesheet" href="assets/login-v1879.css?v=18.80.0"><link rel="stylesheet" href="assets/login-v1884.css?v=18.85.0"><script src="assets/login-v1884.js?v=18.85.0" defer></script><link rel="stylesheet" href="assets/login-pappa-v1989.css?v=19.89.0"><link rel="stylesheet" href="assets/login-brand-v21070.css?v=21.0.7"><script src="assets/login-brand-v21070.js?v=21.0.7" defer></script>
 </head><body class="pl-body">
 <main class="pl-shell">
 <section class="pl-brand" aria-hidden="false">
@@ -118,6 +141,10 @@ $pp1989_name=$pp1989_pappa?'Pappa Pizza':'Peetri Pizza';
 <section class="pl-panel">
  <form method="post" action="/peetripizza/" autocomplete="on" id="pl-form" class="pl-card" novalidate>
   <input type="hidden" name="csrf" value="<?= pp_e(pp_csrf()) ?>"><?php if($pp1989_pappa): ?><input type="hidden" name="brand" value="pappa"><?php endif; ?>
+  <nav class="pl2107-brand" id="pl2107-brand" aria-label="Bränd"<?= $pp2107_auto&&$pp2107_other?' data-other="'.implode(',',$pp2107_other).'"':'' ?>>
+   <a href="/peetripizza/?brand=peetri<?= $pp2107_q ?>" class="is-peetri"<?= $pp1989_pappa?'':' aria-current="true"' ?>><img src="assets/peetri-logo-square-v185.png" alt="" width="36" height="36">Peetri Pizza</a>
+   <a href="/peetripizza/?brand=pappa<?= $pp2107_q ?>" class="is-pappa"<?= $pp1989_pappa?' aria-current="true"':'' ?>><img src="assets/pappa-logo-96-v1848.png" alt="" width="36" height="36">Pappa Pizza</a>
+  </nav>
   <h1>Logi sisse</h1>
   <p class="pl-lead">Vali töökoht ja sisesta selle parool.</p>
   <?php if($error): ?><div class="pl-msg pl-msg-error" role="alert" data-kind="<?= pp_e($errorKind) ?>"><?= pp_e($error) ?></div><?php endif; ?>
@@ -126,7 +153,7 @@ $pp1989_name=$pp1989_pappa?'Pappa Pizza':'Peetri Pizza';
   <fieldset class="pl-field">
    <legend>Töökoht</legend>
    <?php if(!$configured&&$pp1989_pappa): ?>
-   <div class="pl-msg pl-msg-error">Pappa Pizza pitseeriaid ei leitud. <a href="/peetripizza/?parool">Kõik pitseeriad</a></div>
+   <div class="pl-msg pl-msg-error">Pappa Pizza pitseeriaid ei leitud. Proovi mõne minuti pärast uuesti.</div>
    <?php elseif(!$configured): ?>
    <div class="pl-msg pl-msg-error">Ühtegi pitseeriat pole serveris seadistatud. Võta ühendust administraatoriga.</div>
    <?php else: ?>
