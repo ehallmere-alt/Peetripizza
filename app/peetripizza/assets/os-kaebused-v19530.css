@@ -2,9 +2,6 @@
 @media(max-width:720px){html body.os93 .band .tabs a.tab-kaebused{display:none!important}}
 .os93 .band .tabs a .n47{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:999px;background:var(--warn,#b7791f);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:800}
 .os93 .veel22 small{display:block;color:#7a4f0e;font-weight:700;font-size:13px}
-.os93 .kb47tana{margin:12px 0 0}
-.os93 .kb47tana a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#fff7e8;border:1px solid #f0d9ad;color:#6b4a12;text-decoration:none;font-size:15px}
-.os93 .kb47tana svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .os93 .kb47sum{margin:18px 0 10px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px}
 .os93 .kb47sum h1,.os93 .h47{margin:0;font-size:22px;line-height:1.2;width:100%}
 .os93 .kb47sum p{margin:0;font-size:16px;color:#3d4f45}

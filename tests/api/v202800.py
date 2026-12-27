@@ -67,7 +67,7 @@ c,h=page('?v=tainas&p=7');Q=cut(h,'class="dq41l"','</ul>')
 check('(6) when they ordered: its own line, no dot left',c==200 and not bad(h) and 'nw28">viimati ' in Q and not re.search(r'·\s*<span class="nw11',Q),txt(Q))
 # (7) owner 25.12 «Это меню практически не видно»
 c,h=page('?v=kohad');N=cut(h,'<nav class="sub67"','</nav>');S=cut(h,'class="kt28"','</ul>')
-check('(7) four sub-tabs (v20.60: + Frantsiis), each with an icon, one open',c==200 and not bad(h) and bal(h) and N.count('<svg')==4 and N.count('aria-current')==1 and all('<span>%s</span>'%x in N for x in('Pitseeriad','Koduleht','Tainas','Frantsiis')),N)
+check('(7) three sub-tabs (v20.96: no Koduleht), each with an icon, one open',c==200 and not bad(h) and bal(h) and N.count('<svg')==3 and N.count('aria-current')==1 and all('<span>%s</span>'%x in N for x in('Pitseeriad','Tainas','Frantsiis')),N)
 r=php('echo pp202800_summary(58,["ok"=>0,"all"=>5],5),"@@",pp202800_summary(1,["ok"=>1,"all"=>1],0),"@@",pp202800_summary(3,["ok"=>0,"all"=>0],0);').split('@@')
 check('(7) numbers count pizzerias; a problem opens Tervis','<b>58</b>' in r[0] and '<b>0 / 5</b>' in r[0] and '?v=tervis' in r[0] and 'vajavad pilku' in r[0],r[0])
 check('(7) all well; nothing started = no «0 / 0»','kõik korras' in r[1] and '?v=tervis' not in r[1] and r[2].count('<li')==1,r)

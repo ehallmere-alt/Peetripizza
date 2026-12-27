@@ -67,11 +67,11 @@ check('header counts the same','data-st="1/3 lahti"' in h and 'bad58' in h,re.fi
 c,k=page('?v=kohad');R=lambda i:(re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%i,k,re.S) or [0,''])[1]
 check('Pitseeriad agrees with Täna',c==200 and not bad(k) and 'lahti70' in R(47) and 'kinni70' in R(65) and 'q29' in R(66) and 'lahti70' not in R(66) and '<b>1 / 3</b><span>lahti praegu' in k,(R(66)[-200:],re.findall(r'<ul class="kt28">.*?</ul>',k)))
 c,k=page('?v=koht&id=66');check('one pizzeria: the same words',c==200 and not bad(k) and 'state op29 o29-m' in k and '>Töötab' not in k)
-c,k=page('?v=koduleht');check('Koduleht opens',c==200 and not bad(k) and 'class="k86">KINNI' in k)
+c,k=page('?v=koduleht');check('Koduleht opens',c==200 and not bad(k) and 'class="kinni70">KINNI' in k)
 # a silent site: nothing is green, asked at most once a minute
 json.dump({'at':now-4000,'rows':{'47':row(False)},'tried':now},open(SITE,'w'))
 c,h=page('?v=punktid');check('old copy of the site: unknown, not green','o29-o"' not in article(h,47) and 'Seis teadmata' in article(h,47) and json.load(open(SITE))['tried']==now,txt(article(h,47)))
-check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-5:]==['os-sammud-v209100','os-tahendus-v209400','os-pitsa-v206400','os-menuu-v206000','os-telefon-v206500'] and 'os-lahti-v202900.css' in h)
+check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-5:]==['os-tahendus-v209400','os-uksleht-v209600','os-pitsa-v206400','os-menuu-v206000','os-telefon-v206500'] and 'os-lahti-v202900.css' in h)
 for f in [SITE,LOC,OWNER]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
     if os.path.exists(f):os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

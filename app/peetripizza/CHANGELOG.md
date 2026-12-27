@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.96.0 — админка, пакет 30: одна страница вместо двух, больше вкладок на компьютере
+Eddyk 27.12: «Вкладки pitseriiiad и Koduleht не одно и тоже ?» → «Объединить»; «Когда на компьютере может добавить вкладок в меню а то мало там»; «Окошко 3 kaebust … уберем».
+1. Вкладки Koduleht больше нет, всё в Pitseeriad. Старый адрес `?v=koduleht` открывает Pitseeriad.
+2. В строке точки видно «N otsas», «OS: parool puudub» и что сайт не принял изменение. Внутри строки: кто отправляет на сайт, Ooteaeg на сайте, что именно otsas.
+3. Под списком «Mitu pitseeriat korraga»: закрыть или открыть несколько и Otsas в нескольких, две свёртки. Действие то же (`r86`), только у владельца.
+4. На компьютере в верхнем меню ещё Tainas и Frantsiis, от 1020 px и Kaebused с Kalender. Горит вкладка самой страницы.
+5. Второй ряд вкладок у Pitseeriad на компьютере убран (повторял верхний). На телефоне меню прежнее, в шапке три вкладки вместо четырёх.
+6. На Täna убрано окошко «N kaebust ootavad vastust». Число осталось в колокольчике.
+
 ## 20.94.0 — 2026-12-27 (Robinsoni OS, pack 29: icons with a meaning)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Esitlus partnerile: every benefit and every step has its own icon instead of ten equal ticks, also on the slides and on paper. The icon follows the words of the line. The menu strip shows eight different pizzas of both brands (it was the first eight of the ABC, four of them cheese pizzas). On paper there is no menu of the OS and the contact is not cut in two.

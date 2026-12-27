@@ -13,7 +13,7 @@
  const calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const tabs=document.querySelector('.band .tabs');
  const links=tabs?Array.from(tabs.querySelectorAll('a[href]')).filter(a=>getComputedStyle(a).display!=='none'):[]; // v19.3: phone hides Tainas/Bränd behind Veel
- const curIdx=links.findIndex(a=>a.getAttribute('aria-current')==='page');
+ const curIdx=links.map(a=>a.getAttribute('aria-current')).lastIndexOf('page'); // v20.96: Tainas is lit, not Pitseeriad it lives in
  const KEY='os99-tab';
 
  /* ---------- (4) pill + slide in from the side we came from ---------- */

@@ -35,7 +35,7 @@ def remote(i):
     f=PD+'/os-remote-%d.json'%i
     return json.load(open(f)) if os.path.exists(f) else {}
 def row(h,i):
-    m=re.search(r'<li class="r86[^"]*"><a class="n86" href="\?v=kohad&amp;open=%d#k%d">.*?</li>'%(i,i),h,re.S)
+    m=re.search(r'<details class="k93 k70 [^"]*" id="k%d".*?<section class="b70 (?:set70|os75)|<details class="k93 k70 [^"]*" id="k%d".*?</details>'%(i,i),h,re.S) # v20.96: the row of Pitseeriad
     return m.group(0) if m else ''
 for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
 mode('ok')

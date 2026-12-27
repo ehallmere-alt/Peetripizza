@@ -48,7 +48,6 @@ RF=PD+'/recipes-v19250.json';OF=PD+'/os-omahind-v19960.json'
 json.dump({'list':{'11111111':{'name':'Margherita','brand':'peetri','rows':[row('Juust','90','120')],'steps':['Rulli']},'22222222':{'name':'Pepperoni','brand':'peetri','rows':[row('Sink','40')]}}},open(RF,'w'));json.dump({'p':{'juust':800},'fix':{},'vat':24},open(OF,'w'))
 c,h=page('retseptid');G=h[h.find('rc251-grid'):];G=G[:G.find('</ul>')]
 check('Retseptid: no logo in the rows of one brand, icons on what is missing',c==200 and not bad(h) and bal(h) and '<li>' in G and 'bl95' not in G and len(re.findall(r'<a href="\?v=(?:grammid|allergeenid)[^"]*"><svg',h))==2,G[:300])
-c,h=page('koduleht');check('Koduleht: no key without marks','class="ck86"' in h or ('hint86">✓' not in h and not bad(h) and c==200))
 c,h=page('kampaaniad&osa=tulemused');D=h[h.find('class="res95"'):];D=D[:D.find('</dl>')]
 check('Tulemused: an icon on each number',c==200 and not bad(h) and bal(h) and D.count('<dt><svg')==3,D[:300])
 c,h=page('votjad');N=h[h.find('class="to69"'):];N=N[:N.find('</nav>')];check('Partnerid: an icon on each button',not bad(h) and N.count('<svg')==N.count('<a ')==3,N)
