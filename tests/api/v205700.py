@@ -79,7 +79,7 @@ def hol(extra=''):
 Y={'2025-12-%02d'%d:day(10) for d in (3,10,17,24)};Y['2025-12-31']=day(30)
 json.dump({'days':Y},open(FILES[0],'w'));json.dump({'days':{**{'2025-12-%02d'%d:day(4) for d in (3,10,17)},'2026-12-24':day(7)}},open(FILES[1],'w'))
 r=hol()
-check('last New Year\'s Eve',re.search(r'x Viimati 31\.12\.2025: 30 tellimust Võrreldes tavalise päevaga \(kolmapäev\) \+200% Käive 600 € Kõige kiirem tund 18–19 · 23 tell\. Tellimusi tuli 12–19 Pitsasid 60 Tainast kulus umbes 4 vanni',r),r)
+check('last New Year\'s Eve',re.search(r'x Viimati 31\.12\.2025: 30 tellimust Võrreldes tavalise päevaga \(kolmapäev\) \+200% Käive 600 € Kõige kiirem tund 18–19 · 23 tell\. Tellimusi tuli 12–19 Pitsasid 60',r) and 'Tainast kulus' not in r,r)
 check('who had no orders that day is named','Tellimusi polnud: &lt;Kose&gt;' in r,r)
 check('a holiday without data: the last one we know',re.search(r'andmeid veel pole\. Viimane püha andmetega, jõululaupäev 24\.12: 7 tellimust',r),r)
 json.dump({'days':{}},open(FILES[0],'w'));json.dump({'days':{}},open(FILES[1],'w'));r=hol()

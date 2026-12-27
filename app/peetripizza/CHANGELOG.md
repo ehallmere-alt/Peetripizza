@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.95.0 — 2026-12-27 (Robinsoni OS: Tainas in one list, only real orders)
+Owner 27.12 «Тут вообще не понятно что за ванны». Only Robinsoni OS and the text of the dough reminder; nothing is sent to the sites.
+1. Tainas is one list «Taigna tellimused»: the last order of every pizzeria («26 vanni», E 21.12, 390 palli), the ones before it, «tuleb homme» / «tuleb täna». On top: 1 vann = 15 taignapalli.
+2. Gone: «Kui palju tellida». It counted from the pizzas of the kitchen app only and advised 2 tubs where 15–26 are ordered. Instead «Tavaliselt esmaspäeval …»: the mean of real orders on that weekday, only when there are two of them. The same in «Meenuta köögile», under Pühad no amounts any more.
+3. Gone: «1,5 pitsat vannist» and «Ei tellinud». A pizzeria whose order we have not seen is «Tellimust pole näha», with the reason.
+4. OS reads today's dough orders (GET) twice an hour on any of its pages and in tools/os-feed.php, before only while Tainas was open.
+
 ## 20.91.0 — 2026-12-27 (Robinsoni OS, pack 28: icons and pictures on the pages of a pizzeria and Frantsiis)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Pitseeriad, an opened pizzeria: icons by Ooteaeg, Köök, Tahvel, OS loeb ise, Seaded and on the buttons.

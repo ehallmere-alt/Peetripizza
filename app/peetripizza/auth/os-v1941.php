@@ -6,7 +6,7 @@ require_once __DIR__.'/site-ids-v19900.php'; // v19.91
  * Kitchens order dough in the official Peetri panel, so our own dough-<id>.json is mostly empty.
  * Here the OS reads GET https://peetripizza.ee/api/internal-orders/todays-orders (read only, the same request the
  * kitchen dough page already makes in api/dough-site.php) with the pizzeria's remembered login (os-feed v19.1),
- * at most once per 5 minutes per pizzeria, only while the Tainas tab is open. Never writes to peetripizza.ee.
+ * at most once per 5 minutes per pizzeria on the Tainas tab, twice an hour on the other pages (v20.95). Never writes to peetripizza.ee.
  * Every answer is also kept per day (dough-site-days-<id>.json, 120 days) so periods work.
  */
 
@@ -63,13 +63,13 @@ function pp1941_total(int $id,string $from,string $to): int {
 }
 
 /** Read today's dough orders for pizzerias with a remembered login. Never throws, never blocks more than ~8 s. */
-function pp1941_dough_poll(array $ids): void {
+function pp1941_dough_poll(array $ids,int $every=PP1941_DOUGH_EVERY): void {
     if(!function_exists('curl_multi_init')||!function_exists('pp1901_read'))return;
     $tz=new DateTimeZone('Europe/Tallinn');$today=(new DateTimeImmutable('now',$tz))->format('Y-m-d');$now=time();$due=[];
     foreach($ids as $id){$id=(int)$id;if($id<1)continue;
         $r=pp1901_read($id);$t=$r['t']??null;if(!is_string($t)||strlen($t)<12||!empty($r['dead']))continue;
         $f=pp1941_dir().'/dough-site-'.$id.'.json';$old=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
-        if(is_array($old)&&($old['day']??'')===$today&&$now-(int)($old['_at']??0)<PP1941_DOUGH_EVERY)continue;
+        if(is_array($old)&&($old['day']??'')===$today&&$now-(int)($old['_at']??0)<$every)continue;
         $due[$id]=$t;
     }
     if(!$due)return;
