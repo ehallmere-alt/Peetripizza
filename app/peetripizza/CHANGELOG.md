@@ -17,6 +17,13 @@ Eddyk «Надо чтобы были или онлайн или оффлайн �
 
 Eddyk «Aruanne на весь экран»: на компьютере зелёный блок во всю ширину и целиком помещается по высоте.
 
+## 20.95.0 — 2026-12-27 (Robinsoni OS: Tainas in one list, only real orders)
+Owner 27.12 «Тут вообще не понятно что за ванны». Only Robinsoni OS and the text of the dough reminder; nothing is sent to the sites.
+1. Tainas is one list «Taigna tellimused»: the last order of every pizzeria («26 vanni», E 21.12, 390 palli), the ones before it, «tuleb homme» / «tuleb täna». On top: 1 vann = 15 taignapalli.
+2. Gone: «Kui palju tellida». It counted from the pizzas of the kitchen app only and advised 2 tubs where 15–26 are ordered. Instead «Tavaliselt esmaspäeval …»: the mean of real orders on that weekday, only when there are two of them. The same in «Meenuta köögile», under Pühad no amounts any more.
+3. Gone: «1,5 pitsat vannist» and «Ei tellinud». A pizzeria whose order we have not seen is «Tellimust pole näha», with the reason.
+4. OS reads today's dough orders (GET) twice an hour on any of its pages and in tools/os-feed.php, before only while Tainas was open.
+
 ## 20.94.0 — 2026-12-27 (Robinsoni OS, pack 29: icons with a meaning)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Esitlus partnerile: every benefit and every step has its own icon instead of ten equal ticks, also on the slides and on paper. The icon follows the words of the line. The menu strip shows eight different pizzas of both brands (it was the first eight of the ABC, four of them cheese pizzas). On paper there is no menu of the OS and the contact is not cut in two.

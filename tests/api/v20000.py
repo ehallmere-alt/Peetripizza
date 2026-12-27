@@ -60,7 +60,7 @@ check('Pitseeriad: all fine = no words',c==200 and not bad(h) and 'class="k93 k7
 check('Pitseeriad: printer trouble is written once',row(65).count('Printer')==1 and 'Printer ei vasta' in row(65),row(65))
 check('Tahvel · Printer · Peetri sait are still inside the row','class="tv74"' in h)
 s=h[h.find('class="k93sum"'):];check('«+ Uus pitseeria» stands with the summary','?v=uus' in s[:s.find('</section>')])
-c,h=page('?v=tainas');check('Tainas: advice before the last orders',c==200 and not bad(h) and 0<h.find('id="prognoos96"')<h.find('id="tainas81"'))
+c,h=page('?v=tainas');check('Tainas: one list (v20.95)',c==200 and not bad(h) and h.count('id="tainas81"')==1 and 'id="prognoos96"' not in h)
 for q,t in [('?v=koduleht','Pitseeriad'),('?v=muuk&id=47','Mida müüme')]:
     c,h=page(q);check('page name: '+t,c==200 and not bad(h) and '<h1>'+t+'</h1>' in h,re.findall('<h1>.*?</h1>',h))
 check('«Mida müüme» without products says why','Toodete nimekirja pole veel' in h)
