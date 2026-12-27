@@ -64,8 +64,7 @@ for f in D:json.dump({'days':{N(-1):{'n':9,'m':9000,'mn':9,'p':9,'h':{'12':9},'z
 def dough(a,b):
     for i,d in((47,a),(65,b)):json.dump({N(d):{'i':{'jahutatud_tainas':5},'n':1,'t':'13:%02d'%i if i<60 else '09:10'}},open(PD+'/dough-site-days-%d.json'%i,'w'))
     return page('tainas&p=7')[1]
-h=dough(-1,-1);Q=h.split('id="kes60"')[1].split('</section>')[0];check('Tainas: the same day is said once',not bad(h) and bal(h) and txt(Q).count('viimati')==1 and 'Kõik tellisid viimati' in Q,txt(Q))
-h=dough(-1,-2);Q=h.split('id="kes60"')[1].split('</section>')[0];check('Tainas: different days stay in their rows',not bad(h) and txt(Q).count('viimati')==2 and 'Kõik tellisid' not in Q,txt(Q))
+h=dough(-1,-2);Q=h.split('id="tainas81"')[1].split('</section>')[0];check('Tainas: one list, both pizzerias (v20.95)',not bad(h) and bal(h) and txt(Q).count('5 vanni')==2 and 'tuleb täna' in Q,txt(Q))
 check('no inline style',not any(' style="' in page(q)[1].split('<main')[1] for q in('grammid','kampaaniad&osa=omahind','allergeenid','tainas')))
 for f in[RF,OF]+D+[PD+'/dough-site-days-%d.json'%i for i in(47,65)]:os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

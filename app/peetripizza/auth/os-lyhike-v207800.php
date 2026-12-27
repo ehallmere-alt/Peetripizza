@@ -35,7 +35,3 @@ function pp207800_meta(array $r): string {
     return $o?implode(' · ',$o):'Täitmata';
 }
 
-/** (6) The day all of them ordered last, '' when the days differ or there is one pizzeria. $rows: id → ['d'=>Y-m-d]. */
-function pp207800_same_day(array $rows): string {
-    $d=array_unique(array_column($rows,'d'));return count($rows)>1&&count($d)===1?(string)reset($d):'';
-}

@@ -108,3 +108,17 @@ html body.os93 #r37 .kt37.two37{grid-template-columns:repeat(2,minmax(0,1fr));ma
  html body.os93 #r37 .pn37 button{flex:1}
 }
 @media (min-width:1000px) and (max-width:1199px){html body.os93 #r37 .tl37{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* v20.97 Kuhu postitad? */
+html body.os93 #r37 .ne96{margin-top:14px}
+html body.os93 #r37 .tl96{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin:16px 0 0;padding:0}
+html body.os93 #r37 .tl96 li{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0}
+html body.os93 #r37 .tl96 canvas{display:block;width:100%;height:auto;margin:auto 0 6px;border-radius:8px;background:#eef2ee}
+html body.os93 #r37 .tl96 b{font-size:15px;font-weight:750;color:#13241b}
+html body.os93 #r37 .tl96 small{min-height:2.5em;font-size:13px;line-height:1.25;color:#5d6e64}
+html body.os93 #r37 .tl96 button{min-height:44px;padding:0 6px;border:1px solid #17643f;border-radius:12px;background:#17643f;color:#fff;font:inherit;font-size:14.5px;font-weight:750;font-variant-numeric:tabular-nums;cursor:pointer}
+html body.os93 #r37 .tl96 button+button{margin-top:4px;background:#fff;color:#17643f}
+html body.os93 #r37 .tl96 button:disabled{opacity:.6}
+html body.os93 #r37 .tl96 button:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+html body.os93 #r37 #mg96:empty{display:none}
+html body.os93 #r37 .hd96{margin:22px 0 0;font-size:17px;font-weight:750;color:#13241b}

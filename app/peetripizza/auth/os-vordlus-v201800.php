@@ -30,11 +30,11 @@ function pp201800_fair(array $days,string $pk,string $pto,DateTimeImmutable $now
 /** (2) */
 function pp201800_dough_open(DateTimeImmutable $now): bool {return in_array((int)$now->format('N'),[1,3,5],true)&&$now->format('H:i')<'15:05';}
 function pp201800_dough_text(DateTimeImmutable $now): string {return 'Tellige tainas täna, '.PP1861_WD[(int)$now->format('N')].' '.$now->format('j.n').', kuni 15:05.';}
-/** v20.25 (3): « Soovitus …» from «Kui palju tellida» of this pizzeria; '' when there is too little history. */
+/** v20.25 (3), v20.95: the usual amount of this weekday from real orders; '' when there are fewer than two of them. */
 function pp202500_advice(int $id,DateTimeImmutable $now): string {
     $O=pp19963_orders($now,1);$d=$now->format('Y-m-d');if(!$O||$O[0]['day']!==$d)return '';
-    $x=pp19963_need((array)(pp1847_point($id)['days']??[]),$O[0]['cover'],$d);
-    return $x?' Soovitus '.pp19180_vanni($x['v']).' või '.($x['f']===1?'1 kast':$x['f'].' kasti').' külmutatud. Lahuta see, mis külmkapis on.':'';
+    $wd=(int)$now->format('N');$x=pp209500_usual(pp209500_orders($id,$now),$wd,$d);
+    return $x!==''?' Tavaliselt '.PP209500_ON[$wd].' '.$x.'. Lahuta see, mis külmkapis on.':'';
 }
 /** The amount may change during the day, so today's reminder is known by its first sentence. */
 function pp202500_reminded(int $id,DateTimeImmutable $now,array $tasks): bool {

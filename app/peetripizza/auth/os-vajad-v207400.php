@@ -20,7 +20,7 @@ function pp207400_start(array $c,array $K,string $today): string {
     array_push($P,['v=trykised&osa=menuu#valik64','Menüü A4','Kogu menüü või ainult pitsad'],['v=trykised&osa=suur#valik64','Suur menüü A3','Saali seinale, suur kiri'],['v=trykised&osa=laud#valik64','Menüü lauale','QR-kood, menüü kolmes keeles'],['v=trykised','Kõik trükised','Uksesildid, kleebised, kalender']);
     return '<section class="panel wide k95 vj74"><header><h2>Mida sa vajad?</h2></header><ul class="ls95 av95">'
         .($boss?$link('v=kampaaniad&amp;uus=1','kampaaniad','Uus kampaania','Hind, kuupäevad ja pitseeriad'):'')
-        .$link('v=kampaaniad&amp;osa=reklaam','postitused','Postitus Facebooki','Pilt ja valmis tekst')
+        .$link('v=kampaaniad&amp;osa=reklaam','postitused','Facebook, Instagram, TikTok','Pilt, video ja valmis tekst')
         .$fold('trykised','Plakat või menüü','Prindi ise või saada trükikotta',$P)
         .$fold('ekraanid','Pilt ekraanile','Pitseeria saali teler',[['v=kampaaniad&osa=reklaam&tab=ekraan#r37','Pilt pitsaga','Tee uus pilt ja salvesta'],['v=kampaaniad&osa=reklaam&tab=film#r37','Video pitsaga','13 sekundit, telefonile või ekraanile'],['v=ekraanid','Mida ekraan näitab','Pildid, menüü ja kampaaniad ekraanil']])
         .'</ul></section>';

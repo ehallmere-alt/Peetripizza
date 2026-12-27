@@ -43,7 +43,7 @@ page=lambda q:req(o,'os/'+q)[:2]
 bal=lambda h:all(h.count('<'+t)==h.count('</'+t+'>') for t in('section','details','ul','div','table','tr','form'))
 cut=lambda h,a,b='</section>':h[h.find(a):h.find(b,h.find(a))] if a in h else ''
 def php(code,*a):
-    r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["owner-v1861","owner-v1881","owner-more-v1881","os-v1941","os-kaebused-v19530","os-v19180","os-read-v201300","os-otsus-v201000","os-vordlus-v201800","os-lihtne-v202100","owner-v1847","os-kampaania-v19950","os-prognoos-v19960"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
+    r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["owner-v1861","owner-v1881","owner-more-v1881","os-v1941","os-kaebused-v19530","os-v19180","os-read-v201300","os-otsus-v201000","os-vordlus-v201800","os-lihtne-v202100","owner-v1847","os-kampaania-v19950","os-prognoos-v19960","dough-real-v201200","os-tellitud-v209500"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
 # (1)(2) source level: every comparison with the period before goes through pp201800_fair (its own cases are in v201800.py)
 src=open(WEB+'/omanik.php').read()
 check('(1)(2) Täna, pizzeria page and Kuu aruanne compare up to the same time',"pp201800_fair((array)$pts[$id]['days'],$g90,$gFrom,$nowT)" in src and "pp201800_fair((array)$p['days'],'7',$k7f,$nowT)" in src and "$partial?pp201800_fair((array)$p['days'],'kuu',$pTo,$nowT):$p['days']" in src)
@@ -65,21 +65,20 @@ check('(1) phone chart of 7 days: short day names','.%s</text>'%today.strftime('
 c,h=page('?v=kuu');x=cut(h,'class="a4kpis"')
 check('(2) Kuu aruanne: the running month says how it compares',c==200 and not bad(h) and bal(h) and 'viimane päev sama kellaajani' in h and (today.day<3 or flat(x)),re.sub('<[^>]+>',' ',x))
 # (3) the moment is a parameter; fixture = 28 days of 59 pizzas before a Monday
-json.dump({'days':{(datetime.date(2026,12,28)-datetime.timedelta(days=i)).isoformat():{'n':50,'m':1000,'p':59} for i in range(1,40)}},open(PD+'/analytics-days-47.json','w'))
+json.dump({'days':{(datetime.date(2026,12,28)-datetime.timedelta(days=i)).isoformat():{'n':50,'m':1000,'p':9} for i in range(1,40)}},open(PD+'/analytics-days-47.json','w'))
 json.dump({'days':{}},open(PD+'/analytics-days-65.json','w'))
-json.dump({'2026-12-01':{'i':{'jahutatud_tainas':4},'n':1,'t':'09:10'}},open(PD+'/dough-site-days-47.json','w'));json.dump({'2026-12-01':{'i':{'jahutatud_tainas':4},'n':1,'t':'09:10'}},open(PD+'/dough-site-days-65.json','w'))
+json.dump({x:{'i':{'jahutatud_tainas':q},'n':1,'t':'09:10'} for x,q in(('2026-12-14',20),('2026-12-21',26),('2026-12-23',5))},open(PD+'/dough-site-days-47.json','w'));json.dump({'2026-12-01':{'i':{'jahutatud_tainas':4},'n':1,'t':'09:10'}},open(PD+'/dough-site-days-65.json','w'))
 adv=lambda i,t:php('echo pp202500_advice((int)$argv[2],new DateTimeImmutable($argv[3],$tz));',str(i),t)
-check('(3) the amount is the one of «Kui palju tellida»',adv(47,'2026-12-28 10:00')==' Soovitus 9 vanni või 3 kasti külmutatud. Lahuta see, mis külmkapis on.',adv(47,'2026-12-28 10:00'))
+check('(3) the amount is the mean of real Monday orders (v20.95)',adv(47,'2026-12-28 10:00')==' Tavaliselt esmaspäeval 23 vanni. Lahuta see, mis külmkapis on.',adv(47,'2026-12-28 10:00'))
 check('(3) no history or no order day = no amount',adv(65,'2026-12-28 10:00')=='' and adv(47,'2026-12-29 10:00')=='',(adv(65,'2026-12-28 10:00'),adv(47,'2026-12-29 10:00')))
 TF=PD+'/owner-tasks-v1881.json'
 if os.path.exists(TF):os.remove(TF)
 tasks=lambda:list(json.load(open(TF))['t'].values()) if os.path.exists(TF) else []
 post=lambda t:php('echo pp201800_dough_post([47,65],new DateTimeImmutable($argv[2],$tz));',t)
 r=post('2026-12-28 10:00');t={x['to'][0]:x['t'] for x in tasks()}
-check('(3) each kitchen gets its own amount, whole text fits',r=='r70task' and t=={47:'Tellige tainas täna, E 28.12, kuni 15:05. Soovitus 9 vanni või 3 kasti külmutatud. Lahuta see, mis külmkapis on.',65:'Tellige tainas täna, E 28.12, kuni 15:05.'},(r,t))
-f=json.load(open(PD+'/analytics-days-47.json'))
-for d in f['days']:f['days'][d]['p']=90
-json.dump(f,open(PD+'/analytics-days-47.json','w'));post('2026-12-28 11:00');check('(3) another amount later is not a second task',len(tasks())==2,tasks())
+check('(3) each kitchen gets its own amount, whole text fits',r=='r70task' and t=={47:'Tellige tainas täna, E 28.12, kuni 15:05. Tavaliselt esmaspäeval 23 vanni. Lahuta see, mis külmkapis on.',65:'Tellige tainas täna, E 28.12, kuni 15:05.'},(r,t))
+f=json.load(open(PD+'/dough-site-days-47.json'));f['2026-12-21']['i']['jahutatud_tainas']=40
+json.dump(f,open(PD+'/dough-site-days-47.json','w'));post('2026-12-28 11:00');check('(3) another amount later is not a second task',len(tasks())==2,tasks())
 if os.path.exists(TF):os.remove(TF)
 # (6)
 left=lambda s,a,b,t:php('echo pp202500_left(["from"=>$argv[2],"to"=>$argv[3]],$argv[4],$argv[5]);',a,b,s,t)

@@ -66,8 +66,8 @@ for bad_d in({'id':'999'},{'at':'1'},{'n':'nope'},{'id':'47'},{'csrf':'x'}):
     req(o,'os/',{**d,**bad_d})
 check('(3) unknown pizzeria, wrong rating, a good rating, no csrf: nothing is made',len(tasks())==1,tasks())
 req({},'os/',d);check('(3) needs a login',len(tasks())==1)
-c,h=page('?v=tainas');L=cut(h,'dq41l','</ul>')
-check('(5) pizzas per tub inside «Kes kui palju tellis», no second block',c==200 and not bad(h) and bal(h) and L.count('pitsat vannist')==2 and 'id="tp60"' not in h and L.count('vähem kui teistel')<=1,L[:900])
+c,h=page('?v=tainas')
+check('(5) Tainas: no pizzas per tub (v20.95), one block',c==200 and not bad(h) and bal(h) and 'pitsat vannist' not in h and 'id="tp60"' not in h)
 c,h=page('?v=kaebused');req(o,'os/',{'csrf':csrf(h),'action':'kb-demo-add'})
 KF=PD+'/kaebused-v19530.json';c,h=page('?v=kaebused');ks=re.findall(r'v=kaebus&amp;k=(k[a-f0-9]{10})',h)
 J={k:page('?v=kaebus&k='+k)[1] for k in dict.fromkeys(ks)}

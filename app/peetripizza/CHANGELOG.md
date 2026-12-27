@@ -8,6 +8,20 @@ Owner 27.12 «Напитки уходят с сайта а пиццы нет к�
 - Nothing new is sent to the site: the worker switches the topping with the usual two taps, switch `otsas` as before. The button is shown only while that switch is on.
 - New: `api/pitsa-otsas-v209800.php` (read only, the kept copy of the public menu), `assets/pitsa-otsas-v209800.js/.css`; the copy of the menu keeps the site ids of the toppings (`ti`). Tests: `tests/api/v209800.py`, browser test v20.98.0.
 
+## 20.97.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
+Owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток». Only Robinsoni OS; nothing is published or sent, the kitchen is not changed.
+1. «Kuhu postitad?» under the form: Facebook, Instagram or TikTok, with the files that network takes, each with its size and «Salvesta».
+2. New size `reels` (1080 × 1920): words stay out of the lower 35 % and off the right side, where Reels and TikTok put their own text and buttons. The phone video uses it too, and TikTok gets a picture.
+3. The text follows the network: more # words for Instagram and TikTok, no phone number on TikTok.
+4. On a phone «Jaga» hands the file to the app and copies the text. A browser that cannot make H.264 says so for Instagram, which takes nothing else.
+
+## 20.95.0 — 2026-12-27 (Robinsoni OS: Tainas in one list, only real orders)
+Owner 27.12 «Тут вообще не понятно что за ванны». Only Robinsoni OS and the text of the dough reminder; nothing is sent to the sites.
+1. Tainas is one list «Taigna tellimused»: the last order of every pizzeria («26 vanni», E 21.12, 390 palli), the ones before it, «tuleb homme» / «tuleb täna». On top: 1 vann = 15 taignapalli.
+2. Gone: «Kui palju tellida». It counted from the pizzas of the kitchen app only and advised 2 tubs where 15–26 are ordered. Instead «Tavaliselt esmaspäeval …»: the mean of real orders on that weekday, only when there are two of them. The same in «Meenuta köögile», under Pühad no amounts any more.
+3. Gone: «1,5 pitsat vannist» and «Ei tellinud». A pizzeria whose order we have not seen is «Tellimust pole näha», with the reason.
+4. OS reads today's dough orders (GET) twice an hour on any of its pages and in tools/os-feed.php, before only while Tainas was open.
+
 ## 20.94.0 — 2026-12-27 (Robinsoni OS, pack 29: icons with a meaning)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Esitlus partnerile: every benefit and every step has its own icon instead of ten equal ticks, also on the slides and on paper. The icon follows the words of the line. The menu strip shows eight different pizzas of both brands (it was the first eight of the ABC, four of them cheese pizzas). On paper there is no menu of the OS and the contact is not cut in two.
