@@ -88,12 +88,12 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-d-v20350.css?v=406a86ebdef4',[
+ ['kitchen-all-d-v20350.css?v=6aa360be6e00',[
   '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
-  '<link rel="stylesheet" href="assets/head-v20630.css?v=20.85.0">',
+  '<link rel="stylesheet" href="assets/head-v20630.css?v=21.0.6">',
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=03029a224ab1',[
+ ['kitchen-all-js-v20350.js?v=92e12fa414cf',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -112,7 +112,7 @@ return [
   '<script src="assets/order-dedup-v1801.js?v=18.1.0" defer></script>',
   '<script src="assets/ui-v1830.js?v=19.54.0" defer></script>',
   '<script src="assets/card-v1870.js?v=19.66.0" defer></script>',
-  '<script src="assets/ui-v1912.js?v=18.78.0" defer></script>',
+  '<script src="assets/ui-v1912.js?v=21.0.6" defer></script>',
   '<script src="assets/ui-v1913.js?v=18.13.0" defer></script>',
   '<script src="assets/ui-v1914.js?v=18.46.4" defer></script>',
   '<script src="assets/ui-v1916.js?v=18.16.0" defer></script>',
@@ -147,7 +147,7 @@ return [
   '<script src="assets/retseptid-v203100.js?v=20.99.2" defer></script>',
   '<script src="assets/raske-v206100.js?v=20.61.0" defer></script>',
   '<script src="assets/million-v1956.js?v=19.56.0" defer></script>',
-  '<script src="assets/dot-v19640.js?v=20.85.0" defer></script>',
+  '<script src="assets/dot-v19640.js?v=21.0.6" defer></script>',
   '<script src="assets/sound-v19680.js?v=19.69.0" defer></script>',
   '<script src="assets/cards-v19680.js?v=20.16.0" defer></script>',
   '<script src="assets/swap-v19780.js?v=20.16.0" defer></script>',

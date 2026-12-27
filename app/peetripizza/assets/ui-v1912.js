@@ -60,6 +60,7 @@
  // 6 — tap the logo: back to Tellimused from any page
  window.addEventListener('click',e=>{
   const l=e.target instanceof Element&&e.target.closest('header.topbar .pp116-logo');if(!l)return;
+  if(!document.body.classList.contains('pp-orders-view'))e.pp1912=true; // 21.0.6: on Tellimused the same tap is the LIVE switch (dot-v19640.js)
   const nav=document.querySelector('[data-page="orders"]');if(nav){nav.click();}
  },true);
  let q=false;

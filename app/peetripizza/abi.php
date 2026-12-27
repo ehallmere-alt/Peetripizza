@@ -26,7 +26,7 @@ $T=[
    ['net','Uusi tellimusi ei tule','Täpp logol on punane või üleval on „Tellimusi ei uuendata”.',[
      'Kas tahvli Wi-Fi on ühendatud? Vajuta <b>Proovi uuesti</b> ja oota üks minut.',
      'Täpp on roheline, aga vaikne? Kui üleval on <b>Kodulehel KINNI</b>, helista omanikule: tema avab.',
-     'Näed näidistellimusi? <b>Seaded → Köök → Päris tellimused (LIVE)</b> peab olema sees.',
+     'Täpp on hall ja näed näidistellimusi? Vajuta logole. Sama lüliti: <b>Seaded → Köök → Päris tellimused (LIVE)</b>.',
      'Ikka ei tule: vaata tellimusi Peetri paneelist ja tee pitsad. Märgi tahvlis hiljem.']],
    ['printer','Tšekk ei tule printerist','Kaardil on „Tšekk ootab” või üleval hall riba „Köögi printer ei vasta”.',[
      'Köögi arvuti sees ja rakendus seal lahti?',
@@ -69,7 +69,7 @@ $T=[
    ['net','Новые заказы не приходят','Точка на логотипе красная или сверху «Tellimusi ei uuendata».',[
      'Wi-Fi на планшете подключён? Нажми <b>Proovi uuesti</b> и подожди минуту.',
      'Точка зелёная, но тихо? Если сверху <b>Kodulehel KINNI</b>, позвони владельцу, открывает только он.',
-     'Видишь заказы-примеры? <b>Seaded → Köök → Päris tellimused (LIVE)</b> должно быть включено.',
+     'Точка серая и видишь заказы-примеры? Нажми на логотип. Тот же выключатель: <b>Seaded → Köök → Päris tellimused (LIVE)</b>.',
      'Всё равно нет: смотри заказы в панели Peetri и готовь. Отметишь на планшете потом.']],
    ['printer','Чек не печатается','На карточке «Tšekk ootab» или сверху серая полоса «Köögi printer ei vasta».',[
      'Кухонный компьютер включён, приложение на нём открыто?',
@@ -112,7 +112,7 @@ $T=[
    ['net','New orders do not come','The dot on the logo is red, or “Tellimusi ei uuendata” is at the top.',[
      'Is the tablet Wi-Fi connected? Tap <b>Proovi uuesti</b> and wait one minute.',
      'Dot green but silent? If <b>Kodulehel KINNI</b> is at the top, call the owner: they open it.',
-     'You see example orders? <b>Seaded → Köök → Päris tellimused (LIVE)</b> must be on.',
+     'Dot grey and you see example orders? Tap the logo. The same switch: <b>Seaded → Köök → Päris tellimused (LIVE)</b>.',
      'Still nothing: check the Peetri panel for orders and make the pizzas. Mark them on the tablet later.']],
    ['printer','No ticket from the printer','The card says “Tšekk ootab”, or there is a grey bar “Köögi printer ei vasta”.',[
      'Is the kitchen computer on, with the app open there?',
