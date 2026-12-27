@@ -81,7 +81,7 @@ for v in('brand','aasta','frantsiis'):
     c,h=page('?v='+v);check(v+' opens with the new layer',c==200 and not bad(h) and 'os-lihtne-v202100.css' in h)
 # (6)
 json.dump({'days':{D(0):{'n':0,'m':0,'z':{'Margherita':6}},D(1):{'n':9,'m':9000,'mn':9,'p':9,'h':{'12':9},'z':{'Kebab':9}}}},open(PD+'/analytics-days-47.json','w'));os.remove(PD+'/analytics-days-65.json')
-c,h=page('?v=ekraan');check('(6) no orders today = no pizzas on the big screen',c==200 and 'Siia tulevad tänased pitsad.' in h,cut(h,'class="pz10"','</div>'))
+c,h=page('?v=ekraan');P6=cut(h,'class="pz10"','</div>');check('(6) no orders today = yesterday on the big screen, never as today',c==200 and 'Eile enim tellitud' in P6 and 'Kebab' in P6 and 'Margherita' not in P6,cut(h,'class="pz10"','</div>'))
 for f in glob.glob(PD+'/heartbeat-*.json')+glob.glob(PD+'/print-queue-*.json'):os.remove(f)
 check('no style attribute in the new code','style="' not in open(WEB+'/auth/os-lihtne-v202100.php').read())
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
