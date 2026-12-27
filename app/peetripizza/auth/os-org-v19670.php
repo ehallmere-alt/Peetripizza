@@ -27,10 +27,10 @@ function pp19670_icon(string $k): string {
 /** Main menu: same markup as before (nav.tabs > a > svg + span), new class names so the old «hide on the phone» rules
  *  (tab-kaebused, tab-frantsiis, tab-tainas …) can not touch it. */
 function pp19670_nav(array $tabs,string $view,bool $mgr): string {
-    $g=pp19670_group($view,$mgr);
+    $g=pp19670_group($view,$mgr);$x=pp209600_lit($view);$p=$x===''?'':(PP209600_TOP[$x][2]?' up96 upw96':' up96'); // v20.96: on the computer the extra tab is lit instead
     $o='<nav class="tabs tabs67" aria-label="Vaated">';
-    foreach($tabs as $k=>$label)$o.='<a href="?v='.$k.'" class="t67 t67-'.$k.'"'.($k===$g?' aria-current="page"':'').'>'.pp19670_icon($k).'<span>'.$label.'</span></a>';
-    return $o.'</nav>';
+    foreach($tabs as $k=>$label)$o.='<a href="?v='.$k.'" class="t67 t67-'.$k.($k===$g?$p:'').'"'.($k===$g?' aria-current="page"':'').'>'.pp19670_icon($k).'<span>'.$label.'</span></a>';
+    return $o.pp209600_top($view).'</nav>';
 }
 
 /** Small sub-tabs under the header for the groups that hold more than one page. '' for the rest. */

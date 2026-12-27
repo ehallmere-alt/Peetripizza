@@ -24,7 +24,6 @@ function pp206000_map(): array {
         'kkk'=>['Küsimused','?v=kkk',[['kkk','Klientide küsimused',1]]]]],
     'kohad'=>['Pitseeriad',[
         'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
-        'koduleht'=>['Koduleht','?v=koduleht',[['koduleht','Koduleht']]],
         'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas']]],
         'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Partnerid',1],['votjad&osa=kysimus','Küsimus partneritele',1],['votjad&osa=kirjad','Kirjad partneritele',1],['votjad&osa=pakk','Uue pitseeria pakk',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
             ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Tarnijad'],['fr&s=pakkumised','Tarnijate pakkumised']]]]],
@@ -32,7 +31,7 @@ function pp206000_map(): array {
     ];
 }
 /** Views that are opened from another page and are not on the map: view => the page they belong to. */
-const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','veel'=>'pitseeriad'];
+const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','koduleht'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','veel'=>'pitseeriad'];
 
 /** [group, sub-tab] of a page. */
 function pp206000_place(string $view,string $osa=''): array {

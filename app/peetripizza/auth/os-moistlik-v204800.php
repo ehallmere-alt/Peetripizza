@@ -12,7 +12,7 @@ declare(strict_types=1);
 const PP204800_DAYS=30;
 const PP204800_MIN=3;      // fewer orders than this together is a coincidence, not a habit
 const PP204800_LOW=20;     // battery %, not charging → the bell
-const PP204800_PRINT=['punktid','aruanne','tooted','tainas','koht','tervis','hinnad','kalender','toode','koduleht','kohad','kampaaniad'];
+const PP204800_PRINT=['punktid','aruanne','tooted','tainas','koht','tervis','hinnad','kalender','toode','kohad','kampaaniad'];
 
 function pp204800_e(string $s): string {return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 

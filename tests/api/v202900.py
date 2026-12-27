@@ -41,8 +41,8 @@ $f("2026-10-09 12:00",$row,["today_orders"=>2]+$p);$f("2026-10-09 12:00",$row,["
 $f("2026-10-09 09:00",$row,["devices_online"=>1]+$p);$f("2026-10-09 12:00",["closed"=>true]+$row,["today_orders"=>9,"devices_online"=>1]);$f("2026-10-09 23:00",["closed"=>true]+$row,$p);
 $f("2026-10-09 12:00",null,["today_orders"=>9]+$p);$f("2026-10-09 12:00",$row,["today_orders"=>9]+$p,3600);$f("2026-10-09 12:00",$row,$p,60,false);$f("2026-10-09 12:00",["closed"=>false,"hours"=>[]],["today_orders"=>1]+$p);@unlink(pp1901_file(91));"""
 r=php(S).strip().split('\n')
-W=['o:Lahti kuni 22:00','o:Lahti kuni 22:00','m:Tellimusi veel pole','m:Püha, tellimusi veel pole','c:Kinni · avab 11:00','k:Kodulehel kinni','c:Kinni · homme 11:00','q:Seis teadmata','q:Seis teadmata','m:Köögist infot pole','o:Lahti']
-N=['order today','tablet on','no sign of life','holiday, no sign of life','before opening','KINNI beats orders and tablet','after closing: by the clock','the site says nothing','the list is an hour old','kitchen not read','hours unknown, orders today']
+W=['o:Lahti kuni 22:00','o:Lahti kuni 22:00','o:Lahti kuni 22:00','m:Püha, tellimusi veel pole','c:Kinni · avab 11:00','k:Kodulehel kinni','c:Kinni · homme 11:00','q:Kodulehe nimekirjas pole','q:Koduleht ei vasta','m:Tahvel väljas, parool puudub','o:Lahti']
+N=['order today','tablet on','no order yet, OS reads the pizzeria','holiday without orders','before opening','KINNI beats orders and tablet','after closing: by the clock','the site says nothing','the list is an hour old','kitchen not read','hours unknown, orders today']
 check('all cases listed',len(r)==len(W),r)
 for n,w,g in zip(N,W,r):check(n+' → '+w,g==w,g)
 # pages: 47 open, 65 KINNI, 66 silent
@@ -62,16 +62,16 @@ def article(h,i):
 c,h=page('?v=punktid')
 check('Täna: open / KINNI / silent, each in its own words',c==200 and not bad(h) and 'o29-o' in article(h,47) and 'Lahti' in article(h,47) and 'o29-k' in article(h,65) and txt(article(h,65)).count('Kodulehel kinni')==1 and 'o29-m' in article(h,66),[txt(article(h,i)) for i in(47,65,66)])
 check('Täna: no green dot that means something else','class="ok13"' not in h)
-check('Täna: the sum','1 lahti 1 kinni 1 pole kindel' in txt(h),re.findall(r'<p class="sum29">.*?</p>',h))
-check('header counts the same','data-st="1/3 lahti"' in h and 'bad58' in h,re.findall(r'data-st="[^"]*"',h))
+check('Täna: the sum','1 online 2 offline 1 vajab parooli' in txt(h),re.findall(r'<p class="sum29">.*?</p>',h))
+check('header counts the same','data-st="1/3 online"' in h and 'bad58' in h,re.findall(r'data-st="[^"]*"',h))
 c,k=page('?v=kohad');R=lambda i:(re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%i,k,re.S) or [0,''])[1]
-check('Pitseeriad agrees with Täna',c==200 and not bad(k) and 'lahti70' in R(47) and 'kinni70' in R(65) and 'q29' in R(66) and 'lahti70' not in R(66) and '<b>1 / 3</b><span>lahti praegu' in k,(R(66)[-200:],re.findall(r'<ul class="kt28">.*?</ul>',k)))
+check('Pitseeriad agrees with Täna',c==200 and not bad(k) and 'lahti70' in R(47) and 'kinni70' in R(65) and 'q29' in R(66) and 'lahti70' not in R(66) and '<b>1 / 3</b><span>online' in k,(R(66)[-200:],re.findall(r'<ul class="kt28">.*?</ul>',k)))
 c,k=page('?v=koht&id=66');check('one pizzeria: the same words',c==200 and not bad(k) and 'state op29 o29-m' in k and '>Töötab' not in k)
-c,k=page('?v=koduleht');check('Koduleht opens',c==200 and not bad(k) and 'class="k86">KINNI' in k)
+c,k=page('?v=koduleht');check('Koduleht opens',c==200 and not bad(k) and 'class="kinni70">Offline</b><small>Kodulehel kinni' in k)
 # a silent site: nothing is green, asked at most once a minute
 json.dump({'at':now-4000,'rows':{'47':row(False)},'tried':now},open(SITE,'w'))
-c,h=page('?v=punktid');check('old copy of the site: unknown, not green','o29-o"' not in article(h,47) and 'Seis teadmata' in article(h,47) and json.load(open(SITE))['tried']==now,txt(article(h,47)))
-check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-5:]==['os-tellitud-v209500','os-retseptifail-v209900','os-pitsa-v206400','os-menuu-v206000','os-telefon-v206500'] and 'os-lahti-v202900.css' in h)
+c,h=page('?v=punktid');check('old copy of the site: unknown, not green','o29-o"' not in article(h,47) and 'Offline Koduleht ei vasta' in txt(article(h,47)) and json.load(open(SITE))['tried']==now,txt(article(h,47)))
+check('new layer last',re.findall(r'assets/(os-[a-z0-9-]+)\.css',h)[-5:]==['os-retseptifail-v209900','os-uksleht-v209600','os-pitsa-v206400','os-menuu-v206000','os-telefon-v206500'] and 'os-lahti-v202900.css' in h)
 for f in [SITE,LOC,OWNER]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
     if os.path.exists(f):os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

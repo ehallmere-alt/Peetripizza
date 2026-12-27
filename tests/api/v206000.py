@@ -24,8 +24,8 @@ subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_expor
 open(A+'/web/d1/peetri_locations.php','w').write("<?php return [['id'=>47,'name'=>'Kolde Selver'],['id'=>65,'name'=>'Kose']];")
 def login(pw):
     j={};_,h=req(j,'os/');req(j,'os/',{'csrf':csrf(h),'action':'owner-login','password':pw});return j
-tabs=lambda h:re.findall(r'<span>([^<]+)</span></a>',h.split('<nav class="tabs tabs67"')[1].split('</nav>')[0])
-lit=lambda h:(re.findall(r't67-(\w+)" aria-current',h) or ['gear' if re.search(r'gear60"[^>]*aria-current',h) else ''])[0]
+tabs=lambda h:re.findall(r'<span>([^<]+)</span></a>',re.sub(r'<a [^>]*x96.*?</a>','',h.split('<nav class="tabs tabs67"')[1].split('</nav>')[0]))
+lit=lambda h:(re.findall(r't67-(\w+)[^"]*" aria-current',h) or ['gear' if re.search(r'gear60"[^>]*aria-current',h) else ''])[0]
 sub=lambda h:h.split('<nav class="sub67"')[1].split('</nav>')[0] if '<nav class="sub67"' in h else ''
 def walk(j,who):
     _,h=req(j,'os/?v=veel');L=[html.unescape(x) for x in re.findall(r'<li><a href="(\?v=[^"]+)">',h.split('class="koik60"')[1].split('</main>')[0])]

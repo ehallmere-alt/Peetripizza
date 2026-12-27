@@ -58,10 +58,5 @@ c,_,_=req(o,'os/',{'csrf':csrf(h),'action':'sms-save','sms_user':'api-user','sen
 c,h=page('?v=pitseeriad')
 check('(5) SMS: price saved from the fold, the fold then opens itself',c==200 and '<details class="mr208" open>' in h and re.search(r'name="price"[^>]*value="0[.,]07"',h) is not None,h[h.find('mr208')-30:][:500])
 
-c,h=page('?v=koduleht')
-check('(4) Koduleht: fewer than two unknown = every pizzeria its own row, no fold',c==200 and not bad(h) and 'class="un208"' not in h and h.count('<li class="r86')==2,h[-400:])
-r=subprocess.run(['php','-r','require $argv[1];echo pp20800_site_list(["<li>K</li>"],["<li>A</li>","<li>B</li>"]),"|",pp20800_site_list(["<li>K</li>"],["<li>A</li>"]);',WEB+'/auth/os-seis-v20800.php'],capture_output=True,text=True).stdout.split('|')
-check('(4) two unknown = one line with the count, rows inside','Seis teadmata: 2 pitseeriat' in r[0] and r[0].find('<li>A')>r[0].find('<details') and r[0].find('<li>K')<r[0].find('<details'),r)
-check('(4) one unknown stays a row','<details' not in r[1] and '<li>A</li>' in r[1],r)
 check('no style attribute in the new code',' style=' not in open(WEB+'/auth/os-seis-v20800.php').read())
 print(sum(res),'/',len(res));sys.exit(0 if all(res) else 1)

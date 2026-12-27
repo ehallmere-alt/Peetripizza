@@ -40,8 +40,8 @@ function ppfr_map_empty(array $towns): array {
     foreach(PPFR_MAP_LINN as $t){$b='';$d=9999.0;foreach($towns as $x)if(($k=ppfr_map_km($t,$x))<$d){$d=$k;$b=$x;}if($d>PPFR_MAP_NEAR)$o[$t]=[$b,(int)round($d)];}
     uasort($o,static fn($a,$b)=>$b[1]<=>$a[1]);return $o;
 }
-/** o = something open, k = all we know are closed, m = not sure */
-function ppfr_map_kind(array $P): string {$n=pp202900_count(array_column($P,'s'));return $n['o']?'o':($n['m']+$n['q']?'m':'k');}
+/** o = something online, k = everything offline (v20.96: only two) */
+function ppfr_map_kind(array $P): string {return pp202900_count(array_column($P,'s'))['o']?'o':'k';}
 function ppfr_map_sum(array $P): ?int {$m=null;foreach($P as $p)if($p['m']!==null)$m=($m??0)+$p['m'];return $m;}
 
 function ppfr_map_page(array $c): string {
@@ -50,7 +50,7 @@ function ppfr_map_page(array $c): string {
     uasort($T,static fn($a,$b)=>[count($b),ppfr_map_sum($b)??0]<=>[count($a),ppfr_map_sum($a)??0]);
     $sel=is_string($g['linn']??null)&&isset($T[$g['linn']])?$g['linn']:'';$E=ppfr_map_empty(array_keys($T));
     $sum=pp202900_count(array_column($D,'s'));$know=count(array_filter($D,static fn($p)=>$p['m']!==null));
-    $word=['o'=>'lahti','k'=>'kinni','m'=>'pole kindel'];
+    $word=['o'=>'online','k'=>'offline'];
     // [town => pizzerias] → circles; $near = the towns drawn on the small map
     $near=array_filter($T,static fn($t)=>ppfr_map_km('Tallinn',$t)<=PPFR_MAP_CITY,ARRAY_FILTER_USE_KEY);$far=array_diff_key($T,$near);
     $big=$far;if($near){$all=[];foreach($near as $P)$all+=$P;$big=['Tallinn'=>$all]+$far;}
@@ -67,9 +67,9 @@ function ppfr_map_page(array $c): string {
     $svg=static fn(string $box,string $land,string $in,string $lbl):string=>'<svg class="mp43" viewBox="'.$box.'" role="group" aria-label="'.$lbl.'"><path class="l43"'.$land.' d="'.PPFR_MAP_LAND.'"/>'.$in.'</svg>';
     $o='<p class="rc251-back fr280-crumb">'.pp19980_back('?v=frantsiis','Frantsiis').'</p><section class="panel wide k95 ka43"><header><h2>Pitseeriate kaart</h2></header>';
     if(!$D)return $o.'<p class="empty">Pitseeriate nimekirja ei saanud kodulehelt lugeda. Proovi mõne minuti pärast uuesti.</p></section>';
-    $o.='<ul class="sm43"><li><b>'.count($D).'</b><span>pitseeriat</span></li><li class="o"><b>'.$sum['o'].'</b><span>lahti</span></li><li class="k"><b>'.($sum['c']+$sum['k']).'</b><span>kinni</span></li><li class="m"><b>'.($sum['m']+$sum['q']).'</b><span>pole kindel</span></li></ul>';
+    $o.='<ul class="sm43"><li><b>'.count($D).'</b><span>pitseeriat</span></li><li class="o"><b>'.$sum['o'].'</b><span>online</span></li><li class="k"><b>'.(count($D)-$sum['o']).'</b><span>offline</span></li></ul>';
     $o.=$svg('-4 -8 616 404','',$draw($big,array_keys($E),'ppfr_map_xy',true),'Eesti kaart');
-    $o.='<p class="lg43"><span class="p43-o">lahti</span><span class="p43-k">kinni</span><span class="p43-m">pole kindel</span><span class="e43">linn, kus pitseeriat pole</span></p><p class="hint30">Suurem ring tähendab suuremat müüki 30 päevaga. OS näeb '.$know.' pitseeria müüki, kokku on neid '.count($D).'. Teised on väikese ringiga.</p>';
+    $o.='<p class="lg43"><span class="p43-o">online</span><span class="p43-k">offline</span><span class="e43">linn, kus pitseeriat pole</span></p><p class="hint30">Suurem ring tähendab suuremat müüki 30 päevaga. OS näeb '.$know.' pitseeria müüki, kokku on neid '.count($D).'. Teised on väikese ringiga.</p>';
     if(count($near)>1){$z=4.4;$zxy=static function(string $t)use($z):array{[$x,$y]=ppfr_map_xy($t);return [($x-208)*$z,($y-20)*$z];};
         $o.='<h3 id="ymbrus43">Tallinn ja ümbrus</h3>'.$svg('0 0 600 366',' transform="scale('.$z.') translate(-208 -20)"',$draw($near,[],$zxy,false),'Tallinna ja ümbruse kaart');}
     $o.='</section>';

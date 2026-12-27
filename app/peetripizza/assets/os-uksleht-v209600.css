@@ -1,0 +1,54 @@
+/* Peetri Pizza v20.96 — Robinsoni OS: Koduleht and Pitseeriad are one page, more tabs on the computer (owner 27.12). */
+
+/* 1 more tabs on the computer; the phone keeps the five with the sub-tabs in the green header */
+html body.os93.org67 .band nav.tabs67 a.x96{display:none!important}
+@media (min-width:721px){
+ html body.os93.org67 .band nav.tabs67 a.x96:not(.w96){display:inline-flex!important}
+ html body.os93.org67 .band nav.tabs67 a.up96:not(.upw96)[aria-current]{background:transparent!important;color:#bcd8c7!important}
+ html body.os93.org67 main .sub67:has(>a[href="?v=tainas"]){display:none!important} /* the same pages are in the top menu */
+}
+@media (min-width:1020px){
+ html body.os93.org67 .band nav.tabs67 a.w96{display:inline-flex!important}
+ html body.os93.org67 .band nav.tabs67 a.upw96[aria-current]{background:transparent!important;color:#bcd8c7!important}
+}
+
+/* 2 a row of Pitseeriad: what is otsas on the site */
+html body.os93.org67 .site70 .n96{font-style:normal;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px;background:#fff6e2;color:#875200;white-space:nowrap}
+
+/* 3 inside the row: who sends, what is otsas */
+html body.os93.org67 .k70b>.ks96{order:-1;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:8px 0 0;padding:10px 14px;border:1px solid #e4ebe6;border-radius:14px;background:#fff;font-size:14px;line-height:1.35;color:#3d4f45}
+html body.os93.org67 .ks96 svg{width:20px;height:20px;flex:none;fill:none;stroke:#1c7a4c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.org67 .ks96 .sd96{color:#13241b}
+html body.os93.org67 .ks96 .nologin96,html body.os93.org67 .ks96 .none96{color:#7a4b00}
+html body.os93.org67 .ks96 span{overflow-wrap:anywhere}
+
+/* 4 «Mitu pitseeriat korraga» */
+html body.os93.org67 .many96{margin-top:18px}
+html body.os93.org67 .mt96{border-top:1px solid #e4ebe6}
+html body.os93.org67 .mt96>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 2px;cursor:pointer;list-style:none}
+html body.os93.org67 .mt96>summary::-webkit-details-marker{display:none}
+html body.os93.org67 .mt96>summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px;border-radius:8px}
+html body.os93.org67 .mt96>summary>svg{width:24px;height:24px;flex:none;color:#1c7a4c}
+html body.os93.org67 .mt96>summary>span:not(.chev81){flex:1;min-width:0;display:grid;gap:2px}
+html body.os93.org67 .mt96>summary b{font-size:16px;color:#13241b}
+html body.os93.org67 .mt96>summary small{font-size:13.5px;color:#56655c}
+html body.os93.org67 .mb96{padding:2px 0 18px}
+html body.os93.org67 .mb96 .hint86{margin:0;color:#56655c}
+html body.os93.org67 .mb96 .ours86 h3{margin:0;font-size:15px}
+html body.os93.org67 .mb96 .empty90{margin:12px 0 0}
+html body.os93.org67 .mt96[open]>summary>.chev81{transform:rotate(-135deg)}
+
+/* 5 owner 27.12 «Aruanne на весь экран»: on the computer the green block is as wide as the window and fits its height */
+@media screen and (min-width:900px){
+ html body.os93.org67.v-aruanne main.in{max-width:none;padding:0 24px 48px!important}
+ html body.os93.org67.v-aruanne section.hero.ar87{margin:0 -24px 16px!important;padding:16px 24px 18px!important;border-radius:0!important;box-shadow:none!important}
+ html body.os93.org67.v-aruanne section.ar87 .money{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k p" "b p" "v d";gap:0 32px;align-items:center}
+ html body.os93.org67.v-aruanne section.ar87 .money>.k{grid-area:k}
+ html body.os93.org67.v-aruanne section.ar87 .money>.big{grid-area:b;margin:0!important;font-size:52px!important;line-height:1.1!important;white-space:nowrap}
+ html body.os93.org67.v-aruanne section.ar87 .money>.vs69{grid-area:v}
+ html body.os93.org67.v-aruanne section.ar87 .money>nav.seg87{grid-area:p;margin:0!important}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57{grid-area:d;margin:8px 0 0!important}
+ html body.os93.org67.v-aruanne section.ar87 .cw830{display:flex;justify-content:center}
+ html body.os93.org67.v-aruanne section.ar87 svg.c830.w830{max-height:max(260px,calc(100vh - 400px))}
+}
+@media (min-width:1281px){html body.os93.org67 nav.tabs67 a.t67{padding-left:12px!important;padding-right:12px!important}} /* nine tabs fit in one row */

@@ -11,8 +11,3 @@ declare(strict_types=1);
  * Reads only our own files. Nothing new is sent anywhere.
  */
 
-/** (4) $known / $unknown = ready <li> rows. Nobody known = all rows stay visible. */
-function pp20800_site_list(array $known,array $unknown): string {
-    if(!$known||count($unknown)<2)return '<ul class="list86">'.implode('',$known).implode('',$unknown).'</ul>';
-    return '<ul class="list86">'.implode('',$known).'</ul><details class="un208"><summary>Seis teadmata: '.count($unknown).' pitseeriat</summary><ul class="list86">'.implode('',$unknown).'</ul></details>';
-}
