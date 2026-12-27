@@ -285,7 +285,7 @@ function pp19280_hub(array $c): string {
      ['partnerid','?v=fr&s=partnerid','Tarnijad',count($pa).(count($pa)===1?' tarnija':' tarnijat'),false],
      ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',count($of).' kehtivat',false],
     ];
-    $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>'); // v20.60
+    $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>').pp211500_later(); // v20.60, v21.0.15
     if($boss&&function_exists('pp19430_ready'))$o.=pp19430_ready($c); // v19.43 (5): «Valmis 6.01?»
     if($boss)$o.=pp19280_demo_box($c['csrf']); // v19.29
     return $o.'</section>';
@@ -303,7 +303,7 @@ function pp19280_list(string $sec,array $c): string {
     if($sec==='partnerid'&&$boss&&!$list)
         $o.='<form method="post" class="rc251-add fr280-seed"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fr-seed">'
             .pp209400_three().'<span><b>Siin on veel tühi.</b> Alusta kolmest: Nõo, Pepsi, Balbino. Kontaktid lisad pärast.</span><button type="submit" class="primary">Lisa need kolm</button></form>';
-    if(!$list)return $o.($sec==='partnerid'&&$boss?'':'<div class="rc251-empty"><b>Siin on veel tühi.</b><span>'.($boss?'Vajuta «'.$e($S['new']).'».':'Omanik lisab need varsti.').'</span></div>').pp20600_stub($sec).'</section>';
+    if(!$list)return $o.($sec==='partnerid'&&$boss?'':'<div class="rc251-empty"><b>Siin on veel tühi.</b><span>'.($boss?'Vajuta «'.$e($S['new']).'».':'Omanik pole siia veel midagi lisanud.').'</span></div>').pp20600_stub($sec).'</section>';
     $done=$sec==='koolitus'?pp19280_done():[];$partners=pp19280_all('partnerid');
     $none=$sec==='koolitus'&&pp20400_nobody($list,$done,$c['ids']); // v20.4 (6): said once, not on every line
     if($none)$o.='<p class="no204">Ühtegi õppetundi pole veel läbitud.</p>';

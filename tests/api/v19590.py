@@ -44,7 +44,7 @@ check('(5) € today = 900 € (both pizzerias)',re.search(r'id="h58-eur"[^>]*><
 check('(4) bell: 1 Meelespea note, opens it',re.search(r'id="h58-bell"><summary[^>]*aria-label="Teated: 1".*?href="\?v=punktid#meelespea"',h),re.findall(r'id="h58-bell".{0,90}',h))
 check('(2) v20.60: Seaded is an icon in the header, the lock is in Seaded and still logs out','class="h58-ico gear60" href="?v=pitseeriad"' in h and 'owner-logout' not in h.split('</header>')[0] and 'class="lk60"' in (s60:=req(o,'os/?v=pitseeriad')[1]) and 'value="owner-logout"' in s60)
 check('(1) no «Robinsoni OS» title + date in the header','<h1>Robinsoni OS</h1>' not in h)
-check('live script cache-busted','os-live-v1894.js?v=20.44.0' in h)
+check('live script cache-busted','os-live-v1894.js?v=21.0.16' in h)
 c,h=req(o,'os/?v=tainas')
 check('(menu) v19.67: five tabs, Tainas under Pitseeriad (lit) with its sub-tab, no phone row, no «Veel»','class="h59-q"' not in h and re.search(r'<nav class="tabs tabs67"[^>]*>.*?t67-punktid.*?t67-aruanne.*?t67-tooted.*?t67-kampaaniad.*?t67-kohad up96" aria-current="page"',h,re.S) and re.search(r'<a href="\?v=tainas" aria-current="page"><svg.*?</svg><span>Tainas<',h) and '>Veel<' not in h.split('</header>')[0],re.findall(r'<nav class="tabs.{0,200}',h))
 c,h=req(o,'os/?v=brand');check('(menu) Bränd lights Pitseeriad and the Frantsiis sub-tab','t67-kohad up96" aria-current="page"' in h and re.search(r'<a href="\?v=frantsiis" aria-current="page"><svg.*?</svg><span>Frantsiis<',h))
@@ -53,7 +53,7 @@ check('(6) Frantsiis: one line, no long text, no pills','Standardid, koolitus ja
 c,h=req(o,'os/?v=kuu')
 check('kuu (A4): the same header as every page (20.1), hidden in print',c==200 and 'class="h58' in h and '<h1>Kuu aruanne</h1>' in h and not bad(h))
 os.remove(PD+'/heartbeat-65.json')
-c,h=req(o,'os/?v=punktid');check('all started pizzerias are open -> green','data-st="1/1 online"' in h and 'bad58' not in h,re.findall(r'<b class="os94-live[^>]*>',h))
+c,h=req(o,'os/?v=punktid');check('all started pizzerias are open -> green','data-st="Online"' in h and 'bad58' not in h and 'no216' not in h,re.findall(r'<b class="os94-live[^>]*>',h))
 for f in [PD+'/analytics-days-65.json',PD+'/analytics-days-47.json',PD+'/heartbeat-47.json',LOC,OWNER]:
     try:os.remove(f)
     except FileNotFoundError:pass

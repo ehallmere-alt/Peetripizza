@@ -13,7 +13,7 @@
   const em=st&&badge.querySelector('em');if(em&&ok){badge.querySelector('span').textContent=pre();em.textContent=' · '+hm(okAt);return;}
   if(em)em.textContent='';badge.querySelector('span').textContent=ok?pre()+' · '+hm(okAt):'Ühendus puudub · viimati '+hm(okAt);}
  function head(doc){if(!st)return;try{
-  const nb=doc.getElementById('os94-live');if(nb){badge.dataset.st=nb.dataset.st||'';badge.classList.toggle('bad58',nb.classList.contains('bad58'));}
+  const nb=doc.getElementById('os94-live');if(nb){badge.dataset.st=nb.dataset.st||'';['bad58','no216'].forEach(c=>badge.classList.toggle(c,nb.classList.contains(c)));}
   ['h58-eur','h58-bell'].forEach(id=>{const o=document.getElementById(id),n=doc.getElementById(id);if(o&&n&&!o.open&&o.outerHTML!==n.outerHTML)o.replaceWith(document.importNode(n,true));});
  }catch(_){}}
  function keepFolds(fresh){
