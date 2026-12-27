@@ -66,7 +66,13 @@ c,h=page('?v=toode&n[]=1');check('(2) an array in the address does not break',c=
 c,h=page('?v=tooted&p=30');check('(2) names on Tooted open the page','href="?v=toode&amp;n=Margherita"' in h and 'n=Coca%20Cola' in page('?v=tooted&p=30&mt=joogid')[1])
 # (22) ingredients: 7 finished days, (10+20) SÕ and (2+4) VÕ a day: Juust 30*150+6*80=4980 g, Tomatikaste 30*100+6*60=3360 g
 c,h=page('?v=tooted');U=txt(cut(h,'id="kulu30"'))
-check('(22) kilos = pizzas by size × grams','Juust 35 kg' in U and 'Tomatikaste 24 kg' in U and 'Basiilik' not in U and 'Grammid puuduvad: Kebab' in U and 'Arvestatud 252 pitsat 840-st' in U,U)
+check('(22) kilos = pizzas by size × grams','Juust 840 ≥ 35 kg' in U and 'Tomatikaste 630 ≥ 24 kg' in U and 'Basiilik 630 –' in U and 'Grammid puuduvad: Kebab' in U and 'arvestatud 252 pitsat 840-st' in U,U)
+old22=open(RF).read();r22=json.loads(old22)
+r22['list']['aaaaaaaa']['rows']+=[{'i':'Taigen','g':G('90','180')},{'i':'Salaami','g':G('4,5 tk','14 tk')}];r22['list']['cccccccc']={'name':'Kebab','brand':'koik','rows':[{'i':'Mozzarella','g':G('100','200')}],'bake':'','steps':[],'photo':'','at':1,'demo':1}
+json.dump(r22,open(RF,'w'));c,h=page('?v=tooted');U=txt(cut(h,'id="kulu30"'))
+check('(22) v20.99.6: pieces stay pieces, dough is not counted here, an example recipe gives no kilos',c==200 and not bad(h) and bal(h) and 'Salaami 630 ≥ 3 129 tk' in U and 'Taigen' not in U and 'Mozzarella' not in U and 'Grammid puuduvad: Kebab' in U,U)
+r22['list']['aaaaaaaa']['rows']=[{'i':'Juust','g':G('','150')}];json.dump(r22,open(RF,'w'));U=txt(cut(page('?v=tooted')[1],'id="kulu30"'))
+check('(22) v20.99.6: grams of one size only are said so','Ühe suuruse grammid puuduvad: Margherita' in U,U);open(RF,'w').write(old22)
 # (21)
 c,h=page('?v=aruanne&p=30');J=txt(cut(h,'id="joogid30"'));check('(21) drinks and sauces per 100 orders','Kolde Selver 40 10' in J and 'Kose 4 10' in J and 'Keskmine 16 10' in J and 'class="lo30">4<' in h,J)
 # (22) size codes, server side; store keeps only clean ones

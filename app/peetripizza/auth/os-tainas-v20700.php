@@ -18,6 +18,14 @@ function pp20700_tooted(string $groups,string $rest): string {
     return '<div class="rt207">'.$groups.substr($rest,$i).'</div>'.substr($rest,0,$i);
 }
 
+/** v20.99.6 owner 27.12 «выровнять, пустого места много»: two columns of the same height; the last card of each takes what is left. */
+function pp209960_cols(string $sold,string $rest,callable $use): string {
+    $i=strpos($rest,'<section class="panel wide lis320"');$lis=$i===false?'':substr($rest,$i);$right=$i===false?$rest:substr($rest,0,$i);
+    $li=static fn(string $h):int=>substr_count($h,'<li');
+    $px=$li($sold)*48+$li($lis)*18+240-$li($right)*30-substr_count($right,'<dt>')*34-substr_count($right,'<section')*90-330; // how much the left column is higher
+    return '<div class="co31"><div>'.$sold.$lis.'</div><div>'.$right.$use(max(12,intdiv(max(0,$px),41))).'</div></div>';
+}
+
 /** (5) First step that is not done yet, or ''. $S = pp19951_steps(). */
 function pp20700_next(array $S): string {
     foreach($S as $s)if(!$s[4])return '<p class="nx207"><span>Järgmine</span><a href="#s95-'.pp19950_e((string)$s[1]).'">'.pp19950_e((string)$s[2]).'</a></p>';

@@ -52,8 +52,8 @@ c,h=page('?v=tainas');L=h[h.find('ls95'):h.find('</ul>',h.find('ls95'))]
 check('Tainas: only tubs = the number once',c==200 and not bad(h) and bal(h) and L.count('15 vanni')==1,L[:400])
 check('Tainas: other dough still named','<b>4 vanni</b>' in L and 'gluteenivaba' in L,L[:900])
 req(o,'os/',{'csrf':csrf(h),'action':'fr-seed'})
-c,h=page('?v=tooted');R=h[h.find('class="rt207"'):h.find('id="lisandid320"')]
-check('Tooted: groups and partners in one column, Lisandid after',c==200 and not bad(h) and 'id="grupid320"' in R and 'id="partner320"' in R and bal(h))
+c,h=page('?v=tooted');R=h[h.find('class="rt207"'):h.find('id="kulu30"')] # v20.99.6: Lisandid stand in the left column
+check('Tooted: groups and partners in one column, Tooraine kulu after',c==200 and h.find('id="lisandid320"')<h.find('class="rt207"')<h.find('id="kulu30"') and not bad(h) and 'id="grupid320"' in R and 'id="partner320"' in R and bal(h))
 check('Tooted: partners that sold nothing are a short row (20.10)','class="zero10"' in R and 'Balbiino' in R[R.find('zero10'):] and '>0 tk<' not in R,R[-900:])
 c,h=page('?v=kaebused&seaded=1');ids=re.findall(r'class="set47" id="(\w+)"',h)
 check('Kaebuste seaded: every section once, right order, two columns',c==200 and not bad(h) and ids==['gmail','koodid','saada','ai','mallid'] and h.count('class="sg207"')==1 and bal(h),ids)
