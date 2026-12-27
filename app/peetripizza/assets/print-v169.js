@@ -111,10 +111,10 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .num small{font-size:12px;font-weight:700}
 .name{font-size:17px;line-height:1.15;font-weight:900;text-align:center;margin:3px 0 0}
 .phone{font-size:11px;font-weight:700;text-align:center;margin:1px 0 0}
-.meta{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;margin:5px 0 0;background:#fff;color:#000;border:3px solid #000;border-radius:4px;padding:1px 4px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 4px;margin:5px 0 0;background:#fff;color:#000;border:3px solid #000;border-radius:4px;padding:1px 4px}
 .type{font-weight:900;font-size:14px;letter-spacing:.03em;white-space:nowrap}
-.due{font-size:11px;font-weight:700;white-space:nowrap}.due b{font-size:17px;font-weight:900}
-.meta.pre{flex-wrap:wrap;row-gap:0}.meta.pre .pre-row{flex:1 0 100%;border-top:1.5px solid #000;padding:1px 0 0;font-size:10px;font-weight:900;letter-spacing:0;white-space:nowrap;text-align:center}.meta.pre .pre-row b{font-size:12px}
+.due{margin-left:auto;font-size:11px;font-weight:700;white-space:nowrap}.due b{font-size:17px;font-weight:900}
+.meta.pre .pre-row{flex:1 0 100%;border-top:1.5px solid #000;padding:1px 0 0;font-size:9px;font-weight:900;letter-spacing:0;text-align:center}.meta.pre .pre-row b{font-size:12px}
 .allergy{margin:4px 0 0;padding:2px 4px;border:2px solid #000;font-size:12px;font-weight:900;text-transform:uppercase}
 .allergy.hard{background:#000;color:#fff;font-size:15px;padding:4px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sec{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:5px 0 0}
@@ -148,7 +148,9 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
   (phone?`<div class="phone">${esc(phone)}</div>`:'')+
   // v19.77 owner 23.12: «KAASA ETTETELLIMUS 19:1» — on 58 mm the time was cut at the right edge. A pre-order box is two rows:
   // «KAASA … 15:30» (type left, customer time big right), then «ETTETELLIMUS · Alusta 15:10» across the box.
-  (preO?`<div class="meta pre"><span class="type">${type}</span>${due?`<span class="due"><b>${esc(due)}</b></span>`:''}<span class="pre-row">ETTETELLIMUS${startTx?` · Alusta <b>${esc(startTx)}</b>`:''}</span></div>`
+  (preO?`<div class="meta pre"><span class="type">${type}</span>${due?`<span class="due"><b>${esc(due)}</b></span>`:''}<span class="pre-row">ETTETELLIMUS${startTx?` · Alusta&nbsp;<b>${esc(startTx)}</b>`:''}</span></div>`
+  // v20.99 owner 27.12 (photo POS-58): «KULLERIGA Valmis 13:1». Windows prints weight 900 as Arial Black, wider than the Arial of the tests:
+  // the row wraps now, so on 58 mm the time goes to its own line and is never cut; on 80 mm it stays one line.
    :`<div class="meta"><span class="type">${type}</span>${due?`<span class="due">Valmis <b>${esc(due)}</b></span>`:''}</div>`)+
   allergy+
   (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(text(details.note))}</p></div>`:'')+ // v19.47 (1): before the products

@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 20.95.0 file checksum map; do not include this file itself. */
+/** Auto-generated 20.99.0 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => 'b323716f5d6e473d591933b93ae3a8a0d6934d5f6cf7eff8421970d34b3002ca',
+    'CHANGELOG.md' => '765995df637e8dd6fbcab08a90b6904a3457516f67ffb3bb4b2ddcc6dfb4a1fd',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -1099,7 +1099,7 @@ return [
     'assets/print-hub-v1822.css' => '3be083f1116751eefbaa44218bb612fc0008f5c3fd1786f329ec94a2c2b3c360',
     'assets/print-hub-v1822.js' => '6c6ee78d09fbf855d8a8ce3e8afa0885c77054578cc8b6d8c361958976aa895b',
     'assets/print-monitor-v1714.js' => '89f922dd1f4e806b4226fb150df30f19f4b4b25f5468d967991390cae5e88e90',
-    'assets/print-v169.js' => '656e5db0a93d113d4d3741169da7f69ca96499f9f64236b70078a181e27bff05',
+    'assets/print-v169.js' => 'df406970ba2d4a27b46f9624025a327a5efc974abefaf68c8f74a34d366c29d8',
     'assets/print-v1917.css' => '5d2a518794cb2b04a0c1ce449f060e8cfb42358a468c1d1d6b856659078b16e4',
     'assets/print-v1917.js' => 'f320eefca85415a34535d7085998e643378861772821d189640559f305bf63bf',
     'assets/print-wait-v19100.css' => '1a398a4b560e88a12b5c33e7fe454dc13f31540433304a945761c7e9ca57ac86',
@@ -1506,7 +1506,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => '4d8e085dd65a17932660a970190f2ae60d0ea52d20ee95c9c901bd624c8ba6a0',
+    'dashboard.php' => '533b69e53597966398fdb2d5a1c8036c8343d2b8937af4788f2a93e75ac22f7a',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => '36367713f806311ec088d7aec40d8f9ad74dae699d2ed6ab9cbff9a245084cc0',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',

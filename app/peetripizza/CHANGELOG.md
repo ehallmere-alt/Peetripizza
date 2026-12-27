@@ -1,5 +1,10 @@
 # Changelog
 
+## 20.99.0 — 2026-12-27 (Ticket: the ready time is never cut on 58 mm)
+Owner 27.12, photo of a POS-58 ticket: «KULLERIGA Valmis 13:1». Only `assets/print-v169.js`.
+1. Windows prints the heaviest weight as Arial Black, wider than the font of our tests, and the box could not wrap. Now it wraps: on 58 mm KULLERIGA and KOHAPEAL get «Valmis 13:15» on their own line, KAASA and 80 mm paper stay on one line.
+2. Pre-order: «ETTETELLIMUS · Alusta 13:05» was 2 px too wide for the same reason, now a little smaller and it may wrap.
+
 ## 20.95.0 — 2026-12-27 (Robinsoni OS: Tainas in one list, only real orders)
 Owner 27.12 «Тут вообще не понятно что за ванны». Only Robinsoni OS and the text of the dough reminder; nothing is sent to the sites.
 1. Tainas is one list «Taigna tellimused»: the last order of every pizzeria («26 vanni», E 21.12, 390 palli), the ones before it, «tuleb homme» / «tuleb täna». On top: 1 vann = 15 taignapalli.
