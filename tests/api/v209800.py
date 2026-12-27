@@ -1,4 +1,4 @@
-# 20.97.0: Tooted on the kitchen asks which toppings a pizza of THIS pizzeria has on the public menu (site ids kept in the copy).
+# 20.98.0: Tooted on the kitchen asks which toppings a pizza of THIS pizzeria has on the public menu (site ids kept in the copy).
 # Read only: nothing may be sent to the site. Run after tests/api/setup.sh.
 import glob,json,os,re,shutil,sys,tempfile,time
 import urllib.request,urllib.parse,urllib.error
@@ -18,7 +18,7 @@ def req(jar,path,data=None,method=None):
         m=re.match(r'(PEETRI_STAFF=[^;]*)',v)
         if m:jar['c']=m.group(1)
     return code,b
-API='api/pitsa-otsas-v209700.php'
+API='api/pitsa-otsas-v209800.php'
 top=lambda i,n:{'id':i,'name':n,'price':1}
 P=[{'name':'Pool ja pool','isHalfAndHalf':True,'originalToppings':[],'minPrice':6},{'name':'Margherita','originalToppings':[top(29,'Juust'),top(19,'Kaste')],'minPrice':6},
    {'name':'Americana','originalToppings':[top(29,'Juust'),top(34,'Salaami '),{'id':5,'name':''}],'minPrice':6}]
@@ -33,7 +33,7 @@ open(M+'/peetri-kose.html','w').write('<script>\nwindow.initialReactState = '+js
 c,b=req(o,API);j=json.loads(b)
 check('pizzas of Kose with the site ids of their toppings, no «Pool ja pool»',c==200 and j['pizzas']==[{'n':'Margherita','t':[[29,'Juust'],[19,'Kaste']]},{'n':'Americana','t':[[29,'Juust'],[34,'Salaami']]}] and abs(j['at']-time.time())<60,b)
 d=json.load(open(F));[p.pop('ti') for p in d['d']['pizzas']];json.dump(d,open(F,'w'))
-c,b=req(o,API);check('a copy from before 20.97 has names only (id 0)',json.loads(b)['pizzas'][1]['t']==[[0,'Juust'],[0,'Salaami']],b)
+c,b=req(o,API);check('a copy from before 20.98 has names only (id 0)',json.loads(b)['pizzas'][1]['t']==[[0,'Juust'],[0,'Salaami']],b)
 c,b=req(o,API,{'x':'1'});check('POST is refused',c==405,c)
 j=PD+'/official-dryrun-65.jsonl';check('nothing sent to the site',not os.path.exists(j) or 'otsas' not in open(j).read(),'')
 shutil.rmtree(C,ignore_errors=True);shutil.rmtree(M)

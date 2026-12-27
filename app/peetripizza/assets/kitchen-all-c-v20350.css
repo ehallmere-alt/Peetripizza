@@ -757,31 +757,31 @@ html body #productsPage#productsPage #pp176-missing .pp176-chip{min-height:30px!
 html body #drawer [data-page="products"] .pp19350-n{display:inline-flex;align-items:center;height:22px;margin-left:8px;padding:0 8px;vertical-align:middle;border-radius:7px;background:#c62828;color:#fff;font-style:normal;font-size:12.5px;font-weight:800;white-space:nowrap}
 /* 5: an Otsas tile the customer can still order on the site */
 html body #productList .pp140-card .pp19350-local{display:block;margin-top:4px;color:#8c1d17;font-size:12.5px;font-weight:750;line-height:1.25}
-/* == pitsa-otsas-v209700.css == */
-/* Peetri Pizza v20.97 — Tooted: how a pizza leaves the site (pitsa-otsas-v209700.js). No blinking. */
-html body #productList .pp140-card .pp209700-how{display:block;min-height:44px;margin:6px 0 0;padding:0 14px;border:1px solid #b9c8bf;border-radius:12px;background:#fff;color:#13241b;font:700 14px/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
-html body #productList .pp140-card.pp209700-here{outline:3px solid #17643f;outline-offset:2px}
-#pp209700{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(12,28,20,.55);font-family:Inter,system-ui,sans-serif;color:#13241b}
-#pp209700[hidden]{display:none}
-html.pp209700-open{overflow:hidden}
-#pp209700 .pp209700-panel{width:min(640px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:20px;box-sizing:border-box}
-#pp209700 header{position:sticky;top:0;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 24px;background:#fff;border-bottom:1px solid #e1e8e3}
-#pp209700 h2{flex:1;min-width:0;margin:0;font-size:26px;line-height:1.15;font-weight:800;color:#13241b;overflow-wrap:anywhere}
-#pp209700 button{flex:none;min-height:52px;padding:0 20px;border:1px solid #17643f;border-radius:14px;background:#17643f;color:#fff;font:700 17px/1 Inter,system-ui,sans-serif;cursor:pointer}
-#pp209700 li button{background:#fff;color:#17643f}
-#pp209700 .pp209700-body{padding:20px 24px 24px}
-#pp209700 p{margin:0;font-size:18px;line-height:1.4;color:#13241b}
-#pp209700 p.pp209700-note{margin-top:14px;font-size:16px;color:#4d5d54}
-#pp209700 ul{list-style:none;margin:14px 0 0;padding:0}
-#pp209700 li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #e1e8e3}
-#pp209700 li div{flex:1;min-width:0}
-#pp209700 li b{display:block;font-size:20px;line-height:1.25}
-#pp209700 li span{display:block;margin-top:2px;font-size:16px;line-height:1.35;color:#4d5d54;overflow-wrap:anywhere}
+/* == pitsa-otsas-v209800.css == */
+/* Peetri Pizza v20.98 — Tooted: how a pizza leaves the site (pitsa-otsas-v209800.js). No blinking. */
+html body #productList .pp140-card .pp209800-how{display:block;min-height:44px;margin:6px 0 0;padding:0 14px;border:1px solid #b9c8bf;border-radius:12px;background:#fff;color:#13241b;font:700 14px/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+html body #productList .pp140-card.pp209800-here{outline:3px solid #17643f;outline-offset:2px}
+#pp209800{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(12,28,20,.55);font-family:Inter,system-ui,sans-serif;color:#13241b}
+#pp209800[hidden]{display:none}
+html.pp209800-open{overflow:hidden}
+#pp209800 .pp209800-panel{width:min(640px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:20px;box-sizing:border-box}
+#pp209800 header{position:sticky;top:0;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 24px;background:#fff;border-bottom:1px solid #e1e8e3}
+#pp209800 h2{flex:1;min-width:0;margin:0;font-size:26px;line-height:1.15;font-weight:800;color:#13241b;overflow-wrap:anywhere}
+#pp209800 button{flex:none;min-height:52px;padding:0 20px;border:1px solid #17643f;border-radius:14px;background:#17643f;color:#fff;font:700 17px/1 Inter,system-ui,sans-serif;cursor:pointer}
+#pp209800 li button{background:#fff;color:#17643f}
+#pp209800 .pp209800-body{padding:20px 24px 24px}
+#pp209800 p{margin:0;font-size:18px;line-height:1.4;color:#13241b}
+#pp209800 p.pp209800-note{margin-top:14px;font-size:16px;color:#4d5d54}
+#pp209800 ul{list-style:none;margin:14px 0 0;padding:0}
+#pp209800 li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #e1e8e3}
+#pp209800 li div{flex:1;min-width:0}
+#pp209800 li b{display:block;font-size:20px;line-height:1.25}
+#pp209800 li span{display:block;margin-top:2px;font-size:16px;line-height:1.35;color:#4d5d54;overflow-wrap:anywhere}
 /* Pappa: red, no green */
-html.pp-brand-pappa body #pp209700 button{border-color:#b3122a;background:#b3122a}
-html.pp-brand-pappa body #pp209700 li button{background:#fff;color:#b3122a}
-html.pp-brand-pappa body #productList .pp140-card.pp209700-here{outline-color:#b3122a}
-@media(max-width:600px){#pp209700{padding:10px}#pp209700 header{padding-left:16px}#pp209700 .pp209700-body{padding:16px}#pp209700 h2{font-size:22px}}
+html.pp-brand-pappa body #pp209800 button{border-color:#b3122a;background:#b3122a}
+html.pp-brand-pappa body #pp209800 li button{background:#fff;color:#b3122a}
+html.pp-brand-pappa body #productList .pp140-card.pp209800-here{outline-color:#b3122a}
+@media(max-width:600px){#pp209800{padding:10px}#pp209800 header{padding-left:16px}#pp209800 .pp209800-body{padding:16px}#pp209800 h2{font-size:22px}}
 /* == head-v19540.css == */
 /* 19.54 (owner 18.12 «Все», item 4): narrow phones (360–420 px, most Android phones) — the Boonused star stood on the Ooteaeg «−».
    Only sizes change: −/+ a bit narrower, the OFFLINE/LIVE button a bit tighter. Nothing hidden, Ooteaeg untouched in function. */
