@@ -4,7 +4,7 @@ declare(strict_types=1);
  * Peetri Pizza v20.10 — Robinsoni OS, pack 9 of owner 24.12 («Продолжаем улучшать»): what helps the owner to decide, and a screen to show.
  *  1 Suur ekraan (?v=ekraan): today's numbers for a TV or a projector, follows live, can be shown without money.
  *  2 Täna → «Päeva kokkuvõte»: a ready text to copy or share. Before 10:00 it is about yesterday. Nothing is sent by us.
- *  3 Aruanne → «Miks käive muutus»: 7 or 28 full days against the same number before: orders, order size, pizzeria, day.
+ *  3 «Miks käive muutus» was here until 21.0.9 (owner 27.12: «уберем»).
  *  4 Omahind → «Mis siis, kui hind muutub»: € per pizza → money in 28 days and how much sales may fall.
  *  5 Pizzeria page → «Mitu inimest köögis»: pizzas an hour of the last 28 full days divided by what one person makes.
  *  6 Pitseeriad → «Pühad»: Estonian holidays of the next 14 days with the hours the site shows and the dough order days.
@@ -58,37 +58,6 @@ function pp201000_brief(array $c): string {
     $t=pp201000_brief_text($c);if($t==='')return '';
     return '<details class="panel wide br10 fd10" id="kokku10"><summary><h2>'.pp1895_ico('chat').((int)$c['now']->format('G')<10?'Eilne kokkuvõte':'Päeva kokkuvõte').'</h2><span>saada tiimile</span></summary>'
         .'<pre id="kokku10t">'.pp201000_e($t).'</pre><div class="ac10"><button type="button" class="primary" data-o10-copy="kokku10t">Kopeeri</button><button type="button" data-o10-share="kokku10t" hidden>Jaga</button></div></details>';
-}
-
-/* ---------- 3 Miks käive muutus ---------- */
-/** Same number of full days before today, whole weeks only, so every weekday is there equally often. */
-function pp201000_why_data(array $c,int $n): ?array {
-    $f=static fn(int $i)=>$c['now']->modify('-'.$i.' days')->format('Y-m-d');
-    $a=$f($n);$b=$f(0);$pa=$f(2*$n);$X=pp1861_empty();$Y=pp1861_empty();$P=[];$skip=0;
-    foreach($c['ids'] as $id){$x=pp1861_sum($c['pts'][$id]['days'],$a,$b);$y=pp1861_sum($c['pts'][$id]['days'],$pa,$a);
-        if($x['n']<=0&&$y['n']<=0)continue;
-        // joined or stopped in between = not a change of sales
-        $act=static fn(array $s):int=>count(array_filter($s['days'],static fn($d)=>$d['n']>0));
-        if($x['m']<=0||$y['m']<=0||abs($act($x)-$act($y))>max(1,(int)round($n/7))){$skip++;continue;}
-        $X=pp1861_merge($X,$x);$Y=pp1861_merge($Y,$y);$P[$id]=$x['m']-$y['m'];}
-    if($X['mn']<=0||$Y['mn']<=0)return null;
-    $a0=$Y['m']/$Y['mn'];$a1=$X['m']/$X['mn'];$D=[];
-    for($i=1;$i<=$n;$i++){$k=$f($i);$q=$f($i+$n);$w=$n===7?$k:(string)(int)$c['now']->modify('-'.$i.' days')->format('N');$D[$w]=($D[$w]??0)+(($X['days'][$k]['m']??0)-($Y['days'][$q]['m']??0));}
-    return ['x'=>$X['m'],'y'=>$Y['m'],'n'=>($X['mn']-$Y['mn'])*$a0,'s'=>($a1-$a0)*$X['mn'],'P'=>$P,'D'=>$D,'skip'=>$skip];
-}
-function pp201000_why(array $c,string $pk): string {
-    $n=['7'=>7,'30'=>28][$pk]??0;if(!$n)return '';$w=pp201000_why_data($c,$n);if(!$w)return '';
-    $e='pp201000_e';$chip=static fn(int $id):string=>isset($c['chip'])?(string)($c['chip'])($id):'';$d=$w['x']-$w['y'];$up=$d>=0;$R=[];
-    $row=static function(string $i,string $k,string $t,float $v)use(&$R):void{if(abs($v)>=50)$R[]='<li class="'.($v>0?'up':'down').'"><i aria-hidden="true">'.$i.'</i><span>'.$k.'</span><em>'.$t.'</em><b>'.pp201000_d($v).'</b></li>';};
-    $row(pp209400_ico('tellimus'),'Tellimuste arv',$w['n']>0?'telliti rohkem kordi':'telliti vähem kordi',$w['n']);
-    $row(pp209400_ico('raha'),'Ühe tellimuse summa',$w['s']>0?'osteti korraga rohkem':'osteti korraga vähem',$w['s']);
-    $P=$w['P'];if(count($P)>1){asort($P);$lo=array_key_first($P);$hi=array_key_last($P);
-        if($P[$lo]<0)$row($chip($lo),'Langes enim',$e(($c['nameOf'])($lo)),$P[$lo]);if($P[$hi]>0)$row($chip($hi),'Kasvas enim',$e(($c['nameOf'])($hi)),$P[$hi]);}
-    $D=$w['D'];asort($D);$k=$up?array_key_last($D):array_key_first($D);
-    if($k!==null&&($D[$k]>0)===$up)$row(pp209400_ico('paev'),$up?'Parim muutus':'Suurim langus',$e($n===7?pp201000_day(new DateTimeImmutable($k.' 12:00',$c['now']->getTimezone())):((int)$k===5?'reedeti':PP1861_WD_LONG[(int)$k].'iti')),$D[$k]);
-    if(!$R)return '';
-    return '<section class="panel wide wy10" id="miks10"><header><h2>'.pp1895_ico('chart').'Miks käive muutus</h2><b class="'.($up?'up':'down').'">'.pp201000_d($d).'</b></header><ul>'.implode('',$R).'</ul>'
-        .'<p class="nt10">'.$n.' täispäeva enne tänast, võrreldes '.$n.' päevaga enne seda.'.($w['skip']?' Välja jäi '.$w['skip'].' '.($w['skip']===1?'pitseeria':'pitseeriat').', kus andmeid pole mõlema aja kohta.':'').'</p></section>';
 }
 
 /* ---------- 4 Mis siis, kui hind muutub ---------- */

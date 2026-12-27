@@ -88,11 +88,11 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-d-v20350.css?v=1bfe0ab9ad97',[
+ ['kitchen-all-d-v20350.css?v=9282856a2c42',[
   '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
   '<link rel="stylesheet" href="assets/head-v20630.css?v=21.0.6">',
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
-  '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.9">',
+  '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.10">',
  ]],
  ['kitchen-all-js-v20350.js?v=92e12fa414cf',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',

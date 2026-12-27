@@ -2636,7 +2636,7 @@ await test('v20.48: «Prindi A4» — one sheet, no menus and buttons on the pap
  assert(r.p===1&&r.head&&!r.band&&!r.nav&&!r.form&&!r.btn&&r.z<1&&r.z>=.58&&r.h*r.z<=1011,JSON.stringify(r));
  await p.waitForTimeout(1700);const b=await st();assert(b.band&&b.btn&&!b.head&&b.z===1&&!b.w,'after '+JSON.stringify(b));await p.ctx.close();
 });
-await test('v21.0.9: lower cards — the example with a note, two pizzas, sauce and drink fits the Kolde tablet whole; buttons ≥ 50 px, pizza names as big as before; without pp-k7 the old size is back',async()=>{
+await test('v21.0.10: lower cards — the example with a note, two pizzas, sauce and drink fits the Kolde tablet whole; buttons ≥ 50 px, pizza names as big as before; without pp-k7 the old size is back',async()=>{
  const p=await page(browser,{viewport:{width:1371,height:680}});await p.addInitScript(()=>localStorage.setItem('pp1763-valmis','col'));
  await p.goto(url);await p.waitForTimeout(3000);
  const st=()=>p.evaluate(()=>{const c=document.querySelector('#newOrders .ordercard'),r=c.getBoundingClientRect();return {b:r.bottom,h:r.height,btn:[...c.querySelectorAll('.cardfoot>button')].filter(b=>b.getClientRects().length).map(b=>b.offsetHeight),name:getComputedStyle(c.querySelector('.product-line .pp177-name')).fontSize}});
