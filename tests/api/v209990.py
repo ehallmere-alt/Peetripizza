@@ -57,5 +57,21 @@ for v in('eksam','ekraanid','kampaaniad&osa=kuupitsa'):
     c,x,_=req(m,'os/?v='+v);k=v.split('&')[0]
     check(v+': a sentence, and the layer that shows it',c==200 and not bad(x) and 'class="empty"' in x and '.v-'+k in css and re.search(r'<body class="[^"]* v-'+k,x) and 'os-kord-v209990.css' in x,x[x.find('<main'):][:300])
 c,x,_=req(m,'os/?v=uus');check('Juhataja: cannot add pizzerias','name="ids[]"' not in x)
+
+# 5. 21.0.2: a manager never sees a button that the server refuses (the POST gate in omanik.php sends him to Täna without a word)
+src=open(WEB+'/omanik.php').read();gate=src.index("if($post&&!$boss&&$csrfOk&&$mgr!==null)");allowed=src[:gate]
+json.dump([{'at':now-3600,'rating':2,'name':'Test','items':[],'n':'12345','id':47}],open(PD+'/ratings-47.json','w'))
+def forms(j,v):
+    c,x,_=req(j,'os/?v='+v);return c,x,[(re.search(r'name="action" value="([^"]+)"',f) or [0,'?'])[1] for f in x.split('<form')[1:] if re.match(r'[^>]*method="post"',f)]
+dead=[]
+for v in('punktid','aruanne','aruanne&p=7','tooted','retseptid','hinnad','kampaaniad','kampaaniad&osa=reklaam','trykised','ekraanid','kohad','koht&id=47','tainas','tervis','kaebused','kalender','frantsiis','brand','raamat','eksam','fr&s=koolitus','fr&s=lepingud','kuu','aasta','veel'):
+    c,x,F=forms(m,v)
+    if bad(x):dead.append((v,'php'))
+    for a in F:
+        if "'"+a+"'" not in allowed and not a.startswith('kb-') and a!='owner-logout':dead.append((v,a))
+check('Juhataja: every form on every page is one the server takes',not dead,dead)
+check('Omanik still has the note of a day','name="action" value="daynote"' in req(o,'os/?v=aruanne')[1])
+check('the reminders and «Saada kööki» get no csrf from a manager',src.count("$boss?pp_csrf():''")>=4)
+os.remove(PD+'/ratings-47.json')
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
