@@ -122,7 +122,7 @@ if($action==='enqueue'){
   'customerName'=>pp1822_str($d['customerName']??($d['customer']??''),80),
   'customerPhone'=>pp1822_str($d['customerPhone']??'',30,'/^[0-9+ ()-]*$/'),
   'dineIn'=>!empty($d['dineIn']),'serving'=>pp1822_str($d['serving']??'',20,'/^[A-Za-z_-]*$/'),
-  'payment'=>pp1822_str($d['payment']??'',40),'note'=>pp1822_str($d['note']??'',500,'/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$/u'),
+  'payment'=>pp1822_str($d['payment']??'',40),'note'=>pp1822_str($d['note']??'',1000,'/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$/u'),
   'created'=>max(0,(int)($d['created']??0)),'deadline'=>max(0,(int)($d['deadline']??0)),
   'preorder'=>!empty($d['preorder']),'startAt'=>max(0,(int)($d['startAt']??0))]; // v18.55.1
  }

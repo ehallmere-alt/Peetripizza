@@ -194,7 +194,7 @@ function remaining(o){const target=orderDeadline(o);const delta=Math.max(0,Math.
 // Safe kitchen presentation: notes are displayed as text, never executable HTML.
 function kitchenNote(o){
  const value=o.note??o.notes??o.comment??o.customerNote??'';
- return typeof value==='string'?value.trim().slice(0,400):'';
+ return typeof value==='string'?value.trim().slice(0,1000):'';
 }
 function kitchenQty(q){const n=Number(q);return Number.isFinite(n)&&n>=0?Math.min(n,999):0;}
 // v17.8: one parser for card, print, Väljastus and Statistika (window.PPOrderInfo).
@@ -267,7 +267,15 @@ function pp1876Food(raw){
  name=name.replace(/\s{2,}/g,' ').replace(/^[\s,–-]+|[\s,–-]+$/g,'')||main;
  return {code,title,name};
 }
-window.PPOrderInfo={parse:pp178Parse,boxes:pp178BoxCounts,boxOrder:PP178_BOX_ORDER,food:pp1876Food};
+// v21.0 owner 27.12: «сначала по списку там где много, потом по одной» — one order of lines for every card and the ticket:
+// pizzas first, the biggest quantity on top, then (as since 17.34) big before small and by name. The order's own data is not touched.
+function pp2100Rank(it){
+ const raw=Array.isArray(it)?it[0]:it?.name,n=Number(Array.isArray(it)?it[1]:it?.quantity),p=pp178Parse(raw);
+ return [p.size||p.code?0:1,-(Number.isFinite(n)&&n>0?n:1),{family:0,large:1,medium:2,small:3}[p.size]??9,String(p.name||raw||'').toLowerCase()];
+}
+function pp2100Cmp(x,y){for(let i=0;i<x.length;i++){if(x[i]<y[i])return -1;if(x[i]>y[i])return 1;}return 0;}
+function pp2100Order(items){return (Array.isArray(items)?items:[]).map((it,i)=>[[...pp2100Rank(it),i],it]).sort((a,b)=>pp2100Cmp(a[0],b[0])).map(x=>x[1]);}
+window.PPOrderInfo={rank:pp2100Rank,cmp:pp2100Cmp,order:pp2100Order,parse:pp178Parse,boxes:pp178BoxCounts,boxOrder:PP178_BOX_ORDER,food:pp1876Food};
 function kitchenProductLabel(raw){
  const {name,code,codeTitle,mods,extras,badge,gf}=pp178Parse(raw);
  const food=code?null:pp1876Food(raw);
@@ -383,11 +391,11 @@ function renderOrders(){
  $('doneOrders').innerHTML=done.length?done.map(o=>{
   const finished=o.completed?timeString(new Date(o.completed)):'—';
   const customer=typeof o.customerName==='string'?o.customerName.trim().slice(0,90):'';
-  const products=Array.isArray(o.items)?o.items:[];
-  const items=products.map(([name,qty])=>`<li class="pp112-product"><span class="pp112-qty">${kitchenQty(qty)}×</span><div class="pp112-product-text">${kitchenProductLabel(name)}</div></li>`).join('');
-  const amount=Number(o.amount)||0;
+  const products=pp2100Order(o.items);
+  const items=products.map(([name,qty])=>`<li class="pp112-product${kitchenQty(qty)>1?' pp177-multi':''}"><span class="pp112-qty">${kitchenQty(qty)}×</span><div class="pp112-product-text">${kitchenProductLabel(name)}</div></li>`).join('');
+  const amount=Number(o.amount)||0,note=kitchenNote(o); // v21.0 owner 27.12: the ready card had no customer note at all
   const pp178Box=pp178BoxCounts(o);
-  return `<article class="pp112-done-card" data-order-id="${escapeHtml(o.id)}" data-phone="${escapeHtml(String(o.customerPhone||'').replace(/[^0-9+ -]/g,'').slice(0,20))}" data-boxes="${escapeHtml(pp178Box===null?'KOHAPEAL':pp178Box.map(([k,n])=>n+'× '+k).join(' · '))}" data-ready-at="${o.completed&&Number.isFinite(Number(o.completed))?Number(o.completed):''}" aria-label="Valmis tellimus ${escapeHtml(o.number)}"><div class="pp112-card-top"><div class="pp112-card-identity"><span class="pp112-check" aria-hidden="true">✓</span><div><strong class="pp112-customer pp121-customer-first ${customer?'':'pp112-name-missing'}">${customer?escapeHtml(customer):'Nimi puudub'}</strong><span class="pp112-number">#${escapeHtml(o.number)}</span></div></div><div class="pp112-completed"><span>VALMIS</span><strong>${finished}</strong>${o.internalStatus?`<span class="pp153-local-ready">Valmis ainult köögis</span>`:''}</div></div><div class="pp112-card-body"><ul class="pp112-products">${items||'<li>Tooted puuduvad</li>'}</ul></div>${pp1859Rating(o)}<div class="pp112-card-footer"><span>${products.length} ${products.length===1?'tooterida':'tooterida'}</span><strong>${money(amount)}</strong>${o.internalStatus&&o.officialStatus!=='done'?`<button type="button" class="pp153-local-btn" data-kitchen-action="active" data-id="${escapeHtml(o.id)}">↶ Tühista valmis</button>`:''}</div></article>`;
+  return `<article class="pp112-done-card" data-order-id="${escapeHtml(o.id)}" data-phone="${escapeHtml(String(o.customerPhone||'').replace(/[^0-9+ -]/g,'').slice(0,20))}" data-boxes="${escapeHtml(pp178Box===null?'KOHAPEAL':pp178Box.map(([k,n])=>n+'× '+k).join(' · '))}" data-ready-at="${o.completed&&Number.isFinite(Number(o.completed))?Number(o.completed):''}" aria-label="Valmis tellimus ${escapeHtml(o.number)}"><div class="pp112-card-top"><div class="pp112-card-identity"><span class="pp112-check" aria-hidden="true">✓</span><div><strong class="pp112-customer pp121-customer-first ${customer?'':'pp112-name-missing'}">${customer?escapeHtml(customer):'Nimi puudub'}</strong><span class="pp112-number">#${escapeHtml(o.number)}</span></div></div><div class="pp112-completed"><span>VALMIS</span><strong>${finished}</strong>${o.internalStatus?`<span class="pp153-local-ready">Valmis ainult köögis</span>`:''}</div></div>${note?`<div class="customer-note pp1732-note pp2100-note"><strong><span class="pp1725-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span>KLIENDI MÄRKUS</strong><p>${escapeHtml(note)}</p></div>`:''}<div class="pp112-card-body"><ul class="pp112-products">${items||'<li>Tooted puuduvad</li>'}</ul></div>${pp1859Rating(o)}<div class="pp112-card-footer"><span>${products.length} ${products.length===1?'tooterida':'tooterida'}</span><strong>${money(amount)}</strong>${o.internalStatus&&o.officialStatus!=='done'?`<button type="button" class="pp153-local-btn" data-kitchen-action="active" data-id="${escapeHtml(o.id)}">↶ Tühista valmis</button>`:''}</div></article>`;
  }).join(''):empty('Valmis tellimusi pole','Valmis tellimused ilmuvad siia.');
  document.body.classList.toggle('compact',compact);
  $('compactMode').checked=compact;$('compactSetting').checked=compact;
