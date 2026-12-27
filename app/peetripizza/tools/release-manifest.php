@@ -2,7 +2,7 @@
 /** Auto-generated 20.99.6 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '33c04861116451935efba0dae733e85f9781e1b2b885528f3e08644b0d4f7061',
+    'CHANGELOG.md' => '4d42ac3d88dca89cfe257e77b68a31480b285c415f8f5f7e969a7c5d14414cb6',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -1411,7 +1411,7 @@ return [
     'auth/os-menu-v19450.php' => 'bc4103cf9387c689a5f7dda81b1dd8264408bd28910b7bea504ada0859aeaa0d',
     'auth/os-menuu-v19880.php' => '15ea859c4cfdba557247fc5b0e70abbd38d52c50b41013913737a5ca5fa0c15a',
     'auth/os-menuu-v206000.php' => 'b70a8d0d3f72f7fd2060a5b2ec2f0cc98267980fa3c2f175ee2d7249754f55ca',
-    'auth/os-menuuleht-v203000.php' => '7caa60fddf1bd7292b804bb6973b68f80cf4e6ff0623a141d574c1cfc2e66755',
+    'auth/os-menuuleht-v203000.php' => '203cae2007fea2c334b98760dc23840a429d68a65d8f34ca06f13a7306667cf5',
     'auth/os-moistlik-v204800.php' => '6769ede9f1b161fab8a7d831095a89e2d767c4cbb538984a6f25b8adca80730f',
     'auth/os-moju-v204100.php' => '6a8dff3ebe48ed377117694730395f87327334ec33fa8ed8807ca93c03ffb12e',
     'auth/os-naidis-v20600.php' => 'd00785f042bdfe9aad417d132d59c64dca9be51f484659161d4aa3525b7c1bf5',
@@ -1504,7 +1504,7 @@ return [
     'auth/retseptid-koht-v206200.php' => '014a5a47aeddf7ff409ebb8db7f4a3c9dd295539667dc64c61001d76b7303d1f',
     'auth/schedule-tick-v19860.php' => '509bae41f3852a78b05deab849ca3ea8a0c1ddd010dd8cba7741a614e7273b71',
     'auth/schedule-v1898.php' => '168c013a210f364ac145f20fa983d031c4301d3cc92f04684cda44ebbeac600b',
-    'auth/security-v19710.php' => 'f53e04e23869ef73012ac9c9711ebfefbcb20dba01e3d9ec6ada19858832202d',
+    'auth/security-v19710.php' => '410f1de641cd76fb73deae6e85f7352fbe272bce3d30569a7e75077690cf176f',
     'auth/sell-v19360.php' => 'e56d2a738866210c026bdd4a509145c674259373ffe55904a7a276b134ab77a0',
     'auth/setup-v1865.php' => '84fd8731e69a1848f5a393e866b17b342fb584195d3389d8425b2af9b0bc3f82',
     'auth/site-ids-v19900.php' => '72fe03785d97a7d155cbf8142b6bc96b1d53af5b800d3f92db5b4adc6292ef3f',

@@ -165,7 +165,7 @@ function pp203000_use(int $id,array $days,string $from,string $to): array {
         foreach((array)($x['y']??[]) as $k=>$q){[$sz,$n]=explode('|',(string)$k,2)+[1=>''];$s=array_search($sz,PP19251_SIZES,true);$q=(int)$q;if($s===false||$q<1)continue;
             $rc=pp203000_recipe($n,$br);$add=[];$tk=[];
             if($rc&&empty($rc[1]['demo']))foreach($rc[1]['rows'] as $r){$v=(string)($r['g'][$s]??'');$g=pp19962_grams($v);$i=pp209960_name((string)$r['i']);if($i===''||pp209960_skip($i))continue;
-                if($g!==null)$add[$i]=($add[$i]??0)+$g*$q;elseif(preg_match('/^(\d{1,3})\s*tk$/u',trim($v),$m))$tk[$i]=($tk[$i]??0)+(int)$m[1]*$q;} // «14 tk» stays pieces, no weight is made up
+                if($g!==null)$add[$i]=($add[$i]??0)+$g*$q;elseif(preg_match('/^(\d{1,3}(?:[.,]\d)?)\s*tk$/u',trim($v),$m))$tk[$i]=($tk[$i]??0)+(float)str_replace(',','.',$m[1])*$q;} // «14 tk» stays pieces, no weight is made up
             if(!$add&&!$tk){$o['miss'][$n]=($o['miss'][$n]??0)+$q;if($rc&&empty($rc[1]['demo'])&&pp19251_used_sizes($rc[1]))$o['half'][$n]=1;continue;} // half: grams only for another size
             $o['ok']+=$q;foreach($tk as $i=>$x)$o['tk'][$i]=($o['tk'][$i]??0)+$x;foreach(array_diff_key($tk,$add) as $i=>$_)$o['gn'][$i]=($o['gn'][$i]??0)+$q;foreach($add as $i=>$g){$o['g'][$i]=($o['g'][$i]??0)+$g;$o['gn'][$i]=($o['gn'][$i]??0)+$q;}}}
     foreach(pp1922_pizzas($z,999) as $n=>$q)foreach(pp209960_made((string)$n,$br) as $i)$o['n'][$i]=($o['n'][$i]??0)+(int)$q;
