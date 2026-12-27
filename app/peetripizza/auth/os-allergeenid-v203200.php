@@ -62,20 +62,20 @@ function pp203200_al_page(array $all,string $b,string $csrf,string $ok): string 
     if($ok!=='')$o.=$ok==='1'?'<div class="msg ok" role="status">Salvestatud.</div>':'<div class="msg bad" role="alert">Ei salvestunud. Proovi uuesti.</div>';
     $o.='<p class="hint30">'.($b==='pappa'?'OS täitis koostisosade järgi.':'OS täitis kodulehe tabeli (allergeenid.pdf, 24.08.2026) ja koostisosade järgi.').' Vaata rida üle, puuduta nime ja paranda, siis märgi „Õige”. Kinnitamata pitsa allergeene ei näe keegi.</p>'
         .'<form method="post" class="alf32"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="al-save"><input type="hidden" name="b" value="'.$b.'"><input type="hidden" name="ids" value="'.$e(implode(',',array_keys($list))).'">'
-        .($left?'<p class="tools32"><button type="button" class="sec32" data-koik32 hidden>Märgi „Õige” kõigile, kus küsimusi pole</button><span role="status" data-koik32-say></span></p>':'').'<ul>';
-    $g78=[0=>'',1=>'',2=>''];$c78=0; // v20.78 (3): questions, not confirmed, confirmed
-    foreach($list as $id=>$r){$id=(string)$id;$s=pp203200_al_state($r);$q=[];
+        .($left?'<p class="tools32"><button type="button" class="sec32" data-koik32 hidden>Märgi „Õige” kõigile, kus küsimusi pole</button><span role="status" data-koik32-say></span></p>':'');
+    $g78=['','','',''];$n89=[0,0,0,0]; // v20.89 (1): a question of its own, only missing in the table, no questions, confirmed
+    foreach($list as $id=>$r){$id=(string)$id;$s=pp203200_al_state($r);$q=[];$new=!$s['ok']&&!$s['pdf']&&$b!=='pappa';
         if(!$s['ok']){
             if($s['more'])$q[]='Tabelis pole, aga koostisosad viitavad: '.$names($s['more']).'.';
             if($s['less'])$q[]='Tabelis on, aga koostisosadest ei paista: '.$names($s['less']).'.';
-            if(!$s['pdf']&&$b!=='pappa')$q[]='Seda pitsat kodulehe tabelis pole.';
             if(!$r['rows'])$q[]='Koostisosad on lisamata.';
         }
-        $li='<li'.($q?' class="q32"':'').'><details><summary>'.pp207000_pic((string)$r['name'],[$b]).'<b>'.$e($r['name']).'</b><span data-on32>'.($s['on']?$e(implode(', ',array_map(static fn($k)=>PP203000_AL[$k][0],$s['on']))):'Allergeene pole').'</span></summary>'
+        $li='<li'.($q||$new?' class="q32"':'').'><details><summary>'.pp207000_pic((string)$r['name'],[$b]).'<b>'.$e($r['name']).'</b><span data-on32>'.($s['on']?$e(implode(', ',array_map(static fn($k)=>PP203000_AL[$k][0],$s['on']))):'Allergeene pole').'</span></summary>'
             .'<p class="ko32">'.$e(implode(', ',array_column($r['rows'],'i'))).'</p><div class="alg30">';
         foreach(PP203000_AL as $k=>[$n])$li.='<label><input type="checkbox" name="al['.$id.'][]" value="'.$k.'"'.(in_array($k,$s['on'],true)?' checked':'').'><span>'.pp203000_al_ico($k).$n.'</span></label>';
         $li.='</div></details><label class="ok32"><input type="checkbox" name="ok['.$id.']" value="1"'.($s['ok']?' checked':'').'><span>Õige<span class="sr">: '.$e($r['name']).'</span></span></label>'
-            .($q?'<p class="kys32">'.$e(implode(' ',$q)).'</p>':'').'</li>';$g78[$s['ok']?2:($q?0:1)].=$li;if($s['ok'])$c78++;}
-    $o.=$g78[0].$g78[1].'</ul>';if($c78)$o.='<details class="fo78"'.($left?'':' open').'><summary>Kinnitatud: '.$c78.'</summary><ul>'.$g78[2].'</ul></details>';
+            .($q?'<p class="kys32">'.$e(implode(' ',$q)).'</p>':'').'</li>';$t=$s['ok']?3:($q?0:($new?1:2));$g78[$t].=$li;$n89[$t]++;}
+    $o.=pp208900_group('Vaata hoolega',$n89[0],$g78[0],'w89').pp208900_group('Kodulehe tabelis pole',$n89[1],$g78[1],'w89','Allergeenid on ainult koostisosade järgi.').pp208900_group('Küsimusi pole',$n89[2],$g78[2]);
+    if($n89[3])$o.='<details class="fo78"'.($left?'':' open').'><summary>Kinnitatud: '.$n89[3].'</summary><ul>'.$g78[3].'</ul></details>';
     return $o.'<div class="save32"><button type="submit" class="btn30">Salvesta</button><span>Õige vastus on toote pakendil.</span></div></form></section>';
 }

@@ -70,13 +70,13 @@ post(o,'fa69',what='end',q=Q);req({},'vastus.php?k='+K[B],{'v':'jah'});m=main(ge
 check('closed: no more answers','Küsimus on suletud' in req({},'vastus.php?k='+K[B])[1] and list(J(F)['q'][Q]['a'])==[A] and 'ei vastanud' in m and K[B] not in m)
 check('delete asks first','ok69' not in post(o,'fa69',what='del',q=Q) and Q in J(F)['q'] and post(o,'fa69',what='del',q=Q,sure='1').endswith('ok69=del') and req({},'vastus.php?k='+K[B])[0]==404)
 # letters
-h=get('votjad&osa=kirjad');check('six letters, all drafts',not bad(h) and main(h).count('>Mustand<')==6 and not os.path.exists(M))
+h=get('votjad&osa=kirjad');check('six letters, all drafts',not bad(h) and main(h).count('osa=kirjad&amp;k=')==6 and 'Mustand, loe läbi ja kinnita <span>6<' in h and not os.path.exists(M))
 KS=['tere','arve','kontroll','kampaania','hind','onnitlus'];hs={k:get('votjad&osa=kirjad&k='+k+'&f='+A) for k in KS}
 check('a draft can not be used',all(not bad(x) and 'kb69' not in x and 'Kinnita tekst' in x for x in hs.values()))
 form=lambda x:(H.unescape(re.search(r'name="s"[^>]*value="([^"]*)"',x).group(1)),H.unescape(re.search(r'<textarea name="b"[^>]*>(.*?)</textarea>',x,re.S).group(1)))
 D={k:form(x) for k,x in hs.items()}
 check('an unknown place is refused',post(o,'fa69',what='text',k='tere',s='A',b='Tere {summa}',kinnita='1').endswith('ok69=koht') and not os.path.exists(M))
-check('all six confirmed as they are',all(post(o,'fa69',what='text',k=k,s=s,b=b,kinnita='1').endswith('ok69=kinnitatud') for k,(s,b) in D.items()) and main(get('votjad&osa=kirjad')).count('>Kinnitatud<')==6)
+check('all six confirmed as they are',all(post(o,'fa69',what='text',k=k,s=s,b=b,kinnita='1').endswith('ok69=kinnitatud') for k,(s,b) in D.items()) and 'Kinnitatud <span>6<' in main(get('votjad&osa=kirjad')))
 def letter(q):
     x=get('votjad&osa=kirjad&'+q);assert not bad(x),q
     m=re.search(r'<textarea id="kb69"[^>]*>(.*?)</textarea>',x,re.S);return H.unescape(m.group(1)) if m else '',x

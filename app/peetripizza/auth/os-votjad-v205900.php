@@ -110,13 +110,13 @@ function ppfk_page(array $c): string {
     $hid=static fn(string $w,string $f=''):string=>'<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fk59"><input type="hidden" name="what" value="'.$w.'">'.($f!==''?'<input type="hidden" name="f" value="'.$f.'">':'');
     $chip=static function(int $p):string{$b=pp1848_brand($p)==='pappa'?'pappa':'peetri';return '<img class="bl95" src="../assets/brand-'.$b.'-v1895.png" alt="'.($b==='pappa'?'Pappa':'Peetri').' Pizza" width="20" height="20">';};
     $taken=ppfk_taken($all);
-    $fields=static function(array $r,string $me)use($e,$X,$taken,$name):string{
+    $fields=static function(array $r,string $me)use($e,$X,$taken,$name,$chip):string{
         $P=[];foreach($X['ids'] as $p)if(!isset($taken[$p])||$taken[$p]===$me)$P[$p]=$name($p);
         $mine=$r['pids']??[];uksort($P,static fn($a,$b)=>[!in_array($a,$mine,true),mb_strtolower($P[$a],'UTF-8')]<=>[!in_array($b,$mine,true),mb_strtolower($P[$b],'UTF-8')]);
         $o='<label>Ettevõte või nimi<input name="n" maxlength="80" required value="'.$e($r['n']??'').'"></label><label>Registrikood<input name="reg" maxlength="20" inputmode="numeric" value="'.$e($r['reg']??'').'"></label>'
             .'<label>Kontaktisik<input name="c" maxlength="60" value="'.$e($r['c']??'').'"></label><label>Telefon<input name="ph" type="tel" maxlength="40" value="'.$e($r['ph']??'').'"></label><label class="w95">E-post<input name="e" type="email" maxlength="80" value="'.$e($r['e']??'').'"></label>'
             .'<fieldset class="w95 pp59"><legend>Pitseeriad</legend><div>';
-        foreach($P as $p=>$n)$o.='<label><input type="checkbox" name="pids[]" value="'.$p.'"'.(in_array($p,$mine,true)?' checked':'').'><span>'.$e($n).'</span></label>';
+        foreach($P as $p=>$n)$o.='<label><input type="checkbox" name="pids[]" value="'.$p.'"'.(in_array($p,$mine,true)?' checked':'').'>'.$chip((int)$p).'<span>'.$e($n).'</span></label>';
         return $o.($P?'':'<p>Kõik pitseeriad on juba kellegi all.</p>').'</div></fieldset>';};
     $o='<p class="rc251-back fr280-crumb">'.pp19980_back($r?'?v=votjad':'?v=frantsiis',$r?'Partnerid':'Frantsiis').'</p>';
     $m=is_string($g['ok59']??null)?$g['ok59']:'';if(isset(PPFK_OK[$m]))$o.='<p class="msg86'.(in_array($m,['saved','del'],true)?' ok':'').'" role="status">'.$e(PPFK_OK[$m]).'</p>';

@@ -1,12 +1,21 @@
 # Changelog
 
-## 20.88.0 — 2026-12-27 (Taigna tellimine: how much dough is coming)
+## 20.90.0 — 2026-12-27 (Taigna tellimine: how much dough is coming)
 Owner 27.12 with a photo of the Kolde tablet: «Надо чтобы было видно сколько должно прийти теста, чтоб другая смена знала», «Заказали и на след день везут».
 - On top of the page: «Homme tuleb tainas» after ordering, «Täna tuleb tainas» the day after, with every product, tubs and balls. From the real orders at Peetri Pizza, not from rows saved only here.
 - Nothing on its way: one quiet line. When the site was not read after 15:05 on the last order day, the page says that the order is not seen instead of «nothing comes»; for this `dough-site-<id>.json` keeps until what time each of the last 7 days was read (`seen`).
 - «Kodulehel tellitud täna» is hidden when the new card says the same and on days without ordering.
 - Köögi juhend: one sentence in three languages.
-- New: `auth/dough-tuleb-v208800.php`, `assets/dough-tuleb-v208800.css/.js`, field `coming` in `api/dough.php`. Tests: `tests/api/v208800.py`, browser test v20.88.0.
+- New (files are named v208800): `auth/dough-tuleb-v208800.php`, `assets/dough-tuleb-v208800.css/.js`, field `coming` in `api/dough.php`. Tests: `tests/api/v208800.py`, browser test v20.88.0.
+
+## 20.89.0 — 2026-12-27 (Robinsoni OS, pack 27: groups instead of repeats, pictures instead of words)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
+1. Allergeenid: three groups (Vaata hoolega, Kodulehe tabelis pole, Küsimusi pole) with their numbers instead of the same yellow line under many pizzas.
+2. Grammid on the phone: the size (VÕ, SÕ, …) stands in every empty cell.
+3. Kirjad: an icon by every letter, drafts and confirmed under two headings. Uue pitseeria pakk: pictures of the sheets before a pizzeria is chosen.
+4. Frantsiis: there were two tiles «Partnerid», the suppliers are now «Tarnijad». Logos by the pizzerias in the form of a partner.
+5. Päeva pilt and Aasta pilt: even buttons with icons on the phone, a way back to Täna / Aruanne.
+6. Tellimus trükikojale: a small poster (brand colour, the pizza of the campaign) by every campaign. Video: «Suur tekst» instead of «Pakkumine (suurelt)».
 
 ## 20.87.0 — 2026-12-27 (Robinsoni OS, pack 26: nothing is confirmed unread)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Robinsoni OS and one row of the kitchen menu; nothing is sent to the sites.
