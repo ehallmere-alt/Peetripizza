@@ -1,0 +1,50 @@
+/* Peetri Pizza v20.94 — Robinsoni OS, pack 29 */
+html body.os93 svg.s94{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 1 Esitlus: page, slides and paper */
+html body.os93 .es480-offer i,html body.os93 .es480-steps i{position:relative;flex:0 0 42px;height:42px;border-radius:13px}
+html body.os93 .es480-offer i .s94,html body.os93 .es480-steps i .s94{width:23px;height:23px}
+html body.os93 .es480-offer li,html body.os93 .es480-steps li{align-items:center}
+html body.os93 .es480-steps i em{position:absolute;top:-7px;left:-7px;display:grid;place-items:center;width:21px;height:21px;border:2px solid #fff;border-radius:50%;background:#0f3d2a;color:#fff;font-size:12px;font-style:normal;font-weight:800;line-height:1}
+@media print{html body.os93 .es480-steps i em{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 2 Kalender */
+html body.os93 .ev42 i:has(>.s94),html body.os93 .lg42 i:has(>.s94){display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff}
+html body.os93 .ev42 i>.s94,html body.os93 .lg42 i>.s94{width:16px;height:16px;stroke-width:2}
+html body.os93 .ev42.k-uus i,html body.os93 .lg42 .k-uus i{background:#8f6500}html body.os93 .ev42.k-tainas i{background:#80602f}
+html body.os93 .ag42 .ev42{display:grid;grid-template-columns:28px minmax(0,1fr);align-content:center;gap:0 10px}
+html body.os93 .ag42 .ev42 i{grid-row:1/3;align-self:center;width:28px;height:28px}
+html body.os93 .ag42 .ev42 b{grid-column:2;padding-left:0}html body.os93 .ag42 .ev42 small{grid-column:2}
+@media(min-width:900px){html body.os93 .c42 .ev42{padding:0 8px 0 4px}html body.os93 .c42 .ev42 i:has(>.s94){width:20px;height:20px;border-radius:5px}html body.os93 .c42 .ev42 i>.s94{width:14px;height:14px}}
+/* 3 Miks käive muutus */
+html body.os93.org67 .wy10 li{grid-template-columns:28px 200px minmax(0,1fr) auto}
+html body.os93.org67 .wy10 li>i{display:grid;place-items:center;width:28px;height:28px;color:#17643f}
+html body.os93.org67 .wy10 li>i>.s94{width:22px;height:22px}html body.os93.org67 .wy10 li>i>*{margin:0}
+@media(min-width:1000px){html body.os93.org67 .wy10 li{grid-template-columns:28px 158px minmax(0,1fr) auto}}
+@media(max-width:640px){html body.os93.org67 .wy10 li{grid-template-columns:28px minmax(0,1fr) auto}html body.os93.org67 .wy10 li>i{grid-column:1;grid-row:1/3;align-self:center}
+ html body.os93.org67 .wy10 li span,html body.os93.org67 .wy10 li em{grid-column:2}html body.os93.org67 .wy10 li b{grid-column:3}}
+/* 4 Tarnijad */
+html body.os93 .tr94{display:flex;gap:8px;flex-wrap:wrap}
+html body.os93 .nl206 li:has(>.s94){justify-content:flex-start;gap:12px}html body.os93 .nl206 li>.s94{width:24px;height:24px;color:#17643f}
+/* 5 Bränd on the phone */
+@media(max-width:640px){
+ html body.os93.org67 .bb99-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html body.os93.org67 .bb99-logo{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid #e3eae5;border-radius:14px;background:#fff}
+ html body.os93.org67 .bb99-logo .pic{height:92px;padding:10px;border-radius:0}html body.os93.org67 .bb99-logo img{max-height:70px}
+ html body.os93.org67 .bb99-logo figcaption{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px 10px}
+ html body.os93.org67 .bb99-logo figcaption a{align-self:stretch;margin-top:auto;justify-content:center;text-align:center}
+}
+/* 6 Tervis */
+html body.os93.org67.v-tervis .tv44p li b:has(>.s94){display:inline-flex;align-items:center;gap:7px}
+html body.os93.org67.v-tervis .tv44p li b>.s94{width:19px;height:19px;color:#17643f}
+html body.os93.org67.v-tervis .tv44p li:is(.warn,.bad) b>.s94{color:#9a5b00}
+html body.os93.org67.v-tervis .tv44p li:has(b>.s94){align-items:center}
+/* 1 on paper: no menu of the OS, the five numbers in one row, lower rows, the contact never cut in two */
+@media print{
+ html body.os93.org67.v-esitlus .sub67{display:none!important}
+ html body.os93 .es480-nums{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html body.os93 .es480-nums li{padding:14px 14px}html body.os93 .es480-nums b{font-size:25px;white-space:nowrap}
+ html body.os93 .es480-offer,html body.os93 .es480-steps{gap:7px}html body.os93 .es480-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body.os93 .es480-offer li,html body.os93 .es480-steps li{padding:8px 11px}
+ html body.os93 .es480-offer i,html body.os93 .es480-steps i{flex-basis:34px;height:34px;border-radius:10px}
+ html body.os93 .es480-value p{padding:12px 18px;font-size:15px;line-height:1.5}
+ html body.os93 .es480-contact{flex-wrap:nowrap;padding:14px 26px;break-inside:avoid}html body.os93 .es480-contact a{font-size:16px;min-height:0}
+}
