@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.8 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.9 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => 'cc108ae31e4eae5bf26af2abb65120b6e27077c74203a1a829dc4b4f47b5932a',
+    'CHANGELOG.md' => '83e7ee7cbd5753ecb402fda9b20884ddf6f36efcdd6d84a4c675e6ca503e282b',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -241,7 +241,7 @@ return [
     'assets/kitchen-all-a-v20350.css' => 'c840ec403644f889486efb524f2d769687ae356b4fe7b0fe7f26c0feb83b9035',
     'assets/kitchen-all-b-v20350.css' => '27237df2d5f1cafb323d425cbe8bc6daeaf303b0d8b2ef2612269a354d565ada',
     'assets/kitchen-all-c-v20350.css' => 'fbac2be169e50a232f60e3541e5b30a6c33f08e693dfd339de7094e0364da544',
-    'assets/kitchen-all-d-v20350.css' => '6aa360be6e001f5d080bdaa573c455ce7daf3cfcac99baded0217672724e61a1',
+    'assets/kitchen-all-d-v20350.css' => '1bfe0ab9ad974ae10270061a22f9a5517df28e3903e88cba7bc93585c91f97ec',
     'assets/kitchen-all-js-v20350.js' => '92e12fa414cfcc30037204e17ae45f60fc93eb38e08936ced86f95af9d88b33a',
     'assets/kitchen-design-switch-v1799.js' => '01d5305dbbdf49c9612439981fb0353d1331bc02c245b8ae82cc1bc43aac4e7c',
     'assets/kitchen-design-two-v1799.css' => '7ce6fb29bacecbeb444f4bf34141fe99029d6958e08ef872bedd42aece707dc9',
@@ -255,6 +255,7 @@ return [
     'assets/kitchen-v19920.css' => 'f2ba644a65ecccf9bfe82404c2163e91f5ea9cc297dc088c8b65b36a7e1532ad',
     'assets/kitchen-v19920.js' => 'f9b7bffdcdd8f65a66fd62f3530f71a632c53efb554c15cac7886906b52c76b4',
     'assets/kitchen-v20160.css' => '51c047d6f5823b24979d3a2e5339c4bb2820473d8ce9cf2baacc3d9232bf0672',
+    'assets/kitchen-v210900.css' => 'f5cb4df15893769cb898cc1d569775969b140d2e896efb1f49ddcbd3fe3a71d4',
     'assets/kysitlus-v203400.css' => '3f68604572bbb3d5816a32904c949288d932ca414cc6e2721a7807a969c186f7',
     'assets/late-v1714.js' => '2027087abc4ceb28fab7044e7b7cbab401a0ddf18db10cca8566377f4fe2f992',
     'assets/lauamenuu-v203900.css' => 'c88a8e33fb96171fb30da1e3c783835acbcaba3534cdbf61f3ebc687b27f8fab',
@@ -1358,7 +1359,7 @@ return [
     'auth/dough-real-v201200.php' => '1df0fa53afd8e291211986af699d67c1d6f543d3d61dd68dd217f4a9fbbd7186',
     'auth/dough-tuleb-v208800.php' => '787bfd9e10e1794eb191e9e769db3770404395d8b96fe32d6f5ef01c9d7a6d00',
     'auth/google-v19960.php' => 'c30a8f92c05bf7285d6e67fb3c5e5a718de97af532afde1bf3914e4d0e39984e',
-    'auth/kitchen-bundle-andmed-v20350.php' => 'a288de5fc6ebf66472e7ca1c8a317b230a672eefc03ecd1f39c673f27297e6db',
+    'auth/kitchen-bundle-andmed-v20350.php' => 'b4691d1fa86edc03585fb6da7f138c1aa20214372fa15332cdbaa67da3d375b2',
     'auth/kitchen-bundle-v20350.php' => '3815d1d820ff83931942a94086fb13d78cddcb9d362df06ecf1938b81fea9849',
     'auth/login-log-v1990.php' => '235ed7cdced0f310c1b47d1f6ecd68d5dd29e90c7fc4af6ead9af5e9dc0be69c',
     'auth/menu-help-v205000.php' => 'd1d86b502d575e4d2f76ff007f27052a5a2b3abc6b0e23fb1a54db01a44ccb65',
@@ -1522,7 +1523,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => '430e7f02f8a812d7b77e819b15ecacfe38afc9ed675925dfb8d696688fa1d1b2',
+    'dashboard.php' => '0d23efcfecdf0eda7fef2f7c00b1e1c527fd3b18aa33d2fde5c052d34c10ed02',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => '36367713f806311ec088d7aec40d8f9ad74dae699d2ed6ab9cbff9a245084cc0',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',
