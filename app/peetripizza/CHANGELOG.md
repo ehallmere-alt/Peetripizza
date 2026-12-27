@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.91.0 — 2026-12-27 (Robinsoni OS, pack 28: icons and pictures on the pages of a pizzeria and Frantsiis)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
+1. Pitseeriad, an opened pizzeria: icons by Ooteaeg, Köök, Tahvel, OS loeb ise, Seaded and on the buttons.
+2. Kuu aruanne on the screen: photos of the pizzas, brand logos, icons of Kaasa / Kuller / Kohapeal. The paper is as before.
+3. Hinnad: links to Kampaaniad, Pitsad, Joogid… on top, photos of the drinks; «Kampaaniad» instead of «Pakkumised».
+4. Partneri teekond, Eksam, Üleandmine: what happens in four or five pictures.
+5. Standardite raamat: an icon by everything that is still missing.
+6. Tervis: icons on Bolt, Server, Programmi failid, Andmed.
+
 ## 20.89.0 — 2026-12-27 (Robinsoni OS, pack 27: groups instead of repeats, pictures instead of words)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Allergeenid: three groups (Vaata hoolega, Kodulehe tabelis pole, Küsimusi pole) with their numbers instead of the same yellow line under many pizzas.

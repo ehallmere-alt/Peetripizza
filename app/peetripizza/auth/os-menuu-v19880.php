@@ -235,7 +235,7 @@ function pp19880_page(array $c): string {
     $can=$boss?array_keys($list):array_keys($mine);
     $p=is_string($g['p']??null)&&in_array($g['p'],$can,true)?$g['p']:(string)(array_key_first($mine)??($can[0]??''));
 
-    $o.='<section class="panel wide mn88" id="menuu88"><header><h2>'.pp1895_ico('pizza').'Menüü ja hinnad kodulehel</h2></header><p class="nt88">Nii näeb klient. Ainult vaatamiseks: menüüd, hindu ja pakkumisi siit muuta ei saa.</p>';
+    $o.='<section class="panel wide mn88" id="menuu88"><header><h2>'.pp1895_ico('pizza').'Menüü ja hinnad kodulehel</h2></header><p class="nt88">Nii näeb klient. Ainult vaatamiseks: menüüd, hindu ja kampaaniaid siit muuta ei saa.</p>';
     if(count($brands)>1){$o.='<nav class="br88" aria-label="Bränd">';foreach(['peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'] as $k=>$v)$o.='<a class="'.$k.'88" href="?v=hinnad&amp;br='.$k.'"'.($k===$br?' aria-current="page"':'').'>'.$v.'</a>';$o.='</nav>';}
     if($p===''){
         $o.='<p class="empty">'.($list?'Selle pitseeria lehte kodulehelt ei leitud.':$bn.' koduleht ei vastanud. Proovime 5 minuti pärast uuesti.').'</p></section>';
@@ -253,25 +253,26 @@ function pp19880_page(array $c): string {
     // offers: kombos of this pizzeria + the campaign and discount pages of the brand
     $of=pp19880_offers($br,$now);$d=$m['d']??null;
     if(!empty($m['d'])&&function_exists('pp204800_menu_html'))$o.=pp204800_menu_html($m['d']); // v20.48 (175)
-    $o.='<h3 class="t88">Pakkumised</h3>';$n=0;
+    if($d){$o.='<nav class="to69 ju91" aria-label="Lehe osad"><a class="btn95" href="#kamp91">Kampaaniad</a><a class="btn95" href="#pits91">Pitsad <em>'.count($d['pizzas']).'</em></a>';foreach($d['groups'] as $i=>$G)$o.='<a class="btn95" href="#osa91-'.(int)$i.'">'.$e($G['n']).' <em>'.count($G['items']).'</em></a>';$o.='</nav>';} // v20.91 (3)
+    $o.='<h3 class="t88" id="kamp91">Kampaaniad</h3>';$n=0;
     if($d&&$d['combos']){$o.='<ul class="cb88">';foreach($d['combos'] as $x){$n++;$save=$x['was']!==null&&$x['c']!==null?$x['was']-$x['c']:0;
         $o.='<li><b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,$x['t'])).'</p><div class="pr88"><strong>'.$e($eur($x['c'])).'</strong>'.($save>0?'<s>'.$e($eur($x['was'])).'</s><span>−'.$e($eur($save)).'</span>':'').'</div></li>';}
         $o.='</ul>';}
     $lines=static function(array $L)use($e):string{$h='';foreach($L as $x)$h.=$x[0]?'<h4>'.$e($x[1]).'</h4>':'<p>'.$e($x[1]).'</p>';return $h;};
     if(!empty($of['now']['d'])){$n++;$o.='<div class="kp88"><b>Kampaania</b>'.$lines($of['now']['d']).'</div>';}
     if(!empty($of['always']['d'])){$n++;$o.='<details class="ps88"><summary>Püsisoodustused</summary><div>'.$lines($of['always']['d']).'</div></details>';}
-    if(!$n)$o.='<p class="empty">Praegu pakkumisi ei leitud.</p>';
+    if(!$n)$o.='<p class="empty">Praegu kampaaniaid ei leitud.</p>';
 
     if(!$d){return $o.'<p class="empty">Menüüd ei õnnestunud lugeda. Proovime 5 minuti pärast uuesti.</p></section>';}
     // pizzas
-    $o.='<h3 class="t88">Pitsad <small>'.count($d['pizzas']).'</small></h3><label class="ko80"><input type="checkbox"> Näita koostist</label><ul class="it88">';
+    $o.='<h3 class="t88" id="pits91">Pitsad <small>'.count($d['pizzas']).'</small></h3><label class="ko80"><input type="checkbox"> Näita koostist</label><ul class="it88">';
     foreach($d['pizzas'] as $x){
         $t=$x['hh']?'Kaks pitsat, üks kummalegi poolele':implode(', ',$x['t']).($x['free']>0?($x['t']?', ':'').$x['free'].' lisandit kliendi valikul':'');
         $o.='<li>'.pp207000_pic((string)$x['n'],[$br]).'<div><b>'.$e($x['n']).'</b>'.($x['l']?'<span class="lb88">'.$e(implode(' · ',$x['l'])).'</span>':'').'<p>'.$e($t).'</p></div><span class="c88"><small>alates</small> '.$e($eur($x['c'])).'</span></li>';}
     $o.='</ul>';
-    foreach($d['groups'] as $G){
-        $o.='<h3 class="t88">'.$e($G['n']).' <small>'.count($G['items']).'</small></h3><ul class="it88">';
-        foreach($G['items'] as $x)$o.='<li><div><b>'.$e($x['n']).'</b>'.($x['off']>0?'<span class="lb88">−'.$x['off'].'%</span>':'').($x['t']!==''?'<p>'.$e($x['t']).'</p>':'').'</div><span class="c88">'.$e($eur($x['c'])).'</span></li>';
+    foreach($d['groups'] as $i=>$G){
+        $o.='<h3 class="t88" id="osa91-'.(int)$i.'">'.$e($G['n']).' <small>'.count($G['items']).'</small></h3><ul class="it88">';
+        foreach($G['items'] as $x)$o.='<li>'.pp209100_photo((string)$x['n'],$br).'<div><b>'.$e($x['n']).'</b>'.($x['off']>0?'<span class="lb88">−'.$x['off'].'%</span>':'').($x['t']!==''?'<p>'.$e($x['t']).'</p>':'').'</div><span class="c88">'.$e($eur($x['c'])).'</span></li>';
         $o.='</ul>';
     }
     $f=[];foreach($d['delivery'] as $x)$f[]='kohaletoomine '.($x['from']>0?'alates '.$eur($x['from']).' tellimusest ':'').($x['c']>0?$eur($x['c']):'tasuta');

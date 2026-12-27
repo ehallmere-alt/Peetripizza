@@ -78,7 +78,7 @@ function pp204800_qr_post(int $id): void {
 function pp204800_qr_html(int $id,string $hid,int $now,DateTimeZone $tz): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $q=$_SESSION['qr48']??null;$mine=is_array($q)&&(int)($q['id']??0)===$id&&(int)($q['exp']??0)>$now;
-    $o='<details class="qr48" id="uus48-'.$id.'"'.($mine?' open':'').'><summary>Uus tahvel QR-iga</summary>';
+    $o='<details class="qr48" id="uus48-'.$id.'"'.($mine?' open':'').'><summary>'.(function_exists('pp209100_ico')?pp209100_ico('qr'):'').'Uus tahvel QR-iga</summary>';
     if(!pp19750_has($id))return $o.'<p class="note70">Kõigepealt salvesta pitseeria parool: ava siin lehel „OS loeb ise”. Siis logib uus tahvel sisse QR-koodiga.</p></details>';
     if($mine&&pp204800_qr_find((string)$q['t'])===$id){
         $url='https://'.preg_replace('/[^A-Za-z0-9.:-]/','',(string)($_SERVER['HTTP_HOST']??'www.crestudio.ee')).'/peetripizza/tahvel.php?k='.$q['t'];

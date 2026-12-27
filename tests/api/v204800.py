@@ -84,7 +84,7 @@ H['aaaabbbbccccdddd']['seen']=now-50000;json.dump(H,open(PD+'/heartbeat-47.json'
 h=pg('kohad&open=47');T=csrf(h);sec=lambda h:h.split('id="uus48-47"')[1].split('</details>')[0]
 check('167: without a saved password it says what to do','Kõigepealt salvesta pitseeria parool' in sec(h) and 'qr48' in h and not bad(h))
 make=lambda:req(o,'os/',{'csrf':T,'action':'qr48','id':47})[2].get('Location','')
-make();check('167: and makes no code',not os.path.exists(PD+'/tahvel-qr-v204800.json') and '<svg' not in sec(pg('kohad&open=47')))
+make();check('167: and makes no code',not os.path.exists(PD+'/tahvel-qr-v204800.json') and '<svg' not in re.sub(r'<svg class="s91".*?</svg>','',sec(pg('kohad&open=47'))))
 req(o,'os/',{'csrf':T,'action':'r75','id':47,'password':'right-pass'})
 def sess():
     for f in sorted(glob.glob(PD+'/sessions/sess_*'),key=os.path.getmtime,reverse=True):

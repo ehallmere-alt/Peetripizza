@@ -1,0 +1,31 @@
+/* Peetri Pizza v20.91 — Robinsoni OS, pack 28 */
+html body.os93 svg.s91{flex:none;width:20px;height:20px;fill:none;stroke:#17643f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 1 opened pizzeria */
+html body.os93 .b70 h3:has(>.s91){display:flex;align-items:center;gap:8px}
+html body.os93 .b70 .row70 button:has(>.s91){display:inline-flex;align-items:center;justify-content:center;gap:0}
+html body.os93 .b70 .row70 button>.s91{margin-right:8px}
+@media(max-width:640px){html body.os93 .b70 .row70 .w91{display:none}html body.os93 .st91 li{font-size:12.5px}}
+html body.os93 .b70 button:disabled>.s91{opacity:.5}
+html body.os93 .b70 summary>.s91{margin-right:9px;vertical-align:-5px}
+html body.os93 .b70 .danger summary>.s91{stroke:currentColor}
+/* 2 Kuu aruanne: only on the screen, the paper stays one A4 */
+html body.os93 .a4t th>:is(.ph70,.s91,.lg91){margin-right:10px;vertical-align:middle}
+html body.os93 .a4t th>.lg91{margin-left:0}
+html body.os93 .a4t th>.ph70{display:inline-flex;width:28px;height:28px}html body.os93 .a4t th>.ph70 img{width:28px;height:28px}
+html body.os93 .a4t th>.ph70 svg{width:20px;height:20px}
+@media print{html body.os93 .ju91{display:none}html body.os93 .a4t th>:is(.ph70,.s91,.lg91){display:none!important}}
+/* 3 Hinnad */
+html body.os93 .ju91{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+html body.os93 .ju91 a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;box-sizing:border-box;border:1px solid #cfd9d2;border-radius:12px;background:#fff;color:#17643f;font-size:15px;font-weight:700;text-decoration:none}
+html body.os93 .ju91 em{color:#56655c;font-style:normal;font-weight:600}
+html body.os93 .mn88 .t88[id]{scroll-margin-top:90px}
+/* 4 the way in pictures */
+html body.os93 .st91{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px;max-width:640px;margin:16px 0;padding:0;list-style:none}
+html body.os93 .st91 li{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;color:#13241b;font-size:13.5px;font-weight:650;line-height:1.25;text-align:center;hyphens:none}
+html body.os93 .st91 .ic76{position:relative;z-index:1}
+html body.os93 .st91 li+li::before{content:"";position:absolute;top:18px;right:calc(50% + 24px);width:calc(100% - 42px);border-top:2px solid #cfe0d6}
+/* 5 Standardite raamat */
+html body.os93 .ms43 a:has(>.s91){justify-content:flex-start}html body.os93 .ms43 a>span{flex:1;min-width:0}
+/* 6 Tervis */
+html body.os93 .tv44more li{grid-template-columns:12px 122px minmax(0,1fr);align-items:center}
+html body.os93 .tv44more b:has(>.s91){display:flex;align-items:center;gap:8px}html body.os93 .tv44more b>.s91{width:18px;height:18px}

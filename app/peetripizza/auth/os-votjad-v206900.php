@@ -182,6 +182,6 @@ function ppfa_pack_page(array $c): string {
     foreach(['raamat'=>['Standardite raamat'],'logod'=>['Logod, värvid, kiri ja pitsade fotod']]+PPFA_PACK as $k=>$x)if($b!=='pappa'||empty($x[3]))
         $o.='<li><label><input type="checkbox" checked value="'.$k.'"'.(isset($x[1])?' data-c="'.$x[1].'" data-f="'.$x[2].'"':'').'><span>'.$x[0].'</span></label><em></em></li>';
     $o.='</ul>';$M=ppfr_book_missing($b);
-    if($M){$o.='<h3>Raamatus on veel puudu</h3><ul class="ms43">';foreach($M as [$t,$l])$o.='<li><a href="'.$e($l).'">'.$e($t).'<i aria-hidden="true">→</i></a></li>';$o.='</ul>';}
+    if($M){$o.='<h3>Raamatus on veel puudu</h3><ul class="ms43">';foreach($M as [$t,$l])$o.='<li><a href="'.$e($l).'">'.pp209100_book($l).'<span>'.$e($t).'</span><i aria-hidden="true">→</i></a></li>';$o.='</ul>';}
     return $o.'<div class="act95"><button type="button" class="primary" id="go69">Tee pakk</button></div><p class="hint95" id="sa69" role="status">Võtab umbes minuti. Kõige kindlam on arvutis Chrome’iga.</p><noscript><p class="empty">Selleks on vaja JavaScripti.</p></noscript></section><div id="tm69" class="tm53" aria-hidden="true"></div>';
 }

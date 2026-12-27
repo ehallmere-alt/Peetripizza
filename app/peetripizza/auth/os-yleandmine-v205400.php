@@ -164,7 +164,7 @@ function ppyl_page(array $c): string {
         if($x['done'])$old.=$li;else $row.=$li;}
     if($row!=='')$o.='<section class="panel wide k95"><header><h2>Pooleli</h2></header><ul class="ls95 av95">'.$row.'</ul></section>';
     $op='';foreach($c['ids'] as $p)if(!isset($busy[(int)$p]))$op.='<option value="'.(int)$p.'">'.$e($name((int)$p)).'</option>';
-    $o.='<section class="panel wide k95 yl54"><header><h2>Pitseeria üleandmine</h2></header><p>Kui pitseeria omanik vahetub: mida kokku leppida, mida üle anda ja millised vanad sissepääsud sulgeda.</p>'
+    $o.='<section class="panel wide k95 yl54"><header><h2>Pitseeria üleandmine</h2></header><p>Kui pitseeria omanik vahetub: mida kokku leppida, mida üle anda ja millised vanad sissepääsud sulgeda.</p>'.pp209100_steps([['leping','Kokkulepe'],['votmed','Võtmed ja kaup'],['lukk','Vanad paroolid'],['kontroll','Kontroll']])
         .'<form method="post" class="f95">'.$hid('new').'<label>Pitseeria<select name="pid" required><option value="">Vali…</option>'.$op.'</select></label><label>Uus omanik<input name="n" maxlength="80" required placeholder="Ettevõtte nimi"></label><label>Üleandmise päev<input type="date" name="d" required></label><div class="w95 act95"><button type="submit" class="primary">Alusta</button></div></form></section>';
     if($old!=='')$o.='<details class="act ol95"><summary>Üle antud</summary><ul class="ls95 av95">'.$old.'</ul></details>';
     return $o;
