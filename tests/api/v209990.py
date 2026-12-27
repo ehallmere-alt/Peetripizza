@@ -78,6 +78,10 @@ os.remove(PD+'/ratings-47.json')
 x=req(o,'os/?v=frantsiis')[1];g=x[x.find('class="fgs105"'):]
 check('Frantsiis: four groups, each in its own card',g.count('<section><h3 class="fg60">')==4 and bal(x) and 'os-kassa-v210500.css' in x)
 k=re.sub(r'/\*.*?\*/','',open(WEB+'/assets/os-kassa-v210500.css').read(),flags=re.S)
-check('the layer never touches a phone, except to undo the wrapper',re.findall(r'@media[^{]*',k)==['@media screen and (min-width:1020px)','@media screen and (max-width:1019px)'] and 'animation' not in k,re.findall(r'@media[^{]*',k))
+check('the layer never touches a phone, except to undo the wrapper',all('min-width:' in m for m in re.findall(r'@media[^{]*',k)[:-1]) and re.findall(r'@media[^{]*',k)[-1]=='@media screen and (max-width:720px)' and 'animation' not in k,re.findall(r'@media[^{]*',k))
+# 7. 21.0.7: a tablet and the larger text
+t=re.sub(r'/\*.*?\*/','',open(WEB+'/assets/os-tahvel-v210700.css').read(),flags=re.S)
+check('the layer stands after os-kassa and before os-retseptifail',x.find('os-kassa-v210500.css')<x.find('os-tahvel-v210700.css')<x.find('os-retseptifail-v209900.css') and x.find('os-tahvel-v210700.css')>0)
+check('phone rules of the layer need the larger text',all('.tx1' in l or '.tx2' in l for l in t[t.find('(max-width:760px)'):t.find('(min-width:1020px)')].split('\n')[1:] if l.startswith(' ')) and t.count('{')==t.count('}') and 'animation' not in t)
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
