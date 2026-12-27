@@ -100,7 +100,7 @@ function ppfr_exam_page(array $c): string {
     }
     $o=$back('?v=frantsiis','Frantsiis').$note.'<section class="panel wide k95 ks43"><header><h2>Eksam</h2>'.($R?'<span class="cn95"><b>'.count(array_filter($R,static fn($x)=>$x['ok'])).'</b> tehtud</span>':'').'</header>';
     if($E['ok'])$o.='<p>Pärast õppetunde vastab töötaja '.PPFR_EXAM_N.' küsimusele. Kes läbib, saab tunnistuse.</p><div class="act95"><a class="btn95 primary" href="?v=eksam&amp;osa=tee">Alusta eksamit</a>'.($boss?'<a class="btn95" href="?v=eksam&amp;osa=kysimused">Küsimused</a>':'').'</div>';
-    elseif($boss)$o.='<p>Kümme küsimust on mustandina valmis. Loe need läbi ja kinnita, siis eksam avaneb.</p><div class="act95"><a class="btn95 primary" href="?v=eksam&amp;osa=kysimused">Vaata küsimused üle</a></div>';
+    elseif($boss)$o.='<p>Kümme küsimust on mustandina valmis. Loe need läbi ja kinnita, siis eksam avaneb.</p>'.pp209100_steps([['vasta','Kinnitad küsimused'],['loe','Töötaja õpib'],['kontroll','Vastab kümnele'],['tunnistus','Saab tunnistuse']]).'<div class="act95"><a class="btn95 primary" href="?v=eksam&amp;osa=kysimused">Vaata küsimused üle</a></div>';
     else $o.='<p class="empty">Eksam pole veel avatud. Omanik kinnitab küsimused.</p>';
     if($R){$o.='<ul class="ls95 rs43">';foreach($R as $id=>$x)$o.='<li><a href="?v=eksam&amp;r='.$id.'"><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e(($c['nameOf'])($x['p'])).' · '.ppfr_exam_date($x['at']).'</small></span><strong class="'.($x['ok']?'':'no43').'">'.$x['s'].' / '.PPFR_EXAM_N.'</strong></a></li>';$o.='</ul>';}
     return $o.'</section>';
