@@ -73,5 +73,11 @@ check('Juhataja: every form on every page is one the server takes',not dead,dead
 check('Omanik still has the note of a day','name="action" value="daynote"' in req(o,'os/?v=aruanne')[1])
 check('the reminders and «Saada kööki» get no csrf from a manager',src.count("$boss?pp_csrf():''")>=4)
 os.remove(PD+'/ratings-47.json')
+
+# 6. 21.0.5: the cash register screen
+x=req(o,'os/?v=frantsiis')[1];g=x[x.find('class="fgs105"'):]
+check('Frantsiis: four groups, each in its own card',g.count('<section><h3 class="fg60">')==4 and bal(x) and 'os-kassa-v210500.css' in x)
+k=re.sub(r'/\*.*?\*/','',open(WEB+'/assets/os-kassa-v210500.css').read(),flags=re.S)
+check('the layer never touches a phone, except to undo the wrapper',re.findall(r'@media[^{]*',k)==['@media screen and (min-width:1020px)','@media screen and (max-width:1019px)'] and 'animation' not in k,re.findall(r'@media[^{]*',k))
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

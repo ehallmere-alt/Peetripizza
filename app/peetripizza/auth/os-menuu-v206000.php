@@ -65,8 +65,8 @@ function pp206000_tiles(array $tiles,callable $li): string {
         'Õpe ja standard'=>['?v=brand','?v=raamat','?v=fr&s=koolitus','?v=eksam'],'Koostöö'=>['?v=fr&s=partnerid','?v=fr&s=pakkumised']];
     $skip=['?v=retseptid',...array_map(static fn($k)=>'?v='.$k,pp206400_hidden())]; // the first one lives in Menüü → Retseptid; v20.73 (262)
     $by=[];foreach($tiles as $t)if(!in_array($t[1],$skip,true)){$to='Koostöö';foreach($G as $g=>$h)if(in_array($t[1],$h,true))$to=$g;$by[$to][]=$li($t);}
-    $o='';foreach($G as $g=>$h)if(!empty($by[$g]))$o.='<h3 class="fg60">'.$g.'</h3><ul class="fr280-tiles">'.implode('',$by[$g]).'</ul>';
-    return $o;
+    $o='';foreach($G as $g=>$h)if(!empty($by[$g]))$o.='<section><h3 class="fg60">'.$g.'</h3><ul class="fr280-tiles">'.implode('',$by[$g]).'</ul></section>';
+    return $o===''?'':'<div class="fgs105">'.$o.'</div>'; // v21.0.5: four cards on a computer
 }
 /** «Kõik lehed»: every page by its tab, for the one who can not find something. */
 function pp206000_all(bool $mgr,DateTimeImmutable $now,string $csrf): string {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 21.0.5 — админка, пакет 33: страницы под кассовый экран
+Все страницы OS просмотрены в размере кассового компьютера (1280×720). Изменения только от 1020 px, телефон и планшет прежние.
+1. Frantsiis: четыре группы карточками по две в ряд, страница короче на четверть.
+2. Grammid и Allergeenid: пиццы в две колонки, открытая занимает всю ширину.
+3. Partnerid, Partneri teekond, Üleandmine, Arved: форма и пример на всю карточку, справа не пусто.
+4. Kampaaniad: «Mida sa vajad?» в два столбца, Kuu pitsa / Uus pitsa / Tulemused в ряд.
+5. Kalender: длинное название праздника переносится на вторую строку, без «…».
+
 ## 21.0.4 — 2026-12-27 (Robinsoni OS: pizza boxes by orders, supplier Kulukaubandus)
 Owner 27.12 «Добавим еще kulukaubandus. Доставляют коробки, будем считать коробки», then «коробки считать по заказам, вводить ничего не буду». Nothing is typed in, ordered or sent; the kitchen screen is not changed.
 1. Tainas → «Karbid»: small, large and family boxes used in a period, in all and by pizzeria. One box for a pizza, none for orders eaten in the pizzeria, none for kebab rolls and pasta.
