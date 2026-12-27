@@ -1,7 +1,7 @@
 /* v20.10 Robinsoni OS, pack 9 (owner 24.12 «Продолжаем улучшать»). Last OS layer. Class suffix «10» = 20.10.
    ink #13241b, quiet #56655c, line #e4ebe6, green #17643f, dark #0f3d2a. No animation. */
 html body.os93.org67 .nt10{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:#56655c}
-html body.os93.org67 :is(.wy10,.hp10,.st10,.ph10) ul{list-style:none;margin:0;padding:0}
+html body.os93.org67 :is(.hp10,.st10,.ph10) ul{list-style:none;margin:0;padding:0}
 
 /* 2 Päeva kokkuvõte */
 html body.os93.org67 .fd10{margin-top:16px}
@@ -23,16 +23,6 @@ html body.os93.org67 .lk10{display:none}
 @media (min-width:1000px){html body.os93.org67 .lk10{display:flex;justify-content:flex-end;margin:14px 0 0}
  html body.os93.org67 .lk10 a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #d8e2db;border-radius:12px;background:#fff;color:#17643f;font-size:15px;font-weight:700;text-decoration:none}}
 
-/* 3 Miks käive muutus */
-html body.os93.org67 .wy10{margin-top:16px}
-html body.os93.org67 .wy10 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-html body.os93.org67 .wy10 header b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
-html body.os93.org67 .wy10 li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-top:1px solid #eef2ee}
-html body.os93.org67 .wy10 li span{font-size:15px;color:#56655c}
-html body.os93.org67 .wy10 li em{font-style:normal;font-size:15px;font-weight:650;color:#13241b;overflow-wrap:anywhere}
-html body.os93.org67 .wy10 li b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-html body.os93.org67 .wy10 .up>b,html body.os93.org67 .wy10 b.up{color:#17643f}
-html body.os93.org67 .wy10 .down>b,html body.os93.org67 .wy10 b.down{color:#a3231c}
 
 /* 4 Mis siis, kui hind tõuseb */
 html body.os93.org67 .hp10 form{display:grid;gap:6px;max-width:340px}
@@ -74,10 +64,6 @@ html body.os93.org67 .ph10 li small{display:inline-block;margin-left:8px;padding
 html body.os93.org67 .ph10 li em{font-style:normal;font-size:14px;color:#56655c;white-space:nowrap}
 
 @media (max-width:640px){
- html body.os93.org67 .wy10 li{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0}
- html body.os93.org67 .wy10 li span{grid-column:1;font-size:13.5px}
- html body.os93.org67 .wy10 li em{grid-column:1}
- html body.os93.org67 .wy10 li b{grid-column:2;grid-row:1/3}
  html body.os93.org67 .ph10 li{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}
  html body.os93.org67 .ph10 li small{margin-left:0;display:table}
 }

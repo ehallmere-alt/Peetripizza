@@ -104,3 +104,8 @@ function pp1869_months(array $pts,DateTimeImmutable $now): array {
     foreach($pts as $p)foreach(array_keys($p['days']) as $d)if(is_string($d)&&preg_match('/^\d{4}-\d{2}-\d{2}$/D',$d)&&(int)(($p['days'][$d]['n'])??0)>0)$m[substr($d,0,7)]=true;
     $k=array_keys($m);rsort($k);return $k;
 }
+/** v21.0.9: the month to open. Nothing chosen on the 1st–3rd = the month that just ended, the new one is still empty. */
+function pp1869_month(string $want,array $list,DateTimeImmutable $now): string {
+    if(in_array($want,$list,true))return $want;
+    return (int)$now->format('j')<=3&&($list[1]??'')===$now->modify('first day of last month')->format('Y-m')?$list[1]:$list[0];
+}

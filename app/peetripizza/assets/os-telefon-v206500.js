@@ -19,9 +19,10 @@
   const m=[...main.querySelectorAll('.msg,.msg86,.msg96')].find(n=>/^(status|alert)$/.test(n.getAttribute('role')||'')&&n.getClientRects().length);
   let k=note.dataset.k,x=note.dataset.x;
   if(m){k=m.classList.contains('ok')||(k!=='bad'&&m.classList.contains('msg')&&!m.classList.contains('bad'))?'ok':'bad';x=m.textContent.trim();
-   const q=m.getBoundingClientRect();if(k==='bad'&&q.top>=0&&q.bottom<innerHeight*.8)x='';} // the reason is already on the screen
-  bad=k==='bad';
-  if(k){
+   const q=m.getBoundingClientRect();if(k==='bad'&&!location.hash&&q.top>=0&&q.bottom<innerHeight*.8)x='';} // the reason is already on the screen
+  bad=k==='bad';let once=false;
+  if(m&&k==='ok'&&!location.hash){const q=m.getBoundingClientRect();if(q.top>=0&&q.bottom<innerHeight*.8){once=true;m.append(' ',el('time','',note.dataset.t));}} // v21.0.9: said once, with the time, not in two places (with #… the page moves down after this)
+  if(k&&!once){
    const t=el('div','nt65'+(bad?' bad':''));t.setAttribute('role',bad?'alert':'status');
    t.append(el('span','',x||(bad?(m?'Ei salvestunud.':'Ei salvestunud. Proovi uuesti.'):'Salvestatud.')),el('time','',note.dataset.t));
    const c=el('button','','✕');c.type='button';c.setAttribute('aria-label','Sulge');c.onclick=()=>t.remove();t.append(c);
