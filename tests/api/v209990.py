@@ -104,5 +104,20 @@ x=req(o,'os/?v=ekraan')[1];check('big screen before the first order: yesterday, 
 os.remove(PD+'/analytics-days-47.json')
 for f,b in keep.items():open(f,'wb').write(b)
 check('Online / Offline on the green card of a pizzeria keeps its light colour','.point .state:not(.op29)' in w and ':is(.state' not in w)
+# 10. 21.0.15: a Juhataja: no pages he can not fill, nothing twice with one pizzeria, Täna after everything is confirmed
+all_=lambda j:re.findall(r'<li><a href="\?v=([^"]+)"',req(j,'os/?v=veel')[1].replace('&amp;','&'))
+E={'fr&s=koolitus','fr&s=lepingud','fr&s=partnerid','fr&s=pakkumised','eksam','ekraanid','kampaaniad&osa=kuupitsa'}
+view=lambda h:re.search(r'<body class="[^"]* v-(\w+)',h)[1]
+x=req(m,'os/')[1];check('Juhataja: Frantsiis first while something waits, empty sections in one line',view(x)=='frantsiis' and 't-koolitus' not in x and 't-brand' in x and 'Veel tühi: Koolitus' in x and not bad(x) and bal(x))
+check('pages the owner has not filled are not in his menu, the owner still has them',not E&set(all_(m)) and E<=set(all_(o)) and 'v=ekraanid' not in req(m,'os/?v=trykised')[1].split('class="sub67"')[1].split('</nav>')[0],E&set(all_(m)))
+T3=csrf(req(o,'os/?v=pitseeriad')[1])
+for act,v in(('bb-ok','brand'),('rc-ok','retseptid')):
+    x=req(m,'os/?v='+v)[1]
+    if 'value="'+act+'"' in x:req(m,'os/',{'csrf':csrf(x),'action':act})
+x=req(m,'os/')[1];check('everything confirmed: Täna first',view(x)=='punktid',view(x))
+check('one pizzeria: the class that hides the second sum, only for today',' yk215 t215' in x and ' t215' not in req(m,'os/?v=punktid&g=7')[1] and ' yk215' in req(m,'os/?v=kohad')[1])
+req(o,'os/',{'csrf':T3,'action':'mgr-add','name':'Jüri','password':'juhataja-juri-2','mgr_ids[]':['47','65']});m2=login('juhataja-juri-2')
+check('two pizzerias or the owner: nothing is hidden','yk215' not in req(m2,'os/?v=punktid')[1].split('<header')[0].split('<body')[1] and 'yk215' not in req(o,'os/?v=punktid')[1].split('<body')[1].split('>')[0])
+x=req(m,'os/?v=fr&s=koolitus')[1];check('the address keeps working and promises nothing','Omanik pole siia veel midagi lisanud.' in x and 'varsti' not in x)
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

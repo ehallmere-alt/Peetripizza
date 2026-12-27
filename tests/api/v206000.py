@@ -27,13 +27,13 @@ def login(pw):
 tabs=lambda h:re.findall(r'<span>([^<]+)</span></a>',re.sub(r'<a [^>]*x96.*?</a>','',h.split('<nav class="tabs tabs67"')[1].split('</nav>')[0]))
 lit=lambda h:(re.findall(r't67-(\w+)[^"]*" aria-current',h) or ['gear' if re.search(r'gear60"[^>]*aria-current',h) else ''])[0]
 sub=lambda h:h.split('<nav class="sub67"')[1].split('</nav>')[0] if '<nav class="sub67"' in h else ''
-def walk(j,who):
+def walk(j,who,n=26):
     _,h=req(j,'os/?v=veel');L=[html.unescape(x) for x in re.findall(r'<li><a href="(\?v=[^"]+)">',h.split('class="koik60"')[1].split('</main>')[0])]
     fails=[]
     for u in L:
         c,p=req(j,'os/'+u.split('#')[0]);v=re.match(r'\?v=(\w+)',u).group(1)
         if c!=200 or bad(p) or not re.search(r' v-%s[ "]'%v,p) or not lit(p) or (sub(p) and sub(p).count('aria-current')!=1):fails.append((u,c,lit(p)))
-    check('%s: every one of the %d pages of «Kõik lehed» opens and has one lit place'%(who,len(L)),len(L)>25 and len(set(L))==len(L) and not fails,fails)
+    check('%s: every one of the %d pages of «Kõik lehed» opens and has one lit place'%(who,len(L)),len(L)>=n and len(set(L))==len(L) and not fails,fails)
     return L
 o=login('omanik-test-123');c,h=req(o,'os/')
 check('owner: five tabs, Seaded in the header, no lock there',tabs(h)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad'] and 'gear60' in h and 'owner-logout' not in h.split('</header>')[0],tabs(h))
@@ -47,12 +47,12 @@ _,h=req(o,'os/?v=kampaaniad&osa=omahind');check('Omahind is in Menüü',lit(h)==
 _,h=req(o,'os/?v=kampaaniad&osa=reklaam');check('Postitused is in Reklaam, one strip of tabs, no old strip',lit(h)=='kampaaniad' and '<h1>Postitused</h1>' in h and 'aria-label="Kampaaniad"' not in h)
 _,h=req(o,'os/?v=pitseeriad');check('Seaded: Kõik lehed and Lukusta, no video',lit(h)=='gear' and 'href="?v=veel"' in h and 'class="lk60"' in h and 'href="?v=video"' not in h)
 _,h=req(o,'os/?v=frantsiis');check('Frantsiis: four groups, no Retseptid / Menüükaart twice',h.count('class="fg60"')==4 and 'class="t-retseptid"' not in h and 'class="t-menuu"' not in h)
-p=subprocess.run(['php','-r','function pp206400_hidden(){return[];}require $argv[1]."/auth/os-menuu-v206000.php";echo pp206000_tiles([["x","?v=uusasi","Uus","",false]],fn($t)=>"<li>".$t[2]);',WEB],capture_output=True,text=True).stdout
+p=subprocess.run(['php','-r','function pp206400_hidden(){return[];}function pp211500_empty(){return[];}require $argv[1]."/auth/os-menuu-v206000.php";echo pp206000_tiles([["x","?v=uusasi","Uus","",false]],fn($t)=>"<li>".$t[2]);',WEB],capture_output=True,text=True).stdout
 check('a tile nobody grouped is still shown','<li>Uus' in p,p)
 req(o,'os/',{'csrf':csrf(h),'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['65']})
 m=login('juhataja-mari-1');_,h=req(m,'os/')
 check('Juhataja: the same five tabs, the lock stays, no Seaded',tabs(h)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad'] and 'owner-logout' in h.split('</header>')[0] and 'gear60' not in h,tabs(h))
-LM=walk(m,'Juhataja')
+LM=walk(m,'Juhataja',24)
 check('Juhataja does not see the pages of the owner',not [u for u in LM if re.search('omahind|arved|kontroll|pitseeriad|kkk|teekond',u)] and 'omahind' not in sub(req(m,'os/?v=tooted')[1]),LM)
 c,h=req(o,'os/',{'csrf':csrf(req(o,'os/?v=pitseeriad')[1]),'action':'owner-logout'});check('Lukusta logs out','class="loginform"' in req(o,'os/')[1])
 d=open(WEB+'/dashboard.php',encoding='utf-8').read();dr=d.split('<aside id="drawer"')[1].split('</aside>')[0]
