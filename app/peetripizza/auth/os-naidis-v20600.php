@@ -42,7 +42,7 @@ function pp20600_body(string $k): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);
     $day=static fn(int $n):string=>(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->modify(($n<0?'':'+').$n.' days')->format('j.n');
     // [name, small line, value on the right]
-    $rows=static function(array $R)use($e):string{$o='<ul class="nl206">';foreach($R as [$n,$s,$v])$o.='<li><span><b>'.$e($n).'</b><small>'.$e($s).'</small></span>'.($v!==''?'<strong>'.$e($v).'</strong>':'').'</li>';return $o.'</ul>';};
+    $rows=static function(array $R)use($e):string{$o='<ul class="nl206">';foreach($R as $r){[$n,$s,$v]=$r;$o.='<li>'.(isset($r[3])?pp209400_ico($r[3]):'').'<span><b>'.$e($n).'</b><small>'.$e($s).'</small></span>'.($v!==''?'<strong>'.$e($v).'</strong>':'').'</li>';}return $o.'</ul>';};
     // [name, percent, value]
     $bars=static function(array $R)use($e):string{$o='<ul class="nb206">';foreach($R as [$n,$p,$v])$o.='<li><span>'.$e($n).'</span>'.pp1861_hbar((float)$p).'<b>'.$e($v).'</b></li>';return $o.'</ul>';};
     $pics=static function(array $R)use($e):string{$o='<ul class="np206">';foreach($R as [$im,$n,$s])$o.='<li><img src="../assets/demo-v19320/'.$im.'.jpg" alt="" loading="lazy"><b>'.$e($n).'</b><small>'.$e($s).'</small></li>';return $o.'</ul>';};
@@ -66,7 +66,7 @@ function pp20600_body(string $k): string {
         case 'kaebus':return $rows([['Pitsa oli külm','Uus · Näidis 1 · vastata 2 päeva jooksul',$day(0)],['Vale pitsa karbis','Vastatud · Näidis 2',$day(-2)]]);
         case 'koolitus':return $pics([['tainas','Taina venitamine','5 läbinud'],['hugieen','Hügieen köögis','4 läbinud'],['tahvel','Tellimus tahvlis','6 läbinud']]);
         case 'pakkumised':return $pics([['liha','Lihatarnija: −10%','Kehtib kuni '.$day(30)],['joogid','Joogid: 2 kasti + 1 tasuta','Kehtib kuni '.$day(40)],['jaatis','Jäätise talvehinnad','Kehtib kuni '.$day(60)]]);
-        case 'partnerid':return $rows([['Lihatarnija','Pepperoni, sink, kebabiliha',''],['Joogitarnija','Pudelid ja külmik',''],['Karbid','Pitsakarbid 30, 40 ja 50 cm','']]);
+        case 'partnerid':return $rows([['Lihatarnija','Pepperoni, sink, kebabiliha','','liha'],['Joogitarnija','Pudelid ja külmik','','jook'],['Karbid','Pitsakarbid 30, 40 ja 50 cm','','karp']]);
         case 'lepingud':return $rows([['Näidis 1','5% käibest','Kehtib veel 13 kuud'],['Näidis 2','5% käibest','Lõpeb 45 päeva pärast']]);
         case 'votjad':return $rows([['Näidis 1 OÜ','2 pitseeriat · leping kuni '.$day(400),'Korras'],['Näidis 2 OÜ','1 pitseeria · leping lõpeb '.$day(20),'1 ootab']]);
         case 'teekond':return $rows([['Näidis 1','Kohtumine · '.$day(5),'2 / 5'],['Näidis 2','Leping · '.$day(12),'3 / 5']]);

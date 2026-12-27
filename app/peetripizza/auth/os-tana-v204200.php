@@ -85,7 +85,7 @@ function pp204200_events(string $from,string $to,array $c): array {
 }
 function pp204200_dough(string $d): bool {return in_array((int)(new DateTimeImmutable($d.' 12:00'))->format('N'),[1,3,5],true);}
 function pp204200_chip(array $x,bool $kind=true): string {
-    $t='<i aria-hidden="true"></i>'.($kind?'<small>'.PP204200_KIND[$x['k']].'</small>':'<span class="sr42">'.PP204200_KIND[$x['k']].': </span>').'<b>'.pp204200_e($x['t']).'</b>';
+    $t='<i aria-hidden="true">'.pp209400_kind($x['k']).'</i>'.($kind?'<small>'.PP204200_KIND[$x['k']].'</small>':'<span class="sr42">'.PP204200_KIND[$x['k']].': </span>').'<b>'.pp204200_e($x['t']).'</b>';
     return $x['h']!==''?'<a class="ev42 k-'.$x['k'].'" href="'.pp204200_e($x['h']).'">'.$t.'</a>':'<span class="ev42 k-'.$x['k'].'">'.$t.'</span>';
 }
 /** Day by day; a campaign stands on its first day (or on the first day of the list) with its last day. */
@@ -109,7 +109,7 @@ function pp204200_calendar(array $c): string {
         $o.='<div class="wk42">';for($i=0;$i<7;$i++){$d=$w->modify('+'.$i.' days');$k=$d->format('Y-m-d');$o.='<div class="dy42 s'.($i+1).($k===$today?' tn42':'').($d->format('Y-m')!==$m?' out42':'').'"><time datetime="'.$k.'">'.(int)$d->format('j').'</time>'.(pp204200_dough($k)?'<em title="Tainapäev">tainas</em>':'').'</div>';}
         $o.=$bars.'</div>';}
     $o.='</div><div class="ph42">'.pp207600_month($G,$g0,$g1,$m,$today).(pp204200_agenda($L,$a->format('Y-m-d'),$z->format('Y-m-d'),$today,false)?:'<p class="nt42">Sel kuul pole midagi plaanis.</p>').'<p class="nt42"><u class="dg76">Tainast</u> tellitakse E, K ja R kuni 15:05.</p></div>';
-    $o.='<ul class="lg42">';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&($c['boss']||!in_array($k,['postitus','uus','yleandmine'],true)))$o.='<li class="k-'.$k.'"><i aria-hidden="true"></i>'.$n.'</li>';
+    $o.='<ul class="lg42">';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&($c['boss']||!in_array($k,['postitus','uus','yleandmine'],true)))$o.='<li class="k-'.$k.'"><i aria-hidden="true">'.pp209400_kind($k).'</i>'.$n.'</li>';
     return $o.'</ul></section>'.($c['boss']?'<p class="lk42"><a href="?v=kampaaniad&amp;uus=1">Lisa kampaania</a><a href="?v=kampaaniad&amp;osa=reklaam&amp;leht=plaan">Postituste plaan</a></p>':'');
 }
 
