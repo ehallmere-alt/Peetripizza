@@ -37,3 +37,18 @@ html body.os93.org67 .mb96 .hint86{margin:0;color:#56655c}
 html body.os93.org67 .mb96 .ours86 h3{margin:0;font-size:15px}
 html body.os93.org67 .mb96 .empty90{margin:12px 0 0}
 html body.os93.org67 .mt96[open]>summary>.chev81{transform:rotate(-135deg)}
+
+/* 5 owner 27.12 «Aruanne на весь экран»: on the computer the green block is as wide as the window and fits its height */
+@media screen and (min-width:900px){
+ html body.os93.org67.v-aruanne main.in{max-width:none;padding:0 24px 48px!important}
+ html body.os93.org67.v-aruanne section.hero.ar87{margin:0 -24px 16px!important;padding:16px 24px 18px!important;border-radius:0!important;box-shadow:none!important}
+ html body.os93.org67.v-aruanne section.ar87 .money{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k p" "b p" "v d";gap:0 32px;align-items:center}
+ html body.os93.org67.v-aruanne section.ar87 .money>.k{grid-area:k}
+ html body.os93.org67.v-aruanne section.ar87 .money>.big{grid-area:b;margin:0!important;font-size:52px!important;line-height:1.1!important;white-space:nowrap}
+ html body.os93.org67.v-aruanne section.ar87 .money>.vs69{grid-area:v}
+ html body.os93.org67.v-aruanne section.ar87 .money>nav.seg87{grid-area:p;margin:0!important}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57{grid-area:d;margin:8px 0 0!important}
+ html body.os93.org67.v-aruanne section.ar87 .cw830{display:flex;justify-content:center}
+ html body.os93.org67.v-aruanne section.ar87 svg.c830.w830{max-height:max(260px,calc(100vh - 400px))}
+}
+@media (min-width:1281px){html body.os93.org67 nav.tabs67 a.t67{padding-left:12px!important;padding-right:12px!important}} /* nine tabs fit in one row */

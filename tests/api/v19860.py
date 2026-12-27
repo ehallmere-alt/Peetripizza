@@ -82,7 +82,7 @@ c,_,hd=req(o,'os/',{'csrf':T,'action':'r70','id':'65','what':'wait','m':'30','ba
 check('Kose Ooteaeg 30: on the site right away',site()['pz']['65']['wait_time_minutes']==30,site()['pz']['65'])
 c,h,_=req(o,'os/?v=koduleht')
 r=row(h,65)
-check('row: KINNI kuni …, 30 min, ✓ Kinni, ✓ Ooteaeg 30 min',re.search(r'KINNI kuni \d\d:\d\d',r) and '30 min' in r and 'b86 ok86' in r and 'Kinni' in r and 'Ooteaeg 30 min' in r,r)
+check('row: Kodulehel kinni kuni …, 30 min, ✓ Kinni, ✓ Ooteaeg 30 min',re.search(r'Kodulehel kinni kuni \d\d:\d\d',r) and '30 min' in r and 'b86 ok86' in r and 'Kinni' in r and 'Ooteaeg 30 min' in r,r)
 c,h,_=req(o,'os/?v=kohad&open=65')
 k=h[h.find('id="k65"'):h.find('id="k65"')+30000]
 check('Pitseeriad row shows the ✓ too',c==200 and not bad(h) and 'class="ck86"' in k and 'ok86' in k,k[:200])

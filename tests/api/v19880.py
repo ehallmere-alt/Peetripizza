@@ -65,7 +65,7 @@ c,h=req(o,'os/?v=koduleht')
 check('Juhtimine: 200, no menu tabs (v20.30: Menüü → Hinnad), only the public Pappa list is asked',c==200 and not bad(h) and 'class="tabs88"' not in h and {x.split()[1] for x in hits()}=={'/pappa/api/pizzeria-list'} and len(hits())<=3,hits())
 # v19.91: Pappa points are ordinary pizzerias of OS with our numbers (900000 + the site's), not a separate list
 row=lambda i:(re.search(r'<details class="k93 k70 [^"]*" id="k%d".*?</summary>'%i,h,re.S) or [''])[0]
-check('Pappa points are rows like the others: KINNI, Ooteaeg','Mere pst' in row(900002) and 'kinni70' not in row(900002) and 'Ooteaeg 30 min' in h and 'KINNI' in row(900004) and 'Ooteaeg 15 min' in h and 'Randvere &lt;b&gt;' in row(900047),row(900002)+row(900004))
+check('Pappa points are rows like the others: KINNI, Ooteaeg','Mere pst' in row(900002) and 'kinni70' not in row(900002) and 'Ooteaeg 30 min' in h and 'Kodulehel kinni' in row(900004) and 'Ooteaeg 15 min' in h and 'Randvere &lt;b&gt;' in row(900047),row(900002)+row(900004))
 check('… and no second list of them','id="pappa90"' not in h)
 c,h=req(o,'os/?v=kohad')
 check('Pitseeriad shows them too, and Pappa number 47 never becomes our 47 (Kolde)',c==200 and not bad(h) and h.count('id="k47"')==1 and h.count('id="k900047"')==1 and 'Randvere' not in h[h.find('id="k47"'):][:800] and 'id="k2"' not in h)

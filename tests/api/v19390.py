@@ -68,9 +68,9 @@ check('page loads the 19.39 css + js',re.search(r'assets/os-kohad-v19390\.css\?v
 def summ(id):
     m=re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%id,html,re.S);return m.group(1) if m else ''
 check('(1) «Töötab» is not written on a working pizzeria','Töötab' not in summ(47) and 'class="st93"' not in summ(47),summ(47)[:300])
-check('(2) open now: «Lahti kuni 24:00»-style pill + Ooteaeg','class="lahti70">Lahti kuni ' in summ(47) and '20 min' in summ(47),summ(47)[-300:])
-check('(2) KINNI inside its hours stays red','class="kinni70">KINNI' in summ(65),summ(65)[-300:])
-check('(2) closed by the clock is grey, not red','class="off37">Kinni' in summ(50) and 'kinni70' not in summ(50),summ(50)[-300:])
+check('(2) open now: «Lahti kuni 24:00»-style pill + Ooteaeg','class="lahti70">Online</b><small>Lahti kuni ' in summ(47) and '20 min' in summ(47),summ(47)[-300:])
+check('(2) KINNI inside its hours stays red','class="kinni70">Offline</b><small>Kodulehel kinni' in summ(65),summ(65)[-300:])
+check('(2) closed by the clock is grey, not red','class="off37">Offline</b><small>Kinni' in summ(50) and 'kinni70' not in summ(50),summ(50)[-300:])
 i_idle=html.find('id="idle37"')
 check('(1) not-started pizzerias folded at the bottom',i_idle>html.find('id="k50"') and html.find('id="k88"')>i_idle and 'Alustamata <b>1</b>' in html,i_idle)
 check('(5) v19.74: Lülitid kõrvuti and Muudatused are not under the list any more (Seaded → Lülitid)','id="lulitid"' not in html and 'id="muudatused"' not in html,'order')

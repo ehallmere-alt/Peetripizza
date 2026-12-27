@@ -49,7 +49,7 @@ check('«Kõik lehed» has no Koduleht','v=koduleht"' not in req(o,'os/?v=veel')
 site();c,h,_=req(o,'os/?v=kohad');check('row: how many products are otsas, nothing when all is on sale','1 otsas' in summ(h,47) and 'otsas' not in summ(h,65),(summ(h,47),summ(h,65)))
 check('inside: names and who sends','Otsas: Jalapeño' in h and 'Kõik müügil' in h and h.count('class="ks96"')==2)
 req(o,'os/',{'csrf':T,'action':'switch','id':'65','what':'ossend','on':'1','back':'kohad'});site();c,h,_=req(o,'os/?v=kohad')
-check('«OS: parool puudub» is seen without opening the row','OS: parool puudub' in summ(h,65) and 'parool' not in summ(h,47),summ(h,65))
+check('«OS: parool puudub» is seen without opening the row','OS: parool puudub' in summ(h,65) and 'OS: parool' not in summ(h,47),summ(h,65))
 
 # 3. many at once
 M=h[h.find('id="mitu96"'):];M=M[:M.find('</section>')]
@@ -66,6 +66,22 @@ c,_,_=req(o,'os/',{'csrf':T,'action':'kb-demo-add'});c,h,_=req(o,'os/?v=punktid'
 req(o,'os/',{'csrf':T,'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['47']})
 m=login('juhataja-mari-1');site();c,h,_=req(m,'os/?v=koduleht')
 check('Juhataja: own row with otsas, no buttons for many',c==200 and not bad(h) and bal(h) and '1 otsas' in summ(h,47) and 'id="k65"' not in h and 'mitu96' not in h and 'value="r86"' not in h)
+# 5. owner 27.12 «или онлайн или оффлайн»: two words, the reason, and what brings a pizzeria back
+ALL=[{'days':[1,2,3,4,5,6,7],'mode':'range','fromHour':0,'toHour':24}]
+json.dump({'at':now,'tried':now,'rows':{i:{**R([],20),'hours':ALL} for i in('47','65')}},open(PD+'/owner-site-v1847.json','w'))
+os.makedirs(PD+'/os-feed',exist_ok=True)
+def feed(i,r):json.dump(r,open(PD+'/os-feed/%d.json'%i,'w'))
+def why():
+    r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["os-feed-v1901","os-lahti-v202900","os-pass-v19750"] as $f)require_once $argv[1]."/auth/$f.php";$s=pp209600_unseen(65);echo $s["t"],empty($s["fix"])?"":" !";',WEB],capture_output=True,text=True);return r.stdout+r.stderr
+PW=PD+'/os-pass-v19750.json'
+if os.path.exists(PW):os.remove(PW)
+feed(65,{});w=[why()];feed(65,{'t':'x'*20,'dead':now,'try':now});w+=[why()];feed(65,{'t':'x'*20,'try':now});w+=[why()]
+json.dump({'65':{'p':'x','saved':now}},open(PW,'w'));w+=[why()];json.dump({'65':{'p':'x','bad':now}},open(PW,'w'));w+=[why()];os.remove(PW)
+check('the reason: no password, expired, no answer, saved but silent, wrong',w==['Tahvel väljas, parool puudub !','Tahvel väljas, sisselogimine aegunud !','Tahvel väljas, koduleht ei vasta','Tahvel väljas, koduleht ei vasta','Tahvel väljas, parool on vale !'],w)
+feed(65,{'t':'x'*20,'dead':now,'try':now});c,h,_=req(o,'os/?v=kohad');check('Pitseeriad: Offline with the reason','>Offline</b><small>Tahvel väljas, sisselogimine aegunud' in summ(h,65),summ(h,65))
+c,h,_=req(o,'os/?v=koht&id=65');check('page of the pizzeria: the same words','<b>Offline</b> <span>Tahvel väljas, sisselogimine aegunud' in h)
+c,h,_=req(o,'os/?v=kaart');check('map: two words',c==200 and not bad(h) and 'info puudub' not in h and 'p43-m' not in h)
+os.remove(PD+'/os-feed/65.json')
 src=open(WEB+'/auth/os-uksleht-v209600.php',encoding='utf-8').read();check('no style attribute in the new code',' style=' not in src)
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

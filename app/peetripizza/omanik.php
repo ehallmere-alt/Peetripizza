@@ -533,6 +533,7 @@ if($mgr)unset($tabs['pitseeriad']);
 $kbOpen=$owner?pp19530_open_count($boss,$kbScope):0;
 // v19.67 owner 20.12 «Организуем админку»: one menu of five, sub-tabs (auth/os-org-v19670.php)
 $org67=(bool)$owner;
+if($owner){try{require_once __DIR__.'/auth/os-feed-v1901.php';pp1901_poll(pp19590_ids());}catch(Throwable $e){}} // v19.1; v20.96: before the header, or it counts the last visit
 $hd59=$owner&&($view!=='kuu'||$org67)?pp19590_data($view,(bool)$boss,(int)$kbOpen):null; // v19.59 owner 19.12 «шапку солиднее и функциональнее»
 if($hd59&&($t202=pp20200_fr_title($view,(string)($_GET['s']??'')))!=='')$hd59['title']=$t202; // v20.2 (5)
 if($hd59&&$view==='video')$hd59['title']='Video'; // v20.3 (6)
@@ -677,7 +678,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
  $nameOf=static fn(int $id):string=>$names[$id]??('Pitseeria '.$id);
  // v19.1 (owner 14.12): OS reads the orders from peetripizza.ee itself (≤ 1×/min per pizzeria, read-only), so the numbers
  // keep moving when the kitchen tablet is closed. Never breaks the page.
- try{require_once __DIR__.'/auth/os-feed-v1901.php';pp1901_poll($ids);}catch(Throwable $e){}
+ // v20.96: the read itself happens above, before the header counts who is online.
  if($owner){try{pp19860_background($ids);pp19860_refresh_public($ids,time());}catch(Throwable $e){}} // v19.86: «OS saadab ise» (only pizzerias with that switch ON)
  if($boss){try{pp19964_tick((new DateTimeImmutable('@'.time()))->setTimezone(new DateTimeZone('Europe/Tallinn')));}catch(Throwable $e){}} // v19.96: the Monday letter, if no tablet sent it yet
  if($boss){try{pp19710_cleanup();}catch(Throwable $e){}} // v19.71 (6): once a day, what is past its time
@@ -818,7 +819,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
   <?php if($org67){$H42['raha']=(string)ob_get_clean();ob_start();} ?>
   <?php $op29=pp202900_all($ids,$pts,$nowT); // v20.29: open or not, not «OS reads the orders» ?>
   <h2 class="sect">Pitseeriad <span><?= count($cards) ?></span></h2>
-  <?= $org67&&$cards?pp202900_sum(pp202900_count(array_intersect_key($op29,array_flip(array_column(array_filter($cards,static fn($c)=>$c['state']!=='idle'),'id'))))):'' ?>
+  <?= $org67&&$cards?pp202900_sum(pp202900_count($s96=array_intersect_key($op29,array_flip(array_column(array_filter($cards,static fn($c)=>$c['state']!=='idle'),'id')))),$boss&&!$mgr?pp209600_fix($s96):[]):'' ?>
   <?php // v19.0 (5): 1 / 2 / 3 by today's money (only pizzerias that sold something)
    $m99=[];$p26=[];if($g90!=='')foreach($cards as $c)$p26[$c['id']]=pp202600_row((array)$pts[$c['id']]['days'],$g90,$gFrom,$gPrevFrom,$tomorrowK,$nowT); // v20.26 (2): the list follows the period
    foreach($cards as $c){$x=($p26[$c['id']]['x']??pp1861_sum($pts[$c['id']]['days'],$todayK,$tomorrowK))['m'];if($x>0)$m99[$c['id']]=$x;}
@@ -1348,7 +1349,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
   <div class="back22"><?= pp19980_back('?v=punktid','Täna') ?><?= $org67?pp20100_jump($ids,$kid,$nameOf,$brandChip):'' // v20.1 (1) ?></div>
   <section class="kh22 <?= $kState ?>">
    <?php if($boss): // v19.4 (5) owner 15.12: straight to this pizzeria's switches ?><a class="set22" aria-label="Seaded" href="?v=kohad&amp;open=<?= (int)$kid ?>#k<?= (int)$kid ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Seaded</span></a><?php endif; ?>
-   <div class="kt22"><?= $brandChip($kid) ?><div><h2><?= $e($nameOf($kid)) ?></h2><?php $k29=pp202900_state((int)$kid,$kr,(int)($site['at']??0),$p,$nowT); // v20.29 ?><?php if($org67): ?><span class="state op29 o29-<?= $k29['k'] ?>"><i aria-hidden="true"></i><?= $e($k29['t']) ?></span><?php endif; ?><?php if(!$org67||$kState!=='ok'): ?><span class="state"><i aria-hidden="true"></i><?= $e($kWhy) ?><?= $kState==='bad'||$kState==='warn'?' · viimati '.$e($ago($kDv['live_ago'])):'' ?></span><?php endif; ?></div></div>
+   <div class="kt22"><?= $brandChip($kid) ?><div><h2><?= $e($nameOf($kid)) ?></h2><?php $k29=pp202900_state((int)$kid,$kr,(int)($site['at']??0),$p,$nowT); // v20.29 ?><?php if($org67): ?><span class="state op29 o29-<?= $k29['k'] ?>"><i aria-hidden="true"></i><b><?= pp209600_word($k29) ?></b> <span><?= $e($k29['t']) ?></span></span><?php endif; ?><?php if(!$org67||$kState!=='ok'): ?><span class="state"><i aria-hidden="true"></i><?= $e($kWhy) ?><?= $kState==='bad'||$kState==='warn'?' · viimati '.$e($ago($kDv['live_ago'])):'' ?></span><?php endif; ?></div></div>
    <?= $org67&&in_array($k29['k'],['m','q'],true)?pp204000_tel((int)$kid):'' // v20.64 (1) ?>
    <div class="kn22">
     <div><span>Täna</span><b><?= $e(pp1881_eur0($kT['m'])) ?></b><?= $kT['m']>0?pp1869_delta($kT['m'],$kL['m']):'' ?></div>
@@ -1611,13 +1612,14 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
     $hmT=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($tz)->format('H:i');
     $ph=$phones70[$id]??'';if($ph==='')$ph=(string)($sr['phone']??'');$tel=pp1970_tel($ph);
     $lastTask=null;foreach($tasks70 as $x)if(is_array($x)&&array_map('intval',(array)($x['to']??[]))===[$id]&&(!$lastTask||(int)$x['at']>(int)$lastTask['at']))$lastTask=$x;
+    $o29=pp202900_state((int)$id,$sr,$siteAt70,$pts[$id],$nowT);if($closeUntil&&$o29['k']!=='c')$o29=['k'=>'k','t'=>'Kodulehel kinni kuni '.$hmT($closeUntil)];
     $p96=pp209600_point((int)$id,$sw,$sr,$rm,$since96,$siteAt70,time()); // v20.96
     $tabOk=$k['on']>0;$isOpen=(int)($_GET['open']??0)===$id;
     $hrs37=(array)($sr['hours']??[]);if(!$hrs37)$hrs37=pp19320_hours($id);
     $clk37=pp19390_now($hrs37,pp1898_point($id),(bool)$sw['pause'],pp19320_stop($id),$nowT); // v19.39 (2) ?>
    <details class="k93 k70 <?= $k['st'] ?>" id="k<?= (int)$id ?>"<?= $isOpen?' open':'' ?>>
-    <summary><h2><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></h2><?= $org67?pp209600_warn($p96,pp20000_health_line((int)$id,$pts[$id],$nowT,$k['st']!=='ok')):'' // v19.67 (4); v20.0 (4): only what needs a look ?><?php if($k['st']==='warn'||$k['st']==='bad'): // v19.39 (1): «Töötab» is not written, only what needs a look ?><span class="st93"><i></i><?= $e($k['st']==='warn'&&$k['why']?implode(' · ',$k['why']):$stW93[$k['st']]) ?></span><?php endif; ?>
-     <span class="site70"><?php if(!$sr&&!$clk37&&$org67&&$k['st']!=='idle'): // v20.29 ?><b class="q29">Seis teadmata</b><?php endif; ?><?php if($sr||$clk37): ?><?php if(($closedNow||$closeUntil)&&!($clk37&&!$clk37['open'])): ?><b class="kinni70">KINNI<?= $closeUntil?' kuni '.$e($hmT($closeUntil)):'' ?></b><?php elseif($clk37&&!$clk37['open']): ?><b class="off37"><?= $e(pp19390_text($clk37)) ?></b><?php elseif(in_array(($o29=pp202900_state((int)$id,$sr,$siteAt70,$pts[$id],$nowT))['k'],['m','q'],true)): // v20.29 ?><b class="q29"><?= $e($o29['t']) ?></b><?php else: ?><b class="lahti70"><?= $e($clk37?pp19390_text($clk37):'Lahti') ?></b><?php if($wNow): ?><small><?= (int)$wNow ?> min</small><?php endif; ?><?php endif; ?><?php endif; ?><?php if($p96['otsas']): // v20.96 ?><em class="n96"><?= count($p96['otsas']) ?> otsas</em><?php endif; ?></span>
+    <summary><h2><?= $brandChip($id) ?><?= $e($nameOf($id)) ?></h2><?= $org67?pp209600_warn($p96,pp20000_health_line((int)$id,$pts[$id],$nowT,$k['st']!=='ok')):'' // v19.67 (4); v20.0 (4): only what needs a look ?><?php if($k['st']==='warn'||($k['st']==='bad'&&(!$org67||in_array($o29['k'],['o','q'],true)))): // v20.96: «Offline» already says the tablet is off; v19.39 (1): «Töötab» is not written, only what needs a look ?><span class="st93"><i></i><?= $e($k['st']==='warn'&&$k['why']?implode(' · ',$k['why']):$stW93[$k['st']]) ?></span><?php endif; ?>
+     <span class="site70"><?php if($sr||$clk37||$k['st']!=='idle'): // v20.29; v20.96: Online or Offline, then the reason ?><b class="<?= ['o'=>'lahti70','k'=>'kinni70','c'=>'off37'][$o29['k']]??'q29' ?>"><?= pp209600_word($o29) ?></b><small><?= $e($o29['t']) ?><?= $o29['k']==='o'&&$wNow?' · '.(int)$wNow.' min':'' ?></small><?php endif; ?><?php if($p96['otsas']): // v20.96 ?><em class="n96"><?= count($p96['otsas']) ?> otsas</em><?php endif; ?></span>
      <span class="chev81" aria-hidden="true"></span></summary>
     <div class="k70b">
     <?= $org67?pp19740_health((int)$id,$pts[$id],$nowT):'' // v19.74 (2): Tervis inside the row ?>
@@ -1674,7 +1676,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
 
     <?php if($boss&&!$mgr&&$inConf): require_once __DIR__.'/auth/os-pass-v19750.php';$ps75=pp19750_status((int)$id);$fd75=function_exists('pp1901_state')?pp1901_state((int)$id):['at'=>0]; // v19.75 ?>
     <section class="b70 os75" aria-label="OS loeb ise">
-     <details class="ls203"<?= $ps75['s']==='bad'?' open':'' ?>><summary><h3><?= pp209100_ico('loeb') ?>OS loeb ise</h3><span class="<?= $ps75['s']==='ok'?'on':($ps75['s']==='bad'?'bad':'') ?>"><?= $e(pp20300_reads((string)$ps75['s'])) ?></span></summary>
+     <details class="ls203"<?= $ps75['s']==='bad'||($isOpen&&!empty($o29['fix']))?' open':'' ?>><summary><h3><?= pp209100_ico('loeb') ?>OS loeb ise</h3><span class="<?= $ps75['s']==='ok'?'on':($ps75['s']==='bad'?'bad':'') ?>"><?= $e(pp20300_reads((string)$ps75['s'])) ?></span></summary>
      <p class="muted70">Summa ja tellimused kodulehelt ka siis, kui pitseeria on kinni ja tahvel väljas. Parool hoitakse krüpteeritult, OS ainult loeb.</p>
      <?php if($ps75['s']==='none'): ?>
      <form method="post" class="msg70 m37"><?= $hid70('r75',$id) ?><input type="password" name="password" maxlength="256" autocomplete="off" placeholder="Pitseeria parool" aria-label="Pitseeria parool" required><button type="submit" class="primary">Salvesta</button></form>

@@ -9,6 +9,14 @@ Eddyk 27.12: «Вкладки pitseriiiad и Koduleht не одно и тоже 
 5. Второй ряд вкладок у Pitseeriad на компьютере убран (повторял верхний). На телефоне меню прежнее, в шапке три вкладки вместо четырёх.
 6. На Täna убрано окошко «N kaebust ootavad vastust». Число осталось в колокольчике.
 
+Eddyk «Надо чтобы были или онлайн или оффлайн проверь в чем дело»: только два состояния, Online и Offline, в шапке, на Täna, в Pitseeriad, на странице точки и на карте. Рядом всегда причина.
+- Online = сайт принимает заказы, рабочее время, и точку видно: включён планшет, сегодня был заказ или OS сама прочитала её заказы за последние 15 минут. В праздник без заказов одного чтения мало.
+- Offline: по часам закрыта, «Kodulehel kinni», «Tahvel väljas, parool puudub / sisselogimine aegunud / parool on vale / koduleht ei vasta», «Koduleht ei vasta».
+- Почему было «15 pole kindel»: планшет точки выключен, а вход на сайт, который он оставил, истёк или его нет. Лечит пароль точки в «OS loeb ise»; на Täna ссылка «N vajab parooli» открывает первую такую точку.
+- Точка, которую OS читает, но заказов ещё нет, раньше была «pole kindel», теперь Online. Шапка считала точки до чтения заказов и отставала на один заход, исправлено.
+
+Eddyk «Aruanne на весь экран»: на компьютере зелёный блок во всю ширину и целиком помещается по высоте.
+
 ## 20.94.0 — 2026-12-27 (Robinsoni OS, pack 29: icons with a meaning)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Esitlus partnerile: every benefit and every step has its own icon instead of ten equal ticks, also on the slides and on paper. The icon follows the words of the line. The menu strip shows eight different pizzas of both brands (it was the first eight of the ABC, four of them cheese pizzas). On paper there is no menu of the OS and the contact is not cut in two.
