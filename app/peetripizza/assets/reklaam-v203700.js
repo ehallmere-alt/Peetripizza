@@ -6,8 +6,10 @@
   'use strict';
   var SEC = 13, TAU = Math.PI * 2, CAP = 0.691, H = '"PPReklaam","Arial Black",sans-serif', B = '"PPReklaamT","Arial",sans-serif';
   // [width, height, free at the top, free at the bottom]: buttons of Instagram cover both ends of a story
-  var F = { post: [1080, 1350, 62, 58], story: [1080, 1920, 250, 340], pusti: [1080, 1920, 90, 90], a3: [2480, 3508, 66, 60], ekraan: [1920, 1080, 80, 80],
+  var F = { post: [1080, 1350, 62, 58], story: [1080, 1920, 250, 340], pusti: [1080, 1920, 90, 90], reels: [1080, 1920, 270, 680], a3: [2480, 3508, 66, 60], ekraan: [1920, 1080, 80, 80],
     stend: [2008, 4724, 90, 230], banner: [4724, 2362, 80, 80] }; // v20.45 (130): 850 x 2000 mm and 2000 x 1000 mm at 60 dots an inch
+  // v20.97 reels: Reels and TikTok put their own text over the lower 35 % and buttons on the right, words stay out of there (RS = free on the right)
+  var RS = 130;
   // bg, headline, its second line, text, price star, price, small star, its word
   var C = {
     peetri: {
@@ -175,6 +177,7 @@
       y = top + hd.h + 66 * u; t = small(x, [d.d, d.when].filter(Boolean).join('\n'), cw, 42 * u, 4, 24 * u); var s0 = hill ? '#1e2332' : ink; if (d.brand === 'pappa' && hill) s0 = '#3b0d0a'; t[1].forEach(function (l, i) { text(x, l, m * 1.4, y + i * t[0] * 1.35, t[0], B, s0); });
       burst(x, X - W * 0.18, Hh * 0.78, 380 * u, c[4], c[5], d.hind, d.was); burst(x, X + W * 0.17, Hh * 0.2, 240 * u, c[6], c[7], d.silt); return cv;
     }
+    if (fmt === 'reels') return tall(cv, x, d, c, W, Hh, u, hill);
     var w = W - 2 * m, qr = a3 && I[d.qr] ? 150 * u : 0, lw = (stand ? 230 : a3 ? 170 : 160) * u, li = I[d.logo], lh = li ? lw * li.naturalHeight / li.naturalWidth : 0, tw2 = w - lw - 30 * u - (qr ? qr + 24 * u : 0);
     var A = small(x, d.d, tw2, (stand ? 56 : 40) * u, stand ? 5 : 3, 22 * u), E = small(x, [d.when, L[0]].filter(Boolean).join('\n'), tw2, 28 * u, 4, 18 * u), bh = Math.max(lh, qr, (A[1].length ? A[1].length * A[0] * 1.28 + 12 * u : 0) + (E[1].length ? E[1].length * E[0] * 1.36 + 10 * u : 0) + 44 * u), b0 = Hh - bot - bh;
     var hh = head(x, d, w, (stand ? 300 : 230) * u, (stand ? 640 : fmt === 'post' ? 270 : 360) * u), p0 = top + hh.h + 34 * u, p1 = b0 - 30 * u;
@@ -192,18 +195,31 @@
     return cv;
   }
 
+  /** v20.97: one upright picture for TikTok and the cover of a Reel: words on top, the pizza runs down under the buttons of the app. */
+  function tall(cv, x, d, c, W, Hh, u, hill) {
+    var m = 70 * u, w = W - m - RS * u, y = F.reels[2] * u, end = Hh - F.reels[3] * u, ink = hill ? (d.brand === 'pappa' ? '#3b0d0a' : '#1e2332') : c[3], hh = head(x, d, w, 200 * u, 310 * u);
+    var A = small(x, d.d, w, 40 * u, 2, 24 * u), E = small(x, [d.when, lines(d)[0]].filter(Boolean).join('\n'), w, 30 * u, 3, 20 * u), li = I[d.logo], lw = 130 * u, lh = li ? lw * li.naturalHeight / li.naturalWidth : 0;
+    var ty = y + hh.h + 26 * u, row = Math.max(lh, 48 * u), p0 = ty + A[1].length * A[0] * 1.28 + E[1].length * E[0] * 1.36 + 14 * u + row + 24 * u, one = d.pics.length === 1 && !d.puha && d.kuju !== 'viilud' && !(d.foto && I[d.foto]);
+    scene(x, d, c, { W: W, H: Hh, u: u }, Hh - 420 * u);
+    if (one) { var D = Math.max(W * 1.04, Math.min(W * 1.2, Hh - p0 - 60 * u)); show(x, d, W / 2, p0 + D / 2, D, D, u); } else show(x, d, W / 2, (p0 + Hh - 150 * u) / 2, W * 0.95, Hh - 150 * u - p0, u);
+    hh.l.forEach(function (l, i) { text(x, l.s, m, y + l.y, l.px, H, i ? c[2] : c[1]); });
+    A[1].forEach(function (l) { ty += A[0] * 1.28; text(x, l, m, ty, A[0], B, ink); }); E[1].forEach(function (l) { ty += E[0] * 1.36; text(x, l, m, ty, E[0], B, ink); });
+    ty += 14 * u + row; logo(x, d, m + lw, ty - (row - lh) / 2, lw, dark(c[0])); text(x, d.site, m + (lh ? lw + 24 * u : 0), ty - row / 2 + 15 * u, 44 * u, B, c[1]);
+    var S = Math.max(230 * u, Math.min(370 * u, end - p0)); burst(x, m + S / 2, end - S / 2, S, c[4], c[5], d.hind, d.was); S = Math.min(S, 240 * u); burst(x, W - RS * u - S / 2, end - S / 2, S, c[6], c[7], d.silt); return cv;
+  }
+
   /* ---------- video: SEC seconds, 120 beats a minute, every cut on a beat ---------- */
   function film(cv, d, t, fmt, scale) {
     var f = F[fmt] || F.story, k = scale || 1, W = Math.round(f[0] * k), Hh = Math.round(f[1] * k); if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
     var x = cv.getContext('2d'), wide = W > Hh, u = (wide ? Hh : W) / 1080, c = pal(d), m = (wide ? 90 : 64) * u, n = d.pics.length, pp = d.brand === 'pappa', own = pal({ brand: d.brand, varv: d.varv });
-    var top = (fmt === 'story' ? 220 : 110) * u, cw = wide ? W * 0.4 : W - 2 * m, X = wide ? W * 0.72 : W / 2, Y = wide ? Hh / 2 : (fmt === 'story' ? 1140 : 1160) * u, D = (wide ? 960 : 930) * u, set = pp ? [C.pappa.punane, C.pappa.hele, C.pappa.tume] : [C.peetri.roheline, C.peetri.kollane, C.peetri.punane];
+    var rl = fmt === 'reels', top = (rl ? F.reels[2] : fmt === 'story' ? 220 : 110) * u, end = Hh - F.reels[3] * u, cw = wide ? W * 0.4 : W - m - (rl ? RS * u : m), X = wide ? W * 0.72 : W / 2, Y = wide ? Hh / 2 : (fmt === 'story' || rl ? 1140 : 1160) * u, D = (wide ? 960 : 930) * u, set = pp ? [C.pappa.punane, C.pappa.hele, C.pappa.tume] : [C.peetri.roheline, C.peetri.kollane, C.peetri.punane];
     t = Math.max(0, Math.min(SEC - 0.001, t)); x.imageSmoothingQuality = 'high';
     function hit(s, y, px, col, q, font) { if (q < 0 || !s) return; var z = 1 + 0.28 * (1 - out(q / 0.16)); x.save(); x.translate(m, y); x.scale(z, z); text(x, s, 0, 0, px, font || H, col); x.restore(); }
-    function big(str, q, a, b, cap) { var h = head(x, { t: str }, cw, (cap || (wide ? 170 : 190)) * u, (wide ? 560 : 400) * u), y = wide ? Hh / 2 - h.h / 2 : top; h.l.forEach(function (l, i) { hit(l.s, y + l.y, l.px, i ? b : a, q - i * 0.25); }); return y + h.h; }
+    function big(str, q, a, b, cap) { var h = head(x, { t: str }, cw, (cap || (wide ? 170 : 190)) * u, (wide ? 560 : rl ? 330 : 400) * u), y = wide ? Hh / 2 - h.h / 2 : top; h.l.forEach(function (l, i) { hit(l.s, y + l.y, l.px, i ? b : a, q - i * 0.25); }); return y + h.h; }
     function box(q, r) { x.fillStyle = r; x.fillRect(0, 0, W, Hh); }
     var q, e, i, y;
     if (d.puha && t < 4) { // the holiday picture grows in and stays
-      e = out(t / 0.7); scene(x, d, c, { W: W, H: Hh, u: u }, wide ? Hh - 200 * u : Hh - (fmt === 'story' ? 420 : 300) * u); x.save(); x.translate(X, Y + (1 - e) * 500 * u); x.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e); show(x, d, 0, 0, wide ? W * 0.5 : W * 0.92, wide ? Hh * 0.9 : D, u, 1, t * 0.03); x.restore(); big(d.t, t + 0.2, c[1], c[2]); return;
+      e = out(t / 0.7); scene(x, d, c, { W: W, H: Hh, u: u }, wide ? Hh - 200 * u : Hh - (fmt === 'story' || rl ? 420 : 300) * u); x.save(); x.translate(X, Y + (1 - e) * 500 * u); x.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e); show(x, d, 0, 0, wide ? W * 0.5 : W * 0.92, wide ? Hh * 0.9 : D, u, 1, t * 0.03); x.restore(); big(d.t, t + 0.2, c[1], c[2]); return;
     }
     if (t < 2) { box(0, own[0]); e = out(t / 1.1); pizza(x, d, 0, X, Y + (1 - e) * 600 * u, D, -2.6 * (1 - e) + t * 0.05); big(d.t, t + 0.2, own[1], own[2]); return; }
     if (t < 4) { q = t - 2; box(0, set[0][0] === own[0] ? set[2][0] : set[0][0]); var ord = [1, 4, 6, 2, 7, 3, 0, 5], cc = set[0][0] === own[0] ? set[2] : set[0];
@@ -211,15 +227,15 @@
       big('Kõik tahavad!', q + 0.2, cc[1], cc[2]); return; }
     if (t < 7) { var each = 3 / n; q = t - 4; i = Math.min(n - 1, Math.floor(q / each)); q -= i * each; e = out(q / 0.34); var a = set[(i + 1) % 3]; if (n === 1 && a[0] === own[0]) a = set[2]; box(0, a[0]); var far = W + D * 0.6 - X;
       if (i && q < 0.34) pizza(x, d, i - 1, X - e * (wide ? W : far + D * 0.2), Y, D, -e * 2.4); pizza(x, d, i, X + (1 - e) * far, Y, D, (1 - e) * 2.4 + q * 0.08); y = big(d.pics[i].n, q - 0.06, a[1], a[1]);
-      if (n === 1 && d.silt) burst(x, wide ? X + D * 0.36 : W - 210 * u, wide ? Hh * 0.8 : Y + D * 0.42, 300 * u, a[6] === a[0] ? a[4] : a[6], a[6] === a[0] ? a[5] : a[7], d.silt, '', back((q - 0.5) / 0.28)); return; }
+      if (n === 1 && d.silt) burst(x, wide ? X + D * 0.36 : W - (rl ? 290 : 210) * u, wide ? Hh * 0.8 : rl ? end - 150 * u : Y + D * 0.42, 300 * u, a[6] === a[0] ? a[4] : a[6], a[6] === a[0] ? a[5] : a[7], d.silt, '', back((q - 0.5) / 0.28)); return; }
     if (t < 10) { q = t - 7; box(0, own[0]); e = out(q / 0.35); var ti = d.puha ? (n === 1 ? d.pics[0].n : 'Kõik head') : d.t, tt = small(x, [d.d, d.when].filter(Boolean).join('\n'), cw, 44 * u, 3, 26 * u), D2 = D, Y2 = Y;
-      if (!wide) { var y0 = top + head(x, { t: ti }, cw, 190 * u, 400 * u).h + (40 + tt[1].length * 62) * u, y1 = Hh - (fmt === 'story' ? 330 : 120) * u; D2 = Math.min(D, y1 - y0); Y2 = Math.max(Math.min(Y, y1 - D2 / 2), y0 + D2 / 2); }
+      if (!wide) { var y0 = top + head(x, { t: ti }, cw, 190 * u, (rl ? 330 : 400) * u).h + (40 + tt[1].length * 62) * u, y1 = Hh - (fmt === 'story' ? 330 : 120) * u; D2 = Math.min(D, y1 - y0); Y2 = Math.max(Math.min(Y, y1 - D2 / 2), y0 + D2 / 2); }
       x.save(); x.translate(X, Y2); x.scale(1.5 - 0.5 * e, 1.5 - 0.5 * e); x.globalAlpha = clamp(q / 0.08); show(x, { pics: d.pics, kuju: d.kuju, brand: d.brand, foto: d.foto }, 0, 0, wide ? W * 0.5 : W * 0.94, D2, u, 1, q * 0.03); x.restore();
       y = big(ti, q + 0.2, own[1], own[2]); tt[1].forEach(function (l, i) { hit(l, y + (70 + i * 1.32 * tt[0] / u) * u, tt[0], own[3], q - 0.75, B); });
-      burst(x, wide ? X - W * 0.19 : W - 270 * u, wide ? Hh * 0.8 : Math.min(Y2 + D2 * 0.42, Hh - (fmt === 'story' ? 420 : 300) * u), 460 * u * (wide ? 0.86 : 1), own[4], own[5], d.hind, d.was, back((q - 0.5) / 0.28)); return; }
-    q = t - 10; box(0, pp ? '#c8102e' : '#00824a'); e = out(q / 0.4); var cl = I[d.logo], lw2 = (pp ? 420 : 640) * u, lh2 = cl ? lw2 * cl.naturalHeight / cl.naturalWidth : 0, my = Hh * (wide ? 0.4 : 0.4);
+      burst(x, wide ? X - W * 0.19 : W - (rl ? RS + 190 : 270) * u, wide ? Hh * 0.8 : rl ? end - 190 * u : Math.min(Y2 + D2 * 0.42, Hh - (fmt === 'story' ? 420 : 300) * u), (rl ? 380 : 460) * u * (wide ? 0.86 : 1), own[4], own[5], d.hind, d.was, back((q - 0.5) / 0.28)); return; }
+    q = t - 10; box(0, pp ? '#c8102e' : '#00824a'); e = out(q / 0.4); var cl = I[d.logo], lw2 = (pp ? 420 : 640) * u, lh2 = cl ? lw2 * cl.naturalHeight / cl.naturalWidth : 0, my = Hh * (rl ? 0.33 : 0.4);
     x.save(); x.translate(W / 2, my); x.scale(0.8 + 0.2 * e, 0.8 + 0.2 * e); x.globalAlpha = e; logo(x, d, lw2 / 2, lh2 / 2, lw2, true); x.restore(); y = my + lh2 / 2 + 120 * u;
-    if (q > 0.5) { x.globalAlpha = out((q - 0.5) / 0.3); text(x, d.site, W / 2, y, 92 * u, B, pp ? '#fff' : '#ffd400', 'center'); if (d.place) { var z = small(x, [d.place.name, d.place.addr, d.place.phone].filter(Boolean).join('\n'), W - 2 * m, 48 * u, 3, 26 * u); z[1].forEach(function (l, i) { text(x, l, W / 2, y + (90 * u + i * z[0] * 1.35), z[0], B, '#fff', 'center'); }); } x.globalAlpha = 1; }
+    if (q > 0.5) { x.globalAlpha = out((q - 0.5) / 0.3); text(x, d.site, W / 2, y, 92 * u, B, pp ? '#fff' : '#ffd400', 'center'); if (d.place) { var z = small(x, [d.place.name, d.place.addr, d.place.phone].filter(Boolean).join('\n'), W - 2 * (rl ? RS * u : m), 48 * u, 3, 26 * u); z[1].forEach(function (l, i) { text(x, l, W / 2, y + (90 * u + i * z[0] * 1.35), z[0], B, '#fff', 'center'); }); } x.globalAlpha = 1; }
   }
   window.PPReklaam = { SEC: SEC, F: F, C: C, ready: ready, draw: draw, film: film,
     T: { H: H, B: B, I: I, pal: pal, text: text, small: small, head: head, pizza: pizza, logo: logo, dark: dark, photo: photo, load: load, font: font, width: width } }; // v20.45: os-pildid-v204500.js draws with the same parts

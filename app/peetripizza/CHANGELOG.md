@@ -1,6 +1,6 @@
 # Changelog
 
-## 20.96.0 — админка, пакет 30: одна страница вместо двух, больше вкладок на компьютере
+## 20.99.2 — админка, пакет 30: одна страница вместо двух, больше вкладок на компьютере
 Eddyk 27.12: «Вкладки pitseriiiad и Koduleht не одно и тоже ?» → «Объединить»; «Когда на компьютере может добавить вкладок в меню а то мало там»; «Окошко 3 kaebust … уберем».
 1. Вкладки Koduleht больше нет, всё в Pitseeriad. Старый адрес `?v=koduleht` открывает Pitseeriad.
 2. В строке точки видно «N otsas», «OS: parool puudub» и что сайт не принял изменение. Внутри строки: кто отправляет на сайт, Ooteaeg на сайте, что именно otsas.
@@ -16,6 +16,13 @@ Eddyk «Надо чтобы были или онлайн или оффлайн �
 - Точка, которую OS читает, но заказов ещё нет, раньше была «pole kindel», теперь Online. Шапка считала точки до чтения заказов и отставала на один заход, исправлено.
 
 Eddyk «Aruanne на весь экран»: на компьютере зелёный блок во всю ширину и целиком помещается по высоте.
+
+## 20.97.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
+Owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток». Only Robinsoni OS; nothing is published or sent, the kitchen is not changed.
+1. «Kuhu postitad?» under the form: Facebook, Instagram or TikTok, with the files that network takes, each with its size and «Salvesta».
+2. New size `reels` (1080 × 1920): words stay out of the lower 35 % and off the right side, where Reels and TikTok put their own text and buttons. The phone video uses it too, and TikTok gets a picture.
+3. The text follows the network: more # words for Instagram and TikTok, no phone number on TikTok.
+4. On a phone «Jaga» hands the file to the app and copies the text. A browser that cannot make H.264 says so for Instagram, which takes nothing else.
 
 ## 20.95.0 — 2026-12-27 (Robinsoni OS: Tainas in one list, only real orders)
 Owner 27.12 «Тут вообще не понятно что за ванны». Only Robinsoni OS and the text of the dough reminder; nothing is sent to the sites.

@@ -41,7 +41,7 @@ O={};c,t,_=req(O,'os/');req(O,'os/',{'csrf':csrf(t),'action':'owner-login','pass
 t=pg('kampaaniad');box=lambda t:(re.search(r'<section class="panel wide k95 vj74">.*?</section>',t,re.S) or [''])[0]
 check('261: the question is the first block of the tab',box(t) and t.index('vj74')<t.index('Kampaaniaid pole veel') and not bad(t),t[-500:])
 B=box(t);L=[html.unescape(x) for x in re.findall(r'href="([^"]+)"',B)]
-check('261: four answers',re.findall(r'<span class="n95"><b>([^<]+)',B)==['Uus kampaania','Postitus Facebooki','Plakat või menüü','Pilt ekraanile'],B)
+check('261: four answers',re.findall(r'<span class="n95"><b>([^<]+)',B)==['Uus kampaania','Facebook, Instagram, TikTok','Plakat või menüü','Pilt ekraanile'],B)
 for u in L:
     c,x,_=req(O,'os/'+u.split('#')[0]);check('261: opens '+u,c==200 and not bad(x) and 'class="vj74' not in x and (('id="%s"'%u.split('#')[1]) in x if '#' in u else True),c)
 check('261: everything else stays',all(x in t for x in('osa=kuupitsa','osa=uuspitsa','osa=tulemused','v=hinnad')))
