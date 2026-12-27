@@ -80,7 +80,7 @@ function pp206400_btn(string $k,string $csrf,bool $back): string {
 function pp206400_top(bool $mgr,DateTimeImmutable $now,string $csrf): string {
     $o=($_GET['ok64']??'')==='viga'?'<div class="msg bad" role="alert">Ei salvestunud. Proovi uuesti.</div>':'';
     $u=pp206400_unused($now,$mgr);
-    if($u['left']>0)return $o.'<p class="nt64">OS loeb, milliseid lehti avatakse. '.$now->modify('+'.$u['left'].' days')->format('j.n').' näed siin, mida keegi ei ava.</p>';
+    if($u['left']>0)return $mgr?$o:$o.'<p class="nt64">OS loeb, milliseid lehti avatakse. '.$now->modify('+'.$u['left'].' days')->format('j.n').' näed siin, mida keegi ei ava.</p>';
     $L=array_diff($u['none'],pp206400_hidden());if(!$L)return $o;
     $o.='<section class="panel k60 un64" id="avamata64"><h2>Keegi pole avanud</h2><p>Viimased 30 päeva. Peidetud leht kaob ainult sinu menüüst.</p><ul>';
     foreach($L as $k)$o.='<li><a href="?v='.pp206400_e($k).'">'.pp206400_e(pp206400_pages()[$k][0]).'</a>'.pp206400_btn($k,$csrf,false).'</li>';

@@ -119,5 +119,14 @@ check('one pizzeria: the class that hides the second sum, only for today',' yk21
 req(o,'os/',{'csrf':T3,'action':'mgr-add','name':'Jüri','password':'juhataja-juri-2','mgr_ids[]':['47','65']});m2=login('juhataja-juri-2')
 check('two pizzerias or the owner: nothing is hidden','yk215' not in req(m2,'os/?v=punktid')[1].split('<header')[0].split('<body')[1] and 'yk215' not in req(o,'os/?v=punktid')[1].split('<body')[1].split('>')[0])
 x=req(m,'os/?v=fr&s=koolitus')[1];check('the address keeps working and promises nothing','Omanik pole siia veel midagi lisanud.' in x and 'varsti' not in x)
+# 11. 21.0.16: the dot in the header, no screen = no «Pilt ekraanile», Tervis without the Bolt line
+php='require "auth/bootstrap.php";require "auth/os-head-v19590.php";foreach([[0,1],[1,1],[0,0],[1,3],[0,3]] as [$k,$a])echo pp19590_state_text(["ok"=>$k,"all"=>$a]),"|";'
+x=__import__('subprocess').run(['php','-r',php],cwd=os.path.dirname(PD.rstrip('/')),capture_output=True,text=True).stdout
+check('one pizzeria says Online or Offline, more are counted',x.endswith('Offline|Online|Offline|1/3 online|0/3 online|'),x)
+h1,h2=req(m,'os/?v=kampaaniad')[1],req(o,'os/?v=kampaaniad')[1]
+check('Pilt ekraanile: not for a Juhataja without a screen','Pilt ekraanile' not in h1 and 'Plakat või menüü' in h1 and 'Pilt ekraanile' in h2)
+h1,h2=req(m,'os/?v=tervis')[1],req(o,'os/?v=tervis')[1]
+check('Tervis: the lines about the server are for the owner','tv44more' not in h1 and 'tv44more' in h2 and bal(h1) and not bad(h1))
+check('Kõik lehed: no line about counting for a Juhataja','OS loeb, milliseid' not in req(m,'os/?v=veel')[1])
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

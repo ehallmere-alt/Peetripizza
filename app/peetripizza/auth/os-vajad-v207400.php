@@ -22,7 +22,7 @@ function pp207400_start(array $c,array $K,string $today): string {
         .($boss?$link('v=kampaaniad&amp;uus=1','kampaaniad','Uus kampaania','Hind, kuupäevad ja pitseeriad'):'')
         .$link('v=kampaaniad&amp;osa=reklaam','postitused','Facebook, Instagram, TikTok','Pilt, video ja valmis tekst')
         .$fold('trykised','Plakat või menüü','Prindi ise või saada trükikotta',$P)
-        .$fold('ekraanid','Pilt ekraanile','Pitseeria saali teler',[['v=kampaaniad&osa=reklaam&tab=ekraan#r37','Pilt pitsaga','Tee uus pilt ja salvesta'],['v=kampaaniad&osa=reklaam&tab=film#r37','Video pitsaga','13 sekundit, telefonile või ekraanile'],['v=ekraanid','Mida ekraan näitab','Pildid, menüü ja kampaaniad ekraanil']])
+        .(in_array('ekraanid',pp211500_empty(),true)?'':$fold('ekraanid','Pilt ekraanile','Pitseeria saali teler',[['v=kampaaniad&osa=reklaam&tab=ekraan#r37','Pilt pitsaga','Tee uus pilt ja salvesta'],['v=kampaaniad&osa=reklaam&tab=film#r37','Video pitsaga','13 sekundit, telefonile või ekraanile'],['v=ekraanid','Mida ekraan näitab','Pildid, menüü ja kampaaniad ekraanil']])) // v21.0.16: a Juhataja without a screen
         .'</ul></section>';
 }
 
