@@ -42,7 +42,7 @@ for f in F:
     if c!=200:check('file opens '+f,False,c)
 # a changed or missing piece: that run goes out as separate files
 p=WEB+'/dashboard.php';old=open(p,encoding='utf-8').read()
-open(p,'w',encoding='utf-8').write(old.replace('assets/otsas-v19350.js?v=19.35.0','assets/otsas-v19350.js?v=99.0.0'))
+open(p,'w',encoding='utf-8').write(re.sub(r'(assets/otsas-v19350\.js\?v=)[0-9.]+',r'\g<1>99.0.0',old))
 c,h,_=req('dashboard.php');G=files(h);open(p,'w',encoding='utf-8').write(old)
 check('a new version of one layer: scripts go out separately, styles stay glued',sorted(spread(G))==sorted(spread(F)) and 'kitchen-all-js' not in h and h.count('kitchen-all-')==4,len(G))
 b=WEB+'/assets/kitchen-all-b-v20350.css';shutil.move(b,b+'.x');c,h,_=req('dashboard.php');shutil.move(b+'.x',b)

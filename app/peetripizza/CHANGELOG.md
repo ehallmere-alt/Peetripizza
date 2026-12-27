@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.98.0 — 2026-12-27 (Tooted: how a pizza leaves the website)
+Owner 27.12 «Напитки уходят с сайта а пиццы нет когда меняю в товарах» (Kolde, Margherita and Americana), picked «Подсказка и письмо».
+- Cause: the panel of Peetri Pizza has a switch for toppings and simple products only, there is no request for one pizza. The kitchen marked the pizza on the tablet only.
+- A pizza with a switched-off topping is not on the public menu: 0 of 1115 pizzas at 45 pizzerias on 27.12. So an Otsas pizza in Tooted has «Kuidas kodulehelt ära võtta?»: the toppings that take it off and the pizzas that go with it, at most 5 others. Margherita (Juust, Kaste) says honestly that it cannot be done from here.
+- The first tap on a pizza says «ainult tahvlis»; the tile says when the pizza is already gone from the site.
+- Nothing new is sent to the site: the worker switches the topping with the usual two taps, switch `otsas` as before. The button is shown only while that switch is on.
+- New: `api/pitsa-otsas-v209800.php` (read only, the kept copy of the public menu), `assets/pitsa-otsas-v209800.js/.css`; the copy of the menu keeps the site ids of the toppings (`ti`). Tests: `tests/api/v209800.py`, browser test v20.98.0.
+
 ## 20.97.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
 Owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток». Only Robinsoni OS; nothing is published or sent, the kitchen is not changed.
 1. «Kuhu postitad?» under the form: Facebook, Instagram or TikTok, with the files that network takes, each with its size and «Salvesta».
