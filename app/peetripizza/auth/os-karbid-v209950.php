@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v21.0.1 — Robinsoni OS → Tainas → «Karbid» (owner 27.12 «Добавим еще kulukaubandus, будем считать коробки», then
+ * Peetri Pizza v21.0.4 — Robinsoni OS → Tainas → «Karbid» (owner 27.12 «Добавим еще kulukaubandus, будем считать коробки», then
  * «коробки считать по заказам, вводить ничего не буду»). One box for every pizza of an order that is not eaten in the pizzeria.
  * The count is kept per day as 'b' by auth/analytics-store-v1901.php: v small, s large, p family, o size not known (gluten-free, whole grain).
  * Nothing is typed in, so what is left on the shelf is not known and is never shown. The app does not see all that is sold: always say so.

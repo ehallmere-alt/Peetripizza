@@ -60,7 +60,7 @@ function pp204300_report(array $ids,array $c): string {
     if($low){$T=pp1881m_tasks();$o.='<ul class="rv13">';
         foreach($low as $r){$d=new DateTimeImmutable($r['d'].' 12:00');
             $o.='<li><b class="sc13 bad">'.$r['n'].'</b><div class="b13"><p class="w13r">'.($c['chip'])($r['id']).'<b>'.$e(($c['nameOf'])($r['id'])).'</b> <small>'.($r['o']!==''?'#'.$e($r['o']).' · ':'').$e(PP1861_WD[(int)$d->format('N')].' '.$d->format('j.n')).'</small></p>'.($r['w']!==''?'<p class="c13">'.$e(PP204300_WORDS[$r['w']]).'</p>':'').'</div><div class="a13">'
-                .pp201300_task_html(pp201300_task_state(pp204300_text($r),$r['id'],$T),'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="rate43-task"><input type="hidden" name="p" value="'.$e($c['pk']).'"><input type="hidden" name="id" value="'.$r['id'].'"><input type="hidden" name="k" value="'.$e($r['k']).'"><button type="submit">Saada kööki</button></form>').'</div></li>';}
+                .pp201300_task_html(pp201300_task_state(pp204300_text($r),$r['id'],$T),$c['csrf']===''?'':'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="rate43-task"><input type="hidden" name="p" value="'.$e($c['pk']).'"><input type="hidden" name="id" value="'.$r['id'].'"><input type="hidden" name="k" value="'.$e($r['k']).'"><button type="submit">Saada kööki</button></form>').'</div></li>';}
         $o.='</ul>';}
     return $o.'<p class="hint30">Üks vastus tellimuse kohta, 5 on parim.'.(count($R)<10?' Alla 10 vastuse põhjal järeldusi veel ära tee.':'').'</p></section>';
 }

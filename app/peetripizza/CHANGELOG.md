@@ -1,11 +1,17 @@
 # Changelog
 
-## 21.0.1 — 2026-12-27 (Robinsoni OS: pizza boxes by orders, supplier Kulukaubandus)
+## 21.0.4 — 2026-12-27 (Robinsoni OS: pizza boxes by orders, supplier Kulukaubandus)
 Owner 27.12 «Добавим еще kulukaubandus. Доставляют коробки, будем считать коробки», then «коробки считать по заказам, вводить ничего не буду». Nothing is typed in, ordered or sent; the kitchen screen is not changed.
 1. Tainas → «Karbid»: small, large and family boxes used in a period, in all and by pizzeria. One box for a pizza, none for orders eaten in the pizzeria, none for kebab rolls and pasta.
 2. What is left on the shelf is not shown: without deliveries it cannot be known. The page says that OS does not see all sales. Pizzas without a plain size (gluten-free, whole grain) are named apart.
 3. The day totals (`analytics-days-<id>.json`) get `b` with four numbers; sizes are read since 20.30, earlier days are not made up.
 4. Kulukaubandus is added to Tarnijad once, with its logo, phone, e-mail and website; a deleted one does not come back.
+
+## 21.0.2 — Juhataja: нет кнопок, которые ничего не делают
+Продолжение проверки всех кнопок (Eddyk 27.12), теперь под входом Juhataja.
+1. «Lisa päevale märge», «Meenuta köögile», «Meenuta köökidele» и «Saada kööki» у оценок Juhataja видел, но сервер такие нажатия не принимает: открывалась страница Täna, и ничего не сохранялось. Теперь у Juhataja этих кнопок нет, у владельца всё как было.
+2. Права Juhataja не изменились.
+3. Тест проверяет: каждая форма на страницах Juhataja это та, которую сервер принимает.
 
 ## 20.99.9 — админка, пакет 32: проверка всех кнопок, без дублей
 Eddyk 27.12: «Пробегись по всей админки и сам по нажимай на все кнопки, проверь чтобы все работало, дубли удалим. И организуй все».
