@@ -79,7 +79,7 @@ function pp204100_post(array $p,array $c): string {
     if($w==='reklaam'){
         if(($r['k']??'')!==''&&isset(pp19950_all()[$r['k']]))return $q.'olemas&u='.$id;
         $rc=pp203000_recipe((string)$r['n'],[(string)$r['b']]);$tx=pp204100_toppings((string)$r['n'],(string)$r['b']);
-        if($tx===''&&$rc)$tx=mb_substr(implode(', ',array_filter(array_map(static fn($x)=>trim((string)$x['i']),$rc[1]['rows']))),0,200,'UTF-8');
+        if($tx===''&&$rc)$tx=mb_substr(implode(', ',array_filter(array_map(static fn($x)=>trim((string)$x['i']),array_filter($rc[1]['rows'],static fn($x)=>!preg_match('/^(tainas|taigen)$/iu',trim((string)$x['i'])))))),0,200,'UTF-8');
         $c0=pp203000_prices((string)$r['n'],[(string)$r['b']])[$r['b']]??null;$a=max($today,(string)$r['from']);
         $k=pp204100_campaign('Uus pitsa: '.$r['n'],$tx!==''?$tx:'Uus pitsa meie menüüs',$c0!==null?'alates '.number_format($c0/100,2,',','').' €':'',$a,(new DateTimeImmutable($a.' 12:00'))->modify('+27 days')->format('Y-m-d'),array_values(array_intersect($c['ids'],array_map('intval',(array)$r['ids']))),(string)$r['n']);
         return $q.($k!==''&&pp19950_update(PP204100_FILE,static function(array $j)use($id,$k):array{$j['u'][$id]['k']=$k;return $j;})?'tehtud':'viga').'&u='.$id;

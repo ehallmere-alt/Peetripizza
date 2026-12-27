@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Allergens only when a person confirmed them in the OS (null = not confirmed). */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
 foreach(['owner-v1847','os-recipes-v19250','os-menu-v19450','os-kodufoto-v20500'] as $f)require_once dirname(__DIR__).'/auth/'.$f.'.php';
-foreach(['owner-more-v1881','os-lisandid-v203200','retseptid-koht-v206200'] as $f)require_once dirname(__DIR__).'/auth/'.$f.'.php'; // v20.32
+foreach(['owner-more-v1881','os-lisandid-v203200','retseptid-koht-v206200','os-retseptifail-v209900'] as $f)require_once dirname(__DIR__).'/auth/'.$f.'.php'; // v20.32
 pp_require_login();
 header('X-Content-Type-Options: nosniff');
 function pp203100_reply(int $c,array $b): never {http_response_code($c);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store, private');echo json_encode($b,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
@@ -30,6 +30,7 @@ foreach($all as $k=>$r){
         'f'=>pp20500_filled($r)?1:0,'r'=>array_map(static fn($x)=>[$x['i'],array_values($x['g'])],$r['rows']),'b'=>$r['bake'],'s'=>$r['steps'],
         'a'=>empty($al['alok'])?null:array_map(static fn($a)=>PP203000_AL[$a],$al['al'])]+(isset($hide[$k])?['m'=>0]:[]);
 }
+foreach(pp209900_kitchen() as $x)$list[]=$x; // v20.99: sauces, salads, bruschettas
 $extra=[];foreach(pp203200_x_all() as $n=>$g)$extra[pp203000_key((string)$n)]=array_values($g); // v20.32 (40): grams of one extra portion
 if($saved!==null)register_shutdown_function(static function()use($id,$name,$now):void{ // the tablet has its answer, only then an old copy is refreshed
     ignore_user_abort(true);if(function_exists('fastcgi_finish_request'))@fastcgi_finish_request();

@@ -5218,7 +5218,7 @@ try{
   const like=similar(r);if(like.length){const w=el('div','pp206700-like');w.append(el('h3','','Sarnased pitsad'));for(const o of like){const k=el('button');k.type='button';k.dataset.pp203100='vs'+data.list.indexOf(o);if(o.p){const i=el('img');i.src=o.p;i.alt='';i.width=i.height=52;k.append(i);}k.append(el('span','',o.n));w.append(k);}main.append(w);}
  }
  /* v20.76 (272) */
- const parts=r=>new Map(r.r.map(x=>[key(x[0]),x]));
+ const parts=r=>new Map(r.r.filter(x=>!/^(?:taigen|tainas)$/i.test(x[0].trim())).map(x=>[key(x[0]),x]));
  /* Up to three pizzas of this pizzeria that are easy to mix up: at least two common ingredients and at least half of all of them common. */
  function similar(r){
   const a=parts(r);if(a.size<3)return [];
