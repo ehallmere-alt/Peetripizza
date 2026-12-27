@@ -42,20 +42,12 @@ json.dump({last.isoformat():{'i':{'jahutatud':6,'kulmutatud':1},'n':1,'t':'13:46
 json.dump([{'id':'a'*16,'created_at':prev.isoformat()+'T12:00:00+02:00','delivery_date':(prev+datetime.timedelta(days=1)).isoformat(),'status':'Tellitud','items':[{'key':'chilled','name':'Jahutatud pitsapall','packages':3,'units_per_pack':15}],'total_packages':3}],open(PD+'/dough-47.json','w'))
 c,html=req(o,'os/?v=tainas')
 check('Tainas opens',c==200 and 'Fatal' not in html and 'Warning' not in html and 'Notice' not in html,html[:400])
-t=html.split('id="tainas81"')[1].split('</details>')[0] if 'id="tainas81"' in html else ''
-check('block renamed «Viimased tellimused», no «Järgmised tarned»','Viimased tellimused' in t and 'Järgmised tarned' not in html,t[:300])
-check('columns = last two order days',all(x.strftime('%-d.%-m') in t for x in od),t[:600])
-rows={m.group(1):m.group(2) for m in re.finditer(r'>(Kose|Kolde Selver|Keila)</a></th>(.*?)</tr>',t,re.S)}
-check('Kose: «6 vanni» + frozen on the last day','6 vanni' in rows.get('Kose','') and '1 külmutatud' in rows.get('Kose',''),rows)
-check('Kolde: «3 vanni» from our own list','3 vanni' in rows.get('Kolde Selver',''),rows)
+t=html.split('id="tainas81"')[1].split('</section>')[0] if 'id="tainas81"' in html else ''
+rows={m.group(1):m.group(2) for m in re.finditer(r'<b>(Kose|Kolde Selver|Keila)</b></span>(.*?)</li>',t,re.S)}
+check('Kose: «6 vanni» + frozen on the last day (v20.95: one list)','6 vanni' in rows.get('Kose','') and '1 kast külmutatud' in rows.get('Kose',''),rows)
+check('Kolde: a list the site never got is not an order (v20.95)','Kolde Selver' not in rows and 'Kolde Selver' in t.split('nv95')[1],t[-600:])
 check('no «pakki» anywhere on Tainas','pakki' not in html and '/ pakk<' not in html,re.findall(r'.{60}pakk.{20}',html)[:3])
-check('Keila (no data, no login) is not a row, one line instead','Keila' not in rows and '1 pitseeria: tellimusi ei näe' in t,t[-400:])
-# v19.37: on an order day before 15:05 it is «Täna kuni 15:05 · tellinud 1/2» (grey), otherwise red «1 tellimata»
-now=datetime.datetime.now(tz);early=last==today and now.strftime('%H:%M')<'15:05'
-check('only visible pizzerias counted as tellimata (Kolde on the last day)',('tellinud 1/2' in t) if early else ('1 tellimata</b>' in t),t[:400])
-k=html.split('id="kes60"')[1].split('</section>')[0] if 'id="kes60"' in html else ''
-k=k.replace('\u00a0',' ') # v20.28: a part is not broken over two lines
-check('Kes kui palju tellis: 6 vanni, 1 külmutatud beside (20.11)','<b class="q">6 vanni</b>' in k and '1 külmutatud' in k,k[:600])
+check('Keila (no data, no login): the reason is said','Keila' in t.split('pole kodulehele sisse logitud:')[1],t[-400:])
 for f in [PD+'/dough-site-days-65.json',PD+'/dough-47.json',LOC,OWNER]:
     if os.path.exists(f):os.remove(f)
 print(f'{sum(res)}/{len(res)} passed');sys.exit(0 if all(res) else 1)

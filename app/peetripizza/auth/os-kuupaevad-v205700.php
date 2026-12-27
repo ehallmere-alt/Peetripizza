@@ -138,12 +138,12 @@ function pp205700_card(string $lead,string $day,array $r,array $names): string {
     $row('Käive',$e(pp1881_eur0($r['m'])));
     if($H){$m=max($H);$k=(int)array_search($m,$H,true);$row('Kõige kiirem tund',sprintf('%02d–%02d',$k,($k+1)%24).' · '.$n($m).' tell.');
         $row('Tellimusi tuli',sprintf('%02d–%02d',min(array_keys($H)),(max(array_keys($H))+1)%24));}
-    if($r['p']>0){$v=(int)ceil($r['p']/PP19963_BALLS);$row('Pitsasid',$n($r['p']));$row('Tainast kulus umbes',$e(pp19180_vanni($v)));}
+    if($r['p']>0)$row('Pitsasid',$n($r['p'])); // v20.95: no dough from these pizzas, the app does not see all that is sold
     $o.='</dl>';
     if(count($r['P'])>1){uasort($r['P'],static fn($a,$b)=>$b['n']<=>$a['n']);$o.='<ul>';
         foreach($r['P'] as $id=>$x)$o.='<li><span>'.$e($names[$id]??('Pitseeria '.$id)).'</span><b>'.$n($x['n']).' tell. · '.$e(pp1881_eur0($x['m'])).'</b></li>';$o.='</ul>';}
     if($r['none'])$o.='<p>Tellimusi polnud: '.$e(implode(', ',array_map(static fn($id)=>$names[$id]??('Pitseeria '.$id),$r['none']))).'.</p>';
-    return $o.($r['p']>0?'<p>Tainas on arvutatud pitsade järgi: 1 vann on '.PP19963_BALLS.' pitsat.</p>':'').'</details>';
+    return $o.'</details>';
 }
 /** Adds the last time to every holiday of the «Pühad» panel ($html of pp202800_holidays). */
 function pp205700_holidays(string $html,array $ids,DateTimeImmutable $now,array $names): string {

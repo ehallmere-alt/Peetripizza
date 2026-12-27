@@ -12,6 +12,8 @@ $ids=[];foreach(glob(pp1901_dir().'/*.json')?:[] as $f)if(preg_match('~/(\d+)\.j
 // v19.75: pizzerias with a password saved in Robinsoni OS («OS loeb ise») are read even before any tablet
 require_once dirname(__DIR__).'/auth/os-pass-v19750.php';foreach(array_keys(pp19750_all()) as $pid)$ids[]=(int)$pid;$ids=array_values(array_unique($ids));
 $n=pp1901_poll($ids,true);
+// v20.95: today's dough orders too, twice an hour (GET only)
+require_once dirname(__DIR__).'/auth/os-v1941.php';pp1941_dough_poll($ids,1800);
 // v19.86: «OS saadab ise» — pizzerias with that switch ON get their KINNI / Ava / Ooteaeg / Otsas / Lahtiolekuaeg also from cron
 require_once dirname(__DIR__).'/auth/os-site-v19860.php';$n86=pp19860_background(pp19860_all_on());
 if(!$quiet&&$n86)fwrite(STDOUT,"OS saatis ise: $n86\n");

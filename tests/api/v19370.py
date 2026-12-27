@@ -49,18 +49,10 @@ json.dump({prev.isoformat():{'i':{'jahutatud':10,'gluteenivaba30':1,'kylmutatud'
 json.dump({},open(PD+'/dough-site-days-50.json','w'))
 c,html=req(o,'os/?v=tainas')
 check('Tainas opens',c==200 and 'Fatal' not in html and 'Warning' not in html and 'Notice' not in html,html[:400])
-check('(6) «Viimased tellimused» above «Kes kui palju tellis»','id="tainas81"' in html and 'id="kes60"' in html and html.index('id="tainas81"')<html.index('id="kes60"'))
-t=html.split('id="tainas81"')[1].split('</details>')[0] if 'id="tainas81"' in html else ''
-k=html.split('id="kes60"')[1].split('</section>')[0] if 'id="kes60"' in html else ''
-check('(6) row opens the pizzeria','class="go37" href="?v=koht&amp;id=65"' in t,t[:800])
-check('(4) only Kose is a row; Keila (seen, nothing ordered) in one line «Ei tellinud»',t.count('<tr><th><a class="go37"')==1 and 'class="none37"><b>Ei tellinud</b> <a href="?v=koht&amp;id=50">Keila</a></p>' in t,t[-700:])
-check('(4) no dashes-only row for Keila; Kolde (not seen) stays in the «tellimusi ei näe» line','>Keila</a></th>' not in t and '1 pitseeria: tellimusi ei näe' in t,t[-500:])
-early=last==today and now.strftime('%H:%M')<'15:05'
-if early:check('(3) before 15:05 on an order day: grey «Täna kuni 15:05 · tellinud 0/2», no red','class="wait37">Täna kuni 15:05 · tellinud 0/2<' in t and 'tellimata' not in t,t[:500])
-else:check('(3) after the cut-off: red «2 tellimata»','class="miss37">2 tellimata</b>' in t and 'wait37' not in t,t[:500])
-check('(5) plain words in Viimased tellimused','1 gluteenivaba 30 cm · 1 külmutatud' in t and 'gluteenivaba30' not in t and 'kylmutatud' not in t,t)
-k=k.replace('\u00a0',' ') # v20.28: a part is not broken over two lines
-check('(5) plain words in Kes kui palju tellis','10 vanni</b>' in k and '1 gluteenivaba 30 cm · 1 külmutatud' in k and 'kylmutatud' not in k,k)
+t=html.split('id="tainas81"')[1].split('</section>')[0] if 'id="tainas81"' in html else '' # v20.95: one list
+check('row opens the pizzeria','<li><a href="?v=koht&amp;id=65">' in t,t[:800])
+check('only Kose is a row; Keila and Kolde are «pole näha», not «ei tellinud»',t.count('<li><a ')==1 and 'Tellimust pole näha: 2<' in t and 'Keila' in t.split('nv95')[1] and 'Ei tellinud' not in t and 'tellimata' not in t,t[-700:])
+check('(5) plain words','10 vanni</b>' in t and '1 kast külmutatud · 1 gluteenivaba 30 cm' in t and 'gluteenivaba30' not in t and 'kylmutatud' not in t,t)
 check('(1) new stylesheet and fresh ?v= for os-v1923.css',os_css(html,'os-dough-v19370.css') and os_css(html,'os-v1923.css') and 'os-v1923.css?v=19.4.0' not in html)
 css=open(WEB+'/assets/os-dough-v19370.css',encoding='utf-8').read()
 check('(1)(2) CSS: list without bullets/underline, no glued «−» on the title','ul.dq41l>li{list-style:none' in css and 'text-decoration:none' in css and '#tainas81>summary h2::after{content:none' in css)
