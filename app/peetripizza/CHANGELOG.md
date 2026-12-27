@@ -1,5 +1,10 @@
 # Changelog
 
+## 20.99.1 — 2026-12-27 (Ticket: the ready time is never cut on 58 mm)
+Owner 27.12, photo of a POS-58 ticket: «KULLERIGA Valmis 13:1». Only `assets/print-v169.js`.
+1. Windows prints the heaviest weight as Arial Black, wider than the font of our tests, and the box could not wrap. Now it wraps: on 58 mm KULLERIGA and KOHAPEAL get «Valmis 13:15» on their own line, KAASA and 80 mm paper stay on one line.
+2. Pre-order: «ETTETELLIMUS · Alusta 13:05» was 2 px too wide for the same reason, now a little smaller and it may wrap.
+
 ## 20.98.0 — 2026-12-27 (Tooted: how a pizza leaves the website)
 Owner 27.12 «Напитки уходят с сайта а пиццы нет когда меняю в товарах» (Kolde, Margherita and Americana), picked «Подсказка и письмо».
 - Cause: the panel of Peetri Pizza has a switch for toppings and simple products only, there is no request for one pizza. The kitchen marked the pizza on the tablet only.

@@ -2217,10 +2217,21 @@ await test('v19.70: cards pack — action row sticky only on a tall card, quiete
  assert(roll[0].title==='VÄIKE'&&roll[0].name==='Kebabirull kanaga'&&roll[1].title==='SUUR'&&roll[1].name==='Kebabirull veisega'&&roll[2].name==='Kebabirull kanaga','roll size: '+JSON.stringify(roll)); // owner 20.12 «Rull тоже есть маленький и большой»
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v20.99: ready time stays inside the box on 58 mm with the wide Windows font (KULLERIGA, KOHAPEAL, pre-order)',async()=>{
+ const p=await page(browser);await p.goto(url);await p.waitForFunction(()=>window.PPPrint169,null,{timeout:15000});
+ const T=await p.evaluate(()=>{const n=Date.now(),o={id:'live-w',number:'261227-1',created:n,deadline:n+9e5,startAt:n+3e5,customerName:'Mari Tamm',items:[['Margherita (large)',1]]};return [{serving:'delivery'},{serving:'takeAway',dineIn:true},{serving:'takeAway'},{serving:'delivery',preorder:true}].map(x=>window.PPPrint169.html({...o,...x}))});
+ // Arial Black is not on Linux: letter-spacing makes KULLERIGA as wide as on the real ticket (~95 px).
+ for(const [i,t] of T.entries())for(const w of [166,182]){const q=await browser.newPage({viewport:{width:w,height:700}});await q.emulateMedia({media:'print'});
+  await q.setContent(t.replace('</style>','.type{letter-spacing:.13em!important}.due b,.pre-row{letter-spacing:.09em!important}</style>'));
+  const r=await q.evaluate(()=>{const m=document.querySelector('.meta'),b=m.getBoundingClientRect(),ty=document.querySelector('.type').getBoundingClientRect(),d=document.querySelector('.due').getBoundingClientRect();return {type:ty.width,out:[...m.querySelectorAll('.due b,.pre-row b')].map(e=>e.getBoundingClientRect().right-b.right),hit:d.top<ty.bottom-2&&d.left<ty.right}});
+  if(i===0)assert(r.type>=92,'test font is too narrow to prove anything: '+r.type);
+  assert(r.out.length===(i===3?2:1)&&r.out.every(x=>x<=-3)&&!r.hit,'ticket '+i+' at '+w+' px: '+JSON.stringify(r));await q.close();}
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await test('v19.77: pre-order ticket — time not cut on 58 mm (two-row box), ½ and ⇄ signs black on white',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForFunction(()=>window.PPPrint169,null,{timeout:15000});
  const t=await p.evaluate(()=>{const n=Date.now();return window.PPPrint169.html({id:'live-pre',number:'261223-2',created:n,customerName:'Viktor Tenosaar',serving:'takeAway',preorder:true,deadline:n+7200e3,startAt:n+6000e3,items:[['Half and half (small) — Põhi: thin; ½: Margherita; ½: Francescana; Juust: mozzarella',1]]})});
- assert(/class="meta pre"/.test(t)&&/class="pre-row">ETTETELLIMUS · Alusta <b>\d\d:\d\d<\/b>/.test(t)&&!/class="start"/.test(t),'pre-order box rows');
+ assert(/class="meta pre"/.test(t)&&/class="pre-row">ETTETELLIMUS · Alusta&nbsp;<b>\d\d:\d\d<\/b>/.test(t)&&!/class="start"/.test(t),'pre-order box rows');
  const q=await browser.newPage({viewport:{width:184,height:700}});await q.emulateMedia({media:'print'});await q.setContent(t);
  const r=await q.evaluate(()=>{const m=document.querySelector('.meta'),b=m.getBoundingClientRect(),out=[...m.querySelectorAll('.due b,.pre-row b')].map(e=>e.getBoundingClientRect().right-b.right);const s=getComputedStyle(document.querySelector('.mod.sg b'));return {out,bg:s.backgroundColor,fg:s.color}});
  assert(r.out.length===2&&r.out.every(x=>x<=0),'time cut at the right edge '+JSON.stringify(r.out));
