@@ -1,0 +1,18 @@
+/* Peetri Pizza v21.0.9 — Robinsoni OS, pack 35: long words and links stay inside the page, pale captions are readable, a message looks the same everywhere. */
+/* 1. a long link or e-mail typed by a person breaks only when the line has no room */
+html body.os93 main{overflow-wrap:break-word}
+html body.os93.tx2:is(.v-aasta,.v-hinnad) main{overflow-wrap:normal}
+/* 2. a message above the page: the same box on every page */
+html body.os93 main .msg86{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fff7e6;border:1px solid #f2dfb3;color:#7a4b00;font-weight:650}
+html body.os93 main .msg86.ok{background:#eaf5ee;border-color:#cfe6d8;color:#17643f}
+html body.os93 main [role=status]>time{margin-left:6px;font-weight:500;font-variant-numeric:tabular-nums;color:inherit}
+html body.os93.os93.os93 main :is(.fk59>header>h2,.me96>summary>span,.tt81>b,.bk98,.bk98 *){min-width:0;overflow-wrap:anywhere}
+html body.os93.os93.os93 main .bk98{max-width:100%;white-space:normal;box-sizing:border-box}
+/* 3. captions that were too pale to read in a bright room or on a cash register screen; past days stay grey, but readable */
+html body.os93.os93.os93.os93 main :is(.state,.g37 small,.r87,.s87 small,.n87,.sh87,.wk41t small){color:#56655c}
+html body.os93.os93.os93.os93 main .old42{opacity:1}
+html body.os93.os93.os93.os93 main .old42 :is(b,small,time){color:#5f6e65;opacity:1}
+html body.os93.os93.os93.os93 main .send>summary{color:#a3231c}
+html body.os93.os93.os93.os93 main .k93.warn .st93{color:#8a5a12}
+html body.os93.os93.os93.os93 main .dy42.out42 time{color:#66756c}
+html body.os93.os93.os93.os93 main .as53 li:not(:has(.n53 input:checked)) :is(.s53,.q53n){opacity:.85}

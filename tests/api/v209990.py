@@ -83,5 +83,11 @@ check('the layer never touches a phone, except to undo the wrapper',all('min-wid
 t=re.sub(r'/\*.*?\*/','',open(WEB+'/assets/os-tahvel-v210700.css').read(),flags=re.S)
 check('the layer stands after os-kassa and before os-retseptifail',x.find('os-kassa-v210500.css')<x.find('os-tahvel-v210700.css')<x.find('os-retseptifail-v209900.css') and x.find('os-tahvel-v210700.css')>0)
 check('phone rules of the layer need the larger text',all('.tx1' in l or '.tx2' in l for l in t[t.find('(max-width:760px)'):t.find('(min-width:1020px)')].split('\n')[1:] if l.startswith(' ')) and t.count('{')==t.count('}') and 'animation' not in t)
+# 8. 21.0.9: the month report on the first days, long words, one message
+r=subprocess.run(['php','-r','require $argv[1]."/auth/owner-v1861.php";require_once $argv[1]."/auth/owner-v1869.php";$L=["2027-01","2026-12","2026-11"];$n=fn($d)=>new DateTimeImmutable($d,new DateTimeZone("Europe/Tallinn"));echo implode(",",[pp1869_month("",$L,$n("2027-01-01 09:00")),pp1869_month("",$L,$n("2027-01-03 23:59")),pp1869_month("",$L,$n("2027-01-04 00:01")),pp1869_month("2027-01",$L,$n("2027-01-01")),pp1869_month("2020-01",$L,$n("2027-01-09")),pp1869_month("",["2027-01"],$n("2027-01-01")),pp1869_month("",["2027-01","2026-10"],$n("2027-01-01"))]);',WEB],capture_output=True,text=True).stdout
+check('Kuu aruanne: on the 1st-3rd the month that ended, later and when chosen as asked',r=='2026-12,2026-12,2027-01,2027-01,2027-01,2027-01,2027-01',r)
+w=open(WEB+'/assets/os-pikk-v210900.css').read()
+check('long words break only when the line has no room; the layer stands before os-retseptifail','main{overflow-wrap:break-word}' in w and w.count('{')==w.count('}') and x.find('os-tahvel-v210700.css')<x.find('os-pikk-v210900.css')<x.find('os-retseptifail-v209900.css'))
+check('a message that is already on the screen is not repeated below','if(k&&!once)' in open(WEB+'/assets/os-telefon-v206500.js').read())
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

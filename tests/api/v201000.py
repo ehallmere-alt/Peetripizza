@@ -53,9 +53,8 @@ check('(1) big screen: money, orders, pizzas, both pizzerias, live',c==200 and n
 c,h=page('?v=ekraan&raha=0');S=h[h.find('class="ek10'):]
 check('(1) without money: not one euro sign on the screen',c==200 and '€' not in S and '<b>200</b>' in S and 'Näita raha' in S,S[:600])
 
-c,h=page('?v=aruanne&p=7');W=h[h.find('id="miks10"'):];W=W[:W.find('</section>')]
-check('(3) why: total, orders, order size, the pizzeria that fell',c==200 and not bad(h) and '>−420 €<' in W and '−1 050 €' in W and '+630 €' in W and 'Kolde Selver' in W and 'Kasvas enim' not in W and bal(h),W)
-c,h=page('?v=aruanne&p=kuu');check('(3) why: only for 7 and 30 days',c==200 and 'id="miks10"' not in h)
+for p in ['7','30','kuu']:
+    c,h=page('?v=aruanne&p='+p);check('(3) «Miks käive muutus» is gone (owner 27.12), '+p,c==200 and not bad(h) and bal(h) and 'miks10' not in h and 'Miks käive' not in h)
 
 c,h=page('?v=kampaaniad&osa=omahind');P=h[h.find('id="hind10"'):]
 np=28*300-7*15
