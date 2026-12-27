@@ -104,9 +104,9 @@ function pp19880_parse_menu(string $html): ?array {
     $P=$j['productsData'];$o=['pizzas'=>[],'groups'=>[],'combos'=>[]];
     foreach(array_slice($P['pizzas'],0,200) as $p){
         if(!is_array($p)||($n=pp19880_txt($p['name']??null))==='')continue;
-        $tp=[];foreach((array)($p['originalToppings']??[]) as $x)if(is_array($x)&&($s=pp19880_txt($x['name']??null,60))!=='')$tp[]=$s;
+        $tp=[];$ti=[];foreach((array)($p['originalToppings']??[]) as $x)if(is_array($x)&&($s=pp19880_txt($x['name']??null,60))!==''){$tp[]=$s;$ti[]=(int)($x['id']??0);} // v20.97: ti = site ids of t, same order
         $lb=[];foreach((array)($p['labels']??[]) as $x)if(is_array($x)&&($s=pp19880_txt($x['name']??null,40))!=='')$lb[]=$s;
-        $o['pizzas'][]=['n'=>$n,'c'=>pp19880_cents($p['minPrice']??null),'t'=>$tp,'l'=>$lb,'hh'=>!empty($p['isHalfAndHalf']),'free'=>(int)($p['freeCustomToppings']??0),'img'=>pp19880_has_img($p)];
+        $o['pizzas'][]=['n'=>$n,'c'=>pp19880_cents($p['minPrice']??null),'t'=>$tp,'ti'=>$ti,'l'=>$lb,'hh'=>!empty($p['isHalfAndHalf']),'free'=>(int)($p['freeCustomToppings']??0),'img'=>pp19880_has_img($p)];
     }
     if(!$o['pizzas'])return null;
     $cat=[];foreach((array)($j['productCategories']??[]) as $c)if(is_array($c)&&isset($c['id']))$cat[(int)$c['id']]=pp19880_txt($c['name']??null,60);

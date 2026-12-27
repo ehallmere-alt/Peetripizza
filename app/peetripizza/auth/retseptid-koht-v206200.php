@@ -11,12 +11,15 @@ require_once __DIR__.'/os-menuu-v19880.php';
 
 /** name key => true of the pizzas on the website page of the pizzeria, or null. $ask = an old or missing copy may be refreshed. */
 function pp206200_menu(int $id,string $name,int $now,bool $ask): ?array {
+    $o=[];foreach((array)(pp206200_copy($id,$name,$now,$ask)['d']['pizzas']??[]) as $p)$o[pp203000_key((string)($p['n']??''))]=true;
+    return $o?:null;
+}
+/** The kept copy of the website page of the pizzeria itself: ['at'=>…,'d'=>…] or null. */
+function pp206200_copy(int $id,string $name,int $now,bool $ask): ?array {
     $br=pp1848_brand($id);$site='';foreach(pp1815_upstream_list() as $l)if(is_array($l)&&(int)($l['id']??0)===$id)$site=(string)($l['name']??'');
     $list=$ask?pp19880_list($br,$now):(array)(pp19880_read($br.'-list')['d']??[]);
     $slug=pp19880_match([$site,$name],$list,$br==='pappa');if($slug===null)return null;
-    $m=$ask?pp19880_menu($br,$slug,$now):pp19880_read($br.'-m-'.$slug);
-    $o=[];foreach((array)($m['d']['pizzas']??[]) as $p)$o[pp203000_key((string)($p['n']??''))]=true;
-    return $o?:null;
+    return $ask?pp19880_menu($br,$slug,$now):pp19880_read($br.'-m-'.$slug);
 }
 /** name key => true of every pizza the website of the brand has in any pizzeria: the list of the release and the kept menus. */
 function pp206200_known(string $br): array {

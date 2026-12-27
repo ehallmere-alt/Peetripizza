@@ -2315,6 +2315,7 @@ try{(function(){
  window.addEventListener('click',e=>{
   if(passing)return; // our own forwarded click goes straight to the old handler
   const t=e.target;if(!(t instanceof Element))return;
+  if(t.closest('.pp209700-how'))return; // v20.97: opens a window, must not arm the tile
   const card=t.closest('#productList .pp140-card');
   if(!card){if(armed&&!t.closest('#productList'))disarm();return;}
   const btn=card.querySelector('[data-product]');if(!btn)return;
