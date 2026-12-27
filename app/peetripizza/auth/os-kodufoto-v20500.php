@@ -92,36 +92,3 @@ function pp20500_nav(array $all,string $brand): string {
     return $o.'</nav>';
 }
 
-/* ---------- Menüü ---------- */
-function pp20500_menu_items(array $list,string $brand=''): string {
-    $e='pp19450_e';$o='';
-    foreach($list as $id=>$r){
-        $sz=[];foreach(pp19251_used_sizes($r) as $s)$sz[]=PP19251_SIZES[$s];$line=pp19450_line($r);
-        $o.='<li><figure><img src="'.pp20500_src((string)$id,$r).'" alt="'.$e($r['name']).'" loading="lazy"></figure>'
-            .'<b>'.$e($r['name']).'</b>'.($line!==''?'<p>'.$e($line).'</p>':'').($sz?'<small>'.$e(implode(' · ',$sz)).'</small>':'')
-            .(($at=pp20900_only($r,$brand))?'<em class="at209">Ainult: '.$e(implode(', ',$at)).'</em>':'').'</li>';
-    }
-    return $o;
-}
-/** Food and drinks of a brand: [group => [[name,text,photo],…]]; $rare = the ones of single pizzerias (and alcohol, never on the poster). */
-function pp20500_groups(string $brand,bool $rare): array {
-    $o=[];foreach(pp20500_data()['food'] as [$b,$g,$n,$d,$f,$k,$alc])if($b===$brand&&$f!==''&&(($k<PP20500_COMMON||$alc)===$rare))$o[$g][]=[$n,$d,$f];
-    uksort($o,static fn($a,$b)=>($a==='Joogid')<=>($b==='Joogid')); // drinks last
-    return $o;
-}
-function pp20500_group_html(array $groups): string {
-    $e='pp19450_e';$o='';
-    foreach($groups as $g=>$items){
-        $o.='<section class="fd205"><h3>'.$e($g).'</h3><ul>';
-        foreach($items as [$n,$d,$f])$o.='<li><img src="'.pp20500_url($f).'" alt="" width="220" height="220" loading="lazy"><b>'.$e($n).'</b>'.($d!==''?'<small>'.$e($d).'</small>':'').'</li>';
-        $o.='</ul></section>';
-    }
-    return $o;
-}
-function pp20500_food(string $brand): string {return pp20500_group_html(pp20500_groups($brand,false));}
-/** Under the sheet, not printed. */
-function pp20500_rest(string $brand,array $pizzas): string {
-    $g=pp20500_groups($brand,true);$n=count($pizzas);foreach($g as $x)$n+=count($x);if(!$n)return '';
-    return '<details class="rest205"><summary>Ainult mõnes pitseerias ja alkohol <small>'.$n.'</small></summary><div class="mn450-sheet">'
-        .($pizzas?'<ul class="mn450-grid">'.pp20500_menu_items($pizzas).'</ul>':'').pp20500_group_html($g).'</div></details>';
-}

@@ -51,7 +51,7 @@ check('(4) «Võta kodulehelt» for 2 old products','class="auto580"' in t and '
 check('(5) order: Täna otsas → Mida müüdi → Tootegrupid',0<h.find('id="otsas81"')<h.find('id="muudi60"')<h.find('id="grupid320"'),'')
 check('(5) «Mida pitseeria müüb» no longer on Tooted','Mida pitseeria müüb' not in h and 'id="muuk36"' not in h,'')
 s=h[h.find('id="muudi60"'):];s=s[:s.find('</section>')]
-check('(6) Mida müüdi: tabs Pitsad / Joogid / Muu, one column','class="tabs580"' in s and '>Pitsad <small>' in s and '>Joogid <small>' in s and '>Muu <small>' in s and 'class="top one580"' in s,s[:700])
+check('(6) Mida müüdi: tabs Pitsad / Joogid / Muu, one column','class="tabs580"' in s and '>Pitsad</a>' in s and '>Joogid</a>' in s and '>Muu</a>' in s and 'class="top one580"' in s,s[:700])
 check('(6) Pitsad tab: Margherita only','Margherita' in s and 'Pepsi' not in s.split('class="tabs580"')[1].split('</nav>')[1],s[:900])
 check('(6) no euro line on Tooted','mitte eurodes' not in h,'')
 c,h2=req(o,'os/?v=tooted&p=7&mt=joogid');s=h2[h2.find('id="muudi60"'):];s=s[:s.find('</section>')]

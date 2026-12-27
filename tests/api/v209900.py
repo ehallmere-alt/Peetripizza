@@ -76,7 +76,6 @@ check('ticked: the file wins there',two['rows'][0]['g']==G('11','33') and two['s
 up(json.dumps(FILE));b6=open(RF).read();ok(w='ei');check('«Loobu» drops the file',open(RF).read()==b6 and 'name="at"' not in page())
 k={};c,h,_=req(k,'');req(k,'',{'csrf':csrf(h),'pizzeria_id':'47','password':'right-pass'});j=json.loads(req(k,'api/retseptid-v203100.php')[1]);m={r['n']:r for r in j['list']}
 check('kitchen: pizza with grams, sauce with its amounts',m['Proov Üks']['f']==1 and m['Proov Üks']['r'][1]==['Juust',G('3','4')] and m['Proovikaste']['f']==1 and [r[0] for r in m['Proovikaste']['r']]==['Õli · 0,1 l','Sool'] and m['Proovikaste']['a'] is None,j)
-check('menu text has no dough','aigen' not in txt(cut(req(o,'os/?v=menuu')[1],'mn450-sheet')))
 dl=lambda **a:req(o,'os/',dict({'csrf':t,'action':'rc-fail-muu','n':'Proovikaste'},**a))
 dl();n1=len(json.load(open(MF))['l']);dl(sure='1');check('deleted only with the tick',n1==1 and json.load(open(MF))['l']==[])
 print(f'{sum(res)}/{len(res)}');sys.exit(0 if all(res) else 1)

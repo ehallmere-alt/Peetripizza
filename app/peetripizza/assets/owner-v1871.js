@@ -1,4 +1,4 @@
-/* Peetri Pizza v18.71 — Robinsoni OS → Seaded → «Lisa pitseeriad»: «Vali kõik» and the «N valitud» counter.
+/* Peetri Pizza v18.71 — Robinsoni OS → Uus pitseeria → «Lisa mitu korraga»: «Vali kõik» and the «N valitud» counter.
    Without JS the checkboxes still work one by one. No animation. */
 (()=>{'use strict';
  const form=document.querySelector('form.many71');if(!form)return;
