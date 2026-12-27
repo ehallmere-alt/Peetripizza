@@ -117,9 +117,9 @@ for lg,bad in (('et','Peetri paneel'),('ru','панел[а-я]* Peetri'),('en','
 # 18.71: add many pizzerias at once from the Peetri list, brand per row
 import time as _t
 json.dump({'at':int(_t.time()),'items':[{'id':47,'name':'Kolde','region':'Tallinn'},{'id':9201,'name':'Peetri Test A','region':'Tartu'},{'id':9202,'name':'Pappa Test B','region':'Tallinn'},{'id':9203,'name':'Peetri Test C','region':'Pärnu'}]},open(PD+'/pizzeria-list.json','w'))
-c,html,_=req(jar,'os/?v=pitseeriad');t=csrf(html)
+c,html,_=req(jar,'os/?v=uus');t=csrf(html)
 free=re.findall(r'name="ids\[\]" value="(\d+)"',html)
-check('18.71 Lisa pitseeriad lists the Peetri pizzerias with checkboxes',c==200 and len(free)>=2 and 'Vali kõik' in html,len(free))
+check('18.71 «Lisa mitu korraga» (v20.99.9: in Uus pitseeria) lists the Peetri pizzerias with checkboxes',c==200 and len(free)>=2 and 'Vali kõik' in html,len(free))
 if len(free)>=2:
     a,b=free[0],free[1]
     c,_,hd=req(jar,'os/',[('csrf',t),('action','add-many'),('ids[]',a),('ids[]',b),('ids[]','999999'),('brand['+a+']','peetri'),('brand['+b+']','pappa')])
@@ -128,7 +128,8 @@ if len(free)>=2:
     c,_,_=req(jar,'os/',[('csrf','bad'),('action','add-many'),('ids[]',free[2] if len(free)>2 else a)])
     ov2=json.load(open(PD+'/owner-locations-v1847.json'))
     check('18.71 add-many without CSRF does nothing',ov2['added']==ov['added'],ov2)
-    c,html,_=req(jar,'os/?v=pitseeriad')
+    check('v20.99.9: back to Uus pitseeria','?v=uus&ok=many#lisa' in str(hd),str(hd))
+    c,html,_=req(jar,'os/?v=uus')
     check('18.71 added ones leave the list',f'name="ids[]" value="{a}"' not in html and c==200,c)
 # 18.71 «Все»: copy switches (never Wolt), month goal, Täna sections
 c,html,_=req(jar,'os/?v=kohad');t=csrf(html) # 19.7: each pizzeria's settings live in Pitseeriad

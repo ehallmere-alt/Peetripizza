@@ -166,7 +166,7 @@ function pp19950_poster(array $c): string {
     $B=pp19950_brands($r['ids']);$br=isset($B[$c['get']['br']??''])?(string)$c['get']['br']:(string)array_key_first($B);$ids=$B[$br];
     $one=(int)($c['get']['p']??0);if(in_array($one,$ids,true))$ids=[$one];else $one=0;
     [$site,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$con=pp1883_site_contacts();
-    $o='<div class="bar95 noprint">'.pp19980_back('?v=kampaaniad&osa=reklaam&k='.$k,'Reklaam').'';
+    $o='<div class="bar95 noprint">'.pp19980_back('?v=kampaaniad&osa=reklaam&k='.$k,'Reklaam');
     if(count($B[$br])>1){$o.='<form method="get"><input type="hidden" name="v" value="plakat"><input type="hidden" name="k" value="'.$k.'"><input type="hidden" name="br" value="'.$br.'">'.($a3?'<input type="hidden" name="paber" value="a3">':'').'<label for="pp95">Pitseeria</label><select id="pp95" name="p"><option value="0">Kõik koos</option>';
         foreach($B[$br] as $id)$o.='<option value="'.$id.'"'.($id===$one?' selected':'').'>'.$e(($c['nameOf'])($id)).'</option>';$o.='</select><button type="submit">Näita</button></form>';}
     $q30='?v=plakat&amp;k='.$k.'&amp;br='.$br.($one?'&amp;p='.$one:'');
@@ -246,7 +246,7 @@ function pp19950_page(array $c): string {
     $o.=pp207400_start($c,$K,$today); // v20.74 (261): the tab starts with a question
     $o.='<section class="panel wide k95"><header><h2>'.str_replace('<svg ','<svg class="i95" ',pp202800_sub_ico('kampaaniad')).'Kampaaniad</h2>'.'</header>';
     $ideas=pp202800_ideas($c); // v20.28 (9)
-    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: tekst, kuupäevad ja pitseeriad.':'').'</p>'.($boss?pp203000_next('?v=kampaaniad&uus=1','Tee esimene kampaania'):'').($ideas===''?pp20600_stub('kampaania'):'');
+    if(!$K)$o.='<p class="empty">Kampaaniaid pole veel.'.($boss?' Lisa esimene: tekst, kuupäevad ja pitseeriad.':'').'</p>'.($ideas===''?pp20600_stub('kampaania'):'');
     foreach(['kaib','mustand','tulemas','labi'] as $s){$li='';
         foreach($K as $id=>$x)if(pp19950_state($x,$today)===$s){$res=in_array($s,['tulemas','mustand'],true)?null:pp19950_result($x,$c['pts'],$today);
             $li.='<li><a href="?v=kampaaniad&amp;k='.$id.'"><span class="n95"><b>'.$e($x['t']).'</b><small>'.$e(pp203000_range($x)).' · '.count($x['ids']).' '.(count($x['ids'])===1?'pitseeria':'pitseeriat').pp202500_left($x,$s,$today).'</small>'.(in_array($s,['kaib','tulemas'],true)?pp205300_chip((string)$id,$x,$c):'').'</span><strong>'.$e($x['p']).'</strong><span class="df95">'.($res?'käive '.(pp1861_delta($res['m'],$res['pm'])?:'—'):'').'</span></a></li>';}
@@ -263,7 +263,7 @@ function pp202500_left(array $x,string $state,string $today): string {
 function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];
     $L=array_filter($K,static fn($r)=>$r['to']>=$today&&empty($r['dr']));if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;
-    if(!$L)return '<section class="panel wide k95"><header><h2>Kampaania postitus ja plakat</h2></header><p class="empty">Siia tuleb kampaania tekst kõigi pitseeriate aadressidega ja plakat QR-koodiga. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').(($post=pp202800_post($c))===''?pp20600_stub('reklaam'):'').'</section>'.$post; // v20.28 (9)
+    if(!$L)return '<section class="panel wide k95"><header><h2>Kampaania postitus ja plakat</h2></header><p class="empty">Siia tuleb kampaania tekst kõigi pitseeriate aadressidega ja plakat QR-koodiga. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').pp20600_stub('reklaam').'</section>';
     if($k===''){$k=(string)array_key_first($L);foreach($L as $id=>$x)if(pp19950_state($x,$today)==='kaib'){$k=(string)$id;break;}}
     $r=$L[$k];
     $o='<section class="panel wide k95"><header><h2>Kampaania: '.$e($r['t']).'</h2></header>';

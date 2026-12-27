@@ -275,7 +275,6 @@ function pp19280_hub(array $c): string {
      ...($boss?[['votjad','?v=votjad','Partnerid',($n59=count(ppfk_all()))?$n59.' lisatud':'Pitseeriad, leping ja arved koos',false]]:[]), // v20.59 (253)
      ...($boss?[['teekond','?v=teekond','Partneri teekond',$tk43?$tk43.' teel'.($tl43?' · '.$tl43.' möödas':''):'Lisa esimene avaldus',$tl43>0],['kaart','?v=kaart','Kaart','Kus oleme ja kus mitte',false]]:[]),
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
-     ['menuu','?v=menuu','Menüükaart',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
      ['retseptid','?v=retseptid','Retseptid',$rcN.' retsepti'.($rcN&&$boss?' · '.pp19280_confirmed('retseptid',$ids).' / '.$n.' kinnitanud':''),false],
      ['koolitus','?v=fr&s=koolitus','Koolitus',count($kl).' õppetundi',false],
      ['eksam','?v=eksam','Eksam',($x43=ppfr_exam_get())['ok']?(($n43=count(array_filter($x43['r'],static fn($r)=>$r['ok']&&in_array($r['p'],$ids,true))))?$n43.' tehtud':'Keegi pole veel teinud'):($boss?'Kinnita küsimused':'Pole veel avatud'),$boss&&!$x43['ok']], // v20.47 (147)

@@ -22,7 +22,7 @@ def req(jar,path,data=None):
     for v in hd.get_all('Set-Cookie') or []:
         m=re.match(r'(PEETRI_(?:STAFF|OS)=[^;]*)',v)
         if m:jar['c']=m.group(1)
-    return code,txt,hd.get('Location','')
+    return code,txt,hd
 def mreq(jar,path,fields,files):
     b='----pp'+str(time.time()).replace('.','');body=b''
     for k,v in fields:body+=('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'%(b,k,v)).encode()
@@ -89,38 +89,23 @@ c,h,_=req(o,'os/?v=retsept&r='+hw[0]+'&muuda=1')
 mreq(o,'os/',[('csrf',csrf(h)),('action','rc-save'),('r',hw[0]),('name','Hawaii'),('brand','peetri'),('desc',''),('ing[0]','Tainas'),('g[0][0]','250'),('ing[1]','Tomatikaste'),('g[1][0]','80'),('ing[2]','Sink'),('g[2][0]','60'),('ing[3]','Ananass'),('g[3][0]','50')],{})
 
 # 3 + 4 Menüü
-c,h,_=req(o,'os/?v=menuu')
-check('menu 200, Peetri first, both brands to switch',c==200 and 'class="mn450 mn450-peetri"' in h and 'b=pappa' in h and 'peetri-logo-square-v185.png' in h)
-check('menu: own photos only (Pepperoni, Hawaii), example left out',h.count('<li><figure>')==2 and '>Pepperoni</b>' in h and '>Hawaii</b>' in h and '>Margherita</b>' not in h,h.count('<li><figure>'))
-check('menu: desc escaped','<p>Vürtsikas, &lt;b&gt;pepperoni&lt;/b&gt;</p>' in h)
-check('menu: toppings line without dough','<p>Tomatikaste, sink, ananass</p>' in h)
-check('menu: sizes used','<small>VÕ · SÕ</small>' in h)
-check('menu: owner sees «1 pitsa ootab fotot»','1 pitsa ootab fotot' in h)
-check('menu: Prindi A4 + A3 link, no prices','data-bb99-print' in h and 'Prindi A4' in h and 'paber=a3' in h and '€' not in h[h.index('class="mn450 '):])
-check('menu: A4 page CSS only','os-menu-v19450.css' in h and 'os-menu-a3-v19450.css' not in h)
-c,h,_=req(o,'os/?v=menuu&paber=a3');check('menu A3: poster CSS + «Prindi A3»','os-menu-a3-v19450.css' in h and 'Prindi A3' in h and ' a3"' in h)
-c,h,_=req(o,'os/?v=menuu&b=pappa')
-check('menu Pappa: red look, Pappa logo, peetri-only recipe gone, «koik» stays','mn450-pappa' in h and 'pappa-logo-v1848.png' in h and '>Hawaii</b>' not in h and '>Pepperoni</b>' in h)
-c,h,_=req(o,'os/?v=menuu&b=xx');check('menu: bad brand → Peetri','mn450-peetri' in h)
+c,h,hd=req(o,'os/?v=menuu');check('v20.99.9: the old address opens Trükised → Menüü A4',c==302 and 'v=trykised&osa=menuu' in str(hd),str(hd))
+c,h,hd=req(o,'os/?v=menuu&paber=a3');check('v20.99.9: and A3 the big menu',c==302 and 'v=trykised&osa=suur' in str(hd),str(hd))
 css=open(WEB+'/assets/os-menu-v19450.css').read()
 pap=re.findall(r'\.mn450-pappa[^{]*\{([^}]*)\}',css)
 check('Pappa CSS has no green',pap and not any(g in ''.join(pap).lower() for g in ['#1f7a4f','#0f3d2a','#082619']),pap)
 cssx=re.sub(r'/\*.*?\*/','',css,flags=re.S);check('no animation in CSS','animation' not in cssx and 'transition' not in cssx)
-c,h,_=req(o,'os/?v=frantsiis');check('v20.60: Menüükaart is in Menüü → Retseptid, not a second time in Frantsiis','href="?v=menuu"' not in h and 'href="?v=menuu' in req(o,'os/?v=retseptid')[1])
-c,h,_=req(o,'os/?v=retseptid');check('Retseptid: «Menüü» link','class="bb99-print mn450-go" href="?v=menuu"' in h)
+c,h,_=req(o,'os/?v=retseptid');check('Retseptid: «Prindi menüü» opens Trükised','class="bb99-print mn450-go" href="?v=trykised&amp;osa=menuu#valik64"' in h and 'v=menuu"' not in h)
 
 # 6 Juhataja (Kose = Pappa): reads only, his brand only
 m={};c,html,_=req(m,'os/');req(m,'os/',{'csrf':csrf(html),'action':'owner-login','password':'juhataja-mari-1'})
-c,h,_=req(m,'os/?v=menuu')
-check('Juhataja: Pappa menu, no brand switch, no «ootab fotot»',c==200 and 'mn450-pappa' in h and 'b=peetri' not in h and 'ootab fotot' not in h and '>Pepperoni</b>' in h,h[:200])
-c,h,_=req(m,'os/?v=menuu&b=peetri');check('Juhataja: cannot open the other brand','mn450-pappa' in h and 'mn450-peetri' not in h)
 c,h,_=req(m,'os/?v=retseptid');check('Juhataja: no «Pildista neid»','mn450-snap' not in h and 'mn-snap' not in h)
 n=len(RJ())
 c,l=mreq(m,'os/',[('csrf',csrf(h)),('action','mn-snap'),('name','Kebab')],{'photo':('foto.png',png(),'image/png')})
 check('Juhataja: mn-snap does nothing',len(RJ())==n)
 # not logged in
 x={};c,h,_=req(x,'os/?v=menuu');check('not logged in: no menu','mn450-grid' not in h and 'rc-img' not in h)
-c,h,_=req(o,'os/?v=menuu');req(o,'os/',{'csrf':csrf(h),'action':'owner-logout'})
+c,h,_=req(o,'os/?v=retseptid');req(o,'os/',{'csrf':csrf(h),'action':'owner-logout'})
 
 js=open(WEB+'/assets/os-photo-v19450.js').read()
 check('JS: square for pizza photos, lessons as before',"act.value==='rc-photo'||act.value==='mn-snap'" in js and 'Math.min(sq,1200)' in js and '1400/Math.max(W,H)' in js and 'form.submit()' in js)
