@@ -92,7 +92,7 @@ return [
   '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
   '<link rel="stylesheet" href="assets/head-v20630.css?v=20.85.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=07bdbe816d10',[
+ ['kitchen-all-js-v20350.js?v=79fea2b1ac09',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -143,7 +143,7 @@ return [
   '<script src="assets/otsas-v19350.js?v=20.98.0" defer></script>',
   '<script src="assets/pitsa-otsas-v209800.js?v=20.98.0" defer></script>',
   '<script src="assets/otsas-sync-v19360.js?v=19.38.0" defer></script>',
-  '<script src="assets/retseptid-v203100.js?v=20.85.0" defer></script>',
+  '<script src="assets/retseptid-v203100.js?v=20.99.2" defer></script>',
   '<script src="assets/raske-v206100.js?v=20.61.0" defer></script>',
   '<script src="assets/million-v1956.js?v=19.56.0" defer></script>',
   '<script src="assets/dot-v19640.js?v=20.85.0" defer></script>',

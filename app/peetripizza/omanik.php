@@ -53,7 +53,7 @@ require_once __DIR__.'/auth/os-v1895.php';
 require_once __DIR__.'/auth/os-v1896.php';
 require_once __DIR__.'/auth/os-v1900.php'; // v19.0: luxe look, Bränd tab
 require_once __DIR__.'/auth/os-v1941.php'; // v19.4.1: dough ordered on the Peetri site, per pizzeria
-require_once __DIR__.'/auth/os-v19180.php';require_once __DIR__.'/auth/dough-real-v201200.php';require_once __DIR__.'/auth/os-tellitud-v209500.php'; // v19.18: dough in tubs (vann), last order days from the Peetri site
+require_once __DIR__.'/auth/os-v19180.php';require_once __DIR__.'/auth/dough-real-v201200.php';require_once __DIR__.'/auth/os-tellitud-v209500.php';require_once __DIR__.'/auth/os-retseptifail-v209900.php'; // v19.18: dough in tubs (vann), last order days from the Peetri site
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
 require_once __DIR__.'/auth/os-koduleht-v19860.php'; // v19.86: Koduleht + «OS saadab ise»
@@ -184,6 +184,7 @@ if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['al-save','g-save','k-s
     $ok32=pp203200_k_post($_POST,array_map(static fn($l)=>(int)$l['id'],pp_locations()),(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d'));
     header('Location: ./?v=kontroll&ok='.($ok32?'1':'0'),true,303);exit;
 }
+if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['rc-fail','rc-fail-ok','rc-fail-muu'],true)){header('Location: ./?'.pp209900_post($_POST,isset($_FILES['fail'])&&is_array($_FILES['fail'])?$_FILES['fail']:null),true,303);exit;} // v20.99: recipes from a file
 // v19.25: Retseptid — only the owner writes them
 if($post&&$csrfOk&&$boss&&in_array($_POST['action']??'',['rc-add','rc-save','rc-del'],true)){
     $a=(string)$_POST['action'];$rid=(string)($_POST['r']??'');
@@ -620,7 +621,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
 <?php if($owner&&in_array($view,['frantsiis','teekond','eksam','raamat','kaart','yleandmine','votjad'],true)): // v20.47 (146–148, 150) ?><link rel="stylesheet" href="../assets/os-teekond-v204400.css?v=20.47.0"><?php if($view==='eksam'||$view==='raamat'): ?><link rel="stylesheet" href="../assets/os-<?= $view==='eksam'?'tunnistus':'raamat' ?>-v204400.css?v=20.47.0"><?php endif; endif; ?>
 <?php if($owner&&in_array($view,['kampaaniad','trykised'],true)): // v20.53 (206)(208) ?><link rel="stylesheet" href="../assets/os-tellimus-v205300.css?v=20.53.0"><?php if($view==='trykised'&&($_GET['osa']??'')==='tellimus'): ?><script src="../assets/os-tellimus-v205300.js?v=20.83.0" defer></script><?php endif; endif; ?>
 <?php if($owner&&$view==='kampaaniad'): // v20.41 (109–111) ?><link rel="stylesheet" href="../assets/os-moju-v204100.css?v=20.41.0"><?php endif; ?>
-<?php if($owner&&$org67): // v20.60: the menu in order, the last layer ?><link rel="stylesheet" href="../assets/os-kindel-v208700.css?v=20.87.0"><link rel="stylesheet" href="../assets/os-ruhmad-v208900.css?v=20.89.0"><link rel="stylesheet" href="../assets/os-sammud-v209100.css?v=20.91.0"><link rel="stylesheet" href="../assets/os-tahendus-v209400.css?v=20.94.0"><link rel="stylesheet" href="../assets/os-tellitud-v209500.css?v=20.95.0"><link rel="stylesheet" href="../assets/os-uksleht-v209600.css?v=20.96.0"><link rel="stylesheet" href="../assets/os-pitsa-v206400.css?v=20.73.0"><link rel="stylesheet" href="../assets/os-menuu-v206000.css?v=20.96.0"><?php endif; ?>
+<?php if($owner&&$org67): // v20.60: the menu in order, the last layer ?><link rel="stylesheet" href="../assets/os-kindel-v208700.css?v=20.87.0"><link rel="stylesheet" href="../assets/os-ruhmad-v208900.css?v=20.89.0"><link rel="stylesheet" href="../assets/os-sammud-v209100.css?v=20.91.0"><link rel="stylesheet" href="../assets/os-tahendus-v209400.css?v=20.94.0"><link rel="stylesheet" href="../assets/os-tellitud-v209500.css?v=20.95.0"><link rel="stylesheet" href="../assets/os-retseptifail-v209900.css?v=20.99.0"><link rel="stylesheet" href="../assets/os-uksleht-v209600.css?v=20.96.0"><link rel="stylesheet" href="../assets/os-pitsa-v206400.css?v=20.73.0"><link rel="stylesheet" href="../assets/os-menuu-v206000.css?v=20.96.0"><?php endif; ?>
 <?= pp204100_css((string)ob_get_clean()) ?>
 <?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=20.83.0"><script src="../assets/os-telefon-v206500.js?v=20.87.0" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&($x65=pp206500_size($view==='veel'))?' tx'.$x65:'' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
@@ -1400,6 +1401,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
     $rcShow=pp20500_sort(count($rcBr)>1?pp19251_for_brands($rcAll,[$rcBn]):$rcAll,$rcBn); ?>
    <?= $boss&&!$mgr?pp203200_box($rcShow,$rcBn):'' // v20.32 (37)(38) ?>
    <?= pp19251_list($rcShow,$boss,pp_csrf(),$rcSug,array_column($rcAll,'name'),count($rcBr)>1?pp20500_nav($rcAll,$rcBn):'') // v20.2 (6): recipes first ?>
+   <?php if($boss&&!$mgr): ?><?= pp209900_box($rcAll,pp_csrf()) // v20.99 ?><?php endif; ?>
    <?php if($boss): ?><?= pp201800_fold(pp19450_snap_box($rcAll,$rcSug,(string)($_GET['foto']??''))) // v19.45; v20.18 (4) ?><?php endif; ?>
    <?php if($mgr&&$rcAll): ?><?= pp19250_mgr_box($mgr,pp_csrf(),'retseptid') ?><?php endif; ?>
   <?php elseif(!empty($_GET['sein'])): ?><?= pp203000_wall($rcId,$rc) // v20.30 (17) ?>
