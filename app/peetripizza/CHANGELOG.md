@@ -1,10 +1,10 @@
 # Changelog
 
-## 20.99.5 — 2026-12-27 (Robinsoni OS: pizza boxes, supplier Kulukaubandus)
-Owner 27.12 «Добавим еще kulukaubandus. Доставляют коробки, будем считать коробки». Only Robinsoni OS; nothing is ordered or sent, the kitchen is not changed.
-1. Tainas → «Karbid»: the owner picks the sizes (suggestions: the pizza boxes of kulukaubandus.ee), a pizzeria writes down deliveries in packs and now and then counts the shelf. OS shows about how many are left, how many a day are used and for how many days they last.
-2. Used boxes come from two counts, not from sold pizzas: the app does not see all that is sold. Until the second count the page says so instead of guessing.
-3. A Juhataja writes for own pizzerias, sizes are changed only by the owner. A wrong entry can be deleted.
+## 20.99.7 — 2026-12-27 (Robinsoni OS: pizza boxes by orders, supplier Kulukaubandus)
+Owner 27.12 «Добавим еще kulukaubandus. Доставляют коробки, будем считать коробки», then «коробки считать по заказам, вводить ничего не буду». Nothing is typed in, ordered or sent; the kitchen screen is not changed.
+1. Tainas → «Karbid»: small, large and family boxes used in a period, in all and by pizzeria. One box for a pizza, none for orders eaten in the pizzeria, none for kebab rolls and pasta.
+2. What is left on the shelf is not shown: without deliveries it cannot be known. The page says that OS does not see all sales. Pizzas without a plain size (gluten-free, whole grain) are named apart.
+3. The day totals (`analytics-days-<id>.json`) get `b` with four numbers; sizes are read since 20.30, earlier days are not made up.
 4. Kulukaubandus is added to Tarnijad once, with its logo, phone, e-mail and website; a deleted one does not come back.
 
 ## 20.99.3 — админка, пакет 30: одна страница вместо двух, больше вкладок на компьютере

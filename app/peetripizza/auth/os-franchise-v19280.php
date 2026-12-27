@@ -356,7 +356,7 @@ function pp19280_card(string $sec,string $id,array $r,array $c): string {
     foreach($S['fields'] as [$k,$t,$label])if($t==='pdf'&&($r[$k]??'')!=='')$o.='<p><a class="rc251-btn" href="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=pdf&amp;h='.$e($r[$k]).'" target="_blank" rel="noopener">'.$e($label).' ↗</a></p>';
     if($sec==='partnerid'){$of=pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$c['ids'],$today);$of=array_filter($of,static fn($x)=>$x['partner']===$id);
         if($of){$o.='<h3>Kehtivad pakkumised</h3><ul class="fr280-mini">';foreach($of as $oid=>$x)$o.='<li><a href="?v=fr&amp;s=pakkumised&amp;id='.$e($oid).'">'.$e($x['title']).'</a> <small>kuni '.$e(pp19280_date($x['until'])).'</small></li>';$o.='</ul>';}}
-    if($sec==='partnerid'&&preg_match('/kulukaubandus/iu',$title))$o.='<p><a class="rc251-btn" href="?v=karbid">Karbid</a></p>'; // v20.99.5
+    if($sec==='partnerid'&&preg_match('/kulukaubandus/iu',$title))$o.='<p><a class="rc251-btn" href="?v=karbid">Karbid</a></p>'; // v20.99.7
     $o.='</article>';
     if($sec==='koolitus')$o.=pp19280_done_box($id,$c);
     return $o;

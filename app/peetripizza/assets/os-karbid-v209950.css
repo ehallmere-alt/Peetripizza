@@ -1,50 +1,14 @@
-/* Peetri Pizza v20.99.5 — Robinsoni OS, Tainas → Karbid (auth/os-karbid-v209950.php) */
-html body.os93 .kr99 ul{list-style:none;margin:0;padding:0}
-html body.os93 .kr99 .lead99{margin:6px 0 12px;font-size:16px;line-height:1.45;color:#13241b}
-html body.os93 .kr99 form.ad99,html body.os93 .kr99 form.ty99{display:grid;gap:14px;max-width:640px;margin-top:8px}
-html body.os93 .kr99 form>.primary{justify-self:start;min-height:48px;padding:0 26px}
-html body.os93 .kr99 .tp99{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
-html body.os93 .kr99 .tp99 label,html body.os93 .kr99 .q99 label,html body.os93 .kr99 .tr99 label{display:grid;gap:5px;min-width:0;color:#56655c;font-size:14px;font-weight:600}
-html body.os93 .kr99 :is(select,input[type=date],input[type=text]){width:100%;min-width:0;min-height:48px;padding:0 12px;box-sizing:border-box;border:1px solid #c5d3ca;border-radius:12px;background:#fff;color:#13241b;font-family:inherit;font-size:16px;font-weight:600}
-html body.os93 .kr99 :is(select,input,summary,button):focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
-html body.os93 .kr99 .md99{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;border:0}
-html body.os93 .kr99 .md99 label,html body.os93 .kr99 .si99 label{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;box-sizing:border-box;border:1px solid #c5d3ca;border-radius:14px;background:#fff;cursor:pointer}
-html body.os93 .kr99 :is(.md99,.si99) label:has(input:checked){border-color:#17643f;background:#e8f2ec;box-shadow:inset 0 0 0 1px #17643f}
-html body.os93 .kr99 :is(.md99,.si99) input{width:22px;height:22px;margin:0;flex:none;accent-color:#17643f}
-html body.os93 .kr99 :is(.md99,.si99,.q99) :is(b,small){display:block;line-height:1.3}
-html body.os93 .kr99 :is(.md99,.si99,.q99) b{color:#13241b;font-size:16px}
-html body.os93 .kr99 :is(.md99,.si99,.q99) small{color:#56655c;font-size:14px;font-weight:500}
-html body.os93 .kr99 .si99{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-html body.os93 .kr99 .q99 li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;padding:10px 0;border-top:1px solid #e4ebe6}
-html body.os93 .kr99 .q99 li>span{align-self:center}
-html body.os93 .kr99 .tr99 li{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;margin-bottom:10px}
-html body.os93 .kr99 article{padding:14px 0;border-top:1px solid #e4ebe6}
-html body.os93 .kr99 header+article{border-top:0;padding-top:4px}
-html body.os93 .kr99 article h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:17px;line-height:1.3;color:#13241b}
-html body.os93 .kr99 .z99 li{display:grid;grid-template-columns:130px minmax(0,190px) minmax(0,1fr);gap:2px 16px;align-items:baseline;padding:7px 0}
-html body.os93 .kr99 .z99 .s99{color:#3e4c44;font-size:15.5px;overflow-wrap:anywhere}
-html body.os93 .kr99 .z99 b{color:#13241b;font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums}
-html body.os93 .kr99 .z99 em{justify-self:start;padding:3px 10px;border-radius:9px;background:#e8f2ec;color:#17643f;font-size:14px;font-style:normal;font-weight:700}
-html body.os93 .kr99 .z99 .low em{background:#fdf0d8;color:#7a4a00}
-html body.os93 .kr99 .z99 small{grid-column:2/-1;color:#56655c;font-size:14px;line-height:1.4}
-html body.os93 .kr99 summary{display:flex;align-items:center;min-height:46px;color:#17643f;font-size:15px;font-weight:650;cursor:pointer}
-html body.os93 .kr99 .h99 li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:8px 0;border-top:1px solid #eef3ef;font-size:15px;line-height:1.4}
-html body.os93 .kr99 .h99 form{display:flex;align-items:center;gap:12px;margin:0}
-html body.os93 .kr99 .h99 label{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#56655c;font-size:14px}
-html body.os93 .kr99 .h99 input{width:20px;height:20px;margin:0;accent-color:#17643f}
-html body.os93 .kr99 h3 img{margin:0}
-html body.os93 details.kr99:not([open]){padding-top:6px;padding-bottom:6px}
-@media(min-width:1000px){
- html body.os93 .gr99{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
- html body.os93 .gr99>.panel{grid-column:2;grid-row:1;margin:0}
- html body.os93 .gr99>.ls99{grid-column:1}
- html body.os93 .gr99 .z99 li{grid-template-columns:110px minmax(0,150px) minmax(0,1fr)}
- html body.os93 .gr99+.panel{margin-top:18px}
-}
-@media(max-width:620px){
- html body.os93 .kr99 .tp99{grid-template-columns:minmax(0,1fr)}
- html body.os93 .kr99 .si99{grid-template-columns:minmax(0,1fr)}
- html body.os93 .kr99 .z99 li{grid-template-columns:minmax(0,1fr) auto}
- html body.os93 .kr99 .z99 em{grid-column:1/-1}
- html body.os93 .kr99 .z99 small{grid-column:1/-1}
-}
+/* Peetri Pizza v20.99.7 — Robinsoni OS, Tainas → Karbid (auth/os-karbid-v209950.php) */
+html body.os93 .kt99{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px}
+html body.os93 .kt99 div{padding:12px 14px;border-radius:14px;background:#f3f7f4}
+html body.os93 .kt99 dt{margin:0;color:#56655c;font-size:14px}
+html body.os93 .kt99 dd{margin:2px 0 0;color:#13241b;font-size:26px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+html body.os93 .kt99 .all{background:#e8f2ec}
+html body.os93 .tk99{width:100%;border-collapse:collapse;font-size:16px}
+html body.os93 .tk99 :is(th,td){padding:11px 8px;border-bottom:1px solid #e4ebe6;text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
+html body.os93 .tk99 th:first-child{padding-left:0;text-align:left}
+html body.os93 .kr99 .tk99 tbody th{padding-left:0;color:#13241b;font-size:16px;font-weight:650;overflow-wrap:anywhere}
+html body.os93 .kr99 .tk99 tbody th img{margin-left:0;margin-right:10px;vertical-align:middle}
+html body.os93 .tk99 thead th{color:#56655c;font-size:14px;font-weight:600}
+html body.os93 .tk99 td:last-child,html body.os93 .tk99 th:last-child{padding-right:0}
+html body.os93 .pmini60+.kr99{margin-top:14px}

@@ -81,6 +81,7 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
  $fresh=[];
  // v18.81: orders cancelled on the site or refused by the kitchen are not sales (they were synced while still new).
  $pp1881_x=[];try{require_once dirname(__DIR__).'/auth/owner-v1881.php';$pp1881_x=pp1881_cancelled_ids($id);}catch(Throwable $e){$pp1881_x=[];}
+ $pp209950=false;try{require_once __DIR__.'/os-karbid-v209950.php';$pp209950=true;}catch(Throwable $e){} // the kitchen goes on without it
  foreach($orders as $pp1881_oid=>$r){
   if(!is_array($r)||isset($pp1881_x[$pp1881_oid]))continue;$start=(int)($r['c']??$r['a']??0);if($start<=0)continue;
   $d=$dayOf($start);$x=$fresh[$d]??['n'=>0,'m'=>0,'mn'=>0,'p'=>0,'late'=>0,'dl'=>0,'ps'=>0,'pn'=>0,'ts'=>0,'tn'=>0,'h'=>array_fill(0,24,0),'hm'=>array_fill(0,24,0),'s'=>['k'=>0,'d'=>0,'h'=>0],'z'=>[]];
@@ -92,6 +93,7 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
   foreach((array)($r['z']??[]) as $nm=>$q)$x['z'][$nm]=($x['z'][$nm]??0)+(int)$q;
   foreach((array)($r['x']??[]) as $nm=>$q){$x['x'][$nm]=($x['x'][$nm]??0)+(int)$q;} // v19.32
   foreach((array)($r['y']??[]) as $nm=>$q){$x['y'][$nm]=($x['y'][$nm]??0)+(int)$q;} // v20.30
+  if($pp209950&&($bx=pp209950_order($r)))foreach($bx as $k=>$q)$x['b'][$k]=($x['b'][$k]??0)+$q; // v20.99.7: pizza boxes
   if(isset($r['a'],$r['f'])&&$r['f']>=$r['a']&&$r['f']-$r['a']<4*3600000){$x['ps']+=($r['f']-$r['a'])/60000;$x['pn']++;}
   if(isset($r['c'],$r['f'])&&$r['f']>$r['c']&&$r['f']-$r['c']<4*3600000){$x['ts']+=($r['f']-$r['c'])/60000;$x['tn']++;}
   if(isset($r['d'],$r['f'])){$x['dl']++;if($r['f']>$r['d']+60000)$x['late']++;}

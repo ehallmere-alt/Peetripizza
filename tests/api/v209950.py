@@ -1,4 +1,4 @@
-# 20.99.5: pizza boxes in OS, supplier Kulukaubandus. Run after tests/api/setup.sh.
+# 20.99.7: pizza boxes in OS by orders, supplier Kulukaubandus. Run after tests/api/setup.sh.
 import html,urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__));WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -29,50 +29,37 @@ main=lambda h:h[h.index('<main'):h.index('</main>')]
 txt=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',h)))
 bal=lambda h:all(h.count('<'+t)==h.count('</'+t+'>') for t in('section','details','ul','div','article','form','label'))
 from datetime import date,timedelta
-TZ='new DateTimeZone("Europe/Tallinn")';F=PD+'/os-karbid-v209950.json';FR=PD+'/frantsiis-v19280.json'
+import time
+F=PD+'/os-karbid-v209950.json';FR=PD+'/frantsiis-v19280.json'
 def run(code,*a):
-    r=subprocess.run(['php','-d','display_errors=1','-r','declare(strict_types=1);chdir($argv[1]);foreach(["bootstrap","owner-v1861","owner-more-v1881","os-kampaania-v19950","os-karbid-v209950"] as $f)require_once "auth/$f.php";'+code,'--',WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
-def st(rows,today='2026-12-27'):
-    r=run('echo json_encode(pp209950_state(json_decode($argv[2],true),"a",$argv[3]));',json.dumps([{'d':d,'k':k,'q':{'a':n}} for d,k,n in rows]),today)
-    try:return json.loads(r)
-    except ValueError:return {'err':r}
-s=st([('2026-12-07','count',300),('2026-12-10','in',500),('2026-12-17','count',400)])
-check('used = before + delivered - now; the rest by that pace',s.get('day')==40 and s.get('now')==0 and s.get('left')==0,s)
-s=st([('2026-12-07','count',300),('2026-12-10','in',500),('2026-12-17','count',400),('2026-12-20','in',500)])
-check('a delivery after the count is added',s.get('now')==500 and s.get('left')==12,s)
-s=st([('2026-12-20','count',300),('2026-12-21','in',100)]);check('one count: nothing is guessed',s.get('day') is None and s.get('now') is None and s.get('left') is None and s.get('in')==100,s)
-s=st([('2026-12-10','count',100),('2026-12-20','count',300)]);check('more than there can be: said, no pace',s.get('bad') is True and s.get('day') is None,s)
-s=st([('2026-12-20','in',100)]);check('only a delivery is not a stock',s.get('c') is None and s.get('now') is None,s)
-s=st([('2026-12-24','count',100),('2026-12-27','count',100)]);check('nothing used: no days, no division by zero',s.get('day')==0 and s.get('now')==100 and s.get('left') is None,s)
+    r=subprocess.run(['php','-d','display_errors=1','-r','declare(strict_types=1);chdir($argv[1]);require_once "auth/bootstrap.php";require_once "auth/owner-v1861.php";require_once "auth/os-feed-v1901.php";require_once "auth/analytics-store-v1901.php";'+code,'--',WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
+def box(o):return json.loads(run('$o=json_decode($argv[2],true);require_once "auth/os-karbid-v209950.php";echo json_encode(pp209950_order(pp1901_facts($o)));',json.dumps(o)))
+L='Margherita (large) — Põhi: thin';S='Margherita (small) — Põhi: thick'
+check('a box for every pizza by its size',box({'items':[[L,2],[S,3],['Hawaii (family) — Põhi: thick',1],['Pepsi 0,5 l',4]],'serving':'delivery'})=={'v':3,'s':2,'p':1,'o':0})
+check('eaten in the pizzeria: no box',box({'items':[[L,2]],'dineIn':True}) is None)
+check('kebab roll and pasta: no pizza box',box({'items':[['Kebabirull kanaga (large)',2],['Pasta Carbonara (small)',1]]}) is None)
+r=box({'items':[['Hawaii (large) — Põhi: gluten free',1],[L,1],['Kebabirull (small)',1]]});check('size not known is counted apart',r=={'v':0,'s':1,'p':0,'o':1},r)
+check('only drinks: no box',box({'items':[['Pepsi 0,5 l',4]]}) is None)
 
+# through the real store, the way the tablet and the OS reader write
+for f in glob.glob(PD+'/analytics*'):os.remove(f)
 for f in(F,FR):os.path.exists(f) and os.remove(f)
-o=login('omanik-test-123');T=date.fromisoformat(run('echo (new DateTimeImmutable("now",'+TZ+'))->format("Y-m-d");'));D=lambda n:(T-timedelta(days=n)).isoformat()
-tok=lambda j:csrf(req(j,'os/?v=karbid')[1])
-def post(j,d):
-    c,_=req(j,'os/',{'csrf':tok(j),'action':'kr99',**d});h=req(j,'os/?v=karbid')[1];return c,h
-c,h=req(o,'os/?v=karbid');m=main(h)
-check('first: the owner picks the sizes, nothing is chosen for them',c==200 and not bad(h) and bal(m) and '33 × 33 cm' in m and 'checked' not in m and 'Lugesin' not in m,txt(m))
-c,h=post(o,{'what':'types','s[]':['1'],'n[uus0]':'Logoga <b>karp','k[uus0]':'75'})
-J=json.load(open(F));K=list(J['t']);check('sizes saved: a pack of the shop and an own one',[(x['n'],x['k']) for x in J['t'].values()]==[('33 × 33 cm',50),('Logoga b karp',75)],J)
-A,B=K
-c,h=post(o,{'what':'types','n[uus0]':'Karp','k[uus0]':'0'});check('a size without a pack is refused',len(json.load(open(F))['t'])==2)
-add=lambda j,**k:post(j,{'what':'add','id':'47','k':'in','d':D(0),**k})
-c,h=add(o,**{'d':D(20),'k':'count','p[%s]'%A:'6'});c,h=add(o,**{'d':D(15),'p[%s]'%A:'10','l[%s]'%A:'20'});c,h=add(o,**{'d':D(10),'k':'count','p[%s]'%A:'8','l[%s]'%A:'20'})
-q=[r['q'] for r in json.load(open(F))['m']['47']];check('packs and single boxes become boxes',q==[{A:300},{A:520},{A:420}],q)
-c,h=req(o,'os/?v=karbid&id=47');m=main(h);t=txt(m)
-check('the page: about 20 left, 40 a day, tells to look',not bad(h) and bal(m) and 'umbes 20 tk' in t and 'kulub 40 päevas' in t and 'jätkub tänaseks' in t and 'class="low"' in m and 'value="47" selected' in m,t)
-n0=len(json.load(open(F))['m']['47'])
-for d in({'d':D(-1),'p[%s]'%A:'1'},{'d':D(200),'p[%s]'%A:'1'},{'d':'2026-02-31','p[%s]'%A:'1'},{'p[%s]'%A:'-5'},{'p[%s]'%A:'abc'},{'p[%s]'%A:'0'},{},{'p[zz]':'5'},{'id':'999','p[%s]'%A:'1'},{'d[]':'x'},{'p[%s][]'%A:'1'}):c,h=add(o,**d)
-J=json.load(open(F));check('bad day, amount or pizzeria writes nothing',len(J['m']['47'])==n0 and list(J['m'])==['47'] and not bad(h),J['m'])
-add(o,**{'p[%s]'%B:'2'});add(o,**{'p[%s]'%B:'2'});check('the button pressed twice is one delivery',len(json.load(open(F))['m']['47'])==n0+1)
-i=json.load(open(F))['m']['47'][-1]['i'];post(o,{'what':'del','id':'47','i':i});a=len(json.load(open(F))['m']['47']);post(o,{'what':'del','id':'47','i':i,'sure':'1'})
-check('a wrong entry goes only with the tick',a==n0+1 and len(json.load(open(F))['m']['47'])==n0)
-c,_=req(o,'os/',{'csrf':'x','action':'kr99','what':'add','id':'47','k':'in','d':D(0),'p[%s]'%A:'1'});check('no csrf, no entry',len(json.load(open(F))['m']['47'])==n0)
-# a Juhataja: own pizzeria only, no sizes
+now=int(time.time()*1000)-60000
+def push(pid,orders):
+    return run('$n=[];foreach(json_decode($argv[3],true) as $i=>$o)$n[]=["id"=>"live-".substr(hash("sha256",$argv[2].$i),0,24),"number"=>"T".$i,"created"=>(int)$argv[4]]+pp1901_facts($o);pp1901_analytics_apply((int)$argv[2],$n);echo "ok";',str(pid),json.dumps(orders),str(now))
+A1=[{'items':[[L,2],[S,1]],'amount':30},{'items':[[S,4]],'amount':20,'serving':'delivery'},{'items':[[L,5]],'amount':50,'dineIn':True},{'items':[['Hawaii (large) — Põhi: gluten free',1]],'amount':9}]
+check('orders are stored',push(47,A1)=='ok' and push(47,A1)=='ok' and push(65,[{'items':[[L,1]],'amount':10}])=='ok')
+d=json.load(open(PD+'/analytics-days-47.json'))['days'];b=list(d.values())[0].get('b');check('the day has its boxes, a second sync adds nothing',b=={'v':5,'s':2,'p':0,'o':1},d)
+d['2026-01-02']={'n':1,'p':9,'b':{'o':9}};d['2026-01-03']={'n':1,'p':9} # before sizes were read
+t=json.loads(run('require_once "auth/os-karbid-v209950.php";$d=json_decode($argv[2],true);echo json_encode([pp209950_sum($d,"2026-01-01","2099-01-01"),pp209950_since([47],[47=>["days"=>$d]])]);',json.dumps(d)))
+check('days before sizes were read are not made up',t[0]==b and t[1]>'2026-01-03',t)
+o=login('omanik-test-123');c,h=req(o,'os/?v=karbid');m=main(h);t=txt(m)
+check('the page: totals and pizzerias, nothing to type in',c==200 and not bad(h) and bal(m) and 'Kokku 8' in t and 'Väike karp 5' in t and 'Suur karp 3' in t and 'Pere karp' not in t and re.search(r'Kolde Selver 5 2 7',t) and re.search(r'Kose 0 1 1',t) and 'method="post"' not in m,t)
+check('honest: not all sales, one pizza without a size, nothing about stock','OS ei näe kogu müüki' in t and 'Lisaks 1 pitsa,' in t and 'alles' not in t and 'cm' not in t,t)
+c,h=req(o,'os/?v=karbid&p=eelmine');check('a period without boxes says so','pole ühtegi pitsat' in main(h) and not bad(h))
+for q in('p=20261201-20261224','p[]=1','a=2026-12-01&b=x','p=koik'):c,h=req(o,'os/?v=karbid&'+q);check('address '+q,c==200 and not bad(h))
 subprocess.run(['php','-r','chdir($argv[1]);require "auth/bootstrap.php";foreach(["owner-v1861","os-v1894"] as $f)require_once "auth/$f.php";pp1894_managers_save(["ab12cd34ab12"=>["name"=>"Test","hash"=>password_hash("juhataja-65-pw",PASSWORD_DEFAULT),"ids"=>[65],"at"=>time()]]);','--',WEB],check=True)
-g=login('juhataja-65-pw');c,h=req(g,'os/?v=karbid');m=main(h);check('Juhataja sees own pizzeria, no sizes form',c==200 and not bad(h) and 'Kose' in m and 'Kolde' not in m and 'suurused99' not in m,txt(m)[:300])
-add(g,**{'p[%s]'%A:'1'});add(g,**{'id':'65','p[%s]'%A:'3'});post(g,{'what':'types','n[uus0]':'X','k[uus0]':'5'});J=json.load(open(F))
-check('Juhataja writes for own pizzeria only',len(J['m']['47'])==n0 and J['m']['65'][0]['q']=={A:150} and len(J['t'])==2,J)
+g=login('juhataja-65-pw');c,h=req(g,'os/?v=karbid');t=txt(main(h));check('Juhataja sees own pizzeria only',c==200 and not bad(h) and 'Kokku 1' in t and 'Kolde' not in t,t)
 # the supplier
 c,h=req(o,'os/?v=fr&s=partnerid');check('no suppliers yet: the first step stays',not os.path.exists(FR) and 'Lisa need kolm' in h)
 req(o,'os/',{'csrf':csrf(h),'action':'fr-seed'});c,h=req(o,'os/?v=fr&s=partnerid');m=main(h)
