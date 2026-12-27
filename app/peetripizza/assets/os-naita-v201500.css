@@ -51,6 +51,17 @@ html.on-sl15{overflow:hidden}
  .os93 .sl15 .es480-contact p{gap:3vw}
  .os93 .sl15 .es480-contact a{font-size:clamp(24px,2.2vw,44px)}
 }
+/* v21.0.11: on a projector and a TV the signs grow with the letters, plain text fills the slide */
+@media (min-width:901px){
+ html body.os93 .sl15.sl15 :is(.es480-offer,.es480-steps) i{flex:0 0 auto;width:clamp(42px,min(3.4vw,6.4vh),120px);height:clamp(42px,min(3.4vw,6.4vh),120px);border-radius:28%}
+ html body.os93 .sl15.sl15 :is(.es480-offer,.es480-steps) i .s94{width:56%;height:56%}
+ html body.os93 .sl15.sl15 :is(.es480-offer,.es480-steps) li{gap:1.2vw}
+ html body.os93 .sl15.sl15 .es480-steps i em{top:-14%;left:-14%;width:46%;height:46%;font-size:clamp(12px,1vw,34px)}
+ html body.os93 .sl15.sl15 .es480-offer b{font-size:clamp(18px,min(1.8vw,3.2vh),64px)}
+ html body.os93 .sl15.sl15 .es480-steps b{font-size:clamp(19px,min(2vw,3.6vh),72px)}
+ html body.os93 .sl15.sl15 :is(.es480-offer,.es480-steps) small{font-size:clamp(15px,min(1.35vw,2.4vh),48px)}
+ html body.os93 .sl15.sl15 .s15:not(.dark15) .es480-sec:not(.es480-value)>p{max-width:none;font-size:clamp(20px,min(2.1vw,3.8vh),76px);line-height:1.5}
+}
 /* 2 phone */
 @media (max-width:600px){
  html body.os93.org67 .es480-bar{flex-wrap:wrap}

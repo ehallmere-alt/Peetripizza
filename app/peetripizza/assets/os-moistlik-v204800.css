@@ -73,3 +73,16 @@ html body.os93.pr48on main :is(.panel,.tablewrap,.tbl71){overflow:visible!import
 html body.os93.pr48on main :is(tr,li,.tb48,.kb48){break-inside:avoid}
 html body.os93.pr48on main :is(h2,h3){break-after:avoid}
 html body.os93.pr48on,html body.os93.pr48on *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* v21.0.11: working lists on Ctrl+P: a title instead of the pale app bar, no menu, nothing lying over the rows */
+@media print{
+ html body.os93:has(.qt48){background:#fff!important}
+ html body.os93.os93:has(.qt48) :is(.band,.sub67,.msg,.save32,.bk99,.bk98,.nx30,.noprint,#pp1861-tip),html body.os93.os93:has(.qt48) main :is(nav,button){display:none!important}
+ html body.os93:has(.qt48) main.in{page:leht48;max-width:none!important;margin:0!important;padding:0!important}
+ html body.os93:has(.qt48) main .panel{box-shadow:none!important;overflow:visible!important}
+ html body.os93:has(.qt48) main :is(tr,li,label,summary){break-inside:avoid}
+ html body.os93 .qt48{display:flex!important;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 12px;padding:0 0 6px;border-bottom:2px solid #13261c}
+ html body.os93 .qt48 b{font-size:24px}
+}
+/* v21.0.11: a closed line says nothing on paper, and the owner's own reminders are not for others */
+html body.os93.pr48on.pr48on.pr48on:is(.v-punktid,.v-koht) main :is(#meelespea,details.panel:not([open])){display:none!important}
+html body.os93.pr48on .mp43{display:block;width:auto!important;max-width:100%;max-height:430px;margin:0 auto}
