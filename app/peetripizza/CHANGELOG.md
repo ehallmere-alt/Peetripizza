@@ -6,6 +6,15 @@ Owner 27.12 «А тут как менять содержимое и текст?�
 2. A touch on a small pizza changes it; «Oma foto» puts a photo from the folder Fotod, or a new one, on both covers instead of the pizzas.
 3. The changes are kept in this browser for every pizzeria; «Taasta algne» takes them off.
 
+## 20.92.0 — 2026-12-27 (Taigna tellimine: how much dough is coming)
+Owner 27.12 with a photo of the Kolde tablet: «Надо чтобы было видно сколько должно прийти теста, чтоб другая смена знала», «Заказали и на след день везут».
+- On top of the page: «Homme tuleb tainas» after ordering, «Täna tuleb tainas» the day after, with every product, tubs and balls. From the real orders at Peetri Pizza, not from rows saved only here.
+- No order seen: the page says so and until what time the site was read yesterday (`seen` in `dough-site-<id>.json`, 7 days). It never says «nothing comes»: owner 27.12 «Вчера заказывали 15 ванн», and that Saturday order was not in our history.
+- Fixed: an empty answer of the site later the same day wiped the order already kept in `dough-site-days-<id>.json`.
+- «Kodulehel tellitud täna» is hidden when the new card says the same and on days without ordering.
+- Köögi juhend: one sentence in three languages.
+- New (files are named v208800): `auth/dough-tuleb-v208800.php`, `assets/dough-tuleb-v208800.css/.js`, field `coming` in `api/dough.php`. Tests: `tests/api/v208800.py`, browser test v20.88.0.
+
 ## 20.91.0 — 2026-12-27 (Robinsoni OS, pack 28: icons and pictures on the pages of a pizzeria and Frantsiis)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Pitseeriad, an opened pizzeria: icons by Ooteaeg, Köök, Tahvel, OS loeb ise, Seaded and on the buttons.
