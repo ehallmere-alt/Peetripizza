@@ -43,7 +43,7 @@ function pp202100_holiday_html(array $ids,DateTimeImmutable $now,string $csrf): 
     $h=pp202100_holiday($now);$K=pp202100_kitchens($ids);if(!$h||!$K)return '';
     $t=pp202100_holiday_text($h);$tasks=pp1881m_tasks();$left=array_filter($K,static fn($id)=>pp201300_task_state($t,$id,$tasks)==='');
     return '<div class="ph21"><p>'.pp202100_e($t).'</p>'.($left
-        ?'<form method="post"><input type="hidden" name="csrf" value="'.pp202100_e($csrf).'"><input type="hidden" name="action" value="holiday-remind"><button type="submit">Meenuta köökidele ('.count($left).')</button></form>'
+        ?($csrf===''?'':'<form method="post"><input type="hidden" name="csrf" value="'.pp202100_e($csrf).'"><input type="hidden" name="action" value="holiday-remind"><button type="submit">Meenuta köökidele ('.count($left).')</button></form>') // v21.0.2: a manager only reads
         :'<span class="wt13">Meenutus on köögis</span>').'</div>';
 }
 /** POST: the text and the kitchens are chosen here, the browser sends nothing but the tap. */

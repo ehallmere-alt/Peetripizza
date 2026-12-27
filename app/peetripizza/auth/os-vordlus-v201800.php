@@ -50,6 +50,7 @@ function pp201800_dough_html(array $ids,DateTimeImmutable $now,string $csrf): st
     $m=pp201800_dough_missing($ids,$now);if(!$m)return '';
     $tasks=pp1881m_tasks();$left=array_filter($m,static fn($id)=>!pp202500_reminded($id,$now,$tasks));
     if(!$left)return '<p class="rm18"><span class="wt13">Meenutus on köögis</span></p>';
+    if($csrf==='')return ''; // v21.0.2: a manager only reads, the server would refuse the tap
     return '<form method="post" class="rm18"><input type="hidden" name="csrf" value="'.pp201800_e($csrf).'"><input type="hidden" name="action" value="dough-remind"><button type="submit">Meenuta köögile'.(count($left)>1?' ('.count($left).')':'').'</button></form>';
 }
 /** POST: the server itself decides who has not ordered. Returns the ok code. */
