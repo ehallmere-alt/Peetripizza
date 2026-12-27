@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.94.0 — 2026-12-27 (Robinsoni OS, pack 29: icons with a meaning)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
+1. Esitlus partnerile: every benefit and every step has its own icon instead of ten equal ticks, also on the slides and on paper. The icon follows the words of the line. The menu strip shows eight different pizzas of both brands (it was the first eight of the ABC, four of them cheese pizzas). On paper there is no menu of the OS and the contact is not cut in two.
+2. Kalender: the kind of an event is an icon (campaign, post, holiday, new pizza, contract, handover) in the list, in the weeks and in the legend.
+3. Aruanne, «Miks käive muutus»: icon of the reason, logo of the pizzeria.
+4. Tarnijad: logos of Nõo, Pepsi and Balbiino on «Lisa need kolm», one empty text instead of two, icons in the example.
+5. Bränd on the phone: logos as tiles, two in a row.
+6. Tervis: icon of the tablet, the printer and the website in the card of a pizzeria.
+
 ## 20.93.0 — 2026-12-27 (Robinsoni OS, Reklaam → Profiil: own words, pizzas and photo)
 Owner 27.12 «А тут как менять содержимое и текст?». Only Robinsoni OS; nothing is published or sent to the sites, the kitchen is not changed.
 1. Pictures for Facebook and Google: the big and the small text and the headline of the opening hours can be written over, the pictures change at once.
