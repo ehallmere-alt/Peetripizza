@@ -51,6 +51,7 @@ o={};c,html,_=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login'
 c,html,_=req(o,'os/?v=tervis')
 check('Tervis opens',c==200 and 'Fatal' not in html and 'Warning' not in html and 'Notice' not in html and 'class="tv44sum"' in html,html[:600])
 check('own stylesheet','os-health-v19440.css?v=19.44.0' in html)
+html=re.sub(r'<svg class="s9[14]".*?</svg>','',html) # v20.91, v20.94: icons before the names
 check('summary: 2 in work, 1 needs a look','<b>2</b> pitseeriat töös' in html and '1 vajab pilku' in html,re.findall(r'tv44sum.*?</section>',html,re.S))
 ki=html.find('id="t65"');ko=html.find('id="t47"');ke=html.find('id="t50"')
 check('(1) problems first, not started folded at the bottom',0<ki<ko<ke and html.find('id="tv44idle"')<ke,(ki,ko,ke))
@@ -64,7 +65,6 @@ check('(2) Kolde site: 2 sent today (switch-off line not counted)','<b>Koduleht<
 check('(3) Kolde Wolt: 1 courier today',re.search(r'<b>Wolt</b><span>1 kullerit täna · viimane \d\d:\d\d</span>',kolde),kolde)
 check('(6) Kolde kitchen errors in 24 h = 3 (old line not counted)','Köögi tahvli vead (24 h): 3' in kolde,kolde)
 check('(4) Proovitšekk only where the tablet and printer work','value="test">Proovitšekk' in kolde and 'Proovitšekk' not in kose)
-html=re.sub(r'<svg class="s91".*?</svg>','',html) # v20.91: icons before the names
 check('(3) Bolt one grey line','<li class="off"><i aria-hidden="true"></i><b>Bolt</b>' in html)
 check('(5) server block for the owner','<b>Server</b><span>Vaba ruumi ' in html and '<b>Programmi failid</b>' in html and '<b>Andmed</b><span>Korras</span>' in html,re.findall(r'tv44more.*?</section>',html,re.S))
 # the test copy has peetripizza.ee replaced by the mock in api/ and auth/ (setup.sh), so only those may differ

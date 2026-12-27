@@ -78,14 +78,14 @@ function pp201000_why_data(array $c,int $n): ?array {
 }
 function pp201000_why(array $c,string $pk): string {
     $n=['7'=>7,'30'=>28][$pk]??0;if(!$n)return '';$w=pp201000_why_data($c,$n);if(!$w)return '';
-    $e='pp201000_e';$d=$w['x']-$w['y'];$up=$d>=0;$R=[];
-    $row=static function(string $k,string $t,float $v)use(&$R):void{if(abs($v)>=50)$R[]='<li class="'.($v>0?'up':'down').'"><span>'.$k.'</span><em>'.$t.'</em><b>'.pp201000_d($v).'</b></li>';};
-    $row('Tellimuste arv',$w['n']>0?'telliti rohkem kordi':'telliti vähem kordi',$w['n']);
-    $row('Ühe tellimuse summa',$w['s']>0?'osteti korraga rohkem':'osteti korraga vähem',$w['s']);
+    $e='pp201000_e';$chip=static fn(int $id):string=>isset($c['chip'])?(string)($c['chip'])($id):'';$d=$w['x']-$w['y'];$up=$d>=0;$R=[];
+    $row=static function(string $i,string $k,string $t,float $v)use(&$R):void{if(abs($v)>=50)$R[]='<li class="'.($v>0?'up':'down').'"><i aria-hidden="true">'.$i.'</i><span>'.$k.'</span><em>'.$t.'</em><b>'.pp201000_d($v).'</b></li>';};
+    $row(pp209400_ico('tellimus'),'Tellimuste arv',$w['n']>0?'telliti rohkem kordi':'telliti vähem kordi',$w['n']);
+    $row(pp209400_ico('raha'),'Ühe tellimuse summa',$w['s']>0?'osteti korraga rohkem':'osteti korraga vähem',$w['s']);
     $P=$w['P'];if(count($P)>1){asort($P);$lo=array_key_first($P);$hi=array_key_last($P);
-        if($P[$lo]<0)$row('Langes enim',$e(($c['nameOf'])($lo)),$P[$lo]);if($P[$hi]>0)$row('Kasvas enim',$e(($c['nameOf'])($hi)),$P[$hi]);}
+        if($P[$lo]<0)$row($chip($lo),'Langes enim',$e(($c['nameOf'])($lo)),$P[$lo]);if($P[$hi]>0)$row($chip($hi),'Kasvas enim',$e(($c['nameOf'])($hi)),$P[$hi]);}
     $D=$w['D'];asort($D);$k=$up?array_key_last($D):array_key_first($D);
-    if($k!==null&&($D[$k]>0)===$up)$row($up?'Parim muutus':'Suurim langus',$e($n===7?pp201000_day(new DateTimeImmutable($k.' 12:00',$c['now']->getTimezone())):((int)$k===5?'reedeti':PP1861_WD_LONG[(int)$k].'iti')),$D[$k]);
+    if($k!==null&&($D[$k]>0)===$up)$row(pp209400_ico('paev'),$up?'Parim muutus':'Suurim langus',$e($n===7?pp201000_day(new DateTimeImmutable($k.' 12:00',$c['now']->getTimezone())):((int)$k===5?'reedeti':PP1861_WD_LONG[(int)$k].'iti')),$D[$k]);
     if(!$R)return '';
     return '<section class="panel wide wy10" id="miks10"><header><h2>'.pp1895_ico('chart').'Miks käive muutus</h2><b class="'.($up?'up':'down').'">'.pp201000_d($d).'</b></header><ul>'.implode('',$R).'</ul>'
         .'<p class="nt10">'.$n.' täispäeva enne tänast, võrreldes '.$n.' päevaga enne seda.'.($w['skip']?' Välja jäi '.$w['skip'].' '.($w['skip']===1?'pitseeria':'pitseeriat').', kus andmeid pole mõlema aja kohta.':'').'</p></section>';

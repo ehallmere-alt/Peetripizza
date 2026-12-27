@@ -85,8 +85,8 @@ function pp19480_numbers(array $ids): array {
 function pp19480_photos(int $max=8): array {
     if(!function_exists('pp19251_all')||!function_exists('pp19450_own'))return [];
     $all=pp19251_all();$out=[];
-    foreach(['peetri','pappa'] as $b)foreach(pp19251_for_brands($all,[$b]) as $id=>$r)if(pp19450_own($r)&&!isset($out[$id]))$out[$id]=$r;
-    return array_slice($out,0,$max,true);
+    foreach(['peetri','pappa'] as $b)$out[$b]=array_filter(pp19251_for_brands($all,[$b]),'pp19450_own');
+    return pp209400_menu(array_filter($out),$max); // v20.94: different ones, the common ones first
 }
 function pp19480_eur(int $cents): string {return function_exists('pp1861_eur')?pp1861_eur($cents):number_format($cents/100,2,',',' ').' €';}
 
@@ -144,12 +144,12 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
     // 4 offer
     $of=pp19480_lines($c['offer']);
     if($of){$o.='<section class="es480-sec"><h3>Mida partner saab</h3><ul class="es480-offer">';
-        foreach($of as [$a,$b])$o.='<li><i aria-hidden="true">✓</i><span><b>'.$e($a).'</b>'.($b!==''?'<small>'.$e($b).'</small>':'').'</span></li>';
+        foreach($of as [$a,$b])$o.='<li><i aria-hidden="true">'.pp209400_word($a).'</i><span><b>'.$e($a).'</b>'.($b!==''?'<small>'.$e($b).'</small>':'').'</span></li>';
         $o.='</ul></section>';}
     // 5 steps
     $st=pp19480_lines($c['steps']);
     if($st){$o.='<section class="es480-sec"><h3>Kuidas avada</h3><ol class="es480-steps">';
-        foreach($st as $i=>[$a,$b])$o.='<li><i aria-hidden="true">'.($i+1).'</i><span><b>'.$e($a).'</b>'.($b!==''?'<small>'.$e($b).'</small>':'').'</span></li>';
+        foreach($st as $i=>[$a,$b])$o.='<li><i aria-hidden="true">'.pp209400_word($a).'<em>'.($i+1).'</em></i><span><b>'.$e($a).'</b>'.($b!==''?'<small>'.$e($b).'</small>':'').'</span></li>';
         $o.='</ol></section>';}
     if(trim($c['value'])!=='')$o.='<section class="es480-sec es480-value"><p>'.nl2br($e(trim($c['value'])),false).'</p></section>';
     if(trim($c['price'])!==''){$o.='<section class="es480-sec"><h3>Investeering ja tasu</h3>';
