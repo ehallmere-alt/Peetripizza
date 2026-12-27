@@ -53,7 +53,7 @@ c,h=page('?v=tooted');s=h[h.find('id="muudi60"'):]
 check('Tooted: only pizzas sold = no tabs with 0',c==200 and not bad(h) and 'tabs580' not in s and 'Margherita' in s)
 check('Tooted: one period switch on the page',h.count('class="pmini60"')==1 and 'id="grupid320"' in h,h.count('class="pmini60"'))
 c,h=page('?v=koduleht');s=h[h.find('class="k93grid'):h.find('id="mitu96"')]
-check('Koduleht: unknown is not counted as open',c==200 and not bad(h) and '<b>1 / 2</b><span>online' in h and s.count('Offline')==1 and s.count('Kõik müügil')==1,s[:700])
+check('Koduleht: unknown is not counted as open',c==200 and not bad(h) and '<b>1 / 2</b><span>online' in h and s.count('>Offline <span>1</span></h3>')==1 and s.count('>Offline</b>')==1 and s.count('Kõik müügil')==1,s[:700])
 c,h=page('?v=frantsiis');s=h[h.find('id="valmis"'):];s=s[:s.find('</details>')]
 check('Valmis 6.01?: missing everywhere is said once',c==200 and not bad(h) and 'Kõigil puudu' in s and s.count('Juhataja')==1 and s.count('Leping')==1 and '<li>' not in s,s)
 os.remove(LOC);os.remove(OWNER)

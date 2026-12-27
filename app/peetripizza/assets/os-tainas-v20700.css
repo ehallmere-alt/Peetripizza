@@ -25,7 +25,11 @@ html body.os93.org67.v-tainas ul.dg95{gap:0}
 /* ---------- 3 Tooted ---------- */
 html body.os93.org67 .rt207{min-width:0}
 html body.os93.org67 .no207{margin:10px 0 0;color:#56655c;font-size:13.5px}
-@media (min-width:1000px){html body.os93.org67.v-tooted main.in>.rt207{grid-column:2}}
+@media (min-width:1000px){ /* v20.99.6: even columns */
+ html body.os93.org67.v-tooted .co31{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:stretch}
+ html body.os93.org67.v-tooted .co31>div{display:flex;flex-direction:column;min-width:0}
+ html body.os93.org67.v-tooted .co31>div>:last-child{flex:1 0 auto}
+}
 
 /* ---------- 4 Kaebuste seaded ---------- */
 html body.os93.org67 .sw47 button{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;line-height:1}

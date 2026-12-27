@@ -51,14 +51,13 @@ function pp202900_all(array $ids,?array $pts,DateTimeImmutable $now): array {
 function pp202900_count(array $states): array {$n=['o'=>0,'c'=>0,'k'=>0,'m'=>0,'q'=>0];foreach($states as $s)$n[$s['k']]++;return $n;}
 
 /** The line under the name on Täna. */
-function pp202900_line(array $s): string {
-    return '<span class="op29 o29-'.$s['k'].'"><i aria-hidden="true"></i><b>'.pp209600_word($s).'</b> <span>'.htmlspecialchars($s['t'],ENT_QUOTES,'UTF-8').'</span></span>';
+function pp202900_line(array $s,bool $word=true): string {
+    return '<span class="op29 o29-'.$s['k'].'"><i aria-hidden="true"></i>'.($word?'<b>'.pp209600_word($s).'</b> ':'').'<span>'.htmlspecialchars($s['t'],ENT_QUOTES,'UTF-8').'</span></span>';
 }
-/** «12 online · 15 offline»; $fix = pizzerias a saved password would bring back, the link opens the first of them. */
-function pp202900_sum(array $n,array $fix=[]): string {
-    $o='<b class="o29-o">'.$n['o'].' online</b><b class="o29-c">'.(array_sum($n)-$n['o']).' offline</b>';
-    if($fix)$o.='<a href="?v=kohad&amp;open='.(int)$fix[0].'#k'.(int)$fix[0].'">'.count($fix).' vajab parooli</a>';
-    return '<p class="sum29">'.$o.'</p>';
+/** v20.99.6 (owner 27.12): the head of the group «Online 23» or «Offline 4»; $fix = pizzerias a saved password would bring back, the link opens the first. */
+function pp209960_head(bool $on,int $n,array $fix=[]): string {
+    return '<h3 class="gh31'.($on?' on':'').'"><i aria-hidden="true"></i>'.($on?'Online':'Offline').' <span>'.$n.'</span>'
+        .($fix?'<a href="?v=kohad&amp;open='.(int)$fix[0].'#k'.(int)$fix[0].'">'.count($fix).' vajab parooli</a>':'').'</h3>';
 }
 /** Ids of the pizzerias whose password is missing, wrong or expired. */
 function pp209600_fix(array $states): array {return array_keys(array_filter($states,static fn($s)=>!empty($s['fix'])));}

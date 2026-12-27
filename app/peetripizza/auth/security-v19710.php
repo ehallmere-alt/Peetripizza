@@ -37,8 +37,9 @@ function pp19710_key(): ?string {
     $b=random_bytes(32);$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
     if(@file_put_contents($tmp,base64_encode($b)."\n",LOCK_EX)===false)return null;
     @chmod($tmp,0600);
-    // two requests at once: the first rename wins, both read the same file afterwards
-    if(!is_file($f))@rename($tmp,$f);else @unlink($tmp);
+    // two requests at once: link() never replaces a file, so the first key stays and both read it (20.99.6; a rename could swap the key under an open session)
+    if(!(function_exists('link')&&@link($tmp,$f))&&!is_file($f))@rename($tmp,$f);
+    @unlink($tmp);clearstatcache(true,$f);
     $raw=(string)@file_get_contents($f);$b2=base64_decode(trim($raw),true);
     if(is_string($b2)&&strlen($b2)===32)$k=$b2;
     return $k;

@@ -71,8 +71,16 @@ html body.os93 .ax30{display:flex;justify-content:space-between;margin:6px 0 0;c
 html body.os93 .jk30 td,html body.os93 .jk30 thead th+th{text-align:right;width:90px;font-variant-numeric:tabular-nums}
 html body.os93 .jk30 td.lo30{background:#fff6e2;color:#875200;font-weight:800}
 html body.os93 .report .sum30 th,html body.os93 .report .sum30 td{font-weight:800;background:#f3f7f4}
-html body.os93 .kg30 li{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1.2fr) 80px;align-items:center;gap:12px;min-height:40px;border-top:1px solid #eef2ee}
-html body.os93 .kg30 li b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body.os93 :is(.kg30 li,.hd31){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(50px,1fr) 62px 78px;align-items:center;gap:12px;min-height:40px;border-top:1px solid #eef2ee}
+html body.os93 :is(.kg30 li,.hd31) :is(b,em){text-align:right;white-space:nowrap;font-style:normal;font-variant-numeric:tabular-nums}
+html body.os93 .kg30 li>span{min-width:0;overflow-wrap:anywhere}
+html body.os93 .kg30 li em{color:#17643f;font-weight:700;white-space:normal}
+html body.os93 .hd31{min-height:28px;margin:0;border:0;color:#56655c;font-size:13.5px}
+html body.os93 .hd31 b{font-weight:400}
+html body.os93 .kg30.wd31 li:first-child{border-top:1px solid #eef2ee}
+html body.os93 .ku30 .ph31{display:none}
+@media (max-width:999px){html body.os93 .ku30 .wd31{display:none}html body.os93 .ku30 .ph31{display:block}}
+html body.os93 .no31 li,html body.os93 .no31.hd31{grid-template-columns:minmax(0,1.2fr) minmax(50px,1fr) 62px}
 html body.os93 .kp30{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0;padding:10px 0;border-top:1px solid #eef2ee}
 html body.os93 .kp30>span:last-child{flex-basis:100%;color:#3d4f45;font-size:14.5px;line-height:1.5}
 
@@ -148,7 +156,8 @@ html body.os93.v-plakat .pl95 h2.w30{font-size:7.9cqw}html body.os93.v-plakat .p
  html body.os93 .td30 dd{font-size:18px}
  html body.os93 .bw30 svg{height:150px}
  html body.os93 .pt30 li{grid-template-columns:22px minmax(0,1fr) 54px 64px 40px;gap:8px}
- html body.os93 .kg30 li{grid-template-columns:minmax(0,1fr) 70px 74px;gap:8px}
+ html body.os93 :is(.kg30 li,.hd31){grid-template-columns:minmax(0,1fr) 44px 58px 76px;gap:8px}
+ html body.os93 .no31 li,html body.os93 .no31.hd31{grid-template-columns:minmax(0,1fr) 70px 58px}
  html body.os93 .wd30 div{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
  html body.os93 .rc251-form .dg30{grid-template-columns:repeat(3,minmax(0,1fr))}
  .sein30{padding:18px}
