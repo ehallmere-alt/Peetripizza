@@ -67,6 +67,7 @@ check('(3) no second total','<span>Kokku</span>' not in cut(h,'class="sum830"','
 c,h=page('');row=cut(h,'aria-label="Kose"','</article>');check('(2) Täna itself as before','eile 2 000 €' in txt(row) and '200 €' in txt(row),txt(row))
 # (4)
 c,h=page('?v=punktid&g=7');svg=re.search(r'<svg class="cols c830 n830".*?</svg>',h,re.S)[0];check('(4) amounts are drawn after the average line',svg.index('avg830')<svg.index('class="lbl'))
+ya=float(re.search(r'avg830"[^>]* y1="([\d.]+)"',svg)[1]);ly=[float(y) for y in re.findall(r'class="lbl[^"]*" x="[\d.]+" y="([\d.]+)"',svg)];check('v20.99.8: the average line crosses no amount',ly and all(not y-12<ya<y+4 for y in ly),str((ya,ly)))
 # (5) one count
 num=lambda h:(re.search(r'(\d+) vaja(?:b|vad) pilku',re.sub(r'</b><span>',' ',h)) or [0,'0'])[1]
 a=page('?v=kohad')[1];b=page('?v=tervis')[1];check('(5) Pitseeriad and Tervis agree',num(cut(a,'class="k93sum"'))==num(cut(b,'class="tv44sum"'))=='1',(num(a),num(b)))

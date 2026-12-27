@@ -57,6 +57,7 @@ check('two closed folds under the list','<details class="mt96 mk86" id="kinni86"
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'otsas','item':'','grp':'all'});L=hd.get('Location') or '';check('an action comes back to this page','./?v=kohad&ok86=noitem#mitu96' in L,L)
 c,h,_=req(o,'os/'+L[2:].split('#')[0]);check('its fold is open, the message is on top','id="otsas86" open>' in h and 'id="kinni86">' in h and 'Vali toode.' in h and h.find('msg86')<h.find('k93sum'))
 c,h,_=req(o,'os/?v=kohad&ok86=close&n=2&s=1');check('KINNI: the other fold, how many were left out','id="kinni86" open>' in h and 'Kinni: 2 pitseeriat. 1 jäi vahele' in h)
+check('v20.99.8: partly sent is not a failure',' class="msg86 ok"' in h)
 c,h,_=req(o,'os/?v=kohad&ok86[]=x');check('a strange address does no harm',c==200 and not bad(h) and 'msg86' not in h)
 
 # owner 27.12 «Окошко 3 kaebust … уберем»

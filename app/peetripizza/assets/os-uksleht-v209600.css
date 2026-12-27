@@ -38,17 +38,49 @@ html body.os93.org67 .mb96 .ours86 h3{margin:0;font-size:15px}
 html body.os93.org67 .mb96 .empty90{margin:12px 0 0}
 html body.os93.org67 .mt96[open]>summary>.chev81{transform:rotate(-135deg)}
 
-/* 5 owner 27.12 «Aruanne на весь экран»: on the computer the green block is as wide as the window and fits its height */
+/* 5 owner 27.12 «Aruanne на весь экран», then «слиплась»: as wide as the window, but a card of its own with air around it and inside */
 @media screen and (min-width:900px){
- html body.os93.org67.v-aruanne main.in{max-width:none;padding:0 24px 48px!important}
- html body.os93.org67.v-aruanne section.hero.ar87{margin:0 -24px 16px!important;padding:16px 24px 18px!important;border-radius:0!important;box-shadow:none!important}
- html body.os93.org67.v-aruanne section.ar87 .money{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k p" "b p" "v d";gap:0 32px;align-items:center}
+ html body.os93.org67.v-aruanne main.in{max-width:none;padding:18px 24px 48px!important}
+ html body.os93.org67.v-aruanne section.hero.ar87{margin:0 0 18px!important;padding:24px 28px 26px!important}
+ html body.os93.org67.v-aruanne section.ar87 .money{display:grid;grid-template-columns:auto minmax(0,520px);justify-content:space-between;grid-template-areas:"k p" "b p" "v d";gap:0 32px;align-items:center}
  html body.os93.org67.v-aruanne section.ar87 .money>.k{grid-area:k}
- html body.os93.org67.v-aruanne section.ar87 .money>.big{grid-area:b;margin:0!important;font-size:52px!important;line-height:1.1!important;white-space:nowrap}
+ html body.os93.org67.v-aruanne section.ar87 .money>.big{grid-area:b;margin:4px 0 8px!important;font-size:52px!important;line-height:1.1!important;white-space:nowrap}
  html body.os93.org67.v-aruanne section.ar87 .money>.vs69{grid-area:v}
  html body.os93.org67.v-aruanne section.ar87 .money>nav.seg87{grid-area:p;margin:0!important}
- html body.os93.org67.v-aruanne section.ar87 .money>.dt57{grid-area:d;margin:8px 0 0!important}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57{grid-area:d;margin:0!important}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57:not([open]){justify-self:end}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57:not([open])>summary{gap:16px}
+ html body.os93.org67.v-aruanne section.ar87 figure.chart{margin:22px 0 0!important}
  html body.os93.org67.v-aruanne section.ar87 .cw830{display:flex;justify-content:center}
- html body.os93.org67.v-aruanne section.ar87 svg.c830.w830{max-height:max(260px,calc(100vh - 400px))}
+ html body.os93.org67.v-aruanne section.ar87 svg.c830.w830{max-height:max(250px,calc(100vh - 470px))}
+ html body.os93.org67.v-aruanne section.ar87 .fr207{gap:12px;margin:18px 0 0}
+ html body.os93.org67.v-aruanne section.ar87 :is(.sum830,ul.leg87){gap:12px}
+ html body.os93.org67.v-aruanne section.ar87 :is(.sum830,.leg87) li{padding:11px 16px}
+}
+@media screen and (min-width:1020px){ /* the sum and its tiles on the left, the periods and the chart on the right; the dates open over the chart */
+ html body.os93.org67.v-aruanne section.hero.ar87{display:grid!important;grid-template-columns:clamp(230px,23vw,340px) minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;grid-template-areas:"k p d" "b c c" "v c c" "f c c";column-gap:12px}
+ html body.os93.org67.v-aruanne section.ar87 :is(.money,figure.chart){display:contents}
+ html body.os93.org67.v-aruanne section.ar87 .money>:is(.k,.big,.vs69){padding-right:20px}
+ html body.os93.org67.v-aruanne section.ar87 .money>.k{align-self:center}
+ html body.os93.org67.v-aruanne section.ar87 .money>.big{margin:12px 0 8px!important;font-size:clamp(42px,4vw,60px)!important}
+ html body.os93.org67.v-aruanne section.ar87 .money>.vs69{align-self:start}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57{position:relative;align-self:center;justify-self:end}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57>summary{gap:12px;white-space:nowrap}
+ html body.os93.org67.v-aruanne section.ar87 .money>.dt57>form{position:absolute;z-index:20;top:calc(100% + 8px);right:0;width:440px;box-sizing:border-box;padding:16px;border-radius:14px;background:#fff;box-shadow:0 18px 40px -12px rgba(5,25,16,.6)}
+ html body.os93.org67.v-aruanne section.ar87 :is(.cw830,.empty90){grid-area:c;margin:20px 0 0}
+ html body.os93.org67.v-aruanne section.ar87 svg.c830.w830{max-height:max(260px,calc(100vh - 330px))}
+ html body.os93.org67.v-aruanne section.ar87 .fr207{grid-area:f;align-self:end;grid-template-columns:minmax(0,1fr);gap:8px;margin:18px 20px 0 0}
+ html body.os93.org67.v-aruanne section.ar87 .fr207 :is(.sum830,ul.leg87){grid-template-columns:minmax(0,1fr);gap:8px}
+ html body.os93.org67.v-aruanne section.ar87 .fr207 .sum830 li{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
 }
 @media (min-width:1281px){html body.os93.org67 nav.tabs67 a.t67{padding-left:12px!important;padding-right:12px!important}} /* nine tabs fit in one row */
+
+/* 6 «?» stands beside the logo, not on it (20.99.8) */
+html body.os93.hd59.org67 .band .abi30>summary{margin-right:24px}
+html body.os93.hd59.org67 .band .abi30>summary>b{left:calc(100% + 6px);bottom:auto;top:calc(50% - 10px)}
+@media screen and (min-width:1020px) and (max-width:1240px){
+ html body.os93.org67.v-aruanne section.ar87 .fr207{margin-right:6px}
+ html body.os93.org67.v-aruanne section.ar87 :is(.sum830,.leg87) li{padding:10px 11px}
+ html body.os93.org67.v-aruanne section.ar87 .sum830 span{flex:none;letter-spacing:-.01em}
+ html body.os93.org67.v-aruanne section.ar87 .sum830 b{font-size:14px;letter-spacing:-.02em}
+}

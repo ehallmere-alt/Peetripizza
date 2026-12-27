@@ -58,7 +58,7 @@ function pp209600_msg(array $g): string {
     $w=['close'=>'Kinni','open'=>'Avamine','otsas'=>'Otsas','tagasi'=>'Jälle saadaval'][$k]??'';
     $m=$k==='noitem'?'Vali toode.':($w!==''&&$n?$w.': '.$n.' pitseeriat.':'Midagi ei saadetud.');
     if($s)$m.=' '.$s.' jäi vahele (lüliti väljas).';
-    return '<p class="msg86'.($n&&!$s?' ok':'').'" role="status">'.pp1861_e($m).'</p>';
+    return '<p class="msg86'.($n?' ok':'').'" role="status">'.pp1861_e($m).'</p>';
 }
 
 /** «Mitu pitseeriat korraga»: two folds, the one just used opens itself. $c: ids, nameOf, brandChip, csrf, twoBrands, get, rows. */

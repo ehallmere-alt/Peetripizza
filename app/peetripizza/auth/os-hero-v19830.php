@@ -56,6 +56,7 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
     $best=$act?array_search(max($act),$tot,true):null;$last=$daysList[$n-1];
     $bi=$best===null?-99:(int)array_search($best,$daysList,true);if($n-1-$bi<=($narrow?3:2))$last=$best; // the two numbers would overlap: only the best one
     $wdOf=static fn(string $d):int=>(int)(new DateTimeImmutable($d.' 12:00',$tz))->format('N');
+    $ya=$avg>0?$y($avg):-99.0; // v20.99.8: a value the dashed average line would cross stands above the line
     $mon=[];$txt='';$hits='';$days=$cal&&!$week;
     if($days)foreach($daysList as $i=>$d){$wd=$wdOf($d);
         if($wd>=6)$o.='<rect class="we870" x="'.$f($l+$slot*$i).'" y="'.$t.'" width="'.$f($slot).'" height="'.$ph.'"/>';
@@ -76,7 +77,8 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
         elseif(($n-1-$i)%$ds===0)$o.='<text class="tick" x="'.$f($cx).'" y="'.($H-8).'" text-anchor="'.($i===$n-1&&$n>8?'end':($i===0&&$n>8?'start':'middle')).'">'.($n<=8&&!$week?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
         // value on top: every column when there are few, else the best one and the last one
         $show=$tot[$d]>0&&($n<=($narrow?7:10)||$d===$best||$d===$last);
-        if($show)$txt.='<text class="lbl'.($d===$best?' best830':'').'" x="'.$f($i===$n-1&&$n>8?$cx+$bw/2:$cx).'" y="'.$f($y($tot[$d])-6).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.pp1861_e($narrow?pp19830_k($tot[$d]/100):pp1861_eur($tot[$d],true)).'</text>';
+        $ly=$y($tot[$d])-6;if($ya>$ly-($narrow?13:16)&&$ya<$ly+5)$ly=$ya-6;
+        if($show)$txt.='<text class="lbl'.($d===$best?' best830':'').'" x="'.$f($i===$n-1&&$n>8?$cx+$bw/2:$cx).'" y="'.$f($ly).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.pp1861_e($narrow?pp19830_k($tot[$d]/100):pp1861_eur($tot[$d],true)).'</text>';
         $tip=($week?'Nädal alates ':PP1861_WD_LONG[(int)$dt->format('N')].' ').$dt->format('j.n').': '.pp1861_eur($tot[$d]).($d===$today?' (pooleli)':'');
         if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.$f($cx-5).' '.($t-16).' h10 l-5 7 z"/>';$tip.=' · „'.$notes[$d].'”';}
         if(count($series)>1)foreach($series as $k=>$v)$tip.=', '.($names[$k]??$k).' '.pp1861_eur((int)($v[$d]??0));
@@ -84,6 +86,6 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
         if($cal)$hits.=$hit;else $o.=$hit;
     }
     // average as a dashed line only; its amount is the «Keskm.» tile under the chart (same dashed mark there)
-    if($avg>0){$ya=$f($y($avg));$o.='<line class="avg830" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$ya.'" y2="'.$ya.'"/>';}
+    if($avg>0){$ya=$f($ya);$o.='<line class="avg830" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$ya.'" y2="'.$ya.'"/>';}
     return $o.$txt.$hits.'</svg>';
 }
