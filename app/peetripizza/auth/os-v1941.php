@@ -50,6 +50,14 @@ function pp1941_days_save(int $id,string $day,array $orders): void {
     if(@file_put_contents($tmp,json_encode($j,JSON_UNESCAPED_UNICODE),LOCK_EX)!==false){@chmod($tmp,0600);@rename($tmp,$f);}
 }
 
+/** v20.88: until what time each of the last days was read from the site ([day => 'HH:MM'], kept in dough-site-<id>.json as
+ *  'seen'), so the kitchen can tell «nothing was ordered» from «nobody looked». $old: the file before this read. */
+function pp208800_seen(mixed $old,string $day,string $hm=''): array {
+    $s=is_array($old)&&is_array($old['seen']??null)?$old['seen']:[];
+    if($hm!=='')$s[$day]=$hm;
+    ksort($s);return array_slice($s,-7,null,true);
+}
+
 /** [day => ['i'=>[product=>qty],'n'=>orders,'t'=>'HH:MM']] for $from <= day < $to */
 function pp1941_days(int $id,string $from,string $to): array {
     $f=pp1941_dir().'/dough-site-days-'.$id.'.json';
@@ -91,11 +99,11 @@ function pp1941_dough_poll(array $ids): void {
         $j=(!$err&&$code===200&&is_string($body)&&strlen($body)<500000)?json_decode($body,true):null;
         if(!is_array($j)){ // try again in 5 min, keep what we had
             $old=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
-            $keep=is_array($old)&&($old['day']??'')===$today?$old:['day'=>$today,'orders'=>[],'failed'=>true];$keep['_at']=$now;
+            $keep=is_array($old)&&($old['day']??'')===$today?$old:['day'=>$today,'orders'=>[],'failed'=>true];$keep['_at']=$now;$keep['seen']=pp208800_seen($old,$today);
             @file_put_contents($f,json_encode($keep,JSON_UNESCAPED_UNICODE),LOCK_EX);@chmod($f,0600);continue;}
-        try{$orders=pp1941_parse($j);
+        try{$orders=pp1941_parse($j);$old=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
             $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
-            if(@file_put_contents($tmp,json_encode(['day'=>$today,'orders'=>$orders,'_at'=>$now],JSON_UNESCAPED_UNICODE))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
+            if(@file_put_contents($tmp,json_encode(['day'=>$today,'orders'=>$orders,'_at'=>$now,'seen'=>pp208800_seen($old,$today,(new DateTimeImmutable('now',$tz))->format('H:i'))],JSON_UNESCAPED_UNICODE))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
             pp1941_days_save((int)$id,$today,$orders);
         }catch(Throwable $e){error_log('[Robinsoni OS dough v19.4.1] '.get_class($e));}
     }

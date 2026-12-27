@@ -2386,6 +2386,22 @@ await test('v20.14.0: dough page shows the real Peetri orders, no sending switch
  assert(!await p.isVisible('#shift-invite'),'setup strip above the dough page');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v20.88.0: dough page says how much dough comes today and tomorrow, and when it does not know',async()=>{
+ for(const vp of [{width:390,height:844},{width:1524,height:900}]){
+  const p=await page(browser,{viewport:vp});let coming={state:'ok',list:[
+   {when:'today',day:'2026-12-29',ordered:'2026-12-28',time:'12:01',items:[{name:'Jahutatud pitsapall',n:26,unit:'vanni',sub:'390 palli'}]},
+   {when:'tomorrow',day:'2026-12-30',ordered:'2026-12-29',time:'09:10',items:[{name:'<b>Uus',n:1,unit:'',sub:''}]}]};
+  await p.route('**/api/dough.php*',async r=>{const j=await (await r.fetch()).json();return r.fulfill({json:{...j,order_day:false,coming}});});
+  await p.route('**/api/dough-site.php*',r=>r.fulfill({json:{ok:true,orders:[]}}));
+  const look=()=>p.evaluate(()=>({t:document.getElementById('pp2088').innerText,n:document.querySelectorAll('#pp2088 article').length,site:document.getElementById('pp1748-site').offsetHeight,w:document.documentElement.scrollWidth}));
+  await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1500);let d=await look();
+  assert(d.n===2&&/Täna tuleb tainas/.test(d.t)&&/26 vanni/.test(d.t)&&/390 palli/.test(d.t)&&/Homme tuleb tainas/.test(d.t)&&/kolmapäeval 30\.12/.test(d.t)&&d.t.includes('<b>Uus'),'cards: '+JSON.stringify(d));
+  assert(d.site===0&&d.w<=vp.width,'old line or width: '+JSON.stringify(d));
+  coming={state:'unknown',list:[]};await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
+  assert(d.n===1&&/pole näha/.test(d.t),'unknown: '+JSON.stringify(d));
+  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
+});
 // 20.16.0 owner 24.12 «на самой кухне тоже надо проверить все и починить»: presses must survive a bad connection.
 const kitchen2016=async(orders,o={})=>{const p=await page(browser,{viewport:o.vp||{width:1524,height:900}});
  p.orders=orders;p.gw=[];p.done=[];p.dialogs=[];p.claims=0;p.gwDelay=0;p.on('dialog',d=>{p.dialogs.push(d.message());d.accept()});

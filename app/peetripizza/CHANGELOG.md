@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.88.0 — 2026-12-27 (Taigna tellimine: how much dough is coming)
+Owner 27.12 with a photo of the Kolde tablet: «Надо чтобы было видно сколько должно прийти теста, чтоб другая смена знала», «Заказали и на след день везут».
+- On top of the page: «Homme tuleb tainas» after ordering, «Täna tuleb tainas» the day after, with every product, tubs and balls. From the real orders at Peetri Pizza, not from rows saved only here.
+- Nothing on its way: one quiet line. When the site was not read after 15:05 on the last order day, the page says that the order is not seen instead of «nothing comes»; for this `dough-site-<id>.json` keeps until what time each of the last 7 days was read (`seen`).
+- «Kodulehel tellitud täna» is hidden when the new card says the same and on days without ordering.
+- Köögi juhend: one sentence in three languages.
+- New: `auth/dough-tuleb-v208800.php`, `assets/dough-tuleb-v208800.css/.js`, field `coming` in `api/dough.php`. Tests: `tests/api/v208800.py`, browser test v20.88.0.
+
 ## 20.86.0 — 2026-12-26 (экраны в залах: без белых плашек)
 Owner 26.12 with a photo of the preview: white photos and text on white boxes do not look good on the yellow. Only the look of `tv.php`; programmes, times, prices and the kitchen are not changed.
 - Pizzas lie on the yellow (Pappa: red) ground itself: the cut-out photos of `assets/reklaam-v203700/` instead of the small ones with a white square, bigger; the price is a label on the edge of the pizza. A last page with four or fewer pizzas shows them in one big row.
