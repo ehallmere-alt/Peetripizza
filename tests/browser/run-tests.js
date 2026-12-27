@@ -2397,8 +2397,8 @@ await test('v20.88.0: dough page says how much dough comes today and tomorrow, a
   await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1500);let d=await look();
   assert(d.n===2&&/Täna tuleb tainas/.test(d.t)&&/26 vanni/.test(d.t)&&/390 palli/.test(d.t)&&/Homme tuleb tainas/.test(d.t)&&/kolmapäeval 30\.12/.test(d.t)&&d.t.includes('<b>Uus'),'cards: '+JSON.stringify(d));
   assert(d.site===0&&d.w<=vp.width,'old line or width: '+JSON.stringify(d));
-  coming={state:'unknown',list:[]};await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
-  assert(d.n===1&&/pole näha/.test(d.t),'unknown: '+JSON.stringify(d));
+  coming={state:'unknown',usual:true,read:'21:40',list:[]};await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
+  assert(d.n===1&&/pole näha/.test(d.t)&&/21:40/.test(d.t),'unknown: '+JSON.stringify(d));
   assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });

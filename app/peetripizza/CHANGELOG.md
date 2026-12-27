@@ -3,7 +3,8 @@
 ## 20.90.0 — 2026-12-27 (Taigna tellimine: how much dough is coming)
 Owner 27.12 with a photo of the Kolde tablet: «Надо чтобы было видно сколько должно прийти теста, чтоб другая смена знала», «Заказали и на след день везут».
 - On top of the page: «Homme tuleb tainas» after ordering, «Täna tuleb tainas» the day after, with every product, tubs and balls. From the real orders at Peetri Pizza, not from rows saved only here.
-- Nothing on its way: one quiet line. When the site was not read after 15:05 on the last order day, the page says that the order is not seen instead of «nothing comes»; for this `dough-site-<id>.json` keeps until what time each of the last 7 days was read (`seen`).
+- No order seen: the page says so and until what time the site was read yesterday (`seen` in `dough-site-<id>.json`, 7 days). It never says «nothing comes»: owner 27.12 «Вчера заказывали 15 ванн», and that Saturday order was not in our history.
+- Fixed: an empty answer of the site later the same day wiped the order already kept in `dough-site-days-<id>.json`.
 - «Kodulehel tellitud täna» is hidden when the new card says the same and on days without ordering.
 - Köögi juhend: one sentence in three languages.
 - New (files are named v208800): `auth/dough-tuleb-v208800.php`, `assets/dough-tuleb-v208800.css/.js`, field `coming` in `api/dough.php`. Tests: `tests/api/v208800.py`, browser test v20.88.0.

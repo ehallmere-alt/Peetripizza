@@ -1,4 +1,4 @@
-# 20.88.0: dough on its way — ordered today comes tomorrow, ordered yesterday comes today; «not seen» is not «nothing».
+# 20.88.0: dough on its way — ordered today comes tomorrow, ordered yesterday comes today; a missing order is «not seen», never «nothing comes».
 import json,os,subprocess,sys
 A=os.path.dirname(os.path.abspath(__file__));APP=A+'/web/d1/d2/peetripizza';PD=APP+'/private_data';ID=65;bad=0
 def check(name,ok,detail=''):
@@ -21,13 +21,14 @@ r=at('2026-12-28 18:00');x=r['list'][0] if r['list'] else {}
 check('Monday evening: comes tomorrow',(x.get('when'),x.get('day'),x.get('time'))==('tomorrow','2026-12-29','12:01'),r)
 check('tubs, balls and an unknown product',[(i['n'],i['unit'],i['sub']) for i in x.get('items',[])]==[(26,'vanni','390 palli'),(1,'kast','60 palli'),(2,'','')],r)
 r=at('2026-12-29 07:00');check('Tuesday: comes today',[(c['when'],c['day']) for c in r['list']]==[('today','2026-12-29')],r)
-r=at('2026-12-30 09:00');check('Wednesday before ordering: nothing old',r=={'list':[],'state':'open'},r)
-r=at('2026-12-31 09:00');check('Thursday, Wednesday was not read: not known',r['state']=='unknown',r)
-put(SITE,{'day':'2026-12-31','orders':[],'_at':1,'seen':{'2026-12-30':'14:00'}})
-r=at('2026-12-31 09:00');check('read only until 14:00: still not known',r['state']=='unknown',r)
+r=at('2026-12-31 09:00');check('nothing seen, not read yesterday',(r['list'],r['state'],r.get('read'),r.get('usual'))==([],'unknown','',True),r)
 put(SITE,{'day':'2026-12-31','orders':[],'_at':1,'seen':{'2026-12-30':'16:20'}})
-r=at('2026-12-31 09:00');check('read after 15:05: surely nothing',r['state']=='none',r)
-r=at('2026-12-27 11:34');check('Sunday: nothing on its way',r['state']=='none',r)
+r=at('2026-12-31 09:00');check('nothing seen, says until when it was read',(r['state'],r.get('read'))==('unknown','16:20'),r)
+put(DAYS,{'2026-12-26':{'i':{'jahutatud':15},'n':1,'t':'11:00'}})
+r=at('2026-12-27 12:11');check('Saturday order comes on Sunday (owner 27.12)',[(c['when'],c['items'][0]['n']) for c in r['list']]==[('today',15)],r)
+subprocess.run(['php','-r',"require $argv[1].'/auth/bootstrap.php';require_once $argv[1].'/auth/os-v1941.php';pp1941_days_save(65,'2026-12-26',[]);",'--',APP],check=True)
+r=at('2026-12-27 12:11');check('an empty answer later that day does not wipe it',[c['items'][0]['n'] for c in r['list']]==[15],r)
+put(DAYS,{})
 own={'id':'a'*16,'created_at':'2026-12-30T10:00:00+02:00','status':'Tellitud','items':[{'key':'chilled','name':'Jahutatud pitsapall','packages':7}]}
 r=at('2026-12-31 09:00',[own]);check('saved only here is not on its way',r['list']==[],r)
 r=at('2026-12-31 09:00',[{**own,'site_status':'sent','site_sent_at':'2026-12-30T08:00:00+00:00'}]);check('sent from the app is',[i['n'] for c in r['list'] for i in c['items']]==[7],r)

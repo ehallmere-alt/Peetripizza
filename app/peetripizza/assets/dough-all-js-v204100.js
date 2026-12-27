@@ -219,8 +219,7 @@ try{
   const c=d.coming;if(!c)return;
   const key=JSON.stringify([c,d.order_day]);if(key===shown)return;shown=key;
   box.replaceChildren(...(c.list||[]).map(card));
-  if(c.state==='unknown'){const a=el('article','cm88 ask88');a.append(el('h2','','Eilset taignatellimust pole näha'),el('p','','Vaata kodulehe paneelist, kas ja kui palju tainast täna tuleb.'));box.append(a);}
-  else if(c.state==='none'){const a=el('article','cm88 no88');a.append(el('h2','','Praegu ei ole tainast tulemas'));box.append(a);}
+  if(c.state==='unknown'){const a=el('article','cm88'+(c.usual?' ask88':''));a.append(el('h2','','Eilset taignatellimust pole näha'),el('p','','Vaata kodulehe paneelist, kas ja kui palju tainast täna tuleb. '+(c.read?'Kodulehte loeti eile viimati kell '+c.read+'.':'Kodulehte eile ei loetud.')));box.append(a);}
   box.hidden=!box.childElementCount;
   // the old line «Kodulehel tellitud täna» says the same (or «veel mitte midagi» on a day without ordering)
   document.documentElement.classList.toggle('pp2088-line',(c.list||[]).some(x=>x.when==='tomorrow')||d.order_day===false);

@@ -12,7 +12,8 @@ const PP208800_UNIT=['chilled'=>['vann','vanni','palli'],'frozen'=>['kast','kast
 
 /**
  * ['list'=>[['when'=>'today'|'tomorrow','day','ordered','time','items'=>[['name','n','unit','sub']]]],
- *  'state'=>'ok' | 'none' (surely nothing on its way) | 'unknown' (yesterday was an order day, but it was not read until 15:05) | 'open' (order day, nothing ordered yet)]
+ *  'state'=>'ok' | 'unknown' (no order seen yesterday or today), 'read'=>'HH:MM' the site was last read yesterday, '' = it was not,
+ *  'usual'=>yesterday was a usual order day (Mon, Wed, Fri): only then the card stands out]
  */
 function pp208800_coming(int $id,array $real,array $catalog,DateTimeImmutable $now): array {
     $today=$now->format('Y-m-d');$yest=$now->modify('-1 day');$list=[];
@@ -27,11 +28,7 @@ function pp208800_coming(int $id,array $real,array $catalog,DateTimeImmutable $n
             if($items)$list[]=['when'=>$when,'day'=>$day,'ordered'=>$from,'time'=>(string)($r['time']??''),'items'=>$items];
         }
     if($list)return ['list'=>$list,'state'=>'ok'];
-    $orderDay=static fn(DateTimeImmutable $d): bool=>in_array((int)$d->format('N'),[1,3,5],true);
-    if($orderDay($yest)){
-        $f=pp1941_dir().'/dough-site-'.$id.'.json';$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
-        $seen=(string)(pp208800_seen($j,'')[$yest->format('Y-m-d')]??'');
-        return ['list'=>[],'state'=>$seen>='15:05'?'none':'unknown'];
-    }
-    return ['list'=>[],'state'=>$orderDay($now)?'open':'none'];
+    // 27.12: 15 tubs ordered on a Saturday were not in our data, so a missing order is never shown as «nothing comes».
+    $f=pp1941_dir().'/dough-site-'.$id.'.json';$j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;
+    return ['list'=>[],'state'=>'unknown','usual'=>in_array((int)$yest->format('N'),[1,3,5],true),'read'=>(string)(pp208800_seen($j,'')[$yest->format('Y-m-d')]??'')];
 }
