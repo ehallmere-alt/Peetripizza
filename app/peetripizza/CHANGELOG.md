@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.93.0 — 2026-12-27 (Robinsoni OS, Reklaam → Profiil: own words, pizzas and photo)
+Owner 27.12 «А тут как менять содержимое и текст?». Only Robinsoni OS; nothing is published or sent to the sites, the kitchen is not changed.
+1. Pictures for Facebook and Google: the big and the small text and the headline of the opening hours can be written over, the pictures change at once.
+2. A touch on a small pizza changes it; «Oma foto» puts a photo from the folder Fotod, or a new one, on both covers instead of the pizzas.
+3. The changes are kept in this browser for every pizzeria; «Taasta algne» takes them off.
+
 ## 20.91.0 — 2026-12-27 (Robinsoni OS, pack 28: icons and pictures on the pages of a pizzeria and Frantsiis)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
 1. Pitseeriad, an opened pizzeria: icons by Ooteaeg, Köök, Tahvel, OS loeb ise, Seaded and on the buttons.
