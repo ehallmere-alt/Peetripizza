@@ -265,7 +265,7 @@
       card.appendChild(fold(idx + 'k', 'Nimi, aadress, telefon', [o.place, o.addr, o.phone].filter(Boolean).join(' · '), false, [
         field('Nimi videos', textIn(o, 'place', 'KOLDE')), field('Aadress', textIn(o, 'addr', 'Sõle 31, Tallinn')), field('Telefon', textIn(o, 'phone', '5191 4888'))]));
       card.appendChild(field('Päevad ja kellaaeg', textIn(o, 'time', 'E–R 11.00–15.00')));
-      card.appendChild(field('Pakkumine (suurelt)', textIn(o, 'title', 'SUUR ÕHUKE'), 'wide'));
+      card.appendChild(field('Suur tekst', textIn(o, 'title', 'SUUR ÕHUKE'), 'wide'));
       card.appendChild(field('Kirjeldus (kuni 2 rida)', textIn(o, 'desc', 'Kaste, juust ja kaks vabalt valitud lisandit', true), 'wide'));
       const pr = el('div', { class: 'prices83' }, [
         field('Hind 1', textIn(o, 'p1v', '6,00 €')), field('Märge', textIn(o, 'p1l', 'SÕ'), 'short')

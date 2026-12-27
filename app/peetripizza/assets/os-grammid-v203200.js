@@ -28,7 +28,7 @@
   form.addEventListener('click',e=>{const b=e.target instanceof Element?e.target.closest('[data-rida32]'):null;if(!b)return;
    const box=b.closest('.pz32').querySelector('.ingt'),rw=document.createElement('div');rw.className='rw';
    const nm=document.createElement('input');nm.type='text';nm.className='nm32 uus32';nm.maxLength=50;nm.placeholder='nt Tainas';nm.setAttribute('aria-label','Uus koostisosa');rw.append(nm);
-   document.querySelector('.pz32 .hd').querySelectorAll('span').forEach((s,i)=>{if(!i)return;const c=document.createElement('input');c.dataset.s=String(i-1);c.maxLength=12;c.inputMode='decimal';c.autocomplete='off';c.setAttribute('aria-label',s.textContent);rw.append(c);});
+   document.querySelector('.pz32 .hd').querySelectorAll('span').forEach((s,i)=>{if(!i)return;const c=document.createElement('input');c.dataset.s=String(i-1);c.maxLength=12;c.inputMode='decimal';c.autocomplete='off';c.placeholder=s.textContent;c.setAttribute('aria-label',s.textContent);rw.append(c);});
    box.append(rw);nm.focus();});
   const only=form.querySelector('[data-puudu32]');
   if(only)only.addEventListener('change',()=>sets.forEach(f=>{f.hidden=only.checked&&f.hasAttribute('data-full');}));

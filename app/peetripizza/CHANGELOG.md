@@ -1,5 +1,14 @@
 # Changelog
 
+## 20.89.0 — 2026-12-27 (Robinsoni OS, pack 27: groups instead of repeats, pictures instead of words)
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Only Robinsoni OS; nothing is sent to the sites, the kitchen is not changed.
+1. Allergeenid: three groups (Vaata hoolega, Kodulehe tabelis pole, Küsimusi pole) with their numbers instead of the same yellow line under many pizzas.
+2. Grammid on the phone: the size (VÕ, SÕ, …) stands in every empty cell.
+3. Kirjad: an icon by every letter, drafts and confirmed under two headings. Uue pitseeria pakk: pictures of the sheets before a pizzeria is chosen.
+4. Frantsiis: there were two tiles «Partnerid», the suppliers are now «Tarnijad». Logos by the pizzerias in the form of a partner.
+5. Päeva pilt and Aasta pilt: even buttons with icons on the phone, a way back to Täna / Aruanne.
+6. Tellimus trükikojale: a small poster (brand colour, the pizza of the campaign) by every campaign. Video: «Suur tekst» instead of «Pakkumine (suurelt)».
+
 ## 20.87.0 — 2026-12-27 (Robinsoni OS, pack 26: nothing is confirmed unread)
 Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Robinsoni OS and one row of the kitchen menu; nothing is sent to the sites.
 1. Fixed: on the phone the button at the bottom of the screen could belong to a closed question in Küsimused (or a closed card in Raske olukord); a tap confirmed an answer nobody had opened. Now only what is open. What waits and what is shown stand under two headings instead of «Kinnitamata» in every row.

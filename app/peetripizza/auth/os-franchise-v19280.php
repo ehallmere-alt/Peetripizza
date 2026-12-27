@@ -283,7 +283,7 @@ function pp19280_hub(array $c): string {
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
      ...($boss&&defined('PP19965_FILE')?[['arved','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ...($boss?[['yleandmine','?v=yleandmine','Üleandmine',($n54=ppyl_count())?$n54.' pooleli':'Kui omanik vahetub',false]]:[]), // v20.54 (221)
-     ['partnerid','?v=fr&s=partnerid','Partnerid',count($pa).' partnerit',false],
+     ['partnerid','?v=fr&s=partnerid','Tarnijad',count($pa).(count($pa)===1?' tarnija':' tarnijat'),false],
      ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',count($of).' kehtivat',false],
     ];
     $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>'); // v20.60

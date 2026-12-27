@@ -62,7 +62,7 @@ function pp203200_g_page(array $all,string $b,string $csrf,string $ok,array $sol
     $hd='<div class="hd"><span>'.($x?'Lisand':'Koostisosa').'</span>';foreach(PP19251_SIZES as $s)$hd.='<span>'.$e($s).'</span>';$hd.='</div>';
     $row=static function(string $i,array $g,string $who)use($e):string{
         $h='<div class="rw"><input type="text" class="nm32" value="'.$e($i).'" readonly tabindex="-1" aria-hidden="true">';
-        foreach(PP19251_SIZES as $s=>$sn)$h.='<input data-s="'.$s.'" value="'.$e($g[$s]??'').'" maxlength="12" inputmode="decimal" autocomplete="off" aria-label="'.$e($who.$i.', '.$sn).'">';
+        foreach(PP19251_SIZES as $s=>$sn)$h.='<input data-s="'.$s.'" value="'.$e($g[$s]??'').'" maxlength="12" inputmode="decimal" autocomplete="off" placeholder="'.$e($sn).'" aria-label="'.$e($who.$i.', '.$sn).'">';
         return $h.'</div>';};
     if($x){
         $G=pp203200_x_all();$have=[];foreach($G as $n=>$g)$have[pp203000_key($n)]=[$n,$g];
