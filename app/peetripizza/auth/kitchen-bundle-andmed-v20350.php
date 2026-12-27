@@ -150,7 +150,7 @@ return [
   '<script src="assets/swap-v19780.js?v=20.16.0" defer></script>',
   '<script src="assets/kitchen-v19920.js?v=19.92.0" defer></script>',
  ]],
- ['dough-all-a-v204100.css?v=4309a9f991bf',[
+ ['dough-all-a-v204100.css?v=5651e958344a',[
   '<link rel="stylesheet" href="assets/dough-v106.css?v=10.6.0">',
   '<link rel="stylesheet" href="assets/dough-v144.css?v=14.4.0">',
   '<link rel="stylesheet" href="assets/dough-v169.css?v=16.9.2">',
@@ -174,9 +174,10 @@ return [
   '<link rel="stylesheet" href="assets/dough-v1890.css?v=18.90.0">',
   '<link rel="stylesheet" href="assets/dough-v1956.css?v=19.56.0">',
   '<link rel="stylesheet" href="assets/dough-v1961.css?v=20.14.0">',
+  '<link rel="stylesheet" href="assets/dough-tuleb-v208800.css?v=20.88.0">',
   '<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">',
  ]],
- ['dough-all-js-v204100.js?v=a99526cebd40',[
+ ['dough-all-js-v204100.js?v=9e4e1c25cec7',[
   '<script src="assets/dough-v1913.js?v=20.14.0" defer></script>',
   '<script src="assets/dough-v1914.js?v=18.14.0" defer></script>',
   '<script src="assets/dough-v1740.js?v=17.40.0" defer></script>',
@@ -184,5 +185,6 @@ return [
   '<script src="assets/dough-v1761.js?v=17.61.0" defer></script>',
   '<script src="assets/dough-send-v1843.js?v=20.14.0" defer></script>',
   '<script src="assets/dough-v18465.js?v=18.46.5" defer></script>',
+  '<script src="assets/dough-tuleb-v208800.js?v=20.88.0" defer></script>',
  ]],
 ];
