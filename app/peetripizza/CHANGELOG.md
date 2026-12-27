@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.93.0 — 2026-12-27 (Robinsoni OS, Reklaam → Profiil: own words, pizzas and photo)
+Owner 27.12 «А тут как менять содержимое и текст?». Only Robinsoni OS; nothing is published or sent to the sites, the kitchen is not changed.
+1. Pictures for Facebook and Google: the big and the small text and the headline of the opening hours can be written over, the pictures change at once.
+2. A touch on a small pizza changes it; «Oma foto» puts a photo from the folder Fotod, or a new one, on both covers instead of the pizzas.
+3. The changes are kept in this browser for every pizzeria; «Taasta algne» takes them off.
+
 ## 20.92.0 — 2026-12-27 (Taigna tellimine: how much dough is coming)
 Owner 27.12 with a photo of the Kolde tablet: «Надо чтобы было видно сколько должно прийти теста, чтоб другая смена знала», «Заказали и на след день везут».
 - On top of the page: «Homme tuleb tainas» after ordering, «Täna tuleb tainas» the day after, with every product, tubs and balls. From the real orders at Peetri Pizza, not from rows saved only here.

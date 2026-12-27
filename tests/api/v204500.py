@@ -77,7 +77,8 @@ post(action='rc-save',r=rid,name='Proov',brand='koik',foto43=f);check('recipe ha
 # Wolt, Bolt, covers
 h=page(R+'&leht=wolt&id=47');check('Wolt: own photo first, then ours; no beer; escaped',clean(h) and 'v=ft-img&amp;f='+f in h and 'reklaam-v203700/peetri-emnovbxos5xb06t1eeyp.webp' in h and 'Originaal' not in h and '&lt;b&gt;Bad' in h and '<b><b>Bad' not in h)
 h=page(R+'&leht=profiil&id=47');d=json.loads(re.search(r'data-c43="([^"]+)"',h).group(1).replace('&quot;','"').replace('&amp;','&').replace('&#039;',"'"));check('covers: hours of the site, closed Sunday, three pizzas',clean(h) and d['h']==[['E–R','10:00–22:00'],['L','11:00–21:00'],['P','']] and len(d['pics'])==3 and d['brand']=='peetri',d['h'])
-check('a pizzeria without hours: no picture of hours','ajad43' not in page(R+'&leht=profiil&id=65'))
+check('covers: words, pizzas and photo can be changed (20.93)',all(x in h for x in['data-t93="n"','data-t93="a"','data-t93="h"','data-sl93="2"','data-pz93="Mafioso"','data-ft93="'+f+'"','id="up93"']) and d['id']==47 and d['csrf']==T and 'Meie Mafioso' in h)
+check('a pizzeria without hours: no picture of hours','ajad43' not in page(R+'&leht=profiil&id=65') and 'data-t93="h"' not in page(R+'&leht=profiil&id=65'))
 # prints
 S='v=trykised&osa=';h=page(S+'silt&silt=koogis&kell=14:30');check('door sign: three languages and the time',clean(h) and all(x in h for x in['Köök avaneb kell','Кухня откроется в','Kitchen opens at','<strong>14:30</strong>']))
 h=page(S+'silt&silt=<x>&kell=99:99');check('door sign: bad values give the first sign with a line to write on','Kohe tagasi</h2>' in h and 'ln43' in h and '99:99' not in h);h=page(S+'silt&silt=suletud&paev=2027-01-02&kell=10:00');check('door sign: closed today, when we open','Täna suletud' in h and '2.01 10:00' in h)
