@@ -31,13 +31,9 @@ function pp202600_holiday_cover(array $h): array {
     while((!in_array((int)$d->format('N'),[1,3,5],true)||$off)&&count($c)<14);
     return $c;
 }
-/** $O = the order days shown in the table; the line is there only while the order before the holiday is one of them. */
-function pp202600_holiday_html(array $ids,array $pts,callable $nameOf,array $O,DateTimeImmutable $now): string {
+/** $O = the next order days; the line is there only while the order before the holiday is one of them. v20.95: words only, the amounts came from the pizzas we see. */
+function pp202600_holiday_html(array $O,DateTimeImmutable $now): string {
     $h=pp202100_holiday($now);if(!$h||!in_array($h['order']->format('Y-m-d'),array_column($O,'day'),true))return '';
-    $c=pp202600_holiday_cover($h);$r=[];
-    foreach($ids as $id){$x=pp19963_need((array)($pts[$id]['days']??[]),$c,$now->format('Y-m-d'));if($x)$r[$id]=$x;}
-    if(!$r)return '';uasort($r,static fn($a,$b)=>$b['v']<=>$a['v']);
-    $o='<div class="hd26"><p><b>'.pp202100_e(pp201000_day($h['day']).' on '.$h['name']).'.</b> Kui siis taigent ei tule, telli '.pp202100_e(pp201000_day($h['order']).' nii palju, et jätkub kuni '.pp201000_day(new DateTimeImmutable(end($c).' 12:00',$now->getTimezone()))).':</p><ul>';
-    foreach($r as $id=>$x)$o.='<li><span>'.pp202100_e($nameOf($id)).'</span> <b>'.pp202100_e(pp19180_vanni($x['v'])).'</b></li>';
-    return $o.'</ul></div>';
+    $c=pp202600_holiday_cover($h);
+    return '<div class="hd26"><p><b>'.pp202100_e(pp201000_day($h['day']).' on '.$h['name']).'.</b> Kui siis taigent ei tule, telli '.pp202100_e(pp201000_day($h['order']).' nii palju, et jätkub kuni '.pp201000_day(new DateTimeImmutable(end($c).' 12:00',$now->getTimezone()))).'.</p></div>';
 }
