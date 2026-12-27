@@ -13,6 +13,7 @@ function pp204000_pic(string $br,string $k): string {
 function pp204000_pick(string $osa,string $br,callable $url): string {
     $o='<nav class="pk64" aria-label="Trükis">';
     foreach(PP204500_GRUPP as $h=>$G){
+        if(pp211700_only()==='pappa')$G=array_values(array_diff($G,['boonus'])); // v21.0.17: the bonus is only at Peetri Pizza
         $A=array_map(static fn(string $k):array=>[$url($k),$k,str_replace('olekuajad','oleku&shy;ajad',PP203400_OSA[$k]),$k===$osa],$G);
         if($h==='Muu')$A[]=['?v=kampaaniad&amp;osa=reklaam&amp;tab=stend','stend','Stend ja bänner',false];
         $o.='<div class="n'.count($A).'"><b>'.$h.'</b>';

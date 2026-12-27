@@ -45,7 +45,7 @@ function pp1900_defs(): string {
 }
 
 /** «Bränd» tab. $asset = path prefix to assets ('../assets/'). */
-function pp1900_brandbook(string $asset): string {
+function pp1900_brandbook(string $asset,string $only=''): string { // v21.0.17: $only = a Juhataja of one brand gets its logos; the text he confirms (pp19250 hash) is made without it
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $logos=[
         ['Peetri Pizza','icon30-peetri-512-v1851.png','Ruut, värviline','light'],
@@ -70,6 +70,7 @@ function pp1900_brandbook(string $asset): string {
     $o='<section class="bb99" aria-label="Brand book">';
     $o.='<header class="bb99-head"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Brand book</h2><p>Peetri Pizza ja Pappa Pizza: logod, värvid, kiri ja reeglid. Üks stiil igal pool.</p></div>'
         .'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi / salvesta PDF</button></header>';
+    if($only!=='')$logos=array_values(array_filter($logos,static fn($l)=>$l[0]!==($only==='pappa'?'Peetri Pizza':'Pappa Pizza')));
     // logos
     $o.='<div class="bb99-panel"><h3><span class="gold99"></span>Logod</h3><div class="bb99-logos">';
     foreach($logos as [$brand,$file,$label,$bg]){
