@@ -1,4 +1,4 @@
-/* Peetri Pizza v21.0.5 — Robinsoni OS, pack 33: the cash register screen (about 1280×720). Since v21.0.7 the groups and the two columns also on a tablet, phone as before. */
+/* Peetri Pizza v21.0.5 — Robinsoni OS, pack 33: the cash register screen (about 1280×720). Since v21.0.8 the groups and the two columns also on a tablet, phone as before. */
 @media screen and (min-width:721px){
  /* 1. Frantsiis: four groups on one screen */
  html body.os93.org67 .fgs105{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}

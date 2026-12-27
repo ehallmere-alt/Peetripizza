@@ -56,7 +56,24 @@ try:
     check('their numbers are ours, not the site ones',all('value="%d"'%(B+i) in h for i in (2,3,4)) and 'value="2"' not in h)
     check('form posts to the common login with brand=pappa','action="/peetripizza/"' in h and 'name="brand" value="pappa"' in h)
     c,h0,_=req({},'')
-    check('common page: Peetri title, all points of both sites',c==200 and not bad(h0) and '<title>Peetri Pizza' in h0 and 'pl1989-pappa' not in h0 and {('pappa','riia 7'),('peetri','riia 71'),('peetri','kose'),('peetri','kolde selver')}<=set(names(h0)),names(h0))
+    check('common page: Peetri title, only Peetri points (21.0.7)',c==200 and not bad(h0) and '<title>Peetri Pizza' in h0 and 'pl1989-pappa' not in h0 and {x[1] for x in names(h0)}=={'riia 71','kose','kolde selver'} and all(b=='peetri' for b,_ in names(h0)),names(h0))
+    # ---- 21.0.7: the Peetri / Pappa switch
+    on=lambda h:re.findall(r'<a href="([^"]+)" class="is-(\w+)" aria-current="true"',h)
+    check('switch on both pages, the open brand is marked',[x[1] for x in on(h0)]==['peetri'] and [x[1] for x in on(h)]==['pappa'],(on(h0),on(h)))
+    check('the page knows the points of the other brand, for a device that has not chosen','data-other="%d,%d,%d"'%(B+2,B+3,B+4) in h0 and 'data-other' not in h,h0[h0.find('pl2107-brand"'):][:200])
+    def sw(brand,extra='',ck=''):
+        r=urllib.request.Request(BASE+'?brand='+brand+extra,headers={'Cookie':ck} if ck else {})
+        try:x=op.open(r);return x.status,x.headers
+        except urllib.error.HTTPError as e:return e.code,e.headers
+    bc=lambda hd:[m.group(1) for v in hd.get_all('Set-Cookie') or [] for m in [re.match(r'PEETRI_BRAND=(\w+);',v)] if m]
+    c,hd=sw('pappa');check('Pappa pressed: remembered on the device, back to the login page',c==303 and hd.get('Location')=='/peetripizza/' and bc(hd)==['pappa'],(c,hd.get('Location'),bc(hd)))
+    c,hd=sw('peetri','&parool=1');check('a remembered device stays on the password form',c==303 and hd.get('Location')=='/peetripizza/?parool=1' and bc(hd)==['peetri'],hd.get('Location'))
+    c,hd=sw('evil');check('unknown brand is ignored',c==200 and not bc(hd),(c,bc(hd)))
+    c,hs,_=req({'c':'PEETRI_BRAND=pappa'},'');check('next time the page opens as Pappa, only Pappa points',c==200 and not bad(hs) and 'pl1989-pappa' in hs and {x[0] for x in names(hs)}=={'pappa'} and 'name="brand" value="pappa"' in hs and 'data-other' not in hs,names(hs))
+    c,hs,_=req({'c':'PEETRI_BRAND=x%22%3E'},'');check('a broken cookie = Peetri',c==200 and 'pl1989-pappa' not in hs)
+    c,hs,_=req({'c':'PEETRI_BRAND=peetri'},'pappa/');check('/pappa/ link is always Pappa',c==200 and 'pl1989-pappa' in hs)
+    j={'c':'PEETRI_BRAND=peetri'};c,hs,_=req(j,'');clear();c,hs,_=req(j,'',{'csrf':csrf(hs),'pizzeria_id':str(B+2),'password':'wrong'})
+    check('an old open page with a Pappa point: password still only to pappapizza.ee, error in red',[x['site'] for x in log() if x['path']=='/api/pizzeria-login']==['pappa'] and 'pl1989-pappa' in hs,log())
     # ---- login: the password goes only to the point's own site, with its number there
     clear();w=login(B+2,'wrong','pappa/')
     check('wrong password: error stays red',w['code']==200 and 'Vale parool' in w['html'] and 'pl1989-pappa' in w['html'],(w['code'],w['html'][:300]))
@@ -119,8 +136,8 @@ try:
     c,h,_=req(o,'os/?v=koduleht');check('Koduleht opens with both brands',c==200 and not bad(h) and 'id="k%d"'%(B+2) in h)
     # ---- brand look
     c,_,hd=req(p,'pappa/');check('/pappa/ while logged in -> kitchen',c==303 and hd.get('Location')=='/peetripizza/',(c,hd.get('Location')))
-    c,_,hd=req(p,'',{'csrf':p['csrf'],'action':'logout'});check('logout of a Pappa point -> /pappa/',c==303 and hd.get('Location')=='/peetripizza/pappa/',(c,hd.get('Location')))
-    c,_,hd=req(g,'',{'csrf':g['csrf'],'action':'logout'});check('logout of a Peetri point -> common page',c==303 and hd.get('Location')=='/peetripizza/',(c,hd.get('Location')))
+    c,_,hd=req(p,'',{'csrf':p['csrf'],'action':'logout'});check('logout of a Pappa point -> /pappa/, brand remembered',bc(hd)==['pappa'] and c==303 and hd.get('Location')=='/peetripizza/pappa/',(c,hd.get('Location')))
+    c,_,hd=req(g,'',{'csrf':g['csrf'],'action':'logout'});check('logout of a Peetri point -> common page, brand remembered',bc(hd)==['peetri'] and c==303 and hd.get('Location')=='/peetripizza/',(c,hd.get('Location')))
     OV=PD+'/owner-locations-v1847.json';ov=json.load(open(OV)) if os.path.exists(OV) else {}
     ov.setdefault('brands',{})[str(B+3)]='peetri';ov['brands']['47']='pappa';json.dump(ov,open(OV,'w'))
     clear();k=login(B+3,'pappa-pass');check('marked «Peetri» by hand: green, but still its own site',k['code']==303 and 'pp-brand-pappa' not in k['d'] and {x['site'] for x in log()}=={'pappa'},log())
