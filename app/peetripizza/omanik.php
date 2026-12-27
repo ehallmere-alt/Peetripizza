@@ -603,7 +603,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
 <?php if($owner&&in_array($view,['hinnad','kohad','kampaaniad','trykised','ekraanid','kkk'],true)): // v19.90: Koduleht → Menüü ja hinnad + Pappa Pizza points ?><link rel="stylesheet" href="../assets/os-menuu-v19880.css?v=20.55.0"><?php endif; ?>
 <?php if($owner&&$view==='koht'): // v19.80: pizzeria day chart with switches ?><link rel="stylesheet" href="../assets/os-chart-v19800.css?v=19.80.0"><?php endif; ?>
 <?php if($org67): // v19.83 owner 23.12 «Этот график тоже сделай информативнее и выровняй все», «верни иконки точек» ?><link rel="stylesheet" href="../assets/os-hero-v19830.css?v=19.83.0"><?php endif; ?>
-<?php if($org67&&$owner&&$view==='aruanne'): // v19.87 owner 23.12 «Aruanne должно быть просто супер вау» (all 6): green hero, three numbers, shares, one bottom row ?><link rel="stylesheet" href="../assets/os-aruanne-v19870.css?v=19.87.0"><?php endif; ?>
+<?php if($org67&&$owner&&$view==='aruanne'): // v19.87 owner 23.12 «Aruanne должно быть просто супер вау» (all 6): green hero, three numbers, shares, one bottom row ?><link rel="stylesheet" href="../assets/os-aruanne-v19870.css?v=21.0.13"><?php endif; ?>
 <?php if($owner&&in_array($view,['kampaaniad','plakat','trykised','ekraanid','kkk','uus','kohad','arved','tainas','pitseeriad','teekond','eksam','raamat','kaart','yleandmine','votjad','fr'],true)): // v19.95: Kampaaniad, Reklaam, Uus pitseeria ?><link rel="stylesheet" href="../assets/os-kasv-v19950.css?v=20.45.0"><link rel="stylesheet" href="../assets/os-kuus-v19960.css?v=19.97.0"><script src="../assets/os-kasv-v19950.js?v=19.95.0" defer></script><?php endif; ?>
 <?php if($owner): // v19.98 owner 24.12: one back button everywhere, chart on the pizzeria tile, compact chart switches ?><link rel="stylesheet" href="../assets/os-koht-v19980.css?v=19.98.0"><?php endif; ?>
 <?php if($org67): // v20.0 owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», pack 1 ?><link rel="stylesheet" href="../assets/os-korras-v20000.css?v=20.0.0"><?php endif; ?>
@@ -623,7 +623,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
 <?php if($owner&&in_array($view,['frantsiis','teekond','eksam','raamat','kaart','yleandmine','votjad'],true)): // v20.47 (146–148, 150) ?><link rel="stylesheet" href="../assets/os-teekond-v204400.css?v=20.47.0"><?php if($view==='eksam'||$view==='raamat'): ?><link rel="stylesheet" href="../assets/os-<?= $view==='eksam'?'tunnistus':'raamat' ?>-v204400.css?v=20.47.0"><?php endif; endif; ?>
 <?php if($owner&&in_array($view,['kampaaniad','trykised'],true)): // v20.53 (206)(208) ?><link rel="stylesheet" href="../assets/os-tellimus-v205300.css?v=20.53.0"><?php if($view==='trykised'&&($_GET['osa']??'')==='tellimus'): ?><script src="../assets/os-tellimus-v205300.js?v=20.83.0" defer></script><?php endif; endif; ?>
 <?php if($owner&&$view==='kampaaniad'): // v20.41 (109–111) ?><link rel="stylesheet" href="../assets/os-moju-v204100.css?v=20.41.0"><?php endif; ?>
-<?php if($owner&&$org67): // v20.60: the menu in order, the last layer ?><link rel="stylesheet" href="../assets/os-kindel-v208700.css?v=20.87.0"><link rel="stylesheet" href="../assets/os-ruhmad-v208900.css?v=20.89.0"><link rel="stylesheet" href="../assets/os-sammud-v209100.css?v=20.91.0"><link rel="stylesheet" href="../assets/os-tahendus-v209400.css?v=21.0.9"><link rel="stylesheet" href="../assets/os-tellitud-v209500.css?v=20.95.0"><link rel="stylesheet" href="../assets/os-kord-v209990.css?v=20.99.9"><link rel="stylesheet" href="../assets/os-kassa-v210500.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-tahvel-v210700.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-pikk-v210900.css?v=21.0.9"><link rel="stylesheet" href="../assets/os-retseptifail-v209900.css?v=20.99.0"><link rel="stylesheet" href="../assets/os-uksleht-v209600.css?v=20.99.8"><link rel="stylesheet" href="../assets/os-karbid-v209950.css?v=21.0.4"><link rel="stylesheet" href="../assets/os-pitsa-v206400.css?v=20.73.0"><link rel="stylesheet" href="../assets/os-menuu-v206000.css?v=20.96.0"><?php endif; ?>
+<?php if($owner&&$org67): // v20.60: the menu in order, the last layer ?><link rel="stylesheet" href="../assets/os-kindel-v208700.css?v=20.87.0"><link rel="stylesheet" href="../assets/os-ruhmad-v208900.css?v=20.89.0"><link rel="stylesheet" href="../assets/os-sammud-v209100.css?v=20.91.0"><link rel="stylesheet" href="../assets/os-tahendus-v209400.css?v=21.0.9"><link rel="stylesheet" href="../assets/os-tellitud-v209500.css?v=20.95.0"><link rel="stylesheet" href="../assets/os-kord-v209990.css?v=20.99.9"><link rel="stylesheet" href="../assets/os-kassa-v210500.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-tahvel-v210700.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-pikk-v210900.css?v=21.0.13"><link rel="stylesheet" href="../assets/os-retseptifail-v209900.css?v=20.99.0"><link rel="stylesheet" href="../assets/os-uksleht-v209600.css?v=20.99.8"><link rel="stylesheet" href="../assets/os-karbid-v209950.css?v=21.0.4"><link rel="stylesheet" href="../assets/os-pitsa-v206400.css?v=20.73.0"><link rel="stylesheet" href="../assets/os-menuu-v206000.css?v=20.96.0"><?php endif; ?>
 <?= pp204100_css((string)ob_get_clean()) ?>
 <?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=20.83.0"><script src="../assets/os-telefon-v206500.js?v=21.0.9" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93':'' ?><?= $owner?'':' locked' ?><?= $owner&&($x65=pp206500_size($view==='veel'))?' tx'.$x65:'' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
@@ -823,7 +823,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
 
   <?php if($org67){$H42['raha']=(string)ob_get_clean();ob_start();} ?>
   <?php $op29=pp202900_all($ids,$pts,$nowT); // v20.29: open or not, not «OS reads the orders» ?>
-  <h2 class="sect">Pitseeriad <span><?= count($cards) ?></span></h2>
+  <h2 class="sect">Pitseeriad<?php if($cards): ?> <span><?= count($cards) ?></span><?php endif; ?></h2>
   <?php // v19.0 (5): 1 / 2 / 3 by today's money (only pizzerias that sold something)
    $m99=[];$p26=[];if($g90!=='')foreach($cards as $c)$p26[$c['id']]=pp202600_row((array)$pts[$c['id']]['days'],$g90,$gFrom,$gPrevFrom,$tomorrowK,$nowT); // v20.26 (2): the list follows the period
    foreach($cards as $c){$x=($p26[$c['id']]['x']??pp1861_sum($pts[$c['id']]['days'],$todayK,$tomorrowK))['m'];if($x>0)$m99[$c['id']]=$x;}
@@ -836,6 +836,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
   <?php // v20.99.6 owner 27.12 «Сделай раздельно те которые онлайн и оффлайн»
    $on31=static fn(array $c):bool=>($op29[$c['id']]['k']??'')==='o';$n31=['1'=>count(array_filter($cards,$on31))];$n31['0']=count($cards)-$n31['1'];$g31='';
    if($org67)usort($cards,static fn($a,$b)=>(int)$on31($b)<=>(int)$on31($a)); // stable: the order inside a group stays ?>
+  <?php if(!$cards): // v21.0.13: a new system, no tablet yet ?><p class="none40">Ükski pitseeria pole veel alustanud.<?php if($boss): ?> <a href="?v=uus">Uus pitseeria</a><?php endif; ?></p><?php endif; ?>
   <?php if(!$org67): ?><div class="points"><?php endif; ?>
   <?php foreach($cards as $c): $id=$c['id'];$p=$c['p'];
    if($org67&&$g31!==($k31=$on31($c)?'1':'0')){echo ($g31!==''?'</div>':'').pp209960_head($k31==='1',$n31[$k31],$k31==='0'&&$boss&&!$mgr?pp209600_fix($op29):[]).'<div class="points">';$g31=$k31;}$r=$rows[(string)$id]??null;$br=pp1848_brand($id);
@@ -1442,7 +1443,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=20.44.0" defer></script
   <?php if($org67): ?><p class="tv44bk"><?= pp19980_back('?v=kohad','Pitseeriad') ?></p><?php endif; // v20.27 (5) ?>
   <section class="tv44sum" aria-label="Kokkuvõte">
    <h1>Tervis</h1>
-   <p><b><?= count($T44)-$nIdle44 ?></b> pitseeriat töös<?php if($nWarn44): ?> · <span class="w44"><?= pp202600_look($nWarn44) ?></span><?php else: ?> · <span class="ok44">kõik korras</span><?php endif; ?></p>
+   <p><b><?= count($T44)-$nIdle44 ?></b> pitseeriat töös<?php if($nWarn44): ?> · <span class="w44"><?= pp202600_look($nWarn44) ?></span><?php elseif(count($T44)>$nIdle44): ?> · <span class="ok44">kõik korras</span><?php endif; ?></p>
   </section>
   <div class="tv44list">
   <?php $idle44=false;$ok21=false; foreach($T44 as $r): $id=$r['id'];$row21=$org67&&!$r['idle']&&!$r['warn']; // v20.21 (1): all well = one row ?>

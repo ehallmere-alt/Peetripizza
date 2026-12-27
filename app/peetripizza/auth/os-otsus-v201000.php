@@ -22,18 +22,21 @@ function pp201000_screen(array $c): string {
     $day=$now->format('Y-m-d');$next=$now->modify('+1 day')->format('Y-m-d');$b0=$now->modify('-7 days')->format('Y-m-d');$b1=$now->modify('-6 days')->format('Y-m-d');
     $T=pp1861_empty();$B=pp1861_empty();$R=[];
     foreach($c['ids'] as $id){$t=pp1861_sum($c['pts'][$id]['days'],$day,$next);$T=pp1861_merge($T,$t);$B=pp1861_merge($B,pp1861_sum($c['pts'][$id]['days'],$b0,$b1));if($t['n']>0)$R[$id]=$raha?$t['m']:$t['n'];}
-    arsort($R);$h=(int)$now->format('G');$mx=$R?max(1,max($R)):1;$Z=$T['n']>0?pp1922_pizzas($T['z'],5):[];
+    // v21.0.13: before the first order of the day the lists show yesterday, and say so
+    $eile=false;if($T['n']<=0){$Y=pp1861_empty();$RY=[];$y0=$now->modify('-1 day')->format('Y-m-d');foreach($c['ids'] as $id){$t=pp1861_sum($c['pts'][$id]['days'],$y0,$day);$Y=pp1861_merge($Y,$t);if($t['n']>0)$RY[$id]=$raha?$t['m']:$t['n'];}
+        if($Y['n']>0){$eile=true;$R=$RY;}}
+    arsort($R);$h=(int)$now->format('G');$mx=$R?max(1,max($R)):1;$Z=$eile?pp1922_pizzas($Y['z'],5):($T['n']>0?pp1922_pizzas($T['z'],5):[]);
     $o='<section class="ek10'.($raha?'':' ilma10').'"><header><img src="../assets/os-icon-192-v1894.png" alt="" width="56" height="56"><h2>Robinsoni Restoranid</h2><p>'.$e(ucfirst(PP1861_WD_LONG[(int)$now->format('N')]).' '.$now->format('j.n.Y')).'<b>'.$now->format('H:i').'</b></p></header>';
     $o.='<div class="nr10">';
     if($raha)$o.='<div><span>Käive täna</span><b>'.$e(pp1881_eur0($T['m'])).'</b></div>';
     $o.='<div><span>Tellimusi</span><b>'.pp201000_n($T['n']).'</b></div><div><span>Pitsasid</span><b>'.pp201000_n($T['p']).'</b></div>';
     if(!$raha)$o.='<div><span>Pitseeriaid</span><b>'.count($c['ids']).'</b></div>';
     $o.='</div><div class="in10"><figure><figcaption>Tellimused päeva jooksul</figcaption>'.pp1896_cum_svg($T['h'],$B['h'],$h,'Eelmine '.PP1861_WD[(int)$now->format('N')]).'</figure>';
-    $o.='<div class="rk10"><h3>Pitseeriad</h3>';
+    $o.='<div class="rk10"><h3>'.($eile?'Pitseeriad eile':'Pitseeriad').'</h3>';
     if($R){$o.='<ol>';foreach(array_slice($R,0,8,true) as $id=>$v)$o.='<li>'.($c['brandChip'])($id).'<span>'.$e(($c['nameOf'])($id)).'</span>'.pp1861_hbar($v*100/$mx).'<b>'.($raha?$e(pp1881_eur0($v)):pp201000_n($v)).'</b></li>';$o.='</ol>';
         if(count($R)>8)$o.='<p class="vl10">ja veel '.(count($R)-8).'</p>';}
     else $o.='<p class="vl10">Täna veel tellimusi pole.</p>';
-    $o.='</div><div class="pz10"><h3>Täna enim tellitud</h3>';
+    $o.='</div><div class="pz10"><h3>'.($eile?'Eile enim tellitud':'Täna enim tellitud').'</h3>';
     if($Z){$o.='<ol>';foreach($Z as $n=>$q)$o.='<li>'.pp207000_pic((string)$n).'<span>'.$e($n).'</span><b>'.pp201000_n($q).'</b></li>';$o.='</ol>';}else $o.='<p class="vl10">Siia tulevad tänased pitsad.</p>';
     return $o.'</div></div><nav aria-label="Ekraan"><a href="?v=punktid">Sulge</a><a href="?v=ekraan'.($raha?'&amp;raha=0':'').'">'.($raha?'Peida raha':'Näita raha').'</a></nav></section>';
 }

@@ -49,7 +49,7 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
  * sauces; solid orange with dark digits, so it is not read as the yellow swap chip. A pizza marked as made keeps its green tick. No animation. */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .carditems>.product-line.pp177-multi:has(.pp119-code,.pp1876-code):not(.pp1956-done) .product-qty,html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card .pp112-product.pp177-multi:has(.pp119-code,.pp1876-code) .pp112-qty{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:46px!important;padding:0 6px!important;border-radius:10px!important;background:#ff8a1f!important;color:#1a1206!important;font-weight:900!important}
 /* == kitchen-v210900.css == */
-/* Peetri Pizza 21.0.12 — owner 27.12 (photo of the Kolde tablet): «Реально карточки сделать чуть чуть поменьше?».
+/* Peetri Pizza 21.0.14 — owner 27.12 (photo of the Kolde tablet): «Реально карточки сделать чуть чуть поменьше?».
  * Lower cards: less air, a smaller name / minutes / foot. Names of pizzas, size codes and + / − chips keep their size, the buttons stay
  * 52 px or higher. Off: delete the word pp-k7 in the class of <html> (dashboard.php). 14x #ordersPage beats kitchen-v19920 / note-v210000.
  * No animation. */
