@@ -1,13 +1,14 @@
 # Changelog
 
 ## 20.87.0 — 2026-12-27 (Robinsoni OS, pack 26: nothing is confirmed unread)
-Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Robinsoni OS only; kitchen code is not changed; nothing is sent to the sites.
+Owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп», 26.12 «Добавь или иконки или эскизы». Robinsoni OS and one row of the kitchen menu; nothing is sent to the sites.
 1. Fixed: on the phone the button at the bottom of the screen could belong to a closed question in Küsimused (or a closed card in Raske olukord); a tap confirmed an answer nobody had opened. Now only what is open. What waits and what is shown stand under two headings instead of «Kinnitamata» in every row.
 2. Omahind on the phone: photo, name, what is left, the prices of the sizes in one row. At 360 px the page was wider than the screen.
 3. Aasta: icons on the buttons, photos of the pizzas (not on paper). Partnerid: icons on the buttons.
 4. Retseptid: icons on Kinnitused, Grammid and Allergeenid, no logo in every row when the list is of one brand.
 5. Koduleht: the key «✓ = …» only when there are marks; the opening time on one line on the computer.
 6. Tulemused: an icon on each number, a campaign is a row on the phone.
+- Kitchen, owner 27.12 «уберем raske olukord пока из меню»: the row Raske olukord is not in ☰ for now. The cards, the page and the section in Seaded stay.
 
 ## 20.86.0 — 2026-12-26 (экраны в залах: без белых плашек)
 Owner 26.12 with a photo of the preview: white photos and text on white boxes do not look good on the yellow. Only the look of `tv.php`; programmes, times, prices and the kitchen are not changed.

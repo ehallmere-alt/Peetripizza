@@ -6,6 +6,7 @@ declare(strict_types=1);
  * Robinsoni OS → Seaded → Raske olukord. What the drafts can not know (free of charge? what to give? after how many minutes?) is asked in the note, never made up.
  * private_data/os-raske-v206100.json {key:{h:{et,ru,en},s:{et,ru,en: one step per line},ok,at}}. No customer data.
  */
+const PP206100_MENU=false; // v20.87 owner 27.12: the row in ☰ is hidden for now; the same switch stands in dashboard.php, which does not load this file
 const PP206100_FILE='os-raske-v206100.json';
 const PP206100_L=['et'=>'Eesti','ru'=>'Vene','en'=>'Inglise'];
 const PP206100_MAX=6; // steps on one card: five cards have to fit on one A4
@@ -58,11 +59,11 @@ function pp206100_page(string $csrf,array $get): string {
     $e='pp206100_e';$A=pp206100_all();$n=count(array_filter($A,static fn($x)=>$x['ok']));$ok=$get['ok']??'';$open=is_string($get['k']??null)?$get['k']:'';
     $o='<section class="panel wide kk53 ra61"><header class="hd61">'.pp19980_back('?v=pitseeriad','Seaded').'<h2>Raske olukord</h2></header><p class="n53">'.$n.' / '.count($A).' kinnitatud</p>';
     if($ok==='1')$o.='<div class="msg ok" role="status">Salvestatud.</div>';elseif($ok==='0')$o.='<div class="msg bad" role="alert">Ei salvestunud. Kõigis kolmes keeles peab olema pealkiri ja 1–'.PP206100_MAX.' sammu, samm kuni 140 tähte.</div>';
-    $o.='<p class="hint30">Tekstid on mustand. Köök näeb kaarti alles siis, kui oled selle kinnitanud: ☰ → Raske olukord.</p><p class="v53"><a href="?v=raske&amp;eel=1" target="_blank" rel="noopener">Vaata ja prindi A4</a></p>';
+    $o.='<p class="hint30">Tekstid on mustand. '.(PP206100_MENU?'Köök näeb kaarti alles siis, kui oled selle kinnitanud: ☰ → Raske olukord.':'Köögi menüüst on see praegu peidetud.').'</p><p class="v53"><a href="?v=raske&amp;eel=1" target="_blank" rel="noopener">Vaata ja prindi A4</a></p>';
     $L87=[];foreach($A as $k=>$x){
         $r87='<details id="k-'.$k.'"'.($open===$k?' open':'').'><summary>'.pp208000_raske((string)$k).'<b>'.$e($x['h']['et']).'</b></summary><form method="post"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="ra-save"><input type="hidden" name="k" value="'.$k.'"><p class="q61">'.$e($x['note']).'</p>';
         foreach(PP206100_L as $l=>$name)$r87.='<fieldset><legend>'.$name.'</legend><label>Pealkiri<input type="text" lang="'.$l.'" name="h['.$l.']" value="'.$e($x['h'][$l]).'" maxlength="40" required></label><label>Sammud, iga samm uuel real<textarea lang="'.$l.'" name="s['.$l.']" rows="12" maxlength="860" required>'.$e(implode("\n",$x['s'][$l])).'</textarea></label></fieldset>';
-        $r87.='<div class="b53"><button type="submit" name="do" value="ok" class="btn30">'.($x['ok']?'Salvesta':'Kinnita').'</button>'.($x['ok']?'<button type="submit" name="do" value="peida" class="sec32" formnovalidate>Peida köögist</button>':'').'</div></form></details>';$L87[]=[$x['ok'],$r87];}
-    $o.=pp208700_split($L87,'Ootab kinnitust','Köök näeb');
+        $r87.='<div class="b53"><button type="submit" name="do" value="ok" class="btn30">'.($x['ok']?'Salvesta':'Kinnita').'</button>'.($x['ok']?'<button type="submit" name="do" value="peida" class="sec32" formnovalidate>'.(PP206100_MENU?'Peida köögist':'Võta kinnitus tagasi').'</button>':'').'</div></form></details>';$L87[]=[$x['ok'],$r87];}
+    $o.=pp208700_split($L87,'Ootab kinnitust',PP206100_MENU?'Köök näeb':'Kinnitatud');
     return $o.'</section>';
 }
