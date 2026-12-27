@@ -1684,7 +1684,8 @@ await test('v19.56: kitchen even and finger-sized — tap a pizza = made (surviv
  assert(await p.evaluate(a=>!!document.querySelector(a+' .pp1956-done'),act),'mark lost after redraw');
  await p.locator(act+' .carditems .product-line.pp1956-done').first().click();await p.waitForTimeout(300);
  assert(await p.evaluate(a=>!document.querySelector(a+' .pp1956-done')&&!document.querySelector(a+' .carditems[data-pp1956]'),act),'second tap did not unmark');
- // the action row of a long card stays on screen
+ // the action row of a long card stays on screen (21.0.9: cards are lower, so the screen is made lower too)
+ await p.setViewportSize({width:1180,height:520});await p.waitForTimeout(500);
  const foot=await p.evaluate(()=>{const f=document.querySelector('#ordersPage .ordercard .cardfoot');return {pos:getComputedStyle(f).position,ov:getComputedStyle(f.closest('.ordercard')).overflowY}});
  assert(foot.pos==='sticky'&&foot.ov==='clip','action row not sticky: '+JSON.stringify(foot));
  // Seaded: tabs panel as wide as the blocks above it
@@ -2273,7 +2274,7 @@ await test('v19.73: design — one font (Inter99) and sizes from the scale on th
   return {fs:parseFloat(getComputedStyle(sum).fontSize),row:sr.right<=br.left&&sr.bottom>br.top&&sr.top<br.bottom,bh:br.height,pad:getComputedStyle(c).paddingTop,month:m?m.getBoundingClientRect().height:0,
    empty:m?!m.querySelector('.pp1868-day:not(.pp1868-today)'):false}});
  assert(r,'no ready copy in the OFFLINE examples');
- assert(r.fs<=20&&r.row&&r.bh>=58&&r.pad==='22px','ready copy: '+JSON.stringify(r));
+ assert(r.fs<=20&&r.row&&r.bh>=50&&r.pad==='12px','ready copy: '+JSON.stringify(r));
  if(r.empty)assert(r.month<80,'empty Valmis · üle antud is '+r.month+' px high');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  const q=await page(browser,{viewport:{width:390,height:844},isMobile:true,hasTouch:true});await q.goto(url);await q.waitForTimeout(3500);
@@ -2634,6 +2635,14 @@ await test('v20.48: «Prindi A4» — one sheet, no menus and buttons on the pap
  const a=await st();assert(a.band&&a.btn&&!a.head,'before '+JSON.stringify(a));await p.click('[data-pr48]');const r=await st();
  assert(r.p===1&&r.head&&!r.band&&!r.nav&&!r.form&&!r.btn&&r.z<1&&r.z>=.58&&r.h*r.z<=1011,JSON.stringify(r));
  await p.waitForTimeout(1700);const b=await st();assert(b.band&&b.btn&&!b.head&&b.z===1&&!b.w,'after '+JSON.stringify(b));await p.ctx.close();
+});
+await test('v21.0.14: lower cards — the example with a note, two pizzas, sauce and drink fits the Kolde tablet whole; buttons ≥ 50 px, pizza names as big as before; without pp-k7 the old size is back',async()=>{
+ const p=await page(browser,{viewport:{width:1371,height:680}});await p.addInitScript(()=>localStorage.setItem('pp1763-valmis','col'));
+ await p.goto(url);await p.waitForTimeout(3000);
+ const st=()=>p.evaluate(()=>{const c=document.querySelector('#newOrders .ordercard'),r=c.getBoundingClientRect();return {b:r.bottom,h:r.height,btn:[...c.querySelectorAll('.cardfoot>button')].filter(b=>b.getClientRects().length).map(b=>b.offsetHeight),name:getComputedStyle(c.querySelector('.product-line .pp177-name')).fontSize}});
+ const a=await st();await p.evaluate(()=>document.documentElement.classList.remove('pp-k7'));await p.waitForTimeout(300);const b=await st();
+ assert(a.b<=680&&a.btn.every(x=>x>=50)&&a.name===b.name&&b.h-a.h>=50,JSON.stringify({a,b}));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);
