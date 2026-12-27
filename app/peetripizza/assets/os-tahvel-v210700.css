@@ -1,0 +1,60 @@
+/* Peetri Pizza v21.0.8 — Robinsoni OS, pack 34: a tablet and the larger text. No broken words, nothing wider than the screen. */
+/* 1. notices that stood glued together */
+html body.os93 .tu41 .res95+.empty,html body.os93 .tu41 .empty+.empty{margin-top:12px}
+html body.os93.org67.v-kaebused .note47{margin-top:8px}
+
+/* 2. tablet, 721–1019 px */
+@media screen and (min-width:721px) and (max-width:1019px){
+ html body.os93 .pk64{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html body.os93.org67.v-kohad .k93sum{gap:10px 12px}
+ html body.os93.org67.v-kohad .kt28{gap:8px}
+ html body.os93.org67.v-kohad .kt28 li{min-width:96px}
+ html body.os93.org67.v-kohad .k93sum .new95{margin:0 0 0 auto}
+ html body.os93 .f95>.who86:has(.seg86){grid-column:1/-1}
+ html body.os93.org67:not(.tx1):not(.tx2) .es480-nums{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html body.os93.org67:not(.tx1):not(.tx2) .es480-nums li{padding:18px 12px}
+ /* the five sections of Reklaam fit with the larger text too */
+ html body.os93.org67.tx1 main .sub67[data-n60="5"]{zoom:.91}
+ html body.os93.org67.tx2 main .sub67[data-n60="5"]{zoom:.834}
+}
+
+/* 3. phone with the larger text */
+@media screen and (max-width:760px){
+ html body.os93.org67.os93:is(.tx1,.tx2) #r37 .tl37{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body.os93.org67.os93:is(.tx1,.tx2) .pr204 label{grid-template-columns:52px minmax(0,1fr)}
+ html body.os93.org67.os93:is(.tx1,.tx2) .pr204 label>span{white-space:nowrap}
+ html body.os93.org67.os93:is(.tx1,.tx2) .pr204 label input{width:100%;min-width:0;box-sizing:border-box;padding-left:6px;padding-right:8px}
+ html body.os93.org67.os93:is(.tx1,.tx2) .tu41 .res95{grid-template-columns:minmax(0,1fr)}
+ html body.os93.org67.os93:is(.tx1,.tx2) .tu41 .res95 div{display:flex;align-items:baseline;gap:6px;grid-column:auto;padding:10px 14px}
+ html body.os93.org67.os93:is(.tx1,.tx2) .tu41 .res95 dt{flex:1;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left}
+ html body.os93.org67.os93:is(.tx1,.tx2) .tu41 .res95 dd{margin:0}
+ html body.os93.org67.os93:is(.tx1,.tx2) #graafik .sws800{grid-template-columns:minmax(0,1fr)}
+ html body.os93.org67.os93:is(.tx1,.tx2) :is(.sum800,.wk41t){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.os93.org67.os93:is(.tx1,.tx2) :is(.sum800,.wk41t)>li:last-child:nth-child(odd){grid-column:1/-1}
+ html body.os93.org67.os93:is(.tx1,.tx2) :is(.pop21l,.pz87)>li svg.hb{display:none}
+ html body.os93.org67.os93.v-koht:is(.tx1,.tx2) .pop21l>li{grid-template-columns:18px minmax(0,1fr) auto}
+ html body.os93.org67.os93.v-koht:is(.tx1,.tx2) #graafik .sum800 li{padding:9px 6px}
+ html body.os93.org67.os93.v-aruanne:is(.tx1,.tx2) ol.pz87 .nm87:has(.ph70){gap:6px}
+ html body.os93.org67.os93.v-aruanne:is(.tx1,.tx2) ol.pz87 .ph70{width:26px;height:26px}
+ html body.os93.org67.os93:is(.tx1,.tx2) .st91{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:10px}
+ html body.os93.org67.os93:is(.tx1,.tx2) .st91 li{flex-direction:row;gap:12px;font-size:14.5px;text-align:left}
+ html body.os93.org67.os93:is(.tx1,.tx2) .st91 li+li::before{top:-10px;left:17px;right:auto;width:0;height:10px;border-top:0;border-left:2px solid #cfe0d6}
+ html body.os93.org67.os93:is(.tx1,.tx2) .pi89{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.os93.org67.os93:is(.tx1,.tx2) .pp42 .fm74{grid-template-columns:minmax(0,1fr)}
+ html body.os93.org67.os93:is(.tx1,.tx2) .f95:not(.fm37)>*{grid-column:1/-1}
+ html body.os93.org67.os93:is(.tx1,.tx2) .it38>li{grid-template-columns:40px minmax(0,1fr) auto;gap:0 8px}
+ html body.os93.org67.os93:is(.tx1,.tx2) .it38>li>:is(img,.ic38){width:40px}
+ html body.os93.org67.os93:is(.tx1,.tx2) .fold83>summary{flex-wrap:wrap}
+ html body.os93.org67.os93:is(.tx1,.tx2) .fold83>summary>span+span{flex:1 1 100%;text-align:left}
+ html body.os93.org67.os93.v-kohad:is(.tx1,.tx2) .kt28 span{white-space:normal}
+ html body.os93.org67.os93.tx2 .pk64{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 4. computer with the larger text: the name of the pizza first, the bar takes what is left */
+@media screen and (min-width:1020px){html body.os93.org67.v-aruanne:is(.tx1,.tx2) ol.pz87>li{grid-template-columns:20px minmax(150px,1fr) minmax(30px,.5fr) 5.2em 34px 40px;gap:8px}}
+/* 5. narrow phone: the title and the names are whole */
+@media screen and (max-width:374px){
+ html body.os93.org67:not(.tx1):not(.tx2) .st91 li{font-size:11px}
+ html body.os93.org67.hd59.os93 .band .h58-t h1{font-size:15px}
+ html body.os93.org67 .wk41 .wk41t li>b{font-size:15.5px}
+ html body.os93.org67.v-kohad:not(.tx1):not(.tx2) details.k93>summary>h2{gap:6px;font-size:15px}
+}

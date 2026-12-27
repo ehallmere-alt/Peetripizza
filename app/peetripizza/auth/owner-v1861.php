@@ -227,7 +227,7 @@ function pp1861_heat_html(array $wh,array $dayCountByWd): string {
 /** A horizontal bar as tiny SVG (the page CSP allows no inline style attributes). $pct 0–100. */
 function pp1861_hbar(float $pct,string $class=''): string {
     $w=max(0.0,min(100.0,$pct));
-    return '<svg class="hb '.$class.'" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="tr" width="100" height="12" rx="6"/>'.($w>0?'<rect class="fl" width="'.round(max(1.2,$w),1).'" height="12" rx="6"/>':'').'</svg>';
+    return '<svg class="hb '.$class.'" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="tr" width="100" height="12" rx="2" ry="6"/>'.($w>0?'<rect class="fl" width="'.round(max(1.2,$w),1).'" height="12" rx="2" ry="6"/>':'').'</svg>';
 }
 /** 100% split bar (kaasa / kuller / kohapeal) as SVG with a 2px gap. $parts = [class=>[count,label]]. */
 function pp1861_split_svg(array $parts): string {
