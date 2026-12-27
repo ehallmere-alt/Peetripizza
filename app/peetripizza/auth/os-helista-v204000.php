@@ -18,7 +18,7 @@ function pp204000_tel(int $id,string $name=''): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES,'UTF-8');
     return '<a class="tel40" href="tel:'.$e($t).'"'.($name!==''?' aria-label="Helista: '.$e($name).'"':'').'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.3-2 1.3a11 11 0 0 0 6.8 6.8l1.3-2L21 15l-.5 2.4A2.5 2.5 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6a2.5 2.5 0 0 1 2.1-2.5z"/></svg>Helista</a>';
 }
-/** Täna: a small phone button in the row of a pizzeria that is «pole kindel». A silent site (nothing known about anybody) is no reason to call everybody. */
+/** Täna: a small phone button in the row of a pizzeria OS does not see though its site is open. A silent site (nothing known about anybody) is no reason to call everybody. */
 function pp204000_row(array $states,int $id,string $name): string {
     if(!in_array($states[$id]['k']??'',['m','q'],true)||pp202900_count($states)['q']===count($states))return '';
     return str_replace(['class="tel40"','</svg>Helista'],['class="tel40 ic40"','</svg>'],pp204000_tel($id,$name));

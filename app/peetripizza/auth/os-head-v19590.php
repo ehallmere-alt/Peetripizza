@@ -41,9 +41,9 @@ function pp19590_stats(array $ids,int $now): array {
     return ['ok'=>$ok,'all'=>$all,'cents'=>$cents,'n'=>$n];
 }
 
-/** «2/2 lahti» or '' when nothing has started yet. */
+/** «2/2 online» or '' when nothing has started yet. */
 function pp19590_state_text(array $s): string {
-    return $s['all']>0?$s['ok'].'/'.$s['all'].' lahti':'';
+    return $s['all']>0?$s['ok'].'/'.$s['all'].' online':'';
 }
 
 /** Header data, or null on any problem (then the page shows the plain header). */

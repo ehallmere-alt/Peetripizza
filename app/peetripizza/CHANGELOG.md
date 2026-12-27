@@ -7,6 +7,23 @@ Owner 27.12 «Добавим еще kulukaubandus. Доставляют коро
 3. A Juhataja writes for own pizzerias, sizes are changed only by the owner. A wrong entry can be deleted.
 4. Kulukaubandus is added to Tarnijad once, with its logo, phone, e-mail and website; a deleted one does not come back.
 
+## 20.99.3 — админка, пакет 30: одна страница вместо двух, больше вкладок на компьютере
+Eddyk 27.12: «Вкладки pitseriiiad и Koduleht не одно и тоже ?» → «Объединить»; «Когда на компьютере может добавить вкладок в меню а то мало там»; «Окошко 3 kaebust … уберем».
+1. Вкладки Koduleht больше нет, всё в Pitseeriad. Старый адрес `?v=koduleht` открывает Pitseeriad.
+2. В строке точки видно «N otsas», «OS: parool puudub» и что сайт не принял изменение. Внутри строки: кто отправляет на сайт, Ooteaeg на сайте, что именно otsas.
+3. Под списком «Mitu pitseeriat korraga»: закрыть или открыть несколько и Otsas в нескольких, две свёртки. Действие то же (`r86`), только у владельца.
+4. На компьютере в верхнем меню ещё Tainas и Frantsiis, от 1020 px и Kaebused с Kalender. Горит вкладка самой страницы.
+5. Второй ряд вкладок у Pitseeriad на компьютере убран (повторял верхний). На телефоне меню прежнее, в шапке три вкладки вместо четырёх.
+6. На Täna убрано окошко «N kaebust ootavad vastust». Число осталось в колокольчике.
+
+Eddyk «Надо чтобы были или онлайн или оффлайн проверь в чем дело»: только два состояния, Online и Offline, в шапке, на Täna, в Pitseeriad, на странице точки и на карте. Рядом всегда причина.
+- Online = сайт принимает заказы, рабочее время, и точку видно: включён планшет, сегодня был заказ или OS сама прочитала её заказы за последние 15 минут. В праздник без заказов одного чтения мало.
+- Offline: по часам закрыта, «Kodulehel kinni», «Tahvel väljas, parool puudub / sisselogimine aegunud / parool on vale / koduleht ei vasta», «Koduleht ei vasta».
+- Почему было «15 pole kindel»: планшет точки выключен, а вход на сайт, который он оставил, истёк или его нет. Лечит пароль точки в «OS loeb ise»; на Täna ссылка «N vajab parooli» открывает первую такую точку.
+- Точка, которую OS читает, но заказов ещё нет, раньше была «pole kindel», теперь Online. Шапка считала точки до чтения заказов и отставала на один заход, исправлено.
+
+Eddyk «Aruanne на весь экран»: на компьютере зелёный блок во всю ширину и целиком помещается по высоте.
+
 ## 20.99.2 — 2026-12-27 (Robinsoni OS: recipes from a file)
 Owner 27.12 sent photos of the recipe sheets of the kitchen. The repository is public, so the recipes themselves are not in the release.
 1. Retseptid → «Lisa retseptid failist»: the owner picks a file, OS shows every recipe and what would change, nothing is saved before «Lisa retseptid».

@@ -49,13 +49,13 @@ def php(code,*a):
     r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["os-v1895","os-v1900","owner-v1861","owner-v1881","owner-more-v1881","os-v1941","os-kaebused-v19530","os-v19180","os-read-v201300","os-otsus-v201000","os-vordlus-v201800","os-lihtne-v202100","owner-v1847","os-kampaania-v19950","os-prognoos-v19960","os-hero-v19830","os-periood-v202600","os-partner-v201000","os-tapp-v202800","os-recipes-v19250","os-menu-v19450","os-kodufoto-v20500","os-menuuleht-v203000"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
 # (1) menu, bell, old addresses
 c,h=page('?v=tooted');nav=cut(h,'<nav class="tabs tabs67"','</nav>');sub=cut(h,'<nav class="sub67"','</nav>')
-check('(1) v20.60 five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad',re.findall(r'<span>([^<]+)</span></a>',nav)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad'] and 't67-tooted" aria-current="page"' in nav,nav)
+check('(1) v20.60 five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad',re.findall(r'<span>([^<]+)</span></a>',re.sub(r'<a [^>]*x96.*?</a>','',nav))==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad'] and 't67-tooted" aria-current="page"' in nav,nav)
 check('(1) Menüü: Tooted, Retseptid, Hinnad, Omahind with icons',re.findall(r'<span>([^<]+)</span></a>',sub)==['Tooted','Retseptid','Hinnad','Omahind'] and sub.count('<svg')==4 and sub.count('aria-current')==1,sub)
 bell=cut(h,'id="h58-bell"','</details>');check('(1) bell always there, opens Kaebused',"kõik vastatud" in bell and 'href="?v=kaebused"' in bell and 'meelespea' in bell and 'class="h58-ico h58-bell"' in bell,bell)
 for v,t in (('retseptid','Retseptid'),('retsept&r=aaaaaaaa','Retseptid'),('kampaaniad','Kampaaniad'),('hinnad','Hinnad'),('koduleht&osa=menuu','Hinnad'),('toode&n=Margherita','Tooted')):
     c,h=page('?v='+v);S=cut(h,'<nav class="sub67"','</nav>');check('(1) %s: opens, lit «%s»'%(v,t),c==200 and not bad(h) and bal(h) and re.search(r'aria-current="page"><svg.*?</svg><span>%s<'%t,S),S)
 # (5) «?» on every page, three languages, three lines
-for v in ('punktid','aruanne','tooted','kohad','koduleht','tainas','tervis','pitseeriad','frantsiis','brand','menuu','kaebused','kampaaniad','hinnad','retseptid','kuu','aasta','arved','uus','video','esitlus','koht&id=47','fr&s=koolitus'):
+for v in ('punktid','aruanne','tooted','kohad','tainas','tervis','pitseeriad','frantsiis','brand','menuu','kaebused','kampaaniad','hinnad','retseptid','kuu','aasta','arved','uus','video','esitlus','koht&id=47','fr&s=koolitus'):
     c,h=page('?v='+v);H=cut(h,'id="abi30"','</details>');check('(5) «?» on '+v,c==200 and not bad(h) and H.count('<ol')==3 and H.count('<li>')==9 and 'lang="ru"' in H,H[:200])
 # (2)(19) one product
 c,h=page('?v=toode&n=Margherita');M=cut(h,'<main','</main>')

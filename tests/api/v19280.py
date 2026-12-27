@@ -57,7 +57,7 @@ tz=datetime.timezone(datetime.timedelta(hours=2));today=datetime.datetime.now(tz
 d=lambda n:(today+datetime.timedelta(days=n)).isoformat()
 # (1) tab + hub
 c,html=req(o,'os/?v=frantsiis')
-nav=html.split('<nav class="tabs')[1].split('</nav>')[0];sub=html.split('<nav class="sub67"')[1].split('</nav>')[0]
+nav=re.sub(r' up96\b','',html).split('<nav class="tabs')[1].split('</nav>')[0];sub=html.split('<nav class="sub67"')[1].split('</nav>')[0]
 # v19.67: v20.60: Frantsiis is a sub-tab of Pitseeriad; Pitseeriad lit, Frantsiis lit in the sub-tabs
 check('Frantsiis under Pitseeriad, no Bränd / Retseptid tabs',c==200 and 'Fatal' not in html and 'Warning' not in html and 't67-kohad" aria-current="page"' in nav and 'brand' not in nav and 'retseptid' not in nav and re.search(r'<a href="\?v=frantsiis" aria-current="page">(?:<svg.*?</svg>)?<span>Frantsiis<',sub),nav[-600:])
 tiles=re.findall(r'<a href="([^"]+)" class="t-(\w+)">',html)

@@ -116,7 +116,7 @@ try:
         for i in (2,B+2):req(o,'os/',{'csrf':T,'action':'switch','id':str(i),'what':w_,'on':'1','back':'kohad'})
     clear();c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'otsas','item':'t:3','grp':'valitud','ids[]':['2',str(B+2)]})
     W=[x for x in log() if x['m']!='GET'];check('Otsas from OS for many never reaches pappapizza.ee',c==303 and all(x['site']=='peetri' for x in W),(hd.get('Location'),W))
-    c,h,_=req(o,'os/?v=koduleht');check('Koduleht opens with both brands',c==200 and not bad(h) and '?v=kohad&amp;open=%d#'%(B+2) in h)
+    c,h,_=req(o,'os/?v=koduleht');check('Koduleht opens with both brands',c==200 and not bad(h) and 'id="k%d"'%(B+2) in h)
     # ---- brand look
     c,_,hd=req(p,'pappa/');check('/pappa/ while logged in -> kitchen',c==303 and hd.get('Location')=='/peetripizza/',(c,hd.get('Location')))
     c,_,hd=req(p,'',{'csrf':p['csrf'],'action':'logout'});check('logout of a Pappa point -> /pappa/',c==303 and hd.get('Location')=='/peetripizza/pappa/',(c,hd.get('Location')))
