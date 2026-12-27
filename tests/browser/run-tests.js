@@ -282,7 +282,7 @@ await test('v19.64/v20.63: the dot on the logo is green only when LIVE is connec
  await p.goto(url);await p.waitForTimeout(1500);
  const st=()=>p.evaluate(()=>({dot:document.getElementById('pp1964-dot')?.dataset.net,mode:document.getElementById('pp172-mode')?.dataset.state,sw:document.getElementById('pp1964-live')?.checked}));
  const bg=()=>p.evaluate(()=>{const l=document.querySelector('.topbar #pp2063-mark'),g=document.querySelector('.topbar .pp116-logo').getBoundingClientRect(),r=l.getBoundingClientRect();return (r.width>8&&r.left<g.right&&r.right>g.right-4&&r.top<g.bottom&&r.bottom>g.bottom-4?'':'off the logo ')+l.dataset.net+' '+getComputedStyle(l).backgroundColor});
- assert(!(await visible(p,'#pp1964-dot')),'20.63: the dot is back');assert(await bg()==='bad rgb(217, 45, 32)','dot on the logo not red without LIVE: '+await bg());assert(!(await visible(p,'#pp172-mode')),'OFFLINE|LIVE switch still visible');
+ assert(!(await visible(p,'#pp1964-dot')),'20.63: the dot is back');assert(await bg()==='off rgb(122, 130, 138)','21.0.6: dot on the logo not grey with LIVE off: '+await bg());assert(!(await visible(p,'#pp172-mode')),'OFFLINE|LIVE switch still visible');
  let s=await st();assert(s.dot==='bad'&&s.mode==='demo'&&s.sw===false,'offline start wrong: '+JSON.stringify(s));
  const anim=await p.evaluate(()=>getComputedStyle(document.getElementById('pp1964-dot')).animationName);assert(anim==='none','dot animated: '+anim);
  await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(600);
@@ -290,12 +290,32 @@ await test('v19.64/v20.63: the dot on the logo is green only when LIVE is connec
  await p.click('#pp1964-row label');await p.waitForTimeout(2500);
  s=await st();assert(s.dot==='ok'&&s.mode==='live'&&s.sw===true,'LIVE on wrong: '+JSON.stringify(s));assert(await bg()==='ok rgb(31, 166, 95)','dot on the logo not green with LIVE: '+await bg());
  down=true;await p.waitForTimeout(24000);
- s=await st();assert(s.dot==='bad','dot not red after LIVE outage: '+JSON.stringify(s));
+ s=await st();assert(s.dot==='bad','dot not red after LIVE outage: '+JSON.stringify(s));assert(await bg()==='bad rgb(217, 45, 32)','21.0.6: LIVE on without connection must be red, not grey: '+await bg());
  await p.click('#pp1964-row label');await p.waitForTimeout(1200);
  s=await st();assert(s.mode==='demo'&&s.sw===false&&s.dot==='bad','LIVE off wrong: '+JSON.stringify(s));
  await p.setViewportSize({width:390,height:844});await p.evaluate(()=>document.querySelector('#drawer [data-page="orders"]')?.click());await p.waitForTimeout(500);
- assert(await visible(p,'.topbar .pp116-logo')&&/^bad/.test(await bg()),'logo hidden or its dot not red on the phone');
+ assert(await visible(p,'.topbar .pp116-logo')&&/^off/.test(await bg()),'logo hidden or its dot not grey on the phone');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.6: a tap on the logo with the dot is the LIVE switch — on at once, off after one question; from another page it only leads back',async()=>{
+ for(const vp of [{width:1180,height:820},{width:390,height:844}]){
+  const p=await page(browser,{viewport:vp});
+  await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders:[liveOrder(1,'new')],updated_at:Math.floor(Date.now()/1000)})}));
+  await p.goto(url);await p.waitForTimeout(1500);
+  const st=()=>p.evaluate(()=>[document.getElementById('pp2063-mark').dataset.net,document.getElementById('pp1964-live').checked,document.body.classList.contains('live-active'),!!document.getElementById('pp210600-off')&&!document.getElementById('pp210600-off').hidden,document.querySelector('.topbar .pp116-logo').getAttribute('aria-pressed')].join());
+  const at=()=>p.evaluate(()=>{const r=document.getElementById('pp2063-mark').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
+  const is=async(want,m)=>{const s=await st();assert(s===want,vp.width+': '+m+': '+s)};
+  await is('off,false,false,false,false','start');
+  await p.mouse.click(...await at());await p.waitForTimeout(1500);await is('ok,true,true,false,true','a tap on the dot did not switch LIVE on');
+  await p.click('.topbar .pp116-logo');await p.waitForTimeout(300);await is('ok,true,true,true,true','switched off without the question');
+  const h=await p.evaluate(()=>[...document.querySelectorAll('#pp210600-off button')].map(b=>{const r=b.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=innerWidth&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===b}).join());assert(h==='true,true',vp.width+': question buttons covered or small '+h);
+  await p.click('#pp210600-off [data-pp210600=no]');await p.waitForTimeout(900);await is('ok,true,true,false,true','«Jäta sisse» did not keep LIVE');
+  await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(500);
+  await p.click('.topbar .pp116-logo');await p.waitForTimeout(500);await is('ok,true,true,false,true','from Seaded the logo touched LIVE');
+  assert(await p.evaluate(()=>document.body.classList.contains('pp-orders-view')),'the logo no longer leads to Tellimused');
+  await p.click('.topbar .pp116-logo');await p.click('#pp210600-off [data-pp210600=off]');await p.waitForTimeout(1500);await is('off,false,false,false,false','LIVE not switched off');
+  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
 });
 await test('v19.65: kitchen menu no longer says «ei muuda päris tellimusi» (statuses do reach the site); brand line stays',async()=>{
  const p=await page(browser);await p.goto(url);await p.waitForTimeout(1200);
