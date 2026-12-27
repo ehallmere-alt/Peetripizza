@@ -1,9 +1,16 @@
 # Changelog
 
-## 20.99.0 — 2026-12-27 (Ticket: the ready time is never cut on 58 mm)
+## 20.99.1 — 2026-12-27 (Ticket: the ready time is never cut on 58 mm)
 Owner 27.12, photo of a POS-58 ticket: «KULLERIGA Valmis 13:1». Only `assets/print-v169.js`.
 1. Windows prints the heaviest weight as Arial Black, wider than the font of our tests, and the box could not wrap. Now it wraps: on 58 mm KULLERIGA and KOHAPEAL get «Valmis 13:15» on their own line, KAASA and 80 mm paper stay on one line.
 2. Pre-order: «ETTETELLIMUS · Alusta 13:05» was 2 px too wide for the same reason, now a little smaller and it may wrap.
+
+## 20.97.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
+Owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток». Only Robinsoni OS; nothing is published or sent, the kitchen is not changed.
+1. «Kuhu postitad?» under the form: Facebook, Instagram or TikTok, with the files that network takes, each with its size and «Salvesta».
+2. New size `reels` (1080 × 1920): words stay out of the lower 35 % and off the right side, where Reels and TikTok put their own text and buttons. The phone video uses it too, and TikTok gets a picture.
+3. The text follows the network: more # words for Instagram and TikTok, no phone number on TikTok.
+4. On a phone «Jaga» hands the file to the app and copies the text. A browser that cannot make H.264 says so for Instagram, which takes nothing else.
 
 ## 20.95.0 — 2026-12-27 (Robinsoni OS: Tainas in one list, only real orders)
 Owner 27.12 «Тут вообще не понятно что за ванны». Only Robinsoni OS and the text of the dough reminder; nothing is sent to the sites.
