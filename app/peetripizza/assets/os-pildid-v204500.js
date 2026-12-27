@@ -5,16 +5,18 @@
  const blob=(cv,t,q)=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),t||'image/jpeg',q||0.93));
 
  /* ---------- (126) upload: at most 3000 px and under 1.9 MB, because the server takes 2 MB at once ---------- */
+ async function send(file,csrf){
+  try{
+   const src=await new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(file);}),im=new Image();await new Promise((y,n)=>{im.onload=y;im.onerror=n;im.src=src;});
+   let b=null;const c=document.createElement('canvas');for(const [max,q] of [[3000,0.9],[3000,0.82],[3000,0.72],[2400,0.72],[1800,0.7]]){const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);b=await blob(c,'image/jpeg',q);if(b.size<1900000)break;}
+   const f=new FormData();f.append('action','ft-fail');f.append('csrf',csrf);f.append('n',file.name);f.append('f',b,'foto.jpg');
+   const j=await (await fetch('./',{method:'POST',body:f,credentials:'same-origin'})).json();return j.done?j:{err:j.err||'Ei salvestunud.'};
+  }catch(_){return {err:'Seda faili ei saanud lugeda. Sobib JPG, PNG või WebP.'};}
+ }
  const up=$('up43');
  if(up)up.addEventListener('change',async()=>{
   const st=$('us43'),L=[...up.files];let ok=0,err='';up.disabled=true;
-  for(let i=0;i<L.length;i++){st.textContent='Laadin '+(i+1)+' / '+L.length+'…';
-   try{
-    const src=await new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(L[i]);}),im=new Image();await new Promise((y,n)=>{im.onload=y;im.onerror=n;im.src=src;});
-    let b=null;const c=document.createElement('canvas');for(const [max,q] of [[3000,0.9],[3000,0.82],[3000,0.72],[2400,0.72],[1800,0.7]]){const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);b=await blob(c,'image/jpeg',q);if(b.size<1900000)break;}
-    const f=new FormData();f.append('action','ft-fail');f.append('csrf',up.dataset.csrf);f.append('n',L[i].name);f.append('f',b,'foto.jpg');
-    const j=await (await fetch('./',{method:'POST',body:f,credentials:'same-origin'})).json();if(j.done)ok++;else err=j.err||'Ei salvestunud.';
-   }catch(_){err='Seda faili ei saanud lugeda. Sobib JPG, PNG või WebP.';}}
+  for(let i=0;i<L.length;i++){st.textContent='Laadin '+(i+1)+' / '+L.length+'…';const j=await send(L[i],up.dataset.csrf);if(j.done)ok++;else err=j.err;}
   up.disabled=false;up.value='';if(ok&&!err){location.href='?v=kampaaniad&osa=reklaam&leht=fotod&ok43=uus';return;}
   st.textContent=(ok?'Lisatud: '+ok+'. ':'')+err+(ok?' Laadi leht uuesti, et uusi näha.':'');
  });
@@ -22,31 +24,57 @@
  /* ---------- (121) covers, avatar, hours ---------- */
  const pf=$('pf43');
  if(pf){
-  const d=JSON.parse(pf.dataset.c43),S={fb:[1702,630],google:[1920,1080],avatar:[1080,1080],ajad:[1080,1350],ajadg:[1200,900]},pp=d.brand==='pappa';
+  const d=JSON.parse(pf.dataset.c43),v0=d.varv,S={fb:[1702,630],google:[1920,1080],avatar:[1080,1080],ajad:[1080,1350],ajadg:[1200,900]},pp=d.brand==='pappa';
   const lh=w=>{const i=T.I[d.logo];return i?w*i.naturalHeight/i.naturalWidth:0;};
+  /* v20.93: words, pizzas and photo; only what differs from the start is kept, so a new phone number on the site still comes through */
+  const KEY='pp-kaaned-v20930-'+d.id,A0={n:d.place?d.place.name:'',a:d.place?[d.place.addr,d.place.phone].filter(Boolean).join(' · '):'',h:'Oleme avatud',f:''},P0=d.pics.slice(),V=Object.assign({},A0),fsrc=f=>'?v=ft-img&f='+f,ed=$('ed93');
+  const tile=n=>[...ed.querySelectorAll('[data-pz93]')].find(b=>b.dataset.pz93===n),ftile=f=>[...ed.querySelectorAll('[data-ft93]')].find(b=>b.dataset.ft93===f),names=()=>d.pics.map(p=>p.n);
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of ['n','a','h'])if(typeof s[k]==='string')V[k]=s[k].slice(0,80);if(typeof s.f==='string'&&ftile(s.f))V.f=s.f;if(Array.isArray(s.p)&&s.p.length===P0.length&&s.p.every(tile))d.pics=s.p.map(n=>({n,src:tile(n).dataset.src}));if(typeof s.v==='string'&&pf.querySelector('[data-varv43="'+CSS.escape(s.v)+'"]'))d.varv=s.v;}catch(_){}
+  function keep(){const s={};for(const k in A0)if(V[k]!==A0[k])s[k]=V[k];if(names().join('|')!==P0.map(p=>p.n).join('|'))s.p=names();$('re93').hidden=!Object.keys(s).length;if(d.varv!==v0)s.v=d.varv;try{if(Object.keys(s).length)localStorage.setItem(KEY,JSON.stringify(s));else localStorage.removeItem(KEY);}catch(_){}}
+  function form(){ // the fields as the pictures are
+   ed.querySelectorAll('[data-t93]').forEach(i=>{if(i.value!==V[i.dataset.t93])i.value=V[i.dataset.t93];});
+   ed.querySelectorAll('[data-sl93]').forEach(b=>{const k=b.dataset.sl93,im=b.firstElementChild;if(k==='f'){im.hidden=!V.f;if(V.f)im.src=fsrc(V.f)+'&s=1';b.setAttribute('aria-pressed',String(!!V.f));}else{const p=d.pics[k];b.hidden=!p||!!V.f;if(p)im.src=(tile(p.n)||b).querySelector('img').src;}});
+   pf.querySelectorAll('[data-varv43]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.varv43===d.varv)));
+   ed.querySelectorAll('[data-pz93]').forEach(b=>b.setAttribute('aria-pressed',String(slot!==''&&slot!=='f'&&!!d.pics[slot]&&d.pics[slot].n===b.dataset.pz93)));ed.querySelectorAll('[data-ft93]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ft93===V.f)));
+  }
+  let slot='';
+  function open(k){slot=k;$('pz93').hidden=k===''||k==='f';if($('ft93'))$('ft93').hidden=k!=='f';ed.querySelectorAll('[data-sl93]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.sl93===k)));}
+  async function redo(){form();keep();await Promise.all(d.pics.map(p=>T.load(p.src)).concat(T.load(V.f?fsrc(V.f):'')));if(V.f&&!T.I[fsrc(V.f)]){V.f='';form();keep();say.textContent='Seda fotot ei saanud avada.';}show();}
   /** A logo with its middle at X, its top at y. */
   const mid=(x,X,y,w,c)=>{const h=lh(w);T.logo(x,d,X+w/2,y+h,w,T.dark(c[0]));return h;};
   function draw(cv,k,z){
    const [W,H]=S[k];z=z||1;cv.width=Math.round(W*z);cv.height=Math.round(H*z);const x=cv.getContext('2d'),c=T.pal(d);x.scale(z,z);x.imageSmoothingQuality='high';x.fillStyle=c[0];x.fillRect(0,0,W,H);
-   const name=d.place?d.place.name:'',addr=d.place?[d.place.addr,d.place.phone].filter(Boolean).join(' · '):'';
+   const name=V.n,addr=V.a,ph=V.f&&T.I[fsrc(V.f)];
    if(k==='fb'){ // the middle 1280 is seen on a phone; the round picture of the page covers the left lower corner
-    T.pizza(x,d,0,150,H/2,600,-0.2);T.pizza(x,d,1,W-150,H/2,600,0.3);let y=pp?56:70;y+=mid(x,W/2,y,pp?230:430,c)+(pp?84:100);const q=T.small(x,name,780,74,1,30);T.text(x,q[1][0]||'',W/2,y,q[0],T.B,c[1],'center');const a=T.small(x,addr,720,34,2,20);a[1].forEach((l,i)=>T.text(x,l,W/2,y+52+i*a[0]*1.3,a[0],T.B,c[3],'center'));
+    // v20.93: the owner's photo takes the left half, away from the words
+    const X=ph?1171:W/2,w=ph?580:780;if(ph)T.photo(x,ph,0,0,W/2,H,0);else{T.pizza(x,d,0,150,H/2,600,-0.2);T.pizza(x,d,1,W-150,H/2,600,0.3);}
+    const q=T.small(x,name,w,74,1,16),a=T.small(x,addr,Math.min(w,720),Math.min(34,q[0]*0.8),2,14);let y=(pp?56:70)-Math.max(0,a[1].length-1)*a[0]*1.3; // two small lines: everything a line higher
+    y+=mid(x,X,y,pp?230:430,c)+(pp?84:100);T.text(x,q[1][0]||'',X,y,q[0],T.B,c[1],'center');a[1].forEach((l,i)=>T.text(x,l,X,y+52+i*a[0]*1.3,a[0],T.B,c[3],'center'));
    }else if(k==='google'){
-    T.pizza(x,d,1,1610,250,560,0.4);T.pizza(x,d,2,1620,850,560,-0.5);T.pizza(x,d,0,1200,540,760,-0.2);const w=pp?300:520,h=lh(w);let y=250;T.logo(x,d,110+w,y+h,w,T.dark(c[0]));y+=h+110;const q=T.small(x,name,660,84,2,40);q[1].forEach((l,i)=>T.text(x,l,110,y+i*q[0]*1.15,q[0],T.B,c[1]));y+=(q[1].length-1)*q[0]*1.15+66;const a=T.small(x,addr.replace(' · ','\n'),660,40,3,24);a[1].forEach((l,i)=>T.text(x,l,110,y+i*a[0]*1.4,a[0],T.B,c[3]));T.text(x,d.site,110,y+a[1].length*a[0]*1.4+30,46,T.B,c[1]);
+    if(ph)T.photo(x,ph,840,0,W-840,H,0);else{T.pizza(x,d,1,1610,250,560,0.4);T.pizza(x,d,2,1620,850,560,-0.5);T.pizza(x,d,0,1200,540,760,-0.2);}const w=pp?300:520,h=lh(w),q=T.small(x,name,660,84,2,40),a=T.small(x,addr.replace(' · ','\n'),660,40,3,16),more=Math.max(0,q[1].length-1)*q[0]*1.15+66,all=h+110+more+a[1].length*a[0]*1.4+30;
+    let y=Math.max(50,Math.min(250,H-70-all));T.logo(x,d,110+w,y+h,w,T.dark(c[0]));y+=h+110;q[1].forEach((l,i)=>T.text(x,l,110,y+i*q[0]*1.15,q[0],T.B,c[1]));y+=more;a[1].forEach((l,i)=>T.text(x,l,110,y+i*a[0]*1.4,a[0],T.B,c[3]));T.text(x,d.site,110,y+a[1].length*a[0]*1.4+30,46,T.B,c[1]);
    }else if(k==='avatar'){const w=pp?600:800,h=lh(w);mid(x,W/2,H/2-h/2,w,c);
    }else{
-    const g=k==='ajadg',m=g?80:84,top=g?70:84,w=g?(pp?130:240):(pp?190:300),n=d.h.length,h=lh(w);T.logo(x,d,W-m,top+h,w,T.dark(c[0]));const hd=T.head(x,{t:'Oleme avatud'},g?700:540,g?110:170,g?190:330);hd.l.forEach((l,i)=>T.text(x,l.s,m,top+l.y,l.px,T.H,i?c[2]:c[1]));
+    const g=k==='ajadg',m=g?80:84,top=g?70:84,w=g?(pp?130:240):(pp?190:300),n=d.h.length,h=lh(w);T.logo(x,d,W-m,top+h,w,T.dark(c[0]));const hd=T.head(x,{t:V.h},g?700:540,g?110:170,g?190:330);hd.l.forEach((l,i)=>T.text(x,l.s,m,top+l.y,l.px,T.H,i?c[2]:c[1]));
     const y0=top+Math.max(hd.h,h)+(g?40:70),y1=H-(g?150:200),row=Math.min((y1-y0)/n,g?130:200),px=Math.min(row*0.56,g?70:82);let y=y0+((y1-y0)-row*n)/2;
     d.h.forEach(([a,b],i)=>{const by=y+row*(i+0.5)+px*0.35;T.text(x,a,m,by,px,T.B,c[3]);T.text(x,b||'Kinni',W-m,by,px,T.B,b?c[1]:c[2],'right');if(i){x.globalAlpha=0.25;x.fillStyle=c[3];x.fillRect(m,y+row*i,W-2*m,3);x.globalAlpha=1;}});
-    const q=T.small(x,name,W-2*m,g?44:52,1,24);T.text(x,q[1][0]||'',m,H-(g?88:118),q[0],T.B,c[1]);const a=T.small(x,[addr,d.site].filter(Boolean).join(' · '),W-2*m,g?30:34,1,18);T.text(x,a[1][0]||'',m,H-(g?42:62),a[0],T.B,c[3]);
+    const q=T.small(x,name,W-2*m,g?44:52,1,16);T.text(x,q[1][0]||'',m,H-(g?88:118),q[0],T.B,c[1]);const a=T.small(x,[addr,d.site].filter(Boolean).join(' · '),W-2*m,g?30:34,1,12);T.text(x,a[1][0]||'',m,H-(g?42:62),a[0],T.B,c[3]);
    }
    return cv;
   }
   const L=[...pf.querySelectorAll('[data-p43]')],show=()=>L.forEach(cv=>draw(cv,cv.dataset.p43,0.5)),one=async k=>K.save(await blob(draw(document.createElement('canvas'),k)),d.fn+'-'+{fb:'facebook-kaas',google:'google-kaas',avatar:'profiilipilt',ajad:'lahtiolekuajad',ajadg:'lahtiolekuajad-google'}[k]+'.jpg');
   pf.addEventListener('click',async e=>{const b=e.target instanceof Element?e.target.closest('button'):null;if(!b)return;
-   if(b.dataset.varv43){d.varv=b.dataset.varv43;pf.querySelectorAll('[data-varv43]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show();}
+   if(b.dataset.varv43){d.varv=b.dataset.varv43;form();keep();show();}
+   else if(b.dataset.sl93){open(slot===b.dataset.sl93?'':b.dataset.sl93);form();}
+   else if(b.dataset.pz93){const n=b.dataset.pz93,i=+slot,j=names().indexOf(n);if(j>=0)d.pics[j]=d.pics[i];d.pics[i]={n,src:b.dataset.src};open('');redo();} // already on the picture: the two change places
+   else if(b.dataset.ft93!==undefined){V.f=b.dataset.ft93;open('');redo();}
+   else if(b.id==='re93'){Object.assign(V,A0);d.pics=P0.slice();open('');redo();}
    else if(b.dataset.sv43||b.id==='all43'){b.disabled=true;try{for(const k of b.dataset.sv43?[b.dataset.sv43]:L.map(c=>c.dataset.p43)){await one(k);if(!b.dataset.sv43)await wait(450);}say.textContent=b.dataset.sv43?'Pilt on allalaadimistes.':'Kõik pildid on allalaadimistes.';}catch(_){say.textContent='Salvestamine ei õnnestunud. Proovi uuesti.';}b.disabled=false;}});
-  R.ready(d).then(show);
+  ed.addEventListener('input',e=>{const k=e.target.dataset.t93;if(!k)return;V[k]=e.target.value;keep();show();});
+  const u=$('up93');
+  if(u)u.addEventListener('change',async()=>{const f=u.files[0],st=$('us93');if(!f)return;u.disabled=true;st.textContent='Laadin…';const j=await send(f,d.csrf);u.disabled=false;u.value='';st.textContent=j.done?'':j.err;if(!j.done)return;
+   const b=ftile('').cloneNode(true),im=document.createElement('img');im.alt='';im.width=im.height=96;im.src=fsrc(j.done)+'&s=1';b.dataset.ft93=j.done;b.firstElementChild.replaceWith(im);b.lastElementChild.textContent=f.name.replace(/\.[a-z0-9]{2,5}$/i,'');ftile('').after(b);V.f=j.done;open('');redo();});
+  form();R.ready(d).then(redo);
  }
 
  /* ---------- (122) Wolt and Bolt: white background, the dish in the middle, no text and no logo ---------- */
