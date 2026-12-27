@@ -13,7 +13,7 @@ function pp206000_map(): array {
     'aruanne'=>['Aruanne',[''=>['','?v=aruanne',[['aruanne','Aruanne'],['kuu','Kuu aruanne'],['aasta','Aasta'],['aastapilt','Aasta pilt']]]]],
     'tooted'=>['Menüü',[
         'tooted'=>['Tooted','?v=tooted',[['tooted','Tooted'],['ost','Ostunimekiri']]],
-        'retseptid'=>['Retseptid','?v=retseptid',[['retseptid','Retseptid'],['menuu','Menüükaart']]],
+        'retseptid'=>['Retseptid','?v=retseptid',[['retseptid','Retseptid']]],
         'hinnad'=>['Hinnad','?v=hinnad',[['hinnad','Hinnad kodulehel']]],
         'omahind'=>['Omahind','?v=kampaaniad&osa=omahind',[['kampaaniad&osa=omahind','Omahind',1]]]]],
     'kampaaniad'=>['Reklaam',[
@@ -63,7 +63,7 @@ function pp206000_old(): string {
 function pp206000_tiles(array $tiles,callable $li): string {
     $G=['Inimesed ja kohad'=>['?v=votjad','?v=teekond','?v=kaart'],'Lepingud ja raha'=>['?v=fr&s=lepingud','?v=arved','?v=yleandmine'],
         'Õpe ja standard'=>['?v=brand','?v=raamat','?v=fr&s=koolitus','?v=eksam'],'Koostöö'=>['?v=fr&s=partnerid','?v=fr&s=pakkumised']];
-    $skip=['?v=retseptid','?v=menuu',...array_map(static fn($k)=>'?v='.$k,pp206400_hidden())]; // the first two live in Menüü → Retseptid; v20.73 (262)
+    $skip=['?v=retseptid',...array_map(static fn($k)=>'?v='.$k,pp206400_hidden())]; // the first one lives in Menüü → Retseptid; v20.73 (262)
     $by=[];foreach($tiles as $t)if(!in_array($t[1],$skip,true)){$to='Koostöö';foreach($G as $g=>$h)if(in_array($t[1],$h,true))$to=$g;$by[$to][]=$li($t);}
     $o='';foreach($G as $g=>$h)if(!empty($by[$g]))$o.='<h3 class="fg60">'.$g.'</h3><ul class="fr280-tiles">'.implode('',$by[$g]).'</ul>';
     return $o;

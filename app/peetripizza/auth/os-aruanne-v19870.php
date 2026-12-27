@@ -39,8 +39,8 @@ function pp19870_points(array $rows,callable $nameOf,callable $brandChip,bool $c
     uasort($rows,static fn($a,$b)=>$b['x']['m']<=>$a['x']['m']);
     $max=max(1,max(array_map(static fn($r)=>(int)$r['x']['m'],$rows)));
     $sum=max(1,array_sum(array_map(static fn($r)=>(int)$r['x']['m'],$rows)));
-    $o='<ol class="pt87">';
-    foreach($rows as $id=>$r){$x=$r['x'];$st=$r['st']??null;$id=(int)$id;
+    $o='<ol class="pt87">';$k=0;$more=count($rows)-10; // v20.99.9: as long as the ten pizzas next to it
+    foreach($rows as $id=>$r){$x=$r['x'];if(++$k===11&&$more>1)$o.='</ol><details class="mr99"><summary>Veel '.$more.' pitseeriat</summary><ol class="pt87">';$st=$r['st']??null;$id=(int)$id;
         $share=(int)round($x['m']*100/$sum);
         $facts=[number_format((int)$x['n'],0,',',' ').' tell.'];if($st)$facts[]='★ '.number_format((float)$st['avg'],1,',','');
         $o.='<li class="b-'.(pp1848_brand($id)==='pappa'?'pappa':'peetri').'">'
@@ -50,7 +50,7 @@ function pp19870_points(array $rows,callable $nameOf,callable $brandChip,bool $c
            .'<span class="s87"><svg class="bar87" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bg" width="100" height="6" rx="3"/><rect class="fg" width="'.max(2,(int)round($x['m']*100/$max)).'" height="6" rx="3"/></svg>'
            .'<b class="sh87">'.$share.'%</b><small>'.pp19870_e(implode(' · ',$facts)).'</small></span></li>';
     }
-    return $o.'</ol>';
+    return $o.'</ol>'.($more>1?'</details>':'');
 }
 
 /** (5) Top 5 pizzas with their share of all pizzas sold; ▲▼ in pieces vs the period before stays (19.42). */

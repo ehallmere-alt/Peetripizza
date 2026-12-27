@@ -47,7 +47,6 @@ c,h=page('kampaaniad&osa=omahind');check('Omahind: photo, the € sign stays wit
 c,h=page('ekraanid');check('Ekraanid: a drawing on each of the six buttons',c==200 and not bad(h) and h.count('<svg class="sc70"')==6 and 'NAN' not in h)
 c,h=page('kampaaniad');check('Kampaaniad: three rows with icons',c==200 and not bad(h) and len(re.findall(r'<a class="i70" href="[^"]+"><svg',h))==3)
 c,h=page('kampaaniad&osa=reklaam');n=h.split('nav37')[1].split('</nav>')[0];check('Postitused: every page has an icon',c==200 and not bad(h) and n.count('<a ')==n.count('<svg')==6,n[:400])
-c,h=page('menuu');check('Menüükaart: back to Retseptid',c==200 and not bad(h) and re.search(r'class="rc251-back"><a [^>]*href="\?v=retseptid"',h),h[h.find('rc251-back'):][:300])
 check('no inline style',not any(' style="' in page(q)[1].split('<main')[1] for q in('veel','hinnad','ekraanid','kampaaniad')))
 for f in[D,RC,SM+'/peetri-list.json',SM+'/peetri-m-kolde-selver.json']:os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

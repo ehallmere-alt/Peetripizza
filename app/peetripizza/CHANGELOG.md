@@ -1,11 +1,31 @@
 # Changelog
 
-## 20.99.7 — 2026-12-27 (Robinsoni OS: pizza boxes by orders, supplier Kulukaubandus)
+## 21.0.1 — 2026-12-27 (Robinsoni OS: pizza boxes by orders, supplier Kulukaubandus)
 Owner 27.12 «Добавим еще kulukaubandus. Доставляют коробки, будем считать коробки», then «коробки считать по заказам, вводить ничего не буду». Nothing is typed in, ordered or sent; the kitchen screen is not changed.
 1. Tainas → «Karbid»: small, large and family boxes used in a period, in all and by pizzeria. One box for a pizza, none for orders eaten in the pizzeria, none for kebab rolls and pasta.
 2. What is left on the shelf is not shown: without deliveries it cannot be known. The page says that OS does not see all sales. Pizzas without a plain size (gluten-free, whole grain) are named apart.
 3. The day totals (`analytics-days-<id>.json`) get `b` with four numbers; sizes are read since 20.30, earlier days are not made up.
 4. Kulukaubandus is added to Tarnijad once, with its logo, phone, e-mail and website; a deleted one does not come back.
+
+## 20.99.9 — админка, пакет 32: проверка всех кнопок, без дублей
+Eddyk 27.12: «Пробегись по всей админки и сам по нажимай на все кнопки, проверь чтобы все работало, дубли удалим. И организуй все».
+1. Меню для печати одно: Reklaam → Trükised → Menüü. Старая страница «Menüükaart» убрана (была без цен), её адрес открывает Trükised, `paber=a3` открывает Suur menüü.
+2. «Lisa pitseeriad» переехало из Seaded в Uus pitseeria (свёртка «Lisa mitu korraga»), там же «Peidetud» с кнопкой вернуть.
+3. Kampaaniad: одна кнопка новой кампании вместо двух; «Valmis postitus ilma kampaaniata» убрано, посты делает Reklaam → Tee ise.
+4. Tooted: у вкладок Pitsad / Joogid / Muu нет числа, оно не совпадало с Tootegrupid (часть строк там не входит в сумму).
+5. Aruanne: в списке пиццерий десять первых, остальные в свёртке «Veel N pitseeriat».
+6. Kõik lehed на компьютере колонками без дыр. На Täna от 1020 px нет второй ссылки на Kalender, она есть в меню.
+7. Пустые страницы: у Juhataja на Eksam, Ekraanid и Kuu pitsa был чистый фон без единого слова, старый слой прятал фразу «ещё ничего нет». Теперь она видна.
+8. Проверено на копии: все адреса OS владельца и Juhataja, кнопки на компьютере и на телефоне.
+
+## 20.99.8 — Aruanne на компьютере: воздух вместо «слиплось»
+Eddyk 27.12, фото с кассового компьютера 4:3: «Aruanne что-то совсем слиплась».
+1. Блок выручки по-прежнему во всю ширину окна, но это отдельная карточка: между ней и шапкой есть отступ, внутри шире поля.
+2. От 1020 px сумма, среднее, лучший день и бренды стоят слева, периоды и график справа. График крупнее, весь блок помещается на экран 1280×720.
+3. «Vali kuupäevad» это кнопка рядом с периодами, форма открывается поверх графика и ничего не сдвигает.
+4. Сумма над столбиком, через которую шёл бы пунктир среднего, поднимается над ним (Täna и Aruanne).
+5. «?» стоит рядом с логотипом, а не на нём, на всех страницах OS.
+6. «Mitu pitseeriat korraga»: если часть точек пропущена из-за выключателя, а остальным отправлено, OS больше не пишет «Ei salvestunud».
 
 ## 20.99.6 — админка, пакет 31: расход продуктов и две группы точек
 Eddyk 27.12: «Тут надо добавить больше продуктов, сыр, ветчина и так далее. И выровнять отдел а то пустого места много» и «Сделай раздельно те которые онлайн и оффлайн».

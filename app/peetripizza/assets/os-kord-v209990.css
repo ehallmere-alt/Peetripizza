@@ -1,0 +1,19 @@
+/* Peetri Pizza v20.99.9 — Robinsoni OS, pack 32: every thing in one place. */
+
+/* Kõik lehed: no holes between the groups */
+@media (min-width:760px){
+ html body.os93.org67 .koik60{display:block;columns:3 300px;column-gap:16px}
+ html body.os93.org67 .koik60>*{break-inside:avoid;margin:0 0 16px!important}
+ html body.os93.org67 .koik60>:not(.k60){column-span:all}
+}
+
+/* Aruanne: ten pizzerias, the rest in a fold */
+html body.os93.org67.v-aruanne .mr99>summary{display:flex;align-items:center;min-height:48px;border-top:1px solid #eef1ef;color:#17643f;font-size:15px;font-weight:700;cursor:pointer;list-style:none}
+html body.os93.org67.v-aruanne .mr99>summary::-webkit-details-marker{display:none}
+html body.os93.org67.v-aruanne .mr99>summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px;border-radius:8px}
+
+/* Täna: Kalender is a tab in the menu of a wide computer */
+@media (min-width:1020px){html body.os93.org67 .lk42 a[href="?v=kalender"]{display:none}}
+/* 5. A page whose only content is "nothing here yet" was a blank page: an old layer hides a panel that holds just p.empty.
+   On these pages the sentence is the answer, so it stays. Aruanne and Täna keep hiding empty blocks. */
+html body.os93.org67:is(.v-eksam,.v-ekraanid,.v-kampaaniad,.v-trykised,.v-hinnad,.v-toode,.v-aasta) main .panel:has(>p.empty):not(:has(>:not(header):not(p.empty))){display:block}

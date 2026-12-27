@@ -157,7 +157,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $o='<section class="rc251" aria-label="Retseptid"><header class="rc251-head"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Retseptid</h2>'
         .'<p>Iga pitsa ühtemoodi: koostis grammides, ahi ja sammud.</p></div>'
-        .($full?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').(function_exists('pp19450_menu')?'<a class="bb99-print mn450-go" href="?v=menuu">Menüükaart</a>':'').'</header>'; // v19.45
+        .($full?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').'<a class="bb99-print mn450-go" href="?v=trykised&amp;osa=menuu#valik64">Prindi menüü</a>'.'</header>'; // v19.45
     $add='';
     if($boss){
         $have=[];foreach($names??array_column($list,'name') as $hn)$have[mb_strtolower((string)$hn,'UTF-8')]=true;

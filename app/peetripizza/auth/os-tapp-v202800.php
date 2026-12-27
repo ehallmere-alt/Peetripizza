@@ -91,17 +91,6 @@ function pp202800_ideas(array $c): string {
     foreach($R as [$t,$v,$s])$o.='<div><dt>'.$t.'</dt><dd>'.pp19950_e($v).'</dd>'.($s!==''?'<small>'.pp19950_e($s).'</small>':'').'</div>';
     return $o.'</dl></section>';
 }
-/** (9) A post that needs no campaign: the best sellers of each brand, the same copy button as a campaign post. */
-function pp202800_post(array $c): string {
-    $o='';$B=pp19950_brands($c['ids']);
-    foreach($B as $br=>$ids){
-        $z=array_keys(pp1922_pizzas(pp202800_past($c,$ids)['z'],3));if(count($z)<3)continue;
-        [$site,$url]=pp19950_url($ids,$c['nameOf'],(int)$c['now']);$n=$br==='pappa'?'Pappa Pizza':'Peetri Pizza';
-        $tx="🍕 Meie klientide lemmikud\n\n1. ".$z[0]."\n2. ".$z[1]."\n3. ".$z[2]."\n\nMilline on sinu lemmik?\nTelli: ".$url."\n".($br==='pappa'?'#PappaPizza':'#PeetriPizza');
-        $o.='<div class="ad95b"><h3>'.$n.'</h3><label for="tx28'.$br.'">Postitus Facebooki või Instagrami</label><textarea id="tx28'.$br.'" class="tx95" rows="9">'.pp19950_e($tx).'</textarea><div class="act95"><button type="button" class="primary" data-copy95="tx28'.$br.'">Kopeeri tekst</button></div></div>';
-    }
-    return $o===''?'':'<section class="panel wide k95" id="post28"><header><h2>Valmis postitus ilma kampaaniata</h2></header><div class="ads204'.(count($B)>1?' two':'').'">'.$o.'</div><p class="hint95">Lemmikud on viimase 28 päeva enim ostetud pitsad. Midagi ei postitata ise.</p></section>';
-}
 
 /** (10) The missing prices used in most pizzas; filling them opens the most. */
 function pp202800_first(array $miss,int $gain=0): string { // $gain: v20.78 (2)

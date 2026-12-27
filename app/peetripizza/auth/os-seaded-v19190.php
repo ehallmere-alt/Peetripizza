@@ -29,7 +29,6 @@ function pp19190_open(string $ok): string {
      'koogile'=>['notice','notice0','task','taskbad','taskdel'],
      'kontaktid'=>['contacts','contactsbad'],
      'juhatajad'=>['mgr','mgrdel','mgrname','mgrpw','mgrids','mgrsame','mgrmany','mgrbad'],
-     'lisa'=>['many','many0','show','add','hide'],
      'sms'=>['sms','smsbad','smstest','smstestbad','smsnum'],
      'seadmed'=>['forgot','osout'],
     ];

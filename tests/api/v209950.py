@@ -1,4 +1,4 @@
-# 20.99.7: pizza boxes in OS by orders, supplier Kulukaubandus. Run after tests/api/setup.sh.
+# 21.0.1: pizza boxes in OS by orders, supplier Kulukaubandus. Run after tests/api/setup.sh.
 import html,urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__));WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'

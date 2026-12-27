@@ -275,7 +275,6 @@ function pp19280_hub(array $c): string {
      ...($boss?[['votjad','?v=votjad','Partnerid',($n59=count(ppfk_all()))?$n59.' lisatud':'Pitseeriad, leping ja arved koos',false]]:[]), // v20.59 (253)
      ...($boss?[['teekond','?v=teekond','Partneri teekond',$tk43?$tk43.' teel'.($tl43?' · '.$tl43.' möödas':''):'Lisa esimene avaldus',$tl43>0],['kaart','?v=kaart','Kaart','Kus oleme ja kus mitte',false]]:[]),
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
-     ['menuu','?v=menuu','Menüükaart',(function_exists('pp19450_own')?count(array_filter($c['rc'],'pp19450_own')):0).' pitsat fotoga',false], // v19.45
      ['retseptid','?v=retseptid','Retseptid',$rcN.' retsepti'.($rcN&&$boss?' · '.pp19280_confirmed('retseptid',$ids).' / '.$n.' kinnitanud':''),false],
      ['koolitus','?v=fr&s=koolitus','Koolitus',count($kl).' õppetundi',false],
      ['eksam','?v=eksam','Eksam',($x43=ppfr_exam_get())['ok']?(($n43=count(array_filter($x43['r'],static fn($r)=>$r['ok']&&in_array($r['p'],$ids,true))))?$n43.' tehtud':'Keegi pole veel teinud'):($boss?'Kinnita küsimused':'Pole veel avatud'),$boss&&!$x43['ok']], // v20.47 (147)
@@ -356,7 +355,7 @@ function pp19280_card(string $sec,string $id,array $r,array $c): string {
     foreach($S['fields'] as [$k,$t,$label])if($t==='pdf'&&($r[$k]??'')!=='')$o.='<p><a class="rc251-btn" href="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=pdf&amp;h='.$e($r[$k]).'" target="_blank" rel="noopener">'.$e($label).' ↗</a></p>';
     if($sec==='partnerid'){$of=pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$c['ids'],$today);$of=array_filter($of,static fn($x)=>$x['partner']===$id);
         if($of){$o.='<h3>Kehtivad pakkumised</h3><ul class="fr280-mini">';foreach($of as $oid=>$x)$o.='<li><a href="?v=fr&amp;s=pakkumised&amp;id='.$e($oid).'">'.$e($x['title']).'</a> <small>kuni '.$e(pp19280_date($x['until'])).'</small></li>';$o.='</ul>';}}
-    if($sec==='partnerid'&&preg_match('/kulukaubandus/iu',$title))$o.='<p><a class="rc251-btn" href="?v=karbid">Karbid</a></p>'; // v20.99.7
+    if($sec==='partnerid'&&preg_match('/kulukaubandus/iu',$title))$o.='<p><a class="rc251-btn" href="?v=karbid">Karbid</a></p>'; // v21.0.1
     $o.='</article>';
     if($sec==='koolitus')$o.=pp19280_done_box($id,$c);
     return $o;

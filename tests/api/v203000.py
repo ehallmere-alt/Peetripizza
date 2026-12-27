@@ -55,7 +55,7 @@ bell=cut(h,'id="h58-bell"','</details>');check('(1) bell always there, opens Kae
 for v,t in (('retseptid','Retseptid'),('retsept&r=aaaaaaaa','Retseptid'),('kampaaniad','Kampaaniad'),('hinnad','Hinnad'),('koduleht&osa=menuu','Hinnad'),('toode&n=Margherita','Tooted')):
     c,h=page('?v='+v);S=cut(h,'<nav class="sub67"','</nav>');check('(1) %s: opens, lit «%s»'%(v,t),c==200 and not bad(h) and bal(h) and re.search(r'aria-current="page"><svg.*?</svg><span>%s<'%t,S),S)
 # (5) «?» on every page, three languages, three lines
-for v in ('punktid','aruanne','tooted','kohad','tainas','tervis','pitseeriad','frantsiis','brand','menuu','kaebused','kampaaniad','hinnad','retseptid','kuu','aasta','arved','uus','video','esitlus','koht&id=47','fr&s=koolitus'):
+for v in ('punktid','aruanne','tooted','kohad','tainas','tervis','pitseeriad','frantsiis','brand','kaebused','kampaaniad','hinnad','retseptid','kuu','aasta','arved','uus','video','esitlus','koht&id=47','fr&s=koolitus'):
     c,h=page('?v='+v);H=cut(h,'id="abi30"','</details>');check('(5) «?» on '+v,c==200 and not bad(h) and H.count('<ol')==3 and H.count('<li>')==9 and 'lang="ru"' in H,H[:200])
 # (2)(19) one product
 c,h=page('?v=toode&n=Margherita');M=cut(h,'<main','</main>')

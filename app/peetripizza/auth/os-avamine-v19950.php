@@ -27,7 +27,7 @@ function pp19951_all(): array {
     return $o;
 }
 function pp19951_site(): array {$o=[];foreach(pp1815_upstream_list() as $u)if(is_array($u)&&(int)($u['id']??0)>0)$o[(int)$u['id']]=['n'=>(string)$u['name'],'r'=>(string)($u['region']??'')];return $o;}
-/** Show the pizzeria in Robinsoni OS and on the kitchen login (same as Seaded → Lisa pitseeriad). */
+/** Show the pizzeria in Robinsoni OS and on the kitchen login (same as «Lisa mitu korraga»). */
 function pp19951_connect(int $pid,string $brand): bool {
     $o=pp1847_overrides();$o['hidden']=array_values(array_diff($o['hidden'],[$pid]));if(!in_array($pid,$o['added'],true))$o['added'][]=$pid;$o['brands'][$pid]=$brand;
     if(!pp1847_save_overrides($o))return false;
@@ -133,7 +133,7 @@ function pp19951_page(array $c): string {
         .'<label>Avamine<input type="date" name="open" min="'.$today.'"></label><div class="w95 act95"><button type="submit" class="primary">Alusta</button></div></form></section>';
     $op=$pick(null);
     $o.='<section class="panel k95"><header><h2>Pitseeria juba töötab</h2></header><p>Lisa see Robinsoni OS-i: tahvel, printer ja parool.</p>'
-        .($op!==''?'<form method="post" class="f95">'.$hid('join').'<label class="w95">Pitseeria<select name="pid" required><option value="">Vali…</option>'.$op.'</select></label><div class="w95 act95"><button type="submit" class="primary">Lisa OS-i</button><a href="?v=pitseeriad#lisa">Lisa mitu korraga</a></div></form>':'<p class="empty">Kõik kodulehe pitseeriad on juba lisatud või koduleht ei vastanud.</p>').'</section></div>';
+        .($op!==''?'<form method="post" class="f95">'.$hid('join').'<label class="w95">Pitseeria<select name="pid" required><option value="">Vali…</option>'.$op.'</select></label><div class="w95 act95"><button type="submit" class="primary">Lisa OS-i</button></div></form>':'<p class="empty">Kõik kodulehe pitseeriad on juba lisatud või koduleht ei vastanud.</p>').($c['many']??'').'</section></div>';
     if($old!=='')$o.='<details class="act ol95"><summary>Avatud pitseeriad</summary><ul class="ls95 av95">'.$old.'</ul></details>';
     return $o;
 }

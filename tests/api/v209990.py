@@ -1,0 +1,61 @@
+# 20.99.9: one place for every thing, no blank pages (owner 27.12). Run after tests/api/setup.sh. Nothing real is contacted.
+import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,time
+BASE='http://127.0.0.1:8097/peetripizza/'
+A=os.path.dirname(os.path.abspath(__file__));WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
+OWNER=A+'/web/d1/peetri_owner_auth.php';LOC=A+'/web/d1/peetri_locations.php'
+class NR(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*a,**k):return None
+op=urllib.request.build_opener(NR);res=[]
+def check(name,cond,info=''):
+    res.append(bool(cond));print(('PASS ' if cond else 'FAIL ')+name+('' if cond else '  -> '+str(info)[:500]))
+def req(jar,path,data=None):
+    body=urllib.parse.urlencode(data,doseq=True).encode() if data is not None else None
+    r=urllib.request.Request(BASE+path,data=body,headers={'Cookie':jar['c']} if jar.get('c') else {})
+    try:x=op.open(r);code=x.status;txt=x.read().decode();hd=x.headers
+    except urllib.error.HTTPError as e:code=e.code;txt=e.read().decode();hd=e.headers
+    for v in hd.get_all('Set-Cookie') or []:
+        m=re.match(r'(PEETRI_(?:STAFF|OS)=[^;]*)',v)
+        if m:jar['c']=m.group(1)
+    return code,txt,hd
+csrf=lambda x:re.search(r'name="csrf" value="([^"]+)"',x).group(1)
+bad=lambda h:re.search(r'(Warning|Notice|Deprecated|Fatal error|Parse error)</b>|(Warning|Notice|Deprecated|Fatal error): ',h)
+bal=lambda h:all(len(re.findall('<%s[ >]'%t,h))==h.count('</%s>'%t) for t in('div','section','details','form','ul','nav'))
+for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json'):os.remove(f)
+subprocess.run(['php','-r','file_put_contents($argv[1],"<?php return ".var_export(["hash"=>password_hash("omanik-test-123",PASSWORD_DEFAULT)],true).";");',OWNER],check=True)
+open(LOC,'w').write("<?php return [['id'=>47,'name'=>'Kolde Selver'],['id'=>65,'name'=>'Kose']];")
+def login(pw):
+    j={};_,h,_=req(j,'os/');req(j,'os/',{'csrf':csrf(h),'action':'owner-login','password':pw});return j
+nav=lambda h:h.split('<nav class="tabs tabs67"')[1].split('</nav>')[0]
+lit=lambda h:re.findall(r'class="t67 t67-(\w+)([^"]*)" aria-current="page"',nav(h))
+summ=lambda h,i:(re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%i,h,re.S) or [0,''])[1]
+now=int(time.time())
+json.dump({'toppings':{'3':'Jalapeño'},'products':{'12':'Pepsi 0,5l'}},open(PD+'/site-catalog-v1842.json','w'))
+R=lambda t,w:{'closed':False,'wait':w,'toppings':t,'products':[],'hours':[],'phone':''}
+def site(t=[3]):json.dump({'at':now,'tried':now,'rows':{'47':R(t,20),'65':R([],20)}},open(PD+'/owner-site-v1847.json','w'))
+site([])
+o=login('omanik-test-123');c,h,_=req(o,'os/?v=uus');T=csrf(h)
+
+# 1. one printed menu
+for q,w in(('',"osa=menuu"),('&paber=a3',"osa=suur"),('&b=pappa',"osa=menuu")):
+    c,_,hd=req(o,'os/?v=menuu'+q);L=hd.get('Location') or '';check('old menu address%s goes to Trükised'%q,c==302 and 'v=trykised&'+w in L,L)
+for v in('retseptid','veel','frantsiis','esitlus'):
+    c,x,_=req(o,'os/?v='+v);check(v+': no link to the old menu page',c==200 and not bad(x) and bal(x) and 'v=menuu' not in x)
+
+# 2. pizzerias are added in one place
+json.dump({'at':now,'items':[{'id':47,'name':'Kolde','region':'Tallinn'},{'id':9201,'name':'Peetri Test A','region':'Tartu'}]},open(PD+'/pizzeria-list.json','w'))
+c,h,_=req(o,'os/?v=uus');check('Uus pitseeria: «Lisa mitu korraga» with the ones not in OS yet',c==200 and not bad(h) and bal(h) and 'Lisa mitu korraga' in h and 'name="ids[]" value="9201"' in h and 'name="ids[]" value="47"' not in h)
+c,x,_=req(o,'os/?v=pitseeriad');check('Seaded has no second one','id="lisa"' not in x and 'name="ids[]"' not in x)
+c,_,hd=req(o,'os/',{'csrf':csrf(h),'action':'add-many','ids[]':'9201','brand[9201]':'peetri'});check('adding comes back to the same page','?v=uus' in (hd.get('Location') or ''),hd.get('Location'))
+
+# 3. one button for a new campaign, the ready post only in Tee ise
+c,h,_=req(o,'os/?v=kampaaniad');check('Kampaaniad: one way to start, no ready post',c==200 and not bad(h) and bal(h) and 'Tee esimene kampaania' not in h and 'id="post28"' not in h and 'uus=1' in h)
+
+# 4. a manager never gets a blank page
+req(o,'os/',{'csrf':T,'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids[]':['47']});m=login('juhataja-mari-1')
+css=open(WEB+'/assets/os-kord-v209990.css').read()
+for v in('eksam','ekraanid','kampaaniad&osa=kuupitsa'):
+    c,x,_=req(m,'os/?v='+v);k=v.split('&')[0]
+    check(v+': a sentence, and the layer that shows it',c==200 and not bad(x) and 'class="empty"' in x and '.v-'+k in css and re.search(r'<body class="[^"]* v-'+k,x) and 'os-kord-v209990.css' in x,x[x.find('<main'):][:300])
+c,x,_=req(m,'os/?v=uus');check('Juhataja: cannot add pizzerias','name="ids[]"' not in x)
+os.remove(LOC);os.remove(OWNER)
+print('%d/%d passed'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
