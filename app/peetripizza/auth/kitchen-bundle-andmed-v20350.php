@@ -88,11 +88,12 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-d-v20350.css?v=f0f7102ffaf3',[
+ ['kitchen-all-d-v20350.css?v=e436d8185973',[
   '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
   '<link rel="stylesheet" href="assets/head-v20630.css?v=20.85.0">',
+  '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
  ]],
- ['kitchen-all-js-v20350.js?v=79fea2b1ac09',[
+ ['kitchen-all-js-v20350.js?v=acc129c6559e',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -133,7 +134,7 @@ return [
   '<script src="assets/setup-mark-v1865.js?v=18.65.0" defer></script>',
   '<script src="assets/print-agent-v1862.js?v=19.6.1" defer></script>',
   '<script src="assets/settings-v1889.js?v=18.90.0" defer></script>',
-  '<script src="assets/valmis-v1868.js?v=19.81.0" defer></script>',
+  '<script src="assets/valmis-v1868.js?v=21.0.0" defer></script>',
   '<script src="assets/handed-site-v1876.js?v=20.16.0" defer></script>',
   '<script src="assets/kitchen-msg-v1881.js?v=18.81.0" defer></script>',
   '<script src="assets/site-v1884.js?v=20.73.0" defer></script>',

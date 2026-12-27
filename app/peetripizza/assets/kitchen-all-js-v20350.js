@@ -4276,7 +4276,7 @@ try{
  const iso=v=>{const n=Number(v);return n>0?new Date(n).toISOString():null;};
  function snapshot(o){return {number:o.number,customerName:o.customerName,items:(o.items||[]).map(x=>[String(x[0]),Number(x[1])||1]),amount:Number(o.amount)||0,
   serving:o.serving,dineIn:!!o.dineIn,payment:o.payment,created_at:iso(o.created),ready_at:iso(o.completed),rating:o.rating&&typeof o.rating==='object'?o.rating:null,
-  note:(()=>{const v=o.note??o.notes??o.comment??o.customerNote??'';return typeof v==='string'?v.trim().slice(0,400):'';})()};} // v19.81: the customer's note
+  note:(()=>{const v=o.note??o.notes??o.comment??o.customerNote??'';return typeof v==='string'?v.trim().slice(0,1000):'';})()};} // v19.81: the customer's note
  function rowFromOrder(key,o,handed){const s=snapshot(o);return {key,number:s.number,name:s.customerName,items:s.items,amount:s.amount,
   serving:s.serving==='delivery'?'delivery':(s.dineIn?'dinein':'takeaway'),payment:s.payment,created_at:s.created_at,ready_at:s.ready_at,handed_at:handed,rating:s.rating,note:s.note};}
 

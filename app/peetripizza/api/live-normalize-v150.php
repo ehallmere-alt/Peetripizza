@@ -267,7 +267,7 @@ function pp150_clean_order(array $order): array {
     if(preg_match('/^\d{1,5}$/',$public)){$d=(new DateTimeImmutable('@'.intdiv((int)$created,1000)))->setTimezone(new DateTimeZone('Europe/Tallinn'));$number=$d->format('ymd').'-'.$public;}
     $comments='';
     foreach(['customer_comment','customerComment','kitchen_comment','order_comment','note','notes'] as $key){
-        $comments=pp150_text($order[$key]??null,400);if($comments!=='')break;
+        $comments=pp150_text($order[$key]??null,1000);if($comments!=='')break;
     }
     return ['id'=>$id,'number'=>substr($number,0,24),'status'=>$status,
         'items'=>pp150_items($order),'amount'=>max(0,(float)($order['total_amount']??$order['amount']??0)),

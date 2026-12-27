@@ -2376,6 +2376,31 @@ await test('v19.81: the customer note («Palun BBQ kaste…») is on the card in
  assert(h&&h.note&&h.note.includes('Palun BBQ kaste tomati asemel')&&!/5123/.test(h.note),'note not on the handed-over card: '+JSON.stringify(h));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v21.0: the customer note is visible in full on every stage (new, in work, ready, Valmis copy) and on the ticket',async()=>{
+ for(const vp of [{width:1280,height:800},{width:390,height:844}]){
+ const p=await page(browser,{viewport:vp});await p.addInitScript(fakePrint);
+ const LONG='Palun lõigake pitsa väikesteks tükkideks. '.repeat(15).trim()+' LÕPP';
+ const mk=(i,st,note)=>({...liveOrder(i,st),customerName:'Test Klient '+i,note,items:[['Margherita (large) — Põhi: thin',1]]});
+ const orders=[mk(1,'new',LONG),mk(2,'active',LONG),{...mk(3,'done',LONG),completed:Date.now()-60e3},{...mk(4,'done',''),completed:Date.now()-120e3},{...mk(5,'done','<b>x</b> ilma sibulata'),completed:Date.now()-180e3}];
+ await p.route('**/api/live.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,orders,updated_at:Math.floor(Date.now()/1000)})}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(3500);
+ const tab=[...await p.locator('button').filter({hasText:/^\s*Valmistamisel\s*\d*\s*$/}).all()];
+ const look=()=>p.evaluate(()=>{const one=(root,name)=>{const c=[...document.querySelectorAll(root)].find(x=>x.textContent.includes(name));if(!c)return {card:false};
+   const ns=c.querySelectorAll('.customer-note'),n=ns[0],pp=n?.querySelector('p'),first=c.querySelector('.product-line,.pp112-product');
+   const b=n?.getBoundingClientRect();
+   return {card:true,count:ns.length,shown:!!b&&b.height>0,text:pp?.textContent||'',size:pp?parseFloat(getComputedStyle(pp).fontSize):0,cut:!!pp&&(pp.scrollHeight>pp.clientHeight+2||pp.scrollWidth>pp.clientWidth+2),
+    inside:!!b&&b.right<=c.getBoundingClientRect().right+1,above:!!b&&!!first&&b.bottom<=first.getBoundingClientRect().top+1,html:!!pp?.querySelector('b:not([class])')};};
+  return {new:one('#newOrders .ordercard','Test Klient 1'),active:one('#activeOrders .ordercard','Test Klient 2'),ready:one('#pp1711-pickup .pp1711-copy','Test Klient 3'),none:one('#pp1711-pickup .pp1711-copy','Test Klient 4'),esc:one('#pp1711-pickup .pp1711-copy','Test Klient 5')};});
+ const r=await look();
+ if(vp.width<700){let hit=false;for(const t of tab)if(await t.isVisible()){await t.click();hit=true;break;}assert(hit,'no Valmistamisel tab on the phone');await p.waitForTimeout(700);const w=await look();for(const k of ['active','ready','none','esc'])r[k]=w[k];} // the phone shows one stage at a time
+ for(const k of ['new','active','ready']){const x=r[k];assert(x.card&&x.count===1&&x.shown&&x.text===LONG&&!x.cut&&x.inside&&x.above&&x.size>=16,vp.width+' '+k+': '+JSON.stringify({...x,text:x.text?.length}));}
+ assert(r.none.card&&r.none.count===0,'empty note box on a ready card');
+ assert(r.esc.text==='<b>x</b> ilma sibulata'&&!r.esc.html,'note not escaped: '+JSON.stringify(r.esc));
+ const html=await p.evaluate(o=>window.PPPrint169.html(o),orders[2]);assert(html.includes(LONG),'note cut on the ticket');
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+ }
+});
 await test('v19.82: check before the show — whole-grain chip not cut, Ooteaeg hint does not cover «Vahetuse algus», phone page not wider than the screen, Köögi juhend on the phone',async()=>{
  const orders=[1,2,3,4,5,6,7].map(i=>({...liveOrder(i,i<4?'new':'active'),items:[[i===1?'Hawaii (small) — Põhi: whole grain':i===2?'Hawaii (large) — Põhi: whole grain':'Margherita (large) — Põhi: thin',1]]}));
  for(const vp of [{width:1280,height:800},{width:390,height:844}]){

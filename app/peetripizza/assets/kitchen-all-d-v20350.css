@@ -33,3 +33,10 @@ html body .shell>header.topbar.topbar.topbar.topbar.topbar.pp19240-noname .brand
 }
 /* 20.85: on a narrow upright tablet «Alusta valmistamist» was cut at both ends */
 @media(min-width:761px) and (max-width:899px){html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .cardfoot button.pp1741-start{font-size:14px!important;letter-spacing:-.01em!important;padding-left:4px!important;padding-right:4px!important}}
+/* == note-v210000.css == */
+/* Peetri Pizza 21.0.0 — owner 27.12: «Не вижу клиента текст». The customer's note on a READY card (.pp2100-note, app-core-v141.js),
+ * the same box as on a card in work (ops-v1741 / ops-v1758). Nothing else on the card changes. No animation. */
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card>.customer-note.pp2100-note{box-sizing:border-box!important;margin:10px 0 8px!important;padding:14px 18px!important;border:1px solid var(--pp58-bd)!important;border-left:4px solid var(--pp58-ink)!important;border-radius:14px!important;background:var(--pp58-bg)!important;box-shadow:none!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card>.customer-note.pp2100-note>strong{color:var(--pp58-mute)!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card>.customer-note.pp2100-note>strong svg{fill:none!important;stroke:currentColor!important;stroke-width:2!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card>.customer-note.pp2100-note>p{color:var(--pp58-ink)!important;font-size:19px!important;line-height:1.4!important;font-weight:500!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}

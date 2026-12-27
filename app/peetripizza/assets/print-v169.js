@@ -153,7 +153,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
   // the row wraps now, so on 58 mm the time goes to its own line and is never cut; on 80 mm it stays one line.
    :`<div class="meta"><span class="type">${type}</span>${due?`<span class="due">Valmis <b>${esc(due)}</b></span>`:''}</div>`)+
   allergy+
-  (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(text(details.note))}</p></div>`:'')+ // v19.47 (1): before the products
+  (details.note?`<div class="note"><span>MÄRKUS</span><p>${esc(String(details.note).slice(0,1000))}</p></div>`:'')+ // v19.47 (1): before the products
   (entries?entries:'<p>Kontrolli tooteid originaaltellimusest.</p>')+
   (info2?`<div class="rule"></div>${info2}`:'')+
   total+
