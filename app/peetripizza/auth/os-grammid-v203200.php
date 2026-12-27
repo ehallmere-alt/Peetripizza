@@ -23,7 +23,7 @@ function pp203200_nav(string $view,array $all,string $b): string {
 function pp203200_box(array $list,string $b): string {
     if(!$list)return '';
     $g=pp203200_g_left($list);$a=pp203200_al_left($list);$n=count($list);
-    $row=static fn(string $v,string $t,int $left,string $done):string=>'<a href="?v='.$v.'&amp;b='.$b.'"><b>'.$t.'</b><span'.($left?' class="w32"':'').'>'.($left?$left.' / '.$n.' puudu':$done).'</span></a>';
+    $row=static fn(string $v,string $t,int $left,string $done):string=>'<a href="?v='.$v.'&amp;b='.$b.'">'.pp207000_ico($v).'<b>'.$t.'</b><span'.($left?' class="w32"':'').'>'.($left?$left.' / '.$n.' puudu':$done).'</span></a>';
     return '<nav class="box32" aria-label="Retseptide täitmine">'.$row('grammid','Grammid ühes tabelis',$g,'kõik olemas').$row('allergeenid','Allergeenid ühel lehel',$a,'kõik kinnitatud').'</nav>';
 }
 

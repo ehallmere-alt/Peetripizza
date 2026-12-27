@@ -63,7 +63,7 @@ check('every draft can be confirmed as it is (6 steps, 140 letters)',all('ok=1' 
 check('confirm one with my own words',save('segi',set='Minu <b>samm</b>\r\n\r\n  Teine samm  ').startswith('./?v=raske&ok=1&k=segi'))
 c,h2,hd=req(K,'raske.php');check('kitchen: only that one, two steps, escaped',h2.count('<li class="step"')==1 and '<ol><li>Minu &lt;b&gt;samm&lt;/b&gt;</li><li>Teine samm</li></ol>' in h2 and '<em>' not in h2 and "default-src 'self'" in hd['Content-Security-Policy'] and 'no-store' in hd['Cache-Control'],h2[-900:])
 check('Russian and English, unknown language falls back','Заказ перепутали' in req(K,'raske.php?lang=ru')[1] and 'The order was mixed up' in req(K,'raske.php?lang=en')[1] and 'lang="et"' in req(K,'raske.php?lang=xx')[1])
-check('the row in ☰ appears',' ra61' in req(K,'dashboard.php')[1].split('<head>')[0])
+check('20.87: the row stays out of ☰ for now, both switches agree','const PP206100_MENU=false;' in open(WEB+'/auth/os-raske-v206100.php').read() and ' ra61' not in req(K,'dashboard.php')[1].split('<head>')[0])
 check('Pappa kitchen in red','pp-brand-pappa' in req(KP,'raske.php')[1] and 'pp-brand-pappa' not in h2)
 b4=open(F).read()
 check('empty language, seven steps, a long step: nothing is saved',all(x.startswith('./?v=raske&ok=0') for x in(save('kuller',sru=' '),save('kuller',sen='\n'.join('abcdefg')),save('kuller',set='x'*141),save('kuller',hen='x'*41))) and open(F).read()==b4)
@@ -71,7 +71,7 @@ req(o,'os/',{'csrf':'x','action':'ra-save','k':'kuller','do':'ok'});req({},'os/'
 check('no token, no owner, unknown card: nothing changes',open(F).read()==b4)
 save('segi','peida');check('hidden again, my words stay, the row is gone',req(K,'raske.php')[0]==200 and 'Minu' not in req(K,'raske.php')[1] and 'Minu <b>samm</b>' in json.load(open(F))['segi']['s']['et'] and ' ra61' not in req(K,'dashboard.php')[1].split('<head>')[0])
 open(F,'w').write('{broken');check('a broken file does not break the kitchen',req(K,'dashboard.php')[0]==200 and not bad(req(K,'dashboard.php')[1]) and req(K,'raske.php')[0]==200);os.remove(F)
-s=req(o,'os/?v=pitseeriad')[1];check('OS: link in Seaded and the list of data','href="?v=raske"' in s and 'viis kaarti' in s and 'Raske olukorra reeglid' in req(o,'os/?v=pitseeriad&sec=andmed')[1])
+s=req(o,'os/?v=pitseeriad')[1];check('OS: link in Seaded and the list of data','href="?v=raske"' in s and 'köögi menüüs peidus' in s and 'Raske olukorra reeglid' in req(o,'os/?v=pitseeriad&sec=andmed')[1])
 # 246
 c,h,_=req(o,'os/?v=trykised&osa=suur&id=47');m=h[h.index('<div class="pv34'):] if '<div class="pv34' in h else ''
 check('big menu: one A3, every pizza with its price, no toppings or drinks',not bad(h) and m.count('<article')==1 and m.count('<li>')==21 and '<b>Pitsa 1</b><strong>6,01 €</strong>' in m and 'Juust' not in m and 'Coca' not in m and 'os-trykis-a3-v204900' in h and 'os-trykis-pusti' not in h and 'style="' not in m,m[:600])
