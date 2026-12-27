@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.99.5 — 2026-12-27 (Robinsoni OS: pizza boxes, supplier Kulukaubandus)
+Owner 27.12 «Добавим еще kulukaubandus. Доставляют коробки, будем считать коробки». Only Robinsoni OS; nothing is ordered or sent, the kitchen is not changed.
+1. Tainas → «Karbid»: the owner picks the sizes (suggestions: the pizza boxes of kulukaubandus.ee), a pizzeria writes down deliveries in packs and now and then counts the shelf. OS shows about how many are left, how many a day are used and for how many days they last.
+2. Used boxes come from two counts, not from sold pizzas: the app does not see all that is sold. Until the second count the page says so instead of guessing.
+3. A Juhataja writes for own pizzerias, sizes are changed only by the owner. A wrong entry can be deleted.
+4. Kulukaubandus is added to Tarnijad once, with its logo, phone, e-mail and website; a deleted one does not come back.
+
 ## 20.99.2 — 2026-12-27 (Robinsoni OS: recipes from a file)
 Owner 27.12 sent photos of the recipe sheets of the kitchen. The repository is public, so the recipes themselves are not in the release.
 1. Retseptid → «Lisa retseptid failist»: the owner picks a file, OS shows every recipe and what would change, nothing is saved before «Lisa retseptid».

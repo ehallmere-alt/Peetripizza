@@ -25,7 +25,7 @@ function pp206000_map(): array {
     'kohad'=>['Pitseeriad',[
         'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
         'koduleht'=>['Koduleht','?v=koduleht',[['koduleht','Koduleht']]],
-        'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas']]],
+        'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas'],['karbid','Karbid']]],
         'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Partnerid',1],['votjad&osa=kysimus','Küsimus partneritele',1],['votjad&osa=kirjad','Kirjad partneritele',1],['votjad&osa=pakk','Uue pitseeria pakk',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
             ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Tarnijad'],['fr&s=pakkumised','Tarnijate pakkumised']]]]],
     'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['raske','Raske olukord',1],['pitseeriad#andmed','Andmed',1]]]]],

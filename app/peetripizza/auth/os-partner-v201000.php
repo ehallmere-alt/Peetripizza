@@ -5,15 +5,15 @@ declare(strict_types=1);
  * сделай информативней»): logo, one row per product with a bar and its share, whole products and extra toppings counted apart,
  * ▲▼ against the period before, dough as rows instead of one long line that ran off the screen.
  * Logos (24.12.2026): Nõo from noo.ee, Balbiino from balbiino.ee, Pepsi from Wikimedia Commons «Pepsi 2023» (pepsi.com is closed to our
- * server). A logo uploaded in Frantsiis → Partnerid always wins. Reads only our own files, sends nothing.
+ * server), Kulukaubandus from kulukaubandus.ee (27.12.2026). A logo uploaded in Frantsiis → Partnerid always wins. Reads only our own files, sends nothing.
  */
-const PP201000_LOGO=['nõo'=>'noo','noo'=>'noo','balbi'=>'balbiino','pepsi'=>'pepsi'];
+const PP201000_LOGO=['nõo'=>'noo','noo'=>'noo','balbi'=>'balbiino','pepsi'=>'pepsi','kulukaubandus'=>'kulukaubandus-v209950'];
 
 /** Logo tile 92×56: the owner's upload, our file by the name, or the name's first letters. */
 function pp201000_logo(string $id,array $p): string {
     $e='pp19320_e';$t=mb_strtolower(trim((string)($p['title']??'')),'UTF-8');
     if(($p['photo']??'')!=='')return '<span class="lg10"><img src="?v=fr-file&amp;s=partnerid&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($p['photo']).'" alt="" loading="lazy"></span>';
-    foreach(PP201000_LOGO as $k=>$f)if(preg_match('/^'.$k.'/u',$t))return '<span class="lg10 full10"><img src="../assets/partner-'.$f.'-v201000.png" width="92" height="56" alt=""></span>';
+    foreach(PP201000_LOGO as $k=>$f)if(preg_match('/^'.$k.'/u',$t))return '<span class="lg10 full10"><img src="../assets/partner-'.(str_contains($f,'-v')?$f:$f.'-v201000').'.png" width="92" height="56" alt=""></span>';
     return '<span class="lg10 tx10" aria-hidden="true">'.$e(mb_strtoupper(mb_substr($t,0,2,'UTF-8'),'UTF-8')).'</span>';
 }
 /** «Coca Cola or Pepsi» and «Pepsi or Coca Cola» are one product of the site: same words in a fixed order. */
