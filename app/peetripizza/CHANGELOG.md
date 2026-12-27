@@ -1,12 +1,25 @@
 # Changelog
 
-## 20.99.0 — 2026-12-27 (Robinsoni OS: recipes from a file)
+## 20.99.2 — 2026-12-27 (Robinsoni OS: recipes from a file)
 Owner 27.12 sent photos of the recipe sheets of the kitchen. The repository is public, so the recipes themselves are not in the release.
 1. Retseptid → «Lisa retseptid failist»: the owner picks a file, OS shows every recipe and what would change, nothing is saved before «Lisa retseptid».
 2. Own numbers stay: only empty cells and missing rows are filled. Where the file differs, both numbers are shown and the file wins only with a tick.
 3. «Muud retseptid»: sauces, salads and bruschettas, kept apart from the pizzas (not on menus, posters or in prices). The kitchen sees them in ☰ → Retseptid.
 4. Allergens are not confirmed by the file.
 5. Kitchen: dough is not counted as an ingredient in «Sarnased pitsad» and «Mis vahe on?».
+
+## 20.99.1 — 2026-12-27 (Ticket: the ready time is never cut on 58 mm)
+Owner 27.12, photo of a POS-58 ticket: «KULLERIGA Valmis 13:1». Only `assets/print-v169.js`.
+1. Windows prints the heaviest weight as Arial Black, wider than the font of our tests, and the box could not wrap. Now it wraps: on 58 mm KULLERIGA and KOHAPEAL get «Valmis 13:15» on their own line, KAASA and 80 mm paper stay on one line.
+2. Pre-order: «ETTETELLIMUS · Alusta 13:05» was 2 px too wide for the same reason, now a little smaller and it may wrap.
+
+## 20.98.0 — 2026-12-27 (Tooted: how a pizza leaves the website)
+Owner 27.12 «Напитки уходят с сайта а пиццы нет когда меняю в товарах» (Kolde, Margherita and Americana), picked «Подсказка и письмо».
+- Cause: the panel of Peetri Pizza has a switch for toppings and simple products only, there is no request for one pizza. The kitchen marked the pizza on the tablet only.
+- A pizza with a switched-off topping is not on the public menu: 0 of 1115 pizzas at 45 pizzerias on 27.12. So an Otsas pizza in Tooted has «Kuidas kodulehelt ära võtta?»: the toppings that take it off and the pizzas that go with it, at most 5 others. Margherita (Juust, Kaste) says honestly that it cannot be done from here.
+- The first tap on a pizza says «ainult tahvlis»; the tile says when the pizza is already gone from the site.
+- Nothing new is sent to the site: the worker switches the topping with the usual two taps, switch `otsas` as before. The button is shown only while that switch is on.
+- New: `api/pitsa-otsas-v209800.php` (read only, the kept copy of the public menu), `assets/pitsa-otsas-v209800.js/.css`; the copy of the menu keeps the site ids of the toppings (`ti`). Tests: `tests/api/v209800.py`, browser test v20.98.0.
 
 ## 20.97.0 — 2026-12-27 (Robinsoni OS, Reklaam: Facebook, Instagram, TikTok)
 Owner 27.12 «Добавим еще рекламу в фб инстаграм и тикток». Only Robinsoni OS; nothing is published or sent, the kitchen is not changed.
