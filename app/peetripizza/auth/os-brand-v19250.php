@@ -39,11 +39,11 @@ function pp19250_accept(array $mgr,string $doc): bool {
     $h=@fopen($f,'c+');if(!$h)return false;
     $ok=false;
     if(flock($h,LOCK_EX)){
-        $j=json_decode((string)stream_get_contents($h),true);$docs=is_array($j['docs']??null)?$j['docs']:[];
+        $raw=(string)stream_get_contents($h);$j=json_decode($raw,true);$docs=is_array($j['docs']??null)?$j['docs']:[];
         $docs[$doc]=is_array($docs[$doc]??null)?$docs[$doc]:[];
         $docs[$doc][$k]=['name'=>mb_substr((string)($mgr['name']??''),0,40,'UTF-8'),'ids'=>array_values(array_map('intval',(array)($mgr['ids']??[]))),
             'v'=>pp19250_version($doc),'at'=>time()];
-        rewind($h);ftruncate($h,0);$ok=fwrite($h,(string)json_encode(['docs'=>$docs],JSON_UNESCAPED_UNICODE))!==false;fflush($h);flock($h,LOCK_UN);
+        $ok=pp_rewrite($h,json_encode(['docs'=>$docs],JSON_UNESCAPED_UNICODE),$raw);flock($h,LOCK_UN);
     }
     fclose($h);@chmod($f,0600);
     return $ok;

@@ -77,6 +77,14 @@ function pp_csrf(): string {
     return $_SESSION['pp_csrf'];
 }
 function pp_csrf_valid(string $token): bool {return hash_equals(pp_csrf(),$token);}
+/** v21.0.25: new text into an open and locked file. The old one is not cut before the new one is on the disk; if the disk is
+ * full or $new is not text (json_encode gave false), the old content stays and the answer is false. */
+function pp_rewrite($h,string|false $new,string $old): bool {
+    if($new===false||$new==='')return false;
+    rewind($h);$ok=@fwrite($h,$new)===strlen($new)&&fflush($h);
+    if($ok)return ftruncate($h,strlen($new));
+    rewind($h);@fwrite($h,$old);fflush($h);ftruncate($h,strlen($old));return false;
+}
 function pp_limit_attempts(): bool {
     $ip=$_SERVER['REMOTE_ADDR'] ?? 'unknown';
     $key=hash('sha256','peetri-login:'.$ip);

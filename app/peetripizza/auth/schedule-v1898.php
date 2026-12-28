@@ -57,9 +57,9 @@ function pp1898_save(int $id,array $from,array $to,array $closed): string {
     $h=@fopen($file,'c+');if(!$h)return 'schedbad';
     $ok=false;
     if(flock($h,LOCK_EX)){
-        $old=json_decode((string)stream_get_contents($h),true);$all=is_array($old)?$old:[];
+        $raw=(string)stream_get_contents($h);$old=json_decode($raw,true);$all=is_array($old)?$old:[];
         if($days)$all[(string)$id]=$days;else unset($all[(string)$id]);
-        rewind($h);ftruncate($h,0);$ok=fwrite($h,(string)json_encode($all))!==false;fflush($h);flock($h,LOCK_UN);
+        $ok=pp_rewrite($h,json_encode($all),$raw);flock($h,LOCK_UN);
     }
     fclose($h);@chmod($file,0600);
     return $ok?'':'schedbad';

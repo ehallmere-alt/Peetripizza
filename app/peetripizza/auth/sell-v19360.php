@@ -29,10 +29,10 @@ function pp19360_set(int $id,array $toppings,array $products): bool {
     $h=@fopen($f,'c+');if(!$h)return false;
     $ok=false;
     if(flock($h,LOCK_EX)){
-        $raw=stream_get_contents($h);$all=json_decode((string)$raw,true);if(!is_array($all))$all=[];
+        $raw=(string)stream_get_contents($h);$all=json_decode($raw,true);if(!is_array($all))$all=[];
         $t=pp19360_ids($toppings);$p=pp19360_ids($products);
         if(!$t&&!$p)unset($all[(string)$id]);else $all[(string)$id]=['toppings'=>$t,'products'=>$p,'at'=>time()];
-        rewind($h);ftruncate($h,0);$ok=fwrite($h,json_encode($all,JSON_UNESCAPED_UNICODE))!==false;fflush($h);flock($h,LOCK_UN);
+        $ok=pp_rewrite($h,json_encode($all,JSON_UNESCAPED_UNICODE),$raw);flock($h,LOCK_UN);
     }
     fclose($h);@chmod($f,0600);return $ok;
 }
