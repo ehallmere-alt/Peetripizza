@@ -44,7 +44,7 @@ c,html=req(o,'os/?v=tainas')
 check('Tainas opens',c==200 and 'Fatal' not in html and 'Warning' not in html and 'Notice' not in html,html[:400])
 t=html.split('id="tainas81"')[1].split('</section>')[0] if 'id="tainas81"' in html else ''
 rows={m.group(1):m.group(2) for m in re.finditer(r'<b>(Kose|Kolde Selver|Keila)</b></span>(.*?)</li>',t,re.S)}
-check('Kose: «6 vanni» + frozen on the last day (v20.95: one list)','6 vanni' in rows.get('Kose','') and '1 kast külmutatud' in rows.get('Kose',''),rows)
+check('Kose: «6 vanni» + frozen on the last day (v20.95: one list)','6 vanni' in rows.get('Kose','') and '1 kast</b><i class="l95"> külmutatud</i>' in rows.get('Kose',''),rows)
 check('Kolde: a list the site never got is not an order (v20.95)','Kolde Selver' not in rows and 'Kolde Selver' in t.split('nv95')[1],t[-600:])
 check('no «pakki» anywhere on Tainas','pakki' not in html and '/ pakk<' not in html,re.findall(r'.{60}pakk.{20}',html)[:3])
 check('Keila (no data, no login): the reason is said','Keila' in t.split('pole kodulehele sisse logitud:')[1],t[-400:])
