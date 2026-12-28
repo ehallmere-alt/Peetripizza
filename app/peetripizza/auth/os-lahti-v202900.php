@@ -55,10 +55,8 @@ function pp202900_count(array $states): array {$n=['o'=>0,'c'=>0,'k'=>0,'m'=>0,'
 function pp202900_line(array $s,bool $word=true): string {
     return '<span class="op29 o29-'.$s['k'].'"><i aria-hidden="true"></i>'.($word?'<b>'.pp209600_word($s).'</b> ':'').'<span>'.htmlspecialchars($s['t'],ENT_QUOTES,'UTF-8').'</span></span>';
 }
-/** v20.99.6 (owner 27.12): the head of the group «Online 23» or «Offline 4»; $fix = pizzerias a saved password would bring back, the link opens the first. */
+/** v20.99.6 (owner 27.12): the head of the group «Online 23» or «Offline 4»; $fix = pizzerias a saved password would bring back, the link opens all of them (21.0.20). */
 function pp209960_head(bool $on,int $n,array $fix=[]): string {
     return '<h3 class="gh31'.($on?' on':'').'"><i aria-hidden="true"></i>'.($on?'Online':'Offline').' <span>'.$n.'</span>'
-        .($fix?'<a href="?v=kohad&amp;open='.(int)$fix[0].'#k'.(int)$fix[0].'">'.count($fix).' vajab parooli</a>':'').'</h3>';
+        .($fix?'<a href="?v=kohad&amp;paroolid=1#paroolid">'.count($fix).' vajab parooli</a>':'').'</h3>';
 }
-/** Ids of the pizzerias whose password is missing, wrong or expired. */
-function pp209600_fix(array $states): array {return array_keys(array_filter($states,static fn($s)=>!empty($s['fix'])));}

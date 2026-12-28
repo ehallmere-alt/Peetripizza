@@ -22,3 +22,18 @@ html body.os93.org67 .gh31.on i{background:#1e8a55}
 html body.os93.org67 .gh31.on span{background:#e1f1e8}
 html body.os93.org67 .gh31 a{margin-left:auto;padding:12px 0;margin-top:-12px;margin-bottom:-12px;color:#17643f;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 html body.os93.org67 .r21>.gh31{grid-column:1/-1}
+/* 21.0.20: missing passwords in one place */
+html body.os93.org67 .pr212{margin:14px 0 0;scroll-margin-top:90px}
+html body.os93.org67 .pr212>summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}
+html body.os93.org67 .pr212>summary::-webkit-details-marker{display:none}
+html body.os93.org67 .pr212>summary h2{flex:1;min-width:0;margin:0}
+html body.os93.org67 .pr212>p{margin:6px 0 12px;max-width:70ch;color:#3d4f45;font-size:15px;line-height:1.45}
+html body.os93.org67 .pr212 ul{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;margin:0 0 14px;padding:0;list-style:none}
+html body.os93.org67 .pr212 li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;min-width:0;padding:10px 0;border-top:1px solid #e4ebe6}
+html body.os93.org67 .pr212 label{display:flex;align-items:center;gap:10px;min-width:0;margin:0}
+html body.os93.org67 .pr212 label>span{min-width:0;overflow-wrap:anywhere}
+html body.os93.org67 .pr212 label b{display:block;font-size:16px;line-height:1.25;color:#13241b}
+html body.os93.org67 .pr212 label small{display:block;font-size:13.5px;line-height:1.3;color:#56655c}
+html body.os93.org67 .pr212 input[type=password]{width:100%;min-width:0;min-height:44px;box-sizing:border-box;margin:0;border:1px solid #c5d1ca;border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:#fff}
+html body.os93.org67 .pr212 button.primary{min-height:44px}
+@media(min-width:900px){html body.os93.org67 .pr212 ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
