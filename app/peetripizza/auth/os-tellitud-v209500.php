@@ -36,37 +36,59 @@ function pp209500_usual(array $orders,int $wd,string $today): string {
         if(count($n)>1)return $say(max(1,(int)round(array_sum($n)/count($n))));}
     return '';
 }
-/** When the dough comes: the day after the order (owner 27.12). '' when it has already come. */
-function pp209500_comes(string $day,DateTimeImmutable $now): string {
-    return $day===$now->format('Y-m-d')?'tuleb homme':($day===$now->modify('-1 day')->format('Y-m-d')?'tuleb täna':'');
+/** Total of a group: «35 vanni · 10 kasti külmutatud». */
+function pp209500_total(array $orders): string {
+    return implode(' · ',pp209500_parts(['v'=>array_sum(array_column($orders,'v')),'f'=>array_sum(array_column($orders,'f')),'x'=>[]]));
 }
-/** $c: ids, nameOf, brandChip, now, csrf */
+/** One pizzeria in a group: name, tubs, crates, balls, when it was ordered. */
+function pp209500_row(array $c,int $id,array $x,string $when,string $usual=''): string {
+    $e='pp209500_e';$b=$x['v']*PP19963_BALLS+$x['f']*PP19963_FROZEN;$z='<span class="z95">–</span>';$m=[];foreach($x['x'] as $k=>$q)$m[]=$q.' '.$k;
+    return '<li><a href="?v=koht&amp;id='.$id.'"><span class="n95">'.($c['brandChip'])($id).'<b>'.$e(($c['nameOf'])($id)).'</b></span>'
+        .'<span class="vn95">'.($x['v']>0?'<b>'.pp19180_vanni($x['v']).'</b>':$z).'</span>'
+        .'<span class="fz95">'.($x['f']>0?'<b>'.$x['f'].($x['f']===1?' kast':' kasti').'</b><i class="l95"> külmutatud</i>':$z).'</span>'
+        .'<span class="pl215">'.($b>0?$b.' palli':'').'</span><span class="or95"><i class="l95">Tellitud </i>'.$e($when).'</span>'
+        .($m||$usual!==''?'<span class="mm95">'.($m?'<span>Lisaks '.$e(implode(', ',$m)).'</span>':'').($usual!==''?'<span>'.$usual.'</span>':'').'</span>':'').'</a></li>';
+}
+/**
+ * v21.0.21 owner 28.12 «Как-то не понятно что куда»: the order of today and one of 12 days ago stood in the same list.
+ * Now by the day the dough comes: Täna tuleb, Homme tuleb (with the total), then the pizzerias whose new order is not seen.
+ * $c: ids, nameOf, brandChip, now, csrf
+ */
 function pp209500_html(array $c): string {
-    $e='pp209500_e';$now=$c['now'];$today=$now->format('Y-m-d');$ids=array_map('intval',$c['ids']);if(!$ids)return '';
+    $e='pp209500_e';$now=$c['now'];$today=$now->format('Y-m-d');$yest=$now->modify('-1 day')->format('Y-m-d');$ids=array_map('intval',$c['ids']);if(!$ids)return '';
     $day=static function(string $d)use($e):string{$x=new DateTimeImmutable($d.' 12:00');return $e(PP1861_WD[(int)$x->format('N')].' '.$x->format('j.n'));};
     $next=pp19963_orders($now,1)[0]['day'];$wd=(int)(new DateTimeImmutable($next.' 12:00'))->format('N');
-    $R=[];$quiet=[];$hidden=[];$use=[];
-    foreach($ids as $id){$o=pp209500_orders($id,$now);if($o){$R[$id]=$o;$use[$id]=pp209500_usual($o,$wd,$today);}elseif(pp19180_visible($id))$quiet[]=$id;else $hidden[]=$id;}
-    uksort($R,static fn($a,$b)=>[array_key_first($R[$b]),reset($R[$b])['v'],reset($R[$b])['f']]<=>[array_key_first($R[$a]),reset($R[$a])['v'],reset($R[$a])['f']]);
-    $any=(bool)array_filter($use);$done=count(array_filter($R,static fn($o)=>isset($o[$today])));$open=pp201800_dough_open($now);
+    $R=[];$quiet=[];$hidden=[];
+    foreach($ids as $id){$o=pp209500_orders($id,$now);if($o)$R[$id]=$o;elseif(pp19180_visible($id))$quiet[]=$id;else $hidden[]=$id;}
+    $size=static fn(array $x):array=>[$x['v']*PP19963_BALLS+$x['f']*PP19963_FROZEN,$x['v']];
+    $G=[];foreach(['Täna tuleb'=>[$yest,$today],'Homme tuleb'=>[$today,$now->modify('+1 day')->format('Y-m-d')]] as $t=>[$d,$to]){
+        $g=[];foreach($R as $id=>$o)if(isset($o[$d]))$g[$id]=$o[$d];
+        uasort($g,static fn($a,$b)=>$size($b)<=>$size($a));if($g)$G[$t]=[$d,$to,$g];}
+    $old=array_filter($R,static fn($o)=>!isset($o[$today])&&!isset($o[$yest]));
+    uasort($old,static fn($a,$b)=>[array_key_first($b),$size(reset($b))]<=>[array_key_first($a),$size(reset($a))]);
+    $remind=pp201800_dough_html($ids,$now,(string)$c['csrf']);
     $h='<section class="panel wide k95 tn95" id="tainas81"><header><h2>'.pp1895_ico('dough').'Taigna tellimused</h2>'
-        .($open?'<span class="wt95">Täna kuni 15:05'.($done?' · tellinud '.$done:'').'</span>':'').'</header>'
-        .'<p class="key95"><b>1 vann</b> = '.PP19963_BALLS.' taignapalli</p>';
+        .(pp201800_dough_open($now)?'<span class="wt95">Täna saab tellida kuni 15:05</span>':'').'</header>'
+        .'<p class="key95"><span class="nw11"><b>1 vann</b> = '.PP19963_BALLS.' taignapalli</span> <span class="nw11"><b>1 kast külmutatud</b> = '.PP19963_FROZEN.'</span></p>';
     if($R){
-        $h.='<div class="hd95'.($any?'':' no95').'" aria-hidden="true"><span>Pitseeria</span><span>Viimane tellimus</span><span>Enne seda</span>'.($any?'<span>Tavaliselt '.PP209500_ON[$wd].'</span>':'').'</div><ul class="ls95'.($any?'':' no95').'">';
-        foreach($R as $id=>$o){$d=(string)array_key_first($o);$x=$o[$d];$p=pp209500_parts($x);$b=$x['v']*PP19963_BALLS+$x['f']*PP19963_FROZEN;$cm=pp209500_comes($d,$now);
-            $was=[];foreach(array_slice($o,1,3,true) as $k=>$y)$was[]='<span class="nw11">'.$day((string)$k).' <b>'.$e(pp209500_parts($y)[0]).'</b></span>';
-            $h.='<li><a href="?v=koht&amp;id='.$id.'"><span class="n95">'.($c['brandChip'])($id).'<b>'.$e(($c['nameOf'])($id)).'</b></span>'
-                .'<span class="q95"><b>'.$e($p[0]).'</b>'.($cm!==''?'<em>'.$cm.'</em>':'').'<small>'.($d===$today?'täna':$day($d)).($x['t']!==''?' '.$e($x['t']):'').($b>0?' · '.$b.' palli':'').(count($p)>1?' · '.$e(implode(' · ',array_slice($p,1))):'').'</small></span>'
-                .'<span class="w95">'.($was?'<i class="l95">Enne </i>'.implode(' ',$was):'').'</span>'
-                .($any?'<span class="u95">'.($use[$id]!==''?'<i class="l95">Tavaliselt '.PP209500_ON[$wd].' </i><b>'.$e($use[$id]).'</b>':'').'</span>':'').'</a></li>';}
-        $h.='</ul>';
+        $head=static fn(string $last):string=>'<div class="hd95" aria-hidden="true"><span>Pitseeria</span><span>Jahutatud</span><span>Külmutatud</span><span>Kokku</span><span>'.$last.'</span></div>';
+        foreach($G as $t=>[$d,$to,$g]){$n=count($g);
+            $h.='<div class="g95"><div class="gh95"><h3>'.$t.' <small>'.$day($to).'</small></h3><p>'.($n>1?'<b>'.$e(pp209500_total($g)).'</b> ':'').'<span class="nw11">'.$n.($n===1?' pitseeria':' pitseeriat').'</span></p></div>'.$head('Tellitud').'<ul class="ls95">';
+            foreach($g as $id=>$x)$h.=pp209500_row($c,$id,$x,($d===$today?'täna':'eile').($x['t']!==''?' '.$x['t']:''));
+            $h.='</ul></div>';}
+        if($old){
+            $h.='<div class="g95 old95"><div class="gh95"><h3>Uut tellimust pole näha <small>'.count($old).'</small></h3><p>Siin on viimane, mida nägime. See võib olla vana.</p></div>'.$head('Viimati tellitud').'<ul class="ls95">';
+            foreach($old as $id=>$o){$d=(string)array_key_first($o);$u=pp209500_usual($o,$wd,$today);$h.=pp209500_row($c,$id,$o[$d],$day($d),$u!==''?'Tavaliselt '.PP209500_ON[$wd].' '.$e($u):'');}
+            $h.='</ul></div>';}
     }else $h.='<p class="empty">Ühtegi taignatellimust pole veel näha.</p>'.(pp20600_never('dough',$ids)?pp20600_stub('tainas'):'');
-    $h.=pp201800_dough_html($ids,$now,(string)$c['csrf']);
+    $h.=$remind;
     if($quiet||$hidden){$names=static fn(array $l):string=>$e(implode(', ',array_map($c['nameOf'],$l)));
-        $h.='<details class="fo78 nv95"><summary><span>Tellimust pole näha: '.(count($quiet)+count($hidden)).'</span></summary><p>See ei tähenda, et nad ei tellinud.</p>'
+        $h.='<details class="fo78 nv95"><summary><span>Ühtegi tellimust pole näha: '.(count($quiet)+count($hidden)).'</span></summary><p>See ei tähenda, et nad ei tellinud.</p>'
             .($quiet?'<p><b>Kodulehelt pole tellimust tulnud:</b> '.$names($quiet).'</p>':'')
             .($hidden?'<p><b>Köögi tahvel pole kodulehele sisse logitud:</b> '.$names($hidden).'</p>':'').'</details>';}
+    $was='';foreach($R as $id=>$o){$l=[];foreach(array_slice($o,1,4,true) as $k=>$y)$l[]='<span class="nw11">'.$day((string)$k).' <b>'.$e(implode(' + ',array_slice(pp209500_parts($y),0,2))).'</b></span>';
+        if($l)$was.='<li><b>'.$e(($c['nameOf'])($id)).'</b><span>'.implode(' ',$l).'</span></li>';}
+    if($was!=='')$h.='<details class="fo78 nv95"><summary><span>Varasemad tellimused</span></summary><ul class="was95">'.$was.'</ul></details>';
     return $h.pp209500_soon($ids,$now).'</section>';
 }
 /** What makes the next orders different: a holiday, a campaign. Words only, no amounts. */
