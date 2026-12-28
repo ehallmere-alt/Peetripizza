@@ -58,8 +58,9 @@ s=lambda k:g(k).split('class="sum800"')[1] if 'class="sum800"' in g(k) else ''
 check('today against the same weekday: the sum is only on the green tile','Kokku' not in s('t') and 'Tipptund' in s('t'),s('t'))
 check('yesterday or another comparison: the sum stays','Kokku' in s('e') and 'Kokku' in s('c'),s('e')+s('c'))
 tz=datetime.timezone(datetime.timedelta(hours=2));today=datetime.datetime.now(tz).date();days={}
+if datetime.datetime.now(tz).strftime('%H:%M')=='00:00':time.sleep(61) # nothing to compare with in the first minute of the day
 for i in range(0,29):
-    n=6 if i else 3;days[(today-datetime.timedelta(days=i)).isoformat()]={'n':n,'m':n*1000,'mn':n,'p':n,'h':{'0':n},'z':{'Margherita':n}}
+    n=600 if i else 1;days[(today-datetime.timedelta(days=i)).isoformat()]={'n':n,'m':n*1000,'mn':n,'p':n,'h':{'0':n},'z':{'Margherita':n}}
 json.dump({'days':days},open(PD+'/analytics-days-47.json','w'))
 o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 c,h,_=req(o,'os/?v=koht&id=47');k=h.split('class="kn22"')[1].split('</section>')[0] if 'class="kn22"' in h else ''

@@ -63,7 +63,8 @@ fd=json.load(open(PD+'/os-feed/65.json')) if os.path.exists(PD+'/os-feed/65.json
 check('OS logged in by itself: kept login sealed, read ok',fd.get('t','').startswith('pv1:') and fd.get('ok',0)>=now,fd)
 c,h,_=req(o,'os/?v=punktid')
 lst=h.split('class="sect"')[1] if 'class="sect"' in h else ''
-check('Täna: Kose shown as working (server reads the site)','class="point r02 ok b-peetri"><a class="go22" href="?v=koht&amp;id=65"' in lst,lst[:800])
+# just after midnight the two orders are of yesterday, so «0 €» (zero02)
+check('Täna: Kose shown as working (server reads the site)',re.search(r'class="point r02 ok b-peetri(?: zero02)?"><a class="go22" href="\?v=koht&amp;id=65"',lst),lst[:800])
 check('Täna: no «võrgust väljas» fold','id="fold22"' not in h)
 c,h,_=req(o,'os/?v=kohad&open=65')
 idl=h.split('id="idle37"')[1].split('</details>\n  </div>')[0] if 'id="idle37"' in h else ''

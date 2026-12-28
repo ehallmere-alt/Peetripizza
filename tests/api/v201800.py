@@ -57,6 +57,7 @@ check('(3) numbers on the rows',T.get('Pitsad pitseeriate kaupa')=='Margherita' 
 # (2)
 opn=lambda t:php('echo pp201800_dough_open(new DateTimeImmutable($argv[2],$tz))?1:0;',t)
 check('(2) only E/K/R before 15:05',[opn(x) for x in('2026-12-28 09:00','2026-12-28 15:04','2026-12-28 15:05','2026-12-29 09:00','2026-12-26 09:00')]==['1','1','0','0','0'])
+open(PD+'/dough-site-days-47.json','w').write('{}') # the seed above is «yesterday», on 29.12 that was this very day
 open(PD+'/dough-site-days-65.json','w').write(json.dumps({'2026-12-28':{'i':{'jahutatud_tainas':4},'n':1,'t':'09:10'}}))
 TF=PD+'/owner-tasks-v1881.json'
 if os.path.exists(TF):os.remove(TF)
