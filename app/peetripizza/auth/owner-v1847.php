@@ -184,7 +184,7 @@ function pp1847_json(string $file): ?array {
     $j=json_decode((string)@file_get_contents($file),true);
     return is_array($j)?$j:null;
 }
-/** The daily totals of one pizzeria, [day => totals]. v21.0.21: a page asked for the same file two to four times (header, list,
+/** The daily totals of one pizzeria, [day => totals]. v21.0.22: a page asked for the same file two to four times (header, list,
  * page) and kept every copy, so with many pizzerias it was slow and heavy. Read once per page; read again only when the file
  * itself has changed (it is replaced as a whole: another inode). */
 function pp1847_days(int $id): array {

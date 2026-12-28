@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.21 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.22 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '6c97068d9518765495bdb771ca6a4c5ccfdebf5dcafb26544270262b4619029d',
+    'CHANGELOG.md' => 'e12f9f5d09d6deed9388e91d1d6049a05959bd7948fd2dfb0ea3bb0a6cf549c3',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -1015,7 +1015,7 @@ return [
     'assets/os-telefon-v206500.js' => '7ef6b490c0c7a39f9ab44e4f862bbec56359763b351d04fefa812cdf87f8e197',
     'assets/os-tellimus-v205300.css' => '411b653224918376ddf94a5287f45de0faccb8c8499418dc64261337a9f94d96',
     'assets/os-tellimus-v205300.js' => 'e862a383ffd591018d5116a7529e4a73a31dd9e4c70c162ca6eb831180a36fed',
-    'assets/os-tellitud-v209500.css' => '294cefe86548ded5da09d0f3f5e6958e5589f4d58507ecd3efcb857dd62c57f0',
+    'assets/os-tellitud-v209500.css' => '3db3b2bf7b5615feb8d5a0ee43fda2ea06aea28a8d07c2a874b96775a23c0f52',
     'assets/os-tidy-v19740.css' => '1794582f7c6c3e41ed622e29d2db4378ebde078fbbc219b8500efa5de7abe5b0',
     'assets/os-tohusus-v19240.css' => '6c5a40f34243f15dc985c673f557b188517d0f6b4d088a451ef84868e53c4fe1',
     'assets/os-tohusus-v19360.css' => '0d9103c05d5741262e706f180b34244ee37c67fe29d7472e161b6c866a7d004c',
@@ -1478,7 +1478,7 @@ return [
     'auth/os-teekond-v204400.php' => 'a7afd397e99a4160195929b824cf00c67816b1bbb20ab11895c96e1c97fbcc87',
     'auth/os-telefon-v206500.php' => '8bc37191e0622a42b513f4b003b3ebb563e326119fcc2e09f0236e81d81981f0',
     'auth/os-tellimus-v205300.php' => '8fd52af87194e572c96a1c11946caa5f0b0c06259ed7a57cf304da7ebfca0375',
-    'auth/os-tellitud-v209500.php' => '8a1651292296ed95b6e9c3579b9008ba3923967cc0f0a0af35686373aca9c78b',
+    'auth/os-tellitud-v209500.php' => 'f6d250a08ce7cdb9ff7c311794fc9bd48d65819d7b79ef940cef1b5d906ecdb4',
     'auth/os-tidy-v19740.php' => '70ec7ed6c5f5b1897aa698f103611e379bbcbe6d10fa6bb7fbbfb706c35ebecf',
     'auth/os-tohusus-v19240.php' => '9354980cbaead399674f0f09abf29888b10aea9bea7e0aa3e3037f7e74b9e40a',
     'auth/os-tolge-v203900.php' => 'a069f28152532309f890135a72048fcf38ba350db45379ab68466fe10ed605da',
@@ -1504,7 +1504,7 @@ return [
     'auth/os-week-v19420.php' => 'efc5c463e4dc58eba47b2e06eb18ac540b4344b469e2ac8b89f0c3f522d34911',
     'auth/os-yleandmine-v205400.php' => '9ba0043d3c906d0fef09cd233cb468942560905dfb4afbc84034852c7d5e610e',
     'auth/owner-more-v1881.php' => 'b1e5a4065340b5cd31baf65ab50a5650da14135d9cc791a8484c47bc33fd63d2',
-    'auth/owner-v1847.php' => '20fd704cc13438dd31ad54569693ab5b9b9ae73bf46405564b148ce0ce207018',
+    'auth/owner-v1847.php' => '50d2cb1737d31a2987f448da05cf1bc9b741e569aafe024a79b5bc78dcb2d1a8',
     'auth/owner-v1861.php' => 'ccb478f9adc58cd0cc77fc4f21834cc4c4216df0cb0787f302be03cc69c8aa0a',
     'auth/owner-v1869.php' => '8071630c16c3e07a720ef3b46113c48afe37aaf6e9881320bdac9bd9bf7b1721',
     'auth/owner-v1871.php' => '2797796d6d522cba7e20a2078183e995b15970ee3e7593d11f29335d015067a6',
@@ -1529,7 +1529,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => 'f4dd6c5797bae8df09871f6ffc24710334d1e66af74f7637d51874885883c00b',
+    'dashboard.php' => '4ed88f8aca60475eae243199d5d602efa72fed1dded4b4315e288827f49810dd',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => '36367713f806311ec088d7aec40d8f9ad74dae699d2ed6ab9cbff9a245084cc0',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',

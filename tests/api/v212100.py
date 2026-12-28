@@ -1,4 +1,4 @@
-# 21.0.21: the daily totals of a pizzeria are read once per page and again only when the file changed. Local files only. Run after tests/api/setup.sh.
+# 21.0.22: the daily totals of a pizzeria are read once per page and again only when the file changed. Local files only. Run after tests/api/setup.sh.
 import subprocess,json,os,sys
 A=os.path.dirname(os.path.abspath(__file__));WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
 res=[]
