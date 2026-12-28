@@ -85,12 +85,17 @@ function pp201100_years(array $pts): array {
     $y=[];foreach($pts as $p)foreach((array)($p['days']??[]) as $d=>$x)if(is_string($d)&&is_array($x)&&(int)($x['n']??0)>0&&preg_match('/^(\d{4})-\d{2}-\d{2}$/D',$d,$m))$y[(int)$m[1]]=true;
     $y=array_keys($y);rsort($y);return $y;
 }
+/** v21.0.30: the year to open. Nothing chosen in January = the year that just ended, the new one is only days old. */
+function pp213000_year($want,array $Y,DateTimeImmutable $now): int {
+    if(is_string($want)&&ctype_digit($want)&&in_array((int)$want,$Y,true))return (int)$want;
+    $c=(int)$now->format('Y');return (int)$now->format('n')===1&&$Y[0]===$c&&($Y[1]??0)===$c-1?$Y[1]:$Y[0];
+}
 /** $c: ids, pts, nameOf, now (DateTimeImmutable), months (1 => 'jaanuar' …) */
 function pp201100_year(array $c): string {
     $e='pp201000_e';$n='pp201000_n';$Y=pp201100_years($c['pts']);$money=($_GET['raha']??'')!=='0';
     $o='<div class="kuubar69 noprint">'.pp19980_back('?v=aruanne','Aruanne','kback69');
     if(!$Y)return $o.'</div><section class="panel wide"><p class="empty">Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.</p></section>';
-    $y=(int)($_GET['y']??0);if(!in_array($y,$Y,true))$y=$Y[0];$q=static fn(int $a,bool $m):string=>'?v=aasta&amp;y='.$a.($m?'':'&amp;raha=0');
+    $y=pp213000_year($_GET['y']??'',$Y,$c['now']);$q=static fn(int $a,bool $m):string=>'?v=aasta&amp;y='.$a.($m?'':'&amp;raha=0');
     if(count($Y)>1){$o.='<nav class="kmonths69" aria-label="Aasta">';foreach(array_reverse($Y) as $a)$o.=$a===$y?'<b>'.$a.'</b>':'<a href="'.$q($a,$money).'">'.$a.'</a>';$o.='</nav>';}
     $o.='<a class="xlbtn81" href="?v=aastapilt&amp;y='.$y.'">'.pp207000_ico('aastapilt').'Aasta pilt</a>'; // v20.74 (289)
     $o.='<a class="xlbtn81" href="'.$q($y,!$money).'">'.pp208700_eye($money).($money?'Peida raha':'Näita raha').'</a><button type="button" class="primary" data-pp1869-print>Prindi või salvesta PDF</button></div>';

@@ -58,7 +58,7 @@ def seed():
 seed()
 flat=lambda h:not re.search(r'[▲▼]\s*(?:[2-9]|\d\d+)\s*%',re.sub('<[^>]+>','',h))
 c,h=page('?v=koht&id=47');k=cut(h,'class="kn22"','class="');c2=cut(h,'<section class="kh22','</section>')
-check('(1) pizzeria page: 7 päeva has not «fallen» in the morning',c==200 and not bad(h) and bal(h) and '7 päeva' in c2 and flat(re.sub(r'(?s)<div><span>Täna</span>.*?</div>','',c2)),c2[:900])
+check('(1) pizzeria page: 7 päeva has not «fallen» in the morning',c==200 and not bad(h) and bal(h) and '7 päeva' in c2 and flat(re.sub(r'(?s)<div><span>(?:Täna|Tellimusi)</span>.*?</div>','',c2)),c2[:900])
 for g in('7','30'):
     c,h=page('?v=punktid&g='+g);x=cut(h,'<section class="hero' if '<section class="hero' in h else 'KÄIVE','</section>');check('(1) Täna, '+g+' päeva: the same',c==200 and not bad(h) and bal(h) and flat(x),re.sub('<[^>]+>',' ',x)[:300])
 check('(1) phone chart of 7 days: short day names','.%s</text>'%today.strftime('%m').lstrip('0') not in (re.findall(r'<svg class="cols c830 n830".*?</svg>',page('?v=punktid&g=7')[1],re.S) or ['.x</text>'])[0])

@@ -23,7 +23,7 @@ function pp19420_week(array $days,DateTimeImmutable $now): array {
     $pMon=$mon->modify('-7 days');$pSame=$pMon->modify('+'.($wd-1).' days');
     $full=pp1861_sum($days,$pMon->format($f),$pSame->format($f));
     $same=pp1861_sum($days,$pSame->format($f),$pSame->modify('+1 day')->format($f));
-    $so=pp1869_lastweek_sofar($same,$h);
+    $so=pp1869_lastweek_sofar($same,$now,$wd>1);
     $prev=['n'=>$full['n']+$so['n'],'m'=>$full['m']+$so['m'],'mn'=>$full['mn']+$so['mn'],'p'=>$full['p']+$so['p']];
     $bars=[];
     for($i=0;$i<7;$i++){$d=$mon->modify('+'.$i.' days')->format($f);$pd=$pMon->modify('+'.$i.' days')->format($f);
