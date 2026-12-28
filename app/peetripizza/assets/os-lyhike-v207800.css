@@ -27,3 +27,13 @@ html body.os93 .kv38p .fo78{margin:0;border-top:1px solid #e3eae5}
 html body.os93 .kv38p .fo78>.ml42{margin-top:0}
 /* 6 Tainas */
 html body.os93 .sd78{margin:0 0 10px;color:#56655c;font-size:14.5px}
+/* v21.0.25: «Võta varukoopiast tagasi» in Andmed */
+html body.os93 .ko125{margin:16px 0 0;border:solid #e4ebe6;border-width:1px 0}
+html body.os93 .ko125>summary h2{margin:0;font-size:16px}
+html body.os93 .ko125 .in80{padding:0 0 16px}
+html body.os93 .ko125f{margin-top:12px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+html body.os93 .ko125f label{flex:1 1 220px;min-width:0;display:grid;gap:6px;font-size:14px;font-weight:600}
+html body.os93 .ko125f select{width:100%;min-width:0;min-height:48px;margin:0!important}
+html body.os93 .ko125f button{flex:0 0 auto;min-height:48px;margin:0!important}
+html body.os93 .ko125l{margin:14px 0 0;padding:0;list-style:none;color:#56655c;font-size:14px;line-height:1.6}
+@media(max-width:600px){html body.os93 .ko125f button{flex:1 1 100%}}

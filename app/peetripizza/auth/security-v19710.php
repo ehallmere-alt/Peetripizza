@@ -245,6 +245,7 @@ function pp19710_data_rows(): array {
         ['Näidised tühjades kohtades','ei salvestata','Joonistatakse ainult ekraanile. Hoitakse ainult valikut „Peida”.','—'], // v20.6
         ['Frantsiisiarved','ettevõtete andmed','Nimi, registrikood, summa. Kliendi andmeid pole.','ei kustu ise (raamatupidamine 7 aastat)'],
         ['Logid (staatused, sait, sisselogimised)','ilma telefoni ja tokenita','','viimased 1000–2000 rida'],
+        ['OS-i varukoopiad','privaatne kaust','Retseptid, kampaaniad, frantsiis, arved ja seaded. Mida kustutad, kaob ka koopiatest. Paroole ja kaebusi koopiates pole.','14 päeva'], // v21.0.25
         ['Köögi varukoopiad','privaatne kaust','','14 päeva'],
         ['Uuenduste varukoopiad (~/peetri-backups)','ainult kood','',PP19710_BACKUP_DAYS.' päeva'],
     ];

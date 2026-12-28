@@ -87,9 +87,9 @@ function pp19280_write(callable $fn): bool {
     $f=pp19280_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
     $h=@fopen($f,'c+');if(!$h)return false;$ok=false;
     if(flock($h,LOCK_EX)){
-        $j=json_decode((string)stream_get_contents($h),true);$j=is_array($j)?$j:[];
+        $raw=(string)stream_get_contents($h);$j=json_decode($raw,true);$j=is_array($j)?$j:[];
         $j=$fn($j);
-        if(is_array($j)){rewind($h);ftruncate($h,0);$ok=fwrite($h,(string)json_encode($j,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT))!==false;fflush($h);}
+        if(is_array($j))$ok=pp_rewrite($h,json_encode($j,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),$raw);
         flock($h,LOCK_UN);
     }
     fclose($h);@chmod($f,0600);$GLOBALS['pp19280_reload']=true;
@@ -208,8 +208,8 @@ function pp19280_done(): array {
 function pp19280_done_write(callable $fn): bool {
     $f=pp19280_done_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
     $h=@fopen($f,'c+');if(!$h)return false;$ok=false;
-    if(flock($h,LOCK_EX)){$j=json_decode((string)stream_get_contents($h),true);$j=is_array($j)?$j:[];$j=$fn($j);
-        rewind($h);ftruncate($h,0);$ok=fwrite($h,(string)json_encode($j,JSON_UNESCAPED_UNICODE))!==false;fflush($h);flock($h,LOCK_UN);}
+    if(flock($h,LOCK_EX)){$raw=(string)stream_get_contents($h);$j=json_decode($raw,true);$j=is_array($j)?$j:[];$j=$fn($j);
+        $ok=pp_rewrite($h,json_encode($j,JSON_UNESCAPED_UNICODE),$raw);flock($h,LOCK_UN);}
     fclose($h);@chmod($f,0600);return $ok;
 }
 /** Add a worker who passed lesson $lid at pizzeria $pid ($pids = pizzerias this visitor may write for). */
