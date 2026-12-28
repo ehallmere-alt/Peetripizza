@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.21 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.22 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '02a5bd81377f22a7026fc00daba16aaf9192525c1791bacc53018fd95759a20c',
+    'CHANGELOG.md' => '9101ee79472c4e4421c7fee6fd81d7385b4af64aed78128027c24bd60dd6efb5',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -1412,7 +1412,7 @@ return [
     'auth/os-kontroll-v203200.php' => '1bd53747fe317cff47a70c6ef30e9238bce10cece6033b2ede41d51f0efafb4d',
     'auth/os-kord-v209990.php' => 'b9f122d023ec3fe4564b655f95734b45d6bbefeb84e4a16ee68cb1ea77799f0c',
     'auth/os-korras-v20000.php' => '491d3020de909642bca1251f3e69b8ad1df771fc39be693eb725f6a783e2c1ae',
-    'auth/os-kuupaevad-v205700.php' => 'e8d956705b6512e9333434b9a3fc8ee5882c0d863c741bdaa01dfd1051e4867e',
+    'auth/os-kuupaevad-v205700.php' => '7d88297bd80813909ff2556f691d512e89c6a2e814e853e836b257f1cc93efcd',
     'auth/os-lahti-v202900.php' => '3471c02a3d6bd80a6e49da4eb43a98e9c6eb04e0bfca3ffe990806f90fd4bd1e',
     'auth/os-lehed-v206400.php' => 'fbd1e5521fe21b468fd7d83ead9833ec8e5dbfc4c39703aaf3f58f875d6a0a96',
     'auth/os-lihtne-v202100.php' => '49249ef4fcbd8370d82f319b9910d5917afedb95d8c846fb9b0e5c1f2cac8e5e',
@@ -1467,7 +1467,7 @@ return [
     'auth/os-seaded-v20200.php' => '2af6a40581f95bb194d504cdcf86b434e0507c8962b95602117ca5e1dc17ef05',
     'auth/os-seis-v20800.php' => '60c2831fd554151febb13be5d1f7ae91df25459574ca0655cd1f15442204e261',
     'auth/os-selge-v208000.php' => 'fa5a91768f52d9cc4c8f6d78527427d55383848d2b84575ade6c428eab1abd8c',
-    'auth/os-showcase-v19480.php' => '14409738c1fcf6a067d52afd3bb9ee5ceea4e93adb03438f2b110708aa4ebf95',
+    'auth/os-showcase-v19480.php' => 'f1817493b512365b0a9398bd691126358074fb1e8bddcde5f1a7262c16bce99b',
     'auth/os-site-v19860.php' => 'e78507a2475c496333e549af1cc655516f6fc763bd84919aa765f342796f5b96',
     'auth/os-stats-v19320.php' => '4c6efa394eefc96b8c82b184003a20e7ed6141656d64b3f434bd051ddd85cbc7',
     'auth/os-suurmenuu-v206100.php' => 'd1a982f1fb1afeb02f0107e5e149b0bbf05d4dc17d84ea3162b2ec0a437960cd',
@@ -1504,7 +1504,7 @@ return [
     'auth/os-week-v19420.php' => 'efc5c463e4dc58eba47b2e06eb18ac540b4344b469e2ac8b89f0c3f522d34911',
     'auth/os-yleandmine-v205400.php' => '9ba0043d3c906d0fef09cd233cb468942560905dfb4afbc84034852c7d5e610e',
     'auth/owner-more-v1881.php' => 'b1e5a4065340b5cd31baf65ab50a5650da14135d9cc791a8484c47bc33fd63d2',
-    'auth/owner-v1847.php' => '97fd264cdd37e2ac399778bdf6a97cee7cf6d323c190736180f5c7a2d0c230ce',
+    'auth/owner-v1847.php' => '50d2cb1737d31a2987f448da05cf1bc9b741e569aafe024a79b5bc78dcb2d1a8',
     'auth/owner-v1861.php' => 'ccb478f9adc58cd0cc77fc4f21834cc4c4216df0cb0787f302be03cc69c8aa0a',
     'auth/owner-v1869.php' => '8071630c16c3e07a720ef3b46113c48afe37aaf6e9881320bdac9bd9bf7b1721',
     'auth/owner-v1871.php' => '2797796d6d522cba7e20a2078183e995b15970ee3e7593d11f29335d015067a6',
@@ -1529,7 +1529,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => 'f4dd6c5797bae8df09871f6ffc24710334d1e66af74f7637d51874885883c00b',
+    'dashboard.php' => '4ed88f8aca60475eae243199d5d602efa72fed1dded4b4315e288827f49810dd',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => '36367713f806311ec088d7aec40d8f9ad74dae699d2ed6ab9cbff9a245084cc0',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',
