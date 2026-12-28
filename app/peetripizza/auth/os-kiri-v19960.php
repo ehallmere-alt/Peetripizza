@@ -33,6 +33,7 @@ function pp19964_letter(DateTimeImmutable $now): array {
     $eur=static fn($c):string=>str_replace("\u{a0}",' ',pp1861_eur($c));
     $rng=$a->format('j.m').'–'.$mon->modify('-1 day')->format('j.m.Y');
     $L=['Nädal '.$rng,'','Käive '.$eur($T['m']).$pc($T['m'],$P['m']),'Tellimusi '.(int)$T['n'].$pc($T['n'],$P['n']),'Pitsasid '.(int)$T['p'].$pc($T['p'],$P['p'])];
+    $ph=pp212700_period($a->format($f),$mon->format($f),$b->format($f),$a->format($f));if($ph!=='')$L[]=$ph; // v21.0.27
     $s=pp1861_stars($st,$a->format($f),$mon->format($f));if($s)$L[]='Klientide hinne '.number_format((float)$s['avg'],1,',','').' ('.(int)$s['n'].' hinnet'.($low?', alla 4 tärni '.$low:'').')';
     if($R){uasort($R,static fn($x,$y)=>$y[0]['m']<=>$x[0]['m']);$L[]='';$L[]='Pitseeriad';
         foreach($R as $id=>[$x,$y])$L[]='• '.$names[$id].': '.$eur($x['m']).$pc($x['m'],$y['m']).', '.(int)$x['n'].' tellimust';}
@@ -70,7 +71,7 @@ function pp19964_after_response(): void {
     try{$now=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));if(!pp19964_due($now))return;}catch(Throwable $e){return;}
     register_shutdown_function(static function()use($now):void{
         ignore_user_abort(true);if(function_exists('fastcgi_finish_request'))@fastcgi_finish_request();
-        try{foreach(['owner-v1847','owner-v1861','owner-v1869','security-v19710','os-kampaania-v19950','os-kaebused-v19530'] as $f)require_once __DIR__.'/'.$f.'.php';pp19964_tick($now);}
+        try{foreach(['owner-v1847','owner-v1861','owner-v1869','security-v19710','os-kampaania-v19950','os-kaebused-v19530','os-otsus-v201000','os-pyhad-v212700'] as $f)require_once __DIR__.'/'.$f.'.php';pp19964_tick($now);}
         catch(Throwable $e){error_log('[Robinsoni OS kiri v19.96] '.get_class($e));}
     });
 }

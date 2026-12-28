@@ -73,7 +73,7 @@ function pp202800_pay_one(string $name,int $n,int $cents,int $points): string {
 /** (9) 28 finished days of these pizzerias. */
 function pp202800_past(array $c,array $ids): array {
     $now=(new DateTimeImmutable('@'.(int)$c['now']))->setTimezone($c['tz']);$S=pp1861_empty();
-    foreach($ids as $id)$S=pp1861_merge($S,pp1861_sum($c['pts'][$id]['days']??[],$now->modify('-28 days')->format('Y-m-d'),$now->format('Y-m-d')));
+    foreach($ids as $id)$S=pp1861_merge($S,pp1861_sum(pp212700_usual($c['pts'][$id]['days']??[]),$now->modify('-28 days')->format('Y-m-d'),$now->format('Y-m-d')));
     return $S;
 }
 /** (9) Quietest and busiest weekday, quietest hours between 11 and 21, best sellers. '' until there are two weeks of orders. */
@@ -87,7 +87,7 @@ function pp202800_ideas(array $c): string {
     if($sum>0&&$h[$k]<end($h))$R[]=['Vaikseim aeg','kell '.$k,(int)round($h[$k]*100/$sum).'% tellimustest kella 11 ja 21 vahel'];
     $z=pp1922_pizzas($S['z'],3);if($z)$R[]=['Enim ostetud',(string)array_key_first($z),count($z)>1?'järgmised: '.implode(', ',array_slice(array_keys($z),1)):''];
     if(!$R)return '';
-    $o='<section class="panel wide k95 id28" id="mida28"><header><h2>Mida ja millal pakkuda</h2><p>Sinu tellimused, viimased 28 päeva</p></header><dl>';
+    $o='<section class="panel wide k95 id28" id="mida28"><header><h2>Mida ja millal pakkuda</h2><p>Sinu tellimused, viimased 28 päeva pühadeta</p></header><dl>';
     foreach($R as [$t,$v,$s])$o.='<div><dt>'.$t.'</dt><dd>'.pp19950_e($v).'</dd>'.($s!==''?'<small>'.pp19950_e($s).'</small>':'').'</div>';
     return $o.'</dl></section>';
 }

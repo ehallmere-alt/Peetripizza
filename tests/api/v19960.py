@@ -41,7 +41,7 @@ json.dump({'days':{D(-i):day(7,7000,9) for i in range(1,6)}},open(PD+'/analytics
 row=lambda i,*g:{'i':i,'g':(list(g)+['']*6)[:6]}
 json.dump({'list':{'12345678':{'name':'Pepperoni','brand':'koik','rows':[row('Tainas','250'),row('Mozzarella','0,1 kg'),row('Kaste','1 kulp','80 g')]},
  'aabbccdd':{'name':'Margherita','brand':'koik','rows':[row('tainas','250'),row('Mozzarella','120 g')]}}},open(PD+'/recipes-v19250.json','w'))
-INC='chdir($argv[1]);foreach(["bootstrap","owner-v1847","owner-v1861","owner-v1869","security-v19710","owner-more-v1881","os-v1895","os-v19180","os-kampaania-v19950","os-kaebused-v19530","os-prognoos-v19960","os-kiri-v19960","google-v19960"] as $f)require_once "auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'
+INC='chdir($argv[1]);foreach(["bootstrap","owner-v1847","owner-v1861","owner-v1869","security-v19710","owner-more-v1881","os-v1895","os-v19180","os-kampaania-v19950","os-kaebused-v19530","os-prognoos-v19960","os-otsus-v201000","os-kiri-v19960","google-v19960"] as $f)require_once "auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'
 ENV={**os.environ,'PP1843_TEST_MODE':'1','PP19530_MOCK':'http://127.0.0.1:8096'}
 def php(code):
     r=subprocess.run(['php','-d','display_errors=1','-r',INC+code,WEB],capture_output=True,text=True,env=ENV);return r.stdout+r.stderr

@@ -10,6 +10,7 @@ declare(strict_types=1);
  *  6 Pitseeriad → «Pühad»: Estonian holidays of the next 14 days with the hours the site shows and the dough order days.
  * Reads only our own totals (auth/owner-v1861.php). Stores nothing, sends nothing. No customer data.
  */
+require_once __DIR__.'/os-pyhad-v212700.php'; // v21.0.27
 function pp201000_e($s): string {return htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function pp201000_n(int|float $n): string {return number_format((float)$n,0,',',' ');}
 /** «+120 €» / «−120 €», whole euros. */
@@ -52,6 +53,7 @@ function pp201000_brief_text(array $c): string {
     arsort($R);$pc=$B['m']>0?(int)round(($T['m']-$B['m'])*100/$B['m']):null;
     $L=[($y?'Eile, ':'').pp201000_day($D).($y?'':' kell '.$now->format('H:i'))];
     $L[]='Käive '.pp1881_eur0($T['m']).($pc!==null?' ('.($pc>0?'+':($pc<0?'−':'')).abs($pc).'% võrreldes eelmise nädalaga)':'');
+    $ph=pp212700_day($f,$p0,$y?'Eile':'Täna',$pc!==null?'Nädal varem':'');if($ph!=='')$L[]=$ph; // v21.0.27
     $L[]='Tellimusi '.pp201000_n($T['n']).', pitsasid '.pp201000_n($T['p']);
     if(count($c['ids'])>1){$L[]='';foreach($R as $id=>$m)$L[]=($c['nameOf'])($id).': '.pp1881_eur0($m);}
     $Z=pp1922_pizzas($T['z'],3);if($Z){$L[]='';$L[]='Enim telliti: '.implode(', ',array_map(static fn($n,$q)=>$n.' '.$q,array_keys($Z),$Z));}
@@ -84,7 +86,7 @@ const PP201000_SLOTS=[[10,12],[12,14],[14,17],[17,20],[20,24]];
 const PP201000_RATE=[8,12,16,20];
 /** Busiest hour of the slot (average pizzas) divided by the rate, rounded up. [weekday][slot] => people | null (no orders). */
 function pp201000_staff_data(array $days,DateTimeImmutable $now,int $rate): ?array {
-    $S=pp1861_sum($days,$now->modify('-28 days')->format('Y-m-d'),$now->format('Y-m-d'));if($S['n']<=0||$S['p']<=0)return null;
+    $S=pp1861_sum(pp212700_usual($days),$now->modify('-28 days')->format('Y-m-d'),$now->format('Y-m-d'));if($S['n']<=0||$S['p']<=0)return null;
     $act=[];foreach($S['days'] as $d=>$x)if($x['n']>0){$k=(int)(new DateTimeImmutable($d.' 12:00',$now->getTimezone()))->format('N');$act[$k]=($act[$k]??0)+1;}
     if(array_sum($act)<14)return null;$per=$S['p']/$S['n'];$o=[];
     for($w=1;$w<=7;$w++)foreach(PP201000_SLOTS as $i=>[$a,$b]){$m=0.0;for($h=$a;$h<$b;$h++)$m=max($m,($S['wh'][$w][$h]??0)*$per/max(1,$act[$w]??1));
@@ -99,7 +101,7 @@ function pp201000_staff(int $id,array $days,DateTimeImmutable $now): string {
     $o.='</nav><span>pitsat</span></div><table><thead><tr><td class="k10"></td>';foreach(array_keys($use) as $i)$o.='<th scope="col">'.PP201000_SLOTS[$i][0].'–'.PP201000_SLOTS[$i][1].'</th>';
     $o.='</tr></thead><tbody>';
     foreach($D as $w=>$r){$o.='<tr'.($w===$tw?' class="tn10"':'').'><th scope="row">'.PP1861_WD[$w].'</th>';foreach(array_keys($use) as $i)$o.='<td class="'.($r[$i]===null?'n0':'n'.min(5,$r[$i])).'">'.($r[$i]??'–').'</td>';$o.='</tr>';}
-    return $o.'</tbody></table><p class="nt10">Viimase 28 päeva kõige kiirem tund igas vahemikus. Ainult pitsad, ilma telefoni ja koristamiseta.</p></details>';
+    return $o.'</tbody></table><p class="nt10">Viimase 28 päeva kõige kiirem tund igas vahemikus, pühadeta. Ainult pitsad, ilma telefoni ja koristamiseta.</p></details>';
 }
 
 /* ---------- 6 Pühad ---------- */
