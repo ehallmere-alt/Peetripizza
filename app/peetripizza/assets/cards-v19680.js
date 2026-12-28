@@ -1,7 +1,7 @@
 /* Peetri Pizza 19.70.0 — kitchen cards, owner 20.12 «Делаем все» (cards pack of six, 4 stays full text):
  * 1) the action row («sum · print · Alusta/Valmis», million-v1956 sticky) sticks to the screen bottom ONLY on a card taller
  *    than the screen (class pp19680-tall). A half-visible short card no longer lays its button over its own pizzas.
- * 3) «Half and half» → «Pooleks»; each half «½ Margherita + jalapeño − sibul» becomes: ½ · name · green «+ X» · red «− X».
+ * 3) «Half and half» → «Pool ja pool»; each half «½ Margherita + jalapeño − sibul» becomes: ½ · name · green «+ X» · red «− X».
  * 6) a real allergy in the customer note (allerg…, pähkl…, laktoos…, орех…) → one solid red strip «⚠ ALLERGIA · …» on top
  *    of the card. «ilma sibul» or a gluten-free pizza alone do not raise it (they keep the red marks of 17.17).
  * Display only: no requests, nothing stored, order data untouched. No animation. Same MO → rAF pattern as million-v1956,
@@ -23,7 +23,7 @@
 
  // 3 — halves
  function halves(card){
-  for(const n of card.querySelectorAll('.pp177-name')){if(HALF_NAME.test(n.textContent||'')&&n.textContent!=='Pooleks')n.textContent='Pooleks';}
+  for(const n of card.querySelectorAll('.pp177-name')){if(HALF_NAME.test(n.textContent||'')&&n.textContent!=='Pool ja pool')n.textContent='Pool ja pool';}
   for(const h of card.querySelectorAll('.pp177-mod.pp19210-half:not([data-pp19680])')){
    const raw=(h.textContent||'').replace(/^\s*½\s*:?\s*/,'').trim();
    const parts=raw.split(/\s+(?=[+−-]\s)/);
@@ -53,7 +53,7 @@
    try{allergy(c)}catch(_){}
    try{tall(c)}catch(_){}
   }
-  // 20.16: ready cards (waiting for the customer) say «Pooleks» with the same ½ lines too
+  // 20.16: ready cards (waiting for the customer) say «Pool ja pool» with the same ½ lines too
   for(const c of document.querySelectorAll('#ordersPage #pp1711-pickup .pp1711-copy'))try{halves(c)}catch(_){}
  }
  let queued=false;

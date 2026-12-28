@@ -107,7 +107,7 @@ for lg in ('et','ru','en'):
 gone=[w for w,f in SHOWN.items() if w not in APP_JS(f)]
 check('abi: every quoted word is still on the kitchen screen',not gone,gone)
 c,html,_=req({},'juhend.php?lang=et')
-check('juhend: ALLERGIA, Pooleks, Tühista valmis, dough really sent',c==200 and all(w in html for w in ('⚠ ALLERGIA','Pooleks','↶ Tühista valmis','✓ Saadetud','EI SALVESTUNUD','+ Lisa lõigud')) and 'Aktiveeri heli' not in html,c)
+check('juhend: ALLERGIA, Pool ja pool, Tühista valmis, dough really sent',c==200 and all(w in html for w in ('⚠ ALLERGIA','Pool ja pool','↶ Tühista valmis','✓ Saadetud','EI SALVESTUNUD','+ Lisa lõigud')) and 'Aktiveeri heli' not in html,c)
 for lg,bad in (('et','Peetri paneel'),('ru','панел[а-я]* Peetri'),('en','Peetri panel')):
     for pg in ('abi','juhend'):
         c,html,_=req({},pg+'.php?brand=pappa&lang='+lg)

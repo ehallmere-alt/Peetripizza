@@ -464,7 +464,7 @@ await test('v19.52: simpler ticket — Märkus first, merged lines, KASTMED/JOOG
  assert(/2×<\/b>[\s\S]{0,120}Margherita/.test(t)&&(t.match(/Margherita<\/strong>/g)||[]).length===1,'same pizza rows not merged');
  assert(at('>KASTMED<')>at('Kebabirull')&&at('>JOOGID<')>at('>KASTMED<')&&!/>LISAKS</.test(t)&&!/TELLIMUS/.test(t),'groups wrong');
  assert(/<b class="s-vahetus"><svg[^>]*aria-label="⇄"[\s\S]*?<\/svg><\/b><span>kaste: bbq<\/span>/.test(t)&&!/VAHETUS/.test(t),'swap sign'); // 19.77: arrows drawn, not a font glyph
- assert(/Pooleks/.test(t)&&!/Half and half/.test(t),'half and half not Estonian'); // 19.68: «Pooleks» like the card
+ assert(/Pool ja pool/.test(t)&&!/Half and half/.test(t),'half and half not Estonian'); // 19.68: «Pool ja pool» like the card
  assert(!/SUUR · PANNI|VÄIKE · ÕHUKE/.test(t),'size line still printed');
  assert(/class="total">5 pitsat · 3 kastet · 2 jooki · 1 muu</.test(t),'total line: '+(t.match(/class="total">[^<]*/)||['none'])[0]); // v19.60 (4)
  assert(/class="stub"><div class="sn">Mart Tamm<\/div><div class="st">KULLER · <small>261218-<\/small>14</.test(t)&&/class="st">KAASA · /.test(k),'tear-off'); // v19.60 (5)
@@ -2206,7 +2206,7 @@ await test('v19.66: cards — swap on the name line (19.78), then «+ X», then 
  assert(v==='+-','Valmis · üle antud order: '+v);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v19.70: cards pack — action row sticky only on a tall card, quieter sum, halves «Pooleks» with + / −, wider size chip, no orange mark, ALLERGIA strip and black ticket line',async()=>{
+await test('v19.70: cards pack — action row sticky only on a tall card, quieter sum, halves «Pool ja pool» with + / −, wider size chip, no orange mark, ALLERGIA strip and black ticket line',async()=>{
  const p=await page(browser,{viewport:{width:1280,height:800}});await p.addInitScript(fakePrint);
  const HALF='Half and half (large) — Põhi: thin; ½: Margherita + Jalapeño; ½: Pepperoni − Sibul';
  const big=[];for(let i=0;i<9;i++)big.push(['Peetri (large) — Põhi: thin; Ilma: sibul; Lisandid: jalapeno, oliivid #'+i,1]);
@@ -2225,13 +2225,13 @@ await test('v19.70: cards pack — action row sticky only on a tall card, quiete
    strip:c1.querySelector(':scope>.pp19680-allergy')?.textContent||'',stripTop:c1.querySelector(':scope>.pp19680-allergy')?.getBoundingClientRect().top<c1.querySelector('.cardtop').getBoundingClientRect().top,
    none3:!c3.querySelector('.pp19680-allergy')};});
  assert(!r.tall1&&r.pos1==='relative'&&r.tall2&&r.pos2==='sticky','sticky rows: '+JSON.stringify(r));
- assert(r.name==='Pooleks'&&r.half.length===2&&r.half[0].mark==='½'&&r.half[0].name==='Margherita'&&r.half[0].plus==='+ Jalapeño'&&r.half[1].minus==='− Sibul','halves: '+JSON.stringify(r.half));
+ assert(r.name==='Pool ja pool'&&r.half.length===2&&r.half[0].mark==='½'&&r.half[0].name==='Margherita'&&r.half[0].plus==='+ Jalapeño'&&r.half[1].minus==='− Sibul','halves: '+JSON.stringify(r.half));
  assert(r.code>=86&&r.price<=21&&r.shadow==='none','chip/price/mark: '+JSON.stringify(r));
  assert(/^⚠ ALLERGIA · PÄHKLID$/.test(r.strip)&&r.stripTop&&r.none3,'allergy strip: '+JSON.stringify(r));
  await p.evaluate(o=>window.PPPrint169.printManual({id:o.id,number:o.number,created:Date.now(),note:o.note,items:o.items}),o1);
  await p.waitForFunction(()=>window.__printed.length===1,null,{timeout:5000});
  const html=await p.evaluate(()=>window.__printed[0]);
- assert(/class="allergy hard"/.test(html)&&/Pooleks/.test(html),'ticket: no black ALLERGIA line / Pooleks');
+ assert(/class="allergy hard"/.test(html)&&/Pool ja pool/.test(html),'ticket: no black ALLERGIA line / Pool ja pool');
  const soft=await p.evaluate(o=>window.PPPrint169.html({id:o.id,number:o.number,created:Date.now(),note:o.note,items:o.items}),o3);
  assert(/class="allergy"/.test(soft)&&!/allergy hard/.test(soft),'«ilma» alone must not be the black line');
  const roll=await p.evaluate(()=>['Kebabirull kanaga (small)','Kebabirull veisega (large)','Kebabirull väike kanaga'].map(t=>window.PPOrderInfo.food(t)));
@@ -2331,7 +2331,7 @@ await test('v19.69: calmer sounds — Seaded offers Pehme/Tavaline/Vali (Pehme d
  assert(c.found,'no Alusta/Valmis button in the demo');assert(c.n.includes('tap'),'no tap click: '+c.n.join(','));
  assert(!p.errors.length,p.errors.join(' | '));
 });
-await test('v19.78: «Valmis · üle antud» cards drawn like the cards in work — same size chip, cheese swap, «+ / −», Pooleks, JOOGID, sum under it; ÜLE ANTUD box, no buttons, no order id',async()=>{
+await test('v19.78: «Valmis · üle antud» cards drawn like the cards in work — same size chip, cheese swap, «+ / −», Pool ja pool, JOOGID, sum under it; ÜLE ANTUD box, no buttons, no order id',async()=>{
  for(const vp of [{width:1280,height:800},{width:390,height:844}]){
  const p=await page(browser,{viewport:vp});
  await p.goto(url);await p.waitForTimeout(2000);
@@ -2361,7 +2361,7 @@ await test('v19.78: «Valmis · üle antud» cards drawn like the cards in work 
  if(vp.width<=620)assert(r.phone&&r.phone.sameLine&&r.phone.swapLines===1&&r.phone.swapLeft<=r.phone.plusLeft+1,'phone: name not on the size line or swap not one line under it: '+JSON.stringify(r.phone));
  assert(r.swap,'no cheese swap on the name line like in work');
  assert(r.plus>=2&&r.minus>=1,'+ / − chips: '+JSON.stringify(r));
- assert(/Pooleks/.test(r.text)&&!/Half and half/i.test(r.text)&&r.half===2,'halves: '+r.text);
+ assert(/Pool ja pool/.test(r.text)&&!/Half and half/i.test(r.text)&&r.half===2,'halves: '+r.text);
  assert(r.drink,'no JOOGID group');
  assert(r.sum,'sum with SULARAHA not in the foot');
  assert(r.box&&/ÜLE ANTUD \d\d:\d\d/i.test(r.text)&&/Saabus \d\d:\d\d/.test(r.text),'times: '+r.text);
@@ -2591,14 +2591,14 @@ await test('v20.16d: Valmis then Üle antud at once — the site gets them one a
  const back=await p.evaluate(()=>{const c=window.confirm,b=[...document.querySelectorAll('#activeOrders button[data-kitchen-action="done"]')];b[0].click();b[1].click();return new Promise(r=>setTimeout(()=>r([b.length,window.confirm===c]),400))});
  assert(back[0]===2&&back[1],'confirm stays replaced '+back);await p.ctx.close();
 });
-await test('v20.16e: nothing cut on the cards — Üle antud beside «Ootab», long swap, Pooleks on a ready card, pähkel in the allergy strip; Pappa buttons are red',async()=>{
+await test('v20.16e: nothing cut on the cards — Üle antud beside «Ootab», long swap, Pool ja pool on a ready card, pähkel in the allergy strip; Pappa buttons are red',async()=>{
  const o=[{...liveOrder(1,'new'),note:'Allergia: pähkel',items:[['Peetri Pepperone (large) — Põhi: thin; Juust: Pehme mozzarella',1]]},
   {...liveOrder(5,'active'),items:[['Margherita (large) — Põhi: thin',1]]},
   {...liveOrder(2,'done'),completed:Date.now()-900000,items:[['Half and half (large) — Põhi: thin; ½: Margherita; ½: Pepperoni',1]]},{...liveOrder(3,'active'),items:[['Margherita (large) — Põhi: thin',1]]}];
  for(const vp of [{width:1524,height:900},{width:1024,height:768}]){await resetServer();const p=await kitchen2016(o,{vp});
   await p.addStyleTag({content:'.ordercard,.pp112-done-card{content-visibility:visible!important}'});await p.waitForTimeout(400);
   const r=await p.evaluate(()=>{const c=document.querySelector('#pp1711-pickup .pp1711-copy'),h=c.querySelector('.pp154-handover'),q=h.getBoundingClientRect(),n=document.querySelector('#newOrders .pp177-name[data-pp19780-swap]');
-   return {cut:h.scrollWidth>h.clientWidth+1||q.right>c.getBoundingClientRect().right-4,wait:/Ootab/.test(c.innerText),half:/Pooleks/.test(c.innerText)&&!/half and half/i.test(c.innerText),swap:n.dataset.pp19780Swap,strip:document.querySelector('#newOrders .ordercard').innerText.slice(0,60),wide:document.documentElement.scrollWidth-innerWidth,green:getComputedStyle(document.querySelector('#activeOrders .pp1741-done')).backgroundColor};});
+   return {cut:h.scrollWidth>h.clientWidth+1||q.right>c.getBoundingClientRect().right-4,wait:/Ootab/.test(c.innerText),half:/Pool ja pool/.test(c.innerText)&&!/half and half/i.test(c.innerText),swap:n.dataset.pp19780Swap,strip:document.querySelector('#newOrders .ordercard').innerText.slice(0,60),wide:document.documentElement.scrollWidth-innerWidth,green:getComputedStyle(document.querySelector('#activeOrders .pp1741-done')).backgroundColor};});
   assert(!r.cut&&r.wait&&r.half&&r.wide<=0,JSON.stringify(r));assert(/PEHME MOZZARELLA/.test(r.swap),'swap may not wrap: '+r.swap);assert(/PÄHKEL/i.test(r.strip),'strip: '+r.strip);
   assert(r.green==='rgb(24, 112, 74)','Peetri button colour changed: '+r.green);
   await p.evaluate(()=>{document.documentElement.classList.add('pp-brand-pappa');const l=document.createElement('link');l.rel='stylesheet';l.href='assets/brand-pappa-v20160.css';document.body.append(l);});await p.waitForTimeout(700);

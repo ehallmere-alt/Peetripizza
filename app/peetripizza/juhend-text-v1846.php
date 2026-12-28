@@ -4,7 +4,7 @@ declare(strict_types=1);
    v19.14 owner 16.12 «Приведи Köögi juhend в порядок, чтобы всё было и понятно»: rewritten after 18.47–19.12 —
    Valmis · ootab üleandmist / Valmis · üle antud, OFFLINE/LIVE, top bar (Ooteaeg AUTO, Kodulehel KINNI), RULL/TASKU/PASTA,
    Ettetellimus, Keeldu, ★, Tšekk ootab, Omanikult, Tooted «Otsas», Päeva kokkuvõte, Boonused 18.99, login 19.9.
-   v20.23 owner 24.12 «Обновим koogijuhend»: follows the kitchen of 20.14 — same card head, frame colours, ⚠ ALLERGIA, Pooleks ½,
+   v20.23 owner 24.12 «Обновим koogijuhend»: follows the kitchen of 20.14 — same card head, frame colours, ⚠ ALLERGIA, Pool ja pool ½,
    «Heli on vaigistatud», «EI SALVESTUNUD», «Sessioon aegus» (2 min), dough is ordered only after «✓ Saadetud», Boonused by real button names.
    Fixed strings only; <b> and <span class="k"> are intended markup. Same buttons as on the screen, nothing invented. */
 return [
@@ -36,7 +36,7 @@ return [
   ['<span class="plus">+ Juust</span> <span class="plus">+ 2x Pepperoni</span>','Lisa peale. 2x = kaks korda.'],
   ['<span class="minus">− sibul</span>','Jäta ära (ilma).'],
   ['<span class="amber">JUUSTUÄÄR</span> <span class="k">⇄ JUUST</span>','Juustuäär. ⇄ pitsa nime järel = teine juust või kaste.'],
-  ['<b>Pooleks ½ · ½</b>','Üks pitsa, kaks poolt. + ja − käivad selle poole kohta, mille juures need on.'],
+  ['<b>Pool ja pool ½ · ½</b>','Üks pitsa, kaks poolt. + ja − käivad selle poole kohta, mille juures need on.'],
   ['<b>KASTMED · JOOGID</b>','Eraldi read. Pane kotti enne Valmis.'],
   ['<span class="minus">⚠ ALLERGIA</span>','Punane riba kaardi ülaservas. Võta puhtad vahendid, kahtluse korral helista kliendile.'],
   ['<b>KLIENDI MÄRKUS</b>','Loe alati läbi, ka siis, kui punast riba pole.'],
@@ -110,7 +110,7 @@ return [
   ['<span class="plus">+ Juust</span> <span class="plus">+ 2x Pepperoni</span>','Добавить сверху. 2x = двойная порция.'],
   ['<span class="minus">− sibul</span>','Убрать, без этого.'],
   ['<span class="amber">JUUSTUÄÄR</span> <span class="k">⇄ JUUST</span>','Сырный бортик. ⇄ после названия пиццы = другой сыр или соус.'],
-  ['<b>Pooleks ½ · ½</b>','Одна пицца, две половины. + и − относятся к той половине, где они стоят.'],
+  ['<b>Pool ja pool ½ · ½</b>','Одна пицца, две половины. + и − относятся к той половине, где они стоят.'],
   ['<b>KASTMED · JOOGID</b>','Отдельные строки. В пакет до Valmis.'],
   ['<span class="minus">⚠ ALLERGIA</span>','Красная полоса сверху карточки. Возьми чистый инвентарь, сомневаешься — позвони клиенту.'],
   ['<b>KLIENDI MÄRKUS</b>','Сообщение клиента. Читай всегда, даже если красной полосы нет.'],
@@ -184,7 +184,7 @@ return [
   ['<span class="plus">+ Juust</span> <span class="plus">+ 2x Pepperoni</span>','Add on top. 2x = double.'],
   ['<span class="minus">− sibul</span>','Leave out.'],
   ['<span class="amber">JUUSTUÄÄR</span> <span class="k">⇄ JUUST</span>','Cheese crust. ⇄ after the pizza name = other cheese or sauce.'],
-  ['<b>Pooleks ½ · ½</b>','One pizza, two halves. + and − belong to the half they stand next to.'],
+  ['<b>Pool ja pool ½ · ½</b>','One pizza, two halves. + and − belong to the half they stand next to.'],
   ['<b>KASTMED · JOOGID</b>','Own lines. Into the bag before Valmis.'],
   ['<span class="minus">⚠ ALLERGIA</span>','Red strip on top of the card. Use clean tools; if in doubt, call the customer.'],
   ['<b>KLIENDI MÄRKUS</b>','Customer note. Always read it, even without a red strip.'],
