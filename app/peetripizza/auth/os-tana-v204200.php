@@ -121,7 +121,7 @@ function pp204200_picture(array $c): string {
     $id=is_string($g['id']??null)&&in_array((int)$g['id'],$ids,true)?(int)$g['id']:0;$S=$id?[$id]:$ids;$D=new DateTimeImmutable($d.' 12:00',$now->getTimezone());
     $T=pp1861_empty();$B=pp1861_empty();$R=[];
     foreach($S as $i){$x=pp1861_sum((array)$c['pts'][$i]['days'],$d,$D->modify('+1 day')->format('Y-m-d'));$T=pp1861_merge($T,$x);$B=pp1861_merge($B,pp1861_sum((array)$c['pts'][$i]['days'],$D->modify('-7 days')->format('Y-m-d'),$D->modify('-6 days')->format('Y-m-d')));if($x['n']>0)$R[$i]=[$x['m'],$x['n']];}
-    if($d===$today)$B=pp1869_lastweek_sofar($B,(int)$now->format('G'));
+    if($d===$today)$B=pp1869_lastweek_sofar($B,$now);
     uasort($R,static fn($a,$b)=>$b[0]<=>$a[0]);$Z=pp1922_pizzas($T['z'],1);$top=(string)array_key_first($Z);$pic='';
     $br=array_values(array_unique(array_map('pp1848_brand',array_map('intval',array_keys($R)))));$brand=count($br)===1?$br[0]:'';
     if($top!=='')foreach($br as $b)foreach(pp203700_pizzas($b) as $n=>$p)if($pic===''&&pp203000_key((string)$n)===pp203000_key($top))$pic='../assets/reklaam-v203700/'.$p[2].'.webp';

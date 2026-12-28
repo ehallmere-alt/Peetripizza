@@ -24,11 +24,17 @@ function pp1869_delta(float $now,float $before,bool $lowerIsBetter=false): strin
  * Same weekday last week, only up to this hour (orders are counted per hour; money and the rest are scaled by
  * the share of that day's orders that had come in by now, so an afternoon is not compared with a whole day).
  */
-function pp1869_lastweek_sofar(array $B,int $hNow): array {
-    $so=0;for($h=0;$h<=$hNow;$h++)$so+=(int)($B['h'][$h]??0);
+function pp1869_lastweek_sofar(array $B,DateTimeImmutable|int $at,bool $few=false): array {
+    // v21.0.30: with the time, the hour that is still going counts only by its minutes (same rule as pp201800_fair); at 18:05 the whole 18–19 made a false ▼
+    $hNow=is_int($at)?$at:(int)$at->format('G');$part=is_int($at)?1.0:pp213000_part($at);
+    $so=0.0;for($h=0;$h<=$hNow;$h++)$so+=(int)($B['h'][$h]??0)*($h===$hNow?$part:1);
+    if(!is_int($at)&&!$few&&$so<3)$so=0.0; // the first minutes of the day: 2 orders against 0,3 is not «▲ 567%»
     $k=$B['n']>0?$so/$B['n']:0.0;
-    return ['n'=>$so,'m'=>$B['m']*$k,'mn'=>$B['mn']*$k,'p'=>$B['p']*$k,'ps'=>$B['ps'],'pn'=>$B['pn']];
+    return ['n'=>is_int($at)?(int)$so:$so,'m'=>$B['m']*$k,'mn'=>$B['mn']*$k,'p'=>$B['p']*$k,'ps'=>$B['ps'],'pn'=>$B['pn']];
 }
+
+/** v21.0.30: how much of the hour of $now is gone, 0…1. */
+function pp213000_part(DateTimeImmutable $now): float {return (int)$now->format('i')/60;}
 
 /** Time of the newest order the kitchen tablets saw (ms), from analytics-<id>.json. */
 function pp1869_last_order(int $id): ?int {

@@ -39,7 +39,7 @@ function pp207400_picture(array $c): string {
     $e='pp204200_e';$now=$c['now'];$g=$c['get'];$ids=array_map('intval',$c['ids']);$boss=(bool)$c['boss'];$Y=pp201100_years($c['pts']);
     $o='<p class="st19-backlink">'.pp19980_back('?v=aruanne','Aruanne').'</p><section class="panel wide pp42 ap74"><header><h2>Aasta pilt</h2></header>';
     if(!$Y||!$ids)return $o.'<p class="empty">Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.</p></section>';
-    $y=is_string($g['y']??null)&&in_array((int)$g['y'],$Y,true)?(int)$g['y']:$Y[0];
+    $y=pp213000_year($g['y']??'',$Y,$now);
     $B=[];foreach($ids as $i)$B[pp1848_brand($i)==='pappa'?'pappa':'peetri'][]=$i;ksort($B);$B=array_reverse($B,true); // Peetri first
     $W=[];if($boss){foreach($B as $b=>$L)if(count($L)>1)$W[$b]=$b==='pappa'?'Pappa Pizza, kõik kokku':'Peetri Pizza, kõik kokku';if(count($B)>1)$W['koik']='Robinsoni Restoranid, kõik kokku';} // a part of a brand is not «the brand»: only the owner sees all
     foreach($ids as $i)$W[(string)$i]=($c['nameOf'])($i);

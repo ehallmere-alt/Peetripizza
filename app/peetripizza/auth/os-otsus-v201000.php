@@ -49,7 +49,7 @@ function pp201000_brief_text(array $c): string {
     $T=pp1861_empty();$B=pp1861_empty();$R=[];
     foreach($c['ids'] as $id){$x=pp1861_sum($c['pts'][$id]['days'],$f,$t);$T=pp1861_merge($T,$x);$B=pp1861_merge($B,pp1861_sum($c['pts'][$id]['days'],$p0,$p1));if($x['n']>0)$R[$id]=$x['m'];}
     if($T['n']<=0)return '';
-    if(!$y)$B=pp1869_lastweek_sofar($B,(int)$now->format('G'));
+    if(!$y)$B=pp1869_lastweek_sofar($B,$now);
     arsort($R);$pc=$B['m']>0?(int)round(($T['m']-$B['m'])*100/$B['m']):null;
     $L=[($y?'Eile, ':'').pp201000_day($D).($y?'':' kell '.$now->format('H:i'))];
     $L[]='Käive '.pp1881_eur0($T['m']).($pc!==null?' ('.($pc>0?'+':($pc<0?'−':'')).abs($pc).'% võrreldes eelmise nädalaga)':'');

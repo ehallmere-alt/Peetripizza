@@ -67,14 +67,15 @@ function pp19800_num(float $v,bool $eur): string {
  * The chart. $A main day, $B compare day (24 values each), $endA = last hour drawn for the main day (23 = whole day).
  * $bars = Tunnid. $fc = draw the forecast (today, Kokku). Returns [svg, forecast total or null].
  */
-function pp19800_svg(array $A,array $B,int $endA,string $aLabel,string $bLabel,bool $bars,bool $eur,bool $fc,bool $narrow=false): array {
+function pp19800_svg(array $A,array $B,int $endA,string $aLabel,string $bLabel,bool $bars,bool $eur,bool $fc,bool $narrow=false,float $part=1.0): array { // v21.0.30: $part = how much of hour $endA is gone
     $from=10;$to=23;
     for($h=0;$h<24;$h++)if($A[$h]+$B[$h]>0){$from=min($from,$h);$to=max($to,$h+1);}
-    $to=min(24,$to);$endA=max($from-1,min($to-1,$endA));
+    $to=min(24,$to);$endH=$endA;$endA=max($from-1,min($to-1,$endA));
     $cum=static function(array $a)use($from,$to):array{$o=[];$s=0.0;for($h=0;$h<$from;$h++)$s+=$a[$h];$o[$from]=$s;for($h=$from;$h<$to;$h++){$s+=$a[$h];$o[$h+1]=$s;}return $o;};
     $CA=$cum($A);$CB=$cum($B);$endX=$endA+1;$aNow=$CA[$endX]??0.0;$bNow=$CB[$endX]??0.0;
+    if($endA!==$endH)$part=1.0;$xe=$endA+$part;if($endA>=0)$bNow-=$B[$endA]*(1-$part); // the dot stands at the minute, not at the end of the hour
     $F=[];$fEnd=null;
-    if($fc&&$endX<$to&&$CB[$to]>$bNow){$k=$bNow>0?max(0.3,min(3.0,$aNow/$bNow)):1.0;for($h=$endX;$h<=$to;$h++)$F[$h]=$aNow+($CB[$h]-$bNow)*$k;$fEnd=$F[$to];}
+    if($fc&&$endX<$to&&$CB[$to]>$bNow){$k=$bNow>=($part<1?($eur?9000:5):0.01)?max(0.3,min(3.0,$aNow/$bNow)):1.0;for($h=$endX;$h<=$to;$h++)$F[$h]=$aNow+($CB[$h]-$bNow)*$k;$fEnd=$F[$to];}
     if($bars){$top=0.0;for($h=$from;$h<$to;$h++)$top=max($top,$A[$h],$B[$h]);}
     else $top=max($CB[$to],$aNow,$fEnd??0.0);
     if($eur)$top/=100;[$step,$max]=pp19800_axis($bars?max($top,2):max($top,4));
@@ -96,17 +97,17 @@ function pp19800_svg(array $A,array $B,int $endA,string $aLabel,string $bLabel,b
         }
     } else {
         $o.='<path class="before" d="'.$path($CB).'"/>';
-        $Aup=[];foreach($CA as $h=>$v)if($h<=$endX)$Aup[$h]=$v;
+        $Aup=[];foreach($CA as $h=>$v)if($h<$endX)$Aup[$h]=$v;$tail=' L'.$f1($x($xe)).' '.$f1($y($aNow));
         if($endX>$from){
-            $o.='<path class="area a800" d="'.$path($Aup).' L'.$f1($x($endX)).' '.$f1($y(0)).' L'.$f1($x($from)).' '.$f1($y(0)).' Z"/>';
-            $o.='<path class="today" d="'.$path($Aup).'"/>';
+            $o.='<path class="area a800" d="'.$path($Aup).$tail.' L'.$f1($x($xe)).' '.$f1($y(0)).' L'.$f1($x($from)).' '.$f1($y(0)).' Z"/>';
+            $o.='<path class="today" d="'.$path($Aup).$tail.'"/>';
         }
-        if($F)$o.='<path class="fc96" d="'.$path($F).'"/>';
+        if($F)$o.='<path class="fc96" d="M'.$f1($x($xe)).' '.$f1($y($aNow)).' '.str_replace('M','L',$path($F)).'"/>';
         $lab=[['before-l',$bLabel.' '.pp19800_num($CB[$to],$eur),$y($CB[$to])+4]];
         if($endX>=$to)$lab[]=['today-l',$aLabel.' '.pp19800_num($aNow,$eur),$y($aNow)+4];
         if(count($lab)===2&&abs($lab[0][2]-$lab[1][2])<24){$mid=($lab[0][2]+$lab[1][2])/2;$up=$lab[1][2]<=$lab[0][2];$lab[1][2]=$mid+($up?-12:12);$lab[0][2]=$mid+($up?12:-12);}
         if(!$narrow)foreach($lab as [$c,$tx,$yy])$o.='<text class="lbl '.$c.'" x="'.($W-$r+8).'" y="'.$f1($yy).'">'.pp1861_e($tx).'</text>';
-        if($endX<$to&&$endX>$from){$cx=$f1($x($endX));$cy=$f1($y($aNow));$o.='<circle class="dot" cx="'.$cx.'" cy="'.$cy.'" r="5"/>';
+        if($endX<$to&&$endX>$from){$cx=$f1($x($xe));$cy=$f1($y($aNow));$o.='<circle class="dot" cx="'.$cx.'" cy="'.$cy.'" r="5"/>';
             if($aNow>0)$o.=($cy-12<$t+6)?'<text class="lbl now96" x="'.$f1($cx-10).'" y="'.$f1($cy+4).'" text-anchor="end">'.pp1861_e(pp19800_num($aNow,$eur)).'</text>':'<text class="lbl now96" x="'.$cx.'" y="'.$f1($cy-12).'" text-anchor="middle">'.pp1861_e(pp19800_num($aNow,$eur)).'</text>';}
         // (4) what came in each hour, under the chart
         if(!$narrow||!$eur||$cw>=26)for($h=$from;$h<$to&&$h<=$endA;$h++)if($A[$h]>0)$o.='<text class="hv800" x="'.$f1($x($h)+$cw/2).'" y="'.($H-26).'" text-anchor="middle">'.pp1861_e($eur?(string)(int)round($A[$h]/100):pp19800_num($A[$h],false)).'</text>';
@@ -134,7 +135,7 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
         elseif($o['kc']==='4'){$B4=array_keys(pp212700_usual(array_flip([$day($back+7),$day($back+14),$day($back+21),$day($back+28)])));$B=pp19800_avg($days,$B4,$eur);$bL=count($B4).' '.$wdS($d0).' keskm.';}
         else{$B=pp19800_hours($days,$day($back+7),$eur);$bL='Eelmine '.$wdS($d0);}
     }
-    $sumA=array_sum($A);$sumB=array_sum($B);
+    $sumA=array_sum($A);$sumB=array_sum($B);$part=$o['kd']==='t'?pp213000_part($now):1.0;
     $phd=$single===null?pp212700_period($day(7),$day(0),$day(14),$day(7)):pp212700_day($single,$cb,$o['kd']==='e'?'Eile':'Täna',$o['kc']==='4'?'':$bL); // v21.0.27: holidays are not usual days
     $fcOk=$phd==='';
     $sw=static function(string $key,array $opts,string $aria,string $cls='sw800')use($o,$q,$e):string{
@@ -149,16 +150,16 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
     else $out.='<span class="cmp98 off98"><small>Võrdlus</small><b>'.$e($bL).'</b></span>';
     $out.=$sw('ku',['n'=>'Tellimused','e'=>'€'],'Ühik').'</div>';
     if($sumA<=0&&$sumB<=0)return $out.'<p class="empty22"><svg viewBox="0 0 24 24" aria-hidden="true" class="i95"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'.($o['kd']==='t'?'Täna pole siin veel tellimusi olnud.':'Selle päeva kohta andmeid pole.').'</span></p>';
-    [$svg,$fEnd]=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t');
-    $svg.=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t',true)[0];
+    [$svg,$fEnd]=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t',false,$part);
+    $svg.=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t',true,$part)[0];
     if($fcOk&&$fEnd===null&&$o['kd']==='t'){ // forecast also in Tunnid: same rule as the line
-        $a=0.0;$b=0.0;$bAll=array_sum($B);for($h=0;$h<=$hNow;$h++){$a+=$A[$h];$b+=$B[$h];}
-        if($bAll>$b){$k=$b>0?max(0.3,min(3.0,$a/$b)):1.0;$fEnd=$a+($bAll-$b)*$k;}}
+        $a=0.0;$b=0.0;$bAll=array_sum($B);for($h=0;$h<=$hNow;$h++){$a+=$A[$h];$b+=$B[$h]*($h===$hNow?$part:1);}
+        if($bAll>$b){$k=$b>=($part<1?($eur?9000:5):0.01)?max(0.3,min(3.0,$a/$b)):1.0;$fEnd=$a+($bAll-$b)*$k;}}
     $out.='<figure class="chart chart90 k22c ch800f">'.$svg;
     $out.='<ul class="leg96 leg800"><li class="t"><i></i>'.$e($aL).'</li><li class="b"><i></i>'.$e($bL).'</li>'.($fEnd!==null&&$o['kv']==='k'?'<li class="f"><i></i>Prognoos</li>':'').'</ul>'.pp212700_html($phd.($phd!==''&&$o['kd']==='t'?' Prognoosi täna pole.':'')).'</figure>';
     // (4) summary row
     $peak=null;for($h=0;$h<24;$h++)if($A[$h]>0&&($peak===null||$A[$h]>$A[$peak]))$peak=$h;
-    $bSo=0.0;for($h=0;$h<=$end;$h++)$bSo+=$B[$h];
+    $bSo=0.0;for($h=0;$h<=$end;$h++)$bSo+=$B[$h]*($h===$end?$part:1);
     $facts=[];
     // v21.0.29: today against the same weekday is already on the green tile, the sum is not written twice
     if($o['kd']!=='t'||$o['kc']!=='n'||$sumA<=0)$facts[]=[$o['kd']==='7'?'Keskmine päev':'Kokku',pp19800_num($sumA,$eur).($eur?'':' tellimust'),pp1869_delta($sumA,$bSo)];

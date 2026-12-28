@@ -717,7 +717,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script
    $br=pp1848_brand($id);$byBrand[$br]=['m'=>($byBrand[$br]['m']??0)+$t['m'],'n'=>($byBrand[$br]['n']??0)+$t['n']];}
   // same weekday last week, only up to this hour, so the comparison is fair
   $hNow=(int)$nowT->format('G');$Bsofar=0;for($h=0;$h<=$hNow;$h++)$Bsofar+=$B['h'][$h];
-  $L=pp1869_lastweek_sofar($B,$hNow); // v18.69: same weekday last week up to this hour
+  $L=pp1869_lastweek_sofar($B,$nowT); // v18.69: same weekday last week up to this hour
   $wdShort=PP1861_WD_LONG[(int)$nowT->format('N')];$wdGen=str_ends_with($wdShort,'v')?$wdShort.'a':$wdShort;
   $order=['bad'=>0,'warn'=>1,'ok'=>2,'idle'=>3];$cards=[];
   foreach($ids as $id){$p=$pts[$id];
@@ -782,10 +782,10 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script
    </div>
    <figure class="chart chart90">
     <?php if($g90===''): ?>
-    <?php $ph127=pp212700_day($todayK,$wkK,'Täna','Eelmine '.PP1861_WD[(int)$nowT->format('N')]);$fc96=$ph127!==''?null:pp1896_forecast($T['h'],$B['h'],$hNow); // v18.96 owner 14.12 chose «C»: growing line + forecast ?>
+    <?php $ph127=pp212700_day($todayK,$wkK,'Täna','Eelmine '.PP1861_WD[(int)$nowT->format('N')]);$fc96=$ph127!==''?null:pp1896_forecast($T['h'],$B['h'],$hNow,pp213000_part($nowT)); // v18.96 owner 14.12 chose «C»: growing line + forecast ?>
     <figcaption><span>Tellimused päeva jooksul</span><?php if($fc96!==null): ?><span class="fc96c">prognoos <b>~<?= $fc96 ?></b> õhtuks</span><?php endif; ?></figcaption>
-    <?= pp1896_cum_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')]) ?>
-    <?= pp19800_svg($T['h'],$B['h'],$hNow,'Täna','Eelmine '.PP1861_WD[(int)$nowT->format('N')],false,false,$ph127==='',true)[0] // v19.83: phone copy, readable numbers ?>
+    <?= pp1896_cum_svg($T['h'],$B['h'],$hNow,'Eelmine '.PP1861_WD[(int)$nowT->format('N')],pp213000_part($nowT)) ?>
+    <?= pp19800_svg($T['h'],$B['h'],$hNow,'Täna','Eelmine '.PP1861_WD[(int)$nowT->format('N')],false,false,$ph127==='',true,pp213000_part($nowT))[0] // v19.83: phone copy, readable numbers ?>
     <ul class="leg96"><li class="t"><i></i>Täna</li><?php if($fc96!==null): ?><li class="f"><i></i>Prognoos</li><?php endif; ?><li class="b"><i></i>Eelmine <?= $e(PP1861_WD_LONG[(int)$nowT->format('N')]) ?></li></ul>
     <?= pp212700_html($ph127.($ph127!==''?' Prognoosi täna pole.':'')) // v21.0.27 ?>
     <?php else:
@@ -854,7 +854,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script
    $old=[];if($release!=='')foreach($p['versions'] as $v)if(version_compare((string)$v,$release,'<'))$old[]=$v;
    $cat=pp1847_json(pp19910_catalog_file((int)$id))??[];$tn=(array)($cat['toppings']??[]);$pn=(array)($cat['products']??[]); // v19.91: names of its own site
    [$tops,$tu]=$r?$nm($r['toppings'],$tn):[[],0];[$prods,$pu]=$r?$nm($r['products'],$pn):[[],0];$off=array_merge($tops,$prods);$offUnknown=$tu+$pu;
-   $pt=pp1861_sum($p['days'],$todayK,$tomorrowK);$pl=pp1869_lastweek_sofar(pp1861_sum($p['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d')),$hNow);
+   $pt=pp1861_sum($p['days'],$todayK,$tomorrowK);$pl=pp1869_lastweek_sofar(pp1861_sum($p['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d')),$nowT);
    $tM26=$pt['m'];$d26=$pt['m']>0?pp1869_delta($pt['m'],$pl['m']):'';if(isset($p26[$id])){$pt=$p26[$id]['x'];$d26=$p26[$id]['d'];}
    $st=pp1861_stars(pp1861_ratings($id),$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK);
    $dg=pp1861_dough_last($id);$sw=pp1843_switches($id);
@@ -891,7 +891,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script
    $c7=($_GET['c']??'')==='7';$cFrom=$c7?$nowT->modify('-6 days')->format('Y-m-d'):$todayK;
    $cmp=[];foreach($ids as $id){$x=pp1861_sum($pts[$id]['days'],$cFrom,$tomorrowK);
     if($c7)$y=pp1861_sum($pts[$id]['days'],$nowT->modify('-13 days')->format('Y-m-d'),$cFrom);
-    else{$Bp=pp1861_sum($pts[$id]['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d'));$y=pp1869_lastweek_sofar($Bp,$hNow);}
+    else{$Bp=pp1861_sum($pts[$id]['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d'));$y=pp1869_lastweek_sofar($Bp,$nowT);}
     $cmp[$id]=['x'=>$x,'y'=>$y,'st'=>pp1861_stars(pp1861_ratings($id),$c7?$cFrom:$nowT->modify('-6 days')->format('Y-m-d'),$tomorrowK)];} ?>
   <details class="panel wide cmpwrap69 daystable fold81" id="vordlus"<?= isset($_GET['c'])?' open':'' ?>>
    <summary><h2><?= pp1895_ico('rank') ?>Pitseeriad kõrvuti</h2></summary>
@@ -1288,7 +1288,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script
   $kid=(int)($_GET['id']??0);
   if(!isset($pts[$kid])): ?><div class="msg">Seda pitseeriat pole. <?= pp19980_back('?v=punktid','Täna') ?></div><?php else:
   $p=$pts[$kid];$todayK=$nowT->format('Y-m-d');$tomorrowK=$nowT->modify('+1 day')->format('Y-m-d');$wkK=$nowT->modify('-7 days')->format('Y-m-d');$hNow=(int)$nowT->format('G');
-  $kT=pp1861_sum($p['days'],$todayK,$tomorrowK);$kB=pp1861_sum($p['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d'));$kL=pp1869_lastweek_sofar($kB,$hNow);
+  $kT=pp1861_sum($p['days'],$todayK,$tomorrowK);$kB=pp1861_sum($p['days'],$wkK,$nowT->modify('-6 days')->format('Y-m-d'));$kL=pp1869_lastweek_sofar($kB,$nowT);
   $k7f=$nowT->modify('-6 days')->format('Y-m-d');$k7=pp1861_sum($p['days'],$k7f,$tomorrowK);$k7p=pp1861_sum(pp201800_fair((array)$p['days'],'7',$k7f,$nowT),$nowT->modify('-13 days')->format('Y-m-d'),$k7f); // v20.25 (1)
   $kDv=pp1894_devices($kid,$p,$now);$kOn=0;foreach($kDv['tabs'] as $t)if($t['ago']<=180)$kOn++;
   $kSt=pp1861_stars(pp1861_ratings($kid),$k7f,$tomorrowK);

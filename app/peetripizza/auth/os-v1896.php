@@ -7,23 +7,24 @@ declare(strict_types=1);
  */
 
 /** Forecast of today's total orders, or null when there is nothing to base it on. */
-function pp1896_forecast(array $today,array $before,int $nowHour): ?int {
+function pp1896_forecast(array $today,array $before,int $nowHour,float $part=1.0): ?int { // v21.0.30: $part = how much of $nowHour is gone
     $a=0;$b=0;$bAll=0;
-    for($h=0;$h<24;$h++){$bAll+=(int)($before[$h]??0);if($h<=$nowHour){$a+=(int)($today[$h]??0);$b+=(int)($before[$h]??0);}}
+    for($h=0;$h<24;$h++){$bAll+=(int)($before[$h]??0);if($h<=$nowHour){$a+=(int)($today[$h]??0);$b+=(int)($before[$h]??0)*($h===$nowHour?$part:1);}}
     if($bAll<=0||$b>=$bAll)return null; // no curve left to follow
-    $k=$b>0?max(0.3,min(3.0,$a/$b)):1.0;
+    $k=$b>=($part<1?5:0.01)?max(0.3,min(3.0,$a/$b)):1.0;
     return (int)round($a+($bAll-$b)*$k);
 }
 
-function pp1896_cum_svg(array $today,array $before,int $nowHour,string $beforeLabel): string {
+function pp1896_cum_svg(array $today,array $before,int $nowHour,string $beforeLabel,float $part=1.0): string {
     $from=10;$to=23;
     for($h=0;$h<24;$h++)if(($today[$h]??0)+($before[$h]??0)>0){$from=min($from,$h);$to=max($to,$h+1);}
     $to=min(24,$to);
     $cum=static function(array $a,int $from,int $to):array{$o=[];$s=0;for($h=0;$h<$from;$h++)$s+=(int)($a[$h]??0);$o[$from]=$s;for($h=$from;$h<$to;$h++){$s+=(int)($a[$h]??0);$o[$h+1]=$s;}return $o;};
     $A=$cum($today,$from,$to);$B=$cum($before,$from,$to);
     $endToday=min($to,max($from,$nowHour+1));
-    $aNow=(int)($A[$endToday]??0);$bNow=(int)($B[$endToday]??0);
-    $k=$bNow>0?max(0.3,min(3.0,$aNow/$bNow)):1.0;
+    $aNow=(int)($A[$endToday]??0);$bNow=(float)($B[$endToday]??0);
+    if($endToday!==$nowHour+1)$part=1.0;$xe=$endToday-1+$part;$bNow-=(int)($before[$nowHour]??0)*(1-$part); // the dot stands at the minute, not at the end of the hour
+    $k=$bNow>=($part<1?5:0.01)?max(0.3,min(3.0,$aNow/$bNow)):1.0;
     $F=[];if($endToday<$to&&$B[$to]>$bNow)for($h=$endToday;$h<=$to;$h++)$F[$h]=$aNow+($B[$h]-$bNow)*$k;
     $fEnd=$F?(int)round($F[$to]):null;
     [$step,$max]=pp19800_axis((float)max(4,max($B),$aNow,$fEnd??0)); // v20.0: even steps (was max/4: 63, 125, 188)
@@ -36,16 +37,16 @@ function pp1896_cum_svg(array $today,array $before,int $nowHour,string $beforeLa
     $o.='<path class="before" d="'.$path($B).'"/>';
     // labels at the right edge, kept apart
     $lab=[];$lab[]=['before-l',$beforeLabel.' '.$B[$to],$y($B[$to])+4];
-    $Aup=[];foreach($A as $h=>$v)if($h<=$endToday)$Aup[$h]=$v;
+    $Aup=[];foreach($A as $h=>$v)if($h<$endToday)$Aup[$h]=$v;$tail=' L'.round($x($xe),1).' '.round($y($aNow),1);
     if($endToday>$from){
-        $o.='<path class="area" d="'.$path($Aup).' L'.round($x($endToday),1).' '.round($y(0),1).' L'.round($x($from),1).' '.round($y(0),1).' Z"/>';
-        $o.='<path class="today" d="'.$path($Aup).'"/>';
+        $o.='<path class="area" d="'.$path($Aup).$tail.' L'.round($x($xe),1).' '.round($y(0),1).' L'.round($x($from),1).' '.round($y(0),1).' Z"/>';
+        $o.='<path class="today" d="'.$path($Aup).$tail.'"/>';
     }
-    if($F)$o.='<path class="fc96" d="'.$path($F).'"/>'; // v19.74 (5): «~N õhtuks» is written once, in the chart title (was also at the line end)
+    if($F)$o.='<path class="fc96" d="M'.round($x($xe),1).' '.round($y($aNow),1).' '.str_replace('M','L',$path($F)).'"/>'; // v19.74 (5): «~N õhtuks» is written once, in the chart title (was also at the line end)
     elseif($endToday>=$to)$lab[]=['today-l','Täna '.$aNow,$y($aNow)+4];
     if(count($lab)===2&&abs($lab[0][2]-$lab[1][2])<24){$mid=($lab[0][2]+$lab[1][2])/2;$up=$lab[1][2]<$lab[0][2];$lab[1][2]=$mid+($up?-12:12);$lab[0][2]=$mid+($up?12:-12);}
     foreach($lab as [$c,$tx,$yy])$o.='<text class="lbl '.$c.'" x="'.($W-$r+8).'" y="'.round($yy,1).'">'.pp1861_e($tx).'</text>';
-    $cx=round($x($endToday),1);$cy=round($y($aNow),1);
+    $cx=round($x($xe),1);$cy=round($y($aNow),1);
     $o.='<circle class="dot" cx="'.$cx.'" cy="'.$cy.'" r="5"/>';
     // 19.73: no room above the dot (it is at the top of the chart) -> the number goes left of the dot, not over it
     if($endToday<$to&&$aNow>0)$o.= // v19.74 (5): no «0» over the dot before the first order
