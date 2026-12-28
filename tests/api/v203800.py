@@ -1,6 +1,7 @@
 # 20.38: Robinsoni OS → Ekraanid and tv.php, the page a pizzeria screen keeps open (97, 98). Local files only.
 # Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
+from zoneinfo import ZoneInfo
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -120,7 +121,7 @@ check('a programme in use is not deleted','ok38=used' in post(what='kava-del',k=
 post(what='kava-del',k=k2,sure=1);check('the last use gone: the file is deleted',k2 not in D()['k'] and M not in D()['m'] and not os.path.exists(PD+'/ekraanid-v203800/'+M+'.png') and V in D()['m'])
 P=D()['k'][kid]['c'];f=J('tv.php?j=1&eel=2&id=65&c='+P);check('preview works for a pizzeria without a menu, is not «seen»',f['l'] and len(json.load(open(SEEN)))==1)
 sid=list(D()['s'])[0];post(what='scr-del',s=sid);check('delete asks for a tick',sid in D()['s']);post(what='scr-del',s=sid,sure=1);check('a removed screen: its code is dead',raw('tv.php?j=1&c='+C)[0]==404)
-c,h,hd=req({},'tv.php?failid=1&eel=2&pysti=1&id=47&c='+P);check('ready pictures: page, date of the prices, blob only here',not bad(h) and 'Pildid ekraanile: Kolde Selver' in h and 'data-nimi="kolde-selver"' in h and time.strftime('%Y') in h and ' blob:' in hd['Content-Security-Policy'] and ' blob:' not in raw('tv.php')[2]['Content-Security-Policy'])
+c,h,hd=req({},'tv.php?failid=1&eel=2&pysti=1&id=47&c='+P);check('ready pictures: page, date of the prices, blob only here',not bad(h) and 'Pildid ekraanile: Kolde Selver' in h and 'data-nimi="kolde-selver"' in h and datetime.datetime.now(ZoneInfo('Europe/Tallinn')).strftime('%Y') in h and ' blob:' in hd['Content-Security-Policy'] and ' blob:' not in raw('tv.php')[2]['Content-Security-Policy'])
 check('ready pictures: nothing without a code','failid' not in req({},'tv.php?failid=1&c=e0123456789abcdef')[1])
 # others
 b4=open(F).read();req(o,'os/',{'csrf':'x','action':'ek-save','what':'kava','n':'Z'});req({},'os/',{'action':'ek-save','what':'kava','n':'Z'});check('no token, no login: nothing changes',open(F).read()==b4)

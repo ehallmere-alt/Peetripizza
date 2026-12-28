@@ -1,5 +1,6 @@
 # 20.61 (238, 246): raske.php, five cards for the kitchen that the owner confirms one by one; the big menu A3. Local files only. Run after tests/api/setup.sh.
 import html,urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
+from zoneinfo import ZoneInfo
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -76,7 +77,7 @@ s=req(o,'os/?v=pitseeriad')[1];check('OS: link in Seaded and the list of data','
 c,h,_=req(o,'os/?v=trykised&osa=suur&id=47');m=h[h.index('<div class="pv34'):] if '<div class="pv34' in h else ''
 check('big menu: one A3, every pizza with its price, no toppings or drinks',not bad(h) and m.count('<article')==1 and m.count('<li>')==21 and '<b>Pitsa 1</b><strong>6,01 €</strong>' in m and 'Juust' not in m and 'Coca' not in m and 'os-trykis-a3-v204900' in h and 'os-trykis-pusti' not in h and 'style="' not in m,m[:600])
 check('a long name is escaped and smaller','<b class="l61">Fitlap Pizza &lt;tuunikalaga&gt; väga pikk</b>' in m)
-check('says whose price, the day, allergens; QR','Väikseima suuruse hind' in m and datetime.date.today().strftime('.%Y') in m and 'Allergeenide kohta küsi meilt' in m and '<svg' in m)
+check('says whose price, the day, allergens; QR','Väikseima suuruse hind' in m and datetime.datetime.now(ZoneInfo('Europe/Tallinn')).strftime('.%Y') in m and 'Allergeenide kohta küsi meilt' in m and '<svg' in m)
 f=lambda x:int(re.search(r'cs61 c\d r\d+ f(\d+)',x).group(1))
 m2=req(o,'os/?v=trykised&osa=suur&id=47&lehti=2')[1];m2=m2[m2.index('<div class="pv34'):]
 check('two sheets: all pizzas once, bigger letters, the same on both',m2.count('<article')==2 and m2.count('<li>')==21 and f(m2)>f(m) and len(set(re.findall(r'cs61 (c\d r\d+ f\d+)',m2)))==1 and 'Leht 2 / 2' in m2,(f(m),f(m2)))
