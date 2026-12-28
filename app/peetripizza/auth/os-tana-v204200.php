@@ -53,9 +53,9 @@ function pp204200_block(string $k,array $c): string {
         return pp204200_panel('Vajab pilku','?v=tervis',$R?pp204200_rows(array_slice($R,0,8)).(count($R)>8?'<p class="nt42">Ja veel '.(count($R)-8).'.</p>':''):'<p class="ok42">Kõik pitseeriad töötavad.</p>');}
     if($k==='tainas'){$dn=in_array((int)$now->format('N'),[1,3,5],true);$V=array_values(array_filter($ids,'pp19180_visible'));
         if(!$V)return pp204200_panel('Tainas','?v=tainas','<p class="nt42">Tainatellimusi pole veel näha.</p>');
-        if(!$dn){$d=new DateTimeImmutable(pp19963_orders($now,1)[0]['day'].' 12:00');return pp204200_panel('Tainas','?v=tainas','<p class="nt42">Järgmine tellimispäev on '.pp201000_day($d).', kuni 15:05.</p>');}
+        if(!$dn){$d=new DateTimeImmutable(pp19963_orders($now,1)[0]['day'].' 12:00');return pp204200_panel('Tainas','?v=tainas','<p class="nt42">Järgmine tellimispäev on '.pp201000_day($d).(($h=pp212800_dough($d->format('Y-m-d')))!==''?'. See on '.pp204200_e($h).': küsi, kas siis saab tellida.':', kuni 15:05.').'</p>');}
         $miss=array_values(array_filter($V,static fn($id)=>empty(pp19180_ordered($id,[$today])[$today])));$n=count($V)-count($miss);
-        return pp204200_panel('Tainas','?v=tainas','<p class="'.($miss?'nt42':'ok42').'">Täna on näha <b>'.$n.($n===1?' tellimus':' tellimust').'</b>'.($now->format('H:i')<'15:05'?', aega kuni 15:05':', tähtaeg 15:05 on möödas').'.</p>'.($miss?'<p class="nt42">Pole veel näha: '.pp204200_e(implode(', ',array_map($nm,array_slice($miss,0,8))).(count($miss)>8?' ja veel '.(count($miss)-8):'')).'.</p>':''));}
+        return pp204200_panel('Tainas','?v=tainas','<p class="'.($miss?'nt42':'ok42').'">Täna on näha <b>'.$n.($n===1?' tellimus':' tellimust').'</b>'.(pp212800_dough($today)!==''?'. Täna on '.pp204200_e(pp212800_dough($today)).': küsi, kas saab tellida':($now->format('H:i')<'15:05'?', aega kuni 15:05':', tähtaeg 15:05 on möödas')).'.</p>'.($miss?'<p class="nt42">Pole veel näha: '.pp204200_e(implode(', ',array_map($nm,array_slice($miss,0,8))).(count($miss)>8?' ja veel '.(count($miss)-8):'')).'.</p>':''));}
     if($k==='hinded'){$from=$now->modify('-6 days')->format('Y-m-d');$to=$now->modify('+1 day')->format('Y-m-d');$R=[];$low=[];
         foreach($ids as $id){$r=pp1861_ratings($id);$R=array_merge($R,array_values($r));$n=0;foreach(pp1861_reviews($r,$from,$to,500) as $x)if($x['avg']<3)$n++;if($n)$low[$id]=$n;}
         $s=pp1861_stars($R,$from,$to);arsort($low);if(!$s)return pp204200_panel('Hinded','?v=aruanne#hinded13','<p class="nt42">7 päeva jooksul pole hinnanguid tulnud.</p>');
@@ -91,7 +91,7 @@ function pp204200_chip(array $x,bool $kind=true): string {
 /** Day by day; a campaign stands on its first day (or on the first day of the list) with its last day. */
 function pp204200_agenda(array $L,string $from,string $to,string $today,bool $dough): string {
     $D=[];foreach($L as $x){$d=max($x['a'],$from);if($x['b']>$x['a'])$x['t'].=($x['a']<$from?' · käib':'').' · kuni '.(int)substr($x['b'],8,2).'.'.(int)substr($x['b'],5,2);$D[$d][]=$x;}
-    if($dough)for($d=new DateTimeImmutable($from.' 12:00');$d->format('Y-m-d')<=$to;$d=$d->modify('+1 day'))if(pp204200_dough($d->format('Y-m-d')))$D[$d->format('Y-m-d')][]=['a'=>'','b'=>'','k'=>'tainas','t'=>'Telli tainas kuni 15:05','h'=>'?v=tainas'];
+    if($dough)for($d=new DateTimeImmutable($from.' 12:00');$d->format('Y-m-d')<=$to;$d=$d->modify('+1 day'))if(pp204200_dough($d->format('Y-m-d')))$D[$d->format('Y-m-d')][]=['a'=>'','b'=>'','k'=>'tainas','t'=>pp212800_dough($d->format('Y-m-d'))!==''?'Tainapäev on pühal: küsi, kas saab tellida':'Telli tainas kuni 15:05','h'=>'?v=tainas'];
     ksort($D);$o='';foreach($D as $d=>$X){$t=new DateTimeImmutable($d.' 12:00');$o.='<li id="p-'.$d.'"'.($d===$today?' class="tn42"':($d<$today?' class="old42"':'')).'><time datetime="'.$d.'"><b>'.(int)$t->format('j').'</b><small>'.($d===$today?'täna':PP1861_WD[(int)$t->format('N')]).'</small></time><div>'.implode('',array_map('pp204200_chip',$X)).'</div></li>';}
     return $o===''?'':'<ol class="ag42">'.$o.'</ol>';
 }
@@ -106,9 +106,9 @@ function pp204200_calendar(array $c): string {
     for($w=$g0;$w<=$g1;$w=$w->modify('+7 days')){$d0=$w->format('Y-m-d');$d6=$w->modify('+6 days')->format('Y-m-d');$lane=[];$bars='';
         foreach($G as $x){if($x['a']>$d6||$x['b']<$d0)continue;$s=max(1,(int)$w->diff(new DateTimeImmutable($x['a'].' 12:00'))->format('%r%a')+1);$e=min(7,(int)$w->diff(new DateTimeImmutable($x['b'].' 12:00'))->format('%r%a')+1);
             for($r=1;($lane[$r]??0)>=$s;$r++);$lane[$r]=$e;$bars.='<div class="c42 s'.$s.' n'.($e-$s+1).' r'.min(9,$r).($x['a']<$d0?' fr42':'').($x['b']>$d6?' to42':'').'">'.pp204200_chip($x,false).'</div>';}
-        $o.='<div class="wk42">';for($i=0;$i<7;$i++){$d=$w->modify('+'.$i.' days');$k=$d->format('Y-m-d');$o.='<div class="dy42 s'.($i+1).($k===$today?' tn42':'').($d->format('Y-m')!==$m?' out42':'').'"><time datetime="'.$k.'">'.(int)$d->format('j').'</time>'.(pp204200_dough($k)?'<em title="Tainapäev">tainas</em>':'').'</div>';}
+        $o.='<div class="wk42">';for($i=0;$i<7;$i++){$d=$w->modify('+'.$i.' days');$k=$d->format('Y-m-d');$o.='<div class="dy42 s'.($i+1).($k===$today?' tn42':'').($d->format('Y-m')!==$m?' out42':'').'"><time datetime="'.$k.'">'.(int)$d->format('j').'</time>'.(pp204200_dough($k)?(pp212800_dough($k)!==''?'<em title="Püha: küsi, kas tainast saab tellida">tainas?</em>':'<em title="Tainapäev">tainas</em>'):'').'</div>';}
         $o.=$bars.'</div>';}
-    $o.='</div><div class="ph42">'.pp207600_month($G,$g0,$g1,$m,$today).(pp204200_agenda($L,$a->format('Y-m-d'),$z->format('Y-m-d'),$today,false)?:'<p class="nt42">Sel kuul pole midagi plaanis.</p>').'<p class="nt42"><u class="dg76">Tainast</u> tellitakse E, K ja R kuni 15:05.</p></div>';
+    $o.='</div><div class="ph42">'.pp207600_month($G,$g0,$g1,$m,$today).(pp204200_agenda($L,$a->format('Y-m-d'),$z->format('Y-m-d'),$today,false)?:'<p class="nt42">Sel kuul pole midagi plaanis.</p>').'<p class="nt42"><u class="dg76">Tainast</u> tellitakse E, K ja R kuni 15:05. Pühal küsi, kas saab tellida.</p></div>';
     $o.='<ul class="lg42">';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&($c['boss']||!in_array($k,['postitus','uus','yleandmine'],true)))$o.='<li class="k-'.$k.'"><i aria-hidden="true">'.pp209400_kind($k).'</i>'.$n.'</li>';
     return $o.'</ul></section>'.($c['boss']?'<p class="lk42"><a href="?v=kampaaniad&amp;uus=1">Lisa kampaania</a><a href="?v=kampaaniad&amp;osa=reklaam&amp;leht=plaan">Postituste plaan</a></p>':'');
 }

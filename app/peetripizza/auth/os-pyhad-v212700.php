@@ -7,6 +7,8 @@ declare(strict_types=1);
  *  2 Longer periods with holidays in them: one line with the days on both sides.
  *  3 «Mitu inimest köögis», «Vaikseim päev» and «4 nädala keskm.» are counted without holidays.
  *  4 The same line goes into «Päeva kokkuvõte» and the Monday letter.
+ *  v21.0.28: a public holiday that is an order day (E, K, R). The dough order days move then (owner 27.12), nobody knows where to, so the OS says
+ *  «küsi» and never «täna saab tellida»; the usual order of a weekday is counted without holidays.
  * The holidays come only from pp201000_holidays(). Reads nothing else, stores and sends nothing.
  */
 /** Name of the holiday on this day (Y-m-d), '' on a usual day. */
@@ -35,3 +37,8 @@ function pp212700_period(string $a,string $b,string $c,string $d): string {
 }
 /** The line on the page. */
 function pp212700_html(string $t): string {return $t===''?'':'<span class="ph127">'.htmlspecialchars($t,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8').'</span>';}
+/** v21.0.28: name of the holiday when a dough order day (E, K, R) is a day off, '' otherwise. */
+function pp212800_dough(string $d): string {
+    $t=new DateTimeImmutable($d.' 12:00');$h=pp201000_holidays((int)$t->format('Y'))[$d]??null;
+    return $h&&$h[1]&&in_array((int)$t->format('N'),[1,3,5],true)?(string)$h[0]:'';
+}

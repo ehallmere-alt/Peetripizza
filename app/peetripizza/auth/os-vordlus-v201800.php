@@ -29,7 +29,10 @@ function pp201800_fair(array $days,string $pk,string $pto,DateTimeImmutable $now
 
 /** (2) */
 function pp201800_dough_open(DateTimeImmutable $now): bool {return in_array((int)$now->format('N'),[1,3,5],true)&&$now->format('H:i')<'15:05';}
-function pp201800_dough_text(DateTimeImmutable $now): string {return 'Tellige tainas täna, '.PP1861_WD[(int)$now->format('N')].' '.$now->format('j.n').', kuni 15:05.';}
+function pp201800_dough_text(DateTimeImmutable $now): string {
+    $h=pp212800_dough($now->format('Y-m-d'));if($h!=='')return 'Täna, '.PP1861_WD[(int)$now->format('N')].' '.$now->format('j.n').', on '.$h.'. Küsige, kas tainast saab täna tellida.'; // v21.0.28
+    return 'Tellige tainas täna, '.PP1861_WD[(int)$now->format('N')].' '.$now->format('j.n').', kuni 15:05.';
+}
 /** v20.25 (3), v20.95: the usual amount of this weekday from real orders; '' when there are fewer than two of them. */
 function pp202500_advice(int $id,DateTimeImmutable $now): string {
     $O=pp19963_orders($now,1);$d=$now->format('Y-m-d');if(!$O||$O[0]['day']!==$d)return '';

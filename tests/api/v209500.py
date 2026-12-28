@@ -34,7 +34,7 @@ main=lambda h:h[h.index('<main'):h.index('</main>')]
 from datetime import date,timedelta
 TZ='new DateTimeZone("Europe/Tallinn")'
 def run(code,*a):
-    r=subprocess.run(['php','-d','display_errors=1','-r','declare(strict_types=1);chdir($argv[1]);foreach(["bootstrap","owner-v1861","os-v1895","os-v19180","dough-real-v201200","os-prognoos-v19960","os-tellitud-v209500"] as $f)require_once "auth/$f.php";'+code,'--',WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
+    r=subprocess.run(['php','-d','display_errors=1','-r','declare(strict_types=1);chdir($argv[1]);foreach(["bootstrap","owner-v1861","os-v1895","os-v19180","dough-real-v201200","os-prognoos-v19960","os-kaebused-v19530","os-otsus-v201000","os-tellitud-v209500"] as $f)require_once "auth/$f.php";'+code,'--',WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
 SD=lambda i:PD+'/dough-site-days-%d.json'%i
 put=lambda i,d:json.dump({k:{'i':v,'n':1,'t':'12:01'} for k,v in d.items()},open(SD(i),'w'))
 # owner 27.12: 26 tubs on Mon 21.12, 15 on Sat 26.12
