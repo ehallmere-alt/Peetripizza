@@ -128,13 +128,15 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
         $A=pp19800_avg($days,$main,$eur);$B=pp19800_avg($days,$prev,$eur);$end=23;
         $aL='7 p keskmine';$bL='Eelmised 7 p';$single=null;
     } else {
-        $back=$o['kd']==='e'?1:0;$d0=$day($back);$single=$d0;
+        $back=$o['kd']==='e'?1:0;$d0=$day($back);$single=$d0;$cb=$day($back+($o['kc']==='e'?1:7));
         $A=pp19800_hours($days,$d0,$eur);$end=$back?23:$hNow;$aL=$back?'Eile':'Täna';
         if($o['kc']==='e'){$B=pp19800_hours($days,$day($back+1),$eur);$bL=$back?'Üleeile':'Eile';}
-        elseif($o['kc']==='4'){$B=pp19800_avg($days,[$day($back+7),$day($back+14),$day($back+21),$day($back+28)],$eur);$bL='4 '.$wdS($d0).' keskm.';}
+        elseif($o['kc']==='4'){$B4=array_keys(pp212700_usual(array_flip([$day($back+7),$day($back+14),$day($back+21),$day($back+28)])));$B=pp19800_avg($days,$B4,$eur);$bL=count($B4).' '.$wdS($d0).' keskm.';}
         else{$B=pp19800_hours($days,$day($back+7),$eur);$bL='Eelmine '.$wdS($d0);}
     }
     $sumA=array_sum($A);$sumB=array_sum($B);
+    $phd=$single===null?pp212700_period($day(7),$day(0),$day(14),$day(7)):pp212700_day($single,$cb,$o['kd']==='e'?'Eile':'Täna',$o['kc']==='4'?'':$bL); // v21.0.27: holidays are not usual days
+    $fcOk=$phd==='';
     $sw=static function(string $key,array $opts,string $aria,string $cls='sw800')use($o,$q,$e):string{
         $h='<nav class="'.$cls.'" aria-label="'.$e($aria).'">';
         foreach($opts as $v=>$txt){$v=(string)$v;$p=$o;$p[$key]=$v;$href='?v=koht&amp;id='.(int)($q['id']??0);foreach($p as $k=>$pv)$href.='&amp;'.$k.'='.rawurlencode($pv);
@@ -147,13 +149,13 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
     else $out.='<span class="cmp98 off98"><small>Võrdlus</small><b>'.$e($bL).'</b></span>';
     $out.=$sw('ku',['n'=>'Tellimused','e'=>'€'],'Ühik').'</div>';
     if($sumA<=0&&$sumB<=0)return $out.'<p class="empty22"><svg viewBox="0 0 24 24" aria-hidden="true" class="i95"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'.($o['kd']==='t'?'Täna pole siin veel tellimusi olnud.':'Selle päeva kohta andmeid pole.').'</span></p>';
-    [$svg,$fEnd]=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$o['kv']==='k'&&$o['kd']==='t');
-    $svg.=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$o['kv']==='k'&&$o['kd']==='t',true)[0];
-    if($fEnd===null&&$o['kd']==='t'){ // forecast also in Tunnid: same rule as the line
+    [$svg,$fEnd]=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t');
+    $svg.=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t',true)[0];
+    if($fcOk&&$fEnd===null&&$o['kd']==='t'){ // forecast also in Tunnid: same rule as the line
         $a=0.0;$b=0.0;$bAll=array_sum($B);for($h=0;$h<=$hNow;$h++){$a+=$A[$h];$b+=$B[$h];}
         if($bAll>$b){$k=$b>0?max(0.3,min(3.0,$a/$b)):1.0;$fEnd=$a+($bAll-$b)*$k;}}
     $out.='<figure class="chart chart90 k22c ch800f">'.$svg;
-    $out.='<ul class="leg96 leg800"><li class="t"><i></i>'.$e($aL).'</li><li class="b"><i></i>'.$e($bL).'</li>'.($fEnd!==null&&$o['kv']==='k'?'<li class="f"><i></i>Prognoos</li>':'').'</ul></figure>';
+    $out.='<ul class="leg96 leg800"><li class="t"><i></i>'.$e($aL).'</li><li class="b"><i></i>'.$e($bL).'</li>'.($fEnd!==null&&$o['kv']==='k'?'<li class="f"><i></i>Prognoos</li>':'').'</ul>'.pp212700_html($phd.($phd!==''&&$o['kd']==='t'?' Prognoosi täna pole.':'')).'</figure>';
     // (4) summary row
     $peak=null;for($h=0;$h<24;$h++)if($A[$h]>0&&($peak===null||$A[$h]>$A[$peak]))$peak=$h;
     $bSo=0.0;for($h=0;$h<=$end;$h++)$bSo+=$B[$h];
