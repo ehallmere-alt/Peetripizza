@@ -17,7 +17,8 @@ const PP19320_MON=[1=>'jaan','veebr','märts','apr','mai','juuni','juuli','aug',
 const PP19320_KW=[
     'nõo'=>'sink, pepperoni, salaami, peekon, kana, kebab, hakkliha, vorst',
     'pepsi'=>'pepsi, 7up, 7 up, mirinda, lipton, mountain dew, schweppes',
-    'balbino'=>'jäätis, balbino, eskimo',
+    'balbiino'=>'jäätis, balbiino, balbino, eskimo',
+    'balbino'=>'jäätis, balbiino, balbino, eskimo', // saved before 21.0.31, when the name had one i
 ];
 
 function pp19320_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}

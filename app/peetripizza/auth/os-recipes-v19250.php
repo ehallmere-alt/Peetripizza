@@ -169,7 +169,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
         $add.='</form>';
     }
     if(!$list){
-        $o.=$add.'<div class="rc251-empty"><b>Retsepte veel pole.</b><span>'.($boss?'Kirjuta üles pitsa nimi ja vajuta «Lisa». Grammid, ahi, sammud ja foto lisad järgmisel lehel.':'Omanik pole siia veel midagi lisanud.').'</span></div>';
+        $o.=$add.'<div class="rc251-empty"><b>Retsepte veel pole.</b><span>'.($boss?'Kirjuta üles pitsa nimi ja vajuta „Lisa”. Grammid, ahi, sammud ja foto lisad järgmisel lehel.':'Omanik pole siia veel midagi lisanud.').'</span></div>';
         return $o.'</section>';
     }
     $o.=$nav.'<ul class="rc251-grid">';

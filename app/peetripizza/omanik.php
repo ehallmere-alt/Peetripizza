@@ -269,7 +269,7 @@ const PP1861_SWITCHES=[
  'status'=>['Tellimused kodulehele','„Võta vastu”, „Valmis” ja „Üle antud” lähevad ka kodulehele. Klient näeb oma tellimuse seisu.'],
  'wait'=>['Ooteaeg kodulehele','Köögi päises valitud ooteaeg muutub ka kodulehel.'],
  'wolt'=>['Wolt kuller','Kulleriga tellimusel kutsub „Võta vastu” Wolt Drive kulleri. Töötab koos „Tellimused kodulehele”. Kus on oma kuller, jäta välja.'],
- 'dough'=>['Taigen Peetrile','Taignatellimus läheb ka Peetri Pizza süsteemi, mitte ainult meie nimekirja.'],
+ 'dough'=>['Tainas Peetrile','Taignatellimus läheb ka Peetri Pizza süsteemi, mitte ainult meie nimekirja.'],
  'bonus'=>['Boonused','Kliendi QR ja pitsatükid töötavad päriselt Peetri Pizza boonussüsteemis.'],
  'pause'=>['Pitseeria kodulehel sisse/välja','Robinsoni OS paneb pitseeria kodulehel kinni või avab (Pitseeriad → Pane kinni, Lahtiolekuaeg). Köök näeb ainult olekut ega saa ise kinni panna. Kinni ajal ei saa kliendid tellida ja köögi päises on „Kodulehel KINNI”.'],
  'reopen'=>['Ava ise 15 min pärast','Kui pitseeria on lahtiolekuajal kodulehel kinni ja seda ei pannud kinni Robinsoni OS ega lahtiolekuaeg (näiteks Peetri paneelist), avab köögi tahvel selle 15 minuti pärast ise uuesti.'],
@@ -568,7 +568,7 @@ if($owner&&$view==='excel'){
 <link rel="manifest" href="manifest.php"><link rel="apple-touch-icon" href="../assets/os-apple-icon-v1894.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/os-icon-192-v1894.png">
 <meta name="theme-color" content="#0f3d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robinsoni OS">
 <?php ob_start(); // v20.41 (103): the stylesheets below go out as a few files, see auth/os-css-v204100.php ?><?php $live94=$owner&&in_array($view,['ekraan','punktid','aruanne','tooted','tainas','kohad','koht','tervis'],true); // v19.44: + Tervis; v18.94: live every 20 s (os-live-v1894.js replaces owner-v18490.js here)
-if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
+if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.31" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
 <?php if($owner): ?><script src="../assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-base-a-v19650.css?v=19.65.0"><?php /* v19.65: = owner-v1861/1869/1871/1875/1881/1890.css in this order (tools/os-css-bundle.py) */ ?>
 <?php if($owner): ?><script src="../assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
@@ -630,7 +630,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script
 <?php if($owner&&$view==='kampaaniad'): // v20.41 (109–111) ?><link rel="stylesheet" href="../assets/os-moju-v204100.css?v=20.41.0"><?php endif; ?>
 <?php if($owner&&$org67): // v20.60: the menu in order, the last layer ?><link rel="stylesheet" href="../assets/os-kindel-v208700.css?v=20.87.0"><link rel="stylesheet" href="../assets/os-ruhmad-v208900.css?v=20.89.0"><link rel="stylesheet" href="../assets/os-sammud-v209100.css?v=20.91.0"><link rel="stylesheet" href="../assets/os-tahendus-v209400.css?v=21.0.9"><link rel="stylesheet" href="../assets/os-tellitud-v209500.css?v=21.0.21"><link rel="stylesheet" href="../assets/os-kord-v209990.css?v=20.99.9"><link rel="stylesheet" href="../assets/os-kassa-v210500.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-tahvel-v210700.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-pikk-v210900.css?v=21.0.13"><link rel="stylesheet" href="../assets/os-juhataja-v211500.css?v=21.0.16"><link rel="stylesheet" href="../assets/os-pyhad-v212700.css?v=21.0.27"><link rel="stylesheet" href="../assets/os-koht-v212900.css?v=21.0.29"><link rel="stylesheet" href="../assets/os-retseptifail-v209900.css?v=20.99.0"><link rel="stylesheet" href="../assets/os-uksleht-v209600.css?v=20.99.8"><link rel="stylesheet" href="../assets/os-karbid-v209950.css?v=21.0.4"><link rel="stylesheet" href="../assets/os-pitsa-v206400.css?v=20.73.0"><link rel="stylesheet" href="../assets/os-menuu-v206000.css?v=20.96.0"><?php endif; ?>
 <?= pp204100_css((string)ob_get_clean()) ?>
-<?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=20.83.0"><script src="../assets/os-telefon-v206500.js?v=21.0.24" defer></script><script src="../assets/os-kaks-v212600.js?v=21.0.26" defer></script><?php endif; ?>
+<?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=20.83.0"><script src="../assets/os-telefon-v206500.js?v=21.0.31" defer></script><script src="../assets/os-kaks-v212600.js?v=21.0.31" defer></script><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93'.(count($kbScope)===1?' yk215'.(isset($_GET['g'])?'':' t215'):''):'' ?><?= $owner?'':' locked' ?><?= $owner&&($x65=pp206500_size($view==='veel'))?' tx'.$x65:'' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">

@@ -129,5 +129,6 @@
  addEventListener('pagehide',spot);
  const ret=back||get(S,P+'go');put(S,P+'go',null);const st=ret?get(S,Y+here):null;
  const place=()=>{if(!st||(note&&!back))return;const a=all();st.d.forEach(i=>{if(a[i]&&!a[i].open)a[i].open=true;});requestAnimationFrame(()=>scrollTo(0,st.y));};
- cards();place();follow();if(bad&&again&&!location.hash)requestAnimationFrame(()=>again.scrollIntoView({block:'center'})); // v21.0.24: the form that was not savedaddEventListener('load',()=>{cards();place();soon();},{once:true});
+ cards();place();follow();if(bad&&again&&!location.hash)requestAnimationFrame(()=>again.scrollIntoView({block:'center'})); // v21.0.24: the form that was not saved
+ addEventListener('load',()=>{cards();place();soon();},{once:true});
 })();

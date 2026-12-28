@@ -29,7 +29,7 @@ const PP19280_SECTIONS=[
  'pakkumised'=>['t'=>'Tarnijate pakkumised','one'=>'pakkumine','new'=>'Uus pakkumine','sub'=>'Tarnijate pakkumised. Pärast kuupäeva kaovad ise.','fields'=>[
    ['title','text','Pealkiri',80,true],['partner','partner','Tarnija',0,false],['until','date','Kehtib kuni',0,true],['text','area','Sisu',2000,false],['photo','photo','Foto',0,false]]],
 ];
-const PP19280_SEED=[['Nõo','Lihatooted'],['Pepsi','Joogid'],['Balbino','Jäätis']];
+const PP19280_SEED=[['Nõo','Lihatooted'],['Pepsi','Joogid'],['Balbiino','Jäätis']];
 const PP19280_ICONS=[
  'brand'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
  'retseptid'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>',
@@ -179,7 +179,7 @@ function pp19280_delete(string $sec,string $id): bool {
     return $ok;
 }
 
-/** One-tap start for Partnerid: Nõo, Pepsi, Balbino (only names and what they supply). */
+/** One-tap start for Partnerid: Nõo, Pepsi, Balbiino (only names and what they supply). */
 function pp19280_seed(): void {
     if(pp19280_all('partnerid'))return;
     pp19280_write(static function(array $j){$j['partnerid']=is_array($j['partnerid']??null)?$j['partnerid']:[];
@@ -302,8 +302,8 @@ function pp19280_list(string $sec,array $c): string {
         .($boss?'<a class="fr280-new" href="?v=fr&amp;s='.$sec.'&amp;id=uus">+ '.$e($S['new']).'</a>':'').'</header>';
     if($sec==='partnerid'&&$boss&&!$list)
         $o.='<form method="post" class="rc251-add fr280-seed"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fr-seed">'
-            .pp209400_three().'<span><b>Siin on veel tühi.</b> Alusta kolmest: Nõo, Pepsi, Balbino. Kontaktid lisad pärast.</span><button type="submit" class="primary">Lisa need kolm</button></form>';
-    if(!$list)return $o.($sec==='partnerid'&&$boss?'':'<div class="rc251-empty"><b>Siin on veel tühi.</b><span>'.($boss?'Vajuta «'.$e($S['new']).'».':'Omanik pole siia veel midagi lisanud.').'</span></div>').pp20600_stub($sec).'</section>';
+            .pp209400_three().'<span><b>Siin on veel tühi.</b> Alusta kolmest: Nõo, Pepsi, Balbiino. Kontaktid lisad pärast.</span><button type="submit" class="primary">Lisa need kolm</button></form>';
+    if(!$list)return $o.($sec==='partnerid'&&$boss?'':'<div class="rc251-empty"><b>Siin on veel tühi.</b><span>'.($boss?'Vajuta „'.$e($S['new']).'”.':'Omanik pole siia veel midagi lisanud.').'</span></div>').pp20600_stub($sec).'</section>';
     $done=$sec==='koolitus'?pp19280_done():[];$partners=pp19280_all('partnerid');
     $none=$sec==='koolitus'&&pp20400_nobody($list,$done,$c['ids']); // v20.4 (6): said once, not on every line
     if($none)$o.='<p class="no204">Ühtegi õppetundi pole veel läbitud.</p>';
@@ -451,14 +451,14 @@ function pp19280_demo_add(array $ids): void {
     $kool=[
      ['Taina venitamine',"Tainas peab olema toasoe. Võta kast külmikust välja 30–60 minutit enne kasutamist. Külm tainas tõmbub kokku ja rebeneb.\n\nKuidas venitada:\n1. Puista lauale veidi jahu, pane tainapall keskele.\n2. Vajuta sõrmeotstega keskelt servade poole, serva jäta 1,5 cm paksem.\n3. Tõsta tainas kahe käe seljale ja keera ringiga, raskus venitab ise.\n4. Ära kasuta rulli: see surub õhu välja ja serv ei kerki.\n\nMõõdud: väike 30 cm, suur 40 cm, Pere 50 cm. Kontrolli mõõdulauaga, eriti uue töötaja esimesel nädalal.\n\nKui tainas rebeneb: vajuta auk kinni, ära tee uut palli. Kui tainas on liiga elastne, lase tal 10 minutit puhata.",'tainas'],
      ['Hügieen köögis',"Käed pese:\n• enne töö algust;\n• pärast toorest liha, kana ja mune;\n• pärast pausi, telefoni ja prügi.\n\nKindad: toore liha ja kanaga töötades kasuta kindaid, iga kord uued. Kindad ei asenda kätepesu.\n\nTemperatuurid:\n• külmik +2…+6 °C;\n• sügavkülmik −18 °C või külmem.\nKirjuta temperatuur tabelisse kaks korda päevas: avamisel ja sulgemisel.\n\nAvatud pakid: kirjuta peale kuupäev. Kaste ja juust 3 päeva, liha 2 päeva, kui tootja ei ütle teisiti.\n\nKöögis ei sööda ja telefon on taskus.",'hugieen'],
-     ['Tellimus tahvlis',"Tahvel näitab kõiki kodulehe tellimusi.\n\n1. Uus tellimus tuleb vasakule. Vajuta «Võta vastu». Tšekk prinditakse ise.\n2. Tellimus liigub paremale, «Töös». Nüüd tee pitsa.\n3. Kui pitsa on ahjust väljas ja karbis, vajuta «Valmis».\n4. Kui klient või kuller võttis tellimuse, vajuta «Üle antud».\n\nOoteaeg: kui köögis on palju tööd, muuda ülevalt ribalt ooteaega. Klient näeb seda kodulehel kohe.\n\nKui tšekk ei tulnud: vajuta tellimusel «Prindi uuesti». Kui printer ei tööta, ütle juhatajale.",'tahvel'],
+     ['Tellimus tahvlis',"Tahvel näitab kõiki kodulehe tellimusi.\n\n1. Uus tellimus tuleb vasakule. Vajuta „Alusta valmistamist” ja vali aeg. Tšekk prinditakse ise.\n2. Tellimus liigub paremale. Nüüd tee pitsa.\n3. Kui pitsa on ahjust väljas ja karbis, vajuta „Valmis”.\n4. Kui klient või kuller võttis tellimuse, vajuta „Üle antud”.\n\nOoteaeg: kui köögis on palju tööd, muuda ülevalt ribalt ooteaega. Klient näeb seda kodulehel kohe.\n\nKui tšekk ei tulnud: vajuta tellimusel „Prindi uuesti”. Kui printer ei tööta, ütle juhatajale.",'tahvel'],
      ['Ahju puhastus õhtul',"Iga õhtu pärast sulgemist, umbes 15 minutit.\n\n1. Lülita ahi välja ja lase 20 minutit jahtuda.\n2. Pühi kivi traatharjaga. Kõrbenud jahu ja juust maha.\n3. Tühjenda tuhk ja puru kühvliga prügikasti.\n4. Pühi ukse klaas niiske lapiga.\n\nKord nädalas (pühapäeval):\n• pese uks ja käepide;\n• kontrolli ukse tihendit, katki tihend = ütle juhatajale;\n• pühi ahju ümbrus ja põrand.\n\nKivi ei tohi pesta veega: see praguneb.",'ahi'],
-     ['Pakkimine ja kuller',"Pitsa läheb karpi kohe pärast ahju, et ta ei jahtuks.\n\n1. Lõika 8 tükiks (Pere 10 tükiks), nuga ühe liigutusega.\n2. Kastmed ja joogid kotti eraldi, mitte karbi peale.\n3. Kleebi karbile tellimuse number. Kontrolli tšekilt, kas kõik on olemas.\n4. Vajuta tahvlis «Valmis».\n\nKuller: anna tellimus üle ainult numbri järgi. Kui kuller ootab kauem kui 5 minutit, ütle juhatajale.\n\nKliendi telefon ja aadress on ainult tahvlis. Ära kirjuta neid paberile.",'pakkimine'],
+     ['Pakkimine ja kuller',"Pitsa läheb karpi kohe pärast ahju, et ta ei jahtuks.\n\n1. Lõika 8 tükiks (Pere 10 tükiks), nuga ühe liigutusega.\n2. Kastmed ja joogid kotti eraldi, mitte karbi peale.\n3. Kleebi karbile tellimuse number. Kontrolli tšekilt, kas kõik on olemas.\n4. Vajuta tahvlis „Valmis”.\n\nKuller: anna tellimus üle ainult numbri järgi. Kui kuller ootab kauem kui 5 minutit, ütle juhatajale.\n\nKliendi telefon ja aadress on ainult tahvlis. Ära kirjuta neid paberile.",'pakkimine'],
      ['Klient ja kaebus',"Klient on alati viisakalt teenindatud, ka siis, kui ta on pahane.\n\nKui klient kaebab:\n1. Kuula lõpuni, ära vaidle.\n2. Vabanda ja küsi tellimuse numbrit.\n3. Kui pitsa on vale või külm: paku uus pitsa või allahindlus järgmisel korral. Otsustab juhataja.\n4. Kirjuta juhtum juhatajale samal päeval.\n\nHea hinne kodulehel aitab kõiki pitseeriaid. Halb hinne näeb kogu võrk.\n\nÄra kirjuta kliendile oma telefonist.",'klient']];
     $part=[['Nõo Lihatööstus','Lihatooted: pepperoni, sink, kebabiliha',"Tellimine: esmaspäeval ja neljapäeval kella 12-ni.\nTarne: järgmisel tööpäeval hommikul.\nMinimaalne tellimus: 200 €.\n\nKvaliteet: kui pakend on katki või temperatuur vale, ära võta vastu. Tee pilt ja kirjuta juhatajale.\n\nHinnad kehtivad kõigile Peetri ja Pappa pitseeriatele ühtemoodi. Hinnakiri lisa siia PDF-ina."],
         ['Pepsi','Joogid: Pepsi, 7UP, Lipton',"Tellimine: kord nädalas.\nKülmik ja reklaam: tasuta, kui müük on üle 20 kasti kuus.\n\nKülmikus on ainult lepingu joogid. Hoia esiküljel 0,5 l pudelid, need müüvad kõige paremini.\n\nMüük on näha: Tooted → Tarnijatele."],
-        ['Balbino','Jäätis ja magustoidud',"Tarne: kaks korda kuus.\nJäätisekülmik: tasuta lepingu ajaks.\n\nKülmik −18 °C. Kui külmik ei külmuta, helista kohe tarnijale, jäätis ei tohi üles sulada.\n\nSuvel (juuni–august) tellige rohkem: jäätise müük kahekordistub."]];
-    $have=[];foreach(pp19280_all('partnerid') as $pid=>$p)$have[mb_strtolower($p['title'],'UTF-8')]=(string)$pid; // v19.77: an id of digits only («12345678») is an int key in PHP — keep it a string in «partner»
+        ['Balbiino','Jäätis ja magustoidud',"Tarne: kaks korda kuus.\nJäätisekülmik: tasuta lepingu ajaks.\n\nKülmik −18 °C. Kui külmik ei külmuta, helista kohe tarnijale, jäätis ei tohi üles sulada.\n\nSuvel (juuni–august) tellige rohkem: jäätise müük kahekordistub."]];
+    $have=[];foreach(pp19280_all('partnerid') as $pid=>$p)$have[str_replace('balbino','balbiino',mb_strtolower($p['title'],'UTF-8'))]=(string)$pid; // v19.77: an id of digits only («12345678») is an int key in PHP — keep it a string in «partner»
     pp19280_write(static function(array $j)use($kool,$part,$have,$ids,$d,$t,$nid){
         foreach(array_keys(PP19280_SECTIONS) as $s)$j[$s]=is_array($j[$s]??null)?$j[$s]:[];
         foreach($kool as $k=>[$ti,$tx,$im]){$id=$nid();$j['koolitus'][$id]=['title'=>$ti,'text'=>$tx,'video'=>'','photo'=>pp19280_demo_photo($im,pp19280_path('koolitus',$id,'photo')),'at'=>$t+$k,'demo'=>1];}
@@ -469,9 +469,9 @@ function pp19280_demo_add(array $ids): void {
             $id=$nid();$pIds[$k]=$id;
             $j['partnerid'][$id]=['title'=>$ti,'what'=>$wh,'contact'=>'','phone'=>'','email'=>'','web'=>'','terms'=>$te,'file'=>'','at'=>$t+$k,'demo'=>1];
         }
-        $off=[['Pepperoni −10% jaanuaris',0,45,"Pepperoni hind −10% kogu jaanuari.\n\nTingimus: tellimus vähemalt 10 kg korraga.\nHind kehtib kõigile Peetri ja Pappa pitseeriatele.\n\nTelli tavalise tellimusega esmaspäeval või neljapäeval, märgi juurde «jaanuari pakkumine».",'liha'],
-            ['Pepsi 0,5 l: 2 kasti + 1 tasuta',1,40,"Iga 2 kasti 0,5 l pudelite peale saad 1 kasti tasuta.\n\nTingimus: korraga vähemalt 6 kasti (siis 3 kasti tasuta).\nKehtib kõikidele maitsetele.\n\nSobib hästi kampaaniaga «pitsa + jook».",'joogid'],
-            ['Balbino talvehinnad',2,70,"Kõik jäätised −15% kuni veebruari lõpuni.\n\nTalvel müüb jäätis vähem, seega telli väiksemalt, aga tihedamini.\nUued maitsed tulevad märtsis.",'jaatis']];
+        $off=[['Pepperoni −10% jaanuaris',0,45,"Pepperoni hind −10% kogu jaanuari.\n\nTingimus: tellimus vähemalt 10 kg korraga.\nHind kehtib kõigile Peetri ja Pappa pitseeriatele.\n\nTelli tavalise tellimusega esmaspäeval või neljapäeval, märgi juurde „jaanuari pakkumine”.",'liha'],
+            ['Pepsi 0,5 l: 2 kasti + 1 tasuta',1,40,"Iga 2 kasti 0,5 l pudelite peale saad 1 kasti tasuta.\n\nTingimus: korraga vähemalt 6 kasti (siis 3 kasti tasuta).\nKehtib kõikidele maitsetele.\n\nSobib hästi kampaaniaga „pitsa + jook”.",'joogid'],
+            ['Balbiino talvehinnad',2,70,"Kõik jäätised −15% kuni veebruari lõpuni.\n\nTalvel müüb jäätis vähem, seega telli väiksemalt, aga tihedamini.\nUued maitsed tulevad märtsis.",'jaatis']];
         foreach($off as $k=>[$ti,$pi,$days,$tx,$im]){$id=$nid();$j['pakkumised'][$id]=['title'=>$ti,'partner'=>$pIds[$pi]??'','until'=>$d($days),'text'=>$tx,'photo'=>pp19280_demo_photo($im,pp19280_path('pakkumised',$id,'photo')),'at'=>$t+$k,'demo'=>1];}
         $ends=[45,400,700];
         foreach(array_slice(array_values($ids),0,3) as $k=>$pid)
@@ -509,7 +509,7 @@ function pp19280_demo_remove(): void {
 function pp19280_demo_box(string $csrf): string {
     $e='pp19280_e';$has=pp19280_has_demo();
     return '<form method="post" class="fr280-demo'.($has?' on':'').'"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="'.($has?'fr-demo-del':'fr-demo-add').'">'
-        .'<div><b>Näidised</b><span>'.($has?'Näidised on sees ja märgitud «Näidis». Muudetud näidis jääb alles.':'Täida Frantsiis ja Retseptid näidistega, et oleks kohe näha, kuidas see välja näeb.').'</span></div>'
+        .'<div><b>Näidised</b><span>'.($has?'Näidised on sees ja märgitud „Näidis”. Muudetud näidis jääb alles.':'Täida Frantsiis ja Retseptid näidistega, et oleks kohe näha, kuidas see välja näeb.').'</span></div>'
         .($has?'<label class="chk"><input type="checkbox" name="sure" value="1" required> Jah</label><button type="submit" class="rc251-btn">Eemalda näidised</button>':'<button type="submit" class="primary">Lisa näidised</button>')
         .'</form>';
 }

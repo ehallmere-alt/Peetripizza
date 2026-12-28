@@ -11,11 +11,11 @@ const PPFR_EXAM_N=10;
 const PPFR_EXAM_KEEP=1000;
 /** [question, right, wrong, wrong] */
 const PPFR_EXAM_DRAFT=[
-    ['Tahvlile tuli uus tellimus. Mida teed esimesena?','Vajutan «Alusta valmistamist» ja valin aja','Teen pitsa valmis ja vajutan siis nuppu','Ootan, kuni klient helistab'],
-    ['Millal vajutad «Valmis»?','Kui pitsa on küps ja pakitud','Kui pitsa läheb ahju','Kui klient on pitsa kätte saanud'],
-    ['Millal vajutad «Üle antud»?','Kui klient või kuller võttis tellimuse kaasa','Kui pitsa on karbis','Päeva lõpus kõigil korraga'],
+    ['Tahvlile tuli uus tellimus. Mida teed esimesena?','Vajutan „Alusta valmistamist” ja valin aja','Teen pitsa valmis ja vajutan siis nuppu','Ootan, kuni klient helistab'],
+    ['Millal vajutad „Valmis”?','Kui pitsa on küps ja pakitud','Kui pitsa läheb ahju','Kui klient on pitsa kätte saanud'],
+    ['Millal vajutad „Üle antud”?','Kui klient või kuller võttis tellimuse kaasa','Kui pitsa on karbis','Päeva lõpus kõigil korraga'],
     ['Köögis on väga palju tööd. Mida teed?','Panen ülemiselt ribalt pikema ooteaja','Lülitan tahvli välja','Jätan osa tellimusi vastu võtmata'],
-    ['Kaardi ülaservas on punane riba «ALLERGIA». Mida teed?','Võtan puhtad vahendid ja kahtluse korral helistan kliendile','Teen pitsa nagu tavaliselt','Jätan juustu ära'],
+    ['Kaardi ülaservas on punane riba „ALLERGIA”. Mida teed?','Võtan puhtad vahendid ja kahtluse korral helistan kliendile','Teen pitsa nagu tavaliselt','Jätan juustu ära'],
     ['Millal pesed käsi?','Enne tööd, pärast toorest liha, pausi, telefoni ja prügi','Ainult enne tööd','Kindaid kandes ei pea käsi pesema'],
     ['Avasid uue paki kastet. Mida teed?','Kirjutan pakile avamise kuupäeva','Panen selle lihtsalt külmikusse','Valan selle vana kastme peale'],
     ['Kust vaatad, kui palju katet pitsale läheb?','Retseptist, selle suuruse grammid','Panen silma järgi','Küsin kliendilt'],

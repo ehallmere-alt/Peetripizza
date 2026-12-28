@@ -7,8 +7,8 @@
  const main=document.querySelector('main');if(!main||document.body.classList.contains('locked')||!window.DOMParser)return;
  const FRESH=15000,born=new WeakMap(),start=Date.now(),passed=new WeakSet(),warned=new WeakMap();
  const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;};
- /* the page refreshes itself (os-live): a form is as old as its place on the page */
- new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.querySelectorAll)[...(n.matches('form')?[n]:[]),...n.querySelectorAll('form')].forEach(f=>born.set(f,Date.now()));}))).observe(main,{childList:true,subtree:true});
+ /* the page refreshes itself (os-live): a form is as old as its place on the page; one kept with typed text (pp310) keeps its age */
+ new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.querySelectorAll)[...(n.matches('form')?[n]:[]),...n.querySelectorAll('form')].forEach(f=>{if(!f.pp310)born.set(f,Date.now());});}))).observe(main,{childList:true,subtree:true});
  const fields=f=>[...f.elements].filter(x=>x.name&&/^(INPUT|SELECT|TEXTAREA)$/.test(x.tagName)&&!/^(hidden|submit|button|image|reset|file|password)$/.test(x.type));
  const tick=x=>/^(checkbox|radio)$/.test(x.type);
  const was=x=>tick(x)?String(x.defaultChecked):x.options?JSON.stringify([...x.options].filter(o=>o.defaultSelected).map(o=>o.value).concat(x.multiple||[...x.options].some(o=>o.defaultSelected)||!x.options.length?[]:[x.options[0].value])):x.defaultValue;

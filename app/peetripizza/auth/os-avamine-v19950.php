@@ -13,7 +13,7 @@ const PP19951_MAX=60;
 const PP19951_OK=['saved'=>'Salvestatud.','added'=>'Pitseeria on Robinsoni OS-is.','del'=>'Nimekiri kustutatud. Pitseeria ise jäi alles.','bad'=>'Kirjuta nimi või vali pitseeria nimekirjast.','dup'=>'Sellel pitseerial on avamise nimekiri juba olemas.','fail'=>'Ei saanud salvestada (private_data).'];
 /** Ticked by hand, only for a completely new pizzeria. */
 const PP19951_HAND=['ruum'=>['Ruum ja üürileping',''],'luba'=>['Toidukäitlemise teavitus või tegevusluba','Küsi PTA-st, kumba vaja on'],'sisse'=>['Ahi, külmikud ja töölauad',''],
-    'net'=>['Internet, tahvel ja printer','Tahvel, arvuti ja POS-58 tšekiprinter'],'kassa'=>['Kassa ja kaarditerminal',''],'inimesed'=>['Töötajad leitud ja koolitatud','Frantsiis → Koolitus'],'kaup'=>['Taigen, kaup ja pakendid tellitud','']];
+    'net'=>['Internet, tahvel ja printer','Tahvel, arvuti ja POS-58 tšekiprinter'],'kassa'=>['Kassa ja kaarditerminal',''],'inimesed'=>['Töötajad leitud ja koolitatud','Frantsiis → Koolitus'],'kaup'=>['Tainas, kaup ja pakendid tellitud','']];
 
 /** id => ['kind'=>'new'|'join','n','b','a','open','pid','m'=>[step=>ts],'done','at'] */
 function pp19951_all(): array {

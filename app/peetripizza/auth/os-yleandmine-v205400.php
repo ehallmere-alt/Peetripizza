@@ -13,7 +13,7 @@ const PPYL_OK=['saved'=>'Salvestatud.','del'=>'Nimekiri kustutatud. Pitseeria j�
     'kout'=>'Tahvlid on välja logitud. Logi sisse uue parooliga.','pass'=>'Vana parool on OS-ist kustutatud.','mgr'=>'Juhataja ei näe seda pitseeriat enam.','agent'=>'Arvuti ei saa enam tšekke. Printer tuleb uuesti ühendada.','fail'=>'Ei saanud salvestada. Proovi uuesti.'];
 /** Ticked by hand: key => [title, hint] */
 const PPYL_HAND=['kokku'=>['Müük on allkirjastatud','Vana ja uus omanik'],'ruum'=>['Üürileping, elekter ja internet','Uue omaniku nimel'],'inimesed'=>['Töötajad teavad, kes on uus omanik','Uuele töötajale õppetunnid ja eksam'],
-    'kaup'=>['Kaup, taigen ja pakendid loetud',''],'seadmed'=>['Seadmed üle vaadatud','Ahi, külmikud, tahvel, arvuti ja printer'],'votmed'=>['Võtmed ja valvekood',''],'kassa'=>['Kassa ja kaarditerminal','Uue ettevõtte nimel'],
+    'kaup'=>['Kaup, tainas ja pakendid loetud',''],'seadmed'=>['Seadmed üle vaadatud','Ahi, külmikud, tahvel, arvuti ja printer'],'votmed'=>['Võtmed ja valvekood',''],'kassa'=>['Kassa ja kaarditerminal','Uue ettevõtte nimel'],
     'parool'=>['Kodulehe parool vahetatud','Uue parooli annab ainult %s Pizza'],'kontod'=>['Google Maps, e-post ja sotsiaalmeedia','Vana omanik ei pääse enam ligi'],'arve'=>['Viimane arve vanale omanikule','']];
 
 function ppyl_all(): array {
@@ -117,7 +117,7 @@ function ppyl_act(array $r,string $name): string {
     $o='<article class="yl54a '.$b.'54" aria-label="Üleandmise akt"><header><img src="../assets/brand-'.$b.'-v1895.png" alt="'.($b==='pappa'?'Pappa':'Peetri').' Pizza"><div><h2>Pitseeria üleandmise akt</h2><p>'.$e($name).' · '.ppfr_day($r['d']).'</p></div></header>'
         .'<dl><div><dt>Annab üle</dt><dd>'.$e($old).'</dd></div><div><dt>Võtab vastu</dt><dd>'.$e($r['n']).'</dd></div></dl>'
         .'<table><thead><tr><th>Mida antakse üle</th><th>Kogus</th><th>Korras</th><th>Märkus</th></tr></thead><tbody>';
-    foreach(['Võtmed','Ahi','Külmikud ja sügavkülmik','Töölauad ja väike inventar','Tahvel ja laadija','Arvuti ja tšekiprinter','Kassa ja kaarditerminal','Taigen','Kaup','Pakendid','Sildid ja reklaam','Dokumendid ja juhendid','',''] as $x)$o.='<tr><th>'.$x.'</th><td></td><td><i></i></td><td></td></tr>';
+    foreach(['Võtmed','Ahi','Külmikud ja sügavkülmik','Töölauad ja väike inventar','Tahvel ja laadija','Arvuti ja tšekiprinter','Kassa ja kaarditerminal','Tainas','Kaup','Pakendid','Sildid ja reklaam','Dokumendid ja juhendid','',''] as $x)$o.='<tr><th>'.$x.'</th><td></td><td><i></i></td><td></td></tr>';
     return $o.'</tbody></table><dl><div><dt>Elektri näit</dt><dd></dd></div><div><dt>Vee näit</dt><dd></dd></div></dl><p>Paroole ja valvekoodi siia ei kirjutata.</p><footer><div>Andis üle</div><div>Võttis vastu</div><div>Frantsiisiandja</div></footer></article>';
 }
 
