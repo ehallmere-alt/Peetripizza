@@ -1,33 +1,53 @@
-/* Peetri Pizza v20.95 — Robinsoni OS, Tainas in one list */
+/* Peetri Pizza v20.95, v21.0.21 — Robinsoni OS, Tainas: groups by the day the dough comes */
 html body.os93 .tn95>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 html body.os93 .tn95 .wt95{color:#56655c;font-size:14.5px;font-weight:600}
-html body.os93 .tn95 .key95{display:inline-block;margin:4px 0 14px;padding:9px 14px;border-radius:12px;background:#e8f2ec;color:#13241b;font-size:15.5px;line-height:1.35}
-html body.os93 .tn95 .hd95,html body.os93 .tn95 .ls95 a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.5fr) minmax(0,.9fr);gap:4px 24px;align-items:center}
-html body.os93 .tn95 .hd95.no95,html body.os93 .tn95 .ls95.no95 a{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.5fr)}
-html body.os93 .tn95 .hd95{padding:0 0 8px;border-bottom:1px solid #dfe7e1;color:#56655c;font-size:13.5px;font-weight:600}
-html body.os93 .tn95 .ls95{margin:0;padding:0;list-style:none}
+html body.os93 .tn95 .key95{display:flex;flex-wrap:wrap;gap:2px 22px;margin:2px 0 18px;color:#56655c;font-size:14.5px;line-height:1.4}
+html body.os93 .tn95 .key95 b{color:#13241b}
+html body.os93 .tn95 .g95{margin:0 0 26px}
+html body.os93 .tn95 .gh95{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 18px;padding:12px 16px;border-radius:14px;background:#17643f;color:#fff}
+html body.os93 .tn95 .gh95 h3{margin:0;padding:0;color:inherit;font-size:20px;font-weight:800;line-height:1.3;letter-spacing:0;text-transform:none}
+html body.os93 .tn95 .gh95 h3 small{margin-left:4px;color:inherit;font-size:16px;font-weight:600}
+html body.os93 .tn95 .gh95 p{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;color:inherit;font-size:15px;line-height:1.4}
+html body.os93 .tn95 .gh95 p b{font-size:17px}
+html body.os93 .tn95 .old95 .gh95{background:#eef2ef;color:#13241b}
+html body.os93 .tn95 .old95 .gh95 p{color:#56655c}
+html body.os93 .tn95 .hd95,html body.os93 .tn95 .ls95 a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:2px 18px;align-items:center;padding-left:16px;padding-right:16px}
+html body.os93 .tn95 .hd95{padding-top:10px;padding-bottom:7px;border-bottom:1px solid #dfe7e1;color:#56655c;font-size:13.5px;font-weight:600}
+html body.os93 .tn95 .ls95{margin:0;padding:0;border:0;list-style:none}
 html body.os93 .tn95 .ls95 li{margin:0;padding:0;border-bottom:1px solid #e9efea}
 html body.os93 .tn95 .ls95 li:last-child{border-bottom:0}
-html body.os93 .tn95 .ls95 a{min-height:64px;padding:10px 0;box-sizing:border-box;color:#13241b;text-decoration:none}
-html body.os93 .tn95 .ls95 a:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px;border-radius:8px}
+html body.os93 .tn95 .ls95 a{min-height:52px;padding-top:8px;padding-bottom:8px;box-sizing:border-box;color:#13241b;text-decoration:none}
+html body.os93 .tn95 .ls95 a:focus-visible{outline:3px solid #1f7a4f;outline-offset:-3px;border-radius:8px}
 html body.os93 .tn95 .n95{display:flex;align-items:center;gap:10px;min-width:0;font-size:16px;line-height:1.3}
+html body.os93 .tn95 .n95 b{display:block;min-width:0;overflow-wrap:anywhere}
 html body.os93 .tn95 .n95>:not(b){flex:none;margin:0}
-html body.os93 .tn95 .q95{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;min-width:0}
-html body.os93 .tn95 .q95>b{font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
-html body.os93 .tn95 .q95 em{padding:3px 9px;border-radius:9px;background:#e8f2ec;color:#17643f;font-size:13.5px;font-style:normal;font-weight:700}
-html body.os93 .tn95 .q95 small{flex-basis:100%;color:#56655c;font-size:14px;line-height:1.35}
-html body.os93 .tn95 .w95{display:flex;flex-wrap:wrap;gap:3px 16px;color:#56655c;font-size:14.5px;line-height:1.4}
-html body.os93 .tn95 .w95 b{color:#13241b;font-weight:650}
-html body.os93 .tn95 .u95 b{font-size:16px}
+html body.os93 .tn95 :is(.vn95,.fz95){font-size:18px;line-height:1.25;font-variant-numeric:tabular-nums}
+html body.os93 .tn95 .z95{color:#5f6e65}
+html body.os93 .tn95 :is(.pl215,.or95){color:#56655c;font-size:14.5px;font-variant-numeric:tabular-nums}
+html body.os93 .tn95 .old95 :is(.vn95,.fz95) b{color:#56655c;font-weight:600}
+html body.os93 .tn95 .old95 .or95{color:#13241b;font-weight:700}
+html body.os93 .tn95 .mm95{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:0 18px;color:#56655c;font-size:14px;line-height:1.4}
 html body.os93 .tn95 .l95{display:none;font-style:normal}
 html body.os93 .tn95 .nv95{margin-top:8px;border-top:1px solid #e4ebe6}
 html body.os93 .tn95 .nv95 p{margin:0 0 10px;color:#3e4c44;font-size:14.5px;line-height:1.5}
+html body.os93 .tn95 .was95{margin:0 0 10px;padding:0;list-style:none}
+html body.os93 .tn95 .was95 li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:2px 18px;padding:8px 0;border-bottom:1px solid #e9efea;font-size:14.5px;line-height:1.45}
+html body.os93 .tn95 .was95 li:last-child{border-bottom:0}
+html body.os93 .tn95 .was95 li>span{display:flex;flex-wrap:wrap;gap:2px 20px;color:#56655c}
+html body.os93 .tn95 .was95 li>span b{color:#13241b;font-weight:650}
+@media(max-width:1020px){html body.os93 .tn95 .hd95,html body.os93 .tn95 .ls95 a{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:2px 10px;padding-left:10px;padding-right:10px}}
 @media(max-width:760px){
+ html body.os93 .tn95 .gh95{padding:11px 14px}
  html body.os93 .tn95 .hd95{display:none}
- html body.os93 .tn95 .ls95 a,html body.os93 .tn95 .ls95.no95 a{grid-template-columns:minmax(0,1fr);gap:5px;padding:13px 0}
- html body.os93 .tn95 .l95{display:inline;color:#56655c}
- html body.os93 .tn95 .w95{gap:2px 10px}
- html body.os93 .tn95 :is(.w95,.u95):empty{display:none}
- html body.os93 .tn95 .u95{color:#56655c;font-size:14.5px}html body.os93 .tn95 .u95 b{color:#13241b;font-size:14.5px}
+ html body.os93 .tn95 .ls95 a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 2px}
+ html body.os93 .tn95 .n95{flex:1 0 100%}
+ html body.os93 .tn95 :is(.vn95,.fz95):has(.z95){display:none}
+ html body.os93 .tn95 .l95{display:inline}
+ html body.os93 .tn95 .fz95 .l95{font-size:15px}
+ html body.os93 .tn95 .ls95 a::before{content:"";flex:1 0 100%;order:2;height:0;margin-top:-4px}
+ html body.os93 .tn95 :is(.vn95,.fz95){order:1}
+ html body.os93 .tn95 :is(.pl215,.or95){order:3}
+ html body.os93 .tn95 .mm95{flex:1 0 100%;order:4}
+ html body.os93 .tn95 .was95 li{grid-template-columns:minmax(0,1fr)}
 }
-@media print{html body.os93 .tn95 .nv95,html body.os93 .tn95 .rm18{display:none}}
+@media print{html body.os93 .tn95 .nv95,html body.os93 .tn95 .rm18{display:none}html body.os93 .tn95 .g95{margin-bottom:14px}html body.os93 .tn95 .gh95{background:none;color:#13241b;border:1px solid #13241b}}
