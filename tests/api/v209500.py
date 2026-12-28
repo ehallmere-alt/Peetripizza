@@ -43,8 +43,6 @@ O=json.loads(run('echo json_encode(pp209500_orders(47,new DateTimeImmutable("202
 check('the quantity of the site is tubs; an order outside E, K, R counts',list(O)==['2026-12-26','2026-12-21','2026-12-14'] and O['2026-12-26']['v']==15 and O['2026-12-21']['v']==26 and O['2026-12-21']['f']==1,O)
 U=lambda wd,t:run('echo pp209500_usual(pp209500_orders(47,new DateTimeImmutable("2026-12-27 12:00",'+TZ+')),(int)$argv[2],$argv[3]);',str(wd),t)
 check('usual: the mean of two Mondays; one Saturday or today is not enough',U(1,'2026-12-27')=='23 vanni' and U(6,'2026-12-27')=='' and U(1,'2026-12-21')=='',(U(1,'2026-12-27'),U(6,'2026-12-27'),U(1,'2026-12-21')))
-C=lambda d,n:run('echo pp209500_comes($argv[2],new DateTimeImmutable($argv[3],'+TZ+'));',d,n)
-check('ordered today comes tomorrow, yesterday comes today',(C('2026-12-26','2026-12-26 12:00'),C('2026-12-26','2026-12-27 09:00'),C('2026-12-26','2026-12-28 09:00'))==('tuleb homme','tuleb täna',''))
 # the page, any day of the week
 T=date.fromisoformat(run('echo (new DateTimeImmutable("now",'+TZ+'))->format("Y-m-d");'))
 nx=run('echo pp19963_orders(new DateTimeImmutable("now",'+TZ+'),1)[0]["day"];');nx=date.fromisoformat(nx)
@@ -53,9 +51,18 @@ json.dump({'days':{(T-timedelta(days=i)).isoformat():{'n':9,'m':9000,'mn':9,'p':
 put(47,{w[0].isoformat():{'jahutatud':26},w[1].isoformat():{'jahutatud':20}})
 c,h=page('tainas');m=main(h);t=txt(m)
 check('Tainas: one list, what a tub is stands on top',c==200 and not bad(h) and bal(h) and m.count('<section')==1 and '1 vann = 15 taignapalli' in t and '26 vanni' in t and '390 palli' in t and t.count('23 vanni')==1,t)
-check('no amount from pizzas, no «ei tellinud»',not any(x in t for x in('Kui palju tellida','Kes kui palju','pitsat','Ei tellinud','tellimata','Soovitus')) and 'Tellimust pole näha: 1' in t and 'Kose' in t.split('Tellimust pole näha')[1],t)
+check('no amount from pizzas, no «ei tellinud»',not any(x in t for x in('Kui palju tellida','Kes kui palju','pitsat','Ei tellinud','tellimata','Soovitus')) and 'Ühtegi tellimust pole näha: 1' in t and 'Kose' in t.split('Ühtegi tellimust pole näha')[1],t)
 put(47,{w[0].isoformat():{'jahutatud':26}});c,h=page('tainas');check('one order: nothing is called usual',not bad(h) and 'Tavaliselt' not in txt(main(h)),txt(main(h)))
 os.remove(SD(47));c,h=page('tainas');check('nothing seen at all: said plainly',c==200 and not bad(h) and bal(h) and 'Ühtegi taignatellimust pole veel näha' in h)
+# v21.0.21 owner 28.12 «не понятно что куда»: by the day the dough comes; an old order never stands with the coming ones
+G=lambda h:{re.sub('<[^>]+>','',x.split('</h3>')[0]).split(' ')[0]:x for x in main(h).split('class="gh95"><h3>')[1:]}
+D=lambda n:(T-timedelta(days=n)).isoformat()
+put(47,{D(0):{'jahutatud':20,'kylmutatud':1},D(12):{'jahutatud':9}});put(65,{D(12):{'jahutatud':14}})
+c,h=page('tainas');g=G(h);check('groups: tomorrow and «pole näha»',not bad(h) and bal(h) and list(g)==['Homme','Uut'] and 'Kolde' in g['Homme'] and '360 palli' in g['Homme'] and 'Kose' not in g['Homme'] and 'Kose' in g['Uut'].split('</ul>')[0] and 'Kolde' not in g['Uut'].split('</ul>')[0],txt(main(h)))
+check('the order before is under a tap','9 vanni' in txt(main(h)).split('Varasemad tellimused')[1] and '9 vanni' not in txt(main(h)).split('Varasemad tellimused')[0],txt(main(h)))
+put(47,{D(0):{'jahutatud':20},D(1):{'jahutatud':7}});put(65,{D(0):{'jahutatud':3,'kylmutatud':2}})
+c,h=page('tainas');g=G(h);check('ordered on two days: stands in both, the total of the day on top',not bad(h) and bal(h) and list(g)==['Täna','Homme'] and '7 vanni' in g['Täna'] and '23 vanni · 2 kasti külmutatud' in txt(g['Homme']) and '2 pitseeriat' in g['Homme'],txt(main(h)))
+os.remove(SD(47))
 check('no inline style',' style="' not in main(h))
 check('dough is read on the other pages and by the cron too','pp1941_dough_poll($ids,1800)' in open(WEB+'/omanik.php').read() and 'pp1941_dough_poll($ids,1800)' in open(WEB+'/tools/os-feed.php').read())
 for f in(SD(65),PD+'/analytics-days-47.json'):os.path.exists(f) and os.remove(f)

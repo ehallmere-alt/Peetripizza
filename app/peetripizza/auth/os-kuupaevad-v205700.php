@@ -107,7 +107,7 @@ function pp205700_compare(array $ids,array $pts,string $pk,DateTimeImmutable $no
 /* ---------------- 248 ---------------- */
 /** @return array<int,array> days of the pizzerias as they are on disk */
 function pp205700_days(array $ids): array {
-    $o=[];foreach($ids as $id)$o[(int)$id]=(array)(pp1847_json(pp1847_dir().'/analytics-days-'.(int)$id.'.json')['days']??[]);return $o;
+    $o=[];foreach($ids as $id)$o[(int)$id]=pp1847_days((int)$id);return $o;
 }
 /** One day over all pizzerias; null when nobody had an order. $usual: orders of the same weekday in the 4 weeks before, without holidays. */
 function pp205700_one(array $D,string $day): ?array {
