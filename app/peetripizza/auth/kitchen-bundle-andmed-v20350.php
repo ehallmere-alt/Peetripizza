@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.14">',
  ]],
- ['kitchen-all-js-v20350.js?v=92e12fa414cf',[
+ ['kitchen-all-js-v20350.js?v=be5c1556c147',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -150,7 +150,7 @@ return [
   '<script src="assets/million-v1956.js?v=19.56.0" defer></script>',
   '<script src="assets/dot-v19640.js?v=21.0.6" defer></script>',
   '<script src="assets/sound-v19680.js?v=19.69.0" defer></script>',
-  '<script src="assets/cards-v19680.js?v=20.16.0" defer></script>',
+  '<script src="assets/cards-v19680.js?v=21.0.23" defer></script>',
   '<script src="assets/swap-v19780.js?v=20.16.0" defer></script>',
   '<script src="assets/kitchen-v19920.js?v=19.92.0" defer></script>',
  ]],

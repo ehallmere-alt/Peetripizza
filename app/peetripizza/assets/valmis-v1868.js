@@ -168,7 +168,7 @@
  }
  // 19.78 owner 23.12 (photo of Kolde): «Сделаем карточки уже отданных одинаковыми как на всех».
  // A handed-over order is drawn by the same card() as the cards in work, so the name, the size chip, the cheese swap,
- // «+ X» / «− X», Pooleks, KASTMED/JOOGID and the sum look exactly the same. It is only a picture: no data-order-id
+ // «+ X» / «− X», Pool ja pool, KASTMED/JOOGID and the sum look exactly the same. It is only a picture: no data-order-id
  // (like the ready copies of ops-v1711), no timer, no buttons; the foot shows Saabus / Valmis / Üle antud instead.
  function cardHtml(r){
   if(typeof card!=='function')return '';
