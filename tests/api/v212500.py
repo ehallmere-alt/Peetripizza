@@ -68,11 +68,11 @@ shutil.rmtree(D+'/'+DAY);req(j,'os/?v=punktid');ds=[os.path.basename(x) for x in
 check('14 days are kept',len(ds)==14 and DAY in ds and '2026-01-01' not in ds,ds)
 # the writer itself
 t=tempfile.mkdtemp()+'/a.json'
-r=subprocess.run(['php','-r','require $argv[1]."/auth/bootstrap.php";file_put_contents($argv[2],"{\\"a\\":1234567890}");$h=fopen($argv[2],"c+");$o=stream_get_contents($h);var_dump(pp_rewrite($h,json_encode("\\xff"),$o));echo file_get_contents($argv[2]);var_dump(pp_rewrite($h,"{}",$o));echo file_get_contents($argv[2]);',WEB,t],capture_output=True,text=True).stdout
-check('an unwritable value keeps the old text',r.replace('\n','')=='bool(false){"a":1234567890}bool(true){}',r)
+r=subprocess.run(['php','-r','require $argv[1]."/auth/bootstrap.php";file_put_contents($argv[2],"{\\"a\\":1234567890}");$h=fopen($argv[2],"c+");$o=stream_get_contents($h);echo json_encode(pp_rewrite($h,json_encode("\\xff"),$o));echo file_get_contents($argv[2]);echo json_encode(pp_rewrite($h,"{}",$o));echo file_get_contents($argv[2]);',WEB,t],capture_output=True,text=True).stdout
+check('an unwritable value keeps the old text',r=='false{"a":1234567890}true{}',r)
 if os.path.exists('/dev/full'):
-    r=subprocess.run(['php','-r','require $argv[1]."/auth/bootstrap.php";$h=fopen("/dev/full","c+");var_dump(pp_rewrite($h,"{}",""));',WEB],capture_output=True,text=True).stdout
-    check('a full disk is a failure, not a success','bool(false)' in r,r)
+    r=subprocess.run(['php','-r','require $argv[1]."/auth/bootstrap.php";$h=fopen("/dev/full","c+");echo json_encode(pp_rewrite($h,"{}",""));',WEB],capture_output=True,text=True).stdout
+    check('a full disk is a failure, not a success',r=='false',r)
 shutil.rmtree(D)
 for f in glob.glob(tempfile.gettempdir()+'/pp-login-*.json')+[OWNER,LOC,REC,FR,INV]:
     if os.path.exists(f):os.remove(f)
