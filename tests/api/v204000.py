@@ -46,17 +46,23 @@ PH=PD+'/os-phones-v1970.json'
 row_=lambda h,i:next((x for x in re.findall(r'<article class="point r02.*?</article>',h,re.S) if 'id=%d"'%i in x),'')
 TEL='class="tel40 ic40"'
 c,h=page('?v=punktid')
-check('Täna: the phone stands in the row, only where we are not sure, with the number of the site',c==200 and not bad(h) and h.count(TEL)==1 and TEL in row_(h,65) and 'href="tel:+37255550047"' in row_(h,65) and 'aria-label="Helista: Kose"' in row_(h,65),h.count(TEL))
+check('Täna: the phone stands in every row with a number, open or not',c==200 and not bad(h) and h.count(TEL)==2 and all(TEL in row_(h,i) and 'href="tel:+37255550047"' in row_(h,i) for i in(47,65)) and TEL not in row_(h,66) and 'aria-label="Helista: Kose"' in row_(h,65),h.count(TEL))
 check('no second list of the same pizzerias','Helista ja küsi' not in h)
 json.dump({'66':'+372 600 1234'},open(PH,'w'))
-c,h=page('?v=punktid');check('kitchen phone from Seaded wins','href="tel:+3726001234"' in row_(h,66) and TEL not in row_(h,47),row_(h,66))
+c,h=page('?v=punktid');check('kitchen phone from Seaded wins','href="tel:+3726001234"' in row_(h,66) and h.count(TEL)==3,row_(h,66))
 c,h=page('?v=koht&id=66');check('one pizzeria not certain: Helista',c==200 and not bad(h) and h.count('class="tel40"')==1)
-c,h=page('?v=koht&id=47');check('one pizzeria open: no button','class="tel40"' not in h)
+c,h=page('?v=koht&id=47');check('one pizzeria open: the same button',c==200 and h.count('class="tel40"')==1)
 c,h=page('?v=tervis');card=(re.search(r'<article class="tv44p warn" id="t65">.*?</article>',h,re.S) or [''])[0]
 check('Tervis: a problem card has no green lines',c==200 and not bad(h) and '<li class="warn">' in card and '<li class="ok">' not in card and 'class="tel40"' in card,txt(card))
 rows={'47':{**row(False),'closed':False}}
 json.dump({'at':now-4000,'rows':rows,'tried':now},open(SITE,'w'))
-c,h=page('?v=punktid');check('silent site: nobody to call',c==200 and not bad(h) and TEL not in h and 'Offline 3 ' in txt(h) and 'Online' not in txt(h))
+c,h=page('?v=punktid');check('silent site: the phones stay',c==200 and not bad(h) and h.count(TEL)==2 and TEL in row_(h,47) and TEL in row_(h,66) and 'Offline 3 ' in txt(h) and 'Online' not in txt(h))
+# 21.0.18: the list is deleted after every change on the site; the number seen last stays
+T=PD+'/owner-tel-v211800.json'
+subprocess.run(['php','-r','require $argv[1]."/auth/owner-v1847.php";pp211800_tel_keep(["47"=>["phone"=>"+372 5555 0047"],"65"=>["phone"=>"+372 5555 0065"]]);pp211800_tel_keep(["47"=>["phone"=>"+372 5555 0048"],"65"=>["phone"=>""]]);',WEB],check=True)
+check('last known phones: a new number wins, an empty one does not erase',json.load(open(T))=={'47':'+372 5555 0048','65':'+372 5555 0065'},open(T).read())
+json.dump({'at':0,'rows':{},'tried':int(time.time())},open(SITE,'w'))
+c,h=page('?v=punktid');check('no list at all: every phone is still there',c==200 and not bad(h) and h.count(TEL)==3 and 'tel:+37255550065' in row_(h,65),h.count(TEL))
 c,h=page('?v=allergeenid&b=pappa');check('page without recipes says so',c==200 and not bad(h) and ('class="none40"' in h or 'al32' in h))
 # Trükised: a picture of every sheet
 c,h=page('?v=trykised&osa=silt&id=47');k=(re.search(r'<nav class="pk64".*?</nav>',h,re.S) or [''])[0]
@@ -67,6 +73,6 @@ check('no inline style in the tiles','style=' not in k)
 PHP=subprocess.run(['php','-r','foreach(["bootstrap","owner-v1847","owner-more-v1881","owner-video-v1883","os-kampaania-v19950","os-trykis-v203400"] as $f)require_once "'+WEB+'/auth/$f.php";echo pp204000_pic("pappa","menuu"),"|",pp204000_pic("pappa","boonus"),"|",pp204000_pic("peetri","uuslehtx"),"|",pp204000_pic("peetri","../x");'],capture_output=True,text=True).stdout.split('|')
 check('Pappa has its own pictures; bonuses are Peetri; a new kind gets a plain sheet','pappa-menuu.webp' in PHP[0] and 'peetri-boonus.webp' in PHP[1] and PHP[2].startswith('<svg') and PHP[3].startswith('<svg'),PHP)
 c,h=page('?v=trykised&osa=tellimus');check('order page: the same pictures',c==200 and not bad(h) and h.count('class="im64"><img')>=9,h.count('im64'))
-for f in [SITE,LOC,OWNER,PH]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
+for f in [SITE,LOC,OWNER,PH,T]+[PD+'/heartbeat-%d.json'%i for i in(47,65,66)]+[PD+'/analytics-days-%d.json'%i for i in(47,65,66)]:
     if os.path.exists(f):os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

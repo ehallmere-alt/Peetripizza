@@ -37,6 +37,7 @@ function pp209600_unseen(int $id): array {
     $p=function_exists('pp19750_status')?pp19750_status($id)['s']:'none';
     if($p==='bad')return ['t'=>'Tahvel väljas, parool on vale','fix'=>true];
     $f=function_exists('pp1901_state')?pp1901_state($id):['has'=>false,'dead'=>false];
+    if($p!=='none'&&$p!=='net'&&(!$f['has']||$f['dead']))return ['t'=>'Tahvel väljas, OS logib sisse']; // 21.0.18: the login is renewed three pizzerias at a time, the site is not to blame
     if($p!=='none'||($f['has']&&!$f['dead']))return ['t'=>'Tahvel väljas, koduleht ei vasta'];
     return ['t'=>$f['dead']?'Tahvel väljas, sisselogimine aegunud':'Tahvel väljas, parool puudub','fix'=>true];
 }

@@ -138,6 +138,16 @@ function pp1847_apply_overrides(array $base): array {
     foreach($o['hidden'] as $id)unset($byId[$id]);
     return array_values($byId);
 }
+/** 21.0.18: the last public phone of every pizzeria. The list above is deleted after each change on the site and has no Pappa rows while
+ *  pappapizza.ee is silent, so the phone buttons in Robinsoni OS came and went. */
+function pp211800_tel_file(): string {return pp1847_dir().'/owner-tel-v211800.json';}
+function pp211800_tel_keep(array $rows): void {
+    $was=pp1847_json(pp211800_tel_file())??[];$t=$was;
+    foreach($rows as $id=>$r)if(($r['phone']??'')!=='')$t[(string)$id]=$r['phone'];
+    if($t===$was)return;
+    $f=pp211800_tel_file();$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
+    if(@file_put_contents($tmp,json_encode((object)$t))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
+}
 /** Full public rows from peetripizza.ee/api/pizzeria-list (wait time, closed, hours, missing ids). Cached 5 min. */
 function pp1847_site_rows(): array {
     $f=pp1847_dir().'/owner-site-v1847.json';
@@ -155,6 +165,7 @@ function pp1847_site_rows(): array {
         $new=['at'=>time(),'rows'=>$rows];
         $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
         if(@file_put_contents($tmp,json_encode($new))!==false){@chmod($tmp,0600);@rename($tmp,$f);}
+        pp211800_tel_keep($rows);
         return $new;
     }
     $try=['at'=>(int)($old['at']??0),'rows'=>(object)($old['rows']??[]),'tried'=>time()];$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
