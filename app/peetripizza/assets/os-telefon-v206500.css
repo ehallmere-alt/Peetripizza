@@ -12,6 +12,7 @@ html body.os93 .nt65 time{flex:none;font-weight:500;font-variant-numeric:tabular
 html body.os93 .nt65 button{flex:none;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:16px;cursor:pointer}
 
 html body.os93 .dr65{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:12px;background:#fff6e2;color:#4a3300;font-size:14.5px;line-height:1.4;grid-column:1/-1}
+html body.os93 main form.dh65{flex-wrap:wrap}html body.os93 .dh65>.dr65{flex:1 0 100%;box-sizing:border-box} /* v21.0.24: in a one-line form the notice stood in the row and squeezed the field */
 html body.os93 .dr65 span{flex:1 1 180px;min-width:0}
 html body.os93 .dr65 button{min-height:44px;width:auto;margin:0;padding:0 16px;border:1px solid #d9b25a;border-radius:11px;background:#fff;color:#4a3300;font:inherit;font-weight:700;cursor:pointer}
 html body.os93 .dr65 button.x65{border-color:transparent;background:none}

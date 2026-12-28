@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.23 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.24 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '92bbf8fdd3376b9cdf32596b6208cd2546f61ed540f4f79b8f9747064674f3d1',
+    'CHANGELOG.md' => 'd2c0858198dcbc2253def975508d6a30c0db134aa860a7d9aaeb73c61499e4b8',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -1011,8 +1011,8 @@ return [
     'assets/os-tana-v204200.js' => 'dfa13dfb69ccace2bbf2c8791e28fcebd0e8655b40eb21ae2f996ca6d61d240d',
     'assets/os-tapp-v202800.css' => 'bc5bc5c18680e9dc2221b8a043704c52cb271f91e41c6edf0fbbfbf21d7d56f1',
     'assets/os-teekond-v204400.css' => '01204bf414748eda8fffea1b34684cbd69b08b304406106f7d299cb30cbf1cf0',
-    'assets/os-telefon-v206500.css' => '513d660c5e77695b2a48ea4c7096e1488bc871050e56622c6af310ff9b8146e3',
-    'assets/os-telefon-v206500.js' => '7ef6b490c0c7a39f9ab44e4f862bbec56359763b351d04fefa812cdf87f8e197',
+    'assets/os-telefon-v206500.css' => '2ed610ed903034a1cf0f1dbedf2f97e1eb2270d648a599f2886f31d23c4c0294',
+    'assets/os-telefon-v206500.js' => '4ab36703e91135a591819845557afe632d95f22cb923e9a5e0d2f95975002ce8',
     'assets/os-tellimus-v205300.css' => '411b653224918376ddf94a5287f45de0faccb8c8499418dc64261337a9f94d96',
     'assets/os-tellimus-v205300.js' => 'e862a383ffd591018d5116a7529e4a73a31dd9e4c70c162ca6eb831180a36fed',
     'assets/os-tellitud-v209500.css' => 'f756b1545ec3525aeb0dfb52f812cc3b70ce431cc67427ae0c6f3faaf59f1b5d',
@@ -1471,6 +1471,7 @@ return [
     'auth/os-site-v19860.php' => 'e78507a2475c496333e549af1cc655516f6fc763bd84919aa765f342796f5b96',
     'auth/os-stats-v19320.php' => '4c6efa394eefc96b8c82b184003a20e7ed6141656d64b3f434bd051ddd85cbc7',
     'auth/os-suurmenuu-v206100.php' => 'd1a982f1fb1afeb02f0107e5e149b0bbf05d4dc17d84ea3162b2ec0a437960cd',
+    'auth/os-tagasi-v212400.php' => 'f56160a2e5791783461dbb302ac3a8c3833a293c5e8faaf0eba88e23ea406d68',
     'auth/os-tahendus-v209400.php' => '7250218a9ef28db42b1d47375b70150c39affa7af7c613bf3c94c69f19662485',
     'auth/os-tainas-v20700.php' => 'ffe01c60f85fdaf40247c522d2d52c9a2fb539f558d5a3433acb7f54a9ad8282',
     'auth/os-tana-v204200.php' => '930f49d6cdd190e9bb62c13e9bb3789dac6ab53817eb78dcaa685abb3ef73025',
@@ -1529,7 +1530,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => 'a8326cc8313f816902a5cad2dcef659fb43ebccca1248b7f811b5528131a5704',
+    'dashboard.php' => '37080aec7d5ce8092b559c340dc30c852348a019baa1b83a09d00470b7eb6b2b',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => '36367713f806311ec088d7aec40d8f9ad74dae699d2ed6ab9cbff9a245084cc0',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',
@@ -1543,7 +1544,7 @@ return [
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'm.php' => '72803eaf425edd7348be10bcd9a9524d195cf57b545016b0cfc575eaf010f0b0',
-    'omanik.php' => 'd2d39ab5888eb6bdbc3273ae5298f24eaf62e40a9541ee5c36de352bac41c557',
+    'omanik.php' => 'cb9eece839d37f5b119eda108a9284e042d7b6cdf0868d77b49fd3c32b8df2c0',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'oscss.php' => '0f9f2907df833297c06629728e044692b541ee95dab094f5edd50baef2a6a128',

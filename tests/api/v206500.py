@@ -76,7 +76,8 @@ check('style and script are on the page','os-telefon-v206500.js' in h and 'os-te
 js=open(WEB+'/assets/os-telefon-v206500.js').read()
 nv=re.search(r'const never=/(.+?)/;',js).group(1)
 check('passwords, contacts, complaints, contracts are never kept',all(re.match(nv,a) for a in ('owner-login','kb-save','mgr-add','contacts','sms-save','yl54','fk59-save')) and 'input[type=password],input[type=email],input[type=tel]' in js and 'lepingud|partnerid' in js)
-check('nothing leaves the browser',not re.search(r'fetch\(|XMLHttp|sendBeacon|innerHTML',js))
+ask="fetch('../assets/os-login-v20200.css',{method:'HEAD',cache:'no-store',signal:c.signal})" # v21.0.24: «is the server there», an empty question
+check('nothing leaves the browser',js.count(ask)==1 and not re.search(r'fetch\(|XMLHttp|sendBeacon|innerHTML',js.replace(ask,'')))
 check('no inline style on the page','style="' not in h)
 for f in (PD+'/owner-site-v1847.json',):
     if os.path.exists(f):os.remove(f)
