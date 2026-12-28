@@ -13,6 +13,8 @@ html body.os93.org67.v-tervis .tv44p.warn h2{min-height:44px}
 @media(max-width:400px){html body.os93.org67 details#tainas81>summary{flex-wrap:nowrap;gap:8px}html body.os93.org67 details#tainas81>summary h2{font-size:16px!important;min-width:0}}
 /* Täna: the phone in the row, above the link that covers the row */
 html body.os93.org67.v-punktid .points .nm>.ic40{position:relative;z-index:2;width:44px;padding:0;margin:0 0 0 auto;border-radius:50%;background:#e3f1e8;color:#17643f}
+/* 21.0.18: on the phone the name line takes the whole width, the money keeps 100px, so every phone button stands in one column */
+@media(max-width:760px){html body.os93.org67.v-punktid main .points article.point.r02>.nm{grid-column:1/-1!important;padding-right:100px;box-sizing:border-box}html body.os93.org67.v-punktid.yk215.t215 main .points article.point.r02>.nm{padding-right:0}html body.os93.org67.v-punktid main .points .nm>.ic40{margin-top:1px}}
 /* Koduleht: the words stand in the middle of the button; Tervis: the logo above the dots */
 html body.os93.org67 .seg86 label>span{display:flex;align-items:center;justify-content:center;height:100%;min-height:44px;box-sizing:border-box}
 /* Trükised: a small picture of every sheet */

@@ -77,8 +77,8 @@ def why():
 PW=PD+'/os-pass-v19750.json'
 if os.path.exists(PW):os.remove(PW)
 feed(65,{});w=[why()];feed(65,{'t':'x'*20,'dead':now,'try':now});w+=[why()];feed(65,{'t':'x'*20,'try':now});w+=[why()]
-json.dump({'65':{'p':'x','saved':now}},open(PW,'w'));w+=[why()];json.dump({'65':{'p':'x','bad':now}},open(PW,'w'));w+=[why()];os.remove(PW)
-check('the reason: no password, expired, no answer, saved but silent, wrong',w==['Tahvel väljas, parool puudub !','Tahvel väljas, sisselogimine aegunud !','Tahvel väljas, koduleht ei vasta','Tahvel väljas, koduleht ei vasta','Tahvel väljas, parool on vale !'],w)
+json.dump({'65':{'p':'x','saved':now}},open(PW,'w'));w+=[why()];feed(65,{'t':'x'*20,'dead':now,'try':now});w+=[why()];json.dump({'65':{'p':'x','bad':now}},open(PW,'w'));w+=[why()];os.remove(PW)
+check('the reason: no password, expired, no answer, saved but silent, wrong',w==['Tahvel väljas, parool puudub !','Tahvel väljas, sisselogimine aegunud !','Tahvel väljas, koduleht ei vasta','Tahvel väljas, koduleht ei vasta','Tahvel väljas, OS logib sisse','Tahvel väljas, parool on vale !'],w)
 feed(65,{'t':'x'*20,'dead':now,'try':now});c,h,_=req(o,'os/?v=kohad');check('Pitseeriad: Offline with the reason','>Offline</b><small>Tahvel väljas, sisselogimine aegunud' in summ(h,65),summ(h,65))
 c,h,_=req(o,'os/?v=koht&id=65');check('page of the pizzeria: the same words','<b>Offline</b> <span>Tahvel väljas, sisselogimine aegunud' in h)
 c,h,_=req(o,'os/?v=kaart');check('map: two words',c==200 and not bad(h) and 'info puudub' not in h and 'p43-m' not in h)
