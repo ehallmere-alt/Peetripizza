@@ -46,7 +46,8 @@ check('(1) pizzeria page: day chart and week block share one row',c==200 and not
 check('(1) every opened block is closed',h.count('<div')==h.count('</div>') and h.count('<section')==h.count('</section>'),(h.count('<div'),h.count('</div>')))
 css=open(WEB+'/assets/os-seis-v20800.css').read()
 check('(2) week chart is never narrower than its day letters','.wk41s{max-height:none}' in css)
-check('(3) the long half of the fact is marked for the phone','<i class="w208"> tellimust</i>' in h,h[-400:])
+c,he,*_=req(o,'os/?v=koht&id=47&kd=e') # 21.0.29: today's sum is only on the green tile, «Kokku» stays under Eile
+check('(3) the long half of the fact is marked for the phone','<i class="w208"> tellimust</i>' in he,he[-400:])
 
 c,h=page('?v=pitseeriad')
 sms=h[h.find('sms75f'):];sms=sms[:sms.find('</form>')];fold=sms[sms.find('class="mr208"'):]
