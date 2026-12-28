@@ -13,7 +13,7 @@ const PP206500_COOKIE='pp_os_tekst';
 const PP206500_NOTE='pp_os_teade';
 const PP206500_SIZES=['Tavaline','Suurem','Kõige suurem'];
 /** Codes of PP1847_OK that are not a success. */
-const PP206500_BAD=['many0','smsbad','smstestbad','smsnum','taskbad','notebad','contactsbad','schedtime','schedbad','r75bad','memobad','memomany','memofail','goalbad'];
+const PP206500_BAD=['many0','smsbad','smstestbad','smsnum','taskbad','notebad','contactsbad','schedtime','schedbad','r75bad','r75none','memobad','memomany','memofail','goalbad'];
 /** Actions that say something only when it worked: no code in the address = nothing was changed. */
 const PP206500_LOUD=['r70','r75','add-many','pappa-guess','copy-switches','sell-save','switch','notice-set','task-del','rating-task','rate43-task','dough-remind','holiday-remind','add','hide','show','rename','brand'];
 

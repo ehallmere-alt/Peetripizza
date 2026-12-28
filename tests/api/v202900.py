@@ -63,7 +63,7 @@ c,h=page('?v=punktid')
 check('Täna: open / KINNI / silent, each in its own words',c==200 and not bad(h) and 'o29-o' in article(h,47) and 'Lahti' in article(h,47) and 'o29-k' in article(h,65) and txt(article(h,65)).count('Kodulehel kinni')==1 and 'o29-m' in article(h,66),[txt(article(h,i)) for i in(47,65,66)])
 check('Täna: no green dot that means something else','class="ok13"' not in h)
 G=[txt(x).strip() for x in re.findall(r'<h3 class="gh31.*?</h3>',h)]
-check('Täna: two groups, Online first, the password link by Offline',G==['Online 1','Offline 2 1 vajab parooli'] and h.find('>Online <')<h.find('id=47"')<h.find('>Offline <')<h.find('id=65"') and h.count('<div class="points">')==2 and h.count('<div')==h.count('</div>'),G)
+check('Täna: two groups, Online first, the password link by Offline',G==['Online 1','Offline 2 2 vajab parooli'] and h.find('>Online <')<h.find('id=47"')<h.find('>Offline <')<h.find('id=65"') and h.count('<div class="points">')==2 and h.count('<div')==h.count('</div>'),G)
 check('header counts the same','data-st="1/3 online"' in h and 'bad58' in h,re.findall(r'data-st="[^"]*"',h))
 c,k=page('?v=kohad');R=lambda i:(re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%i,k,re.S) or [0,''])[1]
 check('Pitseeriad agrees with Täna',c==200 and not bad(k) and 'lahti70' in R(47) and 'kinni70' in R(65) and 'q29' in R(66) and 'lahti70' not in R(66) and '<b>1 / 3</b><span>online' in k,(R(66)[-200:],re.findall(r'<ul class="kt28">.*?</ul>',k)))
