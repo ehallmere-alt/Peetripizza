@@ -84,9 +84,12 @@ function pp19420_week_html(array $ids,array $pts,callable $nameOf,callable $bran
     $tiles=[['Käive',pp1881_eur0($c['m']),pp1869_delta((float)$c['m'],(float)$p['m']),pp1881_eur0((int)round($p['m']))],
             ['Tellimusi',(string)$c['n'],pp1869_delta((float)$c['n'],(float)$p['n']),(string)round($p['n'])],
             ['Pitsasid',(string)$c['p'],pp1869_delta((float)$c['p'],(float)$p['p']),(string)round($p['p'])]];
-    $o='<section class="panel wide wk41" id="nadal41"><header><h2>'.pp1895_ico('chart').'See nädal ja eelmine</h2></header><p class="sub41">'.$e($sub).'</p><ul class="wk41t">';
-    foreach($tiles as [$l,$v,$d,$pv])$o.='<li><span class="l41">'.$e($l).'</span><b>'.$e($v).'</b>'.$d.'<small>eelmine '.str_replace(' ',"\u{a0}",$e($pv)).'</small></li>';
-    $o.='</ul><figure class="wk41f">'.pp19420_bars_svg($T['bars'],$wd).'<ul class="leg41"><li class="lc41"><i></i>See nädal</li><li class="lp41"><i></i>Eelmine nädal</li></ul></figure>';
+    $title='See nädal ja eelmine';$was='eelmine';$ph='';$bars=$T['bars'];$leg=['See nädal','Eelmine nädal'];$mark=$wd;
+    // v21.0.29: on Monday this week is only today, the same numbers as on the green tile: the page of one pizzeria shows the whole last week instead
+    if(count($ids)===1&&$wd===1&&($L=pp212900_lastweek((array)($pts[$ids[0]]['days']??[]),$T['mon']))){['title'=>$title,'sub'=>$sub,'tiles'=>$tiles,'was'=>$was,'ph'=>$ph,'bars'=>$bars,'leg'=>$leg]=$L;$mark=0;}
+    $o='<section class="panel wide wk41" id="nadal41"><header><h2>'.pp1895_ico('chart').$title.'</h2></header><p class="sub41">'.$e($sub).'</p><ul class="wk41t">';
+    foreach($tiles as [$l,$v,$d,$pv])$o.='<li><span class="l41">'.$e($l).'</span><b>'.$e($v).'</b>'.$d.($pv===''?'':'<small>'.$was.' '.str_replace(' ',"\u{a0}",$e($pv)).'</small>').'</li>';
+    $o.='</ul>'.$ph.'<figure class="wk41f">'.pp19420_bars_svg($bars,$mark).'<ul class="leg41"><li class="lc41"><i></i>'.$leg[0].'</li><li class="lp41"><i></i>'.$leg[1].'</li></ul></figure>';
     if(count($W)>1){
         $rows=array_filter($W,static fn($w)=>$w['cur']['n']>0||$w['prev']['n']>0);
         uasort($rows,static fn($a,$b)=>$b['cur']['m']<=>$a['cur']['m']);
@@ -96,6 +99,19 @@ function pp19420_week_html(array $ids,array $pts,callable $nameOf,callable $bran
             $o.='</ol>';}
     }
     return $o.'</section>';
+}
+
+/** v21.0.29: the whole week before $mon (Monday) against the week before it; null while that week has no orders. */
+function pp212900_lastweek(array $days,DateTimeImmutable $mon): ?array {
+    $f='Y-m-d';$a=$mon->modify('-7 days');$b=$mon->modify('-14 days');
+    $x=pp1861_sum($days,$a->format($f),$mon->format($f));if($x['n']<=0)return null;
+    $y=pp1861_sum($days,$b->format($f),$a->format($f));$has=$y['n']>0;
+    $r=static fn(DateTimeImmutable $d)=>$d->format('d.m').'–'.$d->modify('+6 days')->format('d.m');
+    $t=[];foreach([['Käive','m'],['Tellimusi','n'],['Pitsasid','p']] as [$l,$k])
+        $t[]=[$l,$k==='m'?pp1881_eur0((int)$x['m']):(string)(int)$x[$k],$has?pp1869_delta((float)$x[$k],(float)$y[$k]):'',$has?($k==='m'?pp1881_eur0((int)$y['m']):(string)(int)$y[$k]):''];
+    $bars=[];for($i=0;$i<7;$i++){$s='+'.$i.' days';$bars[$i+1]=['c'=>(int)($days[$a->modify($s)->format($f)]['m']??0),'p'=>(int)($days[$b->modify($s)->format($f)]['m']??0)];}
+    return ['title'=>'Eelmine nädal','bars'=>$bars,'leg'=>['Eelmine nädal','Nädal enne seda'],'sub'=>$r($a).($has?' · võrdlus '.$r($b):''),'tiles'=>$t,'was'=>'enne',
+        'ph'=>$has&&function_exists('pp212700_period')?pp212700_html(pp212700_period($a->format($f),$mon->format($f),$b->format($f),$a->format($f))):''];
 }
 
 /** (4)(5) «Pitsad pitseeriate kaupa» for the Aruanne period. $perPt[id] = [period sum, previous period sum]. */

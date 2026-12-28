@@ -58,7 +58,7 @@ check('(5) even axis steps (0 2 4 6 8 or 0 5 10)',re.findall(r'class="tick" x="\
 hr=int(subprocess.run(['php','-r','echo (new DateTimeImmutable("now",new DateTimeZone("Europe/Tallinn")))->format("G");'],capture_output=True,text=True).stdout)
 check('(5) area without the wall (own class, CSS stroke none)',('class="area a800"' in p or hr<11) and '.area.a800{stroke:none' in open(WEB+'/assets/os-chart-v19800.css',encoding='utf-8').read())
 check('(4) tap an hour: both days in the tip','data-tip="12–13 · Täna ' in p and ' · Eelmine ' in p)
-check('(4) summary row: Kokku, Tipptund','<ul class="sum800">' in p and '<span>Kokku</span>' in p and '<span>Tipptund</span>' in p)
+check('(4) summary row: Tipptund; 21.0.29 today without Kokku, it is on the green tile','<ul class="sum800">' in p and '<span>Kokku</span>' not in p and '<span>Tipptund</span>' in p)
 # Eile, compared with Üleeile; numbers per hour under the line
 c,h,p=panel('&kd=e&kc=e')
 check('Eile vs Üleeile','aria-current="true">Eile<' in p and '>Üleeile<' in p and 'Eile 11' in p,re.findall(r'data-tip="[^"]+"',p)[:3])

@@ -160,10 +160,12 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
     $peak=null;for($h=0;$h<24;$h++)if($A[$h]>0&&($peak===null||$A[$h]>$A[$peak]))$peak=$h;
     $bSo=0.0;for($h=0;$h<=$end;$h++)$bSo+=$B[$h];
     $facts=[];
-    $facts[]=[$o['kd']==='7'?'Keskmine päev':'Kokku',pp19800_num($sumA,$eur).($eur?'':' tellimust'),pp1869_delta($sumA,$bSo)];
+    // v21.0.29: today against the same weekday is already on the green tile, the sum is not written twice
+    if($o['kd']!=='t'||$o['kc']!=='n'||$sumA<=0)$facts[]=[$o['kd']==='7'?'Keskmine päev':'Kokku',pp19800_num($sumA,$eur).($eur?'':' tellimust'),pp1869_delta($sumA,$bSo)];
     if($peak!==null)$facts[]=['Tipptund',sprintf('%02d–%02d',$peak,($peak+1)%24).' · '.pp19800_num($A[$peak],$eur),''];
     if($single!==null&&($fl=pp19800_first_last($id,$single)))$facts[]=['Esimene · viimane',$fl[0].' · '.$fl[1],''];
     if($fEnd!==null)$facts[]=['Prognoos õhtuks','~'.pp19800_num($eur?$fEnd:round($fEnd),$eur),''];
+    if(!$facts)return $out;
     $out.='<ul class="sum800">';foreach($facts as [$k,$v,$d])$out.='<li><span>'.str_replace(' õhtuks','<i class="w208"> õhtuks</i>',$e($k)).'</span><b>'.str_replace(' tellimust','<i class="w208"> tellimust</i>',$e($v)).'</b>'.$d.'</li>'; // v20.8 (3): .w208 is computer only
     return $out.'</ul>';
 }
