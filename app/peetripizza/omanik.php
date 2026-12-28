@@ -1327,7 +1327,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.20" defer></script
    <?php endforeach; ?></ul>
   </section>
   <?php endif; ?>
-  <?= $org67?pp201000_staff((int)$kid,$p['days'],$nowT):'' // v20.10 (5) ?>
+  <?php /* v21.0.28 owner 28.12 «Mitu inimest köögis вообще не надо пока»: pp201000_staff() stays in the code, not on the page */ ?>
   <?= $org67?'<div class="two20">':'' ?>
   <section class="panel wide pop21">
    <header><h2><?= pp1895_ico('pizza') ?>Populaarsemad pitsad · 7 päeva</h2></header>

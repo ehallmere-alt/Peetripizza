@@ -64,11 +64,7 @@ for x in ('abc','-1','99','%3Cscript%3E','0'):
     c,h=page('?v=kampaaniad&osa=omahind&hind='+x);check('(4) wrong price «%s» is said, page works'%x,c==200 and not bad(h) and 'role="alert"' in h[h.find('id="hind10"'):] and '<script>"' not in h)
 c,h=page('?v=kampaaniad&osa=omahind&hind[]=1');check('(4) array instead of a number',c==200 and not bad(h))
 
-c,h=page('?v=koht&id=65');Q=h[h.find('id="inimesed10"'):];Q=Q[:Q.find('</details>')]
-# 65: 60 orders × 1,5 pizzas = 90 an hour → /12 = 8; 20 × 1,5 = 30 → 3; 11: 15 → 2
-check('(5) people: busiest hour / rate, rounded up; closed fold',c==200 and not bad(h) and Q.count('>8<')>=7 and Q.count('>3<')==7 and '" open' not in Q[:60] and bal(h),Q[:900])
-c,h=page('?v=koht&id=65&pt=20');Q=h[h.find('id="inimesed10"'):];Q=Q[:Q.find('</details>')];check('(5) people: 20 an hour → 5, fold open',Q.count('class="n5">5<')==7 and ' open>' in Q[:60],Q[:600])
-c,h=page('?v=koht&id=65&pt=0');check('(5) people: wrong rate falls back',c==200 and not bad(h) and 'aria-current="true">12<' in h)
+c,h=page('?v=koht&id=65&pt=12');check('(5) v21.0.28 owner 28.12: «Mitu inimest köögis» is not on the page, the page is whole',c==200 and not bad(h) and bal(h) and 'inimesed10' not in h and 'Mitu inimest' not in h)
 
 code='''$r=$argv[1];foreach(["owner-v1861","owner-v1847","owner-v1869","owner-v1881","owner-more-v1881","os-v1895","os-kaebused-v19530","os-otsus-v201000"] as $f)require_once $r."/auth/".$f.".php";
 echo json_encode([pp201000_holidays(2027),pp201000_holiday_html([],new DateTimeImmutable("2026-12-24 12:00",new DateTimeZone("Europe/Tallinn"))),pp201000_holiday_html([],new DateTimeImmutable("2026-11-02 12:00",new DateTimeZone("Europe/Tallinn")))]);'''

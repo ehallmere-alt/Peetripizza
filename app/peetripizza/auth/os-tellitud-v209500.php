@@ -32,7 +32,7 @@ function pp209500_parts(array $x): array {
 /** The usual order on this weekday from real orders, today left out; '' while there are fewer than two. */
 function pp209500_usual(array $orders,int $wd,string $today): string {
     foreach(['v'=>'pp19180_vanni','f'=>'pp209500_crates'] as $k=>$say){$n=[];
-        foreach($orders as $d=>$x)if($d<$today&&$x[$k]>0&&(int)(new DateTimeImmutable($d.' 12:00'))->format('N')===$wd)$n[]=$x[$k];
+        foreach($orders as $d=>$x)if($d<$today&&$x[$k]>0&&pp212700_name((string)$d)===''&&(int)(new DateTimeImmutable($d.' 12:00'))->format('N')===$wd)$n[]=$x[$k];
         if(count($n)>1)return $say(max(1,(int)round(array_sum($n)/count($n))));}
     return '';
 }
@@ -68,7 +68,7 @@ function pp209500_html(array $c): string {
     uasort($old,static fn($a,$b)=>[array_key_first($b),$size(reset($b))]<=>[array_key_first($a),$size(reset($a))]);
     $remind=pp201800_dough_html($ids,$now,(string)$c['csrf']);
     $h='<section class="panel wide k95 tn95" id="tainas81"><header><h2>'.pp1895_ico('dough').'Taigna tellimused</h2>'
-        .(pp201800_dough_open($now)?'<span class="wt95">Täna saab tellida kuni 15:05</span>':'').'</header>'
+        .(pp201800_dough_open($now)?'<span class="wt95">'.(($h128=pp212800_dough($today))!==''?'Täna on '.$e($h128).': küsi, kas tainast saab tellida':'Täna saab tellida kuni 15:05').'</span>':'').'</header>'
         .'<p class="key95"><span class="nw11"><b>1 vann</b> = '.PP19963_BALLS.' taignapalli</span> <span class="nw11"><b>1 kast külmutatud</b> = '.PP19963_FROZEN.'</span></p>';
     if($R){
         $head=static fn(string $last):string=>'<div class="hd95" aria-hidden="true"><span>Pitseeria</span><span>Jahutatud</span><span>Külmutatud</span><span>Kokku</span><span>'.$last.'</span></div>';

@@ -121,7 +121,7 @@ json.dump({'lepingud':{'cccccccc':{'at':1,'pid':65,'end':d2}}},open(PD+'/frantsi
 cal=lambda jar,q='':req(jar,'os/?v=kalender'+q)[1]
 hs=''.join(cal(o,'&kuu='+x) for x in sorted({T0[:7],d1[:7],d2[:7]}));check('143: campaign, new pizza, end of a contract, draft marked',not bad(hs) and all(x in hs for x in['Kaks &lt;b&gt;ühe','Talvepitsa','k-uus','k-leping','Salajane (mustand)','Teine koht']) and ' style="' not in hs.split('<main')[1])
 hs=''.join(cal(m,'&kuu='+x) for x in sorted({T0[:7],d1[:7],d2[:7]}));check('143: Juhataja sees own pizzerias only, no drafts','Kaks &lt;b&gt;ühe' in hs and not any(x in hs for x in['Teine koht','Salajane','Talvepitsa','ev42 k-leping']))
-h=cal(o,'&kuu=2027-02');check('143: February 2027: holidays, 12 dough days (E, K, R)','Veebruar 2027' in h and 'k-puha' in h and h.split('class="ag42"')[0].count('>tainas<')>=12,h.count('>tainas<'))
+h=cal(o,'&kuu=2027-02');check('143: February 2027: holidays, 12 dough days (E, K, R)','Veebruar 2027' in h and 'k-puha' in h and (lambda g:g.count(">tainas<")>=11 and g.count(">tainas?<")==1)(h.split('class="ag42"')[0]),h.count('>tainas<'))
 check('143: odd addresses',not bad(cal(o,'&kuu=2027-13')) and not bad(cal(o,'&kuu[]=1')) and 'type="password"' in cal({}))
 # 141
 import html as H

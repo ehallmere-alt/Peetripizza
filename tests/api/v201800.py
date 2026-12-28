@@ -43,7 +43,7 @@ page=lambda q:req(o,'os/'+q)[:2]
 bal=lambda h:all(h.count('<'+t)==h.count('</'+t+'>') for t in('section','details','ul','div','table','tr','form'))
 cut=lambda h,a,b='</section>':h[h.find(a):h.find(b,h.find(a))] if a in h else ''
 def php(code,*a):
-    r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["owner-v1861","owner-more-v1881","os-v1941","os-v19180","os-read-v201300","os-vordlus-v201800","owner-v1847","os-kampaania-v19950","os-prognoos-v19960","dough-real-v201200","os-tellitud-v209500"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
+    r=subprocess.run(['php','-r','$_SERVER["REQUEST_METHOD"]="GET";require $argv[1]."/auth/bootstrap.php";foreach(["owner-v1861","owner-more-v1881","os-v1941","os-v19180","os-read-v201300","os-kaebused-v19530","os-otsus-v201000","os-vordlus-v201800","owner-v1847","os-kampaania-v19950","os-prognoos-v19960","dough-real-v201200","os-tellitud-v209500"] as $f)require_once $argv[1]."/auth/$f.php";$tz=new DateTimeZone("Europe/Tallinn");'+code,WEB,*a],capture_output=True,text=True);return r.stdout+r.stderr
 # (1) pure: the time of day is a parameter, so the test does not depend on the clock
 day=json.dumps({'2026-12-18':{'n':40,'m':80000,'mn':40,'p':60,'h':{'11':10,'12':10,'18':20},'z':{'Margherita':40,'Kebab':1}},'2026-12-17':{'n':10,'m':20000,'h':{'12':10}}})
 fair=lambda pk,t:json.loads(php('echo json_encode(pp201800_fair(json_decode($argv[2],true),$argv[3],"2026-12-19",new DateTimeImmutable("2026-12-25 ".$argv[4],$tz)));',day,pk,t))
