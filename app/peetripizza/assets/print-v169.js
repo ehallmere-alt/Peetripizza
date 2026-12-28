@@ -68,7 +68,7 @@ function html(details,kind){
  // so the signs are black on white in a thin frame (like the SÕ chip); the swap sign is drawn as two arrows (SVG), not a font glyph.
  const SWAP='<svg viewBox="0 0 16 16" width="14" height="14" aria-label="⇄"><path d="M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>(sign[k]||k==='POOL')?v.map(x=>`<div class="mod sg"><b class="s-${k.toLowerCase()}">${k==='VAHETUS'?SWAP:sign[k]||'½'}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
-  const nmTx=/^half\s*(and|&|n)\s*half$/i.test(String(p.name).trim())?'Pooleks':text(p.name); // v19.47 (12); v19.68 owner 20.12: «Pooleks», same word as the card
+  const nmTx=/^half\s*(and|&|n)\s*half$/i.test(String(p.name).trim())?'Pool ja pool':text(p.name); // v19.47 (12); 21.0.23 owner 28.12: «Pool ja pool», same words as the card and the site
   const sub=p.food?p.codeTitle:''; // v19.47 (7): «SUUR · PANNI» repeats the SP chip; RULL/TASKU keep their size
   const simple=!p.code&&!mods&&!karp;
   return [!!(p.size||p.code)&&!p.food?1:p.code?2:0,simple?null:`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(nmTx)}</strong>${karp?`<i class="karp">${esc(karp)}</i>`:''}</div>${sub?`<small>${esc(sub)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`,q,nmTx];
