@@ -63,7 +63,8 @@ for g in('7','30'):
     c,h=page('?v=punktid&g='+g);x=cut(h,'<section class="hero' if '<section class="hero' in h else 'KÄIVE','</section>');check('(1) Täna, '+g+' päeva: the same',c==200 and not bad(h) and bal(h) and flat(x),re.sub('<[^>]+>',' ',x)[:300])
 check('(1) phone chart of 7 days: short day names','.%s</text>'%today.strftime('%m').lstrip('0') not in (re.findall(r'<svg class="cols c830 n830".*?</svg>',page('?v=punktid&g=7')[1],re.S) or ['.x</text>'])[0])
 c,h=page('?v=kuu&m='+today.strftime('%Y-%m'));x=cut(h,'class="a4kpis"')
-check('(2) Kuu aruanne: the running month says how it compares',c==200 and not bad(h) and bal(h) and 'viimane päev sama kellaajani' in h and (today.day<3 or flat(x)),re.sub('<[^>]+>',' ',x))
+over=today.day>(today.replace(day=1)-datetime.timedelta(days=1)).day # on the 31st the month before has no such day: it is counted whole
+check('(2) Kuu aruanne: the running month says how it compares',c==200 and not bad(h) and bal(h) and (over or 'viimane päev sama kellaajani' in h and (today.day<3 or flat(x))),re.sub('<[^>]+>',' ',x))
 # (3) the moment is a parameter; fixture = 28 days of 59 pizzas before a Monday
 json.dump({'days':{(datetime.date(2026,12,28)-datetime.timedelta(days=i)).isoformat():{'n':50,'m':1000,'p':9} for i in range(1,40)}},open(PD+'/analytics-days-47.json','w'))
 json.dump({'days':{}},open(PD+'/analytics-days-65.json','w'))
