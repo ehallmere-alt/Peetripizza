@@ -14,6 +14,21 @@
  const here=url(location.href);
 
  /* 269 */
+ const toast=(no,x,time)=>{
+  document.querySelectorAll('.nt65').forEach(n=>n.remove());
+  const t=el('div','nt65'+(no?' bad':''));t.setAttribute('role',no?'alert':'status');t.append(el('span','',x));if(time)t.append(el('time','',time));
+  const c=el('button','','✕');c.type='button';c.setAttribute('aria-label','Sulge');c.onclick=()=>t.remove();t.append(c);
+  document.body.append(t);if(!no)setTimeout(()=>t.remove(),6000);return t;
+ };
+ /* v21.0.24: without internet a sent form ends on the error page of the browser and what was typed is gone; stay here instead.
+    The browser can say «offline» by mistake, so the server is asked first: any answer sends the form as usual. */
+ let off=null,go24=false;
+ addEventListener('submit',e=>{const f=e.target,b=e.submitter;if(go24||navigator.onLine!==false||(f.getAttribute('method')||'').toLowerCase()!=='post')return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const c=new AbortController(),w=setTimeout(()=>c.abort(),4000);
+  fetch('../assets/os-login-v20200.css',{method:'HEAD',cache:'no-store',signal:c.signal}).then(()=>{go24=true;try{f.requestSubmit(b||undefined);}finally{go24=false;}})
+   .catch(()=>{off=toast(true,'Internetti pole, ei salvestunud. Tekst on alles: salvesta, kui ühendus on tagasi.');}).finally(()=>clearTimeout(w));},true);
+ addEventListener('online',()=>{if(off&&off.isConnected)off=toast(false,'Internet on tagasi. Salvesta uuesti.');off=null;});
  const note=document.getElementById('n65');let bad=false;
  if(note&&!back){
   const m=[...main.querySelectorAll('.msg,.msg86,.msg96')].find(n=>/^(status|alert)$/.test(n.getAttribute('role')||'')&&n.getClientRects().length);
@@ -22,12 +37,7 @@
    const q=m.getBoundingClientRect();if(k==='bad'&&!location.hash&&q.top>=0&&q.bottom<innerHeight*.8)x='';} // the reason is already on the screen
   bad=k==='bad';let once=false;
   if(m&&k==='ok'&&!location.hash){const q=m.getBoundingClientRect();if(q.top>=0&&q.bottom<innerHeight*.8){once=true;m.append(' ',el('time','',note.dataset.t));}} // v21.0.9: said once, with the time, not in two places (with #… the page moves down after this)
-  if(k&&!once){
-   const t=el('div','nt65'+(bad?' bad':''));t.setAttribute('role',bad?'alert':'status');
-   t.append(el('span','',x||(bad?(m?'Ei salvestunud.':'Ei salvestunud. Proovi uuesti.'):'Salvestatud.')),el('time','',note.dataset.t));
-   const c=el('button','','✕');c.type='button';c.setAttribute('aria-label','Sulge');c.onclick=()=>t.remove();t.append(c);
-   document.body.append(t);if(!bad)setTimeout(()=>t.remove(),6000);
-  }
+  if(k&&!once)toast(bad,x||(bad?(m?'Ei salvestunud.':'Ei salvestunud. Proovi uuesti.'):'Salvestatud.'),note.dataset.t);
  }
 
  /* v20.87: what is inside a closed <details> still has a box in the browser, but the person has not seen it */
@@ -85,13 +95,14 @@
   if(!d||Date.now()-d.t>6048e5)put(L,k,null);
   else if(d.s&&note&&!bad&&!back)put(L,k,null); // it was saved
   else if(d.s){d.s=0;if(bad)delete d.q;else d.q=1;put(L,k,d);}} // not saved: fill the form again; not sure: ask
- const seen=new Set();
+ const seen=new Set();let again=null;
  main.querySelectorAll('form').forEach(f=>{
   if(!ok(f))return;const k=key(f);if(seen.has(k))return;seen.add(k);const d=get(L,k);if(!d||!Array.isArray(d.v)||!d.v.length)return;
   const same=d.b===base(f)&&!d.q,b=el('div','dr65'),y=el('button','',same?'Alusta otsast':'Jätka'),n=el('button','x65','Kustuta');y.type=n.type='button';
   b.append(el('span','',(same?'Pooleli jäänud täidetud. ':'Siin on pooleli jäänud muudatus. ')+when(d.t)),y);
   const drop=()=>{put(L,k,null);b.remove();};
-  if(same){fill(f,d);y.onclick=()=>{drop();f.reset();fields(f).forEach(x=>x.dispatchEvent(new Event('change',{bubbles:true})));put(L,k,null);soon();};}
+  f.classList.add('dh65');
+  if(same){fill(f,d);again=again||f;y.onclick=()=>{drop();f.reset();fields(f).forEach(x=>x.dispatchEvent(new Event('change',{bubbles:true})));put(L,k,null);soon();};}
   else{y.onclick=()=>{fill(f,d);b.remove();};n.onclick=drop;b.append(n);}
   f.prepend(b);for(let p=f.parentElement;p&&p!==main;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
  });
@@ -118,5 +129,5 @@
  addEventListener('pagehide',spot);
  const ret=back||get(S,P+'go');put(S,P+'go',null);const st=ret?get(S,Y+here):null;
  const place=()=>{if(!st||(note&&!back))return;const a=all();st.d.forEach(i=>{if(a[i]&&!a[i].open)a[i].open=true;});requestAnimationFrame(()=>scrollTo(0,st.y));};
- cards();place();follow();addEventListener('load',()=>{cards();place();soon();},{once:true});
+ cards();place();follow();if(bad&&again&&!location.hash)requestAnimationFrame(()=>again.scrollIntoView({block:'center'})); // v21.0.24: the form that was not savedaddEventListener('load',()=>{cards();place();soon();},{once:true});
 })();
