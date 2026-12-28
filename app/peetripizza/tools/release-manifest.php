@@ -1015,7 +1015,7 @@ return [
     'assets/os-telefon-v206500.js' => '7ef6b490c0c7a39f9ab44e4f862bbec56359763b351d04fefa812cdf87f8e197',
     'assets/os-tellimus-v205300.css' => '411b653224918376ddf94a5287f45de0faccb8c8499418dc64261337a9f94d96',
     'assets/os-tellimus-v205300.js' => 'e862a383ffd591018d5116a7529e4a73a31dd9e4c70c162ca6eb831180a36fed',
-    'assets/os-tellitud-v209500.css' => '7a82a7da665ccb8ec4a2c163093f1826a80a9b4bf45e9c85040d4971dd350a13',
+    'assets/os-tellitud-v209500.css' => 'f756b1545ec3525aeb0dfb52f812cc3b70ce431cc67427ae0c6f3faaf59f1b5d',
     'assets/os-tidy-v19740.css' => '1794582f7c6c3e41ed622e29d2db4378ebde078fbbc219b8500efa5de7abe5b0',
     'assets/os-tohusus-v19240.css' => '6c5a40f34243f15dc985c673f557b188517d0f6b4d088a451ef84868e53c4fe1',
     'assets/os-tohusus-v19360.css' => '0d9103c05d5741262e706f180b34244ee37c67fe29d7472e161b6c866a7d004c',
