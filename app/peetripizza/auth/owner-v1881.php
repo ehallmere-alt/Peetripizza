@@ -277,7 +277,7 @@ function pp1881_csv(array $pts,callable $nameOf,string $mFrom,string $mTo): stri
     foreach($payKeys as $pk){$v=$G['pay'][$pk]??0;$row[]=$v?$num($v):'';}
     $row[]=$G['xn']?:'';$row[]=$G['xm']?$num($G['xm']):'';$rows[]=$row;
     $rows[]=[];
-    $rows[]=['Allikas: Robinsoni Restoranid OS (köögi tahvli LIVE andmed peetripizza.ee lehelt), mitte kassa. Tagasilükatud tellimused ei ole käibes. Makseviis loetakse alates versioonist 18.81.'];
+    $rows[]=['Allikas: Robinsoni Restoranid OS (köögi tahvli LIVE andmed '.(function_exists('pp211700_site')?pp211700_site(array_keys($tot)):'peetripizza.ee').' lehelt), mitte kassa. Tagasilükatud tellimused ei ole käibes. Makseviis loetakse alates versioonist 18.81.'];
     $out="\xEF\xBB\xBF"; // UTF-8 BOM so Excel shows õ ä ö ü
     foreach($rows as $r){
         $out.=implode(';',array_map(static function($v):string{$v=(string)$v;

@@ -171,6 +171,7 @@ function pp203400_labels(int $id): string {
 function pp203400_page(array $c): string {
     if(($c['get']['osa']??'')==='tellimus'&&$c['boss'])return pp205300_order_page($c); // v20.53 (208)
     $e='pp203400_e';$g=$c['get'];$ids=array_map('intval',$c['ids']);$osa=is_string($g['osa']??null)&&isset(PP203400_OSA[$g['osa']])?$g['osa']:'menuu';
+    if($osa==='boonus'&&pp211700_only($ids)==='pappa')$osa='menuu'; // v21.0.17: the bonus is only at Peetri Pizza
     $id=is_string($g['id']??null)&&in_array((int)$g['id'],$ids,true)?(int)$g['id']:(in_array(47,$ids,true)?47:(int)($ids[0]??0));
     $extra=($g['lisa']??'1')!=='0';$small=($g['suurus']??'')==='vaike';$now=$c['now']->getTimestamp();
     $q=static fn(array $x):string=>'?'.$e(http_build_query(array_filter(['v'=>'trykised']+$x+['osa'=>$osa,'id'=>$id],static fn($v)=>$v!==''))).'#valik64'; // v20.64: the page opens at the chosen sheet

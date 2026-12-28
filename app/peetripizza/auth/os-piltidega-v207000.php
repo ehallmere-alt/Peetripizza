@@ -38,7 +38,7 @@ function pp207000_ico(string $page,string $sub=''): string {
 /** Small round photo of a product, one of $brands (none given = Peetri first, then Pappa). No photo: a plain pizza. */
 function pp207000_pic(string $name,array $brands=[]): string {
     static $m=[];$k=$name.'|'.implode(',',$brands);if(isset($m[$k]))return $m[$k];$s='';
-    foreach($brands?:['peetri','pappa'] as $b)if($s==='')$s=pp203000_photo($name,[$b]);
+    foreach($brands?:pp211700_photo() as $b)if($s==='')$s=pp203000_photo($name,[$b]);
     return $m[$k]='<i class="ph70">'.($s!==''?'<img src="'.htmlspecialchars(pp204100_small($s),ENT_QUOTES).'" alt="" width="40" height="40" loading="lazy" decoding="async">':pp202800_sub_ico('tooted')).'</i>';
 }
 /** A drawing of what the screen shows, 16:9. Colours of the class, nothing real in it. */
