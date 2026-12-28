@@ -48,7 +48,7 @@ req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'}
 def page(q):
     c,h,_=req(o,'os/'+q);return c,h
 bal=lambda h:all(h.count('<'+t)-h.count('</'+t+'>')==0 for t in('section','details','ul','div'))
-c,h=page('?v=tainas');L=h[h.find('ls95'):h.find('</ul>',h.find('ls95'))]
+c,h=page('?v=tainas');L=h[h.find('ls95'):h.rfind('</ul>',0,h.find('</section>',h.find('ls95')))]
 check('Tainas: only tubs = the number once',c==200 and not bad(h) and bal(h) and L.count('15 vanni')==1,L[:400])
 check('Tainas: other dough still named','<b>4 vanni</b>' in L and 'gluteenivaba' in L,L[:900])
 req(o,'os/',{'csrf':csrf(h),'action':'fr-seed'})

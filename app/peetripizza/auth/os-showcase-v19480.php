@@ -76,8 +76,8 @@ function pp19480_numbers(array $ids): array {
     $tz=new DateTimeZone('Europe/Tallinn');$to=(new DateTimeImmutable('now',$tz))->format('Y-m-d');
     $from=(new DateTimeImmutable('now',$tz))->modify('-29 days')->format('Y-m-d');
     $T=['n'=>0,'p'=>0,'m'=>0,'mn'=>0];
-    foreach($ids as $id){$j=pp1847_json(pp1847_dir().'/analytics-days-'.(int)$id.'.json');
-        foreach((array)($j['days']??[]) as $d=>$x){if(!is_array($x)||!is_string($d)||$d<$from||$d>$to)continue;
+    foreach($ids as $id){
+        foreach(pp1847_days((int)$id) as $d=>$x){if(!is_array($x)||!is_string($d)||$d<$from||$d>$to)continue;
             foreach($T as $k=>$_)$T[$k]+=(int)($x[$k]??0);}}
     return $T;
 }

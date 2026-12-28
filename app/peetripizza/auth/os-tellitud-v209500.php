@@ -7,6 +7,7 @@ declare(strict_types=1);
  * compared the same two things, «Ei tellinud» named pizzerias whose order we simply had not seen.
  * Now: only real orders (pp201200_history: what the Peetri site answered, or our own order the site accepted). The usual amount is
  * the mean of real orders on the same weekday and only when there are two of them. Not seen = «pole näha», never «ei tellinud».
+ * v21.0.21: rows stand under «Tuleb homme», «Tuleb täna» and «Varem», with the tubs of all together; the day is said once there.
  * Never advise an amount from the pizzas we see. Read only: nothing is sent, ordered or stored here.
  */
 const PP209500_DAYS=35;
@@ -40,6 +41,7 @@ function pp209500_usual(array $orders,int $wd,string $today): string {
 function pp209500_comes(string $day,DateTimeImmutable $now): string {
     return $day===$now->format('Y-m-d')?'tuleb homme':($day===$now->modify('-1 day')->format('Y-m-d')?'tuleb täna':'');
 }
+function pp209500_cap(string $s): string {return mb_strtoupper(mb_substr($s,0,1)).mb_substr($s,1);}
 /** $c: ids, nameOf, brandChip, now, csrf */
 function pp209500_html(array $c): string {
     $e='pp209500_e';$now=$c['now'];$today=$now->format('Y-m-d');$ids=array_map('intval',$c['ids']);if(!$ids)return '';
@@ -53,14 +55,15 @@ function pp209500_html(array $c): string {
         .($open?'<span class="wt95">Täna kuni 15:05'.($done?' · tellinud '.$done:'').'</span>':'').'</header>'
         .'<p class="key95"><b>1 vann</b> = '.PP19963_BALLS.' taignapalli</p>';
     if($R){
-        $h.='<div class="hd95'.($any?'':' no95').'" aria-hidden="true"><span>Pitseeria</span><span>Viimane tellimus</span><span>Enne seda</span>'.($any?'<span>Tavaliselt '.PP209500_ON[$wd].'</span>':'').'</div><ul class="ls95'.($any?'':' no95').'">';
-        foreach($R as $id=>$o){$d=(string)array_key_first($o);$x=$o[$d];$p=pp209500_parts($x);$b=$x['v']*PP19963_BALLS+$x['f']*PP19963_FROZEN;$cm=pp209500_comes($d,$now);
+        $h.='<div class="hd95'.($any?'':' no95').'" aria-hidden="true"><span>Pitseeria</span><span>Viimane tellimus</span><span>Enne seda</span>'.($any?'<span>Tavaliselt '.PP209500_ON[$wd].'</span>':'').'</div>';$G=[];
+        foreach($R as $id=>$o){$d=(string)array_key_first($o);$x=$o[$d];$p=pp209500_parts($x);$cm=pp209500_comes($d,$now);$G[$cm]??=['h'=>'','n'=>0,'v'=>0,'d'=>$d];$G[$cm]['n']++;$G[$cm]['v']+=$x['v'];$b=$x['v']*PP19963_BALLS+$x['f']*PP19963_FROZEN;
             $was=[];foreach(array_slice($o,1,3,true) as $k=>$y)$was[]='<span class="nw11">'.$day((string)$k).' <b>'.$e(pp209500_parts($y)[0]).'</b></span>';
-            $h.='<li><a href="?v=koht&amp;id='.$id.'"><span class="n95">'.($c['brandChip'])($id).'<b>'.$e(($c['nameOf'])($id)).'</b></span>'
-                .'<span class="q95"><b>'.$e($p[0]).'</b>'.($cm!==''?'<em>'.$cm.'</em>':'').'<small>'.($d===$today?'täna':$day($d)).($x['t']!==''?' '.$e($x['t']):'').($b>0?' · '.$b.' palli':'').(count($p)>1?' · '.$e(implode(' · ',array_slice($p,1))):'').'</small></span>'
+            $sm=array_merge([trim(($cm===''?$day($d):'').' '.$e($x['t']))],$b>0?[$b.' palli']:[],array_map($e,array_slice($p,1)));
+            $G[$cm]['h'].='<li><a href="?v=koht&amp;id='.$id.'"><span class="n95">'.($c['brandChip'])($id).'<b>'.$e(($c['nameOf'])($id)).'</b></span>'
+                .'<span class="q95"><b>'.$e($p[0]).'</b><small>'.implode(' · ',array_map(static fn($q)=>'<span class="nw11">'.$q.'</span>',array_filter($sm))).'</small></span>'
                 .'<span class="w95">'.($was?'<i class="l95">Enne </i>'.implode(' ',$was):'').'</span>'
                 .($any?'<span class="u95">'.($use[$id]!==''?'<i class="l95">Tavaliselt '.PP209500_ON[$wd].' </i><b>'.$e($use[$id]).'</b>':'').'</span>':'').'</a></li>';}
-        $h.='</ul>';
+        foreach($G as $k=>$g)$h.='<h3 class="g213">'.($k===''?'Varem tellitud':$e(pp209500_cap($k))).' <span>'.$g['n'].'</span>'.($k===''?'':'<small>tellitud '.$day($g['d']).($g['n']>1&&$g['v']>0?' · kokku <b>'.pp19180_vanni($g['v']).'</b>':'').'</small>').'</h3><ul class="ls95'.($any?'':' no95').'">'.$g['h'].'</ul>';
     }else $h.='<p class="empty">Ühtegi taignatellimust pole veel näha.</p>'.(pp20600_never('dough',$ids)?pp20600_stub('tainas'):'');
     $h.=pp201800_dough_html($ids,$now,(string)$c['csrf']);
     if($quiet||$hidden){$names=static fn(array $l):string=>$e(implode(', ',array_map($c['nameOf'],$l)));

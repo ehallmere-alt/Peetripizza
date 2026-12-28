@@ -184,6 +184,15 @@ function pp1847_json(string $file): ?array {
     $j=json_decode((string)@file_get_contents($file),true);
     return is_array($j)?$j:null;
 }
+/** The daily totals of one pizzeria, [day => totals]. v21.0.21: a page asked for the same file two to four times (header, list,
+ * page) and kept every copy, so with many pizzerias it was slow and heavy. Read once per page; read again only when the file
+ * itself has changed (it is replaced as a whole: another inode). */
+function pp1847_days(int $id): array {
+    static $c=[];$f=pp1847_dir().'/analytics-days-'.$id.'.json';
+    clearstatcache(true,$f);$s=@stat($f);if(!$s)return [];$k=$s['ino'].':'.$s['mtime'].':'.$s['size'];
+    if(($c[$id][0]??'')!==$k){$d=pp1847_json($f)['days']??[];$c[$id]=[$k,is_array($d)?$d:[]];}
+    return $c[$id][1];
+}
 /** Everything the owner page shows for one pizzeria, from files the kitchen tablets already write. No customer data. */
 function pp1847_point(int $id): array {
     $d=pp1847_dir();$now=time();
@@ -196,12 +205,12 @@ function pp1847_point(int $id): array {
     $station=is_array($pq['station']??null)&&isset($pq['station']['seen'])?$now-(int)$pq['station']['seen']:null;
     $waiting=0;foreach((array)($pq['jobs']??[]) as $j)if(is_array($j)&&($j['state']??'')==='queued')$waiting++;
     $wait=pp1847_json($d.'/wait-'.$id.'.json');
-    $days=(pp1847_json($d.'/analytics-days-'.$id.'.json')['days']??[]);
+    $days=pp1847_days($id);
     $today=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');
     $t=is_array($days[$today]??null)?$days[$today]:[];
     return ['devices_online'=>$online,'devices'=>$total,'last_seen'=>$lastSeen,'live_at'=>$liveAt,'versions'=>array_keys($versions),
         'station_ago'=>$station,'print_waiting'=>$waiting,'wait'=>is_array($wait)?(int)($wait['minutes']??0):null,
-        'today_orders'=>(int)($t['n']??0),'today_cents'=>(int)($t['m']??0),'days'=>is_array($days)?$days:[]];
+        'today_orders'=>(int)($t['n']??0),'today_cents'=>(int)($t['m']??0),'days'=>$days];
 }
 /** Week report from the daily totals kept by kitchen-analytics.php (Tallinn days). */
 function pp1847_week(array $days,int $offsetDays=0): array {

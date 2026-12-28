@@ -63,8 +63,8 @@ check('(5) the reminder is inside, the note does not repeat it','Tainapäeval k�
 a,b=php(P,'2026-12-31').split('@@');check('(5) too late for a reminder: the note stays','Tainapäeval küsi' in b and 'class="ph21"' not in b,b)
 check('(5) no holiday near: nothing',php(P,'2026-10-05')=='@@')
 # (6)
-c,h=page('?v=tainas');Q=cut(h,'class="ls95','</ul>')
-check('(6) when they ordered stands in the row (v20.95: one list)',c==200 and not bad(h) and len(re.findall(r'<small>[EKRTNLP] \d+\.\d+ 13:20 · ',Q))==2,txt(Q))
+c,h=page('?v=tainas');Q=cut(h,'id="tainas81"','</section>')
+check('(6) when they ordered: the hour in the row, the day in the row or in the heading (v21.0.21)',c==200 and not bad(h) and len(re.findall(r'<small><span class="nw11">(?:[EKRTNLP] \d+\.\d+ )?13:20</span> · ',Q))==2 and re.search(r'[EKRTNLP] \d+\.\d+',txt(Q)),txt(Q))
 # (7) owner 25.12 «Это меню практически не видно»
 c,h=page('?v=kohad');N=cut(h,'<nav class="sub67"','</nav>');S=cut(h,'class="kt28"','</ul>')
 check('(7) three sub-tabs (v20.96: no Koduleht), each with an icon, one open',c==200 and not bad(h) and bal(h) and N.count('<svg')==3 and N.count('aria-current')==1 and all('<span>%s</span>'%x in N for x in('Pitseeriad','Tainas','Frantsiis')),N)
