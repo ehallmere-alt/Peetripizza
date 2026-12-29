@@ -37,7 +37,7 @@ function pp19860_targets(array $post,array $scope): array {
 }
 
 /**
- * POST action=r86 (owner only). what = close30 | close60 | closeday | open | otsas | tagasi.
+ * POST action=r86 (owner only). what = close30 | close60 | closeday | open | wait (m) | otsas | tagasi.
  * Returns the redirect query ('ok86=…&n=…').
  */
 function pp19860_post(array $post,array $scope): string {
@@ -52,6 +52,15 @@ function pp19860_post(array $post,array $scope): string {
         }
         pp19860_now($done);
         return 'ok86='.($w==='open'?'open':'close').'&n='.count($done).'&s='.$skip;
+    }
+    if($w==='wait'){ // v21.0.33
+        $m=is_string($post['m']??null)?(int)$post['m']:0;
+        foreach($ids as $id){
+            if(empty(pp1843_switches($id)['wait'])||!pp1970_wait($id,$m)){$skip++;continue;}
+            pp19860_check_add($id,'wait',$m);pp19100_log($id,'wait',(string)$m);$done[]=$id;
+        }
+        pp19860_now($done);
+        return 'ok86=wait&n='.count($done).'&s='.$skip;
     }
     if($w==='otsas'||$w==='tagasi'){
         $type=(string)($post['type']??'');$pid=(int)($post['pid']??0);

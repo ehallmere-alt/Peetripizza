@@ -37,13 +37,13 @@ o=login('omanik-test-123');c,h,_=req(o,'os/?v=kohad');T=csrf(h)
 
 # 1. the menu
 check('the page is whole',c==200 and not bad(h) and bal(h),h[:300])
-N=nav(h);check('top menu: five for everybody + four only for the computer',re.findall(r'<span>([^<]+)</span>',N)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad','Tainas','Frantsiis','Kaebused','Kalender'] and N.count(' x96')==4 and N.count(' w96')==2,N)
-check('every tab has an icon',N.count('<svg')==9,N)
-check('Pitseeriad: one lit tab, sub-tabs without Koduleht',lit(h)==[('kohad','')] and re.findall(r'<span>([^<]+)</span></a>',h.split('<nav class="sub67"')[1].split('</nav>')[0])==['Pitseeriad','Tainas','Frantsiis'],lit(h))
-for v,w in(('tainas',[('kohad',' up96'),('tainas',' x96')]),('arved',[('kohad',' up96'),('frantsiis',' x96')]),('brand',[('kohad',' up96'),('frantsiis',' x96')]),('kaebused',[('punktid',' up96 upw96'),('kaebused',' x96 w96')]),('kalender',[('punktid',' up96 upw96'),('kalender',' x96 w96')]),('punktid',[('punktid','')]),('tervis',[('kohad','')])):
+N=nav(h);check('top menu: five for everybody + four only for the computer',re.findall(r'<span>([^<]+)</span>',N)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad','Koduleht','Tainas','Frantsiis','Kaebused','Kalender'] and N.count(' x96')==5 and N.count(' w96')==2,N)
+check('every tab has an icon',N.count('<svg')==10,N)
+check('Pitseeriad: one lit tab, sub-tabs with Koduleht (v21.0.33)',lit(h)==[('kohad','')] and re.findall(r'<span>([^<]+)</span></a>',h.split('<nav class="sub67"')[1].split('</nav>')[0])==['Pitseeriad','Koduleht','Tainas','Frantsiis'],lit(h))
+for v,w in(('tainas',[('kohad',' up96'),('tainas',' x96')]),('arved',[('kohad',' up96'),('frantsiis',' x96')]),('brand',[('kohad',' up96'),('frantsiis',' x96')]),('kaebused',[('punktid',' up96 upw96'),('kaebused',' x96 w96')]),('kalender',[('punktid',' up96 upw96 upw213'),('kalender',' x96 w96 w213')]),('punktid',[('punktid','')]),('tervis',[('kohad','')])):
     c,x,_=req(o,'os/?v='+v);check('%s lights the right tab on both screens'%v,c==200 and not bad(x) and lit(x)==w,lit(x))
-c,x,_=req(o,'os/?v=koduleht');check('the old address opens Pitseeriad',c==200 and not bad(x) and '<h1>Pitseeriad</h1>' in x and 'href="?v=koduleht"' not in x)
-check('«Kõik lehed» has no Koduleht','v=koduleht"' not in req(o,'os/?v=veel')[1])
+c,x,_=req(o,'os/?v=koduleht');check('v21.0.33: Koduleht is a page of its own again',c==200 and not bad(x) and bal(x) and '<h1>Koduleht</h1>' in x and lit(x)==[('kohad',' up96'),('koduleht',' x96')],lit(x))
+check('«Kõik lehed» has Koduleht','v=koduleht"' in req(o,'os/?v=veel')[1])
 
 # 2. the row
 site();c,h,_=req(o,'os/?v=kohad');check('row: how many products are otsas, nothing when all is on sale','1 otsas' in summ(h,47) and 'otsas' not in summ(h,65),(summ(h,47),summ(h,65)))
@@ -52,13 +52,13 @@ req(o,'os/',{'csrf':T,'action':'switch','id':'65','what':'ossend','on':'1','back
 check('«OS: parool puudub» is seen without opening the row','OS: parool puudub' in summ(h,65) and 'OS: parool' not in summ(h,47),summ(h,65))
 
 # 3. many at once
-M=h[h.find('id="mitu96"'):];M=M[:M.find('</section>')]
-check('two closed folds under the list','<details class="mt96 mk86" id="kinni86">' in M and '<details class="mt96 ot86" id="otsas86">' in M and h.find('class="k93grid')<h.find('id="mitu96"') and 'name="sure" value="1" required' in M,M[:300])
-c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'otsas','item':'','grp':'all'});L=hd.get('Location') or '';check('an action comes back to this page','./?v=kohad&ok86=noitem#mitu96' in L,L)
-c,h,_=req(o,'os/'+L[2:].split('#')[0]);check('its fold is open, the message is on top','id="otsas86" open>' in h and 'id="kinni86">' in h and 'Vali toode.' in h and h.find('msg86')<h.find('k93sum'))
-c,h,_=req(o,'os/?v=kohad&ok86=close&n=2&s=1');check('KINNI: the other fold, how many were left out','id="kinni86" open>' in h and 'Kinni: 2 pitseeriat. 1 jäi vahele' in h)
+c,h,_=req(o,'os/?v=koduleht');M=h[h.find('id="mitu96"'):];M=M[:M.find('</section>')]
+check('closed folds on the page Koduleht','<details class="mt96 mk86" id="kinni86">' in M and '<details class="mt96 ot86" id="otsas86">' in M and 'class="k93grid' not in h and 'name="sure" value="1" required' in M,M[:300])
+c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'otsas','item':'','grp':'all'});L=hd.get('Location') or '';check('an action comes back to this page','./?v=koduleht&ok86=noitem#mitu96' in L,L)
+c,h,_=req(o,'os/'+L[2:].split('#')[0]);check('its fold is open, the message is on top','id="otsas86" open>' in h and 'id="kinni86">' in h and 'Vali toode.' in h and h.find('msg86')<h.find('mitu96'))
+c,h,_=req(o,'os/?v=koduleht&ok86=close&n=2&s=1');check('KINNI: the other fold, how many were left out','id="kinni86" open>' in h and 'Kinni: 2 pitseeriat. 1 jäi vahele' in h)
 check('v20.99.8: partly sent is not a failure',' class="msg86 ok"' in h)
-c,h,_=req(o,'os/?v=kohad&ok86[]=x');check('a strange address does no harm',c==200 and not bad(h) and 'msg86' not in h)
+c,h,_=req(o,'os/?v=koduleht&ok86[]=x');check('a strange address does no harm',c==200 and not bad(h) and 'msg86' not in h)
 
 # owner 27.12 «Окошко 3 kaebust … уберем»
 c,_,_=req(o,'os/',{'csrf':T,'action':'kb-demo-add'});c,h,_=req(o,'os/?v=punktid');check('Täna: no box about complaints, the bell still counts them',c==200 and not bad(h) and 'kb47tana' not in h and 'vastust' not in h.split('<main')[1] and '3 ootab vastust' in h.split('<main')[0],re.findall('.{60}vastust',h))

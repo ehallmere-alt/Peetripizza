@@ -61,7 +61,7 @@ def pt(i,n,t,closed=False,wait=30,hours=allday):return {'id':i,'name':n,'region'
 put('pappa-points',json.dumps([pt(2,'Mere pst','Tallinn'),pt(3,'Riia 7','Tartu'),pt(4,'Riia 71','Tartu',True,15),pt(47,'Randvere <b>','Randvere',False,20,[{'days':[1,2,3,4,5,6,7],'mode':'closed'}])]))
 
 o={};c,h=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
-c,h=req(o,'os/?v=koduleht')
+c,h=req(o,'os/?v=kohad')
 check('Juhtimine: 200, no menu tabs (v20.30: Menüü → Hinnad), only the public Pappa list is asked',c==200 and not bad(h) and 'class="tabs88"' not in h and {x.split()[1] for x in hits()}=={'/pappa/api/pizzeria-list'} and len(hits())<=3,hits())
 # v19.91: Pappa points are ordinary pizzerias of OS with our numbers (900000 + the site's), not a separate list
 row=lambda i:(re.search(r'<details class="k93 k70 [^"]*" id="k%d".*?</summary>'%i,h,re.S) or [''])[0]

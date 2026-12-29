@@ -87,7 +87,7 @@ P=lambda:site()['pz']['65']
 wait=lambda m:req(o,'os/',{'csrf':T,'action':'r70','id':'65','what':'wait','m':str(m),'back':'kohad'})
 otsas=lambda it,w='otsas':req(o,'os/',{'csrf':T,'action':'r86','what':w,'item':it,'grp':'valitud','ids[]':['65']})
 kinni=lambda:req(o,'os/',{'csrf':T,'action':'r70','id':'65','what':'close30','back':'kohad'})
-page=lambda:row(req(o,'os/?v=koduleht')[1],65)
+page=lambda:row(req(o,'os/?v=kohad')[1],65)
 
 # --- expired login, password saved: everything goes out at once
 password(True);allow();expire();wait(40)

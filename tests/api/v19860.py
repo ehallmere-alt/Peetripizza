@@ -62,9 +62,9 @@ c,_,hd=req(o,'os/',{'csrf':T,'action':'r75','id':'47','password':'right-pass'})
 check('Kolde: password for «OS loeb ise» saved',c==303 and 'r75set' in (hd.get('Location') or ''),hd.get('Location'))
 
 # 1. the page
-c,h,_=req(o,'os/?v=koduleht')
+c,h,_=req(o,'os/?v=kohad');h+=req(o,'os/?v=koduleht')[1] # v21.0.33: rows in Pitseeriad, many at once in Koduleht
 check('Koduleht: 200, no PHP warnings',c==200 and not bad(h),h[:400])
-check('v20.96: the old address opens Pitseeriad, no second tab','href="?v=koduleht"' not in h and '<h1>Pitseeriad</h1>' in h and 'g67-kohad' in h and 'id="mitu96"' in h)
+check('v21.0.33: rows in Pitseeriad, the form for many only in Koduleht','<h1>Pitseeriad</h1>' in h and '<h1>Koduleht</h1>' in h and 'g67-kohad' in h and h.count('id="mitu96"')==1)
 check('Koduleht: one row per pizzeria, none is KINNI',all('id="k%d"'%i in row(h,i) and 'kinni70' not in row(h,i) for i in (65,47,61)),[row(h,i)[:200] for i in (65,47,61)])
 check('who sends: Kose/Kolde «OS saadab ise», Pappa «parool puudub»','os96">OS saadab ise' in row(h,65) and 'os96">OS saadab ise' in row(h,47) and 'OS: parool puudub' in row(h,61),[row(h,i)[-300:] for i in (65,47,61)])
 check('v20.30: the menu of the site moved to Menüü → Hinnad','class="tabs88"' not in h and 'os-menuu-v19880.css' in h)
@@ -80,7 +80,7 @@ j=open(PD+'/official-dryrun-65.jsonl').read() if os.path.exists(PD+'/official-dr
 check('… in the site journal, no login in it','schedule-close' in j and 'tok-65' not in j,j[-300:])
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r70','id':'65','what':'wait','m':'30','back':'kohad'})
 check('Kose Ooteaeg 30: on the site right away',site()['pz']['65']['wait_time_minutes']==30,site()['pz']['65'])
-c,h,_=req(o,'os/?v=koduleht')
+c,h,_=req(o,'os/?v=kohad');h+=req(o,'os/?v=koduleht')[1] # v21.0.33: rows in Pitseeriad, many at once in Koduleht
 r=row(h,65)
 check('row: Kodulehel kinni kuni …, 30 min, ✓ Kinni, ✓ Ooteaeg 30 min',re.search(r'Kodulehel kinni kuni \d\d:\d\d',r) and '30 min' in r and 'b86 ok86' in r and 'Kinni' in r and 'Ooteaeg 30 min' in r,r)
 c,h,_=req(o,'os/?v=kohad&open=65')
@@ -95,7 +95,8 @@ s=site()
 check('… Kolde closed with a new login from the saved password',s['pz']['47']['is_temporarily_closed'] is True and '47' in s.get('logins',[]),s.get('logins'))
 check('… Pappa (no login anywhere) is not touched',s['pz']['61']['is_temporarily_closed'] is False)
 c,h,_=req(o,'os/'+L.replace('./','').split('#')[0])
-check('… Pappa shows ✗ «Kodulehe sisselogimine puudub»','Kodulehe sisselogimine puudub' in row(h,61),row(h,61))
+SN=h.split('sent213',1)[1].split('</section>')[0] if 'sent213' in h else ''
+check('… Pappa shows ✗ «Kodulehe sisselogimine puudub» on the page Koduleht (v21.0.33)','<small>Kodulehe sisselogimine puudub</small>' in SN and SN.count('<li>')>=2,SN)
 check('… message on top','Kinni: 3 pitseeriat.' in h)
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'open','grp':'valitud','ids[]':['65'],'sure':'1'})
 check('Ava only Kose (Valitud)',site()['pz']['65']['is_temporarily_closed'] is False and site()['pz']['47']['is_temporarily_closed'] is True,(hd.get('Location'),site()['pz']))
@@ -114,12 +115,12 @@ s=site()
 check('Jalapeño otsas: Kose + Kolde, Pappa skipped (Otsas switch off)','ok86=otsas&n=2&s=1' in L and s['pz']['65']['missingToppingIds']==[3] and s['pz']['47']['missingToppingIds']==[3] and s['pz']['61']['missingToppingIds']==[],(L,s['pz']))
 ours=json.load(open(PD+'/site-otsas-65.json'))
 check('… remembered as ours (the kitchen can switch it back too)',ours.get('toppings')==[3],ours)
-c,h,_=req(o,'os/?v=koduleht')
+c,h,_=req(o,'os/?v=kohad');h+=req(o,'os/?v=koduleht')[1] # v21.0.33: rows in Pitseeriad, many at once in Koduleht
 check('… «Meie pandud otsa» with a Saadaval button, ✓ Otsas: Jalapeño','Meie pandud otsa' in h and 'value="t:3"><span>Jalapeño</span><button' in h and 'Otsas: Jalapeño' in row(h,65) and 'ok86' in row(h,65),row(h,65))
 setsite(lambda s:s['pz']['65'].update({'missingSimpleProductIds':[11]})) # Kose never sells Coca-Cola (set in the Peetri panel)
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'tagasi','item':'p:11','grp':'valitud','ids[]':['65']})
 check('Coca-Cola «saadaval»: refused, we never switched it off',site()['pz']['65']['missingSimpleProductIds']==[11])
-c,h,_=req(o,'os/?v=koduleht')
+c,h,_=req(o,'os/?v=kohad');h+=req(o,'os/?v=koduleht')[1] # v21.0.33: rows in Pitseeriad, many at once in Koduleht
 check('… ✗ «Seda ei pannud otsa meie»','Seda ei pannud otsa meie' in row(h,65),row(h,65))
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'tagasi','item':'t:3','grp':'valitud','ids[]':['65']})
 check('Jalapeño back at Kose only',site()['pz']['65']['missingToppingIds']==[] and site()['pz']['47']['missingToppingIds']==[3])
@@ -127,10 +128,10 @@ check('Jalapeño back at Kose only',site()['pz']['65']['missingToppingIds']==[] 
 # 5. ✗ when the public list never shows it
 mode('list86-stale');setsite(lambda s:s.update({'public':json.loads(json.dumps(s['pz']))}))
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r70','id':'65','what':'wait','m':'40','back':'kohad'})
-c,h,_=req(o,'os/?v=koduleht')
+c,h,_=req(o,'os/?v=kohad');h+=req(o,'os/?v=koduleht')[1] # v21.0.33: rows in Pitseeriad, many at once in Koduleht
 check('Ooteaeg 40 sent, public list not yet: «…»',site()['pz']['65']['wait_time_minutes']==40 and 'Ooteaeg 40 min' in row(h,65) and 'w86' in row(h,65),row(h,65))
 rm=remote(65);rm['chk']['wait']['at']-=400;rm['done']['wait']-=400;json.dump(rm,open(PD+'/os-remote-65.json','w'))
-c,h,_=req(o,'os/?v=koduleht')
+c,h,_=req(o,'os/?v=kohad');h+=req(o,'os/?v=koduleht')[1] # v21.0.33: rows in Pitseeriad, many at once in Koduleht
 check('… 5 min later still not seen: ✗ «Kodulehel ei paista»','Kodulehel ei paista' in row(h,65),row(h,65))
 mode('ok')
 
@@ -139,7 +140,7 @@ sw(47,'ossend',False)
 before=len(site()['puts'])
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r70','id':'47','what':'open','back':'kohad'})
 check('Kolde «OS saadab ise» off: Ava waits for the tablet, nothing sent',len(site()['puts'])==before and site()['pz']['47']['is_temporarily_closed'] is True and remote(47).get('open'),remote(47))
-c,h,_=req(o,'os/?v=koduleht')
+c,h,_=req(o,'os/?v=kohad');h+=req(o,'os/?v=koduleht')[1] # v21.0.33: rows in Pitseeriad, many at once in Koduleht
 check('… row says the tablet is off','Tahvel väljas' in row(h,47),row(h,47))
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r86','what':'otsas','item':'p:12','grp':'valitud','ids[]':['47']})
 check('… Otsas from OS skipped for Kolde','n=0&s=1' in (hd.get('Location') or ''),hd.get('Location'))

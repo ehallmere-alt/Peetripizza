@@ -68,7 +68,7 @@ check('header counts the same','data-st="1/3 online"' in h and 'bad58' in h,re.f
 c,k=page('?v=kohad');R=lambda i:(re.search(r'id="k%d"[^>]*>\s*<summary>(.*?)</summary>'%i,k,re.S) or [0,''])[1]
 check('Pitseeriad agrees with Täna',c==200 and not bad(k) and 'lahti70' in R(47) and 'kinni70' in R(65) and 'q29' in R(66) and 'lahti70' not in R(66) and '<b>1 / 3</b><span>online' in k,(R(66)[-200:],re.findall(r'<ul class="kt28">.*?</ul>',k)))
 c,k=page('?v=koht&id=66');check('one pizzeria: the same words',c==200 and not bad(k) and 'state op29 o29-m' in k and '>Töötab' not in k)
-c,k=page('?v=koduleht');check('Koduleht opens',c==200 and not bad(k) and 'class="kinni70">Offline</b><small>Kodulehel kinni' in k)
+c,k=page('?v=kohad');check('Pitseeriad opens',c==200 and not bad(k) and 'class="kinni70">Offline</b><small>Kodulehel kinni' in k)
 # a silent site: nothing is green, asked at most once a minute
 json.dump({'at':now-4000,'rows':{'47':row(False)},'tried':now},open(SITE,'w'))
 c,h=page('?v=punktid');check('old copy of the site: unknown, not green','o29-o"' not in article(h,47) and 'Koduleht ei vasta' in txt(article(h,47)) and 'Offline 3' in txt(h) and json.load(open(SITE))['tried']==now,txt(article(h,47)))
