@@ -5,7 +5,8 @@ declare(strict_types=1);
    The repository is public and the brand belongs to somebody else, so the concept itself is never in the code: the owner loads the one HTML file here,
    it lies in private_data/sait-v213400/ and only the owner's login opens it (?v=sait).
    The file runs in a sandbox: it can not read the OS, its cookies or its forms, and it can not call any server.
-   It is a drawing: nothing in it is connected to peetripizza.ee or to orders. */
+   It takes no orders and changes nothing on peetripizza.ee. Since 21.0.35 OS writes the hours, Ooteaeg and Otsas into it (os-sait30-elus-v213500.php). */
+require_once __DIR__.'/os-sait30-elus-v213500.php';
 const PP213400_MAX=12*1024*1024;
 
 function pp213400_dir(): string {return dirname(__DIR__).'/private_data/sait-v213400';}
@@ -47,6 +48,7 @@ function pp213400_send(): never {
     $back='<style>#os213{position:fixed;z-index:99999;top:0;left:0;min-width:58px;height:36px;padding:0 13px 0 10px;border:0;border-radius:0 0 12px 0;background:#13241b;color:#fff;font:700 15px/1 system-ui,sans-serif;cursor:pointer}#os213:focus-visible{outline:3px solid #ffd200}#cb{padding-left:76px!important}@media print{#os213{display:none}}</style>'
         .'<button id="os213" type="button" aria-label="Tagasi OS-i">‹ OS</button><script>(function(){var b=document.getElementById("os213");if(history.length<2)b.hidden=true;b.addEventListener("click",function(){history.back()})})()</script>';
     $a=stripos($h,'<body');$z=$a===false?false:strpos($h,'>',$a);if($z!==false)$h=substr($h,0,$z+1).$back.substr($h,$z+1);
+    $h=pp213500_live($h,new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'))); // v21.0.35: hours, Ooteaeg and Otsas of OS
     header('Content-Length: '.strlen($h));if(session_status()===PHP_SESSION_ACTIVE)session_write_close();while(ob_get_level()>0)ob_end_clean();
     if(($_SERVER['REQUEST_METHOD']??'')!=='HEAD')echo $h;exit;
 }
@@ -57,6 +59,6 @@ function pp213400_card(string $csrf,DateTimeZone $tz): string {
     $up=static fn(string $t,string $cls):string=>'<div class="up213" data-csrf="'.$c.'"><label class="'.$cls.'"><span>'.$t.'</span><input type="file" accept=".html,text/html"></label><progress max="100" value="0" hidden></progress><p role="status"></p></div>';
     $o='<section class="panel wide sait213" id="sait30"><div class="s213"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6.500 6.500v.1M9.500 6.500v.1M8 14.500h8"/></svg><div><h2>Uus koduleht 3.0</h2><p>Kontseptsioon näitamiseks. Tellimusi see vastu ei võta, päris koduleht ei muutu.</p></div>';
     if(!$at)return $o.$up('Lisa saidi fail','go213b').'</div></section>';
-    return $o.'<a class="go213b" href="?v=sait">Ava sait 3.0</a></div><details class="m213"><summary>Vaheta või eemalda<small>Lisatud '.(new DateTimeImmutable('@'.$at))->setTimezone($tz)->format('j.n.Y H:i').'</small></summary><div>'.$up('Vali uus fail','b213')
+    return $o.'<a class="go213b" href="?v=sait">Ava sait 3.0</a></div>'.pp213500_line(pp213400_file(),new DateTimeImmutable('now',$tz)).'<details class="m213"><summary>Vaheta või eemalda<small>Lisatud '.(new DateTimeImmutable('@'.$at))->setTimezone($tz)->format('j.n.Y H:i').'</small></summary><div>'.$up('Vali uus fail','b213')
         .'<form method="post"><input type="hidden" name="csrf" value="'.$c.'"><input type="hidden" name="action" value="sait-del"><label class="sure86"><input type="checkbox" name="sure" value="1" required> Kinnitan</label><button type="submit" class="b213">Eemalda</button></form></div></details></section>';
 }
