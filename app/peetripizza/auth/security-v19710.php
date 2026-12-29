@@ -217,6 +217,7 @@ function pp19710_data_rows(): array {
         ['Hinded (tähed)','ainult numbrid','','viimased 5000'],
         ['Kodulehe menüü ja hinnad','avalik info','Loetud avalikult kodulehelt. Kliendi andmeid pole.','30 päeva uuendamata'], // v19.88
         ['Pitseeriate telefonid kodulehelt','avalik info','Viimane number, mida koduleht näitas. Kliendi andmeid pole.','kuni number muutub'], // 21.0.18
+        ['Uue kodulehe 3.0 kontseptsioon','ilma kliendita','Üks HTML-fail, avaneb ainult omanikule. Päris kodulehega pole seotud.','kuni kustutad'], // v21.0.34
         ['Pitsade läbimõõdud ja lisandite grammid','ainult numbrid','','kuni kustutad'], // v20.30, v20.32
         ['Lülitite kontrolli märked','ilma kliendita','Lüliti, pitseeria ja kuupäev.','kuni võtad tagasi'], // v20.32
         ['Kampaaniad ja uute pitseeriate nimekirjad','ilma kliendita','Kampaaniad, kuupäevad, reklaami kulu ja avamise sammud.','kuni kustutad'], // v19.95

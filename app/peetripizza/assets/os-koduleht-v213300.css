@@ -1,0 +1,60 @@
+/* Peetri Pizza v21.0.33 — Robinsoni OS: «Kõik lehed» with words, page «Koduleht» (owner 29.12, the till) */
+
+/* 1 header: words beside the two icons on the computer */
+html body.os93.hd59.org67 .band .h58 .h58-ico>span{display:none}
+html body.os93.hd59.org67 .band .h58 a.all213{display:none!important}
+html body.os93.hd59.org67 .band .h58 a.all213[aria-current]{background:#fff!important;color:#17643f}
+html body.os93.hd59.org67 .band .h58 a.all213[aria-current] svg{stroke:#17643f}
+@media (min-width:721px){
+ html body.os93.hd59.org67 .band .h58 :is(a.all213,a.gear60){display:inline-flex!important;align-items:center;justify-content:center;gap:9px;width:auto;padding:0 15px!important;font-size:15px;font-weight:700;white-space:nowrap}
+ html body.os93.hd59.org67 .band .h58 :is(a.all213,a.gear60)>span{display:inline}
+ html body.os93.hd59.org67 .band .h58 a.all213:not([aria-current]){background:rgba(255,255,255,.17)!important;border-color:rgba(255,255,255,.42)!important}
+ html body.os93.hd59.org67 .band .h58 a.all213:not([aria-current]):hover{background:rgba(255,255,255,.27)!important}
+ html body.os93.hd59.org67 .band .h58 a.gear60[aria-current]{color:#17643f}
+}
+html body.os93.org67 .ft213{display:none}
+@media screen and (max-width:720px){
+ html body.os93.org67 .ft213{display:block;margin:18px 0 0}
+ html body.os93.org67 .ft213 a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:1px solid #cfdcd4;border-radius:14px;background:#fff;color:#17643f;font-size:16px;font-weight:700;text-decoration:none}
+ html body.os93.org67 .ft213 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+}
+html body.os93.org67 .ft213 a:focus-visible,html body.os93.org67 .rest213 a:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+
+/* 2 page «Koduleht» */
+html body.os93.org67 .kl213{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+html body.os93.org67 .kl213>section{margin:0!important}
+html body.os93.org67 .kl213 .mt96>summary{min-height:72px}
+html body.os93.org67 .kl213 .mt96>summary>span:not(.chev81) small{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+html body.os93.org67 .kl213 em{font-style:normal;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+html body.os93.org67 .kl213 .on213{background:#e3f4ea;color:#155f39}
+html body.os93.org67 .kl213 .off213{background:#eceff0;color:#4b5a52}
+html body.os93.org67 .kl213 .new213{background:#fff6e2;color:#7a4b00}
+html body.os93.org67 .rest213 ul{list-style:none;margin:0;padding:0}
+html body.os93.org67 .rest213 li{border-top:1px solid #e4ebe6}
+html body.os93.org67 .rest213 a{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 2px;color:#13241b;text-decoration:none}
+html body.os93.org67 .rest213 a>svg{flex:none;box-sizing:border-box;width:36px;height:36px;padding:7px;border-radius:10px;background:#e8f2ec;fill:none;stroke:#17643f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.org67 .rest213 a>span{flex:1;min-width:0;display:grid;gap:2px}
+html body.os93.org67 .rest213 b{font-size:16px}
+html body.os93.org67 .rest213 small{font-size:13.5px;color:#56655c}
+html body.os93.org67 .rest213 .go213{flex:none;width:9px;height:9px;margin-right:4px;border-top:2px solid #7d8d84;border-right:2px solid #7d8d84;transform:rotate(45deg)}
+html body.os93.org67 .rest213 .no213{margin:6px 0 0;padding:14px 16px;border-radius:12px;background:#f3f6f4;font-size:14.5px;line-height:1.45;color:#33453b}
+html body.os93.org67 .rest213 .no213 b{font-size:inherit}
+html body.os93.org67 .to213{margin:16px 0 0}
+html body.os93.org67 .to213 a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #cfdcd4;border-radius:12px;background:#fff;color:#17643f;font-weight:700;text-decoration:none}
+html body.os93.org67 .sent213{margin:16px 0 0!important}
+html body.os93.org67 .sent213>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body.os93.org67 .sent213>header a{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-weight:700}
+html body.os93.org67 .sent213 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 24px}
+html body.os93.org67 .sent213 li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 0;border-top:1px solid #e4ebe6}
+html body.os93.org67 .sent213 li p{display:flex;align-items:center;gap:8px;margin:0;min-width:150px;font-size:15px}
+html body.os93.org67 .sent213 li small{font-size:13.5px;color:#8f1d13}
+@media (min-width:1020px){html body.os93.org67 .kl213{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+@media (max-width:720px){
+ html body.os93.org67.v-koduleht .seg86{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+ html body.os93.org67.v-koduleht .seg86 label>span{padding:0 4px;justify-content:center;text-align:center}
+ html body.os93.org67 .to213 a{display:flex;justify-content:center}
+}
+
+/* 3 «Kõik lehed»: a name is not cut in the middle of a word on the till */
+@media (min-width:721px) and (max-width:1160px){html body.os93.org67 .koik60 a{overflow-wrap:break-word;font-size:14px;letter-spacing:-.01em;gap:8px}}
+@media print{html body.os93.org67 .ft213{display:none}}

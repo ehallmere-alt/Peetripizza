@@ -8,8 +8,12 @@ html body.os93.org67 .band nav.tabs67 a.x96{display:none!important}
  html body.os93.org67 main .sub67:has(>a[href="?v=tainas"]){display:none!important} /* the same pages are in the top menu */
 }
 @media (min-width:1020px){
- html body.os93.org67 .band nav.tabs67 a.w96{display:inline-flex!important}
- html body.os93.org67 .band nav.tabs67 a.upw96[aria-current]{background:transparent!important;color:#bcd8c7!important}
+ html body.os93.org67 .band nav.tabs67 a.w96:not(.w213){display:inline-flex!important}
+ html body.os93.org67 .band nav.tabs67 a.upw96:not(.upw213)[aria-current]{background:transparent!important;color:#bcd8c7!important}
+}
+@media (min-width:1240px){ /* v21.0.33: Koduleht took the place of Kalender on the till */
+ html body.os93.org67 .band nav.tabs67 a.w213{display:inline-flex!important}
+ html body.os93.org67 .band nav.tabs67 a.upw213[aria-current]{background:transparent!important;color:#bcd8c7!important}
 }
 
 /* 2 a row of Pitseeriad: what is otsas on the site */

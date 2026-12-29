@@ -1,0 +1,29 @@
+/* Peetri Pizza v21.0.34 — Robinsoni OS, Koduleht: the card of the new site 3.0 (owner 29.12) */
+html body.os93.org67 .sait213{margin:0 0 16px!important}
+html body.os93.org67 .sait213 .s213{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+html body.os93.org67 .sait213 .s213>svg{flex:none;box-sizing:border-box;width:52px;height:52px;padding:12px;border-radius:14px;background:#e8f2ec;fill:none;stroke:#17643f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.org67 .sait213 .s213>div:not(.up213){flex:1 1 200px;min-width:0}
+html body.os93.org67 .sait213 h2{margin:0;font-size:20px}
+html body.os93.org67 .sait213 .s213>div>p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:#56655c}
+html body.os93.org67 .sait213 .go213b{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:13px;background:#17643f;color:#fff;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap;overflow:hidden;cursor:pointer}
+html body.os93.org67 .sait213 .go213b:hover{background:#125235}
+html body.os93.org67 .sait213 .b213{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid #cfdcd4;border-radius:12px;background:#fff;color:#17643f;font:inherit;font-size:15px;font-weight:700;overflow:hidden;cursor:pointer}
+html body.os93.org67 .sait213 .go213b span{color:#fff}
+html body.os93.org67 .sait213 input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:100px;cursor:pointer}
+html body.os93.org67 .sait213 :is(a:focus-visible,label:focus-within,button:focus-visible,summary:focus-visible){outline:3px solid #ffd200;outline-offset:2px}
+html body.os93.org67 .sait213 .up213{display:grid;gap:8px;max-width:100%}
+html body.os93.org67 .sait213 .up213 p{margin:0;font-size:14px;color:#56655c}
+html body.os93.org67 .sait213 .up213 p:empty{display:none}
+html body.os93.org67 .sait213 .up213 p.bad{color:#a3241b;font-weight:600;max-width:320px}
+html body.os93.org67 .sait213 progress{width:100%;height:8px;accent-color:#17643f}
+html body.os93.org67 .sait213 progress[hidden]{display:none}
+html body.os93.org67 .sait213 .m213{margin:14px 0 0;border-top:1px solid #e4ebe6}
+html body.os93.org67 .sait213 .m213>summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;min-height:48px;color:#17643f;font-size:15px;font-weight:700;cursor:pointer;list-style:none}
+html body.os93.org67 .sait213 .m213>summary::-webkit-details-marker{display:none}
+html body.os93.org67 .sait213 .m213 small{font-size:13.5px;font-weight:500;color:#56655c}
+html body.os93.org67 .sait213 .m213>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:4px 0 2px}
+html body.os93.org67 .sait213 .m213 form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0}
+@media (max-width:720px){
+ html body.os93.org67 .sait213 .go213b,html body.os93.org67 .sait213 .s213>.up213{width:100%}
+}
+@media print{html body.os93.org67 .sait213{display:none}}

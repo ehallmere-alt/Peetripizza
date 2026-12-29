@@ -24,6 +24,7 @@ function pp206000_map(): array {
         'kkk'=>['Küsimused','?v=kkk',[['kkk','Klientide küsimused',1]]]]],
     'kohad'=>['Pitseeriad',[
         'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
+        'koduleht'=>['Koduleht','?v=koduleht',[['koduleht','Koduleht',1]]], // v21.0.33
         'tainas'=>['Tainas','?v=tainas',[['tainas','Tainas'],['karbid','Karbid']]],
         'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['esitlus','Esitlus partnerile',1],['votjad','Partnerid',1],['votjad&osa=kysimus','Küsimus partneritele',1],['votjad&osa=kirjad','Kirjad partneritele',1],['votjad&osa=pakk','Uue pitseeria pakk',1],['teekond','Partneri teekond',1],['kaart','Kaart',1],['fr&s=lepingud','Lepingud'],['arved','Arved',1],
             ['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam'],['fr&s=partnerid','Tarnijad'],['fr&s=pakkumised','Tarnijate pakkumised']]]]],
@@ -31,7 +32,7 @@ function pp206000_map(): array {
     ];
 }
 /** Views that are opened from another page and are not on the map: view => the page they belong to. */
-const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','koduleht'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','veel'=>'pitseeriad'];
+const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','sait'=>'koduleht','veel'=>'pitseeriad'];
 
 /** [group, sub-tab] of a page. */
 function pp206000_place(string $view,string $osa=''): array {
@@ -80,8 +81,8 @@ function pp206000_all(bool $mgr,DateTimeImmutable $now,string $csrf): string {
 }
 /** Header: Seaded instead of the lock (the lock is the last line of Seaded). */
 function pp206000_gear(string $view): string {
-    return '<input type="hidden" name="csrf" value="'.pp_csrf().'"><a class="h58-ico gear60" href="?v=pitseeriad" aria-label="Seaded" title="Seaded"'.(pp206000_place($view)[0]==='pitseeriad'?' aria-current="page"':'').'>'
-        .'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>';
+    return '<input type="hidden" name="csrf" value="'.pp_csrf().'"><a class="h58-ico gear60" href="?v=pitseeriad" aria-label="Seaded" title="Seaded"'.($view!=='veel'&&pp206000_place($view)[0]==='pitseeriad'?' aria-current="page"':'').'>'
+        .'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Seaded</span></a>';
 }
 function pp206000_ico(string $k): string {
     return $k==='koik'?'<svg class="i19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/></svg>':'';
