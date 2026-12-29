@@ -111,7 +111,7 @@ function pp201100_year(array $c): string {
     $kpi=static fn(string $k,string $v,string $s=''):string=>'<div><span>'.$k.'</span><b>'.$v.'</b>'.($s!==''?'<small>'.$s.'</small>':'').'</div>';
     $o.='<article class="a4 yr11" aria-label="Aasta kokkuvõte '.$y.'"><header class="a4h"><div><h2>Robinsoni Restoranid</h2><p>Aasta kokkuvõte · <b>'.$y.'</b></p></div><p class="a4when">Andmed '.$dt($first).'–'.$dt($last).'</p></header><section class="a4kpis">'
         .($money?$kpi('Käive',$e(pp1881_eur0($S['m']))):$kpi('Pitseeriaid',(string)count($P)))
-        .$kpi('Tellimusi',$n($S['n']),$n($S['n']/max(1,count($days))).' päevas').$kpi('Pitsasid',$n($S['p']))
+        .$kpi('Tellimusi',$n($S['n']),'keskm. '.$n($S['n']/max(1,count($days))).' päevas').$kpi('Pitsasid',$n($S['p']))
         .$kpi('Klientide hinne',$star?'★ '.number_format((float)$star['avg'],1,',',''):'—',$star?$n($star['n']).' hinnet':'').'</section><section class="a4kpis k11">'
         .$kpi('Kõige kiirem päev',$best!==null?$e(pp201000_day(new DateTimeImmutable($best.' 12:00'))):'—',$best!==null?$n($days[$best]['n']).' tellimust':'')
         .$kpi('Kõige kiirem tund',$H[$hr]>0?$hr.'–'.($hr+1):'—',$H[$hr]>0?(int)round($H[$hr]*100/max(1,array_sum($H))).'% tellimustest':'')

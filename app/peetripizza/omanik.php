@@ -1765,7 +1765,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.31" defer></script
     <div><span>Pitsasid</span><b><?= $e(pp202800_n((int)$MS['p'])) ?></b><?= pp1869_delta($MS['p'],$MP['p']) ?></div>
     <div><span>Klientide hinne</span><b><?= $mSt?'★ '.$e(number_format($mSt['avg'],1,',','')):'—' ?></b><?= $mSt?'<small>'.(int)$mSt['n'].((int)$mSt['n']===1?' hinne':' hinnet').'</small>':'' ?></div>
    </section>
-   <p class="a4note">▲▼ võrreldes eelmise kuuga (<?= $e($months[(int)$pA->format('n')]) ?><?= $partial?', samad päevad 1.–'.(int)(new DateTimeImmutable($pTo,$tz))->modify('-1 day')->format('j').', viimane päev sama kellaajani':'' ?>).</p>
+   <p class="a4note">▲▼ võrreldes eelmise kuuga (<?= $e($months[(int)$pA->format('n')]) ?><?= $partial?', samad päevad 1.–'.(int)(new DateTimeImmutable($pTo,$tz))->modify('-1 day')->format('j').', viimane päev sama kellaajani':'' ?>).<?= pp212700_html(pp212700_period($mFrom,$partial?min($mTo,$nowT->modify('+1 day')->format('Y-m-d')):$mTo,$pFrom,$pTo)) // v21.0.32 ?></p>
    <?php if(count($mBrand)>1): ?>
    <h3>Brändid</h3>
    <table class="a4t"><thead><tr><th>Bränd</th><th>Käive</th><th>Tellimusi</th><th>Pitsasid</th></tr></thead><tbody>
