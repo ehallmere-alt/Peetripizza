@@ -66,7 +66,7 @@ function pp20600_body(string $k): string {
         case 'kaebus':return $rows([['Pitsa oli külm','Uus · Näidis 1 · vastata 2 päeva jooksul',$day(0)],['Vale pitsa karbis','Vastatud · Näidis 2',$day(-2)]]);
         case 'koolitus':return $pics([['tainas','Taina venitamine','5 läbinud'],['hugieen','Hügieen köögis','4 läbinud'],['tahvel','Tellimus tahvlis','6 läbinud']]);
         case 'pakkumised':return $pics([['liha','Lihatarnija: −10%','Kehtib kuni '.$day(30)],['joogid','Joogid: 2 kasti + 1 tasuta','Kehtib kuni '.$day(40)],['jaatis','Jäätise talvehinnad','Kehtib kuni '.$day(60)]]);
-        case 'partnerid':return $rows([['Lihatarnija','Pepperoni, sink, kebabiliha','','liha'],['Joogitarnija','Pudelid ja külmik','','jook'],['Karbid','Pitsakarbid 30, 40 ja 50 cm','','karp']]);
+        case 'partnerid':return $rows([['Lihatarnija','Pepperoni, sink, kebabiliha','','liha'],['Joogitarnija','Pudelid ja külmik','','jook'],['Karbid','Pitsakarbid ja kotid','','karp']]);
         case 'lepingud':return $rows([['Näidis 1','5% käibest','Kehtib veel 13 kuud'],['Näidis 2','5% käibest','Lõpeb 45 päeva pärast']]);
         case 'votjad':return $rows([['Näidis 1 OÜ','2 pitseeriat · leping kuni '.$day(400),'Korras'],['Näidis 2 OÜ','1 pitseeria · leping lõpeb '.$day(20),'1 ootab']]);
         case 'teekond':return $rows([['Näidis 1','Kohtumine · '.$day(5),'2 / 5'],['Näidis 2','Leping · '.$day(12),'3 / 5']]);

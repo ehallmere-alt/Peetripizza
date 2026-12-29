@@ -1,5 +1,6 @@
 # 20.74 (261, 289, 290): Reklaam starts with a question, the picture of a year, the wall calendar A3. Local files only. Run after tests/api/setup.sh.
 import html,urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
+from zoneinfo import ZoneInfo
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -31,7 +32,7 @@ bad=lambda h:re.search(r'(Warning|Notice|Deprecated|Fatal error|Parse error)</b>
 open(LOC,'w').write("<?php return [['id'=>47,'name'=>'Kolde Selver'],['id'=>65,'name'=>'Kose'],['id'=>61,'name'=>'Pappa Sõpruse']];")
 json.dump({'brands':{'61':'pappa'}},open(PD+'/owner-locations-v1847.json','w'))
 
-K=PD+'/os-kampaaniad-v19950.json';now=datetime.date.today();Y=now.year;D=lambda n:str(now+datetime.timedelta(n))
+K=PD+'/os-kampaaniad-v19950.json';now=datetime.datetime.now(ZoneInfo('Europe/Tallinn')).date();Y=now.year;D=lambda n:str(now+datetime.timedelta(n))
 for i in(47,65,61):
     f=PD+'/analytics-days-%d.json'%i
     json.dump({'days':{}},open(f,'w'))
@@ -63,7 +64,8 @@ check('289: no money on the picture and in its data','€' not in json.dumps(j,e
 j=J('&y=%d&id=61'%P);check('289: one pizzeria, Pappa red, data from January need no note',j['name']=='Pappa Sõpruse' and j['pappa']==1 and j['num']=='44' and j['over']==0 and j['note']=='' and j['on']==0,j)
 j=J('&y=%d&arv=48+200'%P);check('289: own number of the owner',j['num']=='48'+nb+'200' and j['over']==0 and j['note'].startswith('Lemmik ja päev'),j)
 j=J('&y=%d&id=koik'%P);check('289: everybody together',j['name']=='Robinsoni Restoranid' and j['on']==3 and j['num']=='1'+nb+'500',j)
-check('289: this year is another year',J('')['num']=='6' and J('&y=1999')['y']==str(Y) and J('&id=999')['name']=='Peetri Pizza')
+check('289: this year is another year',J('&y=%d'%Y)['num']=='6' and J('')['y']==J('&y=1999')['y']==str(P if now.month==1 else Y) # all January opens the year that has ended (21.0.30)
+      and J('&id=999')['name']=='Peetri Pizza')
 check('289: linked from Aasta, in Kõik lehed, with help','?v=aastapilt&amp;y=' in pg('aasta') and 'v=aastapilt' in pg('veel') and 'Oma arv' in pg('aastapilt'))
 # 290
 y=pg('trykised&osa=kalender&id=47&aasta=%d'%Y);S=(re.search(r'<article class="sh34 ka74.*?</article>',y,re.S) or [''])[0]

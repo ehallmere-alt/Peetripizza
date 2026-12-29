@@ -59,7 +59,7 @@ check('(2) weeks of the month, sums and days',wk.count('<details>')==5 and re.fi
 c,h=page('?v=kuu');check('(2) Kuu: weeks and the whole table are both there',c==200 and not bad(h) and bal(h) and 'class="wk21"' in h and 'class="a4t days"' in h)
 # (3) the moment is a parameter
 hol=lambda t:php('$h=pp202100_holiday(new DateTimeImmutable($argv[2],$tz));echo $h?pp202100_holiday_text($h):"-";',t)
-check('(3) New Year: order on Wednesday before 15:05',hol('2026-12-25 10:00')==hol('2026-12-30 15:04')=='R 1.1 on uusaasta ja tainapäev. Küsi, kas taigen tuleb. Kui ei tule, telli rohkem K 30.12 enne 15:05.',hol('2026-12-25 10:00'))
+check('(3) New Year: order on Wednesday before 15:05',hol('2026-12-25 10:00')==hol('2026-12-30 15:04')=='R 1.1 on uusaasta ja tainapäev. Küsi, kas tainas tuleb. Kui ei tule, telli rohkem K 30.12 enne 15:05.',hol('2026-12-25 10:00'))
 check('(3) too late or no holiday = nothing',hol('2026-12-30 15:05')==hol('2026-12-31 09:00')==hol('2026-11-10 09:00')=='-',hol('2026-12-30 15:05'))
 check('(3) an order day that is a holiday itself is skipped',hol('2029-12-20 09:00').endswith('telli rohkem R 21.12 enne 15:05.') and hol('2029-12-21 16:00')=='-' and hol('2026-12-20 09:00').endswith('telli rohkem K 23.12 enne 15:05.'),hol('2026-12-20 09:00'))
 TF=PD+'/owner-tasks-v1881.json'

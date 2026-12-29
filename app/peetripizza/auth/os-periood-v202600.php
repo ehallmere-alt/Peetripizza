@@ -35,5 +35,5 @@ function pp202600_holiday_cover(array $h): array {
 function pp202600_holiday_html(array $O,DateTimeImmutable $now): string {
     $h=pp202100_holiday($now);if(!$h||!in_array($h['order']->format('Y-m-d'),array_column($O,'day'),true))return '';
     $c=pp202600_holiday_cover($h);
-    return '<div class="hd26"><p><b>'.pp202100_e(pp201000_day($h['day']).' on '.$h['name']).'.</b> Kui siis taigent ei tule, telli '.pp202100_e(pp201000_day($h['order']).' nii palju, et jätkub kuni '.pp201000_day(new DateTimeImmutable(end($c).' 12:00',$now->getTimezone()))).'.</p></div>';
+    return '<div class="hd26"><p><b>'.pp202100_e(pp201000_day($h['day']).' on '.$h['name']).'.</b> Kui siis tainast ei tule, telli '.pp202100_e(pp201000_day($h['order']).' nii palju, et jätkub kuni '.pp201000_day(new DateTimeImmutable(end($c).' 12:00',$now->getTimezone()))).'.</p></div>';
 }

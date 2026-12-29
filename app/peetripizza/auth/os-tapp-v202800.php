@@ -29,7 +29,7 @@ function pp202800_line(string $s): string {
 /** (5) Pühad with the reminder inside; when the reminder tells about the dough, the note under the list does not repeat it. */
 function pp202800_holidays(array $ids,DateTimeImmutable $now,string $csrf): string {
     $h=pp201000_holiday_html($ids,$now);if($h==='')return '';$b=pp202100_holiday_html($ids,$now,$csrf);
-    if($b!=='')$h=str_replace(' Tainapäeval küsi enne, kas taigen tuleb.','',$h);
+    if($b!=='')$h=str_replace(' Tainapäeval küsi enne, kas tainas tuleb.','',$h);
     return str_replace('</p></section>','</p>'.$b.'</section>',$h);
 }
 

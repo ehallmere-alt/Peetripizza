@@ -1,6 +1,7 @@
 # 19.1: Robinsoni OS reads the orders from (mock) peetripizza.ee itself, without the kitchen tablet. Read-only.
 # Run after tests/api/setup.sh (mock upstream only, never the real site).
-import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,time,stat
+import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,time,stat,datetime
+from zoneinfo import ZoneInfo
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data';FD=PD+'/os-feed'
@@ -70,7 +71,7 @@ check('tablet sync still accepted',c==200 and json.loads(txt)['ok'],(c,txt[:200]
 d=days()
 check('same orders from tablet + server = counted once',d.get('n')==2 and d.get('m')==3790,d)
 c,txt=req(k,'api/kitchen-analytics.php?period=today');j=json.loads(txt)
-check('kitchen Statistika answer unchanged in shape',c==200 and j['ok'] and j['report']['orders']==(lambda j:j[max(j)].get('n') if j else 0)(json.load(open(PD+'/analytics-days-65.json'))['days']) and len(j['hours'])==24,txt[:200])
+check('kitchen Statistika answer unchanged in shape',c==200 and j['ok'] and j['report']['orders']==json.load(open(PD+'/analytics-days-65.json'))['days'].get(datetime.datetime.now(ZoneInfo('Europe/Tallinn')).date().isoformat(),{}).get('n',0) and len(j['hours'])==24,txt[:200])
 # 4. tablet LIVE fresh -> the server does not read in addition
 now=int(time.time())
 json.dump({'dev1':{'seen':now,'mode':'live','live_at':now,'version':'19.1.0'}},open(PD+'/heartbeat-65.json','w'))

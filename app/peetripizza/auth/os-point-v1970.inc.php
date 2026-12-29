@@ -48,7 +48,7 @@
       <button type="submit" class="primary">Salvesta aeg</button></form>
     </details>
     <div class="tools71">
-     <?php if(count($conf)>1): ?><details class="act copy71" id="cp<?= (int)$id ?>"><summary>Kopeeri need lülitid teistele</summary><p>Teised pitseeriad saavad samad lülitid (Tellimused kodulehele, Ooteaeg kodulehele, Pitseeria kodulehel sisse/välja, Otsas kodulehele, Taigen Peetrile, Boonused). Wolt kuller jääb igaühel endiseks, sest see kutsub päris kulleri.</p><form method="post"><?= $hid('copy-switches',$id) ?><button type="submit" class="primary">Jah, kopeeri <?= count($conf)-1 ?> pitseeriale</button></form></details><?php endif; ?>
+     <?php if(count($conf)>1): ?><details class="act copy71" id="cp<?= (int)$id ?>"><summary>Kopeeri need lülitid teistele</summary><p>Teised pitseeriad saavad samad lülitid (Tellimused kodulehele, Ooteaeg kodulehele, Pitseeria kodulehel sisse/välja, Otsas kodulehele, Tainas Peetrile, Boonused). Wolt kuller jääb igaühel endiseks, sest see kutsub päris kulleri.</p><form method="post"><?= $hid('copy-switches',$id) ?><button type="submit" class="primary">Jah, kopeeri <?= count($conf)-1 ?> pitseeriale</button></form></details><?php endif; ?>
     </div>
     <?php $su=pp1865_status($id);$lk=pp1865_link($id);$labels=['tablet'=>'Tahvel','home'=>'Avakuval','printer'=>$su['noprinter']?'Printerit pole':'Printer','test'=>'Proovitšekk','sound'=>'Heli']; ?>
     <?php if(!$su['done']): // v19.39 (4): the setup block only while setup is not finished ?>

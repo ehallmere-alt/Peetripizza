@@ -35,7 +35,7 @@ function pp202100_holiday(DateTimeImmutable $now): ?array {
     return null;
 }
 function pp202100_holiday_text(array $h): string {
-    return pp201000_day($h['day']).' on '.$h['name'].' ja tainapäev. Küsi, kas taigen tuleb. Kui ei tule, telli rohkem '.pp201000_day($h['order']).' enne 15:05.';
+    return pp201000_day($h['day']).' on '.$h['name'].' ja tainapäev. Küsi, kas tainas tuleb. Kui ei tule, telli rohkem '.pp201000_day($h['order']).' enne 15:05.';
 }
 /** The same kitchens as in Tainas: those whose dough orders we can see. */
 function pp202100_kitchens(array $ids): array {return array_values(array_filter(array_map('intval',$ids),static fn($id)=>pp19180_visible($id)));}

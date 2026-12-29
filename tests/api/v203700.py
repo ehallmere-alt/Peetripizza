@@ -1,6 +1,7 @@
 # 20.37: Robinsoni OS → Kampaaniad → Reklaam: make an ad (85, 86, 88), the plan of posts (87), holiday sets (89). Local files only.
 # Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time,html as H
+from zoneinfo import ZoneInfo
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__))
 WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
@@ -33,7 +34,7 @@ bad=lambda h:re.search(r'(Warning|Notice|Deprecated|Fatal error|Parse error)</b>
 open(LOC,'w').write("<?php return [['id'=>47,'name'=>'Kolde Selver'],['id'=>65,'name'=>'Kose'],['id'=>61,'name'=>'Pappa Sõpruse']];")
 json.dump({'brands':{'61':'pappa'}},open(PD+'/owner-locations-v1847.json','w'))
 json.dump({'at':int(time.time()),'rows':{'47':{'address':'Sõle 31, Tallinn, Estonia','phone':'+37251914888'}}},open(PD+'/owner-video-v1883.json','w'))
-T0=datetime.date.today();D=lambda k:str(T0+datetime.timedelta(k))
+T0=datetime.datetime.now(ZoneInfo('Europe/Tallinn')).date();D=lambda k:str(T0+datetime.timedelta(k))
 json.dump({'days':{D(-k):{'n':20,'m':40000,'p':25,'z':{'Mafioso':9,'Pepperoni':5,'Pepsi 0,5l':30}} for k in range(1,29)}},open(PD+'/analytics-days-47.json','w'))
 F=PD+'/os-reklaam-v203700.json';R='os/?v=kampaaniad&osa=reklaam'
 items=lambda:json.load(open(F))['r'] if os.path.exists(F) else {}

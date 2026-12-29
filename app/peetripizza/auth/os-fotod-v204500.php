@@ -65,7 +65,7 @@ function pp204500_f_page(array $c): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];$F=pp204500_fotod();$ok=is_string($c['get']['ok43']??null)?$c['get']['ok43']:'';
     $m=['1'=>'Salvestatud.','uus'=>'Foto on kaustas.','del'=>'Foto on kustutatud.','viga'=>'Ei salvestunud. Proovi uuesti.'][$ok]??'';
     $hid='<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="ft-save">';
-    $o=($m!==''?'<p class="msg86'.($ok==='viga'?'':' ok').'" role="status">'.$m.'</p>':'').'<section class="panel wide k95 ft43"><header><h2>Minu fotod</h2></header><p class="hint95">'.($boss?'Lae foto üles üks kord. Siis saad selle võtta postitusse, plakatile, stendile, ekraanile, retsepti ning Wolti ja Bolti piltidele.':'Omaniku fotod, mida saad võtta oma postitusse, plakatile ja stendile.').'</p>';
+    $o=($m!==''?'<p class="msg86'.($ok==='viga'?'':' ok').'" role="status">'.$m.'</p>':'').'<section class="panel wide k95 ft43"><header><h2>Minu fotod</h2></header><p class="hint95">'.($boss?'Laadi foto üles üks kord. Siis saad selle võtta postitusse, plakatile, stendile, ekraanile, retsepti ning Wolti ja Bolti piltidele.':'Omaniku fotod, mida saad võtta oma postitusse, plakatile ja stendile.').'</p>';
     if($boss)$o.='<div class="act95"><label class="up43 btn95">Lisa fotod<input type="file" id="up43" accept="image/*" multiple data-csrf="'.$e($c['csrf']).'"></label></div><p class="hint95" id="us43" role="status"></p>';
     if(!$F)return $o.'<p class="empty">Kaust on tühi.'.($boss?' Hea foto on tehtud päevavalges ja pitsa on üleni pildil.':'').'</p></section>';
     $B=array_keys(pp19950_brands($c['ids']));$o.='<ul class="fl43">';

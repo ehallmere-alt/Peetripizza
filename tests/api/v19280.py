@@ -71,7 +71,7 @@ check('Partnerid empty: one-tap Nõo, Pepsi, Balbino','value="fr-seed"' in html 
 c,l=loc(o,'os/',{'csrf':'vale','action':'fr-seed'});check('wrong csrf: nothing',not J('partnerid'),'')
 c,l=loc(o,'os/',{'csrf':t,'action':'fr-seed'})
 P=J('partnerid');names=sorted(x['title'] for x in P.values())
-check('seed: three partners',c==303 and names==['Balbino','Nõo','Pepsi'],names)
+check('seed: three partners',c==303 and names==['Balbiino','Nõo','Pepsi'],names)
 c,l=loc(o,'os/',{'csrf':t,'action':'fr-seed'});check('seed twice: still three',len(J('partnerid'))==3,'')
 noo=[k for k,x in P.items() if x['title']=='Nõo'][0]
 c,l,_=mreq(o,'os/',[('csrf',t),('action','fr-save'),('s','partnerid'),('id',noo),('title','Nõo Lihatööstus'),('what','Lihatooted'),('contact','Jaan'),('phone','+372 5555 1234'),('email','vale-email'),('web','noo.ee'),('terms','Tellimus E ja N\nMin 200 €')],{'file':('hinnakiri.pdf',pdf,'application/pdf')})
