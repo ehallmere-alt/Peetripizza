@@ -69,7 +69,7 @@ function ppfr_map_page(array $c): string {
     if(!$D)return $o.'<p class="empty">Pitseeriate nimekirja ei saanud kodulehelt lugeda. Proovi mõne minuti pärast uuesti.</p></section>';
     $o.='<ul class="sm43"><li><b>'.count($D).'</b><span>pitseeriat</span></li><li class="o"><b>'.$sum['o'].'</b><span>online</span></li><li class="k"><b>'.(count($D)-$sum['o']).'</b><span>offline</span></li></ul>';
     $o.=$svg('-4 -8 616 404','',$draw($big,array_keys($E),'ppfr_map_xy',true),'Eesti kaart');
-    $o.='<p class="lg43"><span class="p43-o">online</span><span class="p43-k">offline</span><span class="e43">linn, kus pitseeriat pole</span></p><p class="hint30">Suurem ring tähendab suuremat müüki 30 päevaga. OS näeb '.$know.' pitseeria müüki, kokku on neid '.count($D).'. Teised on väikese ringiga.</p>';
+    $o.='<p class="lg43"><span class="p43-o">online</span><span class="p43-k">offline</span><span class="e43">linn, kus pitseeriat pole</span></p><p class="hint30">Suurem ring tähendab suuremat müüki 30 päevaga.'.($know<count($D)?' OS näeb '.$know.' pitseeria müüki, kokku on neid '.count($D).'. Teised on väikese ringiga.':'').'</p>';
     if(count($near)>1){$z=4.4;$zxy=static function(string $t)use($z):array{[$x,$y]=ppfr_map_xy($t);return [($x-208)*$z,($y-20)*$z];};
         $o.='<h3 id="ymbrus43">Tallinn ja ümbrus</h3>'.$svg('0 0 600 366',' transform="scale('.$z.') translate(-208 -20)"',$draw($near,[],$zxy,false),'Tallinna ja ümbruse kaart');}
     $o.='</section>';

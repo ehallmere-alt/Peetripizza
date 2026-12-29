@@ -73,6 +73,7 @@ function pp19180_line(int $v,array $x): string {
 function pp19370_name(string $k): string {
     $k=trim(mb_strtolower(str_replace('_',' ',$k),'UTF-8'));
     $k=(string)preg_replace('/\bk[yu]lmutatud\b/u','külmutatud',$k);
+    $k=(string)preg_replace(['/^taistera/u','/^go[ -]pitsapohjad.*$/u','/(\p{L})-(\d)/u'],['täistera','GO pitsapõhjad','$1 $2'],$k); // v21.0.32: the site writes «taistera-20», «go-pitsapohjad-6»
     $k=(string)preg_replace('/(\p{L})\s?(\d{2})(?:\s?cm)?$/u','$1 $2 cm',$k);
     return $k;
 }
