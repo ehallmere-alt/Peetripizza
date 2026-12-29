@@ -32,7 +32,7 @@ function pp206000_map(): array {
     ];
 }
 /** Views that are opened from another page and are not on the map: view => the page they belong to. */
-const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','veel'=>'pitseeriad'];
+const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','sait'=>'koduleht','veel'=>'pitseeriad'];
 
 /** [group, sub-tab] of a page. */
 function pp206000_place(string $view,string $osa=''): array {

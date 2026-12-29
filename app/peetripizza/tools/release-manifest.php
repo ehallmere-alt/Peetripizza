@@ -1431,7 +1431,7 @@ return [
     'auth/os-memo-v19480.php' => '8e1b64cec1114409ed723919776b30b48eb1526d92b3e102083bd1497e70fcbf',
     'auth/os-menu-v19450.php' => '2a41195247db8144d74dd6088951205448d8e36b4cc84d2419a5bb7a3069569c',
     'auth/os-menuu-v19880.php' => '15ea859c4cfdba557247fc5b0e70abbd38d52c50b41013913737a5ca5fa0c15a',
-    'auth/os-menuu-v206000.php' => '4e63867863a5ba3de95f40b9be7bed2dd4716d3ed1ceb759c32bfd2a1ccc38b2',
+    'auth/os-menuu-v206000.php' => '2d08bc03eac06429fc6dc75d83833bf2c6a8fc8326a2ef894969e9e723913d38',
     'auth/os-menuuleht-v203000.php' => '203cae2007fea2c334b98760dc23840a429d68a65d8f34ca06f13a7306667cf5',
     'auth/os-moistlik-v204800.php' => 'd3651840f21651add4e19a5e36071081aab1fe58b95d7a264c0710894dddf13e',
     'auth/os-moju-v204100.php' => 'f69527f01e264513bcd6db5d36f0bcfc24d59476842257c6fbaf1bd8796c3743',
