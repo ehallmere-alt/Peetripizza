@@ -19,6 +19,8 @@ const PP213500_CUT=[
     's]).filter(x=>x[0]);'=>'s]).filter(x=>x[0]&&OS21.has(x[0]));',
     'const m=pt().menu.filter(i=>!P[i].hh'=>'const m=pt().menu.filter(i=>OS21.has(i)&&!P[i].hh',
     'opts=pt().menu.filter(i=>!P[i].hh'=>'opts=pt().menu.filter(i=>OS21.has(i)&&!P[i].hh',
+    'const feat=()=>(STAR[S.pt]||STAR.kolde).map('=>'const feat=()=>OS21.first(STAR[S.pt]||STAR.kolde).map(',
+    '${head(1)}${note()}<section class="show"'=>'${head(1)}${note()}${OS21.top()}<section class="show"',
     'draw();document.fonts.ready.then('=>'OS21.go();draw();document.fonts.ready.then(',
 ];
 function pp213500_fits(string $h): bool {foreach(PP213500_CUT as $a=>$_)if(substr_count($h,$a)!==1)return false;return stripos($h,'<body')!==false;}
@@ -51,9 +53,9 @@ function pp213500_point(int $id,array $S,DateTimeImmutable $now): ?array {
 }
 /** Everything the page needs: m = minutes of the day, w = weekday (0 = Monday), p = «peetri/slug» → point. */
 function pp213500_data(array $slugs,DateTimeImmutable $now): array {
-    require_once __DIR__.'/os-praegu-v205800.php';$S=pp1847_site_rows();$P=[];
-    foreach(pp213500_ids($slugs) as $s=>$ids)foreach($ids as $id)if(($x=pp213500_point($id,$S,$now))!==null)$P[pp19900_site_brand($id).'/'.$s]=$x;
-    return ['m'=>(int)$now->format('G')*60+(int)$now->format('i'),'w'=>(int)$now->format('N')-1,'at'=>$now->format('H:i'),'p'=>(object)$P];
+    require_once __DIR__.'/os-praegu-v205800.php';$S=pp1847_site_rows();$P=$X=[];$C=pp213600_conf();
+    foreach(pp213500_ids($slugs) as $s=>$ids)foreach($ids as $id){$b=pp19900_site_brand($id);$X[$b.'/'.$s]=pp213600_point($id,$C,$now)+['m'=>pp213600_menu($b,$s,$now->getTimestamp())];if(($x=pp213500_point($id,$S,$now))!==null)$P[pp19900_site_brand($id).'/'.$s]=$x;}
+    return ['m'=>(int)$now->format('G')*60+(int)$now->format('i'),'w'=>(int)$now->format('N')-1,'at'=>$now->format('H:i'),'p'=>(object)$P,'x'=>(object)$X];
 }
 /** The page with the data of OS, or the same page. */
 function pp213500_live(string $h,DateTimeImmutable $now): string {
@@ -62,7 +64,7 @@ function pp213500_live(string $h,DateTimeImmutable $now): string {
     catch(Throwable $x){error_log('[Peetri sait30] '.get_class($x));return $h;}
     $js=@file_get_contents(dirname(__DIR__).'/assets/sait30-elus-v213500.js');if(!is_string($j)||!is_string($js)||$js==='')return $h;
     $h=strtr($h,PP213500_CUT);$z=strpos($h,'>',(int)stripos($h,'<body'));
-    return substr($h,0,$z+1).'<script>'.str_replace('/*DATA*/null',$j,$js).'</script>'.substr($h,$z+1);
+    return substr($h,0,$z+1).PP213600_CSS.'<script>'.str_replace('/*DATA*/null',$j,$js).'</script>'.substr($h,$z+1);
 }
 /** One line on the card in Koduleht. */
 function pp213500_line(string $file,DateTimeImmutable $now): string {
@@ -70,5 +72,5 @@ function pp213500_line(string $file,DateTimeImmutable $now): string {
     if(!pp213500_fits($h))return '<p class="lv213">See fail näitab oma näidisandmeid, OS-iga ta ei ole seotud.</p>';
     $s=pp213500_slugs($h);$P=[];try{foreach(array_keys((array)pp213500_data($s,$now)['p']) as $k)$P[substr($k,(int)strpos($k,'/')+1)]=1;}catch(Throwable $x){error_log('[Peetri sait30] '.get_class($x));}
     $a=count($s);$n=count($P);
-    return '<p class="lv213">'.($n?'Lahtiolek, ooteaeg ja Otsas tulevad siit OS-ist'.($n<$a?' ('.$n.' pitseeriat '.$a.'-st, ülejäänud on näidis)':'').'. Muudatus jõuab siia kuni 5 minutiga, siis ava sait uuesti.':'Päris seisu praegu ei ole, koduleht ei vasta. Sait näitab näidisandmeid.').'</p>';
+    return '<p class="lv213">'.pp213600_new($h).($n?'Lahtiolek, ooteaeg ja Otsas tulevad siit OS-ist'.($n<$a?' ('.$n.' pitseeriat '.$a.'-st, ülejäänud on näidis)':'').'. Muudatus jõuab siia kuni 5 minutiga, siis ava sait uuesti.':'Päris seisu praegu ei ole, koduleht ei vasta. Sait näitab näidisandmeid.').'</p>';
 }
