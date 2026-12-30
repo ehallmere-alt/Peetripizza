@@ -49,8 +49,10 @@
   if(!pass.value){e.preventDefault();pass.setAttribute('aria-invalid','true');shake(pass);pass.focus();return;}
   if(place)save(place.value);
   busy=true;submit.classList.add('is-busy');submit.disabled=true;submit.querySelector('.pl-submit-text').textContent='Sisenen…';
+  setTimeout(()=>{if(busy)again();},30000); // 21.0.41: no answer: the button must not stay grey for good
  });
  // Back/forward cache: never leave the button stuck in "busy".
- window.addEventListener('pageshow',()=>{busy=false;submit.classList.remove('is-busy');submit.disabled=false;submit.querySelector('.pl-submit-text').textContent='Ava köögi töölaud';});
+ function again(){busy=false;submit.classList.remove('is-busy');submit.disabled=false;submit.querySelector('.pl-submit-text').textContent='Ava köögi töölaud';}
+ window.addEventListener('pageshow',again);
  if(document.querySelector('.pl-msg-error[data-kind="password"]')){pass.value='';shake(pass);}
 })();

@@ -35,3 +35,7 @@ body.b-pappa{--c:#c8102e;--dim:#d95c70;--pale:#fbdfe3}
 
 /* v20.55 (195) */
 .kk53{margin:0}.kk53 a{display:inline-flex;align-items:center;min-height:48px;color:var(--c);font-weight:700}.kk53 a:focus-visible{outline:3px solid #ffc629;outline-offset:2px}
+
+/* v21.0.41: language */
+.t29 header nav{margin-left:auto;display:flex}.t29 header nav a{display:grid;place-items:center;min-width:44px;min-height:44px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}.t29 header nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:#ffc629}.t29 header nav a:focus-visible{outline:3px solid #ffc629;outline-offset:-3px}
+@media(max-width:350px){.t29 header strong{font-size:16px}.t29 header nav a{min-width:38px}}

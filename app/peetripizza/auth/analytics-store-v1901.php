@@ -18,12 +18,9 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
  $file=$dir.'/analytics-'.$id.'.json';
  $lock=@fopen($dir.'/analytics-'.$id.'.lock','c');
  if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('storage_unavailable');
- $orders=[];
- if(is_file($file)){
-  $raw=@file_get_contents($file);
-  $json=is_string($raw)&&strlen($raw)<3000000?json_decode($raw,true):null;
-  if(is_array($json)&&is_array($json['orders']??null))$orders=$json['orders'];
- }
+ // v21.0.41: a damaged or too big file is not an empty one (over 3 MB it was read as empty and 35 days were written over)
+ require_once __DIR__.'/hoia-v214100.php';
+ $orders=pp214100_json($dir,'analytics',$id,'orders');
  $changed=false;
  $nowMs=(int)round(microtime(true)*1000);
  $valid=static fn($v)=>is_int($v)&&$v>1600000000000&&$v<$nowMs+86400000*2;
@@ -100,8 +97,7 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
   $fresh[$d]=$x;
  }
  foreach($fresh as $d=>$x){arsort($x['z']);$x['z']=array_slice($x['z'],0,40,true);if(!empty($x['x'])){arsort($x['x']);$x['x']=array_slice($x['x'],0,40,true);}if(!empty($x['y'])){arsort($x['y']);$x['y']=array_slice($x['y'],0,160,true);}$x['ps']=round($x['ps'],1);$x['ts']=round($x['ts'],1);$fresh[$d]=$x;}
- $dfile=$dir.'/analytics-days-'.$id.'.json';$days=[];
- if(is_file($dfile)){$dj=json_decode((string)@file_get_contents($dfile),true);if(is_array($dj)&&is_array($dj['days']??null))$days=$dj['days'];}
+ $dfile=$dir.'/analytics-days-'.$id.'.json';$days=pp214100_json($dir,'analytics-days',$id,'days'); // v21.0.41: the whole history of sales is in this file
  $oldest=$orders?min(array_map(static fn($r)=>(int)($r['c']??$r['a']??PHP_INT_MAX),$orders)):PHP_INT_MAX;
  $covered=$oldest<PHP_INT_MAX?$dayOf($oldest):'9999-99-99';
  $merged=$days;foreach($merged as $d=>$_)if($d>=$covered&&!isset($fresh[$d]))unset($merged[$d]);

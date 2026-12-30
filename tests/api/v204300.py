@@ -37,7 +37,7 @@ rate=lambda t,s,w='':req({},'api/track-rating.php',{'t':t,'n':s,'w':w})[0]
 page=req({},'t.php?t='+TOK)[1]
 check('t.php: the stars are there but hidden',re.search(r'id="t29-hinne"[^>]* hidden>',page) and page.count('data-n="')==5 and 'style=' not in page,page[-900:])
 js=open(WEB+'/assets/tellimus-v1929.js').read();php=open(WEB+'/auth/order-rating-v204300.php').read()
-keys=set(re.findall(r"\['(\w+)','",js));check('the words of the page and of the server are the same',len(keys)==8 and all("'%s'=>'"%k in php for k in keys),keys)
+keys=set(re.findall(r"'(\w+)'",js[js.index('{good:['):js.index('T.words[i+4]')]));check('the words of the page and of the server are the same',len(keys)==8 and all("'%s'=>'"%k in php for k in keys),keys)
 check('GET is refused',req({},'api/track-rating.php?t='+TOK+'&n=5')[0]==405)
 check('wrong, unknown and old links → 404',[rate(t,5) for t in ['65.AAAAAAAAAAAA','66.ABCDEFGHJKLM','x',OLD]]==[404]*4)
 check('before Üle antud → 409',rate(TOK2,5)==409)

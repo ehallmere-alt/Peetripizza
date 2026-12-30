@@ -15,12 +15,12 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Statistika · <?= pp1890_brand_title() ?></title>
-<link rel="stylesheet" href="assets/analytics-pro-v1795.css">
-<script src="assets/analytics-pro-v1795.js?v=21.0.37" defer></script>
+<link rel="stylesheet" href="assets/analytics-pro-v1795.css?v=21.0.41">
+<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/analytics-pro-v1795.js?v=21.0.37" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
-<link rel="stylesheet" href="assets/admin-v1890.css?v=18.90.0">
+<link rel="stylesheet" href="assets/admin-v1890.css?v=21.0.41">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
 </head>
