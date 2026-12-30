@@ -102,6 +102,11 @@ def msg(mid,thread,frm,subj,text,att=None,msgid=None,at=None):
 inbox=[msg('m1','t1','Mari Tamm <mari@example.com>','Pitsa oli külm','Tere!\nTellimus '+ymd[0]+'-12 tuli külmana. Pilt manuses.\nMari',att=img),
        msg('m2','t2','"John Smith" <john@example.com>','Wrong pizza','Hi, I got the wrong pizza from Kose today. John'),
        msg('m3','t9','Peetri <kaebused.test@example.com>','Re: x','our own letter')]
+# v21.0.42: a letter that was in the box before «Ühenda Gmail» is not a complaint
+GS=PD+'/kaebused-gmail-v19530.json';gs=json.load(open(GS));check('v21.0.42: start of the mailbox is remembered',now-90<=gs.get('from',0)<=time.time(),gs.get('from'))
+json.dump([msg('m0','t0','Vana <vana@example.com>','Vana kiri','Tere')],open(A+'/mock-kb-inbox.json','w'));req(o,'os/',{'csrf':t,'action':'kb-poll'})
+check('v21.0.42: an older letter is not turned into a ticket',tickets()=={},tickets())
+gs=json.load(open(GS));gs['from']=now-86400;json.dump(gs,open(GS,'w'))
 json.dump(inbox,open(A+'/mock-kb-inbox.json','w'))
 c,_,hd=req(o,'os/',{'csrf':t,'action':'kb-poll'})
 T=tickets();by={v['email']:(k,v) for k,v in T.items()}
@@ -163,6 +168,8 @@ sent=mock('mock-kb-sent.json');mime=sent[0]['mime'].decode('latin-1') if sent an
 check('(4) sent into the same Gmail thread as a reply',len(sent)==1 and sent[0]['threadId']=='t1' and 'To: <mari@example.com>' in mime and 'In-Reply-To: <m1@mail.example>' in mime and 'Subject: =?UTF-8?' in mime,mime[:600])
 body=base64.b64decode(mime.split('\r\n\r\n',1)[1]).decode() if '\r\n\r\n' in mime else ''
 check('(4)(5) the letter carries the code',('PIZZA-001' in body) and 'ok=kbsent' in loc(hd) and tickets()[k1]['st']=='vastatud',(loc(hd),body[:200]))
+c,_,hd=req(o,'os/',{'csrf':t,'action':'kb-reply','k':k1,'text':ta})
+check('v21.0.42: the same reply pressed twice: the customer gets one letter',len(mock('mock-kb-sent.json'))==1 and 'ok=kbsent' in loc(hd),loc(hd))
 c,_,hd=req(o,'os/',{'csrf':t,'action':'kb-reply','k':k1,'text':'   '})
 check('(4) empty reply refused','ok=kbempty' in loc(hd),loc(hd))
 

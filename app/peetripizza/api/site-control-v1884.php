@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__).'/auth/kirjuta-v214200.php'; // v21.0.42
 /*
  * Peetri Pizza v18.84 — owner 13.12 picked from the peetripizza.ee review:
  *   «Pitseeria kodulehel» — one toggle: the kitchen opens / closes the pizzeria on the site (owner 14.12: «Paus kodulehel
@@ -93,7 +94,7 @@ function pp1884_journal(int $id,string $action,string $request,string $result,?i
     if(flock($h,LOCK_EX)){
         $old=stream_get_contents($h);$lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];
         $lines[]=$line;$lines=array_slice($lines,-300);
-        rewind($h);ftruncate($h,0);fwrite($h,implode("\n",$lines)."\n");fflush($h);flock($h,LOCK_UN);
+        pp214200_put($h,implode("\n",$lines)."\n");flock($h,LOCK_UN);
     }
     fclose($h);@chmod($file,0600);
 }

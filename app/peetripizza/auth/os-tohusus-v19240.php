@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
 require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.24 — «Запрет на выключение состояния точки, и в статистике показывать эффективность точки» (owner 17.12,
@@ -74,7 +75,7 @@ function pp19240_sample(int $id,bool $closed,?int $nowMs=null,?string $ours=null
         $list=array_values(array_filter($list,static fn($r)=>is_array($r)&&count($r)>=3&&(int)$r[1]>=$cut));
         if(count($list)>5000)$list=array_slice($list,-5000);
         $j['open']=$open;$j['list']=$list;$j['at']=$nowMs; // keeps 'd' (delivery)
-        if(json_encode([$open,$list])!==$before||$open){rewind($h);ftruncate($h,0);fwrite($h,(string)json_encode($j));fflush($h);}
+        if(json_encode([$open,$list])!==$before||$open){pp214200_put($h,json_encode($j));}
         flock($h,LOCK_UN);fclose($h);@chmod($f,0600);
     } catch (Throwable) {}
 }
@@ -161,7 +162,7 @@ function pp19240_dsample(int $id,bool $on,bool $inHours,?int $nowMs=null): void 
         $cut=$nowMs-PP19240_KEEP_MS;$list=array_values(array_filter($list,static fn($r)=>is_array($r)&&count($r)>=2&&(int)$r[1]>=$cut));
         if(count($list)>5000)$list=array_slice($list,-5000);
         $d['open']=$open?:null;$d['last']=$nowMs;$d['list']=$list;$j['d']=$d;
-        rewind($h);ftruncate($h,0);fwrite($h,(string)json_encode($j));fflush($h);
+        pp214200_put($h,json_encode($j));
         flock($h,LOCK_UN);fclose($h);@chmod($f,0600);
     } catch (Throwable) {}
 }
@@ -192,7 +193,7 @@ function pp19240_reopen(int $id,string $token,?int $nowMs=null): string {
         $h=@fopen($sf,'c+');if(!$h)return 'storage';
         if(!flock($h,LOCK_EX|LOCK_NB)){fclose($h);return 'busy';}
         $st=json_decode((string)stream_get_contents($h),true);$st=is_array($st)?$st:[];
-        $done=static function(array $s)use($h,$sf):void{rewind($h);ftruncate($h,0);fwrite($h,(string)json_encode($s));fflush($h);flock($h,LOCK_UN);fclose($h);@chmod($sf,0600);};
+        $done=static function(array $s)use($h,$sf):void{pp214200_put($h,json_encode($s));flock($h,LOCK_UN);fclose($h);@chmod($sf,0600);};
         if($nowMs-(int)($st['try']??0)<300000){$done($st);return 'later';}
         $st['try']=$nowMs;
         if($token===''){$st['res']='kitchen_session_required';$done($st);return 'kitchen_session_required';}
@@ -215,7 +216,7 @@ function pp19240_reopen(int $id,string $token,?int $nowMs=null): string {
         $line=json_encode(['at'=>date('c',intdiv($nowMs,1000)),'action'=>'reopen','number'=>'','wait'=>null,'request'=>'PUT /api/pizzeria {"is_temporarily_closed":false} (Ava ise 15 min)',
             'site_status'=>null,'serving'=>null,'http'=>$c2?:null,'result'=>$res,'proposed'=>null],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
         if(is_string($line)&&($fh=@fopen($file,'c+'))){if(flock($fh,LOCK_EX)){$old=stream_get_contents($fh);$ls=is_string($old)&&$old!==''?explode("\n",trim($old)):[];$ls[]=$line;$ls=array_slice($ls,-300);
-            rewind($fh);ftruncate($fh,0);fwrite($fh,implode("\n",$ls)."\n");fflush($fh);flock($fh,LOCK_UN);}fclose($fh);@chmod($file,0600);}
+            pp214200_put($fh,implode("\n",$ls)."\n");flock($fh,LOCK_UN);}fclose($fh);@chmod($file,0600);}
         if($ok){
             foreach(['site-control-'.$id.'.json','site-status-'.$id.'.json','owner-site-v1847.json'] as $n)if(is_file($dir.'/'.$n))@unlink($dir.'/'.$n);
             if(!function_exists('pp19100_log'))require_once __DIR__.'/os-log-v19100.php';

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
 require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.86 — one tick of the Robinsoni OS opening hours / KINNI / Ava for one pizzeria, moved unchanged out of
@@ -30,7 +31,7 @@ function pp1898_tick(int $id,string $token): array {
     $h=@fopen($sf,'c+');if(!$h)return pp1898_r(503,['ok'=>false,'error'=>'storage_unavailable']);
     if(!flock($h,LOCK_EX|LOCK_NB)){fclose($h);return pp1898_r(200,['ok'=>true,'want'=>$want,'busy'=>true]);} // another tablet is on it
     $state=json_decode((string)stream_get_contents($h),true);$state=is_array($state)?$state:[];
-    $save=static function(array $s)use($h,$sf):void{$s['at']=time();rewind($h);ftruncate($h,0);fwrite($h,(string)json_encode($s));fflush($h);flock($h,LOCK_UN);fclose($h);@chmod($sf,0600);};
+    $save=static function(array $s)use($h,$sf):void{$s['at']=time();pp214200_put($h,json_encode($s));flock($h,LOCK_UN);fclose($h);@chmod($sf,0600);};
 
     $nowState=$want==='closed'?'closed':'open';
     $mark=static function(string $k,string $res)use($id):void{pp1970_update($id,static function(array $j)use($k,$res){
@@ -59,7 +60,7 @@ function pp1898_tick(int $id,string $token): array {
             'site_status'=>null,'serving'=>null,'http'=>$http,'result'=>$result,'proposed'=>null],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
         if(!is_string($line))return;$fh=@fopen($file,'c+');if(!$fh)return;
         if(flock($fh,LOCK_EX)){$old=stream_get_contents($fh);$lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];$lines[]=$line;$lines=array_slice($lines,-300);
-            rewind($fh);ftruncate($fh,0);fwrite($fh,implode("\n",$lines)."\n");fflush($fh);flock($fh,LOCK_UN);}
+            pp214200_put($fh,implode("\n",$lines)."\n");flock($fh,LOCK_UN);}
         fclose($fh);@chmod($file,0600);
     };
 

@@ -1,12 +1,13 @@
 /* Peetri Pizza v20.69 — Partnerid: the mail link follows the letter (292); everything for a new pizzeria in one ZIP (293).
    Sheets are the pages of Trükised, made by window.PPTrykk (os-trykikoda-v204500.js). Nothing is sent. */
 (()=>{'use strict';
+ const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.42: an answer that never comes does not hold the page
  const $=id=>document.getElementById(id),s=$('ks69'),b=$('kb69'),m=$('km69');
  if(s&&b&&m){const up=()=>{m.href='mailto:'+encodeURIComponent(m.dataset.to)+'?subject='+encodeURIComponent(s.value)+'&body='+encodeURIComponent(b.value.replace(/\r?\n/g,'\r\n'));};s.addEventListener('input',up);b.addEventListener('input',up);}
 
  const box=$('pk69'),go=$('go69'),say=$('sa69'),K=window.PPTrykk;if(!box||!go||!K||!K.take)return;
  const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'pitseeria';
- const get=async u=>{const r=await fetch(u,{credentials:'same-origin'});if(!r.ok)throw new Error('fail');return r.blob();};
+ const get=async u=>{const r=await fetch(u,{credentials:'same-origin',signal:lim(60000)});if(!r.ok)throw new Error('fail');return r.blob();};
  go.addEventListener('click',async()=>{
   const L=[...box.querySelectorAll('input')],on=L.filter(x=>x.checked);if(!on.length){say.textContent='Vali vähemalt üks osa.';return;}
   const d=box.dataset,name=(d.b==='pappa'?'pappa':'peetri')+'-pizza-'+slug(d.n),F=[],got=[],miss=[];

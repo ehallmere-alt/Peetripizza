@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__).'/auth/kirjuta-v214200.php'; // v21.0.42
 require_once dirname(__DIR__).'/auth/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v18.52 — Ooteaeg → peetripizza.ee (pizzeria wait time).
@@ -44,7 +45,7 @@ function pp1852_wait_journal(int $branch,int $minutes,string $result,?int $http=
         $lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];
         $lines[]=$line;
         $lines=array_slice($lines,-300);
-        rewind($h);ftruncate($h,0);fwrite($h,implode("\n",$lines)."\n");fflush($h);flock($h,LOCK_UN);
+        pp214200_put($h,implode("\n",$lines)."\n");flock($h,LOCK_UN);
     }
     fclose($h);
     @chmod($file,0600);

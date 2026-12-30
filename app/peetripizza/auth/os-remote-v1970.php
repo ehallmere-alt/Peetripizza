@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
 /*
  * Peetri Pizza v19.7 — Robinsoni OS → Pitseeriad: the owner acts on one pizzeria from his phone
  * (owner 15.12 «Pitseeriad ничего нельзя менять, сделать полезным», «Go все»).
@@ -26,7 +27,8 @@ function pp1970_file(int $id): string {return pp1970_dir().'/os-remote-'.$id.'.j
 
 function pp1970_get(int $id): array {
     $f=pp1970_file($id);if($id<1||!is_file($f))return [];
-    $j=json_decode((string)@file_get_contents($f),true);return is_array($j)?$j:[];
+    // v21.0.42: waits for a writer; an empty answer in the middle of a write opened a pizzeria the owner had just closed
+    $h=@fopen($f,'r');if(!$h)return [];flock($h,LOCK_SH);$j=json_decode((string)stream_get_contents($h),true);flock($h,LOCK_UN);fclose($h);return is_array($j)?$j:[];
 }
 
 /** Locked read-modify-write. $fn gets the array and returns the new one (or null = leave as is). */
@@ -36,7 +38,7 @@ function pp1970_update(int $id,callable $fn): bool {
     if(flock($h,LOCK_EX)){
         $j=json_decode((string)stream_get_contents($h),true);$j=is_array($j)?$j:[];
         $n=$fn($j);
-        if(is_array($n)){rewind($h);ftruncate($h,0);$ok=fwrite($h,(string)json_encode($n,JSON_UNESCAPED_UNICODE))!==false;fflush($h);}else $ok=true;
+        if(is_array($n))$ok=pp214200_put($h,json_encode($n,JSON_UNESCAPED_UNICODE));else $ok=true;
         flock($h,LOCK_UN);
     }
     fclose($h);@chmod($f,0600);return $ok;

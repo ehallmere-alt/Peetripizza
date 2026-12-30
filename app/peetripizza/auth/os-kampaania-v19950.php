@@ -146,7 +146,7 @@ function pp19950_post_text(array $r,string $brand,array $ids,callable $nameOf,st
     if($r['d']!=='')$L[]=$r['d'];
     if($r['p']!=='')$L[]="\nHind: ".$r['p'].($r['was']!==''?' (tavaliselt '.$r['was'].')':'');
     $L[]=($r['p']===''?"\n":'').'📅 '.pp203000_range($r)."\n";
-    foreach($ids as $id){$x=$c[(string)$id]??[];$ad=pp1883_address((string)($x['address']??''));$ph=pp1883_phone((string)($x['phone']??''));
+    foreach($ids as $id){$x=$c[(string)$id]??[];$ad=pp1883_address((string)($x['address']??''));require_once __DIR__.'/hoia-v214100.php';$ph=pp214100_phone((int)$id,(string)($x['phone']??''));
         $L[]='📍 '.$nameOf($id).($ad!==''?', '.$ad:'').($ph!==''?', tel '.$ph:'');}
     $L[]="\nTelli: ".$url;$L[]=$brand==='pappa'?'#PappaPizza #pakkumine':'#PeetriPizza #pakkumine';
     return implode("\n",$L);
@@ -179,7 +179,7 @@ function pp19950_poster(array $c): string {
     if($r['d']!=='')$o.='<p class="d95">'.nl2br($e($r['d']),false).'</p>';
     if($r['p']!=='')$o.='<p class="pr95'.(mb_strlen($r['p'],'UTF-8')>10?' long95':'').'"><b>'.$e($r['p']).'</b>'.($r['was']!==''?'<s>'.$e($r['was']).'</s>':'').'</p>';
     $o.='<p class="dt95">'.$e(pp203000_range($r)).'</p><footer><div class="ad95">';
-    if(count($ids)<=6)foreach($ids as $id){$x=$con[(string)$id]??[];$ad=pp1883_address((string)($x['address']??''));$ph=pp1883_phone((string)($x['phone']??''));
+    if(count($ids)<=6)foreach($ids as $id){$x=$con[(string)$id]??[];$ad=pp1883_address((string)($x['address']??''));require_once __DIR__.'/hoia-v214100.php';$ph=pp214100_phone((int)$id,(string)($x['phone']??''));
         $o.='<p><b>'.$e(($c['nameOf'])($id)).'</b>'.$e(implode(' · ',array_filter([$ad,$ph]))).'</p>';}
     else $o.='<p class="many95"><b>'.$e(implode(', ',array_map($c['nameOf'],$ids))).'</b></p>';
     return $o.'</div><div class="qr95">'.pp1865_qr_svg(pp19961_link($k,$br,$one,$url),'QR: '.$site).'<b>'.$site.'</b></div></footer></article>';

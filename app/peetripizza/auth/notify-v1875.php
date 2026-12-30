@@ -117,7 +117,9 @@ function pp1875_send_sms(array $s,string $to,string $text): array {
     curl_setopt_array($h,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$body,CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,
         CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>10,CURLOPT_USERPWD=>$s['sms_user'].':'.$s['sms_pass'],
         CURLOPT_HTTPHEADER=>['Content-Type: application/json','Accept: application/json'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
-    $raw=curl_exec($h);$code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$errno=curl_errno($h);curl_close($h);
+    $raw=curl_exec($h);$errno=curl_errno($h);
+    if(in_array($errno,[CURLE_COULDNT_RESOLVE_HOST,CURLE_COULDNT_CONNECT],true)){sleep(3);$raw=curl_exec($h);$errno=curl_errno($h);} // v21.0.42: nothing was sent yet, so once more is not a second SMS
+    $code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);curl_close($h);
     if($errno)return ['ok'=>false,'err'=>'pole ühendust'];
     $j=is_string($raw)?json_decode($raw,true):null;
     if($code>=200&&$code<300&&is_array($j)&&isset($j['omnimessage_id']))return ['ok'=>true,'err'=>''];
@@ -159,7 +161,7 @@ function pp1875_claim(int $loc,string $key): bool {
         if(isset($j[$h]))return false;
         $cut=time()-4*86400;$j=array_filter($j,static fn($t)=>is_int($t)&&$t>$cut);
         $j[$h]=time();
-        @file_put_contents($f,json_encode($j),LOCK_EX);@chmod($f,0600);
+        $t=$f.'.'.bin2hex(random_bytes(4)).'.tmp';$js=json_encode($j);if(is_string($js)&&@file_put_contents($t,$js)===strlen($js)&&@rename($t,$f))@chmod($f,0600);else @unlink($t);
         return true;
     } finally {flock($lock,LOCK_UN);fclose($lock);}
 }
@@ -297,7 +299,7 @@ function pp1929_mark(int $loc,string $liveId,string $action,string $res): void {
         $j=is_file($f)?json_decode((string)@file_get_contents($f),true):[];if(!is_array($j))$j=[];
         $cut=time()-2*86400;$j=array_filter($j,static fn($r)=>is_array($r)&&(int)($r['t']??0)>$cut);
         $row=is_array($j[$liveId]??null)?$j[$liveId]:[];$row[$action==='ready'?'r':'c']=$res;$row['t']=time();$j[$liveId]=$row;
-        @file_put_contents($f,json_encode($j),LOCK_EX);@chmod($f,0600);
+        $t=$f.'.'.bin2hex(random_bytes(4)).'.tmp';$js=json_encode($j);if(is_string($js)&&@file_put_contents($t,$js)===strlen($js)&&@rename($t,$f))@chmod($f,0600);else @unlink($t);
     }finally{flock($lock,LOCK_UN);fclose($lock);}
 }
 function pp1929_marks(int $loc): array {
@@ -317,7 +319,7 @@ function pp1929_count(int $loc,int $parts): void {
         $m=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m');
         $row=is_array($j[$m]??null)?$j[$m]:[];$row[(string)$loc]=(int)($row[(string)$loc]??0)+max(1,$parts);$j[$m]=$row;
         krsort($j);$j=array_slice($j,0,13,true);
-        @file_put_contents($f,json_encode($j),LOCK_EX);@chmod($f,0600);
+        $t=$f.'.'.bin2hex(random_bytes(4)).'.tmp';$js=json_encode($j);if(is_string($js)&&@file_put_contents($t,$js)===strlen($js)&&@rename($t,$f))@chmod($f,0600);else @unlink($t);
     }finally{flock($lock,LOCK_UN);fclose($lock);}
 }
 /** ['sms'=>N,'by'=>[loc=>N]] for a month (default: this month in Tallinn). */

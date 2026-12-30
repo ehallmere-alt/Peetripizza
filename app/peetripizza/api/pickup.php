@@ -18,7 +18,7 @@ $dir=dirname(__DIR__).'/private_data';
 if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp154_pickup_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 $file=$dir.'/pickup-'.$id.'.json';$lock=@fopen($dir.'/pickup-'.$id.'.lock','c');
 if(!$lock||!flock($lock,$method==='POST'?LOCK_EX:LOCK_SH))pp154_pickup_reply(503,['ok'=>false,'error'=>'lock_unavailable']);
-$records=[];if(is_file($file)){$decoded=json_decode((string)@file_get_contents($file),true);if(!is_array($decoded))pp154_pickup_reply(503,['ok'=>false,'error'=>'storage_corrupt']);$records=$decoded;}
+$records=[];if(is_file($file)){require_once dirname(__DIR__).'/auth/hoia-v214100.php';try{$records=pp214200_file($dir,'pickup',(int)$id,static fn(array $j):bool=>true);}catch(RuntimeException $e){pp154_pickup_reply(503,['ok'=>false,'error'=>'storage_unavailable']);}} // v21.0.42
 if($method==='GET')pp154_pickup_reply(200,['ok'=>true,'records'=>(object)pp19720_recent((int)$id,$records,'live:'),'scope'=>'local_server_only']);
 $payload=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($payload))pp154_pickup_reply(422,['ok'=>false,'error'=>'invalid_json']);

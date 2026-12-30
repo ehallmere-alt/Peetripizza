@@ -26,7 +26,8 @@
   return new Blob(P,{type:'application/pdf'});
  }
 
- const url=async u=>{const b=await (await fetch(u,{credentials:'same-origin'})).blob();return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});};
+ const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.42: an answer that never comes does not hold the page
+ const url=async u=>{const b=await (await fetch(u,{credentials:'same-origin',signal:lim(60000)})).blob();return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});};
  /** Rules of the page that touch the sheet, and its font, as text. */
  async function css(art){
   const o=[],font=getComputedStyle(art).fontFamily;
@@ -72,7 +73,7 @@
  }
  /** Sheets of one page of OS, laid out on this page inside tmp (out of sight, but not display:none). */
  async function take(u,cls,tmp){
-  const r=await fetch('./?'+u,{credentials:'same-origin'});if(!r.ok)throw new Error('leht');
+  const r=await fetch('./?'+u,{credentials:'same-origin',signal:lim(60000)});if(!r.ok)throw new Error('leht');
   const D=new DOMParser().parseFromString(await r.text(),'text/html'),A=[...D.querySelectorAll('.pv34 .sh34, .pl95')],w=document.createElement('div');if(!A.length)return [];
   w.className='pv34 '+cls+'34';A.forEach(a=>w.append(document.importNode(a,true)));tmp.textContent='';tmp.append(w);
   await Promise.all([...w.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));if(document.fonts)await document.fonts.ready;

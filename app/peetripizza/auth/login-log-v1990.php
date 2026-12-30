@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
 /*
  * v19.9 (owner 16.12: «сделай чтобы мне постоянно не надо было залогиниватся в планшеты»).
  * Short journal of WHY a kitchen tablet lost its login: time, pizzeria id, event code, a 6-letter device mark.
@@ -24,7 +25,7 @@ function pp1990_log(int $pid,string $ev): void {
         if(!is_array($rows)||!array_is_list($rows))$rows=[];
         $rows[]=[time(),max(0,$pid),$ev,pp1990_device()];
         if(count($rows)>PP1990_LOG_MAX)$rows=array_slice($rows,-PP1990_LOG_MAX);
-        rewind($h);ftruncate($h,0);fwrite($h,json_encode($rows));fflush($h);flock($h,LOCK_UN);fclose($h);
+        pp214200_put($h,json_encode($rows));flock($h,LOCK_UN);fclose($h);
         @chmod($f,0600);
     }catch(Throwable $e){/* the journal must never break a login */}
 }

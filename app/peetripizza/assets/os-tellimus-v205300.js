@@ -46,7 +46,7 @@
   tmp.textContent='';box.removeAttribute('aria-busy');const G=W.filter(x=>x.f.length);
   if(!G.length){sum.textContent='Ühtegi faili ei saanud teha. Ava leht arvutis Chrome’is või vali teised trükised.';go.disabled=false;return;}
   const nm='tellimus-'+box.dataset.paev+'.zip',tx=letter(G,nm);F.push(['kiri.txt',new Blob([tx.replace(/\n/g,'\r\n')],{type:'text/plain'})]);last=[await K.zip(F),nm];K.save(last[0],nm);
-  let ok=false;try{const r=await fetch('./',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'tl53',csrf:box.dataset.csrf,r:JSON.stringify(G.map(x=>({o:x.a,s:x.s,c:x.c})))})});ok=(await r.json()).ok===true;}catch(_){}
+  let ok=false;try{const r=await fetch('./',{method:'POST',credentials:'same-origin',signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(30000):undefined,body:new URLSearchParams({action:'tl53',csrf:box.dataset.csrf,r:JSON.stringify(G.map(x=>({o:x.a,s:x.s,c:x.c})))})});ok=(await r.json()).ok===true;}catch(_){}
   $('fi53').textContent='Fail '+nm+' on allalaadimistes: '+(F.length-1)+' PDF ja kirja tekst.'+(ok?'':' Tellimust ei saanud OS-i salvestada, failid on korras.');
   const ou=$('ou53');ou.textContent='';miss.forEach(m=>{const l=document.createElement('li');l.textContent='Jäi välja, lehte pole: '+m;ou.append(l);});
   $('tx53').value=tx;$('ok53').hidden=false;$('ok53').scrollIntoView({block:'start'});go.disabled=false;show();

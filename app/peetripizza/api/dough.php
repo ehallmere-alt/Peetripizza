@@ -58,11 +58,8 @@ $lock=@fopen($dir.'/dough-'.$id.'.lock','c');
 if(!$lock||!flock($lock,$method==='GET'?LOCK_SH:LOCK_EX))pp_dough_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 $rows=[];
 if(is_file($file)){
- $raw=@file_get_contents($file);
- if(!is_string($raw)||strlen($raw)>2500000)pp_dough_reply(503,['ok'=>false,'error'=>'storage_invalid']);
- $decoded=json_decode($raw,true);
- if(!is_array($decoded)||!array_is_list($decoded))pp_dough_reply(503,['ok'=>false,'error'=>'storage_invalid']);
- $rows=$decoded;
+ require_once dirname(__DIR__).'/auth/hoia-v214100.php'; // v21.0.42: damaged = the copy of the day
+ try{$rows=pp214200_file($dir,'dough',(int)$id,static fn(array $j):bool=>array_is_list($j));}catch(RuntimeException $e){pp_dough_reply(503,['ok'=>false,'error'=>'storage_invalid']);}
 }
 if($method==='GET'){
  $nowG=new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn'));
