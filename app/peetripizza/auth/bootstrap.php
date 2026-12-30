@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 // v17.48: login lasts 14 days, or 2 days without any use (was 12 h / 1 h idle).
 const PP_SESSION_MAX=1209600;
 const PP_SESSION_IDLE=172800;
@@ -102,7 +103,7 @@ function pp_limit_attempts(): bool {
     if (!is_array($data) || time()-(int)($data['start']??0)>900) $data=['start'=>time(),'count'=>0];
     $allowed=(int)$data['count']<8;
     if ($allowed) $data['count']++;
-    rewind($h);ftruncate($h,0);fwrite($h,json_encode($data));fflush($h);flock($h,LOCK_UN);fclose($h);
+    pp214200_put($h,json_encode($data));flock($h,LOCK_UN);fclose($h);
     return $allowed;
 }
 
@@ -163,7 +164,7 @@ function pp_log_append(string $file,string $line,int $keep=2000,int $maxBytes=52
         $old=stream_get_contents($h);
         $lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];
         $lines=array_slice($lines,-$keep);
-        rewind($h);ftruncate($h,0);fwrite($h,implode("\n",$lines)."\n");fflush($h);flock($h,LOCK_UN);
+        pp214200_put($h,implode("\n",$lines)."\n");flock($h,LOCK_UN);
     }
     fclose($h);
 }

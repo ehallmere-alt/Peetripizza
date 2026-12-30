@@ -29,9 +29,15 @@ function pp1881_write(string $f,array $data): bool {
     $dir=dirname($f);if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
     $s=json_encode($data,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
-    if(!is_string($s)||@file_put_contents($tmp,$s,LOCK_EX)===false){@unlink($tmp);return false;}
+    if(!is_string($s)||@file_put_contents($tmp,$s,LOCK_EX)!==strlen($s)){@unlink($tmp);return false;}
     @chmod($tmp,0600);if(!@rename($tmp,$f)){@unlink($tmp);return false;}
     return true;
+}
+/** v21.0.46: one change at a time per pizzeria. The tablet, OS and «Keeldu» wrote the same file and the last one won (a reason was lost). */
+function pp214200_1881(string $name,int $id,callable $fn): void {
+    $d=pp1881_dir();if(!is_dir($d)&&!@mkdir($d,0700,true))return;
+    $l=@fopen($d.'/'.$name.'-'.$id.'.lock','c');if(!$l||!flock($l,LOCK_EX)){if($l)fclose($l);return;}
+    try{$fn();}finally{flock($l,LOCK_UN);fclose($l);}
 }
 function pp1881_orders_file(int $id): string {return pp1881_dir().'/orders-v1881-'.$id.'.json';}
 function pp1881_orders(int $id): array {$j=pp1881_read(pp1881_orders_file($id));return is_array($j['o']??null)?$j['o']:[];}
@@ -59,8 +65,9 @@ function pp1881_capture(int $id,array $orders): void {
     $sig=[];foreach($orders as $o)if(is_array($o))$sig[]=[(string)($o['id']??''),$o['amount']??null,(string)($o['payment']??''),($o['status']??'')==='cancelled'];
     $sig=hash('sha256',(string)json_encode($sig));$sf=pp1881_dir().'/orders-v1881-'.$id.'.sig';
     if(is_file($sf)&&@file_get_contents($sf)===$sig)return;
-    $tz=new DateTimeZone('Europe/Tallinn');
-    $have=pp1881_orders($id);$changed=false;
+    $done=false;pp214200_1881('orders-v1881',$id,static function()use($id,$orders,&$done):void{
+    $tz=new DateTimeZone('Europe/Tallinn');require_once __DIR__.'/hoia-v214100.php';
+    $have=pp214100_json(pp1881_dir(),'orders-v1881',$id,'o');$changed=false;
     foreach($orders as $o){
         if(!is_array($o))continue;$oid=(string)($o['id']??'');
         if(!preg_match('/^live-[a-f0-9]{24}$/D',$oid))continue;
@@ -74,8 +81,8 @@ function pp1881_capture(int $id,array $orders): void {
         if(($o['status']??'')==='cancelled'&&empty($r['x'])){$r['x']=1;if(!isset($r['w']))$r['w']='s';}
         if($r!==$before){$have[$oid]=$r;$changed=true;}
     }
-    if($changed)pp1881_save_orders($id,$have);
-    if(is_dir(pp1881_dir()))@file_put_contents($sf,$sig,LOCK_EX);
+    if($changed)pp1881_save_orders($id,$have);$done=true;});
+    if($done)@file_put_contents($sf,$sig,LOCK_EX);
 }
 function pp1881_save_orders(int $id,array $have): void {
     $cut=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->modify('-'.PP1881_KEEP_DAYS.' days')->format('Y-m-d');
@@ -86,13 +93,14 @@ function pp1881_save_orders(int $id,array $have): void {
 /** Our kitchen refused the order («Keeldu tellimusest», v18.60) and the site confirmed it. */
 function pp1881_mark_refused(int $id,string $oid,string $number,string $reason): void {
     if($id<1||!preg_match('/^live-[a-f0-9]{24}$/D',$oid))return;
-    $have=pp1881_orders($id);$r=is_array($have[$oid]??null)?$have[$oid]:[];
+    pp214200_1881('orders-v1881',$id,static function()use($id,$oid,$number,$reason):void{require_once __DIR__.'/hoia-v214100.php';
+    $have=pp214100_json(pp1881_dir(),'orders-v1881',$id,'o');$r=is_array($have[$oid]??null)?$have[$oid]:[];
     if(!isset($r['d'])){$r['d']=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');$r['at']=time()*1000;}
     if($number!=='')$r['n']=substr($number,0,24);
     $r['x']=1;$r['w']='k';
     $reason=trim(preg_replace('/[\x00-\x1F\x7F]+/u',' ',$reason)??'');
     if($reason!=='')$r['r']=mb_substr($reason,0,120,'UTF-8');
-    $have[$oid]=$r;pp1881_save_orders($id,$have);
+    $have[$oid]=$r;pp1881_save_orders($id,$have);});
 }
 /** Order ids that were cancelled (for kitchen-analytics, so they are not counted as sales). */
 function pp1881_cancelled_ids(int $id): array {
@@ -142,7 +150,8 @@ function pp1881_open_now(array $hours,DateTimeImmutable $t): ?bool {
  * One fresh read of the site for this pizzeria (from api/site-status.php, about once a minute while a tablet is open).
  * $closed = is_temporarily_closed, $tops / $prods = missing ids, $hours = opening hours from the same answer.
  */
-function pp1881_siteoff_sample(int $id,bool $closed,array $tops,array $prods,array $hours): void {
+function pp1881_siteoff_sample(int $id,bool $closed,array $tops,array $prods,array $hours): void {pp214200_1881('siteoff-v1881',$id,static fn()=>pp1881_siteoff_sample0($id,$closed,$tops,$prods,$hours));}
+function pp1881_siteoff_sample0(int $id,bool $closed,array $tops,array $prods,array $hours): void {
     if($id<1)return;
     $tz=new DateTimeZone('Europe/Tallinn');$nowT=new DateTimeImmutable('now',$tz);$now=$nowT->getTimestamp()*1000;
     $f=pp1881_siteoff_file($id);$j=pp1881_read($f,3000000);
@@ -169,7 +178,8 @@ function pp1881_siteoff_sample(int $id,bool $closed,array $tops,array $prods,arr
     pp1881_write($f,['last'=>$now,'open'=>(object)$open,'spans'=>$spans,'names'=>(object)(is_array($j['names']??null)?$j['names']:[])]);
 }
 /** Remember names of missing items (from the catalog the kitchen already loads), so the owner sees «Pepperoni», not «t12». */
-function pp1881_siteoff_names(int $id,array $tops,array $prods): void {
+function pp1881_siteoff_names(int $id,array $tops,array $prods): void {pp214200_1881('siteoff-v1881',$id,static fn()=>pp1881_siteoff_names0($id,$tops,$prods));}
+function pp1881_siteoff_names0(int $id,array $tops,array $prods): void {
     if($id<1||(!$tops&&!$prods))return;
     $f=pp1881_siteoff_file($id);$j=pp1881_read($f,3000000);if(!$j)return;
     $names=is_array($j['names']??null)?$j['names']:[];$ch=false;

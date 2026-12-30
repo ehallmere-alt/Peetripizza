@@ -19,7 +19,7 @@ function pp1895_first_name(string $full): string {
 function pp1861_ratings_file(int $id): string {return dirname(__DIR__).'/private_data/ratings-'.$id.'.json';}
 function pp1861_ratings(int $id): array {
     $f=pp1861_ratings_file($id);
-    if(!is_file($f)||@filesize($f)>2000000)return [];
+    if(!is_file($f)||@filesize($f)>8000000)return []; // v21.0.46: 5000 rows with comments are over 2 MB
     $j=json_decode((string)@file_get_contents($f),true);
     return is_array($j)&&is_array($j['r']??null)?$j['r']:[];
 }
@@ -38,7 +38,9 @@ function pp1861_ratings_capture(int $id,array $orders): void {
         if(isset($row['t'])||isset($row['s'])||isset($row['p']))$new[$oid]=$row;
     }
     if(!$new)return;
-    $have=pp1861_ratings($id);$changed=false;
+    // v21.0.46: one writer at a time (tablet, OS), and a damaged file is put aside instead of being written over
+    require_once __DIR__.'/hoia-v214100.php';$lk=@fopen(dirname(pp1861_ratings_file($id)).'/ratings-'.$id.'.lock','c');if(!$lk||!flock($lk,LOCK_EX))return;
+    $have=pp214100_json(dirname(pp1861_ratings_file($id)),'ratings',$id,'r');$changed=false;
     foreach($new as $k=>$r)if(($have[$k]??null)!=$r){$have[$k]=$r;$changed=true;}
     if(!$changed)return;
     $cut=(new DateTimeImmutable('now',$tz))->modify('-120 days')->format('Y-m-d');
@@ -46,7 +48,7 @@ function pp1861_ratings_capture(int $id,array $orders): void {
     if(count($have)>5000){uasort($have,static fn($a,$b)=>strcmp((string)$a['d'],(string)$b['d']));$have=array_slice($have,-5000,null,true);}
     $dir=dirname(__DIR__).'/private_data';if(!is_dir($dir)&&!@mkdir($dir,0700,true))return;
     $f=pp1861_ratings_file($id);$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
-    if(@file_put_contents($tmp,json_encode(['r'=>$have]),LOCK_EX)===false){@unlink($tmp);return;}
+    $js=json_encode(['r'=>$have],JSON_INVALID_UTF8_SUBSTITUTE);if(!is_string($js)||@file_put_contents($tmp,$js,LOCK_EX)!==strlen($js)){@unlink($tmp);return;}
     @chmod($tmp,0600);if(!@rename($tmp,$f))@unlink($tmp);
 }
 /** Average stars for days in [from,to). Returns null when no stars. */

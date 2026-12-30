@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 /*
  * Peetri Pizza v20.48 (167, owner 26.12) — a new kitchen tablet logs in by scanning a QR code instead of typing the password.
  * Robinsoni OS → Pitseeriad → <pizzeria> → Tahvel → «Uus tahvel QR-iga» (owner only). The code opens /peetripizza/tahvel.php.
@@ -19,7 +20,7 @@ function pp204800_qr_locked(callable $f): mixed {
     if(!flock($h,LOCK_EX)){fclose($h);return null;}
     $j=json_decode((string)stream_get_contents($h),true);if(!is_array($j))$j=[];
     [$new,$res]=$f($j);
-    if($new!==null){rewind($h);ftruncate($h,0);fwrite($h,json_encode((object)$new));fflush($h);}
+    if($new!==null){pp214200_put($h,json_encode((object)$new));}
     flock($h,LOCK_UN);fclose($h);@chmod(pp204800_qr_file(),0600);
     return $res;
 }

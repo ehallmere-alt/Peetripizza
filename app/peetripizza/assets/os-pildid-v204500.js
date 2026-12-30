@@ -1,17 +1,19 @@
 /* Peetri Pizza v20.45 — Kampaaniad → Reklaam: Fotod (126), Profiil (121), Wolt ja Bolt (122). Loaded after reklaam-v203700.js.
    Pictures are drawn in this browser and saved to its downloads. Only a photo of the folder is sent, to our own server. */
 (()=>{'use strict';
+ const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.46: an answer that never comes does not hold the page
  const R=window.PPReklaam,K=window.PPTrykk,$=id=>document.getElementById(id);if(!R||!K)return;const T=R.T,say=$('ms43'),wait=ms=>new Promise(r=>setTimeout(r,ms));
  const blob=(cv,t,q)=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),t||'image/jpeg',q||0.93));
 
  /* ---------- (126) upload: at most 3000 px and under 1.9 MB, because the server takes 2 MB at once ---------- */
  async function send(file,csrf){
+  let sent=false;
   try{
    const src=await new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(file);}),im=new Image();await new Promise((y,n)=>{im.onload=y;im.onerror=n;im.src=src;});
    let b=null;const c=document.createElement('canvas');for(const [max,q] of [[3000,0.9],[3000,0.82],[3000,0.72],[2400,0.72],[1800,0.7]]){const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);b=await blob(c,'image/jpeg',q);if(b.size<1900000)break;}
    const f=new FormData();f.append('action','ft-fail');f.append('csrf',csrf);f.append('n',file.name);f.append('f',b,'foto.jpg');
-   const j=await (await fetch('./',{method:'POST',body:f,credentials:'same-origin'})).json();return j.done?j:{err:j.err||'Ei salvestunud.'};
-  }catch(_){return {err:'Seda faili ei saanud lugeda. Sobib JPG, PNG või WebP.'};}
+   sent=true;const j=await (await fetch('./',{method:'POST',body:f,credentials:'same-origin',signal:lim(90000)})).json();return j.done?j:{err:j.err||'Ei salvestunud.'};
+  }catch(_){return {err:sent?'Ühendus katkes. Vaata, kas foto on kaustas, muidu proovi uuesti.':'Seda faili ei saanud lugeda. Sobib JPG, PNG või WebP.'};}
  }
  const up=$('up43');
  if(up)up.addEventListener('change',async()=>{

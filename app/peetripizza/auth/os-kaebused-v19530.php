@@ -80,6 +80,8 @@ function pp19530_json_read(string $f): array {
     if(!is_file($f)||@filesize($f)>40000000)return [];
     $j=json_decode((string)@file_get_contents($f),true);return is_array($j)?$j:[];
 }
+/** v21.0.46: the file is there but can not be read: before, the next letter wrote a new empty list over all complaints. */
+function pp214200_broken(): bool {$f=pp19530_file();if(!is_file($f))return false;$s=@file_get_contents($f);return !is_string($s)||!is_array(json_decode($s,true));}
 /** All tickets, newest first. */
 function pp19530_all(): array {
     $t=pp19530_json_read(pp19530_file())['t']??[];
@@ -92,6 +94,7 @@ function pp19530_tx(callable $fn) {
     $dir=pp19530_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return null;
     $lock=@fopen($dir.'/kaebused-v19530.lock','c');if(!$lock||!flock($lock,LOCK_EX))return null;
     try{
+        if(pp214200_broken())return null; // v21.0.46: not readable = nothing is written over it
         $all=pp19530_json_read(pp19530_file());$t=is_array($all['t']??null)?$all['t']:[];
         $out=$fn($t);
         // keep: open tickets always, closed ones PP19530_KEEP_DAYS (180) days, at most 3000
@@ -129,7 +132,7 @@ function pp19530_settings(): array {
 function pp19530_settings_save(array $s): bool {return pp19530_json_write(pp19530_dir().'/kaebused-seaded-v19530.json',$s);}
 function pp19530_state(): array {$j=pp19530_json_read(pp19530_dir().'/kaebused-gmail-v19530.json');
     return ['seen'=>array_values(array_filter((array)($j['seen']??[]),'is_string')),'at'=>(int)($j['at']??0),'err'=>(string)($j['err']??''),'err_at'=>(int)($j['err_at']??0),
-        'token'=>(string)($j['token']??''),'token_exp'=>(int)($j['token_exp']??0),'watch_exp'=>(int)($j['watch_exp']??0),'n'=>(int)($j['n']??0)];}
+        'token'=>(string)($j['token']??''),'token_exp'=>(int)($j['token_exp']??0),'watch_exp'=>(int)($j['watch_exp']??0),'from'=>(int)($j['from']??0),'n'=>(int)($j['n']??0)];}
 function pp19530_state_save(array $s): void {$s['seen']=array_slice($s['seen'],-3000);pp19530_json_write(pp19530_dir().'/kaebused-gmail-v19530.json',$s);}
 
 // ---------------------------------------------------------------- working days (Estonia)
@@ -226,7 +229,9 @@ function pp19530_connect_finish(string $code,string $state): string {
     if(!pp19530_auth_save(['refresh'=>$rt,'email'=>filter_var($email,FILTER_VALIDATE_EMAIL)?$email:'']))return 'gsave';
     $s=pp19530_state();$s['token']=$at;$s['token_exp']=time()+max(60,(int)($j['expires_in']??3600))-60;$s['err']='';
     // start from now: letters already in the box are not turned into tickets
-    $s['seen']=array_merge($s['seen'],pp19530_list_ids($at));$s['at']=0;pp19530_state_save($s);
+    // v21.0.46: also when the list did not come or is longer than 50; the same mailbox after an expired sign-in goes on where it stopped
+    if($email===''||strcasecmp($a['email'],$email)!==0||$s['seen']===[]){$s['seen']=array_merge($s['seen'],pp19530_list_ids($at));$s['from']=time()-60;}
+    $s['at']=0;pp19530_state_save($s);
     return '';
 }
 function pp19530_token(array &$s): string {
@@ -245,6 +250,12 @@ function pp19530_list_ids(string $token): array {
     return array_reverse($o); // oldest first
 }
 function pp19530_b64url(string $s): string {return (string)base64_decode(strtr($s,'-_','+/'),false);}
+/** v21.0.46: a letter in an old encoding (or with a broken letter in it) became an empty complaint. */
+function pp214200_utf8(string $s,string $type): string {
+    if(mb_check_encoding($s,'UTF-8'))return $s;
+    $c=preg_match('/charset="?([A-Za-z0-9._-]{2,30})/i',$type,$m)&&!preg_match('/^utf-?8$/i',$m[1])?$m[1]:'Windows-1252';
+    $o=@iconv($c,'UTF-8//IGNORE',$s);return is_string($o)&&$o!==''?$o:mb_scrub($s,'UTF-8');
+}
 /** One Gmail message (format=full) → plain fields. */
 function pp19530_parse(array $m,string $token=''): array {
     $H=[];foreach((array)($m['payload']['headers']??[]) as $h)if(is_array($h))$H[strtolower((string)($h['name']??''))]=(string)($h['value']??'');
@@ -262,8 +273,9 @@ function pp19530_parse(array $m,string $token=''): array {
                 [$c,$j]=pp19530_http('GET',pp19530_url('gmail').'/gmail/v1/users/me/messages/'.rawurlencode((string)$m['id']).'/attachments/'.rawurlencode((string)$b['attachmentId']),['Authorization: Bearer '.$token],null,25);
                 if($c===200&&is_array($j))$data=pp19530_b64url((string)($j['data']??''));}
             if($data!==''&&strlen($data)<=8000000)$photos[]=$data;return;}
-        if($mime==='text/plain'&&isset($b['data'])&&$text==='')$text=pp19530_b64url((string)$b['data']);
-        if($mime==='text/html'&&isset($b['data'])&&$html==='')$html=pp19530_b64url((string)$b['data']);
+        $ct='';foreach((array)($p['headers']??[]) as $h)if(is_array($h)&&strtolower((string)($h['name']??''))==='content-type')$ct=(string)($h['value']??'');
+        if($mime==='text/plain'&&isset($b['data'])&&$text==='')$text=pp214200_utf8(pp19530_b64url((string)$b['data']),$ct);
+        if($mime==='text/html'&&isset($b['data'])&&$html==='')$html=pp214200_utf8(pp19530_b64url((string)$b['data']),$ct);
     };
     if(is_array($m['payload']??null))$walk($m['payload']);
     if(trim($text)===''&&$html!=='')$text=html_entity_decode(strip_tags(preg_replace('~<(br|/p|/div)[^>]*>~i',"\n",$html)??''),ENT_QUOTES|ENT_HTML5,'UTF-8');
@@ -304,6 +316,7 @@ function pp19530_poll(bool $force=false): int {
     $lock=@fopen($dir.'/kaebused-gmail-v19530.lock','c');if(!$lock||!flock($lock,LOCK_EX|LOCK_NB))return 0;
     $n=0;
     try{
+        if(pp214200_broken())return 0; // v21.0.46: the letters wait in Gmail
         $s=pp19530_state();if(!$force&&time()-$s['at']<PP19530_POLL_EVERY)return 0;
         $s['at']=time();$tok=pp19530_token($s);if($tok===''){pp19530_state_save($s);return 0;}
         $s['err']='';
@@ -312,11 +325,12 @@ function pp19530_poll(bool $force=false): int {
             if(isset($seen[$gid]))continue;if($n>=10)break;
             [$c,$j]=pp19530_http('GET',pp19530_url('gmail').'/gmail/v1/users/me/messages/'.rawurlencode($gid).'?format=full',['Authorization: Bearer '.$tok],null,20);
             if($c!==200||!is_array($j)){$s['err']='gnet';$s['err_at']=time();break;}
-            $s['seen'][]=$gid;$seen[$gid]=true;
-            $p=pp19530_parse($j,$tok);
+            $p=pp19530_parse($j,$tok);$s['seen'][]=$gid;$seen[$gid]=true;
+            if($s['from']>0&&$p['at']<$s['from'])continue; // was in the box before «Ühenda Gmail»
             if($p['email']===''||($a['email']!==''&&strcasecmp($p['email'],$a['email'])===0)||!filter_var($p['email'],FILTER_VALIDATE_EMAIL))continue;
             if(preg_match('/^(mailer-daemon|postmaster|no-?reply)@/i',$p['email']))continue;
-            $id=pp19530_ingest($p);$n++;
+            $id=pp19530_ingest($p);if($id===''){array_pop($s['seen']);break;} // v21.0.46: not saved: read it again next time
+            $n++;
             if($id!==''&&$ai<5){$ai++;pp19530_ai($id);}
         }
         $s['n']+=$n;
@@ -398,10 +412,11 @@ function pp19530_send(array $t,string $text): string {
     $raw=rtrim(strtr(base64_encode($mime),'+/','-_'),'=');
     [$c]=pp19530_http('POST',pp19530_url('gmail').'/gmail/v1/users/me/messages/send',['Authorization: Bearer '.$tok,'Content-Type: application/json'],
         json_encode(['raw'=>$raw,'threadId'=>$t['thread']]),20);
-    return $c===200?'':'gsend';
+    return $c===200?'':($c===0?'gwait':'gsend'); // v21.0.46: no answer = the letter may have gone
 }
 /** Take the next unused promo code of a kind (removed from the list). '' = none left. */
 function pp19530_code_take(string $kind): string {
+    $l=@fopen(pp19530_dir().'/kaebused-koodid.lock','c');if(!$l||!flock($l,LOCK_EX))return ''; // v21.0.46: two people at once got the same code
     $s=pp19530_settings();$list=$s['codes'][$kind]??[];if(!$list)return '';
     $code=(string)array_shift($list);$s['codes'][$kind]=$list;return pp19530_settings_save($s)?$code:'';
 }
@@ -464,6 +479,9 @@ function pp19530_post(bool $boss,array $scope,string $who): ?string {
         // kb-reply
         $text=trim(str_replace("\r",'',(string)($_POST['text']??'')));$text=mb_substr($text,0,6000,'UTF-8');
         if($text==='')return $go.'&ok=kbempty#vastus';
+        // v21.0.46: two presses or two people: the customer gets one letter
+        $lk=@fopen(pp19530_dir().'/kaebused-vastus.lock','c');if($lk)flock($lk,LOCK_EX);
+        foreach((array)(pp19530_all()[$id]['msgs']??[]) as $m)if(($m['d']??'')==='out'&&!empty($m['sent'])&&($m['text']??'')===$text&&time()-(int)($m['at']??0)<600)return $go.'&ok=kbsent';
         $s=pp19530_settings();$demo=!empty($t['demo']);
         $err=(!$demo&&$s['send'])?pp19530_send($t,$text):'';
         if($err!==''){pp19530_tx(static function(array &$T) use ($id,$text): bool {$T[$id]['draft']=$text;return true;});return $go.'&ok=kb'.$err.'#vastus';}
@@ -496,11 +514,12 @@ const PP19530_OK=['kbsaved'=>'Salvestatud.','kbcode'=>'Kood lisatud vastusesse. 
     'kbempty'=>'Kirjuta vastus.','kbsent'=>'Vastus saadetud kliendile samasse kirjavahetusse.','kbdraft'=>'Salvestatud mustandina: saatmine kliendile on väljas (Seaded).',
     'kbdemo'=>'Näidis: vastust ei saadeta kellelegi.','kbgnot'=>'Gmail pole ühendatud. Vastus jäi mustandiks.','kbgto'=>'Kliendi aadress pole õige. Vastus jäi mustandiks.',
     'kbgauth'=>'Gmail ei lase sisse: ühenda uuesti (Seaded). Vastus jäi mustandiks.','kbgsend'=>'Gmail ei saatnud. Vastus jäi mustandiks, proovi uuesti.',
+    'kbgwait'=>'Gmailist ei tulnud vastust. Vaata enne Gmaili saadetud kirju, kas vastus läks ära. Tekst on alles.',
     'kbgsaved'=>'Google andmed salvestatud. Nüüd vajuta „Ühenda Gmail”.','kbgoff'=>'Gmail lahti ühendatud.','kbgok'=>'Gmail ühendatud. Uued kirjad tulevad siia.',
     'kbgstate'=>'Ühendamine aegus. Proovi uuesti.','kbgtoken'=>'Google ei andnud luba. Kontrolli Client ID, Client secret ja tagasisuunamise aadressi.','kbgsave'=>'Ei saanud salvestada.',
     'kbnew'=>'Uued kirjad loetud.','kbnone'=>'Uusi kirju pole.','kbkey'=>'Salvestatud.','kbkeybad'=>'See ei näe välja nagu API võti.','kbswitch'=>'Salvestatud.',
     'kbcodes'=>'Koodid salvestatud.','kbtpl'=>'Mallid salvestatud.','kbai'=>'AI soovitus uuendatud.','kbaibad'=>'AI ei vastanud. Vali kategooria ise.'];
-const PP19530_BAD=['kbnocode','kbempty','kbgnot','kbgto','kbgauth','kbgsend','kbgstate','kbgtoken','kbgsave','kbkeybad','kbaibad'];
+const PP19530_BAD=['kbnocode','kbempty','kbgnot','kbgto','kbgauth','kbgsend','kbgwait','kbgstate','kbgtoken','kbgsave','kbkeybad','kbaibad'];
 
 // ---------------------------------------------------------------- HTML
 function pp19530_when(int $ts): string {
@@ -523,6 +542,7 @@ function pp19530_list_html(array $c): string {
     $o='<section class="kb47sum'.($cnt['koik']?'':' empty74').'"><h1>Kaebused</h1><p><b>'.$cnt['lahti'].'</b> lahti'.($late?' · <span class="w47">'.$late.' möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
     if($c['boss'])$o.='<p class="tools47"><a href="?v=kaebused&amp;seaded=1" class="set79" aria-label="Kaebuste seaded">'.PP19790_ICONS['gear'].'<span>Seaded</span></a>'.(pp19530_gmail_ready()?'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kb-poll"><button type="submit">Kontrolli postkasti</button></form>':'').'</p>';
     $o.='</section>';
+    if(pp214200_broken())return $o.'<p class="note47 w">Kaebuste faili ei saa praegu lugeda. Midagi ei kustutata ja uued kirjad ootavad Gmailis. Anna sellest teada.</p>'; // v21.0.46
     if(!$cnt['koik'])$o.='<p class="none74"><i aria-hidden="true"></i>Kaebusi pole</p>'; // v19.74 (6): nothing yet = one calm line; v20.0: first, next to the settings button
     if($c['boss']&&!pp19530_gmail_ready())$o.='<p class="note47">Gmail pole veel ühendatud. <a href="?v=kaebused&amp;seaded=1#gmail">Ühenda</a> või vaata näidiseid.</p>';
     $st=pp19530_state();if($c['boss']&&pp19530_gmail_ready()&&$st['err']!==''&&time()-$st['err_at']<3600)$o.='<p class="note47 w">'.($st['err']==='gauth'?'Gmail ei lase sisse: ühenda uuesti (Seaded).':'Gmail ei vastanud. Proovin minuti pärast uuesti.').'</p>';
@@ -553,7 +573,7 @@ function pp19530_ticket_html(array $c,string $id,array $t): string {
     $o.='<header><h1>'.$e($t['subj']!==''?$t['subj']:'Kaebus').'</h1><p><span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'')
         .($lt!==''?'<span class="l47 '.$lc.'">'.($lc==='late'?PP19790_ICONS['clock']:'').$e($lt).'</span>':'').'</p>'
         .'<p class="who47"><b>'.$e($t['name']!==''?$t['name']:'Klient').'</b> <span>'.$e($t['email']).'</span><em class="lg79" title="'.$e(PP19530_LANGS[$t['lang']]??'').'">'.$e(strtoupper((string)$t['lang'])).'</em></p>';
-    $same=0;foreach(pp19530_visible($c['boss'],$c['scope']) as $k=>$x)if($k!==$id&&$x['email']===$t['email'])$same++;
+    $same=0;foreach(pp19530_visible($c['boss'],$c['scope']) as $k=>$x)if($k!==$id&&$x['email']===$t['email']&&(int)($x['at']??0)<=(int)($t['at']??0))$same++; // v21.0.46: «varasem» = really earlier
     if($same)$o.='<p class="hint47">Selle kliendi '.($same===1?'1 varasem kaebus':$same.' varasemat kaebust').': <a href="?v=kaebused&amp;f=koik">vaata</a></p>';
     if($t['sum']!=='')$o.='<p class="sum47">'.$e($t['sum']).'</p>';
     $o.='</header><ol class="msgs47">';

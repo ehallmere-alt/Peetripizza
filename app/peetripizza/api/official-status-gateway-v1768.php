@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__).'/auth/kirjuta-v214200.php'; // v21.0.46
 
 /*
  * Peetri Pizza v17.68
@@ -73,7 +74,7 @@ function pp1833_journal(array $ctx,int $code,array $data): void {
         $lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];
         $lines[]=$line;
         $lines=array_slice($lines,-300);
-        rewind($h);ftruncate($h,0);fwrite($h,implode("\n",$lines)."\n");fflush($h);flock($h,LOCK_UN);
+        pp214200_put($h,implode("\n",$lines)."\n");flock($h,LOCK_UN);
     }
     fclose($h);
     @chmod($file,0600);

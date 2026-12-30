@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /* Peetri Pizza v19.58 — owner 19.12 «надо что-то сделать с товарами» → «Го все» (all six):
  * Robinsoni OS → Tooted showed «Klient ei saa praegu tellida» with 60–155 products per pizzeria: everything the public
@@ -37,7 +38,7 @@ function pp19580_since(array $rows,?int $now=null): array {
                 $new[$k]=isset($old[$k])&&is_int($old[$k])?$old[$k]:($first?-$now:$now);}
             if($new!==$old||$first){$all[$pid]=$new;$changed=true;}
         }
-        if($changed){rewind($h);ftruncate($h,0);fwrite($h,json_encode($all));fflush($h);}
+        if($changed){pp214200_put($h,json_encode($all));}
         flock($h,LOCK_UN);
     }
     fclose($h);@chmod($f,0600);return $all;
