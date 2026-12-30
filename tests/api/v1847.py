@@ -43,7 +43,9 @@ for v in ['punktid','kodulehel','aruanne','pitseeriad']:
     c,html,_=req(jar,'os/?v='+v)
     check('owner tab '+v+' opens',c==200 and 'aria-current="page"' in html and 'Fatal' not in html and 'Warning' not in html,(c,html[:300]))
 c,html,_=req(jar,'os/?v=punktid')
-check('owner page shows no customer data',not re.search(r'Mari|Maasikas|5555|@',html),'leak')
+# the random csrf (64 hex) can hold "5555" by itself: only the token is taken out, the rest of the page is checked
+bare=re.sub(r'(name="csrf" value=")[0-9a-f]{64}"',r'\1"',html)
+check('owner page shows no customer data',not re.search(r'Mari|Maasikas|5555|@',bare),re.findall(r'.{30}(?:Mari|Maasikas|5555|@).{30}',bare))
 # 2. add / rename / hide
 c,html,_=req(jar,'os/?v=pitseeriad');t=csrf(html)
 c,_,_=req(jar,'os/',{'csrf':t,'action':'add','id':'47'})

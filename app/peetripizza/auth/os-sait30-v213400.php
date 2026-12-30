@@ -6,7 +6,7 @@ declare(strict_types=1);
    it lies in private_data/sait-v213400/ and only the owner's login opens it (?v=sait).
    The file runs in a sandbox: it can not read the OS, its cookies or its forms, and it can not call any server.
    It takes no orders and changes nothing on peetripizza.ee. Since 21.0.35 OS writes the hours, Ooteaeg and Otsas into it (os-sait30-elus-v213500.php). */
-require_once __DIR__.'/os-sait30-elus-v213500.php';
+require_once __DIR__.'/os-sait30-elus-v213500.php';require_once __DIR__.'/os-sait30-valik-v213600.php';
 const PP213400_MAX=12*1024*1024;
 
 function pp213400_dir(): string {return dirname(__DIR__).'/private_data/sait-v213400';}
@@ -59,6 +59,6 @@ function pp213400_card(string $csrf,DateTimeZone $tz): string {
     $up=static fn(string $t,string $cls):string=>'<div class="up213" data-csrf="'.$c.'"><label class="'.$cls.'"><span>'.$t.'</span><input type="file" accept=".html,text/html"></label><progress max="100" value="0" hidden></progress><p role="status"></p></div>';
     $o='<section class="panel wide sait213" id="sait30"><div class="s213"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6.500 6.500v.1M9.500 6.500v.1M8 14.500h8"/></svg><div><h2>Uus koduleht 3.0</h2><p>Kontseptsioon näitamiseks. Tellimusi see vastu ei võta, päris koduleht ei muutu.</p></div>';
     if(!$at)return $o.$up('Lisa saidi fail','go213b').'</div></section>';
-    return $o.'<a class="go213b" href="?v=sait">Ava sait 3.0</a></div>'.pp213500_line(pp213400_file(),new DateTimeImmutable('now',$tz)).'<details class="m213"><summary>Vaheta või eemalda<small>Lisatud '.(new DateTimeImmutable('@'.$at))->setTimezone($tz)->format('j.n.Y H:i').'</small></summary><div>'.$up('Vali uus fail','b213')
+    return $o.'<a class="go213b" href="?v=sait">Ava sait 3.0</a></div>'.pp213500_line(pp213400_file(),new DateTimeImmutable('now',$tz)).pp213600_form($csrf,(new DateTimeImmutable('now',$tz))->format('Y-m-d')).'<details class="m213"><summary>Vaheta või eemalda<small>Lisatud '.(new DateTimeImmutable('@'.$at))->setTimezone($tz)->format('j.n.Y H:i').'</small></summary><div>'.$up('Vali uus fail','b213')
         .'<form method="post"><input type="hidden" name="csrf" value="'.$c.'"><input type="hidden" name="action" value="sait-del"><label class="sure86"><input type="checkbox" name="sure" value="1" required> Kinnitan</label><button type="submit" class="b213">Eemalda</button></form></div></details></section>';
 }

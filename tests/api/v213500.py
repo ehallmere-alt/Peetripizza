@@ -35,7 +35,9 @@ const shutNow=p=>{const h=p.h[DAY];return !h||NOW()>=h[1]*60||NOW()<h[0]*60};
 const lahti=p=>shutNow(p)?t('shut'):t('till',{t:hm(p.h[DAY][1]*60)});
 const slots=()=>{const p=pt(),n=shutNow(p),h=p.h[DAY+(n?1:0)];if(!h)return [];let x=n?h[0]*60+30:Math.ceil((NOW()+wait()+5)/15)*15,o=[];for(;x<=h[1]*60&&o.length<60;x+=15)o.push(hm(x));return o};
 const add=()=>{const p={},fr=0,XX=fr||p.hh?[]:EX;return [XX.length,`${EX.map(([k])=>b('ex:'+k)).join()}`]},b=x=>x;
-const IMG={i:1},feat=()=>['a','b','c'].filter(i=>i&&IMG[P[i].img]);
+const IMG={i:1},STAR={kolde:['Margherita','Mafioso','Uus']};
+const feat=()=>(STAR[S.pt]||STAR.kolde).map(n=>pt().menu.find(i=>P[i].n==n)).filter(i=>i&&IMG[P[i].img]);
+const head=()=>'',note=()=>'',menu=()=>`${head(1)}${note()}<section class="show"`;
 const prev=()=>['a','b'].map(s=>[s,s]).filter(x=>x[0]);
 const hf=()=>{const m=pt().menu.filter(i=>!P[i].hh);const o={},opts=pt().menu.filter(i=>!P[i].hh);return [m,opts]};
 let n=0;function draw(){n++}
