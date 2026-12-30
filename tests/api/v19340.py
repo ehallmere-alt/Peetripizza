@@ -74,7 +74,7 @@ js=open(WEB+'/assets/live-push-v1894.js').read()
 fn=js[js.index(' const up='):js.index(' function facts(')]
 r=subprocess.run(['node','-e',fn+';const o={};extras("Põhi: õhuke; Ilma: sibul; Lisandid: 2x pepperoni, jalapeno",2,o);console.log(JSON.stringify(o))'],capture_output=True,text=True)
 check('JS extras = PHP extras',json.loads(r.stdout or '{}')=={'− Sibul':2,'+ Pepperoni':4,'+ Jalapeno':2},r.stdout+r.stderr)
-check('JS keeps under 24 KB',"encode(JSON.stringify({action:'sync',orders:list})).length>22000" in js)
+check('JS keeps under the limit of the server (192 KB)',"encode(JSON.stringify({action:'sync',orders:list})).length>180000" in js)
 # 3 Aruanne
 c,a=req(o,'os/?v=aruanne&p=kuu')
 check('aruanne 200',c==200,c)

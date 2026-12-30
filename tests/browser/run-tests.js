@@ -1560,10 +1560,10 @@ await test('v21.0.39: customer page: a hanging answer does not stop it, a passed
  const p=await page(browser,{viewport:{width:390,height:844}});let mode='hang',n=0;
  await p.clock.install();
  await p.route('**/api/track-status.php*',r=>{n++;if(mode==='hang')return;return r.fulfill({json:{ok:true,status:mode==='x'?'cancelled':'active',fresh:true,number:'5',brand:'peetri',rated:0,ready_at:new Date(Date.now()+(mode==='past'?-3600000:36000000)).toISOString(),place:{name:'Kose',address:'Kose 1',phone:'5551234'}}});});
- await p.goto(BASE+'t.php?t=65.ABCDEFGHJKLM');await p.waitForTimeout(300);assert(n===1,'no request');
+ await p.goto(BASE+'t.php?t=65.ABCDEFGHJKLM&l=et');await p.waitForTimeout(300);assert(n===1,'no request');
  mode='past';await p.clock.runFor(31000);await p.waitForTimeout(300);assert(n>=2,'the page stopped after a hanging answer');
  let t=await p.innerText('#t29');assert(/Valmistame/.test(t)&&!/Valmib umbes/.test(t),'passed time shown: '+t);
- mode='ok';await p.clock.runFor(16000);await p.waitForTimeout(300);t=await p.innerText('#t29');assert(/Valmib umbes kell/.test(t),'time missing: '+t);
+ mode='ok';await p.clock.runFor(16000);await p.waitForTimeout(300);t=await p.innerText('#t29');assert(/Valmib .*umbes kell/.test(t),'time missing: '+t);
  mode='x';await p.clock.runFor(16000);await p.waitForTimeout(300);t=await p.innerText('#t29');assert(/tühistatud/.test(t)&&!/Valmistamisel/.test(t)&&await p.isVisible('#t29-tel'),'cancelled: '+t);
  await p.ctx.close();
 });
@@ -2788,6 +2788,33 @@ await test('v21.0.14: lower cards — the example with a note, two pizzas, sauce
  const a=await st();await p.evaluate(()=>document.documentElement.classList.remove('pp-k7'));await p.waitForTimeout(300);const b=await st();
  assert(a.b<=680&&a.btn.every(x=>x>=50)&&a.name===b.name&&b.h-a.h>=50,JSON.stringify({a,b}));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.41: customer page in the language of the phone, the day of a pre-order, the state on the tab',async()=>{
+ for(const [q,lang,cook,day,tab,big] of [['','en','We are making your order',/Ready on \d+\.\d+ at about \d\d:\d\d/,'In the kitchen',390],['&l=ru','ru','Готовим твой заказ',/Будет готов \d+\.\d+ примерно в \d\d:\d\d/,'Готовится',320],['&l=et','et','Valmistame sinu tellimust',/Valmib \d+\.\d+ umbes kell \d\d:\d\d/,'Valmistamisel',320]]){
+  const p=await page(browser,{viewport:{width:big,height:760}});await p.setExtraHTTPHeaders({'Accept-Language':'en-GB,en;q=0.9'});
+  await p.route('**/api/track-status.php*',r=>r.fulfill({json:{ok:true,status:'active',fresh:true,number:'5',brand:'peetri',rated:0,ready_at:new Date(Date.now()+3*86400000).toISOString(),place:{name:'Kose',address:'Kose 1',phone:'5551234'}}}));
+  await p.goto(BASE+'t.php?t=65.ABCDEFGHJKLM'+q);await p.waitForFunction(()=>document.querySelector('#t29').dataset.state==='cooking');
+  const r=await p.evaluate(()=>({l:document.documentElement.lang,t:document.querySelector('#t29').innerText,title:document.title,w:document.documentElement.scrollWidth-innerWidth,nav:[...document.querySelectorAll('header nav a')].map(a=>a.getBoundingClientRect().height)}));
+  assert(r.l===lang&&r.t.includes(cook)&&day.test(r.t.replace(/\s+/g,' '))&&r.title.startsWith(tab+' ·'),JSON.stringify(r));assert(r.w<=0&&r.nav.length===3&&r.nav.every(h=>h>=44),'layout '+JSON.stringify(r));
+  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
+});
+await test('v21.0.41: Otsas tapped while the server was answering is sent, not put back',async()=>{
+ const p=await page(browser);let slow=false,marks=[];const posts=[];
+ await p.route('**/api/otsas-v19360.php*',async r=>{const post=r.request().method()==='POST';if(post)for(const c of r.request().postDataJSON().changes){posts.push(c);marks=marks.filter(k=>k!==c.k);if(!c.a)marks.push(c.k);}const m=[...marks];if(slow)await new Promise(x=>setTimeout(x,900));await r.fulfill({json:{ok:true,known:true,marks:m}}).catch(()=>{});});
+ await p.goto(url);await p.waitForFunction(()=>window.PP19360);await p.waitForTimeout(3500);slow=true;
+ const k=await p.evaluate(()=>{const x=products.find(x=>x.available);PP19360.sync();return new Promise(ok=>setTimeout(()=>{x.available=false;ok(x.category+'|'+x.name);},300));});
+ await p.waitForTimeout(3500);const now=await p.evaluate(k=>products.find(x=>x.category+'|'+x.name===k).available,k);
+ assert(now===false,'the tap was put back');assert(posts.some(c=>c.k===k&&c.a===false),'the tap was not sent '+JSON.stringify(posts));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.41: «Hiljem» does not hide a new message of the owner; a failed «Tehtud» says so; the fifth task is counted',async()=>{
+ const p=await page(browser);let tasks=[{id:'t1',t:'Puhasta ahi',due:''}],notice=null;
+ await p.route('**/api/owner-msg-v1881.php*',r=>r.request().method()==='POST'?r.fulfill({status:503,json:{ok:false}}):r.fulfill({json:{ok:true,notice,tasks}}));
+ const again=()=>p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+ await p.goto(url);await p.waitForSelector('.pp1881-msg',{timeout:15000});await p.evaluate(()=>document.querySelector('.pp1881-msg .t .ok').click());await p.waitForFunction(()=>/Ei salvestunud/.test(document.body.innerText));
+ await p.evaluate(()=>document.querySelector('.pp1881-msg .later').click());await again();await p.waitForTimeout(500);assert(await p.$('.pp1881-msg')===null,'«Hiljem» does not hide');
+ notice={id:'n9',t:'Homme kontroll'};await again();await p.waitForSelector('.pp1881-msg .n');
+ tasks=[1,2,3,4,5,6].map(i=>({id:'t'+i,t:'Asi '+i,due:''}));await again();await p.waitForFunction(()=>/Veel 2 ülesannet/.test(document.querySelector('.pp1881-msg')?.innerText||''));
+ p.errors=p.errors.filter(e=>!/503/.test(e));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await browser.close();
 const failed=results.filter(r=>!r.ok);

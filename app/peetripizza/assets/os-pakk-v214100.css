@@ -1,0 +1,11 @@
+/* Peetri Pizza v21.0.41 — Robinsoni OS: small things found on every page at 360, 390 (large text), 768 and 1280 px.
+ * 1. an iPhone zooms into a field with letters under 16 px and leaves the page zoomed  2. names of lessons, partners and offers in two
+ * lines instead of «…»  3. Karbid with large text is not wider than the screen  4. the pair Peetri / Pappa is not cut at the edge */
+@media(max-width:820px){
+ html body.os93 main :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=hidden]),select,textarea){font-size:max(16px,1em)!important}
+}
+html body.os93 .fr280-list b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html body.os93.v-uus .seg86{overflow:visible}
+html body.os93.v-uus .seg86 label:first-child>span{border-radius:11px 0 0 11px}html body.os93.v-uus .seg86 label:last-child>span{border-radius:0 11px 11px 0}
+@media(max-width:480px){html body.os93:is(.tx1,.tx2).v-karbid .pmini60{flex-wrap:wrap}html body.os93:is(.tx1,.tx2).v-karbid .pmini60 a{flex:1 1 40%}}
+@media(max-width:480px){html body.os93:is(.tx1,.tx2) main :is(.m47,.nm79,label>input[name="to[]"]+span){white-space:normal;overflow:visible;overflow-wrap:anywhere}}

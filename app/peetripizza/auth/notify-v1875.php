@@ -101,7 +101,8 @@ function pp1875_text(string $brand,string $action,array $o,?int $wait,int $now):
         $at=$now+$wait*60;
         if($kuller){$dm=$o['estimated_delivery_minutes']??null;$at=is_numeric($dm)&&(int)$dm>0&&(int)$dm<180?$at+(int)$dm*60:null;}
     }
-    $hm=$at!==null?(new DateTimeImmutable('@'.$at))->setTimezone($tz)->format('H:i'):null;
+    $hm=null;if($at!==null){$dt=(new DateTimeImmutable('@'.$at))->setTimezone($tz);$hm=$dt->format('H:i');
+        if($dt->format('Ymd')!==(new DateTimeImmutable('@'.$now))->setTimezone($tz)->format('Ymd'))$hm=$hm.' ('.$dt->format('j.m').')';} // v21.0.41: a pre-order for another day says the day
     if($kuller)return $brand.': tellimus'.$n.' on kinnitatud.'.($hm?' Kuller toob selle umbes kell '.$hm.'.':'');
     return $brand.': tellimus'.$n.' on kinnitatud.'.($hm?' Valmib umbes kell '.$hm.'.':'').' Anname teada, kui on valmis.';
 }
@@ -260,6 +261,8 @@ function pp203500_place(int $loc): array {
     try{
         $c=pp1883_site_contacts()[(string)$loc]??[];$o['address']=pp1883_address((string)($c['address']??''));$o['phone']=pp1883_phone((string)($c['phone']??''));
     }catch(Throwable $e){}
+    try{require_once __DIR__.'/hoia-v214100.php';$o['phone']=pp214100_phone($loc,$o['phone']); // v21.0.41: the phone of the kitchen, as in OS
+    }catch(Throwable $e){}
     return $o;
 }
 
@@ -277,7 +280,7 @@ function pp1929_make_link(int $loc,string $liveId,string $num,?int $readyAt,stri
             $all=is_array($data['links']??null)?$data['links']:[];
             $all=array_filter($all,static fn($v)=>is_array($v)&&(int)($v['expires']??0)>$now);
             if(count($all)>=900)throw new RuntimeException('too_many_links');
-            $all[$hash]=['order_id'=>$liveId,'expires'=>$now+86400,'created'=>$now,'n'=>$num,'b'=>$brand,'at'=>$readyAt,'sms'=>true,'p'=>$place];
+            $all[$hash]=['order_id'=>$liveId,'expires'=>max($now+86400,min((int)$readyAt+43200,$now+14*86400)),'created'=>$now,'n'=>$num,'b'=>$brand,'at'=>$readyAt,'sms'=>true,'p'=>$place];
             $data=['links'=>$all];
         });
         return $siteUrl.'/t.php?t='.$token;

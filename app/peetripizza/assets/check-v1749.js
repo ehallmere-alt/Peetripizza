@@ -6,7 +6,7 @@
  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
  async function load(){
   let j;try{const r=await fetch('api/heartbeat.php',{credentials:'same-origin',cache:'no-store'});j=await r.json();if(!r.ok||!j.ok)throw 0;}
-  catch(_){$('sum').replaceChildren(el('p','pp1749-bad','Serveriga ühendus puudub või sisselogimine aegus.'));return;}
+  catch(_){$('sum').replaceChildren(el('p','pp1749-bad','Serveriga ühendus puudub või sisselogimine aegus.'));$('list').replaceChildren();return;} // 21.0.41: old «just nüüd» lines are not true any more
   const now=j.now,list=j.devices||[];
   const on=list.filter(d=>now-d.seen<180);
   const liveOk=on.filter(d=>d.mode==='live'&&d.live_at&&now-d.live_at<180);

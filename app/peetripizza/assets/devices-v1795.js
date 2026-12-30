@@ -87,6 +87,9 @@ async function refresh() {
 
   } catch (e) {
     $('error').textContent = 'Seadmeid ei saanud laadida. Proovi uuesti.';
+    // 21.0.41: what stood here a while ago is not the state of now
+    for (const id of ['total','online','warnings']) $(id).textContent = '—';
+    $('devices').replaceChildren();
   }
 }
 

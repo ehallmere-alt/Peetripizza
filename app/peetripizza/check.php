@@ -15,4 +15,4 @@ $pp19480_pappa=is_array($loc)&&function_exists('pp1848_brand')&&pp1848_brand((in
 <section class="pp1749-sum" id="sum" aria-live="polite"><p>Laen…</p></section>
 <section><h2>Tahvlid</h2><div id="list" class="pp1749-list"></div></section>
 <p class="pp1749-note">Tahvel annab endast märku iga minut, kui töölaud on lahti. Siin pole tellimusi ega kliendi andmeid. Leht uueneb ise iga 30 sekundi järel.</p>
-</main><script src="assets/check-v1749.js?v=17.49.0"></script></body></html>
+</main><script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/check-v1749.js?v=21.0.41"></script></body></html>

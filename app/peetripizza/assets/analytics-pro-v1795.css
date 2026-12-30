@@ -28,14 +28,14 @@ h1{font-size:36px;letter-spacing:-1px;margin:9px 0}
 .bar{height:100%;display:flex;align-items:flex-end;min-width:0}
 .bar-inner{background:#91d0a9;border-radius:5px 5px 0 0;width:100%;min-height:2px}
 .bar-inner.peak{background:#16824e}
-.axis{display:flex;justify-content:space-between;color:#86948b;font-size:11px;padding-top:11px}
-.note{color:#8a968d;font-size:12px;line-height:1.6;margin-top:20px}
+.axis{display:flex;justify-content:space-between;color:#5f6e65;font-size:12px;padding-top:11px}
+.note{color:#5f6e65;font-size:12px;line-height:1.6;margin-top:20px}
 @media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){main{padding:20px 12px}.metrics{gap:8px}
 .metrics article{padding:15px}.metrics strong{font-size:25px}
 .panel{padding:15px}.chart{gap:2px;height:190px}
 h1{font-size:30px}.periods button{flex:1;padding:11px 8px;font-size:12px}
-.panel h2{font-size:16px}#peak{font-size:10px}}
+.panel h2{font-size:16px}#peak{font-size:12px}}
 
 
 /* v17.95: tablet improvements */
