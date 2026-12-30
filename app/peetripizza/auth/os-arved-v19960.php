@@ -13,7 +13,7 @@ const PP19965_WHO=['name'=>['Ettevõte',90],'reg'=>['Registrikood',20],'kmkr'=>[
 const PP19965_SELL=PP19965_WHO+['iban'=>['IBAN',42],'email'=>['E-post',80],'vat'=>['Käibemaks, %',5],'days'=>['Maksetähtaeg, päeva',3]];
 const PP19965_MON=['','jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
 const PP19965_OK=['seller'=>'Sinu andmed salvestatud.','made'=>'Arve on koostatud. Laadi PDF alla ja saada ise.','void'=>'Arve on tühistatud, number jääb alles.','dup'=>'Selle kuu arve on juba olemas.',
-    'noseller'=>'Täida enne oma ettevõtte andmed: nimi, registrikood ja IBAN.','nobuyer'=>'Kirjuta ostja ettevõte ja registrikood.','sum'=>'Kontrolli summat.','month'=>'Arve saab teha lõppenud kuu kohta.','fail'=>'Ei saanud salvestada (private_data).'];
+    'noseller'=>'Täida enne oma ettevõtte andmed: nimi, registrikood ja IBAN.','nobuyer'=>'Kirjuta ostja ettevõte ja registrikood.','sum'=>'Kontrolli summat.','month'=>'Arve saab teha lõppenud kuu kohta.','iban'=>'IBAN on vigane ja jäi endiseks. Muu on salvestatud.','kmkr'=>'KMKR number on EE ja 9 numbrit, see jäi endiseks. Muu on salvestatud.','fail'=>'Ei saanud salvestada (private_data).'];
 
 function pp19965_data(): array {
     $j=pp1881m_read(PP19965_FILE);$s=[];foreach(array_keys(PP19965_SELL) as $k)$s[$k]=(string)($j['s'][$k]??'');
@@ -26,7 +26,31 @@ function pp19965_months(string $today): array {$o=[];$d=new DateTimeImmutable(su
 function pp19965_fees(string $m,array $pts): array {
     $a=$m.'-01';$b=(new DateTimeImmutable($a))->modify('first day of next month')->format('Y-m-d');$t=[];
     foreach($pts as $id=>$p)$t[(int)$id]=(int)pp1861_sum((array)$p['days'],$a,$b)['m'];
-    return array_filter(pp19320_fees($t,$a,$b,true),static fn($f)=>!$f['demo']);
+    return array_filter(pp19320_fees($t,$a,$b,true,static fn(int $i,string $x,string $y):int=>(int)pp1861_sum((array)($pts[$i]['days']??[]),$x,$y)['m']),static fn($f)=>!$f['demo']);
+}
+/** v21.0.52: what the owner must look at before making the invoice: a part of the month, orders not read to the end, a sum OS cannot count. */
+function pp215200_check(int $id,array $f,array $p,string $m): array {
+    $d=static fn(string $x):string=>(new DateTimeImmutable($x))->format('j.m');$o=[];$b=(new DateTimeImmutable($m.'-01 00:00',new DateTimeZone('Europe/Tallinn')))->modify('+1 month');
+    if(isset($f['span'])){$r=pp19320_fee_rule($f['pay']);
+        $o[]='Leping kehtis '.$d($f['span'][0]).'–'.$d((new DateTimeImmutable($f['span'][1]))->modify('-1 day')->format('Y-m-d')).'.'.(isset($r['pct'])?' Käive on nende päevade kohta.':'').(isset($r['eur'])?' Kindel tasu on terve kuu eest, vajadusel paranda.':'');}
+    if(function_exists('pp211900_seen')&&($s=pp211900_seen($id,$p))<$b->getTimestamp())
+        $o[]=$s>0?'OS on lugenud selle pitseeria tellimusi '.(new DateTimeImmutable('@'.$s))->setTimezone(new DateTimeZone('Europe/Tallinn'))->format('j.m').' seisuga. Kuu käive võib olla suurem.':'OS ei tea, kas kuu tellimused on kõik loetud. Võrdle käivet kassaga.';
+    if($f['cents']===null)$o[]='Tasu ei saa ise arvutada'.($f['pay']!==''?' („'.$f['pay'].'”)':'').'. Kirjuta summa.';
+    return $o;
+}
+/** v21.0.52: the buyer of the last invoice, else the partner's card in Partnerid. */
+function pp215200_buyer(int $id,array $B): array {
+    if(!empty($B[$id]))return (array)$B[$id];
+    if(function_exists('ppfk_all'))foreach(ppfk_all() as $r)if(in_array($id,$r['pids'],true)){
+        foreach($r['pids'] as $p)if(!empty($B[$p]))return (array)$B[$p]; // his other pizzeria already has an invoice
+        return ['name'=>$r['n'],'reg'=>$r['reg']];}
+    return [];
+}
+/** v21.0.52: true = a number that can exist. One wrong digit in the IBAN sends the money of every invoice to nobody. */
+function pp215200_iban_ok(string $i): bool {
+    $i=strtoupper((string)preg_replace('/[\s\x{a0}]+/u','',$i));if(!preg_match('/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/D',$i)||(str_starts_with($i,'EE')&&strlen($i)!==20))return false;
+    $r=0;foreach(str_split(substr($i,4).substr($i,0,4)) as $c)foreach(str_split(ctype_alpha($c)?(string)(ord($c)-55):$c) as $n)$r=($r*10+(int)$n)%97;
+    return $r===1;
 }
 function pp19965_live(array $A,int $pid,string $m): ?string {foreach($A as $n=>$r)if((int)($r['pid']??0)===$pid&&($r['m']??'')===$m&&($r['st']??'')==='ok')return (string)$n;return null;}
 
@@ -36,7 +60,9 @@ function pp19965_post(array $p,array $pts,string $today): string {
     $take=static function(array $F,string $pre)use($p):array{$o=[];foreach($F as $k=>[,$max])$o[$k]=pp1881m_text((string)($p[$pre.$k]??''),$max);return $o;};
     if($w==='seller'){
         $s=$take(PP19965_SELL,'s_');$v=str_replace(',','.',$s['vat']);$s['vat']=is_numeric($v)&&$v>=0&&$v<=40?(string)(float)$v:'24';$s['days']=(string)max(1,min(90,(int)$s['days']?:14));
-        return $back.'&ok96='.(pp19950_update(PP19965_FILE,static function(array $j)use($s):array{$j['s']=$s;return $j;})?'seller':'fail');}
+        if($s['iban']!==''){if(!pp215200_iban_ok($s['iban'])){$bad52='iban';$s['iban']=$D['s']['iban'];}else $s['iban']=trim(chunk_split(strtoupper((string)preg_replace('/[\s\x{a0}]+/u','',$s['iban'])),4,' '));}
+        $s['kmkr']=strtoupper((string)preg_replace('/\s+/u','',$s['kmkr']));if(str_starts_with($s['kmkr'],'EE')||ctype_digit($s['kmkr'])){if(ctype_digit($s['kmkr']))$s['kmkr']='EE'.$s['kmkr'];if(!preg_match('/^EE\d{9}$/D',$s['kmkr'])){$bad52??='kmkr';$s['kmkr']=$D['s']['kmkr'];}}
+        return $back.'&ok96='.(pp19950_update(PP19965_FILE,static function(array $j)use($s):array{$j['s']=$s;return $j;})?($bad52??'seller'):'fail');}
     if($w==='void'){
         $n=(string)($p['n']??'');if(!isset($D['a'][$n])||empty($p['sure']))return $back;
         return $back.'&ok96='.(pp19950_update(PP19965_FILE,static function(array $j)use($n):array{$j['a'][$n]['st']='void';return $j;})?'void':'fail');}
@@ -94,14 +120,14 @@ function pp19965_page(array $c): string {
     $ok=(string)($g['ok96']??'');$o='<p class="st19-backlink">'.pp19980_back('?v=frantsiis','Frantsiis').'</p>';
     if(isset(PP19965_OK[$ok]))$o.='<p class="msg96'.(in_array($ok,['seller','made','void'],true)?' ok':'').'" role="status">'.$e(PP19965_OK[$ok]).'</p>';
     $i=(int)array_search($m,$M,true);
-    $o.='<section class="panel wide k95"><header><h2>Arved: '.$e(pp19965_month_name($m)).'</h2><nav class="pk95" aria-label="Kuu">'.(isset($M[$i+1])?'<a href="?v=arved&amp;m='.$M[$i+1].'">‹ '.PP19965_MON[(int)substr($M[$i+1],5,2)].'</a>':'').($i>0?'<a href="?v=arved&amp;m='.$M[$i-1].'">'.PP19965_MON[(int)substr($M[$i-1],5,2)].' ›</a>':'').'</nav></header>';
+    $o.='<section class="panel wide k95"><header><h2>Arved: '.$e(pp19965_month_name($m)).'</h2><nav class="pk95" aria-label="Kuu">'.(isset($M[$i+1])?'<a href="?v=arved&amp;m='.$M[$i+1].'"><i class="ar52 l" aria-hidden="true"></i>'.PP19965_MON[(int)substr($M[$i+1],5,2)].'</a>':'').($i>0?'<a href="?v=arved&amp;m='.$M[$i-1].'">'.PP19965_MON[(int)substr($M[$i-1],5,2)].'<i class="ar52" aria-hidden="true"></i></a>':'').'</nav></header>';
     if(!$F)$o.='<p class="empty">Selle kuu kohta pole kehtivaid lepinguid. Tasu tuleb Frantsiis → Lepingud väljalt „Tasu”, näiteks 5% käibest.</p><div class="act95 go203"><a class="btn95 primary" href="?v=fr&amp;s=lepingud">Ava Lepingud</a></div>'.($D['a']?'':pp20600_stub('arved'));
     $full=$D['s']['name']!==''&&$D['s']['reg']!==''&&$D['s']['iban']!=='';
     foreach($F as $id=>$f){$n=pp19965_live($D['a'],$id,$m);$r=$n!==null?$D['a'][$n]:null;
         $o.='<details class="iv96"'.((int)($g['teha']??0)===$id?' open':'').'><summary>'.($c['brandChip'])($id).'<span><b>'.$e(($c['nameOf'])($id)).'</b><small>'.$e($f['pay']!==''?$f['pay']:'tasu kirjas pole').' · käive '.$e(pp1861_eur($f['m'])).'</small></span><strong>'.($r?$e(pp1861_eur($r['sum'])):($f['cents']!==null?$e(pp1861_eur($f['cents'])):'—')).'</strong><em class="s95'.($r?' kaib95':'').'">'.($r?'Arve '.$e($n):'Koosta arve').'</em></summary>';
         if($r)$o.='<p>'.$e($r['b']['name']).', tähtaeg '.(new DateTimeImmutable($r['due']))->format('d.m.Y').'</p><div class="act95"><a class="btn95 primary" href="?v=arved&amp;pdf='.$e($n).'">Laadi PDF alla</a></div><form method="post" class="vd96">'.$hid.'<input type="hidden" name="what" value="void"><input type="hidden" name="n" value="'.$e($n).'"><label class="chk96"><input type="checkbox" name="sure" value="1" required> Arve on vale</label><button type="submit">Tühista arve</button><p class="hint95">Kui arve on juba saadetud, küsi raamatupidajalt kreeditarvet.</p></form>';
         elseif(!$full)$o.='<p class="say96">Täida enne <a href="#mina96">Minu ettevõte</a>.</p>';
-        else $o.='<form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="make"><input type="hidden" name="pid" value="'.$id.'">'.$fld(PP19965_WHO,'b_',(array)($D['b'][$id]??[]),['name','reg'])
+        else $o.=(($w52=pp215200_check((int)$id,$f,(array)($c['pts'][$id]??[]),$m))?'<p class="say96">'.$e(implode(' ',$w52)).'</p>':'').'<form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="make"><input type="hidden" name="pid" value="'.$id.'">'.$fld(PP19965_WHO,'b_',pp215200_buyer((int)$id,$D['b']),['name','reg'])
             .'<label>Tasu ilma käibemaksuta, €<input name="sum" inputmode="decimal" required maxlength="10" value="'.pp19962_num($f['cents']).'"></label><div class="w95 act95"><button type="submit" class="primary">Koosta arve</button></div></form>';
         $o.='</details>';}
     $o.='<p class="hint95">Käive on köögirakendusest, mitte kassast: võrdle enne raamatupidajaga. Arvet ise ei saadeta.</p></section>';

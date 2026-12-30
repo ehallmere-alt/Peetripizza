@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Data: private_data/os-kiri-v19960.json {'on':bool,'to':address,'week':'2026-W52','st':'ok|err|unknown','n':tries,'at':time}.
  */
 const PP19964_FILE='os-kiri-v19960.json';
-const PP19964_OK=['saved'=>'Salvestatud.','mail'=>'Kontrolli e-posti aadressi.','sent'=>'Proovikiri saadetud. Vaata postkasti.','gmail'=>'Gmail pole ühendatud. Ühenda see Kaebused → Seaded all.','bad'=>'Kiri ei läinud. Gmail ei võtnud seda vastu.','fail'=>'Ei saanud salvestada (private_data).'];
+const PP19964_OK=['saved'=>'Salvestatud.','mail'=>'Kontrolli e-posti aadressi.','sent'=>'Proovikiri saadetud. Vaata postkasti.','gmail'=>'Gmail pole ühendatud. Ühenda see Kaebused → Seaded all.','bad'=>'Kiri ei läinud. Gmail ei võtnud seda vastu.','unknown'=>'Gmail ei vastanud. Vaata postkasti, kiri võis tulla.','fail'=>'Ei saanud salvestada (private_data).'];
 
 function pp19964_conf(): array {
     $j=pp1881m_read(PP19964_FILE);$to=(string)($j['to']??'');
@@ -83,7 +83,7 @@ function pp19964_post(array $p,DateTimeImmutable $now): string {
     if(!pp19950_update(PP19964_FILE,static function(array $j)use($to,$on):array{$j['to']=$to;$j['on']=$on;return $j;}))return 'fail';
     if(($p['what']??'')!=='test')return 'saved';
     if($to==='')return 'mail';
-    [$s,$t]=pp19964_letter($now);$r=pp19964_send($to,$s,$t);return $r===''?'sent':($r==='gmail'?'gmail':'bad');
+    [$s,$t]=pp19964_letter($now);$r=pp19964_send($to,$s,$t);return $r===''?'sent':($r==='gmail'||$r==='unknown'?$r:'bad');
 }
 function pp19964_html(string $csrf,DateTimeImmutable $now,string $ok): string {
     $e='pp19950_e';$c=pp19964_conf();$g=pp19530_gmail_ready();[$s,$t]=pp19964_letter($now);

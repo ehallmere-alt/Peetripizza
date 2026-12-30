@@ -100,7 +100,7 @@ c,h=page('?v=toode&n=Margherita');x=txt(cut(h,'id="hinded32"'));check('(41) on t
 check('(41) another product has none','pole veel hinnatud' in txt(page('?v=toode&n=Kebab')[1]))
 # (42)
 sw=lambda **k:json.dump(k,open(PD+'/official-switch-v1843-47.json','w'));sw(status=True,otsas=True)
-c,h=page('?v=kontroll');x=txt(cut(h,'<section class="panel wide ko32p"'));check('(42) known facts only: 2 of 10',"2 / 10 kontrollitud" in x and x.count('Kontrollitud 7.12.2026, Kolde Selver')==2,x[:300])
+c,h=page('?v=kontroll');x=txt(cut(h,'<section class="panel wide ko32p"'));check('(42) known facts only: 2 of 10',"2 / 10 kontrollitud" in x and x.count('7.12.2026, Kolde Selver')==2 and 'Kontrollimata 8' in x and 'Kontrollitud 2' in x,x[:300])
 check('(42) every switch of the OS is there',php('require_once $argv[1]."/auth/os-log-v19100.php";echo json_encode(array_diff(array_keys(PP19100_SW),array_keys(PP203200_TEST)));')=='[]')
 K=lambda **k:req(o,'os/',dict({'csrf':t,'action':'k-save'},**k))[2]['Location']
 check('(42) a switch that is off can not be ticked',K(what='wolt',id='47').endswith('ok=0') and K(what='zzz',id='47').endswith('ok=0') and K(what='otsas',id='99').endswith('ok=0'))

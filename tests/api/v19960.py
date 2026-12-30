@@ -109,7 +109,7 @@ json.dump({'lepingud':{'11111111':{'pid':65,'start':'2020-01-01','end':'','pay':
 AF='os-arved-v19960.json'
 mk={'action':'i96','what':'make','m':LM,'pid':'65','b_name':'Õun & Šokk (Pizza) OÜ','b_reg':'12345678','sum':'100,10'}
 check('(5) without own company: refused','ok96=noseller' in P(**mk)[2])
-P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_kmkr='EE100000001',s_iban='EE00 0000',s_vat='24',s_days='14')
+P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_kmkr='EE100000001',s_iban='EE38 2200 2210 2014 5685',s_vat='24',s_days='14')
 check('(5) this month and a pizzeria without a contract: refused','ok96=month' in P(**{**mk,'m':D(0)[:7]})[2] and 'made' not in P(**{**mk,'pid':'61'})[2])
 check('(5) no buyer / bad sum: refused','ok96=nobuyer' in P(**{**mk,'b_reg':''})[2] and 'ok96=sum' in P(**{**mk,'sum':'-5'})[2] and 'a' not in J(AF))
 c,h,_=req(o,'os/?v=arved');n=int(LM[5:]);days=(datetime.strptime(D(0)[:7],'%Y-%m')-datetime.strptime(LM,'%Y-%m')).days
@@ -122,7 +122,7 @@ check('(5) a real PDF',x.headers.get('Content-Type')=='application/pdf' and pdf.
 P(action='i96',what='void',n=nr,m=LM,sure='1');P(**mk);A=J(AF)['a']
 check('(5) cancelled keeps its number, the next one is 002',[(n,r['st']) for n,r in A.items()]==[(nr,'void'),(Y+'-002','ok')],A)
 c,h,_=req(o,'os/?v=arved');check('(5) page',c==200 and not bad(h) and 'tühistatud' in h and '-002' in h)
-P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_iban='EE00',s_vat='24',s_days='14');P(action='i96',what='void',n=Y+'-002',m=LM,sure='1');P(**mk)
+P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_iban='EE382200221020145685',s_vat='24',s_days='14');P(action='i96',what='void',n=Y+'-002',m=LM,sure='1');P(**mk)
 check('(5) seller without KMKR: no VAT; old invoice not touched',J(AF)['a'][Y+'-003']['tax']==0 and J(AF)['a'][Y+'-002']==dict(A[Y+'-002'],st='void'))
 
 # 6 Google QR

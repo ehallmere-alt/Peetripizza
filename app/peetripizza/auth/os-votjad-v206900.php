@@ -139,7 +139,7 @@ function ppfa_ask_page(array $c): string {
 
 function ppfa_letters_page(): string {
     $o='<section class="panel wide k95 fa69"><header><h2>Kirjad</h2></header><p>Loe iga tekst üks kord läbi ja kinnita. Edasi paneb OS nime, summad ja kuupäevad ise sisse, kirja saadad sina.</p><div class="ki89">';$H=['',''];$N=[0,0];
-    foreach(PPFA_LET as $k=>[$t]){$L=ppfa_letter($k);$i=$L['ok']?1:0;$N[$i]++;$H[$i].='<li><a href="?v=votjad&amp;osa=kirjad&amp;k='.$k.'"><i class="ic76" aria-hidden="true">'.pp208900_svg($k).'</i><span class="n95"><b>'.$t.'</b><small>'.pp19950_e((string)preg_replace('/\{[^}]*\}/','…',$L['s'])).'</small></span><strong aria-hidden="true">›</strong></a></li>';}
+    foreach(PPFA_LET as $k=>[$t]){$L=ppfa_letter($k);$i=$L['ok']?1:0;$N[$i]++;$H[$i].='<li><a href="?v=votjad&amp;osa=kirjad&amp;k='.$k.'"><i class="ic76" aria-hidden="true">'.pp208900_svg($k).'</i><span class="n95"><b>'.$t.'</b><small>'.pp19950_e((string)preg_replace_callback('/\{([^}]*)\}/',static fn($x)=>'('.mb_strtolower(trim((string)preg_replace('/\(.*$/u','',(string)(PPFA_LET[$k][3][$x[1]][0]??$x[1]))),'UTF-8').')',$L['s'])).'</small></span><strong aria-hidden="true">›</strong></a></li>';}
     return $o.str_replace('<ul>','<ul class="ls95 av95">',pp208900_group('Mustand, loe läbi ja kinnita',$N[0],$H[0],'w89').pp208900_group('Kinnitatud',$N[1],$H[1])).'</div></section>';
 }
 function ppfa_letter_page(string $k,array $c): string {
