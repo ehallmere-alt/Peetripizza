@@ -100,6 +100,19 @@ function pp_limit_attempts(): bool {
     return $allowed;
 }
 
+/** v21.0.39: a right password gives its own try back. The 8 tries per 15 min are per internet address, one for all tablets of a pizzeria:
+ *  after 8 good logins the ninth tablet heard «Liiga palju katseid». Wrong passwords count as before. */
+function pp_limit_giveback(): void {
+    $file=sys_get_temp_dir().'/pp-login-'.hash('sha256','peetri-login:'.($_SERVER['REMOTE_ADDR']??'unknown')).'.json';
+    $h=@fopen($file,'c+');if(!$h)return;
+    if(flock($h,LOCK_EX)){
+        $old=(string)stream_get_contents($h);$d=json_decode($old,true);
+        if(is_array($d)&&(int)($d['count']??0)>0){$d['count']=(int)$d['count']-1;pp_rewrite($h,json_encode($d),$old);}
+        flock($h,LOCK_UN);
+    }
+    fclose($h);
+}
+
 function pp_locations(): array {
     $file=dirname(__DIR__,3).'/peetri_locations.php';
     $items=is_file($file)?require $file:[['id'=>65,'name'=>'Kose']];

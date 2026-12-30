@@ -110,10 +110,15 @@ window.PPPrintMonitor={
   try{const j=await post({action:'claim',order:o.id,number:String(o.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),kind:'auto'});return j.claimed===true;}
   catch(_){return true;} // server unreachable: a double ticket is better than a missing one
  },
+ // 21.0.39: a ticket that went to the Windows print agent (print-hub-v1822.js)
+ sent(details,kind){
+  const id=details&&details.id;if(!ID_RE.test(id||''))return;
+  post({action:'claim',order:id,number:String(details.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),kind}).catch(()=>{});
+ },
  opened(details,kind,w){
   local.lastOk=Date.now();
   const id=details&&details.id;
-  if(ID_RE.test(id||'')&&kind!=='auto'&&kind!=='test')post({action:'claim',order:id,number:String(details.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),kind}).catch(()=>{});
+  if(ID_RE.test(id||'')&&kind!=='auto'&&kind!=='test'&&!details.logged)post({action:'claim',order:id,number:String(details.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),kind}).catch(()=>{});
   if(kind==='test'||(details&&details.viaHub))return; // v18.22: tickets from a tablet print on the kitchen PC without the "kas tšekk tuli välja?" bar
   let asked=false;const later=()=>{if(asked)return;asked=true;askResult(details,kind);};
   try{w.addEventListener('afterprint',()=>setTimeout(later,300));}catch(_){}

@@ -2538,7 +2538,7 @@ try{
  function watch(){for(const id of ['newOrders','activeOrders','doneOrders']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{try{add()}catch(_){}}).observe(el,{childList:true});}}
  setInterval(()=>{try{add()}catch(_){}},3000); // safety net if another layer rebuilds a card header
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{watch();add()},{once:true});else{watch();add();}
- window.PP1917={add};
+ window.PP1917={add,details};
 })();
 }catch(e){setTimeout(function(){throw e;});}
 /* == print-hub-v1822.js == */
@@ -2567,21 +2567,35 @@ try{
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
   try{
    const r=await fetch('api/print-queue-v1822.php',body?{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},body:JSON.stringify(body),signal:c.signal}:{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:c.signal});
-   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));return j;
+   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok){const e=Error(j.error||('HTTP '+r.status));e.refused=r.status<500;throw e;}return j;
   }finally{clearTimeout(t)}
  }
 
  /* Tablet: send instead of printing here */
+ // 21.0.39: the answer can be lost while the server already has the ticket. The same key goes along on the second try (and on a new
+ // press within 2 min), so one press is one ticket. The kitchen hears «ei saanud saata» only after the second try.
+ const unsure=new Map();
+ const newKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
  async function send(details,kind){
+  const oid=String(details&&details.id||''),k0=unsure.get(oid),key=k0&&Date.now()-k0.at<120000?k0.key:newKey();
   try{
    // v18.62: the finished ticket goes along, so the Windows print agent prints the same ticket with no Chrome dialog.
    let html='';try{const P=window.PPPrint169;html=P&&typeof P.html==='function'?String(P.html(details,kind||'manual')||''):''}catch(_){html=''}
-   const j=await api({action:'enqueue',kind:kind||'manual',details,html:html.length<=100000?html:''});
+   const body={action:'enqueue',kind:kind||'manual',details,key,html:html.length<=100000?html:''};
+   let j;
+   try{j=await api(body);}catch(e){if(e&&e.refused)throw e;await new Promise(r=>setTimeout(r,1500));j=await api(body);}
+   unsure.delete(oid);
+   // 21.0.39: a ticket the Windows agent prints was never in the print log: the next «Prindi» did not ask and had no «KOOPIA» on it.
+   if(j.agent&&(!j.duplicate||j.again)&&['manual','copy','retry'].includes(body.kind)){try{window.PPPrintMonitor?.sent?.(details,body.kind)}catch(_){}}
    const age=j.station_seen_ago;
    if(age===null||age===undefined||age>30)say('Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.');
    else say('Saadetud köögi printerisse');
    status();
-  }catch(e){say('Ei saanud saata köögi printerisse. Proovi uuesti.');}
+  }catch(e){
+   if(!(e&&e.refused))unsure.set(oid,{key,at:Date.now()});
+   if(kind==='auto'){try{window.PPPrintMonitor?.failed?.(details,'auto','failed')}catch(_){}} // 21.0.39: the log must not say «printed»
+   say(kind==='auto'?'Tšekk'+(details&&details.number?' #'+details.number:'')+' ei läinud köögi printerisse. Vajuta kaardil „Prindi”.':'Ei saanud saata köögi printerisse. Proovi uuesti.');
+  }
  }
  function wrap(){
   const P=window.PPPrint169;if(!P||P.__pp1822)return !!P;
@@ -2618,7 +2632,7 @@ try{
      let html='';try{html=j.job.kind==='summary'?String(window.PP18470Day&&window.PP18470Day.html?window.PP18470Day.html(j.job.details.summary):''):String(P.html(j.job.details,j.job.kind||'manual')||'')}catch(_){html=''}
      if(html&&html.length<=100000){try{await api({action:'attach',job:j.job.id,html});busy=false;setTimeout(poll,500);status();return;}catch(_){/* print here below */}}
     }
-    const d=Object.assign({},j.job.details,{viaHub:true});
+    const d=Object.assign({},j.job.details,{viaHub:true,logged:!!j.job.agent_failed}); // 21.0.39: a ticket the agent failed on is in the log already
     let ok=false;try{ok=j.job.kind==='summary'?!!(window.PP18470Day&&window.PP18470Day.printLocal(d.summary)):P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false} // 18.47: day summary
     lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
     // 18.46.2: if "done" is lost (Wi-Fi blip) the server re-sends the ticket after 90 s = double ticket.
@@ -4790,7 +4804,9 @@ try{
  if(window.PP19100)return;
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const say=m=>{try{typeof toast==='function'?toast(m):0}catch(_){}};
- let stuck=new Map(),busy=false;
+ // 21.0.39: «lost» = nobody printed the ticket in 30 min (computer off). The line went away and the kitchen thought it was printed.
+ // Now it says «Tšekk printimata»; the tap sends a new ticket. Not on ready cards.
+ let stuck=new Map(),lost=new Set(),busy=false;
  async function api(body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
   try{
@@ -4798,16 +4814,18 @@ try{
    const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));return j;
   }finally{clearTimeout(t)}
  }
+ const isLost=card=>lost.has(card.dataset.orderId)&&!card.closest('#doneOrders,#pp1711-pickup');
  function paint(){
   for(const el of document.querySelectorAll('#ordersPage .pp19100-wait')){
-   const card=el.closest('.ordercard[data-order-id]');if(!card||!stuck.has(card.dataset.orderId))el.remove();
+   const card=el.closest('.ordercard[data-order-id]');const id=card?.dataset.orderId;if(!card||!stuck.has(id)&&!isLost(card)||(el.dataset.lost==='1')===stuck.has(id))el.remove();
   }
-  if(!stuck.size)return;
+  if(!stuck.size&&!lost.size)return;
   for(const card of document.querySelectorAll('#ordersPage .ordercard[data-order-id]')){
-   if(!stuck.has(card.dataset.orderId)||card.querySelector('.pp19100-wait'))continue;
+   const waits=stuck.has(card.dataset.orderId);if(!waits&&!isLost(card)||card.querySelector('.pp19100-wait'))continue;
    const foot=card.querySelector('.cardfoot');if(!foot)continue;
    const row=document.createElement('div');row.className='pp19100-wait';row.setAttribute('role','status');
-   row.innerHTML='<span>Tšekk ootab</span><button type="button" class="pp19100-again">Prindi uuesti</button>';
+   if(!waits)row.dataset.lost='1';
+   row.innerHTML='<span>'+(waits?'Tšekk ootab':'Tšekk printimata')+'</span><button type="button" class="pp19100-again">Prindi uuesti</button>';
    foot.before(row);
   }
  }
@@ -4816,7 +4834,7 @@ try{
   try{
    const j=await api(null);const m=new Map();
    for(const s of Array.isArray(j.stuck)?j.stuck:[]){if(!s||!s.order||!s.job)continue;if(!m.has(s.order))m.set(s.order,[]);m.get(s.order).push(s.job);}
-   stuck=m;paint();
+   stuck=m;lost=new Set((Array.isArray(j.lost)?j.lost:[]).map(s=>s&&s.order).filter(o=>o&&!m.has(o)));paint();
   }catch(_){/* offline or logged out: keep what we know, LIVE and the printer bar tell the rest */}
   busy=false;
  }
@@ -4824,7 +4842,11 @@ try{
  window.addEventListener('click',async e=>{
   const b=e.target instanceof Element&&e.target.closest('#ordersPage .pp19100-again');if(!b)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  const id=b.closest('.ordercard[data-order-id]')?.dataset.orderId;const jobs=id&&stuck.get(id);if(!jobs)return;
+  const id=b.closest('.ordercard[data-order-id]')?.dataset.orderId;const jobs=id&&stuck.get(id);
+  if(!jobs){
+   const d=id&&lost.has(id)&&window.PP1917?.details?.(id);if(!d||!window.PP1822){say('Tellimuse andmed pole saadaval.');return;}
+   b.disabled=true;await window.PP1822.send(d,'manual');b.disabled=false;load();return;
+  }
   b.disabled=true;
   try{
    const j=await api({action:'again',jobs:jobs.slice(0,10)});
@@ -4837,7 +4859,7 @@ try{
  setInterval(()=>{try{paint()}catch(_){}},3000); // a card re-render drops the line; put it back
  setInterval(load,15000);setTimeout(load,4000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
- window.PP19100={load,paint,stuck:()=>stuck};
+ window.PP19100={load,paint,stuck:()=>stuck,lost:()=>lost};
 })();
 }catch(e){setTimeout(function(){throw e;});}
 /* == bonus-head-v19240.js == */

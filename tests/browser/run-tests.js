@@ -1531,6 +1531,42 @@ await test('v19.10: a ticket waiting in the print queue shows «Tšekk ootab» o
  const j2=await q();assert(j2.waiting===1&&j2.stuck.length===0,'again made a second job or did not reset: '+JSON.stringify(j2));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v21.0.39: Prindi with a lost answer is one ticket; a ticket nobody printed says «Tšekk printimata» and the tap sends a new one',async()=>{
+ const p=await page(browser);const posts=[],claims=[];let lose=1,lost=[],agent=false;
+ await p.addInitScript(()=>{try{localStorage.setItem('pp1822-hub:99','1')}catch(_){}});
+ await p.route('**/api/print-log.php*',r=>{if(r.request().method()!=='POST')return r.fulfill({json:{ok:true,orders:[]}});const b=r.request().postDataJSON();claims.push(b);return r.fulfill({json:{ok:true,claimed:true,record:{order:b.order,number:b.number||'',count:b.action==='claim'?1:0,last_at:new Date().toISOString(),last_device:'T',prints:[]}}});});
+ await p.route('**/api/print-queue-v1822.php*',r=>{const q=r.request();
+  if(q.method()!=='POST')return r.fulfill({json:{ok:true,waiting:0,stuck:[],lost,station_seen_ago:2,agent_seen_ago:null}});
+  const b=q.postDataJSON();posts.push(b);if(lose-->0)return r.abort('connectionreset');return r.fulfill({json:{ok:true,job:'0123456789abcdef',agent,station_seen_ago:2}});});
+ await p.goto(url);await p.waitForSelector('#activeOrders .ordercard[data-order-id] .pp1917-print');
+ await p.waitForFunction(()=>window.PPPrint169&&window.PPPrint169.__pp1822&&window.PPPrintMonitor);
+ const card=p.locator('#activeOrders .ordercard[data-order-id]').first(),id=await card.getAttribute('data-order-id');
+ await card.locator('.pp1917-print').click();await p.waitForTimeout(2600);
+ assert(posts.length===2&&/^[a-f0-9]{16}$/.test(posts[0].key)&&posts[0].key===posts[1].key,'not the same ticket again: '+JSON.stringify(posts.map(x=>x.key)));
+ assert(!claims.length,'the kitchen computer writes its own log: '+JSON.stringify(claims));
+ lost=[{order:id,number:'1'}];await p.evaluate(()=>window.PP19100.load());
+ const row=card.locator('.pp19100-wait');await row.waitFor();assert(/Tšekk printimata/.test(await row.innerText()),'text: '+await row.innerText());
+ agent=true;lost=[];await row.locator('.pp19100-again').click();await p.waitForTimeout(700);
+ assert(posts.length===3&&posts[2].action==='enqueue'&&posts[2].kind==='manual'&&posts[2].details.id===id&&posts[2].key!==posts[0].key,'no new ticket: '+JSON.stringify(posts[2]));
+ assert(!(await row.count()),'line stays');
+ assert(claims.length===1&&claims[0].action==='claim'&&claims[0].order===id,'agent ticket not in the log: '+JSON.stringify(claims));
+ await card.locator('.pp1917-print').click();await p.waitForSelector('#pp1714-print-dialog[open]');await p.click('#pp1714-pd-yes');await p.waitForTimeout(600);
+ assert(posts.length===4&&posts[3].kind==='copy'&&/KOOPIA/.test(posts[3].html),'second ticket is not a copy');
+ const live='live-'+'d'.repeat(24);lose=2;await p.evaluate(d=>window.PP1822.send({id:d,number:'9',items:[['Vesi',1]]},'auto'),live);await p.waitForTimeout(300);
+ assert(claims.some(x=>x.action==='outcome'&&x.order===live&&x.outcome==='failed'),'a ticket that did not go is still «printed»: '+JSON.stringify(claims));
+ p.errors=p.errors.filter(e=>!/ERR_CONNECTION_RESET/.test(e));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.39: customer page: a hanging answer does not stop it, a passed time is not shown, a cancelled order says so',async()=>{
+ const p=await page(browser,{viewport:{width:390,height:844}});let mode='hang',n=0;
+ await p.clock.install();
+ await p.route('**/api/track-status.php*',r=>{n++;if(mode==='hang')return;return r.fulfill({json:{ok:true,status:mode==='x'?'cancelled':'active',fresh:true,number:'5',brand:'peetri',rated:0,ready_at:new Date(Date.now()+(mode==='past'?-3600000:36000000)).toISOString(),place:{name:'Kose',address:'Kose 1',phone:'5551234'}}});});
+ await p.goto(BASE+'t.php?t=65.ABCDEFGHJKLM');await p.waitForTimeout(300);assert(n===1,'no request');
+ mode='past';await p.clock.runFor(31000);await p.waitForTimeout(300);assert(n>=2,'the page stopped after a hanging answer');
+ let t=await p.innerText('#t29');assert(/Valmistame/.test(t)&&!/Valmib umbes/.test(t),'passed time shown: '+t);
+ mode='ok';await p.clock.runFor(16000);await p.waitForTimeout(300);t=await p.innerText('#t29');assert(/Valmib umbes kell/.test(t),'time missing: '+t);
+ mode='x';await p.clock.runFor(16000);await p.waitForTimeout(300);t=await p.innerText('#t29');assert(/tühistatud/.test(t)&&!/Valmistamisel/.test(t)&&await p.isVisible('#t29-tel'),'cancelled: '+t);
+ await p.ctx.close();
+});
 await test('v19.24: Ooteaeg window shows «Pitseeria kodulehel» as a state only — no switch, nothing is sent',async()=>{
  const p=await page(browser);let posts=0;
  await p.route('**/api/site-control-v1884.php*',r=>{if(r.request().method()!=='GET'){posts++;return r.fulfill({status:403,contentType:'application/json',body:'{"ok":false,"error":"owner_only"}'});}

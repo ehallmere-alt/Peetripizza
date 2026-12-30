@@ -18,7 +18,7 @@ if(!$tenant||$tenant<1)linkReply(403,['ok'=>false,'error'=>'pizzeria_required'])
 try {
     $idx=pp155_locked((int)$tenant,'live-index',false,static fn($d)=>$d);
     $entry=$idx['orders'][$order]??null;
-    if(!is_array($entry)||(int)($entry['seen']??0)<time()-90)linkReply(409,['ok'=>false,'error'=>'live_order_not_recent']);
+    if(!is_array($entry)||($entry['status']??'')==='cancelled'||(int)($entry['seen']??0)<time()-90)linkReply(409,['ok'=>false,'error'=>'live_order_not_recent']);
     $raw=bin2hex(random_bytes(32));$token=$tenant.'.'.$raw;$hash=hash('sha256',$token);$now=time();
     pp155_locked((int)$tenant,'tracking-links',true,static function(array &$data)use($hash,$order,$now):void{
         $all=is_array($data['links']??null)?$data['links']:[];

@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=f61a968364ac',[
+ ['kitchen-all-js-v20350.js?v=8111b61e00ed',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -117,8 +117,8 @@ return [
   '<script src="assets/ui-v1913.js?v=18.13.0" defer></script>',
   '<script src="assets/ui-v1914.js?v=18.46.4" defer></script>',
   '<script src="assets/ui-v1916.js?v=18.16.0" defer></script>',
-  '<script src="assets/print-v1917.js?v=18.28.0" defer></script>',
-  '<script src="assets/print-hub-v1822.js?v=19.6.1" defer></script>',
+  '<script src="assets/print-v1917.js?v=21.0.39" defer></script>',
+  '<script src="assets/print-hub-v1822.js?v=21.0.39" defer></script>',
   '<script src="assets/shift-v1828.js?v=20.14.0" defer></script>',
   '<script src="assets/ui-v1828.js?v=18.28.0" defer></script>',
   '<script src="assets/launch-v1833.js?v=20.73.0" defer></script>',
@@ -139,7 +139,7 @@ return [
   '<script src="assets/handed-site-v1876.js?v=20.16.0" defer></script>',
   '<script src="assets/kitchen-msg-v1881.js?v=18.81.0" defer></script>',
   '<script src="assets/site-v1884.js?v=21.0.38" defer></script>',
-  '<script src="assets/print-wait-v19100.js?v=19.10.0" defer></script>',
+  '<script src="assets/print-wait-v19100.js?v=21.0.39" defer></script>',
   '<script src="assets/bonus-head-v19240.js?v=20.85.0" defer></script>',
   '<script src="assets/notify-v1929.js?v=19.31.0" defer></script>',
   '<script src="assets/otsas-v19350.js?v=20.98.0" defer></script>',

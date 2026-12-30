@@ -22,21 +22,35 @@
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
   try{
    const r=await fetch('api/print-queue-v1822.php',body?{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},body:JSON.stringify(body),signal:c.signal}:{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:c.signal});
-   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));return j;
+   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok){const e=Error(j.error||('HTTP '+r.status));e.refused=r.status<500;throw e;}return j;
   }finally{clearTimeout(t)}
  }
 
  /* Tablet: send instead of printing here */
+ // 21.0.39: the answer can be lost while the server already has the ticket. The same key goes along on the second try (and on a new
+ // press within 2 min), so one press is one ticket. The kitchen hears «ei saanud saata» only after the second try.
+ const unsure=new Map();
+ const newKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
  async function send(details,kind){
+  const oid=String(details&&details.id||''),k0=unsure.get(oid),key=k0&&Date.now()-k0.at<120000?k0.key:newKey();
   try{
    // v18.62: the finished ticket goes along, so the Windows print agent prints the same ticket with no Chrome dialog.
    let html='';try{const P=window.PPPrint169;html=P&&typeof P.html==='function'?String(P.html(details,kind||'manual')||''):''}catch(_){html=''}
-   const j=await api({action:'enqueue',kind:kind||'manual',details,html:html.length<=100000?html:''});
+   const body={action:'enqueue',kind:kind||'manual',details,key,html:html.length<=100000?html:''};
+   let j;
+   try{j=await api(body);}catch(e){if(e&&e.refused)throw e;await new Promise(r=>setTimeout(r,1500));j=await api(body);}
+   unsure.delete(oid);
+   // 21.0.39: a ticket the Windows agent prints was never in the print log: the next «Prindi» did not ask and had no «KOOPIA» on it.
+   if(j.agent&&(!j.duplicate||j.again)&&['manual','copy','retry'].includes(body.kind)){try{window.PPPrintMonitor?.sent?.(details,body.kind)}catch(_){}}
    const age=j.station_seen_ago;
    if(age===null||age===undefined||age>30)say('Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.');
    else say('Saadetud köögi printerisse');
    status();
-  }catch(e){say('Ei saanud saata köögi printerisse. Proovi uuesti.');}
+  }catch(e){
+   if(!(e&&e.refused))unsure.set(oid,{key,at:Date.now()});
+   if(kind==='auto'){try{window.PPPrintMonitor?.failed?.(details,'auto','failed')}catch(_){}} // 21.0.39: the log must not say «printed»
+   say(kind==='auto'?'Tšekk'+(details&&details.number?' #'+details.number:'')+' ei läinud köögi printerisse. Vajuta kaardil „Prindi”.':'Ei saanud saata köögi printerisse. Proovi uuesti.');
+  }
  }
  function wrap(){
   const P=window.PPPrint169;if(!P||P.__pp1822)return !!P;
@@ -73,7 +87,7 @@
      let html='';try{html=j.job.kind==='summary'?String(window.PP18470Day&&window.PP18470Day.html?window.PP18470Day.html(j.job.details.summary):''):String(P.html(j.job.details,j.job.kind||'manual')||'')}catch(_){html=''}
      if(html&&html.length<=100000){try{await api({action:'attach',job:j.job.id,html});busy=false;setTimeout(poll,500);status();return;}catch(_){/* print here below */}}
     }
-    const d=Object.assign({},j.job.details,{viaHub:true});
+    const d=Object.assign({},j.job.details,{viaHub:true,logged:!!j.job.agent_failed}); // 21.0.39: a ticket the agent failed on is in the log already
     let ok=false;try{ok=j.job.kind==='summary'?!!(window.PP18470Day&&window.PP18470Day.printLocal(d.summary)):P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false} // 18.47: day summary
     lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
     // 18.46.2: if "done" is lost (Wi-Fi blip) the server re-sends the ticket after 90 s = double ticket.
