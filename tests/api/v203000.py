@@ -50,7 +50,7 @@ def php(code,*a):
 # (1) menu, bell, old addresses
 c,h=page('?v=tooted');nav=cut(h,'<nav class="tabs tabs67"','</nav>');sub=cut(h,'<nav class="sub67"','</nav>')
 check('(1) v20.60 five tabs: Täna, Aruanne, Menüü, Reklaam, Pitseeriad',re.findall(r'<span>([^<]+)</span></a>',re.sub(r'<a [^>]*x96.*?</a>','',nav))==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad'] and 't67-tooted" aria-current="page"' in nav,nav)
-check('(1) Menüü: Tooted, Retseptid, Hinnad, Omahind with icons',re.findall(r'<span>([^<]+)</span></a>',sub)==['Tooted','Retseptid','Hinnad','Omahind'] and sub.count('<svg')==4 and sub.count('aria-current')==1,sub)
+check('(1) Menüü: Tooted, Retseptid, Hinnad with icons',re.findall(r'<span>([^<]+)</span></a>',sub)==['Tooted','Retseptid','Hinnad'] and sub.count('<svg')==3 and sub.count('aria-current')==1,sub)
 bell=cut(h,'id="h58-bell"','</details>');check('(1) bell always there, opens Kaebused',"kõik vastatud" in bell and 'href="?v=kaebused"' in bell and 'meelespea' in bell and 'class="h58-ico h58-bell"' in bell,bell)
 for v,t in (('retseptid','Retseptid'),('retsept&r=aaaaaaaa','Retseptid'),('kampaaniad','Kampaaniad'),('hinnad','Hinnad'),('koduleht&osa=menuu','Hinnad'),('toode&n=Margherita','Tooted')):
     c,h=page('?v='+v);S=cut(h,'<nav class="sub67"','</nav>');check('(1) %s: opens, lit «%s»'%(v,t),c==200 and not bad(h) and bal(h) and re.search(r'aria-current="page"><svg.*?</svg><span>%s<'%t,S),S)
