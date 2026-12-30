@@ -43,6 +43,7 @@ function pp_dough_editable(array $row,DateTimeImmutable $now): bool {
 }
 require_once dirname(__DIR__).'/auth/dough-real-v201200.php'; // v20.14.0: real history
 require_once dirname(__DIR__).'/auth/dough-tuleb-v208800.php'; // v20.88.0: what is on its way
+require_once dirname(__DIR__).'/auth/dough-puha-v213700.php'; // v21.0.37: an order day that is a holiday
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','POST'],true))pp_dough_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
 if($method==='POST'){
@@ -70,7 +71,7 @@ if($method==='GET'){
  unset($row);
  $ppAnyDayG=PHP_SAPI==='cli-server'&&getenv('PP_DOUGH_ANYDAY')==='1'&&in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true);
  $realG=pp201200_history((int)$id,$rows,$catalog,$nowG);
- pp_dough_reply(200,['ok'=>true,'order_day'=>$ppAnyDayG||in_array((int)$nowG->format('N'),[1,3,5],true),'order_days'=>[1,3,5],'orders'=>$list,'real'=>$realG,'coming'=>pp208800_coming((int)$id,$realG,$catalog,$nowG),'edit_cutoff'=>PP_DOUGH_EDIT_CUTOFF,'server_time'=>$nowG->format(DATE_ATOM),'catalog'=>$catalog,'status_flow'=>['Tellitud','Kinnitatud','Tarnitud'],'scope'=>'internal_only']);
+ pp_dough_reply(200,['ok'=>true,'order_day'=>$ppAnyDayG||in_array((int)$nowG->format('N'),[1,3,5],true),'order_days'=>[1,3,5],'orders'=>$list,'real'=>$realG,'coming'=>pp208800_coming((int)$id,$realG,$catalog,$nowG),'holiday'=>pp213700_next($nowG),'edit_cutoff'=>PP_DOUGH_EDIT_CUTOFF,'server_time'=>$nowG->format(DATE_ATOM),'catalog'=>$catalog,'status_flow'=>['Tellitud','Kinnitatud','Tarnitud'],'scope'=>'internal_only']);
 }
 $input=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($input))pp_dough_reply(422,['ok'=>false,'error'=>'invalid_request']);

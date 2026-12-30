@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
 pp_require_login(false); // 18.28: expired session → login page, not JSON
-require_once __DIR__.'/auth/admin-v1890.php';require_once __DIR__.'/auth/back-v19990.php'; // v18.90: Halduskeskus with state, Minu pitseeria, Teated ja kontaktid
+require_once __DIR__.'/auth/admin-v1890.php';require_once __DIR__.'/auth/back-v19990.php';require_once __DIR__.'/auth/dough-puha-v213700.php'; // v18.90: Halduskeskus with state, Minu pitseeria, Teated ja kontaktid
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -95,7 +95,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
       <?php if($dough): $n=$dough['next']; ?>
         <?php if($n): ?><p class="big"><?= (int)$n['packages'] ?> pakendit <small><?= $e(pp1890_day($n['date'])) ?> · <?= $e($n['status']) ?></small></p>
         <?php else: ?><p class="big">Tellitud tainast ei oota</p><?php endif; ?>
-        <p><?= $dough['order_today']?'Täna saab tellida.':'Järgmine tellimise päev: '.$e(pp1890_day($dough['next_order_day'])).'.' ?> Tellimise päevad E, K, R.</p>
+        <p><?php $h137=pp213700_name((new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d'));$n137=pp213700_name($dough['next_order_day']); /* v21.0.37: holidays */ ?><?= $dough['order_today']?($h137!==''?'Täna on '.$e($h137).': küsi üle, kas tainast saab tellida.':'Täna saab tellida.'):'' ?><?= !$dough['order_today']||$n137!==''?' Järgmine tellimise päev: '.$e(pp1890_day($dough['next_order_day'])).($n137!==''?' on '.$e($n137).', küsi üle, kas siis saab tellida':'').'.':'' ?> Tellimise päevad E, K, R.</p>
         <?php if($dough['last']): ?><p class="muted">Viimati tuli <?= $e(pp1890_day($dough['last']['date'])) ?>: <?= (int)$dough['last']['packages'] ?> pakendit</p><?php endif; ?>
       <?php endif; ?>
       <a class="btn" href="dough.php">Taigna tellimine</a>

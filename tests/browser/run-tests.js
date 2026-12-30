@@ -655,6 +655,21 @@ await test('Statistika LIVE: Kuu shows the server month (money, days chart, top)
 });
 
 // 19.47 owner 18.12 «на кухне в статистике обозначь скоко кухня была закрыта»: Kinni olnud under the chart.
+await test('v21.0.37: Statistika keeps its numbers when the internet is gone; another period does not borrow them',async()=>{
+ const p=await page(browser);let off=false;
+ await p.route('**/api/kitchen-analytics.php*',async r=>{if(off)return r.abort();if(r.request().method()!=='GET')return r.continue();
+  const x=await r.fetch(),j=await x.json();j.report.orders=7;return r.fulfill({json:j});});
+ await p.goto(url);await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('.navitem[data-page=statistics]').click());
+ const get=()=>p.evaluate(()=>[document.getElementById('sp-orders').textContent,document.getElementById('sp-state').textContent]);
+ await p.waitForFunction(()=>document.getElementById('sp-orders')?.textContent==='7',null,{timeout:8000});
+ off=true;await p.evaluate(()=>document.querySelector('#pp1800-dashboard [data-period=today]').click());
+ await p.waitForFunction(()=>/seisuga/.test(document.getElementById('sp-state').textContent),null,{timeout:8000});
+ assert((await get())[0]==='7','numbers lost '+await get());
+ await p.evaluate(()=>document.querySelector('#pp1800-dashboard [data-period=month]').click());
+ await p.waitForFunction(()=>/ei saanud laadida/.test(document.getElementById('sp-state').textContent),null,{timeout:8000});
+ assert((await get())[0]==='—','month shows the numbers of today');await p.ctx.close();
+});
+
 await test('v19.47 Statistika: Kinni olnud — total, times, each closing with who; month = by who; no data = Andmed puuduvad',async()=>{
  const p=await page(browser);let closed=null;
  const T=Date.parse('2026-12-18T12:05:00+02:00');
@@ -2534,10 +2549,10 @@ await test('v20.14.0: dough page shows the real Peetri orders, no sending switch
 });
 await test('v20.88.0: dough page says how much dough comes today and tomorrow, and when it does not know',async()=>{
  for(const vp of [{width:390,height:844},{width:1524,height:900}]){
-  const p=await page(browser,{viewport:vp});let coming={state:'ok',list:[
+  const p=await page(browser,{viewport:vp});let holiday=null,coming={state:'ok',list:[
    {when:'today',day:'2026-12-29',ordered:'2026-12-28',time:'12:01',items:[{name:'Jahutatud pitsapall',n:26,unit:'vanni',sub:'390 palli'}]},
    {when:'tomorrow',day:'2026-12-30',ordered:'2026-12-29',time:'09:10',items:[{name:'<b>Uus',n:1,unit:'',sub:''}]}]};
-  await p.route('**/api/dough.php*',async r=>{const j=await (await r.fetch()).json();return r.fulfill({json:{...j,order_day:false,coming}});});
+  await p.route('**/api/dough.php*',async r=>{const j=await (await r.fetch()).json();return r.fulfill({json:{...j,order_day:false,coming,holiday}});});
   await p.route('**/api/dough-site.php*',r=>r.fulfill({json:{ok:true,orders:[]}}));
   const look=()=>p.evaluate(()=>({t:document.getElementById('pp2088').innerText,n:document.querySelectorAll('#pp2088 article').length,site:document.getElementById('pp1748-site').offsetHeight,w:document.documentElement.scrollWidth}));
   await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1500);let d=await look();
@@ -2545,6 +2560,9 @@ await test('v20.88.0: dough page says how much dough comes today and tomorrow, a
   assert(d.site===0&&d.w<=vp.width,'old line or width: '+JSON.stringify(d));
   coming={state:'unknown',usual:true,read:'21:40',list:[]};await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
   assert(d.n===1&&/pole näha/.test(d.t)&&/21:40/.test(d.t),'unknown: '+JSON.stringify(d));
+  holiday={day:'2027-01-01',name:'uusaasta',today:false,order_today:true}; // 21.0.37
+  await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
+  assert(d.n===2&&/^Reede 1\.1 on uusaasta/.test(d.t)&&/Küsi üle/.test(d.t)&&d.w<=vp.width,'holiday: '+JSON.stringify(d));
   assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });

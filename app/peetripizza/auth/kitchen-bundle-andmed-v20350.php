@@ -88,13 +88,13 @@ return [
   '<link rel="stylesheet" href="assets/kitchen-v19920.css?v=19.92.0">',
   '<link rel="stylesheet" href="assets/kitchen-v20160.css?v=20.16.0">',
  ]],
- ['kitchen-all-d-v20350.css?v=25e3872253ee',[
+ ['kitchen-all-d-v20350.css?v=3bc12dd022b8',[
   '<link rel="stylesheet" href="assets/courier-v202200.css?v=20.24.0">',
   '<link rel="stylesheet" href="assets/head-v20630.css?v=21.0.6">',
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
-  '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.14">',
+  '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=be5c1556c147',[
+ ['kitchen-all-js-v20350.js?v=f05292fa4b28',[
   '<script src="assets/live-push-v1894.js?v=20.30.0" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -108,7 +108,7 @@ return [
   '<script src="assets/boonused-qr-v1776.js?v=17.82.20261114004833" defer></script>',
   '<script src="assets/settings-cleanup-v1782.js?v=17.90.20261114011921" defer></script>',
   '<script src="assets/logo-fallback-v1795.js?v=1795" defer></script>',
-  '<script src="assets/statistics-pro-v1800.js?v=19.47.0" defer></script>',
+  '<script src="assets/statistics-pro-v1800.js?v=21.0.37" defer></script>',
   '<script src="assets/kitchen-design-switch-v1799.js?v=18.2.0" defer></script>',
   '<script src="assets/order-dedup-v1801.js?v=18.1.0" defer></script>',
   '<script src="assets/ui-v1830.js?v=19.54.0" defer></script>',
@@ -181,7 +181,7 @@ return [
   '<link rel="stylesheet" href="assets/dough-tuleb-v208800.css?v=20.88.0">',
   '<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">',
  ]],
- ['dough-all-js-v204100.js?v=9e4e1c25cec7',[
+ ['dough-all-js-v204100.js?v=15b8214cd06b',[
   '<script src="assets/dough-v1913.js?v=20.14.0" defer></script>',
   '<script src="assets/dough-v1914.js?v=18.14.0" defer></script>',
   '<script src="assets/dough-v1740.js?v=17.40.0" defer></script>',
@@ -189,6 +189,6 @@ return [
   '<script src="assets/dough-v1761.js?v=17.61.0" defer></script>',
   '<script src="assets/dough-send-v1843.js?v=20.14.0" defer></script>',
   '<script src="assets/dough-v18465.js?v=18.46.5" defer></script>',
-  '<script src="assets/dough-tuleb-v208800.js?v=20.88.0" defer></script>',
+  '<script src="assets/dough-tuleb-v208800.js?v=21.0.37" defer></script>',
  ]],
 ];

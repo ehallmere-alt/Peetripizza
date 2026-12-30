@@ -16,3 +16,5 @@ html.pp-brand-pappa .step .sign{color:#5e4a48}
  .step ul{font-size:12px;line-height:1.35}
  .step li+li{margin-top:3px}
 }
+/* 21.0.37: at 320 px the language switch went off the screen; the name of the brand stands under the header */
+@media (max-width:360px){header .pp19480-abi{display:none}}

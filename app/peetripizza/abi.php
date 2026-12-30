@@ -169,7 +169,7 @@ $pp20170_brand=$pp19480_pappa?'Pappa Pizza':'Peetri Pizza';$pp20170_q=($_GET['br
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <script src="assets/abi-v18470.js?v=20.23.0" defer></script>
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
-<link rel="stylesheet" href="assets/abi-v20170.css?v=20.23.0">
+<link rel="stylesheet" href="assets/abi-v20170.css?v=21.0.37">
 </head>
 <body data-lang="<?= $lang ?>">
 <header><div class="top">
