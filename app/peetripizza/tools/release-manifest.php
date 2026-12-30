@@ -2,7 +2,7 @@
 /** Auto-generated 21.0.46 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '7d7d5c9bd93ff9ae465402229489600b24166424054e8e6f803997b53449a51a',
+    'CHANGELOG.md' => 'fa1ce56dd3ed1e0f98c456b64176b1818179526cc85cb8db906adebd484f9ab0',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -1553,7 +1553,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '847fc77b04316a90d14416469598393c13d6f03e4b359fa9fb8a56a24acf6f3a',
-    'dashboard.php' => 'f652875c8aa92507802bbbd2d1f531e31015886919a4bb1fcca8544275a5d700',
+    'dashboard.php' => 'a29a026827d0ec717a4a9ebf054b71a3ef9ad6e1bcc8832290555de78a1f9e0a',
     'devices-v1795.php' => 'f95e357c2d49be5e263841aa15528f6f7c3536a01a6541ed16672f648c975e65',
     'dough.php' => '2c0f5df60ff23578ff26a2b7094b343066fd911224e25bb3775c8119d5b89845',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',
