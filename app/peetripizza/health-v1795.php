@@ -16,13 +16,14 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Süsteemi tervis · <?= pp1890_brand_title() ?></title>
 <link rel="stylesheet" href="assets/health-v1795.css">
-<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/health-v1795.js?v=18.46.5" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/health-v1795.js?v=21.0.50" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=21.0.41">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
+<link rel="stylesheet" href="assets/korvallehed-v215000.css?v=21.0.50">
 </head>
 <body>
 <header class="pp19480-head"><a class="pp1828-back bk99" href="settings-pro-v1795.php"><?= pp19990_back('Halduskeskus') ?></a><?= pp19480_logo() ?></header>
@@ -37,7 +38,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <p id="pp1828-why"></p>
 <p id="updated">Andmeid laaditakse</p>
 </div>
-<button type="button" id="refresh">↻ Kontrolli kohe</button>
+<button type="button" id="refresh">Kontrolli kohe</button>
 </section>
 <details class="pp1828-tech"><summary>Tehniline info</summary>
 <div class="metrics">

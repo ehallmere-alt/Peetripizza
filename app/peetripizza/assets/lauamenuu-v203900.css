@@ -24,7 +24,8 @@ li p{margin-top:3px;font-size:15px;line-height:1.35;color:#4a4a4a}li .al,.so50 .
 li strong{font-size:18px;white-space:nowrap;color:var(--a)}
 footer{margin-top:26px}footer p{margin-top:12px}footer dl{max-width:320px}footer dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e8e8e8}footer dd{font-weight:700}
 footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--a);font-weight:700}
-.no{padding:40px 0;font-size:19px;text-align:center}
+.no{padding:40px 0 8px;font-size:19px;text-align:center}.no p+p{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.nu50{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid var(--a);border-radius:14px;background:var(--a);color:#fff;font-weight:700;font-size:17px;text-decoration:none}.nu50.li{background:#fff;color:var(--a)} /* v21.0.50 */
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
 
 /* v20.50 (158): three questions → one pizza */

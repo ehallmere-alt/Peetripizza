@@ -16,13 +16,14 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Statistika · <?= pp1890_brand_title() ?></title>
 <link rel="stylesheet" href="assets/analytics-pro-v1795.css?v=21.0.41">
-<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/analytics-pro-v1795.js?v=21.0.37" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/analytics-pro-v1795.js?v=21.0.50" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=21.0.41">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
+<link rel="stylesheet" href="assets/korvallehed-v215000.css?v=21.0.50">
 </head>
 <body>
 <header>
@@ -34,7 +35,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <main>
   <div class="eyebrow"><?= pp1890_eyebrow('HALDUSKESKUS') ?></div>
   <h1>Statistika</h1>
-  <p class="intro">Tellimuste ülevaade ja müügistatistika</p>
+  <p class="intro">Tellimused ja müük selles pitseerias</p>
 
   <nav class="periods" aria-label="Periood">
     <button type="button" data-period="today" class="selected">Täna</button>
@@ -48,20 +49,20 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
   <section class="metrics" aria-label="Põhinäitajad">
     <article><small>Tellimused</small><strong id="orders">—</strong><span id="comparison">—</span></article>
     <article><small>Käive</small><strong id="revenue">—</strong><span id="coverage">—</span></article>
-    <article><small>Keskmine ost</small><strong id="average">—</strong><span>Salvestatud summade põhjal</span></article>
-    <article><small>Pitsad</small><strong id="pizzas">—</strong><span>Salvestatud toodete arv</span></article>
+    <article><small>Keskmine ost</small><strong id="average">—</strong></article>
+    <article><small>Pitsad</small><strong id="pizzas">—</strong></article>
   </section>
 
   <section class="panel">
     <div class="panel-head">
-      <div><small>TELLIMUSTE AKTIIVSUS</small><h2>Tellimused tundide lõikes</h2></div>
+      <div><h2>Tellimused tundide lõikes</h2></div>
       <span id="peak">—</span>
     </div>
     <div class="chart" id="chart" aria-label="Tellimuste graafik"></div>
     <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
   </section>
 
-  <p class="note">Näidatakse rakenduse sisemiselt salvestatud andmeid. Käive ja keskmine ost võivad olla osalised, kui mõne tellimuse summat pole salvestatud. Andmeid ei muudeta.</p>
+  <p class="note">Siin on tellimused, mida see rakendus nägi. Kassa müük siia ei tule.</p>
 </main>
 </body>
 </html>

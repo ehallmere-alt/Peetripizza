@@ -12,7 +12,7 @@
    setTimeout(()=>{c.textContent=old;},2500);return;
   }
   const s=e.target.closest('[data-pp1865-share]');
-  if(s&&navigator.share){try{await navigator.share({title:'Uue punkti seadistus · '+(s.dataset.title||''),url:s.dataset.pp1865Share});}catch(_){}}
+  if(s&&navigator.share){try{await navigator.share({title:'Uue pitseeria seadistus · '+(s.dataset.title||''),url:s.dataset.pp1865Share});}catch(_){}}
  });
  document.addEventListener('focusin',e=>{if(e.target.matches?.('.pp1865-own .lnk'))e.target.select();});
 })();

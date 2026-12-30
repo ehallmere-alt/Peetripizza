@@ -34,7 +34,7 @@ $csrf=$auth?pp_csrf():'';
 $self=static fn(string $l):string=>'seadistus.php?'.http_build_query(array_filter(['p'=>$want?:($mine?:null),'lang'=>$l!=='et'?$l:null]));
 
 $T=[
- 'et'=>['title'=>'Uue punkti seadistus','lead'=>'Neli sammu. Tee järjest, linnukesed tulevad ise. Omanik näeb sama lehte oma telefonis.',
+ 'et'=>['title'=>'Uue pitseeria seadistus','lead'=>'Neli sammu. Tee järjest, linnukesed tulevad ise. Omanik näeb sama lehte oma telefonis.',
   'of'=>'valmis','who'=>'Pitseeria','other'=>'See link on pitseeria „%s” jaoks, aga sa oled sisse logitud teise pitseeriasse. Logi välja ja sisse õige pitseeriaga.',
   's1'=>'Tahvel','s1t'=>'Köögi tahvel või telefon, kus tellimused tulevad.',
   'login'=>'Logi sisse','login_t'=>'Pitseeria nimi ja Peetri Pizza paneeli parool. Sama mis Peetri Pizza paneelis.','login_ok'=>'Sisse logitud',
@@ -47,10 +47,10 @@ $T=[
   's3'=>'Proovi','s3t'=>'Üks proovitšekk ja üks heli. Nii on kindel, et köök kuuleb ja näeb uut tellimust.',
   'test'=>'Prindi proovitšekk','test_sent'=>'Saadetud. Tšekk peaks kohe tulema…','test_ok'=>'Tšekk tuli välja','test_fail'=>'Ei saanud saata. Proovi uuesti.','test_need'=>'Enne ühenda printer (samm 2).',
   'sound'=>'Mängi heli','sound_q'=>'Kas kuulsid?','heard'=>'Kuulsin','not_heard'=>'Ei kuulnud: keera tahvli heli üles ja proovi uuesti.','sound_ok'=>'Heli töötab',
-  's4'=>'Valmis','s4t'=>'Kõik sammud on tehtud. Tellimused tulevad, tšekk prinditakse, heli kostab.','s4w'=>'Kui kõik linnukesed on olemas, on punkt valmis.',
+  's4'=>'Valmis','s4t'=>'Kõik sammud on tehtud. Tellimused tulevad, tšekk prinditakse, heli kostab.','s4w'=>'Kui kõik linnukesed on olemas, on pitseeria valmis.',
   'open'=>'Ava tellimused','juhend'=>'Köögi juhend','abi'=>'Kui midagi ei tööta',
-  'need_login'=>'Logi kõigepealt sisse (samm 1).','foot'=>'See leht ei muuda tellimusi ega saada midagi Peetri Pizza lehele.'],
- 'ru'=>['title'=>'Настройка новой точки','lead'=>'Четыре шага. Делай по порядку, галочки ставятся сами. Владелец видит то же самое у себя в телефоне.',
+  'need_login'=>'Logi kõigepealt sisse (samm 1).','foot'=>'See leht ei muuda tellimusi ega saada midagi kodulehele.'],
+ 'ru'=>['title'=>'Настройка новой пиццерии','lead'=>'Четыре шага. Делай по порядку, галочки ставятся сами. Владелец видит то же самое у себя в телефоне.',
   'of'=>'готово','who'=>'Пиццерия','other'=>'Эта ссылка для пиццерии «%s», а вход выполнен в другую. Выйди и войди нужной пиццерией.',
   's1'=>'Планшет','s1t'=>'Кухонный планшет или телефон, куда приходят заказы.',
   'login'=>'Logi sisse','login_t'=>'Название пиццерии и пароль панели Peetri Pizza. Тот же, что в панели Peetri Pizza.','login_ok'=>'Вход выполнен',
@@ -63,10 +63,10 @@ $T=[
   's3'=>'Проверка','s3t'=>'Один пробный чек и один звук. Так точно видно, что кухня услышит и увидит новый заказ.',
   'test'=>'Prindi proovitšekk','test_sent'=>'Отправлено. Чек сейчас выйдет…','test_ok'=>'Чек вышел','test_fail'=>'Не удалось отправить. Попробуй ещё раз.','test_need'=>'Сначала подключи принтер (шаг 2).',
   'sound'=>'Mängi heli','sound_q'=>'Услышал?','heard'=>'Kuulsin','not_heard'=>'Не слышно: прибавь громкость на планшете и попробуй снова.','sound_ok'=>'Звук работает',
-  's4'=>'Готово','s4t'=>'Все шаги сделаны. Заказы приходят, чек печатается, звук слышно.','s4w'=>'Когда все галочки стоят, точка готова.',
+  's4'=>'Готово','s4t'=>'Все шаги сделаны. Заказы приходят, чек печатается, звук слышно.','s4w'=>'Когда все галочки стоят, пиццерия готова.',
   'open'=>'Ava tellimused','juhend'=>'Köögi juhend','abi'=>'Если не работает',
-  'need_login'=>'Сначала войди (шаг 1).','foot'=>'Эта страница не меняет заказы и ничего не отправляет на сайт Peetri Pizza.'],
- 'en'=>['title'=>'New point setup','lead'=>'Four steps. Go in order, the ticks appear by themselves. The owner sees the same on his phone.',
+  'need_login'=>'Сначала войди (шаг 1).','foot'=>'Эта страница не меняет заказы и ничего не отправляет на сайт.'],
+ 'en'=>['title'=>'New pizzeria setup','lead'=>'Four steps. Go in order, the ticks appear by themselves. The owner sees the same on their phone.',
   'of'=>'done','who'=>'Pizzeria','other'=>'This link is for pizzeria “%s”, but you are logged in to another one. Log out and log in with the right pizzeria.',
   's1'=>'Tablet','s1t'=>'The kitchen tablet or phone where orders arrive.',
   'login'=>'Logi sisse','login_t'=>'Pizzeria name and the Peetri Pizza panel password. Same as in the Peetri Pizza panel.','login_ok'=>'Logged in',
@@ -79,9 +79,9 @@ $T=[
   's3'=>'Test','s3t'=>'One test ticket and one sound. Then you know the kitchen hears and sees a new order.',
   'test'=>'Prindi proovitšekk','test_sent'=>'Sent. The ticket should come out now…','test_ok'=>'Ticket came out','test_fail'=>'Could not send. Try again.','test_need'=>'Connect the printer first (step 2).',
   'sound'=>'Mängi heli','sound_q'=>'Did you hear it?','heard'=>'Kuulsin','not_heard'=>'Not heard: turn the tablet volume up and try again.','sound_ok'=>'Sound works',
-  's4'=>'Ready','s4t'=>'All steps done. Orders arrive, tickets print, the sound is heard.','s4w'=>'When every tick is there, the point is ready.',
+  's4'=>'Ready','s4t'=>'All steps done. Orders arrive, tickets print, the sound is heard.','s4w'=>'When every tick is there, the pizzeria is ready.',
   'open'=>'Ava tellimused','juhend'=>'Köögi juhend','abi'=>'If something breaks',
-  'need_login'=>'Log in first (step 1).','foot'=>'This page does not change orders and sends nothing to the Peetri Pizza site.'],
+  'need_login'=>'Log in first (step 1).','foot'=>'This page does not change orders and sends nothing to the website.'],
 ][$lang];
 $s=$st['steps']??['tablet'=>false,'home'=>false,'printer'=>false,'test'=>false,'sound'=>false];
 $tick=static fn(bool $on):string=>'<span class="tk'.($on?' on':'').'" aria-hidden="true">'.($on?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'').'</span>';
@@ -92,9 +92,9 @@ $cnt=(int)$step1+(int)$step2+(int)$step3+(int)($st['done']??false);
 <meta name="robots" content="noindex,nofollow"><title><?= $e($T['title']) ?></title>
 <meta name="theme-color" content="<?= $brand==='pappa'?'#a8231c':'#0f3d2a' ?>">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon30-<?= $brand ?>-192-v1851.png">
-<link rel="stylesheet" href="assets/setup-v1865.css?v=18.65.0">
+<link rel="stylesheet" href="assets/setup-v1865.css?v=21.0.50">
 <?php if($auth): ?><meta name="pp-wait-csrf" content="<?= $e($csrf) ?>"><?php endif; ?>
-<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/setup-v1865.js?v=18.65.0" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/setup-v1865.js?v=21.0.50" defer></script>
 </head><body class="pp1865 b-<?= $brand ?>" data-auth="<?= $auth?'1':'0' ?>" data-done="<?= !empty($st['done'])?'1':'0' ?>"
  data-t-test-sent="<?= $e($T['test_sent']) ?>" data-t-test-fail="<?= $e($T['test_fail']) ?>" data-t-test-ok="<?= $e($T['test_ok']) ?>" data-t-not-heard="<?= $e($T['not_heard']) ?>"
  data-t-printer-ok="<?= $e($T['printer_ok']) ?>" data-t-printer-wait="<?= $e($T['printer_wait']) ?>" data-t-agent="<?= $e($T['agent']) ?>" data-t-chrome="<?= $e($T['chrome']) ?>"

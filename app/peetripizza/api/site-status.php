@@ -125,4 +125,5 @@ foreach(($status['hours']??[]) as $h){if(is_array($h)&&in_array($dow,array_map('
     $today=($h['mode']??'')==='range'?sprintf('%02d:00–%02d:00',(int)($h['fromHour']??0),(int)($h['toHour']??0)):'suletud';break;}}
 pp176_reply(200,['ok'=>true,'read_only'=>true,'stale'=>!empty($status['_stale']),'checked_at'=>(int)($status['_at']??time()),
     'wait_time_minutes'=>$status['wait']??null,'temporarily_closed'=>!empty($status['closed']),'today_hours'=>$today,
-    'missing_toppings'=>$pp1881_mt,'missing_products'=>$pp1881_mp]);
+    'missing_toppings'=>$pp1881_mt,'missing_products'=>$pp1881_mp,
+    'missing_nameless'=>max(0,count($status['toppings']??[])+count($status['products']??[])-count($pp1881_mt)-count($pp1881_mp))]);

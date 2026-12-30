@@ -14,9 +14,9 @@ try{
 }catch(Throwable $x){error_log('[Peetri brand.php] '.get_class($x));$ok=false;}
 if(!$ok)http_response_code(404);$q='brand.php?k='.$s('k');
 ?><!doctype html>
-<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $ok?($br==='pappa'?'Pappa Pizza':'Peetri Pizza').' bränd':'Link ei tööta' ?></title><link rel="stylesheet" href="assets/brandkaust-v203900.css?v=20.39.0"></head>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $ok?($br==='pappa'?'Pappa Pizza':'Peetri Pizza').' bränd':'Link ei tööta' ?></title><link rel="stylesheet" href="assets/brandkaust-v203900.css?v=21.0.50"></head>
 <body class="<?= $br ?>"><main>
-<?php if(!$ok): ?><h1>See link ei tööta</h1><p>Küsi Robinsoni Restoranidest uus link.</p>
+<?php if(!$ok): ?><header class="ei50"><img src="assets/logo-peetri-v204100.webp" alt="Peetri Pizza"><h1>See link ei tööta</h1><p>Küsi Robinsoni Restoranidest uus link.<br><span lang="ru">Ссылка не работает. Попроси новую.</span> <span lang="en">This link does not work. Ask for a new one.</span></p></header>
 <?php else: ?><nav><a href="<?= $e($q) ?>"<?= $br==='peetri'?' aria-current="page"':'' ?>>Peetri Pizza</a><a href="<?= $e($q.'&b=pappa') ?>"<?= $br==='pappa'?' aria-current="page"':'' ?>>Pappa Pizza</a></nav>
 <header><h1><?= $br==='pappa'?'Pappa Pizza':'Peetri Pizza' ?></h1><p>Logod, värvid, kiri ja fotod.<br><span lang="ru">Логотипы, цвета, шрифт и фото.</span> <span lang="en">Logos, colours, font and photos.</span></p><a class="all" href="<?= $e($q.'&b='.$br.'&zip=1') ?>">Laadi kõik alla (ZIP)</a></header>
 <h2>Logod</h2><ul class="lg"><?php foreach($F['logod'] as [$f,$n,$t]): ?><li><a href="assets/<?= $e($f) ?>" download="<?= $e(basename($n)) ?>"><img src="assets/<?= $e($f) ?>" alt=""><b><?= $e($t) ?></b><span>Laadi alla</span></a></li><?php endforeach; ?></ul>

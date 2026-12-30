@@ -53,7 +53,7 @@
   try{
    const now=Date.now();
    const r=await fetch('api/print-queue-v1822.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},
-    body:JSON.stringify({action:'enqueue',kind:'test',details:{id:'demo-seadistus',number:'TEST',customerName:'Testprint',items:[['Proovitšekk · Uue punkti seadistus',1]],created:now,deadline:now+20*60000,note:'Kui see tšekk tuli välja, on printer valmis.'}})});
+    body:JSON.stringify({action:'enqueue',kind:'test',details:{id:'demo-seadistus',number:'TEST',customerName:'Testprint',items:[['Proovitšekk · Uue pitseeria seadistus',1]],created:now,deadline:now+20*60000,note:'Kui see tšekk tuli välja, on printer valmis.'}})});
    const j=await r.json().catch(()=>({ok:false}));
    if(!r.ok||!j.ok||!/^[a-f0-9]{16}$/.test(j.job||''))throw Error('enqueue');
    await api({action:'test',job:j.job});

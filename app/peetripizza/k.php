@@ -35,7 +35,7 @@ if($id<1)http_response_code(404);
 <body<?= $pappa?' class="pappa"':'' ?>><main>
 <img src="assets/reel-v1883/<?= $pappa?'pappa-logo.jpg':'peetri-logo-green.png' ?>" alt="<?= $pappa?'Pappa Pizza':'Peetri Pizza' ?>">
 <?php if($name!==''): ?><p class="pl"><?= $e($name) ?></p><?php endif; ?>
-<?php if(!$id): ?><h1><?= $e($unk) ?></h1>
+<?php if(!$id): ?><h1><?= $e($unk) ?></h1><p><a class="tel" href="https://peetripizza.ee">peetripizza.ee</a></p>
 <?php elseif($ok==='1'||$ok==='2'): ?><h1><?= $e($thx) ?></h1><p><?= $e($ok==='1'?$good:$bad) ?></p><?php if($ok==='2'&&$phone!==''): ?><p><a class="tel" href="tel:+372<?= $e(preg_replace('/\D/','',$phone)) ?>"><?= $e($phone) ?></a></p><?php endif; ?>
 <?php elseif($ok==='0'): ?><h1><?= $e($err) ?></h1><p><a class="tel" href="k.php?c=<?= $e($c) ?>&amp;l=<?= $l ?>"><?= ['et'=>'Proovi uuesti','ru'=>'Попробовать ещё раз','en'=>'Try again'][$l] ?></a></p>
 <?php else: ?><h1><?= $e($q) ?></h1><form method="post" action="k.php?c=<?= $e($c) ?>&amp;l=<?= $l ?>"><?php foreach($B as $n=>$t): ?><button type="submit" name="n" value="<?= $n ?>"><span aria-hidden="true"><?= str_repeat('★',$n) ?></span><?= $e($t) ?></button><?php endforeach; ?></form><p class="sub"><?= $e($sub) ?></p>

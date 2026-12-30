@@ -2,12 +2,13 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const labels = {
-runtime:'Server (PHP)',json:'JSON',curl:'Ühendus veebiga (cURL)',storage:'Andmete salvestus',
+runtime:'Server (PHP)',json:'Andmete lugemine',curl:'Ühendus veebiga (cURL)',storage:'Andmete salvestus',
 database:'Andmebaas',session:'Seanss',staff_credentials:'Sisselogimine',
 logging:'Vealogi',http_protection:'Failide kaitse',
 release:'Failide terviklus',storage_size:'Andmete maht',disk:'Kettaruum'
 };
 let busy = false;
+const head = (cls, text) => {const i = document.createElement('i'); i.className = 'pt50 ' + cls; i.setAttribute('aria-hidden','true'); $('overall').replaceChildren(i, document.createTextNode(text));}; // 21.0.50
 async function refresh() {
  if (busy) return;
  busy = true;
@@ -59,17 +60,17 @@ async function refresh() {
   $('errorCount').textContent = counts.error;
   // 18.28: one plain line on top, details folded under "Tehniline info".
   const names = st => data.checks.filter(c => c.state === st).map(c => labels[c.key] || c.key).join(', ');
-  $('overall').textContent = counts.error ? '● Vaja tähelepanu'
-   : '● Kõik töötab';
+  head(counts.error ? 'bad' : '', counts.error ? 'Vaja tähelepanu' : 'Kõik töötab');
   const why = $('pp1828-why');
   if (why) why.textContent = counts.error
-   ? 'Probleem: ' + names('error') + '. Anna sellest juhile teada.'
+   ? 'Probleem: ' + names('error') + '. '
    : counts.warn ? 'Väike märkus (köögi tööd ei sega): ' + names('warn') + '.' : '';
-  $('updated').textContent = 'Viimati kontrollitud: ' +
-   new Date(Number(data.checked_at)*1000).toLocaleString('et-EE');
+  if (why && counts.error) {const a = document.createElement('a'); a.href = 'settings-pro-v1795.php#kontaktid'; a.textContent = 'Kellele helistada'; why.append(a);}
+  $('updated').textContent = 'Kontrollitud kell ' +
+   new Date(Number(data.checked_at)*1000).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Tallinn'});
  } catch(e) {
-  $('overall').textContent = '● Kontroll ei õnnestunud';
-  $('problem').textContent = 'Serverist ei tulnud vastust. Proovi uuesti või laadi leht uuesti.';
+  head('no', 'Kontroll ei õnnestunud');
+  $('problem').textContent = 'Serverist ei tulnud vastust. Leht proovib ise uuesti.';
   if ($('pp1828-why')) $('pp1828-why').textContent = '';
  } finally {
   busy = false;

@@ -43,29 +43,30 @@ button{background:#16824f;color:white;border:0;border-radius:11px;padding:11px 1
 main{padding:16px 12px}
 }
 </style>
-<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/devices-v1795.js?v=21.0.41" defer></script>
-<script src="assets/admin-v1890.js?v=18.90.0" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/devices-v1795.js?v=21.0.50" defer></script>
+<script src="assets/admin-v1890.js?v=21.0.50" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=21.0.41">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
+<link rel="stylesheet" href="assets/korvallehed-v215000.css?v=21.0.50">
 </head>
 <body>
 <header class="pp19480-head"><a class="pp1828-back bk99" href="settings-pro-v1795.php"><?= pp19990_back('Halduskeskus') ?></a><?= pp19480_logo() ?></header>
 <main>
 <small><?= pp1890_eyebrow('HALDUSKESKUS') ?></small>
 <h1>Tahvlid ja server</h1>
-<div class="pp1890-server"><span data-pp1890-health>Server: kontrollin…</span><a href="health-v1795.php">Serveri üksikasjad →</a></div>
+<div class="pp1890-server"><span data-pp1890-health>Server: kontrollin…</span><a href="health-v1795.php">Vaata serverit</a></div>
 <div class="toolbar">
 <span id="updated">Andmeid laaditakse…</span>
-<button id="refresh" type="button">↻ Uuenda</button>
+<button id="refresh" type="button">Uuenda</button>
 </div>
 <div class="summary">
-<div class="box"><small>Kokku</small><strong id="total">—</strong></div>
+<div class="box"><small>Seadmeid</small><strong id="total">—</strong></div>
 <div class="box"><small>Praegu ühenduses</small><strong id="online">—</strong></div>
-<div class="box"><small>Vajab tähelepanu</small><strong id="warnings">—</strong></div>
+<div class="box"><small>Tellimused ei uuene</small><strong id="warnings">—</strong></div>
 </div>
 <p id="error"></p>
 <div id="devices" class="devices"></div>

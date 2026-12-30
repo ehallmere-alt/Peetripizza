@@ -13,9 +13,9 @@ header('Content-Type: text/html; charset=utf-8');header('Cache-Control: no-store
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
 $pappa=$eel?($_GET['brand']??'')==='pappa':$id>0&&pp1848_brand($id)==='pappa';
 $lang=$_GET['lang']??'';if(!in_array($lang,['et','ru','en'],true))$lang='et';
-$T=['et'=>['Raske olukord','Jää rahulikuks ja tee järjest.','← Tellimused','Prindi A4','Reegleid veel pole. Küsi juhatajalt.','Juhataja number: ☰ → Halduskeskus → Kellele helistada.','Mustand'],
-    'ru'=>['Трудная ситуация','Не волнуйся и делай по порядку.','← Tellimused','Печать A4','Правил пока нет. Спроси у руководителя.','Номер руководителя: ☰ → Halduskeskus → Kellele helistada.','Черновик'],
-    'en'=>['A difficult situation','Stay calm and go in order.','← Tellimused','Print A4','No rules yet. Ask the manager.','The number of the manager: ☰ → Halduskeskus → Kellele helistada.','Draft']][$lang];
+$T=['et'=>['Raske olukord','Jää rahulikuks ja tee järjest.','← Tellimused','Prindi A4','Reegleid veel pole. Helista juhatajale.','Juhataja number: ☰ → Halduskeskus → Kellele helistada.','Mustand'],
+    'ru'=>['Трудная ситуация','Не волнуйся и делай по порядку.','← Tellimused','Печать A4','Правил пока нет. Позвони руководителю.','Номер руководителя: ☰ → Halduskeskus → Kellele helistada.','Черновик'],
+    'en'=>['A difficult situation','Stay calm and go in order.','← Tellimused','Print A4','No rules yet. Call the manager.','The number of the manager: ☰ → Halduskeskus → Kellele helistada.','Draft']][$lang];
 $K=$eel?pp206100_all():pp206100_public();$e='pp206100_e';$q=$eel?'&amp;v=raske&amp;eel=1'.($pappa?'&amp;brand=pappa':''):'';$i=0;
 ?>
 <!doctype html>
@@ -30,6 +30,7 @@ $K=$eel?pp206100_all():pp206100_public();$e='pp206100_e';$q=$eel?'&amp;v=raske&a
 <link rel="stylesheet" href="<?= $up ?>assets/back-v19990.css?v=19.99.0">
 <link rel="stylesheet" href="<?= $up ?>assets/abi-v20170.css?v=20.23.0">
 <link rel="stylesheet" href="<?= $up ?>assets/raske-v206100.css?v=20.61.0">
+<link rel="stylesheet" href="<?= $up ?>assets/korvallehed-v215000.css?v=21.0.50">
 <script src="<?= $up ?>assets/raske-leht-v206100.js?v=20.61.0" defer></script>
 </head>
 <body data-lang="<?= $lang ?>">
@@ -44,7 +45,7 @@ $K=$eel?pp206100_all():pp206100_public();$e='pp206100_e';$q=$eel?'&amp;v=raske&a
 <main>
   <h1><?= $T[0] ?></h1>
 <?php if(!$K): ?>
-  <p class="intro"><?= $T[4] ?></p>
+  <div class="ty50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><div><b><?= $T[4] ?></b><?= $T[5] ?></div></div>
 <?php else: ?>
   <p class="intro"><?= $T[1] ?></p>
   <ol class="steps ra61">

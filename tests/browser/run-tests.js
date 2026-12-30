@@ -2846,6 +2846,21 @@ await test('v21.0.48: Robinsoni OS on a phone — long pizza names in two lines,
  const r=await p.evaluate(()=>{const q=s=>document.querySelector(s),R=e=>e.getBoundingClientRect();return {h:R(q('.nm a')).height,lh:parseFloat(getComputedStyle(q('.nm a')).lineHeight)||19,date:R(q('input[type=date]').parentElement).width,form:R(q('form')).width,arrow:getComputedStyle(q('.ls95 strong')).fontSize,over:document.documentElement.scrollWidth}});
  assert(r.h-22<=r.lh*2+2,'name '+JSON.stringify(r));assert(r.date>r.form*.8,'date '+JSON.stringify(r));assert(r.arrow==='0px'&&r.over<=360,JSON.stringify(r));await p.close();
 });
+await test('v21.0.50: side pages of the kitchen — a tablet that is off is not a fault, a lost answer to a switch is asked again, a bad order link is two lines',async()=>{
+ const p=await page(browser),now=Math.floor(Date.now()/1000),d=(o)=>({seen:now,mode:'live',live_at:now,version:'1',kind:'Android · Chrome',...o});
+ await p.route('**/api/heartbeat.php',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,now,server_version:'2',devices:[d({seen:now-90000,live_at:now-90000,name:'Vana'}),d({name:'Hea',version:'2',bat:50}),d({name:'Kinni jäi',live_at:now-600})]})}));
+ await p.goto(BASE+'devices-v1795.php');await p.waitForSelector('.device');
+ const r=await p.evaluate(()=>({n:['total','online','warnings'].map(i=>document.getElementById(i).textContent).join(),c:[...document.querySelectorAll('.device')].map(x=>x.innerText.replace(/\s+/g,' '))}));
+ assert(r.n==='3,2,1','counts '+r.n);assert(/^Kinni jäi Tellimused ei uuene/.test(r.c[0])&&/Vana versioon/.test(r.c[0]),r.c[0]);assert(/^Hea Ühenduses Aku 50%$/.test(r.c[1]),r.c[1]);assert(/^Vana Pole ühenduses Viimati eile kell|^Vana Pole ühenduses Viimati \d/.test(r.c[2]),r.c[2]);
+ let on=false;await p.route('**/api/official-wait-switch-v1852.php',r=>{if(r.request().method()==='POST'){on=true;return r.abort();}return r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,on,status:false,wolt:false})});});
+ await p.route('**/api/official-dryrun-v1833.php',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,summary:{total:1,today:1,today_ok:0,today_bad:1},rows:[{at:new Date().toISOString(),action:'ready',number:'7',request:'PUT /x',result:'write_unknown'}]})}));
+ await p.setViewportSize({width:360,height:760});await p.goto(BASE+'site-sync-v1833.php');await p.waitForSelector('.pp1833-row');
+ await p.click('#pp1852-toggle');await p.waitForFunction(()=>document.getElementById('pp1852-state').textContent==='Sees');
+ const s=await p.evaluate(()=>({e:document.getElementById('pp1852-err').textContent,other:document.getElementById('pp1853-state').textContent,b:document.querySelector('.pp1833-list').innerText,h:document.getElementById('pp1833-state').textContent,w:document.documentElement.scrollWidth}));
+ assert(s.e===''&&s.other==='Väljas','switch '+JSON.stringify(s));assert(!/PUT|write_/.test(s.b)&&/1 vajutus ei läinud läbi/.test(s.h)&&s.w<=360,'list '+JSON.stringify(s));
+ await p.goto(BASE+'tracking.php?t=x');await p.waitForSelector('.gone50');assert(await p.evaluate(()=>document.querySelector('.tracking').innerText.replace(/\s+/g,' ').trim())==='Tellimuse jälgimine Link ei kehti Küsi tellimuse kohta pitseeriast.','bad link');
+ await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
