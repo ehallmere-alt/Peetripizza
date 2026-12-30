@@ -2861,6 +2861,15 @@ await test('v21.0.50: side pages of the kitchen — a tablet that is off is not 
  await p.goto(BASE+'tracking.php?t=x');await p.waitForSelector('.gone50');assert(await p.evaluate(()=>document.querySelector('.tracking').innerText.replace(/\s+/g,' ').trim())==='Tellimuse jälgimine Link ei kehti Küsi tellimuse kohta pitseeriast.','bad link');
  await p.ctx.close();
 });
+await test('v21.0.51: Ooteaeg not on the website yet is said once and stands in the window',async()=>{
+ const p=await page(browser);let late=true;
+ await p.route('**/api/wait-time.php*',r=>r.fulfill({json:{ok:true,minutes:40,auto:false,...(late?{site_late:true}:{})}}));
+ await p.route('**/api/site-control-v1884.php*',r=>r.fulfill({json:{ok:true,pause_on:true,otsas_on:false,site:{closed:false,delivery:true},ours:{toppings:[],products:[]},now:Math.floor(Date.now()/1000)}}));
+ await p.goto(url);await p.waitForFunction(()=>window.PP1884&&/Ooteaeg 40 min ei jõudnud veel kodulehele/.test(document.body.innerText),null,{timeout:20000});
+ await p.evaluate(()=>document.querySelector('#pp1722-wait').click());
+ await p.waitForFunction(()=>/Kodulehel on veel eelmine ooteaeg/.test(document.querySelector('#pp1884-pop')?.innerText||''));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

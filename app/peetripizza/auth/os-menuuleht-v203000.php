@@ -162,7 +162,7 @@ function pp203000_use(int $id,array $days,string $from,string $to): array {
     $o=['g'=>[],'gn'=>[],'tk'=>[],'n'=>[],'ok'=>0,'all'=>0,'miss'=>[],'half'=>[]];$br=[pp1848_brand($id)==='pappa'?'pappa':'peetri'];$z=[];
     foreach($days as $d=>$x){if(!is_array($x)||$d<$from||$d>=$to)continue;$o['all']+=(int)($x['p']??0);
         foreach((array)($x['z']??[]) as $n=>$q)$z[$n]=($z[$n]??0)+(int)$q;
-        foreach((array)($x['y']??[]) as $k=>$q){[$sz,$n]=explode('|',(string)$k,2)+[1=>''];$s=array_search($sz,PP19251_SIZES,true);$q=(int)$q;if($s===false||$q<1)continue;
+        foreach((array)($x['y']??[]) as $k=>$q){[$sz,$n]=explode('|',(string)$k,2)+[1=>''];$s=array_search($sz,PP19251_SIZES,true);$q=(int)$q;if($s===false||$q<1||$n==='')continue;
             $rc=pp203000_recipe($n,$br);$add=[];$tk=[];
             if($rc&&empty($rc[1]['demo']))foreach($rc[1]['rows'] as $r){$v=(string)($r['g'][$s]??'');$g=pp19962_grams($v);$i=pp209960_name((string)$r['i']);if($i===''||pp209960_skip($i))continue;
                 if($g!==null)$add[$i]=($add[$i]??0)+$g*$q;elseif(preg_match('/^(\d{1,3}(?:[.,]\d)?)\s*tk$/u',trim($v),$m))$tk[$i]=($tk[$i]??0)+(float)str_replace(',','.',$m[1])*$q;} // «14 tk» stays pieces, no weight is made up

@@ -44,7 +44,7 @@ function pp19420_merge(array $W): array {
 function pp19420_bars_svg(array $bars,int $wd): string {
     $W=700;$H=150;$top=10;$bot=2;$mx=1;foreach($bars as $b)$mx=max($mx,(int)$b['p'],(int)$b['c']);
     $col=$W/7;$bw=min(30,$col*0.3);$ch=$H-$top-$bot;
-    $o='<svg class="wk41s" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive päevade kaupa: see nädal ja eelmine nädal">';
+    $o='<svg class="wk41s" viewBox="0 0 '.$W.' '.$H.'" preserveAspectRatio="none" role="img" aria-label="Käive päevade kaupa: see nädal ja eelmine nädal">';
     $o.='<line class="ax41" x1="0" y1="'.($H-$bot).'" x2="'.$W.'" y2="'.($H-$bot).'"/>';
     foreach($bars as $i=>$b){$cx=($i-0.5)*$col;
         $hp=$b['p']*$ch/$mx;$o.='<rect class="bp41" x="'.round($cx-$bw-1,1).'" y="'.round($H-$bot-$hp,1).'" width="'.round($bw,1).'" height="'.round(max(1.5,$hp),1).'" rx="4"><title>'.pp19420_e('Eelmine '.PP1861_WD[$i].': '.pp1881_eur0($b['p'])).'</title></rect>';

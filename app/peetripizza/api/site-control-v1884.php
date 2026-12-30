@@ -48,8 +48,17 @@ session_write_close();
 $dir=dirname(__DIR__).'/private_data';
 if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1884_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 
-/** One call to peetripizza.ee with the panel session. [http, json|null, curlErr] */
+/** One call to peetripizza.ee with the panel session. [http, json|null, curlErr]
+ *  v21.0.51: the site's session had run out → this tablet logs in again by itself (as LIVE does) and asks once more. Before, the kitchen
+ *  was told to log out and in, although LIVE got a new session a few seconds later. */
 function pp1884_call(string $method,string $path,string $token,?array $body=null): array {
+    static $new=[];$use=$new[$token]??$token;
+    $r=pp1884_call1($method,$path,$use,$body);
+    if($r[0]!==401||$token===''||isset($new[$token])||!function_exists('pp1846_refresh_upstream'))return $r;
+    $f=pp1846_refresh_upstream($use);if(!is_string($f)||$f===''||$f===$use)return $r;
+    $new[$token]=$f;return pp1884_call1($method,$path,$f,$body);
+}
+function pp1884_call1(string $method,string $path,string $token,?array $body=null): array {
     if(!function_exists('curl_init'))return [0,null,-1];
     if($token==='')return [401,null,0];
     $h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/'.$path);
@@ -106,6 +115,12 @@ function pp1884_save_file(string $f,array $data): bool {
     @chmod($f,0600);return true;
 }
 $oursFile=$dir.'/site-otsas-'.$id.'.json';
+/** v21.0.51: the site takes the whole list at once. Two tablets that changed it in the same second each sent the list they had read, and
+ *  the change of the first was gone. Now one at a time; the lock is let go when the answer is out. */
+function pp1884_one(int $id): void {
+    static $h=null;$h=@fopen(dirname(__DIR__).'/private_data/site-otsas-'.$id.'.lock','c');
+    if(!$h||!flock($h,LOCK_EX))pp1884_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
+}
 
 $sw=pp1843_switches($id);
 
@@ -152,6 +167,7 @@ if($action==='otsas'){
     $field=$type==='topping'?'missingToppingIds':'missingSimpleProductIds';
     $req='PUT /api/'.$path.' '.($missing?'+':'−').$pid;
     if(!$sw['otsas']){pp1884_journal($id,'otsas',$req,'would_send');pp1884_reply(409,['ok'=>false,'error'=>'switch_off']);}
+    pp1884_one($id);
     $site=pp1884_site($id,$token,true);
     if(!$site){pp1884_journal($id,'otsas',$req,$token===''?'kitchen_session_required':'official_action_unavailable');pp1884_reply(502,['ok'=>false,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);}
     $list=$site[$type==='topping'?'toppings':'products'];
@@ -161,14 +177,19 @@ if($action==='otsas'){
     $next=$missing?array_values(array_unique([...$list,$pid])):array_values(array_filter($list,static fn($x)=>$x!==$pid));
     if($next!==$list){
         [$code,$j,$err]=pp1884_call('PUT',$path,$token,[$field=>$next]);
-        $ok=!$err&&$code>=200&&$code<300;
+        $ok=!$err&&$code>=200&&$code<300;$unsure=!$ok&&($err||$code>=500);
         pp1884_journal($id,'otsas',$req,$ok?'sent':($code===401?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null);
-        if(!$ok)pp1884_reply(502,['ok'=>false,'error'=>$code===401?'kitchen_session_required':'site_refused','http'=>$code,'message'=>pp1843_site_message($j)]);
+        // v21.0.51: the site may have taken it even when its answer was lost. Without this note the product stayed off the site and the kitchen
+        // could not put it back («not_ours»).
+        if($missing&&($ok||$unsure)&&!in_array($pid,$mine,true)){$ours[$key]=[...$mine,$pid];$ours['changed_at']=date(DATE_ATOM);pp1884_save_file($oursFile,$ours);}
+        if(!$ok&&!$unsure)pp1884_reply(502,['ok'=>false,'error'=>$code===401?'kitchen_session_required':'site_refused','http'=>$code,'message'=>pp1843_site_message($j)]);
         // v19.36 owner 17.12 «отключаю, он всё равно появляется»: read the site again — a 2xx alone does not prove the site kept it
         pp1884_forget($id);$after=pp1884_site($id,$token,true);
-        if(!$after||in_array($pid,$after[$type==='topping'?'toppings':'products'],true)!==$missing){
+        if(!$after)pp1884_reply(502,['ok'=>false,'error'=>'no_answer']); // v21.0.51: not known, so not «EI muutunud»
+        if(in_array($pid,$after[$type==='topping'?'toppings':'products'],true)!==$missing){
             pp1884_journal($id,'otsas',$req,'not_applied',$code?:null);
-            pp1884_reply(502,['ok'=>false,'error'=>$after?'site_not_applied':'site_unavailable']);
+            if($missing&&!in_array($pid,$mine,true)){$ours[$key]=$mine;pp1884_save_file($oursFile,$ours);}
+            pp1884_reply(502,['ok'=>false,'error'=>$ok?'site_not_applied':'site_refused']);
         }
     }
     $mine=$missing?array_values(array_unique([...$mine,$pid])):array_values(array_filter($mine,static fn($x)=>$x!==$pid));
@@ -181,6 +202,7 @@ if($action==='otsas'){
 if($action==='notsold'){
     require_once dirname(__DIR__).'/auth/sell-v19360.php';
     if(!$sw['otsas']){pp1884_journal($id,'notsold','PUT missing (Ei müü)','would_send');pp1884_reply(409,['ok'=>false,'error'=>'switch_off']);}
+    pp1884_one($id);
     $site=pp1884_site($id,$token,true);
     if(!$site){pp1884_journal($id,'notsold','PUT missing (Ei müü)',$token===''?'kitchen_session_required':'official_action_unavailable');pp1884_reply(502,['ok'=>false,'error'=>$token===''?'kitchen_session_required':'site_unavailable']);}
     $off=pp19360_get($id);$pushed=pp19360_pushed($id);$keep=[];$want=[];$n=['added'=>0,'removed'=>0];
@@ -192,6 +214,8 @@ if($action==='notsold'){
         if(!$add&&!$remove)continue;
         $next=array_values(array_diff(array_values(array_unique([...$list,...$add])),$remove));
         $req='PUT /api/'.$path.' +'.implode(',',$add).' −'.implode(',',$remove);
+        // v21.0.51: written down before it goes out: with a lost answer «Müüme» could not bring the product back to the site
+        if($add){$noted=pp19360_pushed($id);$noted[$k]=array_values(array_unique([...$noted[$k],...$add]));pp19360_set_pushed($id,$noted);}
         [$code,$j,$err]=pp1884_call('PUT',$path,$token,[$field=>$next]);
         $ok=!$err&&$code>=200&&$code<300;
         pp1884_journal($id,'notsold',$req,$ok?'sent':($code===401?'kitchen_session_required':($err?'official_action_unavailable':'rejected')),$code?:null);

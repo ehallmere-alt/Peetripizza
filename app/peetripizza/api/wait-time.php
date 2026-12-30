@@ -19,7 +19,13 @@ if(is_file($file)){
  $json=json_decode((string)@file_get_contents($file),true);
  if(is_array($json)&&in_array($json['minutes']??null,[15,20,30,40,50,60],true))$record=$json;
 }
-if($_SERVER['REQUEST_METHOD']==='GET')out(200,['ok'=>true]+$record);
+if($_SERVER['REQUEST_METHOD']==='GET'){ // v21.0.51: an Ooteaeg that did not reach the site is sent again, after the tablet has its answer
+ flock($lock,LOCK_UN);require_once __DIR__.'/official-wait-v1852.php';
+ $m=(int)$record['minutes'];$late=pp215100_wait_late($id,$m);$tok=$_SESSION['pp_upstream_session']??null;session_write_close();
+ http_response_code(200);echo json_encode(['ok'=>true]+$record+($late?['site_late'=>true]:[]),JSON_UNESCAPED_UNICODE);
+ if($late){if(function_exists('fastcgi_finish_request'))@fastcgi_finish_request();try{pp215100_retry($id,$m,is_string($tok)?$tok:null);}catch(Throwable $e){}}
+ exit;
+}
 if($_SERVER['REQUEST_METHOD']!=='POST')out(405,['ok'=>false,'error'=>'method_not_allowed']);
 if(!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))out(403,['ok'=>false,'error'=>'invalid_csrf']);
 if((int)($_SERVER['CONTENT_LENGTH']??0)>1024)out(413,['ok'=>false,'error'=>'too_large']);

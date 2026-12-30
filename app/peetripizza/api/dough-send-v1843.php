@@ -85,6 +85,15 @@ unset($rows[$idx]['site_error']);
 if(!pp1843d_save_rows($file,$rows)){flock($lock,LOCK_UN);fclose($lock);pp1843d_reply(503,['ok'=>false,'error'=>'storage_write_failed']);}
 
 [$code,$j,$err]=pp1843_call('POST','/api/internal-orders',['x-session-id: '.$token],['items'=>$items]);
+if(!$err&&$code===401){ // v21.0.51: the login had run out, so nothing was ordered: this tablet logs in again by itself and sends once more
+    $fresh=pp1846_refresh_upstream($token);
+    if(is_string($fresh)&&$fresh!==''&&$fresh!==$token)[$code,$j,$err]=pp1843_call('POST','/api/internal-orders',['x-session-id: '.$fresh],['items'=>$items]);
+    if(!$err&&$code===401){
+        unset($rows[$idx]['site_status'],$rows[$idx]['site_attempt_started_at']);$rows[$idx]['site_error']='http_401';
+        pp1843d_save_rows($file,$rows);flock($lock,LOCK_UN);fclose($lock);
+        pp1843d_reply(409,['ok'=>false,'error'=>'site_login_needed']);
+    }
+}
 $completed=new DateTimeImmutable('now',$tz);
 $ok=!$err&&$code>=200&&$code<300;
 if($ok){

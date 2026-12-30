@@ -31,14 +31,17 @@ $key=static function(mixed $k):?string{
 };
 $h=@fopen($f,'c+');if(!$h)pp19360o_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 if(!flock($h,$in?LOCK_EX:LOCK_SH)){fclose($h);pp19360o_reply(503,['ok'=>false,'error'=>'storage_busy']);}
-$raw=stream_get_contents($h);$cur=json_decode((string)$raw,true);$known=is_array($cur);$marks=$known&&is_array($cur['marks']??null)?$cur['marks']:[];
+$raw=stream_get_contents($h);$cur=json_decode((string)$raw,true);$known=is_array($cur);
+// v21.0.51: a damaged list is put aside, and the tablet is told «not known», so it sends all its marks again (before, everything was on sale again)
+$broken=!$known&&trim((string)$raw)!=='';if($broken&&$in){$bad=$f.'.vigane-'.date('Ymd-His');if(@file_put_contents($bad,$raw)!==false)@chmod($bad,0600);}
+$marks=$known&&is_array($cur['marks']??null)?$cur['marks']:[];
 if($in){
     foreach(array_slice($in['changes'],0,300) as $c){
         if(!is_array($c))continue;$k=$key($c['k']??null);if($k===null||!is_bool($c['a']??null))continue;
         if($c['a'])unset($marks[$k]);else $marks[$k]=time();
     }
     if(count($marks)>600)$marks=array_slice($marks,-600,null,true);
-    if(!pp214200_put($h,json_encode(['marks'=>$marks,'at'=>time()],JSON_UNESCAPED_UNICODE)))pp19360o_reply(503,['ok'=>false,'error'=>'storage_write_failed']);$known=true;
+    if(!pp214200_put($h,json_encode(['marks'=>$marks,'at'=>time()],JSON_UNESCAPED_UNICODE)))pp19360o_reply(503,['ok'=>false,'error'=>'storage_write_failed']);$known=!$broken;
 }
 flock($h,LOCK_UN);fclose($h);@chmod($f,0600);
 pp19360o_reply(200,['ok'=>true,'known'=>$known,'marks'=>array_keys($marks)]);

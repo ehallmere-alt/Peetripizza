@@ -16,7 +16,7 @@ function pp20000_health_line(int $id,array $point,DateTimeImmutable $nowT,bool $
     try{$r=pp19440_row($id,$point,$nowT);}catch(Throwable $e){return '';}
     if($r['idle'])return '';
     $o='';
-    foreach(['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Sait'] as $k=>$lbl){
+    foreach(['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Koduleht'] as $k=>$lbl){
         $x=$r['parts'][$k]??null;if(!$x||$x[0]!=='warn'||($why&&$k!=='sait'))continue;
         $o.='<li class="warn"><i aria-hidden="true"></i>'.$lbl.': '.pp1861_e($x[1]).'</li>';}
     return $o===''?'':'<ul class="hl67" aria-label="Tervis">'.$o.'</ul>';

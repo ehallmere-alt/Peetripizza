@@ -54,9 +54,36 @@ function pp1852_wait_journal(int $branch,int $minutes,string $result,?int $http=
 /**
  * Called by api/wait-time.php AFTER the local save. Never throws; the local Ooteaeg is already saved,
  * the kitchen keeps working even if peetripizza.ee is down.
+ * v21.0.51: one at a time, and an older choice is not sent after a newer one («replaced»): 20 → 30 → 40 pressed quickly could end as 30
+ * on the site. How the last one went is kept in wait-site-<id>.json, so api/wait-time.php can try again (pp215100_retry).
  * Returns 'off' | 'sent' | 'not_on_site' | 'rejected' | 'unknown' | 'no_session'.
  */
-function pp1852_push_wait(int $branch,int $minutes,?string $token): string {
+function pp1852_push_wait(int $branch,int $minutes,?string $token,bool $again=false): string {
+    $dir=dirname(__DIR__).'/private_data';$sf=$dir.'/wait-site-'.$branch.'.json';$lock=$branch>0?@fopen($dir.'/wait-site-'.$branch.'.lock','c'):false;
+    if($lock){if($again){if(!flock($lock,LOCK_EX|LOCK_NB)){fclose($lock);return 'busy';}}else flock($lock,LOCK_EX);
+        $w=json_decode((string)@file_get_contents($dir.'/wait-'.$branch.'.json'),true);
+        if(is_array($w)&&is_int($w['minutes']??null)&&$w['minutes']!==$minutes){flock($lock,LOCK_UN);fclose($lock);return 'replaced';}}
+    $old=$again?pp215100_wait_site($branch):[];$r=pp1852_push_wait1($branch,$minutes,$token);
+    if($lock){
+        $t=$sf.'.'.bin2hex(random_bytes(6)).'.tmp';
+        if($r==='off')@unlink($sf);
+        elseif(@file_put_contents($t,json_encode(['m'=>$minutes,'r'=>$r,'at'=>time(),'first'=>(int)($old['first']??time()),'n'=>(int)($old['n']??0)+1]))!==false&&@rename($t,$sf))@chmod($sf,0600);else @unlink($t);
+        flock($lock,LOCK_UN);fclose($lock);
+    }
+    return $r;
+}
+function pp215100_wait_site(int $branch): array {$j=json_decode((string)@file_get_contents(dirname(__DIR__).'/private_data/wait-site-'.$branch.'.json'),true);return is_array($j)?$j:[];}
+/** The Ooteaeg $minutes did not reach the site (no answer, the login had run out): true while we still try, for 15 minutes. */
+function pp215100_wait_late(int $branch,int $minutes): bool {
+    $s=pp215100_wait_site($branch);
+    return ($s['m']??null)===$minutes&&in_array($s['r']??'',['unknown','no_session'],true)&&time()-(int)($s['first']??0)<900&&pp1843_switches($branch)['wait'];
+}
+/** Once more, at most every 40 s, with the session the tablet has now. The site only gets the same number again. */
+function pp215100_retry(int $branch,int $minutes,?string $token): void {
+    if(!pp215100_wait_late($branch,$minutes)||time()-(int)(pp215100_wait_site($branch)['at']??0)<40)return;
+    pp1852_push_wait($branch,$minutes,$token,true);
+}
+function pp1852_push_wait1(int $branch,int $minutes,?string $token): string {
     try {
         if ($branch<1) return 'off';
         if (!pp1843_switches($branch)['wait']) { pp1852_wait_journal($branch,$minutes,'would_send'); return 'off'; }
@@ -84,7 +111,7 @@ function pp1852_push_wait(int $branch,int $minutes,?string $token): string {
         if ($http===401) { pp1852_wait_journal($branch,$minutes,'kitchen_session_required',$http); return 'no_session'; }
         $ok=$http>=200&&$http<300;
         pp1852_wait_journal($branch,$minutes,$ok?'sent':'rejected',$http);
-        return $ok?'sent':'rejected';
+        return $ok?'sent':($http>=500?'unknown':'rejected');
     } catch (Throwable $e) {
         return 'unknown';
     }

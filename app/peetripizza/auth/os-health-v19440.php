@@ -22,9 +22,9 @@ function pp19440_why(string $r): string {
         $r==='kitchen_session_required'=>'köögis tuleb kodulehele uuesti sisse logida',
         $r==='wolt_unavailable'=>'Wolt ei andnud kullerit',
         $r==='wolt_over_60'=>'Wolt: ooteaeg üle 60 min',
-        $r==='rejected'=>'Peetri leht ei võtnud vastu',
+        $r==='rejected'=>'koduleht ei võtnud vastu',
         $r==='not_on_site'=>'pitseeriat pole kodulehel',
-        default=>'Peetri leht ei vastanud',
+        default=>'koduleht ei vastanud',
     };
 }
 

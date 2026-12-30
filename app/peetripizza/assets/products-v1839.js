@@ -99,13 +99,14 @@
  }
 
  async function load(){
-  try{const c=JSON.parse(lsGet(KEY)||'null');if(c)apply(c);}catch(_){}
+  let had=false;try{const c=JSON.parse(lsGet(KEY)||'null');if(c)had=apply(c)===true;}catch(_){}
   if(loc==='0')return;
   try{
    const r=await fetch('api/products-v1839.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
    if(!r.ok)return;
    const j=await r.json();
    if(!j||!j.ok)return;
+   if(had&&(j.known===false||j.errors&&!Array.isArray(j.errors)&&Object.keys(j.errors).length))return; // 21.0.51: the site told only a part: the list of last time stays, products this pizzeria never sells do not come up
    // v18.41: what this pizzeria switched off on the site (missing) is not shown at all — "у нас нету колы, фанты".
    // v18.84: what our kitchen switched off on the site (x.ours) stays in the list as Otsas, so it can be switched back on.
    // v19.36: «Ei müü» in Robinsoni OS (x.notsold) is never shown here, on any device of this pizzeria.
