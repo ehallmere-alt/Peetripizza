@@ -14,8 +14,7 @@ function pp206000_map(): array {
     'tooted'=>['Menüü',[
         'tooted'=>['Tooted','?v=tooted',[['tooted','Tooted'],['ost','Ostunimekiri']]],
         'retseptid'=>['Retseptid','?v=retseptid',[['retseptid','Retseptid']]],
-        'hinnad'=>['Hinnad','?v=hinnad',[['hinnad','Hinnad kodulehel']]],
-        'omahind'=>['Omahind','?v=kampaaniad&osa=omahind',[['kampaaniad&osa=omahind','Omahind',1]]]]],
+        'hinnad'=>['Hinnad','?v=hinnad',[['hinnad','Hinnad'],['kampaaniad&osa=omahind','Omahind',1]]]]], // v21.0.45 (260): one tab, one table
     'kampaaniad'=>['Reklaam',[
         'kampaaniad'=>['Kampaaniad','?v=kampaaniad',[['kampaaniad','Kampaaniad'],['kampaaniad&osa=kuupitsa','Kuu pitsa'],['kampaaniad&osa=uuspitsa','Uus pitsa',1],['kampaaniad&osa=tulemused','Tulemused']]],
         'postitused'=>['Postitused','?v=kampaaniad&osa=reklaam',[['kampaaniad&osa=reklaam','Postitused'],['video','Kampaania video',1]]],
