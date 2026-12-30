@@ -39,7 +39,8 @@ function pp203200_al_state(array $r): array {
 function pp203200_al_left(array $all): int {return count(array_filter($all,static fn($r)=>empty(pp203000_al_fields($r)['alok'])));}
 
 /** Save the page. Only the recipes that were on it are touched. */
-function pp203200_al_post(array $p): bool {
+function pp203200_al_post(array $p): bool {return pp214700_locked(pp19251_file(),static fn()=>pp203200_al_post0($p));} // v21.0.48
+function pp203200_al_post0(array $p): bool {
     $list=pp19251_all();$n=0;
     foreach(array_slice(explode(',',is_string($p['ids']??null)?$p['ids']:''),0,PP19251_MAX) as $id){
         if(!isset($list[$id]))continue;

@@ -40,10 +40,11 @@ function pp19750_ready(): bool {return function_exists('pp19710_key')&&pp19710_k
 function pp19750_set(int $id,string $password): bool {
     if($id<1||$password===''||strlen($password)>256||!pp19750_ready())return false;
     $sealed=pp19710_seal($password);if(!pp19710_sealed($sealed))return false; // never plain
-    $all=pp19750_all();$all[$id]=['p'=>$sealed,'saved'=>time()];
-    return pp19750_save_all($all);
+    return pp214700_locked(pp19750_file(),static function()use($id,$sealed):bool{ // v21.0.48
+        if(!pp214700_aside(pp19750_file()))return false;
+        $all=pp19750_all();$all[$id]=['p'=>$sealed,'saved'=>time()];return pp19750_save_all($all);});
 }
-function pp19750_del(int $id): bool {$all=pp19750_all();if(!isset($all[$id]))return true;unset($all[$id]);return pp19750_save_all($all);}
+function pp19750_del(int $id): bool {return pp214700_locked(pp19750_file(),static function()use($id):bool{$all=pp19750_all();if(!isset($all[$id]))return true;unset($all[$id]);return pp19750_save_all($all);});}
 /** For the page: 'none' | 'wait' (saved, not used yet) | 'ok' | 'bad' (site said wrong password) | 'net' (site did not answer). */
 function pp19750_status(int $id): array {
     $r=pp19750_all()[$id]??null;if(!$r)return ['s'=>'none','at'=>0];
@@ -75,9 +76,9 @@ function pp19750_relogin(array $ids): array {
     }
     if($changed){
         // another request may have saved or deleted a password meanwhile: merge only our own fields
-        $fresh=pp19750_all();
+        pp214700_locked(pp19750_file(),static function()use($all):void{$fresh=pp19750_all();if(!$fresh)return;
         foreach($all as $id=>$r)if(isset($fresh[$id])&&hash_equals((string)$fresh[$id]['p'],(string)$r['p']))$fresh[$id]=$r;
-        pp19750_save_all($fresh);
+        pp19750_save_all($fresh);});
     }
     return $done;
 }

@@ -20,7 +20,8 @@ function pp19360_btn(string $action,array $fields): string {
 function pp19360_hint(array $r): string {if(!empty($r['site']))return '<figcaption class="ph360">Foto kodulehelt</figcaption>'; /* v20.5 */return !empty($r['demo'])?'<figcaption class="ph360">Näidis · asenda oma fotoga</figcaption>':'';}
 
 /** Recipe photo: '' ok, else an error code. */
-function pp19360_rc_photo(string $rid,?array $file): string {
+function pp19360_rc_photo(string $rid,?array $file): string {return (string)pp214700_locked(pp19251_file(),static fn()=>pp19360_rc_photo0($rid,$file),'rcphoto');} // v21.0.48
+function pp19360_rc_photo0(string $rid,?array $file): string {
     if(!pp19251_id_ok($rid))return 'rcphoto';$all=pp19251_all();if(!isset($all[$rid])||!$file)return 'rcphoto';
     $h=pp19251_photo($rid,$file);if($h==='')return 'rcphoto';
     $all=pp19251_all();if(!isset($all[$rid]))return 'rcphoto';

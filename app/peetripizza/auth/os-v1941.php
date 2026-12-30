@@ -39,15 +39,18 @@ function pp1941_parse(array $j): array {
 function pp1941_days_save(int $id,string $day,array $orders): void {
     if($id<1||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$day))return;
     $f=pp1941_dir().'/dough-site-days-'.$id.'.json';
-    $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$j=is_array($j)?$j:[];
     $sum=[];$last='';
     foreach($orders as $o){if(!is_array($o))continue;if(($o['time']??'')>$last)$last=(string)$o['time'];
         foreach((array)($o['items']??[]) as $it)if(is_array($it)&&($it['product']??'')!=='')$sum[(string)$it['product']]=($sum[(string)$it['product']]??0)+(int)($it['qty']??0);}
     if(!$sum)return; // v20.92: an empty answer never wipes an order already seen that day (before: it did)
+    pp214700_locked($f,static function()use($f,$day,$sum,$orders,$last):void{ // v21.0.48: the tablet and the OS read the site at the same time
+    if(!pp214700_aside($f))return;
+    $j=is_file($f)?json_decode((string)@file_get_contents($f),true):null;$j=is_array($j)?$j:[];
     $j[$day]=['i'=>$sum,'n'=>count($orders),'t'=>$last];
     ksort($j);$j=array_slice($j,-120,null,true);
     $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
-    if(@file_put_contents($tmp,json_encode($j,JSON_UNESCAPED_UNICODE),LOCK_EX)!==false){@chmod($tmp,0600);@rename($tmp,$f);}
+    if(@file_put_contents($tmp,json_encode($j,JSON_UNESCAPED_UNICODE),LOCK_EX)!==false){@chmod($tmp,0600);@rename($tmp,$f);}else @unlink($tmp);
+    });
 }
 
 /** v20.88: until what time each of the last days was read from the site ([day => 'HH:MM'], kept in dough-site-<id>.json as

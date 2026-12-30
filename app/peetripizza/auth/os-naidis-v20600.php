@@ -35,7 +35,7 @@ function pp20600_never(string $what,array $ids): bool {
 function pp20600_stub(string $k): string {
     if(!pp20600_on())return '';
     $b=pp20600_body($k);
-    return $b===''?'':'<div class="nd206 nd206-'.$k.'"><p class="nd206h"><em>Näidis</em> Kaob ise, kui tulevad päris andmed.</p><div class="nd206b" inert>'.$b.'</div></div>';
+    return $b===''?'':'<div class="nd206 nd206-'.$k.'"><p class="nd206h"><em>Näidis</em> Kaob ise päris andmetega.</p><div class="nd206b" inert>'.$b.'</div></div>';
 }
 
 function pp20600_body(string $k): string {

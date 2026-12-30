@@ -33,13 +33,13 @@ $('pp155-audio-test').addEventListener('click',()=>{window.PPSound?.preview?.();
 const shareDialog=document.createElement('dialog');shareDialog.className='pp155-share-dialog';shareDialog.innerHTML='<div class="pp155-dialog-header"><h3>🔗 Kliendi jälgimislink</h3><button type="button" id="pp155-share-close" aria-label="Sulge">✕</button></div><p>See näitab kliendile ainult köögi staatust. Ametlik Peetri Pizza olek ei muutu. Link tuleb kliendile ise saata.</p><label>Link <input type="text" id="pp155-share-url" readonly></label><button type="button" id="pp155-share-copy">Kopeeri link</button><small id="pp155-share-message">Kehtib 24 tundi.</small>';
 document.body.appendChild(shareDialog);$('pp155-share-close').addEventListener('click',()=>shareDialog.close());
 $('pp155-share-copy').addEventListener('click',async()=>{const value=$('pp155-share-url').value;try{await navigator.clipboard.writeText(value);$('pp155-share-message').textContent='✓ Link kopeeritud';}catch(_){$('pp155-share-url').select();$('pp155-share-message').textContent='Vali ja kopeeri link käsitsi.';}});
-async function createLink(id,button){if(!fresh()){alert('LIVE-andmed on aegunud. Uuenda reaalsete tellimuste nimekirja.');return}
+async function createLink(id,button){if(!fresh()){(window.PP2140?window.PP2140.tell:alert)('LIVE-andmed on aegunud. Uuenda reaalsete tellimuste nimekirja.');return}
  if(!/^live-[a-f0-9]{24}$/.test(id)||!localOrder(id))return;
  const old=button?.textContent;if(button){button.disabled=true;button.textContent='⌛ Loon linki…'}
  try{const r=await fetch('api/customer-links.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,Accept:'application/json'},body:JSON.stringify({order_id:id})});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);
   const url=new URL(j.url,location.origin);if(url.origin!==location.origin)throw Error('invalid_url');
   $('pp155-share-url').value=url.href;$('pp155-share-message').textContent='Kehtib 24 tundi. Saada see link kliendile ise.';shareDialog.showModal();
- }catch(e){alert('Jälgimislingi loomine ebaõnnestus: '+e.message)}finally{if(button){button.disabled=false;button.textContent=old}}
+ }catch(e){(window.PP2140?window.PP2140.tell:alert)('Jälgimislinki ei loodud: '+(window.PP2140?.why(e.message)||e.message))}finally{if(button){button.disabled=false;button.textContent=old}}
 }
 function addShareButtons(){for(const container of ['newOrders','activeOrders','doneOrders']){
  const root=$(container);if(!root)continue;

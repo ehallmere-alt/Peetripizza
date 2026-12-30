@@ -39,4 +39,4 @@ if($known&&$s('failid')==='1'){$nm='';foreach(pp_locations() as $l)if((int)$l['i
 ?><!doctype html>
 <html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $pappa?'Pappa Pizza':'Peetri Pizza' ?></title><link rel="stylesheet" href="assets/ekraan-v203800.css?v=20.86.0"></head>
 <body class="<?= $pappa?'pappa':'peetri' ?>" data-c="<?= $e($known?$c:'') ?>" data-vale="<?= $c!==''&&!$known?'1':'' ?>" data-id="<?= $id ?>" data-eel="<?= $e($eel) ?>"><div id="lava"><section class="lg"><img src="assets/reel-v1883/<?= $pappa?'pappa-logo.jpg':'peetri-logo-green.png' ?>" alt=""></section></div>
-<?php if($ads): ?><script src="assets/reklaam-v203700.js?v=20.45.0"></script><?php endif; ?><script src="assets/ekraan-v203800.js?v=20.58.0"></script></body></html>
+<?php if($ads): ?><script src="assets/reklaam-v203700.js?v=20.45.0"></script><?php endif; ?><script src="assets/ekraan-v203800.js?v=21.0.48"></script></body></html>

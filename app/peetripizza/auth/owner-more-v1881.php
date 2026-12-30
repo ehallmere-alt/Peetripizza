@@ -25,9 +25,7 @@ function pp1881m_write(string $name,array $data): bool {
 }
 /** v21.0.41: one change at a time. Two kitchens pressed «Tehtud» in the same second and one of the marks was lost. */
 function pp1881m_locked(string $name,callable $fn): mixed {
-    $f=pp1881m_file($name);$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
-    $l=@fopen($f.'.lock','c');if(!$l||!flock($l,LOCK_EX)){if($l)fclose($l);return false;}
-    try{return $fn();}finally{flock($l,LOCK_UN);fclose($l);}
+    $f=pp1881m_file($name);return pp214700_locked($f,static fn()=>pp214700_aside($f)?$fn():false);
 }
 function pp1881m_text(string $s,int $max): string {
     $s=trim(preg_replace('/\s+/u',' ',preg_replace('/[\x00-\x1F\x7F<>]+/u',' ',$s)??'')??'');
@@ -44,7 +42,7 @@ function pp1881m_notice(): ?array {
     return ['id'=>(string)($n['id']??''),'t'=>(string)$n['t'],'at'=>(int)($n['at']??0),'to'=>array_map('intval',(array)($n['to']??[])),'until'=>(int)($n['until']??0),'seen'=>(array)($n['seen']??[])];
 }
 function pp1881m_notice_set(string $text,array $to,int $days): bool {
-    $text=pp1881m_text($text,200);if($text==='')return pp1881m_write('owner-notice-v1881.json',[]);
+    $text=pp1881m_text($text,200);if($text==='')return pp1881m_locked('owner-notice-v1881.json',static fn()=>pp1881m_write('owner-notice-v1881.json',[]));
     $days=max(1,min(14,$days));
     $nid=bin2hex(random_bytes(6));$at=time();
     $ok=pp1881m_locked('owner-notice-v1881.json',static fn()=>pp1881m_write('owner-notice-v1881.json',['id'=>$nid,'t'=>$text,'at'=>$at,'to'=>array_values(array_map('intval',$to)),'until'=>$at+$days*86400,'seen'=>(object)[]]));
@@ -101,7 +99,8 @@ function pp1881m_tasks_for(int $id): array {
 
 /* ---------- 6) day notes ---------- */
 function pp1881m_daynotes(): array {$n=pp1881m_read('owner-daynotes-v1881.json');return is_array($n['d']??null)?$n['d']:[];}
-function pp1881m_daynote_set(string $date,string $text): bool {
+function pp1881m_daynote_set(string $date,string $text): bool {return pp1881m_locked('owner-daynotes-v1881.json',static fn()=>pp1881m_daynote_set0($date,$text));} // v21.0.48
+function pp1881m_daynote_set0(string $date,string $text): bool {
     if(!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date))return false;
     $n=pp1881m_daynotes();$text=pp1881m_text($text,80);
     if($text==='')unset($n[$date]);else $n[$date]=$text;

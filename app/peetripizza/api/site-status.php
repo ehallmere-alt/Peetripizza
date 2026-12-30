@@ -50,7 +50,8 @@ function pp176_name(array $row): string {
 function pp176_cache(string $file,int $ttl,callable $fetch): array {
     $old=null;
     if(is_file($file)){$old=json_decode((string)@file_get_contents($file),true);if(is_array($old)&&time()-(int)($old['_at']??0)<$ttl)return $old;}
-    $new=$fetch();
+    // v21.0.48: a silent site is asked once in 45 s, not by every request (each waited 14–28 s)
+    $quiet=pp214700_silent($file);$new=$quiet?null:$fetch();if(!$quiet)pp214700_silence($file,!is_array($new));
     if(is_array($new)){$new['_at']=time();$tmp=$file.'.'.bin2hex(random_bytes(6)).'.tmp';if(@file_put_contents($tmp,json_encode($new,JSON_UNESCAPED_UNICODE))!==false){@rename($tmp,$file);@chmod($file,0600);}return $new;}
     if(is_array($old)){$old['_stale']=true;return $old;}
     return ['_error'=>true];

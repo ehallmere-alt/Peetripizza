@@ -5,10 +5,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let current=null;
 window.addEventListener('pp168:details-opened',e=>{const d=e.detail;if(d&&typeof d.id==='string')current=d;});
 $('pp168-print-order')?.addEventListener('click',()=>{
- if(!current||!Array.isArray(current.items)){alert('Tellimuse andmed pole saadaval.');return;}
+ if(!current||!Array.isArray(current.items)){(window.PP2140?window.PP2140.tell:alert)('Tellimuse andmed pole saadaval.');return;}
  if(window.PPPrint169&&typeof window.PPPrint169.printManual==='function'){window.PPPrint169.printManual(current);return;}
  const w=window.open('','_blank','width=440,height=700');
- if(!w){alert('Luba printimiseks hüpikaknad.');return;}
+ if(!w){(window.PP2140?window.PP2140.tell:alert)('Luba printimiseks hüpikaknad.');return;}
  const when=Number.isFinite(current.created)&&current.created>0?new Intl.DateTimeFormat('et-EE',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Tallinn'}).format(new Date(current.created)):'—';
  const status={new:'Uus',active:'Valmistamisel',done:'Valmis'}[current.status]||'—';
  const items=current.items.slice(0,80).map(item=>`<div class="line"><b>${esc(Number(item[1])||0)} ×</b><span>${esc(item[0])}</span></div>`).join('')||'<p>Tooted puuduvad — kontrolli originaali.</p>';

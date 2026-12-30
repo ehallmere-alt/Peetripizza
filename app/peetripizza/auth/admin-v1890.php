@@ -61,11 +61,12 @@ function pp1890_contacts_save(array $names,array $phones): bool {
 /* ---------- 6) notices: owner-notice-v1881.json keeps only the current one, so every new one is also logged here ---------- */
 function pp1890_notice_log_add(string $nid,string $text,array $to,int $at): void {
     if($nid===''||$text==='')return;
+    pp1881m_locked('owner-notice-log-v1890.json',static function()use($nid,$text,$to,$at):bool{ // v21.0.48
     $j=pp1881m_read('owner-notice-log-v1890.json');$l=is_array($j['l']??null)?$j['l']:[];
     $l[]=['id'=>$nid,'t'=>$text,'to'=>array_values(array_map('intval',$to)),'at'=>$at];
     $cut=time()-60*86400;$l=array_values(array_filter($l,static fn($x)=>is_array($x)&&(int)($x['at']??0)>=$cut));
     if(count($l)>60)$l=array_slice($l,-60);
-    pp1881m_write('owner-notice-log-v1890.json',['l'=>$l]);
+    return pp1881m_write('owner-notice-log-v1890.json',['l'=>$l]);});
 }
 /** Notices for this pizzeria, newest first: [['t','at','current','seen'], ...] (30 days, max 8). */
 function pp1890_notices_for(int $id): array {

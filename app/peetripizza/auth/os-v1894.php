@@ -30,11 +30,14 @@ function pp1894_managers(): array {
 }
 function pp1894_managers_save(array $list): bool {
     $d=pp1847_dir();if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
-    $tmp=pp1894_mgr_file().'.tmp';
-    if(@file_put_contents($tmp,json_encode(['list'=>$list],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)===false)return false;
-    @chmod($tmp,0600);return @rename($tmp,pp1894_mgr_file());
+    $tmp=pp1894_mgr_file().'.'.bin2hex(random_bytes(4)).'.tmp';
+    if(@file_put_contents($tmp,json_encode(['list'=>$list],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)===false){@unlink($tmp);return false;}
+    @chmod($tmp,0600);if(@rename($tmp,pp1894_mgr_file()))return true;@unlink($tmp);return false;
 }
-function pp1894_manager_add(string $name,string $password,array $ids): string {
+/** v21.0.48: «seen now» of one Juhataja; a Juhataja deleted in the same second stays deleted. */
+function pp214700_mgr_seen(string $k): void {pp214700_locked(pp1894_mgr_file(),static function()use($k):void{$l=pp1894_managers();if(!isset($l[$k]))return;$l[$k]['at']=time();pp1894_managers_save($l);});}
+function pp1894_manager_add(string $name,string $password,array $ids): string {return (string)pp214700_locked(pp1894_mgr_file(),static fn()=>pp214700_aside(pp1894_mgr_file())?pp1894_manager_add0($name,$password,$ids):'mgrbad','mgrbad');}
+function pp1894_manager_add0(string $name,string $password,array $ids): string {
     $name=trim(preg_replace('/\s+/u',' ',$name)??'');
     if($name===''||mb_strlen($name,'UTF-8')>40)return 'mgrname';
     if(strlen($password)<10||strlen($password)>256)return 'mgrpw'; // v19.71 (5): was 8
@@ -48,7 +51,7 @@ function pp1894_manager_add(string $name,string $password,array $ids): string {
     return pp1894_managers_save($list)?'mgr':'mgrbad';
 }
 function pp1894_manager_del(string $key): bool {
-    $list=pp1894_managers();if(!isset($list[$key]))return false;unset($list[$key]);return pp1894_managers_save($list);
+    return pp214700_locked(pp1894_mgr_file(),static function()use($key):bool{$list=pp1894_managers();if(!isset($list[$key]))return false;unset($list[$key]);return pp1894_managers_save($list);});
 }
 function pp1894_manager_login(string $password): bool {
     if($password===''||strlen($password)>256)return false;
@@ -58,7 +61,7 @@ function pp1894_manager_login(string $password): bool {
         unset($_SESSION['pp_owner_at']);
         $_SESSION['pp1894_mgr']=$k;$_SESSION['pp1894_fp']=hash('sha256',$m['hash']);$_SESSION['pp1894_at']=time();
         if(function_exists('pp19710_os_session_mark'))pp19710_os_session_mark(); // v19.71 (3)
-        $list=pp1894_managers();$list[$k]['at']=time();pp1894_managers_save($list);
+        pp214700_mgr_seen((string)$k);
         return true;
     }
     return false;
@@ -71,7 +74,7 @@ function pp1894_manager(): ?array {
     $list=pp1894_managers();$m=$list[$k]??null;$t=(int)($_SESSION['pp1894_at']??0);
     if(!$m||!hash_equals(hash('sha256',$m['hash']),(string)($_SESSION['pp1894_fp']??''))||time()-$t>PP1894_MGR_IDLE){pp1894_manager_logout();return null;}
     $_SESSION['pp1894_at']=time();
-    if(time()-$m['at']>3600){$list[$k]['at']=time();pp1894_managers_save($list);}
+    if(time()-$m['at']>3600)pp214700_mgr_seen($k);
     return $m+['key'=>$k];
 }
 function pp1894_manager_logout(): void {unset($_SESSION['pp1894_mgr'],$_SESSION['pp1894_fp'],$_SESSION['pp1894_at']);}

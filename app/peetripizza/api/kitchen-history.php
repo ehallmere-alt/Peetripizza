@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
+require_once dirname(__DIR__).'/auth/hoia-v214100.php';
 pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -18,12 +19,11 @@ $limit=$limit?max(1,min(500,$limit)):50;
 $file=dirname(__DIR__).'/private_data/internal-status-'.$id.'.json';
 $lockfile=dirname(__DIR__).'/private_data/internal-status-'.$id.'.lock';
 if(!is_file($file))pp168_reply(200,['ok'=>true,'events'=>[],'scope'=>'internal_kitchen_only','verified_identity'=>false]);
-$h=@fopen($lockfile,'c');if(!$h||!flock($h,LOCK_SH))pp168_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
+$h=@fopen($lockfile,'c');if(!$h||!flock($h,LOCK_EX))pp168_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 try{
- $raw=@file_get_contents($file);
- if(!is_string($raw)||strlen($raw)>1200000)throw new RuntimeException('invalid_storage');
- $data=json_decode($raw,true);
- if(!is_array($data)||!is_array($data['events']??null))throw new RuntimeException('invalid_storage');
+ // v21.0.48: a busy kitchen's file may be bigger than 1.2 MB, and a damaged one comes back from the copy (as the buttons do)
+ $data=pp214200_file(dirname(__DIR__).'/private_data','internal-status',(int)$id,static fn(array $j):bool=>is_array($j['events']??null));
+ if(!is_array($data['events']??null))$data=['events'=>[]];
  $rows=[];
  foreach(array_reverse($data['events']) as $ev){
   if(!is_array($ev)||!is_string($ev['id']??null))continue;

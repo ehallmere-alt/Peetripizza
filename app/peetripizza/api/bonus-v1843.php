@@ -87,6 +87,7 @@ if($a==='login'){
     if(!pp_limit_attempts())pp1843b_reply(429,['ok'=>false,'error'=>'too_many_attempts']);
     $new=pp1843_bonus_login($pid,$pw);
     if($new===null)pp1843b_reply(401,['ok'=>false,'error'=>'wrong_password']);
+    pp_limit_giveback(); // v21.0.48: a right password does not use up the 5 tries of the kitchen login
     $_SESSION['pp_bonus_session']=$new;
     pp1843b_reply(200,['ok'=>true,'connected'=>true]);
 }

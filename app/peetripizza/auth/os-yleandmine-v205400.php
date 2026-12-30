@@ -104,8 +104,10 @@ function ppyl_post(array $p,array $ids): string {
     if($w==='agent'){if(!ppyl_agent_off($pid))return $go('fail');pp19100_log($pid,'agent_del');return $go('agent');}
     if($w==='mgr'){ // only this pizzeria is taken away; a Juhataja left with none is deleted
         $k=$g('key');$M=pp1894_managers();if(!isset($M[$k])||!in_array($k,$r['mg'],true)||!in_array($pid,$M[$k]['ids'],true))return $go('');
-        $name=$M[$k]['name'];$M[$k]['ids']=array_values(array_diff($M[$k]['ids'],[$pid]));if(!$M[$k]['ids'])unset($M[$k]);
-        if(!pp1894_managers_save($M))return $go('fail');pp19100_log($pid,'mgr-off',$name);return $go('mgr');}
+        $name=$M[$k]['name'];$did=pp214700_locked(pp1894_mgr_file(),static function()use($k,$pid):bool{$M=pp1894_managers();if(!isset($M[$k]))return true; // v21.0.48
+        $M[$k]['ids']=array_values(array_diff($M[$k]['ids'],[$pid]));if(!$M[$k]['ids'])unset($M[$k]);
+        return pp1894_managers_save($M);});
+        if(!$did)return $go('fail');pp19100_log($pid,'mgr-off',$name);return $go('mgr');}
     return $go('');
 }
 

@@ -77,7 +77,8 @@ function pp209900_merge(?array $old,array $n,bool $force=false): array {
 }
 
 /** Buttons of this page. Returns the address to go to. */
-function pp209900_post(array $p,?array $file): string {
+function pp209900_post(array $p,?array $file): string {return (string)pp214700_locked(pp19251_file(),static fn()=>pp209900_post0($p,$file),'v=retseptid#fail99');} // v21.0.48
+function pp209900_post0(array $p,?array $file): string {
     $a=(string)($p['action']??'');$at='v=retseptid#fail99';
     if($a==='rc-fail'){
         $tmp=(string)($file['tmp_name']??'');$d=null;

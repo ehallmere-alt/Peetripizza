@@ -31,6 +31,7 @@ function pp19410_days(int $pid): array {
 /** Store one day's totals (the full day record from bonus-day-<id>.json). The caller holds the pizzeria's bonus lock. */
 function pp19410_days_put(int $pid,string $date,array $day): void {
     if(!preg_match('/^\d{4}-\d\d-\d\d$/D',$date))return;
+    if(!pp214700_aside(pp19410_days_file($pid)))return; // v21.0.48
     $all=pp19410_days($pid);
     $all[$date]=['e'=>max(0,(int)($day['earn']??0)),'sl'=>pp19410_half($day['slices']??0),'s'=>max(0,(int)($day['spend']??0)),'pz'=>max(0,(int)($day['pizzas']??0))];
     ksort($all);

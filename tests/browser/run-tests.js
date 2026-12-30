@@ -2826,6 +2826,26 @@ await test('v21.0.46: Taigna tellimine tells in a line on the page, no window th
  assert(r.t==='Muutmise aeg on läbi.'&&r.vis&&!win,JSON.stringify({r,win}));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v21.0.48: screen — the owner\'s photo of an ad comes from the screen without the internet; a night part belongs to the evening it began; after a lost answer it asks again in 15 s',async()=>{
+ const c=await browser.newContext(),p=await c.newPage();await c.route('**/tv.php?c=abc123&f=*',r=>r.fulfill({contentType:'image/webp',body:'FOTO'}));await p.goto(BASE+'tv.php?eel=2');
+ await p.evaluate(async()=>{const g=await navigator.serviceWorker.register('ekraan-sw-v203800.js',{scope:'./tv.php'});await new Promise(ok=>{(function w(){if(g.active&&navigator.serviceWorker.controller)ok();else setTimeout(w,50);})();});
+  await (await caches.open('pp-ekraan-1')).put(new URL('tv.php?c=abc123&f=0f0f',location.href).href,new Response('FOTO'));});
+ await c.unroute('**/tv.php?c=abc123&f=*');await c.setOffline(true);assert(await p.evaluate(()=>fetch('tv.php?c=abc123&f=0f0f').then(r=>r.text(),()=>'no'))==='FOTO','photo of the ad is gone without the internet');await c.close();
+ const src=await (await fetch(BASE+'assets/ekraan-v203800.js')).text(),fn=src.slice(src.indexOf('function fits(s){'),src.indexOf('/* v20.44: F.y'));
+ const at=(iso,s)=>new Function('Date','off','eel','two','s',fn+'return fits(s);')(class extends Date{constructor(...a){a.length?super(...a):super(iso)}static now(){return Date.parse(iso)}},0,null,n=>(n<10?'0':'')+n,s);
+ const lp={a:'22:00',b:'02:00',d:'lp'},er={a:'22:00',b:'02:00',d:'er'};
+ assert(at('2027-01-04T01:00:00Z',lp)&&!at('2027-01-04T23:00:00Z',lp),'Sunday night');assert(!at('2027-01-04T01:00:00Z',er)&&at('2027-01-09T01:00:00Z',er),'Friday night');
+ assert(at('2027-01-04T01:00:00Z',{...lp,to:'2027-01-03'})&&!at('2027-01-05T01:00:00Z',{a:'22:00',b:'02:00',to:'2027-01-03'}),'last night');assert(at('2027-01-04T12:00:00Z',{a:'11:00',b:'14:00',d:'er'}),'an ordinary part');
+ assert(/setTimeout\(poll,j&&j\.l&&F\?60000:15000\)/.test(src),'poll');
+});
+await test('v21.0.48: Robinsoni OS on a phone — long pizza names in two lines, five tabs with room, dates not cut, one kind of arrow',async()=>{
+ const p=await browser.newPage({viewport:{width:360,height:740}}),A=BASE+'assets/';await p.goto(A+'os-pakk-v214100.css');
+ const css=(await (await fetch(BASE+'os/')).text()).length?['os-base-a-v19650','os-base-b-v19650','os-tooted-v19580','os-kasv-v19950','os-piltidega-v207000','os-menuu-v206000','os-pakk-v214100']:[];
+ await p.setContent('<meta charset="utf-8"><body class="pp1861-owner os93 org67 v-kampaaniad"><nav class="sub67">'+['Kampaaniad','Postitused','Trükised','Ekraanid','Küsimused'].map((t,i)=>'<a href="#"'+(i?'':' aria-current="page"')+'><svg></svg><span>'+t+'</span></a>').join('')+'</nav><main class="in"><section class="sold580"><ol class="top one580"><li><span class="nm"><i class="ph70"></i><a class="tl30" href="#">Quattro Stagioni suure singiga</a></span><svg class="hb"></svg><b>124</b></li></ol></section><ul class="ls95"><li><a href="#"><strong aria-hidden="true">›</strong></a></li></ul><form class="f95"><label>Nimi<input></label><label>Algus<input type="date"></label></form></main>');
+ for(const f of css)await p.addStyleTag({url:A+f+'.css'});
+ const r=await p.evaluate(()=>{const q=s=>document.querySelector(s),R=e=>e.getBoundingClientRect();return {h:R(q('.nm a')).height,lh:parseFloat(getComputedStyle(q('.nm a')).lineHeight)||19,date:R(q('input[type=date]').parentElement).width,form:R(q('form')).width,arrow:getComputedStyle(q('.ls95 strong')).fontSize,over:document.documentElement.scrollWidth}});
+ assert(r.h-22<=r.lh*2+2,'name '+JSON.stringify(r));assert(r.date>r.form*.8,'date '+JSON.stringify(r));assert(r.arrow==='0px'&&r.over<=360,JSON.stringify(r));await p.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

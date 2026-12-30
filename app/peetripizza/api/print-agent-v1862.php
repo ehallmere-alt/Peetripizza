@@ -136,6 +136,7 @@ $in=json_decode((string)file_get_contents('php://input'),true);
 $action=is_array($in)?(string)($in['action']??''):'';
 $lock=@fopen($dir.'/print-agents.lock','c');
 if(!$lock||!flock($lock,LOCK_EX))pp1862_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
+if($action!=='status'&&!pp214700_aside($tokFile))pp1862_reply(503,['ok'=>false,'error'=>'storage_unavailable']); // v21.0.48
 $all=pp1862_tokens($tokFile);
 if($action==='create'){
  $t=bin2hex(random_bytes(32));
