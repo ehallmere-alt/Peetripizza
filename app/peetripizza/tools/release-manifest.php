@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.36 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.37 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '366625007d9bbb1559f9fafe1787e6d95aa8ef21ce0b12d07796ddc302777229',
+    'CHANGELOG.md' => '5a12776b3174e6019b3bbb89ce6fc1f1f84ae3cc7da53d4e09a9cfdbc7056ae4',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -1263,7 +1263,7 @@ return [
     'assets/relogin-v1990.css' => 'a57912e4d7d0e1c722491a1972204c31b0164922784a38a1a8856d7ea5798ef7',
     'assets/retseptid-v203100.css' => 'c39e96c3928338db63032d76dc70993cac1b6062cdc043ff76595143bc02e06b',
     'assets/retseptid-v203100.js' => 'f13e5ada3ee19409b031ed33614f975dff841009bd95c9af69868171928e5ab6',
-    'assets/sait30-elus-v213500.js' => 'df2a564f3b916d676a21b3da070dad35adf56e9c8e94da5d299dbe6fe3fa54ae',
+    'assets/sait30-elus-v213500.js' => '6df57ed6e4ffab15f536f6b36b5c559c612103f46b3f2a4e25831731ac55066a',
     'assets/schedule-v1898.js' => '013526041429068d0d1bd6dc3ce8f5450bc5b3884b5fa1115b1fdbbddfe11b36',
     'assets/sell-v19360.css' => '0a3714cafa470042ecf25e9555f55a39dacac8e9339150e930a2f81df17eef45',
     'assets/settings-cleanup-v1782.js' => 'd2cc4d40a81c193530400e44d1e88a5cc341f95969696910fa69d2bb86dd2256',
@@ -1472,9 +1472,9 @@ return [
     'auth/os-retseptifail-v209900.php' => 'fa3ab79c5e63e3fc40ff9cbd21bfe168a136ff78c9ae6810d6bae2065ff106ea',
     'auth/os-rida-v20100.php' => '60c47f2945c4a228794bc40a9f017f76f8c0bc8948a23124a56efe8657e25682',
     'auth/os-ruhmad-v208900.php' => '46aed96227a5d0f6c1988c5c82c08b85cdc39742b3b6bfd053091fa3b8b4d39f',
-    'auth/os-sait30-elus-v213500.php' => '020e92806a64cbb0ee6b4299fe8e38599946b5755fe4208257c62366e4198248',
+    'auth/os-sait30-elus-v213500.php' => '75859b8cec6bb75c75320aec29076bf52551ae98c7823694e03557e90f8d6077',
     'auth/os-sait30-v213400.php' => 'f90e77df65e0b62ef6079bd3c78a1104344a78f763b2aa343daaf89d6130b407',
-    'auth/os-sait30-valik-v213600.php' => '2663a37e40361e26d4eee0ba85a12d4c5f3aef27c689d74f998132dce5221198',
+    'auth/os-sait30-valik-v213600.php' => '7a1ba8fc368f09e48e74ea4787f3014fc3e3b6145c63f8b126195e887df7d0e5',
     'auth/os-sammud-v209100.php' => '69e0486a318fc938c45edea41487efe23955ae6d587fdcebaa8fd7eb333c3068',
     'auth/os-seaded-v19190.php' => '37926740b001364c4f57546ef04daaff044251ed51c5ba82c73da24f99751a64',
     'auth/os-seaded-v20200.php' => '2af6a40581f95bb194d504cdcf86b434e0507c8962b95602117ca5e1dc17ef05',
@@ -1543,7 +1543,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '965f91bc3f5514ac74828d81371ece297160bc178ab7e75b017673bc463baa8c',
-    'dashboard.php' => '3d4972ba586f1302ac01312c1373253c2cf9904fea67978a6a1b6cc331c0c848',
+    'dashboard.php' => 'fb521cd21fff5efae538119c96beee56a275fc65d6e391f8487bc9b7c8b25f56',
     'devices-v1795.php' => '9955c379389ea616972d9ed01482ca39c87b51349f7d8211c4e52ebf9d3bb33c',
     'dough.php' => '36367713f806311ec088d7aec40d8f9ad74dae699d2ed6ab9cbff9a245084cc0',
     'ekraan-sw-v203800.js' => '2113436c441fdfe57d7e433a0caabb3ab9c466a3fd05c6db8336ecbcf786256a',
