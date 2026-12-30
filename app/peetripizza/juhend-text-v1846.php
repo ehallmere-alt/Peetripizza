@@ -43,7 +43,7 @@ return [
   ['<b>MAKSTUD · KAART · SULARAHA</b>','MAKSTUD = juba makstud. KAART / SULARAHA = maksab kohapeal.'],
   ['<b>☎</b>','Puuduta toru: näed kliendi numbrit.'],
   ['<b>★★★★★</b>','Kliendi hinne valmis tellimusel.'],
-  ['<b>Tšekk ootab</b>','Tšekk pole printerini jõudnud. Vaata printerit, siis <span class="k">Prindi uuesti</span>.'],
+  ['<b>Tšekk ootab</b>','Tšekk pole printerini jõudnud. Vaata printerit, siis <span class="k">Prindi uuesti</span>. <b>Tšekk printimata</b>: sama, juba üle 30 minuti.'],
  ],
  'h_special'=>'Erijuhud',
  'special'=>[
@@ -117,7 +117,7 @@ return [
   ['<b>MAKSTUD · KAART · SULARAHA</b>','MAKSTUD = уже оплачено. KAART / SULARAHA = платит на месте.'],
   ['<b>☎</b>','Нажми на трубку: увидишь номер клиента.'],
   ['<b>★★★★★</b>','Оценка клиента на готовом заказе.'],
-  ['<b>Tšekk ootab</b>','Чек не дошёл до принтера. Проверь принтер, потом <span class="k">Prindi uuesti</span>.'],
+  ['<b>Tšekk ootab</b>','Чек не дошёл до принтера. Проверь принтер, потом <span class="k">Prindi uuesti</span>. <b>Tšekk printimata</b>: то же, уже больше 30 минут.'],
  ],
  'h_special'=>'Особые случаи',
  'special'=>[
@@ -191,7 +191,7 @@ return [
   ['<b>MAKSTUD · KAART · SULARAHA</b>','MAKSTUD = paid. KAART / SULARAHA = pays on pickup.'],
   ['<b>☎</b>','Tap the phone icon to see the customer’s number.'],
   ['<b>★★★★★</b>','Customer rating on a finished order.'],
-  ['<b>Tšekk ootab</b>','The ticket has not reached the printer. Check the printer, then <span class="k">Prindi uuesti</span>.'],
+  ['<b>Tšekk ootab</b>','The ticket has not reached the printer. Check the printer, then <span class="k">Prindi uuesti</span>. <b>Tšekk printimata</b>: the same, for over 30 minutes.'],
  ],
  'h_special'=>'Special cases',
  'special'=>[

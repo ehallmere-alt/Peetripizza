@@ -94,7 +94,7 @@ $cnt=(int)$step1+(int)$step2+(int)$step3+(int)($st['done']??false);
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon30-<?= $brand ?>-192-v1851.png">
 <link rel="stylesheet" href="assets/setup-v1865.css?v=18.65.0">
 <?php if($auth): ?><meta name="pp-wait-csrf" content="<?= $e($csrf) ?>"><?php endif; ?>
-<script src="assets/setup-v1865.js?v=18.65.0" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/setup-v1865.js?v=18.65.0" defer></script>
 </head><body class="pp1865 b-<?= $brand ?>" data-auth="<?= $auth?'1':'0' ?>" data-done="<?= !empty($st['done'])?'1':'0' ?>"
  data-t-test-sent="<?= $e($T['test_sent']) ?>" data-t-test-fail="<?= $e($T['test_fail']) ?>" data-t-test-ok="<?= $e($T['test_ok']) ?>" data-t-not-heard="<?= $e($T['not_heard']) ?>"
  data-t-printer-ok="<?= $e($T['printer_ok']) ?>" data-t-printer-wait="<?= $e($T['printer_wait']) ?>" data-t-agent="<?= $e($T['agent']) ?>" data-t-chrome="<?= $e($T['chrome']) ?>"

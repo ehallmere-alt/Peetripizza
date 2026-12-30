@@ -24,12 +24,13 @@
    let j=await call(changes.length?changes.slice(0,300):null);
    if(!j.known&&first){const out=[...mine].filter(([,a])=>!a).map(([k])=>({k,a:false}));if(out.length)j=await call(out.slice(0,300));}
    const off=new Set(Array.isArray(j.marks)?j.marks:[]);
-   const l=list();if(!l)return;let ch=false;
+   const l=list();if(!l)return;let ch=false;const late=new Map();
    for(const p of l){if(!p||typeof p.name!=='string')continue;const want=!off.has(key(p));
     if(changes.some(c=>c.k===key(p)))continue; // made here a moment ago: keep it
+    if(mine.has(key(p))&&!!p.available!==mine.get(key(p))){late.set(key(p),mine.get(key(p)));continue;} // 21.0.41: tapped while the server was answering: it was put back and the tap was lost
     if(p.available!==want){p.available=want;ch=true;}}
    if(ch){try{saveProducts();}catch(_){}try{renderAux();}catch(_){}}
-   snap=now();first=false;
+   snap=now();for(const [k,a] of late)snap.set(k,a);if(late.size)again=true;first=false; // the next round sends it
   }catch(_){/* offline: the local marks stay; next round sends them */}
   finally{busy=false;if(again){again=false;setTimeout(sync,300);}}
  }

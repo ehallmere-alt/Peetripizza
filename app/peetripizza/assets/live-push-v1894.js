@@ -43,8 +43,9 @@
   const wait=20000-(Date.now()-lastAt);if(wait>0){timer=setTimeout(push,wait);return;}
   busy=true;lastAt=Date.now();
   const list=raw.map(o=>Object.assign({id:o.id,number:String(o.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),created:Number(o.created)||undefined,deadline:Number(o.deadline)||undefined},facts(o)));
-  // v19.32: the server takes at most 24 KB; if the toppings would make it bigger, send the list without them as before
-  const big=()=>new TextEncoder().encode(JSON.stringify({action:'sync',orders:list})).length>22000;
+  // 21.0.41: the server takes 192 KB now (200 orders); at 24 KB a busy evening came without toppings and sizes, or not at all.
+  // v19.32: if the toppings would make it bigger, send the list without them as before
+  const big=()=>new TextEncoder().encode(JSON.stringify({action:'sync',orders:list})).length>180000;
   for(const k of ['y','x'])if(big())for(const o of list)delete o[k];
   try{const r=await fetch('api/kitchen-analytics.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},body:JSON.stringify({action:'sync',orders:list})});
    if(r.ok)lastSig=sig;}catch(_){/* offline: next LIVE refresh tries again */}

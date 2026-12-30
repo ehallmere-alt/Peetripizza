@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 function pp1881m_file(string $name): string {return dirname(__DIR__).'/private_data/'.$name;}
 function pp1881m_read(string $name): array {
-    $f=pp1881m_file($name);if(!is_file($f)||@filesize($f)>2000000)return [];
+    $f=pp1881m_file($name);if(!is_file($f)||@filesize($f)>8000000)return [];
     $j=json_decode((string)@file_get_contents($f),true);return is_array($j)?$j:[];
 }
 function pp1881m_write(string $name,array $data): bool {
@@ -22,6 +22,12 @@ function pp1881m_write(string $name,array $data): bool {
     $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';$s=json_encode($data,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
     if(!is_string($s)||@file_put_contents($tmp,$s,LOCK_EX)===false){@unlink($tmp);return false;}
     @chmod($tmp,0600);if(!@rename($tmp,$f)){@unlink($tmp);return false;}return true;
+}
+/** v21.0.41: one change at a time. Two kitchens pressed «Tehtud» in the same second and one of the marks was lost. */
+function pp1881m_locked(string $name,callable $fn): mixed {
+    $f=pp1881m_file($name);$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
+    $l=@fopen($f.'.lock','c');if(!$l||!flock($l,LOCK_EX)){if($l)fclose($l);return false;}
+    try{return $fn();}finally{flock($l,LOCK_UN);fclose($l);}
 }
 function pp1881m_text(string $s,int $max): string {
     $s=trim(preg_replace('/\s+/u',' ',preg_replace('/[\x00-\x1F\x7F<>]+/u',' ',$s)??'')??'');
@@ -41,11 +47,12 @@ function pp1881m_notice_set(string $text,array $to,int $days): bool {
     $text=pp1881m_text($text,200);if($text==='')return pp1881m_write('owner-notice-v1881.json',[]);
     $days=max(1,min(14,$days));
     $nid=bin2hex(random_bytes(6));$at=time();
-    $ok=pp1881m_write('owner-notice-v1881.json',['id'=>$nid,'t'=>$text,'at'=>$at,'to'=>array_values(array_map('intval',$to)),'until'=>$at+$days*86400,'seen'=>(object)[]]);
+    $ok=pp1881m_locked('owner-notice-v1881.json',static fn()=>pp1881m_write('owner-notice-v1881.json',['id'=>$nid,'t'=>$text,'at'=>$at,'to'=>array_values(array_map('intval',$to)),'until'=>$at+$days*86400,'seen'=>(object)[]]));
     if($ok&&function_exists('pp1890_notice_log_add'))pp1890_notice_log_add($nid,$text,$to,$at); // v18.90: kitchen sees older notices in Halduskeskus
     return $ok;
 }
-function pp1881m_notice_seen(int $id,string $nid): void {
+function pp1881m_notice_seen(int $id,string $nid): void {pp1881m_locked('owner-notice-v1881.json',static fn()=>pp1881m_notice_seen0($id,$nid));}
+function pp1881m_notice_seen0(int $id,string $nid): void {
     $n=pp1881m_read('owner-notice-v1881.json');if(($n['id']??'')!==$nid||$nid==='')return;
     $seen=(array)($n['seen']??[]);if(isset($seen[(string)$id]))return;
     $seen[(string)$id]=time();$n['seen']=(object)$seen;pp1881m_write('owner-notice-v1881.json',$n);
@@ -62,13 +69,16 @@ function pp1881m_tasks_save(array $t): bool {
 function pp1881m_task_add(string $text,string $due,array $to): bool {
     $text=pp1881m_text($text,160);if($text==='')return false;
     if(!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$due))$due='';
+    return pp1881m_locked('owner-tasks-v1881.json',static function()use($text,$due,$to):bool{
     $t=pp1881m_tasks();$id=bin2hex(random_bytes(5));
     $t[$id]=['t'=>$text,'due'=>$due,'to'=>array_values(array_map('intval',$to)),'at'=>time(),'done'=>(object)[]];
-    return pp1881m_tasks_save($t);
+    return pp1881m_tasks_save($t);});
 }
-function pp1881m_task_del(string $tid): bool {$t=pp1881m_tasks();if(!isset($t[$tid]))return false;unset($t[$tid]);return pp1881m_tasks_save($t);}
+function pp1881m_task_del(string $tid): bool {return pp1881m_locked('owner-tasks-v1881.json',static fn()=>pp1881m_task_del0($tid));}
+function pp1881m_task_del0(string $tid): bool {$t=pp1881m_tasks();if(!isset($t[$tid]))return false;unset($t[$tid]);return pp1881m_tasks_save($t);}
 /** Kitchen tapped «Tehtud». $who = staff name on the tablet (short). */
-function pp1881m_task_done(int $id,string $tid,string $who): bool {
+function pp1881m_task_done(int $id,string $tid,string $who): bool {return pp1881m_locked('owner-tasks-v1881.json',static fn()=>pp1881m_task_done0($id,$tid,$who));}
+function pp1881m_task_done0(int $id,string $tid,string $who): bool {
     $t=pp1881m_tasks();$x=$t[$tid]??null;if(!is_array($x)||!pp1881m_for((array)($x['to']??[]),$id))return false;
     $d=(array)($x['done']??[]);if(isset($d[(string)$id]))return true;
     $d[(string)$id]=['at'=>time(),'by'=>pp1881m_text($who,40)];$x['done']=(object)$d;$t[$tid]=$x;return pp1881m_tasks_save($t);

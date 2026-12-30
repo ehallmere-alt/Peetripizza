@@ -24,7 +24,7 @@ if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1716b_reply(503,['ok'=>false,'error'
 $root=$dir.'/backups/'.$id;
 if(!is_dir($root)&&!@mkdir($root,0700,true))pp1716b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 // The kitchen data files of one pizzeria (each guarded by its own .lock used by the API that writes it).
-const PP1716B_NAMES=['internal-status','pickup','dough','wait','print-log','analytics','analytics-days'];
+const PP1716B_NAMES=['internal-status','pickup','dough','wait','print-log','analytics','analytics-days','handed'];
 $tz=new DateTimeZone('Europe/Tallinn');
 $today=(new DateTimeImmutable('now',$tz))->format('Y-m-d');
 $global=@fopen($root.'/.lock','c');
@@ -35,7 +35,7 @@ function pp1716b_copy(string $dir,int $id,string $target): int {
  $n=0;
  foreach(PP1716B_NAMES as $name){
   $src=$dir.'/'.$name.'-'.$id.'.json';if(!is_file($src))continue;
-  $lock=@fopen($dir.'/'.$name.'-'.$id.'.lock','c');if($lock)flock($lock,LOCK_SH);
+  $lock=@fopen($dir.'/'.($name==='analytics-days'?'analytics':$name).'-'.$id.'.lock','c');if($lock)flock($lock,LOCK_SH); // v21.0.41: the days are written under the lock of «analytics»
   $ok=@copy($src,$target.'/'.$name.'.json.tmp')&&@rename($target.'/'.$name.'.json.tmp',$target.'/'.$name.'.json');
   if($lock){flock($lock,LOCK_UN);fclose($lock);}
   if($ok)$n++;
@@ -80,7 +80,8 @@ $restored=0;
 foreach(PP1716B_NAMES as $name){
  $src=$from.'/'.$name.'.json';if(!is_file($src))continue;
  $dst=$dir.'/'.$name.'-'.$id.'.json';
- $lock=@fopen($dir.'/'.$name.'-'.$id.'.lock','c');if($lock)flock($lock,LOCK_EX);
+ if($name==='wait')continue; // v21.0.41: the Ooteaeg of that day is not the Ooteaeg of now (and the site did not hear about it)
+ $lock=@fopen($dir.'/'.($name==='analytics-days'?'analytics':$name).'-'.$id.'.lock','c');if($lock)flock($lock,LOCK_EX);
  $ok=@copy($src,$dst.'.pp1716')&&@rename($dst.'.pp1716',$dst);
  if($lock){flock($lock,LOCK_UN);fclose($lock);}
  if($ok)$restored++;

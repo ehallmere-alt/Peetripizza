@@ -28,13 +28,13 @@ $T=[
      'Täpp on roheline, aga vaikne? Kui üleval on <b>Kodulehel KINNI</b>, helista omanikule: tema avab.',
      'Täpp on hall ja näed näidistellimusi? Vajuta logole. Sama lüliti: <b>Seaded → Köök → Päris tellimused (LIVE)</b>.',
      'Ikka ei tule: vaata tellimusi Peetri paneelist ja tee pitsad. Märgi tahvlis hiljem.']],
-   ['printer','Tšekk ei tule printerist','Kaardil on „Tšekk ootab” või üleval hall riba „Köögi printer ei vasta”.',[
+   ['printer','Tšekk ei tule printerist','Kaardil on „Tšekk ootab” või „Tšekk printimata” või üleval hall riba „Köögi printer ei vasta”.',[
      'Köögi arvuti sees ja rakendus seal lahti?',
      'Printeri tuli põleb? Paber sees? USB-kaabel kinni?',
      'Vajuta kaardil <b>Prindi uuesti</b> või printeri nuppu.',
      'Seni tee pitsa ekraanilt: kaardil on kõik sama.']],
    ['save','Nupp ei salvesta','Ekraanil on „EI SALVESTUNUD” või „Peetri kodulehele ei läinud”.',[
-     '<b>EI SALVESTUNUD</b>: kontrolli internetti ja vajuta nuppu uuesti.',
+     '<b>EI SALVESTUNUD</b>: kontrolli internetti ja vajuta nuppu uuesti. „Leht on vana”: sulge rakendus ja ava uuesti.',
      '<b>Ühendus katkes</b>: oota 10 sekundit. Kui tellimus edasi ei liikunud, vajuta uuesti.',
      '<b>Peetri kodulehele ei läinud</b>: tee sama samm kohe Peetri paneelis.',
      '<b>Wolt ei andnud kullerit</b>: võta tellimus vastu Peetri paneelis.']],
@@ -54,7 +54,7 @@ $T=[
      '„Uus versioon on paigaldatud” ei ole viga: leht uueneb ise.']],
    ['dough','Tainas või boonused','Tainas jäi saatmata või kaamera ei avane.',[
      'Tainas: <b>✓ Saadetud</b> ei tulnud? Vaata Peetri paneelist, kas tellimus on seal. Kui pole, telli seal.',
-     'Tellida saab E, K, R. Jahutatud tainast kuni 15:05.',
+     'Tellida saab E, K, R. Jahutatud tainast kuni 15:05. Pühal küsi üle, kas saab.',
      'Boonused: vajuta <b>QR pildilt</b> ja pildista kliendi QR.']],
    ['call','Ikka ei tööta','Ükski samm ei aidanud.',[
      'Helista. Numbrid: <b>☰ → Seaded → Halduskeskus → Kellele helistada</b>.',
@@ -72,13 +72,13 @@ $T=[
      'Точка зелёная, но тихо? Если сверху <b>Kodulehel KINNI</b>, позвони владельцу, открывает только он.',
      'Точка серая и видишь заказы-примеры? Нажми на логотип. Тот же выключатель: <b>Seaded → Köök → Päris tellimused (LIVE)</b>.',
      'Всё равно нет: смотри заказы в панели Peetri и готовь. Отметишь на планшете потом.']],
-   ['printer','Чек не печатается','На карточке «Tšekk ootab» или сверху серая полоса «Köögi printer ei vasta».',[
+   ['printer','Чек не печатается','На карточке «Tšekk ootab», «Tšekk printimata» или сверху серая полоса «Köögi printer ei vasta».',[
      'Кухонный компьютер включён, приложение на нём открыто?',
      'Лампочка принтера горит? Бумага есть? USB-кабель на месте?',
      'Нажми на карточке <b>Prindi uuesti</b> или кнопку принтера.',
      'Пока готовь с экрана: на карточке всё то же самое.']],
    ['save','Кнопка не сохраняет','На экране «EI SALVESTUNUD» или «Peetri kodulehele ei läinud».',[
-     '<b>EI SALVESTUNUD</b> (не сохранилось): проверь интернет и нажми кнопку ещё раз.',
+     '<b>EI SALVESTUNUD</b> (не сохранилось): проверь интернет и нажми кнопку ещё раз. «Leht on vana» (страница старая): закрой приложение и открой снова.',
      '<b>Ühendus katkes</b> (связь прервалась): подожди 10 секунд. Если заказ не перешёл дальше, нажми ещё раз.',
      '<b>Peetri kodulehele ei läinud</b> (на сайт не ушло): сразу сделай тот же шаг в панели Peetri.',
      '<b>Wolt ei andnud kullerit</b> (Wolt не дал курьера): прими заказ в панели Peetri.']],
@@ -98,7 +98,7 @@ $T=[
      '«Uus versioon on paigaldatud» (новая версия) не ошибка: страница обновится сама.']],
    ['dough','Тесто или бонусы','Тесто не отправилось или камера не открывается.',[
      'Тесто: не появилось <b>✓ Saadetud</b>? Посмотри в панели Peetri, есть ли там заказ. Если нет, закажи там.',
-     'Заказывать можно пн, ср, пт. Охлаждённое тесто до 15:05.',
+     'Заказывать можно пн, ср, пт. Охлаждённое тесто до 15:05. В праздник уточни, принимают ли.',
      'Бонусы: нажми <b>QR pildilt</b> и сфотографируй QR клиента.']],
    ['call','Всё равно не работает','Ни один шаг не помог.',[
      'Позвони. Номера: <b>☰ → Seaded → Halduskeskus → Kellele helistada</b>.',
@@ -116,13 +116,13 @@ $T=[
      'Dot green but silent? If <b>Kodulehel KINNI</b> is at the top, call the owner: they open it.',
      'Dot grey and you see example orders? Tap the logo. The same switch: <b>Seaded → Köök → Päris tellimused (LIVE)</b>.',
      'Still nothing: check the Peetri panel for orders and make the pizzas. Mark them on the tablet later.']],
-   ['printer','No ticket from the printer','The card says “Tšekk ootab”, or there is a grey bar “Köögi printer ei vasta”.',[
+   ['printer','No ticket from the printer','The card says “Tšekk ootab” or “Tšekk printimata”, or there is a grey bar “Köögi printer ei vasta”.',[
      'Is the kitchen computer on, with the app open there?',
      'Printer light on? Paper in? USB cable in place?',
      'Tap <b>Prindi uuesti</b> on the card, or the printer button.',
      'Meanwhile cook from the screen: the card has everything.']],
    ['save','A button does not save','The screen says “EI SALVESTUNUD” or “Peetri kodulehele ei läinud”.',[
-     '<b>EI SALVESTUNUD</b> (not saved): check the internet and tap the button again.',
+     '<b>EI SALVESTUNUD</b> (not saved): check the internet and tap the button again. “Leht on vana” (old page): close the app and open it again.',
      '<b>Ühendus katkes</b> (connection lost): wait 10 seconds. If the order did not move on, tap again.',
      '<b>Peetri kodulehele ei läinud</b> (did not reach the site): do the same step in the Peetri panel right away.',
      '<b>Wolt ei andnud kullerit</b> (no Wolt courier): accept the order in the Peetri panel.']],
@@ -142,7 +142,7 @@ $T=[
      '“Uus versioon on paigaldatud” (new version) is not an error: the page updates by itself.']],
    ['dough','Dough or bonuses','The dough order was not sent, or the camera does not open.',[
      'Dough: no <b>✓ Saadetud</b>? Check the Peetri panel for the order. If it is not there, order there.',
-     'Orders only Mon, Wed, Fri. Chilled dough until 15:05.',
+     'Orders only Mon, Wed, Fri. Chilled dough until 15:05. On a holiday, ask first.',
      'Bonuses: tap <b>QR pildilt</b> and take a photo of the customer’s QR.']],
    ['call','Still not working','No step helped.',[
      'Call. Numbers: <b>☰ → Seaded → Halduskeskus → Kellele helistada</b>.',

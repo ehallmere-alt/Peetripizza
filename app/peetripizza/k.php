@@ -25,7 +25,7 @@ try{
     if($id>0){
         $pappa=pp1848_brand($id)==='pappa';foreach(pp_locations() as $x)if((int)$x['id']===$id)$name=(string)$x['name'];
         // only the copy OS already has: a visitor must never make our server ask the site
-        $j=json_decode((string)@file_get_contents(pp1847_dir().'/owner-video-v1883.json'),true);$phone=pp1883_phone((string)($j['rows'][(string)$id]['phone']??''));
+        $j=json_decode((string)@file_get_contents(pp1847_dir().'/owner-video-v1883.json'),true);require_once __DIR__.'/auth/hoia-v214100.php';$phone=pp214100_phone($id,(string)($j['rows'][(string)$id]['phone']??''));
     }
 }catch(Throwable $x){error_log('[Peetri k.php] '.get_class($x));$id=0;}
 if($id<1)http_response_code(404);
@@ -37,7 +37,7 @@ if($id<1)http_response_code(404);
 <?php if($name!==''): ?><p class="pl"><?= $e($name) ?></p><?php endif; ?>
 <?php if(!$id): ?><h1><?= $e($unk) ?></h1>
 <?php elseif($ok==='1'||$ok==='2'): ?><h1><?= $e($thx) ?></h1><p><?= $e($ok==='1'?$good:$bad) ?></p><?php if($ok==='2'&&$phone!==''): ?><p><a class="tel" href="tel:+372<?= $e(preg_replace('/\D/','',$phone)) ?>"><?= $e($phone) ?></a></p><?php endif; ?>
-<?php elseif($ok==='0'): ?><h1><?= $e($err) ?></h1>
+<?php elseif($ok==='0'): ?><h1><?= $e($err) ?></h1><p><a class="tel" href="k.php?c=<?= $e($c) ?>&amp;l=<?= $l ?>"><?= ['et'=>'Proovi uuesti','ru'=>'Попробовать ещё раз','en'=>'Try again'][$l] ?></a></p>
 <?php else: ?><h1><?= $e($q) ?></h1><form method="post" action="k.php?c=<?= $e($c) ?>&amp;l=<?= $l ?>"><?php foreach($B as $n=>$t): ?><button type="submit" name="n" value="<?= $n ?>"><span aria-hidden="true"><?= str_repeat('★',$n) ?></span><?= $e($t) ?></button><?php endforeach; ?></form><p class="sub"><?= $e($sub) ?></p>
 <nav><?php foreach(['et'=>'Eesti','ru'=>'Русский','en'=>'English'] as $k=>$t): ?><a href="k.php?c=<?= $e($c) ?>&amp;l=<?= $k ?>"<?= $k===$l?' aria-current="true"':'' ?>><?= $t ?></a><?php endforeach; ?></nav><?php endif; ?>
 </main></body></html>
