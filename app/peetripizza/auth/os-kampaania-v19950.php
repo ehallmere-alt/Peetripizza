@@ -202,7 +202,7 @@ function pp19950_page(array $c): string {
     $o=pp19950_tabs($ad?'reklaam':($oh?'omahind':''),$boss);
     $m=(string)($g['ok95']??'');if(isset(PP19950_OK[$m]))$o.='<p class="msg86'.(in_array($m,['draft','saved','sent','del','oh'],true)?' ok':'').'" role="status">'.$e(PP19950_OK[$m]).'</p>';
     if(($p41=pp204100_page($c,(string)(is_string($g['osa']??null)?$g['osa']:'')))!=='')return pp19950_tabs(($g['osa']??'')==='tulemused'?'tulemused':'',$boss).$p41; // v20.41 (109–111)
-    if($oh)return $o.pp19962_page($c).pp201000_price($c); // v20.10 (4)
+    if($oh)return pp19980_back('?v=hinnad','Hinnad').$o.pp19962_page($c).pp201000_price($c); // v20.10 (4)
     if($ad){[$h37,$only37]=pp203700_page($c,$K,$k);return $o.$h37.($only37?'':pp19950_ads($c,$K,$k,$today));} // v20.37 (85–89)
 
     if($boss&&!empty($g['uus'])){ // the form

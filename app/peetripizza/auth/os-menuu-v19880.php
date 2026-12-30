@@ -265,10 +265,11 @@ function pp19880_page(array $c): string {
 
     if(!$d){return $o.'<p class="empty">Menüüd ei õnnestunud lugeda. Proovime 5 minuti pärast uuesti.</p></section>';}
     // pizzas
-    $o.='<h3 class="t88" id="pits91">Pitsad <small>'.count($d['pizzas']).'</small></h3><label class="ko80"><input type="checkbox"> Näita koostist</label><ul class="it88">';
-    foreach($d['pizzas'] as $x){
+    $co45=$boss?pp214500_costs((array)$d['pizzas'],$br):[];$hk45=(bool)array_filter($co45); // v21.0.45 (260)
+    $o.='<h3 class="t88" id="pits91">Pitsad <small>'.count($d['pizzas']).'</small></h3>'.($boss?pp214500_intro($co45):'').'<label class="ko80"><input type="checkbox"> Näita koostist</label><ul class="it88'.($hk45?' hk45':'').'">';
+    foreach($d['pizzas'] as $i45=>$x){
         $t=$x['hh']?'Kaks pitsat, üks kummalegi poolele':implode(', ',$x['t']).($x['free']>0?($x['t']?', ':'').$x['free'].' lisandit kliendi valikul':'');
-        $o.='<li>'.pp207000_pic((string)$x['n'],[$br]).'<div><b>'.$e($x['n']).'</b>'.($x['l']?'<span class="lb88">'.$e(implode(' · ',$x['l'])).'</span>':'').'<p>'.$e($t).'</p></div><span class="c88"><small>alates</small> '.$e($eur($x['c'])).'</span></li>';}
+        $o.='<li>'.pp207000_pic((string)$x['n'],[$br]).'<div><b>'.$e($x['n']).'</b>'.($x['l']?'<span class="lb88">'.$e(implode(' · ',$x['l'])).'</span>':'').'<p>'.$e($t).'</p></div>'.($hk45?pp214500_cells($x['c'],$co45[$i45]):'<span class="c88"><small>alates</small> '.$e($eur($x['c'])).'</span>').'</li>';}
     $o.='</ul>';
     foreach($d['groups'] as $i=>$G){
         $o.='<h3 class="t88" id="osa91-'.(int)$i.'">'.$e($G['n']).' <small>'.count($G['items']).'</small></h3><ul class="it88">';

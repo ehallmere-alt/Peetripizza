@@ -52,3 +52,7 @@ footer dl .sp58{font-weight:600}
 .ko68 ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ko68 li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border:0;text-align:center}
 .ko68 li img{width:100%;max-width:170px;height:auto}.ko68 small{margin-top:4px;font-size:14px;color:#4a4a4a}.ko68 h3{font-size:16px;overflow-wrap:anywhere;hyphens:auto}.ko68 li strong{margin-top:auto}
 .ko68>p{padding-bottom:14px;border-bottom:1px solid #e8e8e8;font-size:17px}.ko68>p b{color:var(--a);white-space:nowrap}
+
+/* v21.0.45 (279): for kids */
+.la45{margin-top:10px;border:2px solid var(--a);background:#fff;color:#161616}.la45 b{color:var(--a)}
+main .hi45{margin:0 0 6px;color:#4a4a4a}

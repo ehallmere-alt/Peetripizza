@@ -1,5 +1,12 @@
 # Changelog
 
+## 21.0.45 — 2026-12-30 (price and cost side by side, a menu for kids; items 260 and 279)
+k8n 30.12 «Берём: 259–262, 265–267, 278, 279, 289, 291, 292». The other ten are in the program since 20.77–20.83. Kitchen code is not changed, nothing is sent to the sites.
+- 260 Menüü → Hinnad (owner): every pizza of the chosen pizzeria shows in one row the price on the site, what it costs us and what is left. Small thin pizza (VÕ), without VAT. No grams or no price of an ingredient = «puudub». Without a single cost the list is as before, with one line how to get it. A Juhataja sees prices only.
+- 260 The tab Omahind is gone, its page (ingredient prices, other sizes) opens from Hinnad and from Kõik lehed.
+- 279 Menu behind the QR on a table: the button «Lastele». Children's meals of the site first, then pizzas with nothing spicy, nothing strong in taste and at most two toppings besides sauce and cheese. Three languages, no script, no cookie. Nothing simple on the menu = no button.
+- New: `auth/os-hind-v214500.php`, `auth/menu-laps-v214500.php`, `assets/os-hind-v214500.css`. Test: `tests/api/v214500.py`.
+
 ## 21.0.41 (30.12.2026) — 36 мелочей: данные, кухня, страница клиента, OS в телефоне
 - **Данные не пропадают.** Повреждённая история продаж (`analytics-days`, `analytics`) получает назад последнюю копию, а не переписывается пустой; повреждённый файл остаётся рядом (`*.vigane-…`). Файл больше 3 МБ не читается как пустой. В занятый день больше 24 КБ продажи не принимались, теперь до 192 КБ, добавки и размеры не отбрасываются. Две кухни нажали «Tehtud» / «Selge» в одну секунду: обе отметки остаются. Отданные заказы за 31 день входят в ежедневную копию. Возврат копии не меняет нынешний Ooteaeg.
 - **Кухня.** Нажатие в Otsas во время ответа сервера не теряется. «Hiljem» не прячет новое сообщение владельца. Неудачное «Selge» / «Tehtud» говорит об этом. Больше четырёх задач: «Veel N ülesannet». Старый ответ не возвращает прежний Ooteaeg.
