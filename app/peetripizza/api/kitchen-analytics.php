@@ -29,7 +29,7 @@ $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','POST'],true))pp1714a_reply(405,['ok'=>false,'error'=>'method_not_allowed']);
 if($method==='POST'){
  if(!pp_csrf_valid((string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))pp1714a_reply(403,['ok'=>false,'error'=>'invalid_csrf']);
- if((int)($_SERVER['CONTENT_LENGTH']??0)>24576)pp1714a_reply(413,['ok'=>false,'error'=>'too_large']);
+ if((int)($_SERVER['CONTENT_LENGTH']??0)>196608)pp1714a_reply(413,['ok'=>false,'error'=>'too_large']);
  if(!preg_match('~^application/json(?:\s*;|\s*$)~i',(string)($_SERVER['CONTENT_TYPE']??'')))pp1714a_reply(415,['ok'=>false,'error'=>'json_required']);
 }
 $period=$_GET['period']??'today';

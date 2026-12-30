@@ -179,7 +179,7 @@ c,j,_=req('api/backup.php');check('v17.16 backup GET makes today\'s copy',c==200
 TODAY=j['today'] if j else ''
 c,j,_=req('api/backup.php');check('v17.16 backup GET again: no second copy the same day',c==200 and j['made'] is False and len(j['backups'])==1,(c,j))
 BK=PD+'/backups/65/'+TODAY
-check('v17.16 backup holds only this pizzeria, no locks',os.path.isdir(BK) and all(re.match(r'^(internal-status|pickup|dough|wait|print-log|analytics|analytics-days)\.json$|^meta\.json$',f) for f in os.listdir(BK)),os.listdir(BK) if os.path.isdir(BK) else 'no dir')
+check('v17.16 backup holds only this pizzeria, no locks',os.path.isdir(BK) and all(re.match(r'^(internal-status|pickup|dough|wait|print-log|analytics|analytics-days|handed)\.json$|^meta\.json$',f) for f in os.listdir(BK)),os.listdir(BK) if os.path.isdir(BK) else 'no dir')
 DF=PD+'/dough-65.json';orig=hashlib.sha256(open(DF,'rb').read()).hexdigest()
 c,j,_=req('api/backup.php','POST',{'action':'restore','date':TODAY});check('v17.16 restore without CSRF refused',c==403,(c,j))
 for bad in ['../65','2026-1-1','x','2026-11-11/../..']:

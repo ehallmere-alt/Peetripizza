@@ -20,7 +20,7 @@ const star=(i,n,a)=>has(i)||!a.some(has); // an empty wheel would break the page
 // 21.0.36: what the owner chose in Koduleht → Avaleht
 const own=()=>D.x[(pt().pappa?'pappa/':'peetri/')+pt().slug]||{},he=s=>String(s).replace(/[&"<>]/g,c=>'&#'+c.charCodeAt(0)+';');
 const first=l=>{const n=own().hp;return n&&pt().menu.some(i=>P[i].n===n&&P[i].img&&IMG[P[i].img]&&has(i))?[n,...l.filter(x=>x!==n)]:l};
-// 21.0.41: the pizza of the campaign costs what the campaign says, in its size, with the thin base, on its hours; a half of it does not
+// 21.0.42: the pizza of the campaign costs what the campaign says, in its size, with the thin base, on its hours; a half of it does not
 const deal=(p,s)=>{const b=own().b;if(!b||!b.c||s!==b.s||low(p.n)!==low(b.n))return 0;const m=NOW();return b.h&&(m<b.h[0]||m>=b.h[1])?0:b.c/100};
 const was=p=>{const s=sz(p,S.size),a=deal(p,s),x=a?base(p,s,1):0;return x>a?' <s class="os-was">'+eur(x)+'</s>':''};
 const top=()=>{const x=own(),b=x.b,o=[];

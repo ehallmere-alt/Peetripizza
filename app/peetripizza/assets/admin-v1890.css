@@ -61,3 +61,6 @@ html.pp-brand-pappa body a.card:hover{border-color:#e3a3ad!important}
 }
 .pp1890-box .muted{background:none!important;padding:0!important;margin-left:0!important;border-radius:0!important}
 .pp1890-server .bad{color:#9e2a2f;font-weight:700}.pp1890-server .ok{color:#14683f;font-weight:600}
+
+/* v21.0.41 */
+.pp1890-server a{display:inline-flex;align-items:center;min-height:44px}

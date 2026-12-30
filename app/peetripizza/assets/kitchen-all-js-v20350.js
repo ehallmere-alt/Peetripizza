@@ -46,8 +46,9 @@ try{
   const wait=20000-(Date.now()-lastAt);if(wait>0){timer=setTimeout(push,wait);return;}
   busy=true;lastAt=Date.now();
   const list=raw.map(o=>Object.assign({id:o.id,number:String(o.number||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20),created:Number(o.created)||undefined,deadline:Number(o.deadline)||undefined},facts(o)));
-  // v19.32: the server takes at most 24 KB; if the toppings would make it bigger, send the list without them as before
-  const big=()=>new TextEncoder().encode(JSON.stringify({action:'sync',orders:list})).length>22000;
+  // 21.0.41: the server takes 192 KB now (200 orders); at 24 KB a busy evening came without toppings and sizes, or not at all.
+  // v19.32: if the toppings would make it bigger, send the list without them as before
+  const big=()=>new TextEncoder().encode(JSON.stringify({action:'sync',orders:list})).length>180000;
   for(const k of ['y','x'])if(big())for(const o of list)delete o[k];
   try{const r=await fetch('api/kitchen-analytics.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},body:JSON.stringify({action:'sync',orders:list})});
    if(r.ok)lastSig=sig;}catch(_){/* offline: next LIVE refresh tries again */}
@@ -4586,21 +4587,26 @@ try{
  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
  const fmtDue=d=>{if(!d)return '';const x=new Date(d+'T12:00:00');if(isNaN(x))return '';return ' · '+['P','E','T','K','N','R','L'][x.getDay()]+' '+x.getDate()+'.'+(x.getMonth()+1);};
  async function post(body){try{const r=await fetch(API,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},body:JSON.stringify(body)});return r.ok;}catch(_){return false;}}
+ // 21.0.41: «Hiljem» hides what was on the card, not what the owner writes after that
+ const ids=()=>data?[data.notice?.id,...(data.tasks||[]).map(t=>t.id)].filter(Boolean):[];
+ const fail=()=>window.PP2140?.tell('Ei salvestunud. Kontrolli internetti ja vajuta uuesti.');
  function paint(){
-  const later=+(localStorage.getItem(LATER)||0);
+  let later=0,seen=[];try{later=+(localStorage.getItem(LATER)||0);seen=JSON.parse(localStorage.getItem(LATER+'-ids')||'[]');}catch(_){}
+  if(later&&ids().some(i=>!seen.includes(i)))later=0;
   const has=data&&(data.notice||(data.tasks&&data.tasks.length));
   if(!has||Date.now()<later){if(box){box.remove();box=null;}return;}
   if(!box){box=el('aside','pp1881-msg');box.setAttribute('role','status');box.setAttribute('aria-label','Teade omanikult');
    const main=document.querySelector('.shell > main');if(main)main.prepend(box);else{box.classList.add('float');document.body.appendChild(box);}}
   box.replaceChildren();
   const head=el('div','h');head.append(el('b',null,'Omanikult'));
-  const later2=el('button','later','Hiljem');later2.type='button';later2.addEventListener('click',()=>{localStorage.setItem(LATER,String(Date.now()+2*3600e3));paint();});
+  const later2=el('button','later','Hiljem');later2.type='button';later2.addEventListener('click',()=>{try{localStorage.setItem(LATER,String(Date.now()+2*3600e3));localStorage.setItem(LATER+'-ids',JSON.stringify(ids()));}catch(_){}paint();});
   head.append(later2);box.append(head);
   if(data.notice){const n=el('div','n');n.append(el('p',null,data.notice.t));const b=el('button','ok','Selge');b.type='button';
-   b.addEventListener('click',async()=>{b.disabled=true;if(await post({action:'seen',id:data.notice.id})){data.notice=null;paint();}else b.disabled=false;});n.append(b);box.append(n);}
+   b.addEventListener('click',async()=>{b.disabled=true;if(await post({action:'seen',id:data.notice.id})){data.notice=null;paint();}else{b.disabled=false;fail();}});n.append(b);box.append(n);}
   for(const t of (data.tasks||[]).slice(0,4)){const r=el('div','t');const p=el('p');p.append(el('span','k','Ülesanne'),document.createTextNode(' '+t.t+fmtDue(t.due)));r.append(p);
    const b=el('button','ok','Tehtud');b.type='button';
-   b.addEventListener('click',async()=>{b.disabled=true;if(await post({action:'done',id:t.id})){data.tasks=data.tasks.filter(x=>x.id!==t.id);paint();}else b.disabled=false;});r.append(b);box.append(r);}
+   b.addEventListener('click',async()=>{b.disabled=true;if(await post({action:'done',id:t.id})){data.tasks=data.tasks.filter(x=>x.id!==t.id);paint();}else{b.disabled=false;fail();}});r.append(b);box.append(r);}
+  const more=(data.tasks||[]).length-4;if(more>0)box.append(el('p','more','Veel '+more+(more===1?' ülesanne':' ülesannet')+'. Näed, kui märgid ülemised tehtuks.'));
  }
  async function load(){if(document.hidden)return;try{const r=await fetch(API,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok)return;const j=await r.json();if(j&&j.ok){data=j;paint();}}catch(_){}}
  setTimeout(load,4000);setInterval(load,120000);
@@ -5191,12 +5197,13 @@ try{
    let j=await call(changes.length?changes.slice(0,300):null);
    if(!j.known&&first){const out=[...mine].filter(([,a])=>!a).map(([k])=>({k,a:false}));if(out.length)j=await call(out.slice(0,300));}
    const off=new Set(Array.isArray(j.marks)?j.marks:[]);
-   const l=list();if(!l)return;let ch=false;
+   const l=list();if(!l)return;let ch=false;const late=new Map();
    for(const p of l){if(!p||typeof p.name!=='string')continue;const want=!off.has(key(p));
     if(changes.some(c=>c.k===key(p)))continue; // made here a moment ago: keep it
+    if(mine.has(key(p))&&!!p.available!==mine.get(key(p))){late.set(key(p),mine.get(key(p)));continue;} // 21.0.41: tapped while the server was answering: it was put back and the tap was lost
     if(p.available!==want){p.available=want;ch=true;}}
    if(ch){try{saveProducts();}catch(_){}try{renderAux();}catch(_){}}
-   snap=now();first=false;
+   snap=now();for(const [k,a] of late)snap.set(k,a);if(late.size)again=true;first=false; // the next round sends it
   }catch(_){/* offline: the local marks stay; next round sends them */}
   finally{busy=false;if(again){again=false;setTimeout(sync,300);}}
  }
