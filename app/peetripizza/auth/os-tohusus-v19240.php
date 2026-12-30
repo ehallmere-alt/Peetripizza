@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.24 — «Запрет на выключение состояния точки, и в статистике показывать эффективность точки» (owner 17.12,

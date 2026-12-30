@@ -33,7 +33,7 @@ function pp1881_write(string $f,array $data): bool {
     @chmod($tmp,0600);if(!@rename($tmp,$f)){@unlink($tmp);return false;}
     return true;
 }
-/** v21.0.42: one change at a time per pizzeria. The tablet, OS and «Keeldu» wrote the same file and the last one won (a reason was lost). */
+/** v21.0.46: one change at a time per pizzeria. The tablet, OS and «Keeldu» wrote the same file and the last one won (a reason was lost). */
 function pp214200_1881(string $name,int $id,callable $fn): void {
     $d=pp1881_dir();if(!is_dir($d)&&!@mkdir($d,0700,true))return;
     $l=@fopen($d.'/'.$name.'-'.$id.'.lock','c');if(!$l||!flock($l,LOCK_EX)){if($l)fclose($l);return;}

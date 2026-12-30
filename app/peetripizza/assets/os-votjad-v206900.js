@@ -1,7 +1,7 @@
 /* Peetri Pizza v20.69 — Partnerid: the mail link follows the letter (292); everything for a new pizzeria in one ZIP (293).
    Sheets are the pages of Trükised, made by window.PPTrykk (os-trykikoda-v204500.js). Nothing is sent. */
 (()=>{'use strict';
- const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.42: an answer that never comes does not hold the page
+ const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.46: an answer that never comes does not hold the page
  const $=id=>document.getElementById(id),s=$('ks69'),b=$('kb69'),m=$('km69');
  if(s&&b&&m){const up=()=>{m.href='mailto:'+encodeURIComponent(m.dataset.to)+'?subject='+encodeURIComponent(s.value)+'&body='+encodeURIComponent(b.value.replace(/\r?\n/g,'\r\n'));};s.addEventListener('input',up);b.addEventListener('input',up);}
 

@@ -9,6 +9,6 @@ html body.os93.v-uus .seg86{overflow:visible}
 html body.os93.v-uus .seg86 label:first-child>span{border-radius:11px 0 0 11px}html body.os93.v-uus .seg86 label:last-child>span{border-radius:0 11px 11px 0}
 @media(max-width:480px){html body.os93:is(.tx1,.tx2).v-karbid .pmini60{flex-wrap:wrap}html body.os93:is(.tx1,.tx2).v-karbid .pmini60 a{flex:1 1 40%}}
 @media(max-width:480px){html body.os93:is(.tx1,.tx2) main :is(.m47,.nm79,label>input[name="to[]"]+span){white-space:normal;overflow:visible;overflow-wrap:anywhere}}
-/* v21.0.42: long names on «Suur ekraan» in two lines; the small print of the month and the year is readable on the screen (paper as before) */
+/* v21.0.46: long names on «Suur ekraan» in two lines; the small print of the month and the year is readable on the screen (paper as before) */
 html body.os93 .ek10 li span{white-space:normal;text-overflow:clip;overflow:visible;overflow-wrap:anywhere;line-height:1.15}
 @media screen{html body.os93 .a4 .a4f,html body.os93 .a4 small{font-size:12px}}

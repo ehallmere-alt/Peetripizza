@@ -1,4 +1,4 @@
-# 21.0.42: damaged files do not stop the kitchen, a file being written is never empty, complaints: one letter, one code, nothing wiped.
+# 21.0.46: damaged files do not stop the kitchen, a file being written is never empty, complaints: one letter, one code, nothing wiped.
 # Run after tests/api/setup.sh.
 import glob,hashlib,json,os,re,subprocess,sys,time,urllib.error,urllib.parse,urllib.request
 BASE='http://127.0.0.1:8097/peetripizza/';A=os.path.dirname(os.path.abspath(__file__));W=A+'/web/d1/d2/peetripizza';PD=W+'/private_data';res=[]

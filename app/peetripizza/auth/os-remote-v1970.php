@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 /*
  * Peetri Pizza v19.7 — Robinsoni OS → Pitseeriad: the owner acts on one pizzeria from his phone
  * (owner 15.12 «Pitseeriad ничего нельзя менять, сделать полезным», «Go все»).
@@ -27,7 +27,7 @@ function pp1970_file(int $id): string {return pp1970_dir().'/os-remote-'.$id.'.j
 
 function pp1970_get(int $id): array {
     $f=pp1970_file($id);if($id<1||!is_file($f))return [];
-    // v21.0.42: waits for a writer; an empty answer in the middle of a write opened a pizzeria the owner had just closed
+    // v21.0.46: waits for a writer; an empty answer in the middle of a write opened a pizzeria the owner had just closed
     $h=@fopen($f,'r');if(!$h)return [];flock($h,LOCK_SH);$j=json_decode((string)stream_get_contents($h),true);flock($h,LOCK_UN);fclose($h);return is_array($j)?$j:[];
 }
 

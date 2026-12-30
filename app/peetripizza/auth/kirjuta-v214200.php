@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /*
- * Peetri Pizza v21.0.42 — a file that is open and locked is written over without ever being empty.
+ * Peetri Pizza v21.0.46 — a file that is open and locked is written over without ever being empty.
  * Before, many small files were first cut to nothing and then written: another page reading in that moment saw an empty file (a KINNI set in OS
  * was «gone», the kitchen's Otsas list was «empty»), and a full disk left them empty for good.
  */

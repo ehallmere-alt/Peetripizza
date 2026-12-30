@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 // v17.48: login lasts 14 days, or 2 days without any use (was 12 h / 1 h idle).
 const PP_SESSION_MAX=1209600;
 const PP_SESSION_IDLE=172800;

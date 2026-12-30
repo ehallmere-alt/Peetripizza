@@ -24,7 +24,7 @@ $lock=@fopen($lockFile,'c');
 if(!$lock||!flock($lock,$method==='POST'?LOCK_EX:LOCK_SH)){error_log('[Peetri v16.8] Kitchen state lock unavailable');pp153_reply(503,['ok'=>false,'error'=>'lock_unavailable']);}
 $state=['records'=>[],'events'=>[]];
 if(is_file($file)){
- require_once dirname(__DIR__).'/auth/hoia-v214100.php'; // v21.0.42: damaged = the copy of the day comes back, the buttons go on working
+ require_once dirname(__DIR__).'/auth/hoia-v214100.php'; // v21.0.46: damaged = the copy of the day comes back, the buttons go on working
  try{$json=pp214200_file($dir,'internal-status',(int)$id,static fn(array $j):bool=>is_array($j['records']??null));}catch(RuntimeException $e){pp153_reply(503,['ok'=>false,'error'=>'storage_unavailable']);}
  $state=['records'=>$json['records']??[],'events'=>is_array($json['events']??null)?$json['events']:[]];
 }

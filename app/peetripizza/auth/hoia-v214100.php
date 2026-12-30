@@ -10,7 +10,7 @@ declare(strict_types=1);
 function pp214100_json(string $dir,string $name,int $id,string $key): array {
     $j=pp214200_file($dir,$name,$id,static fn(array $j):bool=>is_array($j[$key]??null));return is_array($j[$key]??null)?$j[$key]:[];
 }
-/** v21.0.42: the same for a whole file; $ok says whether the contents are usable. Before, a damaged status file stopped every button of the
+/** v21.0.46: the same for a whole file; $ok says whether the contents are usable. Before, a damaged status file stopped every button of the
  *  kitchen («storage_corrupt») until somebody repaired it by hand. Call it under the lock of the file. */
 function pp214200_file(string $dir,string $name,int $id,callable $ok): array {
     $f=$dir.'/'.$name.'-'.$id.'.json';if(!is_file($f))return [];

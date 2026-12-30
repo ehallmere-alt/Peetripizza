@@ -19,7 +19,7 @@ function pp1895_first_name(string $full): string {
 function pp1861_ratings_file(int $id): string {return dirname(__DIR__).'/private_data/ratings-'.$id.'.json';}
 function pp1861_ratings(int $id): array {
     $f=pp1861_ratings_file($id);
-    if(!is_file($f)||@filesize($f)>8000000)return []; // v21.0.42: 5000 rows with comments are over 2 MB
+    if(!is_file($f)||@filesize($f)>8000000)return []; // v21.0.46: 5000 rows with comments are over 2 MB
     $j=json_decode((string)@file_get_contents($f),true);
     return is_array($j)&&is_array($j['r']??null)?$j['r']:[];
 }
@@ -38,7 +38,7 @@ function pp1861_ratings_capture(int $id,array $orders): void {
         if(isset($row['t'])||isset($row['s'])||isset($row['p']))$new[$oid]=$row;
     }
     if(!$new)return;
-    // v21.0.42: one writer at a time (tablet, OS), and a damaged file is put aside instead of being written over
+    // v21.0.46: one writer at a time (tablet, OS), and a damaged file is put aside instead of being written over
     require_once __DIR__.'/hoia-v214100.php';$lk=@fopen(dirname(pp1861_ratings_file($id)).'/ratings-'.$id.'.lock','c');if(!$lk||!flock($lk,LOCK_EX))return;
     $have=pp214100_json(dirname(pp1861_ratings_file($id)),'ratings',$id,'r');$changed=false;
     foreach($new as $k=>$r)if(($have[$k]??null)!=$r){$have[$k]=$r;$changed=true;}

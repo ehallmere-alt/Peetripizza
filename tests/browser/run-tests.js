@@ -2816,7 +2816,7 @@ await test('v21.0.41: «Hiljem» does not hide a new message of the owner; a fai
  tasks=[1,2,3,4,5,6].map(i=>({id:'t'+i,t:'Asi '+i,due:''}));await again();await p.waitForFunction(()=>/Veel 2 ülesannet/.test(document.querySelector('.pp1881-msg')?.innerText||''));
  p.errors=p.errors.filter(e=>!/503/.test(e));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
-await test('v21.0.42: Taigna tellimine tells in a line on the page, no window that stops the orders',async()=>{
+await test('v21.0.46: Taigna tellimine tells in a line on the page, no window that stops the orders',async()=>{
  const p=await page(browser,{viewport:{width:1280,height:800}});let win=0;p.on('dialog',d=>{win++;d.dismiss().catch(()=>{})});
  await p.route('**/api/dough.php*',async r=>{const j=await (await r.fetch()).json();const at=new Date();
   return r.fulfill({json:{...j,orders:[{id:'a'.repeat(16),created_at:at.toISOString(),delivery_date:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Tallinn'}).format(new Date(Date.now()+86400000)),status:'Tellitud',revision:0,editable:true,editable_until:new Date(Date.now()+3600000).toISOString(),items:[{key:'frozen',name:'Külmutatud pitsapall',packages:3}],history:[]}]}});});

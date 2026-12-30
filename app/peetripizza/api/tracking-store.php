@@ -19,7 +19,7 @@ function pp155_locked(int $tenant,string $prefix,bool $write,callable $fn): mixe
     $lock=@fopen($dir.'/'.$prefix.'-'.$tenant.'.lock','c');
     if(!$lock||!flock($lock,$write?LOCK_EX:LOCK_SH)) throw new RuntimeException('storage_unavailable');
     try {
-        // v21.0.42: a damaged file stopped the customer pages for good; it is put aside and the next LIVE read or link starts it anew
+        // v21.0.46: a damaged file stopped the customer pages for good; it is put aside and the next LIVE read or link starts it anew
         try{$data=pp155_read_json($filename);}
         catch(RuntimeException $e){$s=@file_get_contents($filename);if(!$write||!is_string($s)||is_array(json_decode($s,true))||!@rename($filename,$filename.'.vigane-'.date('Ymd-His')))throw $e;$data=[];}
         $result=$fn($data);

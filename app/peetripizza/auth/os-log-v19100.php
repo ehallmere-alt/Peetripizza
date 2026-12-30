@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 /*
  * Peetri Pizza v19.10 — Robinsoni OS «Muudatused» (owner 16.12, pick 1 of six): who changed what, and when.
  * One small file private_data/os-log-v19100.json: the last 1500 changes, at most 31 days old.

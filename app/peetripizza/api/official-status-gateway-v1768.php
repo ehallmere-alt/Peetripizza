@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once dirname(__DIR__).'/auth/kirjuta-v214200.php'; // v21.0.42
+require_once dirname(__DIR__).'/auth/kirjuta-v214200.php'; // v21.0.46
 
 /*
  * Peetri Pizza v17.68

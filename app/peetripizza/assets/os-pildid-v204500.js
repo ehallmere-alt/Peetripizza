@@ -1,7 +1,7 @@
 /* Peetri Pizza v20.45 — Kampaaniad → Reklaam: Fotod (126), Profiil (121), Wolt ja Bolt (122). Loaded after reklaam-v203700.js.
    Pictures are drawn in this browser and saved to its downloads. Only a photo of the folder is sent, to our own server. */
 (()=>{'use strict';
- const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.42: an answer that never comes does not hold the page
+ const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.46: an answer that never comes does not hold the page
  const R=window.PPReklaam,K=window.PPTrykk,$=id=>document.getElementById(id);if(!R||!K)return;const T=R.T,say=$('ms43'),wait=ms=>new Promise(r=>setTimeout(r,ms));
  const blob=(cv,t,q)=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),t||'image/jpeg',q||0.93));
 

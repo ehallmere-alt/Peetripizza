@@ -118,7 +118,7 @@ function pp1875_send_sms(array $s,string $to,string $text): array {
         CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>10,CURLOPT_USERPWD=>$s['sms_user'].':'.$s['sms_pass'],
         CURLOPT_HTTPHEADER=>['Content-Type: application/json','Accept: application/json'],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
     $raw=curl_exec($h);$errno=curl_errno($h);
-    if(in_array($errno,[CURLE_COULDNT_RESOLVE_HOST,CURLE_COULDNT_CONNECT],true)){sleep(3);$raw=curl_exec($h);$errno=curl_errno($h);} // v21.0.42: nothing was sent yet, so once more is not a second SMS
+    if(in_array($errno,[CURLE_COULDNT_RESOLVE_HOST,CURLE_COULDNT_CONNECT],true)){sleep(3);$raw=curl_exec($h);$errno=curl_errno($h);} // v21.0.46: nothing was sent yet, so once more is not a second SMS
     $code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);curl_close($h);
     if($errno)return ['ok'=>false,'err'=>'pole ühendust'];
     $j=is_string($raw)?json_decode($raw,true):null;

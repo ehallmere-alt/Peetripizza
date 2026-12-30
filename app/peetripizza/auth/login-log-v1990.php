@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.42
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 /*
  * v19.9 (owner 16.12: «сделай чтобы мне постоянно не надо было залогиниватся в планшеты»).
  * Short journal of WHY a kitchen tablet lost its login: time, pizzeria id, event code, a 6-letter device mark.

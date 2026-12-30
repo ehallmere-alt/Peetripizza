@@ -26,7 +26,7 @@
   return new Blob(P,{type:'application/pdf'});
  }
 
- const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.42: an answer that never comes does not hold the page
+ const lim=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; // v21.0.46: an answer that never comes does not hold the page
  const url=async u=>{const b=await (await fetch(u,{credentials:'same-origin',signal:lim(60000)})).blob();return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});};
  /** Rules of the page that touch the sheet, and its font, as text. */
  async function css(art){
