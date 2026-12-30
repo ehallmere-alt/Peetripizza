@@ -1,5 +1,6 @@
 # Changelog
 
+<<<<<<< HEAD
 ## 21.0.46 — ничего не останавливается из-за одного файла, жалобы, OS без зависаний
 Владелец 30.12: «Го дальше и Мержи давай по 36 пунктов», второй большой пакет. Вид кухни не менялся.
 **Повреждённый файл не останавливает кухню**
@@ -29,6 +30,8 @@
 36. Длинное имя планшета не обрывается посреди буквы.
 Тест: `tests/api/v214200.py`.
 
+=======
+>>>>>>> origin/main
 ## 21.0.45 — 2026-12-30 (price and cost side by side, a menu for kids; items 260 and 279)
 k8n 30.12 «Берём: 259–262, 265–267, 278, 279, 289, 291, 292». The other ten are in the program since 20.77–20.83. Kitchen code is not changed, nothing is sent to the sites.
 - 260 Menüü → Hinnad (owner): every pizza of the chosen pizzeria shows in one row the price on the site, what it costs us and what is left. Small thin pizza (VÕ), without VAT. No grams or no price of an ingredient = «puudub». Without a single cost the list is as before, with one line how to get it. A Juhataja sees prices only.
