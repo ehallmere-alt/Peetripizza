@@ -176,6 +176,27 @@ try{
  setInterval(()=>{try{tick()}catch(_){}},5000);setTimeout(()=>{try{tick()}catch(_){}},500);
 })();
 }catch(e){setTimeout(function(){throw e;});}
+/* == teade-v214000.js == */
+try{
+/* Peetri Pizza 21.0.40 — what the server refuses is said in Estonian and does not stop the page. «Üleandmist ei salvestatud:
+ * invalid_transition» stood in a browser window that froze the tablet (new orders, timers) until somebody pressed OK.
+ * PP2140.why(code) = words for a code; PP2140.tell(text) = the red message of live-status-v155 (6 s, no question). */
+(()=>{'use strict';
+if(window.PP2140)return;
+const WHY={invalid_csrf:'leht on vana, ava rakendus uuesti',authentication_required:'sessioon aegus, logi uuesti sisse',pizzeria_required:'sessioon aegus, logi uuesti sisse',
+ status_conflict:'teine töötaja muutis tellimust',invalid_transition:'tellimus on juba edasi liikunud',lock_unavailable:'server on hõivatud',storage_unavailable:'server ei saa salvestada',
+ storage_corrupt:'serveri andmed on vigased, helista omanikule',write_failed:'server ei saa salvestada',encode_failed:'server ei saa salvestada',invalid_input:'vigased andmed',body_too_large:'liiga pikk tekst'};
+const why=v=>{const s=String(v||'').trim();if(WHY[s])return WHY[s];
+ if(/failed to fetch|networkerror|load failed|network ?error|aborted/i.test(s))return 'internet puudub';
+ const h=s.match(/^HTTP (\d+)$/);if(h)return Number(h[1])>=500?'server ei vasta':'server keeldus ('+h[1]+')';
+ return /^[a-z0-9]+(?:_[a-z0-9]+)+$/.test(s)?'server keeldus':s;};
+let timer=0;
+const tell=text=>{let b=document.getElementById('pp18463-msg');
+ if(!b){b=document.createElement('div');b.id='pp18463-msg';b.setAttribute('role','alert');document.body.appendChild(b);}
+ b.textContent=text;b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{if(b.textContent===text)b.hidden=true;},6000);};
+window.PP2140={why,tell};
+})();
+}catch(e){setTimeout(function(){throw e;});}
 /* == decline-v1860.js == */
 try{
 /* Peetri Pizza v18.60 — «Keeldu tellimusest» in the order details window (LIVE only).
@@ -4310,7 +4331,7 @@ try{
 
  async function getJSON(q){const r=await fetch('api/handed-v1868.php?'+q,{credentials:'same-origin',cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function post(body){const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);}
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function loadDays(){try{const j=await getJSON('days=1');daysList={live:j.days?.live||[],demo:j.days?.demo||[]};}catch(_){}}
  async function loadDay(d,force){
   if(!force&&dayCache.has(d))return dayCache.get(d);
@@ -4333,8 +4354,9 @@ try{
     const [sc,id]=key.split(':');if(sc!==scope()||!id)continue;
     const h=rec&&rec.handed_at;
     if(h&&!archived.has(key)){const o=orders.get(id);if(!o)continue;const d=dayOf(Date.parse(h));if(!d)continue;
-     try{await post({key,handed_at:h,order:snapshot(o)});archived.add(key);n++;
+     try{const j=await post({key,handed_at:h,order:snapshot(o)});archived.add(key);n++;
       const cached=dayCache.get(d);if(cached&&!cached.some(r=>r.key===key))cached.unshift(rowFromOrder(key,o,h));
+      if(j.known)continue; // 21.0.40: it is in the count of that day already (after every reload the older days grew by the same orders)
       const list=daysList[sc]||(daysList[sc]=[]);let row=list.find(x=>x.date===d);if(!row){row={date:d,count:0,sum:0};list.push(row);list.sort((a,b)=>a.date<b.date?1:-1);}
       row.count++;row.sum=Math.round((row.sum+(Number(o.amount)||0))*100)/100;
      }catch(_){break;}}
@@ -4543,7 +4565,7 @@ try{
     const ready=Number(o.completed)>0?new Date(Number(o.completed)).toISOString():null;
     try{const r=await fetch('api/pickup.php',{method:'POST',credentials:'same-origin',cache:'no-store',
      headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-Token':csrf},
-     body:JSON.stringify({key:'live:'+o.id,action:'handed',expected_revision:0,ready_at:ready,source:o.siteHanded===true?'site':'old'})});if(r.status>=500)throw Error('server');}catch(_){tried.delete(String(o.id));break;} // 20.16: not saved → again next round (it waited until a reload)
+     body:JSON.stringify({key:'live:'+o.id,action:'handed',expected_revision:0,ready_at:ready,source:o.siteHanded===true?'site':'old'})});if(r.status>=500||r.status===401||r.status===403)throw Error('server');}catch(_){tried.delete(String(o.id));break;} // 20.16: not saved → again next round (it waited until a reload)
    }
   }finally{busy=false;}
   document.getElementById('pp154-pickup-refresh')?.click(); // pickup-v155 re-reads the records at once (its own refresh button, hidden)

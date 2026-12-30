@@ -2681,6 +2681,48 @@ await test('v20.16b: lost answer — Võta vastu prints and goes to the site onc
  await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());await p.until(()=>p.gw.includes('complete'),'complete lost');
  assert(!p.dialogs.length,'alert: '+p.dialogs);await p.ctx.close();
 });
+await test('v21.0.40: a page older than its login takes a fresh token: Võta vastu, Valmis, Üle antud and Tagasi are saved; another pizzeria is never written',async()=>{
+ const open=async other=>{const p=await page(browser,{viewport:{width:1524,height:900}});let orders=[liveOrder(1,'new'),{...liveOrder(2,'done'),completed:Date.now()-60000}];const posts=[];p.asked=0;p.posts=posts;
+ p.on('dialog',d=>d.accept());
+ await p.route('**/api/live.php*',r=>r.fulfill({json:{ok:true,orders,updated_at:Math.floor(Date.now()/1000)}}));
+ await p.route('**/official-status-gateway-v1768.php*',r=>r.fulfill({json:{ok:true,site_sending:false}}));
+ await p.route('**/api/csrf-v214000.php*',async r=>{p.asked++;if(!other)return r.continue();const a=await r.fetch();return r.fulfill({json:{...await a.json(),id:12345}});});
+ p.on('response',r=>{if(/kitchen-status|pickup\.php/.test(r.url())&&r.request().method()==='POST')posts.push(r.status())});
+ await p.route(url,async r=>{const a=await r.fetch();return r.fulfill({response:a,body:(await a.text()).replace(/(name="pp-wait-csrf" content=")[a-f0-9]+/,(m,x)=>x+'0'.repeat(64))});});
+ await p.goto(url);await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
+ await p.waitForFunction(()=>typeof shownOrders==='function'&&shownOrders().filter(x=>/^live-/.test(x.id)).length>=2,null,{timeout:15000});await p.waitForTimeout(1500);return p;};
+ const p=await open(false),posts=p.posts,id=liveOrder(1,'new').id,st=s=>p.waitForFunction(([id,s])=>shownOrders().find(x=>x.id===id)?.status===s,[id,s],{timeout:9000});
+ await p.evaluate(id=>{document.querySelector(`#ordersPage button[data-kitchen-action="active"][data-id="${id}"]`).click();document.querySelector('#pp1737-sheet [data-min="20"]')?.click()},id);await st('active');
+ const n=p.asked;assert(n>=1,'no fresh token asked');
+ await p.click('#pp1711-undo-btn');await st('new');
+ await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());
+ await p.waitForFunction(()=>document.querySelector('#pp1868-month')?.textContent.includes('1 tellimust'),null,{timeout:9000});
+ assert(posts.filter(x=>x===403).length<=1&&p.asked===n,'the fresh token is not kept: '+JSON.stringify(posts)+' '+p.asked);await p.ctx.close();
+ // the tablet is logged in to another pizzeria now: nothing is written, the reason is in Estonian and no window stops the page
+ const q=await open(true);q.posts.length=0;
+ await q.evaluate(id=>{document.querySelector(`#ordersPage button[data-kitchen-action="active"][data-id="${id}"]`).click();document.querySelector('#pp1737-sheet [data-min="20"]')?.click()},id);
+ await q.waitForFunction(()=>/EI SALVESTUNUD: leht on vana, ava rakendus uuesti/.test(document.getElementById('pp18463-msg')?.textContent||''),null,{timeout:9000});
+ assert(q.posts.length&&q.posts.every(x=>x===403),'written to another pizzeria: '+q.posts);await q.ctx.close();
+});
+await test('v21.0.40: Üle antud refused — a message in Estonian, no window that stops the tablet',async()=>{
+ const p=await kitchen2016([{...liveOrder(2,'done'),completed:Date.now()-60000}]);
+ await p.route('**/api/pickup.php*',r=>r.request().method()==='POST'?r.fulfill({status:422,json:{ok:false,error:'invalid_transition'}}):r.continue());
+ await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());
+ await p.waitForFunction(()=>/Üleandmist ei salvestatud: tellimus on juba edasi liikunud/.test(document.getElementById('pp18463-msg')?.textContent||''),null,{timeout:9000});
+ assert(!p.dialogs.length,'window: '+p.dialogs);
+ const w=await p.evaluate(()=>['HTTP 503','some_new_code','Failed to fetch','server ei vasta'].map(PP2140.why));assert(w.join('|')==='server ei vasta|server keeldus|internet puudub|server ei vasta','words: '+w);
+ await p.ctx.close();
+});
+await test('v21.0.40: Tagasi with a lost answer looks at the server: saved = quiet, not saved = said in Estonian',async()=>{
+ const p=await kitchen2016([liveOrder(1,'new')]);const id=liveOrder(1,'new').id;let mode='';
+ await p.route('**/api/kitchen-status.php*',async r=>{if(r.request().method()!=='POST'||!mode)return r.continue();if(mode==='lost')await r.fetch();return r.abort();});
+ const st=s=>p.waitForFunction(([id,s])=>shownOrders().find(x=>x.id===id)?.status===s,[id,s],{timeout:9000});
+ const take=()=>p.evaluate(id=>{document.querySelector(`#ordersPage button[data-kitchen-action="active"][data-id="${id}"]`).click();document.querySelector('#pp1737-sheet [data-min="20"]')?.click()},id);
+ await p.evaluate(()=>{window.__seen='';new MutationObserver(()=>{if(/ebaõnnestus/.test(document.body.textContent))window.__seen=(document.body.textContent.match(/Tagasivõtmine ebaõnnestus[^⚠]{0,40}/)||[''])[0]}).observe(document.body,{childList:true,subtree:true,characterData:true})});
+ await take();await st('active');mode='lost';await p.click('#pp1711-undo-btn');await st('new');assert(!await p.evaluate(()=>__seen),'saved, but the kitchen reads a failure: '+await p.evaluate(()=>__seen));
+ mode='';await take();await st('active');mode='down';await p.click('#pp1711-undo-btn');
+ await p.waitForFunction(()=>/ebaõnnestus: internet puudub/.test(window.__seen),null,{timeout:9000});await p.ctx.close();
+});
 await test('v20.16c: a hanging status request does not stop LIVE, new orders still appear',async()=>{
  const p=await kitchen2016([liveOrder(1,'new')]);
  await p.route('**/api/kitchen-status.php*',r=>r.request().method()==='GET'?undefined:r.continue());

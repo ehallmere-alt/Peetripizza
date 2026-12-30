@@ -57,6 +57,12 @@ function pp_authenticated(): bool {
         return pp1846_restore();
     }
     $_SESSION['pp_last_seen']=$now;
+    // v21.0.40: the browser drops the session cookie 14 days after it was made, also in the middle of a shift. A kitchen that works
+    // gets it again once a day. How long a login lasts is still decided above (PP_SESSION_MAX, PP_SESSION_IDLE).
+    if(!defined('PP1894_OS')&&$now-(int)($_SESSION['pp_cookie_at']??0)>86400&&!headers_sent()){
+        $_SESSION['pp_cookie_at']=$now;
+        setcookie(session_name(),(string)session_id(),['expires'=>$now+PP_SESSION_MAX,'path'=>'/peetripizza/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+    }
     return true;
 }
 function pp_require_login(bool $json=true): void {
