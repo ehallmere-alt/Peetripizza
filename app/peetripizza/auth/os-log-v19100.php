@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 /*
  * Peetri Pizza v19.10 — Robinsoni OS «Muudatused» (owner 16.12, pick 1 of six): who changed what, and when.
  * One small file private_data/os-log-v19100.json: the last 1500 changes, at most 31 days old.
@@ -32,7 +33,7 @@ function pp19100_log(int $id,string $what,string $b=''): void {
             $rows=array_values(array_filter($rows,static fn($r)=>is_array($r)&&(int)($r['t']??0)>=$min));
             $rows[]=['t'=>$now,'id'=>max(0,$id),'w'=>$what,'b'=>mb_substr(trim($b),0,60,'UTF-8'),'by'=>pp19100_who()];
             if(count($rows)>PP19100_KEEP)$rows=array_slice($rows,-PP19100_KEEP);
-            rewind($h);ftruncate($h,0);fwrite($h,(string)json_encode(['rows'=>$rows],JSON_UNESCAPED_UNICODE));fflush($h);
+            pp214200_put($h,json_encode(['rows'=>$rows],JSON_UNESCAPED_UNICODE));
             flock($h,LOCK_UN);
         }
         fclose($h);@chmod($f,0600);

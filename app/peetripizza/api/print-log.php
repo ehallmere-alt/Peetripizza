@@ -33,9 +33,8 @@ $lock=@fopen($dir.'/print-log-'.$id.'.lock','c');
 if(!$lock||!flock($lock,$method==='GET'?LOCK_SH:LOCK_EX))pp1714p_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 $orders=[];
 if(is_file($file)){
- $raw=@file_get_contents($file);
- $json=is_string($raw)&&strlen($raw)<2000000?json_decode($raw,true):null;
- if(is_array($json)&&is_array($json['orders']??null))$orders=$json['orders'];
+ require_once dirname(__DIR__).'/auth/hoia-v214100.php'; // v21.0.46: an unreadable log is not «nothing was printed» (every order would be printed again)
+ try{$orders=pp214100_json($dir,'print-log',(int)$id,'orders');}catch(RuntimeException $e){pp1714p_reply(503,['ok'=>false,'error'=>'storage_unavailable']);}
 }
 // A print counts as done unless the tablet reported that it was blocked or failed.
 function pp1714p_counted(array $p): bool {return !in_array((string)($p['outcome']??''),['blocked','failed'],true);}

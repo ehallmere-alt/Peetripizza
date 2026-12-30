@@ -162,7 +162,7 @@
  /* ---------- saving ---------- */
  const type=()=>window.MediaRecorder?['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t);}catch(_){return false;}})||'':'';
  async function sound(ctx){ // the tune is our own file, made for this video
-  const b=await (await fetch(C.dir+'muusika.mp3')).arrayBuffer(),a=await new Promise((ok,no)=>{const p=ctx.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(()=>{});}),out=ctx.createMediaStreamDestination(),s=ctx.createBufferSource();s.buffer=a;s.connect(out);return [s,out.stream.getAudioTracks()[0]];
+  const b=await (await fetch(C.dir+'muusika.mp3',{signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(20000):undefined})).arrayBuffer(),a=await new Promise((ok,no)=>{const p=ctx.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(()=>{});}),out=ctx.createMediaStreamDestination(),s=ctx.createBufferSource();s.buffer=a;s.connect(out);return [s,out.stream.getAudioTracks()[0]];
  }
  async function record(o,d,fmt,say){
   const t=type(),c=document.createElement('canvas');if(!t||!c.captureStream)throw new Error('type');

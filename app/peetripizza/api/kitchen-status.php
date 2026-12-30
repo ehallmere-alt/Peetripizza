@@ -24,10 +24,9 @@ $lock=@fopen($lockFile,'c');
 if(!$lock||!flock($lock,$method==='POST'?LOCK_EX:LOCK_SH)){error_log('[Peetri v16.8] Kitchen state lock unavailable');pp153_reply(503,['ok'=>false,'error'=>'lock_unavailable']);}
 $state=['records'=>[],'events'=>[]];
 if(is_file($file)){
- $raw=@file_get_contents($file);
- $json=$raw!==false?json_decode($raw,true):null;
- if(!is_array($json)||!isset($json['records'])||!is_array($json['records'])) pp153_reply(503,['ok'=>false,'error'=>'storage_corrupt']);
- $state=['records'=>$json['records'],'events'=>is_array($json['events']??null)?$json['events']:[]];
+ require_once dirname(__DIR__).'/auth/hoia-v214100.php'; // v21.0.46: damaged = the copy of the day comes back, the buttons go on working
+ try{$json=pp214200_file($dir,'internal-status',(int)$id,static fn(array $j):bool=>is_array($j['records']??null));}catch(RuntimeException $e){pp153_reply(503,['ok'=>false,'error'=>'storage_unavailable']);}
+ $state=['records'=>$json['records']??[],'events'=>is_array($json['events']??null)?$json['events']:[]];
 }
 if($method==='GET')pp153_reply(200,['ok'=>true,'records'=>(object)pp19720_recent((int)$id,$state['records']),'scope'=>'internal_kitchen_only']);
 $payload=json_decode((string)file_get_contents('php://input'),true);

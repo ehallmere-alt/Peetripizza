@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 /*
  * Peetri Pizza v19.71 — security pack (owner 20.12 «Го все» on the audit of 19.12):
  *  1. Vault: everything that opens a door somewhere else (peetripizza.ee logins of every pizzeria in private_data/os-feed and
@@ -88,7 +89,7 @@ function pp19710_limit_edit(callable $fn): array {
     $now=time();
     foreach($d as $k=>$list){$d[$k]=array_values(array_filter((array)$list,static fn($t)=>is_int($t)&&$now-$t<PP19710_ACCOUNT_SPAN));if(!$d[$k])unset($d[$k]);}
     $d=$fn($d);
-    rewind($h);ftruncate($h,0);fwrite($h,json_encode($d));fflush($h);flock($h,LOCK_UN);fclose($h);
+    pp214200_put($h,json_encode($d));flock($h,LOCK_UN);fclose($h);
     @chmod(pp19710_limit_file(),0600);
     return $d;
 }
@@ -193,6 +194,7 @@ function pp19710_cleanup(bool $force=false): array {
         foreach(glob($bd.'/patch-*',GLOB_ONLYDIR)?:[] as $d)if($now-(int)@filemtime($d)>PP19710_BACKUP_DAYS*86400&&pp19710_rmdir($d))$n['backups']++;
     }
     $q48=$pd.'/tahvel-qr-v204800.json';if(is_file($q48)&&$now-(int)@filemtime($q48)>3600)@unlink($q48); // v20.48: used up long ago
+    foreach(glob($pd.'/*.vigane-*')?:[] as $f)if($now-(int)@filemtime($f)>30*86400)@unlink($f); // v21.0.46: damaged files put aside can hold names: 30 days
     @file_put_contents($mark,json_encode(['at'=>$now,'n'=>$n]),LOCK_EX);@chmod($mark,0600);
     return $n;
 }

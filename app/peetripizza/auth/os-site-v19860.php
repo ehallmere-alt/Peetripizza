@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/kirjuta-v214200.php'; // v21.0.46
 require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 /*
  * Peetri Pizza v19.86 — «OS saadab ise»: Robinsoni OS sends to peetripizza.ee by itself, without the kitchen tablet
@@ -80,7 +81,7 @@ function pp19860_journal(int $id,string $action,string $request,string $result,?
         'http'=>$http,'result'=>$result,'proposed'=>null],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE);
     if(!is_string($line))return;$h=@fopen($file,'c+');if(!$h)return;
     if(flock($h,LOCK_EX)){$old=stream_get_contents($h);$lines=is_string($old)&&$old!==''?explode("\n",trim($old)):[];$lines[]=$line;$lines=array_slice($lines,-300);
-        rewind($h);ftruncate($h,0);fwrite($h,implode("\n",$lines)."\n");fflush($h);flock($h,LOCK_UN);}
+        pp214200_put($h,implode("\n",$lines)."\n");flock($h,LOCK_UN);}
     fclose($h);@chmod($file,0600);
 }
 function pp19860_forget(int $id): void {
@@ -232,7 +233,7 @@ function pp19860_background(array $ids): int {
         if(!flock($h,LOCK_EX|LOCK_NB)){fclose($h);return 0;}
         $st=json_decode((string)stream_get_contents($h),true);$st=is_array($st)?$st:[];$now=time();
         if($now-(int)($st['bg']??0)<PP19860_BG_EVERY){flock($h,LOCK_UN);fclose($h);return 0;}
-        $st['bg']=$now;rewind($h);ftruncate($h,0);fwrite($h,(string)json_encode($st));fflush($h);flock($h,LOCK_UN);fclose($h);
+        $st['bg']=$now;pp214200_put($h,json_encode($st));flock($h,LOCK_UN);fclose($h);
         $first=[];$then=[];
         foreach($on as $id){$rm=pp1970_get($id);
             if(pp19860_pending($rm,$now))$first[]=$id;

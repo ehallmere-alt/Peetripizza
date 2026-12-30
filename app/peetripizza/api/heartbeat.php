@@ -30,7 +30,7 @@ if($method==='POST'){
     $in=json_decode((string)file_get_contents('php://input',false,null,0,4096),true);if(!is_array($in))$in=[];
     $dev=preg_replace('/[^a-z0-9]/','',strtolower((string)($in['device']??'')));
     if(strlen($dev)<8||strlen($dev)>40){flock($h,LOCK_UN);fclose($h);pp1749_reply(400,['ok'=>false,'error'=>'bad_device']);}
-    $clean=static fn($v,int $n)=>substr(preg_replace('/[^\p{L}\p{N} .,:()\/_+-]/u','',(string)$v)??'',0,$n);
+    $clean=static fn($v,int $n)=>mb_substr(preg_replace('/[^\p{L}\p{N} .,:()\/_+-]/u','',(string)$v)??'',0,$n,'UTF-8');
     $ua=(string)($_SERVER['HTTP_USER_AGENT']??'');
     $kind=preg_match('/Android/i',$ua)?'Android':(preg_match('/iPhone|iPad/i',$ua)?'iPhone/iPad':(preg_match('/Windows/i',$ua)?'Windows':(preg_match('/Mac OS/i',$ua)?'Mac':'muu')));
     $kind.=preg_match('/Chrome\//',$ua)?' · Chrome':(preg_match('/Safari\//',$ua)?' · Safari':'');
@@ -47,4 +47,4 @@ flock($h,LOCK_UN);fclose($h);
 $version='';$d=@file_get_contents(dirname(__DIR__).'/dashboard.php');if(is_string($d)&&preg_match('/name="peetri-release" content="([^"]+)"/',$d,$m))$version=$m[1];
 $list=[];foreach($all as $k=>$d)$list[]=['device'=>substr($k,0,6)]+$d;
 usort($list,static fn($a,$b)=>(int)$b['seen']<=>(int)$a['seen']);
-pp1749_reply(200,['ok'=>true,'now'=>$now,'server_version'=>$version,'pizzeria'=>is_array($loc)?substr((string)($loc['name']??''),0,60):'','devices'=>$list]);
+pp1749_reply(200,['ok'=>true,'now'=>$now,'server_version'=>$version,'pizzeria'=>is_array($loc)?mb_substr((string)($loc['name']??''),0,60,'UTF-8'):'','devices'=>$list]);

@@ -11,7 +11,7 @@ try{
     foreach(['bootstrap','pizzeria-list-v1815','owner-v1847','owner-v1861','owner-more-v1881','owner-video-v1883','stop-v19320','qr-v1865','notify-v1875','os-menu-v19450','os-recipes-v19250','os-kodufoto-v20500','os-tapp-v202800','os-kampaania-v19950','os-menuuleht-v203000','os-kkk-v205500'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
     $id=pp203900_place($c);
     if($id>0){$br=pp1848_brand($id)==='pappa'?'pappa':'peetri';foreach([...pp1815_locations(),...pp_locations()] as $x)if((int)$x['id']===$id)$name=(string)$x['name'];
-        $name=(string)(pp1847_overrides()['names'][$id]??$name);$tel=pp1883_phone((string)(pp1883_site_contacts()[(string)$id]['phone']??''));}
+        $name=(string)(pp1847_overrides()['names'][$id]??$name);$tel=pp214100_phone($id,(string)(pp1883_site_contacts()[(string)$id]['phone']??''));}
     $Q=pp205500_public($br);
 }catch(Throwable $x){error_log('[Peetri kkk.php] '.get_class($x));}
 $T=['et'=>['Korduvad küsimused'],'ru'=>['Частые вопросы'],'en'=>['Common questions']];$t=defined('PP205500_T')?PP205500_T[$l]:$T[$l]+['','','','',''];

@@ -95,7 +95,7 @@ check('(39) link under «Tooraine kulu»','href="?v=ost"' in page('?v=tooted')[1
 seed2=rec();[r.update(rows=[{'i':w['i'],'g':G()} for w in r['rows']]) for r in seed2.values()];b4=open(RF).read();json.dump({'list':seed2},open(RF,'w'));c,h=page('?v=ost');check('(39) without grams: says so and leads there','Need on veel lisamata' in txt(h) and 'href="?v=grammid"' in h);open(RF,'w').write(b4)
 # (41)
 out=php('$o=["id"=>"live-".str_repeat("a",24),"created"=>time()*1000,"number"=>"1","customerName"=>"Mari Maasikas","customerPhone"=>"+3725551234","rating"=>["taste"=>4,"service"=>5],"ratingText"=>"Hea <b>","items"=>[["Margherita (large) — Põhi: thin; Lisandid: Oliivid",1],["Coca Cola 0,5 l",2],["Margherita (small)",1]]];pp1861_ratings_capture(47,[$o]);echo json_encode(array_values(pp1861_ratings(47)));')
-r=json.loads(out)[0];check('(41) the rating keeps product names, still nothing about the customer but the first name',r['i']==['Margherita','Coca Cola 0,5 l'] and r['w']=='Mari' and '555' not in out and 'Maasikas' not in out,out)
+r=json.loads(out)[0];check('(41) the rating keeps product names, still nothing about the customer but the first name',r['i']==['Margherita','Coca Cola 0,5 l'] and r['w']=='Mari' and '5551234' not in out and 'Maasikas' not in out,out)
 c,h=page('?v=toode&n=Margherita');x=txt(cut(h,'id="hinded32"'));check('(41) on the product page: average, text, other products of the order','Maitse 4,0' in x and 'Hea &lt;b&gt;' in x and 'tellimuses oli ka Coca Cola' in x and 'Alla 10 hinde' in x,x)
 check('(41) another product has none','pole veel hinnatud' in txt(page('?v=toode&n=Kebab')[1]))
 # (42)

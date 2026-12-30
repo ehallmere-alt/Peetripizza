@@ -27,6 +27,7 @@ function pp1883_site_contacts(): array {
 }
 
 /** «+37251914888» / «55948157» → «5191 4888» (Estonian numbers without +372, grouped for reading). */
+require_once __DIR__.'/hoia-v214100.php';
 function pp1883_phone(string $p): string {
     $d=preg_replace('/\D+/','',$p)??'';
     if(str_starts_with($d,'372')&&strlen($d)>=10)$d=substr($d,3);
@@ -54,7 +55,7 @@ function pp1883_points(): array {
     foreach(array_keys($ids) as $id){
         $c=$site[(string)$id]??[];
         $out[]=['id'=>$id,'name'=>$names[$id]??('Pitseeria '.$id),'address'=>pp1883_address((string)($c['address']??'')),
-            'phone'=>pp1883_phone((string)($c['phone']??'')),'brand'=>pp1848_brand($id)];
+            'phone'=>pp214100_phone($id,(string)($c['phone']??'')),'brand'=>pp1848_brand($id)];
     }
     usort($out,static fn($a,$b)=>strcasecmp($a['name'],$b['name']));
     return $out;

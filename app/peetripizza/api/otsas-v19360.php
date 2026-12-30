@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__).'/auth/kirjuta-v214200.php'; // v21.0.46
 /* Peetri Pizza v19.36 — owner 17.12 «отключаю, он всё равно появляется»: a Tooted «Otsas» mark lived only on the device
  * that made it (localStorage), so the other tablet / phone of the same pizzeria still showed the product. Now the marks of
  * a pizzeria live here, and every device of it follows them (assets/otsas-sync-v19360.js). Product names only, no customer data.
@@ -37,7 +38,7 @@ if($in){
         if($c['a'])unset($marks[$k]);else $marks[$k]=time();
     }
     if(count($marks)>600)$marks=array_slice($marks,-600,null,true);
-    rewind($h);ftruncate($h,0);fwrite($h,json_encode(['marks'=>$marks,'at'=>time()],JSON_UNESCAPED_UNICODE));fflush($h);$known=true;
+    if(!pp214200_put($h,json_encode(['marks'=>$marks,'at'=>time()],JSON_UNESCAPED_UNICODE)))pp19360o_reply(503,['ok'=>false,'error'=>'storage_write_failed']);$known=true;
 }
 flock($h,LOCK_UN);fclose($h);@chmod($f,0600);
 pp19360o_reply(200,['ok'=>true,'known'=>$known,'marks'=>array_keys($marks)]);

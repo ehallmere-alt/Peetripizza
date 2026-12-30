@@ -107,9 +107,9 @@ function pp203400_col(array $c,bool $photo): string {
 /** What both menus need: name, address, phone, QR and the menu of the pizzeria; d = null when the site has not answered. */
 function pp203400_place_data(int $id,callable $nameOf,int $now): array {
     $br=pp1848_brand($id);$list=pp19880_list($br,$now);$site='';if(function_exists('pp1815_upstream_list'))foreach(pp1815_upstream_list() as $l)if(is_array($l)&&(int)($l['id']??0)===$id)$site=(string)($l['name']??'');
-    $slug=pp19880_match([$site,$nameOf($id)],$list,$br==='pappa');$m=$slug!==null?pp19880_menu($br,$slug,$now):null;$c=pp1883_site_contacts()[(string)$id]??[];
+    $slug=pp19880_match([$site,$nameOf($id)],$list,$br==='pappa');$m=$slug!==null?pp19880_menu($br,$slug,$now):null;$c=pp1883_site_contacts()[(string)$id]??[];require_once __DIR__.'/hoia-v214100.php';
     return ['br'=>$br,'brand'=>$br==='pappa'?'Pappa Pizza':'Peetri Pizza','name'=>$nameOf($id),'site'=>$br==='pappa'?'pappapizza.ee':'peetripizza.ee','url'=>PP19880_SITES[$br].($slug!==null?'/pizzeria/'.$slug:''),
-        'logo'=>'../assets/reel-v1883/'.($br==='pappa'?'pappa-logo.jpg':'peetri-logo-green.png'),'addr'=>pp1883_address((string)($c['address']??'')),'phone'=>pp1883_phone((string)($c['phone']??'')),'d'=>$m['d']??null,'at'=>(int)($m['at']??0)];
+        'logo'=>'../assets/reel-v1883/'.($br==='pappa'?'pappa-logo.jpg':'peetri-logo-green.png'),'addr'=>pp1883_address((string)($c['address']??'')),'phone'=>pp214100_phone($id,(string)($c['phone']??'')),'d'=>$m['d']??null,'at'=>(int)($m['at']??0)];
 }
 function pp203400_foot(array $P,DateTimeZone $tz): string {
     return 'Hind on väikseima suuruse hind, seisuga '.(new DateTimeImmutable('@'.$P['at']))->setTimezone($tz)->format('j.m.Y').'. Valik ja hinnad võivad muutuda. Allergeenide kohta küsi meilt.';
