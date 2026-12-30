@@ -959,6 +959,55 @@ await test('v18.99: Boonused easier — newest receipt picked itself, mode by ba
  assert(r.sel==='#20'&&/Kasuta/.test(r.tab)&&/2 tasuta pitsat/.test(r.free||''),'spend mode wrong: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+// 21.0.38: weak Wi-Fi — an answer that is late, lost or never comes
+await test('v21.0.38: Boonused — a late answer of the customer before never replaces the one scanned last; nothing can be pressed while a bonus is being sent',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:800}});
+ await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>document.createElement('canvas').captureStream(5);});
+ const posts=[];let slowEarn=null;
+ await p.route('**/api/bonus-v1843.php*',async r=>{const u=r.request().url(),d=r.request().postData()||'';const J=o=>r.fulfill({json:o}).catch(()=>{});
+  if(/a=state/.test(u))return J({ok:true,enabled:true,connected:true});if(/a=today/.test(u))return J({ok:true});
+  if(/a=invoices/.test(u))return J({ok:true,closed:[{number:'11',total:9,closed:'2026-12-14 21:00:00',rows:[],slices:2,earned:false}],open:[]});
+  if(/"customer"/.test(d)){const id=JSON.parse(d).id;if(id==='firstAAA')await new Promise(z=>setTimeout(z,1200));return J({ok:true,name:id==='firstAAA'?'Anna':'Boris',balance:3,pizzas:0,per_pizza:10});}
+  if(/"earn"/.test(d)){posts.push(JSON.parse(d));await new Promise(z=>slowEarn=z);}return J({ok:true});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.querySelectorAll('.page.active').forEach(x=>x.classList.remove('active'));document.getElementById('pp1775-bonus-page').classList.add('active');});
+ const name=()=>p.evaluate(()=>document.getElementById('pp1843b-customer').hidden?'':document.querySelector('.pp1843b-name').textContent);
+ await p.evaluate(()=>{PP1843Bonus.open('firstAAA');PP1843Bonus.open('secondBBB');});
+ await p.waitForTimeout(600);assert(await name()==='Boris','second customer not shown: '+await name());
+ await p.waitForTimeout(1200);assert(await name()==='Boris','the late answer replaced the customer: '+await name());
+ await p.click('.pp1843b-go');await p.click('.pp1843b-go');await p.waitForTimeout(200);
+ assert(await p.evaluate(()=>document.querySelector('.pp1843b-x').disabled&&document.querySelector('.pp1843b-go').disabled),'buttons live while sending');
+ await p.evaluate(()=>PP1843Bonus.open('firstAAA'));slowEarn();await p.waitForTimeout(700);
+ assert(posts.length===1&&posts[0].id==='secondBBB','earn: '+JSON.stringify(posts));
+ assert(await name()==='Boris'&&/lisatud kliendile Boris/.test(await p.textContent('#pp1843b-msg')),'message: '+await p.textContent('#pp1843b-msg'));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.38: a request that is never answered ends by itself; an Otsas and a refusal without an answer say so',async()=>{
+ const p=await page(browser);let hang=false;
+ await p.addInitScript(()=>{const t=setInterval(()=>{if(window.PP2138){PP2138.ms=PP2138.slow=1500;clearInterval(t);}},1);window.confirm=()=>true;});
+ await p.route('**/api/wait-time.php*',r=>r.request().method()==='POST'&&hang?new Promise(()=>{}):r.continue());
+ await p.route('**/api/site-control-v1884.php*',r=>r.request().method()==='POST'?r.abort():r.fulfill({json:{ok:true,pause_on:false,otsas_on:true,site:null,ours:{toppings:[],products:[]}}}));
+ await p.route('**/api/products-v1839.php*',r=>r.fulfill({json:{ok:true,pizzeria_id:47,toppings:[],products:[{id:'13',name:'Pepsi 0,5l',kind:'drink'}],pizzas:[]}}));
+ await p.route('**/official-status-gateway-v1768.php*',r=>r.abort());
+ await p.goto(url);await p.waitForFunction(()=>window.PP1839?.siteIds instanceof Map&&window.PP1884?.state.otsasOn&&window.toggleProductV140?.pp1884);
+ hang=true;await p.evaluate(()=>{const s=document.getElementById('pp114-wait-select');s.value='40';s.dispatchEvent(new Event('change',{bubbles:true}));});
+ assert(await p.evaluate(()=>document.getElementById('pp114-wait-select').disabled),'not saving');
+ await p.waitForFunction(()=>!document.getElementById('pp114-wait-select').disabled,null,{timeout:6000});
+ const said=await p.evaluate(async()=>{const i=products.findIndex(x=>PP1839.siteIds.has(x.name)&&x.available);window.toggleProductV140(i);await new Promise(z=>setTimeout(z,400));return document.getElementById('toast').textContent;});
+ assert(/kodulehelt ei tulnud vastust/.test(said),'Otsas: '+said);
+ const no=await p.evaluate(async()=>{window.dispatchEvent(new CustomEvent('pp168:details-opened',{detail:{id:'live-'+'a'.repeat(24),number:'5',status:'new'}}));document.getElementById('pp1860-decline').showModal();document.getElementById('pp1860-why').value='x';document.getElementById('pp1860-go').click();await new Promise(z=>setTimeout(z,400));return document.getElementById('pp1860-msg').textContent;});
+ assert(/Vastust ei tulnud/.test(no),'refusal: '+no);await p.ctx.close();
+});
+await test('v21.0.38: Taigna tellimine — the answer was lost, «Salvesta» again keeps one order; the same quantity later is a new one',async()=>{
+ const p=await page(browser);p.on('dialog',d=>d.accept());let lose=true;
+ await p.route('**/api/dough.php*',async r=>{if(r.request().method()!=='POST'||!lose)return r.continue();await r.fetch();lose=false;return r.abort();});
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(900);
+ const plus=()=>p.evaluate(()=>[...document.querySelectorAll('.item:not(.disabled) button')].find(b=>b.textContent.trim()==='+1'&&/lmutatud/.test(b.closest('.item').textContent)).click());
+ const count=()=>p.evaluate(async()=>(await (await fetch('api/dough.php')).json()).orders.length),msg=re=>p.waitForFunction(x=>new RegExp(x).test(document.getElementById('message').textContent),re,{timeout:6000});
+ await plus();await p.click('#save');await msg('Vastust ei tulnud');
+ await p.click('#save');await msg('✓ Tellimus salvestatud');assert(await count()===1,'orders: '+await count());
+ await plus();await p.click('#save');await p.waitForTimeout(1200);assert(await count()===2,'a later order is lost: '+await count());await p.ctx.close();
+});
 await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
  const p=await page(browser,{viewport:{width:375,height:812}});
  await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=1920;c.height=1080;return c.captureStream(5)}});

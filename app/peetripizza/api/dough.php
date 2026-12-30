@@ -122,7 +122,11 @@ if($action==='status'){
  $today=$now->setTime(0,0);
  if(!$delivery||$delivery->format('Y-m-d')!==$date||$delivery<$today||$delivery>$today->modify('+90 days'))pp_dough_reply(422,['ok'=>false,'error'=>'delivery_date_out_of_range']);
  if($action==='create'){
+  // v21.0.38: the tablet did not get our first answer and sends the same order again → the order that is already saved, not a second one
+  $key=$input['key']??'';$key=is_string($key)&&preg_match('/^[a-f0-9]{24}$/D',$key)?$key:'';
+  if($key!=='')foreach(array_slice($rows,-20) as $row)if(is_array($row)&&($row['key']??'')===$key)pp_dough_reply(200,['ok'=>true,'order'=>$row,'again'=>true,'scope'=>'internal_only']);
   $record=['id'=>bin2hex(random_bytes(8)),'created_at'=>$now->format(DATE_ATOM),'updated_at'=>$now->format(DATE_ATOM),'delivery_date'=>$date,'status'=>'Tellitud','revision'=>0,'items'=>$items,'total_packages'=>$total,'history'=>[['at'=>$now->format(DATE_ATOM),'action'=>'create','to'=>'Tellitud']]];
+  if($key!=='')$record['key']=$key;
   $rows[]=$record;if(count($rows)>500)$rows=array_slice($rows,-500);
  }else{
   if(!in_array((string)($rows[$idx]['status']??''),['Tellitud','Salvestatud'],true))pp_dough_reply(409,['ok'=>false,'error'=>'already_confirmed']);
