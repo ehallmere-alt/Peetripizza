@@ -2192,6 +2192,27 @@ await test('v20.38: pizzeria screen — four digits first, then the parts one af
    assert(z[0]===vp.width&&z[1]===vp.height&&z[2]>100&&z[3]>2000&&z[4]==='kolde-01.jpg','ready picture '+z);}
   assert(paired&&!er.length,er.join(' | '));await c.close();}
 });
+await test('v21.0.49: a USB stick for an old TV — one plain MP4 of the kava, a part with hours stays out until ticked, TV colours, no wider than 390 px',async()=>{
+ const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
+ const L=[{s:4,a:'',b:'',d:'all',to:'',h:'<section class="tx"><h1>Pitsad</h1></section>'},{s:4,a:'11:00',b:'15:00',d:'er',to:'',h:'<section class="tx"><h1>Lõuna</h1></section>'}];
+ const body='<!doctype html><link rel="stylesheet" href="assets/ekraan-failid-v203800.css"><body data-c="x" data-id="47" data-nimi="kolde" data-paev="2026-12-30"><main><section class="usb"><div class="nupud"><button id="tee" disabled>Tee video</button><p id="vseis"></p></div><div id="valmis" hidden><video muted></video><a class="nupp">Laadi video alla</a></div></section><button id="koik" disabled>x</button><p id="seis"></p><ul id="failid"></ul></main><script src="assets/ekraan-failid-v203800.js"></script>';
+ await p.route(/tv\.php\?j=/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify({v:'1',now:0,br:'peetri',l:L})}));
+ await p.route(/tv\.php\?failid/,r=>r.fulfill({contentType:'text/html; charset=utf-8',body}));
+ await p.goto(BASE+'tv.php?failid=1');await p.waitForSelector('#tee:not([disabled])',{timeout:20000});
+ const on=await p.$$eval('li label',e=>e.map(x=>x.textContent+' '+x.querySelector('input').checked));assert(on.join('|')==='Videosse true|Videosse (E–R 11:00–15:00) false',on.join('|'));
+ const make=async()=>{await p.click('#tee');await p.waitForFunction(()=>!document.getElementById('tee').disabled,null,{timeout:60000});return p.textContent('#vseis');};
+ const t1=await make();assert(/^Video on valmis: 10 min 0 s, \d+ MB\. Kava kordub videos 150 korda\.$/.test(t1),t1);
+ const z=await p.evaluate(async()=>{
+  const a=document.querySelector('#valmis a'),b=await (await fetch(a.href)).arrayBuffer(),d=new DataView(b),T=[];let i=0;while(i<b.byteLength){T.push(new TextDecoder().decode(new Uint8Array(b,i+4,4)));i+=d.getUint32(i);}
+  const v=document.querySelector('#valmis video');if(v.readyState<2)await new Promise(r=>{v.onloadeddata=r;});await new Promise(r=>{v.onseeked=r;v.currentTime=301.5;});
+  const k=document.createElement('canvas');k.width=v.videoWidth;k.height=v.videoHeight;const g=k.getContext('2d');g.drawImage(v,0,0);
+  return {T:T.join(),name:a.download,w:k.width,h:k.height,sec:v.duration,px:Array.from(g.getImageData(8,8,1,1).data),wide:document.documentElement.scrollWidth};});
+ assert(z.T==='ftyp,moov,mdat'&&z.name==='kolde-2026-12-30.mp4'&&z.w===1920&&z.h===1080&&Math.abs(z.sec-600)<.1&&z.wide===390,JSON.stringify(z));
+ assert(Math.abs(z.px[0]-255)<8&&Math.abs(z.px[1]-210)<8&&z.px[2]<12,'the yellow of the brand '+z.px);
+ await p.locator('li input').nth(1).check();const t2=await make();assert(/ 75 korda/.test(t2),t2);
+ for(const x of await p.$$('li input'))await x.uncheck();await p.click('#tee');const t3=await p.textContent('#vseis');assert(/Vali vähemalt üks osa/.test(t3),t3);
+ assert(!er.length,er.join(' | '));await c.close();
+});
 await test('v20.44: screens side by side — two screens opened at different moments change on the same second; a tap in the preview shows the next part',async()=>{
  const c=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'}),er=[];
  const feed=n=>({v:n,br:'peetri',y:2,logo:'assets/reel-v1883/peetri-logo-green.png',l:[1,2,3].map(i=>({s:9,a:'',b:'',d:'all',to:'',h:'<section class="tx"><h1>'+n+i+'</h1></section>'}))});

@@ -122,6 +122,7 @@ post(what='kava-del',k=k2,sure=1);check('the last use gone: the file is deleted'
 P=D()['k'][kid]['c'];f=J('tv.php?j=1&eel=2&id=65&c='+P);check('preview works for a pizzeria without a menu, is not «seen»',f['l'] and len(json.load(open(SEEN)))==1)
 sid=list(D()['s'])[0];post(what='scr-del',s=sid);check('delete asks for a tick',sid in D()['s']);post(what='scr-del',s=sid,sure=1);check('a removed screen: its code is dead',raw('tv.php?j=1&c='+C)[0]==404)
 c,h,hd=req({},'tv.php?failid=1&eel=2&pysti=1&id=47&c='+P);check('ready pictures: page, date of the prices, blob only here',not bad(h) and 'Pildid ekraanile: Kolde Selver' in h and 'data-nimi="kolde-selver"' in h and datetime.datetime.now(ZoneInfo('Europe/Tallinn')).strftime('%Y') in h and ' blob:' in hd['Content-Security-Policy'] and ' blob:' not in raw('tv.php')[2]['Content-Security-Policy'])
+w=req({},'tv.php?failid=1&eel=2&id=47&c='+P);check('21.0.49: the video for a USB stick only for a wide screen, blob video only here','id="tee"' not in h and 'id="tee"' in w[1] and not bad(w[1]) and "media-src 'self' blob:" in w[2]['Content-Security-Policy'] and 'blob:' not in raw('tv.php')[2]['Content-Security-Policy'] and 'Video USB-pulgale ja pildid' in page())
 check('ready pictures: nothing without a code','failid' not in req({},'tv.php?failid=1&c=e0123456789abcdef')[1])
 # others
 b4=open(F).read();req(o,'os/',{'csrf':'x','action':'ek-save','what':'kava','n':'Z'});req({},'os/',{'action':'ek-save','what':'kava','n':'Z'});check('no token, no login: nothing changes',open(F).read()==b4)

@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.48 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.49 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => 'a60e5061633ce7a47904f35702e9ea285c079e098a98a26cdbafd47eb5e29c2d',
+    'CHANGELOG.md' => 'a59125eacc8668a2f7926207886019e389c29e49c9982334b6e9035e3399e249',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -191,8 +191,8 @@ return [
     'assets/dough-v1916.js' => '0c1bc7d409c51338eb2a9bf08f2be0dc9b361538db26dd6e5c4fc21a64a9ddd7',
     'assets/dough-v1956.css' => '2d08af3e1bdbccdc7ccc8bf7433c00fc1fe3daaa5cc317661162f5e4bc46c2dd',
     'assets/dough-v1961.css' => '8c687672420a7c15cb3ad3abfe4c21df590fc45e872e9a7fc5b4a233a4b27813',
-    'assets/ekraan-failid-v203800.css' => '2015249b355cd4293e1c1227036bdd3a8361bb33c3519a89d0d0fa02e4494148',
-    'assets/ekraan-failid-v203800.js' => 'ab0f1fdc55cb2a0408fc8e87267ce7150deacf3b18c65f5665e407aed813f298',
+    'assets/ekraan-failid-v203800.css' => '0c28588300af762afd11542659cad405dca18109f00fc8d89bd63f52e7bf4518',
+    'assets/ekraan-failid-v203800.js' => 'dbf81ee31db4bc8bf8c9f6b94e4c4f10f0fb9ba79e4c43de812c5e13acb54a01',
     'assets/ekraan-v203800.css' => '88fe7c2e553e0ce01f3ae4e9ec025aed80acdf744d5b6e50feacfa5475c39856',
     'assets/ekraan-v203800.js' => 'cad2abde1b252501dd2619c5d02ae2cc36b8bada833d11f951208f16f312fb4a',
     'assets/features-v145.js' => '67e402f5fb28cf8ee8b225db2c46c71d2fd438d6d35e9dd9c51aa1b0d7f64919',
@@ -1386,7 +1386,7 @@ return [
     'auth/official-v1843.php' => 'db4ab5232771769e96e124f6c49050cd98200351d7ef27a6b2c7d8a3174680be',
     'auth/order-rating-v204300.php' => '73e17a91b3c9108009aec978668c797e377af8d341746c183343f8fbc9f254d2',
     'auth/os-aasta-v201100.php' => '881af30ee9d73baa75bbd6aa212a7671b09f1d4f183751370a0114698166fbcf',
-    'auth/os-abi-v203000.php' => '4e4246a5564c30e6d579db0d2a2bcfbeffebe4f1b66a18bc59b28046e7b51485',
+    'auth/os-abi-v203000.php' => '06962f05397bd36eada45fefd3367dba187149c68df91bc79923d567977232bf',
     'auth/os-aktsioon-v203000.php' => 'a7c74bf02fe74132892265de37535e73d96d4989340b0b6f2dc66d401e9d2507',
     'auth/os-allergeenid-v203200.php' => '16d27dea000636ff0ff4a7bac451b0ca14a98aeeb5470f6905f5b8f7f6626b8c',
     'auth/os-aruanne-v19870.php' => '62c713ebdff33c318d4674858f2412890551fd8b869085497ac86fcad87fa0b6',
@@ -1398,7 +1398,7 @@ return [
     'auth/os-chart-v19800.php' => 'd732d2327ec89276c1f5c35e9b627cc1d739997e97341905d559239707bc560f',
     'auth/os-courier-v19120.php' => '8e1077b2ea217d5b9182d69e836268f08f8a01ddaa6d93fc3d793336c0e3f56c',
     'auth/os-css-v204100.php' => 'b9fc83c048a98c13b1703ebe15932a8cf7cbc83c155a2771d38b697f1a19f7ad',
-    'auth/os-ekraanid-v203800.php' => '43ac511a9c055a2b53bb9c410234c3b24fbf525946b52ebf8b4ea7f9f0ff1baf',
+    'auth/os-ekraanid-v203800.php' => '31252dfd4fdbcb186b9ea7ab5c8d746c22bf6b4027cf56092cd827415038cdd7',
     'auth/os-ekraanid2-v204200.php' => '4a28a73a5c1453fd58fdf0150611bd2877dcaefc91192b713279c139dfd424cd',
     'auth/os-eksam-v204400.php' => 'ec2347bfec5d83f62009b14e4461bc6c75694993033b6bb517725de59f09e964',
     'auth/os-feed-v1901.php' => 'f64565d38f53aac53ef42a36bfecce13d851287a88abf2484663a0416cebcac4',
@@ -1553,7 +1553,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => 'b8aa2c742b072c927110f005ccdfe9be9d2c63d6cc001db816a953503a54b3ff',
     'check.php' => '847fc77b04316a90d14416469598393c13d6f03e4b359fa9fb8a56a24acf6f3a',
-    'dashboard.php' => '34807c3088e5f371b42999bcd57a5f7bc2c9e1ecafebca15f25ab283fe1a3891',
+    'dashboard.php' => '4695fd043163b3a12d9e6039cc520b3d26ebabac93a41bcc641b5affaa1579a2',
     'devices-v1795.php' => 'f95e357c2d49be5e263841aa15528f6f7c3536a01a6541ed16672f648c975e65',
     'dough.php' => '2c0f5df60ff23578ff26a2b7094b343066fd911224e25bb3775c8119d5b89845',
     'ekraan-sw-v203800.js' => '1c5ffff377027054ad764e7a47d859af7acd952814c3bb64bbacfcc516719620',
@@ -1603,6 +1603,6 @@ return [
     'tools/test-source-audit.py' => 'd0527b3c1016322acafe71ab59449537217d3d6ccb2fcd47c3bf167d0eede0f3',
     'tools/v17-smoke-check.php' => '377a7bff162b73df29ae1519fdbb9f513cce5592506c32f5d58a4ec84ca64671',
     'tracking.php' => '5d75e642b4deb7d86563e8e103a7f51744ae9fc4e6c919308b974fc21c0149f3',
-    'tv.php' => '86066c445609bfc08a3f22f7236410e22eeb8a4b3b9797afbaffa393f51907ba',
+    'tv.php' => '4411b3997b4a91fd48a4c1d5a1c32e2b7ed4d8784e43bcfba4e3a34c074a8e69',
     'vastus.php' => '9a69256ea79375b8c623eb6fc96c59bad74707903739a29c25b8d825ad1ed7f2',
 ];
