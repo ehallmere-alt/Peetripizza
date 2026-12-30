@@ -17,8 +17,21 @@ const k=x=>{if(x!=='tom'&&x!=='preT')return x;const n=next(pt()),w=word(n?n[1]:1
 const ex=e=>{const o=of(pt());return !o||!o.t.includes(low(e[0]))};
 const has=i=>!(pt().out||[]).includes(i); // Otsas is not offered in the wheel, in «the same again» and as a half
 const star=(i,n,a)=>has(i)||!a.some(has); // an empty wheel would break the page
+// 21.0.36: what the owner chose in Koduleht → Avaleht
+const own=()=>D.x[(pt().pappa?'pappa/':'peetri/')+pt().slug]||{},he=s=>String(s).replace(/[&"<>]/g,c=>'&#'+c.charCodeAt(0)+';');
+const first=l=>{const n=own().hp;return n&&pt().menu.some(i=>P[i].n===n&&P[i].img&&IMG[P[i].img]&&has(i))?[n,...l.filter(x=>x!==n)]:l};
+const top=()=>{const x=own(),b=x.b,o=[];
+  if(x.tx)o.push('<p class="os-tx" role="status">'+he(x.tx[S.lang]||x.tx[0])+'</p>');
+  if(b){const i=b.n&&pt().menu.find(j=>low(P[j].n)===low(b.n)&&has(j)),h='<span><b>'+he(b.t)+'</b><small>'+he(b.w)+'</small></span>'+(b.p?'<strong>'+he(b.p)+(b.was?' <s>'+he(b.was)+'</s>':'')+'</strong>':'');
+    o.push(i?'<button class="os-bn" data-a="open:'+i+'">'+h+'</button>':'<div class="os-bn">'+h+'</div>')}
+  return o.length?'<div class="os-tp n'+o.length+'">'+o.join('')+'</div>':''};
+// prices of the site; it gives the smallest size only, the bigger ones move by the same sum
+const price=(p,m)=>{const M=l=>new Map(l.map(x=>[low(x[0]),x])),z=M(m.z),g=M(m.g),k=M(m.k);
+  p.menu.forEach(i=>{const q=P[i],x=z.get(low(q.n));if(!x||q.free||!q.c)return;const d=x[1]-q.c;if(!d)return;q.c=x[1];if(q.b)q.b=q.b.map(v=>v+d)});
+  for(const n in p.groups)p.groups[n].forEach(y=>{const x=g.get(low(y[0]));if(x)y[2]=x[1]});
+  (p.combos||[]).forEach(y=>{const x=k.get(low(y.n));if(x){y.c=x[1];if(x[2])y.was=x[2]}})};
 const go=()=>{let some=0,all=1;
-  for(const id in PT){const p=PT[id],o=of(p);if(!o){all=0;continue}some=1;
+  for(const id in PT){const p=PT[id],o=of(p),w=D.x[(p.pappa?'pappa/':'peetri/')+p.slug];if(w&&w.m)price(p,w.m);if(!o){all=0;continue}some=1;
     p.closed=o.c;if(o.w)p.w=o.w;
     p.out=p.menu.filter(i=>o.p.includes(low(P[i].n))||P[i].t.some(x=>o.t.includes(low(x))));
     // half and half starts with these two
@@ -31,4 +44,4 @@ const go=()=>{let some=0,all=1;
   const L=['Lahtiolek, ooteaeg ja otsas on päris','Часы, ожидание и «нет» настоящие','Hours, waiting time and sold out are real'],E=[', osal pitseeriatest näidis',', у части пиццерий пример',', some pizzerias are an example'];
   if(some)X.concept=X.concept.map((s,l)=>s+' '+L[l]+(all?'':E[l])+' ('+D.at+').');
 };
-return {has,star,now,cur,line,h,k,ex,go}})();
+return {first,top,has,star,now,cur,line,h,k,ex,go}})();
