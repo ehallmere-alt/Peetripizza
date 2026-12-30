@@ -176,6 +176,27 @@ try{
  setInterval(()=>{try{tick()}catch(_){}},5000);setTimeout(()=>{try{tick()}catch(_){}},500);
 })();
 }catch(e){setTimeout(function(){throw e;});}
+/* == teade-v214000.js == */
+try{
+/* Peetri Pizza 21.0.40 — what the server refuses is said in Estonian and does not stop the page. «Üleandmist ei salvestatud:
+ * invalid_transition» stood in a browser window that froze the tablet (new orders, timers) until somebody pressed OK.
+ * PP2140.why(code) = words for a code; PP2140.tell(text) = the red message of live-status-v155 (6 s, no question). */
+(()=>{'use strict';
+if(window.PP2140)return;
+const WHY={invalid_csrf:'leht on vana, ava rakendus uuesti',authentication_required:'sessioon aegus, logi uuesti sisse',pizzeria_required:'sessioon aegus, logi uuesti sisse',
+ status_conflict:'teine töötaja muutis tellimust',invalid_transition:'tellimus on juba edasi liikunud',lock_unavailable:'server on hõivatud',storage_unavailable:'server ei saa salvestada',
+ storage_corrupt:'serveri andmed on vigased, helista omanikule',write_failed:'server ei saa salvestada',encode_failed:'server ei saa salvestada',invalid_input:'vigased andmed',body_too_large:'liiga pikk tekst'};
+const why=v=>{const s=String(v||'').trim();if(WHY[s])return WHY[s];
+ if(/failed to fetch|networkerror|load failed|network ?error|aborted/i.test(s))return 'internet puudub';
+ const h=s.match(/^HTTP (\d+)$/);if(h)return Number(h[1])>=500?'server ei vasta':'server keeldus ('+h[1]+')';
+ return /^[a-z0-9]+(?:_[a-z0-9]+)+$/.test(s)?'server keeldus':s;};
+let timer=0;
+const tell=text=>{let b=document.getElementById('pp18463-msg');
+ if(!b){b=document.createElement('div');b.id='pp18463-msg';b.setAttribute('role','alert');document.body.appendChild(b);}
+ b.textContent=text;b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{if(b.textContent===text)b.hidden=true;},6000);};
+window.PP2140={why,tell};
+})();
+}catch(e){setTimeout(function(){throw e;});}
 /* == decline-v1860.js == */
 try{
 /* Peetri Pizza v18.60 — «Keeldu tellimusest» in the order details window (LIVE only).
@@ -218,7 +239,7 @@ async function go(){
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.ok){box.close();$('orderDialog')?.close?.();say('Tellimus '+(current.number?'#'+current.number+' ':'')+'tühistatud. Helista kliendile.');}
   else{$('pp1860-msg').textContent=ERR[j.error]||('Ei õnnestunud: '+(j.error||('HTTP '+r.status)));$('pp1860-go').disabled=false;}
- }catch(_){$('pp1860-msg').textContent=ERR.official_action_unavailable;$('pp1860-go').disabled=false;}
+ }catch(_){$('pp1860-msg').textContent=ERR.write_unknown; /* 21.0.38: the request may have reached the site, so not «Proovi uuesti» */$('pp1860-go').disabled=false;}
  finally{busy=false;}
 }
 $('pp1860-back').addEventListener('click',()=>box.close());
@@ -1660,6 +1681,8 @@ function init(){
 
  let revision=0;
  let controller=null;
+ let good=null; // 21.0.37: {period, day, at} of the numbers on the screen
+ const dayKey=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'});
 
  // v19.5 (owner 15.12): the value sits on top of each bar (hours), the busiest bar is darker, empty bars are a thin line.
  function bars(values,labels,opts){
@@ -1830,11 +1853,18 @@ function init(){
 
    ranking(r.top);
    closedBox(r.closed,period==='today' || period==='yesterday');
+   good={period,day:dayKey(),at:Date.now()};
    $('sp-state').textContent=
     'Serveri andmed · '+number(r.orders)+' tellimust valitud perioodil';
 
   }catch(e){
    if(seq!==revision || e.name==='AbortError')return;
+   // 21.0.37: the page reads itself again every minute; one lost answer wiped all numbers. The same period of the same day stays, with its time.
+   if(good&&good.period===period&&good.day===dayKey()){
+    $('sp-state').textContent='Ühendust pole. Numbrid on kella '+hm(good.at)+' seisuga.';
+    return;
+   }
+   good=null;
    for(const id of ['sp-orders','sp-pizzas','sp-revenue','sp-average']){
     $(id).textContent='—';
    }
@@ -1842,7 +1872,7 @@ function init(){
    $('sp-rank').replaceChildren();
    closedBox(null);
    $('sp-state').textContent=
-    'Serveri statistika pole saadaval ('+e.message+'). Alumine kohalik ülevaade jääb alles.';
+    'Statistikat ei saanud laadida. Kontrolli internetti, leht proovib ise uuesti.';
   }
  }
 
@@ -2529,7 +2559,7 @@ try{
  function watch(){for(const id of ['newOrders','activeOrders','doneOrders']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{try{add()}catch(_){}}).observe(el,{childList:true});}}
  setInterval(()=>{try{add()}catch(_){}},3000); // safety net if another layer rebuilds a card header
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{watch();add()},{once:true});else{watch();add();}
- window.PP1917={add};
+ window.PP1917={add,details};
 })();
 }catch(e){setTimeout(function(){throw e;});}
 /* == print-hub-v1822.js == */
@@ -2558,21 +2588,35 @@ try{
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
   try{
    const r=await fetch('api/print-queue-v1822.php',body?{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf(),Accept:'application/json'},body:JSON.stringify(body),signal:c.signal}:{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:c.signal});
-   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));return j;
+   const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok){const e=Error(j.error||('HTTP '+r.status));e.refused=r.status<500;throw e;}return j;
   }finally{clearTimeout(t)}
  }
 
  /* Tablet: send instead of printing here */
+ // 21.0.39: the answer can be lost while the server already has the ticket. The same key goes along on the second try (and on a new
+ // press within 2 min), so one press is one ticket. The kitchen hears «ei saanud saata» only after the second try.
+ const unsure=new Map();
+ const newKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
  async function send(details,kind){
+  const oid=String(details&&details.id||''),k0=unsure.get(oid),key=k0&&Date.now()-k0.at<120000?k0.key:newKey();
   try{
    // v18.62: the finished ticket goes along, so the Windows print agent prints the same ticket with no Chrome dialog.
    let html='';try{const P=window.PPPrint169;html=P&&typeof P.html==='function'?String(P.html(details,kind||'manual')||''):''}catch(_){html=''}
-   const j=await api({action:'enqueue',kind:kind||'manual',details,html:html.length<=100000?html:''});
+   const body={action:'enqueue',kind:kind||'manual',details,key,html:html.length<=100000?html:''};
+   let j;
+   try{j=await api(body);}catch(e){if(e&&e.refused)throw e;await new Promise(r=>setTimeout(r,1500));j=await api(body);}
+   unsure.delete(oid);
+   // 21.0.39: a ticket the Windows agent prints was never in the print log: the next «Prindi» did not ask and had no «KOOPIA» on it.
+   if(j.agent&&(!j.duplicate||j.again)&&['manual','copy','retry'].includes(body.kind)){try{window.PPPrintMonitor?.sent?.(details,body.kind)}catch(_){}}
    const age=j.station_seen_ago;
    if(age===null||age===undefined||age>30)say('Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.');
    else say('Saadetud köögi printerisse');
    status();
-  }catch(e){say('Ei saanud saata köögi printerisse. Proovi uuesti.');}
+  }catch(e){
+   if(!(e&&e.refused))unsure.set(oid,{key,at:Date.now()});
+   if(kind==='auto'){try{window.PPPrintMonitor?.failed?.(details,'auto','failed')}catch(_){}} // 21.0.39: the log must not say «printed»
+   say(kind==='auto'?'Tšekk'+(details&&details.number?' #'+details.number:'')+' ei läinud köögi printerisse. Vajuta kaardil „Prindi”.':'Ei saanud saata köögi printerisse. Proovi uuesti.');
+  }
  }
  function wrap(){
   const P=window.PPPrint169;if(!P||P.__pp1822)return !!P;
@@ -2609,7 +2653,7 @@ try{
      let html='';try{html=j.job.kind==='summary'?String(window.PP18470Day&&window.PP18470Day.html?window.PP18470Day.html(j.job.details.summary):''):String(P.html(j.job.details,j.job.kind||'manual')||'')}catch(_){html=''}
      if(html&&html.length<=100000){try{await api({action:'attach',job:j.job.id,html});busy=false;setTimeout(poll,500);status();return;}catch(_){/* print here below */}}
     }
-    const d=Object.assign({},j.job.details,{viaHub:true});
+    const d=Object.assign({},j.job.details,{viaHub:true,logged:!!j.job.agent_failed}); // 21.0.39: a ticket the agent failed on is in the log already
     let ok=false;try{ok=j.job.kind==='summary'?!!(window.PP18470Day&&window.PP18470Day.printLocal(d.summary)):P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false} // 18.47: day summary
     lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
     // 18.46.2: if "done" is lost (Wi-Fi blip) the server re-sends the ticket after 90 s = double ticket.
@@ -3482,15 +3526,19 @@ try{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();});
 
  /* ---------- customer ---------- */
+ let seq=0; // 21.0.38: only the answer for the customer scanned last is shown; a late one of the customer before replaced it
  async function openCustomer(id,keep){
+  if(busy&&!keep){msg('Oota, eelmine boonus on saatmisel…');return;}
+  const n=++seq;
   clearTimeout(nextT);if(!keep)stopCam();msg('Laen kliendi andmeid…');const j=await post({action:'customer',id});
+  if(n!==seq)return;
   if(!j||!j.ok){msg(why(j),true);if(j&&j.error==='bonus_login_needed'){connected=false;paintConn();state();}return;}
   cust={id,name:j.name,balance:j.balance,pizzas:j.pizzas,per:j.per_pizza||10};
   if(!keep){mode=cust.pizzas>0?'spend':'earn';pick=null;count=1;armed=null;hold=false;} // 18.99 #2: a free pizza waiting → «Kasuta» first
   msg('');renderCustomer();loadInvoices();
  }
  let inv={closed:[],open:[]},mode='earn',pick=null,count=1;
- async function loadInvoices(){const j=await get('a=invoices');if(j&&j.ok){inv={closed:j.closed||[],open:j.open||[]};}else{inv={closed:[],open:[]};msg(why(j),true);}autoPick();renderCustomer();}
+ async function loadInvoices(){const n=seq,j=await get('a=invoices');if(n!==seq||!cust)return;if(j&&j.ok){inv={closed:j.closed||[],open:j.open||[]};}else{inv={closed:[],open:[]};msg(why(j),true);}autoPick();renderCustomer();}
  // 18.99 #1: the newest receipt that can still be used is picked itself (almost always the customer at the till right now)
  const tms=v=>{const t=Date.parse(String(v||'').replace(' ','T'));return isNaN(t)?null:t;};
  function autoPick(){if(pick||!cust||hold)return; // hold: right after a change nothing is pre-picked (no accidental second one)
@@ -3504,7 +3552,7 @@ try{
   // 18.99 #4 name big; 19.62: the 10-box row became the bonus pizza
   const head=el('div','pp1843b-head');
   const who=el('div');who.append(el('strong','pp1843b-name',cust.name||'Klient'),el('small',null,'Minu kogutud boonused'));
-  const close=el('button','pp1843b-x','✕');close.type='button';close.setAttribute('aria-label','Sulge klient');close.onclick=()=>{nextCustomer();};
+  const close=el('button','pp1843b-x','✕');close.type='button';close.setAttribute('aria-label','Sulge klient');close.disabled=busy;close.onclick=()=>{nextCustomer();};
   head.append(who,close);s.append(head);
   // 19.62 (owner «Бонусы сделай такие», like the customer's own page on peetripizza.ee): a pizza of 10 slices,
   // the slices the customer has are the pizza photo, the missing ones are plain colour, dashed cut lines; then «×N» in big.
@@ -3517,7 +3565,7 @@ try{
   wrap.append(txt);s.append(wrap);
   if(!enabled){s.append(el('p','pp1899b-off','Boonuste muutmine on selles pitseerias välja lülitatud. Sisse lülitab juhataja: Robinsoni OS → Seaded → pitseeria → Boonused.'));return;}
   const tabs=el('div','pp1843b-tabs');
-  for(const [k,t] of [['earn','+ Lisa lõigud'],['spend','Kasuta pitsasid']]){const b=el('button',mode===k?'on':'',t);b.type='button';b.onclick=()=>{if(mode===k)return;mode=k;pick=null;count=1;armed=null;autoPick();renderCustomer();};tabs.append(b);}
+  for(const [k,t] of [['earn','+ Lisa lõigud'],['spend','Kasuta pitsasid']]){const b=el('button',mode===k?'on':'',t);b.type='button';b.disabled=busy;b.onclick=()=>{if(mode===k)return;mode=k;pick=null;count=1;armed=null;autoPick();renderCustomer();};tabs.append(b);}
   s.append(tabs);
   const list=mode==='earn'?inv.closed:inv.open;
   if(mode==='spend'&&!cust.pizzas){s.append(el('p','pp1843b-help','Tasuta pitsa jaoks on vaja '+per+' lõiku.'));return;}
@@ -3527,7 +3575,7 @@ try{
   const ul=el('div','pp1843b-list');
   for(const i of list){
    const used=mode==='earn'?i.earned:i.spent;
-   const b=el('button','pp1843b-inv'+(pick===i.number?' sel':'')+(used?' used':''));b.type='button';b.disabled=used;
+   const b=el('button','pp1843b-inv'+(pick===i.number?' sel':'')+(used?' used':''));b.type='button';b.disabled=used||busy;
    const top=el('div');top.append(el('b',null,'#'+i.number),el('span',null,hhmm(mode==='earn'?i.closed:i.opened)),el('span',null,money(i.total)));
    if(mode==='earn')top.append(el('em',null,used?'juba lisatud':('+'+nf(i.slices)+' lõiku')));
    b.append(top,el('small',null,(i.rows||[]).map(r=>(r.qty?r.qty+'× ':'')+r.text).join(', ')));
@@ -3537,7 +3585,7 @@ try{
   const act=el('div','pp1843b-act');
   if(mode==='spend'){const max=Math.max(1,Math.min(cust.pizzas,20));count=Math.min(count,max);
    const minus=el('button',null,'−'),plus=el('button',null,'+'),n=el('b',null,count+' pitsa'+(count>1?'t':''));minus.type=plus.type='button';
-   minus.disabled=count<=1;plus.disabled=count>=max;minus.onclick=()=>{count--;armed=null;renderCustomer();};plus.onclick=()=>{count++;armed=null;renderCustomer();};act.append(minus,n,plus);}
+   minus.disabled=busy||count<=1;plus.disabled=busy||count>=max;minus.onclick=()=>{count--;armed=null;renderCustomer();};plus.onclick=()=>{count++;armed=null;renderCustomer();};act.append(minus,n,plus);}
   const key=sel?mode+'|'+sel.number+'|'+count:'';
   const label=!sel?(mode==='earn'?'Lisa lõigud':'Kasuta pitsasid'):(mode==='earn'?'Lisa '+nf(sel.slices)+' lõiku':'Kasuta '+count+' tasuta pitsa'+(count>1?'t':''));
   // instead of a browser window: the second tap on the same button confirms (5 s), it says exactly what will happen
@@ -3547,17 +3595,17 @@ try{
   go.onclick=async()=>{
    if(!sel)return;
    if(armed!==key){armed=key;clearTimeout(armT);armT=setTimeout(()=>{if(armed===key){armed=null;renderCustomer();}},5000);renderCustomer();return;}
-   armed=null;clearTimeout(armT);busy=true;renderCustomer();
-   const j=await post(mode==='earn'?{action:'earn',id:cust.id,invoice:sel.number}:{action:'spend',id:cust.id,invoice:sel.number,pizzas:count});
+   armed=null;clearTimeout(armT);busy=true;const who=cust;renderCustomer();
+   const j=await post(mode==='earn'?{action:'earn',id:who.id,invoice:sel.number}:{action:'spend',id:who.id,invoice:sel.number,pizzas:count});
    busy=false;pick=null;
-   if(j&&j.ok){const done=mode==='earn'?'✓ '+nf(sel.slices)+' lõiku lisatud kliendile '+(cust.name||'')+'.':'✓ '+count+' tasuta pitsa'+(count>1?'t':'')+' kasutatud.';
-    hold=true;await openCustomer(cust.id,true);msg(done+' Järgmine klient 3 sekundi pärast…');today();
+   if(j&&j.ok){const done=mode==='earn'?'✓ '+nf(sel.slices)+' lõiku lisatud kliendile '+(who.name||'')+'.':'✓ '+count+' tasuta pitsa'+(count>1?'t':'')+' kasutatud.';
+    hold=true;await openCustomer(who.id,true);if(!cust||cust.id!==who.id)return;msg(done+' Järgmine klient 3 sekundi pärast…');today();
     clearTimeout(nextT);nextT=setTimeout(()=>{nextCustomer();msg('');},3000);} // 18.99 #3
    else{msg(why(j),true);renderCustomer();}
   };
   act.append(go);s.append(act);
  }
- function nextCustomer(){hold=false;clearTimeout(nextT);clearTimeout(armT);cust=null;pick=null;armed=null;renderCustomer();setTimeout(autoCam,50);}
+ function nextCustomer(){seq++;hold=false;clearTimeout(nextT);clearTimeout(armT);cust=null;pick=null;armed=null;renderCustomer();setTimeout(autoCam,50);}
  state();
  if(page.classList.contains('active'))setTimeout(autoCam,600);
  window.PP1843Bonus=Object.freeze({open:openCustomer});
@@ -4283,7 +4331,7 @@ try{
 
  async function getJSON(q){const r=await fetch('api/handed-v1868.php?'+q,{credentials:'same-origin',cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function post(body){const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);}
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function loadDays(){try{const j=await getJSON('days=1');daysList={live:j.days?.live||[],demo:j.days?.demo||[]};}catch(_){}}
  async function loadDay(d,force){
   if(!force&&dayCache.has(d))return dayCache.get(d);
@@ -4306,8 +4354,9 @@ try{
     const [sc,id]=key.split(':');if(sc!==scope()||!id)continue;
     const h=rec&&rec.handed_at;
     if(h&&!archived.has(key)){const o=orders.get(id);if(!o)continue;const d=dayOf(Date.parse(h));if(!d)continue;
-     try{await post({key,handed_at:h,order:snapshot(o)});archived.add(key);n++;
+     try{const j=await post({key,handed_at:h,order:snapshot(o)});archived.add(key);n++;
       const cached=dayCache.get(d);if(cached&&!cached.some(r=>r.key===key))cached.unshift(rowFromOrder(key,o,h));
+      if(j.known)continue; // 21.0.40: it is in the count of that day already (after every reload the older days grew by the same orders)
       const list=daysList[sc]||(daysList[sc]=[]);let row=list.find(x=>x.date===d);if(!row){row={date:d,count:0,sum:0};list.push(row);list.sort((a,b)=>a.date<b.date?1:-1);}
       row.count++;row.sum=Math.round((row.sum+(Number(o.amount)||0))*100)/100;
      }catch(_){break;}}
@@ -4516,7 +4565,7 @@ try{
     const ready=Number(o.completed)>0?new Date(Number(o.completed)).toISOString():null;
     try{const r=await fetch('api/pickup.php',{method:'POST',credentials:'same-origin',cache:'no-store',
      headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-Token':csrf},
-     body:JSON.stringify({key:'live:'+o.id,action:'handed',expected_revision:0,ready_at:ready,source:o.siteHanded===true?'site':'old'})});if(r.status>=500)throw Error('server');}catch(_){tried.delete(String(o.id));break;} // 20.16: not saved → again next round (it waited until a reload)
+     body:JSON.stringify({key:'live:'+o.id,action:'handed',expected_revision:0,ready_at:ready,source:o.siteHanded===true?'site':'old'})});if(r.status>=500||r.status===401||r.status===403)throw Error('server');}catch(_){tried.delete(String(o.id));break;} // 20.16: not saved → again next round (it waited until a reload)
    }
   }finally{busy=false;}
   document.getElementById('pp154-pickup-refresh')?.click(); // pickup-v155 re-reads the records at once (its own refresh button, hidden)
@@ -4636,7 +4685,7 @@ try{
   }catch(_){}finally{autoBusy=false;paint();}
  }
  async function setAuto(on){
-  const r=await post('api/wait-time.php',{auto:on});
+  let r;try{r=await post('api/wait-time.php',{auto:on});}catch(_){r={ok:false,j:{}};}
   if(r.ok){st.auto=!!r.j.auto;upSince=0;downSince=0;say(st.auto?'Ooteaeg AUTO sees: valib ise järjekorra järgi':'Ooteaeg AUTO väljas');if(st.auto)setTimeout(autoTick,500);}
   else say('Ei salvestatud');
   paint();
@@ -4711,8 +4760,10 @@ try{
  function siteItem(p){if(!p||p.category==='Pitsad'||p.category==='Fit Lap')return null;const m=ids();return m?m.get(p.name)||null:null;}
  async function pushOtsas(p,info){
   const missing=!p.available;
-  const r=await post('api/site-control-v1884.php',{action:'otsas',type:info.type,id:info.id,missing});
+  // 21.0.38: without internet this threw and the kitchen was told nothing, although the site still sold the product
+  let r;try{r=await post('api/site-control-v1884.php',{action:'otsas',type:info.type,id:info.id,missing});}catch(_){r={ok:false,j:{error:'no_answer'}};}
   if(r.ok){info.missing=missing;say(p.name+': '+(missing?'Otsas':'Saadaval')+' · ka kodulehel');}
+  else if(r.j.error==='no_answer')say(p.name+': kodulehelt ei tulnud vastust. Vaata, kas seal muutus.');
   else say(p.name+': kodulehel EI muutunud. '+errText(r.j.error));
  }
  function wrapToggle(){
@@ -4775,7 +4826,9 @@ try{
  if(window.PP19100)return;
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const say=m=>{try{typeof toast==='function'?toast(m):0}catch(_){}};
- let stuck=new Map(),busy=false;
+ // 21.0.39: «lost» = nobody printed the ticket in 30 min (computer off). The line went away and the kitchen thought it was printed.
+ // Now it says «Tšekk printimata»; the tap sends a new ticket. Not on ready cards.
+ let stuck=new Map(),lost=new Set(),busy=false;
  async function api(body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
   try{
@@ -4783,16 +4836,18 @@ try{
    const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));return j;
   }finally{clearTimeout(t)}
  }
+ const isLost=card=>lost.has(card.dataset.orderId)&&!card.closest('#doneOrders,#pp1711-pickup');
  function paint(){
   for(const el of document.querySelectorAll('#ordersPage .pp19100-wait')){
-   const card=el.closest('.ordercard[data-order-id]');if(!card||!stuck.has(card.dataset.orderId))el.remove();
+   const card=el.closest('.ordercard[data-order-id]');const id=card?.dataset.orderId;if(!card||!stuck.has(id)&&!isLost(card)||(el.dataset.lost==='1')===stuck.has(id))el.remove();
   }
-  if(!stuck.size)return;
+  if(!stuck.size&&!lost.size)return;
   for(const card of document.querySelectorAll('#ordersPage .ordercard[data-order-id]')){
-   if(!stuck.has(card.dataset.orderId)||card.querySelector('.pp19100-wait'))continue;
+   const waits=stuck.has(card.dataset.orderId);if(!waits&&!isLost(card)||card.querySelector('.pp19100-wait'))continue;
    const foot=card.querySelector('.cardfoot');if(!foot)continue;
    const row=document.createElement('div');row.className='pp19100-wait';row.setAttribute('role','status');
-   row.innerHTML='<span>Tšekk ootab</span><button type="button" class="pp19100-again">Prindi uuesti</button>';
+   if(!waits)row.dataset.lost='1';
+   row.innerHTML='<span>'+(waits?'Tšekk ootab':'Tšekk printimata')+'</span><button type="button" class="pp19100-again">Prindi uuesti</button>';
    foot.before(row);
   }
  }
@@ -4801,7 +4856,7 @@ try{
   try{
    const j=await api(null);const m=new Map();
    for(const s of Array.isArray(j.stuck)?j.stuck:[]){if(!s||!s.order||!s.job)continue;if(!m.has(s.order))m.set(s.order,[]);m.get(s.order).push(s.job);}
-   stuck=m;paint();
+   stuck=m;lost=new Set((Array.isArray(j.lost)?j.lost:[]).map(s=>s&&s.order).filter(o=>o&&!m.has(o)));paint();
   }catch(_){/* offline or logged out: keep what we know, LIVE and the printer bar tell the rest */}
   busy=false;
  }
@@ -4809,7 +4864,11 @@ try{
  window.addEventListener('click',async e=>{
   const b=e.target instanceof Element&&e.target.closest('#ordersPage .pp19100-again');if(!b)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  const id=b.closest('.ordercard[data-order-id]')?.dataset.orderId;const jobs=id&&stuck.get(id);if(!jobs)return;
+  const id=b.closest('.ordercard[data-order-id]')?.dataset.orderId;const jobs=id&&stuck.get(id);
+  if(!jobs){
+   const d=id&&lost.has(id)&&window.PP1917?.details?.(id);if(!d||!window.PP1822){say('Tellimuse andmed pole saadaval.');return;}
+   b.disabled=true;await window.PP1822.send(d,'manual');b.disabled=false;load();return;
+  }
   b.disabled=true;
   try{
    const j=await api({action:'again',jobs:jobs.slice(0,10)});
@@ -4822,7 +4881,7 @@ try{
  setInterval(()=>{try{paint()}catch(_){}},3000); // a card re-render drops the line; put it back
  setInterval(load,15000);setTimeout(load,4000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
- window.PP19100={load,paint,stuck:()=>stuck};
+ window.PP19100={load,paint,stuck:()=>stuck,lost:()=>lost};
 })();
 }catch(e){setTimeout(function(){throw e;});}
 /* == bonus-head-v19240.js == */

@@ -63,6 +63,8 @@ function init(){
 
  let revision=0;
  let controller=null;
+ let good=null; // 21.0.37: {period, day, at} of the numbers on the screen
+ const dayKey=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'});
 
  // v19.5 (owner 15.12): the value sits on top of each bar (hours), the busiest bar is darker, empty bars are a thin line.
  function bars(values,labels,opts){
@@ -233,11 +235,18 @@ function init(){
 
    ranking(r.top);
    closedBox(r.closed,period==='today' || period==='yesterday');
+   good={period,day:dayKey(),at:Date.now()};
    $('sp-state').textContent=
     'Serveri andmed · '+number(r.orders)+' tellimust valitud perioodil';
 
   }catch(e){
    if(seq!==revision || e.name==='AbortError')return;
+   // 21.0.37: the page reads itself again every minute; one lost answer wiped all numbers. The same period of the same day stays, with its time.
+   if(good&&good.period===period&&good.day===dayKey()){
+    $('sp-state').textContent='Ühendust pole. Numbrid on kella '+hm(good.at)+' seisuga.';
+    return;
+   }
+   good=null;
    for(const id of ['sp-orders','sp-pizzas','sp-revenue','sp-average']){
     $(id).textContent='—';
    }
@@ -245,7 +254,7 @@ function init(){
    $('sp-rank').replaceChildren();
    closedBox(null);
    $('sp-state').textContent=
-    'Serveri statistika pole saadaval ('+e.message+'). Alumine kohalik ülevaade jääb alles.';
+    'Statistikat ei saanud laadida. Kontrolli internetti, leht proovib ise uuesti.';
   }
  }
 

@@ -663,7 +663,7 @@ list.addEventListener('click',async e=>{const b=e.target.closest('.pp154-handove
   // 20.16: the answer was lost — look first what the server has; it may be saved already
   writes++;await sync();const now=records[k];
   if(err.lost&&connected&&now&&Number(now.revision)===rev+1&&!!now.handed_at===(action==='handed')){if(action==='handed'&&k.startsWith('live:'))window.dispatchEvent(new CustomEvent('pp201600:recovered',{detail:{id:k.slice(5),status:'handed'}}));}
-  else alert('Üleandmist ei salvestatud: '+err.message);}finally{pending.delete(k);render()}
+  else{const t='Üleandmist ei salvestatud: '+(window.PP2140?.why(err.message)||err.message);window.PP2140?window.PP2140.tell(t):alert(t);}}finally{pending.delete(k);render()}
 });
 $('pp154-pickup-refresh').addEventListener('click',sync);
 $('pp154-pickup-toggle').addEventListener('click',()=>{showHanded=!showHanded;render()});
@@ -2005,7 +2005,7 @@ try{(function(){
  window.pp1711OfferUndo=offerUndo;
  $('pp1711-undo-btn').addEventListener('click',async()=>{
   if(!undo)return;const run=undo.run;$('pp1711-undo-btn').disabled=true;clearInterval(tick);
-  try{await run();toast2('↶ Tagasi võetud');}catch(err){toast2('⚠ Tagasivõtmine ebaõnnestus: '+(err&&err.message||err));}
+  try{await run();toast2('↶ Tagasi võetud');}catch(err){const w=String(err&&err.message||err);toast2('⚠ Tagasivõtmine ebaõnnestus: '+(window.PP2140?.why(w)||w));}
   hideUndo();
  });
  function toast2(m){try{if(typeof window.toast==='function')return window.toast(m);}catch(_){}
@@ -2026,12 +2026,15 @@ try{(function(){
    const raw=(window.pp153RawLiveOrders||[]).find(o=>o&&o.id===id);if(!raw)throw new Error('tellimust ei leitud');
    await window.PPKitchenStatus?.pull?.(false);
    reverting=true;
+   const rev=window.PPKitchenStatus?.revision?.(id)||0,stop=new AbortController(),limit=setTimeout(()=>stop.abort(),12000);
    try{
-    const r=await fetch('api/kitchen-status.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},
-     body:JSON.stringify({id,status:back,official_status:raw.status,expected_revision:window.PPKitchenStatus?.revision?.(id)||0})});
+    // 21.0.40: a lost answer is not a failure yet: look what the server has
+    let r;try{r=await fetch('api/kitchen-status.php',{method:'POST',signal:stop.signal,credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},
+     body:JSON.stringify({id,status:back,official_status:raw.status,expected_revision:rev})});}
+    catch(_){await window.PPKitchenStatus?.pull?.(false);const now=window.PPKitchenStatus?.get?.(id);if(now&&now.status===back&&Number(now.revision)===rev+1)return;throw new Error('internet puudub');}
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(r.status===409?'teine töötaja muutis tellimust':(j.error||'HTTP '+r.status));
-   }finally{reverting=false;await window.PPKitchenStatus?.pull?.(true);window.pp153UpdateKitchenUI?.();}
+   }finally{clearTimeout(limit);reverting=false;await window.PPKitchenStatus?.pull?.(true);window.pp153UpdateKitchenUI?.();}
   });
  });
  // Üle antud (any button that hands over: card, home section, Väljastus window): offer undo once the server confirms.

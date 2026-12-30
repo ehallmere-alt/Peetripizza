@@ -53,7 +53,9 @@ check('(4 switches) Päev · Vaade · Ühik · Võrdle',all('aria-label="%s"'%k 
 check('defaults lit: Täna, Kokku, Tellimused, Eelmine <weekday>',re.search(r'kd=t[^"]*#graafik" aria-current="true">Täna<',p) and re.search(r'aria-current="true">Kokku<',p) and re.search(r'aria-current="true">Tellimused<',p) and re.search(r'aria-current="true">Eelmine [EKTNRLP]<',p),p[:1200])
 check('links keep the pizzeria and the other switches','href="?v=koht&amp;id=47&amp;kv=t&amp;ku=n&amp;kd=t&amp;kc=n#graafik"' in p)
 check('one wide chart + one phone chart','class="race cum96 ch800 w800"' in p and 'class="race cum96 ch800 n800"' in p)
-check('(5) even axis steps (0 2 4 6 8 or 0 5 10)',re.findall(r'class="tick" x="\d+" y="[\d.]+" text-anchor="end">(\d+)<',p)[:5] in (['0','2','4','6','8'],['0','5','10'],['0','1','2','3','4']),re.findall(r'text-anchor="end">(\d+)<',p))
+# 21.0.40: the height of the axis follows the hour of the day (after 18:00 it is 0 5 10 15), so check the steps, not one list
+ax=[int(x) for x in re.findall(r'class="tick" x="\d+" y="[\d.]+" text-anchor="end">(\d+)<',p)];ax=ax[:ax.index(0,1)] if 0 in ax[1:] else ax
+check('(5) even axis steps (0 2 4 6 8 or 0 5 10)',3<=len(ax)<=6 and ax[0]==0 and ax[1] in (1,2,5) and ax==[ax[1]*k for k in range(len(ax))],ax)
 # v19.84: before ~11:00 Tallinn today has no line yet (the chart starts at 10), so no area: that is right, not a failure
 hr=int(subprocess.run(['php','-r','echo (new DateTimeImmutable("now",new DateTimeZone("Europe/Tallinn")))->format("G");'],capture_output=True,text=True).stdout)
 check('(5) area without the wall (own class, CSS stroke none)',('class="area a800"' in p or hr<11) and '.area.a800{stroke:none' in open(WEB+'/assets/os-chart-v19800.css',encoding='utf-8').read())

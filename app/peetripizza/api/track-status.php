@@ -29,11 +29,12 @@ try {
     $own=is_array($local['records'][$id]??null)?$local['records'][$id]:[];
     $hand=is_array($pickup['live:'.$id]??null)?$pickup['live:'.$id]:[];
     $ranks=['new'=>0,'active'=>1,'done'=>2];
-    $origin=$official['status']??'new';if(!isset($ranks[$origin]))$origin='new';
+    $origin=$origin0=$official['status']??'new';if(!isset($ranks[$origin]))$origin='new';
     $state=$origin;$source='official_read';
     $internal=$own['status']??'';
     if(isset($ranks[$internal])&&$ranks[$internal]>$ranks[$state]){$state=$internal;$source='internal_kitchen';}
     if(!empty($hand['handed_at'])){$state='handed';$source='internal_pickup';}
+    if($origin0==='cancelled'&&$state!=='handed'&&!empty($rec['sms'])){$state='cancelled';$source='official_read';} // v21.0.39
     $changed=max((int)($official['seen']??0),strtotime((string)($own['changed_at']??''))?:0,strtotime((string)($hand['changed_at']??''))?:0);
     $fresh=(int)($official['seen']??0)>=time()-45;
     trackReply(200,['ok'=>true,'status'=>$state,'source'=>$source,'upstream_write_enabled'=>false,

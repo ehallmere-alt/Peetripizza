@@ -66,7 +66,8 @@ try {
  }
  // First occurrence wins; never merge conflicting rows for the same vendor identifier.
  // Dedup occurs before arrival notifications, internal status overlays and tracking snapshots.
- try { pp155_capture_live($id,$safe); } catch (Throwable $e) { /* Staff LIVE GET still works if tracking storage fails; share-link creation fails closed. */ }
+ // v21.0.39: cancelled ones too: the customer's page (t.php) kept saying «Valmistame sinu tellimust» for a refused order.
+ try { pp155_capture_live($id,array_merge(array_filter($pp1881_all,static fn($o)=>($o['status']??'')==='cancelled'&&!isset($seen[(string)($o['id']??'')])),$safe)); } catch (Throwable $e) { /* Staff LIVE GET still works if tracking storage fails; share-link creation fails closed. */ }
  // v18.61: keep customer stars (numbers only) for Omaniku keskus. Never breaks LIVE.
  try { require_once dirname(__DIR__).'/auth/owner-v1861.php'; pp1861_ratings_capture((int)$id,$safe); } catch (Throwable $e) { /* owner stats only */ }
  // v18.81: cancelled orders + payment type per order for Robinsoni OS. Never breaks LIVE.

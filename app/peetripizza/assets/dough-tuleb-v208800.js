@@ -7,6 +7,7 @@
  const WD=['pühapäeval','esmaspäeval','teisipäeval','kolmapäeval','neljapäeval','reedel','laupäeval'];
  const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;};
  const day=s=>{const [y,m,d]=String(s).split('-').map(Number);return WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+d+'.'+m;};
+ const DAY=s=>{const [y,m,d]=String(s).split('-').map(Number);return ['Pühapäev','Esmaspäev','Teisipäev','Kolmapäev','Neljapäev','Reede','Laupäev'][new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+d+'.'+m;};
  const box=el('section');box.id='pp2088';box.hidden=true;box.setAttribute('aria-label','Tulev tainas');
  const at=document.getElementById('cutoff');if(at)at.before(box);else document.querySelector('main')?.prepend(box);
  let shown='';
@@ -20,8 +21,12 @@
  }
  function paint(d){
   const c=d.coming;if(!c)return;
-  const key=JSON.stringify([c,d.order_day]);if(key===shown)return;shown=key;
+  const key=JSON.stringify([c,d.order_day,d.holiday||null]);if(key===shown)return;shown=key;
   box.replaceChildren(...(c.list||[]).map(card));
+  // 21.0.37: an order day on a public holiday (first: Fri 1.1). We do not know where it moves, so only «ask».
+  const h=d.holiday;
+  if(h){const a=el('article','cm88 ask88 ph137');
+   a.append(el('h2','',(h.today?'Täna':DAY(h.day))+' on '+h.name),el('p','',h.today?'Küsi üle, kas täna saab tainast tellida.':'See on taigna tellimispäev. Küsi üle, kas siis saab tellida.'+(h.order_today?' Kui ei saa, arvesta sellega tänases tellimuses.':'')));box.prepend(a);}
   if(c.state==='unknown'){const a=el('article','cm88'+(c.usual?' ask88':''));a.append(el('h2','','Eilset taignatellimust pole näha'),el('p','','Vaata kodulehe paneelist, kas ja kui palju tainast täna tuleb. '+(c.read?'Kodulehte loeti eile viimati kell '+c.read+'.':'Kodulehte eile ei loetud.')));box.append(a);}
   box.hidden=!box.childElementCount;
   // the old line «Kodulehel tellitud täna» says the same (or «veel mitte midagi» on a day without ordering)

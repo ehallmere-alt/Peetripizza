@@ -9,15 +9,18 @@ const euro = cents => Number.isFinite(Number(cents))
 let active = 'today';
 let requestId = 0;
 
-async function load() {
+let good = null; // 21.0.37: {period, day, at} of the numbers on the screen
+const clock = ms => new Date(ms).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Tallinn'});
+const dayKey = () => new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'});
+const short = ymd => String(ymd).split('-').slice(1).reverse().map(Number).join('.');
+
+async function load(quiet) {
   const id = ++requestId;
-  $('message').textContent = 'Andmeid laaditakse…';
+  const period = active;
+  if (!quiet) $('message').textContent = 'Andmeid laaditakse…';
 
   try {
-    const periods = active === 'today'
-      ? ['today','yesterday'] : [active];
-
-    const results = await Promise.all(periods.map(async period => {
+    const results = await Promise.all([period].map(async period => {
       const res = await fetch('api/kitchen-analytics.php?period=' +
         encodeURIComponent(period), {
           credentials:'same-origin',
@@ -47,11 +50,13 @@ async function load() {
     $('coverage').textContent = amountOrders + ' / ' + orders +
       ' tellimuse summa salvestatud';
 
-    if (active === 'today' && results[1]) {
-      const prev = Number(results[1].report.orders) || 0;
-      const diff = orders - prev;
-      $('comparison').textContent =
-        (diff > 0 ? '+' : '') + diff + ' võrreldes eilsega';
+    // 21.0.37: today up to now against yesterday up to the same minute, not against the whole yesterday
+    const prev = results[0].yesterday_sofar;
+    if (period === 'today') {
+      const diff = orders - Number(prev);
+      $('comparison').textContent = prev === null || prev === undefined ? 'Täna seni'
+        : diff === 0 ? 'Sama palju kui eile sel ajal'
+        : Math.abs(diff) + (diff > 0 ? ' rohkem' : ' vähem') + ' kui eile sel ajal';
     } else {
       $('comparison').textContent = 'Valitud periood';
     }
@@ -84,13 +89,22 @@ async function load() {
       : 'Andmed puuduvad';
 
     $('message').textContent =
-      results[0].from + ' — ' + results[0].to +
-      ' · Andmed serverist';
+      (results[0].from === results[0].to ? short(results[0].from)
+        : short(results[0].from) + '–' + short(results[0].to)) +
+      ' · Uuendatud kell ' + clock(Date.now());
+    good = {period, day: dayKey(), at: Date.now()};
 
   } catch(e) {
     if (id === requestId) {
-      $('message').textContent = '⚠ Andmete laadimine ebaõnnestus: ' +
-        e.message;
+      if (good && good.period === period && good.day === dayKey()) {
+        $('message').textContent = 'Ühendust pole. Numbrid on kella ' + clock(good.at) + ' seisuga.';
+        return;
+      }
+      // 21.0.37: the numbers of the period chosen before stayed under the new name
+      good = null;
+      for (const k of ['orders','revenue','average','pizzas','comparison','coverage','peak']) $(k).textContent = '—';
+      $('chart').replaceChildren();
+      $('message').textContent = 'Andmeid ei saanud laadida. Kontrolli internetti, leht proovib ise uuesti.';
     }
   }
 }
@@ -106,4 +120,9 @@ document.querySelectorAll('[data-period]').forEach(button => {
 });
 
 load();
+// 21.0.37: the page was read only once and stood still all day
+let last = Date.now();
+const again = () => { if (!document.hidden && Date.now() - last > 60000) { last = Date.now(); load(true); } };
+setInterval(again, 5000);
+document.addEventListener('visibilitychange', again);
 })();

@@ -92,7 +92,14 @@ try{
 $report=['orders'=>$T['n'],'amount_cents'=>$T['m'],'amount_orders'=>$T['mn'],'avg_check_cents'=>$T['mn']?(int)round($T['m']/$T['mn']):null,
  'pizzas'=>$T['p'],'prep_avg'=>$T['pn']?round($T['ps']/$T['pn'],1):null,'total_avg'=>$T['tn']?round($T['ts']/$T['tn'],1):null,
  'late'=>$T['late'],'with_deadline'=>$T['dl'],'service'=>$T['s'],'hours'=>$Th,'top'=>(object)array_slice($Tz,0,10,true),'items'=>(object)array_slice($Tz,0,40,true),'days'=>(object)$Td,'first_day'=>$dayTotals?array_key_first($dayTotals):null,'closed'=>$closed];
-pp1714a_reply(200,['ok'=>true,'period'=>$period,'report'=>$report,'from'=>$from->format('Y-m-d'),'to'=>$to->modify('-1 day')->format('Y-m-d'),
+// v21.0.37: «today against yesterday» only up to the same minute; null when yesterday is not known order by order.
+$sofar=null;
+if($period==='today'){
+ $yNow=(new DateTimeImmutable('now',$tz))->modify('-1 day');$yDay=$yNow->format('Y-m-d');$yA=$yNow->setTime(0,0)->getTimestamp()*1000;$yB=$yNow->getTimestamp()*1000;$all=0;$sofar=0;
+ foreach($orders as $r){$c=(int)($r['c']??$r['a']??0);if($c<$yA||$c>=$fromMs)continue;$all++;if($c<=$yB)$sofar++;}
+ if($all<1||$all<(int)($dayTotals[$yDay]['n']??0))$sofar=null;
+}
+pp1714a_reply(200,['ok'=>true,'period'=>$period,'report'=>$report,'yesterday_sofar'=>$sofar,'from'=>$from->format('Y-m-d'),'to'=>$to->modify('-1 day')->format('Y-m-d'),
  'orders'=>$count,'prep_avg'=>$avg($prep),'prep_median'=>$median($prep),'prep_count'=>count($prep),
  'total_avg'=>$avg($total),'total_count'=>count($total),
  'late'=>count($late),'with_deadline'=>$withDeadline,'late_list'=>array_slice($late,0,10),

@@ -41,5 +41,5 @@
  function watch(){for(const id of ['newOrders','activeOrders','doneOrders']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{try{add()}catch(_){}}).observe(el,{childList:true});}}
  setInterval(()=>{try{add()}catch(_){}},3000); // safety net if another layer rebuilds a card header
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{watch();add()},{once:true});else{watch();add();}
- window.PP1917={add};
+ window.PP1917={add,details};
 })();

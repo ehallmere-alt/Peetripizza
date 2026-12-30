@@ -30,3 +30,5 @@ html.pp-k7:not(.pp-k3-on) body #ordersPage#ordersPage#ordersPage#ordersPage#orde
 html.pp-k7:not(.pp-k3-on) body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .columns .ordercard .pp1728-due>b{font-size:28px!important;line-height:1.1!important}
 html.pp-k7:not(.pp-k3-on) body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage #pp1711-pickup#pp1711-pickup .pp112-customer.pp112-customer{font-size:28px!important;line-height:1.1!important}
 }
+/* 21.0.37: Seaded → Ekraani suurus was 9 px wider than a 320 px screen */
+@media (max-width:360px){html body #settingsPage #pp1738-row input[type=range]{width:60px!important;min-width:0!important}html body #settingsPage #pp1738-row .pp1738-ctl{gap:6px!important}html body #settingsPage #pp1738-row .pp1738-ctl #pp1738-val{min-width:0!important;padding:0 8px!important}}

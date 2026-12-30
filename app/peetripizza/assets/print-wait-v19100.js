@@ -9,7 +9,9 @@
  if(window.PP19100)return;
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const say=m=>{try{typeof toast==='function'?toast(m):0}catch(_){}};
- let stuck=new Map(),busy=false;
+ // 21.0.39: «lost» = nobody printed the ticket in 30 min (computer off). The line went away and the kitchen thought it was printed.
+ // Now it says «Tšekk printimata»; the tap sends a new ticket. Not on ready cards.
+ let stuck=new Map(),lost=new Set(),busy=false;
  async function api(body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
   try{
@@ -17,16 +19,18 @@
    const j=await r.json().catch(()=>({ok:false}));if(!r.ok||!j.ok)throw Error(j.error||('HTTP '+r.status));return j;
   }finally{clearTimeout(t)}
  }
+ const isLost=card=>lost.has(card.dataset.orderId)&&!card.closest('#doneOrders,#pp1711-pickup');
  function paint(){
   for(const el of document.querySelectorAll('#ordersPage .pp19100-wait')){
-   const card=el.closest('.ordercard[data-order-id]');if(!card||!stuck.has(card.dataset.orderId))el.remove();
+   const card=el.closest('.ordercard[data-order-id]');const id=card?.dataset.orderId;if(!card||!stuck.has(id)&&!isLost(card)||(el.dataset.lost==='1')===stuck.has(id))el.remove();
   }
-  if(!stuck.size)return;
+  if(!stuck.size&&!lost.size)return;
   for(const card of document.querySelectorAll('#ordersPage .ordercard[data-order-id]')){
-   if(!stuck.has(card.dataset.orderId)||card.querySelector('.pp19100-wait'))continue;
+   const waits=stuck.has(card.dataset.orderId);if(!waits&&!isLost(card)||card.querySelector('.pp19100-wait'))continue;
    const foot=card.querySelector('.cardfoot');if(!foot)continue;
    const row=document.createElement('div');row.className='pp19100-wait';row.setAttribute('role','status');
-   row.innerHTML='<span>Tšekk ootab</span><button type="button" class="pp19100-again">Prindi uuesti</button>';
+   if(!waits)row.dataset.lost='1';
+   row.innerHTML='<span>'+(waits?'Tšekk ootab':'Tšekk printimata')+'</span><button type="button" class="pp19100-again">Prindi uuesti</button>';
    foot.before(row);
   }
  }
@@ -35,7 +39,7 @@
   try{
    const j=await api(null);const m=new Map();
    for(const s of Array.isArray(j.stuck)?j.stuck:[]){if(!s||!s.order||!s.job)continue;if(!m.has(s.order))m.set(s.order,[]);m.get(s.order).push(s.job);}
-   stuck=m;paint();
+   stuck=m;lost=new Set((Array.isArray(j.lost)?j.lost:[]).map(s=>s&&s.order).filter(o=>o&&!m.has(o)));paint();
   }catch(_){/* offline or logged out: keep what we know, LIVE and the printer bar tell the rest */}
   busy=false;
  }
@@ -43,7 +47,11 @@
  window.addEventListener('click',async e=>{
   const b=e.target instanceof Element&&e.target.closest('#ordersPage .pp19100-again');if(!b)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  const id=b.closest('.ordercard[data-order-id]')?.dataset.orderId;const jobs=id&&stuck.get(id);if(!jobs)return;
+  const id=b.closest('.ordercard[data-order-id]')?.dataset.orderId;const jobs=id&&stuck.get(id);
+  if(!jobs){
+   const d=id&&lost.has(id)&&window.PP1917?.details?.(id);if(!d||!window.PP1822){say('Tellimuse andmed pole saadaval.');return;}
+   b.disabled=true;await window.PP1822.send(d,'manual');b.disabled=false;load();return;
+  }
   b.disabled=true;
   try{
    const j=await api({action:'again',jobs:jobs.slice(0,10)});
@@ -56,5 +64,5 @@
  setInterval(()=>{try{paint()}catch(_){}},3000); // a card re-render drops the line; put it back
  setInterval(load,15000);setTimeout(load,4000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
- window.PP19100={load,paint,stuck:()=>stuck};
+ window.PP19100={load,paint,stuck:()=>stuck,lost:()=>lost};
 })();

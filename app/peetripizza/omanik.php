@@ -119,8 +119,8 @@ if($post&&($_POST['action']??'')==='owner-login'){
     elseif(!pp_limit_attempts()){http_response_code(429);$msg='Liiga palju katseid. Proovi 15 minuti pärast.';$bad=true;}
     // v19.71 (2): at most 20 wrong passwords per hour on this page from the whole internet (not only per IP)
     elseif(pp19710_account_blocked('os')){http_response_code(429);$msg='Parooli on proovitud liiga palju kordi. Proovi tunni aja pärast.';$bad=true;pp19710_login_log('?',false);}
-    elseif(pp1847_owner_login((string)($_POST['password']??''),!empty($_POST['remember']))){pp1894_manager_logout();pp19710_account_ok('os');pp19710_login_log('omanik',true);header('Location: '.pp212400_go($_POST),true,303);exit;}
-    elseif(pp1894_manager_login((string)($_POST['password']??''))){pp19710_account_ok('os');pp19710_login_log('juhataja',true,(string)(pp1894_managers()[(string)($_SESSION['pp1894_mgr']??'')]['name']??''));header('Location: '.pp212400_go($_POST),true,303);exit;} // v18.94 (6): Juhataja
+    elseif(pp1847_owner_login((string)($_POST['password']??''),!empty($_POST['remember']))){pp1894_manager_logout();pp19710_account_ok('os');pp_limit_giveback();pp19710_login_log('omanik',true);header('Location: '.pp212400_go($_POST),true,303);exit;}
+    elseif(pp1894_manager_login((string)($_POST['password']??''))){pp19710_account_ok('os');pp_limit_giveback();pp19710_login_log('juhataja',true,(string)(pp1894_managers()[(string)($_SESSION['pp1894_mgr']??'')]['name']??''));header('Location: '.pp212400_go($_POST),true,303);exit;} // v18.94 (6): Juhataja
     else{$msg='Vale parool.';$bad=true;pp19710_account_fail('os');pp19710_login_log('?',false);}
 }
 // v18.94 (6): $boss = the owner (everything), $mgr = a Juhataja (sees own pizzerias, changes nothing). $owner = may look.

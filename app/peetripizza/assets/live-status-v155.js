@@ -91,7 +91,7 @@ document.addEventListener('click',async e=>{
    if(tries&&records[id]?.status===next&&Number(records[id].revision)===expected+1){writes++;unsure.set(id,{next,expected,prep,from,at:Date.now()});settle();return;} // the first try was saved after all
    window.pp153UpdateKitchenUI?.();throw new Error('Teine töötaja muutis tellimust. Andmed värskendatud')}throw new Error(data.error||'HTTP '+response.status);}
   writes++;unsure.delete(id);records=data.records;status('● Salvestatud köögi serverisse · kliendile EI SAADETA');window.pp153UpdateKitchenUI?.();window.dispatchEvent(new CustomEvent('pp155:status-saved',{detail:{id,status:next}}));
- }catch(error){await pull(false);status('⚠ Muudatuse vastus puudub või ebaõnnestus: '+error.message+'. Serveri olek kontrollitud; vajadusel vaata uuesti.',true);tell(unsure.has(id)?'Ühendus katkes. Vaata 10 sekundi pärast, kas tellimus liikus edasi.':'EI SALVESTUNUD: '+error.message+'. Proovi uuesti.');report('fail:'+String(error.message||'').slice(0,40));button.disabled=false;}
+ }catch(error){await pull(false);status('⚠ Muudatuse vastus puudub või ebaõnnestus: '+error.message+'. Serveri olek kontrollitud; vajadusel vaata uuesti.',true);tell(unsure.has(id)?'Ühendus katkes. Vaata 10 sekundi pärast, kas tellimus liikus edasi.':'EI SALVESTUNUD: '+(window.PP2140?.why(error.message)||error.message)+'. Proovi uuesti.');report('fail:'+String(error.message||'').slice(0,40));button.disabled=false;}
  finally{outstanding.delete(id);delete button.dataset.pp155Saving;window.pp153UpdateKitchenUI?.();}
 },true);
 window.addEventListener('pp150:live-stopped',()=>{hud.hidden=true});
