@@ -102,6 +102,9 @@ check('the book is one file',c==200 and 'attachment' in hd.get('Content-Disposit
 check('Andmed names the data','Küsimus partneritele' in get('pitseeriad'))
 subprocess.run(['php','-r','file_put_contents($argv[1],json_encode(["list"=>[str_repeat("d",12)=>["name"=>"J","hash"=>password_hash("juhataja-99",PASSWORD_DEFAULT),"ids"=>[47],"at"=>0]]]));',PD+'/os-managers-v1894.json'],check=True)
 mj={};c,h,_=req(mj,'os/');req(mj,'os/',{'csrf':csrf(h),'action':'owner-login','password':'juhataja-99'});mj['t']=csrf(get('frantsiis',mj))
-check('Juhataja: nothing of it',all('fa69' not in get('votjad&osa='+k,mj) for k in['kysimus','kirjad','pakk']) and 'Sisukord' not in get('votjad&osa=pakk&fail=raamat&b=peetri',mj) and post(mj,'fa69',what='ask',t='X')=='./' and not J(F)['q'])
+# the class and the form, not a bare «fa69»: four hex signs can turn up by chance in the random csrf of the page
+jp=[k for k in['kysimus','kirjad','pakk'] if re.search(r'k95 fa69|value="fa69"',get('votjad&osa='+k,mj))]
+jb='Sisukord' in get('votjad&osa=pakk&fail=raamat&b=peetri',mj);jl=post(mj,'fa69',what='ask',t='X')
+check('Juhataja: nothing of it',not jp and not jb and jl=='./' and not J(F)['q'],(jp,jb,jl))
 check('nobody without a login','Sisukord' not in req({},'os/?v=votjad&osa=pakk&fail=raamat&b=peetri')[1])
 print(f'{sum(res)}/{len(res)}');raise SystemExit(0 if all(res) else 1)

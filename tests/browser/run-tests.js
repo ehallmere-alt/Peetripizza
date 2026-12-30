@@ -658,7 +658,7 @@ await test('Statistika LIVE: Kuu shows the server month (money, days chart, top)
 await test('v21.0.37: Statistika keeps its numbers when the internet is gone; another period does not borrow them',async()=>{
  const p=await page(browser);let off=false;
  await p.route('**/api/kitchen-analytics.php*',async r=>{if(off)return r.abort();if(r.request().method()!=='GET')return r.continue();
-  const x=await r.fetch(),j=await x.json();j.report.orders=7;return r.fulfill({json:j});});
+  try{const x=await r.fetch(),j=await x.json();j.report.orders=7;await r.fulfill({json:j});}catch(e){if(!p.isClosed()&&!/closed|disposed/i.test(String(e)))throw e;}}); // a late request may outlive the page
  await p.goto(url);await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('.navitem[data-page=statistics]').click());
  const get=()=>p.evaluate(()=>[document.getElementById('sp-orders').textContent,document.getElementById('sp-state').textContent]);
  await p.waitForFunction(()=>document.getElementById('sp-orders')?.textContent==='7',null,{timeout:8000});
