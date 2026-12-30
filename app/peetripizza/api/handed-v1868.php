@@ -29,7 +29,13 @@ $file=$dir.'/handed-'.$id.'.json';
 $lock=@fopen($dir.'/handed-'.$id.'.lock','c');
 if(!$lock||!flock($lock,$method==='POST'?LOCK_EX:LOCK_SH))pp1868_reply(503,['ok'=>false,'error'=>'lock_unavailable']);
 $records=[];
-if(is_file($file)){$raw=(string)@file_get_contents($file);$decoded=json_decode($raw,true);if(is_array($decoded))$records=$decoded;}
+if(is_file($file)){
+ $raw=@file_get_contents($file);$decoded=is_string($raw)?json_decode($raw,true):null;
+ if(is_array($decoded))$records=$decoded;
+ // v21.0.40: a file that can not be read right now is not an empty month; a damaged one is put aside, not written over
+ elseif($raw===false)pp1868_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
+ elseif($method==='POST'&&trim($raw)!==''&&!@rename($file,$file.'.vigane-'.date('Ymd-His')))pp1868_reply(503,['ok'=>false,'error'=>'storage_corrupt']);
+}
 $tz=new DateTimeZone('Europe/Tallinn');
 $dayOf=static function(string $iso)use($tz):string{try{return (new DateTimeImmutable($iso))->setTimezone($tz)->format('Y-m-d');}catch(Throwable $e){return '';}};
 $keep=(new DateTimeImmutable('now',$tz))->modify('-31 days')->format('Y-m-d');
@@ -58,6 +64,7 @@ $payload=json_decode((string)file_get_contents('php://input'),true);
 if(!is_array($payload))pp1868_reply(422,['ok'=>false,'error'=>'invalid_json']);
 $key=$payload['key']??null;
 if(!is_string($key)||!preg_match('/^(?:live:live-[a-f0-9]{24}|demo:demo-[a-zA-Z0-9-]{1,80})$/D',$key))pp1868_reply(422,['ok'=>false,'error'=>'invalid_key']);
+$known=isset($records[$key]);$before=$records[$key]??null;
 if(($payload['remove']??false)===true){unset($records[$key]);}
 else{
  $o=$payload['order']??null;if(!is_array($o))pp1868_reply(422,['ok'=>false,'error'=>'invalid_order']);
@@ -82,6 +89,7 @@ else{
   'note'=>trim((string)preg_replace('/\+?\d[\d \-]{5,}\d/u','…',$str($o['note']??'',1000))),
  ];
 }
+if($known&&($records[$key]??null)==$before)pp1868_reply(200,['ok'=>true,'known'=>true,'scope'=>'local_server_only']); // v21.0.40: nothing new, no write
 // keep 31 days, at most 9000 orders
 foreach($records as $k=>$r){if(!is_array($r)||$dayOf((string)($r['handed_at']??''))<$keep)unset($records[$k]);}
 if(count($records)>9000){uasort($records,static fn($a,$b)=>strcmp((string)$a['handed_at'],(string)$b['handed_at']));$records=array_slice($records,-9000,null,true);}
@@ -90,4 +98,4 @@ if($json===false)pp1868_reply(503,['ok'=>false,'error'=>'encode_failed']);
 $tmp=$file.'.'.bin2hex(random_bytes(8)).'.tmp';
 if(file_put_contents($tmp,$json,LOCK_EX)===false||!rename($tmp,$file)){@unlink($tmp);pp1868_reply(503,['ok'=>false,'error'=>'write_failed']);}
 @chmod($file,0600);
-pp1868_reply(200,['ok'=>true,'scope'=>'local_server_only']);
+pp1868_reply(200,['ok'=>true,'known'=>$known,'scope'=>'local_server_only']);

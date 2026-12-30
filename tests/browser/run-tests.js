@@ -655,6 +655,21 @@ await test('Statistika LIVE: Kuu shows the server month (money, days chart, top)
 });
 
 // 19.47 owner 18.12 «на кухне в статистике обозначь скоко кухня была закрыта»: Kinni olnud under the chart.
+await test('v21.0.37: Statistika keeps its numbers when the internet is gone; another period does not borrow them',async()=>{
+ const p=await page(browser);let off=false;
+ await p.route('**/api/kitchen-analytics.php*',async r=>{if(off)return r.abort();if(r.request().method()!=='GET')return r.continue();
+  const x=await r.fetch(),j=await x.json();j.report.orders=7;return r.fulfill({json:j});});
+ await p.goto(url);await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('.navitem[data-page=statistics]').click());
+ const get=()=>p.evaluate(()=>[document.getElementById('sp-orders').textContent,document.getElementById('sp-state').textContent]);
+ await p.waitForFunction(()=>document.getElementById('sp-orders')?.textContent==='7',null,{timeout:8000});
+ off=true;await p.evaluate(()=>document.querySelector('#pp1800-dashboard [data-period=today]').click());
+ await p.waitForFunction(()=>/seisuga/.test(document.getElementById('sp-state').textContent),null,{timeout:8000});
+ assert((await get())[0]==='7','numbers lost '+await get());
+ await p.evaluate(()=>document.querySelector('#pp1800-dashboard [data-period=month]').click());
+ await p.waitForFunction(()=>/ei saanud laadida/.test(document.getElementById('sp-state').textContent),null,{timeout:8000});
+ assert((await get())[0]==='—','month shows the numbers of today');await p.ctx.close();
+});
+
 await test('v19.47 Statistika: Kinni olnud — total, times, each closing with who; month = by who; no data = Andmed puuduvad',async()=>{
  const p=await page(browser);let closed=null;
  const T=Date.parse('2026-12-18T12:05:00+02:00');
@@ -943,6 +958,55 @@ await test('v18.99: Boonused easier — newest receipt picked itself, mode by ba
  r=await p.evaluate(()=>({sel:document.querySelector('.pp1843b-inv.sel b')?.textContent,tab:document.querySelector('.pp1843b-tabs .on').textContent,free:document.querySelector('.pp1899b-free')?.textContent}));
  assert(r.sel==='#20'&&/Kasuta/.test(r.tab)&&/2 tasuta pitsat/.test(r.free||''),'spend mode wrong: '+JSON.stringify(r));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+// 21.0.38: weak Wi-Fi — an answer that is late, lost or never comes
+await test('v21.0.38: Boonused — a late answer of the customer before never replaces the one scanned last; nothing can be pressed while a bonus is being sent',async()=>{
+ const p=await page(browser,{viewport:{width:1280,height:800}});
+ await p.addInitScript(()=>{delete window.BarcodeDetector;navigator.mediaDevices.getUserMedia=async()=>document.createElement('canvas').captureStream(5);});
+ const posts=[];let slowEarn=null;
+ await p.route('**/api/bonus-v1843.php*',async r=>{const u=r.request().url(),d=r.request().postData()||'';const J=o=>r.fulfill({json:o}).catch(()=>{});
+  if(/a=state/.test(u))return J({ok:true,enabled:true,connected:true});if(/a=today/.test(u))return J({ok:true});
+  if(/a=invoices/.test(u))return J({ok:true,closed:[{number:'11',total:9,closed:'2026-12-14 21:00:00',rows:[],slices:2,earned:false}],open:[]});
+  if(/"customer"/.test(d)){const id=JSON.parse(d).id;if(id==='firstAAA')await new Promise(z=>setTimeout(z,1200));return J({ok:true,name:id==='firstAAA'?'Anna':'Boris',balance:3,pizzas:0,per_pizza:10});}
+  if(/"earn"/.test(d)){posts.push(JSON.parse(d));await new Promise(z=>slowEarn=z);}return J({ok:true});});
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.querySelectorAll('.page.active').forEach(x=>x.classList.remove('active'));document.getElementById('pp1775-bonus-page').classList.add('active');});
+ const name=()=>p.evaluate(()=>document.getElementById('pp1843b-customer').hidden?'':document.querySelector('.pp1843b-name').textContent);
+ await p.evaluate(()=>{PP1843Bonus.open('firstAAA');PP1843Bonus.open('secondBBB');});
+ await p.waitForTimeout(600);assert(await name()==='Boris','second customer not shown: '+await name());
+ await p.waitForTimeout(1200);assert(await name()==='Boris','the late answer replaced the customer: '+await name());
+ await p.click('.pp1843b-go');await p.click('.pp1843b-go');await p.waitForTimeout(200);
+ assert(await p.evaluate(()=>document.querySelector('.pp1843b-x').disabled&&document.querySelector('.pp1843b-go').disabled),'buttons live while sending');
+ await p.evaluate(()=>PP1843Bonus.open('firstAAA'));slowEarn();await p.waitForTimeout(700);
+ assert(posts.length===1&&posts[0].id==='secondBBB','earn: '+JSON.stringify(posts));
+ assert(await name()==='Boris'&&/lisatud kliendile Boris/.test(await p.textContent('#pp1843b-msg')),'message: '+await p.textContent('#pp1843b-msg'));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.38: a request that is never answered ends by itself; an Otsas and a refusal without an answer say so',async()=>{
+ const p=await page(browser);let hang=false;
+ await p.addInitScript(()=>{const t=setInterval(()=>{if(window.PP2138){PP2138.ms=PP2138.slow=1500;clearInterval(t);}},1);window.confirm=()=>true;});
+ await p.route('**/api/wait-time.php*',r=>r.request().method()==='POST'&&hang?new Promise(()=>{}):r.continue());
+ await p.route('**/api/site-control-v1884.php*',r=>r.request().method()==='POST'?r.abort():r.fulfill({json:{ok:true,pause_on:false,otsas_on:true,site:null,ours:{toppings:[],products:[]}}}));
+ await p.route('**/api/products-v1839.php*',r=>r.fulfill({json:{ok:true,pizzeria_id:47,toppings:[],products:[{id:'13',name:'Pepsi 0,5l',kind:'drink'}],pizzas:[]}}));
+ await p.route('**/official-status-gateway-v1768.php*',r=>r.abort());
+ await p.goto(url);await p.waitForFunction(()=>window.PP1839?.siteIds instanceof Map&&window.PP1884?.state.otsasOn&&window.toggleProductV140?.pp1884);
+ hang=true;await p.evaluate(()=>{const s=document.getElementById('pp114-wait-select');s.value='40';s.dispatchEvent(new Event('change',{bubbles:true}));});
+ assert(await p.evaluate(()=>document.getElementById('pp114-wait-select').disabled),'not saving');
+ await p.waitForFunction(()=>!document.getElementById('pp114-wait-select').disabled,null,{timeout:6000});
+ const said=await p.evaluate(async()=>{const i=products.findIndex(x=>PP1839.siteIds.has(x.name)&&x.available);window.toggleProductV140(i);await new Promise(z=>setTimeout(z,400));return document.getElementById('toast').textContent;});
+ assert(/kodulehelt ei tulnud vastust/.test(said),'Otsas: '+said);
+ const no=await p.evaluate(async()=>{window.dispatchEvent(new CustomEvent('pp168:details-opened',{detail:{id:'live-'+'a'.repeat(24),number:'5',status:'new'}}));document.getElementById('pp1860-decline').showModal();document.getElementById('pp1860-why').value='x';document.getElementById('pp1860-go').click();await new Promise(z=>setTimeout(z,400));return document.getElementById('pp1860-msg').textContent;});
+ assert(/Vastust ei tulnud/.test(no),'refusal: '+no);await p.ctx.close();
+});
+await test('v21.0.38: Taigna tellimine — the answer was lost, «Salvesta» again keeps one order; the same quantity later is a new one',async()=>{
+ const p=await page(browser);p.on('dialog',d=>d.accept());let lose=true;
+ await p.route('**/api/dough.php*',async r=>{if(r.request().method()!=='POST'||!lose)return r.continue();await r.fetch();lose=false;return r.abort();});
+ await p.goto(BASE+'dough.php');await p.waitForTimeout(900);
+ const plus=()=>p.evaluate(()=>[...document.querySelectorAll('.item:not(.disabled) button')].find(b=>b.textContent.trim()==='+1'&&/lmutatud/.test(b.closest('.item').textContent)).click());
+ const count=()=>p.evaluate(async()=>(await (await fetch('api/dough.php')).json()).orders.length),msg=re=>p.waitForFunction(x=>new RegExp(x).test(document.getElementById('message').textContent),re,{timeout:6000});
+ await plus();await p.click('#save');await msg('Vastust ei tulnud');
+ await p.click('#save');await msg('✓ Tellimus salvestatud');assert(await count()===1,'orders: '+await count());
+ await plus();await p.click('#save');await p.waitForTimeout(1200);assert(await count()===2,'a later order is lost: '+await count());await p.ctx.close();
 });
 await test('v18.46.5: Boonused on a phone — no sideways scroll with the camera open, no search field, handheld scanner still opens the customer, 10-box row',async()=>{
  const p=await page(browser,{viewport:{width:375,height:812}});
@@ -1466,6 +1530,42 @@ await test('v19.10: a ticket waiting in the print queue shows «Tšekk ootab» o
  await p.waitForFunction(id=>!document.querySelector('#activeOrders .ordercard[data-order-id="'+id+'"] .pp19100-wait'),id);
  const j2=await q();assert(j2.waiting===1&&j2.stuck.length===0,'again made a second job or did not reset: '+JSON.stringify(j2));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.39: Prindi with a lost answer is one ticket; a ticket nobody printed says «Tšekk printimata» and the tap sends a new one',async()=>{
+ const p=await page(browser);const posts=[],claims=[];let lose=1,lost=[],agent=false;
+ await p.addInitScript(()=>{try{localStorage.setItem('pp1822-hub:99','1')}catch(_){}});
+ await p.route('**/api/print-log.php*',r=>{if(r.request().method()!=='POST')return r.fulfill({json:{ok:true,orders:[]}});const b=r.request().postDataJSON();claims.push(b);return r.fulfill({json:{ok:true,claimed:true,record:{order:b.order,number:b.number||'',count:b.action==='claim'?1:0,last_at:new Date().toISOString(),last_device:'T',prints:[]}}});});
+ await p.route('**/api/print-queue-v1822.php*',r=>{const q=r.request();
+  if(q.method()!=='POST')return r.fulfill({json:{ok:true,waiting:0,stuck:[],lost,station_seen_ago:2,agent_seen_ago:null}});
+  const b=q.postDataJSON();posts.push(b);if(lose-->0)return r.abort('connectionreset');return r.fulfill({json:{ok:true,job:'0123456789abcdef',agent,station_seen_ago:2}});});
+ await p.goto(url);await p.waitForSelector('#activeOrders .ordercard[data-order-id] .pp1917-print');
+ await p.waitForFunction(()=>window.PPPrint169&&window.PPPrint169.__pp1822&&window.PPPrintMonitor);
+ const card=p.locator('#activeOrders .ordercard[data-order-id]').first(),id=await card.getAttribute('data-order-id');
+ await card.locator('.pp1917-print').click();await p.waitForTimeout(2600);
+ assert(posts.length===2&&/^[a-f0-9]{16}$/.test(posts[0].key)&&posts[0].key===posts[1].key,'not the same ticket again: '+JSON.stringify(posts.map(x=>x.key)));
+ assert(!claims.length,'the kitchen computer writes its own log: '+JSON.stringify(claims));
+ lost=[{order:id,number:'1'}];await p.evaluate(()=>window.PP19100.load());
+ const row=card.locator('.pp19100-wait');await row.waitFor();assert(/Tšekk printimata/.test(await row.innerText()),'text: '+await row.innerText());
+ agent=true;lost=[];await row.locator('.pp19100-again').click();await p.waitForTimeout(700);
+ assert(posts.length===3&&posts[2].action==='enqueue'&&posts[2].kind==='manual'&&posts[2].details.id===id&&posts[2].key!==posts[0].key,'no new ticket: '+JSON.stringify(posts[2]));
+ assert(!(await row.count()),'line stays');
+ assert(claims.length===1&&claims[0].action==='claim'&&claims[0].order===id,'agent ticket not in the log: '+JSON.stringify(claims));
+ await card.locator('.pp1917-print').click();await p.waitForSelector('#pp1714-print-dialog[open]');await p.click('#pp1714-pd-yes');await p.waitForTimeout(600);
+ assert(posts.length===4&&posts[3].kind==='copy'&&/KOOPIA/.test(posts[3].html),'second ticket is not a copy');
+ const live='live-'+'d'.repeat(24);lose=2;await p.evaluate(d=>window.PP1822.send({id:d,number:'9',items:[['Vesi',1]]},'auto'),live);await p.waitForTimeout(300);
+ assert(claims.some(x=>x.action==='outcome'&&x.order===live&&x.outcome==='failed'),'a ticket that did not go is still «printed»: '+JSON.stringify(claims));
+ p.errors=p.errors.filter(e=>!/ERR_CONNECTION_RESET/.test(e));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+await test('v21.0.39: customer page: a hanging answer does not stop it, a passed time is not shown, a cancelled order says so',async()=>{
+ const p=await page(browser,{viewport:{width:390,height:844}});let mode='hang',n=0;
+ await p.clock.install();
+ await p.route('**/api/track-status.php*',r=>{n++;if(mode==='hang')return;return r.fulfill({json:{ok:true,status:mode==='x'?'cancelled':'active',fresh:true,number:'5',brand:'peetri',rated:0,ready_at:new Date(Date.now()+(mode==='past'?-3600000:36000000)).toISOString(),place:{name:'Kose',address:'Kose 1',phone:'5551234'}}});});
+ await p.goto(BASE+'t.php?t=65.ABCDEFGHJKLM');await p.waitForTimeout(300);assert(n===1,'no request');
+ mode='past';await p.clock.runFor(31000);await p.waitForTimeout(300);assert(n>=2,'the page stopped after a hanging answer');
+ let t=await p.innerText('#t29');assert(/Valmistame/.test(t)&&!/Valmib umbes/.test(t),'passed time shown: '+t);
+ mode='ok';await p.clock.runFor(16000);await p.waitForTimeout(300);t=await p.innerText('#t29');assert(/Valmib umbes kell/.test(t),'time missing: '+t);
+ mode='x';await p.clock.runFor(16000);await p.waitForTimeout(300);t=await p.innerText('#t29');assert(/tühistatud/.test(t)&&!/Valmistamisel/.test(t)&&await p.isVisible('#t29-tel'),'cancelled: '+t);
+ await p.ctx.close();
 });
 await test('v19.24: Ooteaeg window shows «Pitseeria kodulehel» as a state only — no switch, nothing is sent',async()=>{
  const p=await page(browser);let posts=0;
@@ -2534,10 +2634,10 @@ await test('v20.14.0: dough page shows the real Peetri orders, no sending switch
 });
 await test('v20.88.0: dough page says how much dough comes today and tomorrow, and when it does not know',async()=>{
  for(const vp of [{width:390,height:844},{width:1524,height:900}]){
-  const p=await page(browser,{viewport:vp});let coming={state:'ok',list:[
+  const p=await page(browser,{viewport:vp});let holiday=null,coming={state:'ok',list:[
    {when:'today',day:'2026-12-29',ordered:'2026-12-28',time:'12:01',items:[{name:'Jahutatud pitsapall',n:26,unit:'vanni',sub:'390 palli'}]},
    {when:'tomorrow',day:'2026-12-30',ordered:'2026-12-29',time:'09:10',items:[{name:'<b>Uus',n:1,unit:'',sub:''}]}]};
-  await p.route('**/api/dough.php*',async r=>{const j=await (await r.fetch()).json();return r.fulfill({json:{...j,order_day:false,coming}});});
+  await p.route('**/api/dough.php*',async r=>{const j=await (await r.fetch()).json();return r.fulfill({json:{...j,order_day:false,coming,holiday}});});
   await p.route('**/api/dough-site.php*',r=>r.fulfill({json:{ok:true,orders:[]}}));
   const look=()=>p.evaluate(()=>({t:document.getElementById('pp2088').innerText,n:document.querySelectorAll('#pp2088 article').length,site:document.getElementById('pp1748-site').offsetHeight,w:document.documentElement.scrollWidth}));
   await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1500);let d=await look();
@@ -2545,6 +2645,9 @@ await test('v20.88.0: dough page says how much dough comes today and tomorrow, a
   assert(d.site===0&&d.w<=vp.width,'old line or width: '+JSON.stringify(d));
   coming={state:'unknown',usual:true,read:'21:40',list:[]};await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
   assert(d.n===1&&/pole näha/.test(d.t)&&/21:40/.test(d.t),'unknown: '+JSON.stringify(d));
+  holiday={day:'2027-01-01',name:'uusaasta',today:false,order_today:true}; // 21.0.37
+  await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
+  assert(d.n===2&&/^Reede 1\.1 on uusaasta/.test(d.t)&&/Küsi üle/.test(d.t)&&d.w<=vp.width,'holiday: '+JSON.stringify(d));
   assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });
@@ -2577,6 +2680,48 @@ await test('v20.16b: lost answer — Võta vastu prints and goes to the site onc
  assert(!await p.evaluate(()=>/EI SALVESTUNUD/.test(document.getElementById('pp18463-msg')?.hidden===false?document.getElementById('pp18463-msg').textContent:'')),'says not saved');
  await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());await p.until(()=>p.gw.includes('complete'),'complete lost');
  assert(!p.dialogs.length,'alert: '+p.dialogs);await p.ctx.close();
+});
+await test('v21.0.40: a page older than its login takes a fresh token: Võta vastu, Valmis, Üle antud and Tagasi are saved; another pizzeria is never written',async()=>{
+ const open=async other=>{const p=await page(browser,{viewport:{width:1524,height:900}});let orders=[liveOrder(1,'new'),{...liveOrder(2,'done'),completed:Date.now()-60000}];const posts=[];p.asked=0;p.posts=posts;
+ p.on('dialog',d=>d.accept());
+ await p.route('**/api/live.php*',r=>r.fulfill({json:{ok:true,orders,updated_at:Math.floor(Date.now()/1000)}}));
+ await p.route('**/official-status-gateway-v1768.php*',r=>r.fulfill({json:{ok:true,site_sending:false}}));
+ await p.route('**/api/csrf-v214000.php*',async r=>{p.asked++;if(!other)return r.continue();const a=await r.fetch();return r.fulfill({json:{...await a.json(),id:12345}});});
+ p.on('response',r=>{if(/kitchen-status|pickup\.php/.test(r.url())&&r.request().method()==='POST')posts.push(r.status())});
+ await p.route(url,async r=>{const a=await r.fetch();return r.fulfill({response:a,body:(await a.text()).replace(/(name="pp-wait-csrf" content=")[a-f0-9]+/,(m,x)=>x+'0'.repeat(64))});});
+ await p.goto(url);await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
+ await p.waitForFunction(()=>typeof shownOrders==='function'&&shownOrders().filter(x=>/^live-/.test(x.id)).length>=2,null,{timeout:15000});await p.waitForTimeout(1500);return p;};
+ const p=await open(false),posts=p.posts,id=liveOrder(1,'new').id,st=s=>p.waitForFunction(([id,s])=>shownOrders().find(x=>x.id===id)?.status===s,[id,s],{timeout:9000});
+ await p.evaluate(id=>{document.querySelector(`#ordersPage button[data-kitchen-action="active"][data-id="${id}"]`).click();document.querySelector('#pp1737-sheet [data-min="20"]')?.click()},id);await st('active');
+ const n=p.asked;assert(n>=1,'no fresh token asked');
+ await p.click('#pp1711-undo-btn');await st('new');
+ await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());
+ await p.waitForFunction(()=>document.querySelector('#pp1868-month')?.textContent.includes('1 tellimust'),null,{timeout:9000});
+ assert(posts.filter(x=>x===403).length<=1&&p.asked===n,'the fresh token is not kept: '+JSON.stringify(posts)+' '+p.asked);await p.ctx.close();
+ // the tablet is logged in to another pizzeria now: nothing is written, the reason is in Estonian and no window stops the page
+ const q=await open(true);q.posts.length=0;
+ await q.evaluate(id=>{document.querySelector(`#ordersPage button[data-kitchen-action="active"][data-id="${id}"]`).click();document.querySelector('#pp1737-sheet [data-min="20"]')?.click()},id);
+ await q.waitForFunction(()=>/EI SALVESTUNUD: leht on vana, ava rakendus uuesti/.test(document.getElementById('pp18463-msg')?.textContent||''),null,{timeout:9000});
+ assert(q.posts.length&&q.posts.every(x=>x===403),'written to another pizzeria: '+q.posts);await q.ctx.close();
+});
+await test('v21.0.40: Üle antud refused — a message in Estonian, no window that stops the tablet',async()=>{
+ const p=await kitchen2016([{...liveOrder(2,'done'),completed:Date.now()-60000}]);
+ await p.route('**/api/pickup.php*',r=>r.request().method()==='POST'?r.fulfill({status:422,json:{ok:false,error:'invalid_transition'}}):r.continue());
+ await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());
+ await p.waitForFunction(()=>/Üleandmist ei salvestatud: tellimus on juba edasi liikunud/.test(document.getElementById('pp18463-msg')?.textContent||''),null,{timeout:9000});
+ assert(!p.dialogs.length,'window: '+p.dialogs);
+ const w=await p.evaluate(()=>['HTTP 503','some_new_code','Failed to fetch','server ei vasta'].map(PP2140.why));assert(w.join('|')==='server ei vasta|server keeldus|internet puudub|server ei vasta','words: '+w);
+ await p.ctx.close();
+});
+await test('v21.0.40: Tagasi with a lost answer looks at the server: saved = quiet, not saved = said in Estonian',async()=>{
+ const p=await kitchen2016([liveOrder(1,'new')]);const id=liveOrder(1,'new').id;let mode='';
+ await p.route('**/api/kitchen-status.php*',async r=>{if(r.request().method()!=='POST'||!mode)return r.continue();if(mode==='lost')await r.fetch();return r.abort();});
+ const st=s=>p.waitForFunction(([id,s])=>shownOrders().find(x=>x.id===id)?.status===s,[id,s],{timeout:9000});
+ const take=()=>p.evaluate(id=>{document.querySelector(`#ordersPage button[data-kitchen-action="active"][data-id="${id}"]`).click();document.querySelector('#pp1737-sheet [data-min="20"]')?.click()},id);
+ await p.evaluate(()=>{window.__seen='';new MutationObserver(()=>{if(/ebaõnnestus/.test(document.body.textContent))window.__seen=(document.body.textContent.match(/Tagasivõtmine ebaõnnestus[^⚠]{0,40}/)||[''])[0]}).observe(document.body,{childList:true,subtree:true,characterData:true})});
+ await take();await st('active');mode='lost';await p.click('#pp1711-undo-btn');await st('new');assert(!await p.evaluate(()=>__seen),'saved, but the kitchen reads a failure: '+await p.evaluate(()=>__seen));
+ mode='';await take();await st('active');mode='down';await p.click('#pp1711-undo-btn');
+ await p.waitForFunction(()=>/ebaõnnestus: internet puudub/.test(window.__seen),null,{timeout:9000});await p.ctx.close();
 });
 await test('v20.16c: a hanging status request does not stop LIVE, new orders still appear',async()=>{
  const p=await kitchen2016([liveOrder(1,'new')]);

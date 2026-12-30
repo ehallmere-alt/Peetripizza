@@ -43,7 +43,7 @@ list.addEventListener('click',async e=>{const b=e.target.closest('.pp154-handove
   // 20.16: the answer was lost — look first what the server has; it may be saved already
   writes++;await sync();const now=records[k];
   if(err.lost&&connected&&now&&Number(now.revision)===rev+1&&!!now.handed_at===(action==='handed')){if(action==='handed'&&k.startsWith('live:'))window.dispatchEvent(new CustomEvent('pp201600:recovered',{detail:{id:k.slice(5),status:'handed'}}));}
-  else alert('Üleandmist ei salvestatud: '+err.message);}finally{pending.delete(k);render()}
+  else{const t='Üleandmist ei salvestatud: '+(window.PP2140?.why(err.message)||err.message);window.PP2140?window.PP2140.tell(t):alert(t);}}finally{pending.delete(k);render()}
 });
 $('pp154-pickup-refresh').addEventListener('click',sync);
 $('pp154-pickup-toggle').addEventListener('click',()=>{showHanded=!showHanded;render()});

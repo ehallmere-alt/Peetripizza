@@ -74,7 +74,7 @@
   }catch(_){}finally{autoBusy=false;paint();}
  }
  async function setAuto(on){
-  const r=await post('api/wait-time.php',{auto:on});
+  let r;try{r=await post('api/wait-time.php',{auto:on});}catch(_){r={ok:false,j:{}};}
   if(r.ok){st.auto=!!r.j.auto;upSince=0;downSince=0;say(st.auto?'Ooteaeg AUTO sees: valib ise järjekorra järgi':'Ooteaeg AUTO väljas');if(st.auto)setTimeout(autoTick,500);}
   else say('Ei salvestatud');
   paint();
@@ -149,8 +149,10 @@
  function siteItem(p){if(!p||p.category==='Pitsad'||p.category==='Fit Lap')return null;const m=ids();return m?m.get(p.name)||null:null;}
  async function pushOtsas(p,info){
   const missing=!p.available;
-  const r=await post('api/site-control-v1884.php',{action:'otsas',type:info.type,id:info.id,missing});
+  // 21.0.38: without internet this threw and the kitchen was told nothing, although the site still sold the product
+  let r;try{r=await post('api/site-control-v1884.php',{action:'otsas',type:info.type,id:info.id,missing});}catch(_){r={ok:false,j:{error:'no_answer'}};}
   if(r.ok){info.missing=missing;say(p.name+': '+(missing?'Otsas':'Saadaval')+' · ka kodulehel');}
+  else if(r.j.error==='no_answer')say(p.name+': kodulehelt ei tulnud vastust. Vaata, kas seal muutus.');
   else say(p.name+': kodulehel EI muutunud. '+errText(r.j.error));
  }
  function wrapToggle(){

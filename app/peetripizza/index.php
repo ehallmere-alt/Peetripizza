@@ -74,7 +74,7 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
             $token=pp_upstream_login($location['id'],$password);
             if($token===null&&($GLOBALS['pp_login_fail']??'')==='denied')pp19710_account_fail('p'.(int)$location['id']);
             if($token!==null){
-                pp19710_account_ok('p'.(int)$location['id']);
+                pp19710_account_ok('p'.(int)$location['id']);pp_limit_giveback();
                 session_regenerate_id(true);
                 $_SESSION['pp_pizzeria']=['id'=>(int)$location['id'],'name'=>(string)$location['name']];
                 $_SESSION['pp_upstream_session']=$token;

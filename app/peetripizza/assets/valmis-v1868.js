@@ -59,7 +59,7 @@
 
  async function getJSON(q){const r=await fetch('api/handed-v1868.php?'+q,{credentials:'same-origin',cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function post(body){const r=await fetch('api/handed-v1868.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);}
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'HTTP '+r.status);return j;}
  async function loadDays(){try{const j=await getJSON('days=1');daysList={live:j.days?.live||[],demo:j.days?.demo||[]};}catch(_){}}
  async function loadDay(d,force){
   if(!force&&dayCache.has(d))return dayCache.get(d);
@@ -82,8 +82,9 @@
     const [sc,id]=key.split(':');if(sc!==scope()||!id)continue;
     const h=rec&&rec.handed_at;
     if(h&&!archived.has(key)){const o=orders.get(id);if(!o)continue;const d=dayOf(Date.parse(h));if(!d)continue;
-     try{await post({key,handed_at:h,order:snapshot(o)});archived.add(key);n++;
+     try{const j=await post({key,handed_at:h,order:snapshot(o)});archived.add(key);n++;
       const cached=dayCache.get(d);if(cached&&!cached.some(r=>r.key===key))cached.unshift(rowFromOrder(key,o,h));
+      if(j.known)continue; // 21.0.40: it is in the count of that day already (after every reload the older days grew by the same orders)
       const list=daysList[sc]||(daysList[sc]=[]);let row=list.find(x=>x.date===d);if(!row){row={date:d,count:0,sum:0};list.push(row);list.sort((a,b)=>a.date<b.date?1:-1);}
       row.count++;row.sum=Math.round((row.sum+(Number(o.amount)||0))*100)/100;
      }catch(_){break;}}

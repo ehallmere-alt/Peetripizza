@@ -61,7 +61,7 @@ function pp155_capture_live(int $tenant,array $orders): void {
             $id=$o['id']??'';
             if(!is_string($id)||!preg_match('/^live-[a-f0-9]{24}$/D',$id))continue;
             $status=$o['status']??'';
-            if(!in_array($status,['new','active','done'],true))continue;
+            if(!in_array($status,['new','active','done','cancelled'],true))continue; // cancelled: v21.0.39, for the customer's page only
             $rows[$id]=['status'=>$status,'seen'=>$now];
         }
         $rows=array_filter($rows,static fn($row)=>is_array($row)&&($row['seen']??0)>$now-86400);

@@ -38,7 +38,7 @@ async function go(){
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.ok){box.close();$('orderDialog')?.close?.();say('Tellimus '+(current.number?'#'+current.number+' ':'')+'tühistatud. Helista kliendile.');}
   else{$('pp1860-msg').textContent=ERR[j.error]||('Ei õnnestunud: '+(j.error||('HTTP '+r.status)));$('pp1860-go').disabled=false;}
- }catch(_){$('pp1860-msg').textContent=ERR.official_action_unavailable;$('pp1860-go').disabled=false;}
+ }catch(_){$('pp1860-msg').textContent=ERR.write_unknown; /* 21.0.38: the request may have reached the site, so not «Proovi uuesti» */$('pp1860-go').disabled=false;}
  finally{busy=false;}
 }
 $('pp1860-back').addEventListener('click',()=>box.close());

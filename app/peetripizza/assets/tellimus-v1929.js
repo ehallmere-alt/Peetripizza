@@ -43,22 +43,24 @@ function ask(given){
 }
 async function check(){
  if(busy||stop||document.hidden)return;busy=true;
+ const c=new AbortController(),k=setTimeout(()=>c.abort(),12000); // 21.0.39: an answer that never came stopped the page for good
  try{
   if(!/^\d{1,7}\.[A-HJ-NP-Za-km-z2-9]{12}$/.test(token)){stop=true;show('gone','Link ei kehti','Küsi tellimuse kohta pitseeriast.');return;}
-  const r=await fetch('api/track-status.php?t='+encodeURIComponent(token),{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'}});
+  const r=await fetch('api/track-status.php?t='+encodeURIComponent(token),{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'},signal:c.signal});
   if(r.status===404){stop=true;show('gone','Link ei kehti enam','Küsi tellimuse kohta pitseeriast.');return;}
   if(!r.ok)throw new Error('net');
   const j=await r.json();if(!j.ok)throw new Error('data');
   if(j.number)$('t29-num').textContent='Tellimus #'+j.number;
   place(j.place,j.brand);
-  const at=j.ready_at?hm(j.ready_at):'';
+  const at=j.ready_at&&Date.parse(j.ready_at)>Date.now()-60000?hm(j.ready_at):''; // 21.0.39: a time that has passed is not a promise
   if(j.status==='handed'){stop=true;show('handed','Head isu!','Tellimus on üle antud.');ask(j.rated|0);}
+  else if(j.status==='cancelled'){stop=true;show('cancelled','Tellimus on tühistatud','Kui sul on küsimusi, helista pitseeriasse.');}
   else if(j.status==='done')show('done','Tellimus on valmis!','Ootame sind.');
   else{show('cooking','Valmistame sinu tellimust','Anname SMS-iga teada, kui on valmis.');
    if(at){const b=document.createElement('b');b.textContent=at;$('t29-sub').replaceChildren('Valmib umbes kell ',b,document.createElement('br'),'Anname SMS-iga teada, kui on valmis.');}}
   $('t29-foot').textContent=j.fresh||stop?'':'Andmed võivad olla vananenud.';
  }catch(e){$('t29-foot').textContent='Ühendus katkes, proovin uuesti…';}
- finally{busy=false;}
+ finally{clearTimeout(k);busy=false;}
 }
 check();setInterval(check,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
 })();

@@ -44,9 +44,10 @@ $jobs=[];
 foreach($state['jobs'] as $j){
  if(!is_array($j)||!is_string($j['id']??null))continue;
  $age=$now-(int)($j['at']??0);
- if($age>2400)continue;
+ if(in_array($j['state']??'',['queued','sent'],true)&&$age>1800)$j['state']='expired';
+ // v21.0.39: a ticket nobody printed in 30 min stays known for 3 h (id, order, number only), so the card can say it.
+ if($age>2400&&!(($j['state']??'')==='expired'&&$age<=10800))continue;
  if($age>1800||in_array($j['state']??'',['printed','failed'],true))unset($j['details'],$j['html']);
- if(($j['state']??'')==='queued'&&$age>1800)$j['state']='expired';
  $jobs[]=$j;
 }
 $state['jobs']=array_slice($jobs,-60);
@@ -79,9 +80,23 @@ function pp19100_stuck(array $jobs,int $now): array {
  }
  return array_slice($out,-30);
 }
+// v21.0.39: order tickets that were never printed: 30 min passed or the kitchen computer could not print. A newer ticket of the same order
+// (or one already in the queue) takes the order off this list. Only order id and number.
+function pp213900_lost(array $jobs,int $now): array {
+ $last=[];
+ foreach($jobs as $j){
+  $o=(string)($j['order']??'');
+  if($o===''||!in_array($j['kind']??'',['auto','manual','copy','retry'],true))continue;
+  if(!in_array($j['kind'],['auto','manual'],true)&&!isset($last[$o])&&($j['state']??'')!=='printed')continue; // a second copy that did not come out is not a missing ticket
+  if(($last[$o]['state']??'')==='printed')continue;
+  $last[$o]=$j;
+ }
+ $out=[];foreach($last as $o=>$j)if(in_array($j['state']??'',['expired','failed'],true))$out[]=['order'=>(string)$o,'number'=>(string)($j['number']??'')];
+ return array_slice($out,-30);
+}
 if($method==='GET'){
  $ag=is_array($state['agent'])?$state['agent']:null;
- pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'stuck'=>pp19100_stuck($state['jobs'],$now),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'',
+ pp1822_reply(200,['ok'=>true,'waiting'=>pp1822_waiting($state['jobs']),'stuck'=>pp19100_stuck($state['jobs'],$now),'lost'=>pp213900_lost($state['jobs'],$now),'station_seen_ago'=>pp1822_station_age($state['station'],$now),'station'=>is_array($state['station'])?(string)($state['station']['name']??''):'',
   'agent_seen_ago'=>pp1822_age($ag,$now),'agent_printer'=>$ag?(string)($ag['printer']??''):'','agent_error'=>$ag?(string)($ag['error']??''):'','agent_version'=>$ag?(string)($ag['ver']??''):'']);
 }
 $in=json_decode((string)file_get_contents('php://input'),true);
@@ -126,6 +141,11 @@ if($action==='enqueue'){
   'created'=>max(0,(int)($d['created']??0)),'deadline'=>max(0,(int)($d['deadline']??0)),
   'preorder'=>!empty($d['preorder']),'startAt'=>max(0,(int)($d['startAt']??0))]; // v18.55.1
  }
+ // v21.0.39: the tablet did not hear our answer and sends the same ticket again (same key): one ticket, not two.
+ $key=$in['key']??'';$key=is_string($key)&&preg_match('/^[a-f0-9]{16}$/D',$key)?$key:'';
+ $h=$in['html']??null;$h=is_string($h)&&strlen($h)<=100000&&preg_match('/^<!doctype html>/i',$h)&&mb_check_encoding($h,'UTF-8')?$h:null;
+ $agent=$h!==null&&pp1822_agent_alive($state,$now); // the Windows agent prints it: the tablet writes it into the print log
+ if($key!=='')foreach($state['jobs'] as $j)if(($j['key']??'')===$key&&($j['order']??'')===$oid)pp1822_reply(200,['ok'=>true,'job'=>$j['id'],'duplicate'=>true,'again'=>true,'agent'=>$agent,'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);
  $active=array_filter($state['jobs'],static fn($j)=>in_array($j['state']??'',['queued','sent'],true));
  if(count($active)>=30)pp1822_reply(429,['ok'=>false,'error'=>'queue_full']);
  // v18.33: the "Võta vastu" ticket ('auto') goes to the queue once per order, ever (while the job is remembered).
@@ -133,13 +153,12 @@ if($action==='enqueue'){
  // The same order sent twice within 5 s is one press, not two tickets.
  foreach($active as $j){if(($j['order']??'')===$oid&&($j['kind']??'')===$kind&&$now-(int)($j['at']??0)<5)pp1822_reply(200,['ok'=>true,'job'=>$j['id'],'duplicate'=>true,'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);}
  $id=bin2hex(random_bytes(8));
- $job=['id'=>$id,'order'=>$oid,'number'=>$clean['number'],'kind'=>$kind,'at'=>$now,'state'=>'queued','tries'=>0,'details'=>$clean];
+ $job=['id'=>$id,'order'=>$oid,'number'=>$clean['number'],'kind'=>$kind,'at'=>$now,'state'=>'queued','tries'=>0,'details'=>$clean]+($key!==''?['key'=>$key]:[]);
  // v18.62: the finished ticket (same HTML Chrome prints) for the Windows print agent. Kept only as long as the details.
- $h=$in['html']??null;
- if(is_string($h)&&strlen($h)<=100000&&preg_match('/^<!doctype html>/i',$h)&&mb_check_encoding($h,'UTF-8'))$job['html']=$h;
+ if($h!==null)$job['html']=$h;
  $state['jobs'][]=$job;
  pp1822_save($file,$state);
- pp1822_reply(200,['ok'=>true,'job'=>$id,'waiting'=>pp1822_waiting($state['jobs']),'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);
+ pp1822_reply(200,['ok'=>true,'job'=>$id,'agent'=>$agent,'waiting'=>pp1822_waiting($state['jobs']),'station_seen_ago'=>pp1822_station_age($state['station'],$now)]);
 }
 if($action==='next'){
  $name=pp1822_str($in['station']??'',24,'/^[A-Za-z0-9 ._-]*$/');

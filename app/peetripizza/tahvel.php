@@ -18,7 +18,7 @@ $k=$_POST['k']??$_GET['k']??'';$k=is_string($k)?$k:'';$err='';
 if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
     if(!pp_csrf_valid(is_string($_POST['csrf']??null)?$_POST['csrf']:''))$err='csrf';
     elseif(!pp_limit_attempts()){http_response_code(429);$err='many';}
-    else{$err=pp204800_qr_login($k);if($err===''){header('Location: /peetripizza/',true,303);exit;}}
+    else{$err=pp204800_qr_login($k);if($err===''){pp_limit_giveback();header('Location: /peetripizza/',true,303);exit;}}
 }
 $id=pp204800_qr_find($k);
 $name='';if($id>0)foreach(pp1815_locations() as $l)if((int)$l['id']===$id)$name=(string)$l['name'];

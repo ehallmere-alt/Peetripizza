@@ -18,7 +18,7 @@ body.b-pappa{--c:#c8102e;--dim:#d95c70;--pale:#fbdfe3}
 .steps li::after{content:"";position:absolute;z-index:1;top:0;left:50%;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--dim)}
 .steps .ok,.steps .now{color:#fff;font-weight:700}.steps .ok::before,.steps .now::before{background:#ffc629}
 .steps .ok::after{content:"✓";background:#ffc629;color:#17251d;font:800 19px/32px system-ui,sans-serif}.steps .now::after{background:#fff;box-shadow:0 0 0 5px #ffc629}
-.card[data-state=gone] .steps,.card[data-state=load] .steps{display:none}
+.card[data-state=gone] .steps,.card[data-state=cancelled] .steps,.card[data-state=load] .steps{display:none}
 .koht{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:20px}
 .koht p{margin:0}.koht b{display:block;font-size:21px;line-height:1.25}.koht span{color:#4b5b52}
 .nupud{display:flex;gap:10px;flex:1 1 250px;justify-content:flex-end}.nupud a{flex:1;max-width:220px;min-height:52px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:14px;border:2px solid var(--c);color:var(--c);font-weight:700;text-decoration:none}

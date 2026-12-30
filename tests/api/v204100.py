@@ -92,5 +92,6 @@ files=lambda h:re.findall(r'(?:href|src)="assets/([^"?]+\.(?:css|js))\?',h)
 c,a,_=req(K,'dough.php');S=files(a);check('dough page: separate files by default',c==200 and len(S)>30 and 'dough-all' not in a,(c,len(S)))
 c,b,_=req(K,'dough.php?kiire=1');F=files(b);out=[]
 for f in F:out+=re.findall(r'^/\* == (\S+) == \*/$',open(WEB+'/assets/'+f,encoding='utf-8').read(),re.M) if '-all-' in f else [f]
-check('dough page with ?kiire=1: three files, same layers',len(F)==3 and out==S,(F,len(out),len(S)))
+# 21.0.38: fetch-limit stays alone in <head>, it must run before the layers that wrap fetch
+check('dough page with ?kiire=1: three files and fetch-limit, same layers',len(F)==4 and F[0]=='fetch-limit-v213800.js' and out==S,(F,len(out),len(S)))
 print(f'{sum(res)}/{len(res)}');raise SystemExit(0 if all(res) else 1)

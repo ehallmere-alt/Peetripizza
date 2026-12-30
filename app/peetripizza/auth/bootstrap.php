@@ -57,6 +57,12 @@ function pp_authenticated(): bool {
         return pp1846_restore();
     }
     $_SESSION['pp_last_seen']=$now;
+    // v21.0.40: the browser drops the session cookie 14 days after it was made, also in the middle of a shift. A kitchen that works
+    // gets it again once a day. How long a login lasts is still decided above (PP_SESSION_MAX, PP_SESSION_IDLE).
+    if(!defined('PP1894_OS')&&$now-(int)($_SESSION['pp_cookie_at']??0)>86400&&!headers_sent()){
+        $_SESSION['pp_cookie_at']=$now;
+        setcookie(session_name(),(string)session_id(),['expires'=>$now+PP_SESSION_MAX,'path'=>'/peetripizza/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+    }
     return true;
 }
 function pp_require_login(bool $json=true): void {
@@ -98,6 +104,19 @@ function pp_limit_attempts(): bool {
     if ($allowed) $data['count']++;
     rewind($h);ftruncate($h,0);fwrite($h,json_encode($data));fflush($h);flock($h,LOCK_UN);fclose($h);
     return $allowed;
+}
+
+/** v21.0.39: a right password gives its own try back. The 8 tries per 15 min are per internet address, one for all tablets of a pizzeria:
+ *  after 8 good logins the ninth tablet heard «Liiga palju katseid». Wrong passwords count as before. */
+function pp_limit_giveback(): void {
+    $file=sys_get_temp_dir().'/pp-login-'.hash('sha256','peetri-login:'.($_SERVER['REMOTE_ADDR']??'unknown')).'.json';
+    $h=@fopen($file,'c+');if(!$h)return;
+    if(flock($h,LOCK_EX)){
+        $old=(string)stream_get_contents($h);$d=json_decode($old,true);
+        if(is_array($d)&&(int)($d['count']??0)>0){$d['count']=(int)$d['count']-1;pp_rewrite($h,json_encode($d),$old);}
+        flock($h,LOCK_UN);
+    }
+    fclose($h);
 }
 
 function pp_locations(): array {
