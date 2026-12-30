@@ -29,11 +29,14 @@ $file=$dir.'/dough-site-'.$id.'.json';
 $old=is_file($file)?json_decode((string)@file_get_contents($file),true):null;
 if(is_array($old)&&($old['day']??'')===$today&&time()-(int)($old['_at']??0)<120)pp1748_reply(200,['ok'=>true,'orders'=>$old['orders']??[],'cached'=>true]);
 
+$quiet=pp214700_silent($file); // v21.0.48: a silent site is asked once in 45 s
+if($quiet){if(is_array($old)&&($old['day']??'')===$today)pp1748_reply(200,['ok'=>true,'orders'=>$old['orders']??[],'stale'=>true]);pp1748_reply(200,['ok'=>false,'error'=>'site_unavailable','http'=>0]);}
 $h=curl_init(pp19900_site_url(pp19910_session_id()).'/api/internal-orders/todays-orders');
 curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>10,
     CURLOPT_HTTPHEADER=>['Accept: application/json','x-session-id: '.$token],CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_USERAGENT=>'PeetriKitchenReadOnly/17.48']);
 $body=curl_exec($h);$code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);$err=curl_errno($h);curl_close($h);
 $j=(!$err&&$code===200&&is_string($body)&&strlen($body)<500000)?json_decode($body,true):null;
+pp214700_silence($file,$err!==0||$code>=500);
 if(!is_array($j)){
     if(is_array($old)&&($old['day']??'')===$today)pp1748_reply(200,['ok'=>true,'orders'=>$old['orders']??[],'stale'=>true]);
     pp1748_reply(200,['ok'=>false,'error'=>'site_unavailable','http'=>$code]);

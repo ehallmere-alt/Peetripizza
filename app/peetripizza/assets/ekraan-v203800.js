@@ -26,6 +26,7 @@ function two(n){return(n<10?'0':'')+n;}
 function fits(s){
   if(eel==='2')return true;
   var d=new Date(Date.now()+off),day=d.getUTCDay(),t=two(d.getUTCHours())+':'+two(d.getUTCMinutes()),a=s.a||'00:00',b=s.b||'24:00';
+  if(a>b&&t<b){d=new Date(d.getTime()-864e5);day=d.getUTCDay();} /* 21.0.48: 22:00–02:00 of Saturday goes on after midnight */
   if(s.to&&d.toISOString().slice(0,10)>s.to)return false;
   if(s.d==='er'&&(day===0||day===6)||s.d==='lp'&&day>0&&day<6)return false;
   return a<b?t>=a&&t<b:t>=a||t<b;
@@ -114,7 +115,7 @@ function poll(){
       if(!eel&&okAt-born>72e6&&new Date(okAt+off).getUTCHours()===4){location.reload();return;}
     }else if(st===404&&j&&j.err==='kood'&&!eel){keep(null);location.replace('tv.php');return;}
     else if(!F&&!eel)saved();
-    ooteaeg();setTimeout(poll,F&&okAt?60000:15000);
+    ooteaeg();setTimeout(poll,j&&j.l&&F?60000:15000); /* 21.0.48: no answer = again in 15 s */
   });
 }
 function wake(){try{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen')['catch'](function(){});}catch(e){}}

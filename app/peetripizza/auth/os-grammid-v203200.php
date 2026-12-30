@@ -28,7 +28,8 @@ function pp203200_box(array $list,string $b): string {
 }
 
 /** Changed cells from the page. Returns the number of saved cells, -1 = not saved. */
-function pp203200_g_post(array $p): int {
+function pp203200_g_post(array $p): int {return (int)pp214700_locked(pp19251_file(),static fn()=>pp203200_g_post0($p),-1);} // v21.0.48
+function pp203200_g_post0(array $p): int {
     $c=json_decode(is_string($p['c']??null)?$p['c']:'',true);if(!is_array($c)||count($c)>12000)return -1;
     if(($p['b']??'')==='lisandid')return pp203200_x_save($c);
     pp203000_dia_save($p);

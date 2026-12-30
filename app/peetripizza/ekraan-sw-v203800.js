@@ -29,5 +29,5 @@ self.addEventListener('fetch',e=>{
       .catch(err=>caches.open(BOX).then(c=>c.match(r.url).then(h=>h||(u.searchParams.has('c')?null:c.keys().then(K=>{const k=K.filter(k=>isPage(new URL(k.url)))[0];return k?c.match(k):null;}))).then(h=>{if(h)return h;throw err;}))));
     return;
   }
-  if(u.searchParams.has('m')||/\/assets\//.test(u.pathname))e.respondWith(caches.open(BOX).then(c=>c.match(r.url)).then(h=>h?piece(r,h):fetch(r)));
+  if(u.searchParams.has('m')||u.searchParams.has('f')||/\/assets\//.test(u.pathname))e.respondWith(caches.open(BOX).then(c=>c.match(r.url)).then(h=>h?piece(r,h):fetch(r)));
 });

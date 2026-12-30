@@ -9,6 +9,7 @@ declare(strict_types=1);
  */
 require_once dirname(__DIR__).'/auth/bootstrap.php';
 require_once dirname(__DIR__).'/auth/official-v1843.php';
+require_once dirname(__DIR__).'/auth/hoia-v214100.php';
 pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -52,8 +53,9 @@ $map=['chilled'=>'jahutatud','frozen'=>'kylmutatud','whole20'=>'taistera-20','wh
 $dir=pp1843_dir();$file=$dir.'/dough-'.$id.'.json';
 $lock=@fopen($dir.'/dough-'.$id.'.lock','c');
 if(!$lock||!flock($lock,LOCK_EX))pp1843d_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
-$rows=is_file($file)?json_decode((string)@file_get_contents($file),true):null;
-if(!is_array($rows)||!array_is_list($rows))pp1843d_reply(404,['ok'=>false,'error'=>'not_found']);
+try{$rows=pp214200_file($dir,'dough',$id,static fn(array $j):bool=>array_is_list($j));} // v21.0.48: a damaged file comes back from the copy
+catch(RuntimeException $e){pp1843d_reply(503,['ok'=>false,'error'=>'storage_unavailable']);}
+if(!$rows)pp1843d_reply(404,['ok'=>false,'error'=>'not_found']);
 $idx=null;foreach($rows as $i=>$r){if(is_array($r)&&($r['id']??'')===$oid){$idx=$i;break;}}
 if($idx===null)pp1843d_reply(404,['ok'=>false,'error'=>'not_found']);
 $row=$rows[$idx];

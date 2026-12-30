@@ -2550,7 +2550,7 @@ try{
   const b=e.target instanceof Element&&e.target.closest('#ordersPage .pp1917-print');if(!b)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const id=b.closest('.ordercard[data-order-id]')?.dataset.orderId;const d=id&&details(id);
-  const say=m=>{try{typeof toast==='function'?toast(m):alert(m)}catch(_){}};
+  const say=m=>{try{window.PP2140?window.PP2140.tell(m):typeof toast==='function'?toast(m):alert(m)}catch(_){}};
   if(!d){say('Tellimuse andmed pole saadaval.');return;}
   const P=window.PPPrint169;
   if(!P||typeof P.printManual!=='function'){say('Printer laeb veel, proovi paari sekundi pärast.');return;}

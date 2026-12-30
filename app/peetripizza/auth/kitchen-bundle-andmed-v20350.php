@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=45ee6bdfe33c',[
+ ['kitchen-all-js-v20350.js?v=70df5df3b875',[
   '<script src="assets/live-push-v1894.js?v=21.0.41" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -118,7 +118,7 @@ return [
   '<script src="assets/ui-v1913.js?v=18.13.0" defer></script>',
   '<script src="assets/ui-v1914.js?v=18.46.4" defer></script>',
   '<script src="assets/ui-v1916.js?v=18.16.0" defer></script>',
-  '<script src="assets/print-v1917.js?v=21.0.39" defer></script>',
+  '<script src="assets/print-v1917.js?v=21.0.48" defer></script>',
   '<script src="assets/print-hub-v1822.js?v=21.0.39" defer></script>',
   '<script src="assets/shift-v1828.js?v=20.14.0" defer></script>',
   '<script src="assets/ui-v1828.js?v=18.28.0" defer></script>',

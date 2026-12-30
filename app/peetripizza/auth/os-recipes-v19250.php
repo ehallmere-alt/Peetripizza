@@ -42,9 +42,9 @@ function pp19251_all(): array {
 }
 function pp19251_save_all(array $list): bool {
     $f=pp19251_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
-    $tmp=$f.'.tmp';
-    if(@file_put_contents($tmp,(string)json_encode(['list'=>$list],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)===false)return false;
-    @chmod($tmp,0600);return @rename($tmp,$f);
+    $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
+    if(@file_put_contents($tmp,(string)json_encode(['list'=>$list],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX)===false){@unlink($tmp);return false;}
+    @chmod($tmp,0600);if(@rename($tmp,$f))return true;@unlink($tmp);return false;
 }
 /** What a Juhataja confirms: everything they read (photo by its hash, not the time of the last save). */
 function pp19251_fingerprint(): string {
@@ -60,7 +60,8 @@ function pp19251_for_brands(array $all,array $brands): array {
 }
 
 /** New recipe with only a name. Returns its id, or '' . */
-function pp19251_add(string $name): string {
+function pp19251_add(string $name): string {return (string)pp214700_locked(pp19251_file(),static fn()=>pp214700_aside(pp19251_file())?pp19251_add0($name):'','');} // v21.0.48
+function pp19251_add0(string $name): string {
     $name=pp19251_clean($name,60);if($name==='')return '';
     $list=pp19251_all();if(count($list)>=PP19251_MAX)return '';
     $id=bin2hex(random_bytes(4));
@@ -69,7 +70,8 @@ function pp19251_add(string $name): string {
 }
 
 /** Save the edit form. $file = $_FILES['photo'] or null. Returns '' on success, or an error code. */
-function pp19251_save(string $id,array $p,?array $file): string {
+function pp19251_save(string $id,array $p,?array $file): string {return (string)pp214700_locked(pp19251_file(),static fn()=>pp19251_save0($id,$p,$file),'rcbad');} // v21.0.48
+function pp19251_save0(string $id,array $p,?array $file): string {
     $list=pp19251_all();if(!pp19251_id_ok($id)||!isset($list[$id]))return 'rcnone';
     $r=$list[$id];
     $name=pp19251_clean((string)($p['name']??''),60);if($name!=='')$r['name']=$name;
@@ -117,14 +119,15 @@ function pp19251_photo_put(string $id,string $tmp): string {
     $dst=imagecreatetruecolor($nw,$nh);imagefill($dst,0,0,imagecolorallocate($dst,255,255,255));
     imagecopyresampled($dst,$src,0,0,0,0,$nw,$nh,$w,$h);
     $d=pp19251_img_dir();if(!is_dir($d)&&!@mkdir($d,0700,true))return '';
-    $out=pp19251_img($id);$ok=imagejpeg($dst,$out.'.tmp',82);
+    $out=pp19251_img($id);$new=$out.'.'.bin2hex(random_bytes(4)).'.tmp';$ok=imagejpeg($dst,$new,82);
     imagedestroy($src);imagedestroy($dst);
-    if(!$ok||!@rename($out.'.tmp',$out))return '';
+    if(!$ok||!@rename($new,$out)){@unlink($new);return '';}
     @chmod($out,0600);
     return substr((string)hash_file('sha256',$out),0,10);
 }
 
-function pp19251_delete(string $id): bool {
+function pp19251_delete(string $id): bool {return pp214700_locked(pp19251_file(),static fn()=>pp19251_delete0($id));} // v21.0.48
+function pp19251_delete0(string $id): bool {
     $list=pp19251_all();if(!pp19251_id_ok($id)||!isset($list[$id]))return false;
     unset($list[$id]);@unlink(pp19251_img($id));return pp19251_save_all($list);
 }

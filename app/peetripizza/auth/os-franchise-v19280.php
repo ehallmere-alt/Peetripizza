@@ -280,7 +280,7 @@ function pp19280_hub(array $c): string {
      ['eksam','?v=eksam','Eksam',($x43=ppfr_exam_get())['ok']?(($n43=count(array_filter($x43['r'],static fn($r)=>$r['ok']&&in_array($r['p'],$ids,true))))?$n43.' tehtud':'Keegi pole veel teinud'):($boss?'Kinnita küsimused':'Pole veel avatud'),$boss&&!$x43['ok']], // v20.47 (147)
      ['raamat','?v=raamat','Standardite raamat','Kõik ühes PDF-is',false], // v20.47 (148)
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
-     ...($boss&&defined('PP19965_FILE')?[['arved','?v=arved','Arved','frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
+     ...($boss&&defined('PP19965_FILE')?[['arved','?v=arved','Arved','Frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ...($boss?[['yleandmine','?v=yleandmine','Üleandmine',($n54=ppyl_count())?$n54.' pooleli':'Kui omanik vahetub',false]]:[]), // v20.54 (221)
      ['partnerid','?v=fr&s=partnerid','Tarnijad',count($pa).(count($pa)===1?' tarnija':' tarnijat'),false],
      ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',count($of).' kehtivat',false],

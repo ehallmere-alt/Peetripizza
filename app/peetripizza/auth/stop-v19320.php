@@ -26,12 +26,13 @@ function pp19320_all(): array {
 /** Minutes before closing for this pizzeria (0 = off). */
 function pp19320_stop(int $id): int {$a=pp19320_all();return $a['p'][$id]??$a['all'];}
 /** $own = null → «as everyone». Returns true when saved. */
-function pp19320_save(int $id,?int $own,int $all): bool {
+function pp19320_save(int $id,?int $own,int $all): bool {$f=pp19320_dir().'/'.PP19320_FILE;return pp214700_locked($f,static fn()=>pp214700_aside($f)&&pp19320_save0($id,$own,$all));} // v21.0.48
+function pp19320_save0(int $id,?int $own,int $all): bool {
     if(!in_array($all,PP19320_CHOICES,true)||($own!==null&&!in_array($own,PP19320_CHOICES,true)))return false;
     $a=pp19320_all();$a['all']=$all;if($id>0){if($own===null)unset($a['p'][$id]);else $a['p'][$id]=$own;}
     $dir=pp19320_dir();if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
     $f=$dir.'/'.PP19320_FILE;$tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';
-    if(@file_put_contents($tmp,json_encode(['all'=>$a['all'],'p'=>(object)array_map('intval',$a['p'])]))===false)return false;
+    if(@file_put_contents($tmp,json_encode(['all'=>$a['all'],'p'=>(object)array_map('intval',$a['p'])]))===false){@unlink($tmp);return false;}
     if(!@rename($tmp,$f)){@unlink($tmp);return false;}@chmod($f,0600);return true;
 }
 
