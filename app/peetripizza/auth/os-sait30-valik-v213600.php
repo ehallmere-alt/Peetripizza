@@ -66,7 +66,7 @@ function pp213600_new(string $h): string {
     $have=$o=[];if(preg_match_all('/"([a-z]+)-\d+":\{"n":("(?:[^"\\\\]|\\\\.)*")/u',$h,$m,PREG_SET_ORDER))foreach($m as $x)$have[$x[1]][pp203000_key((string)json_decode($x[2]))]=true;
     foreach($S as $i=>$s){$b=$k[1][$i]==='pappa'?'pappa':'peetri';$c=pp19880_read($b.'-m-'.$s);if(time()-(int)($c['at']??0)>7*86400)continue;
         foreach((array)($c['d']['pizzas']??[]) as $p)if(!isset($have[$k[1][$i]][pp203000_key((string)($p['n']??''))]))$o[(string)$p['n']]=true;}
-    return $o?'<span class="nw213">Kodulehel on uusi pitsasid, mida saidil 3.0 veel ei ole: '.pp19950_e(implode(', ',array_slice(array_keys($o),0,8))).(count($o)>8?' ja veel '.(count($o)-8):'').'.</span> ':'';
+    return $o?'<span class="nw213">Kodulehel on uusi pitsasid, mida uuel kodulehel 3.0 veel ei ole: '.pp19950_e(implode(', ',array_slice(array_keys($o),0,8))).(count($o)>8?' ja veel '.(count($o)-8):'').'.</span> ':'';
 }
 /** The form on the card. */
 function pp213600_form(string $csrf,string $today): string {
