@@ -101,7 +101,7 @@ foreach(['pizzas','pizza','menu'] as $path){
     foreach(pp1839_list($raw) as $x){$n=pp150_label($x['name']??$x['title']??null);if($n!==''&&preg_match('/\p{L}/u',$n)&&!preg_match(PP1839_DRINK,$n))$pizzas[]=['id'=>is_scalar($x['id']??null)?substr((string)$x['id'],0,40):'','name'=>$n];if(count($pizzas)>=80)break;}
     if($pizzas){$pizzaFrom=$path;break;}
 }
-$result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'pizzas'=>$pizzas,'pizzasFrom'=>$pizzaFrom,'missing'=>['toppings'=>count($miss['toppings']),'products'=>count($miss['products'])],'notsold'=>['toppings'=>count($pp19360_off['toppings']),'products'=>count($pp19360_off['products'])],'sync'=>$pp19360_sync,'fields'=>$fields,'shape'=>$shape,'errors'=>$errors];
+$result=['ok'=>!isset($errors['toppings'])||!isset($errors['products']),'pizzeria_id'=>(int)$loc['id'],'toppings'=>$out['toppings'],'products'=>$out['products'],'pizzas'=>$pizzas,'pizzasFrom'=>$pizzaFrom,'missing'=>['toppings'=>count($miss['toppings']),'products'=>count($miss['products'])],'notsold'=>['toppings'=>count($pp19360_off['toppings']),'products'=>count($pp19360_off['products'])],'sync'=>$pp19360_sync&&is_array($p),'known'=>is_array($p),'fields'=>$fields,'shape'=>$shape,'errors'=>$errors];
 if(($_GET['view']??'')==='html'){
     header('Content-Type: text/html; charset=utf-8');
     $row=fn($p)=>'<li>'.htmlspecialchars($p['name'],ENT_QUOTES,'UTF-8').' <small>'.htmlspecialchars($p['kind']??'',ENT_QUOTES,'UTF-8').(!empty($p['missing'])?' · <b style="color:#b3261e">kodulehel otsas</b>':'').'</small></li>';

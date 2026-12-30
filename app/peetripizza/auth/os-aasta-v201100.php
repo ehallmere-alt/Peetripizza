@@ -121,7 +121,7 @@ function pp201100_year(array $c): string {
     $o.='<h3>Kuude kaupa</h3><table class="a4t mo11"><tbody>';foreach($M as $k=>$v)$o.='<tr><th>'.$e(ucfirst($c['months'][$k])).'</th><td class="bar11">'.pp1861_hbar($v[$money?'m':'n']*100/$mx).'</td>'.($money?'<td>'.$e(pp1881_eur0($v['m'])).'</td>':'').'<td>'.$n($v['n']).' tell.</td></tr>';
     $o.='</tbody></table><div class="a4cols"><section><h3>Pitseeriad</h3><table class="a4t"><thead><tr><th>Pitseeria</th>'.($money?'<th>Käive</th>':'').'<th>Tell.</th><th>Hinne</th></tr></thead><tbody>';
     uasort($P,static fn($a,$b)=>$b[$money?'m':'n']<=>$a[$money?'m':'n']);
-    foreach($P as $id=>$x)$o.='<tr><th>'.$e(($c['nameOf'])($id)).(pp1848_brand((int)$id)==='pappa'?' <small>Pappa</small>':'').'</th>'.($money?'<td>'.$e(pp1881_eur0($x['m'])).'</td>':'').'<td>'.$n($x['n']).'</td><td>'.($st[$id]?number_format((float)$st[$id]['avg'],1,',',''):'—').'</td></tr>';
+    foreach($P as $id=>$x)$o.='<tr><th>'.$e(($c['nameOf'])($id)).(pp1848_brand((int)$id)==='pappa'&&stripos((string)($c['nameOf'])($id),'pappa')===false?' <small>Pappa</small>':'').'</th>'.($money?'<td>'.$e(pp1881_eur0($x['m'])).'</td>':'').'<td>'.$n($x['n']).'</td><td>'.($st[$id]?number_format((float)$st[$id]['avg'],1,',',''):'—').'</td></tr>';
     $o.='</tbody></table></section><section><h3>Enim telliti</h3><table class="a4t pi87"><tbody>';foreach($Z as $k=>$v)$o.='<tr><th>'.pp207000_pic((string)$k).$e($k).'</th><td>'.$n($v).'</td></tr>';
     return $o.'</tbody></table></section></div><footer class="a4f">Ainult meie köögirakenduse andmed alates '.$dt($first).'.'.($money?' Käive = kodulehe tellimuste summa, mitte kassa.':'').'</footer></article>';
 }

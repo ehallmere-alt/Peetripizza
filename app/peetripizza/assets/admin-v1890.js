@@ -12,7 +12,7 @@
   const els=document.querySelectorAll('[data-pp1890-health]');if(!els.length)return;
   get('api/system-health.php').then(j=>{
    let t='Server: ei saanud kontrollida',c='warn';
-   if(j&&j.ok){const bad=(j.checks||[]).filter(x=>x.state==='error').length;t=bad?'Server: '+bad+' viga':'Server korras';c=bad?'bad':'ok';}
+   if(j&&j.ok){const bad=(j.checks||[]).filter(x=>x.state==='error').length;t=bad?(bad===1?'Serveris on 1 viga':'Serveris on '+bad+' viga'):'Server korras';c=bad?'bad':'ok';}
    els.forEach(el=>set(el,t,c));
   });
  }
@@ -24,12 +24,14 @@
    const closed=$('[data-pp1890-closed]');
    if(!s||!s.ok){set(hours,'Kodulehte ei saanud praegu lugeda','big');ul.innerHTML='';return;}
    const h=s.today_hours;
-   set(hours,s.temporarily_closed?'Kodulehel KINNI':(h==='suletud'?'Täna kodulehel suletud':(h?'Täna avatud '+h:'Kodulehel avatud')),'big');
-   if(closed){closed.hidden=!s.temporarily_closed;closed.textContent='Pitseeria kodulehel KINNI';}
+   set(hours,s.temporarily_closed?'Kodulehel praegu kinni':(h==='suletud'?'Täna kodulehel suletud':(h?'Täna avatud '+h:'Kodulehel avatud')),'big');
+   if(closed){closed.hidden=!s.temporarily_closed;closed.textContent='Kodulehel kinni';}
    const ours=c&&c.ok?c.ours||{}:{};const canBack=!!(c&&c.ok&&c.otsas_on);
    const rows=[...(s.missing_toppings||[]).map(x=>({...x,type:'topping'})),...(s.missing_products||[]).map(x=>({...x,type:'product'}))]
     .sort((a,b)=>String(a.name).localeCompare(String(b.name),'et'));
    ul.textContent='';
+   const less=Number(s.missing_nameless)||0; // 21.0.50: something is off, the site gave no name for it
+   if(!rows.length&&less){const li=document.createElement('li');li.className='none';li.textContent='Midagi on otsas, aga nime sait ei saatnud';ul.append(li);if(note)note.hidden=true;return;}
    if(!rows.length){const li=document.createElement('li');li.className='none';li.textContent='Kõik on kodulehel saadaval';ul.append(li);if(note)note.hidden=true;return;}
    let any=false;
    for(const r of rows){

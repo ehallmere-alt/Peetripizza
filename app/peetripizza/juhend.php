@@ -56,7 +56,7 @@ $pp18490_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';
 <script src="assets/juhend-v1846.js?v=18.49.0" defer></script>
 <?php if($pp18490_pappa): ?><link rel="stylesheet" href="assets/juhend-pappa-v18490.css?v=18.49.0"><link rel="stylesheet" href="assets/juhend-pappa-v1862.css?v=18.62.0"><?php endif; ?>
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
-<link rel="stylesheet" href="assets/juhend-v20170.css?v=20.23.0">
+<link rel="stylesheet" href="assets/juhend-v20170.css?v=21.0.50">
 </head>
 <body data-lang="<?= $lang ?>"<?= $pp18490_pappa?' class="pp18490-pappa"':'' ?>>
 <header class="top"><div>

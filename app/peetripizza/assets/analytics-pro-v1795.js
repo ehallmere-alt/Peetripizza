@@ -47,18 +47,17 @@ async function load(quiet) {
       ? euro(report.avg_check_cents) : '—';
     $('pizzas').textContent = (Number(report.pizzas)||0).toLocaleString('et-EE');
 
-    $('coverage').textContent = amountOrders + ' / ' + orders +
-      ' tellimuse summa salvestatud';
+    $('coverage').textContent = orders > amountOrders ? (orders - amountOrders === 1 ? '1 tellimusel pole summat' : (orders - amountOrders) + ' tellimusel pole summat') : ''; // 21.0.50: only when something is missing
 
     // 21.0.37: today up to now against yesterday up to the same minute, not against the whole yesterday
     const prev = results[0].yesterday_sofar;
     if (period === 'today') {
       const diff = orders - Number(prev);
-      $('comparison').textContent = prev === null || prev === undefined ? 'Täna seni'
+      $('comparison').textContent = prev === null || prev === undefined ? ''
         : diff === 0 ? 'Sama palju kui eile sel ajal'
         : Math.abs(diff) + (diff > 0 ? ' rohkem' : ' vähem') + ' kui eile sel ajal';
     } else {
-      $('comparison').textContent = 'Valitud periood';
+      $('comparison').textContent = '';
     }
 
     const hours = Array.isArray(report.hours) ? report.hours : [];
@@ -70,7 +69,7 @@ async function load(quiet) {
       const n = Math.max(0,Number(hours[h])||0);
       const outer = document.createElement('div');
       outer.className = 'bar';
-      outer.title = String(h).padStart(2,'0') + ':00 — ' + n +
+      outer.title = 'Kell ' + h + ': ' + n +
         ' tellimust';
       outer.setAttribute('aria-label',outer.title);
 
@@ -85,8 +84,8 @@ async function load(quiet) {
 
     const peakHour = max ? hours.findIndex(x => Number(x) === max) : -1;
     $('peak').textContent = peakHour >= 0
-      ? 'Tipp: ' + String(peakHour).padStart(2,'0') + ':00'
-      : 'Andmed puuduvad';
+      ? 'Tipp kell ' + peakHour
+      : 'Tellimusi pole';
 
     $('message').textContent =
       (results[0].from === results[0].to ? short(results[0].from)
@@ -114,6 +113,7 @@ document.querySelectorAll('[data-period]').forEach(button => {
     active = button.dataset.period;
     document.querySelectorAll('[data-period]').forEach(b => {
       b.classList.toggle('selected',b === button);
+      b.setAttribute('aria-pressed',b === button ? 'true' : 'false');
     });
     load();
   });

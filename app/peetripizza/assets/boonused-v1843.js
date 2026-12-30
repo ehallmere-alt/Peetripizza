@@ -161,10 +161,10 @@
   if(!j||!j.ok){msg(why(j),true);if(j&&j.error==='bonus_login_needed'){connected=false;paintConn();state();}return;}
   cust={id,name:j.name,balance:j.balance,pizzas:j.pizzas,per:j.per_pizza||10};
   if(!keep){mode=cust.pizzas>0?'spend':'earn';pick=null;count=1;armed=null;hold=false;} // 18.99 #2: a free pizza waiting → «Kasuta» first
-  msg('');renderCustomer();loadInvoices();
+  msg('');renderCustomer();loadInvoices();return true;
  }
- let inv={closed:[],open:[]},mode='earn',pick=null,count=1;
- async function loadInvoices(){const n=seq,j=await get('a=invoices');if(n!==seq||!cust)return;if(j&&j.ok){inv={closed:j.closed||[],open:j.open||[]};}else{inv={closed:[],open:[]};msg(why(j),true);}autoPick();renderCustomer();}
+ let inv={closed:[],open:[]},invBad=false,mode='earn',pick=null,count=1;
+ async function loadInvoices(){const n=seq,j=await get('a=invoices');if(n!==seq||!cust)return;invBad=!(j&&j.ok);if(!invBad){inv={closed:j.closed||[],open:j.open||[]};}else{inv={closed:[],open:[]};msg(why(j),true);}autoPick();renderCustomer();}
  // 18.99 #1: the newest receipt that can still be used is picked itself (almost always the customer at the till right now)
  const tms=v=>{const t=Date.parse(String(v||'').replace(' ','T'));return isNaN(t)?null:t;};
  function autoPick(){if(pick||!cust||hold)return; // hold: right after a change nothing is pre-picked (no accidental second one)
@@ -197,6 +197,7 @@
   if(mode==='spend'&&!cust.pizzas){s.append(el('p','pp1843b-help','Tasuta pitsa jaoks on vaja '+per+' lõiku.'));return;}
   const sel=list.find(x=>x.number===pick)||null;
   s.append(el('p','pp1843b-help',!list.length?'':(sel?(mode==='earn'?'Kassa viimane tšekk on valitud. Kui see pole selle kliendi oma, vali teine:':'Avatud tšekk on valitud. Vali mitu pitsat:'):(mode==='earn'?'Vali kassa tšekk, mille klient just maksis:':'Vali avatud kassa tšekk:'))));
+   if(!list.length&&invBad){s.append(el('p','pp1843b-empty','Kassa tšekke ei saanud lugeda.'));const again=el('button','pp1843b-go','Proovi uuesti');again.type='button';again.onclick=()=>{msg('');loadInvoices();};s.append(again);return;} // 21.0.51: it said «no receipts» when the till was only not answering
   if(!list.length){s.append(el('p','pp1843b-empty',mode==='earn'?'Kassas pole viimaseid tšekke.':'Kassas pole avatud tšekki.'));}
   const ul=el('div','pp1843b-list');
   for(const i of list){
@@ -227,6 +228,11 @@
    if(j&&j.ok){const done=mode==='earn'?'✓ '+nf(sel.slices)+' lõiku lisatud kliendile '+(who.name||'')+'.':'✓ '+count+' tasuta pitsa'+(count>1?'t':'')+' kasutatud.';
     hold=true;await openCustomer(who.id,true);if(!cust||cust.id!==who.id)return;msg(done+' Järgmine klient 3 sekundi pärast…');today();
     clearTimeout(nextT);nextT=setTimeout(()=>{nextCustomer();msg('');},3000);} // 18.99 #3
+   else if(j&&j.error==='operation_result_unknown'){ // 21.0.51: no answer → read the balance again and say what really happened
+    const was=Number(who.balance)||0;hold=true;const read=await openCustomer(who.id,true);if(!cust||cust.id!==who.id)return;
+    if(read!==true){msg(why(j),true);renderCustomer();return;}
+    const now=Number(cust.balance)||0;
+    msg(now!==was?'Läks läbi: saldo oli ×'+nf(was)+', nüüd ×'+nf(now)+'.':'Vastust ei tulnud ja saldo on endine (×'+nf(now)+'). Vaata enne uut katset tšekk #'+sel.number+' üle.',now===was);today();}
    else{msg(why(j),true);renderCustomer();}
   };
   act.append(go);s.append(act);

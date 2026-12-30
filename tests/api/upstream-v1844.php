@@ -77,12 +77,13 @@ if(in_array($path,['/api/missing-toppings','/api/missing-simple-products'],true)
     $pz=mock_read('pizzeria-v1970.json',['id'=>65,'puts'=>[]]);$b=json_decode((string)file_get_contents('php://input'),true);if(!is_array($b))mock_reply(422,['error'=>'json']);
     $f=$path==='/api/missing-toppings'?'missingToppingIds':'missingSimpleProductIds';
     if($mode!=='missing-ignored'&&isset($b[$f])&&is_array($b[$f]))$pz[$f]=array_values($b[$f]);
-    $pz['puts'][]=[$path=>$b];mock_write('pizzeria-v1970.json',$pz);mock_reply(200,['success'=>true]);
+    $pz['puts'][]=[$path=>$b];mock_write('pizzeria-v1970.json',$pz);if($mode==='answer-lost')mock_reply(504,['error'=>'lost']);mock_reply(200,['success'=>true]);
 }
 // 19.7: GET/PUT /api/pizzeria for the kitchen's own pizzeria (KINNI / Ooteaeg from Robinsoni OS through the tablet)
 if($path==='/api/pizzeria'&&is_file(__DIR__.'/pizzeria-v1970.json')){ // only while tests/api/v1970.py runs
     if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
     $pz=mock_read('pizzeria-v1970.json',['id'=>65,'is_temporarily_closed'=>false,'wait_time_minutes'=>20,'puts'=>[]]);
+    if($mode==='site-503')mock_reply(503,['error'=>'down']); // 21.0.51
     if(($_SERVER['REQUEST_METHOD']??'GET')==='PUT'){$b=json_decode((string)file_get_contents('php://input'),true);if(!is_array($b))mock_reply(422,['error'=>'json']);
         foreach(['is_temporarily_closed','wait_time_minutes'] as $k)if(array_key_exists($k,$b))$pz[$k]=$b[$k];$pz['puts'][]=$b;mock_write('pizzeria-v1970.json',$pz);}
     $o=$pz;unset($o['puts']);mock_reply(200,$o);
@@ -92,6 +93,7 @@ if($path==='/api/simple-products')mock_reply(200,[
     ['id'=>99,'name'=>'#99']
 ]);
 if($path==='/api/internal-orders'&&($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
+    if($mode==='orders-401')mock_reply(401,['error'=>'session']); // 21.0.51
     if(empty($_SERVER['HTTP_X_SESSION_ID']))mock_reply(401,['error'=>'session']);
     $body=json_decode((string)file_get_contents('php://input'),true);
     $rows=mock_read('internal-orders.json',[]);

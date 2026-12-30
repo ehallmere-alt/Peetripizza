@@ -2,3 +2,7 @@
 
 /* v15.6 customer-facing tracking */
 .pp156-progress{height:10px;border-radius:99px;background:#e8f0e8;overflow:hidden;margin:19px 0 0}.pp156-progress span{display:block;width:0;height:100%;background:#2b8051;border-radius:99px;transition:width .35s ease}.pp156-ready-message{padding:15px 16px;border-radius:13px;background:#e0f6e7;border:1px solid #a6dabb;font-size:18px;font-weight:800;color:#166039;margin:16px 0}.pp156-ready-message[hidden]{display:none}.pp156-check-now{border:1px solid #bbddc6;border-radius:10px;padding:11px 14px;background:#edf8f0;color:#215d39;min-height:45px;font-weight:800;cursor:pointer;margin:8px 0}.track-card{padding:24px}.tracking{padding-top:20px}@media(max-width:440px){.track-card h1{font-size:29px}.heading strong{font-size:20px}}
+
+/* v21.0.50: a link that is not valid shows two lines, not empty steps */
+.track-card.gone50>:not(h1):not(#track-caption),.track-card.gone50~p{display:none}.track-card.gone50 h1{margin-top:0}.track-card.gone50 #track-caption{margin:0;font-size:17px}
+.badge{letter-spacing:0;font-size:13px}

@@ -27,9 +27,9 @@ if(is_file($file)){
  }
 }
 $today=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');
-$sum=['total'=>count($rows),'would_send'=>0,'problems'=>0,'today'=>0];
+$sum=['total'=>count($rows),'would_send'=>0,'problems'=>0,'today'=>0,'today_ok'=>0,'today_bad'=>0]; // 21.0.50: today is counted apart, the page mixed it with all days
 foreach($rows as $r){
  if($r['result']==='would_send'||$r['result']==='sent')$sum['would_send']++;else $sum['problems']++;
- try{if((new DateTimeImmutable($r['at']))->setTimezone(new DateTimeZone('Europe/Tallinn'))->format('Y-m-d')===$today)$sum['today']++;}catch(Throwable $e){}
+ try{if((new DateTimeImmutable($r['at']))->setTimezone(new DateTimeZone('Europe/Tallinn'))->format('Y-m-d')===$today){$sum['today']++;$sum[in_array($r['result'],['would_send','sent'],true)?'today_ok':'today_bad']++;}}catch(Throwable $e){}
 }
 pp1833_reply(200,['ok'=>true,'writes_enabled'=>false,'pizzeria'=>(string)($loc['name']??''),'summary'=>$sum,'rows'=>array_slice($rows,0,60)]);

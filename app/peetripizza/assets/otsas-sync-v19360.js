@@ -8,7 +8,7 @@
  const csrf=document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const list=()=>{try{return typeof products!=='undefined'&&Array.isArray(products)?products:null}catch(_){return null}};
  const key=p=>p.category+'|'+p.name;
- let snap=null,first=true,busy=false,again=false;
+ let snap=null,busy=false,again=false;
  const now=()=>{const l=list();if(!l)return null;const m=new Map();for(const p of l)if(p&&typeof p.name==='string')m.set(key(p),!!p.available);return m;};
  async function call(changes){
   const opt=changes?{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,Accept:'application/json'},body:JSON.stringify({changes})}
@@ -22,7 +22,7 @@
    let changes=[];
    if(snap)for(const [k,a] of mine)if(snap.has(k)&&snap.get(k)!==a)changes.push({k,a});
    let j=await call(changes.length?changes.slice(0,300):null);
-   if(!j.known&&first){const out=[...mine].filter(([,a])=>!a).map(([k])=>({k,a:false}));if(out.length)j=await call(out.slice(0,300));}
+   if(!j.known){const out=[...mine].filter(([,a])=>!a).map(([k])=>({k,a:false}));if(out.length)j=await call(out.slice(0,300));}
    const off=new Set(Array.isArray(j.marks)?j.marks:[]);
    const l=list();if(!l)return;let ch=false;const late=new Map();
    for(const p of l){if(!p||typeof p.name!=='string')continue;const want=!off.has(key(p));
@@ -30,7 +30,7 @@
     if(mine.has(key(p))&&!!p.available!==mine.get(key(p))){late.set(key(p),mine.get(key(p)));continue;} // 21.0.41: tapped while the server was answering: it was put back and the tap was lost
     if(p.available!==want){p.available=want;ch=true;}}
    if(ch){try{saveProducts();}catch(_){}try{renderAux();}catch(_){}}
-   snap=now();for(const [k,a] of late)snap.set(k,a);if(late.size)again=true;first=false; // the next round sends it
+   snap=now();for(const [k,a] of late)snap.set(k,a);if(late.size)again=true; // the next round sends it
   }catch(_){/* offline: the local marks stay; next round sends them */}
   finally{busy=false;if(again){again=false;setTimeout(sync,300);}}
  }

@@ -42,7 +42,7 @@ function pp19670_subnav(string $view,bool $mgr): string {
 function pp19670_health_line(int $id,array $point,DateTimeImmutable $nowT): string {
     try{$r=pp19440_row($id,$point,$nowT);}catch(Throwable $e){return '';}
     if($r['idle'])return '';
-    $L=['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Sait'];
+    $L=['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Koduleht'];
     $o='<ul class="hl67" aria-label="Tervis">';
     foreach($L as $k=>$lbl){$x=$r['parts'][$k]??null;if(!$x)continue;
         $o.='<li class="'.htmlspecialchars($x[0],ENT_QUOTES).'" title="'.htmlspecialchars($x[1],ENT_QUOTES).'"><i aria-hidden="true"></i>'.$lbl.'<span class="sr">: '.htmlspecialchars($x[1],ENT_QUOTES).'</span></li>';}

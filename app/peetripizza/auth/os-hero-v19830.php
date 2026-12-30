@@ -45,8 +45,8 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
     $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
     $act=array_filter($tot,static fn($v)=>$v>0);$avg=pp202600_avg($tot,$today); // v20.26 (1)
     [$step,$max]=pp19800_axis(max(1.0,max($tot)/100));
-    $W=$narrow?380:900;$H=$narrow?240:300;$l=$narrow?38:66;$r=$narrow?6:10;$t=28;$b=30;$pw=$W-$l-$r;$ph=$H-$t-$b;
-    $slot=$pw/$n;$bw=min($narrow?30:56,max(3,$slot*.64));
+    $W=$narrow?380:900;$H=$narrow?240:300;$l=$narrow?38:($max>=10000?84:66);$r=$narrow?6:10;$t=28;$b=30;$pw=$W-$l-$r;$ph=$H-$t-$b;
+    $slot=$pw/$n; /* v21.0.51: «20 000 €» needs a wider edge, its first figure was cut off */ $bw=min($narrow?30:56,max(3,$slot*.64));
     $y=static fn(float $cents)=>$t+$ph-($cents/100)*$ph/$max;$f=static fn(float $v)=>round($v,1);
     $o='<svg class="cols c830 '.($narrow?'n830':'w830').'" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive '.($week?'nädalate':'päevade').' kaupa">';
     for($v=0;$v<=$max+1e-9;$v+=$step){$yy=$f($t+$ph-$v*$ph/$max);

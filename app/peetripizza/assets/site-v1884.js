@@ -19,17 +19,18 @@
   let j=null;try{j=await r.json()}catch(_){}
   return {ok:r.ok&&!!(j&&j.ok),status:r.status,j:j||{}};
  }
- const ERR={switch_off:'Omaniku keskuses on see lüliti väljas',kitchen_session_required:'Peetri Pizza sessioon aegus: logi välja ja uuesti sisse',
-  site_unavailable:'Peetri Pizza koduleht ei vastanud',site_refused:'Koduleht ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
-  not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)',
-  site_not_applied:'sait vastas, aga ei jätnud meelde'}; // v19.36: the site is read again after every change
+ const ERR={switch_off:'Robinsoni OS-is on see lüliti väljas',kitchen_session_required:'kodulehe sessioon aegus: logi välja ja uuesti sisse',
+  site_unavailable:'koduleht ei vastanud',site_refused:'koduleht ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
+  not_ours:'seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)',
+  site_not_applied:'koduleht vastas, aga ei jätnud meelde'}; // v19.36: the site is read again after every change
  const errText=e=>ERR[e]||'Ei õnnestunud';
 
  /* ---------- state ---------- */
  const st={auto:false,minutes:null,pauseOn:false,otsasOn:false,site:null,busy:false};
  async function loadWait(){
   try{const r=await fetch('api/wait-time.php',{credentials:'same-origin',cache:'no-store'});const j=await r.json();
-   if(r.ok&&j.ok){st.auto=!!j.auto;st.minutes=Number(j.minutes)||null;}}catch(_){}
+   if(r.ok&&j.ok){st.auto=!!j.auto;st.minutes=Number(j.minutes)||null;
+    const late=j.site_late?st.minutes:null;if(late&&st.late!==late)say('Ooteaeg '+late+' min ei jõudnud veel kodulehele. Proovin ise uuesti.');st.late=late;}}catch(_){}
   paint();
  }
  async function loadSite(){
@@ -119,6 +120,7 @@
   if(!box){box=document.createElement('div');box.id='pp1884-pop';pop.appendChild(box);}
   // tiles: highlight follows the select
   let h='<button type="button" class="pp1884-auto'+(st.auto?' on':'')+'" data-pp1884="auto" aria-pressed="'+st.auto+'"><b>AUTO</b><small>'+(st.auto?'Sees · valib ise järjekorra järgi':'Vali ise järjekorra järgi')+'</small></button>';
+  if(st.late)h+='<p class="pp1884-now">Kodulehel on veel eelmine ooteaeg. Proovin ise uuesti.</p>';
   if(st.pauseOn){
    h+='<strong class="pp1884-h">Pitseeria kodulehel</strong>';
    if(!st.site)h+='<p class="pp1884-now">Kodulehelt ei saanud lugeda. Proovi hiljem.</p>';
@@ -152,7 +154,7 @@
   // 21.0.38: without internet this threw and the kitchen was told nothing, although the site still sold the product
   let r;try{r=await post('api/site-control-v1884.php',{action:'otsas',type:info.type,id:info.id,missing});}catch(_){r={ok:false,j:{error:'no_answer'}};}
   if(r.ok){info.missing=missing;say(p.name+': '+(missing?'Otsas':'Saadaval')+' · ka kodulehel');}
-  else if(r.j.error==='no_answer')say(p.name+': kodulehelt ei tulnud vastust. Vaata, kas seal muutus.');
+  else if(r.j.error==='no_answer'||!r.j.error)say(p.name+': kodulehelt ei tulnud vastust. Vaata, kas seal muutus.');
   else say(p.name+': kodulehel EI muutunud. '+errText(r.j.error));
  }
  function wrapToggle(){
@@ -163,7 +165,7 @@
    const info=st.otsasOn?siteItem(p):null;
    if(!info)return orig(index);
    const before=p.available;
-   if(!confirm('Kas märkida „'+p.name+'” olekuks „'+(before?'Otsas':'Saadaval')+'”? See muutub ka peetripizza.ee lehel: '+(before?'klient ei saa seda tellida.':'klient saab jälle tellida.')))return;
+   if(!confirm('Kas märkida „'+p.name+'” olekuks „'+(before?'Otsas':'Saadaval')+'”? See muutub ka kodulehel: '+(before?'klient ei saa seda tellida.':'klient saab jälle tellida.')))return;
    const c=window.confirm;window.confirm=()=>true;
    try{orig(index)}finally{window.confirm=c}
    if(p.available!==before)pushOtsas(p,info);

@@ -25,3 +25,10 @@
 body.pp18490-pappa .oc.new{border-color:#c8102e}
 .oc .timer{flex:0 0 auto}.oc .timer small,.oc .num{white-space:nowrap}
 @media print{html body .oc .row{gap:4px}html body .oc .timer{padding:3px 6px}html body .oc .timer strong{font-size:14px}html body .oc .timer small{font-size:8px}html body .oc .num{font-size:10px}}
+/* v21.0.50, phone: logo and title in one row, the text under them at full width */
+@media screen and (max-width:600px){
+ html body .top>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ html body .top>div>img{position:absolute;top:0;left:0;margin:0;width:44px;height:44px;border-radius:10px}
+ html body .top>div>img+div h1{display:flex;align-items:center;min-height:52px;padding-left:66px;font-size:26px;line-height:1.1}
+ html body .top>div>img+div p{margin-top:10px}
+}

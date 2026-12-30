@@ -24,8 +24,9 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <link rel="stylesheet" href="assets/admin-v1900.css?v=19.2.0"><!-- 19.0: brand-book look -->
 <link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
 <link rel="stylesheet" href="assets/admin-million-v19570.css?v=19.57.0"><!-- 19.57: even tiles, no empty boxes -->
-<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/admin-v1890.js?v=18.90.0" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/admin-v1890.js?v=21.0.50" defer></script>
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
+<link rel="stylesheet" href="assets/korvallehed-v215000.css?v=21.0.50">
 </head>
 <body>
 <header>
@@ -53,7 +54,7 @@ if($pt['station_ago']!==null){$pr=$pt['station_ago']<=180?'Printeri arvuti ühen
 if($pt['print_waiting']>0){$pr='Printeri järjekorras '.(int)$pt['print_waiting'];$prCls='warn';}
 // site switches
 $siteOn=array_filter(['Tellimused'=>$sw['status'],'Ooteaeg'=>$sw['wait'],'Wolt Drive'=>$sw['wolt']]);
-$siteTxt=$siteOn?'Kodulehele läheb: '.implode(', ',array_keys($siteOn)):'Kodulehele ei lähe midagi (kõik VÄLJAS)';
+$siteTxt=$siteOn?'Kodulehele läheb: '.implode(', ',array_keys($siteOn)):'Kodulehele ei saadeta praegu midagi';
 $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
 ?>
 <main>
@@ -75,7 +76,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
     </a>
     <a class="card" href="site-sync-v1833.php">
       <?= $ico('<path d="M4 8h14l-3-3M20 16H6l3 3"/>') ?>
-      <span class="body"><strong>Peetri Pizza koduleht</strong>
+      <span class="body"><strong>Koduleht</strong>
         <span class="st"><span class="<?= $siteOn?'ok':'' ?>"><?= $e($siteTxt) ?></span><span data-pp1890-closed hidden></span></span></span>
       <?= $arrow ?>
     </a>
@@ -95,7 +96,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
       <?php if($dough): $n=$dough['next']; ?>
         <?php if($n): ?><p class="big"><?= (int)$n['packages'] ?> pakendit <small><?= $e(pp1890_day($n['date'])) ?> · <?= $e($n['status']) ?></small></p>
         <?php else: ?><p class="big">Tellitud tainast ei oota</p><?php endif; ?>
-        <p><?php $h137=pp213700_name((new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d'));$n137=pp213700_name($dough['next_order_day']); /* v21.0.37: holidays */ ?><?= $dough['order_today']?($h137!==''?'Täna on '.$e($h137).': küsi üle, kas tainast saab tellida.':'Täna saab tellida.'):'' ?><?= !$dough['order_today']||$n137!==''?' Järgmine tellimise päev: '.$e(pp1890_day($dough['next_order_day'])).($n137!==''?' on '.$e($n137).', küsi üle, kas siis saab tellida':'').'.':'' ?> Tellimise päevad E, K, R.</p>
+        <p><?php $late150=(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('H:i')>='15:05';/* v21.0.50 */$h137=pp213700_name((new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d'));$n137=pp213700_name($dough['next_order_day']); /* v21.0.37: holidays */ ?><?= $dough['order_today']?($h137!==''?'Täna on '.$e($h137).': küsi üle, kas tainast saab tellida.':($late150?'Täna saab veel tellida ainult külmutatud tainast.':'Täna saab tellida kuni 15:05.')):'' ?><?= !$dough['order_today']||$n137!==''?' Järgmine tellimise päev: '.$e(pp1890_day($dough['next_order_day'])).($n137!==''?' on '.$e($n137).', küsi üle, kas siis saab tellida':'').'.':'' ?> Tainast tellitakse E, K, R.</p>
         <?php if($dough['last']): ?><p class="muted">Viimati tuli <?= $e(pp1890_day($dough['last']['date'])) ?>: <?= (int)$dough['last']['packages'] ?> pakendit</p><?php endif; ?>
       <?php endif; ?>
       <a class="btn" href="dough.php">Taigna tellimine</a>
@@ -105,7 +106,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
       <p class="big" data-pp1890-hours>Laen…</p>
       <p class="lbl">Kodulehel otsas</p>
       <ul class="otsas" data-pp1890-otsas></ul>
-      <p class="muted" data-pp1890-otsas-note hidden>„Tagasi müüki” on ainult sellel, mille köök ise Tootedes otsa pani. Muud muudab Peetri paneel.</p>
+      <p class="muted" data-pp1890-otsas-note hidden>Ülejäänud pandi otsa mujal. Tagasi saab need panna <?= pp1890_pappa()?'ametlikus paneelis':'Peetri paneelis' ?>.</p>
     </section>
   </div>
 
@@ -118,7 +119,7 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
       <?php if($notices): ?><p class="lbl">Teated</p><ul class="list90"><?php foreach($notices as $n): ?><li class="<?= $n['current']?'cur':'' ?>"><b>„<?= $e($n['t']) ?>”</b><small><?= $e(pp1890_time($n['at'])) ?><?= $n['current']?($n['seen']?' · praegu tahvlil, nähtud':' · praegu tahvlil'):'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>
       <?php if($done): ?><p class="lbl">Tehtud</p><ul class="list90 done"><?php foreach($done as $t): ?><li><b><?= $e($t['t']) ?></b><small><?= $e(pp1890_time($t['at'])) ?><?= $t['by']!==''?' · '.$e($t['by']):'' ?></small></li><?php endforeach; ?></ul><?php endif; ?>
     </section>
-    <section class="panel pp1890-box">
+    <section class="panel pp1890-box" id="kontaktid">
       <h3>Kellele helistada</h3>
       <?php if($contacts): ?><ul class="list90 tel"><?php foreach($contacts as $c): ?><li><b><?= $e($c['n']!==''?$c['n']:$c['p']) ?></b><?php if($c['p']!==''): ?><a href="tel:<?= $e(str_replace(' ','',$c['p'])) ?>"><?= $e($c['p']) ?></a><?php endif; ?></li><?php endforeach; ?></ul>
       <?php else: ?><p class="muted">Numbreid pole veel. Omanik lisab need Robinsoni OS-is: Seaded → Köögi kontaktid.</p><?php endif; ?>
@@ -126,7 +127,6 @@ $eur=static fn(int $c):string=>number_format($c/100,0,',',' ').' €';
     </section>
   </div>
 
-  <p class="note">Siin ei saa midagi katki teha. Muuta saab ainult „Tagasi müüki” ja Peetri Pizza kodulehe lülitid.</p>
 </main>
 </body>
 </html>

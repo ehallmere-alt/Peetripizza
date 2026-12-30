@@ -90,3 +90,6 @@ body.pp1865{margin:0;background:var(--paper);color:var(--ink);font-size:16px;lin
  .pp1865 .ask{margin:10px 0 0;display:flex}
  .pp1865 .ask[hidden]{display:none!important}
 }
+
+/* v21.0.50: the first line stood right under the green band */
+.pp1865 main.in{padding-top:22px;padding-bottom:40px}

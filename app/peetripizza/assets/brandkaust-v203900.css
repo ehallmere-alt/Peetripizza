@@ -18,3 +18,4 @@ ul+p{margin-top:12px}
 .cffd200{background:#ffd200}.c00713a{background:#00713a}.c161616{background:#161616}.cffffff{background:#fff}.cc8102e{background:#c8102e}
 .ty{font:900 clamp(36px,8vw,72px)/1.1 Montserrat,sans-serif}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.ei50 img{display:block;height:84px;width:auto;margin-bottom:22px}.ei50 h1{font-size:clamp(28px,6vw,44px);line-height:1.1}.ei50 span{display:block;margin-top:6px} /* v21.0.50 */

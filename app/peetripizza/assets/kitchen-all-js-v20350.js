@@ -3275,13 +3275,14 @@ try{
  }
 
  async function load(){
-  try{const c=JSON.parse(lsGet(KEY)||'null');if(c)apply(c);}catch(_){}
+  let had=false;try{const c=JSON.parse(lsGet(KEY)||'null');if(c)had=apply(c)===true;}catch(_){}
   if(loc==='0')return;
   try{
    const r=await fetch('api/products-v1839.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
    if(!r.ok)return;
    const j=await r.json();
    if(!j||!j.ok)return;
+   if(had&&(j.known===false||j.errors&&!Array.isArray(j.errors)&&Object.keys(j.errors).length))return; // 21.0.51: the site told only a part: the list of last time stays, products this pizzeria never sells do not come up
    // v18.41: what this pizzeria switched off on the site (missing) is not shown at all — "у нас нету колы, фанты".
    // v18.84: what our kitchen switched off on the site (x.ours) stays in the list as Otsas, so it can be switched back on.
    // v19.36: «Ei müü» in Robinsoni OS (x.notsold) is never shown here, on any device of this pizzeria.
@@ -3536,10 +3537,10 @@ try{
   if(!j||!j.ok){msg(why(j),true);if(j&&j.error==='bonus_login_needed'){connected=false;paintConn();state();}return;}
   cust={id,name:j.name,balance:j.balance,pizzas:j.pizzas,per:j.per_pizza||10};
   if(!keep){mode=cust.pizzas>0?'spend':'earn';pick=null;count=1;armed=null;hold=false;} // 18.99 #2: a free pizza waiting → «Kasuta» first
-  msg('');renderCustomer();loadInvoices();
+  msg('');renderCustomer();loadInvoices();return true;
  }
- let inv={closed:[],open:[]},mode='earn',pick=null,count=1;
- async function loadInvoices(){const n=seq,j=await get('a=invoices');if(n!==seq||!cust)return;if(j&&j.ok){inv={closed:j.closed||[],open:j.open||[]};}else{inv={closed:[],open:[]};msg(why(j),true);}autoPick();renderCustomer();}
+ let inv={closed:[],open:[]},invBad=false,mode='earn',pick=null,count=1;
+ async function loadInvoices(){const n=seq,j=await get('a=invoices');if(n!==seq||!cust)return;invBad=!(j&&j.ok);if(!invBad){inv={closed:j.closed||[],open:j.open||[]};}else{inv={closed:[],open:[]};msg(why(j),true);}autoPick();renderCustomer();}
  // 18.99 #1: the newest receipt that can still be used is picked itself (almost always the customer at the till right now)
  const tms=v=>{const t=Date.parse(String(v||'').replace(' ','T'));return isNaN(t)?null:t;};
  function autoPick(){if(pick||!cust||hold)return; // hold: right after a change nothing is pre-picked (no accidental second one)
@@ -3572,6 +3573,7 @@ try{
   if(mode==='spend'&&!cust.pizzas){s.append(el('p','pp1843b-help','Tasuta pitsa jaoks on vaja '+per+' lõiku.'));return;}
   const sel=list.find(x=>x.number===pick)||null;
   s.append(el('p','pp1843b-help',!list.length?'':(sel?(mode==='earn'?'Kassa viimane tšekk on valitud. Kui see pole selle kliendi oma, vali teine:':'Avatud tšekk on valitud. Vali mitu pitsat:'):(mode==='earn'?'Vali kassa tšekk, mille klient just maksis:':'Vali avatud kassa tšekk:'))));
+   if(!list.length&&invBad){s.append(el('p','pp1843b-empty','Kassa tšekke ei saanud lugeda.'));const again=el('button','pp1843b-go','Proovi uuesti');again.type='button';again.onclick=()=>{msg('');loadInvoices();};s.append(again);return;} // 21.0.51: it said «no receipts» when the till was only not answering
   if(!list.length){s.append(el('p','pp1843b-empty',mode==='earn'?'Kassas pole viimaseid tšekke.':'Kassas pole avatud tšekki.'));}
   const ul=el('div','pp1843b-list');
   for(const i of list){
@@ -3602,6 +3604,11 @@ try{
    if(j&&j.ok){const done=mode==='earn'?'✓ '+nf(sel.slices)+' lõiku lisatud kliendile '+(who.name||'')+'.':'✓ '+count+' tasuta pitsa'+(count>1?'t':'')+' kasutatud.';
     hold=true;await openCustomer(who.id,true);if(!cust||cust.id!==who.id)return;msg(done+' Järgmine klient 3 sekundi pärast…');today();
     clearTimeout(nextT);nextT=setTimeout(()=>{nextCustomer();msg('');},3000);} // 18.99 #3
+   else if(j&&j.error==='operation_result_unknown'){ // 21.0.51: no answer → read the balance again and say what really happened
+    const was=Number(who.balance)||0;hold=true;const read=await openCustomer(who.id,true);if(!cust||cust.id!==who.id)return;
+    if(read!==true){msg(why(j),true);renderCustomer();return;}
+    const now=Number(cust.balance)||0;
+    msg(now!==was?'Läks läbi: saldo oli ×'+nf(was)+', nüüd ×'+nf(now)+'.':'Vastust ei tulnud ja saldo on endine (×'+nf(now)+'). Vaata enne uut katset tšekk #'+sel.number+' üle.',now===was);today();}
    else{msg(why(j),true);renderCustomer();}
   };
   act.append(go);s.append(act);
@@ -4636,17 +4643,18 @@ try{
   let j=null;try{j=await r.json()}catch(_){}
   return {ok:r.ok&&!!(j&&j.ok),status:r.status,j:j||{}};
  }
- const ERR={switch_off:'Omaniku keskuses on see lüliti väljas',kitchen_session_required:'Peetri Pizza sessioon aegus: logi välja ja uuesti sisse',
-  site_unavailable:'Peetri Pizza koduleht ei vastanud',site_refused:'Koduleht ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
-  not_ours:'Seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)',
-  site_not_applied:'sait vastas, aga ei jätnud meelde'}; // v19.36: the site is read again after every change
+ const ERR={switch_off:'Robinsoni OS-is on see lüliti väljas',kitchen_session_required:'kodulehe sessioon aegus: logi välja ja uuesti sisse',
+  site_unavailable:'koduleht ei vastanud',site_refused:'koduleht ei võtnud vastu',already_closed:'Pitseeria on kodulehel juba kinni',
+  not_ours:'seda ei pannud otsa see köök (näiteks toodet, mida siin ei müüda)',
+  site_not_applied:'koduleht vastas, aga ei jätnud meelde'}; // v19.36: the site is read again after every change
  const errText=e=>ERR[e]||'Ei õnnestunud';
 
  /* ---------- state ---------- */
  const st={auto:false,minutes:null,pauseOn:false,otsasOn:false,site:null,busy:false};
  async function loadWait(){
   try{const r=await fetch('api/wait-time.php',{credentials:'same-origin',cache:'no-store'});const j=await r.json();
-   if(r.ok&&j.ok){st.auto=!!j.auto;st.minutes=Number(j.minutes)||null;}}catch(_){}
+   if(r.ok&&j.ok){st.auto=!!j.auto;st.minutes=Number(j.minutes)||null;
+    const late=j.site_late?st.minutes:null;if(late&&st.late!==late)say('Ooteaeg '+late+' min ei jõudnud veel kodulehele. Proovin ise uuesti.');st.late=late;}}catch(_){}
   paint();
  }
  async function loadSite(){
@@ -4736,6 +4744,7 @@ try{
   if(!box){box=document.createElement('div');box.id='pp1884-pop';pop.appendChild(box);}
   // tiles: highlight follows the select
   let h='<button type="button" class="pp1884-auto'+(st.auto?' on':'')+'" data-pp1884="auto" aria-pressed="'+st.auto+'"><b>AUTO</b><small>'+(st.auto?'Sees · valib ise järjekorra järgi':'Vali ise järjekorra järgi')+'</small></button>';
+  if(st.late)h+='<p class="pp1884-now">Kodulehel on veel eelmine ooteaeg. Proovin ise uuesti.</p>';
   if(st.pauseOn){
    h+='<strong class="pp1884-h">Pitseeria kodulehel</strong>';
    if(!st.site)h+='<p class="pp1884-now">Kodulehelt ei saanud lugeda. Proovi hiljem.</p>';
@@ -4769,7 +4778,7 @@ try{
   // 21.0.38: without internet this threw and the kitchen was told nothing, although the site still sold the product
   let r;try{r=await post('api/site-control-v1884.php',{action:'otsas',type:info.type,id:info.id,missing});}catch(_){r={ok:false,j:{error:'no_answer'}};}
   if(r.ok){info.missing=missing;say(p.name+': '+(missing?'Otsas':'Saadaval')+' · ka kodulehel');}
-  else if(r.j.error==='no_answer')say(p.name+': kodulehelt ei tulnud vastust. Vaata, kas seal muutus.');
+  else if(r.j.error==='no_answer'||!r.j.error)say(p.name+': kodulehelt ei tulnud vastust. Vaata, kas seal muutus.');
   else say(p.name+': kodulehel EI muutunud. '+errText(r.j.error));
  }
  function wrapToggle(){
@@ -4780,7 +4789,7 @@ try{
    const info=st.otsasOn?siteItem(p):null;
    if(!info)return orig(index);
    const before=p.available;
-   if(!confirm('Kas märkida „'+p.name+'” olekuks „'+(before?'Otsas':'Saadaval')+'”? See muutub ka peetripizza.ee lehel: '+(before?'klient ei saa seda tellida.':'klient saab jälle tellida.')))return;
+   if(!confirm('Kas märkida „'+p.name+'” olekuks „'+(before?'Otsas':'Saadaval')+'”? See muutub ka kodulehel: '+(before?'klient ei saa seda tellida.':'klient saab jälle tellida.')))return;
    const c=window.confirm;window.confirm=()=>true;
    try{orig(index)}finally{window.confirm=c}
    if(p.available!==before)pushOtsas(p,info);
@@ -5181,7 +5190,7 @@ try{
  const csrf=document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const list=()=>{try{return typeof products!=='undefined'&&Array.isArray(products)?products:null}catch(_){return null}};
  const key=p=>p.category+'|'+p.name;
- let snap=null,first=true,busy=false,again=false;
+ let snap=null,busy=false,again=false;
  const now=()=>{const l=list();if(!l)return null;const m=new Map();for(const p of l)if(p&&typeof p.name==='string')m.set(key(p),!!p.available);return m;};
  async function call(changes){
   const opt=changes?{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,Accept:'application/json'},body:JSON.stringify({changes})}
@@ -5195,7 +5204,7 @@ try{
    let changes=[];
    if(snap)for(const [k,a] of mine)if(snap.has(k)&&snap.get(k)!==a)changes.push({k,a});
    let j=await call(changes.length?changes.slice(0,300):null);
-   if(!j.known&&first){const out=[...mine].filter(([,a])=>!a).map(([k])=>({k,a:false}));if(out.length)j=await call(out.slice(0,300));}
+   if(!j.known){const out=[...mine].filter(([,a])=>!a).map(([k])=>({k,a:false}));if(out.length)j=await call(out.slice(0,300));}
    const off=new Set(Array.isArray(j.marks)?j.marks:[]);
    const l=list();if(!l)return;let ch=false;const late=new Map();
    for(const p of l){if(!p||typeof p.name!=='string')continue;const want=!off.has(key(p));
@@ -5203,7 +5212,7 @@ try{
     if(mine.has(key(p))&&!!p.available!==mine.get(key(p))){late.set(key(p),mine.get(key(p)));continue;} // 21.0.41: tapped while the server was answering: it was put back and the tap was lost
     if(p.available!==want){p.available=want;ch=true;}}
    if(ch){try{saveProducts();}catch(_){}try{renderAux();}catch(_){}}
-   snap=now();for(const [k,a] of late)snap.set(k,a);if(late.size)again=true;first=false; // the next round sends it
+   snap=now();for(const [k,a] of late)snap.set(k,a);if(late.size)again=true; // the next round sends it
   }catch(_){/* offline: the local marks stay; next round sends them */}
   finally{busy=false;if(again){again=false;setTimeout(sync,300);}}
  }

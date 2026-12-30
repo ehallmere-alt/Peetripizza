@@ -151,10 +151,10 @@ check('18.65 «Siiski on printer» takes it back', not p['noprinter'] and not p[
 check('18.65 one point never sees another point\'s ticks', p['steps']['sound'] is False and p['count'] == 0, p)
 
 code, html_out = req('seadistus.php?p=9103&lang=ru', raw=True)
-check('18.65 setup page opens without login, RU, no CSRF in the page', code == 200 and 'Настройка новой точки' in html_out and 'pp-wait-csrf' not in html_out, code)
+check('18.65 setup page opens without login, RU, no CSRF in the page', code == 200 and 'Настройка новой пиццерии' in html_out and 'pp-wait-csrf' not in html_out, code)
 check('18.65 setup page has a strict CSP (no inline script)', '<script>' not in html_out and 'onclick=' not in html_out and ' style="' not in html_out)
 code, html_out = req('seadistus.php?lang=xx', headers=S, raw=True)
-check('18.65 logged in: own pizzeria, 4/4 ready, CSRF meta, bad lang falls back to ET', code == 200 and 'Uus Punkt' in html_out and '4 / 4' in html_out and 'pp-wait-csrf' in html_out and 'Uue punkti seadistus' in html_out, html_out[:200])
+check('18.65 logged in: own pizzeria, 4/4 ready, CSRF meta, bad lang falls back to ET', code == 200 and 'Uus Punkt' in html_out and '4 / 4' in html_out and 'pp-wait-csrf' in html_out and 'Uue pitseeria seadistus' in html_out, html_out[:200])
 code, html_out = req('seadistus.php?p=9104', headers=S, raw=True)
 check('18.65 link of another pizzeria warns instead of mixing', 'teise pitseeriasse' in html_out, code)
 dash = open(WEB + '/dashboard.php').read()

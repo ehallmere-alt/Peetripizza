@@ -84,6 +84,7 @@ if($token!==''){
   if(is_array($json)){foreach(['jobs','station','agent'] as $k)if(is_array($json[$k]??null))$state[$k]=$json[$k];}
  }
  $now=time();
+ $before=is_array($state['agent'])?$state['agent']:[];
  $prevErr=is_array($state['agent'])?(string)($state['agent']['error']??''):'';
  $state['agent']=['seen'=>$now,'printer'=>pp1862_str($in['printer']??'',60),'ver'=>pp1862_str($in['ver']??'',20),'error'=>$prevErr];
  if($action==='next'){
@@ -101,7 +102,9 @@ if($token!==''){
    $state['jobs'][$pick]['tries']=(int)($state['jobs'][$pick]['tries']??0)+1;
    $j=$state['jobs'][$pick];$out=['id'=>$j['id'],'kind'=>(string)($j['kind']??''),'number'=>(string)($j['number']??''),'html'=>$j['html']];
   }
-  pp1862_write($file,$state);
+  // v21.0.51: nothing to print and nothing new to say: the whole queue is not written again every 2 s («seen» may be 6 s old, silent means 20 s)
+  $a=$state['agent'];unset($a['seen']);$b=$before;unset($b['seen']);
+  if($out!==null||$a!=$b||$now-(int)($before['seen']??0)>=6)pp1862_write($file,$state);
   pp1862_reply(200,['ok'=>true,'job'=>$out,'agent_version'=>PP1862_AGENT_VERSION]);
  }
  // done

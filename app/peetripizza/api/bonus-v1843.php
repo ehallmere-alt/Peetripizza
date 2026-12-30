@@ -185,7 +185,8 @@ if($a==='earn'||$a==='spend'){
     $lock=@fopen($dir.'/bonus-operations-'.$pid.'.lock','c');
     if(!$lock||!flock($lock,LOCK_EX)){if(is_resource($lock))fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);}
     $ledgerFile=$dir.'/bonus-operations-'.$pid.'.json';
-    $decoded=is_file($ledgerFile)?json_decode((string)@file_get_contents($ledgerFile),true):['operations'=>[]];
+    if(!pp214700_aside($ledgerFile)){flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);} // v21.0.51: a damaged ledger stopped every bonus for good; the site itself still refuses a receipt that is used
+    $decoded=is_file($ledgerFile)?(json_decode((string)@file_get_contents($ledgerFile),true)??['operations'=>[]]):['operations'=>[]];
     if(!is_array($decoded)||!is_array($decoded['operations']??null)){
         flock($lock,LOCK_UN);fclose($lock);pp1843b_reply(503,['ok'=>false,'error'=>'storage_invalid']);
     }

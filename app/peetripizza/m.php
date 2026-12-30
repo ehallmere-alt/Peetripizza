@@ -26,12 +26,12 @@ $url=static fn(string $v,string $x=''):string=>'m.php?c='.rawurlencode($c).'&l='
 $row=static fn(array $r):string=>'<li'.($r[3]===''?' class="np"':'').'>'.($r[3]!==''?'<img src="'.$e($r[3]).'" alt="" width="96" height="96" loading="lazy">':'').'<div><h3>'.$e($r[0]).'</h3>'
     .($r[1]!==''?'<p>'.$e($r[1]).'</p>':'').($r[4]?'<p class="al">'.$e($t[2].': '.implode(', ',$r[4])).'</p>':'').'</div><strong>'.$e(pp203400_eur($r[2])).'</strong></li>';
 ?><!doctype html>
-<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].($P?' · '.$P['name']:'')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=21.0.45"></head>
+<html lang="<?= $l ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($t[0].($P?' · '.$P['name']:'')) ?></title><link rel="stylesheet" href="assets/lauamenuu-v203900.css?v=21.0.50"></head>
 <body class="<?= $pp?'pappa':'peetri' ?>"><header id="top"><img src="assets/<?= $pp?'logo-pappa-v204100.webp':'logo-peetri-v204100.webp' ?>" alt="<?= $pp?'Pappa Pizza':'Peetri Pizza' ?>"><h1><?= $e($P?$P['name']:$t[0]) ?></h1>
 <?php if($id): ?><nav class="lg"><?php foreach(['et'=>'Eesti','ru'=>'Русский','en'=>'English'] as $k=>$n): ?><a lang="<?= $k ?>" href="<?= $e($url($A===null&&!$kid?'':$s('v'),$k)) ?>"<?= $k===$l?' aria-current="true"':'' ?>><?= $n ?></a><?php endforeach; ?></nav><?php endif; ?><?= $N ?></header>
 <?php if($A===null&&!$kid&&$P&&$P['s']): ?><nav class="gr"><?php foreach($P['s'] as $i=>[$n,$_]): ?><a href="#g<?= $i ?>"><?= $e($n) ?></a><?php endforeach; ?></nav><?php endif; ?><main>
-<?php if(!$id||!$P): ?><p class="no"><?= $e($id?$t[5]:$t[6]) ?></p>
-<?php elseif(!$P['s']): ?><p class="no"><?= $e($t[5]) ?></p>
+<?php if(!$id||!$P): ?><div class="no"><p><?= $e($id?$t[5]:$t[6]) ?></p><?php if(!$id): ?><p><a class="nu50" href="https://peetripizza.ee">peetripizza.ee</a> <a class="nu50 li" href="https://pappapizza.ee">pappapizza.ee</a></p><?php endif; ?></div>
+<?php elseif(!$P['s']): ?><div class="no"><p><?= $e($t[5]) ?></p><p><a class="nu50" href="<?= $e($P['url']) ?>"><?= $e($t[7]) ?></a><?php if($P['phone']!==''): ?> <a class="nu50 li" href="tel:+372<?= $e(preg_replace('/\D/','',$P['phone'])) ?>"><?= $e($P['phone']) ?></a><?php endif; ?></p></div>
 <?php elseif($A!==null): ?><?= pp205000_html($P,$l,$A,$url) ?>
 <?php elseif($kid): ?><?= pp214500_html($P,$l,$row,$url('')) ?>
 <?php elseif(!empty($P['d']['pizzas'])): ?><a class="ei50" href="<?= $e($url('0')) ?>"><b><?= $e(PP205000_T[$l]['go']) ?></b><span><?= $e(PP205000_T[$l]['go2']) ?></span></a><?= pp214500_button($P,$l,$url('laps')) ?><?= $K ?>
