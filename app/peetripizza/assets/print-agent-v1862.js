@@ -55,7 +55,7 @@
    return info.agent_error?'Töötab'+p+'. Viimane viga: '+info.agent_error+' (see tšekk läks Chrome\'i kaudu).':'Töötab'+p+'. Printimisakent ei tule.';
   }
   const min=Math.round(a/60);
-  return 'Ei vasta ('+(min<1?'alla minuti':min+' min')+'). Kas köögi arvuti on sees? Seni prindib Chrome nagu enne.';
+  return 'Ei vasta ('+(min<1?'alla minuti':min<60?min+' min':min<2880?Math.round(min/60)+' h':Math.round(min/1440)+' päeva')+'). Kas köögi arvuti on sees? Seni prindib Chrome nagu enne.';
  }
  function paint(){
   const s=$('pp1862-status');if(!s)return;

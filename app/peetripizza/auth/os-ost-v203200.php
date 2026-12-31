@@ -34,7 +34,8 @@ function pp203200_ost_page(array $c): string {
     foreach($T['g'] as $n=>$g)$o.='<tr><th>'.$e($n).'</th><td>'.pp203200_kg((float)$g).'</td><td class="w"></td><td class="w"></td></tr>';
     $o.='</tbody></table></div>';
     $o.=($T['ok']<$T['all']?'<p class="msg bad part32">Nimekiri pole täielik: arvestatud '.pp203000_n($T['ok']).' pitsat '.pp203000_n($T['all']).'-st. '.($T['miss']?'Grammid puuduvad: '.$e(implode(', ',array_slice(array_keys($T['miss']),0,6))).(count($T['miss'])>6?' ja veel '.(count($T['miss'])-6):'').'.':'Osal pitsadest pole suurus teada.').'</p>':'')
-        .'<p class="hint30">Viimase 7 täis päeva müük × retsept'.($sp?' + '.$sp.'% varu':'').', ümardatud üles. Lisandeid, jooke ja praaki see ei arvesta. OS ise midagi ei telli.</p>';
+        .'<p class="hint30">Viimase 7 täis päeva müük × retsept'.($sp?' + '.$sp.'% varu':'').', ümardatud üles. Lisandeid, jooke ja praaki see ei arvesta. OS ise midagi ei telli.</p>'
+        .(($h54=pp212700_list($c['now']->modify('-7 days')->format('Y-m-d'),$c['now']->format('Y-m-d')))!==''?'<p class="hint30">Nende päevade sees oli püha ('.$h54.'), tavaline nädal võib olla teistsugune.</p>':'');
     return $o.'<p class="noprint"><button type="button" class="btn30" data-pp1869-print>Prindi</button></p></section>';
 }
 

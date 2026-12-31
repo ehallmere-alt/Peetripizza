@@ -2677,7 +2677,7 @@ try{
   const el=$('pp1822-status');if(!el)return;
   if(station){el.textContent='See arvuti prindib köögi tšekke.'+(lastPrinted?' Viimane: #'+lastPrinted:'')+(lastSeen?'':' Ühendan…');return;}
   if(!hub){el.textContent='';return;}
-  try{const j=await api(null);const a=j.station_seen_ago;el.textContent=a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.'+(j.waiting?' Ootel: '+j.waiting:''):'Köögi arvuti ei vasta. Ava seal rakendus ja lülita sisse „See arvuti on köögi printer”.';}
+  try{const j=await api(null);const a=j.station_seen_ago;el.textContent=a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.'+(j.waiting?' Ootel: '+j.waiting:''):'Köögi arvuti ei vasta. Ava seal rakendus: Seaded, Printer, „On köögi arvuti”.';}
   catch(_){el.textContent='Serverit ei saa kätte.';}
  }
  function ui(){
@@ -4015,7 +4015,7 @@ try{
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const num=v=>v===null||v===undefined?'—':Number(v).toLocaleString('et-EE',{minimumFractionDigits:1,maximumFractionDigits:1});
  const label={today:'täna',yesterday:'eile','7d':'viimase 7 päeva',month:'sel kuul',lastmonth:'eelmisel kuul'};
- let box=null,seq=0,lastAt=0,shown=false;
+ let box=null,seq=0,lastAt=0,shown=false,okP='',okAt='';
  function mount(){
   const root=document.getElementById('pp1800-dashboard');if(!root)return null;
   let b=document.getElementById('pp1861-ratings');if(b)return b;
@@ -4062,8 +4062,11 @@ try{
  async function load(p){
   box=box||mount();if(!box)return;p=p||period();const my=++seq;lastAt=Date.now();
   try{const r=await fetch('api/ratings-v1861.php?period='+encodeURIComponent(p),{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
-   const j=await r.json().catch(()=>null);if(my!==seq)return;if(!r.ok||!j||!j.ok)throw Error('ratings');render(j,p);}
-  catch(_){if(my===seq&&box)box.querySelector('.r-body').innerHTML='<p class="r-empty">Hindeid ei saanud laadida. Proovi hiljem uuesti.</p>';}
+   const j=await r.json().catch(()=>null);if(my!==seq)return;if(!r.ok||!j||!j.ok)throw Error('ratings');render(j,p);okP=p;okAt=new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(new Date());}
+  catch(_){
+   // 21.0.54: the minute refresh failed: the ratings of this period stay, with the hour they were read
+   if(my===seq&&box&&okP===p){let n=box.querySelector('.r-vana');if(!n){n=document.createElement('p');n.className='r-empty r-vana';box.querySelector('.r-body').prepend(n);}n.textContent='Ühendus katkes. Hinded on kell '+okAt+' seisuga.';return;}
+   if(my===seq&&box)box.querySelector('.r-body').innerHTML='<p class="r-empty">Hindeid ei saanud laadida. Proovi hiljem uuesti.</p>';}
  }
  // same rhythm as the dashboard: load when Statistika is opened, then once a minute while it is open
  setInterval(()=>{
@@ -4170,7 +4173,7 @@ try{
    return info.agent_error?'Töötab'+p+'. Viimane viga: '+info.agent_error+' (see tšekk läks Chrome\'i kaudu).':'Töötab'+p+'. Printimisakent ei tule.';
   }
   const min=Math.round(a/60);
-  return 'Ei vasta ('+(min<1?'alla minuti':min+' min')+'). Kas köögi arvuti on sees? Seni prindib Chrome nagu enne.';
+  return 'Ei vasta ('+(min<1?'alla minuti':min<60?min+' min':min<2880?Math.round(min/60)+' h':Math.round(min/1440)+' päeva')+'). Kas köögi arvuti on sees? Seni prindib Chrome nagu enne.';
  }
  function paint(){
   const s=$('pp1862-status');if(!s)return;

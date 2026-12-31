@@ -22,6 +22,7 @@ if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
 }
 $id=pp204800_qr_find($k);
 $name='';if($id>0)foreach(pp1815_locations() as $l)if((int)$l['id']===$id)$name=(string)$l['name'];
+if($name!=='')$name=(string)(pp1847_overrides()['names'][$id]??$name); // v21.0.54: the name given in OS
 if($id>0&&$name==='')$id=0;
 if($id<1&&$err==='')$err='code';
 $T=['csrf'=>'Leht oli liiga kaua lahti. Vajuta uuesti.','many'=>'Liiga palju katseid. Proovi 15 minuti pärast.','code'=>'See kood enam ei kehti. Palu omanikul teha uus: Robinsoni OS, Pitseeriad, Tahvel.',
@@ -29,10 +30,10 @@ $T=['csrf'=>'Leht oli liiga kaua lahti. Vajuta uuesti.','many'=>'Liiga palju kat
 $pappa=$id>0&&pp1848_brand($id)==='pappa';$h=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 ?><!doctype html>
 <html lang="et"<?= $pappa?' class="pappa"':'' ?>><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="<?= $pappa?'#b5121b':'#00824a' ?>">
-<title>Uus tahvel</title><link rel="stylesheet" href="assets/tahvel-v204800.css?v=20.48.0"></head><body><main>
+<title>Uus tahvel</title><link rel="stylesheet" href="assets/tahvel-v204800.css?v=21.0.54"></head><body><main>
 <img src="assets/<?= $pappa?'pappa-logo-v1848.png':'pp-logo-square.png' ?>" alt="<?= $pappa?'Pappa Pizza':'Peetri Pizza' ?>" width="96" height="96">
-<?php if($id>0): ?><h1><?= $h($name) ?></h1><p>See tahvel logib sisse selle pitseeria kööki ja jääb meelde.</p>
+<?php if($id>0): ?><h1><?= $h($name) ?></h1><p>See tahvel logib sisse selle pitseeria kööki ja jääb meelde.<span lang="ru">Планшет войдёт в кухню этой пиццерии и запомнит вход.</span><span lang="en">This tablet logs in to the kitchen of this pizzeria and stays logged in.</span></p>
 <?php if($err!==''): ?><p class="err" role="alert"><?= $h($T[$err]) ?></p><?php endif; ?>
 <form method="post" action="tahvel.php"><input type="hidden" name="csrf" value="<?= $h(pp_csrf()) ?>"><input type="hidden" name="k" value="<?= $h($k) ?>"><button type="submit">Logi sisse</button></form>
-<?php else: ?><h1>Uus tahvel</h1><p class="err" role="alert"><?= $h($T[$err]) ?></p><a href="/peetripizza/">Logi sisse parooliga</a><?php endif; ?>
+<?php else: ?><h1>Uus tahvel</h1><p class="err" role="alert"><?= $h($T[$err]) ?><?php if($err==='code'): ?><span lang="ru">Код больше не действует. Попроси у владельца новый.</span><span lang="en">This code no longer works. Ask the owner for a new one.</span><?php endif; ?></p><a href="/peetripizza/">Logi sisse parooliga</a><?php endif; ?>
 </main></body></html>

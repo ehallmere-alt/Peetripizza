@@ -27,7 +27,8 @@ function pp203200_k_all(): array {
         if($x===false)unset($o[$k]);elseif(is_array($x)&&preg_match('/^\d{4}-\d\d-\d\d$/D',(string)($x['d']??'')))$o[$k]=['d'=>$x['d'],'id'=>(int)($x['id']??0)];}
     return $o;
 }
-function pp203200_k_post(array $p,array $ids,string $today): bool {
+function pp203200_k_post(array $p,array $ids,string $today): bool {return pp1881m_locked(PP203200_K,static fn()=>pp203200_k_post0($p,$ids,$today))===true;} // v21.0.54
+function pp203200_k_post0(array $p,array $ids,string $today): bool {
     $k=is_string($p['what']??null)?$p['what']:'';if(!isset(PP203200_TEST[$k]))return false;
     $all=(array)(pp1881m_read(PP203200_K)['k']??[]);
     if(!empty($p['undo']))$all[$k]=false;

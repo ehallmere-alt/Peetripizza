@@ -99,3 +99,15 @@ html body.os93 .mg76 li.old76 time{color:#56655c}
 @media screen{html body.os93 .a4 .days tr.empty :is(td,th){color:#6b6b6b}}
 html body.os93 .point.zero02 .today b{color:#66746c}
 @media(max-width:480px){html body.os93 :is(.kb47l,.w47l) small.m47{white-space:normal;overflow:visible}}
+/* v21.0.54 */
+html body.os93 .rc251-grid li a :is(.t,.t b,small){min-width:0;overflow-wrap:anywhere}
+html body.os93.v-teekond main :is(a,p,li:not(.st91 li),h2,h3) :is(b,small,span){min-width:0;overflow-wrap:anywhere}
+html body.os93 .who81 li small{font-size:13px}
+html body.os93 .va53 .mu54{flex:0 0 auto}
+html body.os93 .va53 .mu54[open]{flex:1 1 100%}
+html body.os93 .va53 .mu54>summary{display:flex;align-items:center;min-height:44px;padding:0 8px;cursor:pointer;color:#56655c;font-size:14px;font-weight:600;text-decoration:underline;list-style:none}
+html body.os93 .va53 .mu54>summary::-webkit-details-marker{display:none}
+html body.os93 .es480-go .ar52{margin-left:4px;color:#c9a45c}
+html body.os93.v-kalender nav a[aria-label] .ar52{margin:0 3px 0 0}
+html body.os93.v-kalender nav a[aria-label] .ar52.l{margin:0 0 0 3px}
+html body.os93 .va53 .a53:empty{display:none}

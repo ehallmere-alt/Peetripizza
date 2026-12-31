@@ -7,7 +7,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const num=v=>v===null||v===undefined?'—':Number(v).toLocaleString('et-EE',{minimumFractionDigits:1,maximumFractionDigits:1});
  const label={today:'täna',yesterday:'eile','7d':'viimase 7 päeva',month:'sel kuul',lastmonth:'eelmisel kuul'};
- let box=null,seq=0,lastAt=0,shown=false;
+ let box=null,seq=0,lastAt=0,shown=false,okP='',okAt='';
  function mount(){
   const root=document.getElementById('pp1800-dashboard');if(!root)return null;
   let b=document.getElementById('pp1861-ratings');if(b)return b;
@@ -54,8 +54,11 @@
  async function load(p){
   box=box||mount();if(!box)return;p=p||period();const my=++seq;lastAt=Date.now();
   try{const r=await fetch('api/ratings-v1861.php?period='+encodeURIComponent(p),{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
-   const j=await r.json().catch(()=>null);if(my!==seq)return;if(!r.ok||!j||!j.ok)throw Error('ratings');render(j,p);}
-  catch(_){if(my===seq&&box)box.querySelector('.r-body').innerHTML='<p class="r-empty">Hindeid ei saanud laadida. Proovi hiljem uuesti.</p>';}
+   const j=await r.json().catch(()=>null);if(my!==seq)return;if(!r.ok||!j||!j.ok)throw Error('ratings');render(j,p);okP=p;okAt=new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(new Date());}
+  catch(_){
+   // 21.0.54: the minute refresh failed: the ratings of this period stay, with the hour they were read
+   if(my===seq&&box&&okP===p){let n=box.querySelector('.r-vana');if(!n){n=document.createElement('p');n.className='r-empty r-vana';box.querySelector('.r-body').prepend(n);}n.textContent='Ühendus katkes. Hinded on kell '+okAt+' seisuga.';return;}
+   if(my===seq&&box)box.querySelector('.r-body').innerHTML='<p class="r-empty">Hindeid ei saanud laadida. Proovi hiljem uuesti.</p>';}
  }
  // same rhythm as the dashboard: load when Statistika is opened, then once a minute while it is open
  setInterval(()=>{

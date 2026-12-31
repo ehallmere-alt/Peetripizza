@@ -55,7 +55,7 @@ life(3);site(closed=True);s=M()[0];check('KINNI on the site: nothing is said',s=
 site(at=int(time.time())-3600);s=M()[0];check('old copy of the site: hours only','umbes' not in s and 'Lahti kuni' in s,s)
 site();special({D(0):'kinni',D(1):'11:00–18:00'});s,h,_=M();check('special day: closed today, opens tomorrow by the special hours','ki58' in s and 'Kinni, avame homme kell 11:00' in s and 'umbes' not in s,s)
 d=T0+datetime.timedelta(1);check('special days are in the list of hours','<dt>%d.%02d</dt><dd>11:00–18:00</dd>'%(d.day,d.month) in h,h[-1500:])
-special({D(0):'kinni',D(1):'kinni'});check('closed today and tomorrow','<span>Täna kinni</span>' in M()[0],M()[0])
+special({D(0):'kinni',D(1):'kinni'});check('closed today and tomorrow: the next day it opens',re.search(r'<span>Kinni, avame [ETKNRLP] kell \d\d:\d\d</span>',M()[0]) and 'avame homme' not in M()[0],M()[0])
 special({D(0):'00:00–23:59'});s=M()[0];check('special day: open until its own time','Lahti kuni 23:59' in s and 'umbes 20 min' in s,s)
 special({});site(hours=[]);check('hours unknown: no strip',M()[0]=='',M()[0])
 site()
@@ -66,7 +66,7 @@ def at(day,hm):
     return subprocess.run(['php','-r',code,WEB,day+' '+hm],capture_output=True,text=True).stdout
 site(hours=HR,at=int(time.time()));FR,SA,SU='2027-03-05','2027-03-06','2027-03-07'
 w=[at(FR,'09:59'),at(FR,'10:00'),at(FR,'23:30'),at(SA,'01:59'),at(SA,'02:00'),at(SA,'20:59'),at(SA,'21:00'),at(SU,'12:00')]
-check('the clock: before, open, after midnight, closed tomorrow',w==['Kinni, avame kell 10:00','Lahti kuni 02:00','Lahti kuni 02:00','Lahti kuni 02:00','Kinni, avame kell 11:00','Lahti kuni 21:00','Täna kinni','Täna kinni'],w)
+check('the clock: before, open, after midnight, next days unknown',w==['Kinni, avame kell 10:00','Lahti kuni 02:00','Lahti kuni 02:00','Lahti kuni 02:00','Kinni, avame kell 11:00','Lahti kuni 21:00','','Täna kinni'],w)
 w=at('2027-12-24','12:00');check('a holiday without own hours: told that the hours may differ',w=='Lahti kuni 02:00Täna on püha, kellaajad võivad erineda.',w)
 special({'2027-12-24':'10:00–15:00'});w=at('2027-12-24','12:00');check('a holiday with own hours: those hours, no remark',w=='Lahti kuni 15:00',w);special({})
 # the hall screen

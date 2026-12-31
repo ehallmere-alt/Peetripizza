@@ -11,7 +11,7 @@ const PPFR_PATH_MAX=200;
 /** key => [name, what to do now] */
 const PPFR_STEPS=['avaldus'=>['Avaldus','Pane avaldus kirja'],'kohtumine'=>['Kohtumine','Lepi kohtumine kokku'],'leping'=>['Leping','Allkirjasta leping'],
     'koolitus'=>['Koolitus','Õppetunnid ja eksam'],'avamine'=>['Avamine','Vii avamise nimekiri lõpuni']];
-const PPFR_PATH_OK=['ok'=>'Salvestatud.','del'=>'Partner kustutatud.','nimi'=>'Kirjuta nimi.','mail'=>'Salvestatud, aga e-post oli vigane ja jäi tühjaks.','viga'=>'Ei saanud salvestada. Proovi uuesti.'];
+const PPFR_PATH_OK=['ok'=>'Salvestatud.','del'=>'Partner kustutatud.','nimi'=>'Kirjuta nimi.','mail'=>'Salvestatud, aga e-post oli vigane: seda ei muudetud.','viga'=>'Ei saanud salvestada. Proovi uuesti.'];
 
 function ppfr_path_all(): array {
     $o=[];
@@ -46,8 +46,8 @@ function ppfr_path_post(array $p,string $today): string {
     if($w==='new'||$w==='edit'){
         if($w==='edit'&&!$r)return 'v=teekond';
         $n=pp19950_text($g('n'),60);if($n==='')return 'v=teekond'.($r?'&p='.$id:'').'&ok43=nimi';
-        $mail=pp19950_text($g('e'),80);$bad=$mail!==''&&!filter_var($mail,FILTER_VALIDATE_EMAIL);
-        $x=['n'=>$n,'t'=>pp19950_text($g('t'),60),'b'=>$g('b')==='pappa'?'pappa':'peetri','ph'=>pp19950_text($g('ph'),40),'e'=>$bad?'':$mail,'x'=>pp19950_text($g('x'),1000,true)];
+        $mail=pp19950_text($g('e'),80);$bad=$mail!==''&&!filter_var($mail,FILTER_VALIDATE_EMAIL);$had=$w==='edit'?(string)($r['e']??''):'';
+        $x=['n'=>$n,'t'=>pp19950_text($g('t'),60),'b'=>$g('b')==='pappa'?'pappa':'peetri','ph'=>pp19950_text($g('ph'),40),'e'=>$bad?$had:$mail,'x'=>pp19950_text($g('x'),1000,true)];
         if($w==='edit')return $go($id,$one($id,static fn(array $y):array=>$x+$y),$bad?'mail':'ok');
         if($w==='new'){$id=bin2hex(random_bytes(4));$r=['s'=>['avaldus'=>$today],'d'=>'','av'=>'','off'=>0,'at'=>time()];}
         return $go($id,$put($id,$x+$r),$bad?'mail':'ok');
@@ -55,7 +55,7 @@ function ppfr_path_post(array $p,string $today): string {
     if(!$r)return 'v=teekond';
     if($w==='del'){if(empty($p['sure']))return 'v=teekond&p='.$id;return $go('',pp19950_update(PPFR_PATH,static function(array $j)use($id):array{unset($j['p'][$id]);return $j;}),'del');}
     if($w==='step'){$k=$g('k');if(!isset(PPFR_STEPS[$k]))return 'v=teekond&p='.$id;$un=isset($r['s'][$k]);return $go($id,$one($id,static function(array $x)use($k,$un,$today):array{$x['s']=(array)($x['s']??[]);if($un)unset($x['s'][$k]);else{$x['s'][$k]=$today;$x['d']='';}return $x;}));}
-    if($w==='date'){$d=$g('d');$d=pp19950_date_ok($d)?$d:'';return $go($id,$one($id,static fn(array $x):array=>['d'=>$d]+$x));}
+    if($w==='date'){$d=$g('d');if($d!==''&&!pp19950_date_ok($d))return $go($id,false,'viga');return $go($id,$one($id,static fn(array $x):array=>['d'=>$d]+$x));}
     if($w==='off'){$off=$r['off']?0:time();return $go($id,$one($id,static fn(array $x):array=>['off'=>$off]+$x));}
     if($w==='av'){ // the opening list of v19.95 gets the name of the partner's place
         if(isset(pp19951_all()[$r['av']]))return 'v=uus&a='.$r['av'];

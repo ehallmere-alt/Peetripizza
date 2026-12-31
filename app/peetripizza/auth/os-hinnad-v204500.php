@@ -49,7 +49,7 @@ function pp204500_prints(array $ids,int $now,bool $ask): array {
 /** For the number on the tab: the site is not asked. */
 function pp204500_old_count(array $ids,int $now): int {try{return count(array_filter(pp204500_prints($ids,$now,false),static fn($x)=>(bool)$x['ch']));}catch(Throwable){return 0;}}
 function pp204500_forget(array $p,array $ids): string {
-    $k=(string)(is_string($p['k']??null)?$p['k']:'');pp19950_update(PP204500_HIND,static function(array $j)use($k,$ids):?array{if(!isset($j[$k])||!in_array((int)$j[$k]['id'],$ids,true))return null;unset($j[$k]);return $j;});return 'v=trykised#vana43';
+    $k=(string)(is_string($p['k']??null)?$p['k']:'');pp206500_say(pp19950_update(PP204500_HIND,static function(array $j)use($k,$ids):?array{if(!isset($j[$k])||!in_array((int)$j[$k]['id'],$ids,true))return null;unset($j[$k]);return $j;}));return 'v=trykised#vana43';
 }
 /** Above the prints. $c as in pp203400_page. */
 function pp204500_old_box(array $c): string {

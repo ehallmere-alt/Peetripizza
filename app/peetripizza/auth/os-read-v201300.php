@@ -91,7 +91,7 @@ function pp201300_matrix(array $perPt,callable $nameOf,callable $chip,string $ol
 /** (6) Complaint → kitchen task text: order and category only, never the customer's name, address or words. '' = pizzeria not chosen. */
 function pp201300_kb_text(array $t): string {
     if((int)$t['pid']<=0)return '';
-    return 'Kaebus'.($t['ord']!==''?', tellimus '.$t['ord']:'').': '.($t['cat']!==''?(PP19530_CATS[$t['cat']]??'kaebus'):'vaadake tellimus üle').'. Mis juhtus?';
+    return 'Kaebus'.($t['ord']!==''?', tellimus '.$t['ord']:((int)($t['at']??0)>0?' '.(new DateTimeImmutable('@'.(int)$t['at']))->setTimezone(new DateTimeZone('Europe/Tallinn'))->format('j.n'):'')).': '.($t['cat']!==''?(PP19530_CATS[$t['cat']]??'kaebus'):'vaadake tellimus üle').'. Mis juhtus?';
 }
 function pp201300_kb_html(array $t,string $csrf): string {
     $x=pp201300_kb_text($t);if($x==='')return '';

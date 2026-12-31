@@ -271,7 +271,7 @@ function pp19280_hub(array $c): string {
     if(!$boss&&$c['mgr']){
         $t=pp19280_tasks($c);
         $o.='<div class="fr280-tasks'.($t?'':' ok').'"><b>'.($t?'Sinu ülesanded':'Kõik tehtud').'</b>';
-        if($t){$o.='<ul>';foreach($t as [$href,$txt])$o.='<li><a href="'.$e($href).'">'.$e($txt).'<i aria-hidden="true">→</i></a></li>';$o.='</ul>';}
+        if($t){$o.='<ul>';foreach($t as [$href,$txt])$o.='<li><a href="'.$e($href).'">'.$e($txt).'<i class="ar52" aria-hidden="true"></i></a></li>';$o.='</ul>';}
         $o.='</div>';
     }
     $rcN=count($c['rc']);$kl=pp19280_all('koolitus');$lp=pp19280_visible('lepingud',pp19280_all('lepingud'),$boss,$ids,$today);
@@ -329,7 +329,7 @@ function pp19280_list(string $sec,array $c): string {
         if($sec==='partnerid'){$mark=mb_strtoupper(mb_substr($title,0,2,'UTF-8'),'UTF-8');$chip=($r['photo']??'')!==''?'<img class="fr280-brand-img" src="?v=fr-file&amp;s=partnerid&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':(function_exists('pp201000_logo')&&str_contains($l10=pp201000_logo((string)$id,['title'=>$title]),'full10')?$l10:'<i class="fr280-brand-mark" aria-hidden="true">'.$e($mark).'</i>');} // v20.10: real logo
         elseif($sec==='pakkumised'){$chip=($r['photo']??'')!==''?'<img class="fr280-offer-img" src="?v=fr-file&amp;s=pakkumised&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';}
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
-        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true">→</em></a></li>';
+        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true"><i class="ar52"></i></em></a></li>';
     }
     return $o.'</ul>'.($sec==='koolitus'?'<p class="act95"><a class="btn95 primary" href="?v=eksam">Eksam pärast õppetunde</a></p>':'').($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
 }
