@@ -176,7 +176,7 @@ function undoDemoChange(){
 }
 
 const pad=n=>String(n).padStart(2,'0');
-const timeString=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const timeString=d=>window.PPHM?PPHM(d):`${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const money=n=>new Intl.NumberFormat('et-EE',{style:'currency',currency:'EUR'}).format(n);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2500)}
@@ -341,8 +341,10 @@ const pp174Fp=()=>{try{return (document.body.classList.contains('live-active')?'
 // Only a card with changed data is rebuilt; timers keep ticking via refreshTimers(). Set html.pp1716-full-render to go back to the old way.
 // v17.17: allergy / "without" words in the customer note and in product lines are marked red (card, print).
 // Only shows what the order already says; nothing is guessed or sent anywhere.
-const PP1717_RE=/(allerg\w*|gluteen\w*|gluten\w*|laktoos\w*|lactose\w*|piimavaba\w*|munavaba\w*|pähke?l\w*|maapähke?l\w*|vegan\w*|vegetaar\w*|ilma\s+[\p{L}-]{2,}|without\s+[\p{L}-]{2,}|аллерг\p{L}*|глютен\p{L}*|лактоз\p{L}*|без\s+[\p{L}-]{2,}|орех\p{L}*)/giu;
-function pp1717Find(text){const out=[];const seen=new Set();for(const m of String(text||'').matchAll(PP1717_RE)){const k=m[0].toLocaleLowerCase('et-EE');if(!seen.has(k)){seen.add(k);out.push(m[0])}}return out}
+const PP1717_RE=/(allerg\w*|gluteen\w*|gluten\w*|laktoos\w*|lactose\w*|piimavaba\w*|munavaba\w*|pähke?l\w*|maapähke?l\w*|vegan\w*|vegetaar\w*|ilma\s+(?!(?:helista|koputa|kella|uksekella|uksekoputuse|kontakti|kotita|kilekot|salvräti|sularaha|noa|kahvli|nõude|kiiru|звон|стук|контакт|сдач|пакет|прибор|проблем|пробк|спеш|call|ring|knock|contact|bag|cash|problem))[\p{L}-]{2,}|without\s+(?!(?:helista|koputa|kella|uksekella|uksekoputuse|kontakti|kotita|kilekot|salvräti|sularaha|noa|kahvli|nõude|kiiru|звон|стук|контакт|сдач|пакет|прибор|проблем|пробк|спеш|call|ring|knock|contact|bag|cash|problem))[\p{L}-]{2,}|аллерг\p{L}*|глютен\p{L}*|лактоз\p{L}*|без\s+(?!(?:helista|koputa|kella|uksekella|uksekoputuse|kontakti|kotita|kilekot|salvräti|sularaha|noa|kahvli|nõude|kiiru|звон|стук|контакт|сдач|пакет|прибор|проблем|пробк|спеш|call|ring|knock|contact|bag|cash|problem))[\p{L}-]{2,}|орех\p{L}*|арахис\p{L}*|целиак\p{L}*|ts[öo]liaak\p{L}*|co?eliac\p{L}*|\b(?:pea)?nuts?\b)/giu;
+// v21.0.57: «без звонка», «ilma helistamata» are not food, tsöliaakia and nuts are; «allergiaid ei ole» is not an allergy.
+const PP2157_NONE=/(?:allerg\p{L}*\s+(?:ei\s+ole|pole|puudu\p{L}*)|(?:ei\s+ole|pole)\s+allerg\p{L}*|(?:нет|без)\s+аллерг\p{L}*|аллерг\p{L}*\s+нет|no\s+(?:known\s+)?allerg\p{L}*)/giu;
+function pp1717Find(text){const out=[];const seen=new Set();for(const m of String(text||'').replace(PP2157_NONE,' ').matchAll(PP1717_RE)){const k=m[0].toLocaleLowerCase('et-EE');if(!seen.has(k)){seen.add(k);out.push(m[0])}}return out}
 function pp1717Mark(root){
  if(!root||!root.querySelectorAll)return;
  root.querySelectorAll('.ordercard').forEach(card=>{
@@ -352,7 +354,7 @@ function pp1717Mark(root){
    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
    for(const t of nodes){
     if(t.parentElement?.closest('.pp119-code,mark.pp1717'))continue;
-    const txt=t.nodeValue;PP1717_RE.lastIndex=0;if(!PP1717_RE.test(txt))continue;PP1717_RE.lastIndex=0;
+    const txt=t.nodeValue;if(!pp1717Find(txt).length)continue;PP1717_RE.lastIndex=0;if(!PP1717_RE.test(txt))continue;PP1717_RE.lastIndex=0;
     const frag=document.createDocumentFragment();let last=0;
     for(const m of txt.matchAll(PP1717_RE)){frag.append(txt.slice(last,m.index));const mk=document.createElement('mark');mk.className='pp1717';mk.textContent=m[0];frag.append(mk);found.push(m[0]);last=m.index+m[0].length}
     frag.append(txt.slice(last));t.replaceWith(frag);
@@ -364,7 +366,7 @@ function pp1717Mark(root){
   if(line&&!line.querySelector('.pp1717-badge')){const b=document.createElement('span');b.className='pp1717-badge';b.textContent='⚠ '+([...new Set(found.map(x=>x.toLocaleUpperCase('et-EE')))].slice(0,3).join(' · '));b.title='Allergia või "ilma" tellimuses — kontrolli';line.prepend(b)}
  });
 }
-window.PPAlert={find:pp1717Find,mark:pp1717Mark};
+window.PPAlert={find:pp1717Find,mark:pp1717Mark,none:t=>String(t||'').replace(PP2157_NONE,' ')};
 let pp1716Built=0;window.pp1716BuiltCards=()=>pp1716Built;
 function pp1716Patch(box,list,emptyTitle){
  if(!box)return;
@@ -803,7 +805,7 @@ async function refreshLive(){
   $('bottomMessage').textContent='Reaalsed tellimused · ainult lugemiseks';
   liveButton.textContent='✓ LIVE · Peata';document.body.classList.add('live-active');
   liveInfo.dataset.lastSuccess=String(lastLiveSync);
-  liveStatus('● Ühendatud · '+new Date(lastLiveSync).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · 10 s (avatud vaates)', 'ok');
+  liveStatus('● Ühendatud · '+new Date(lastLiveSync).toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · 10 s (avatud vaates)', 'ok');
   liveNotify(fresh);
   window.dispatchEvent(new CustomEvent('pp150:live-synced',{detail:{ordersCount:incoming.length,newOrders:incoming.filter(o=>o.status==='new').length,activeOrders:incoming.filter(o=>o.status==='active').length,newlyArrived:fresh,lastSuccess:lastLiveSync,requestMs,serverTimestamp:Number(data.updated_at||0)*1000}}));
  }catch(e){

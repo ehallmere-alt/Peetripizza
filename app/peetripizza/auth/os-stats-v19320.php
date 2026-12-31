@@ -182,7 +182,7 @@ function pp19320_aruanne_html(array $c): string {
     $M=pp19320_months($c['pts'],$c['now']);
     if(count($M['months'])>=2){
         $o.='<section class="panel wide mon320" id="kuud320"><header><h2>'.pp1895_ico('chart').'Käive kuude kaupa</h2><p>▲▼ võrreldes eelmise kuuga</p></header>'
-          .'<div class="mon320w">'.pp19320_months_svg($M).'</div>';
+          .'<div class="mon320w" tabindex="0" role="group" aria-label="Käive kuude kaupa, liigub külgsuunas">'.pp19320_months_svg($M).'</div>';
         if(count($M['per'])>1){
             $o.='<details class="mon320d"><summary>Pitseeriad kuude kaupa</summary><div class="tablewrap"><table class="report mon320t"><thead><tr><th>Pitseeria</th>';
             foreach($M['months'] as $k)$o.='<th>'.$e(pp19320_mon($k)).'</th>';

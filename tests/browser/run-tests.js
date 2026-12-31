@@ -2664,6 +2664,25 @@ const kitchen2016=async(orders,o={})=>{const p=await page(browser,{viewport:o.vp
  p.is=(i,s)=>p.waitForFunction(([id,s])=>shownOrders().find(x=>x.id===id)?.status===s,[liveOrder(i,'new').id,s],{timeout:9000});
  p.until=async(f,m)=>{for(let i=0;i<60;i++){if(f())return;await p.waitForTimeout(150)}throw new Error(m+': '+JSON.stringify({gw:p.gw,done:p.done,dialogs:p.dialogs,claims:p.claims}))};
  return p;};
+await test('v21.0.57: ticket — allergy only from the note, dough on its pizza, «HOMME»; Tallinn time on a tablet of another time zone; closed menu',async()=>{
+ const ctx=await browser.newContext({viewport:{width:1180,height:820},timezoneId:'America/New_York'});OPEN.add(ctx);const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ const t=Date.now();
+ const o1={...liveOrder(1,'new'),note:'Allergiaid ei ole, jätke uksele ilma helistamata',items:[['Margherita (large) — Põhi: gluten free; Juust: Vegan juust; Lisandid: Kreeka pähklid',1],['Hawaii (large) — Põhi: whole grain',1]]};
+ const o2={...liveOrder(2,'new'),note:'Olen tsöliaakiaga'},o3={...liveOrder(3,'active'),preorder:true,startAt:t+864e5,deadline:t+864e5+12e5,minutes:1460};
+ await p.route('**/api/live.php*',r=>r.fulfill({json:{ok:true,orders:[o1,o2,o3],updated_at:Math.floor(Date.now()/1000)}}));
+ await p.goto(url);await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
+ await p.waitForFunction(()=>document.querySelectorAll('#ordersPage .ordercard .pp1728-due').length>=3&&window.PPPrint169,null,{timeout:15000});await p.waitForTimeout(1500);
+ const r=await p.evaluate(([a,b,c])=>{const card=n=>document.querySelector('#ordersPage .ordercard[data-order-id$="'+n+'"]');const h=o=>PPPrint169.html(o);const al=x=>(x.match(/class="allergy[^"]*">([^<]*)/)||['',''])[1];
+  return {t1:al(h(a)),dough:/GLUTEENIVABA/i.test(h(a))&&/>Täistera</i.test(h(a)),t2:al(h(b)),pre:h(c).includes('HOMME '),s1:!!card('1').querySelector('.pp19680-allergy'),s2:card('2').querySelector('.pp19680-allergy')?.textContent||'',
+   line:card('3').querySelector('.pp1729-pre')?.textContent||'',btn:card('3').querySelector('[data-pp1856]')?.dataset.pp1856||'',due:card('2').querySelector('.pp1728-due').textContent,want:new Date(b.deadline).toLocaleTimeString('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}),
+   drawer:getComputedStyle(document.querySelector('#drawer')).visibility}},[o1,o2,o3]);
+ assert(/^NB! gluten$/i.test(r.t1.trim())&&r.dough,'chosen toppings are not an allergy, dough is written: '+JSON.stringify(r));
+ assert(/^ALLERGIA: tsöliaakiaga/i.test(r.t2)&&/TSÖLIAAKIAGA/.test(r.s2)&&!r.s1,'coeliac / «ei ole»: '+JSON.stringify(r));
+ assert(r.pre&&/HOMME /.test(r.line)&&/^Homme \d\d:\d\d$/.test(r.btn),'pre-order for tomorrow: '+JSON.stringify(r));
+ assert(r.due.includes(r.want)&&r.drawer==='hidden','time / menu: '+JSON.stringify(r));
+ await p.click('#menuBtn');await p.waitForTimeout(400);assert(await p.evaluate(()=>getComputedStyle(document.querySelector('#drawer')).visibility)==='visible','menu opens');
+ assert(!errs.length,errs.join(' | '));await ctx.close();
+});
 await test('v20.16a: «Tagasi» after the site already accepted — Valmis still works and goes to the site',async()=>{
  const p=await kitchen2016([liveOrder(1,'new')]);
  await p.press(1,'active');await p.is(1,'active');await p.click('#pp1711-undo-btn');await p.is(1,'new');

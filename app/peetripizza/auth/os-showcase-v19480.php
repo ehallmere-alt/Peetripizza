@@ -112,7 +112,7 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
         .'<button type="button" class="es480-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Salvesta PDF</button></div>';
     if($okMsg!=='')$o.='<p class="es480-note ok">'.$e($okMsg).'</p>';
     if($miss)$o.='<p class="es480-note">Täitmata ja seepärast peidetud: '.$e(implode(', ',$miss)).'. <a href="?v=esitlus&amp;muuda=1">Täida<i class="ar52" aria-hidden="true"></i></a></p>';
-    $o.='<article class="es480" aria-label="Esitlus partnerile">';
+    $o.='<h1 class="sr">Esitlus partnerile</h1><article class="es480" aria-label="Esitlus partnerile">';
     // 1-2 hero
     $o.='<header class="es480-hero"><img class="es480-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><span class="es480-eye">Peetri Pizza · Pappa Pizza · Peetri Pizza GO</span>'
         .'<h2>Ava oma Peetri Pizza</h2>'.($c['tag']!==''?'<p>'.$e($c['tag']).'</p>':'').'</div></header>';

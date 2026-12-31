@@ -10,7 +10,7 @@
  'use strict';
  if(window.PP19680)return;
  const HALF_NAME=/^\s*half\s*(and|&|n)\s*half\s*$/i;
- const ALLERGY=/(allerg\p{L}*|аллерг\p{L}*|pähke?l\p{L}*|maapähke?l\p{L}*|орех\p{L}*|арахис\p{L}*|laktoos\p{L}*|lactose\p{L}*|piimavaba\p{L}*|munavaba\p{L}*|peanut\p{L}*|\bnut\p{L}*)/giu;
+ const ALLERGY=/(allerg\p{L}*|аллерг\p{L}*|pähke?l\p{L}*|maapähke?l\p{L}*|орех\p{L}*|арахис\p{L}*|целиак\p{L}*|ts[öo]liaak\p{L}*|co?eliac\p{L}*|лактоз\p{L}*|laktoos\p{L}*|lactose\p{L}*|piimavaba\p{L}*|munavaba\p{L}*|peanut\p{L}*|\bnuts?\b)/giu;
  const JUST_ALLERGY=/^(allerg|аллерг)/i;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -36,7 +36,7 @@
 
  // 6 — allergy strip
  function allergy(card){
-  const note=Array.from(card.querySelectorAll('.customer-note')).map(n=>n.textContent||'').join(' ');
+  const note=Array.from(card.querySelectorAll('.customer-note')).map(n=>n.textContent||'').map(t=>window.PPAlert&&PPAlert.none?PPAlert.none(t):t).join(' ');
   const found=[];ALLERGY.lastIndex=0;
   for(const m of note.matchAll(ALLERGY)){const w=m[0].toLocaleUpperCase('et-EE');if(!found.includes(w))found.push(w);}
   let el=card.querySelector(':scope>.pp19680-allergy');

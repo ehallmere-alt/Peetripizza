@@ -60,7 +60,7 @@ function ppfr_map_page(array $c): string {
         $J=[];foreach($M as $t=>$P){$m=ppfr_map_sum($P);$J[$t]=[$P,$m,$m===null?6.0:6+13*sqrt($m/$max)];}
         uasort($J,static fn($a,$b)=>$b[2]<=>$a[2]); // small ones on top
         foreach($J as $t=>[$P,$m,$r]){[$x,$y]=$xy($t);$n=count($P);if($n>1)$r=max($r,9);$k=ppfr_map_kind($P);$name=$cap&&$t==='Tallinn'&&$n>0?'Tallinn ja ümbrus':$t;$x=round($x,1);$y=round($y,1);
-            $o.='<a href="'.($cap&&$t==='Tallinn'?'#ymbrus43':'?v=kaart&amp;linn='.rawurlencode($t).'#linn43').'" aria-label="'.$e($name.': '.$n.($n===1?' pitseeria, ':' pitseeriat, ').$word[$k]).'"><circle class="h43" cx="'.$x.'" cy="'.$y.'" r="16"/><circle class="p43 p43-'.$k.($t===$sel?' on43':'').'" cx="'.$x.'" cy="'.$y.'" r="'.round($r,1).'"/>'
+            $o.='<a href="'.($cap&&$t==='Tallinn'?'#ymbrus43':'?v=kaart&amp;linn='.rawurlencode($t).'#linn43').'" aria-label="'.$e(($n>1?$n.' ':'').$name.': '.$n.($n===1?' pitseeria, ':' pitseeriat, ').$word[$k]).'"><circle class="h43" cx="'.$x.'" cy="'.$y.'" r="16"/><circle class="p43 p43-'.$k.($t===$sel?' on43':'').'" cx="'.$x.'" cy="'.$y.'" r="'.round($r,1).'"/>'
                 .($n>1?'<text class="n43" x="'.$x.'" y="'.($y+3.6).'">'.$n.'</text>':'').'<text class="t43'.(in_array($t,['Tallinn','Tartu','Narva','Pärnu','Kuressaare','Viljandi'],true)?' b43':'').($t==='Narva'?' nr43':'').'" x="'.$x.'" y="'.round(in_array($t,['Tallinn','Haabneeme','Sillamäe'],true)?$y-$r-4:$y+$r+10,1).'">'.$e($name).'</text></a>';}
         return $o;
     };

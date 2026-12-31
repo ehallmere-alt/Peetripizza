@@ -9,12 +9,15 @@ let seen=read(seenKey,{}),queue=read(queueKey,[]),journal=read(logKey,[]),baseli
 if(!seen||typeof seen!=='object'||Array.isArray(seen))seen={};if(!Array.isArray(queue))queue=[];if(!Array.isArray(journal))journal=[];
 function clean(){const until=Date.now()-14*86400000;seen=Object.fromEntries(Object.entries(seen).filter(([,at])=>Number(at)>until).slice(-2500));queue=queue.filter(x=>x&&typeof x.id==='string'&&/^live-[a-f0-9]{24}$/.test(x.id)).slice(-50);journal=journal.filter(x=>x&&typeof x.id==='string').slice(-120);write(seenKey,seen);write(queueKey,queue);write(logKey,journal)}clean();
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const text=v=>String(v??'').slice(0,400);
+const text=v=>String(v??'').slice(0,1000);
 const msg=m=>{if($('pp169-print-status'))$('pp169-print-status').textContent=m;};
 function addJournal(details,outcome){journal.push({id:String(details.id||'').slice(0,60),number:text(details.number).slice(0,20),at:new Date().toISOString(),outcome});journal=journal.slice(-120);write(logKey,journal);renderJournal();}
 function renderJournal(){const box=$('pp169-print-history');if(!box)return;box.replaceChildren();const status=document.createElement('p');status.textContent=queue.length?`Ootel: ${queue.length} ${queue.length===1?'tellimus':'tellimust'}`:'Ootel tellimusi pole';box.append(status);for(const row of [...journal].reverse().slice(0,25)){const div=document.createElement('div');div.className='pp169-print-log-row';div.textContent=`${new Date(row.at).toLocaleString('et-EE')} · #${row.number} · ${row.outcome==='dialog'?'Dialoog avati (füüsiline print teadmata)':row.outcome==='blocked'?'Brauser blokeeris printimise':'Printimine ebaõnnestus'}`;box.append(div)}}
 // v18.17: clean receipt — black/white logo on top, no "DEMO" words, no disclaimer, no symbols a thermal printer may lack.
 const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAABSAQAAAABSk79qAAAFgUlEQVR42pWXvW4lSRXHf1Xd624k474SGxjJmr4SCQFCFpGDEbdX4gEIeAA/gsk2GE2XZh6ADQlnsw0JCctICAICZyRItIfEGTVgibLp23+C6r5fbg8zJ7mtunXqnPM/30YAyKbfTyELwK0l/0yWJazdp7IYAQ8lUIXPkRIB7j9LsQAwzOlgzOHRh6UF6ABmIPuQzNyj/3xnATwAT+3/Bnh/cPb7nyBpfL/VAQ1zx+9+aIF1YvGHQoa5Y39vgf4ZaBKG3f5h1toJ48P/buGGDZwbkrNIGg/rUdu4kiTfjiYW+/Z1L+z4Tr3F6240YT2v7tImjS6Xrw/+2TxxYGnWpbBcXWI2d7r5u2M8OFnAG+8bLjcwNklMnFfsygK8AMdiX6UUXNkTUb/6OZKQjBTqyeeFpPhWHVnI5LN97//93xYo9kLyD5TA3V/oeBlyzg+klH+zwAXYrcsaWEJ3DpnvSkood1m+90sLeIZ8E+aC7/Me7/EvR4c/7rJUI8h9OWF7O8DZQw0dxuMXc7knSQqVRCtp4BzOQdT6jcRKMYtGkrSeALBj/jnBg+WRGwjgHFwhmk3ULt7CeFuS5FBEHnUjAC0rSQOtQhYySf0xrQIbKWtXEaFJBplmKgQDjpADdP09cIObKsw9V3xjBK4BvnDwmgboDXSU+Yf1eQTUbM33FANZxA0AORCRpEAlV/WV90UHbWSrmIc3EDMejYMcTBzr1wJHFsZAjTsgp+zrCkLmLriALEWWpx2orwWFh9ancrNlqboT01XELEDlCknCKLJigMwnSNqtX4BF91OLTMwBXAmssdyxAsh9KviTYiknWndR+LMsFB28oB6kSDFApIdiTJ3J/H7MrB+X/ss8lMCS5eCIPFhMhBTM/U7ljwAZbrng5rQDw0DTj3XMpvx0r/K7MVU3thyDWzou/WJxwkvGaIA8YPl60b46nW5vWuS5wBvjTF0K4MYlc087S/X1n4jLbq9XgvFQiCNBPCHivxrz5NLnLG48N43H53KJpQSOgNOBiwHCGZ5rm8w1jnJYXsO1c4Uvhx2QWw20kTZQ+6tUimP6oY5tJmUDK6rQbrxfSINRR9tRuwBLqsSyEqvwqlJf9AzU3eR9U8VtadXbAA0LcsB44cOrBf1pbwb4djR/0y4afMf7HFiwxAInYDBxSVxGe88/30yIpUjXGv7YTGXLYxwEsLwPntBA4F/5yDJVnTyhtOjguyx1KRjgF98mnd+Nz0mK2dh/i9Q5/Ni7WEnqzVBkkkvK12O+xNTboIJjkOeSShK1pJ54UkgoYGA1IhanJnHuOMeAcSy240Z5Mvb5L1LY2d3K2TR4jlhaWMLAMl04K+lx4eoo9Z4cCAmjxrjbAk7heJGieCxCzV+5w5vfLe6zKSu7eirMcTXQKtTBSIpjlSZUcgAvU0NHkq93+rqRBvWFpFTLRBaKYey3lf47BszOAGUGMGQRmGpZTv8IHJueBf1ofvOxIc+dsi5P4GdHcMnNAWIHdJSMvyzh13D9W3B4HpHkNUtdNX70GHWZ1GcaKv3DAj96Rso0CWQcUfdgz3iEd+hZ6lbTV9h8+XooPmbLBpXKb48e+YiU8PQoUvtqK+XWGGOM2c7+1VO5f6ZuJikH0007L3eAc+rE8mR4nWfqAGqjTe7v09zWYABW9hkOPpSz8zxgkZmH+OEQ/3VybWN585xbdMCTHw6f8/vQDk0Q6f/tUPtoJZYnK8gPujmw3c4mduCSbO/FaX7fOah1sAVku5vLHGWS3YN/GouNnlv/+oMxfQ+hWY6VpBGz1zOBNTPA16mOudTedhaYJ67YxF0SLw+15A53mxkYxidRR5FgnE2R+NRFKI3BgdVzCe02hicyWmcAD1X8rE0cSIyfRP8D5bB5jNz6qiEAAAAASUVORK5CYII=';
+// v21.0.57: a Pappa kitchen printed the Peetri logo on the ticket. The Pappa logo is read once (data: address, so the Windows agent prints it too).
+const PAPPA=document.querySelector('meta[name="pp-brand"]')?.content==='pappa';let pappaLogo='';
+if(PAPPA)try{fetch('assets/receipt-logo-pappa-v1850.png?v=18.50.0').then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const f=new FileReader();f.onload=()=>{if(/^data:image\/png/.test(String(f.result)))pappaLogo=String(f.result)};f.readAsDataURL(b)}).catch(()=>{})}catch(_){}
 const noDemo=v=>String(v??'').replace(/\s*\(\s*demo\s*\)\s*/ig,' ').replace(/\bdemo[\s-]*/ig,'').replace(/\s{2,}/g,' ').trim();
 function googleQr(){const m=String(document.querySelector('meta[name="pp-google-qr"]')?.content||'').match(/^(\d{2,3})\|([Mhvz0-9 -]+)$/);return m?`<div class="gq"><svg viewBox="0 0 ${m[1]} ${m[1]}" shape-rendering="crispEdges"><path fill="#000" d="${m[2]}"/></svg></div>`:'';}
 function html(details,kind){
@@ -27,6 +30,9 @@ function html(details,kind){
  const preO=(()=>{try{const o=typeof shownOrders==='function'&&shownOrders().find(x=>String(x.id)===String(details.id));if(o&&o.preorder)return o}catch(_){}return details.preorder?details:null})();
  const startTx=preO&&Number(preO.startAt)>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(Number(preO.startAt))):'';
  const due=dueAt>0?new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date(dueAt)):'';
+ // v21.0.57: a pre-order for another day says which day («HOMME 12:30», «05.01 12:30»), not the time alone.
+ const dKey=t=>new Intl.DateTimeFormat('en-CA',{...tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
+ const dueDay=!preO||!(dueAt>0)||dKey(dueAt)<=dKey(Date.now())?'':dKey(dueAt)===dKey(Date.now()+86400000)?'HOMME ':new Intl.DateTimeFormat('et-EE',{...tz,day:'2-digit',month:'2-digit'}).format(new Date(dueAt))+' ';
  const width=prefs.width===58?52:74;
  const info=window.PPOrderInfo;
  const items=(Array.isArray(details.items)?details.items:[]).slice(0,80).map(x=>Array.isArray(x)?x:[x?.name||x?.title||'Toode',x?.quantity||x?.qty||1]);
@@ -70,8 +76,8 @@ function html(details,kind){
  const mods=Object.entries(rows).filter(([,v])=>v.length).map(([k,v])=>(sign[k]||k==='POOL')?v.map(x=>`<div class="mod sg"><b class="s-${k.toLowerCase()}">${k==='VAHETUS'?SWAP:sign[k]||'½'}</b><span>${esc(x)}</span></div>`).join(''):`<div class="mod"><b>${k}</b><span>${v.map(esc).join(', ')}</span></div>`).join('');
   const nmTx=/^half\s*(and|&|n)\s*half$/i.test(String(p.name).trim())?'Pool ja pool':text(p.name); // v19.47 (12); 21.0.23 owner 28.12: «Pool ja pool», same words as the card and the site
   const sub=p.food?p.codeTitle:''; // v19.47 (7): «SUUR · PANNI» repeats the SP chip; RULL/TASKU keep their size
-  const simple=!p.code&&!mods&&!karp;
-  return [!!(p.size||p.code)&&!p.food?1:p.code?2:0,simple?null:`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(nmTx)}</strong>${karp?`<i class="karp">${esc(karp)}</i>`:''}</div>${sub?`<small>${esc(sub)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`,q,nmTx];
+  const simple=!p.code&&!mods&&!karp&&!p.badge; // v21.0.57: gluten-free / whole grain dough is written on its own pizza, before only «S»
+  return [!!(p.size||p.code)&&!p.food?1:p.code?2:0,simple?null:`<div class="line${q>1?' multi':''}"><b class="q">${esc(q)}×</b><div class="what"><div class="nm">${p.code?`<span class="code">${esc(p.code)}</span>`:''}<strong>${esc(nmTx)}</strong>${p.badge&&!p.food?`<i class="karp gfb">${esc(String(p.badge).replace(/^(?:suur|väike|pere|keskmine)\s+/i,''))}</i>`:''}${karp?`<i class="karp">${esc(karp)}</i>`:''}</div>${sub?`<small>${esc(sub)}</small>`:''}${mods?`<div class="mods">${mods}</div>`:''}</div></div>`,q,nmTx];
  });
  // pizzas first, the rest under "LISAKS" (same order as the card on screen).
  // v19.47 (2, 10): the same sauce/drink is one line («3× Küüslaugukaste»); KASTMED, JOOGID, LISAKS like the card on screen.
@@ -97,7 +103,9 @@ function html(details,kind){
  const m=rawNum.match(/^(\d{6}-)(\d{1,5})$/);
  const num=m?`<small>${esc(m[1])}</small>${esc(m[2])}`:esc(rawNum||'—');
  const banner=kind==='copy'?'KOOPIA':kind==='retry'?'KORDUSPRINT':kind==='test'?'TESTPRINT':'';
- const allergy=(()=>{try{const f=window.PPAlert?window.PPAlert.find(items.map(x=>String(x[0])).join(' ; ')+' ; '+String(details.note||'')):[];const hard=f.some(x=>/^(allerg|аллерг|pähke?l|maapähke?l|орех|арахис|laktoos|lactose|piimavaba|munavaba|peanut|nut)/i.test(String(x)));return f.length?`<div class="allergy${hard?' hard':''}">ALLERGIA: ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
+ // v21.0.57: only the note can speak of an allergy. A topping or cheese the customer chose («+ Kreeka pähklid», «Vegan juust», «Coca-Cola ilma suhkruta») printed
+ // «ALLERGIA: pähklid»; «ilma sibulata» alone is a wish, so it says «NB!».
+ const allergy=(()=>{try{const F=window.PPAlert?window.PPAlert.find:()=>[];const f=[...new Set([...F(items.map(x=>String(x[0])).filter(x=>/—/.test(x)).map(x=>(x.split('—')[1]||'').split(';').filter(y=>/^\s*põhi/i.test(y)).join(';')).join(' ; ')),...F(String(details.note||''))])];const hard=f.some(x=>/^(allerg|аллерг|pähke?l|maapähke?l|орех|арахис|laktoos|lactose|лактоз|piimavaba|munavaba|peanut|nut|ts[öo]liaak|co?eliac|целиак)/i.test(String(x)));return f.length?`<div class="allergy${hard?' hard':''}">${hard?'ALLERGIA:':'NB!'} ${f.map(x=>esc(text(x))).join(', ')}</div>`:''}catch(_){return ''}})();
  // v18.32: items joined with ' ; ' so "Sibul: ilma" + next item "Garlic dip" no longer reads as allergy "ILMA GARLIC".
  // v18.32 owner: no "MAKSE" line on the receipt.
  // v18.84 (5): boxes are printed on each pizza line now; boxTx is kept only for other callers.
@@ -105,6 +113,7 @@ function html(details,kind){
  const css=`@page{margin:1mm 2mm 0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:700 12px/1.25 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:break-word;word-break:normal;hyphens:manual}
 main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .logo{display:block;width:62%;max-width:42mm;height:auto;margin:0 auto}
+.logo.pa{width:27%;max-width:17mm}
 .sub{display:flex;justify-content:center;flex-wrap:wrap;gap:0 8px;font-size:11px;font-weight:700;letter-spacing:.04em;margin:2px 0 0}
 .banner{text-align:center;font-size:12px;font-weight:900;letter-spacing:.15em;border:1.5px solid #000;margin:4px 0 0}
 .num{font-size:13px;line-height:1.2;font-weight:900;text-align:center;margin:3px 0 0}
@@ -127,7 +136,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .what strong{font-size:13px}
 .code{display:inline-block;font-weight:900;font-size:10px;border:1.5px solid #000;border-radius:3px;padding:0 2px;line-height:12px;margin-right:3px;vertical-align:1px}
 .what small{display:block;font-size:9px;font-weight:700;text-transform:uppercase}
-.karp{font-style:normal;display:inline-block;border:1.5px solid #000;border-radius:3px;padding:0 3px;line-height:12px;margin-left:4px;font-size:9px;font-weight:900;letter-spacing:.04em}.karp.solo{margin-left:0}
+.karp{font-style:normal;display:inline-block;border:1.5px solid #000;border-radius:3px;padding:0 3px;line-height:12px;margin-left:4px;font-size:9px;font-weight:900;letter-spacing:.04em}.karp.solo{margin-left:0}.karp.gfb{text-transform:uppercase}
 .mods{margin:3px 0 0}.mod{display:flex;gap:4px;align-items:flex-start;margin:0 0 2px;font-size:12px;line-height:15px;font-weight:700}
 .mod b{flex:none;width:15mm;background:#000;color:#fff;font-size:9px;letter-spacing:.06em;text-align:center;border-radius:2px;line-height:15px}.mod span{flex:1;min-width:0}
 .mod.sg{font-size:13px;line-height:18px}.mod.sg b{display:flex;align-items:center;justify-content:center;width:18px;height:18px;background:#fff;color:#000;border:1.5px solid #000;font-size:15px;font-weight:900;line-height:1;letter-spacing:0;border-radius:3px}.mod.sg b svg{display:block}.mod.sg b.s-pool{font-size:14px}
@@ -139,8 +148,8 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
 .note{margin:4px 0 2px;padding:2px 4px;border:1.5px solid #000;border-radius:4px}.note span{display:block;font-size:9px;font-weight:900;letter-spacing:.1em}
 .note p{margin:0;white-space:pre-wrap;font-size:12px;font-weight:700}
 @media screen{body{padding:10px;background:#eee}main{background:#fff;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,.2)}}`;
- return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Peetri Pizza ${esc(rawNum)}</title><style>${css}</style></head><body><main>`+
-  `<img class="logo" src="${LOGO}" alt="Peetri Pizza">`+
+ return `<!doctype html><html lang="et"><head><meta charset="utf-8"><title>${PAPPA?'Pappa':'Peetri'} Pizza ${esc(rawNum)}</title><style>${css}</style></head><body><main>`+
+  (PAPPA?(pappaLogo?`<img class="logo pa" src="${pappaLogo}" alt="Pappa Pizza">`:'<div class="name">PAPPA PIZZA</div>'):`<img class="logo" src="${LOGO}" alt="Peetri Pizza">`)+
   `<div class="sub">${where?`<span>${esc(where)}</span>`:''}${time?`<span>Tellitud ${esc(time)}</span>`:''}</div>`+
   (banner?`<div class="banner">${banner}</div>`:'')+
   `<div class="num">${num}</div>`+
@@ -148,7 +157,7 @@ main{width:100%;max-width:${width}mm;margin:0 auto;padding:0}
   (phone?`<div class="phone">${esc(phone)}</div>`:'')+
   // v19.77 owner 23.12: «KAASA ETTETELLIMUS 19:1» — on 58 mm the time was cut at the right edge. A pre-order box is two rows:
   // «KAASA … 15:30» (type left, customer time big right), then «ETTETELLIMUS · Alusta 15:10» across the box.
-  (preO?`<div class="meta pre"><span class="type">${type}</span>${due?`<span class="due"><b>${esc(due)}</b></span>`:''}<span class="pre-row">ETTETELLIMUS${startTx?` · Alusta&nbsp;<b>${esc(startTx)}</b>`:''}</span></div>`
+  (preO?`<div class="meta pre"><span class="type">${type}</span>${due?`<span class="due"><b>${esc(dueDay+due)}</b></span>`:''}<span class="pre-row">ETTETELLIMUS${startTx?` · Alusta&nbsp;<b>${esc(startTx)}</b>`:''}</span></div>`
   // v20.99 owner 27.12 (photo POS-58): «KULLERIGA Valmis 13:1». Windows prints weight 900 as Arial Black, wider than the Arial of the tests:
   // the row wraps now, so on 58 mm the time goes to its own line and is never cut; on 80 mm it stays one line.
    :`<div class="meta"><span class="type">${type}</span>${due?`<span class="due">Valmis <b>${esc(due)}</b></span>`:''}</div>`)+

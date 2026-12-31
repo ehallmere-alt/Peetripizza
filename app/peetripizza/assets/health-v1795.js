@@ -5,7 +5,7 @@ const labels = {
 runtime:'Server (PHP)',json:'Andmete lugemine',curl:'Ühendus veebiga (cURL)',storage:'Andmete salvestus',
 database:'Andmebaas',session:'Seanss',staff_credentials:'Sisselogimine',
 logging:'Vealogi',http_protection:'Failide kaitse',
-release:'Failide terviklus',storage_size:'Andmete maht',disk:'Kettaruum'
+release:'Failide terviklus',storage_size:'Andmete maht',disk:'Kettaruum',clock:'Selle seadme kell'
 };
 let busy = false;
 const head = (cls, text) => {const i = document.createElement('i'); i.className = 'pt50 ' + cls; i.setAttribute('aria-hidden','true'); $('overall').replaceChildren(i, document.createTextNode(text));}; // 21.0.50
@@ -14,10 +14,12 @@ async function refresh() {
  busy = true;
  $('refresh').disabled = true;
  $('problem').textContent = '';
+ const asked = Date.now();
  try {
   const r = await fetch('api/system-health.php', {
    credentials:'same-origin',cache:'no-store'
   });
+  const got = Date.now();
   if (!r.ok) throw Error('HTTP ' + r.status);
   const data = await r.json();
   if (!data.ok || !data.read_only || !Array.isArray(data.checks))
@@ -32,6 +34,13 @@ async function refresh() {
     else if (pr.status === 200) { prot.state = 'error'; prot.message = 'private_data on veebist loetav! Kontrolli .htaccess reegleid.'; }
    } catch (_) { /* keep the server's note */ }
   }
+  // 21.0.57: the minutes on the order cards are counted with the clock of this device. Two minutes off = every card is two minutes off.
+  const off = Math.round((asked + got) / 2000 - Number(data.checked_at));
+  const wall = z => new Date().toLocaleString('en-GB', z ? {timeZone:z} : {});
+  const bad = Math.abs(off) > 90;
+  data.checks.push({key:'clock', state: bad ? 'error' : wall() !== wall('Europe/Tallinn') ? 'warn' : 'ok',
+   message: bad ? 'Selle seadme kell on ' + (Math.abs(off) < 120 ? 'üle minuti' : Math.round(Math.abs(off) / 60) + ' minutit') + (off > 0 ? ' ees' : ' taga') + '. Minutid tellimuse kaardil on siis valed. Lülita seadme seadetes sisse automaatne kellaaeg.'
+    : wall() !== wall('Europe/Tallinn') ? 'Seadme ajavöönd ei ole Tallinn. Lülita seadme seadetes sisse automaatne ajavöönd.' : 'Kell on õige.'});
   const counts = {ok:0,warn:0,error:0,info:0};
   const list = $('checks');
   list.replaceChildren();

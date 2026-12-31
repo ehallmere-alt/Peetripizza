@@ -6,6 +6,11 @@
  * Requests with their own limit (signal) are not touched. First in <head>, before the layers that wrap fetch. Nothing is sent from here. */
 (function(){
  'use strict';
+ // 21.0.57: clock times on the cards are always Tallinn time, also on a tablet set to another time zone (the ticket already did it this way).
+ if(!window.PPHM){var hmf=null;try{hmf=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',hour12:false});}catch(_){}
+  window.PPHM=function(t){var d=t instanceof Date?t:new Date(t);if(isNaN(d))return '';var s=hmf?hmf.format(d).replace(/^24/,'00'):'';return /^\d\d:\d\d$/.test(s)?s:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);};}
+ // «» for today, «Homme», «05.01»: a pre-order for another day must not look like today's.
+ if(!window.PPDAY)window.PPDAY=function(t){try{var k=function(x){return new Date(x).toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'});},a=k(t),n=Date.now();if(a<=k(n))return '';if(a===k(n+864e5))return 'Homme';return a.slice(8,10)+'.'+a.slice(5,7);}catch(_){return '';}};
  if(window.PP2138||!window.fetch||!window.AbortController)return;
  var F=window.fetch.bind(window),later=window.setTimeout.bind(window),drop=window.clearTimeout.bind(window);
  var loc=(document.currentScript&&document.currentScript.getAttribute('data-loc'))||'',fresh='',asking=null;

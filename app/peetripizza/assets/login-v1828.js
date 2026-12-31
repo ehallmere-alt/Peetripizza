@@ -4,7 +4,7 @@
  'use strict';
  // Greeting by the time of day (left side / phone header)
  const g=document.getElementById('pl1828-hello');
- if(g){const h=new Date().getHours();g.textContent=h<5?'Head ööd!':h<11?'Tere hommikust!':h<17?'Tere päevast!':'Tere õhtust!';}
+ if(g){let h=new Date().getHours();try{h=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',hour12:false}).format(new Date()))%24}catch(_){} /* 21.0.57 */g.textContent=h<5?'Head ööd!':h<11?'Tere hommikust!':h<17?'Tere päevast!':'Tere õhtust!';}
  // Estonian months are lower case: "29. november"
  const d=document.getElementById('pl-date');
  if(d){const fix=()=>{const t=d.textContent,n=t.replace(/(\d+\.\s)([A-ZÕÄÖÜ])/u,(m,a,b)=>a+b.toLowerCase());if(n!==t)d.textContent=n;};fix();new MutationObserver(fix).observe(d,{childList:true,characterData:true,subtree:true});}
@@ -30,9 +30,9 @@
   const act=document.createElement('span');act.className='pl1828-pick-act';act.textContent=open?'Sulge ▴':(r?'Muuda ▾':'Ava ▾');
   btn.append(box,act);
  }
- function setOpen(on){field.classList.toggle('pl1828-open',on);field.classList.toggle('pl1828-closed',!on);paint();
-  if(on){const r=chosen();(r?r.closest('.pl-place'):list).scrollIntoView({block:'nearest'});}}
- btn.addEventListener('click',()=>setOpen(!field.classList.contains('pl1828-open')));
+ function setOpen(on,go){field.classList.toggle('pl1828-open',on);field.classList.toggle('pl1828-closed',!on);paint();
+  if(on&&go){const r=chosen();(r?r.closest('.pl-place'):list).scrollIntoView({block:'nearest'});}}
+ btn.addEventListener('click',()=>setOpen(!field.classList.contains('pl1828-open'),true));
  list.addEventListener('change',e=>{if(e.target&&e.target.name==='pizzeria_id'){setOpen(false);setTimeout(()=>document.getElementById('password')?.focus(),0);}});
  if(search)search.addEventListener('input',()=>{if(!field.classList.contains('pl1828-open'))setOpen(true);});
  // Start folded when something is already chosen (last used / error answer), open when nothing is.

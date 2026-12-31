@@ -214,7 +214,7 @@ function pp1861_heat_html(array $wh,array $dayCountByWd): string {
         $a=$c/max(1,$dayCountByWd[$wd]??1);$avg[$wd][$h]=$a;$max=max($max,$a);}
     if($max<=0)return '';
     $from=min($from,11);$to=max($to,22);
-    $o='<div class="heat" role="table" aria-label="Keskmiselt tellimusi tunnis"><div class="hr" role="row"><span role="columnheader" class="wd"></span>';
+    $o='<div class="heat" role="table" aria-label="Keskmiselt tellimusi tunnis"><div class="hr" role="row"><span role="columnheader" class="wd"><span class="sr">Päev</span></span>';
     for($h=$from;$h<$to;$h++)$o.='<span role="columnheader" class="hh">'.($h%2===0?sprintf('%02d',$h):'').'</span>';
     $o.='</div>';
     foreach(PP1861_WD as $wd=>$s){
