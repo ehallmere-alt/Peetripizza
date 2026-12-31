@@ -115,9 +115,10 @@ function pp204200_calendar(array $c): string {
 
 /* ---------------- 141 ---------------- */
 /** $c: ids, pts, nameOf, now, get */
+function pp215600_any(array $c,array $ids,string $day): bool {foreach($ids as $i)if((int)($c['pts'][$i]['days'][$day]['n']??0)>0)return true;return false;}
 function pp204200_picture(array $c): string {
     $now=$c['now'];$ids=array_map('intval',$c['ids']);$today=$now->format('Y-m-d');$g=$c['get'];
-    $d=is_string($g['p']??null)&&pp19950_date_ok($g['p'])&&$g['p']<=$today&&$g['p']>=$now->modify('-60 days')->format('Y-m-d')?$g['p']:((int)$now->format('G')<10?$now->modify('-1 day')->format('Y-m-d'):$today);
+    $d=is_string($g['p']??null)&&pp19950_date_ok($g['p'])&&$g['p']<=$today&&$g['p']>=$now->modify('-60 days')->format('Y-m-d')?$g['p']:(pp215600_any($c,$ids,$today)?$today:$now->modify('-1 day')->format('Y-m-d')); // v21.0.56: before the first order of the day (also a closed holiday) yesterday is shown
     $id=is_string($g['id']??null)&&in_array((int)$g['id'],$ids,true)?(int)$g['id']:0;$S=$id?[$id]:$ids;$D=new DateTimeImmutable($d.' 12:00',$now->getTimezone());
     $T=pp1861_empty();$B=pp1861_empty();$R=[];
     foreach($S as $i){$x=pp1861_sum((array)$c['pts'][$i]['days'],$d,$D->modify('+1 day')->format('Y-m-d'));$T=pp1861_merge($T,$x);$B=pp1861_merge($B,pp1861_sum((array)$c['pts'][$i]['days'],$D->modify('-7 days')->format('Y-m-d'),$D->modify('-6 days')->format('Y-m-d')));if($x['n']>0)$R[$i]=[$x['m'],$x['n']];}
@@ -132,6 +133,6 @@ function pp204200_picture(array $c): string {
     $e='pp204200_e';$o='<p class="st19-backlink">'.pp19980_back('?v=punktid','Täna').'</p><section class="panel wide pp42"><header><h2>Päeva pilt</h2></header><form method="get"><input type="hidden" name="v" value="paevapilt"><label>Päev<input type="date" name="p" value="'.$d.'" max="'.$today.'" min="'.$now->modify('-60 days')->format('Y-m-d').'"></label>';
     if(count($ids)>1){$o.='<label>Pitseeria<select name="id"><option value="0">Kõik kokku</option>';foreach($ids as $i)$o.='<option value="'.$i.'"'.($i===$id?' selected':'').'>'.$e(($c['nameOf'])($i)).'</option>';$o.='</select></label>';}
     $o.='<button type="submit">Näita</button></form>';
-    if($T['n']<=0)return $o.'<p class="empty">Sel päeval pole tellimusi.</p></section>';
+    if($T['n']<=0)return $o.'<p class="empty">Sel päeval pole tellimusi näha. Vali teine päev.</p></section>';
     return $o.'<div class="pv42" data-p42="'.$e((string)json_encode($J,JSON_UNESCAPED_UNICODE)).'"><canvas width="1080" height="1350" role="img" aria-label="'.$e($J['date'].': käive '.$J['m'].', tellimusi '.$J['n']).'"></canvas><div><label class="ck42"><input type="checkbox" id="ilma42">Ilma rahata (tiimile)</label><button type="button" class="primary" data-s42>'.pp208900_svg('salvesta').'Salvesta pilt</button><button type="button" data-j42 hidden>'.pp208900_svg('jaga').'Jaga</button><p role="status" class="nt42">OS ei saada ise midagi. Pilt jääb sinu seadmesse.</p></div></div></section>';
 }

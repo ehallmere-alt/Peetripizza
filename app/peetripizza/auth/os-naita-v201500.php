@@ -14,7 +14,7 @@ function pp201500_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|E
 
 /** (4) Above the list of contracts (owner only). $list = visible contracts. */
 function pp201500_contracts(array $list,array $c): string {
-    if(!$c['boss']||!$list)return '';
+    if(!$c['boss']||!$list)return '';$list=array_filter($list,static fn($r)=>empty($r['demo'])); // v21.0.56: an example is not a valid contract
     $e='pp201500_e';$soon=0;$over=0;$has=[];
     foreach($list as $r){$d=pp19280_days($r['end'],$c['today']);if($d!==null&&$d<0){$over++;continue;}$has[(int)$r['pid']]=1;if($d!==null&&$d<=PP19280_SOON)$soon++;}
     $no=array_values(array_filter(array_map('intval',$c['ids']),static fn($id)=>!isset($has[$id])));

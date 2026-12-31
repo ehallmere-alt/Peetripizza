@@ -59,7 +59,7 @@
   const ok=prods.length>0&&prods.every(p=>p.available);
   let l=document.getElementById('pp1913-allok');
   if(!ok){if(l)l.remove();return;}
-  if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Kõik tooted saadaval';list.before(l);}
+  if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Siit pole midagi otsa pandud';list.before(l);}
  }
  let q=false;
  const run=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;for(const f of [allergy,bag,big,time,allOk]){try{f()}catch(_){}}});};

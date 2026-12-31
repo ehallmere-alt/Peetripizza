@@ -67,7 +67,7 @@ function pp201300_reviews(array $low,array $last,array $c): string {
     $o='<section class="panel wide low13" id="halvad"><header><h2>'.pp1895_ico('chat').'Halvad hinded</h2><p>Alla 4 ★ on ees. „Saada kööki” teeb pitseeriale ülesande.</p></header>';
     $o.=$low?$list(array_slice($low,0,6),true):'<p class="none13">Selles perioodis halbu hindeid pole.</p>';
     if(count($low)>6)$o.='<details class="m13"><summary>Veel '.(count($low)-6).' halba</summary>'.$list(array_slice($low,6),true).'</details>';
-    if($last)$o.='<details class="m13"><summary>Viimased '.count($last).' hinnet</summary>'.$list($last,false).'</details>';
+    if($last)$o.='<details class="m13"><summary>'.(count($last)===1?'Viimane hinne':'Viimased '.count($last).' hinnet').'</summary>'.$list($last,false).'</details>';
     return $o.'</section>';
 }
 

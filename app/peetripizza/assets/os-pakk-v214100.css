@@ -121,3 +121,13 @@ html body.os93 .bb250.owner li .none{color:#5f6e65}
 html body.os93 .pikk83{display:block;grid-column:1/-1;color:#875200;font-size:13.5px;font-weight:600}
 html body.os93 .pikk83:empty{display:none}
 html body.os93.org67.v-aastapilt main .panel:has(>p.empty):not(:has(>:not(header):not(p.empty))){display:block}
+/* v21.0.56 */
+html body.os93.v-punktid .point.r02.zero02 .today b{color:#66746c}
+html body.os93 .pp42>form+.empty{margin-top:14px}
+@media(max-width:480px){
+ html body.os93.org67.v-kohad:not(.tx1):not(.tx2) .r21 details.k93>summary{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:none!important}
+ html body.os93.org67.v-kohad:not(.tx1):not(.tx2) .r21 details.k93>summary>h2{grid-column:1;grid-row:1}
+ html body.os93.org67.v-kohad:not(.tx1):not(.tx2) .r21 details.k93>summary>.site70{grid-column:1;grid-row:2;justify-self:start!important;margin:3px 0 0 32px!important;display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:3px 8px!important}
+ html body.os93.org67.v-kohad:not(.tx1):not(.tx2) .r21 details.k93>summary>:not(h2,.site70,.chev81){grid-area:auto/1/auto/2!important;justify-self:start!important;margin:3px 0 0 32px!important;padding-left:0!important}
+ html body.os93.org67.v-kohad:not(.tx1):not(.tx2) .r21 details.k93>summary>.chev81{grid-column:2;grid-row:1/span 3;align-self:center}
+}

@@ -2403,7 +2403,7 @@ try{
   const ok=prods.length>0&&prods.every(p=>p.available);
   let l=document.getElementById('pp1913-allok');
   if(!ok){if(l)l.remove();return;}
-  if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Kõik tooted saadaval';list.before(l);}
+  if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Siit pole midagi otsa pandud';list.before(l);}
  }
  let q=false;
  const run=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;for(const f of [allergy,bag,big,time,allOk]){try{f()}catch(_){}}});};
@@ -3591,7 +3591,7 @@ try{
    const minus=el('button',null,'−'),plus=el('button',null,'+'),n=el('b',null,count+' pitsa'+(count>1?'t':''));minus.type=plus.type='button';
    minus.disabled=busy||count<=1;plus.disabled=busy||count>=max;minus.onclick=()=>{count--;armed=null;renderCustomer();};plus.onclick=()=>{count++;armed=null;renderCustomer();};act.append(minus,n,plus);}
   const key=sel?mode+'|'+sel.number+'|'+count:'';
-  const label=!sel?(mode==='earn'?'Lisa lõigud':'Kasuta pitsasid'):(mode==='earn'?'Lisa '+nf(sel.slices)+' lõiku':'Kasuta '+count+' tasuta pitsa'+(count>1?'t':''));
+  const label=!sel?(mode==='earn'?'Lisa lõigud':'Kasuta pitsasid'):(mode==='earn'?'Lisa '+nf(sel.slices)+(Number(sel.slices)===1?' lõik':' lõiku'):'Kasuta '+count+' tasuta pitsa'+(count>1?'t':''));
   // instead of a browser window: the second tap on the same button confirms (5 s), it says exactly what will happen
   const isArmed=armed===key&&key!=='';
   const go=el('button','pp1843b-go'+(isArmed?' pp1899b-armed':''),isArmed?('Kinnita: '+label.toLowerCase()+' · tšekk #'+sel.number):label);go.type='button';
@@ -4520,12 +4520,12 @@ try{
   const t=dayOf(Date.now()),rows=todayRows(),sum=rows.reduce((s,r)=>s+(Number(r.amount)||0),0);
   const older=(daysList[scope()]||[]).filter(x=>x.date!==t);
   let html='<header class="pp1868-head"><strong>Valmis · üle antud</strong><small>viimased 31 päeva</small></header>';
-  html+='<div class="pp1868-day pp1868-today"><div class="pp1868-dayhead"><b>Täna</b><span>'+rows.length+' tellimust · '+money(sum)+'</span></div>'
+  html+='<div class="pp1868-day pp1868-today"><div class="pp1868-dayhead"><b>Täna</b><span>'+rows.length+(rows.length===1?' tellimus · ':' tellimust · ')+money(sum)+'</span></div>'
    +(rows.length?'<ul>'+rows.map(rowHtml).join('')+'</ul>':'<p class="pp1868-wait">Täna pole veel midagi üle antud.</p>')+'</div>';
   for(const day of older){
    const d=day.date,o=open.has(d);const cached=dayCache.get(d);
    const inner=o&&cached?cached.filter(r=>String(r.key).startsWith(scope()+':')).map(rowHtml).join(''):'';
-   html+='<details class="pp1868-day" data-day="'+esc(d)+'"'+(o?' open':'')+'><summary class="pp1868-dayhead"><b>'+esc(dayTitle(d))+'</b><span>'+day.count+' tellimust · '+money(day.sum)+'</span></summary><ul>'+inner+'</ul></details>';
+   html+='<details class="pp1868-day" data-day="'+esc(d)+'"'+(o?' open':'')+'><summary class="pp1868-dayhead"><b>'+esc(dayTitle(d))+'</b><span>'+day.count+(day.count===1?' tellimus · ':' tellimust · ')+money(day.sum)+'</span></summary><ul>'+inner+'</ul></details>';
   }
   if(html===lastHtml)return;lastHtml=html;
   // keep scroll and open days; no animation

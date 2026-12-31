@@ -2696,7 +2696,7 @@ await test('v21.0.40: a page older than its login takes a fresh token: Võta vas
  const n=p.asked;assert(n>=1,'no fresh token asked');
  await p.click('#pp1711-undo-btn');await st('new');
  await p.evaluate(()=>document.querySelector('#pp1711-pickup .pp154-handover').click());
- await p.waitForFunction(()=>document.querySelector('#pp1868-month')?.textContent.includes('1 tellimust'),null,{timeout:9000});
+ await p.waitForFunction(()=>document.querySelector('#pp1868-month')?.textContent.includes('1 tellimus'),null,{timeout:9000});
  assert(posts.filter(x=>x===403).length<=1&&p.asked===n,'the fresh token is not kept: '+JSON.stringify(posts)+' '+p.asked);await p.ctx.close();
  // the tablet is logged in to another pizzeria now: nothing is written, the reason is in Estonian and no window stops the page
  const q=await open(true);q.posts.length=0;

@@ -11,6 +11,7 @@ function pp1896_forecast(array $today,array $before,int $nowHour,float $part=1.0
     $a=0;$b=0;$bAll=0;
     for($h=0;$h<24;$h++){$bAll+=(int)($before[$h]??0);if($h<=$nowHour){$a+=(int)($today[$h]??0);$b+=(int)($before[$h]??0)*($h===$nowHour?$part:1);}}
     if($bAll<=0||$b>=$bAll)return null; // no curve left to follow
+    if($a===0&&$b>=5)return null; // v21.0.56: not one order yet: «~182 õhtuks» was only the floor of the formula
     $k=$b>=($part<1?5:0.01)?max(0.3,min(3.0,$a/$b)):1.0;
     return (int)round($a+($bAll-$b)*$k);
 }
@@ -25,7 +26,7 @@ function pp1896_cum_svg(array $today,array $before,int $nowHour,string $beforeLa
     $aNow=(int)($A[$endToday]??0);$bNow=(float)($B[$endToday]??0);
     if($endToday!==$nowHour+1)$part=1.0;$xe=$endToday-1+$part;$bNow-=(int)($before[$nowHour]??0)*(1-$part); // the dot stands at the minute, not at the end of the hour
     $k=$bNow>=($part<1?5:0.01)?max(0.3,min(3.0,$aNow/$bNow)):1.0;
-    $F=[];if($fc&&$endToday<$to&&$B[$to]>$bNow)for($h=$endToday;$h<=$to;$h++)$F[$h]=$aNow+($B[$h]-$bNow)*$k;
+    $F=[];if($fc&&($aNow>0||$bNow<5)&&$endToday<$to&&$B[$to]>$bNow)for($h=$endToday;$h<=$to;$h++)$F[$h]=$aNow+($B[$h]-$bNow)*$k;
     $fEnd=$F?(int)round($F[$to]):null;
     [$step,$max]=pp19800_axis((float)max(4,max($B),$aNow,$fEnd??0)); // v20.0: even steps (was max/4: 63, 125, 188)
     $W=640;$H=220;$l=34;$r=112;$t=14;$b=28;$pw=$W-$l-$r;$ph=$H-$t-$b;

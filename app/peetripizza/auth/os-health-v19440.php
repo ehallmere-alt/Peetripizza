@@ -116,7 +116,7 @@ function pp19440_row(int $id,array $point,DateTimeImmutable $nowT): array {
     $now=$nowT->getTimestamp();
     $dv=pp1894_devices($id,$point,$now);$sw=pp1843_switches($id);
     $on=0;foreach($dv['tabs'] as $t)if($t['ago']<=180)$on++;
-    $ago=static function(int $s):string{if($s<90)return 'just nüüd';if($s<3600)return round($s/60).' min tagasi';if($s<172800)return round($s/3600).' h tagasi';return round($s/86400).' p tagasi';};
+    $ago=static function(int $s):string{if($s<90)return 'just nüüd';if($s<3600)return round($s/60).' min tagasi';if($s<129600)return round($s/3600).' h tagasi';return round($s/86400).' p tagasi';};
     $hm=static fn(int $t):string=>(new DateTimeImmutable('@'.$t))->setTimezone($nowT->getTimezone())->format('H:i');
     $P=[];
     // tablet

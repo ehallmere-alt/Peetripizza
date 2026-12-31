@@ -106,7 +106,7 @@
    busy=true;try{
     if(b.dataset.src){await T.load(b.dataset.src);if(!size(b))throw new Error('foto');const [f,x]=await file(b);K.save(f,to+'-'+b.dataset.fn+x);say.textContent='Pilt on allalaadimistes.';}
     else if(b.id==='zip43'){const F=[];let bad=0;for(let i=0;i<L.length;i++){say.textContent='Teen pilte: '+(i+1)+' / '+L.length;await T.load(L[i].dataset.src);if(!size(L[i])){bad++;continue;}const [f,x]=await file(L[i]);F.push([L[i].dataset.fn+x,new Uint8Array(await f.arrayBuffer())]);await wait(0);}
-     K.save(zip(F),to+'-'+wo.dataset.fn+'.zip');say.textContent='Valmis: '+F.length+' pilti ühes ZIP-failis.'+(bad?' '+bad+' jäi tegemata.':'');}
+     K.save(zip(F),to+'-'+wo.dataset.fn+'.zip');say.textContent='Valmis: '+(F.length===1?'1 pilt':F.length+' pilti')+' ühes ZIP-failis.'+(bad?' '+bad+' jäi tegemata.':'');}
    }catch(_){say.textContent='Salvestamine ei õnnestunud. Proovi uuesti või ava leht arvutis.';}busy=false;});
   show();
  }

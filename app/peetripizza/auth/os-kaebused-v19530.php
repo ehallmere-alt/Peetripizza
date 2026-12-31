@@ -658,7 +658,7 @@ function pp19530_aruanne_html(array $c): string {
     $o.='<p class="sum47a"><b>'.$n.'</b> kaebust'.($orders?'<span>'.$e(number_format($n*100/$orders,2,',','')).' 100 tellimuse kohta</span>':'').($open?'<span>'.$open.' lahti</span>':'').($late?'<span class="w47">'.$late.' hiljem kui 3 tööpäeva</span>':'').'</p>';
     $rows=[];foreach($by as $pid=>$k){$on=$pid>0&&isset($c['pts'][$pid])?(int)(pp1861_sum($c['pts'][$pid]['days'],$c['from'],$c['to'])['n']??0):0;$rows[]=[$pid,$k,$on?$k*100/$on:null];}
     usort($rows,static fn($a,$b)=>[$b[2]??-1,$b[1]]<=>[$a[2]??-1,$a[1]]);
-    $o.='<ul class="fee360 kb47al">';foreach($rows as [$pid,$k,$per])$o.='<li><span class="n"><b>'.$e($pid>0?($c['nameOf'])($pid):'Pitseeria valimata').'</b><small>'.$k.' kaebust</small></span><b class="s">'.($per!==null?$e(number_format($per,2,',','')).' <small>/ 100</small>':'—').'</b></li>';$o.='</ul>';
+    $o.='<ul class="fee360 kb47al">';foreach($rows as [$pid,$k,$per])$o.='<li><span class="n"><b>'.$e($pid>0?($c['nameOf'])($pid):'Pitseeria valimata').'</b><small>'.$k.($k===1?' kaebus':' kaebust').'</small></span><b class="s">'.($per!==null?$e(number_format($per,2,',','')).' <small>/ 100</small>':'—').'</b></li>';$o.='</ul>';
     if($cats){arsort($cats);$o.='<p class="cats47">';foreach($cats as $k=>$v)$o.='<span>'.$e(PP19530_CATS[$k]??$k).' <b>'.$v.'</b></span>';$o.='</p>';}
     return $o.'</section>';
 }

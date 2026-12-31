@@ -24,7 +24,7 @@
  function paintAlert(){
   if(!pending.size){alertBox.hidden=true;document.body.classList.remove('pp179-flash');return;}
   const list=[...pending.values()];const first=list[0];
-  alertBox.innerHTML='<div class="pp179-new-box"><span class="pp179-new-tag">UUS TELLIMUS'+(list.length>1?' · '+list.length:'')+'</span><strong>#'+esc(first.number)+'</strong>'+(first.name?'<b>'+esc(first.name)+'</b>':'')+(first.count?'<em>'+esc(first.count)+' toodet</em>':'')+(list.length>1?'<small>+ '+esc(list.slice(1).map(x=>'#'+x.number).join(', '))+'</small>':'')+'<button type="button">Selge</button></div>';
+  alertBox.innerHTML='<div class="pp179-new-box"><span class="pp179-new-tag">UUS TELLIMUS'+(list.length>1?' · '+list.length:'')+'</span><strong>#'+esc(first.number)+'</strong>'+(first.name?'<b>'+esc(first.name)+'</b>':'')+(first.count?'<em>'+esc(first.count)+(Number(first.count)===1?' toode':' toodet')+'</em>':'')+(list.length>1?'<small>+ '+esc(list.slice(1).map(x=>'#'+x.number).join(', '))+'</small>':'')+'<button type="button">Selge</button></div>';
   alertBox.hidden=false;document.body.classList.add('pp179-flash');
  }
  alertBox.addEventListener('click',()=>{pending.clear();paintAlert();document.getElementById('newOrders')?.scrollIntoView({block:'start',behavior:'smooth'});});

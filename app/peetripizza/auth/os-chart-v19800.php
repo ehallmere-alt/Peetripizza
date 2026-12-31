@@ -75,7 +75,7 @@ function pp19800_svg(array $A,array $B,int $endA,string $aLabel,string $bLabel,b
     $CA=$cum($A);$CB=$cum($B);$endX=$endA+1;$aNow=$CA[$endX]??0.0;$bNow=$CB[$endX]??0.0;
     if($endA!==$endH)$part=1.0;$xe=$endA+$part;if($endA>=0)$bNow-=$B[$endA]*(1-$part); // the dot stands at the minute, not at the end of the hour
     $F=[];$fEnd=null;
-    if($fc&&$endX<$to&&$CB[$to]>$bNow){$k=$bNow>=($part<1?($eur?9000:5):0.01)?max(0.3,min(3.0,$aNow/$bNow)):1.0;for($h=$endX;$h<=$to;$h++)$F[$h]=$aNow+($CB[$h]-$bNow)*$k;$fEnd=$F[$to];}
+    if($fc&&$endX<$to&&$CB[$to]>$bNow&&($aNow>0||$bNow<($eur?9000:5))){$k=$bNow>=($part<1?($eur?9000:5):0.01)?max(0.3,min(3.0,$aNow/$bNow)):1.0;for($h=$endX;$h<=$to;$h++)$F[$h]=$aNow+($CB[$h]-$bNow)*$k;$fEnd=$F[$to];}
     if($bars){$top=0.0;for($h=$from;$h<$to;$h++)$top=max($top,$A[$h],$B[$h]);}
     else $top=max($CB[$to],$aNow,$fEnd??0.0);
     if($eur)$top/=100;[$step,$max]=pp19800_axis($bars?max($top,2):max($top,4));

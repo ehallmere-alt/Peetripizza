@@ -70,7 +70,7 @@ async function load(quiet) {
       const outer = document.createElement('div');
       outer.className = 'bar';
       outer.title = 'Kell ' + h + ': ' + n +
-        ' tellimust';
+        (n === 1 ? ' tellimus' : ' tellimust');
       outer.setAttribute('aria-label',outer.title);
 
       const bar = document.createElement('div');
