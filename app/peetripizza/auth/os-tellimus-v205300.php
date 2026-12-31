@@ -39,7 +39,7 @@ function pp205300_order_save(array $p,array $scope): string {
 }
 function pp205300_order_post(array $p): string {
     $id=is_string($p['id']??null)?$p['id']:'';$w=$p['what']??'';
-    $ok=pp19950_update(PP205300_ORD,static function(array $j)use($id,$w):?array{if(!isset($j[$id]))return null;if($w==='del')unset($j[$id]);elseif($w==='kohal')$j[$id]['got']=time();else return null;return $j;});
+    $ok=pp19950_update(PP205300_ORD,static function(array $j)use($id,$w):?array{if(!isset($j[$id]))return null;if($w==='del')unset($j[$id]);elseif($w==='kohal')$j[$id]['got']=time();elseif($w==='tagasi')$j[$id]['got']=0;else return null;return $j;});
     return 'v=trykised&osa=tellimus&ok53='.($ok?'1':'viga').'#vanad53';
 }
 /** ?v=trykised&osa=tellimus, only the owner. $c as in pp203400_page. */
@@ -62,7 +62,7 @@ function pp205300_order_page(array $c): string {
     $O=pp205300_orders();if($O){$o.='<section class="panel wide tl53" id="vanad53"><header><h2>Varasemad tellimused</h2></header><ul class="va53">';
         foreach($O as $id=>$x){$n=0;$P=[];$W=[];foreach($x['r'] as $r){$q=array_sum((array)$r['c']);$n+=$q;foreach((array)$r['c'] as $i=>$_)$P[$i]=1;$W[]=(isset($r['k'])?'Kampaania: '.($r['t']??'').', plakat':(PP205300_ASI[$r['o']][0]??$r['o'])).' '.(isset(PP205300_SIZE[$r['s']])||$r['s']==='A6'?$r['s'].' ':'').$q.' tk';}
             $f=static fn(string $w,string $t,string $cl=''):string=>'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="tl53b"><input type="hidden" name="id" value="'.$id.'"><input type="hidden" name="what" value="'.$w.'"><button type="submit"'.($cl!==''?' class="'.$cl.'"':'').'>'.$t.'</button></form>';
-            $o.='<li><div><b>'.(new DateTimeImmutable('@'.$x['at']))->setTimezone($tz)->format('j.m.Y').'</b> <em class="'.($x['got']?'k53':'w53').'">'.($x['got']?'Kohal '.pp205300_day($x['got'],$tz):'Pole saabunud').'</em><small>'.$e(implode(' · ',$W)).' · '.count($P).' '.(count($P)===1?'pitseeria':'pitseeriat').'</small></div><div class="a53">'.($x['got']?'':$f('kohal','Saabus')).$f('del','Kustuta','q53').'</div></li>';}
+            $o.='<li><div><b>'.(new DateTimeImmutable('@'.$x['at']))->setTimezone($tz)->format('j.m.Y').'</b> <em class="'.($x['got']?'k53':'w53').'">'.($x['got']?'Kohal '.pp205300_day($x['got'],$tz):'Pole saabunud').'</em><small>'.$e(implode(' · ',$W)).' · '.count($P).' '.(count($P)===1?'pitseeria':'pitseeriat').'</small></div><div class="a53">'.($x['got']?'':$f('kohal','Saabus')).'</div><details class="mu54"><summary>Muuda</summary><div class="a53">'.($x['got']?$f('tagasi','Pole saabunud'):'').$f('del','Kustuta tellimus','q53').'</div></details></li>';}
         $o.='</ul></section>';}
     return $o;
 }

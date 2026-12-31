@@ -95,7 +95,7 @@
   for(const o of list){const b=info.boxes(o);if(b===null){dine++;continue;}for(const [k,n] of b)total.set(k,(total.get(k)||0)+n);}
   const rows=info.boxOrder.filter(k=>total.has(k)).map(k=>'<div class="pp178-box"><strong>'+esc(total.get(k))+'</strong><small>'+esc(k)+'</small></div>').join('');
   const sum=[...total.values()].reduce((a,b)=>a+b,0);
-  return '<div class="pp178-boxes-head"><strong>📦 Karbid täna</strong><span>'+esc(sum)+' kokku'+(dine?' · '+esc(dine)+' tellimust kohapeal':'')+'</span></div>'+(rows?'<div class="pp178-box-row">'+rows+'</div>':'<p class="pp178-box-none">Täna pole veel pitsakarpe vaja läinud.</p>');
+  return '<div class="pp178-boxes-head"><strong>📦 Karbid täna</strong><span>'+esc(sum)+' kokku'+(dine?' · '+esc(dine)+(Number(dine)===1?' tellimus':' tellimust')+' kohapeal':'')+'</span></div>'+(rows?'<div class="pp178-box-row">'+rows+'</div>':'<p class="pp178-box-none">Täna pole veel pitsakarpe vaja läinud.</p>');
  }
  async function summary(){
   const page=$('statisticsPage');if(!page)return true;

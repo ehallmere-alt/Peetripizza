@@ -192,7 +192,7 @@ function pp204100_results(array $c): string {
     else $o.='<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud.</p>';
     if($T){$o.='<h3>Pitseeriad</h3><div class="tablewrap"><table class="tb41"><thead><tr><th>Pitseeria</th><th>Plakat</th><th>Laud</th><th>Karp</th><th>Käive</th></tr></thead><tbody>';
         foreach($T as [$id,$p,$l,$v,$m,$b])$o.='<tr><th>'.($c['brandChip'])($id).'<a href="?v=koht&amp;id='.$id.'">'.$e(($c['nameOf'])($id)).'</a></th><td>'.($p?:'–').'</td><td>'.($l?:'–').'</td><td>'.($v?:'–').'</td><td>'.($b>0?(pp1861_delta($m,$b)?:'sama'):'–').'</td></tr>';
-        $o.='</tbody></table></div>'.(!empty($Q['p'][0])?'<p class="hint95">Ühist plakatit avati '.$Q['p'][0].' korda, pitseeriat sealt ei näe. Et näha, vali plakatil pitseeria.</p>':'');}
+        $o.='</tbody></table></div>'.(!empty($Q['p'][0])?'<p class="hint95">Ühist plakatit avati '.$Q['p'][0].((int)$Q['p'][0]===1?' kord':' korda').', pitseeriat sealt ei näe. Et näha, vali plakatil pitseeria.</p>':'');}
     elseif(!array_sum($kind))$o.='<p class="empty">QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p>';
     return $o.'<p class="hint95">Viimased 30 päeva. Loeme avamisi, mitte tellimusi. Käive on võrreldud sama pika ajaga enne, ka ilm ja pühad mõjutavad. Flaieri ja menüülehe kood viib otse kodulehele, seda me ei loe.</p></section>';
 }

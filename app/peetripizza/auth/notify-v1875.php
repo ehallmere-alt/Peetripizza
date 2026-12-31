@@ -188,7 +188,7 @@ function pp1875_on_status(int $loc,string $action,array $order,?int $wait,?strin
         $sent=false;$tried=false;
         // v19.29: «kinnitatud» SMS of a kaasa order carries a short status link (only while it still fits one SMS)
         if($action==='confirm'&&$s['link']&&$phone!==null&&pp1875_sms_ready($s)&&pp1929_is_kaasa($order)&&$liveId!==null&&$siteUrl!==''){
-            $url=pp1929_make_link($loc,$liveId,$num,pp1929_ready_at($order,$wait),$siteUrl);
+            $url=pp1929_make_link($loc,$liveId,$num,pp1929_ready_at($order,$wait),$siteUrl,(bool)$s['ready']);
             // the link takes the place of «Anname teada, kui on valmis.» (the page says it), so it stays one SMS
             $short=preg_replace('/ Anname teada, kui on valmis\.$/u','',$text)??$text;
             if($url!==null&&pp1929_len($short.' Vaata: '.$url)<=160)$text=$short.' Vaata: '.$url;
@@ -269,7 +269,7 @@ function pp203500_place(int $loc): array {
 }
 
 /** Short link (12 letters, ~71 bits) into the same store as the old share links (api/tracking-store.php). null = not made. */
-function pp1929_make_link(int $loc,string $liveId,string $num,?int $readyAt,string $siteUrl): ?string {
+function pp1929_make_link(int $loc,string $liveId,string $num,?int $readyAt,string $siteUrl,bool $tell=true): ?string {
     if(!preg_match('/^live-[a-f0-9]{24}$/D',$liveId))return null;
     try{
         if(!function_exists('pp155_locked'))require_once dirname(__DIR__).'/api/tracking-store.php';
@@ -278,11 +278,11 @@ function pp1929_make_link(int $loc,string $liveId,string $num,?int $readyAt,stri
         while(strlen($raw)<12)$raw.=$abc[random_int(0,strlen($abc)-1)];
         $token=$loc.'.'.$raw;$hash=hash('sha256',$token);$now=time();
         $brand=pp1875_brand_name($loc)==='Pappa Pizza'?'pappa':'peetri';$place=pp203500_place($loc); // before the lock: it may ask the site
-        pp155_locked($loc,'tracking-links',true,static function(array &$data)use($hash,$liveId,$now,$num,$readyAt,$brand,$place):void{
+        pp155_locked($loc,'tracking-links',true,static function(array &$data)use($hash,$liveId,$now,$num,$readyAt,$brand,$place,$tell):void{
             $all=is_array($data['links']??null)?$data['links']:[];
             $all=array_filter($all,static fn($v)=>is_array($v)&&(int)($v['expires']??0)>$now);
             if(count($all)>=900)throw new RuntimeException('too_many_links');
-            $all[$hash]=['order_id'=>$liveId,'expires'=>max($now+86400,min((int)$readyAt+43200,$now+14*86400)),'created'=>$now,'n'=>$num,'b'=>$brand,'at'=>$readyAt,'sms'=>true,'p'=>$place];
+            $all[$hash]=['order_id'=>$liveId,'expires'=>max($now+86400,min((int)$readyAt+43200,$now+14*86400)),'created'=>$now,'n'=>$num,'b'=>$brand,'at'=>$readyAt,'sms'=>true,'p'=>$place]+($tell?[]:['mute'=>true]);
             $data=['links'=>$all];
         });
         return $siteUrl.'/t.php?t='.$token;

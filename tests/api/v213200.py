@@ -30,7 +30,7 @@ open(LOC,'w').write("<?php return [['id'=>47,'name'=>'Kolde Selver']];")
 # 21.0.32: the admin as it looks on the day of the showing.
 APP=os.path.join(A,'..','..','app','peetripizza')
 php=r"""
-$_SERVER['REMOTE_ADDR']='x';date_default_timezone_set('Europe/Tallinn');foreach(['bootstrap','os-v19180','owner-v1847','owner-v1861','owner-v1869','owner-v1881','os-v1895','os-v1896','os-chart-v19800','os-v1900','os-otsus-v201000'] as $f)if(is_file($argv[1].'/auth/'.$f.'.php'))require_once $argv[1].'/auth/'.$f.'.php';
+$_SERVER['REMOTE_ADDR']='x';date_default_timezone_set('Europe/Tallinn');foreach(['bootstrap','os-v19180','owner-v1847','owner-v1861','owner-v1869','owner-v1881','os-v1895','os-v1896','os-chart-v19800','os-v1900','os-kaebused-v19530','os-naha-v211900','os-pyhad-v212700','os-tyhi-v215500','os-otsus-v201000'] as $f)if(is_file($argv[1].'/auth/'.$f.'.php'))require_once $argv[1].'/auth/'.$f.'.php';
 if(!function_exists('pp207000_pic')){function pp207000_pic($n){return '';}}
 $h=array_fill(0,24,0);for($i=11;$i<21;$i++)$h[$i]=10;$a=$h;for($i=14;$i<24;$i++)$a[$i]=0;
 $D=static fn($x)=>['n'=>array_sum($x),'m'=>array_sum($x)*1000,'mn'=>array_sum($x),'p'=>array_sum($x),'h'=>$x,'z'=>[]];

@@ -33,7 +33,7 @@ function pp213400_upload(array $p,array $file): array {
     $c=@file_get_contents($tmp);
     if(!is_string($c)||$have+strlen($c)>$size||@file_put_contents($part,$c,FILE_APPEND|LOCK_EX)!==strlen($c)){@unlink($part);return $bad('Ei salvestunud. Proovi uuesti.');}
     @chmod($part,0600);clearstatcache(true,$part);if((int)filesize($part)<$size)return ['ok'=>1];
-    if(!pp213400_html($part)){@unlink($part);return $bad('See ei ole saidi fail. Vali fail, mille lõpus on .html.');}
+    if(!pp213400_html($part)){@unlink($part);return $bad('See ei ole kodulehe fail. Vali fail, mille lõpus on .html.');}
     if(!@rename($part,pp213400_file())){@unlink($part);return $bad('Ei salvestunud. Proovi uuesti.');}
     return ['done'=>1];
 }
@@ -58,7 +58,7 @@ function pp213400_card(string $csrf,DateTimeZone $tz): string {
     $at=pp213400_at();$c=htmlspecialchars($csrf,ENT_QUOTES,'UTF-8');
     $up=static fn(string $t,string $cls):string=>'<div class="up213" data-csrf="'.$c.'"><label class="'.$cls.'"><span>'.$t.'</span><input type="file" accept=".html,text/html"></label><progress max="100" value="0" hidden></progress><p role="status"></p></div>';
     $o='<section class="panel wide sait213" id="sait30"><div class="s213"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6.500 6.500v.1M9.500 6.500v.1M8 14.500h8"/></svg><div><h2>Uus koduleht 3.0</h2><p>Kontseptsioon näitamiseks. Tellimusi see vastu ei võta, päris koduleht ei muutu.</p></div>';
-    if(!$at)return $o.$up('Lisa saidi fail','go213b').'</div></section>';
+    if(!$at)return $o.$up('Lisa kodulehe fail','go213b').'</div></section>';
     return $o.'<a class="go213b" href="?v=sait">Ava sait 3.0</a></div>'.pp213500_line(pp213400_file(),new DateTimeImmutable('now',$tz)).pp213600_form($csrf,(new DateTimeImmutable('now',$tz))->format('Y-m-d')).'<details class="m213"><summary>Vaheta või eemalda<small>Lisatud '.(new DateTimeImmutable('@'.$at))->setTimezone($tz)->format('j.n.Y H:i').'</small></summary><div>'.$up('Vali uus fail','b213')
         .'<form method="post"><input type="hidden" name="csrf" value="'.$c.'"><input type="hidden" name="action" value="sait-del"><label class="sure86"><input type="checkbox" name="sure" value="1" required> Kinnitan</label><button type="submit" class="b213">Eemalda</button></form></div></details></section>';
 }

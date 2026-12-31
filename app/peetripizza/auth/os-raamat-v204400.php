@@ -14,11 +14,11 @@ const PPFR_BOOK_OK=['1'=>'Salvestatud.','foto'=>'Tekst on salvestatud. Foto ei s
 function ppfr_book_photo(string $k): string {return pp19280_path('raamat',$k,'photo');}
 function ppfr_book_get(): array {$j=pp1881m_read(PPFR_BOOK);$o=[];foreach(PPFR_BOOK_PARTS as $k=>$_)$o[$k]=['t'=>is_string($j[$k]['t']??null)?$j[$k]['t']:'','h'=>is_string($j[$k]['h']??null)&&is_file(ppfr_book_photo($k))?$j[$k]['h']:''];return $o;}
 function ppfr_book_post(array $p,array $files): string {
-    $n=ppfr_book_get();$bad=false;
+    $n=ppfr_book_get();$bad=false;$gone=[];
     foreach(PPFR_BOOK_PARTS as $k=>[$_,$__,$ph]){$n[$k]['t']=pp19280_clean(is_string($p[$k]??null)?$p[$k]:'',4000,true);if(!$ph)continue;
-        if(!empty($p[$k.'_del'])){@unlink(ppfr_book_photo($k));$n[$k]['h']='';}
-        $f=$files[$k.'_foto']??null;if(is_array($f)&&is_int($f['error']??null)&&$f['error']!==UPLOAD_ERR_NO_FILE){$h=pp19280_store('raamat',$k,'photo',$f);if($h===''||$h==='big')$bad=true;else $n[$k]['h']=$h;}}
-    $ok=pp19950_update(PPFR_BOOK,static fn(array $j):array=>$n);
+        if(!empty($p[$k.'_del'])){$gone[$k]=1;$n[$k]['h']='';}
+        $f=$files[$k.'_foto']??null;if(is_array($f)&&is_int($f['error']??null)&&$f['error']!==UPLOAD_ERR_NO_FILE){$h=pp19280_store('raamat',$k,'photo',$f);if($h===''||$h==='big')$bad=true;else{$n[$k]['h']=$h;unset($gone[$k]);}}}
+    $ok=pp19950_update(PPFR_BOOK,static fn(array $j):array=>$n);if($ok)foreach($gone as $k=>$_)@unlink(ppfr_book_photo($k)); // v21.0.54: the file goes only when the book is saved
     return 'v=raamat&muuda=1&ok43='.(!$ok?'0':($bad?'foto':'1'));
 }
 /** The photo of a part, for a logged-in owner or Juhataja (the caller has checked it). */
@@ -58,7 +58,7 @@ function ppfr_book_page(array $c): string {
     $o='<p class="rc251-back fr280-crumb noprint">'.pp19980_back('?v=frantsiis','Frantsiis').'</p><section class="panel wide k95 noprint rb43"><header><h2>Standardite raamat</h2></header>';
     if(count($B)>1){$o.='<nav class="seg43" aria-label="Bränd">';foreach($B as $x)$o.='<a href="?v=raamat&amp;b='.$x.'"'.($x===$b?' aria-current="true"':'').'>'.pp204100_brand_name($x).'</a>';$o.='</nav>';}
     $M=$boss?ppfr_book_missing($b):[];
-    if($M){$o.='<h3>Raamatus on veel puudu</h3><ul class="ms43">';foreach($M as [$t,$l])$o.='<li><a href="'.$e($l).'">'.pp209100_book($l).'<span>'.$e($t).'</span><i aria-hidden="true">→</i></a></li>';$o.='</ul>';}
+    if($M){$o.='<h3>Raamatus on veel puudu</h3><ul class="ms43">';foreach($M as [$t,$l])$o.='<li><a href="'.$e($l).'">'.pp209100_book($l).'<span>'.$e($t).'</span><i class="ar52" aria-hidden="true"></i></a></li>';$o.='</ul>';}
     $o.='<div class="act95"><button type="button" class="primary" data-bb99-print>Salvesta PDF</button>'.($boss?'<a class="btn95" href="?v=raamat&amp;muuda=1">Muuda tekste</a>':'').'</div></section>';
 
     $S=[]; // [title, html]

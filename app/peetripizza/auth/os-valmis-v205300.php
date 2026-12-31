@@ -35,7 +35,7 @@ function pp205300_checks(string $k,array $r,DateTimeImmutable $now,callable $nam
     $E=pp203800_read();$S=array_filter($E['s'],static fn($s)=>in_array((int)$s['id'],$ids,true));$seen=pp1881m_read(PP203800_SEEN);$on=0;$off=[];$dead=[];
     foreach($S as $sid=>$s){$t=$nameOf((int)$s['id']).', '.$s['n'];if(!($E['k'][$s['k']]['ak']??1))$off[]=$t;elseif($now->getTimestamp()-(int)($seen[$sid][0]??0)>86400)$dead[]=$t;else $on++;}
     if(!$S)$o[]=['id'=>'ekraan','st'=>'info','name'=>'Ekraanid','text'=>'Nendes pitseeriates OS-i ekraane pole'];
-    elseif(pp203400_alcohol($r['t'].' '.$r['d'].' '.($r['tn']??'')))$o[]=['id'=>'ekraan','st'=>'info','name'=>'Ekraanid','text'=>'Alkoholi pakkumist ekraanil ei näidata'];
+    elseif(pp203400_alcohol($r['t'].' '.$r['d'].' '.($r['tn']??'')))$o[]=['id'=>'ekraan','st'=>'info','name'=>'Ekraanid','text'=>'Alkoholi kampaaniat ekraanil ei näidata'];
     else $o[]=['id'=>'ekraan','st'=>$on===count($S)?'ok':'todo','name'=>'Ekraanid','text'=>$on.' / '.count($S).($soon?' valmis, pilt ilmub ise '.pp19950_range($r['from'],$r['from']):' näitab').($off?'. Kampaaniad on kavas välja lülitatud: '.implode('; ',$off):'').($dead?'. Ööpäev vaikne: '.implode('; ',$dead):'')];
     // price on the website
     if($r['p']!==''){
@@ -63,7 +63,9 @@ function pp205300_box(string $k,array $r,array $c): string {
     $e='pp19950_e';$now=(new DateTimeImmutable('@'.(int)$c['now']))->setTimezone($c['tz']);$C=pp205300_checks($k,$r,$now,$c['nameOf'],true);$n=pp205300_left($C);$boss=(bool)$c['boss'];
     $btn=static fn(string $what,string $label,array $x=[],string $cl=''):string=>'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="vl53"><input type="hidden" name="what" value="'.$what.'"><input type="hidden" name="k" value="'.$k.'">'.implode('',array_map(static fn($a,$b)=>'<input type="hidden" name="'.$a.'" value="'.$e($b).'">',array_keys($x),$x)).'<button type="submit"'.($cl!==''?' class="'.$cl.'"':'').'>'.$label.'</button></form>';
     $o='<div class="vl53" id="valmis53"><h3>Kas kampaania on valmis? <em class="'.($n?'w53':'k53').'">'.($n?'Puudu '.$n:'Kõik valmis').'</em></h3>';
-    $m=(string)(is_string($c['get']['ok53']??null)?$c['get']['ok53']:'');$T=['1'=>'Salvestatud.','kook'=>'Köögid näevad ülesannet 2 minuti jooksul.','vana'=>'Hind muutus vahepeal. Vaata uuesti.','viga'=>'Ei salvestunud. Proovi uuesti.'];
+    $m=(string)(is_string($c['get']['ok53']??null)?$c['get']['ok53']:'');
+    if($m==='1'&&time()-(int)(pp205300_marks($k)['hind']['at']??0)<30)foreach($C as $x)if($x['id']==='hind'&&$x['st']==='todo')$m='vana'; // v21.0.54: the price on the site changed while the page was open: the tick does not hold
+    $T=['1'=>'Salvestatud.','kook'=>'Köögid näevad ülesannet 2 minuti jooksul.','vana'=>'Hind muutus vahepeal. Vaata uuesti.','viga'=>'Ei salvestunud. Proovi uuesti.'];
     if(isset($T[$m]))$o.='<p class="msg86'.(in_array($m,['1','kook'],true)?' ok':'').'" role="status">'.$T[$m].'</p>';
     $o.='<ul>';
     foreach($C as $x){$a='';if($boss)switch($x['id'].'|'.$x['st']){

@@ -9,7 +9,7 @@ declare(strict_types=1);
  */
 const PPFK_FILE='os-votjad-v205900.json';
 const PPFK_MAX=200;
-const PPFK_OK=['saved'=>'Salvestatud.','del'=>'Partner kustutatud. Lepingud ja arved jäid alles.','nimi'=>'Kirjuta nimi ja vali vähemalt üks pitseeria.','dup'=>'See pitseeria on juba teise partneri all.','mail'=>'Salvestatud, aga e-post oli vigane ja jäi tühjaks.','fail'=>'Ei saanud salvestada. Proovi uuesti.'];
+const PPFK_OK=['saved'=>'Salvestatud.','del'=>'Partner kustutatud. Lepingud ja arved jäid alles.','nimi'=>'Kirjuta nimi ja vali vähemalt üks pitseeria.','dup'=>'See pitseeria on juba teise partneri all.','mail'=>'Salvestatud, aga e-post oli vigane: seda ei muudetud.','fail'=>'Ei saanud salvestada. Proovi uuesti.'];
 
 function ppfk_all(): array {
     $o=[];
@@ -91,7 +91,7 @@ function ppfk_post(array $p,array $ids): string {
         $mail=pp19950_text($g('e'),80);$bad=$mail!==''&&!filter_var($mail,FILTER_VALIDATE_EMAIL);
         $pids=array_values(array_intersect($ids,array_map('intval',array_filter((array)($p['pids']??[]),'is_scalar'))));
         if($r&&$w==='edit')$pids=array_merge($pids,array_values(array_diff($r['pids'],$ids))); // a pizzeria hidden in OS stays his
-        $x=['n'=>pp19950_text($g('n'),80),'reg'=>pp19950_text($g('reg'),20),'c'=>pp19950_text($g('c'),60),'ph'=>pp19950_text($g('ph'),40),'e'=>$bad?'':$mail,'pids'=>$pids];
+        $x=['n'=>pp19950_text($g('n'),80),'reg'=>pp19950_text($g('reg'),20),'c'=>pp19950_text($g('c'),60),'ph'=>pp19950_text($g('ph'),40),'e'=>$bad?($r&&$w==='edit'?(string)$r['e']:''):$mail,'pids'=>$pids];
     }else return 'v=votjad';
     if($w!=='edit')$id='';
     $back='v=votjad'.($id!==''?'&f='.$id:'');

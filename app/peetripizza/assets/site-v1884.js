@@ -35,7 +35,8 @@
  }
  async function loadSite(){
   try{const r=await fetch('api/site-control-v1884.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();
-   if(r.ok&&j.ok){st.pauseOn=!!j.pause_on;st.otsasOn=!!j.otsas_on;if(!st.busy)st.site=j.site||null;}}catch(_){}
+   if(r.ok&&j.ok){st.pauseOn=!!j.pause_on;st.otsasOn=!!j.otsas_on;if(!st.busy){ // 21.0.55: the site did not answer once: «Kodulehel KINNI» disappeared from the header although the pizzeria was still closed
+     if(j.site){st.site=j.site;st.siteAt=Date.now();}else if(!st.siteAt||Date.now()-st.siteAt>600000)st.site=null;}}}catch(_){}
   paint();
  }
 

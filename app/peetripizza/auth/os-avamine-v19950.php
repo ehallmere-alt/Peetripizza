@@ -10,7 +10,7 @@ declare(strict_types=1);
  */
 require_once __DIR__.'/os-kampaania-v19950.php';
 const PP19951_MAX=60;
-const PP19951_OK=['saved'=>'Salvestatud.','added'=>'Pitseeria on Robinsoni OS-is.','del'=>'Nimekiri kustutatud. Pitseeria ise jäi alles.','bad'=>'Kirjuta nimi või vali pitseeria nimekirjast.','dup'=>'Sellel pitseerial on avamise nimekiri juba olemas.','fail'=>'Ei saanud salvestada (private_data).'];
+const PP19951_OK=['saved'=>'Salvestatud.','kuup'=>'Salvestatud, aga kuupäev oli vigane: seda ei muudetud.','added'=>'Pitseeria on Robinsoni OS-is.','del'=>'Nimekiri kustutatud. Pitseeria ise jäi alles.','bad'=>'Kirjuta nimi või vali pitseeria nimekirjast.','dup'=>'Sellel pitseerial on avamise nimekiri juba olemas.','fail'=>'Ei saanud salvestada (private_data).'];
 /** Ticked by hand, only for a completely new pizzeria. */
 const PP19951_HAND=['ruum'=>['Ruum ja üürileping',''],'luba'=>['Toidukäitlemise teavitus või tegevusluba','Küsi PTA-st, kumba vaja on'],'sisse'=>['Ahi, külmikud ja töölauad',''],
     'net'=>['Internet, tahvel ja printer','Tahvel, arvuti ja POS-58 tšekiprinter'],'kassa'=>['Kassa ja kaarditerminal',''],'inimesed'=>['Töötajad leitud ja koolitatud','Frantsiis → Koolitus'],'kaup'=>['Tainas, kaup ja pakendid tellitud','']];
@@ -57,7 +57,7 @@ function pp19951_post(array $p): string {
     if($w==='link'){$pid=(int)($p['pid']??0);if(!isset(pp19951_site()[$pid]))return 'v=uus&a='.$id.'&ok95=bad';if(!$pidOk($pid))return 'v=uus&a='.$id.'&ok95=dup';
         $r['pid']=$pid;return 'v=uus&a='.$id.'&ok95='.($put($id,$r)&&pp19951_connect($pid,$r['b'])?'added':'fail');}
     if($w==='edit'){$n=pp19950_text($p['n']??'',60);$open=(string)($p['open']??'');if($n==='')return 'v=uus&a='.$id.'&ok95=bad';
-        $r['n']=$n;$r['a']=pp19950_text($p['addr']??'',120);$r['open']=pp19950_date_ok($open)?$open:'';return 'v=uus&a='.$id.'&ok95='.($put($id,$r)?'saved':'fail');}
+        $r['n']=$n;$r['a']=pp19950_text($p['addr']??'',120);$dt=$open===''||pp19950_date_ok($open);if($dt)$r['open']=$open;return 'v=uus&a='.$id.'&ok95='.($put($id,$r)?($dt?'saved':'kuup'):'fail');} // v21.0.54: a wrong date does not take the old one away
     if($w==='done'){$r['done']=$r['done']?0:time();$put($id,$r);return 'v=uus&a='.$id;}
     return 'v=uus&a='.$id;
 }

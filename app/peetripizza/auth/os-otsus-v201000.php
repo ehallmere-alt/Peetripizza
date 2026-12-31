@@ -28,11 +28,12 @@ function pp201000_screen(array $c): string {
         if($Y['n']>0){$eile=true;$R=$RY;}}
     arsort($R);$h=(int)$now->format('G');$mx=$R?max(1,max($R)):1;$Z=$eile?pp1922_pizzas($Y['z'],5):($T['n']>0?pp1922_pizzas($T['z'],5):[]);
     $o='<section class="ek10'.($raha?'':' ilma10').'"><header><img src="../assets/os-icon-192-v1894.png" alt="" width="56" height="56"><h2>Robinsoni Restoranid</h2><p>'.$e(ucfirst(PP1861_WD_LONG[(int)$now->format('N')]).' '.$now->format('j.n.Y')).'<b>'.$now->format('H:i').'</b></p></header>';
+    $bl55=$T['n']<=0&&pp215500_blind($c['ids'],$c['pts'],$now); // v21.0.55: nobody read today yet: «–», not «0 €»
     $o.='<div class="nr10">';
-    if($raha)$o.='<div><span>Käive täna</span><b>'.$e(pp1881_eur0($T['m'])).'</b></div>';
-    $o.='<div><span>Tellimusi</span><b>'.pp201000_n($T['n']).'</b></div><div><span>Pitsasid</span><b>'.pp201000_n($T['p']).'</b></div>';
+    if($raha)$o.='<div><span>Käive täna</span><b>'.($bl55?'–':$e(pp1881_eur0($T['m']))).'</b></div>';
+    $o.='<div><span>Tellimusi</span><b>'.($bl55?'–':pp201000_n($T['n'])).'</b></div><div><span>Pitsasid</span><b>'.($bl55?'–':pp201000_n($T['p'])).'</b></div>';
     if(!$raha)$o.='<div><span>Pitseeriaid</span><b>'.count($c['ids']).'</b></div>';
-    $o.='</div><div class="in10"><figure><figcaption>Tellimused päeva jooksul</figcaption>'.pp1896_cum_svg($T['h'],$B['h'],$h,'Eelmine '.PP1861_WD[(int)$now->format('N')],pp213000_part($now)).'</figure>';
+    $o.='</div><div class="in10"><figure><figcaption>Tellimused päeva jooksul</figcaption>'.pp1896_cum_svg($T['h'],$B['h'],$bl55?-1:$h,'Eelmine '.PP1861_WD[(int)$now->format('N')],pp213000_part($now),!$bl55&&pp212700_day($day,$b0,'Täna','Eelmine')==='').'</figure>';
     $o.='<div class="rk10"><h3>'.($eile?'Pitseeriad eile':'Pitseeriad').'</h3>';
     if($R){$o.='<ol>';foreach(array_slice($R,0,8,true) as $id=>$v)$o.='<li>'.($c['brandChip'])($id).'<span>'.$e(($c['nameOf'])($id)).'</span>'.pp1861_hbar($v*100/$mx).'<b>'.($raha?$e(pp1881_eur0($v)):pp201000_n($v)).'</b></li>';$o.='</ol>';
         if(count($R)>8)$o.='<p class="vl10">ja veel '.(count($R)-8).'</p>';}

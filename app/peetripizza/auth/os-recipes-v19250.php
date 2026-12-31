@@ -87,8 +87,8 @@ function pp19251_save0(string $id,array $p,?array $file): string {
     $r['bake']=pp19251_clean((string)($p['bake']??''),80);
     $st=[];foreach(preg_split('/\R/u',(string)($p['steps']??''))?:[] as $line){$line=pp19251_clean(preg_replace('/^\s*\d+[.)]\s*/u','',$line)??'',300);if($line!=='')$st[]=$line;}
     $r['steps']=array_slice($st,0,PP19251_STEPS);
-    $err='';
-    if(!empty($p['photo_del'])){@unlink(pp19251_img($id));$r['photo']='';unset($r['site']);}
+    $err='';$del=false;
+    if(!empty($p['photo_del'])){$del=true;$r['photo']='';unset($r['site']);}
     if($file&&(int)($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){
         $h=pp19251_photo($id,$file);
         if($h==='')$err='rcphoto';else{$r['photo']=$h;unset($r['site']);}
@@ -99,6 +99,7 @@ function pp19251_save0(string $id,array $p,?array $file): string {
     unset($r['demo']); // v19.29: an edited example becomes a real recipe
     $r['at']=time();$list[$id]=$r;
     if(!pp19251_save_all($list))return 'rcbad';
+    if($del&&$r['photo']==='')@unlink(pp19251_img($id)); // v21.0.54: the picture goes only when the recipe is saved without it
     return $err;
 }
 
@@ -129,7 +130,8 @@ function pp19251_photo_put(string $id,string $tmp): string {
 function pp19251_delete(string $id): bool {return pp214700_locked(pp19251_file(),static fn()=>pp19251_delete0($id));} // v21.0.48
 function pp19251_delete0(string $id): bool {
     $list=pp19251_all();if(!pp19251_id_ok($id)||!isset($list[$id]))return false;
-    unset($list[$id]);@unlink(pp19251_img($id));return pp19251_save_all($list);
+    unset($list[$id]);if(!pp19251_save_all($list))return false;
+    @unlink(pp19251_img($id));return true;
 }
 
 /** Send the photo (logged-in OS only, checked by the caller). */

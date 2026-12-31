@@ -61,7 +61,7 @@ check('a right OS password clears the counter','os' not in rj(PD+'/login-limit-v
 c,html,_=req(o,'os/?v=pitseeriad&open=seadmed')
 check('Seaded shows the login list and "Logi kõik seadmed välja"',c==200 and 'Sisselogimised' in html and 'value="os-out-all"' in html,c)
 c,html,_=req(o,'os/?v=pitseeriad&open=andmed')
-check('Andmed page lists what we keep and says the key is outside the site',c==200 and 'Krüpteerimise võti' in html and 'väljaspool saidi kausta' in html and 'Kaebused' in html,c)
+check('Andmed page lists what we keep and says the key is outside the site',c==200 and 'Krüpteerimise võti' in html and 'väljaspool veebikausta' in html and 'Kaebused' in html,c)
 check('Andmed page shows no customer data columns leak (no phone/email in it)','customerPhone' not in html and '@' not in re.sub(r'<[^>]+>','',html.split('Andmed')[-1])[:4000],'')
 
 # 4. Juhataja: at least one pizzeria, password at least 10 characters

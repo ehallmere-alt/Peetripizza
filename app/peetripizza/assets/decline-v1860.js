@@ -22,11 +22,11 @@ function addButton(){
  b.hidden=!(current&&/^live-[a-f0-9]{24}$/.test(current.id)&&['new','active','done'].includes(current.status));
 }
 function open(){if(!current)return;$('pp1860-num').textContent=current.number?'#'+current.number:'';$('pp1860-why').value='';$('pp1860-msg').textContent='';$('pp1860-go').disabled=false;box.showModal();$('pp1860-why').focus();}
-const ERR={sending_off:'Saatmine kodulehele on VÄLJAS (Halduskeskus → Peetri Pizza koduleht). Keeldu Peetri paneelis.',
+const ERR={sending_off:'Keeldumine siit on välja lülitatud. Keeldu Peetri paneelis. Sisse lülitab omanik: Robinsoni OS → Pitseeriad.',
  status_conflict:'Kodulehel ei saa seda tellimust enam tühistada. Vaata Peetri paneeli.',order_not_found:'Tellimust ei leitud kodulehelt.',
  comment_required:'Kirjuta põhjus.',kitchen_session_required:'Logi uuesti sisse.',action_in_progress:'Juba saadetakse…',
  write_rejected:'Koduleht keeldus. Tee see Peetri paneelis.',write_unknown:'Vastust ei tulnud. Kontrolli Peetri paneelis.',
- not_verified:'Saadetud, aga sait ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Koduleht ei vastanud. Proovi uuesti või tee paneelis.'};
+ not_verified:'Saadetud, aga koduleht ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Koduleht ei vastanud. Proovi uuesti või tee paneelis.'};
 async function go(){
  if(busy||!current)return;const why=$('pp1860-why').value.trim();
  if(!why){$('pp1860-msg').textContent=ERR.comment_required;return;}

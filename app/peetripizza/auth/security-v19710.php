@@ -208,10 +208,10 @@ function pp19710_data_rows(): array {
     $kaebDays=defined('PP19530_KEEP_DAYS')?PP19530_KEEP_DAYS:180;
     return [
         ['Pitseeriate paroolid','ei hoita','Iga tahvel sisestab ise. Meelde jäetud tahvlil krüpteeritud, võti ainult tahvlis.','30 päeva kasutamata'],
-        ['Peetri saidi sisselogimised (tahvlid, OS)','krüpteeritud','Võti väljaspool saidi kausta.','3 päeva kasutamata'],
+        ['Kodulehe sisselogimised (tahvlid, OS)','krüpteeritud','Võti väljaspool veebikausta.','3 päeva kasutamata'],
         ['Pitseeria parool „OS loeb ise”','krüpteeritud','Ainult kui omanik selle sisestas. Ainult lugemiseks, ei näidata kunagi.','kuni kustutad'], // v19.75
         ['Omaniku ja juhatajate paroolid','ainult räsi','Parooli ennast ei salvestata.','kuni kustutad'],
-        ['SMS-i, Gmaili ja AI võtmed','väljaspool saidi kausta','SMS-i parool krüpteeritud.','kuni kustutad'],
+        ['SMS-i, Gmaili ja AI võtmed','väljaspool veebikausta','SMS-i parool krüpteeritud.','kuni kustutad'],
         ['Kliendi telefon ja aadress','ei hoita','Ainult köögi ekraanil ja tšekis. Tšekk kustub pärast printimist.','30 min'],
         ['Kliendi eesnimi, märkus ja tellimus (Valmis · üle antud)','köögi andmed','Ainult selle pitseeria köök. Telefoninumbrit märkusest ei hoita.','31 päeva'], // v19.81: note
         ['Kaebused (e-post, nimi, tekst, foto)','privaatne kaust','Omanik ja selle pitseeria juhataja. Foto kustub kaebuse sulgemisel.',$kaebDays.' päeva pärast sulgemist'],

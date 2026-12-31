@@ -11,7 +11,8 @@ function pp203200_x_all(): array {
     return $o;
 }
 /** Changed cells [['', name, size index, value], …]. Returns how many, -1 = not saved. */
-function pp203200_x_save(array $c): int {
+function pp203200_x_save(array $c): int {$n=pp1881m_locked(PP203200_X,static fn()=>pp203200_x_save0($c));return is_int($n)?$n:-1;} // v21.0.54: two windows, one after the other
+function pp203200_x_save0(array $c): int {
     $all=pp203200_x_all();$n=0;
     foreach($c as $x){
         if(!is_array($x)||!is_string($x[1]??null)||!is_int($x[2]??null)||!isset(PP19251_SIZES[$x[2]])||!is_string($x[3]??null))continue;

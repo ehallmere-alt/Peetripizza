@@ -13,9 +13,9 @@ header('Content-Type: text/html; charset=utf-8');header('Cache-Control: no-store
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
 $pappa=$eel?($_GET['brand']??'')==='pappa':$id>0&&pp1848_brand($id)==='pappa';
 $lang=$_GET['lang']??'';if(!in_array($lang,['et','ru','en'],true))$lang='et';
-$T=['et'=>['Raske olukord','Jää rahulikuks ja tee järjest.','← Tellimused','Prindi A4','Reegleid veel pole. Helista juhatajale.','Juhataja number: ☰ → Halduskeskus → Kellele helistada.','Mustand'],
-    'ru'=>['Трудная ситуация','Не волнуйся и делай по порядку.','← Tellimused','Печать A4','Правил пока нет. Позвони руководителю.','Номер руководителя: ☰ → Halduskeskus → Kellele helistada.','Черновик'],
-    'en'=>['A difficult situation','Stay calm and go in order.','← Tellimused','Print A4','No rules yet. Call the manager.','The number of the manager: ☰ → Halduskeskus → Kellele helistada.','Draft']][$lang];
+$T=['et'=>['Raske olukord','Jää rahulikuks ja tee järjest.','← Tellimused','Prindi A4','Reegleid veel pole. Helista juhatajale.','Juhataja number: ☰ → Seaded → Halduskeskus → Kellele helistada.','Mustand'],
+    'ru'=>['Трудная ситуация','Не волнуйся и делай по порядку.','← Tellimused','Печать A4','Правил пока нет. Позвони руководителю.','Номер руководителя: ☰ → Seaded → Halduskeskus → Kellele helistada.','Черновик'],
+    'en'=>['A difficult situation','Stay calm and go in order.','← Tellimused','Print A4','No rules yet. Call the manager.','The number of the manager: ☰ → Seaded → Halduskeskus → Kellele helistada.','Draft']][$lang];
 $K=$eel?pp206100_all():pp206100_public();$e='pp206100_e';$q=$eel?'&amp;v=raske&amp;eel=1'.($pappa?'&amp;brand=pappa':''):'';$i=0;
 ?>
 <!doctype html>

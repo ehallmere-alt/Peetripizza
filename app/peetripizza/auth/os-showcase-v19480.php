@@ -95,7 +95,7 @@ function pp19480_hub_box(): string {
     $c=pp19480_get();$miss=pp19480_missing($c);
     return '<div class="es480-box"><div><b>Esitlus partnerile</b><span>Üks puhas leht näitamiseks: meist, numbrid, menüü, mida partner saab ja kuidas avada.'
         .($miss?' <em>Täitmata: '.pp19480_e(implode(', ',$miss)).'.</em>':'').'</span></div>'
-        .'<a class="es480-go" href="?v=esitlus">Näita partnerile <i aria-hidden="true">→</i></a><a class="rc251-btn" href="?v=esitlus&amp;muuda=1">Muuda tekste</a></div>';
+        .'<a class="es480-go" href="?v=esitlus">Näita partnerile<i class="ar52" aria-hidden="true"></i></a><a class="rc251-btn" href="?v=esitlus&amp;muuda=1">Muuda tekste</a></div>';
 }
 function pp19480_missing(array $c): array {
     $m=[];foreach(['about'=>'Meist','price'=>'Investeering ja tasu'] as $k=>$l)if(trim($c[$k])==='')$m[]=$l;

@@ -297,7 +297,7 @@ function updateStats(){
  const values=bins.map((count,hour)=>({hour,count})).filter(({count})=>count>0);
  const hours=values.length?Array.from({length:Math.min(8,Math.max(3,values[values.length-1].hour-values[0].hour+1))},(_,i)=>values.length>8?values[Math.round(i*(values.length-1)/7)].hour:Math.max(0,values[0].hour+i)).filter((h,i,a)=>a.indexOf(h)===i):[];
  const max=Math.max(1,...bins);
- $('pp145-hourly').innerHTML=hours.length?hours.map(h=>`<div class="pp145-bar" title="${h}:00 · ${bins[h]} tellimust"><i style="height:${Math.max(3,Math.round(bins[h]/max*104))}px"></i><b>${h}:00</b></div>`).join(''):'<p class="help">Tellimuste ajad puuduvad.</p>';
+ $('pp145-hourly').innerHTML=hours.length?hours.map(h=>`<div class="pp145-bar" title="${h}:00 · ${bins[h]} ${bins[h]===1?'tellimus':'tellimust'}"><i style="height:${Math.max(3,Math.round(bins[h]/max*104))}px"></i><b>${h}:00</b></div>`).join(''):'<p class="help">Tellimuste ajad puuduvad.</p>';
  $('pp145-hourly').setAttribute('aria-label',`Tellimusi kokku ${currentOrders.length}; jaotus tundide järgi`);
  const ranked=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,5),maximum=ranked[0]?.[1]||1;
  $('pp145-top-pizzas').innerHTML=ranked.length?ranked.map(([name,num])=>{
@@ -1767,7 +1767,7 @@ try{(function(){
   for(const o of list){const b=info.boxes(o);if(b===null){dine++;continue;}for(const [k,n] of b)total.set(k,(total.get(k)||0)+n);}
   const rows=info.boxOrder.filter(k=>total.has(k)).map(k=>'<div class="pp178-box"><strong>'+esc(total.get(k))+'</strong><small>'+esc(k)+'</small></div>').join('');
   const sum=[...total.values()].reduce((a,b)=>a+b,0);
-  return '<div class="pp178-boxes-head"><strong>📦 Karbid täna</strong><span>'+esc(sum)+' kokku'+(dine?' · '+esc(dine)+' tellimust kohapeal':'')+'</span></div>'+(rows?'<div class="pp178-box-row">'+rows+'</div>':'<p class="pp178-box-none">Täna pole veel pitsakarpe vaja läinud.</p>');
+  return '<div class="pp178-boxes-head"><strong>📦 Karbid täna</strong><span>'+esc(sum)+' kokku'+(dine?' · '+esc(dine)+(Number(dine)===1?' tellimus':' tellimust')+' kohapeal':'')+'</span></div>'+(rows?'<div class="pp178-box-row">'+rows+'</div>':'<p class="pp178-box-none">Täna pole veel pitsakarpe vaja läinud.</p>');
  }
  async function summary(){
   const page=$('statisticsPage');if(!page)return true;
@@ -1833,7 +1833,7 @@ try{(function(){
  function paintAlert(){
   if(!pending.size){alertBox.hidden=true;document.body.classList.remove('pp179-flash');return;}
   const list=[...pending.values()];const first=list[0];
-  alertBox.innerHTML='<div class="pp179-new-box"><span class="pp179-new-tag">UUS TELLIMUS'+(list.length>1?' · '+list.length:'')+'</span><strong>#'+esc(first.number)+'</strong>'+(first.name?'<b>'+esc(first.name)+'</b>':'')+(first.count?'<em>'+esc(first.count)+' toodet</em>':'')+(list.length>1?'<small>+ '+esc(list.slice(1).map(x=>'#'+x.number).join(', '))+'</small>':'')+'<button type="button">Selge</button></div>';
+  alertBox.innerHTML='<div class="pp179-new-box"><span class="pp179-new-tag">UUS TELLIMUS'+(list.length>1?' · '+list.length:'')+'</span><strong>#'+esc(first.number)+'</strong>'+(first.name?'<b>'+esc(first.name)+'</b>':'')+(first.count?'<em>'+esc(first.count)+(Number(first.count)===1?' toode':' toodet')+'</em>':'')+(list.length>1?'<small>+ '+esc(list.slice(1).map(x=>'#'+x.number).join(', '))+'</small>':'')+'<button type="button">Selge</button></div>';
   alertBox.hidden=false;document.body.classList.add('pp179-flash');
  }
  alertBox.addEventListener('click',()=>{pending.clear();paintAlert();document.getElementById('newOrders')?.scrollIntoView({block:'start',behavior:'smooth'});});

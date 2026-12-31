@@ -35,14 +35,14 @@ def send(j,t,page,u,step=700000):
     return r
 PAGE=b'<!DOCTYPE html><html><head><title>S</title></head><body class="phone"><div id="cb"></div>'+b'x'*1500000+b'<i>LOPP</i></body></html>'
 o=login('omanik-test-123');c,h,_=req(o,'os/?v=koduleht');T=csrf(h)
-check('nothing yet: the card asks for the file',c==200 and not bad(h) and 'id="sait30"' in h and 'Lisa saidi fail' in h and 'href="?v=sait"' not in h and 'os-sait30-v213400.js' in h)
+check('nothing yet: the card asks for the file',c==200 and not bad(h) and 'id="sait30"' in h and 'Lisa kodulehe fail' in h and 'href="?v=sait"' not in h and 'os-sait30-v213400.js' in h)
 c,_,hd=req(o,'os/?v=sait');check('nothing yet: ?v=sait goes to Koduleht',c==302 and 'v=koduleht' in hd['Location'])
 check('old csrf: refused',send(o,'x',PAGE,'a'*12).get('err') and not os.path.exists(F))
 check('not a page: refused',send(o,T,b'PK\x03\x04'+b'y'*2000,'b'*12).get('err') and not os.path.exists(F) and not glob.glob(D+'/*.part'))
 check('half a page: refused',send(o,T,PAGE[:-20],'c'*12).get('err') and not os.path.exists(F))
 check('a bad name of the piece: refused',send(o,T,PAGE,'../../../abcd').get('err'))
 check('a page in three pieces',send(o,T,PAGE,'d'*12)=={'done':1} and open(F,'rb').read()==PAGE)
-c,h,_=req(o,'os/?v=koduleht');check('the card opens it',c==200 and not bad(h) and 'href="?v=sait">Ava sait 3.0</a>' in h and 'Lisa saidi fail' not in h)
+c,h,_=req(o,'os/?v=koduleht');check('the card opens it',c==200 and not bad(h) and 'href="?v=sait">Ava sait 3.0</a>' in h and 'Lisa kodulehe fail' not in h)
 c,h,hd=req(o,'os/?v=sait');P=hd['Content-Security-Policy']
 check('the whole page with the way back',c==200 and 'LOPP' in h and h.index('id="os213"')<h.index('id="cb"') and h.count('id="os213"')==1 and int(hd['Content-Length'])==len(h.encode()))
 check('in a sandbox, no network, not kept',len(hd.get_all('Content-Security-Policy'))==1 and 'sandbox allow-scripts' in P and 'allow-same-origin' not in P and "connect-src 'none'" in P and 'no-store' in hd['Cache-Control'])
@@ -52,7 +52,7 @@ m=login('juhataja-mari-1');c,h,_=req(m,'os/?v=sait');mt=csrf(h);check('Juhataja:
 req(m,'os/',{'csrf':mt,'action':'sait-del','sure':'1'});req(m,'os/',{'csrf':mt,'action':'sait-fail','u':'f'*12,'off':0,'size':len(PAGE)},PAGE[:900]);check('Juhataja changes nothing',open(F,'rb').read()==PAGE and not glob.glob(D+'/*.part'))
 c,h,_=req({},'os/?v=sait');check('without a login: the login page',c==200 and 'LOPP' not in h and 'type="password"' in h)
 req(o,'os/',{'csrf':T,'action':'sait-del'});check('no tick, not deleted',os.path.exists(F))
-req(o,'os/',{'csrf':T,'action':'sait-del','sure':'1'});check('deleted',not os.path.exists(F) and 'Lisa saidi fail' in req(o,'os/?v=koduleht')[1])
+req(o,'os/',{'csrf':T,'action':'sait-del','sure':'1'});check('deleted',not os.path.exists(F) and 'Lisa kodulehe fail' in req(o,'os/?v=koduleht')[1])
 c,h,_=req(o,'os/?v=pitseeriad&sec=andmed');check('said in Andmed',c==200 and 'Uue kodulehe 3.0 kontseptsioon' in h)
 os.remove(LOC);os.remove(OWNER)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

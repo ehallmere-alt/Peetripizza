@@ -41,7 +41,7 @@ $T=[
   'home'=>'Lisa avakuvale','home_t'=>'Siis avaneb rakendus ikoonist, ilma brauseri ribadeta.','home_and'=>'Android, Chrome: ⋮ menüü → „Lisa avakuvale” või „Installi rakendus”.','home_ios'=>'iPhone, iPad, Safari: jaga-nupp ↑ → „Lisa kodukuvale”.','home_pc'=>'Arvuti, Chrome: aadressiribal ikoon „Installi”.','home_btn'=>'Lisasin','home_ok'=>'Avakuval',
   'tablet_ok'=>'Tahvel on ühenduses','tablet_wait'=>'Ava pärast sisselogimist „Tellimused” üks kord, siis tuleb linnuke.',
   's2'=>'Printer','s2t'=>'Tšekid prinditakse köögi arvutist (Windows), mille küljes on POS-58 printer.',
-  'p1'=>'Ava köögi arvutis see sama link ja logi sisse sama pitseeriaga.','p2'=>'<b>Seaded → Printer → „Paigalda arvutisse”</b>. Kopeeri üks käsk ja kleebi PowerShelli. Prindib ilma Chrome\'i aknata.','p3'=>'Kui seda nuppu pole: <b>Seaded → Printer → „See arvuti on köögi printer”</b> ja jäta Chrome lahti.',
+  'p1'=>'Ava köögi arvutis see sama link ja logi sisse sama pitseeriaga.','p2'=>'<b>Seaded → Printer → „Paigalda arvutisse”</b>. Kopeeri üks käsk ja kleebi PowerShelli. Prindib ilma Chrome\'i aknata.','p3'=>'Kui seda nuppu pole: <b>Seaded → Printer → „On köögi arvuti”</b> ja jäta Chrome lahti.',
   'printer_ok'=>'Köögi arvuti vastab','printer_wait'=>'Ootan köögi arvutit…','noprinter'=>'Printerit pole','noprinter_t'=>'Tšekke ei prindita. Saad hiljem lisada.','noprinter_on'=>'Valitud: printerit pole.','printer_back'=>'Siiski on printer',
   'agent'=>'arvuti programm','chrome'=>'Chrome köögi leht',
   's3'=>'Proovi','s3t'=>'Üks proovitšekk ja üks heli. Nii on kindel, et köök kuuleb ja näeb uut tellimust.',
@@ -57,7 +57,7 @@ $T=[
   'home'=>'На главный экран','home_t'=>'Тогда приложение открывается иконкой, без строки браузера.','home_and'=>'Android, Chrome: меню ⋮ → «Добавить на главный экран» или «Установить приложение».','home_ios'=>'iPhone, iPad, Safari: кнопка «Поделиться» ↑ → «На экран „Домой“».','home_pc'=>'Компьютер, Chrome: значок «Установить» в адресной строке.','home_btn'=>'Lisasin','home_ok'=>'На главном экране',
   'tablet_ok'=>'Планшет на связи','tablet_wait'=>'После входа один раз открой «Tellimused», тогда появится галочка.',
   's2'=>'Принтер','s2t'=>'Чеки печатает кухонный компьютер (Windows), к нему подключён принтер POS-58.',
-  'p1'=>'Открой на кухонном компьютере эту же ссылку и войди той же пиццерией.','p2'=>'<b>Seaded → Printer → «Paigalda arvutisse»</b>. Скопируй одну команду и вставь в PowerShell. Печатает без окна Chrome.','p3'=>'Если такой кнопки нет: <b>Seaded → Printer → «See arvuti on köögi printer»</b> и оставь Chrome открытым.',
+  'p1'=>'Открой на кухонном компьютере эту же ссылку и войди той же пиццерией.','p2'=>'<b>Seaded → Printer → «Paigalda arvutisse»</b>. Скопируй одну команду и вставь в PowerShell. Печатает без окна Chrome.','p3'=>'Если такой кнопки нет: <b>Seaded → Printer → «On köögi arvuti»</b> и оставь Chrome открытым.',
   'printer_ok'=>'Кухонный компьютер отвечает','printer_wait'=>'Жду кухонный компьютер…','noprinter'=>'Printerit pole','noprinter_t'=>'Чеки не печатаются. Можно добавить позже.','noprinter_on'=>'Выбрано: принтера нет.','printer_back'=>'Принтер всё-таки есть',
   'agent'=>'программа на компьютере','chrome'=>'кухонная страница Chrome',
   's3'=>'Проверка','s3t'=>'Один пробный чек и один звук. Так точно видно, что кухня услышит и увидит новый заказ.',
@@ -73,7 +73,7 @@ $T=[
   'home'=>'Add to home screen','home_t'=>'Then the app opens from an icon, without the browser bars.','home_and'=>'Android, Chrome: ⋮ menu → “Add to Home screen” or “Install app”.','home_ios'=>'iPhone, iPad, Safari: Share ↑ → “Add to Home Screen”.','home_pc'=>'Computer, Chrome: “Install” icon in the address bar.','home_btn'=>'Lisasin','home_ok'=>'On home screen',
   'tablet_ok'=>'Tablet is online','tablet_wait'=>'After logging in, open “Tellimused” once, then the tick appears.',
   's2'=>'Printer','s2t'=>'Tickets print from the kitchen PC (Windows) with the POS-58 printer.',
-  'p1'=>'Open this same link on the kitchen PC and log in with the same pizzeria.','p2'=>'<b>Seaded → Printer → “Paigalda arvutisse”</b>. Copy one command and paste it into PowerShell. Prints with no Chrome window.','p3'=>'If that button is missing: <b>Seaded → Printer → “See arvuti on köögi printer”</b> and leave Chrome open.',
+  'p1'=>'Open this same link on the kitchen PC and log in with the same pizzeria.','p2'=>'<b>Seaded → Printer → “Paigalda arvutisse”</b>. Copy one command and paste it into PowerShell. Prints with no Chrome window.','p3'=>'If that button is missing: <b>Seaded → Printer → “On köögi arvuti”</b> and leave Chrome open.',
   'printer_ok'=>'Kitchen PC answers','printer_wait'=>'Waiting for the kitchen PC…','noprinter'=>'Printerit pole','noprinter_t'=>'No tickets are printed. You can add it later.','noprinter_on'=>'Chosen: no printer.','printer_back'=>'There is a printer',
   'agent'=>'PC program','chrome'=>'Chrome kitchen page',
   's3'=>'Test','s3t'=>'One test ticket and one sound. Then you know the kitchen hears and sees a new order.',
@@ -158,7 +158,7 @@ $cnt=(int)$step1+(int)$step2+(int)$step3+(int)($st['done']??false);
 
  <section class="step final<?= !empty($st['done'])?' ok':'' ?>" id="st4">
   <header><span class="n">4</span><div><h2><?= $e($T['s4']) ?></h2><p class="t-done"<?= empty($st['done'])?' hidden':'' ?>><?= $e($T['s4t']) ?></p><p class="t-wait"<?= !empty($st['done'])?' hidden':'' ?>><?= $e($T['s4w']) ?></p></div><?= $tick(!empty($st['done'])) ?></header>
-  <div class="row"><?php if($auth): ?><a class="btn primary" href="dashboard.php"><?= $e($T['open']) ?></a><?php endif; ?><a class="btn" href="juhend.php?lang=<?= $lang ?><?= $brand==='pappa'?'&amp;brand=pappa':'' ?>"><?= $e($T['juhend']) ?></a><a class="btn" href="abi.php?lang=<?= $lang ?>"><?= $e($T['abi']) ?></a></div>
+  <div class="row"><?php if($auth): ?><a class="btn primary" href="dashboard.php"><?= $e($T['open']) ?></a><?php endif; ?><a class="btn" href="juhend.php?lang=<?= $lang ?><?= $brand==='pappa'?'&amp;brand=pappa':'' ?>"><?= $e($T['juhend']) ?></a><a class="btn" href="abi.php?lang=<?= $lang ?><?= $brand==='pappa'?'&amp;brand=pappa':'' ?>"><?= $e($T['abi']) ?></a></div>
  </section>
  <p class="foot"><?= $e($T['foot']) ?></p>
 </main>

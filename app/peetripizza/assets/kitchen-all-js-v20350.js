@@ -224,11 +224,11 @@ function addButton(){
  b.hidden=!(current&&/^live-[a-f0-9]{24}$/.test(current.id)&&['new','active','done'].includes(current.status));
 }
 function open(){if(!current)return;$('pp1860-num').textContent=current.number?'#'+current.number:'';$('pp1860-why').value='';$('pp1860-msg').textContent='';$('pp1860-go').disabled=false;box.showModal();$('pp1860-why').focus();}
-const ERR={sending_off:'Saatmine kodulehele on VÄLJAS (Halduskeskus → Peetri Pizza koduleht). Keeldu Peetri paneelis.',
+const ERR={sending_off:'Keeldumine siit on välja lülitatud. Keeldu Peetri paneelis. Sisse lülitab omanik: Robinsoni OS → Pitseeriad.',
  status_conflict:'Kodulehel ei saa seda tellimust enam tühistada. Vaata Peetri paneeli.',order_not_found:'Tellimust ei leitud kodulehelt.',
  comment_required:'Kirjuta põhjus.',kitchen_session_required:'Logi uuesti sisse.',action_in_progress:'Juba saadetakse…',
  write_rejected:'Koduleht keeldus. Tee see Peetri paneelis.',write_unknown:'Vastust ei tulnud. Kontrolli Peetri paneelis.',
- not_verified:'Saadetud, aga sait ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Koduleht ei vastanud. Proovi uuesti või tee paneelis.'};
+ not_verified:'Saadetud, aga koduleht ei kinnitanud. Kontrolli Peetri paneelis.',official_action_unavailable:'Koduleht ei vastanud. Proovi uuesti või tee paneelis.'};
 async function go(){
  if(busy||!current)return;const why=$('pp1860-why').value.trim();
  if(!why){$('pp1860-msg').textContent=ERR.comment_required;return;}
@@ -1696,7 +1696,7 @@ function init(){
    const v=integer(raw);
    const item=document.createElement('div');
    item.className='sp-bar'+(v&&v===top?' sp-top':'')+(v?'':' sp-zero');
-   item.title=(opts&&opts.titles?opts.titles[index]:labels[index])+' · '+v+' tellimust';
+   item.title=(opts&&opts.titles?opts.titles[index]:labels[index])+' · '+v+(v===1?' tellimus':' tellimust');
 
    const val=document.createElement('u');
    val.textContent=v?String(v):'';
@@ -1856,7 +1856,7 @@ function init(){
    closedBox(r.closed,period==='today' || period==='yesterday');
    good={period,day:dayKey(),at:Date.now()};
    $('sp-state').textContent=
-    'Serveri andmed · '+number(r.orders)+' tellimust valitud perioodil';
+    'Serveri andmed · '+number(r.orders)+(integer(r.orders)===1?' tellimus':' tellimust')+' valitud perioodil';
 
   }catch(e){
    if(seq!==revision || e.name==='AbortError')return;
@@ -2403,7 +2403,7 @@ try{
   const ok=prods.length>0&&prods.every(p=>p.available);
   let l=document.getElementById('pp1913-allok');
   if(!ok){if(l)l.remove();return;}
-  if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Kõik tooted saadaval';list.before(l);}
+  if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Siit pole midagi otsa pandud';list.before(l);}
  }
  let q=false;
  const run=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;for(const f of [allergy,bag,big,time,allOk]){try{f()}catch(_){}}});};
@@ -2677,7 +2677,7 @@ try{
   const el=$('pp1822-status');if(!el)return;
   if(station){el.textContent='See arvuti prindib köögi tšekke.'+(lastPrinted?' Viimane: #'+lastPrinted:'')+(lastSeen?'':' Ühendan…');return;}
   if(!hub){el.textContent='';return;}
-  try{const j=await api(null);const a=j.station_seen_ago;el.textContent=a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.'+(j.waiting?' Ootel: '+j.waiting:''):'Köögi arvuti ei vasta. Ava seal rakendus ja lülita sisse „See arvuti on köögi printer”.';}
+  try{const j=await api(null);const a=j.station_seen_ago;el.textContent=a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.'+(j.waiting?' Ootel: '+j.waiting:''):'Köögi arvuti ei vasta. Ava seal rakendus: Seaded, Printer, „On köögi arvuti”.';}
   catch(_){el.textContent='Serverit ei saa kätte.';}
  }
  function ui(){
@@ -3393,7 +3393,7 @@ try{
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const get=q=>fetch(API+'?'+q,{credentials:'same-origin',cache:'no-store'}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}}).catch(()=>({ok:false,error:'site_unreachable'}));
  const post=b=>fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(b)}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}}).catch(()=>({ok:false,error:b&&['earn','spend'].includes(b.action)?'operation_result_unknown':'site_unreachable'}));
- const ERR={bonus_login_needed:'Boonuste konto pole ühendatud. Sisesta parool üleval.',not_found:'Klienti ei leitud.',invalid_customer:'See ei ole Peetri Pizza kliendi QR-kood.',changes_off:'Muutmine on välja lülitatud.',site_unreachable:'Peetri Pizza ei vasta.',site_refused:'Peetri Pizza ei võtnud vastu.',wrong_password:'Vale parool.',too_many_attempts:'Liiga palju katseid, proovi hiljem.',post_required:'Värskenda rakendust ja proovi uuesti.',invoice_state_mismatch:'Valitud tšekk ei ole selle toimingu jaoks õige staatusega.',invoice_already_used:'Seda tšekki on juba kasutatud.',insufficient_slices:'Kliendil pole nii palju lõike.',operation_already_recorded:'See toiming on juba registreeritud.',operation_result_unknown:'Toimingu tulemus pole kindel. Kontrolli Peetri Pizza boonussüsteemi enne uut katset.',operation_ledger_full:'Toimingute turvaline register on täis. Võta ühendust halduriga.'};
+ const ERR={bonus_login_needed:'Boonuste konto pole ühendatud. Sisesta parool üleval.',not_found:'Klienti ei leitud.',invalid_customer:'See ei ole Peetri Pizza kliendi QR-kood.',changes_off:'Muutmine on välja lülitatud.',site_unreachable:'Peetri Pizza ei vasta.',site_refused:'Peetri Pizza ei võtnud vastu.',wrong_password:'Vale parool.',too_many_attempts:'Liiga palju katseid, proovi hiljem.',post_required:'Värskenda rakendust ja proovi uuesti.',invoice_state_mismatch:'Valitud tšekk ei ole selle toimingu jaoks õige staatusega.',invoice_already_used:'Seda tšekki on juba kasutatud.',insufficient_slices:'Kliendil pole nii palju lõike.',operation_already_recorded:'See toiming on juba registreeritud.',operation_result_unknown:'Toimingu tulemus pole kindel. Vaata kliendi saldot. Kui lõike ei tulnud, proovi 5 minuti pärast uuesti.',operation_ledger_full:'Toimingute turvaline register on täis. Võta ühendust halduriga.'};
  const why=j=>(ERR[j&&j.error]||'Viga')+(j&&j.message?' ('+j.message+')':'');
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
  const money=v=>v==null?'':v.toFixed(2).replace('.',',')+' €';
@@ -3566,7 +3566,7 @@ try{
   if(cust.pizzas)txt.append(el('p','pp1899b-free',cust.pizzas+' tasuta pitsa'+(cust.pizzas>1?'t':'')+' valmis'));
   else txt.append(el('p','pp19620-left','Veel '+nf(Math.max(0,per-bal))+' lõiku tasuta pitsani'));
   wrap.append(txt);s.append(wrap);
-  if(!enabled){s.append(el('p','pp1899b-off','Boonuste muutmine on selles pitseerias välja lülitatud. Sisse lülitab juhataja: Robinsoni OS → Seaded → pitseeria → Boonused.'));return;}
+  if(!enabled){s.append(el('p','pp1899b-off','Boonuste muutmine on selles pitseerias välja lülitatud. Sisse lülitab omanik: Robinsoni OS → Pitseeriad → pitseeria → Boonused.'));return;}
   const tabs=el('div','pp1843b-tabs');
   for(const [k,t] of [['earn','+ Lisa lõigud'],['spend','Kasuta pitsasid']]){const b=el('button',mode===k?'on':'',t);b.type='button';b.disabled=busy;b.onclick=()=>{if(mode===k)return;mode=k;pick=null;count=1;armed=null;autoPick();renderCustomer();};tabs.append(b);}
   s.append(tabs);
@@ -3582,7 +3582,7 @@ try{
    const b=el('button','pp1843b-inv'+(pick===i.number?' sel':'')+(used?' used':''));b.type='button';b.disabled=used||busy;
    const top=el('div');top.append(el('b',null,'#'+i.number),el('span',null,hhmm(mode==='earn'?i.closed:i.opened)),el('span',null,money(i.total)));
    if(mode==='earn')top.append(el('em',null,used?'juba lisatud':('+'+nf(i.slices)+' lõiku')));
-   b.append(top,el('small',null,(i.rows||[]).map(r=>(r.qty?r.qty+'× ':'')+r.text).join(', ')));
+   b.append(top,el('small',null,(i.rows||[]).map(r=>(r.qty?nf(r.qty)+'× ':'')+r.text).join(', ')));
    b.onclick=()=>{pick=i.number;armed=null;renderCustomer();};ul.append(b);
   }
   s.append(ul);
@@ -3591,7 +3591,7 @@ try{
    const minus=el('button',null,'−'),plus=el('button',null,'+'),n=el('b',null,count+' pitsa'+(count>1?'t':''));minus.type=plus.type='button';
    minus.disabled=busy||count<=1;plus.disabled=busy||count>=max;minus.onclick=()=>{count--;armed=null;renderCustomer();};plus.onclick=()=>{count++;armed=null;renderCustomer();};act.append(minus,n,plus);}
   const key=sel?mode+'|'+sel.number+'|'+count:'';
-  const label=!sel?(mode==='earn'?'Lisa lõigud':'Kasuta pitsasid'):(mode==='earn'?'Lisa '+nf(sel.slices)+' lõiku':'Kasuta '+count+' tasuta pitsa'+(count>1?'t':''));
+  const label=!sel?(mode==='earn'?'Lisa lõigud':'Kasuta pitsasid'):(mode==='earn'?'Lisa '+nf(sel.slices)+(Number(sel.slices)===1?' lõik':' lõiku'):'Kasuta '+count+' tasuta pitsa'+(count>1?'t':''));
   // instead of a browser window: the second tap on the same button confirms (5 s), it says exactly what will happen
   const isArmed=armed===key&&key!=='';
   const go=el('button','pp1843b-go'+(isArmed?' pp1899b-armed':''),isArmed?('Kinnita: '+label.toLowerCase()+' · tšekk #'+sel.number):label);go.type='button';
@@ -3609,7 +3609,7 @@ try{
     const was=Number(who.balance)||0;hold=true;const read=await openCustomer(who.id,true);if(!cust||cust.id!==who.id)return;
     if(read!==true){msg(why(j),true);renderCustomer();return;}
     const now=Number(cust.balance)||0;
-    msg(now!==was?'Läks läbi: saldo oli ×'+nf(was)+', nüüd ×'+nf(now)+'.':'Vastust ei tulnud ja saldo on endine (×'+nf(now)+'). Vaata enne uut katset tšekk #'+sel.number+' üle.',now===was);today();}
+    msg(now!==was?'Läks läbi: saldo oli ×'+nf(was)+', nüüd ×'+nf(now)+'.':'Vastust ei tulnud ja saldo on endine (×'+nf(now)+'). Tšekiga #'+sel.number+' saab 5 minuti pärast uuesti proovida.',now===was);today();}
    else{msg(why(j),true);renderCustomer();}
   };
   act.append(go);s.append(act);
@@ -4015,7 +4015,7 @@ try{
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const num=v=>v===null||v===undefined?'—':Number(v).toLocaleString('et-EE',{minimumFractionDigits:1,maximumFractionDigits:1});
  const label={today:'täna',yesterday:'eile','7d':'viimase 7 päeva',month:'sel kuul',lastmonth:'eelmisel kuul'};
- let box=null,seq=0,lastAt=0,shown=false;
+ let box=null,seq=0,lastAt=0,shown=false,okP='',okAt='';
  function mount(){
   const root=document.getElementById('pp1800-dashboard');if(!root)return null;
   let b=document.getElementById('pp1861-ratings');if(b)return b;
@@ -4062,8 +4062,11 @@ try{
  async function load(p){
   box=box||mount();if(!box)return;p=p||period();const my=++seq;lastAt=Date.now();
   try{const r=await fetch('api/ratings-v1861.php?period='+encodeURIComponent(p),{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
-   const j=await r.json().catch(()=>null);if(my!==seq)return;if(!r.ok||!j||!j.ok)throw Error('ratings');render(j,p);}
-  catch(_){if(my===seq&&box)box.querySelector('.r-body').innerHTML='<p class="r-empty">Hindeid ei saanud laadida. Proovi hiljem uuesti.</p>';}
+   const j=await r.json().catch(()=>null);if(my!==seq)return;if(!r.ok||!j||!j.ok)throw Error('ratings');render(j,p);okP=p;okAt=new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(new Date());}
+  catch(_){
+   // 21.0.54: the minute refresh failed: the ratings of this period stay, with the hour they were read
+   if(my===seq&&box&&okP===p){let n=box.querySelector('.r-vana');if(!n){n=document.createElement('p');n.className='r-empty r-vana';box.querySelector('.r-body').prepend(n);}n.textContent='Ühendus katkes. Hinded on kell '+okAt+' seisuga.';return;}
+   if(my===seq&&box)box.querySelector('.r-body').innerHTML='<p class="r-empty">Hindeid ei saanud laadida. Proovi hiljem uuesti.</p>';}
  }
  // same rhythm as the dashboard: load when Statistika is opened, then once a minute while it is open
  setInterval(()=>{
@@ -4170,7 +4173,7 @@ try{
    return info.agent_error?'Töötab'+p+'. Viimane viga: '+info.agent_error+' (see tšekk läks Chrome\'i kaudu).':'Töötab'+p+'. Printimisakent ei tule.';
   }
   const min=Math.round(a/60);
-  return 'Ei vasta ('+(min<1?'alla minuti':min+' min')+'). Kas köögi arvuti on sees? Seni prindib Chrome nagu enne.';
+  return 'Ei vasta ('+(min<1?'alla minuti':min<60?min+' min':min<2880?Math.round(min/60)+' h':Math.round(min/1440)+' päeva')+'). Kas köögi arvuti on sees? Seni prindib Chrome nagu enne.';
  }
  function paint(){
   const s=$('pp1862-status');if(!s)return;
@@ -4517,12 +4520,12 @@ try{
   const t=dayOf(Date.now()),rows=todayRows(),sum=rows.reduce((s,r)=>s+(Number(r.amount)||0),0);
   const older=(daysList[scope()]||[]).filter(x=>x.date!==t);
   let html='<header class="pp1868-head"><strong>Valmis · üle antud</strong><small>viimased 31 päeva</small></header>';
-  html+='<div class="pp1868-day pp1868-today"><div class="pp1868-dayhead"><b>Täna</b><span>'+rows.length+' tellimust · '+money(sum)+'</span></div>'
+  html+='<div class="pp1868-day pp1868-today"><div class="pp1868-dayhead"><b>Täna</b><span>'+rows.length+(rows.length===1?' tellimus · ':' tellimust · ')+money(sum)+'</span></div>'
    +(rows.length?'<ul>'+rows.map(rowHtml).join('')+'</ul>':'<p class="pp1868-wait">Täna pole veel midagi üle antud.</p>')+'</div>';
   for(const day of older){
    const d=day.date,o=open.has(d);const cached=dayCache.get(d);
    const inner=o&&cached?cached.filter(r=>String(r.key).startsWith(scope()+':')).map(rowHtml).join(''):'';
-   html+='<details class="pp1868-day" data-day="'+esc(d)+'"'+(o?' open':'')+'><summary class="pp1868-dayhead"><b>'+esc(dayTitle(d))+'</b><span>'+day.count+' tellimust · '+money(day.sum)+'</span></summary><ul>'+inner+'</ul></details>';
+   html+='<details class="pp1868-day" data-day="'+esc(d)+'"'+(o?' open':'')+'><summary class="pp1868-dayhead"><b>'+esc(dayTitle(d))+'</b><span>'+day.count+(day.count===1?' tellimus · ':' tellimust · ')+money(day.sum)+'</span></summary><ul>'+inner+'</ul></details>';
   }
   if(html===lastHtml)return;lastHtml=html;
   // keep scroll and open days; no animation
@@ -4660,7 +4663,8 @@ try{
  }
  async function loadSite(){
   try{const r=await fetch('api/site-control-v1884.php',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});const j=await r.json();
-   if(r.ok&&j.ok){st.pauseOn=!!j.pause_on;st.otsasOn=!!j.otsas_on;if(!st.busy)st.site=j.site||null;}}catch(_){}
+   if(r.ok&&j.ok){st.pauseOn=!!j.pause_on;st.otsasOn=!!j.otsas_on;if(!st.busy){ // 21.0.55: the site did not answer once: «Kodulehel KINNI» disappeared from the header although the pizzeria was still closed
+     if(j.site){st.site=j.site;st.siteAt=Date.now();}else if(!st.siteAt||Date.now()-st.siteAt>600000)st.site=null;}}}catch(_){}
   paint();
  }
 

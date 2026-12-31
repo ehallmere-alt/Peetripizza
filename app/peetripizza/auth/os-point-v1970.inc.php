@@ -28,7 +28,7 @@
     <?php // v18.98: own opening hours (site has no request to change hours; we can only close earlier / open later)
      $S98=pp1898_point($id);$sr98=$siteRows98[(string)$id]??null;$wk98=$sr98?pp1881m_week_hours((array)$sr98['hours']):array_fill(1,7,null); ?>
     <details class="act sched98" id="aeg<?= $id ?>"<?= isset($_GET['ok'])&&str_starts_with((string)$_GET['ok'],'sched')&&$S98?' open':'' ?>>
-     <summary><?= pp1895_ico('clock') ?>Lahtiolekuaeg<?= $S98?' <span class="on98">'.count($S98).' päeva oma aeg</span>':'' ?><?= $S98&&!$sw['pause']?' <span class="no71">lüliti väljas</span>':'' ?></summary>
+     <summary><?= pp1895_ico('clock') ?>Lahtiolekuaeg<?= $S98?' <span class="on98">'.count($S98).(count($S98)===1?' päev':' päeva').' oma aeg</span>':'' ?><?= $S98&&!$sw['pause']?' <span class="no71">lüliti väljas</span>':'' ?></summary>
      <p class="hint98">Väljaspool seda aega paneb köögi tahvel pitseeria kodulehel KINNI ja avab hiljem uuesti. Kodulehe aegadest kauem lahti hoida ei saa. Tühi rida = nagu kodulehel.<?= !$sw['pause']?' <b>Töötab, kui „Pitseeria kodulehel sisse/välja” on sees.</b>':'' ?></p>
      <form method="post" class="sched98f"><?= $hid('sched-save',$id) ?>
       <?php for($d=1;$d<=7;$d++): $r=$S98[$d]??null; ?>

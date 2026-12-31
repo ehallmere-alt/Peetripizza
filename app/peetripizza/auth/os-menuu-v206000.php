@@ -50,7 +50,7 @@ function pp206000_subnav(string $view,bool $mgr): string {
     [$g,$on]=pp206000_place($view,pp206000_osa());$S=pp206000_map()[$g][1];if(isset($S['']))return '';
     if($mgr)$S=array_filter($S,static fn($s)=>empty($s[2][0][2]));
     $S=array_filter($S,static fn($s,$k)=>$k===$on||!in_array($s[2][0][0],[...pp206400_hidden(),...pp211500_empty()],true),ARRAY_FILTER_USE_BOTH); // v20.73 (262)
-    $o='<nav class="sub67"'.(count($S)>3?' data-five95':'').' data-n60="'.count($S).'" aria-label="Alamvaated">';
+    $o='<nav class="sub67"'.(count($S)>3||isset($S['trykised'])?' data-five95':'').' data-n60="'.count($S).'" aria-label="Alamvaated">';
     foreach($S as $k=>[$n,$h])$o.='<a href="'.htmlspecialchars($h,ENT_QUOTES).'"'.($k===$on?' aria-current="page"':'').'>'.pp202800_sub_ico($k).'<span>'.$n.($k==='trykised'?pp206000_old():'').'</span></a>';
     return $o.'</nav>';
 }

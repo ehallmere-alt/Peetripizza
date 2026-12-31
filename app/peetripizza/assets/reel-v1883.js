@@ -266,7 +266,10 @@
         field('Nimi videos', textIn(o, 'place', 'KOLDE')), field('Aadress', textIn(o, 'addr', 'Sõle 31, Tallinn')), field('Telefon', textIn(o, 'phone', '5191 4888'))]));
       card.appendChild(field('Päevad ja kellaaeg', textIn(o, 'time', 'E–R 11.00–15.00')));
       card.appendChild(field('Suur tekst', textIn(o, 'title', 'SUUR ÕHUKE'), 'wide'));
-      card.appendChild(field('Kirjeldus (kuni 2 rida)', textIn(o, 'desc', 'Kaste, juust ja kaks vabalt valitud lisandit', true), 'wide'));
+      const de = textIn(o, 'desc', 'Kaste, juust ja kaks vabalt valitud lisandit', true), dl = el('small', { class: 'pikk83', role: 'status' });
+      const long = () => { ctx.save(); ctx.font = font(800, 46); const n = wrap(o.desc, 940).length; ctx.restore(); dl.textContent = n > 2 ? 'Tekst on liiga pikk: videosse mahub 2 rida.' : ''; };
+      de.addEventListener('input', long); long();
+      card.appendChild(field('Kirjeldus (kuni 2 rida)', de, 'wide')); card.appendChild(dl);
       const pr = el('div', { class: 'prices83' }, [
         field('Hind 1', textIn(o, 'p1v', '6,00 €')), field('Märge', textIn(o, 'p1l', 'SÕ'), 'short')
       ]);
@@ -300,6 +303,7 @@
             c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
             o.own = c.toDataURL('image/jpeg', 0.86); o.pizza = 'own'; changed(true);
           };
+          i.onerror = () => { statusEl.textContent = 'Seda pilti ei saa avada. Salvesta see JPG- või PNG-failina ja vali uuesti.'; };
           i.src = String(r.result || '');
         };
         r.readAsDataURL(f);
@@ -362,8 +366,19 @@
     try { mr = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8000000 }); }
     catch (_) { statusEl.textContent = 'Video salvestamine ei käivitunud.'; return; }
     mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    // 21.0.55: the picture stands still while the page is hidden (another app, locked phone): such a clip is not saved
+    let lost = '';
+    const hidden = () => { if (document.hidden && rec) { lost = 'Video jäi pooleli, sest leht oli peidus. Hoia leht lahti ja vajuta uuesti.'; mr.stop(); } };
+    document.addEventListener('visibilitychange', hidden);
+    mr.onerror = () => { lost = 'Video salvestamine katkes. Proovi uuesti.'; if (mr.state !== 'inactive') mr.stop(); };
     mr.onstop = () => {
       stream.getTracks().forEach(tr => tr.stop());
+      document.removeEventListener('visibilitychange', hidden);
+      if (!lost && !chunks.length) lost = 'Video jäi tühjaks. Proovi uuesti või ava leht arvutis Chrome’is.';
+      if (lost) {
+        rec = null; recBtn.disabled = false; pngBtn.disabled = false; root.classList.remove('rec83');
+        statusEl.textContent = lost; t0 = performance.now(); return;
+      }
       const ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
       download(new Blob(chunks, { type: type.split(';')[0] }), fileName(ext));
       rec = null; recBtn.disabled = false; pngBtn.disabled = false; root.classList.remove('rec83');
@@ -377,7 +392,7 @@
       if (!rec) return;
       const s = (performance.now() - recStart) / 1000;
       statusEl.textContent = 'Salvestan… ' + Math.min(Math.round(s), Math.round(total)) + ' / ' + Math.round(total) + ' s';
-      if (s >= total + 0.25) { mr.stop(); return; }
+      if (s >= total + 0.25) { if (mr.state !== 'inactive') mr.stop(); return; }
       setTimeout(tick, 200);
     };
     tick();

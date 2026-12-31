@@ -47,7 +47,7 @@ function updateStats(){
  const values=bins.map((count,hour)=>({hour,count})).filter(({count})=>count>0);
  const hours=values.length?Array.from({length:Math.min(8,Math.max(3,values[values.length-1].hour-values[0].hour+1))},(_,i)=>values.length>8?values[Math.round(i*(values.length-1)/7)].hour:Math.max(0,values[0].hour+i)).filter((h,i,a)=>a.indexOf(h)===i):[];
  const max=Math.max(1,...bins);
- $('pp145-hourly').innerHTML=hours.length?hours.map(h=>`<div class="pp145-bar" title="${h}:00 · ${bins[h]} tellimust"><i style="height:${Math.max(3,Math.round(bins[h]/max*104))}px"></i><b>${h}:00</b></div>`).join(''):'<p class="help">Tellimuste ajad puuduvad.</p>';
+ $('pp145-hourly').innerHTML=hours.length?hours.map(h=>`<div class="pp145-bar" title="${h}:00 · ${bins[h]} ${bins[h]===1?'tellimus':'tellimust'}"><i style="height:${Math.max(3,Math.round(bins[h]/max*104))}px"></i><b>${h}:00</b></div>`).join(''):'<p class="help">Tellimuste ajad puuduvad.</p>';
  $('pp145-hourly').setAttribute('aria-label',`Tellimusi kokku ${currentOrders.length}; jaotus tundide järgi`);
  const ranked=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,5),maximum=ranked[0]?.[1]||1;
  $('pp145-top-pizzas').innerHTML=ranked.length?ranked.map(([name,num])=>{

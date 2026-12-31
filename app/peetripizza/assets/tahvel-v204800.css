@@ -8,3 +8,5 @@ h1{margin:0 0 8px;font-size:30px;line-height:1.15}p{margin:0 0 20px}
 .err{padding:12px 14px;border-radius:12px;background:#fdf1e3;color:#6b3f00}
 button,a{display:block;width:100%;min-height:60px;padding:16px;border:0;border-radius:14px;background:var(--c);color:#fff;font-family:inherit;font-weight:700;font-size:20px;line-height:28px;text-decoration:none;cursor:pointer}
 button:hover,a:hover{background:var(--d)}button:focus-visible,a:focus-visible{outline:3px solid #1b1b1b;outline-offset:3px}
+
+p span{display:block;margin-top:6px;font-size:15px;color:#5a5a5a}.err span{color:inherit}

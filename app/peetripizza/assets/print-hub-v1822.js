@@ -110,7 +110,7 @@
   const el=$('pp1822-status');if(!el)return;
   if(station){el.textContent='See arvuti prindib köögi tšekke.'+(lastPrinted?' Viimane: #'+lastPrinted:'')+(lastSeen?'':' Ühendan…');return;}
   if(!hub){el.textContent='';return;}
-  try{const j=await api(null);const a=j.station_seen_ago;el.textContent=a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.'+(j.waiting?' Ootel: '+j.waiting:''):'Köögi arvuti ei vasta. Ava seal rakendus ja lülita sisse „See arvuti on köögi printer”.';}
+  try{const j=await api(null);const a=j.station_seen_ago;el.textContent=a!==null&&a!==undefined&&a<=30?'Köögi arvuti on ühenduses.'+(j.waiting?' Ootel: '+j.waiting:''):'Köögi arvuti ei vasta. Ava seal rakendus: Seaded, Printer, „On köögi arvuti”.';}
   catch(_){el.textContent='Serverit ei saa kätte.';}
  }
  function ui(){

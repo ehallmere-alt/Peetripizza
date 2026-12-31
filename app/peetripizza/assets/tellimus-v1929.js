@@ -64,8 +64,8 @@ async function check(){
   if(j.status==='handed'){stop=true;show('handed',T.handed,T.handed2);ask(j.rated|0);}
   else if(j.status==='cancelled'){stop=true;show('cancelled',T.cancel,T.cancel2);}
   else if(j.status==='done')show('done',T.done,T.done2);
-  else{show('cooking',T.cook,T.sms);
-   if(at){const b=document.createElement('b');b.textContent=at;$('t29-sub').replaceChildren(ymd(j.ready_at)===ymd(Date.now())?T.at:T.day(ymd(j.ready_at).split('-').slice(1).reverse().join('.').replace(/^0/,'')),b,document.createElement('br'),T.sms);}}
+  else{const sms=j.tell===false?'':T.sms;show('cooking',T.cook,sms); // 21.0.54: no promise of an SMS that is switched off
+   if(at){const b=document.createElement('b');b.textContent=at;$('t29-sub').replaceChildren(ymd(j.ready_at)===ymd(Date.now())?T.at:T.day(ymd(j.ready_at).split('-').slice(1).reverse().join('.').replace(/^0/,'')),b,...(sms?[document.createElement('br'),sms]:[]));}}
   $('t29-foot').textContent=j.fresh||stop?'':T.old;
  }catch(e){$('t29-foot').textContent=T.net;}
  finally{clearTimeout(k);busy=false;}

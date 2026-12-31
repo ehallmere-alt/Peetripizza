@@ -88,8 +88,13 @@ function pp203000_dia(): array {
 }
 function pp203000_dia_save(array $p): void {
     if(!is_array($p['dia']??null))return;
-    $d=[];foreach(array_keys(PP19251_SIZES) as $s){$v=str_replace(',','.',trim(is_string($p['dia'][$s]??null)?$p['dia'][$s]:''));if(is_numeric($v)&&$v>=10&&$v<=80)$d[$s]=(float)$v;}
-    if($d!=pp203000_dia())pp1881m_write(PP203000_DIA,['d'=>(object)$d]);
+    require_once __DIR__.'/kirjuta-v214200.php';$f=pp1881m_file(PP203000_DIA);
+    pp214700_locked($f,static function()use($p,$f):void{ // v21.0.54: a wrong number (3 or 320 cm) keeps the one that was there; only an empty field takes it away
+        $old=pp203000_dia();$d=[];
+        foreach(array_keys(PP19251_SIZES) as $s){$x=$p['dia'][$s]??null;$v=str_replace(',','.',trim(is_string($x)?$x:''));
+            if(is_numeric($v)&&$v>=10&&$v<=80)$d[$s]=(float)$v;elseif(isset($old[$s])&&(!is_string($x)||$v!==''))$d[$s]=$old[$s];}
+        if($d!=$old&&pp214700_aside($f))pp1881m_write(PP203000_DIA,['d'=>(object)$d]);
+    });
 }
 /** The strip under the ingredient table. The numbers are filled in the browser and saved only with «Salvesta». */
 function pp203000_dia_form(): string {

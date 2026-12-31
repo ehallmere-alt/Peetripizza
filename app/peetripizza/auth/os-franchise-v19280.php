@@ -249,7 +249,7 @@ function pp19280_mine_ok(string $doc,array $mgr): bool {return (pp19250_rows($do
 function pp19280_tasks(array $c): array {
     $m=$c['mgr'];$t=[];
     if(!pp19280_mine_ok('brand',$m))$t[]=['?v=brand#kinnitus','Kinnita brand book'];
-    if($c['rc']&&!pp19280_mine_ok('retseptid',$m))$t[]=['?v=retseptid#kinnitus','Kinnita retseptid'];
+    if(pp215500_real((array)$c['rc'])&&!pp19280_mine_ok('retseptid',$m))$t[]=['?v=retseptid#kinnitus','Kinnita retseptid'];
     $done=pp19280_done();$open=0;
     foreach(pp19280_all('koolitus') as $lid=>$l){if(!empty($l['demo']))continue; /* v19.43 (4): examples are no task */ $has=false;foreach($done[$lid]??[] as $r)if(in_array($r['p'],array_map('intval',$c['ids']),true)){$has=true;break;}if(!$has)$open++;}
     if($open)$t[]=['?v=fr&s=koolitus',$open.' '.($open===1?'õppetund':'õppetundi').' ilma läbinuteta'];
@@ -262,7 +262,7 @@ function pp19280_tasks(array $c): array {
 }
 
 /** v21.0.53: «1 leping», «2 lepingut». */
-function pp215300_n(int $n,string $one,string $many): string {return $n.' '.($n===1?$one:$many);}
+function pp215300_n(int $n,string $one,string $many): string {return $n===0?'Pole veel lisatud':$n.' '.($n===1?$one:$many);}
 function pp19280_hub(array $c): string {
     $e='pp19280_e';$boss=$c['boss'];$ids=$c['ids'];$n=count($ids);$today=$c['today'];
     // v19.59 owner 19.12 «франшизы текст огромный»: logo + one line, no eyebrow, no two paragraphs, no three pills
@@ -271,7 +271,7 @@ function pp19280_hub(array $c): string {
     if(!$boss&&$c['mgr']){
         $t=pp19280_tasks($c);
         $o.='<div class="fr280-tasks'.($t?'':' ok').'"><b>'.($t?'Sinu ülesanded':'Kõik tehtud').'</b>';
-        if($t){$o.='<ul>';foreach($t as [$href,$txt])$o.='<li><a href="'.$e($href).'">'.$e($txt).'<i aria-hidden="true">→</i></a></li>';$o.='</ul>';}
+        if($t){$o.='<ul>';foreach($t as [$href,$txt])$o.='<li><a href="'.$e($href).'">'.$e($txt).'<i class="ar52" aria-hidden="true"></i></a></li>';$o.='</ul>';}
         $o.='</div>';
     }
     $rcN=count($c['rc']);$kl=pp19280_all('koolitus');$lp=pp19280_visible('lepingud',pp19280_all('lepingud'),$boss,$ids,$today);
@@ -329,7 +329,7 @@ function pp19280_list(string $sec,array $c): string {
         if($sec==='partnerid'){$mark=mb_strtoupper(mb_substr($title,0,2,'UTF-8'),'UTF-8');$chip=($r['photo']??'')!==''?'<img class="fr280-brand-img" src="?v=fr-file&amp;s=partnerid&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':(function_exists('pp201000_logo')&&str_contains($l10=pp201000_logo((string)$id,['title'=>$title]),'full10')?$l10:'<i class="fr280-brand-mark" aria-hidden="true">'.$e($mark).'</i>');} // v20.10: real logo
         elseif($sec==='pakkumised'){$chip=($r['photo']??'')!==''?'<img class="fr280-offer-img" src="?v=fr-file&amp;s=pakkumised&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';}
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
-        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true">→</em></a></li>';
+        $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true"><i class="ar52"></i></em></a></li>';
     }
     return $o.'</ul>'.($sec==='koolitus'?'<p class="act95"><a class="btn95 primary" href="?v=eksam">Eksam pärast õppetunde</a></p>':'').($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
 }
