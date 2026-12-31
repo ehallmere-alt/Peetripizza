@@ -19,10 +19,10 @@ function pp203900_special(int $id): array {$x=pp1881m_read(PP203900_HOURS)[(stri
 /** POST «tr-ajad» (owner only). */
 function pp203900_hours_save(array $p,array $scope,DateTimeImmutable $now): string {
     $id=(int)($p['id']??0);if(!in_array($id,$scope,true))return '';$to=empty($p['koik'])?[$id]:$scope;$new=[];
-    $t=static fn(mixed $x):string=>is_string($x)&&preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D',$x)?$x:'';$bad=false;
+    $t=static fn(mixed $x):string=>is_string($x)&&preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D',$x)?$x:'';$bad=[]; // v21.0.53: a holiday with half a time keeps what it had
     foreach(pp203900_holidays($now) as $d=>$_){$m=$p['m'][$d]??'';$a=$t($p['a'][$d]??'');$b=$t($p['b'][$d]??'');
-        if($m==='kinni')$new[$d]='kinni';elseif($m==='lahti'){if($a===''||$b==='')$bad=true;else $new[$d]=$a.'–'.$b;}}
-    $ok=pp19950_update(PP203900_HOURS,static function(array $j)use($to,$new):array{foreach($to as $i)$j[(string)$i]=$new;return $j;});
+        if($m==='kinni')$new[$d]='kinni';elseif($m==='lahti'){if($a===''||$b===''||$a===$b)$bad[]=$d;else $new[$d]=$a.'–'.$b;}}
+    $ok=pp19950_update(PP203900_HOURS,static function(array $j)use($to,$new,$bad):array{foreach($to as $i){$x=$new;foreach($bad as $d)if(isset($j[(string)$i][$d]))$x[$d]=$j[(string)$i][$d];$j[(string)$i]=$x;}return $j;});
     return 'v=trykised&osa=ajad&id='.$id.'&ok39='.(!$ok?'viga':($bad?'aeg':'1'));
 }
 function pp203900_hours_sheet(int $id,array $P,DateTimeImmutable $now): string {

@@ -81,12 +81,12 @@ function pp1875_brand_name(int $loc): string {
 function pp1875_gsm(string $t): string {return strtr($t,['õ'=>'o','Õ'=>'O','š'=>'s','Š'=>'S','ž'=>'z','Ž'=>'Z','–'=>'-','—'=>'-','„'=>'"','”'=>'"','“'=>'"']);}
 
 /** The text for one step. null = nothing to say for this order (kuller Valmis: the courier/Wolt tells the customer). */
-function pp1875_text(string $brand,string $action,array $o,?int $wait,int $now): ?string {
+function pp1875_text(string $brand,string $action,array $o,?int $wait,int $now,bool $later=true): ?string {
     $num=$o['order_number']??$o['number']??'';
     $num=is_scalar($num)?preg_replace('/[^A-Za-z0-9-]/','',(string)$num):'';
     $n=$num!==''?' #'.$num:'';
     $serving=strtolower((string)($o['serving']??''));
-    $kuller=$serving!==''&&!str_contains($serving,'take')&&!str_contains($serving,'pick');
+    $kuller=str_contains($serving,'deliver')||str_contains($serving,'courier')||str_contains($serving,'kuller'); // v21.0.52: as the kitchen reads it; eating here is not a courier
     $tz=new DateTimeZone('Europe/Tallinn');
     if($action==='ready'){
         if($kuller)return null;
@@ -104,7 +104,7 @@ function pp1875_text(string $brand,string $action,array $o,?int $wait,int $now):
     $hm=null;if($at!==null){$dt=(new DateTimeImmutable('@'.$at))->setTimezone($tz);$hm=$dt->format('H:i');
         if($dt->format('Ymd')!==(new DateTimeImmutable('@'.$now))->setTimezone($tz)->format('Ymd'))$hm=$hm.' ('.$dt->format('j.m').')';} // v21.0.41: a pre-order for another day says the day
     if($kuller)return $brand.': tellimus'.$n.' on kinnitatud.'.($hm?' Kuller toob selle umbes kell '.$hm.'.':'');
-    return $brand.': tellimus'.$n.' on kinnitatud.'.($hm?' Valmib umbes kell '.$hm.'.':'').' Anname teada, kui on valmis.';
+    return $brand.': tellimus'.$n.' on kinnitatud.'.($hm?' Valmib umbes kell '.$hm.'.':'').($later?' Anname teada, kui on valmis.':''); // v21.0.52: promised only when the «Valmis» message is on
 }
 
 /** Messente. Returns ['ok'=>bool,'err'=>string] (err = short code, never the message or number). */
@@ -120,7 +120,7 @@ function pp1875_send_sms(array $s,string $to,string $text): array {
     $raw=curl_exec($h);$errno=curl_errno($h);
     if(in_array($errno,[CURLE_COULDNT_RESOLVE_HOST,CURLE_COULDNT_CONNECT],true)){sleep(3);$raw=curl_exec($h);$errno=curl_errno($h);} // v21.0.46: nothing was sent yet, so once more is not a second SMS
     $code=(int)curl_getinfo($h,CURLINFO_RESPONSE_CODE);curl_close($h);
-    if($errno)return ['ok'=>false,'err'=>'pole ühendust'];
+    if($errno)return ['ok'=>false,'err'=>in_array($errno,[CURLE_COULDNT_RESOLVE_HOST,CURLE_COULDNT_CONNECT],true)?'pole ühendust':'vastust ei tulnud, võis kohale jõuda'];
     $j=is_string($raw)?json_decode($raw,true):null;
     if($code>=200&&$code<300&&is_array($j)&&isset($j['omnimessage_id']))return ['ok'=>true,'err'=>''];
     $e=is_array($j)&&is_array($j['errors'][0]??null)?(string)($j['errors'][0]['code']??''):'';
@@ -179,7 +179,7 @@ function pp1875_on_status(int $loc,string $action,array $order,?int $wait,?strin
         $phone=pp1875_phone(pp1875_order_phone($order));$mail=pp1875_order_email($order);
         $base=['n'=>$num,'a'=>$action,'ph'=>$phone!==null,'em'=>$mail!==null];
         $brand=pp1875_brand_name($loc);
-        $text=pp1875_text($brand,$action,$order,$wait,time());
+        $text=pp1875_text($brand,$action,$order,$wait,time(),$s['ready']);
         if($text===null){pp1875_journal($loc,$base+['r'=>'skip','e'=>'kuller']);return;}
         $test=pp1875_phone($s['test_phone']);
         if($test!==null&&$phone!==$test){pp1875_journal($loc,$base+['r'=>'skip','e'=>'proovirežiim']);return;}
@@ -241,7 +241,7 @@ function pp1929_base_url(): string {
 }
 function pp1929_is_kaasa(array $o): bool {
     $serving=strtolower((string)($o['serving']??''));
-    return $serving===''||str_contains($serving,'take')||str_contains($serving,'pick');
+    return !str_contains($serving,'deliver')&&!str_contains($serving,'courier')&&!str_contains($serving,'kuller');
 }
 /** When the order should be ready (unix time) — the same time the «kinnitatud» SMS names. */
 function pp1929_ready_at(array $o,?int $wait): ?int {

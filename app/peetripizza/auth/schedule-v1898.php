@@ -54,6 +54,7 @@ function pp1898_save(int $id,array $from,array $to,array $closed): string {
     }
     $file=pp1898_dir().'/'.PP1898_FILE;
     if(!is_dir(pp1898_dir())&&!@mkdir(pp1898_dir(),0700,true))return 'schedbad';
+    require_once __DIR__.'/kirjuta-v214200.php';if(!pp214700_aside($file))return 'schedbad'; // v21.0.53: a damaged file is put aside, not written over
     $h=@fopen($file,'c+');if(!$h)return 'schedbad';
     $ok=false;
     if(flock($h,LOCK_EX)){

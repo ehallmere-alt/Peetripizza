@@ -58,7 +58,7 @@ function pp19480_clean(string $s,int $max,bool $lines): string {
 }
 function pp19480_save(array $post): bool {
     $o=[];foreach(PP19480_FIELDS as $k=>[$l,$max,$rows])$o[$k]=pp19480_clean((string)($post[$k]??''),$max,$rows>0);
-    if($o['cmail']!==''&&!filter_var($o['cmail'],FILTER_VALIDATE_EMAIL))$o['cmail']='';
+    if($o['cmail']!==''&&!filter_var($o['cmail'],FILTER_VALIDATE_EMAIL)){$o['cmail']=pp19480_get()['cmail'];$GLOBALS['pp215300_mail']=true;} // v21.0.53: the old one stays, and it is said
     $o['nums']=!empty($post['nums']);$o['at']=time();
     $f=pp19480_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
     $tmp=$f.'.'.bin2hex(random_bytes(4)).'.tmp';$data=json_encode($o,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
@@ -111,7 +111,7 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
         .'<button type="button" class="es15-go" data-sl15 hidden>Näita slaididena</button>' // v20.15 (1)
         .'<button type="button" class="es480-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Salvesta PDF</button></div>';
     if($okMsg!=='')$o.='<p class="es480-note ok">'.$e($okMsg).'</p>';
-    if($miss)$o.='<p class="es480-note">Täitmata ja seepärast peidetud: '.$e(implode(', ',$miss)).'. <a href="?v=esitlus&amp;muuda=1">Täida →</a></p>';
+    if($miss)$o.='<p class="es480-note">Täitmata ja seepärast peidetud: '.$e(implode(', ',$miss)).'. <a href="?v=esitlus&amp;muuda=1">Täida<i class="ar52" aria-hidden="true"></i></a></p>';
     $o.='<article class="es480" aria-label="Esitlus partnerile">';
     // 1-2 hero
     $o.='<header class="es480-hero"><img class="es480-logo" src="../assets/peetri-pizza-logo.png" alt="Peetri Pizza"><div><span class="es480-eye">Peetri Pizza · Pappa Pizza · Peetri Pizza GO</span>'
@@ -140,7 +140,7 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
     $ph=pp19480_photos();
     if($ph){$o.='<section class="es480-sec"><h3>Menüü</h3><ul class="es480-menu">';
         foreach($ph as $id=>$r)$o.='<li><img src="'.pp20500_src((string)$id,$r).'" alt="" loading="lazy"><b>'.$e($r['name']).'</b></li>';
-        $o.='</ul><p class="es480-more"><a href="?v=trykised&amp;osa=menuu#valik64">Kogu menüü →</a></p></section>';}
+        $o.='</ul><p class="es480-more"><a href="?v=trykised&amp;osa=menuu#valik64">Kogu menüü<i class="ar52" aria-hidden="true"></i></a></p></section>';}
     // 4 offer
     $of=pp19480_lines($c['offer']);
     if($of){$o.='<section class="es480-sec"><h3>Mida partner saab</h3><ul class="es480-offer">';
@@ -169,7 +169,7 @@ function pp19480_form(string $csrf,bool $bad=false): string {
     $o='<p class="rc251-back fr280-crumb">'.pp19980_back('?v=frantsiis','Frantsiis').' <span>/</span> <a href="?v=esitlus">Esitlus</a></p>'
         .'<form method="post" class="rc251-form fr280-form es480-form"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="es-save">'
         .'<h2>Esitlus: muuda</h2><p class="es480-hint">Tühja välja lehel ei näidata. Tekstid on võetud lehelt peetripizza.ee/frantsiis.</p>';
-    if($bad)$o.='<div class="msg bad" role="alert">Ei salvestunud. Proovi uuesti.</div>';
+    if($bad)$o.='<div class="msg bad" role="alert">'.(($_GET['err']??'')==='2'?'Salvestatud, aga e-post oli vigane ja jäi endiseks.':'Ei salvestunud. Proovi uuesti.').'</div>';
     foreach(PP19480_FIELDS as $k=>[$l,$max,$rows,$ph]){
         $p=$ph!==''?' placeholder="'.$e($ph).'"':'';
         $o.=$rows>0?'<label>'.$e($l).'<textarea name="'.$k.'" rows="'.$rows.'" maxlength="'.$max.'"'.$p.'>'.$e($c[$k]).'</textarea></label>'

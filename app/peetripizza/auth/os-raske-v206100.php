@@ -57,7 +57,7 @@ function pp206100_post(array $p,int $now): string {
 }
 function pp206100_page(string $csrf,array $get): string {
     $e='pp206100_e';$A=pp206100_all();$n=count(array_filter($A,static fn($x)=>$x['ok']));$ok=$get['ok']??'';$open=is_string($get['k']??null)?$get['k']:'';
-    $o='<section class="panel wide kk53 ra61"><header class="hd61">'.pp19980_back('?v=pitseeriad','Seaded').'<h2>Raske olukord</h2></header><p class="n53">'.$n.' / '.count($A).' kinnitatud</p>';
+    $o='<p class="st19-backlink">'.pp19980_back('?v=pitseeriad','Seaded').'</p><section class="panel wide kk53 ra61"><header class="hd61"><h2>Raske olukord</h2></header><p class="n53">'.$n.' / '.count($A).' kinnitatud</p>';
     if($ok==='1')$o.='<div class="msg ok" role="status">Salvestatud.</div>';elseif($ok==='0')$o.='<div class="msg bad" role="alert">Ei salvestunud. Kõigis kolmes keeles peab olema pealkiri ja 1–'.PP206100_MAX.' sammu, samm kuni 140 tähte.</div>';
     $o.='<p class="hint30">Tekstid on mustand. '.(PP206100_MENU?'Köök näeb kaarti alles siis, kui oled selle kinnitanud: ☰ → Raske olukord.':'Köögi menüüst on see praegu peidetud.').'</p><p class="v53"><a href="?v=raske&amp;eel=1" target="_blank" rel="noopener">Vaata ja prindi A4</a></p>';
     $L87=[];foreach($A as $k=>$x){

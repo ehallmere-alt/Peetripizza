@@ -36,6 +36,7 @@ function pp19250_accept(array $mgr,string $doc): bool {
     if(!isset(PP19250_DOCS[$doc]))return false;
     $k=(string)($mgr['key']??'');if(!preg_match('/^[a-f0-9]{12}$/',$k))return false;
     $f=pp19250_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
+    require_once __DIR__.'/kirjuta-v214200.php';if(!pp214700_aside($f))return false; // v21.0.53: a damaged file is put aside, not written over
     $h=@fopen($f,'c+');if(!$h)return false;
     $ok=false;
     if(flock($h,LOCK_EX)){

@@ -78,7 +78,7 @@ function pp204800_edges(array $days,array $siteHours,array $own,bool $useOwn,Dat
     $S=[];$today=$now->setTime(12,0);
     for($i=1;$i<=28;$i++){
         $D=$today->modify('-'.$i.' days');$x=$days[$D->format('Y-m-d')]??null;
-        if(!is_array($x)||(int)($x['n']??0)<1||!is_array($x['hm']??null))continue;
+        if(!is_array($x)||(int)($x['n']??0)<1||!is_array($x['hm']??null)||pp212700_name($D->format('Y-m-d'))!=='')continue; // v21.0.53: a holiday is not a usual day
         $w=(int)$D->format('N');$h=pp19390_day($siteHours,$own,$useOwn,0,$w);if(!$h||$h['t']-$h['f']<120)continue;
         $f=intdiv((int)$h['f'],60);$l=intdiv((int)$h['t']-1,60);
         $lx=$x;$lh=$l;if($l>=24){$lh=$l-24;$lx=$days[$D->modify('+1 day')->format('Y-m-d')]??null;if(!is_array($lx)||!is_array($lx['hm']??null))$lx=['h'=>[],'hm'=>[]];} // after midnight = the next calendar day
@@ -115,7 +115,7 @@ function pp204800_hours_html(array $H,callable $nameOf): string {
             for($w=1;$w<=7;$w++){$r=$S[$w]??null;$o.='<td>'.($r?'<b'.($r[$k.'n']<1?' class="lo48"':'').'>'.$eu($r[$k.'m']).'</b><small>'.$r[$k].'<span class="w48">–'.($r[$k]+1).'</span></small>':'<i>–</i>').'</td>';}
             $o.='</tr>';}
         $o.='</tbody></table></div>';}
-    return $o.'<p class="hint">Keskmine käive eurodes viimase 28 päeva täis päevadest. Väike number on tunni algus. Oranž: selles tunnis tuleb alla ühe tellimuse. Tellimus läheb tundi, millal klient selle tegi.</p></section>';
+    return $o.'<p class="hint">Keskmine käive eurodes viimase 28 päeva täis päevadest, pühadeta. Väike number on tunni algus. Oranž: selles tunnis tuleb alla ühe tellimuse. Tellimus läheb tundi, millal klient selle tegi.</p></section>';
 }
 
 /* ---------- 166 Tahvli aku ---------- */

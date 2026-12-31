@@ -59,7 +59,7 @@ c,html,_=req(o,'os/?v=esitlus&muuda=1')
 check('form opens','name="action" value="es-save"' in html and 'name="about"' in html,'')
 c,_,hd=req(o,'os/',{'csrf':csrf(html),'action':'es-save','tag':'Hea pitsa','about':'Rida üks.\n\nRida <b>kaks</b>.','facts':'2015 — asutatud\n7','offer':'A — B\nC','steps':'Üks\nKaks — selgitus',
   'price':'5% käibest','cname':'Robinsoni','cphone':'+372 5 5','cmail':'pole-email','cweb':'','value':'','nums':'1'})
-check('save redirects with ok',c==303 and 'v=esitlus&ok=1' in hd.get('Location',''),hd.get('Location'))
+check('save redirects, the wrong e-mail is said',c==303 and 'v=esitlus&muuda=1&err=2' in hd.get('Location',''),hd.get('Location'))
 c,html,_=req(o,'os/?v=esitlus&ok=1')
 check('saved texts shown, escaped','Hea pitsa' in html and 'Rida &lt;b&gt;kaks&lt;/b&gt;.' in html and '<b>2015</b><span>asutatud</span>' in html and '<b>7</b><span></span>' in html,'')
 check('lists split by —','<b>A</b><small>B</small>' in html and '<b>C</b></span>' in html and '<b>Kaks</b><small>Selgitus</small>' in html,'')

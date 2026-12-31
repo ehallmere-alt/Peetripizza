@@ -40,25 +40,28 @@ function ppfr_path_now(array $S): string {if($S['avamine']!=='')return '';foreac
 function ppfr_path_post(array $p,string $today): string {
     $g=static fn(string $k):string=>is_string($p[$k]??null)?$p[$k]:'';$w=$g('what');$id=$g('p');$all=ppfr_path_all();$r=$all[$id]??null;
     $put=static fn(string $id,array $r):bool=>pp19950_update(PPFR_PATH,static function(array $j)use($id,$r):?array{$j['p']=(array)($j['p']??[]);if(!isset($j['p'][$id])&&count($j['p'])>=PPFR_PATH_MAX)return null;$j['p'][$id]=$r;return $j;});
+    // v21.0.52: a tap changes only its own field, what somebody else wrote at the same time stays
+    $one=static fn(string $id,callable $fn):bool=>pp19950_update(PPFR_PATH,static function(array $j)use($id,$fn):?array{if(!is_array($j['p'][$id]??null))return null;$j['p'][$id]=$fn($j['p'][$id]);return $j;});
     $go=static fn(string $id,bool $ok,string $m='ok'):string=>'v=teekond'.($id!==''?'&p='.$id:'').'&ok43='.($ok?$m:'viga');
     if($w==='new'||$w==='edit'){
         if($w==='edit'&&!$r)return 'v=teekond';
         $n=pp19950_text($g('n'),60);if($n==='')return 'v=teekond'.($r?'&p='.$id:'').'&ok43=nimi';
         $mail=pp19950_text($g('e'),80);$bad=$mail!==''&&!filter_var($mail,FILTER_VALIDATE_EMAIL);
         $x=['n'=>$n,'t'=>pp19950_text($g('t'),60),'b'=>$g('b')==='pappa'?'pappa':'peetri','ph'=>pp19950_text($g('ph'),40),'e'=>$bad?'':$mail,'x'=>pp19950_text($g('x'),1000,true)];
+        if($w==='edit')return $go($id,$one($id,static fn(array $y):array=>$x+$y),$bad?'mail':'ok');
         if($w==='new'){$id=bin2hex(random_bytes(4));$r=['s'=>['avaldus'=>$today],'d'=>'','av'=>'','off'=>0,'at'=>time()];}
         return $go($id,$put($id,$x+$r),$bad?'mail':'ok');
     }
     if(!$r)return 'v=teekond';
     if($w==='del'){if(empty($p['sure']))return 'v=teekond&p='.$id;return $go('',pp19950_update(PPFR_PATH,static function(array $j)use($id):array{unset($j['p'][$id]);return $j;}),'del');}
-    if($w==='step'){$k=$g('k');if(!isset(PPFR_STEPS[$k]))return 'v=teekond&p='.$id;if(isset($r['s'][$k]))unset($r['s'][$k]);else{$r['s'][$k]=$today;$r['d']='';}return $go($id,$put($id,$r));}
-    if($w==='date'){$d=$g('d');$r['d']=pp19950_date_ok($d)?$d:'';return $go($id,$put($id,$r));}
-    if($w==='off'){$r['off']=$r['off']?0:time();return $go($id,$put($id,$r));}
+    if($w==='step'){$k=$g('k');if(!isset(PPFR_STEPS[$k]))return 'v=teekond&p='.$id;$un=isset($r['s'][$k]);return $go($id,$one($id,static function(array $x)use($k,$un,$today):array{$x['s']=(array)($x['s']??[]);if($un)unset($x['s'][$k]);else{$x['s'][$k]=$today;$x['d']='';}return $x;}));}
+    if($w==='date'){$d=$g('d');$d=pp19950_date_ok($d)?$d:'';return $go($id,$one($id,static fn(array $x):array=>['d'=>$d]+$x));}
+    if($w==='off'){$off=$r['off']?0:time();return $go($id,$one($id,static fn(array $x):array=>['off'=>$off]+$x));}
     if($w==='av'){ // the opening list of v19.95 gets the name of the partner's place
         if(isset(pp19951_all()[$r['av']]))return 'v=uus&a='.$r['av'];
         $q=pp19951_post(['what'=>'new','n'=>$r['t']!==''?$r['t']:$r['n'],'addr'=>$r['t'],'b'=>$r['b']]);
         if(!preg_match('/&a=([a-f0-9]{8})&ok95=saved$/D',$q,$m))return $go($id,false);
-        $r['av']=$m[1];$put($id,$r);return $q;
+        $one($id,static fn(array $x):array=>['av'=>$m[1]]+$x);return $q;
     }
     return 'v=teekond&p='.$id;
 }

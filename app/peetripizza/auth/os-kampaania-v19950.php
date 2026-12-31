@@ -14,8 +14,8 @@ require_once __DIR__.'/os-qr-v19960.php';require_once __DIR__.'/os-omahind-v1996
 require_once __DIR__.'/os-valmis-v205300.php';require_once __DIR__.'/os-tellimus-v205300.php'; // v20.53: is it ready (206), order for a print shop (208)
 require_once __DIR__.'/os-reklaam-v203700.php'; // v20.37: Tee reklaam, Plaan, Pühad
 const PP19950_MAX=200;
-const PP19950_OK=['saved'=>'Kampaania salvestatud.','draft'=>'Mustand salvestatud. Seda näed ainult sina.','sent'=>'Kampaania salvestatud. Köögid näevad seda ülesandena 2 minuti jooksul.','del'=>'Kampaania kustutatud.',
-    'bad'=>'Kirjuta nimi ja pakkumine, vali kuupäevad ja vähemalt üks pitseeria.','dates'=>'Lõpp ei saa olla enne algust.','long'=>'Kampaania võib kesta kuni 92 päeva.','fail'=>'Ei saanud salvestada (private_data).',
+const PP19950_OK=['saved'=>'Kampaania salvestatud.','nosend'=>'Kampaania salvestatud, aga köökidele saatmine ei õnnestunud. Vajuta „Muuda” ja saada uuesti.','old'=>'Kampaania salvestatud. Köökides on veel vana tekst: vajuta „Muuda” ja märgi „Saada köökidele uuesti”.','draft'=>'Mustand salvestatud. Seda näed ainult sina.','sent'=>'Kampaania salvestatud. Köögid näevad seda ülesandena 2 minuti jooksul.','del'=>'Kampaania kustutatud.',
+    'bad'=>'Kirjuta nimi ja mida pakume, vali kuupäevad ja vähemalt üks pitseeria.','dates'=>'Lõpp ei saa olla enne algust.','long'=>'Kampaania võib kesta kuni 92 päeva.','hours'=>'Kirjuta mõlemad kellaajad ja „kuni” hiljem kui „alates”. Kampaaniat ei salvestatud.','wdays'=>'Valitud nädalapäevi selles vahemikus ei ole. Muuda päevi või kuupäevi.','fail'=>'Ei saanud salvestada (private_data).',
     'oh'=>'Hinnad salvestatud.','ohbad'=>'Salvestatud, aga mõni number oli vigane ja jäi endiseks. Kirjuta näiteks 8,45.'];
 
 function pp19950_e(mixed $v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -30,7 +30,9 @@ function pp19950_text(mixed $v,int $max,bool $lines=false): string {
 function pp19950_update(string $name,callable $fn): bool {
     $f=pp1881m_file($name);$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
     $l=@fopen($f.'.lock','c');if(!$l||!flock($l,LOCK_EX))return false;
-    try{$j=$fn(pp1881m_read($name));return $j!==null&&pp1881m_write($name,$j);}finally{flock($l,LOCK_UN);fclose($l);}
+    require_once __DIR__.'/kirjuta-v214200.php';
+    try{if(!pp214700_aside($f)||(is_file($f)&&(int)@filesize($f)>8000000))return false; // v21.0.53: a damaged file is put aside, a file too big to read is never replaced by an empty one
+        $j=$fn(pp1881m_read($name));return $j!==null&&pp1881m_write($name,$j);}finally{flock($l,LOCK_UN);fclose($l);}
 }
 
 /** All campaigns, newest start first: id => ['t','d','p','was','from','to','ids','pic','cost','task','at'] */
@@ -86,18 +88,20 @@ function pp19950_post(array $p,array $scope): string {
     if($r['t']===''||($r['d']===''&&$r['p']==='')||!pp19950_date_ok($r['from'])||!pp19950_date_ok($r['to'])||!$r['ids'])return $back.'&ok95=bad';
     if($r['to']<$r['from'])return $back.'&ok95=dates';
     if((new DateTimeImmutable($r['from']))->diff(new DateTimeImmutable($r['to']))->days>91)return $back.'&ok95=long';
+    if(($w53=pp215300_when_bad($p,$r))!=='')return $back.'&ok95='.$w53;
     if($id==='')$id=bin2hex(random_bytes(4));
     $sent=false;$gone='';
     if(!empty($r['dr'])){$gone=$r['task'];$r['task']='';} // v20.30: back to a draft = the kitchens must not keep it
     elseif(!empty($p['kitchen'])){
-        if($r['task']!=='')pp1881m_task_del($r['task']);
-        $r['task']=pp19950_send($r);$sent=$r['task']!=='';
+        $gone=$r['task'];$t52=pp19950_send($r);$sent=$t52!=='';if($sent)$r['task']=$t52;else $gone=''; // v21.0.52: the old one goes only when the new one is there and saved
     }
     $ok=pp19950_update($f,static function(array $j)use($id,$r):?array{
         $j['k']=(array)($j['k']??[]);if(!isset($j['k'][$id])&&count($j['k'])>=PP19950_MAX)return null;$j['k'][$id]=$r;return $j;});
     if(!$ok&&$sent&&$r['task']!=='')pp1881m_task_del($r['task']);
     if($ok&&$gone!=='')pp1881m_task_del($gone);
-    return $ok?'v=kampaaniad&k='.$id.'&ok95='.($sent?'sent':(!empty($r['dr'])?'draft':'saved')):$back.'&ok95=fail';
+    $txt52=static fn(array $x):string=>pp203000_range($x).'|'.$x['t'].'|'.$x['p'].'|'.$x['d'].'|'.implode(',',$x['ids']);
+    $code=$sent?'sent':(!empty($r['dr'])?'draft':(!empty($p['kitchen'])?'nosend':($old&&$r['task']!==''&&isset(pp1881m_tasks()[$r['task']])&&$txt52($old)!==$txt52($r)?'old':'saved')));
+    return $ok?'v=kampaaniad&k='.$id.'&ok95='.$code:$back.'&ok95=fail';
 }
 
 /**

@@ -58,7 +58,7 @@ check('(2) 250 g × 1,20 + 120 g × 8 + 0,25 = 1,51 €; a scoop is «puudub»',
 camp={'action':'k95','what':'save','t':'Suur nädal','d':'Kõik suured','p':'6,20','was':'9,92','from':D(-3),'to':D(8),'grp':'valitud','ids[]':['65','47'],'pic':'pepperoni','cost':'50','rc':'aabbccdd:0'}
 _,_,l=P(**camp);k=re.search(r'k=([a-f0-9]{8})',l).group(1);c,h,_=req(o,'os/?v=kampaaniad&k='+k);hx=h.replace('\u00a0',' ')
 # 6,20/1,24 − 1,51 = 3,49; 9,92/1,24 − 1,51 = 6,49 (1,9 ×); 50/3,49 → 15; 3×100/1,24 − 30×1,51 − 50 = 146,64
-check('(2) campaign: margin, more to sell, ad pays off, total',not bad(h) and all(w in hx for w in ['3,49 €','tavahinnaga 6,49 €','1,9 korda rohkem','15 lisapitsat','+146,64 €','plussis']),re.findall(r'<h3>Kasum</h3>.*?<h3>Plakat',hx,re.S))
+check('(2) campaign: margin, more to sell, ad pays off, total',not bad(h) and all(w in hx for w in ['3,49 €','tavahinnaga 6,49 €','umbes 86% rohkem','15 lisapitsat','+146,64 €','plussis']),re.findall(r'<h3>Kasum</h3>.*?<h3>Plakat',hx,re.S))
 P(**{**camp,'k':k,'p':'1,50'});c,h,_=req(o,'os/?v=kampaaniad&k='+k);check('(2) under the cost: said plainly','müük kahjumi' in h and 'neg96' in h)
 P(**{**camp,'k':k,'rc':'99999999:0'});check('(2) unknown recipe is not kept',J('os-kampaaniad-v19950.json')['k'][k]['rc']=='')
 
@@ -109,7 +109,7 @@ json.dump({'lepingud':{'11111111':{'pid':65,'start':'2020-01-01','end':'','pay':
 AF='os-arved-v19960.json'
 mk={'action':'i96','what':'make','m':LM,'pid':'65','b_name':'Õun & Šokk (Pizza) OÜ','b_reg':'12345678','sum':'100,10'}
 check('(5) without own company: refused','ok96=noseller' in P(**mk)[2])
-P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_kmkr='EE100000001',s_iban='EE00 0000',s_vat='24',s_days='14')
+P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_kmkr='EE100000001',s_iban='EE38 2200 2210 2014 5685',s_vat='24',s_days='14')
 check('(5) this month and a pizzeria without a contract: refused','ok96=month' in P(**{**mk,'m':D(0)[:7]})[2] and 'made' not in P(**{**mk,'pid':'61'})[2])
 check('(5) no buyer / bad sum: refused','ok96=nobuyer' in P(**{**mk,'b_reg':''})[2] and 'ok96=sum' in P(**{**mk,'sum':'-5'})[2] and 'a' not in J(AF))
 c,h,_=req(o,'os/?v=arved');n=int(LM[5:]);days=(datetime.strptime(D(0)[:7],'%Y-%m')-datetime.strptime(LM,'%Y-%m')).days
@@ -122,7 +122,7 @@ check('(5) a real PDF',x.headers.get('Content-Type')=='application/pdf' and pdf.
 P(action='i96',what='void',n=nr,m=LM,sure='1');P(**mk);A=J(AF)['a']
 check('(5) cancelled keeps its number, the next one is 002',[(n,r['st']) for n,r in A.items()]==[(nr,'void'),(Y+'-002','ok')],A)
 c,h,_=req(o,'os/?v=arved');check('(5) page',c==200 and not bad(h) and 'tühistatud' in h and '-002' in h)
-P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_iban='EE00',s_vat='24',s_days='14');P(action='i96',what='void',n=Y+'-002',m=LM,sure='1');P(**mk)
+P(action='i96',what='seller',m=LM,s_name='Näidis OÜ',s_reg='87654321',s_iban='EE382200221020145685',s_vat='24',s_days='14');P(action='i96',what='void',n=Y+'-002',m=LM,sure='1');P(**mk)
 check('(5) seller without KMKR: no VAT; old invoice not touched',J(AF)['a'][Y+'-003']['tax']==0 and J(AF)['a'][Y+'-002']==dict(A[Y+'-002'],st='void'))
 
 # 6 Google QR

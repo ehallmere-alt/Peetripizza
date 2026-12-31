@@ -70,7 +70,7 @@ function ppfk_todo(array $r,array $x): array {
         $c=ppfk_contract($p,$x['today']);
         if(!$c)$o[]=[$n.'leping puudub','?v=fr&s=lepingud&id=uus'];
         else{$d=pp19280_days($c[1]['end'],$x['today']);if($d!==null&&$d<=PP19280_SOON)$o[]=[$n.'leping '.($d<0?'on lõppenud':($d===0?'lõpeb täna':($d===1?'lõpeb homme':'lõpeb '.$d.' päeva pärast'))),'?v=fr&s=lepingud&id='.$c[0]];}
-        if((int)($x['fees'][$p]['cents']??0)>0&&pp19965_live($x['A'],$p,$x['m'])===null)$o[]=[$n.pp19965_month_name($x['m']).' arve tegemata','?v=arved&m='.$x['m'].'&teha='.$p];
+        if(((int)($x['fees'][$p]['cents']??0)>0||isset($x['fees'][$p])&&$x['fees'][$p]['cents']===null&&preg_match('/\d/',$x['fees'][$p]['pay']))&&pp19965_live($x['A'],$p,$x['m'])===null)$o[]=[$n.pp19965_month_name($x['m']).' arve tegemata','?v=arved&m='.$x['m'].'&teha='.$p];
         [$ok,,$got,$all]=ppfk_people($p);
         if($exam&&!$ok)$o[]=[$n.'keegi pole eksamit teinud','?v=eksam'];
         if($got<$all)$o[]=[$n.($all-$got).' '.($all-$got===1?'õppetund':'õppetundi').' läbimata','?v=fr&s=koolitus'];

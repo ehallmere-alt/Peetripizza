@@ -26,9 +26,19 @@ function pp19320_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|EN
 /* ---------- 1 Frantsiisitasu ---------- */
 /** «5% käibest» → ['pct'=>5.0]; «300 € kuus» → ['eur'=>300.0]; anything else → null. */
 function pp19320_fee_rule(string $pay): ?array {
-    if(preg_match('/(\d{1,2}(?:[.,]\d{1,2})?)\s*%/u',$pay,$m)){$v=(float)str_replace(',','.',$m[1]);return $v>0&&$v<=50?['pct'=>$v]:null;}
-    if(preg_match('/(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:€|eur)/iu',str_replace(' ','',$pay),$m)){$v=(float)str_replace(',','.',$m[1]);return $v>0?['eur'=>$v]:null;}
-    return null;
+    // v21.0.52: «1 500 €» and «1.500 €» are 1500, «300 € + 5%» is both; other mixes («5%, vähemalt 300 €») are for the owner to count
+    $t=(string)preg_replace(['/(?<=\d)[\s\x{a0}\x{202f}]+(?=\d{3}(?!\d))/u','/(?<![\d.,])(\d{1,3})\.(\d{3})(?=\s*(?:€|eur))/iu'],['','$1$2'],$pay);
+    $np=preg_match_all('/(?<![\d.,])(\d{1,2}(?:[.,]\d{1,3})?)\s*%/u',$t,$P);$ne=preg_match_all('/(?<![\d.,])(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:€|eur)/iu',$t,$E);
+    $p=$np?(float)str_replace(',','.',$P[1][0]):0.0;$u=$ne?(float)str_replace(',','.',$E[1][0]):0.0;
+    if($np>1||$ne>1||$p>50)return null;
+    if($np&&$ne)return $p>0&&$u>0&&preg_match('/(?:%|€|eur)[^%€\d]*(?:\+|\bja\b|\bpluss\b)\s*\d/iu',$t)&&!preg_match('/vähemalt|min|maks|kuni|alla|üle/iu',$t)?['pct'=>$p,'eur'=>$u]:null;
+    return $p>0?['pct'=>$p]:($u>0?['eur'=>$u]:null);
+}
+/** v21.0.52: the part of [from,to) when the contract is valid: [first day, day after the last]. */
+function pp215200_span(array $c,string $from,string $to): array {
+    $a=$c['start']!==''&&$c['start']>$from?$c['start']:$from;$b=$to;
+    if($c['end']!==''&&($n=(new DateTimeImmutable($c['end']))->modify('+1 day')->format('Y-m-d'))<$to)$b=$n;
+    return [$a,$b];
 }
 /** The contract of a pizzeria that is valid in [from,to): the one that ends last. */
 function pp19320_contract(int $pid,string $from,string $to): ?array {
@@ -46,16 +56,18 @@ function pp19320_contract(int $pid,string $from,string $to): ?array {
 /**
  * Fees for [from,to): [id=>['pay'=>text,'cents'=>?int,'m'=>turnover,'cid'=>contract id,'demo'=>bool]], only pizzerias with a contract.
  * A fixed monthly fee counts in full for one calendar month ($month), otherwise by days (÷ 30).
+ * v21.0.52: a contract that began or ended inside the period: the % is counted from its own days ($inside), 'span' says which.
  * @param array<int,int> $turnover id => turnover cents
+ * @param ?callable $inside (id, from, to) => turnover cents of these days
  */
-function pp19320_fees(array $turnover,string $from,string $to,bool $month): array {
+function pp19320_fees(array $turnover,string $from,string $to,bool $month,?callable $inside=null): array {
     $o=[];$days=max(1,(int)(new DateTimeImmutable($from))->diff(new DateTimeImmutable($to))->days);
     foreach($turnover as $id=>$m){
         $c=pp19320_contract((int)$id,$from,$to);if(!$c)continue;
-        $r=pp19320_fee_rule($c['pay']);$cents=null;
-        if($r&&isset($r['pct']))$cents=(int)round($m*$r['pct']/100);
-        elseif($r&&isset($r['eur']))$cents=(int)round($r['eur']*100*($month?1:$days/30));
-        $o[(int)$id]=['pay'=>$c['pay'],'cents'=>$cents,'m'=>(int)$m,'cid'=>$c['cid'],'demo'=>!empty($c['demo'])];
+        $r=pp19320_fee_rule($c['pay']);$cents=null;$sp=pp215200_span($c,$from,$to);$part=$sp!==[$from,$to];
+        if($part&&$inside!==null)$m=(int)$inside((int)$id,$sp[0],$sp[1]);
+        if($r)$cents=(int)round($m*($r['pct']??0)/100+($r['eur']??0)*100*($month?1:$days/30));
+        $o[(int)$id]=['pay'=>$c['pay'],'cents'=>$cents,'m'=>(int)$m,'cid'=>$c['cid'],'demo'=>!empty($c['demo'])]+($part?['span'=>$sp]:[]);
     }
     uasort($o,static fn($a,$b)=>($b['cents']??-1)<=>($a['cents']??-1));
     return $o;
@@ -122,18 +134,18 @@ function pp19320_groups(array $z,int $pizzas): array {
 /* ---------- 6 Käive kuude kaupa ---------- */
 /** Up to $n months (oldest first) from the first month with orders: ['months'=>[Y-m…],'tot'=>[Y-m=>cents],'per'=>[id=>[Y-m=>cents]]]. */
 function pp19320_months(array $pts,DateTimeImmutable $now,int $n=12): array {
-    $cur=$now->modify('first day of this month')->setTime(0,0);$first=null;$per=[];$tot=[];
+    $cur=$now->modify('first day of this month')->setTime(0,0);$first=null;$d0='';$per=[];$tot=[];
     $start=$cur->modify('-'.($n-1).' months')->format('Y-m');
     foreach($pts as $id=>$p)foreach((array)($p['days']??[]) as $d=>$x){
         if(!is_string($d)||!is_array($x)||(int)($x['n']??0)<=0)continue;$mk=substr($d,0,7);if($mk<$start)continue;
         $per[$id][$mk]=($per[$id][$mk]??0)+(int)($x['m']??0);$tot[$mk]=($tot[$mk]??0)+(int)($x['m']??0);
-        if($first===null||$mk<$first)$first=$mk;}
+        if($first===null||$mk<$first)$first=$mk;if($d0===''||$d<$d0)$d0=$d;}
     $months=[];if($first!==null){$curK=$cur->format('Y-m');for($m=new DateTimeImmutable($first.'-15');$m->format('Y-m')<=$curK;$m=$m->modify('+1 month'))$months[]=$m->format('Y-m');}
     uasort($per,static fn($a,$b)=>array_sum($b)<=>array_sum($a));
     // v19.36: the current month is compared with the same days of the month before
     $pm=$cur->modify('-1 month');$lim=$pm->format('Y-m-').sprintf('%02d',min((int)$now->format('j'),(int)$pm->format('t')));$same=0;
     foreach($pts as $p)foreach((array)($p['days']??[]) as $d=>$x)if(is_string($d)&&is_array($x)&&str_starts_with($d,$pm->format('Y-m'))&&$d<=$lim)$same+=(int)($x['m']??0);
-    return ['months'=>$months,'tot'=>$tot,'per'=>$per,'same'=>$same,'day'=>(int)$now->format('j'),'cur'=>$cur->format('Y-m')];
+    return ['months'=>$months,'tot'=>$tot,'per'=>$per,'same'=>$same,'day'=>(int)$now->format('j'),'cur'=>$cur->format('Y-m'),'part'=>$d0!==''&&(int)substr($d0,8,2)>3]; // v21.0.52: 'part' = the first month began in the middle, nothing to compare with
 }
 function pp19320_mon(string $mk,bool $year=false): string {return PP19320_MON[(int)substr($mk,5,2)].($year?' '.substr($mk,2,2):'');}
 /** Column chart of the network turnover by month (SVG in real pixels, narrow columns; scrolls sideways on a phone). v19.36 */
@@ -141,12 +153,12 @@ function pp19320_months_svg(array $M): string {
     $ms=$M['months'];$n=count($ms);if(!$n)return '';$mx=max(1,max(array_map(static fn($k)=>(int)($M['tot'][$k]??0),$ms)));
     $col=56;$bw=36;$W=$n*$col;$H=214;$top=26;$bot=62;
     $o='<svg class="mon320" width="'.$W.'" height="'.$H.'" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive kuude kaupa">';
-    foreach($ms as $i=>$k){$v=(int)($M['tot'][$k]??0);$h=($H-$top-$bot)*$v/$mx;$cx=$i*$col+$col/2;$y=$H-$bot-$h;$now=$k===($M['cur']??'');
+    foreach($ms as $i=>$k){$v=(int)($M['tot'][$k]??0);$half=$i===1&&($M['part']??false);$h=($H-$top-$bot)*$v/$mx;$cx=$i*$col+$col/2;$y=$H-$bot-$h;$now=$k===($M['cur']??'');
         $prev=$i>0?(int)($M['tot'][$ms[$i-1]]??0):0;if($now&&$i>0)$prev=(int)($M['same']??$prev);
         $o.='<rect class="'.($now?'now':'b').'" x="'.round($cx-$bw/2,1).'" y="'.round($y,1).'" width="'.$bw.'" height="'.round(max(2,$h),1).'" rx="5"><title>'.pp19320_e(pp19320_mon($k,true).': '.pp1881_eur0($v)).'</title></rect>';
         if($v>0)$o.='<text class="v" x="'.$cx.'" y="'.round(max(14,$y-7),1).'" text-anchor="middle">'.pp19320_e(pp19320_k($v)).'</text>';
         $o.='<text class="m" x="'.$cx.'" y="'.($H-$bot+20).'" text-anchor="middle">'.pp19320_e(pp19320_mon($k)).'</text>';
-        if($i>0&&$prev>0){$d=(int)round(($v-$prev)*100/$prev);$o.='<text class="d '.($d>0?'up':($d<0?'dn':'eq')).'" x="'.$cx.'" y="'.($H-$bot+38).'" text-anchor="middle">'.($d>0?'▲ ':($d<0?'▼ ':'')).abs($d).'%</text>';}
+        if($i>0&&$prev>0&&!$half){$d=(int)round(($v-$prev)*100/$prev);$o.='<text class="d '.($d>0?'up':($d<0?'dn':'eq')).'" x="'.$cx.'" y="'.($H-$bot+38).'" text-anchor="middle">'.($d>0?'▲ ':($d<0?'▼ ':'')).abs($d).'%</text>';}
         if($now)$o.='<text class="k" x="'.$cx.'" y="'.($H-$bot+55).'" text-anchor="middle">kuni '.(int)($M['day']??1).'.'.(int)substr($k,5,2).'</text>';}
     return $o.'</svg>';
 }
@@ -159,13 +171,13 @@ function pp19320_aruanne_html(array $c): string {
     $e='pp19320_e';$o='';$nameOf=$c['nameOf'];
     if($c['boss']){
         $tu=[];foreach($c['perPt'] as $id=>[$x])$tu[(int)$id]=(int)$x['m'];
-        $fees=pp19320_fees($tu,$c['from'],$c['to'],in_array($c['pk'],['kuu','eelmine'],true));
+        $fees=pp19320_fees($tu,$c['from'],$c['to'],in_array($c['pk'],['kuu','eelmine'],true),static fn(int $i,string $a,string $b):int=>(int)pp1861_sum((array)($c['pts'][$i]['days']??[]),$a,$b)['m']);
         $notes=function_exists('pp19430_fee_notes')?pp19430_fee_notes($tu,$fees,$c['from'],$c['to'],$nameOf):''; // v19.43 (3)
         if($fees||$notes){$miss=count(array_filter($fees,static fn($f)=>$f['cents']===null));
             $o.='<section class="panel wide fee320" id="tasu320"><header><h2>'.pp1895_ico('table').'Frantsiisitasu</h2><p>'.$e($c['plabel']).'. Lepingu tasu järgi.</p></header>'
               .($fees?pp19320_fees_table($fees,$nameOf):'')
               .($notes!==''?$notes:($miss?'<p class="hint">Summa tuleb, kui lepingu „Tasu” on nt „5% käibest” või „300 € kuus”.</p>':''))
-              .'<p class="more21"><a href="?v=fr&amp;s=lepingud">Lepingud →</a></p></section>';}
+              .'<p class="more21"><a href="?v=fr&amp;s=lepingud">Lepingud<i class="ar52" aria-hidden="true"></i></a></p></section>';}
     }
     $M=pp19320_months($c['pts'],$c['now']);
     if(count($M['months'])>=2){

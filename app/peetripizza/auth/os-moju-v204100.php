@@ -50,12 +50,13 @@ function pp204100_toppings(string $name,string $brand): string {
 function pp204100_campaign(string $title,string $text,string $price,string $from,string $to,array $ids,string $name): string {
     $pic='';foreach(PP1883_PIZZAS as $k=>$n)if(pp203000_key($n)===pp203000_key($name))$pic=$k;
     parse_str(pp19950_post(['what'=>'save','k'=>'','t'=>$title,'d'=>$text,'p'=>$price,'was'=>'','from'=>$from,'to'=>$to,'grp'=>'valitud','ids'=>$ids,'pic'=>$pic,'cost'=>'','tn'=>$name,'kitchen'=>'1'],$ids),$q);
-    return ($q['ok95']??'')==='sent'||($q['ok95']??'')==='saved'?(string)($q['k']??''):'';
+    return in_array($q['ok95']??'',['sent','saved','nosend'],true)?(string)($q['k']??''):'';
 }
 
 /** Owner's buttons (action m41). $c as for the page. Returns the query to show next. */
 function pp204100_post(array $p,array $c): string {
     $w=(string)($p['what']??'');$n=pp204100_now($c);$today=$n->format('Y-m-d');$B=pp19950_brands($c['ids']);$b=(string)($p['b']??'');$s=static fn(string $k):string=>is_string($p[$k]??null)?$p[$k]:'';
+    if($w==='kuu'&&empty($c['lk52']))return (string)(pp1881m_locked('os-kuupitsa-v215200.json',static fn():string=>pp204100_post($p,['lk52'=>1]+$c))?:'v=kampaaniad&osa=kuupitsa&ok41=viga'); // v21.0.52: two taps are one campaign
     if($w==='kuu'){
         [$m,$a,$z]=pp204100_month($n);$q='v=kampaaniad&osa=kuupitsa&ok41=';if(!isset($B[$b]))return $q.'viga';
         foreach((array)(pp1881m_read(PP204100_FILE)['m']??[]) as $k=>$r)if(($r['m']??'')===$m&&($r['b']??'')===$b&&isset(pp19950_all()[$k]))return $q.'olemas';
@@ -108,7 +109,9 @@ function pp204100_kuupitsa(array $c): string {
         $o.='<section class="panel wide k95 kp41"><header><h2>Kuu pitsa'.(count($B)>1?': '.pp204100_brand_name($b):'').'</h2></header>';
         if(!$plan&&$c['boss']){$A=pp204100_advice($c,$b,$ids);$mn=pp204100_month_name($m);
             $o.='<h3>Soovitus: '.$mn.' pitsa</h3>';
-            if(!$A)$o.='<p class="empty">Soovituseks on müüki veel vähe. Vaja on 28 päeva tellimusi.</p>';
+            if(!$A){$Z52=pp204100_sold($c,$ids,$n->modify('-28 days')->format('Y-m-d'),$today);$en52=array_filter(array_slice($Z52,3,null,true),static fn($q)=>$q>=8);
+                $np52=array_filter(array_keys($en52),static fn($x)=>pp203000_prices((string)$x,[$b])!==[]&&(pp203000_prices((string)$x,[$b])[$b]??null)!==null); // v21.0.52: the true reason
+                $o.='<p class="empty">'.($en52&&!$np52?'Kodulehe hindu pole veel loetud. Ava enne <a href="?v=hinnad">Hinnad</a>.':($en52?'Müüdud pitsadel pole fotot või on need juba olnud kuu pitsad.':'Soovituseks on müüki veel vähe. Vaja on 28 päeva tellimusi.')).'</p>';}
             else{$o.='<ul class="so41">';
                 foreach($A as $i=>[$name,$pl,$q,$was,$ct,$ph])$o.='<li'.($i?'':' class="on41"').'><img src="'.$e($ph).'" alt="" width="120" height="120" loading="lazy"><div><b>'.$e($name).'</b><p>'.$pl.'. koht, 28 päevaga '.$q.' tk'.($was>=8?' '.pp1861_delta($q,$was):'').'</p><small>alates '.$e(pp1861_eur($ct)).'</small></div>'
                     .pp204100_form($c,['what'=>'kuu','b'=>$b,'n'=>$name],'Vali '.$mn.' pitsaks',!$i).'</li>';
@@ -150,7 +153,7 @@ function pp204100_uuspitsa(array $c,string $sel): string {
         foreach($S as [$ok,$t,$act])$o.='<li'.($ok?' class="ok41"':'').'><i aria-hidden="true"></i><b>'.$t.'<span class="sr41">'.($ok?' tehtud':' tegemata').'</span></b>'.($ok?'':$act).'</li>';
         $o.='</ol>';if(!empty($r['k'])&&isset($K[$r['k']]))$o.=pp204100_links((string)$r['k'],(string)$r['b']);
         if($J){[$W,$q,$pl,$N,$sh,$days,$ad]=$J;$mx=max(1,...array_map('intval',$W));
-            $o.='<h3>Müük, 4 nädalat</h3><ul class="nd41">';foreach($W as $i=>$x)$o.='<li><span>'.($i+1).'. nädal</span>'.pp1861_hbar((int)$x*100/$mx).'<b>'.($x===null?'–':$x.' tk').'</b></li>';
+            $o.='<h3>Müük, 4 nädalat</h3><ul class="nd41">';foreach($W as $i=>$x)$o.='<li><span>'.($i+1).'. nädal'.($x!==null&&$days<7*$i+7?' <small>pooleli</small>':'').'</span>'.pp1861_hbar((int)$x*100/$mx).'<b>'.($x===null?'–':$x.' tk').'</b></li>';
             $o.='</ul><p>'.($q?'Kokku <b>'.$q.' tk</b>, '.$pl.'. koht '.$N.' pitsa hulgas, '.number_format($sh,1,',','').'% kõigist pitsadest.':'Selle nimega pitsat pole veel müüdud.').'</p>';
             if($ad!=='')$o.='<p class="ad41 '.$ad.'41"><b>'.['jata'=>'Soovitus: jäta menüüsse.','lopeta'=>'Soovitus: lõpeta.','vaata'=>'Soovitus: vaata veel 4 nädalat.','nimi'=>'Kontrolli nime.'][$ad].'</b> '
                 .['jata'=>'Müüb paremini kui pooled pitsad.','lopeta'=>'On viimase veerandi hulgas.','vaata'=>'Pole ei tugev ega nõrk.','nimi'=>'Kodulehel võib pitsal olla teine nimi.'][$ad].'</p>';
@@ -191,7 +194,7 @@ function pp204100_results(array $c): string {
         foreach($T as [$id,$p,$l,$v,$m,$b])$o.='<tr><th>'.($c['brandChip'])($id).'<a href="?v=koht&amp;id='.$id.'">'.$e(($c['nameOf'])($id)).'</a></th><td>'.($p?:'–').'</td><td>'.($l?:'–').'</td><td>'.($v?:'–').'</td><td>'.($b>0?(pp1861_delta($m,$b)?:'sama'):'–').'</td></tr>';
         $o.='</tbody></table></div>'.(!empty($Q['p'][0])?'<p class="hint95">Ühist plakatit avati '.$Q['p'][0].' korda, pitseeriat sealt ei näe. Et näha, vali plakatil pitseeria.</p>':'');}
     elseif(!array_sum($kind))$o.='<p class="empty">QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p>';
-    return $o.'<p class="hint95">Loeme avamisi, mitte tellimusi. Käive on võrreldud sama pika ajaga enne, ka ilm ja pühad mõjutavad. Flaieri ja menüülehe kood viib otse kodulehele, seda me ei loe.</p></section>';
+    return $o.'<p class="hint95">Viimased 30 päeva. Loeme avamisi, mitte tellimusi. Käive on võrreldud sama pika ajaga enne, ka ilm ja pühad mõjutavad. Flaieri ja menüülehe kood viib otse kodulehele, seda me ei loe.</p></section>';
 }
 
 /* ---------------- pages ---------------- */

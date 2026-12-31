@@ -19,7 +19,7 @@ function pp201500_contracts(array $list,array $c): string {
     foreach($list as $r){$d=pp19280_days($r['end'],$c['today']);if($d!==null&&$d<0){$over++;continue;}$has[(int)$r['pid']]=1;if($d!==null&&$d<=PP19280_SOON)$soon++;}
     $no=array_values(array_filter(array_map('intval',$c['ids']),static fn($id)=>!isset($has[$id])));
     $o='<div class="ct15"><p><b>'.count($has).' / '.count($c['ids']).'</b> pitseerial on kehtiv leping'.($soon?' · <b class="w15">'.$soon.' lõpeb '.PP19280_SOON.' päeva jooksul</b>':'').($over?' · <b class="w15">'.$over.' on lõppenud</b>':'').'</p>';
-    if($no){$o.='<p class="no15"><span>Lisa leping:</span>';foreach($no as $id)$o.='<a href="?v=fr&amp;s=lepingud&amp;id=uus&amp;pid='.$id.'">'.$e(($c['nameOf'])($id)).'</a>';$o.='</p>';}
+    if($no){$f53=count($no)>5;$o.=($f53?'<details class="fo78 lp53"><summary><span>Lisa leping <small>'.count($no).' pitseerial veel pole</small></span></summary>':'').'<p class="no15">'.($f53?'':'<span>Lisa leping:</span>');foreach($no as $id)$o.='<a href="?v=fr&amp;s=lepingud&amp;id=uus&amp;pid='.$id.'">'.$e(($c['nameOf'])($id)).'</a>';$o.='</p>'.($f53?'</details>':'');}
     return $o.'</div>';
 }
 /** (4) A new contract opens with the pizzeria chosen, only one of $ids. */

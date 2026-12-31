@@ -53,7 +53,7 @@ function pp19951_post(array $p): string {
     if(!$r)return 'v=uus';
     if($w==='del'){if(empty($p['sure']))return 'v=uus&a='.$id;
         return 'v=uus&ok95='.(pp19950_update($f,static function(array $j)use($id):array{unset($j['a'][$id]);return $j;})?'del':'fail');}
-    if($w==='tick'){$s=(string)($p['s']??'');if(!isset(PP19951_HAND[$s]))return 'v=uus&a='.$id;if(isset($r['m'][$s]))unset($r['m'][$s]);else $r['m'][$s]=time();$put($id,$r);return 'v=uus&a='.$id.'#s95-'.$s;}
+    if($w==='tick'){$s=(string)($p['s']??'');if(!isset(PP19951_HAND[$s]))return 'v=uus&a='.$id;if(isset($r['m'][$s]))unset($r['m'][$s]);else $r['m'][$s]=time();$on52=$r['m'][$s]??0;pp19950_update($f,static function(array $j)use($id,$s,$on52):?array{if(!isset($j['a'][$id]))return null;$j['a'][$id]['m']=(array)($j['a'][$id]['m']??[]);if($on52)$j['a'][$id]['m'][$s]=$on52;else unset($j['a'][$id]['m'][$s]);return $j;});/* v21.0.52: only this tick, the other person's stay */return 'v=uus&a='.$id.'#s95-'.$s;}
     if($w==='link'){$pid=(int)($p['pid']??0);if(!isset(pp19951_site()[$pid]))return 'v=uus&a='.$id.'&ok95=bad';if(!$pidOk($pid))return 'v=uus&a='.$id.'&ok95=dup';
         $r['pid']=$pid;return 'v=uus&a='.$id.'&ok95='.($put($id,$r)&&pp19951_connect($pid,$r['b'])?'added':'fail');}
     if($w==='edit'){$n=pp19950_text($p['n']??'',60);$open=(string)($p['open']??'');if($n==='')return 'v=uus&a='.$id.'&ok95=bad';
@@ -92,7 +92,7 @@ function pp19951_page(array $c): string {
     $hid=static fn(string $w,string $a=''):string=>'<input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="a95"><input type="hidden" name="what" value="'.$w.'">'.($a!==''?'<input type="hidden" name="a" value="'.$a.'">':'');
     $chip=static fn(string $b):string=>'<img class="bl95" src="../assets/brand-'.$b.'-v1895.png" alt="'.($b==='pappa'?'Pappa':'Peetri').' Pizza" width="20" height="20">';
     $when=static function(string $d)use($today):string{if($d==='')return 'kuupäev lahtine';$n=(int)(new DateTimeImmutable($today))->diff(new DateTimeImmutable($d))->format('%r%a');
-        return 'avamine '.pp19950_range($d,$d).($n>1?' · '.$n.' päeva jäänud':($n===1?' · homme':($n===0?' · täna':'')));};
+        return 'avamine '.pp19950_range($d,$d).($n>1?' · '.$n.' päeva jäänud':($n===1?' · homme':($n===0?' · täna':' · kuupäev on möödas')));};
     $pick=static function(?string $b)use($site,$c,$all,$e):string{$used=[];foreach($all as $x)$used[$x['pid']]=true;$L=[];
         foreach($site as $pid=>$s)if(!isset($used[$pid])&&($b===null?!isset($c['conf'][$pid]):pp19900_site_brand($pid)===$b||$b==='pappa'))$L[$pid]=$s;
         uasort($L,static fn($x,$y)=>strcasecmp($x['n'],$y['n']));$h='';foreach($L as $pid=>$s)$h.='<option value="'.$pid.'">'.$e($s['n'].($s['r']!==''?' · '.$s['r']:'')).(pp19900_site_brand($pid)==='pappa'?' (Pappa)':'').'</option>';return $h;};

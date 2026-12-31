@@ -67,7 +67,7 @@
  }
 
  /* ---------- 6. dry run to peetripizza.ee (nothing is sent) ---------- */
- const tail=new Map();
+ const tail=new Map();let siteOn=false; // 21.0.53: this pizzeria sends to the site (the server said so)
  function dryRun(id,action,wait){
   const raw=rawOrder(id),d=details(id);
   const number=String((d&&d.number)||(raw&&raw.number)||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
@@ -81,14 +81,15 @@
     headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)})
      // v18.53: when "Tellimused kodulehele" is ON, tell the kitchen if the site did NOT get it (never when OFF).
      .then(r=>r.json()).then(j=>{
-      if(!j||!j.site_sending||j.ok)return;
+      siteOn=!!(j&&j.site_sending);
+      if(!siteOn||j.ok)return;
       const n=number?' #'+number:'';
       if(j.error==='delivery_manual')say('Kulleriga tellimus'+n+': vali kuller Peetri paneelis (Võta vastu).');
       else if(j.error==='wolt_over_60')say('Wolt Drive: aeg üle 60 min'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='wolt_unavailable')say('Wolt ei andnud kullerit'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='status_conflict')return;
       else say('Peetri kodulehele ei läinud'+n+'. Tee see Peetri paneelis.');
-     }).catch(()=>{});}catch(_){}
+     }).catch(()=>{if(siteOn)say('Kodulehelt ei tulnud vastust'+(number?' #'+number:'')+'. Kontrolli Peetri paneelis.');});}catch(_){} // 21.0.53: it was silent
   });
   const step=Promise.race([go,new Promise(r=>setTimeout(r,25000))]); // a hanging answer does not hold the next press forever
   tail.set(id,step);step.then(()=>{if(tail.get(id)===step)tail.delete(id);});

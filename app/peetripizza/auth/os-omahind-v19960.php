@@ -69,7 +69,7 @@ function pp19962_campaign_html(array $r,?array $x): string {
     $o.='</dl>';$L=[];
     if($m<=0)$L[]='Selle hinnaga saab iga pitsa müük kahjumi.';
     else{
-        if($mw!==null&&$mw>$m)$L[]='Et teenida sama palju kui tavahinnaga, tuleb müüa '.number_format($mw/$m,1,',','').' korda rohkem.';
+        if($mw!==null&&$mw>$m)$L[]='Et teenida sama palju kui tavahinnaga, tuleb müüa '.($mw/$m<1.95?'umbes '.max(1,(int)round(($mw/$m-1)*100)).'% rohkem.':number_format($mw/$m,1,',','').' korda nii palju.'); // v21.0.53: «1,0 korda rohkem» said nothing
         if($r['cost']>0)$L[]='Reklaam tasub ära, kui müüd '.(int)ceil($r['cost']/$m).' lisapitsat.';}
     if($L)$o.='<p class="say96">'.implode(' ',$L).'</p>';
     return $o.'<p class="hint95">Ilma käibemaksuta ('.rtrim(rtrim(number_format($conf['vat'],1,',',''),'0'),',').'%). Tööjõudu, renti, muid tooteid ega Wolti tasu see ei arvesta.'.($tot!==null?' Kokku: lisakäive miinus lisapitsade omahind miinus reklaam.':'').'</p>';

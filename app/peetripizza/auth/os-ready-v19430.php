@@ -34,7 +34,7 @@ function pp19430_fee_notes(array $turnover,array $fees,string $from,string $to,c
     }
     foreach($fees as $id=>$f)if(($f['cents']??null)===null)$bad[]=$nameOf((int)$id).(trim((string)($f['pay']??''))!==''?' („'.$f['pay'].'”)':' (tasu puudub)');
     $o='';
-    if($none)$o.='<p class="fee430">Lepinguta: '.$e(implode(', ',$none)).'. Nende tasu siin pole. <a href="?v=fr&amp;s=lepingud&amp;id=uus">Lisa leping →</a></p>';
+    if($none)$o.='<p class="fee430">Lepinguta: '.$e(implode(', ',$none)).'. Nende tasu siin pole. <a href="?v=fr&amp;s=lepingud&amp;id=uus">Lisa leping<i class="ar52" aria-hidden="true"></i></a></p>';
     if($two)$o.='<p class="fee430">Mitu lepingut korraga: '.$e(implode(', ',$two)).'. Arvestan seda, mis kehtib kauem.</p>';
     if($bad)$o.='<p class="fee430">Tasu ei saa arvutada: '.$e(implode(', ',$bad)).'. Kirjuta lepingusse nt „5% käibest” või „300 € kuus”.</p>';
     return $o;

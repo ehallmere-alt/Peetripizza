@@ -85,6 +85,7 @@ function pp19280_all(string $sec): array {
 }
 function pp19280_write(callable $fn): bool {
     $f=pp19280_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
+    require_once __DIR__.'/kirjuta-v214200.php';if(!pp214700_aside($f))return false; // v21.0.53: a damaged file is put aside, not written over
     $h=@fopen($f,'c+');if(!$h)return false;$ok=false;
     if(flock($h,LOCK_EX)){
         $raw=(string)stream_get_contents($h);$j=json_decode($raw,true);$j=is_array($j)?$j:[];
@@ -120,8 +121,8 @@ function pp19280_save(string $sec,string $id,array $p,array $files,array $pids):
         switch($t){
             case 'text':$v=pp19280_clean($v,$max);break;
             case 'area':$v=pp19280_clean($v,$max,true);break;
-            case 'url':$v=pp19280_clean($v,$max);if($v!==''&&!preg_match('~^https?://[^\s<>"]+$~i',$v))$v=preg_match('~^[a-z0-9.-]+\.[a-z]{2,}(/\S*)?$~i',$v)?'https://'.$v:'';break;
-            case 'email':$v=pp19280_clean($v,$max);if($v!==''&&!filter_var($v,FILTER_VALIDATE_EMAIL))$v='';break;
+            case 'url':$v=pp19280_clean($v,$max);if($v!==''&&!preg_match('~^https?://[^\s<>"]+$~i',$v)){if(preg_match('~^[a-z0-9.-]+\.[a-z]{2,}(/\S*)?$~i',$v))$v='https://'.$v;else{$v=(string)($old[$k]??'');$err=$err?:'frval';}}break; // v21.0.53: said, and the old one stays
+            case 'email':$v=pp19280_clean($v,$max);if($v!==''&&!filter_var($v,FILTER_VALIDATE_EMAIL)){$v=(string)($old[$k]??'');$err=$err?:'frval';}break;
             case 'date':$v=trim($v);if(!pp19280_date_ok($v))$v='';break;
             case 'pizzeria':$v=(int)$v;if(!in_array($v,array_map('intval',$pids),true))$v=0;break;
             case 'partner':$v=trim($v);if(!isset($partners[$v]))$v='';break;
@@ -138,6 +139,7 @@ function pp19280_save(string $sec,string $id,array $p,array $files,array $pids):
         if($req&&($v===''||$v===0)){if($new)return ['','frreq'];$v=$old[$k]??$v;$err=$err?:'frreq';}
         $r[$k]=$v;
     }
+    if($sec==='lepingud'&&$r['start']!==''&&$r['end']!==''&&$r['end']<$r['start']){if($new)return ['','frorder'];$r['start']=$old['start'];$r['end']=$old['end'];$err='frorder';} // v21.0.53
     foreach($fileOps as [$op,$t])if($op==='del'&&($r[$t==='pdf'?'file':'photo']??'')==='')@unlink(pp19280_path($sec,$id,$t));
     $ok=pp19280_write(static function(array $j)use($sec,$id,$r){$j[$sec]=is_array($j[$sec]??null)?$j[$sec]:[];$j[$sec][$id]=$r;return $j;});
     return $ok?[$id,$err]:['','frbad'];
@@ -171,8 +173,8 @@ function pp19280_store(string $sec,string $id,string $kind,array $file): string 
 
 function pp19280_delete(string $sec,string $id): bool {
     if(!isset(PP19280_SECTIONS[$sec])||!pp19280_id_ok($id)||!isset(pp19280_all($sec)[$id]))return false;
-    @unlink(pp19280_path($sec,$id,'pdf'));@unlink(pp19280_path($sec,$id,'photo'));
     $ok=pp19280_write(static function(array $j)use($sec,$id){unset($j[$sec][$id]);return $j;});
+    if($ok){@unlink(pp19280_path($sec,$id,'pdf'));@unlink(pp19280_path($sec,$id,'photo'));} // v21.0.53: the files go after the record
     if($ok&&$sec==='koolitus')pp19280_done_write(static function(array $d)use($id){unset($d[$id]);return $d;});
     if($ok&&$sec==='partnerid'){ // offers of a removed partner stay, without the partner
         pp19280_write(static function(array $j)use($id){foreach((array)($j['pakkumised']??[]) as $k=>$r)if(is_array($r)&&($r['partner']??'')===$id)$j['pakkumised'][$k]['partner']='';return $j;});}
@@ -207,6 +209,7 @@ function pp19280_done(): array {
 }
 function pp19280_done_write(callable $fn): bool {
     $f=pp19280_done_file();$d=dirname($f);if(!is_dir($d)&&!@mkdir($d,0700,true))return false;
+    require_once __DIR__.'/kirjuta-v214200.php';if(!pp214700_aside($f))return false; // v21.0.53
     $h=@fopen($f,'c+');if(!$h)return false;$ok=false;
     if(flock($h,LOCK_EX)){$raw=(string)stream_get_contents($h);$j=json_decode($raw,true);$j=is_array($j)?$j:[];$j=$fn($j);
         $ok=pp_rewrite($h,json_encode($j,JSON_UNESCAPED_UNICODE),$raw);flock($h,LOCK_UN);}
@@ -222,11 +225,13 @@ function pp19280_done_add(string $lid,int $pid,string $name,array $pids): bool {
         if(count($rows)>=500)return $j;
         $rows[]=['p'=>$pid,'n'=>$name,'at'=>time()];$j[$lid]=$rows;return $j;});
 }
-function pp19280_done_del(string $lid,int $idx,array $pids): bool {
-    if(!pp19280_id_ok($lid))return false;
-    return pp19280_done_write(static function(array $j)use($lid,$idx,$pids){
-        $r=$j[$lid][$idx]??null;if(!is_array($r)||!in_array((int)($r['p']??0),array_map('intval',$pids),true))return $j;
-        array_splice($j[$lid],$idx,1);return $j;});
+/** v21.0.53: the row is found by pizzeria, name and time. The place in the list moves when somebody else adds or removes one, and another person was deleted. */
+function pp19280_done_del(string $lid,int $pid,string $name,int $at,array $pids): bool {
+    if(!pp19280_id_ok($lid)||!in_array($pid,array_map('intval',$pids),true))return false;$hit=false;
+    $ok=pp19280_done_write(static function(array $j)use($lid,$pid,$name,$at,&$hit){
+        foreach((array)($j[$lid]??[]) as $i=>$r)if(is_array($r)&&(int)($r['p']??0)===$pid&&(string)($r['n']??'')===$name&&(int)($r['at']??0)===$at){array_splice($j[$lid],(int)$i,1);$hit=true;break;}
+        return $j;});
+    return $ok&&$hit;
 }
 
 /* ---------- confirmations (v19.25 file) ---------- */
@@ -256,6 +261,8 @@ function pp19280_tasks(array $c): array {
     return $t;
 }
 
+/** v21.0.53: «1 leping», «2 lepingut». */
+function pp215300_n(int $n,string $one,string $many): string {return $n.' '.($n===1?$one:$many);}
 function pp19280_hub(array $c): string {
     $e='pp19280_e';$boss=$c['boss'];$ids=$c['ids'];$n=count($ids);$today=$c['today'];
     // v19.59 owner 19.12 «франшизы текст огромный»: logo + one line, no eyebrow, no two paragraphs, no three pills
@@ -269,21 +276,21 @@ function pp19280_hub(array $c): string {
     }
     $rcN=count($c['rc']);$kl=pp19280_all('koolitus');$lp=pp19280_visible('lepingud',pp19280_all('lepingud'),$boss,$ids,$today);
     $pa=pp19280_all('partnerid');$of=pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$ids,$today);
-    $soon=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
+    $soon=0;$over53=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<0)$over53++;elseif($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
     [$tk43,$tl43]=$boss?ppfr_path_count($c['pts']??[]):[0,0]; // v20.47 (146)(150): who comes next, where we are
     $tiles=[
      ...($boss?[['votjad','?v=votjad','Partnerid',($n59=count(ppfk_all()))?$n59.' lisatud':'Pitseeriad, leping ja arved koos',false]]:[]), // v20.59 (253)
      ...($boss?[['teekond','?v=teekond','Partneri teekond',$tk43?$tk43.' teel'.($tl43?' · '.$tl43.' möödas':''):'Lisa esimene avaldus',$tl43>0],['kaart','?v=kaart','Kaart','Kus oleme ja kus mitte',false]]:[]),
      ['brand','?v=brand','Bränd',$boss?pp19280_confirmed('brand',$ids).' / '.$n.' kinnitanud':(pp19280_mine_ok('brand',$c['mgr'])?'Kinnitatud':'Kinnita'),false],
-     ['retseptid','?v=retseptid','Retseptid',$rcN.' retsepti'.($rcN&&$boss?' · '.pp19280_confirmed('retseptid',$ids).' / '.$n.' kinnitanud':''),false],
-     ['koolitus','?v=fr&s=koolitus','Koolitus',count($kl).' õppetundi',false],
+     ['retseptid','?v=retseptid','Retseptid',pp215300_n($rcN,'retsept','retsepti').($rcN&&$boss?' · '.pp19280_confirmed('retseptid',$ids).' / '.$n.' kinnitanud':''),false],
+     ['koolitus','?v=fr&s=koolitus','Koolitus',pp215300_n(count($kl),'õppetund','õppetundi'),false],
      ['eksam','?v=eksam','Eksam',($x43=ppfr_exam_get())['ok']?(($n43=count(array_filter($x43['r'],static fn($r)=>$r['ok']&&in_array($r['p'],$ids,true))))?$n43.' tehtud':'Keegi pole veel teinud'):($boss?'Kinnita küsimused':'Pole veel avatud'),$boss&&!$x43['ok']], // v20.47 (147)
      ['raamat','?v=raamat','Standardite raamat','Kõik ühes PDF-is',false], // v20.47 (148)
-     ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?count($lp).' lepingut'.($soon?' · '.$soon.' lõpeb varsti':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?count($lp).' lepingut':'Lepingut pole')),$soon>0],
+     ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?pp215300_n(count($lp),'leping','lepingut').($soon?' · '.$soon.' lõpeb varsti':'').($over53?' · '.$over53.' on lõppenud':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?pp215300_n(count($lp),'leping','lepingut'):'Lepingut pole')),$soon+$over53>0],
      ...($boss&&defined('PP19965_FILE')?[['arved','?v=arved','Arved','Frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ...($boss?[['yleandmine','?v=yleandmine','Üleandmine',($n54=ppyl_count())?$n54.' pooleli':'Kui omanik vahetub',false]]:[]), // v20.54 (221)
      ['partnerid','?v=fr&s=partnerid','Tarnijad',count($pa).(count($pa)===1?' tarnija':' tarnijat'),false],
-     ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',count($of).' kehtivat',false],
+     ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',pp215300_n(count($of),'kehtiv','kehtivat'),false],
     ];
     $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>').pp211500_later(); // v20.60, v21.0.15
     if($boss&&function_exists('pp19430_ready'))$o.=pp19430_ready($c); // v19.43 (5): «Valmis 6.01?»
@@ -313,11 +320,11 @@ function pp19280_list(string $sec,array $c): string {
         $title=$sec==='lepingud'?($c['nameOf'])($r['pid']):$r['title'];$sub='';$cls='';
         if($sec==='koolitus'){$k=0;foreach($done[$id]??[] as $x)if(in_array($x['p'],array_map('intval',$c['ids']),true))$k++;$sub=$k?$k.' läbinud':'Keegi pole veel läbinud';if(!$k)$cls='warn';if($none){$sub='';$cls='';}}
         if($sec==='lepingud'){$d=pp19280_days($r['end'],$today);
-            $sub=$r['end']===''?'Kuupäev puudub':($d<0?'Lõppenud '.pp19280_date($r['end']):'Kehtib kuni '.pp19280_date($r['end']).($d<=PP19280_SOON?' · '.$d.' päeva':''));
+            $sub=$r['end']===''?'Kuupäev puudub':($d<0?'Lõppenud '.pp19280_date($r['end']):'Kehtib kuni '.pp19280_date($r['end']).($d<=PP19280_SOON?' · '.($d===0?'lõpeb täna':'veel '.pp215300_n($d,'päev','päeva')):''));
             if($r['pay']!=='')$sub.=' · '.$r['pay']; // v20.15 (4)
             if($d!==null&&$d<=PP19280_SOON)$cls=$d<0?'bad':'warn';}
         if($sec==='partnerid')$sub=$r['what'];
-        if($sec==='pakkumised'){$pn=$partners[$r['partner']]['title']??'';$d=pp19280_days($r['until'],$today);$desc=trim((string)($r['text']??''));$desc=preg_replace('/\\s+/u',' ',$desc)??$desc;$desc=mb_substr($desc,0,105,'UTF-8');
+        if($sec==='pakkumised'){$pn=$partners[$r['partner']]['title']??'';$d=pp19280_days($r['until'],$today);$desc=trim((string)($r['text']??''));$desc=preg_replace('/\\s+/u',' ',$desc)??$desc;if(mb_strlen($desc,'UTF-8')>105)$desc=(preg_replace('/[\s,.;:(–-]+\S*$/u','',mb_substr($desc,0,105,'UTF-8'))??'').'…'; // v21.0.53: cut at a word, and seen
             $sub=trim(($pn!==''?$pn.' · ':'').($d!==null&&$d<0?'Aegunud '.pp19280_date($r['until']):'Kehtib kuni '.pp19280_date($r['until'])).($desc!==''?' · '.$desc:''));if($d!==null&&$d<0)$cls='old';}
         if($sec==='partnerid'){$mark=mb_strtoupper(mb_substr($title,0,2,'UTF-8'),'UTF-8');$chip=($r['photo']??'')!==''?'<img class="fr280-brand-img" src="?v=fr-file&amp;s=partnerid&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':(function_exists('pp201000_logo')&&str_contains($l10=pp201000_logo((string)$id,['title'=>$title]),'full10')?$l10:'<i class="fr280-brand-mark" aria-hidden="true">'.$e($mark).'</i>');} // v20.10: real logo
         elseif($sec==='pakkumised'){$chip=($r['photo']??'')!==''?'<img class="fr280-offer-img" src="?v=fr-file&amp;s=pakkumised&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';}
@@ -341,7 +348,7 @@ function pp19280_card(string $sec,string $id,array $r,array $c): string {
     foreach($S['fields'] as [$k,$t,$label]){
         if(in_array($k,['title','pid','photo'],true)||in_array($t,['area','pdf'],true))continue;$v=$r[$k]??'';if($v===''||$v===0)continue;
         if($t==='date'){$d=pp19280_days($v,$today);$vv=$e(pp19280_date($v));
-            if(in_array($k,['end','until'],true)&&$d!==null)$vv.=' <small class="'.($d<0?'bad':($d<=PP19280_SOON?'warn':'')).'">'.($d<0?'lõppenud':($d===0?'täna':$d.' päeva')).'</small>';}
+            if(in_array($k,['end','until'],true)&&$d!==null)$vv.=' <small class="'.($d<0?'bad':($d<=PP19280_SOON?'warn':'')).'">'.($d<0?'lõppenud':($d===0?'täna':'veel '.pp215300_n($d,'päev','päeva'))).'</small>';}
         elseif($t==='url')$vv='<a href="'.$e($v).'" target="_blank" rel="noopener noreferrer">'.$e($k==='video'?'Vaata videot':preg_replace('~^https?://~','',$v)).' ↗</a>';
         elseif($t==='email')$vv='<a href="mailto:'.$e($v).'">'.$e($v).'</a>';
         elseif($k==='phone')$vv='<a href="tel:'.$e(preg_replace('/[^\d+]/','',$v)).'">'.$e($v).'</a>';
@@ -350,7 +357,7 @@ function pp19280_card(string $sec,string $id,array $r,array $c): string {
         $dl.='<div><dt>'.$e($label).'</dt><dd>'.$vv.'</dd></div>';
     }
     if($dl!=='')$o.='<dl class="fr280-dl">'.$dl.'</dl>';
-    if($sec==='lepingud'&&$boss&&(int)$r['pid']>0)$o.='<p><a class="rc251-btn" href="?v=kuu&amp;id='.(int)$r['pid'].'">Pitseeria kuuaruanne →</a></p>'; // v19.32
+    if($sec==='lepingud'&&$boss&&(int)$r['pid']>0)$o.='<p><a class="rc251-btn" href="?v=kuu&amp;id='.(int)$r['pid'].'">Pitseeria kuuaruanne<i class="ar52" aria-hidden="true"></i></a></p>'; // v19.32
     foreach($S['fields'] as [$k,$t,$label])if($t==='area'&&($r[$k]??'')!=='')$o.='<div class="fr280-text">'.($k!=='text'?'<h3>'.$e($label).'</h3>':'').pp19280_text($r[$k]).'</div>';
     foreach($S['fields'] as [$k,$t,$label])if($t==='pdf'&&($r[$k]??'')!=='')$o.='<p><a class="rc251-btn" href="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=pdf&amp;h='.$e($r[$k]).'" target="_blank" rel="noopener">'.$e($label).' ↗</a></p>';
     if($sec==='partnerid'){$of=pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$c['ids'],$today);$of=array_filter($of,static fn($x)=>$x['partner']===$id);
@@ -370,7 +377,7 @@ function pp19280_done_box(string $lid,array $c): string {
     foreach($ids as $pid){if(empty($by[$pid]))continue;
         $o.='<div class="p"><div class="pn">'.($c['chip'])($pid).'<b>'.$e(($c['nameOf'])($pid)).'</b><span>'.count($by[$pid]).'</span></div><ul>';
         foreach($by[$pid] as $r)$o.='<li><span>'.$e($r['n']).'</span><small>'.$e((new DateTimeImmutable('@'.$r['at']))->setTimezone(new DateTimeZone('Europe/Tallinn'))->format('j.m.Y')).'</small>'
-            .'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kl-del"><input type="hidden" name="l" value="'.$e($lid).'"><input type="hidden" name="i" value="'.(int)$r['i'].'">'
+            .'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kl-del"><input type="hidden" name="l" value="'.$e($lid).'"><input type="hidden" name="p" value="'.$pid.'"><input type="hidden" name="at" value="'.(int)$r['at'].'"><input type="hidden" name="n" value="'.$e($r['n']).'">'
             .'<button type="submit" class="x" aria-label="Eemalda '.$e($r['n']).'">×</button></form></li>';
         $o.='</ul></div>';}
     if($ids){
@@ -385,7 +392,7 @@ function pp19280_done_box(string $lid,array $c): string {
 function pp19280_form(string $sec,string $id,array $r,array $c,string $err): string {
     $e='pp19280_e';$S=PP19280_SECTIONS[$sec];$new=$id==='uus';
     $msg=['frreq'=>'Täida kohustuslikud väljad.','frfile'=>'Fail ei sobi. Foto: JPG, PNG või WebP. Leping: PDF.',
-        'frbig'=>'Fail on liiga suur. Server lubab kuni '.ini_get('upload_max_filesize').'.','frbad'=>'Ei salvestunud. Proovi uuesti.'][$err]??'';
+        'frbig'=>'Fail on liiga suur. Server lubab kuni '.ini_get('upload_max_filesize').'.','frval'=>'Salvestatud, aga e-post või veebiaadress oli vigane ja jäi endiseks.','frorder'=>'Lepingu lõpp ei saa olla enne algust. Kuupäevad jäid endiseks.','frbad'=>'Ei salvestunud. Proovi uuesti.'][$err]??'';
     $o=pp19280_crumb($sec).'<form method="post" enctype="multipart/form-data" class="rc251-form fr280-form"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fr-save"><input type="hidden" name="s" value="'.$sec.'"><input type="hidden" name="id" value="'.($new?'':$e($id)).'">';
     $o.='<h2>'.$e($new?$S['new']:PP19280_SECTIONS[$sec]['t'].': muuda').'</h2>';
     if($msg!=='')$o.='<div class="msg bad" role="alert">'.$e($msg).'</div>';

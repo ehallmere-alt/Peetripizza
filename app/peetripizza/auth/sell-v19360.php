@@ -26,6 +26,7 @@ function pp19360_set(int $id,array $toppings,array $products): bool {
     if($id<1)return false;
     $f=pp19360_file();$dir=dirname($f);
     if(!is_dir($dir)&&!@mkdir($dir,0700,true))return false;
+    require_once __DIR__.'/kirjuta-v214200.php';if(!pp214700_aside($f))return false; // v21.0.53: a damaged file is put aside, not written over
     $h=@fopen($f,'c+');if(!$h)return false;
     $ok=false;
     if(flock($h,LOCK_EX)){
@@ -37,7 +38,7 @@ function pp19360_set(int $id,array $toppings,array $products): bool {
     fclose($h);@chmod($f,0600);return $ok;
 }
 
-const PP19360_DRINK='/pepsi|cola|fanta|sprite|7\s*up|mirinda|vesi|water|mahl|juice|jäätee|ice\s*tea|fuze|lipton|red\s*bull|limonaad|neptunas|kali|õlu|beer|\d+[.,]?\d*\s*l\b|0[.,]\d+\s*l|jook|drink/iu';
+const PP19360_DRINK='/pepsi|cola|fanta|sprite|7\s*up|mirinda|vesi|water|mahl|juice|jäätee|ice\s*tea|fuze|lipton|red\s*bull|limonaad|neptunas|(?<!\p{L})kali(?!\p{L})|õlu|beer|\d+[.,]?\d*\s*l\b|0[.,]\d+\s*l|jook|drink/iu';
 
 /** The catalog in three groups for the editor: [title => [id => name]] (names sorted). */
 function pp19360_catalog(int $id=0): array {
@@ -56,7 +57,7 @@ function pp19360_list_html(array $ids,callable $nameOf,callable $brandChip): str
     $all=pp19360_all();
     $h='<section class="panel wide sell36" id="muuk36"><header><h2>Mida pitseeria müüb</h2><p>Mida pitseeria ei müü, seda köök Tootes ei näe ja klient kodulehel tellida ei saa (kui „Otsas kodulehele” on sees).</p></header><ul class="sl36">';
     foreach($ids as $id){$id=(int)$id;$r=$all[(string)$id]??[];$n=count(pp19360_ids($r['toppings']??null))+count(pp19360_ids($r['products']??null));
-        $h.='<li><a href="?v=muuk&amp;id='.$id.'"><span class="n">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></span><span class="c'.($n?' no':'').'">'.($n?'ei müü '.$n:'müüb kõike').'</span><span class="go">Muuda →</span></a></li>';}
+        $h.='<li><a href="?v=muuk&amp;id='.$id.'"><span class="n">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></span><span class="c'.($n?' no':'').'">'.($n?'ei müü '.$n:'müüb kõike').'</span><span class="go">Muuda<i class="ar52" aria-hidden="true"></i></span></a></li>';}
     return $h.'</ul></section>';
 }
 
