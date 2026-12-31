@@ -249,7 +249,7 @@ function pp19280_mine_ok(string $doc,array $mgr): bool {return (pp19250_rows($do
 function pp19280_tasks(array $c): array {
     $m=$c['mgr'];$t=[];
     if(!pp19280_mine_ok('brand',$m))$t[]=['?v=brand#kinnitus','Kinnita brand book'];
-    if($c['rc']&&!pp19280_mine_ok('retseptid',$m))$t[]=['?v=retseptid#kinnitus','Kinnita retseptid'];
+    if(pp215500_real((array)$c['rc'])&&!pp19280_mine_ok('retseptid',$m))$t[]=['?v=retseptid#kinnitus','Kinnita retseptid'];
     $done=pp19280_done();$open=0;
     foreach(pp19280_all('koolitus') as $lid=>$l){if(!empty($l['demo']))continue; /* v19.43 (4): examples are no task */ $has=false;foreach($done[$lid]??[] as $r)if(in_array($r['p'],array_map('intval',$c['ids']),true)){$has=true;break;}if(!$has)$open++;}
     if($open)$t[]=['?v=fr&s=koolitus',$open.' '.($open===1?'õppetund':'õppetundi').' ilma läbinuteta'];
@@ -262,7 +262,7 @@ function pp19280_tasks(array $c): array {
 }
 
 /** v21.0.53: «1 leping», «2 lepingut». */
-function pp215300_n(int $n,string $one,string $many): string {return $n.' '.($n===1?$one:$many);}
+function pp215300_n(int $n,string $one,string $many): string {return $n===0?'Pole veel lisatud':$n.' '.($n===1?$one:$many);}
 function pp19280_hub(array $c): string {
     $e='pp19280_e';$boss=$c['boss'];$ids=$c['ids'];$n=count($ids);$today=$c['today'];
     // v19.59 owner 19.12 «франшизы текст огромный»: logo + one line, no eyebrow, no two paragraphs, no three pills

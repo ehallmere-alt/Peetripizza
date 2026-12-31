@@ -119,7 +119,7 @@ function pp19800_svg(array $A,array $B,int $endA,string $aLabel,string $bLabel,b
 }
 
 /** Whole panel for ?v=koht: switches, chart, legend, summary row. */
-function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): string {
+function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now,bool $blind=false): string {
     $e='pp1861_e';$o=pp19800_opts($q);$eur=$o['ku']==='e';
     $day=static fn(int $back)=>$now->modify('-'.$back.' days')->format('Y-m-d');
     $wdS=static fn(string $d)=>PP1861_WD[(int)(new DateTimeImmutable($d.' 12:00',new DateTimeZone('Europe/Tallinn')))->format('N')];
@@ -129,15 +129,15 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
         $A=pp19800_avg($days,$main,$eur);$B=pp19800_avg($days,$prev,$eur);$end=23;
         $aL='7 p keskmine';$bL='Eelmised 7 p';$single=null;
     } else {
-        $back=$o['kd']==='e'?1:0;$d0=$day($back);$single=$d0;$cb=$day($back+($o['kc']==='e'?1:7));
-        $A=pp19800_hours($days,$d0,$eur);$end=$back?23:$hNow;$aL=$back?'Eile':'Täna';
+        $back=$o['kd']==='e'?1:0;$d0=$day($back);$blind=$blind&&!$back;$single=$d0;$cb=$day($back+($o['kc']==='e'?1:7));
+        $A=pp19800_hours($days,$d0,$eur);$end=$back?23:($blind?-1:$hNow);$aL=$back?'Eile':'Täna';
         if($o['kc']==='e'){$B=pp19800_hours($days,$day($back+1),$eur);$bL=$back?'Üleeile':'Eile';}
         elseif($o['kc']==='4'){$B4=array_keys(pp212700_usual(array_flip([$day($back+7),$day($back+14),$day($back+21),$day($back+28)])));$B=pp19800_avg($days,$B4,$eur);$bL=count($B4).' '.$wdS($d0).' keskm.';}
         else{$B=pp19800_hours($days,$day($back+7),$eur);$bL='Eelmine '.$wdS($d0);}
     }
     $sumA=array_sum($A);$sumB=array_sum($B);$part=$o['kd']==='t'?pp213000_part($now):1.0;
     $phd=$single===null?pp212700_period($day(7),$day(0),$day(14),$day(7)):pp212700_day($single,$cb,$o['kd']==='e'?'Eile':'Täna',$o['kc']==='4'?'':$bL); // v21.0.27: holidays are not usual days
-    $fcOk=$phd==='';
+    $blind=$blind&&$o['kd']==='t';$fcOk=$phd===''&&!$blind; // v21.0.55: nobody read today yet
     $sw=static function(string $key,array $opts,string $aria,string $cls='sw800')use($o,$q,$e):string{
         $h='<nav class="'.$cls.'" aria-label="'.$e($aria).'">';
         foreach($opts as $v=>$txt){$v=(string)$v;$p=$o;$p[$key]=$v;$href='?v=koht&amp;id='.(int)($q['id']??0);foreach($p as $k=>$pv)$href.='&amp;'.$k.'='.rawurlencode($pv);
@@ -149,7 +149,7 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
         $out.='<details class="cmp98" id="vordle98"><summary><small>Võrdle</small><b>'.$e($kc[$o['kc']]).'</b></summary>'.$sw('kc',$kc,'Võrdle','cl98').'</details>';}
     else $out.='<span class="cmp98 off98"><small>Võrdlus</small><b>'.$e($bL).'</b></span>';
     $out.=$sw('ku',['n'=>'Tellimused','e'=>'€'],'Ühik').'</div>';
-    if($sumA<=0&&$sumB<=0)return $out.'<p class="empty22"><svg viewBox="0 0 24 24" aria-hidden="true" class="i95"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'.($o['kd']==='t'?'Täna pole siin veel tellimusi olnud.':'Selle päeva kohta andmeid pole.').'</span></p>';
+    if($sumA<=0&&$sumB<=0)return $out.'<p class="empty22"><svg viewBox="0 0 24 24" aria-hidden="true" class="i95"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'.($o['kd']==='t'?($blind?'Tänaseid tellimusi pole veel loetud.':'Täna pole siin veel tellimusi olnud.'):'Selle päeva kohta andmeid pole.').'</span></p>';
     [$svg,$fEnd]=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t',false,$part);
     $svg.=pp19800_svg($A,$B,$end,$aL,$bL,$o['kv']==='t',$eur,$fcOk&&$o['kv']==='k'&&$o['kd']==='t',true,$part)[0];
     if($fcOk&&$fEnd===null&&$o['kd']==='t'){ // forecast also in Tunnid: same rule as the line
@@ -162,7 +162,7 @@ function pp19800_panel(int $id,array $days,array $q,DateTimeImmutable $now): str
     $bSo=0.0;for($h=0;$h<=$end;$h++)$bSo+=$B[$h]*($h===$end?$part:1);
     $facts=[];
     // v21.0.29: today against the same weekday is already on the green tile, the sum is not written twice
-    if($o['kd']!=='t'||$o['kc']!=='n'||$sumA<=0)$facts[]=[$o['kd']==='7'?'Keskmine päev':'Kokku',pp19800_num($sumA,$eur).($eur?'':' tellimust'),pp1869_delta($sumA,$bSo)];
+    if($o['kd']!=='t'||$o['kc']!=='n'||$sumA<=0)$facts[]=[$o['kd']==='7'?'Keskmine päev':'Kokku',$blind?'–':pp19800_num($sumA,$eur).($eur?'':' tellimust'),pp1869_delta($sumA,$bSo)];
     if($peak!==null)$facts[]=['Tipptund',sprintf('%02d–%02d',$peak,($peak+1)%24).' · '.pp19800_num($A[$peak],$eur),''];
     if($single!==null&&($fl=pp19800_first_last($id,$single)))$facts[]=['Esimene · viimane',$fl[0].' · '.$fl[1],''];
     if($fEnd!==null)$facts[]=['Prognoos õhtuks','~'.pp19800_num($eur?$fEnd:round($fEnd),$eur),''];

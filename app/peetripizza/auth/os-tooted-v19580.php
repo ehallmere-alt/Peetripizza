@@ -107,7 +107,7 @@ function pp19580_otsas_html(array $ids,array $since,callable $nameOf,callable $b
     if($ok!=='')$h.='<p class="ok580" role="status">✓ '.pp19580_e($ok).'</p>';
     // v21.0.13: a pizzeria that neither the website, a tablet nor «OS loeb ise» has told about is unknown, so no green tick
     $seen=false;$sr=(array)(pp1847_site_rows()['rows']??[]);foreach($ids as $id){if(isset($sr[(string)(int)$id])){$seen=true;break;}$fd=function_exists('pp1901_state')?pp1901_state((int)$id):[];if((int)pp1847_point((int)$id)['devices']>0||!empty($fd['at'])){$seen=true;break;}}
-    if(!$rows&&!$seen)$h.='<p class="empty">'.($one?'Pitseeria':'Ükski pitseeria').' pole veel alustanud, otsas tooteid pole näha.</p>';
+    if(!$rows&&!$seen)$h.='<p class="empty">'.pp215500_none($one?1:count($ids)).', otsas tooteid pole näha.</p>';
     elseif(!$rows)$h.='<p class="ok92 all580">✓ Kodulehel saab kõike tellida</p>';
     else{
         $h.='<details class="sum580" id="otsas580"><summary><b>'.($n===1?'1 toode':$n.' toodet').' otsas</b>'.($one?'':'<span>'.(count($rows)===1?'1 pitseeria':count($rows).' pitseeriat').'</span>').'</summary><ul class="pl580">';

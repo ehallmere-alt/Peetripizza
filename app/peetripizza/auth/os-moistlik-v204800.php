@@ -137,6 +137,7 @@ function pp204800_bat_text(array $dev): string {return isset($dev['bat'])?' · a
 
 /* ---------- 173 Prindi ---------- */
 function pp204800_print(string $view,string $title,string $sub): string {
+    if(!empty($GLOBALS['pp215500_noprint']))return ''; // v21.0.55: nothing on the page to print
     $e='pp204800_e';$quiet=in_array($view,PP204800_QUIET,true);
     if(!$quiet&&(!in_array($view,PP204800_PRINT,true)||$view==='kampaaniad'&&!in_array($_GET['osa']??'',['tulemused','omahind'],true)))return '';
     if($quiet)return '<header class="ph48 qt48" aria-hidden="true"><b>'.$e($title).'</b><span>'.$e($sub).'</span></header>';

@@ -38,7 +38,7 @@ function pp19590_stats(array $ids,int $now): array {
         $all++;$started[]=(int)$id;}
     // v20.29 owner 25.12 «видно реально открыта ли точка»: open pizzerias, not «OS can read the orders»
     $n=pp202900_count(pp202900_all($started,$pts,(new DateTimeImmutable('@'.$now))->setTimezone(new DateTimeZone('Europe/Tallinn'))));$ok=$n['o'];
-    return ['ok'=>$ok,'all'=>$all,'cents'=>$cents,'n'=>$n];
+    return ['ok'=>$ok,'all'=>$all,'cents'=>$cents,'n'=>$n,'blind'=>$cents===0&&function_exists('pp215500_blind')&&pp215500_blind(array_map('intval',$ids),$pts,(new DateTimeImmutable('@'.$now))->setTimezone(new DateTimeZone('Europe/Tallinn')))]; // v21.0.55
 }
 
 /** «2/2 online», or «Offline» when nothing has started yet (v21.0.13: it said a green «Online»). One pizzeria: the word alone, not «0/1 online» (v21.0.16). */
@@ -53,7 +53,7 @@ function pp19590_data(string $view,bool $boss,int $kbOpen): ?array {
         $s=pp19590_stats(pp19590_ids(),time());
         $memo=$boss&&function_exists('pp19500_list')?count(pp19500_list()):0;
         return ['title'=>function_exists('pp206000_title')?pp206000_title($view):pp19590_title($view),'state'=>pp19590_state_text($s),'none'=>$s['ok']===0,'good'=>$s['all']>0&&$s['n']['k']+$s['n']['m']+$s['n']['q']===0,
-            'eur'=>pp1861_eur($s['cents'],true),'kb'=>$kbOpen,'memo'=>$memo,
+            'eur'=>$s['blind']?'–':pp1861_eur($s['cents'],true),'kb'=>$kbOpen,'memo'=>$memo,
             'bell'=>$kbOpen>0?'?v=kaebused':'?v=punktid#meelespea'];
     }catch(Throwable $e){return null;}
 }

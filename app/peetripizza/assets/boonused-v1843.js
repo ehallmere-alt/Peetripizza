@@ -16,7 +16,7 @@
  const csrf=()=>document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
  const get=q=>fetch(API+'?'+q,{credentials:'same-origin',cache:'no-store'}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}}).catch(()=>({ok:false,error:'site_unreachable'}));
  const post=b=>fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(b)}).then(async r=>{try{return await r.json();}catch(_){return {ok:false,error:'http_'+r.status};}}).catch(()=>({ok:false,error:b&&['earn','spend'].includes(b.action)?'operation_result_unknown':'site_unreachable'}));
- const ERR={bonus_login_needed:'Boonuste konto pole ühendatud. Sisesta parool üleval.',not_found:'Klienti ei leitud.',invalid_customer:'See ei ole Peetri Pizza kliendi QR-kood.',changes_off:'Muutmine on välja lülitatud.',site_unreachable:'Peetri Pizza ei vasta.',site_refused:'Peetri Pizza ei võtnud vastu.',wrong_password:'Vale parool.',too_many_attempts:'Liiga palju katseid, proovi hiljem.',post_required:'Värskenda rakendust ja proovi uuesti.',invoice_state_mismatch:'Valitud tšekk ei ole selle toimingu jaoks õige staatusega.',invoice_already_used:'Seda tšekki on juba kasutatud.',insufficient_slices:'Kliendil pole nii palju lõike.',operation_already_recorded:'See toiming on juba registreeritud.',operation_result_unknown:'Toimingu tulemus pole kindel. Kontrolli Peetri Pizza boonussüsteemi enne uut katset.',operation_ledger_full:'Toimingute turvaline register on täis. Võta ühendust halduriga.'};
+ const ERR={bonus_login_needed:'Boonuste konto pole ühendatud. Sisesta parool üleval.',not_found:'Klienti ei leitud.',invalid_customer:'See ei ole Peetri Pizza kliendi QR-kood.',changes_off:'Muutmine on välja lülitatud.',site_unreachable:'Peetri Pizza ei vasta.',site_refused:'Peetri Pizza ei võtnud vastu.',wrong_password:'Vale parool.',too_many_attempts:'Liiga palju katseid, proovi hiljem.',post_required:'Värskenda rakendust ja proovi uuesti.',invoice_state_mismatch:'Valitud tšekk ei ole selle toimingu jaoks õige staatusega.',invoice_already_used:'Seda tšekki on juba kasutatud.',insufficient_slices:'Kliendil pole nii palju lõike.',operation_already_recorded:'See toiming on juba registreeritud.',operation_result_unknown:'Toimingu tulemus pole kindel. Vaata kliendi saldot. Kui lõike ei tulnud, proovi 5 minuti pärast uuesti.',operation_ledger_full:'Toimingute turvaline register on täis. Võta ühendust halduriga.'};
  const why=j=>(ERR[j&&j.error]||'Viga')+(j&&j.message?' ('+j.message+')':'');
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
  const money=v=>v==null?'':v.toFixed(2).replace('.',',')+' €';
@@ -189,7 +189,7 @@
   if(cust.pizzas)txt.append(el('p','pp1899b-free',cust.pizzas+' tasuta pitsa'+(cust.pizzas>1?'t':'')+' valmis'));
   else txt.append(el('p','pp19620-left','Veel '+nf(Math.max(0,per-bal))+' lõiku tasuta pitsani'));
   wrap.append(txt);s.append(wrap);
-  if(!enabled){s.append(el('p','pp1899b-off','Boonuste muutmine on selles pitseerias välja lülitatud. Sisse lülitab juhataja: Robinsoni OS → Seaded → pitseeria → Boonused.'));return;}
+  if(!enabled){s.append(el('p','pp1899b-off','Boonuste muutmine on selles pitseerias välja lülitatud. Sisse lülitab omanik: Robinsoni OS → Pitseeriad → pitseeria → Boonused.'));return;}
   const tabs=el('div','pp1843b-tabs');
   for(const [k,t] of [['earn','+ Lisa lõigud'],['spend','Kasuta pitsasid']]){const b=el('button',mode===k?'on':'',t);b.type='button';b.disabled=busy;b.onclick=()=>{if(mode===k)return;mode=k;pick=null;count=1;armed=null;autoPick();renderCustomer();};tabs.append(b);}
   s.append(tabs);
@@ -205,7 +205,7 @@
    const b=el('button','pp1843b-inv'+(pick===i.number?' sel':'')+(used?' used':''));b.type='button';b.disabled=used||busy;
    const top=el('div');top.append(el('b',null,'#'+i.number),el('span',null,hhmm(mode==='earn'?i.closed:i.opened)),el('span',null,money(i.total)));
    if(mode==='earn')top.append(el('em',null,used?'juba lisatud':('+'+nf(i.slices)+' lõiku')));
-   b.append(top,el('small',null,(i.rows||[]).map(r=>(r.qty?r.qty+'× ':'')+r.text).join(', ')));
+   b.append(top,el('small',null,(i.rows||[]).map(r=>(r.qty?nf(r.qty)+'× ':'')+r.text).join(', ')));
    b.onclick=()=>{pick=i.number;armed=null;renderCustomer();};ul.append(b);
   }
   s.append(ul);
@@ -232,7 +232,7 @@
     const was=Number(who.balance)||0;hold=true;const read=await openCustomer(who.id,true);if(!cust||cust.id!==who.id)return;
     if(read!==true){msg(why(j),true);renderCustomer();return;}
     const now=Number(cust.balance)||0;
-    msg(now!==was?'Läks läbi: saldo oli ×'+nf(was)+', nüüd ×'+nf(now)+'.':'Vastust ei tulnud ja saldo on endine (×'+nf(now)+'). Vaata enne uut katset tšekk #'+sel.number+' üle.',now===was);today();}
+    msg(now!==was?'Läks läbi: saldo oli ×'+nf(was)+', nüüd ×'+nf(now)+'.':'Vastust ei tulnud ja saldo on endine (×'+nf(now)+'). Tšekiga #'+sel.number+' saab 5 minuti pärast uuesti proovida.',now===was);today();}
    else{msg(why(j),true);renderCustomer();}
   };
   act.append(go);s.append(act);

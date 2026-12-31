@@ -192,6 +192,9 @@ if($a==='earn'||$a==='spend'){
     }
     $operations=pp19720_ledger_trim($decoded['operations']);
     $opKey=hash('sha256',$pid."\\0".$a."\\0".$invoiceNumber);
+    // v21.0.55: an answer that was lost once blocked this receipt for good, although the till still showed it as unused. The list above was
+    // read just now and says «not used»: five minutes later (the site has had its time) the same receipt may be tried again.
+    if(isset($operations[$opKey])&&($operations[$opKey]['state']??'pending')!=='complete'&&time()-(int)strtotime((string)($operations[$opKey]['at']??'now'))>300)unset($operations[$opKey]);
     if(isset($operations[$opKey])){
         $state=(string)($operations[$opKey]['state']??'pending');
         flock($lock,LOCK_UN);fclose($lock);
@@ -221,6 +224,11 @@ if($a==='earn'||$a==='spend'){
         flock($lock,LOCK_UN);fclose($lock);
         if(!$saved)pp1843b_reply(502,['ok'=>false,'error'=>'operation_result_unknown']);
         pp1843b_reply(200,['ok'=>true]);
+    }
+    // v21.0.55: a clear «no» (400, 401, 404, 422 …) changed nothing: say the reason, the receipt stays free
+    if(!$e&&$c>=400&&$c<500&&!in_array($c,[408,409,425,429],true)){
+        unset($operations[$opKey]);pp1843b_save_ledger($ledgerFile,$operations);flock($lock,LOCK_UN);fclose($lock);
+        $fail($c,$j,$e);
     }
     // A timeout or non-2xx can follow an upstream commit. Never repeat automatically.
     $operations[$opKey]=['state'=>'unknown','at'=>date(DATE_ATOM),'http'=>$c];

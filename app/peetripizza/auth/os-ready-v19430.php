@@ -46,7 +46,7 @@ function pp19430_ready(array $c): string {
     $today=(string)$c['today'];$nameOf=$c['nameOf'];
     $mgrs=function_exists('pp1894_managers')?pp1894_managers():[];
     $vB=pp19250_version('brand');$rB=pp19250_rows('brand');
-    $hasRc=!empty($c['rc']);$vR=$hasRc?pp19250_version('retseptid'):'';$rR=$hasRc?pp19250_rows('retseptid'):[];
+    $hasRc=(bool)pp215500_real((array)($c['rc']??[]));$vR=$hasRc?pp19250_version('retseptid'):'';$rR=$hasRc?pp19250_rows('retseptid'):[];
     $rows=[];$ready=0;
     foreach($ids as $id){
         $mine=[];foreach($mgrs as $k=>$m)if(in_array($id,$m['ids'],true))$mine[(string)$k]=$m;

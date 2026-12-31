@@ -51,6 +51,6 @@ function pp201000_partners(array $c,array $rows,int $dv,array $dx): string {
         $o.='<li class="dg10"><a class="hd10" href="?v=tainas&amp;p='.$e($c['pk']).'"><span class="lg10 ic10" aria-hidden="true">'.pp1895_ico('dough').'</span><span class="n"><b>Tainas</b><small>Kodulehelt tellitud</small></span></a><dl>';
         foreach($L as [$k,$v])$o.='<div><dt>'.$e(mb_strtoupper(mb_substr($k,0,1,'UTF-8'),'UTF-8').mb_substr($k,1,null,'UTF-8')).'</dt><dd>'.$e($v).'</dd></div>';$o.='</dl></li>';}
     $o.=$none.'</ul>';
-    if($has)$o.='<p class="hint">Leitakse toote nime järgi. '.($tops?'Toode on terve pitsa või jook, lisand on kliendi juurde valitud. Liha kogust kilodes siit ei näe. ':'').'Märksõnad: Frantsiis → Tarnijad.</p>';
+    if($has)$o.='<p class="hint">Leitakse toote nime järgi. '.($tops?'Toode on terve pitsa või jook, lisand on kliendi juurde valitud. Liha kogust kilodes siit ei näe. ':'').(($c['boss']??true)?'Märksõnad: Frantsiis → Tarnijad.':'').'</p>';
     return $o.'</section>';
 }

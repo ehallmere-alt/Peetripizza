@@ -77,7 +77,7 @@ function init(){
    const v=integer(raw);
    const item=document.createElement('div');
    item.className='sp-bar'+(v&&v===top?' sp-top':'')+(v?'':' sp-zero');
-   item.title=(opts&&opts.titles?opts.titles[index]:labels[index])+' · '+v+' tellimust';
+   item.title=(opts&&opts.titles?opts.titles[index]:labels[index])+' · '+v+(v===1?' tellimus':' tellimust');
 
    const val=document.createElement('u');
    val.textContent=v?String(v):'';
@@ -237,7 +237,7 @@ function init(){
    closedBox(r.closed,period==='today' || period==='yesterday');
    good={period,day:dayKey(),at:Date.now()};
    $('sp-state').textContent=
-    'Serveri andmed · '+number(r.orders)+' tellimust valitud perioodil';
+    'Serveri andmed · '+number(r.orders)+(integer(r.orders)===1?' tellimus':' tellimust')+' valitud perioodil';
 
   }catch(e){
    if(seq!==revision || e.name==='AbortError')return;

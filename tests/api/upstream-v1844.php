@@ -125,6 +125,7 @@ if(str_starts_with($path,'/api/bonus/')){
         if($action==='')mock_reply(200,['id'=>$customer,'name'=>'Mock Customer','sliceBalance'=>20]);
         if(($_SERVER['REQUEST_METHOD']??'GET')!=='POST')mock_reply(405,['error'=>'method']);
         $body=json_decode((string)file_get_contents('php://input'),true);$invoice=(string)($body['ccInvoiceNumber']??'');
+        if($mode==='bonus-refused')mock_reply(422,['message'=>'Tšekk on liiga vana']);
         $ops=mock_read('bonus-ops.json',[]);
         foreach($ops as $op)if(($op['action']??'')===$action&&($op['invoice']??'')===$invoice)mock_reply(409,['error'=>'duplicate']);
         $ops[]=['action'=>$action,'invoice'=>$invoice,'customer'=>$customer];mock_write('bonus-ops.json',$ops);
