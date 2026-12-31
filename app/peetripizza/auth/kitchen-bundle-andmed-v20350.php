@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.0">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=fa764afc7bc1',[
+ ['kitchen-all-js-v20350.js?v=76e7b1f210c7',[
   '<script src="assets/live-push-v1894.js?v=21.0.41" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -122,7 +122,7 @@ return [
   '<script src="assets/print-hub-v1822.js?v=21.0.39" defer></script>',
   '<script src="assets/shift-v1828.js?v=20.14.0" defer></script>',
   '<script src="assets/ui-v1828.js?v=18.28.0" defer></script>',
-  '<script src="assets/launch-v1833.js?v=20.73.0" defer></script>',
+  '<script src="assets/launch-v1833.js?v=21.0.53" defer></script>',
   '<script src="assets/card-v1834.js?v=19.66.0" defer></script>',
   '<script src="assets/products-v1839.js?v=21.0.51" defer></script>',
   '<script src="assets/dough-embed-v1843.js?v=20.14.0" defer></script>',
@@ -131,7 +131,7 @@ return [
   '<script src="assets/settings-v1846.js?v=18.46.1" defer></script>',
   '<script src="assets/offline-v18461.js?v=18.46.1" defer></script>',
   '<script src="assets/printer-bar-v18470.js?v=18.47.0" defer></script>',
-  '<script src="assets/day-summary-v18470.js?v=19.72.0" defer></script>',
+  '<script src="assets/day-summary-v18470.js?v=21.0.53" defer></script>',
   '<script src="assets/ratings-v1861.js?v=20.73.0" defer></script>',
   '<script src="assets/setup-mark-v1865.js?v=18.65.0" defer></script>',
   '<script src="assets/print-agent-v1862.js?v=19.6.1" defer></script>',

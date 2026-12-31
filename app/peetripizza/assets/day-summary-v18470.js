@@ -99,13 +99,13 @@
   say(age===null||age===undefined||age>30?'Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.':'Kokkuvõte saadetud köögi printerisse');
  }
  async function printNow(){
-  if(busy)return;busy=true;const b=$('pp18470-day-print');if(b)b.disabled=true;
+  if(busy)return;busy=true;let read=false;const b=$('pp18470-day-print');if(b)b.disabled=true;
   try{
-   const s=await load();last=s;paint(s);
+   const s=await load();last=s;read=true;paint(s);
    const hub=(flag('pp1822-hub:'+loc)&&!flag('pp1822-station:'+loc))||!!(window.PP1862&&window.PP1862.on()); // v18.62: print agent
    if(hub)await sendToKitchenPc(s);
    else say(printLocal(s)?'Päeva kokkuvõte läks printerisse':'Printimist ei saanud käivitada.');
-  }catch(_){say('Kokkuvõtet ei saanud laadida. Proovi uuesti.');}
+  }catch(_){say(read?'Köögi arvutilt ei tulnud vastust. Vaata, kas kokkuvõte prinditi.':'Kokkuvõtet ei saanud laadida. Proovi uuesti.');}
   finally{busy=false;if(b)b.disabled=false;}
  }
 

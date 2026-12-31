@@ -58,7 +58,7 @@ check('(2) 250 g × 1,20 + 120 g × 8 + 0,25 = 1,51 €; a scoop is «puudub»',
 camp={'action':'k95','what':'save','t':'Suur nädal','d':'Kõik suured','p':'6,20','was':'9,92','from':D(-3),'to':D(8),'grp':'valitud','ids[]':['65','47'],'pic':'pepperoni','cost':'50','rc':'aabbccdd:0'}
 _,_,l=P(**camp);k=re.search(r'k=([a-f0-9]{8})',l).group(1);c,h,_=req(o,'os/?v=kampaaniad&k='+k);hx=h.replace('\u00a0',' ')
 # 6,20/1,24 − 1,51 = 3,49; 9,92/1,24 − 1,51 = 6,49 (1,9 ×); 50/3,49 → 15; 3×100/1,24 − 30×1,51 − 50 = 146,64
-check('(2) campaign: margin, more to sell, ad pays off, total',not bad(h) and all(w in hx for w in ['3,49 €','tavahinnaga 6,49 €','1,9 korda rohkem','15 lisapitsat','+146,64 €','plussis']),re.findall(r'<h3>Kasum</h3>.*?<h3>Plakat',hx,re.S))
+check('(2) campaign: margin, more to sell, ad pays off, total',not bad(h) and all(w in hx for w in ['3,49 €','tavahinnaga 6,49 €','umbes 86% rohkem','15 lisapitsat','+146,64 €','plussis']),re.findall(r'<h3>Kasum</h3>.*?<h3>Plakat',hx,re.S))
 P(**{**camp,'k':k,'p':'1,50'});c,h,_=req(o,'os/?v=kampaaniad&k='+k);check('(2) under the cost: said plainly','müük kahjumi' in h and 'neg96' in h)
 P(**{**camp,'k':k,'rc':'99999999:0'});check('(2) unknown recipe is not kept',J('os-kampaaniad-v19950.json')['k'][k]['rc']=='')
 

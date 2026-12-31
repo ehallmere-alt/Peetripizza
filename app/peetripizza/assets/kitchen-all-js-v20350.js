@@ -2906,7 +2906,7 @@ try{
  }
 
  /* ---------- 6. dry run to peetripizza.ee (nothing is sent) ---------- */
- const tail=new Map();
+ const tail=new Map();let siteOn=false; // 21.0.53: this pizzeria sends to the site (the server said so)
  function dryRun(id,action,wait){
   const raw=rawOrder(id),d=details(id);
   const number=String((d&&d.number)||(raw&&raw.number)||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
@@ -2920,14 +2920,15 @@ try{
     headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':csrf()},body:JSON.stringify(body)})
      // v18.53: when "Tellimused kodulehele" is ON, tell the kitchen if the site did NOT get it (never when OFF).
      .then(r=>r.json()).then(j=>{
-      if(!j||!j.site_sending||j.ok)return;
+      siteOn=!!(j&&j.site_sending);
+      if(!siteOn||j.ok)return;
       const n=number?' #'+number:'';
       if(j.error==='delivery_manual')say('Kulleriga tellimus'+n+': vali kuller Peetri paneelis (Võta vastu).');
       else if(j.error==='wolt_over_60')say('Wolt Drive: aeg üle 60 min'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='wolt_unavailable')say('Wolt ei andnud kullerit'+n+'. Võta vastu Peetri paneelis.');
       else if(j.error==='status_conflict')return;
       else say('Peetri kodulehele ei läinud'+n+'. Tee see Peetri paneelis.');
-     }).catch(()=>{});}catch(_){}
+     }).catch(()=>{if(siteOn)say('Kodulehelt ei tulnud vastust'+(number?' #'+number:'')+'. Kontrolli Peetri paneelis.');});}catch(_){} // 21.0.53: it was silent
   });
   const step=Promise.race([go,new Promise(r=>setTimeout(r,25000))]); // a hanging answer does not hold the next press forever
   tail.set(id,step);step.then(()=>{if(tail.get(id)===step)tail.delete(id);});
@@ -3965,13 +3966,13 @@ try{
   say(age===null||age===undefined||age>30?'Saadetud, aga köögi arvuti ei vasta. Ava seal rakendus.':'Kokkuvõte saadetud köögi printerisse');
  }
  async function printNow(){
-  if(busy)return;busy=true;const b=$('pp18470-day-print');if(b)b.disabled=true;
+  if(busy)return;busy=true;let read=false;const b=$('pp18470-day-print');if(b)b.disabled=true;
   try{
-   const s=await load();last=s;paint(s);
+   const s=await load();last=s;read=true;paint(s);
    const hub=(flag('pp1822-hub:'+loc)&&!flag('pp1822-station:'+loc))||!!(window.PP1862&&window.PP1862.on()); // v18.62: print agent
    if(hub)await sendToKitchenPc(s);
    else say(printLocal(s)?'Päeva kokkuvõte läks printerisse':'Printimist ei saanud käivitada.');
-  }catch(_){say('Kokkuvõtet ei saanud laadida. Proovi uuesti.');}
+  }catch(_){say(read?'Köögi arvutilt ei tulnud vastust. Vaata, kas kokkuvõte prinditi.':'Kokkuvõtet ei saanud laadida. Proovi uuesti.');}
   finally{busy=false;if(b)b.disabled=false;}
  }
 

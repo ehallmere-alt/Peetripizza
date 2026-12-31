@@ -57,7 +57,7 @@ function pp19450_snap_box(array $all,array $sold,string $ok=''): string {
             $o.='<li><span><b>'.$e($n).'</b><small>'.$e($why).'</small></span>'.$btn.'</li>';
         }
         $o.='</ul>';
-    }else $o.='<p class="mn450-hint"><a href="?v=trykised&amp;osa=menuu#valik64">Vaata menüüd →</a></p>';
+    }else $o.='<p class="mn450-hint"><a href="?v=trykised&amp;osa=menuu#valik64">Vaata menüüd<i class="ar52" aria-hidden="true"></i></a></p>';
     return $o.'</section>';
 }
 

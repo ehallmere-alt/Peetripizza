@@ -76,7 +76,7 @@ c,l=loc(o,'os/',{'csrf':t,'action':'fr-seed'});check('seed twice: still three',l
 noo=[k for k,x in P.items() if x['title']=='Nõo'][0]
 c,l,_=mreq(o,'os/',[('csrf',t),('action','fr-save'),('s','partnerid'),('id',noo),('title','Nõo Lihatööstus'),('what','Lihatooted'),('contact','Jaan'),('phone','+372 5555 1234'),('email','vale-email'),('web','noo.ee'),('terms','Tellimus E ja N\nMin 200 €')],{'file':('hinnakiri.pdf',pdf,'application/pdf')})
 x=J('partnerid')[noo]
-check('partner saved: bad e-mail dropped, web gets https, PDF kept',c==303 and l.endswith('id='+noo) and x['title']=='Nõo Lihatööstus' and x['email']=='' and x['web']=='https://noo.ee' and re.match(r'^[a-f0-9]{10}$',x['file']) and open(PD+'/frantsiis-v19280/partnerid-'+noo+'.pdf','rb').read(5)==b'%PDF-',x)
+check('partner saved: bad e-mail not kept and said, web gets https, PDF kept',c==303 and l.endswith('id='+noo+'&muuda=1&err=frval') and x['title']=='Nõo Lihatööstus' and x['email']=='' and x['web']=='https://noo.ee' and re.match(r'^[a-f0-9]{10}$',x['file']) and open(PD+'/frantsiis-v19280/partnerid-'+noo+'.pdf','rb').read(5)==b'%PDF-',x)
 c,l,_=mreq(o,'os/',[('csrf',t),('action','fr-save'),('s','partnerid'),('id',noo),('title','Nõo Lihatööstus'),('what','Lihatooted'),('contact','Jaan'),('phone','+372 5555 1234'),('web','https://noo.ee'),('terms','Tellimus E ja N\nMin 200 €')],{'file':('x.pdf',b'<html>not pdf','application/pdf')})
 check('not a PDF: error, old file kept','err=frfile' in l and J('partnerid')[noo]['file']==x['file'],l)
 c,html=req(o,'os/?v=fr&s=partnerid&id='+noo)
@@ -140,7 +140,8 @@ c,l=loc(m,'os/',{'csrf':mt,'action':'fr-seed'})
 check('Juhataja cannot add, delete or seed',{s:len(J(s)) for s in n0}==n0,n0)
 c,html=req(o,'os/?v=fr&s=koolitus&id='+les)
 check('owner sees Kati under Kose','<span>Kati</span>' in html and 'Kose' in html.split('id="labinud"')[1],'')
-c,l=loc(o,'os/',{'csrf':t,'action':'kl-del','l':les,'i':'0'})
+r0=json.load(open(PD+'/frantsiis-koolitus-v19280.json'))[les][0]
+c,l=loc(o,'os/',{'csrf':t,'action':'kl-del','l':les,'p':r0['p'],'n':r0['n'],'at':r0['at']}) # 21.0.53: by name, not by place
 check('owner removes a pass',json.load(open(PD+'/frantsiis-koolitus-v19280.json'))[les]==[],'')
 # delete
 c,l=loc(o,'os/',{'csrf':t,'action':'fr-del','s':'partnerid','id':noo})

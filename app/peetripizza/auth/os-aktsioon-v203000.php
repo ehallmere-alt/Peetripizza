@@ -27,16 +27,24 @@ function pp203000_k_fields(array $p): array {
     $o=[];$wd=[];foreach((array)($p['wd']??[]) as $d)if(is_scalar($d)&&(int)$d>=1&&(int)$d<=7)$wd[(int)$d]=true;ksort($wd);
     if($wd&&count($wd)<7)$o['wd']=array_keys($wd);
     $t=static fn(mixed $v):string=>is_string($v)&&preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D',$v)?$v:'';
-    $a=$t($p['h1']??'');$b=$t($p['h2']??'');if($a!==''&&$b!==''&&$a<$b){$o['h1']=$a;$o['h2']=$b;}
+    $a=$t($p['h1']??'');$b=$t($p['h2']??'');if($b==='00:00'&&$a!=='')$b='23:59'; // v21.0.53: until midnight
+    if($a!==''&&$b!==''&&$a<$b){$o['h1']=$a;$o['h2']=$b;}
     if(!empty($p['dr']))$o['dr']=1;
     $tn=pp203000_clean($p['tn']??'');if($tn!=='')$o['tn']=$tn;
     return $o;
+}
+/** v21.0.53: hours or days the campaign would lose without a word: 'hours' | 'wdays' | ''. */
+function pp215300_when_bad(array $p,array $r): string {
+    $s=static fn(string $k):string=>is_string($p[$k]??null)?trim($p[$k]):'';
+    if(($s('h1')!==''||$s('h2')!=='')&&empty($r['h1']))return 'hours';
+    if(!empty($r['wd'])){$b=new DateTimeImmutable($r['to'].' 12:00');for($d=new DateTimeImmutable($r['from'].' 12:00');$d<=$b;$d=$d->modify('+1 day'))if(pp203000_day_ok($r,$d))return '';return 'wdays';}
+    return '';
 }
 /** «E–R 11–15», «R, L ja P» … '' = every day, all day. */
 function pp203000_when(array $r): string {
     $o=[];$d=$r['wd']??[];
     if($d){$run=count($d)>2&&end($d)-reset($d)===count($d)-1;$o[]=$run?PP1861_WD[reset($d)].'–'.PP1861_WD[end($d)]:implode(', ',array_map(static fn($x)=>PP1861_WD[$x],$d));}
-    if(!empty($r['h1'])){$h=static fn(string $x):string=>str_ends_with($x,':00')?(string)(int)$x:(string)(int)$x.substr($x,2);$o[]=$h($r['h1']).'–'.$h($r['h2']);}
+    if(!empty($r['h1'])){$h=static fn(string $x):string=>$x==='23:59'?'24':(str_ends_with($x,':00')?(string)(int)$x:(string)(int)$x.substr($x,2));$o[]=$h($r['h1']).'–'.$h($r['h2']);}
     return implode(' ',$o);
 }
 /** Dates and, when there are any, days and hours. */

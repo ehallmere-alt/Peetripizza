@@ -59,7 +59,9 @@ function ppfr_exam_post(array $p,array $ids,bool $boss,string $csrf): string {
     $s=0;$bad=[];
     foreach($E['q'] as $i=>$x){$v=$p['a'][$i]??'';$K=array_map(static fn($a)=>ppfr_exam_key($csrf,$i,$a),array_slice($x,1));if(!is_string($v)||!in_array($v,$K,true))return 'v=eksam&ok43=vasta';if($v===$K[0])$s++;else $bad[]=$x[0];}
     $id=bin2hex(random_bytes(4));$r=['n'=>$n,'p'=>$pid,'s'=>$s,'ok'=>$s>=$E['pass']?1:0,'w'=>$bad,'at'=>time()];
-    $ok=pp19950_update(PPFR_EXAM,static function(array $j)use($id,$r):array{$j['r']=(array)($j['r']??[]);$j['r'][$id]=$r;if(count($j['r'])>PPFR_EXAM_KEEP)$j['r']=array_slice($j['r'],-PPFR_EXAM_KEEP,null,true);return $j;});
+    $ok=pp19950_update(PPFR_EXAM,static function(array $j)use(&$id,$r):array{$j['r']=(array)($j['r']??[]);
+        foreach($j['r'] as $k=>$x)if(is_array($x)&&($x['n']??'')===$r['n']&&(int)($x['p']??0)===$r['p']&&(int)($x['s']??-1)===$r['s']&&($x['w']??[])===$r['w']&&$r['at']-(int)($x['at']??0)<60){$id=(string)$k;return $j;} // v21.0.53: a second tap is not a second exam
+        $j['r'][$id]=$r;if(count($j['r'])>PPFR_EXAM_KEEP)$j['r']=array_slice($j['r'],-PPFR_EXAM_KEEP,null,true);return $j;});
     return $ok?'v=eksam&r='.$id:'v=eksam&ok43=viga';
 }
 

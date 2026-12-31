@@ -88,3 +88,14 @@ html body.os93.v-trykised button.q53.q53{padding:0 14px;color:#17643f;text-decor
  html body.os93.v-kampaaniad .res95>div{display:flex;flex-direction:column}
  html body.os93.v-kampaaniad .res95>div>dt{flex:1 0 auto}
 }
+/* v21.0.53 */
+html body.os93 .demo290.demo290{margin:0;padding:3px 10px;border:0;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#6d4c00;background:#fbe9c0}
+html body.os93 .fr280-list b:has(>.demo290){display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+html body.os93 .ct15 .w15{display:inline-block}
+html body.os93 .ct15 .lp53{margin-top:8px}
+html body.os93 .ct15 .lp53 .no15{margin-top:8px}
+html body.os93 .ph10 .df53{display:block;margin:4px 0 0;padding:0;background:none;color:#875200;white-space:normal}
+html body.os93 .mg76 li.old76 time{color:#56655c}
+@media screen{html body.os93 .a4 .days tr.empty :is(td,th){color:#6b6b6b}}
+html body.os93 .point.zero02 .today b{color:#66746c}
+@media(max-width:480px){html body.os93 :is(.kb47l,.w47l) small.m47{white-space:normal;overflow:visible}}

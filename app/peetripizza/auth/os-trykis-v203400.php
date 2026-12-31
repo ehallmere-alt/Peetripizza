@@ -206,7 +206,7 @@ function pp203400_page(array $c): string {
         $tip='Lõika leht neljaks (A6) ja pane laudadele. Menüü on eesti, vene ja inglise keeles, hinnad tulevad ise kodulehelt.'.($ready?' 30 päevaga avatud: '.$n9.'.</p><p class="hint30"><a href="../m.php?c='.pp203900_code($id).'&amp;eel=1" target="_blank" rel="noopener">Vaata, mida klient näeb</a>.':'');
     }elseif($osa==='ajad'){
         $P=pp203400_place_data($id,$c['nameOf'],$now);$sheet=pp203900_hours_sheet($id,$P,$c['now']);$ready=$sheet!=='';if(!$ready)$sheet='<section class="panel wide"><p class="empty">Selle pitseeria lahtiolekuaegu ei saanud kodulehelt lugeda. Proovi 5 minuti pärast uuesti.</p></section>';
-        $ok9=(string)(is_string($g['ok39']??null)?$g['ok39']:'');$m9=['1'=>'Salvestatud.','aeg'=>'Salvestatud, aga ühel pühal jäi kellaaeg täitmata ja seda lehel pole.','viga'=>'Ei salvestunud. Proovi uuesti.'][$ok9]??'';
+        $ok9=(string)(is_string($g['ok39']??null)?$g['ok39']:'');$m9=['1'=>'Salvestatud.','aeg'=>'Salvestatud, aga ühel pühal oli kellaaeg poolik. Seal jäi nii, nagu enne oli.','viga'=>'Ei salvestunud. Proovi uuesti.'][$ok9]??'';
         if($m9!=='')$o.='<p class="msg'.($ok9==='1'?'':' bad').'" role="status">'.$m9.'</p>';if($c['boss'])$o.=pp203900_hours_form($id,(string)$c['csrf'],$c['now'],count($ids));
         $tip='Tavalised ajad tulevad kodulehelt. Pühade ajad paned siin.';
     }elseif($osa==='varvi'){

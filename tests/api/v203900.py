@@ -54,7 +54,7 @@ def save(**k):
 r=save(**{'m[%s]'%days[0]:'kinni','m[%s]'%days[1]:'lahti','a[%s]'%days[1]:'12:00','b[%s]'%days[1]:'18:00','m[2020-01-01]':'kinni'})
 j=json.load(open(H));check('hours: saved, only known days',r.endswith('ok39=1') and j=={'47':{days[0]:'kinni',days[1]:'12:00–18:00'}},(r,j))
 h=page('&osa=ajad&id=47');check('hours: on the paper','class="p39"' in h and '12:00–18:00' in h and 'Праздники' in h and ' style="' not in h.split('<main')[1])
-check('hours: a missing time is told, not guessed',save(**{'m[%s]'%days[0]:'lahti'}).endswith('ok39=aeg') and json.load(open(H))['47']==[])
+check('hours: a missing time is told, not guessed',save(**{'m[%s]'%days[0]:'lahti'}).endswith('ok39=aeg') and json.load(open(H))['47']=={days[0]:'kinni'})
 save(**{'m[%s]'%days[0]:'kinni','koik':1});check('hours: for all pizzerias',set(json.load(open(H)))=={'47','65'})
 b4=open(H).read();req(o,'os/',{'csrf':'x','action':'tr-ajad','id':47});save(id=999);req({},'os/',{'action':'tr-ajad','id':47});check('hours: no token, unknown pizzeria, no login: nothing changes',open(H).read()==b4)
 h=page('&osa=ajad&id=65');check('hours: no hours from the site: says so',not bad(h) and 'ei saanud kodulehelt lugeda' in h and 'data-pp1869-print' not in h)

@@ -142,5 +142,5 @@ function pp19580_sold_html(array $z,string $tab,string $base,string $pmini): str
 /** (5) Pitseeriad → pizzeria → Seaded: «Mida müüb» line with a link to the editor. */
 function pp19580_sell_link(int $id): string {
     $o=pp19360_get($id);$n=count($o['toppings'])+count($o['products']);
-    return '<a class="sell580" href="?v=muuk&amp;id='.$id.'"><span>Mida müüb</span><small'.($n?' class="no"':'').'>'.($n?'ei müü '.$n:'müüb kõike').'</small><b>Muuda →</b></a>';
+    return '<a class="sell580" href="?v=muuk&amp;id='.$id.'"><span>Mida müüb</span><small'.($n?' class="no"':'').'>'.($n?'ei müü '.$n:'müüb kõike').'</small><b>Muuda<i class="ar52" aria-hidden="true"></i></b></a>';
 }

@@ -177,7 +177,7 @@ function pp19320_aruanne_html(array $c): string {
             $o.='<section class="panel wide fee320" id="tasu320"><header><h2>'.pp1895_ico('table').'Frantsiisitasu</h2><p>'.$e($c['plabel']).'. Lepingu tasu järgi.</p></header>'
               .($fees?pp19320_fees_table($fees,$nameOf):'')
               .($notes!==''?$notes:($miss?'<p class="hint">Summa tuleb, kui lepingu „Tasu” on nt „5% käibest” või „300 € kuus”.</p>':''))
-              .'<p class="more21"><a href="?v=fr&amp;s=lepingud">Lepingud →</a></p></section>';}
+              .'<p class="more21"><a href="?v=fr&amp;s=lepingud">Lepingud<i class="ar52" aria-hidden="true"></i></a></p></section>';}
     }
     $M=pp19320_months($c['pts'],$c['now']);
     if(count($M['months'])>=2){

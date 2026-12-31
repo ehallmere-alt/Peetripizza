@@ -8,6 +8,7 @@ declare(strict_types=1);
  *  189 «Suured ja väikesed pitsad»: share of the sizes by pizzeria. Sizes are read since 20.30 («y» of the day counts), older days are not guessed.
  * Read only: the sites are not asked anything, no customer data.
  */
+foreach(['os-kaebused-v19530','os-otsus-v201000'] as $f53)require_once __DIR__.'/'.$f53.'.php';unset($f53); // v21.0.53: the list of holidays
 const PP205200_WEEKS=8;   // «usually» = the same weekday and hour of the 8 weeks before
 const PP205200_MIN=30;    // fewer pizzas with a size than this say nothing about a pizzeria
 
@@ -31,7 +32,7 @@ function pp205200_usual(array $days,array $hours,array $shut): ?float {
     foreach($hours as [$d,,$h,$min]){
         $D=new DateTimeImmutable($d.' 12:00',$tz);$n=0;$q=0;
         for($i=1;$i<=PP205200_WEEKS;$i++){$k=$D->modify('-'.(7*$i).' days')->format('Y-m-d');$x=$days[$k]??null;
-            if(!is_array($x)||(int)($x['n']??0)<1||!is_array($x['h']??null)||($shut[$k.' '.$h]??0)>5)continue;
+            if(!is_array($x)||(int)($x['n']??0)<1||!is_array($x['h']??null)||($shut[$k.' '.$h]??0)>5||pp212700_name($k)!=='')continue;
             $n++;$q+=(int)($x['h'][$h]??0);}
         if($n<2)return null;
         $sum+=$q/$n*$min/60;
@@ -48,10 +49,10 @@ function pp205200_closed(array $ids,array $pts,string $from,string $to,DateTimeI
     foreach($ids as $id){$id=(int)$id;
         $sp=[...pp19240_spans($id,$a0,$b0,$nowMs),...pp19240_dspans($id,$a0,$b0,$nowMs)];if(!$sp)continue;
         $shut=[];foreach(pp19240_spans($id,$a0-PP205200_WEEKS*7*86400000,$b0,$nowMs) as [$a,$b])foreach(pp205200_hours($a,$b) as [$d,,$h,$m])$shut[$d.' '.$h]=($shut[$d.' '.$h]??0)+$m;
-        $r=['l'=>[],'min'=>0.0,'n'=>0,'u'=>null,'plan'=>0.0,'h'=>[]];$days=(array)($pts[$id]['days']??[]);
+        $r=['l'=>[],'min'=>0.0,'n'=>0,'u'=>null,'q'=>0,'plan'=>0.0,'h'=>[]];$days=(array)($pts[$id]['days']??[]);
         foreach($sp as [$a,$b,$by,$open]){$m=($b-$a)/60000;$u=null;$isNow=$open&&$b>=$nowMs-PP19240_GAP_MS;
             if($by==='ajakava')$r['plan']+=$m;
-            elseif($by!=='kuller'){$H=pp205200_hours($a,$b);$u=pp205200_usual($days,$H,$shut);$r['min']+=$m;$r['n']++;if($u!==null)$r['u']=($r['u']??0)+$u;
+            elseif($by!=='kuller'){$H=pp205200_hours($a,$b);$u=pp205200_usual($days,$H,$shut);$r['min']+=$m;$r['n']++;if($u!==null)$r['u']=($r['u']??0)+$u;else $r['q']++;
                 foreach($H as [$d,,$h])$r['h'][$h][$d]=1;}
             if($by!=='ajakava')$r['l'][]=[$a,$b,$by,$isNow,$u];}
         if(!$r['l'])continue;
@@ -66,7 +67,8 @@ function pp205200_worst(array $C): ?array {
     $b=null;foreach($W as $h=>$D)if(count($D)>1&&(!$b||count($D)>$b[1]))$b=[(int)$h,count($D)];
     return $b;
 }
-function pp205200_n(float $u): string {return $u<1?'alla 1 tellimuse':'umbes '.(int)round($u).' '.((int)round($u)===1?'tellimus':'tellimust');}
+function pp205200_n(float $u,bool $more=false): string {if($more&&$u>=1)return 'vähemalt '.(int)round($u).' '.((int)round($u)===1?'tellimus':'tellimust'); // v21.0.53: a part of the closings could not be counted
+    return $u<1?'alla 1 tellimuse':'umbes '.(int)round($u).' '.((int)round($u)===1?'tellimus':'tellimust');}
 function pp205200_closed_hint(array $C): string {$m=array_sum(array_column($C,'min'));return $m>=1?pp19240_min($m):'';}
 /** $seen = at least one tablet of these pizzerias has read the site: without it «nothing closed» would be a guess. */
 function pp205200_closed_html(array $C,bool $seen,string $plabel,callable $nameOf,callable $chip): string {
@@ -74,17 +76,17 @@ function pp205200_closed_html(array $C,bool $seen,string $plabel,callable $nameO
     $o='<section class="panel wide kc52" id="kinni52"><header><h2>'.pp1895_ico('clock').'Millal koduleht oli kinni</h2><p>'.$e($plabel).'. Ainult lahtiolekuajal.</p></header>';
     if(!$C)return $seen?$o.'<div class="ok52">Selles perioodis ei olnud koduleht lahtiolekuajal kordagi kinni.</div></section>':'';
     $m=array_sum(array_column($C,'min'));$n=array_sum(array_column($C,'n'));$us=array_filter(array_column($C,'u'),static fn($v)=>$v!==null);
-    if($n){$o.='<p class="tw52"><b>'.$e(pp19240_min($m)).'</b> kinni, '.$n.' '.($n===1?'kord':'korda').($us?'. Sel ajal tuleb tavaliselt <b>'.pp205200_n(array_sum($us)).'</b>':'').'.</p>';
+    if($n){$o.='<p class="tw52"><b>'.$e(pp19240_min($m)).'</b> kinni, '.$n.' '.($n===1?'kord':'korda').($us?'. Sel ajal tuleb tavaliselt <b>'.pp205200_n(array_sum($us),array_sum(array_column($C,'q'))>0).'</b>':'').'.</p>';
         if($w=pp205200_worst($C))$o.='<p class="tw52">Kõige sagedamini <b>kell '.$w[0].'–'.($w[0]+1).'</b>, '.$w[1].' päeval.</p>';}
     $one=count($C)===1;$o.='<div class="kl52">';
     foreach($C as $id=>$r){
-        $o.='<details'.($one?' open':'').'><summary><span class="n52">'.$chip((int)$id).$e($nameOf((int)$id)).'<small>'.($r['n']?$r['n'].'×'.($r['u']!==null?' · tavaliselt '.pp205200_n($r['u']):' · võrrelda pole veel millegagi'):'ainult kuller väljas').'</small></span><b>'.($r['n']?$e(pp19240_min($r['min'])):'—').'</b><span class="chev81" aria-hidden="true"></span></summary><ul>';
+        $o.='<details'.($one?' open':'').'><summary><span class="n52">'.$chip((int)$id).$e($nameOf((int)$id)).'<small>'.($r['n']?$r['n'].'×'.($r['u']!==null?' · tavaliselt '.pp205200_n($r['u'],$r['q']>0):' · võrrelda pole veel millegagi'):'ainult kuller väljas').'</small></span><b>'.($r['n']?$e(pp19240_min($r['min'])):'—').'</b><span class="chev81" aria-hidden="true"></span></summary><ul>';
         foreach(array_slice($r['l'],0,20) as [$a,$b,$by,$isNow,$u]){$A=(new DateTimeImmutable('@'.intdiv($a,1000)))->setTimezone($tz);$B=(new DateTimeImmutable('@'.intdiv($b,1000)))->setTimezone($tz);
             $o.='<li class="by-'.$by.'"><span>'.$e(PP1861_WD[(int)$A->format('N')].' '.$A->format('j.n H:i').'–'.($isNow?'praegu':$B->format('H:i'))).'<small>'.$e(PP19240_BY[$by]).($u!==null?' · tavaliselt '.pp205200_n($u):'').'</small></span><b>'.$e(pp19240_min(($b-$a)/60000)).'</b></li>';}
         if(count($r['l'])>20)$o.='<li class="mo52">Näha on viimased 20.</li>';
         if($r['plan']>=1)$o.='<li class="mo52">Meie lahtiolekuaja järgi oli kinni veel '.$e(pp19240_min($r['plan'])).'. See on plaanitud ja ülal pole arvestatud.</li>';
         $o.='</ul></details>';}
-    return $o.'</div><p class="hint">„Tavaliselt” on sama nädalapäeva ja kellaaja keskmine viimase '.PP205200_WEEKS.' nädala järgi. See on hinnang. Kinni panemist näeb OS siis, kui pitseeria tahvel on sees.</p></section>';
+    return $o.'</div><p class="hint">„Tavaliselt” on sama nädalapäeva ja kellaaja keskmine viimase '.PP205200_WEEKS.' nädala järgi, pühadeta. See on hinnang. Kinni panemist näeb OS siis, kui pitseeria tahvel on sees.</p></section>';
 }
 
 /* ---------- 189 Suured ja väikesed pitsad ---------- */

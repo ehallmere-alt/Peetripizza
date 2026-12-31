@@ -112,14 +112,18 @@ function pp201000_holidays(int $y): array {
     $ea=new DateTimeImmutable(pp19530_easter($y));$o[$ea->modify('-2 days')->format('Y-m-d')]=['suur reede',true];$o[$ea->format('Y-m-d')]=['ülestõusmispühade 1. püha',true];$o[$ea->modify('+49 days')->format('Y-m-d')]=['nelipühade 1. püha',true];
     ksort($o);return $o;
 }
-function pp201000_holiday_html(array $ids,DateTimeImmutable $now): string {
+/** v21.0.53: the time the owner wrote for this day in Trükised → Lahtiolekuajad: «10:00–16:00», «kinni» or ''. */
+function pp215300_special(int $id,string $day): string {return function_exists('pp203900_special')?(string)(pp203900_special($id)[$day]??''):'';}
+/** «10–16» and «10:00–16:00» are the same time. */
+function pp215300_span(string $s): string {return (string)preg_replace(['/(?<![:\d])0(\d)/','/:00/','/–0$/u'],['$1','','–24'],$s);}
+function pp201000_holiday_html(array $ids,DateTimeImmutable $now,array $names=[]): string {
     $y=(int)$now->format('Y');$from=$now->format('Y-m-d');$to=$now->modify('+14 days')->format('Y-m-d');
     $H=array_filter(pp201000_holidays($y)+pp201000_holidays($y+1),static fn($k)=>$k>=$from&&$k<=$to,ARRAY_FILTER_USE_KEY);if(!$H)return '';ksort($H);
     try{$rows=pp1847_site_rows()['rows']??[];}catch(Throwable $x){$rows=[];}
     $W=[];foreach($ids as $id)if(!empty($rows[(string)$id]['hours']))$W[$id]=pp1881m_week_hours((array)$rows[(string)$id]['hours']);
     $o='<section class="panel wide ph10" id="puhad10"><header><h2>'.pp1895_ico('clock').'Pühad</h2></header><ul>';$dough=false;
-    foreach($H as $k=>[$name,$off]){$d=new DateTimeImmutable($k.' 12:00',$now->getTimezone());$w=(int)$d->format('N');$op=0;$cl=0;foreach($W as $h){if($h[$w]===null)continue;if($h[$w]==='kinni')$cl++;else $op++;}
+    foreach($H as $k=>[$name,$off]){$d=new DateTimeImmutable($k.' 12:00',$now->getTimezone());$w=(int)$d->format('N');$op=0;$cl=0;$df=[];foreach($ids as $id){$s53=$W[$id][$w]??null;$x53=pp215300_special((int)$id,$k);if($x53!==''&&$s53!==null&&pp215300_span($x53)!==pp215300_span($s53))$df[]=($names[$id]??'').': '.$x53.', kodulehel '.$s53;$h53=$x53!==''?$x53:$s53;if($h53===null)continue;if($h53==='kinni')$cl++;else $op++;} // v21.0.53: our own time of the holiday first
         $s=$op+$cl===0?'':($cl===0?($op===1?'lahti':'kõik lahti'):($op===0?($cl===1?'kinni':'kõik kinni'):$op.' lahti, '.$cl.' kinni'));$dg=$off&&in_array($w,[1,3,5],true);$dough=$dough||$dg;
-        $o.='<li'.($k===$from?' class="tn10"':'').'><b>'.pp201000_e(pp201000_day($d)).'</b><span>'.pp201000_e($name).($k===$from?'<small class="tn28">täna</small>':'').($dg?'<small>tainapäev</small>':'').'</span><em>'.$s.'</em></li>';}
-    return $o.'</ul><p class="nt10">'.($W?'Lahti ja kinni on kodulehe tavalise nädala järgi. ':'').'Kontrolli, kas pühade aeg on kodulehel õige.'.($dough?' Tainapäeval küsi enne, kas tainas tuleb.':'').'</p></section>';
+        $any53=($any53??false)||$df;$o.='<li'.($k===$from?' class="tn10"':'').'><b>'.pp201000_e(pp201000_day($d)).'</b><span>'.pp201000_e($name).($k===$from?'<small class="tn28">täna</small>':'').($dg?'<small>tainapäev</small>':'').($df?'<small class="df53">'.pp201000_e(count($df)>2?count($df).' pitseerial on kodulehel teine aeg':implode('; ',$df)).'</small>':'').'</span><em>'.$s.'</em></li>';}
+    return $o.'</ul><p class="nt10">'.($W?'Lahti ja kinni on kodulehe tavalise nädala järgi, lisatud pühade aeg on ees. ':'').(!empty($any53)?'<b>Klient näeb trükisel ja kodulehel eri aega: muuda aeg ka kodulehel.</b>':'Kontrolli, kas pühade aeg on kodulehel õige.').($dough?' Tainapäeval küsi enne, kas tainas tuleb.':'').'</p></section>';
 }
