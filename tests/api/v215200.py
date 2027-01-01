@@ -79,6 +79,6 @@ check('two ticks stay',sorted(J('os-avamised-v19950.json')['a'][i]['m'])==sorted
 l=P(action='tk43',what='new',n='Mari',t='Valga',b='peetri');i=re.search(r'p=([a-f0-9]{8})',l).group(1);P(action='tk43',what='date',p=i,d=d(4));P(action='tk43',what='edit',p=i,n='Mari M',t='Valga',b='peetri');P(action='tk43',what='step',p=i,k='kohtumine')
 r=J('os-teekond-v204400.json')['p'][i];check('partner: name, step and date live side by side',r['n']=='Mari M' and set(r['s'])=={'avaldus','kohtumine'} and r['d']=='',r)
 # --- pages
-for v,w in (('kontroll','Kontrollimata <span>'),('raske','<h2>Raske olukord'),('votjad&osa=kirjad','(arve number)'),('kampaaniad&osa=tulemused','Viimased 30 päeva')):
+for v,w in (('kontroll','Kontrollimata <span>'),('raske','<h2>Raske olukord'),('votjad&osa=kirjad','(arve number)'),('kampaaniad&osa=tulemused','Viimase 30 päeva')):
     c,h,_=req(o,'os/?v='+v);check('page '+v,c==200 and not bad(h) and bal(h) and w in h,h[-600:])
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 21.0.81 (01.01.2027): пустые страницы без нулей и повторов
+
+- Kampaaniad → Tulemused: пока ничего не открывали, нет ряда из трёх нулей и второго пояснения.
+- Kuu pitsa: если про Peetri и Pappa сказано одно и то же, это одна карточка, а не две.
+- Kaebused: «0 lahti» не пишется второй раз, число уже стоит на вкладке.
+- Uus pitsa: «Bränd», как на остальных страницах.
+
 ## 21.0.80 (01.01.2027): Frantsiis
 
 - Partnerid и Partneri teekond: «+ Lisa partner» и «+ Uus avaldus» такие же зелёные кнопки, как «+ Uus leping» и «+ Uus tarnija».
