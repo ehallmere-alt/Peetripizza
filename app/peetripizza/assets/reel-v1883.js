@@ -251,7 +251,7 @@
     formBox.appendChild(field('Pealkiri', head, 'wide'));
     S.offers.forEach((o, idx) => {
       const card = el('fieldset', { class: 'card83' });
-      card.appendChild(el('legend', { text: S.offers.length > 1 ? (idx + 1) + '. pitseeria' : 'Pitseeria' }));
+      if (S.offers.length > 1) card.appendChild(el('legend', { text: (idx + 1) + '. pitseeria' })); // v21.0.83: one pizzeria = its field says it already
       const sel = el('select');
       sel.appendChild(el('option', { value: '0', text: '— vali —' }));
       POINTS.forEach(p => { const op = el('option', { value: String(p.id), text: p.name + (p.brand === 'pappa' ? ' (Pappa)' : '') }); if (p.id === o.pid) op.selected = true; sel.appendChild(op); });
