@@ -49,6 +49,7 @@ req(o,'os/',{'csrf':t,'action':'mgr-add','name':'Mari','password':'juhataja-mari
 m={};c,h,_=req(m,'os/');req(m,'os/',{'csrf':csrf(h),'action':'owner-login','password':'juhataja-mari-1'})
 c,h,_=req(m,'os/?v=retseptid');check('a Juhataja adds nothing',c==200 and len(RJ())==5)
 c,h,_=req(o,'os/?v=retseptid');J=RJ()
+ix=[h.find(x) for x in['class="box32"','class="rc251-grid"','class="pr69"','class="rc251-add"']];check('v21.0.69: Retseptid: what is missing, the recipes, print, a new one, who confirmed',-1 not in ix and ix==sorted(ix) and h.rfind('Kinnitused')>ix[3],ix)
 check('Retseptid opens with all website pizzas',c==200 and not bad(h) and len(J)>100,(c,len(J)))
 check('own photo and own ingredients stay',J['aaaaaaa2']['photo']=='own1' and 'site' not in J['aaaaaaa2'] and J['aaaaaaa4']['rows'][0]['i']=='Minu juust' and J['aaaaaaa4'].get('site','').startswith('peetri-'),J['aaaaaaa4'])
 check('name only: toppings and photo from the site',[x['i'] for x in J['aaaaaaa3']['rows']]==['Juust','Ananass','Suitsukana','Kaste','Paprika'] and J['aaaaaaa3'].get('site'),J['aaaaaaa3'])

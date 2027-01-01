@@ -18,7 +18,7 @@
 .os93 .b70 h3{margin:0 0 8px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#5d6e64}
 .os93 .row70{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
 .os93 .lbl70{font-size:14px;font-weight:650;margin-right:2px}
-.os93 .b70:not(.set70) button,.os93 .set70 .ph70 button,.os93 .btn70{min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid #d4ded8;background:#fff;color:#14352a;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.os93 .b70:not(.set70) button,.os93 .set70 .tf70 button,.os93 .btn70{min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid #d4ded8;background:#fff;color:#14352a;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .os93 .b70:not(.set70) button.primary{background:#0f3d2a;border-color:#0f3d2a;color:#fff}
 .os93 .b70:not(.set70) button[disabled]{opacity:.45;cursor:default}
 .os93 .btn70 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
@@ -27,9 +27,9 @@ html body.os93.pp1861-owner main .k70b .b70 .seg70 button{min-height:38px;border
 html body.os93.pp1861-owner main .k70b .b70 .seg70 button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(8,38,25,.18);color:#0f3d2a}
 .os93 .msg70{display:flex;gap:8px;margin:10px 0 0}
 .os93 .msg70 input{flex:1;min-width:0;min-height:40px;border:1px solid #d4ded8;border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;background:#fff}
-.os93 .ph70 label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:650;color:#5d6e64}
-.os93 .ph70{align-items:flex-end}
-.os93 .ph70 label{min-width:0}.os93 .ph70 input{width:100%;box-sizing:border-box}
+.os93 .tf70 label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:650;color:#5d6e64}
+.os93 .tf70{align-items:flex-end}
+.os93 .tf70 label{min-width:0}.os93 .tf70 input{width:100%;box-sizing:border-box}
 .os93 .note70{margin:8px 0 0;font-size:13px;color:#2f5a44;font-weight:600}
 .os93 .muted70{margin:0 0 8px;font-size:13px;color:var(--mut)}
 .os93 .b70 .t93,.os93 .b70 .qr70{margin-top:10px;font-size:13px}
@@ -49,7 +49,7 @@ html body.os93.pp1861-owner main .k70b .b70 .seg70 button[aria-pressed="true"]{b
 .os93 details.set70 .who{display:none}
 .os93 details.set70>header{display:flex;justify-content:flex-start;margin:0 0 10px}
 .os93 .set70 .switches li>div>p:not(.warn){display:none} /* owner: less text — the switch name says it */
-.os93 .set70 .ph70 button{flex:none}
+.os93 .set70 .tf70 button{flex:none}
 @media(max-width:640px){
  .os93 .k70b{grid-template-columns:1fr;gap:10px}
  .os93 .r21 details.k70>summary{grid-template-columns:minmax(0,1fr) 18px;grid-template-areas:"nm ch" "st ch" "site ch"}

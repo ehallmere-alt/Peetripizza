@@ -43,6 +43,7 @@ views=set(re.findall(r"'([a-z-]+)'",src.split("if(!in_array($view,[")[1].split('
 place=json.loads(subprocess.run(['php','-r','require $argv[1]."/auth/os-menuu-v206000.php";$o=[];foreach(array_slice($argv,2) as $v){$in=isset(PP206000_CHILD[$v]);foreach(pp206000_map() as $g)foreach($g[1] as $s)foreach($s[2] as $p)if(preg_match("/^".$v."(?![a-z-])/",$p[0]))$in=true;$o[$v]=$in;}echo json_encode($o);',WEB]+sorted(views),capture_output=True,text=True).stdout)
 lost=[v for v,ok in place.items() if not ok and v not in ('kb-img','ek-fail','ft-img')]
 check('a new page can not be forgotten: every view is on the map (pp206000_map) or belongs to one that is',not lost,lost)
+_,h=req(o,'os/?v=grammid&b=peetri');check('v21.0.69: Grammid and Allergeenid lead to each other',lit(h)=='tooted' and re.search(r'class="sec67.*?v=allergeenid"',h,re.S) and re.search(r'class="sec67.*?v=grammid"',req(o,'os/?v=allergeenid')[1],re.S))
 _,h=req(o,'os/?v=kampaaniad&osa=omahind');check('Omahind is in Menüü',lit(h)=='tooted' and '<h1>Omahind</h1>' in h)
 _,h=req(o,'os/?v=kampaaniad&osa=reklaam');check('Postitused is in Reklaam, one strip of tabs, no old strip',lit(h)=='kampaaniad' and '<h1>Postitused</h1>' in h and 'aria-label="Kampaaniad"' not in h)
 _,h=req(o,'os/?v=pitseeriad');check('Seaded: Kõik lehed and Lukusta, no video',lit(h)=='gear' and 'href="?v=veel"' in h and 'class="lk60"' in h and 'href="?v=video"' not in h)
