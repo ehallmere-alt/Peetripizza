@@ -48,7 +48,7 @@ return [
  'h_special'=>'Erijuhud',
  'special'=>[
   ['Ettetellimus','Kaardil <b>ETTETELLIMUS · 19:15</b>. Nupp on hall kuni algusajani: <b>Alusta 18:45</b>. Õigel ajal tuleb aken ja heli: vajuta <b>Alusta valmistamist</b>.'],
-  ['Kuller','Kui ekraan palub kinnitada ka Peetri paneelis, tee seda kohe.'],
+  ['Kuller','Kui ekraan palub kinnitada ka Peetri paneelis, tee seda kohe. Aadress ja uks on kaardil ja tšekil.'],
   ['Keeldu tellimusest','Puuduta kliendi nime → <b>✕ Keeldu tellimusest</b> → kirjuta põhjus. Klient põhjust ei näe: helista talle.'],
   ['Omanikult','Riba üleval: teade või ülesanne omanikult. <b>Selge</b>, <b>Tehtud</b> või <b>Hiljem</b> (2 tundi).'],
  ],
@@ -122,7 +122,7 @@ return [
  'h_special'=>'Особые случаи',
  'special'=>[
   ['Ettetellimus','Предзаказ: на карточке <b>ETTETELLIMUS · 19:15</b>. Кнопка серая до времени старта: <b>Alusta 18:45</b>. В нужное время окно и звук: нажми <b>Alusta valmistamist</b>.'],
-  ['Kuller','Если экран просит подтвердить и в панели Peetri, сделай это сразу.'],
+  ['Kuller','Если экран просит подтвердить и в панели Peetri, сделай это сразу. Адрес и дверь есть на карточке и на чеке.'],
   ['Keeldu tellimusest','Отказ: нажми на имя клиента → <b>✕ Keeldu tellimusest</b> → напиши причину. Клиент её не видит: позвони ему.'],
   ['Omanikult','Полоса сверху: сообщение или задача от владельца. <b>Selge</b> (понятно), <b>Tehtud</b> (сделано) или <b>Hiljem</b> (на 2 часа).'],
  ],
@@ -196,7 +196,7 @@ return [
  'h_special'=>'Special cases',
  'special'=>[
   ['Ettetellimus','Pre-order: the card says <b>ETTETELLIMUS · 19:15</b>. The button is grey until the start time: <b>Alusta 18:45</b>. At the right time a window and a sound: tap <b>Alusta valmistamist</b>.'],
-  ['Kuller','If the screen asks to confirm in the Peetri panel too, do it right away.'],
+  ['Kuller','If the screen asks to confirm in the Peetri panel too, do it right away. The address and the door are on the card and the ticket.'],
   ['Keeldu tellimusest','Refuse: tap the customer name → <b>✕ Keeldu tellimusest</b> → write the reason. The customer does not see it: call them.'],
   ['Omanikult','Strip at the top: a note or task from the owner. <b>Selge</b> (got it), <b>Tehtud</b> (done) or <b>Hiljem</b> (2 hours).'],
  ],

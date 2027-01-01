@@ -670,7 +670,7 @@ await test('v21.0.37: Statistika keeps its numbers when the internet is gone; an
  assert((await get())[0]==='—','month shows the numbers of today');await p.ctx.close();
 });
 
-await test('v19.47 Statistika: Kinni olnud — total, times, each closing with who; month = by who; no data = Andmed puuduvad',async()=>{
+await test('v19.47 Statistika: Kinni olnud — total, times, each closing with who; month = by who; no data = no block',async()=>{
  const p=await page(browser);let closed=null;
  const T=Date.parse('2026-12-18T12:05:00+02:00');
  await p.route('**/api/kitchen-analytics.php*',r=>{if(r.request().method()==='POST')return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});
@@ -691,7 +691,7 @@ await test('v19.47 Statistika: Kinni olnud — total, times, each closing with w
  closed={seen:true,min:0,n:0,by:{},list:[]};r=await open('today');
  assert(r.shown&&/0 min/.test(r.txt)&&/Ei olnud kinni/.test(r.txt),'none '+r.txt);
  closed={seen:false,min:0,n:0,by:{},list:[]};r=await open('yesterday');
- assert(r.shown&&/Andmed puuduvad/.test(r.txt),'no data '+r.txt);
+ assert(!r.shown,'v21.0.62: nothing known, so no block: '+r.txt);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 

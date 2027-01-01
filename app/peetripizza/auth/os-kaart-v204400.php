@@ -73,7 +73,7 @@ function ppfr_map_page(array $c): string {
     if(count($near)>1){$z=4.4;$zxy=static function(string $t)use($z):array{[$x,$y]=ppfr_map_xy($t);return [($x-208)*$z,($y-20)*$z];};
         $o.='<h3 id="ymbrus43">Tallinn ja ümbrus</h3>'.$svg('0 0 600 366',' transform="scale('.$z.') translate(-208 -20)"',$draw($near,[],$zxy,false),'Tallinna ja ümbruse kaart');}
     $o.='</section>';
-    $row=static fn(int $id,array $p,bool $os):string=>'<li>'.pp1895_brand($id).'<div>'.($os?'<a href="?v=koht&amp;id='.$id.'">'.$e($p['n']).'</a>':'<b>'.$e($p['n']).'</b>').pp202900_line($p['s']).'</div><strong>'.($p['m']===null?'':$e(pp1861_eur($p['m'],true))).'</strong></li>';
+    $row=static fn(int $id,array $p,bool $os,bool $st=true):string=>'<li>'.pp1895_brand($id).'<div>'.($os?'<a href="?v=koht&amp;id='.$id.'">'.$e($p['n']).'</a>':'<b>'.$e($p['n']).'</b>').($st?pp202900_line($p['s']):'').'</div><strong>'.($p['m']===null?'':$e(pp1861_eur($p['m'],true))).'</strong></li>';
     $ids=array_flip(array_map('intval',$c['ids']));
     $o.='<div class="two95"><section class="panel k95 ka43" id="linn43"><header><h2>Linnad</h2></header>';
     foreach($T as $t=>$P){uasort($P,static fn($a,$b)=>[$b['m']??-1,$a['n']]<=>[$a['m']??-1,$b['n']]);$m=ppfr_map_sum($P);
@@ -81,7 +81,7 @@ function ppfr_map_page(array $c): string {
     if($lost){$o.='<h3>Kaardil puudu</h3><ul class="ls43b">';foreach($lost as $id=>$p)$o.=$row($id,$p,isset($ids[$id]));$o.='</ul>';}
     $o.='</section><div class="cl43">';
     $B=array_filter($D,static fn($p)=>$p['m']!==null);uasort($B,static fn($a,$b)=>$b['m']<=>$a['m']);
-    if($B){$o.='<section class="panel k95 ka43"><header><h2>Kus müüakse rohkem</h2></header><p class="hint30">30 täis päeva, ilma tänaseta.</p><ol class="ls43b">';foreach(array_slice($B,0,10,true) as $id=>$p)$o.=$row($id,$p,isset($ids[$id]));$o.='</ol></section>';}
+    if($B){$o.='<section class="panel k95 ka43"><header><h2>Kus müüakse rohkem</h2></header><p class="hint30">30 täis päeva, ilma tänaseta.</p><ol class="ls43b">';foreach(array_slice($B,0,10,true) as $id=>$p)$o.=$row($id,$p,isset($ids[$id]),false);$o.='</ol></section>';}
     if($E){$li=static function(array $L)use($e):string{$h='<ul class="em43l">';foreach($L as $t=>[$n,$k])$h.='<li><b>'.$e($t).'</b><span>lähim '.$e($n).' · '.$k.' km</span></li>';return $h.'</ul>';};
         $o.='<section class="panel k95 ka43"><header><h2>Kus meid veel pole</h2><span class="cn95">'.count($E).' linna</span></header><p class="hint30">Linnad, kus '.PPFR_MAP_NEAR.' km ümbruses pitseeriat pole. Kaugus on otsejoones.</p>'.$li(array_slice($E,0,10,true)).(count($E)>10?'<details class="act"><summary>Näita kõiki</summary>'.$li(array_slice($E,10,null,true)).'</details>':'').'</section>';}
     return $o.'</div></div><p class="sr43c">Kaart: Natural Earth. Linnade asukohad: GeoNames, CC BY 4.0.</p>';

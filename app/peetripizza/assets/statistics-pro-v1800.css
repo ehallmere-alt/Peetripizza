@@ -274,3 +274,7 @@
 #statisticsPage #pp1800-dashboard {
     display:block!important;
 }
+/* v21.0.62: a period without orders */
+.sp-none .sp-kpis>:nth-child(n+3),.sp-none .sp-grid,.sp-none .sp-note{display:none!important}
+.sp-none .sp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.sp-none .sp-message{font-size:16px!important;padding:14px 0!important}

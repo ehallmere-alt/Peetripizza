@@ -45,7 +45,7 @@ function pp203200_stars(string $name,array $ids,callable $nameOf,callable $chip)
     foreach($ids as $id)foreach(pp1861_ratings((int)$id) as $r){if(!is_array($r['i']??null))continue;$any=true;
         foreach($r['i'] as $n)if(pp203000_key((string)$n)===$k){$R[]=['id'=>(int)$id]+$r;break;}}
     $o='<section class="panel wide hi32" id="hinded32"><header><h2>'.pp1895_ico('star').'Hinded</h2></header>';
-    if(!$R)return $o.'<p class="empty">'.($any?'Selle tootega tellimusi pole veel hinnatud.':'Selle toote kohta pole veel ühtegi hinnet.').'</p></section>';
+    if(!$R)return $any?$o.'<p class="empty">Selle tootega tellimusi pole veel hinnatud.</p></section>':''; // v21.0.62: no ratings at all = no block
     $avg=static function(string $f)use($R):?array{$v=array_column($R,$f);return $v?[array_sum($v)/count($v),count($v)]:null;};
     $o.='<dl>';foreach(['t'=>'Maitse','s'=>'Teenindus','p'=>'Tellimine'] as $f=>$n)if($a=$avg($f))$o.='<div><dt>'.$n.'</dt><dd>'.pp203000_n($a[0],1).' <small>'.$a[1].((int)$a[1]===1?' hinne':' hinnet').'</small></dd></div>';$o.='</dl>';
     usort($R,static fn($a,$b)=>[$b['d'],$b['at']??0]<=>[$a['d'],$a['at']??0]);

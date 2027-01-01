@@ -125,5 +125,5 @@ function ppfr_path_page(array $c): string {
     }elseif(!$all)$o.='<p>Lisa siia igaüks, kes tahab oma pitseeriat avada. Siis on näha, kes on millisel sammul ja mis on järgmine.</p>'.pp209100_steps(array_map(static fn($k,$s)=>[$k,$s[0]],array_keys(PPFR_STEPS),PPFR_STEPS)).pp20600_stub('teekond');
     else $o.='<p class="empty">Praegu pole kedagi teel.</p>';
     foreach([['Avatud',$open],['Pooleli jäetud',$off]] as [$t,$L])if($L){$o.='<details class="act"><summary>'.$t.' '.count($L).'</summary><ul class="ls95">';foreach($L as $pid=>$x)$o.='<li><a href="?v=teekond&amp;p='.$pid.'"><span class="n95"><b>'.$chip($x['b']).$e($x['n']).'</b><small>'.$e($x['t']).'</small></span></a></li>';$o.='</ul></details>';}
-    return $o.'</section><section class="panel wide k95"><header><h2>Uus avaldus</h2></header><form method="post" class="f95">'.$hid('new').ppfr_path_fields([]).'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></section>';
+    return $o.'</section><section class="panel wide k95 ad61"><details class="act"><summary>+ Uus avaldus</summary><form method="post" class="f95">'.$hid('new').ppfr_path_fields([]).'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></details></section>';
 }

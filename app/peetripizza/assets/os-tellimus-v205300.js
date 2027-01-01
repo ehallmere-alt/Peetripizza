@@ -12,6 +12,7 @@
    return {a:x.dataset.a,u:x.dataset.u,n:x.dataset.n,w:x.dataset.w||'',one:!!x.dataset.one,s:s?s.value:x.querySelector('[data-s]').dataset.s,q,c};}).filter(x=>Object.keys(x.c).length);};
  const total=c=>Object.values(c).reduce((a,b)=>a+b,0),files=W=>W.reduce((a,x)=>a+(x.one?1:Object.keys(x.c).length),0);
  function show(){
+  const c=pl.filter(x=>x.checked),kn=$('kn53');if(kn)kn.textContent=c.length===pl.length?'kõik '+pl.length+(pl.length===1?' pitseeria':' pitseeriat'):c.length===1?name[c[0].value]:c.length+' / '+pl.length+' pitseeriat';
   const W=want(),n=files(W);go.disabled=!n;sum.textContent=n?W.reduce((a,x)=>a+total(x.c),0)+' tk, '+n+(n===1?' fail':' faili'):'Vali vähemalt üks trükis ja pitseeria.';
   const act=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:'';if(act)return; // somebody types in the table
   mx.textContent='';const on=li.filter(x=>x.querySelector('input[type=checkbox]').checked);

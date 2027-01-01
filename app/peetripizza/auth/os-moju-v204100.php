@@ -189,11 +189,11 @@ function pp204100_results(array $c): string {
     if($R){$o.='<h3>Kampaaniad</h3><div class="tablewrap"><table class="tb41 km87"><thead><tr><th>Kampaania</th><th>Avamisi</th><th>Käive</th></tr></thead><tbody>';
         foreach($R as [$t,$w,$q,$x,$k])$o.='<tr><th><a href="?v=kampaaniad&amp;k='.$k.'">'.$e($t).'</a><small>'.$e($w).'</small></th><td data-s="'.($q===1?'avamine':'avamist').'"><b>'.$q.'</b></td><td>'.($x?(pp1861_delta($x['m'],$x['pm'])?:'sama').'<small>'.pp1861_eur($x['m'],true).', enne '.pp1861_eur($x['pm'],true).'</small>':'<small>andmeid veel pole</small>').'</td></tr>';
         $o.='</tbody></table></div>';}
-    else $o.='<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud.</p>';
+    else $o.='<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud.'.($T||array_sum($kind)?'':' QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.').'</p>';
     if($T){$o.='<h3>Pitseeriad</h3><div class="tablewrap"><table class="tb41"><thead><tr><th>Pitseeria</th><th>Plakat</th><th>Laud</th><th>Karp</th><th>Käive</th></tr></thead><tbody>';
         foreach($T as [$id,$p,$l,$v,$m,$b])$o.='<tr><th>'.($c['brandChip'])($id).'<a href="?v=koht&amp;id='.$id.'">'.$e(($c['nameOf'])($id)).'</a></th><td>'.($p?:'–').'</td><td>'.($l?:'–').'</td><td>'.($v?:'–').'</td><td>'.($b>0?(pp1861_delta($m,$b)?:'sama'):'–').'</td></tr>';
         $o.='</tbody></table></div>'.(!empty($Q['p'][0])?'<p class="hint95">Ühist plakatit avati '.$Q['p'][0].((int)$Q['p'][0]===1?' kord':' korda').', pitseeriat sealt ei näe. Et näha, vali plakatil pitseeria.</p>':'');}
-    elseif(!array_sum($kind))$o.='<p class="empty">QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p>';
+    elseif($R&&!array_sum($kind))$o.='<p class="empty">QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p>';
     return $o.'<p class="hint95">Viimased 30 päeva. Loeme avamisi, mitte tellimusi. Käive on võrreldud sama pika ajaga enne, ka ilm ja pühad mõjutavad. Flaieri ja menüülehe kood viib otse kodulehele, seda me ei loe.</p></section>';
 }
 
