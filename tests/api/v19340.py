@@ -113,7 +113,7 @@ c,tt=req(o,'os/?v=tooted&p=7');p=tt[tt.index('id="partner320"'):tt.index('</sect
 check('own keywords count',re.search(r'<b>Pagar</b>.*?<b class="q">\d+ tk</b>',p,re.S),p[:900])
 # 6 kuu aruanne
 c,k=req(o,'os/?v=kuu')
-check('kuu: fee table','<h3>Frantsiisitasu</h3>' in k and 'Robinsoni Restoranid' in k)
+check('kuu: the fee is a column of «Pitseeriad» (v21.0.89)','<h3>Frantsiisitasu</h3>' not in k and '<th>Frantsiisitasu</th>' in k and 'Robinsoni Restoranid' in k)
 check('kuu: pizzeria picker','class="pick320"' in k and '?v=kuu&amp;m=' in k)
 c,k=req(o,'os/?v=kuu&id=47')
 check('kuu one: title',re.search(r'<h2>Kolde Selver</h2><p>Pitseeria kuuaruanne',k),k[:300])

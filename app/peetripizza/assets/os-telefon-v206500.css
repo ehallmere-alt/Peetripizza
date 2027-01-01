@@ -151,3 +151,13 @@ html body.os93 .iv96.noe87 summary{grid-template-columns:auto minmax(0,1fr) auto
 }
 /* v21.0.88: an open report row always shows its text, also when there are no numbers yet */
 html body.os93.os93 details.more570 .rp13 section.panel:has(>p.empty:only-of-type){display:block!important}
+/* v21.0.89: Kuu aruanne: the franchise fee is a column of «Pitseeriad», one table instead of two with the same turnover */
+html body.os93 .a4 .fe89 .f89{font-weight:700;white-space:nowrap}
+html body.os93 .a4 .fe89 .f89 small{display:block;font-weight:500;color:#56655c}
+html body.os93 .a4 .fn89{margin:6px 0 0;font-size:13px;color:#56655c}
+@media screen and (max-width:720px){
+ html body.os93 .a4 .fe89.pt215 tr{grid-template-columns:minmax(0,1.5fr) .9fr .9fr minmax(0,1.3fr) .6fr}
+ html body.os93 .a4 .fe89.nr215 tr{grid-template-columns:minmax(0,1.3fr) 1fr 1fr minmax(0,1.3fr)}
+ html body.os93 .a4 .fe89.nr215 :is(td,thead th):last-child{display:none}
+}
+@media print{html body.os93 .a4 .fe89.nr215 :is(td,thead th):last-child{display:none}html body.os93 .a4 .fe89 .f89 small{display:inline}}
