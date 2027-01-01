@@ -7,3 +7,4 @@
 /* v21.0.61: help in one row */
 html body #settingsPage#settingsPage .pp2161-abi{justify-content:flex-start!important;gap:8px!important}
 html body #settingsPage#settingsPage .pp2161-abi>div{flex:1 1 60px!important}
+@media(max-width:420px){html body #settingsPage#settingsPage#settingsPage#settingsPage .pp2161-abi{flex-wrap:wrap!important}html body #settingsPage#settingsPage#settingsPage#settingsPage .pp2161-abi>div{flex:1 1 100%!important}html body #settingsPage#settingsPage#settingsPage#settingsPage .pp2161-abi>a{flex:1 1 auto!important;justify-content:center;text-align:center}}

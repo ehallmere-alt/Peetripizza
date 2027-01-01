@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 /* Written by tools/kitchen-bundle.py. Do not edit. */
 return [
- ['kitchen-all-a-v20350.css?v=13f797af4b34',[
+ ['kitchen-all-a-v20350.css?v=2d6f6a53646a',[
   '<link rel="stylesheet" href="assets/statistics-pro-v1800.css?v=18.00.2">',
   '<link rel="stylesheet" href="assets/kitchen-design-two-v1799.css?v=1860clean">',
   '<link rel="stylesheet" href="assets/ui-v1830.css?v=18.6.0">',

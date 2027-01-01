@@ -2647,7 +2647,7 @@ await test('v20.88.0: dough page says how much dough comes today and tomorrow, a
   assert(d.n===1&&/pole näha/.test(d.t)&&/21:40/.test(d.t),'unknown: '+JSON.stringify(d));
   holiday={day:'2027-01-01',name:'uusaasta',today:false,order_today:true}; // 21.0.37
   await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForTimeout(600);d=await look();
-  assert(d.n===2&&/^Reede 1\.1 on uusaasta/.test(d.t)&&/Küsi üle/.test(d.t)&&d.w<=vp.width,'holiday: '+JSON.stringify(d));
+  assert(d.n===1&&/pole näha/.test(d.t)&&/^Reede 1\.1 on uusaasta/.test(d.t)&&/Küsi üle/.test(d.t)&&d.w<=vp.width,'holiday: '+JSON.stringify(d));
   assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
  }
 });
@@ -2680,11 +2680,11 @@ await test('v21.0.57: ticket — allergy only from the note, dough on its pizza,
  await p.waitForFunction(()=>document.querySelectorAll('#ordersPage .ordercard .pp1728-due').length>=3&&window.PPPrint169,null,{timeout:15000});await p.waitForTimeout(1500);
  const r=await p.evaluate(([a,b,c])=>{const card=n=>document.querySelector('#ordersPage .ordercard[data-order-id$="'+n+'"]');const h=o=>PPPrint169.html(o);const al=x=>(x.match(/class="allergy[^"]*">([^<]*)/)||['',''])[1];
   return {t1:al(h(a)),dough:/GLUTEENIVABA/i.test(h(a))&&/>Täistera</i.test(h(a)),t2:al(h(b)),pre:h(c).includes('HOMME '),s1:!!card('1').querySelector('.pp19680-allergy'),s2:card('2').querySelector('.pp19680-allergy')?.textContent||'',
-   line:card('3').querySelector('.pp1729-pre')?.textContent||'',btn:card('3').querySelector('[data-pp1856]')?.dataset.pp1856||'',due:card('2').querySelector('.pp1728-due').textContent,want:new Date(b.deadline).toLocaleTimeString('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}),
+   line:card('3').querySelector('.pp1729-pre')?.textContent||'',btn:card('3').querySelector('[data-pp1856]')?.dataset.pp1856||'',due:card('2').querySelector('.pp1728-due').textContent,due3:card('3').querySelector('.pp1728-due').textContent,want:new Date(b.deadline).toLocaleTimeString('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}),
    drawer:getComputedStyle(document.querySelector('#drawer')).visibility}},[o1,o2,o3]);
  assert(/^NB! gluten$/i.test(r.t1.trim())&&r.dough,'chosen toppings are not an allergy, dough is written: '+JSON.stringify(r));
  assert(/^ALLERGIA: tsöliaakiaga/i.test(r.t2)&&/TSÖLIAAKIAGA/.test(r.s2)&&!r.s1,'coeliac / «ei ole»: '+JSON.stringify(r));
- assert(r.pre&&/HOMME /.test(r.line)&&/^Homme \d\d:\d\d$/.test(r.btn),'pre-order for tomorrow: '+JSON.stringify(r));
+ assert(r.pre&&r.line==='ETTETELLIMUS'&&/Homme/i.test(r.due3)&&/^Homme \d\d:\d\d$/.test(r.btn),'pre-order for tomorrow: '+JSON.stringify(r));
  assert(r.due.includes(r.want)&&r.drawer==='hidden','time / menu: '+JSON.stringify(r));
  await p.click('#menuBtn');await p.waitForTimeout(400);assert(await p.evaluate(()=>getComputedStyle(document.querySelector('#drawer')).visibility)==='visible','menu opens');
  assert(!errs.length,errs.join(' | '));await ctx.close();
