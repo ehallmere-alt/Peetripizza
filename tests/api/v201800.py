@@ -79,6 +79,6 @@ f=php('echo pp201800_fold($argv[2])."|".pp201800_fold($argv[3]);',box,'<ul>'+'<l
 check('(4) four rows, the rest under a tap, a short list as it was',f=='<section><ul>'+'<li>x</li>'*4+'</ul><details class="m13"><summary>Veel 7</summary><ul>'+'<li>x</li>'*7+'</ul></details></section>|<ul>'+'<li>x</li>'*5+'</ul>',f)
 c,h=page('?v=retseptid');check('Retseptid opens',c==200 and not bad(h) and bal(h))
 c,h=page('?v=pitseeriad');n=h.count('<tr><th scope="row">');A=cut(h,'class="ad18"','</div>')
-check('(5) Andmed: the same rows for the phone and the computer',c==200 and bal(h) and A.count('<details>')>=15 and A.count('Hoitakse: ')==A.count('<details>') and 'class="d71"' in h,(n,A.count('<details>')))
+check('(5) Andmed: one list for the phone and the computer (v21.0.68)',c==200 and bal(h) and A.count('<details>')>=15 and A.count('Hoitakse: ')==A.count('<details>') and 'class="d71"' not in h,(n,A.count('<details>')))
 check('no style attribute in the new code','style="' not in open(WEB+'/auth/os-vordlus-v201800.php').read())
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

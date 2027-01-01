@@ -201,3 +201,23 @@ html body.os93.org67 .koik60 .pt67{margin:12px 0 2px;font-size:14px;font-weight:
 @media(min-width:1020px){html body.os93.org67 .sec67 a[href="?v=kaebused"]{display:none}}
 @media(min-width:1240px){html body.os93.org67 .sec67 a[href="?v=kalender"]{display:none}}
 @media(min-width:1020px) and (max-width:1100px){html body.os93.org67 .band nav.tabs67 a{padding-left:8px!important;padding-right:9px!important;gap:5px!important}}
+/* v21.0.68: Seaded in four named parts */
+html body.os93 .st19-nav .gr68{margin:12px 10px 2px;font-size:13px;font-weight:700;color:#56655c}
+html body.os93 .st19-nav .gr68:first-child{margin-top:6px}
+html body.os93 .st19-nav .gr68+a{box-shadow:none}
+html body.os93 .st19-nav .st19-out .st19-ico{background:#e8f2ec;color:#17643f}
+html body.os93 .st19-nav a.st19-out .tx65i{font-weight:800}
+html body.os93 .sms75f .chk input{flex:none}
+@media(max-width:720px){html body.os93.org67 .tv44p li{grid-template-columns:12px 112px minmax(0,1fr)}}
+@media(min-width:900px){
+ html body.os93 .st19-nav{max-height:calc(100vh - var(--hd59,0px) - 28px);overflow-y:auto}
+ html body.os93 .st19-nav a,html body.os93 .st19-nav .lk60 button{min-height:46px!important;padding-top:5px!important;padding-bottom:5px!important}
+ html body.os93 .st19-nav [data-k68="koik"]{display:none}
+}
+html body.os93 .st19-nav .lk60 small{color:#56655c;font-weight:400}
+@media(min-width:721px){html body.os93.org67 .sw74 .sc19100 tbody th,html body.os93.org67 .sw74 .sc19100 tbody th a{white-space:normal;overflow:visible;max-width:none;text-overflow:clip}}
+html body.os93.org67 .k70[open]>summary .hl67,html body.os93.org67 details[open]>summary>.hl67{display:none}
+@media(min-width:900px){html body.os93.org67 .sw74 .sc19100 :is(th):first-child{min-width:138px}}
+html body.os93 .st19-nav a{position:relative}
+html body.os93 .st19-nav a+a{box-shadow:none}
+html body.os93 .st19-nav a+a:not(.on)::before{content:"";position:absolute;top:0;left:60px;right:10px;height:1px;background:#eaf0ec}

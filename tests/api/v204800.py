@@ -114,9 +114,10 @@ check('167: the site is silent: it says so and the same code works again','ei va
 c,_,hd=req(n,'tahvel.php',{'k':t,'csrf':csrf(p2)});check('167: second try with the same code',c==303,c)
 z={};check('167: only the owner makes codes',(lambda h:'uus48' not in h)(req(z,'os/?v=kohad&open=47')[1]) and req(z,'os/',{'action':'qr48','id':47,'csrf':'x'})[0] in(200,303,403) and json.load(open(PD+'/tahvel-qr-v204800.json'))['47']['h']==__import__('hashlib').sha256(t.encode()).hexdigest())
 # 172
-h=pg('pitseeriad');nav=h.split('class="st19-nav"')[1].split('</nav>')[0];top,fold=nav.split('<details class="ha48"')
-check('172: three first, the rest in one fold, nothing lost',re.findall('data-st19="(\\w+)"',top)==['koogile','kontaktid','juhatajad'] and re.findall('data-st19="(\\w+)"',fold.split('</details>')[0])==['sms','seadmed','lulitid','kiri','google','andmed'] and '?v=video' not in nav and 'abi.php' in fold.split('</details>')[1],re.findall('data-st19="(\\w+)"',nav))
-check('172: closed by default, open when its section is asked for',fold[:1]=='>' and '<details class="ha48" open' in pg('pitseeriad&sec=kiri'))
+h=pg('pitseeriad');nav=h.split('class="st19-nav"')[1].split('</nav>')[0];G=[(a,re.findall('data-(?:st19|k68)="(\\w+)"',b)) for a,b in re.findall('<h3 class="gr68">([^<]+)</h3>(.*?)(?=<h3|$)',nav,re.S)]
+check('v21.0.68: Seaded in four named parts, no fold, nothing lost',G==[('Köök',['koogile','kontaktid','raske','abi']),('Kliendile',['sms','google']),('Sissepääs',['juhatajad','seadmed']),('Robinsoni OS',['lulitid','andmed','kiri','tekst','koik'])] and 'ha48' not in nav and 'owner-logout' in nav,G)
+check('v21.0.68: every section opens by its address',all('data-open="'+k+'"' in pg('pitseeriad&sec='+k) for k in['koogile','sms','seadmed','lulitid','kiri','andmed']))
+v=pg('veel');check('v21.0.68: Kõik lehed has the same parts and every section',all('?v=pitseeriad#'+k+'"' in v for k in['koogile','kontaktid','sms','google','juhatajad','seadmed','lulitid','andmed','kiri']) and [x for x in re.findall('<h3 class="pt67">([^<]+)',v)][-4:]==['Köök','Kliendile','Sissepääs','Robinsoni OS'],re.findall('<h3 class="pt67">([^<]+)',v))
 # 173
 no=[v for v in['punktid','aruanne','tooted','tainas','koht&id=47','tervis','kalender','kohad','kampaaniad&osa=omahind','kaart'] if 'data-pr48' not in pg(v)]
 yes0=[v for v in['hinnad','kampaaniad&osa=tulemused','karbid'] if 'data-pr48' in pg(v)];check('v21.0.66: no button where there is nothing to print (no menu, only zeros)',not yes0,yes0)

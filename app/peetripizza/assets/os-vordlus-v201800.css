@@ -8,9 +8,7 @@ html body.os93.org67 .rm18 button{min-height:44px;padding:0 18px;border:0;border
 html body.os93.org67 .mn450-snap .m13>summary{margin-top:6px}
 html body.os93.org67 .mn450-snap .m13>ul{margin-top:0}
 /* 5 Andmed */
-.ad18{display:none}
-@media (max-width:640px){
- html body.os93.org67 #andmed .tbl71{display:none}
+@media all{ /* v21.0.68: on the computer too, the long table is gone */
  .ad18{display:block;margin:0 0 14px}
  .ad18 details{border-bottom:1px solid #e4ebe6}
  .ad18 summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:12px;align-items:center;min-height:48px;padding:6px 0;cursor:pointer;list-style:none}

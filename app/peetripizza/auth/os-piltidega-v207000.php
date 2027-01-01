@@ -31,7 +31,7 @@ const PP207000_ICO=[
 ];
 /** Icon of a page of pp206000_map(); a page without its own takes that of the sub-tab. '' never for a page of the map. */
 function pp207000_ico(string $page,string $sub=''): string {
-    $k=str_starts_with($page,'fr&s=')?substr($page,5):$page;$p=PP207000_ICO[$k]??(PP19280_ICONS[$k]??'');
+    $k=str_starts_with($page,'fr&s=')?substr($page,5):$page;$p=PP207000_ICO[$k]??(PP19280_ICONS[$k]??(PP19190_ICONS[['pitseeriad#sms'=>'sms','pitseeriad#google'=>'star','pitseeriad#seadmed'=>'device','pitseeriad#kiri'=>'letter'][$k]??'']??''));
     if($p==='')return pp202800_sub_ico(['kampaaniad&osa=omahind'=>'omahind','kampaaniad&osa=reklaam'=>'postitused'][$k]??$k)?:pp202800_sub_ico($sub!==''?$sub:'pitseeriad');
     return str_starts_with($p,'<svg')?$p:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'.$p.'</svg>';
 }

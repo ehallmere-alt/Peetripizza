@@ -24,20 +24,6 @@ function pp19740_health(int $id,array $point,DateTimeImmutable $nowT): string {
     return $o.'</ul>';
 }
 
-/** (2) Server lines for Seaded → Andmed (were at the bottom of Tervis). Owner only. */
-function pp19740_server_html(): string {
-    try{$S=pp19440_server(time());}catch(Throwable $e){return '';}
-    $gb=static fn(int $b):string=>number_format($b/1073741824,1,',','').' GB';
-    $rows=[
-        [$S['free']!==null&&$S['free']<200*1048576?'warn':'ok','Server',$S['free']!==null?'Vaba ruumi '.$gb($S['free']):'Vaba ruumi ei õnnestunud lugeda'],
-        [$S['files_bad']?'warn':'ok','Programmi failid',$S['files_ok']===null?'Kontrollfail puudub':($S['files_bad']?$S['files_bad'].' faili ei klapi: uuenda serverit uuesti':'Kõik korras')],
-        [!$S['writable']||$S['near']?'warn':'ok','Andmekaust',!$S['writable']?'Andmekausta ei saa kirjutada':($S['near']?'Mõni andmefail on mahupiiri lähedal':'Korras')],
-    ];
-    $o='<h3 class="h3 h74">Server</h3><ul class="tv74 srv74">';
-    foreach($rows as [$c,$b,$t])$o.='<li class="'.$c.'"><i aria-hidden="true"></i><b>'.$b.'</b><span>'.htmlspecialchars($t,ENT_QUOTES).'</span></li>';
-    return $o.'</ul>';
-}
-
 /** (6) Example data for a demo, in one place (Seaded → Andmed). The same forms the Kaebused and Frantsiis pages had. */
 function pp19740_demo_html(string $csrf): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);

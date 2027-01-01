@@ -69,7 +69,7 @@ check('v20.60: Seaded has no sub-tabs, Frantsiis is under Pitseeriad','<nav clas
 check('(3) Seaded → Lülitid in the menu with a count','data-st19="lulitid"' in h and '<b>Lülitid</b><small>0 / 20 sees</small>' in h,re.findall(r'data-st19="lulitid".{0,300}',h))
 check('(3) Lülitid section holds both tables, open','id="lulitid74"' in h and '<details class="lt19100" id="lulitid" open>' in h and '<details class="mu19100" id="muudatused" open>' in h)
 an=h[h.find('id="andmed"'):]
-check('(2) Andmed: server lines','<b>Server</b><span>Vaba ruumi ' in an and '<b>Programmi failid</b>' in an and '<b>Andmekaust</b>' in an,an[:300])
+check('(2) v21.0.68: server lines only in Tervis','<b>Programmi failid</b>' not in an,an[:300])
 check('(6) Andmed: both example buttons','value="kb-demo-add"' in an and 'value="fr-demo-add"' in an)
 check('(6) old example buttons hidden on their pages (CSS)','form.demo47,html body.os93.org67 form.fr280-demo{display:none' in CSS)
 # (6) Kaebused with nothing: one line, no filter row

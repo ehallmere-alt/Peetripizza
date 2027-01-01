@@ -46,7 +46,7 @@ c,h=page('ekraan');p=h.split('Täna enim tellitud')[1];check('Suur ekraan: the s
 c,h=page('kontroll');p=h.split('ko32p')[1].split('</section>')[0];check('Lülitite kontroll: ten rows with icons, one open',c==200 and not bad(h) and p.count('class="ic76"')==10 and p.count('<details open>')==1 and 'Võta märge tagasi' in p and p.count('</details></li>')==10,(p.count('class="ic76"'),p.count('<details open>')))
 c,h=page('kkk');p=h.split('kk53')[1].split('</section>')[0];check('Küsimused: an icon by every question',c==200 and not bad(h) and p.count('<summary>')==p.count('<summary><i class="ic76"')>=8)
 c,h=page('frantsiis');I=re.findall(r'<a href="([^"]+)" class="t-[a-z]+"><i aria-hidden="true">(.*?)</i>',h,re.S);check('Frantsiis: no two tiles with the same icon',c==200 and not bad(h) and len(I)>=10 and len({x[1] for x in I})==len(I),[x[0] for x in I])
-c,h=page('pitseeriad');I=re.findall(r'class="st19-out"><span class="st19-ico">(.*?)</span>',h,re.S);check('Seaded: help and Raske olukord differ',c==200 and not bad(h) and len(I)>=3 and len(set(I))==len(I),len(I))
+c,h=page('pitseeriad');I=re.findall(r'class="st19-out" data-k68="\w+"><span class="st19-ico">(.*?)</span>',h,re.S);check('Seaded: help and Raske olukord differ',c==200 and not bad(h) and len(I)>=3 and len(set(I))==len(I),len(I))
 check('no inline style',not any(' style="' in page(q)[1].split('<main')[1] for q in('kalender','kontroll','kkk','frantsiis')))
 for f in[D,K,SW]:os.remove(f)
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)
