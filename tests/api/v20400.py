@@ -46,7 +46,6 @@ def page(q):
     c,h,_=req(o,'os/'+q);return c,h
 c,h=page('?v=veel');check('v20.60 Kõik lehed: the video has the name of its page','>Kampaania video</span></a>' in h.replace('&shy;',''))
 req(o,'os/',{'csrf':csrf(h),'action':'fr-demo-add'})
-c,h=page('?v=frantsiis');check('Valmis 6.01?: examples point to Seaded → Andmed','href="?v=pitseeriad#andmed">Seaded, Andmed</a>' in h and 'vajuta all' not in h)
 c,h=page('?v=pitseeriad');check('… and the button is really there','value="fr-demo-del"' in h[h.find('id="andmed"'):])
 c,h=page('?v=fr&s=koolitus');L=h[h.find('class="fr280-list"'):]
 check('Koolitus: nobody yet = said once',c==200 and not bad(h) and h.count('Ühtegi õppetundi pole veel läbitud.')==1 and 'Keegi pole veel läbinud' not in h and L.count('<li')>=2)

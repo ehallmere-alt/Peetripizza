@@ -54,9 +54,9 @@ check('(1) Menüü: Tooted, Retseptid, Hinnad with icons',re.findall(r'<span>([^
 bell=cut(h,'id="h58-bell"','</details>');check('(1) bell always there, opens Kaebused',"kõik vastatud" in bell and 'href="?v=kaebused"' in bell and 'meelespea' in bell and 'class="h58-ico h58-bell"' in bell,bell)
 for v,t in (('retseptid','Retseptid'),('retsept&r=aaaaaaaa','Retseptid'),('kampaaniad','Kampaaniad'),('hinnad','Hinnad'),('koduleht&osa=menuu','Hinnad'),('toode&n=Margherita','Tooted')):
     c,h=page('?v='+v);S=cut(h,'<nav class="sub67"','</nav>');check('(1) %s: opens, lit «%s»'%(v,t),c==200 and not bad(h) and bal(h) and re.search(r'aria-current="page"><svg.*?</svg><span>%s<'%t,S),S)
-# (5) «?» on every page, three languages, three lines
+# (5) v21.0.59: «?» is gone from every page (owner)
 for v in ('punktid','aruanne','tooted','kohad','tainas','tervis','pitseeriad','frantsiis','brand','kaebused','kampaaniad','hinnad','retseptid','kuu','aasta','arved','uus','video','esitlus','koht&id=47','fr&s=koolitus'):
-    c,h=page('?v='+v);H=cut(h,'id="abi30"','</details>');check('(5) «?» on '+v,c==200 and not bad(h) and H.count('<ol')==3 and H.count('<li>')==9 and 'lang="ru"' in H,H[:200])
+    c,h=page('?v='+v);check('(5) no «?» on '+v+' (v21.0.59)',c==200 and not bad(h) and 'abi30' not in h)
 # (2)(19) one product
 c,h=page('?v=toode&n=Margherita');M=cut(h,'<main','</main>')
 check('(2) pieces of 30 days, both pizzerias, link to the recipe','30 päeva</dt><dd>%s tk'%'{:,}'.format((30*8+10*22)*3).replace(',',' ') in M.replace('\u00a0',' ') and 'Kolde Selver' in M and 'Kose' in M and '?v=retsept&amp;r=aaaaaaaa' in M,txt(M)[:400])

@@ -55,21 +55,10 @@ check('(3) Lepinguta: pizzeria with turnover and no contract','class="fee430">Le
 check('(3) two contracts at once','Mitu lepingut korraga: Kolde Selver' in sec,sec[-900:])
 check('(3) fee that cannot be counted is named','Tasu ei saa arvutada: Kolde Selver (tasu puudub)' in sec,sec[-900:])
 check('(3) Kose 5% still counted','<b>Kose</b>' in sec and '5% käibest' in sec,sec[:600])
-# (5) Valmis 6.01?
-c,html=req(o,'os/?v=frantsiis')
-r=html[html.find('id="valmis"'):];r=r[:r.find('</details>')]
-check('(5) block on the hub for the owner','class="rdy430"' in html and ('Valmis 6.01?' in r or 'Valmis alustamiseks?' in r) and '0 / 4 valmis' in r,r[:400])
-li=lambda n:(re.search(r'<li><b>'+n+r'</b>(.*?)</li>',r) or re.search('x','y') or type('',(),{'group':lambda s,i:''})()).group(1)
-k=li('Kose')
-a=r[r.find('class="all201"'):];a=a[:a.find('</p>')] # 20.1: missing in every pizzeria = said once on top, a pizzeria missing nothing else has no row
-check('(5) Kinnitatud is missing everywhere: once on top, Kose (all the rest done) without a row','Kõigil puudu' in a and 'Kinnitatud' in a and 'Juhataja' not in a and k=='' and r.count('Kinnitatud')==1,(a,k))
-check('(5) Aardla: no tablet, no contract','✗ Tahvel' in li('Aardla') and '✗ Leping' in li('Aardla') and '✗ Juhataja' in li('Aardla'),li('Aardla'))
-check('(5) missing marks link where to fix it','href="?v=fr&amp;s=lepingud&amp;id=uus"' in li('Keila') and 'href="?v=kohad&amp;open=88"' in li('Aardla'),li('Keila'))
-check('(5) no Näidised line without examples','Näidised on veel sees' not in r,r[-300:])
+# (5) v21.0.59: «Valmis 6.01?» is gone (owner)
+c,html=req(o,'os/?v=frantsiis');check('(5) no «Valmis 6.01?» on the hub','rdy430' not in html and '6.01' not in html and 'fr280' in html,'')
 # (4) examples are no Juhataja task
 req(o,'os/',{'csrf':csrf(html),'action':'fr-demo-add'})
-c,html=req(o,'os/?v=frantsiis')
-check('(5) Näidised line while examples are in','Näidised on veel sees' in html,'')
 clear();m={};c,h=req(m,'os/');req(m,'os/',{'csrf':csrf(h),'action':'owner-login','password':'juhataja-mari-1'})
 c,html=req(m,'os/')
 tk=html[html.find('fr280-tasks'):];tk=tk[:tk.find('</div>')]
