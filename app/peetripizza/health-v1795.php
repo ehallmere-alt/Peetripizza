@@ -16,7 +16,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Süsteemi tervis · <?= pp1890_brand_title() ?></title>
 <link rel="stylesheet" href="assets/health-v1795.css">
-<script src="assets/fetch-limit-v213800.js?v=21.0.57" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/health-v1795.js?v=21.0.57" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.63" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/health-v1795.js?v=21.0.57" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">

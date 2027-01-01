@@ -105,7 +105,7 @@ async function runHealth(){
  if(running)return;running=true;
  const b=$('pp1714-health-run');if(b){b.disabled=true;b.textContent='Kontrollin…';}
  try{const [h,v]=await Promise.allSettled([getJSON('api/system-health.php'),getJSON('api/version.php')]);
-  server=h.status==='fulfilled'?h.value:null;version=v.status==='fulfilled'?v.value:null;lastRun=Date.now();
+  server=h.status==='fulfilled'&&h.value&&Array.isArray(h.value.checks)?h.value:null;version=v.status==='fulfilled'?v.value:null;lastRun=Date.now();
   if(!server)sig.errors+=0;
  }finally{running=false;await renderHealth();}
 }
@@ -141,7 +141,7 @@ async function loadAnalytics(force){
  if(!liveOn()){anData=demoAnalytics();renderAnalytics();return;}
  if(!force&&anData&&!anData.demo&&anData.period===period&&Date.now()-anAt<60000){renderAnalytics();return;}
  anBusy=true;
- try{await syncLive();anData=await getJSON('api/kitchen-analytics.php?period='+encodeURIComponent(period));anAt=Date.now();}
+ try{await syncLive();anData=await getJSON('api/kitchen-analytics.php?period='+encodeURIComponent(period));if(!anData||!Array.isArray(anData.hours))throw new Error('vastus oli poolik');anAt=Date.now();}
  catch(e){anData={error:e.message};}
  finally{anBusy=false;renderAnalytics();}
 }

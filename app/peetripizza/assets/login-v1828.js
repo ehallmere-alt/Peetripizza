@@ -19,7 +19,7 @@
  function paint(){
   const r=chosen();const open=field.classList.contains('pl1828-open');
   btn.setAttribute('aria-expanded',String(open));
-  btn.replaceChildren();
+  btn.textContent='';
   const box=document.createElement('span');box.className='pl1828-pick-main';
   if(r){
    const lab=r.closest('.pl-place');

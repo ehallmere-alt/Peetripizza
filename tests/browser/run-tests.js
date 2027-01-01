@@ -720,6 +720,27 @@ await test('v17.14 dough: unsaved changes guard, edit window badge, history summ
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 
+await test('v21.0.63: an iPad of 2020 (no structuredClone, replaceChildren, dialog, at, replaceAll) still draws the cards, opens the time and the dialogs',async()=>{
+ const p=await page(browser,{viewport:{width:1024,height:768}});
+ await p.addInitScript(()=>{delete window.structuredClone;for(const P of [Element,Document,DocumentFragment])delete P.prototype.replaceChildren;for(const m of ['showModal','close','show'])delete HTMLDialogElement.prototype[m];delete String.prototype.replaceAll;delete Array.prototype.at;delete AbortSignal.timeout;});
+ await p.goto(url);await late(p);
+ assert(await p.locator('.ordercard').count()>0,'no order cards on an old iPad');
+ const r=await p.evaluate(()=>{const d=document.getElementById('orderDialog');let closed=0;d.addEventListener('close',()=>closed++);d.showModal();const b=d.getBoundingClientRect(),o=[d.open,b.height>50,b.left>=0&&b.right<=innerWidth];document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return [...o,d.open,closed,[1,2].at(-1),'a-a'.replaceAll('a','b'),structuredClone({x:[1]}).x[0]]});
+ assert(JSON.stringify(r)==='[true,true,true,false,1,2,"b-b",1]',JSON.stringify(r));
+ assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
+});
+
+await test('v21.0.63: full browser memory and half answers of the server — LIVE still goes on, the cards stay, no error on the page',async()=>{
+ const p=await page(browser);
+ await p.addInitScript(()=>{Storage.prototype.setItem=function(){throw new DOMException('full','QuotaExceededError')}});
+ await p.route('**/api/*',r=>r.fulfill({status:200,contentType:'application/json',body:/live\.php/.test(r.request().url())?JSON.stringify({ok:true,orders:[liveOrder(1,'new'),liveOrder(2,'new'),liveOrder(3,'active')],updated_at:Math.floor(Date.now()/1000)}):'{"ok":true}'}));
+ await p.goto(url);await p.waitForTimeout(1200);
+ await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());await p.waitForTimeout(2000);
+ const n=await p.locator('#ordersPage .ordercard').count();assert(n===3,'3 LIVE cards expected, got '+n);
+ await p.evaluate(()=>{document.querySelector('[data-page="statistics"]')?.click()});await p.waitForTimeout(600);
+ const e=p.errors.filter(x=>/^pageerror/.test(x));assert(!e.length,e.join(' | '));await p.ctx.close();
+});
+
 await test('v17.14 responsive: no sideways scroll on phone, portrait and landscape tablet',async()=>{
  for(const vp of [{width:360,height:740},{width:800,height:1280},{width:1280,height:800}]){
   const p=await page(browser,{viewport:vp});await p.goto(url);await late(p);

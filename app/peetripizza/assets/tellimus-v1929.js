@@ -1,5 +1,7 @@
 /* Peetri Pizza v19.29 — customer status page (t.php). Polls api/track-status.php every 15 s while open. No personal data. */
 (()=>{'use strict';
+ // 21.0.63: an iPhone with iOS 13 has no replaceChildren: the page stayed empty.
+ if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){while(this.lastChild)this.removeChild(this.lastChild);this.append.apply(this,arguments);};
 const token=document.currentScript?.dataset.token||'';
 const $=id=>document.getElementById(id);
 const card=$('t29');
