@@ -34,6 +34,7 @@ o=login('omanik-test-123');c,h,_=req(o,'os/?v=toob');T=csrf(h)
 row=lambda h,i:h.split('<li id="t%d">'%i)[1].split('</li>')[0]
 check('the page: every pizzeria, nothing is guessed',c==200 and not bad(h) and bal(h) and '<h1>Kes toob</h1>' in h and all('value="%s"'%k in row(h,i) for i in(47,65) for k in 'wbon') and ' checked' not in h and ' style=' not in h.split('<main')[1],c)
 k=req(o,'os/?v=kohad&open=47')[1];check('the row of the pizzeria asks to mark it','href="?v=toob#t47">Märgi, kes toob' in k)
+check('Pitseeriad: a button with how many are not marked','<a href="?v=toob">Kes toob<small>2 märkimata</small></a>' in k)
 check('on Kõik lehed','href="?v=toob"' in req(o,'os/?v=veel')[1])
 S=lambda w,jar=None,t=None,**x:L(req(jar or o,'os/',dict({'csrf':t or T,'action':'toob-save','seen[]':[47,65]},**{'w[%d][]'%i:v for i,v in w.items()},**x))[2])
 check('saved','ok=1' in S({47:['w','b'],65:['n']}) and D()['47']['w']==['w','b'] and D()['65']['w']==['n'],D())
