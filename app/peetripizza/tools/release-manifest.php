@@ -1022,7 +1022,7 @@ return [
     'assets/os-tana-v204200.js' => 'dfa13dfb69ccace2bbf2c8791e28fcebd0e8655b40eb21ae2f996ca6d61d240d',
     'assets/os-tapp-v202800.css' => 'bc5bc5c18680e9dc2221b8a043704c52cb271f91e41c6edf0fbbfbf21d7d56f1',
     'assets/os-teekond-v204400.css' => '01204bf414748eda8fffea1b34684cbd69b08b304406106f7d299cb30cbf1cf0',
-    'assets/os-telefon-v206500.css' => 'a495c0ecd786936f821ef0b7add286f79d10347f90c6c09cc3cb8601ee2d9663',
+    'assets/os-telefon-v206500.css' => 'ee87c74094c884e0a23610548b364f58e4d6bd3f0719063cf9593af81ebd2782',
     'assets/os-telefon-v206500.js' => '512cc54cde22ef741b0243dfd7d65df1fee46a9f4a47218d2091d5fcf2b03bd0',
     'assets/os-tellimus-v205300.css' => '411b653224918376ddf94a5287f45de0faccb8c8499418dc64261337a9f94d96',
     'assets/os-tellimus-v205300.js' => 'f336cc50a54ca170aa446998bc6b8b9581833a5361da72b933e2a96bb4621471',
