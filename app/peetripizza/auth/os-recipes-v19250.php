@@ -157,7 +157,7 @@ function pp19251_brand_tag(string $b): string {
 }
 
 /** «Retseptid» list. $suggest = pizza names sold lately (owner only, for «Lisa retsept»). $names = every recipe name; $nav = brand switch (v20.5). */
-function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array $names=null,string $nav=''): string {
+function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array $names=null,string $nav='',string $file=''): string {
     $full=array_filter($list,'pp20500_filled'); // v20.5: only written recipes are printed
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     // v21.0.69: print and the printed menu stand under the recipes
@@ -167,11 +167,11 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
     if($boss){
         $have=[];foreach($names??array_column($list,'name') as $hn)$have[mb_strtolower((string)$hn,'UTF-8')]=true;
         $sug=array_values(array_filter($suggest,static fn($n)=>!isset($have[mb_strtolower($n,'UTF-8')])));
-        $add.='<form method="post" class="rc251-add"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-add">'
+        $add.='<div class="rc251-add"><form method="post"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="rc-add">'
             .'<label for="rc251-n">Uus retsept</label><div class="row"><input id="rc251-n" name="name" maxlength="60" required placeholder="Pitsa nimi" list="rc251-sug" autocomplete="off">'
             .'<button type="submit" class="primary">Lisa</button></div>';
         if($sug){$add.='<datalist id="rc251-sug">';foreach(array_slice($sug,0,40) as $n)$add.='<option value="'.$e($n).'">';$add.='</datalist>';}
-        $add.='</form>';
+        $add.='</form>'.$file.'</div>'; // v21.0.74: by name or from a file, one card
     }
     if(!$list){
         $o.=$add.'<div class="rc251-empty"><b>Retsepte veel pole.</b><span>'.($boss?'Kirjuta üles pitsa nimi ja vajuta „Lisa”. Grammid, ahi, sammud ja foto lisad järgmisel lehel.':'Omanik pole siia veel midagi lisanud.').'</span></div>';

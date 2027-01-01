@@ -17,9 +17,6 @@ html body.os93 .ek10 li span{white-space:normal;text-overflow:clip;overflow:visi
  html body.os93 main .sold580 ol.one580>li{grid-template-columns:minmax(0,1fr) 52px 38px!important}
  html body.os93.org67.v-aruanne ol.pt87 .v87{flex-direction:column;align-items:flex-end;gap:3px}
  html body.os93.org67 .sub67:has(>a:nth-child(5):last-child){grid-template-columns:repeat(5,auto)}
- html body.os93.org67.v-votjad .to69{display:grid;grid-template-columns:auto minmax(0,1fr)}
- html body.os93.org67.v-votjad .to69>a:first-child{grid-column:1/-1}
- html body.os93.org67.v-votjad .to69>a{padding-inline:8px;text-align:center}
  html body.os93.v-esitlus .es480-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  html body.os93.v-esitlus .es480-bar>*{width:auto;justify-content:center;padding-inline:10px;text-align:center}
  html body.os93.v-esitlus .es480-bar>.bk98{justify-self:start;padding:5px 16px 5px 6px}
@@ -262,3 +259,16 @@ html body.os93.org67 .to213{display:flex;flex-wrap:wrap;gap:10px}
 html body.os93.org67 .to213 a{gap:9px}
 html body.os93.org67 .to213 small{color:#875200;font-size:13.5px;font-weight:700}
 @media(max-width:720px){html body.os93.org67 .to213 a{flex:1 1 100%}}
+/* v21.0.74: Retseptid: a new recipe by name or from a file in one card, even gaps below the list */
+html body.os93.org67.v-retseptid .rc251-add details.f99{margin:6px 0 -8px}
+html body.os93.org67.v-retseptid .rc251-add details.f99 label{margin:0;font-weight:650}
+html body.os93.org67.v-retseptid .rc251-add details.f99 input{flex:none}
+html body.os93.org67.v-retseptid .rc251 .rc251-grid~.rc251-add{margin-top:0}
+html body.os93.org67 .to69{margin:18px 0 0}
+html body.os93.org67 .to69 em{margin-left:4px;white-space:nowrap}
+/* v21.0.74: the way back to Täna, until the page has its own tab */
+html body.os93.org67 .bt74{margin:0 0 14px}
+@media(min-width:1020px){html body.os93.org67 .bt74{display:none}}
+@media(min-width:721px){html body.os93.org67 .bt74.k{display:block}}
+@media(min-width:1240px){html body.os93.org67 .bt74.k{display:none}}
+@media print{html body.os93.org67 .bt74{display:none!important}}

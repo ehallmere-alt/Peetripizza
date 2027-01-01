@@ -103,10 +103,10 @@ function ppfa_book_send(string $b): never {
 }
 
 /* ---------- pages ---------- */
-/** Links to the three tools, on the list of partners and on top of each tool. */
+/** Links to the three tools, under the list of partners (v21.0.74: like the rows on every other page). */
 function ppfa_nav(string $on=''): string {
     $n=0;$all=ppfk_all();foreach(ppfa_asks() as $q)if(!$q['end'])$n+=count(array_diff_key($all,$q['a']));
-    $o='<nav class="to69" aria-label="Tööriistad">';foreach(PPFA_OSA as $k=>$t)$o.='<a class="btn95" href="?v=votjad&amp;osa='.$k.'"'.($k===$on?' aria-current="page"':'').'>'.pp207000_ico('votjad&osa='.$k).$t.($k==='kysimus'&&$n?' <em>'.$n.' vastamata</em>':'').'</a>';return $o.'</nav>';
+    $o='<nav class="sec67 to69 noprint" aria-label="Tööriistad">';foreach(PPFA_OSA as $k=>$t)$o.='<a href="?v=votjad&amp;osa='.$k.'"'.($k===$on?' aria-current="page"':'').'>'.pp207000_ico('votjad&osa='.$k).'<span>'.$t.($k==='kysimus'&&$n?' <em>'.$n.' vastamata</em>':'').'</span></a>';return $o.'</nav>';
 }
 /** $c as in ppfk_page */
 function ppfa_page(string $osa,array $c): string {

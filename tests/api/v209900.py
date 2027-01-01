@@ -51,7 +51,7 @@ req({},'os/',{'action':'rc-fail','csrf':'x'},json.dumps(FILE));check('no login: 
 req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 page=lambda:req(o,'os/?v=retseptid')[1]
 h=page();t=csrf(h);b4=open(RF).read()
-check('the list opens with «Lisa retseptid failist»',not bad(h) and 'Lisa retseptid failist' in h and 'Muud retseptid' not in h)
+check('the card of a new recipe has «Lisa failist»',not bad(h) and 'Lisa failist' in h and 'Muud retseptid' not in h)
 up=lambda s,tok=None:req(o,'os/',{'csrf':tok or t,'action':'rc-fail'},s)
 up(json.dumps(FILE),'bad');check('no CSRF: nothing stored',not os.path.exists(DF))
 for s in ('','{','{"list":[]}','[]','{"peetri_retseptid":1}','<?php echo 1;'):up(s)

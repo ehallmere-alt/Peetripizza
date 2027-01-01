@@ -151,7 +151,7 @@ function ppfk_page(array $c): string {
             .'<section class="panel wide k95 fk59" id="muuda59"><div class="ft207"><details class="act"'.($m==='nimi'||$m==='dup'||$m==='mail'?' open':'').'><summary>Muuda andmeid</summary><form method="post" class="f95">'.$hid('edit',$id).$fields($r,$id).'<div class="w95 act95"><button type="submit" class="primary">Salvesta</button></div></form></details>'
             .'<details class="act danger"><summary>Kustuta</summary><form method="post">'.$hid('del',$id).'<input type="hidden" name="sure" value="1"><p>Pitseeriad, lepingud ja arved jäävad alles.</p><button type="submit" class="danger">Jah, kustuta</button></form></details></div></section>';
     }
-    $F=ppfk_found($all,$X['ids']);$o.=ppfa_nav().'<section class="panel wide k95 fk59"><header><h2>Partnerid</h2></header>';
+    $F=ppfk_found($all,$X['ids']);$o.='<section class="panel wide k95 fk59"><header><h2>Partnerid</h2></header>';
     $names=static fn(array $P):string=>implode(', ',array_map($name,array_values(array_filter($P,static fn($p)=>in_array($p,$X['ids'],true)))));
     if($all){$o.='<ul class="ls95 av95">';foreach($all as $k=>$x){$n=count(ppfk_todo($x,$X));
         $o.='<li><a href="?v=votjad&amp;f='.$k.'"><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><strong class="'.($n?'wa59':'').'">'.($n?$n.' ootab':'Korras').'</strong></a></li>';}$o.='</ul>';}
@@ -159,5 +159,5 @@ function ppfk_page(array $c): string {
     if($F){$o.='<h3>OS leidis ise</h3><ul class="fd59">';foreach($F as $k=>$x)$o.='<li><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><form method="post">'.$hid('take').'<input type="hidden" name="k" value="'.$e((string)$k).'"><button type="submit" class="btn95" aria-label="Lisa: '.$e($x['n']).'">Lisa</button></form></li>';$o.='</ul>';}
     $known=$taken;foreach($F as $x)foreach($x['pids'] as $p)$known[$p]=1;$left=[];foreach($X['ids'] as $p)if(!isset($known[$p])&&ppyl_contracts($p))$left[]=$p;
     if($left)$o.='<p class="hint30">Leping on olemas, aga partner lisamata: '.$e($names($left)).'.</p>';
-    return $o.'</section><section class="panel wide k95 fk59 ad61" id="lisa59"><details class="act"'.(in_array($m,['nimi','dup','mail'],true)?' open':'').'><summary>+ Lisa partner</summary><form method="post" class="f95">'.$hid('new').$fields([],'').'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></details></section>';
+    return $o.'</section><section class="panel wide k95 fk59 ad61" id="lisa59"><details class="act"'.(in_array($m,['nimi','dup','mail'],true)?' open':'').'><summary>+ Lisa partner</summary><form method="post" class="f95">'.$hid('new').$fields([],'').'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></details></section>'.ppfa_nav(); // v21.0.74: under the list
 }

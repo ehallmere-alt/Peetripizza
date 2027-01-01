@@ -127,7 +127,12 @@ function pp209900_box(array $all,string $csrf): string {
         foreach((array)($d['muu']??[]) as $x)$o.='<li><details><summary><b>'.$e($x['name']).'</b><span>'.(in_array($x['name'],$have,true)?'juba olemas':'muu retsept').'</span></summary>'.pp209900_muu_html($x).'</details></li>';
         return $o.'</ul><p class="b99"><button type="submit" name="w" value="jah" class="btn30">Lisa retseptid</button><button type="submit" name="w" value="ei" class="sec32">Loobu</button></p></form></section>'.pp209900_muu_box($csrf);
     }
-    return pp209900_muu_box($csrf).'<details class="m13 f99" id="fail99"><summary>Lisa retseptid failist</summary><form method="post" enctype="multipart/form-data">'.$hid.'<input type="hidden" name="action" value="rc-fail"><label>Retseptide fail (.json)<input type="file" name="fail" accept=".json,application/json" required></label><button type="submit" class="btn30">Vaata üle</button></form></details>';
+    return pp209900_muu_box($csrf);
+}
+/** v21.0.74: the file goes into the same card as «Uus retsept»; while a file waits to be checked there is nothing to add. */
+function pp217400_file(string $csrf): string {
+    $d=pp1881m_read(PP209900_DRAFT);if(!empty($d['list'])||!empty($d['muu']))return '';
+    return '<details class="m13 f99" id="fail99"><summary>Lisa failist</summary><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.pp203000_e($csrf).'">'.'<input type="hidden" name="action" value="rc-fail"><label>Retseptide fail (.json)<input type="file" name="fail" accept=".json,application/json" required></label><button type="submit" class="btn30">Vaata üle</button></form></details>';
 }
 function pp209900_table(array $r): string {
     $e='pp203000_e';$sz=pp19251_used_sizes($r);if(!$r['rows'])return '';
