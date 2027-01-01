@@ -1,5 +1,10 @@
 # Changelog
 
+## 21.0.80 (01.01.2027): Frantsiis
+
+- Partnerid и Partneri teekond: «+ Lisa partner» и «+ Uus avaldus» такие же зелёные кнопки, как «+ Uus leping» и «+ Uus tarnija».
+- Koolitus: убрана вторая ссылка на Eksam, она уже стоит в ряду внизу.
+
 ## 21.0.79 (01.01.2027): кнопки только там, где они нужны
 
 - Tainas: пока не видно ни одного заказа, нет кнопки «Prindi A4» (печатать было нечего).

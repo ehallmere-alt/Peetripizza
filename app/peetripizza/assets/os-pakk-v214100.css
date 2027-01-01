@@ -307,3 +307,7 @@ html body.os93.org67 .tb72p .hint30{padding-bottom:12px}
  html body.os93.org67 .k70b>.tb72{order:-1;grid-column:1/-1;margin:0}
  html body.os93.org67 h1.h47+.sg207{margin-top:12px}
 }
+/* v21.0.80: «+ Lisa partner», «+ Uus avaldus»: the same green button as «+ Uus leping» */
+html body.os93.org67 .panel.ad61:not(:has(details[open])){padding:0;background:none;border:0;box-shadow:none}
+html body.os93.org67 .panel.ad61>details:not([open])>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#17663f;color:#fff}
+@media(max-width:720px){html body.os93.org67 .panel.ad61>details:not([open])>summary{display:flex;justify-content:center}}

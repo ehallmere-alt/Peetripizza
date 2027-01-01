@@ -331,7 +331,7 @@ function pp19280_list(string $sec,array $c): string {
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
         $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true"><i class="ar52"></i></em></a></li>';
     }
-    return $o.'</ul>'.($sec==='koolitus'?'<p class="act95"><a class="btn95 primary" href="?v=eksam">Eksam pärast õppetunde</a></p>':'').($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
+    return $o.'</ul>'.($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
 }
 
 function pp19280_text(string $s): string {
