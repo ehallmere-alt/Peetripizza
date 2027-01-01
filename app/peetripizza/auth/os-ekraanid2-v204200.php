@@ -66,7 +66,7 @@ function pp204200_silent(array $ids,DateTimeImmutable $now): array {
     $open=static function(int $id,DateTimeImmutable $t)use($rows):bool{$h=(array)($rows[(string)$id]['hours']??[]);if(!$h)$h=pp19320_hours($id);
         $c=pp19390_now($h,pp1898_point($id),!empty(pp1843_switches($id)['pause']),pp19320_stop($id),$t);return $c!==null&&$c['open'];};
     foreach($S as $sid=>$s){$at=(int)($seen[$sid][0]??0);if(!$at||$now->getTimestamp()-$at<PP203800_LIVE)continue;$id=(int)$s['id'];
-        if(!empty($rows[(string)$id]['closed'])||!$open($id,$now)||!$open($id,$now->modify('-20 minutes')))continue;$o[]=[$id,(string)$s['n'],$at];}
+        if(!empty($rows[(string)$id]['closed'])||!$open($id,$now)||!$open($id,$now->modify('-20 minutes')))continue;$o[]=[$id,(string)$s['n'],$at,(string)$sid];}
     return $o;
 }
 /** Row of the bell. */

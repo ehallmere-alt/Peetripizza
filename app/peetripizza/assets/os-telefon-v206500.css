@@ -177,3 +177,8 @@ html body.os93 .rc251-card h2{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.
 @media(max-width:760px){html body.os93 .rc251-card h2{font-size:18px}}
 html body.os93 .kr99 .tk99 tbody th:has(>img){position:relative;padding-left:30px}
 html body.os93 .kr99 .tk99 tbody th>img{position:absolute;left:0;top:12px;margin:0}
+/* v21.0.93: two kinds of the calendar, screens off while the pizzeria is closed */
+html body.os93 .k-avamine i{background:#1f8a5b}html body.os93 .k-partner i{background:#8a5a2b}
+@media(min-width:761px){html body.os93 .c42 .k-avamine{background:#d9f2e4}html body.os93 .c42 .k-partner{background:#f3e8dc}}
+html body.os93 .hd38 em.zz93{color:#5f6e65}
+html body.os93 main p.td93{margin:0 0 8px;padding:0 2px;font-size:14px;color:#5f6e65}

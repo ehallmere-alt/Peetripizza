@@ -118,8 +118,8 @@ function ppfr_path_page(array $c): string {
     $o.='<section class="panel wide k95 tk43"><header><h2>Partneri teekond</h2>'.($live?'<span class="cn95"><b>'.$live.'</b> teel</span>':'').'</header>';
     if($live){$o.='<div class="bd43">';
         foreach($B as $k=>$L){if($k==='avaldus'&&!$L)continue;uasort($L,static fn($a,$b)=>[$a['d']?:'9999',$a['at']]<=>[$b['d']?:'9999',$b['at']]);
-            $o.='<div class="'.($L?'':'em43').'"><h3>'.PPFR_STEPS[$k][0].'<span>'.count($L).'</span></h3><ul>';
-            foreach($L as $pid=>$x)$o.='<li><a href="?v=teekond&amp;p='.$pid.'"><b>'.$chip($x['b']).$e($x['n']).'</b>'.($x['t']!==''?'<small>'.$e($x['t']).'</small>':'').'<span>'.PPFR_STEPS[$k][1].'</span>'.ppfr_due($x['d'],$today).'</a></li>';
+            $o.='<div class="'.($L?'':'em43').'"><h3>'.PPFR_STEPS[$k][0].'<span>'.count($L).'</span></h3>'.($L?'<p class="td93">'.PPFR_STEPS[$k][1].'</p>':'').'<ul>';
+            foreach($L as $pid=>$x)$o.='<li><a href="?v=teekond&amp;p='.$pid.'"><b>'.$chip($x['b']).$e($x['n']).'</b>'.($x['t']!==''?'<small>'.$e($x['t']).'</small>':'').ppfr_due($x['d'],$today).'</a></li>';
             $o.='</ul></div>';}
         $o.='</div>';
     }elseif(!$all)$o.='<p>Lisa siia igaüks, kes tahab oma pitseeriat avada. Siis on näha, kes on millisel sammul ja mis on järgmine.</p>'.pp209100_steps(array_map(static fn($k,$s)=>[$k,$s[0]],array_keys(PPFR_STEPS),PPFR_STEPS)).pp20600_stub('teekond');

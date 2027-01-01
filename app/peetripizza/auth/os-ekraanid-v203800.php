@@ -300,14 +300,17 @@ function pp203800_page(array $c): string {
     $url=pp1929_base_url().'/tv.php';
     // screens
     $o.='<section class="panel wide ek38"><header><h2>'.PP203800_ICO.'Ekraanid</h2></header>';
-    if(!$S)$o.='<p class="empty">Ühtegi ekraani pole veel lisatud.</p>';else{$o.='<ul class="sc38">';
+    if(!$S)$o.='<p class="empty">Ühtegi ekraani pole veel lisatud.</p>';else{
+        // v21.0.93: trouble is a screen that is silent while its pizzeria is open; many screens = trouble first, the rest under one tap
+        $bad=array_flip(array_column(pp204200_silent($ids,$now),3));$R=['<ul class="sc38">','<ul class="sc38">'];$q=[0,0,0];$many=count($S)>6;
         foreach($S as $sid=>$s){$at=(int)($seen[$sid][0]??0);$on=$ts-$at<PP203800_LIVE;$when=$at?($now->setTimestamp($at)->format('Y-m-d')===$now->format('Y-m-d')?'kell ':$now->setTimestamp($at)->format('d.m').' ').$now->setTimestamp($at)->format('H:i'):'';
-            $o.='<li><div class="hd38">'.($c['brandChip'])((int)$s['id']).'<b>'.$e(($c['nameOf'])((int)$s['id'])).'</b><span>'.$e($s['n']).'</span><em class="'.($on?'on':'off').'">'.($on?'Töötab':($at?'Ei vasta alates '.$when:'Pole veel avatud')).'</em></div>';
-            if($boss)$o.='<details><summary>'.$e($kn[$s['k']]??'Kava puudub').'</summary>'.(isset($K[$s['k']])?pp207900_box((string)$sid,$s,$K[$s['k']],count(array_filter($j['s'],static fn($x)=>$x['k']===$s['k'])),(string)$c['csrf']):'').'<form method="post">'.$hid.'<input type="hidden" name="what" value="scr"><input type="hidden" name="s" value="'.$sid.'"><label>Kava<select name="k">'.$opt($kn,(string)$s['k']).'</select></label><label>Pitseeria<select name="id">'.$opt($pn,(string)$s['id']).'</select></label><label>Nimi<input name="n" maxlength="40" value="'.$e($s['n']).'"></label><button type="submit" class="btn30">Salvesta</button></form>'
+            $x93=isset($bad[$sid])||!$at?0:1;$q[$x93?($on?1:2):0]++;$w93=$many?$x93:0;$R[$w93].='<li><div class="hd38">'.($c['brandChip'])((int)$s['id']).'<b>'.$e(($c['nameOf'])((int)$s['id'])).'</b><span>'.$e($s['n']).'</span><em class="'.($on?'on':($x93?'zz93':'off')).'">'.($on?'Töötab':($at?($x93?'Väljas alates ':'Ei vasta alates ').$when:'Pole veel avatud')).'</em></div>';
+            if($boss)$R[$w93].='<details><summary>'.$e($kn[$s['k']]??'Kava puudub').'</summary>'.(isset($K[$s['k']])?pp207900_box((string)$sid,$s,$K[$s['k']],count(array_filter($j['s'],static fn($x)=>$x['k']===$s['k'])),(string)$c['csrf']):'').'<form method="post">'.$hid.'<input type="hidden" name="what" value="scr"><input type="hidden" name="s" value="'.$sid.'"><label>Kava<select name="k">'.$opt($kn,(string)$s['k']).'</select></label><label>Pitseeria<select name="id">'.$opt($pn,(string)$s['id']).'</select></label><label>Nimi<input name="n" maxlength="40" value="'.$e($s['n']).'"></label><button type="submit" class="btn30">Salvesta</button></form>'
                 .'<p class="ln38"><a href="'.$e($url.'?c='.$s['c'].'&eel=1').'" target="_blank" rel="noopener">Vaata, mida ekraan näitab</a></p><form method="post">'.$hid.'<input type="hidden" name="what" value="scr-del"><input type="hidden" name="s" value="'.$sid.'"><label class="ck38"><input type="checkbox" name="sure" value="1" required>Eemalda see ekraan</label><button type="submit">Eemalda</button></form></details>';
-            else $o.='<p class="kv38">'.$e($kn[$s['k']]??'').'</p>';
-            $o.='</li>';}
-        $o.='</ul>';}
+            else $R[$w93].='<p class="kv38">'.$e($kn[$s['k']]??'').'</p>';
+            $R[$w93].='</li>';}
+        if($q[0]||!$many)$o.=$R[0].'</ul>';
+        if($many&&$q[1]+$q[2])$o.='<details class="fo78 ek93"><summary>'.implode(' · ',array_filter([$q[1]?'Töötab '.$q[1]:'',$q[2]?'Väljas '.$q[2]:''])).' <small>'.($q[1]+$q[2]===1?'ekraan':'ekraani').'</small></summary>'.$R[1].'</ul></details>';}
     if(!$boss)return $o.'</section>';
     $o.='<details class="nw38"'.(!$S||$ok==='num'?' open':'').'><summary>+ Lisa ekraan</summary><ol><li>Ava ekraani brauseris aadress <b>'.$e(preg_replace('~^https?://~','',$url)).'</b></li><li>Kirjuta siia neli numbrit, mis ekraanile ilmuvad.</li></ol>'
         .'<form method="post">'.$hid.'<input type="hidden" name="what" value="pair"><label>Neli numbrit<input name="num" inputmode="numeric" autocomplete="off" maxlength="6" required></label><label>Pitseeria<select name="id">'.$opt($pn,'47').'</select></label><label>Nimi<input name="n" maxlength="40" placeholder="Näiteks: kassa kohal"></label><label>Kava<select name="k">'.$opt($kn,'').'</select></label><button type="submit" class="btn30">Lisa ekraan</button></form></details></section>';
