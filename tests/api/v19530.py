@@ -205,7 +205,7 @@ check('(6) Juhataja gets the list, not the settings','Kaebuste seaded' not in ht
 # --- Aruanne ---
 c,html,_=req(o,'os/?v=aruanne&p=7')
 sec=html[html.find('id="kaebused"'):];sec=sec[:sec.find('</section>')]
-check('(6) Aruanne: 2 complaints, per 100 orders (2 / 50 = 4,00), per pizzeria',c==200 and '<b>2</b> kaebust' in sec and '4,00 100 tellimuse kohta' in sec and 'Kolde Selver' in sec and '2,50' in sec and '10,00' in sec,sec[:900])
+check('(6) Aruanne: 2 complaints, per 100 orders (2 / 50 = 4,00), per pizzeria',c==200 and '<b>2</b> kaebust' in sec and '4,00 iga 100 tellimuse kohta' in sec and 'Kolde Selver' in sec and '2,50' in sec and '10,00' in sec,sec[:900])
 check('(6) Aruanne: categories','Külm või vale temperatuur <b>1</b>' in sec and 'Vale või puudulik tellimus <b>1</b>' in sec,sec[-500:])
 
 # --- examples ---

@@ -30,7 +30,7 @@ ok=lambda h:not bad(h) and bal(h)
 day=lambda n:time.strftime('%Y-%m-%d',time.localtime(time.time()-n*86400))
 def orders(i):
     f=PD+'/analytics-days-%d.json'%i;json.dump({'days':{day(k):{'n':4,'m':8000,'mn':4,'p':5,'s':{'k':4,'d':0,'h':0},'z':{'Margherita':5},'x':{},'h':[0]*12+[4]+[0]*11} for k in range(1,70)}},open(f,'w'));os.chmod(f,0o666)
-RF=PD+'/recipes-v19250.json';KEEP={f:(open(f).read() if os.path.exists(f) else None) for f in(RF,PD+'/os-kampaaniad-v19950.json',PD+'/analytics-days-47.json',PD+'/analytics-days-65.json')}
+RF=PD+'/recipes-v19250.json';KEEP={f:(open(f).read() if os.path.exists(f) else None) for f in(RF,PD+'/frantsiis-v19280.json',PD+'/os-kampaaniad-v19950.json',PD+'/analytics-days-47.json',PD+'/analytics-days-65.json')}
 def put(f,d):json.dump(d,open(f,'w'));os.chmod(f,0o666)
 def rec(demo,g,photo=''):
     x={'name':'Kodupitsa','brand':'peetri','rows':[{'i':'Juust','g':[g,'','','','','']}],'bake':'','steps':['Küpseta'],'photo':photo,'at':1}
@@ -70,6 +70,21 @@ ka=lambda t,a,b:{'t':t,'d':'x','p':'7,90 €','was':'','from':dd(a),'to':dd(b),'
 put(PD+'/os-kampaaniad-v19950.json',{'k':{'0000000%d'%i:ka(*x) for i,x in enumerate([('Hiljem',40,44),('Varsti',4,9),('Kaib',-3,5),('L1',-20,-10),('L2',-60,-50),('L3',-90,-80),('L4',-120,-110),('L5',-150,-140)])}})
 h=P('kampaaniad').split('<main')[1];check('21.0.85: nearest campaign first, old ones folded',ok('<main'+h) and h.index('<b>Kaib')<h.index('<b>Varsti')<h.index('<b>Hiljem')<h.index('<b>L1')<h.index('<b>L3')<h.index('Varasemad <small>2')<h.index('<b>L4'))
 h=P('kampaaniad&osa=tulemused').split('<main')[1];check('21.0.85: campaigns without openings: no zeros',ok('<main'+h) and 'L1' in h and 'class="res95"' not in h and 'class="z85">–' in h and 'QR-koode pole veel avatud' in h)
+FR=PD+'/frantsiis-v19280.json';j=json.load(open(FR)) if os.path.exists(FR) else {};j.setdefault('koolitus',{})
+j['koolitus'].update({'000000a1':{'title':'Oma tund','text':'x','at':1},'000000a2':{'title':'Naide tund','text':'x','at':2,'demo':1}});y=datetime.date.today().year
+j['lepingud']={'000000b1':{'pid':47,'start':'2020-01-01','end':'%d-12-31'%(y+2),'pay':'5% käibest','at':1}};put(FR,j)
+h=P('fr&s=koolitus').split('<main')[1];check('21.0.87: own lessons first, examples folded',ok('<main'+h) and h.index('Oma tund')<h.index('nd87"><summary>Näidised')<h.index('Naide tund'))
+h=P('arved').split('<main')[1];check('21.0.87: Minu ettevõte first until it is filled',ok('<main'+h) and h.index('id="mina96"')<h.index('<h2>Arved: ') and h.count('id="mina96"')==1 and '<em class="s95">Koosta arve' not in h)
+import subprocess
+ph=lambda c:subprocess.run(['php','-r',"require '"+WEB+"/auth/os-koogile-v218700.php';"+c],capture_output=True,text=True).stdout
+w=ph("echo pp218700_who([['A',''],['B','tehtud 1.1'],['C','x'],['D','x'],['E<','']],'tehtud','ootab');")
+check('21.0.87: five kitchens = one line, the missing named','<b>3 / 5</b> tehtud <small>ootab: A, E&lt;</small>' in w and w.index('>A<')<w.index('>B<'),w)
+check('21.0.87: four kitchens stay in sight',ph("echo pp218700_who([['A',''],['B','']],'tehtud','ootab');").startswith('<ul class="who81">'))
+check('21.0.87: bonuses off everywhere = one word, not 18 names','väljas kõigis pitseeriates.' in ph("echo pp218700_names('Boonused väljas',['A','B'],2);") and '<b>5 pitseerias</b>' in ph("echo pp218700_names('Boonused väljas',['A','B','C','D','E'],9);"))
+mo=subprocess.run(['php','-r',"require '"+WEB+"/auth/os-stats-v19320.php';function pp1881_eur0($c){return (string)$c;}echo pp19320_months_svg(['months'=>['2026-12','2027-01'],'tot'=>['2026-12'=>100000],'same'=>5000,'day'=>1,'cur'=>'2027-01','part'=>false]);"],capture_output=True,text=True).stdout
+check('21.0.87: a month without orders yet is not «▼ 100%»','kuni 1.1' in mo and '100%' not in mo,mo[:200])
+w=ph("echo implode(',',array_keys(pp218700_sort(['n'=>['to'=>[1],'at'=>5],'d'=>['to'=>[1],'due'=>'2027-01-01','done'=>['1'=>['at'=>1]]],'l'=>['to'=>[1],'due'=>'2027-02-01'],'s'=>['to'=>[1],'due'=>'2027-01-05']],[1])));")
+check('21.0.87: nearest date first, done last',w=='s,l,n,d',w)
 for f,v in KEEP.items():
     if v is None:
         if os.path.exists(f):os.remove(f)

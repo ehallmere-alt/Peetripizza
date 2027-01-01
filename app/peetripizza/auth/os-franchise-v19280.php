@@ -316,8 +316,8 @@ function pp19280_list(string $sec,array $c): string {
     $none=$sec==='koolitus'&&pp20400_nobody($list,$done,$c['ids']); // v20.4 (6): said once, not on every line
     if($none)$o.='<p class="no204">Ühtegi õppetundi pole veel läbitud.</p>';
     if($sec==='lepingud')$o.=pp201500_contracts($list,$c); // v20.15 (4)
-    $o.='<ul class="fr280-list">';
-    foreach($list as $id=>$r){
+    $o.='<ul class="fr280-list">';$ex87=array_filter($list,static fn($r)=>!empty($r['demo']));$ex87=count($ex87)<count($list)?$ex87:[];$list=array_diff_key($list,$ex87)+$ex87;$n87=count($list)-count($ex87); // v21.0.87: the examples after the own ones, folded
+    foreach($list as $id=>$r){if($ex87&&$n87--===0)$o.='</ul><details class="fo78 nd87"><summary>Näidised <small>'.count($ex87).'</small></summary><ul class="fr280-list">';
         $title=$sec==='lepingud'?($c['nameOf'])($r['pid']):$r['title'];$sub='';$cls='';
         if($sec==='koolitus'){$k=0;foreach($done[$id]??[] as $x)if(in_array($x['p'],array_map('intval',$c['ids']),true))$k++;$sub=$k?$k.' läbinud':'Keegi pole veel läbinud';if(!$k)$cls='warn';if($none){$sub='';$cls='';}}
         if($sec==='lepingud'){$d=pp19280_days($r['end'],$today);
@@ -332,7 +332,7 @@ function pp19280_list(string $sec,array $c): string {
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
         $o.='<li class="'.$cls.'"><a href="?v=fr&amp;s='.$sec.'&amp;id='.$e($id).'">'.$chip.'<span><b>'.$e($title).(!empty($r['demo'])?' <em class="demo290">Näidis</em>':'').'</b>'.($sub!==''?'<small>'.$e($sub).'</small>':'').'</span><em aria-hidden="true"><i class="ar52"></i></em></a></li>';
     }
-    return $o.'</ul>'.($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
+    return $o.'</ul>'.($ex87?'</details>':'').($sec==='koolitus'?pp201500_training($list,$done,$c):'').'</section>'; // v20.15 (5)
 }
 
 function pp19280_text(string $s): string {

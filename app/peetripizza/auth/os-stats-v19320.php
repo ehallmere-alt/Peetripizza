@@ -158,7 +158,7 @@ function pp19320_months_svg(array $M): string {
         $o.='<rect class="'.($now?'now':'b').'" x="'.round($cx-$bw/2,1).'" y="'.round($y,1).'" width="'.$bw.'" height="'.round(max(2,$h),1).'" rx="5"><title>'.pp19320_e(pp19320_mon($k,true).': '.pp1881_eur0($v)).'</title></rect>';
         if($v>0)$o.='<text class="v" x="'.$cx.'" y="'.round(max(14,$y-7),1).'" text-anchor="middle">'.pp19320_e(pp19320_k($v)).'</text>';
         $o.='<text class="m" x="'.$cx.'" y="'.($H-$bot+20).'" text-anchor="middle">'.pp19320_e(pp19320_mon($k)).'</text>';
-        if($i>0&&$prev>0&&!$half){$d=(int)round(($v-$prev)*100/$prev);$o.='<text class="d '.($d>0?'up':($d<0?'dn':'eq')).'" x="'.$cx.'" y="'.($H-$bot+38).'" text-anchor="middle">'.($d>0?'▲ ':($d<0?'▼ ':'')).abs($d).'%</text>';}
+        if($i>0&&$prev>0&&!$half&&!($now&&$v<=0)){$d=(int)round(($v-$prev)*100/$prev);$o.='<text class="d '.($d>0?'up':($d<0?'dn':'eq')).'" x="'.$cx.'" y="'.($H-$bot+38).'" text-anchor="middle">'.($d>0?'▲ ':($d<0?'▼ ':'')).abs($d).'%</text>';}
         if($now)$o.='<text class="k" x="'.$cx.'" y="'.($H-$bot+55).'" text-anchor="middle">kuni '.(int)($M['day']??1).'.'.(int)substr($k,5,2).'</text>';}
     return $o.'</svg>';
 }

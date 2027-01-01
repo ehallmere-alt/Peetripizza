@@ -158,6 +158,6 @@ function ppfk_page(array $c): string {
     else $o.='<p>Kelle pitseeriad need on, kuni millal kehtib leping, mis arved on tehtud ja kes on koolitatud. Kõik ühel lehel.</p>'.($F?'':pp20600_stub('votjad'));
     if($F){$o.='<h3>OS leidis ise</h3><ul class="fd59">';foreach($F as $k=>$x)$o.='<li><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><form method="post">'.$hid('take').'<input type="hidden" name="k" value="'.$e((string)$k).'"><button type="submit" class="btn95" aria-label="Lisa: '.$e($x['n']).'">Lisa</button></form></li>';$o.='</ul>';}
     $known=$taken;foreach($F as $x)foreach($x['pids'] as $p)$known[$p]=1;$left=[];foreach($X['ids'] as $p)if(!isset($known[$p])&&ppyl_contracts($p))$left[]=$p;
-    if($left)$o.='<p class="hint30">Leping on olemas, aga partner lisamata: '.$e($names($left)).'.</p>';
+    if($left)$o.=count($left)>4?'<details class="fo78"><summary><span>Partner lisamata <small>'.count($left).' lepingut</small></span></summary><p class="hint30">'.$e($names($left)).'</p></details>':'<p class="hint30">Leping on olemas, aga partner lisamata: '.$e($names($left)).'.</p>'; // v21.0.87
     return $o.'</section><section class="panel wide k95 fk59 ad61" id="lisa59"><details class="act"'.(in_array($m,['nimi','dup','mail'],true)?' open':'').'><summary>+ Lisa partner</summary><form method="post" class="f95">'.$hid('new').$fields([],'').'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></details></section>'.ppfa_nav(); // v21.0.74: under the list
 }

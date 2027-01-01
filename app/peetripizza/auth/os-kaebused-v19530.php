@@ -555,7 +555,7 @@ function pp19530_list_html(array $c): string {
         // v19.79: one line «● Name Näidis … date», status word in the grey line, «möödas» short next to the date
         $lt79=$lc==='late'?'Möödas':($lc==='soon'?'Vasta täna':str_replace(' vastata','',$lt));
         $o.='<li class="st-'.$e($t['st']).($lc!==''?' '.$lc:'').'"><a href="?v=kaebus&amp;k='.$e($id).'">'
-            .'<span class="w47l"><b class="n79"><i class="dot79" aria-hidden="true"></i><span class="nm79">'.$e($t['name']!==''?$t['name']:$t['email']).'</span>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'').'</b><small>'.$e($t['sum']!==''?$t['sum']:$t['subj']).'</small>'
+            .'<span class="w47l"><b class="n79"><i class="dot79" aria-hidden="true"></i><span class="nm79">'.str_replace('@','@<wbr>',$e($t['name']!==''?$t['name']:$t['email'])).'</span>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'').'</b><small>'.$e($t['sum']!==''?$t['sum']:$t['subj']).'</small>'
             .'<small class="m47"><span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span> · '.$e((int)$t['pid']>0?($c['nameOf'])((int)$t['pid']):'Pitseeria valimata').($t['cat']!==''?' · '.$e(PP19790_CATS_SHORT[$t['cat']]??''):'').($ph?' · <span class="ph79" title="'.$ph.' foto'.($ph>1?'t':'').'">'.PP19790_ICONS['cam'].$ph.'</span>':'').'</small></span>'
             .'<span class="t47"><small>'.$e(pp19530_when((int)$t['at'])).'</small>'.($lt79!==''?'<small class="l47">'.($lc==='late'?PP19790_ICONS['clock']:'').$e($lt79).'</small>':'').'</span></a></li>';}
         $o.='</ul>';}
@@ -652,10 +652,10 @@ function pp19530_aruanne_html(array $c): string {
         $d=(new DateTimeImmutable('@'.(int)$t['at']))->setTimezone($tz)->format('Y-m-d');if($d<$c['from']||$d>=$c['to'])continue;
         $n++;$by[(int)$t['pid']]=($by[(int)$t['pid']]??0)+1;if($t['cat']!=='')$cats[$t['cat']]=($cats[$t['cat']]??0)+1;
         if(in_array($t['st'],['uus','toos'],true))$open++;$fr=(int)($t['first_reply']??0);if(($fr?:time())>(int)$t['due'])$late++;}
-    $o='<section class="panel wide kb47a" id="kaebused"><header><h2>'.PP19530_TAB_ICON.'Kaebused</h2><p>'.$e($c['plabel']).'. Kirjad Gmailist.</p></header>';
+    $o='<section class="panel wide kb47a" id="kaebused"><header><h2>'.str_replace('<svg ','<svg class="i95" ',PP19530_TAB_ICON).'Kaebused</h2><p>'.$e($c['plabel']).'. Kirjad Gmailist.</p></header>';
     if(!$n)return $o.'<p class="empty">Selles perioodis kaebusi pole.</p></section>';
     $orders=0;foreach($c['pts'] as $id=>$p)$orders+=(int)(pp1861_sum($p['days'],$c['from'],$c['to'])['n']??0);
-    $o.='<p class="sum47a"><b>'.$n.'</b> kaebust'.($orders?'<span>'.$e(number_format($n*100/$orders,2,',','')).' 100 tellimuse kohta</span>':'').($open?'<span>'.$open.' lahti</span>':'').($late?'<span class="w47">'.$late.' hiljem kui 3 tööpäeva</span>':'').'</p>';
+    $o.='<p class="sum47a"><b>'.$n.'</b> '.($n===1?'kaebus':'kaebust').($orders?'<span>'.$e(number_format($n*100/$orders,2,',','')).' iga 100 tellimuse kohta</span>':'').($open?'<span>'.$open.' lahti</span>':'').($late?'<span class="w47">'.$late.' hiljem kui 3 tööpäeva</span>':'').'</p>';
     $rows=[];foreach($by as $pid=>$k){$on=$pid>0&&isset($c['pts'][$pid])?(int)(pp1861_sum($c['pts'][$pid]['days'],$c['from'],$c['to'])['n']??0):0;$rows[]=[$pid,$k,$on?$k*100/$on:null];}
     usort($rows,static fn($a,$b)=>[$b[2]??-1,$b[1]]<=>[$a[2]??-1,$a[1]]);
     $o.='<ul class="fee360 kb47al">';foreach($rows as [$pid,$k,$per])$o.='<li><span class="n"><b>'.$e($pid>0?($c['nameOf'])($pid):'Pitseeria valimata').'</b><small>'.$k.($k===1?' kaebus':' kaebust').'</small></span><b class="s">'.($per!==null?$e(number_format($per,2,',','')).' <small>/ 100</small>':'—').'</b></li>';$o.='</ul>';

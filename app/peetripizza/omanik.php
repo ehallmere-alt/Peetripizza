@@ -57,6 +57,7 @@ require_once __DIR__.'/auth/os-v19180.php';require_once __DIR__.'/auth/dough-rea
 require_once __DIR__.'/auth/schedule-v1898.php';
 require_once __DIR__.'/auth/os-remote-v1970.php'; // v19.7: Pitseeriad — act on one pizzeria
 require_once __DIR__.'/auth/os-koduleht-v213300.php'; // v21.0.33: page Koduleht, «Kõik lehed» in the header
+require_once __DIR__.'/auth/os-koogile-v218700.php'; // v21.0.87
 require_once __DIR__.'/auth/os-sait30-v213400.php'; // v21.0.34: the concept of the new site opens from Koduleht
 require_once __DIR__.'/auth/os-koduleht-v19860.php'; // v19.86: Koduleht + «OS saadab ise»
 require_once __DIR__.'/auth/os-avamine-v19950.php'; // v19.95: Kampaaniad, Reklaam, Uus pitseeria
@@ -642,7 +643,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
 <?php if($owner&&$view==='kampaaniad'): // v20.41 (109–111) ?><link rel="stylesheet" href="../assets/os-moju-v204100.css?v=20.41.0"><?php endif; ?>
 <?php if($owner&&$org67): // v20.60: the menu in order, the last layer ?><link rel="stylesheet" href="../assets/os-kindel-v208700.css?v=20.87.0"><link rel="stylesheet" href="../assets/os-ruhmad-v208900.css?v=20.89.0"><link rel="stylesheet" href="../assets/os-sammud-v209100.css?v=20.91.0"><link rel="stylesheet" href="../assets/os-tahendus-v209400.css?v=21.0.9"><link rel="stylesheet" href="../assets/os-tellitud-v209500.css?v=21.0.21"><link rel="stylesheet" href="../assets/os-kord-v209990.css?v=20.99.9"><link rel="stylesheet" href="../assets/os-kassa-v210500.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-tahvel-v210700.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-pikk-v210900.css?v=21.0.59"><link rel="stylesheet" href="../assets/os-juhataja-v211500.css?v=21.0.16"><link rel="stylesheet" href="../assets/os-pyhad-v212700.css?v=21.0.27"><link rel="stylesheet" href="../assets/os-koht-v212900.css?v=21.0.29"><link rel="stylesheet" href="../assets/os-koduleht-v213300.css?v=21.0.33"><link rel="stylesheet" href="../assets/os-sait30-v213400.css?v=21.0.83"><link rel="stylesheet" href="../assets/os-pakk-v214100.css?v=21.0.80"><link rel="stylesheet" href="../assets/os-retseptifail-v209900.css?v=20.99.0"><link rel="stylesheet" href="../assets/os-uksleht-v209600.css?v=21.0.84"><link rel="stylesheet" href="../assets/os-karbid-v209950.css?v=21.0.4"><link rel="stylesheet" href="../assets/os-pitsa-v206400.css?v=20.73.0"><link rel="stylesheet" href="../assets/os-menuu-v206000.css?v=20.96.0"><?php endif; ?>
 <?= pp204100_css((string)ob_get_clean()) ?>
-<?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=21.0.85"><script src="../assets/os-telefon-v206500.js?v=21.0.31" defer></script><script src="../assets/os-kaks-v212600.js?v=21.0.31" defer></script><?php if($view==='toob'): ?><script src="../assets/os-toob-v217200.js?v=21.0.76" defer></script><?php endif; ?><?php if($view==='koduleht'): ?><script src="../assets/os-sait30-v213400.js?v=21.0.34" defer></script><?php endif; ?><?php endif; ?>
+<?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=21.0.87"><script src="../assets/os-telefon-v206500.js?v=21.0.87" defer></script><script src="../assets/os-kaks-v212600.js?v=21.0.31" defer></script><?php if($view==='toob'): ?><script src="../assets/os-toob-v217200.js?v=21.0.76" defer></script><?php endif; ?><?php if($view==='koduleht'): ?><script src="../assets/os-sait30-v213400.js?v=21.0.34" defer></script><?php endif; ?><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93'.(count($kbScope)===1?' yk215'.(isset($_GET['g'])?'':' t215'):''):'' ?><?= $owner?'':' locked' ?><?= $owner&&($x65=pp206500_size($view==='veel'))?' tx'.$x65:'' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -932,7 +933,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
    <summary><h2>Köögile</h2><span><?= $openT81?'<b class="no71">'.$openT81.' ülesannet ootab</b>':'Kõik ülesanded tehtud' ?><?= $N81?' · teadaanne üleval':'' ?></span></summary>
    <?php if($N81): ?><p class="cur81t">„<?= $e($N81['t']) ?>” <small><?= count($N81['seen']) ?> / <?= count($N81['to']?:$ids) ?> kööki nägi</small></p><?php endif; ?>
    <ul class="tasks81"><?php foreach(array_slice($TK81,0,8,true) as $x): $tg=pp1894_scope(array_map('intval',(array)($x['to']??[]))?:$ids);$dn=(array)($x['done']??[]); ?>
-    <li><div class="tt81"><b><?= $e($x['t']) ?></b></div><ul class="who81"><?php foreach($tg as $i): ?><li class="<?= isset($dn[(string)$i])?'on':'' ?>"><?= $e($nameOf($i)) ?></li><?php endforeach; ?></ul></li>
+    <li><div class="tt81"><b><?= $e($x['t']) ?></b></div><?= pp218700_who(array_map(static fn($i)=>[$nameOf($i),isset($dn[(string)$i])?'tehtud':''],$tg),'tehtud','ootab') ?></li>
    <?php endforeach; ?></ul>
    <p class="note"><a href="?v=pitseeriad#koogile">Uus teade või ülesanne<i class="ar52" aria-hidden="true"></i></a></p>
   </details>
@@ -1269,7 +1270,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
    $h13=(string)ob_get_clean(); // v20.13 (1)
    $b48=$org67?pp204800_best($T48):null;$w48=$org67?pp204800_weak($H48):null;
    $hr13=array_fill(0,24,0);foreach((array)$S['wh'] as $x13)foreach((array)$x13 as $k13=>$v13)$hr13[(int)$k13]+=(int)$v13;arsort($hr13);$hk13=(int)array_key_first($hr13);
-   echo $org67?pp201300_rows($h13,pp201800_hints($h13,$pts,$nowT)+['kinni52'=>pp205200_closed_hint($C52??[]),'suurus52'=>pp205200_size_hint($Z52??[]),'koos48'=>$b48?implode(' + ',array_slice($b48[0],0,2)):'','tund48'=>$w48?number_format($w48[3]/100,0,',','').' €':'','joogid30'=>pp203000_extras_hint($perPt),'tohusus'=>isset($avg24)&&$avg24!==null?pp1881_eur0((int)round($avg24)).'/h':'','tagasilukatud'=>!empty($X['n'])?$X['n'].' tk':'',
+   echo $org67?pp201300_rows($h13,pp201800_hints($h13,$pts,$nowT)+['kaebused'=>preg_match('~class="sum47a"><b>(\d+)</b> (kaebust?)~u',$h13,$m87)?$m87[1].' '.$m87[2]:'','kinni52'=>pp205200_closed_hint($C52??[]),'suurus52'=>pp205200_size_hint($Z52??[]),'koos48'=>$b48?implode(' + ',array_slice($b48[0],0,2)):'','tund48'=>$w48?number_format($w48[3]/100,0,',','').' €':'','joogid30'=>pp203000_extras_hint($perPt),'tohusus'=>isset($avg24)&&$avg24!==null?pp1881_eur0((int)round($avg24)).'/h':'','tagasilukatud'=>!empty($X['n'])?$X['n'].' tk':'',
     'millal13'=>$hr13[$hk13]>0?'kell '.$hk13.'–'.($hk13+1):'','kuidas13'=>$svcT>0?'kuller '.round($svc['d']*100/$svcT).'%':'','hinded13'=>$stars?'★ '.number_format((float)$stars['avg'],1,',',''):'',
     'halvad'=>!empty($LOW)?count($LOW).' halba':'','hinne43'=>pp204300_hint(array_map('intval',$ids),$nowT)],pp_csrf(),$pk):$h13; ?>
   </div></details><?php // v19.57 (3) end of «Veel aruandeid» ?>
@@ -1909,7 +1910,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
      <h3 class="h3">Teadaanne</h3>
      <?php if($N81): $seenN=0;$tgt=$N81['to']?:$allIds81; ?>
       <div class="cur81"><p>„<?= $e($N81['t']) ?>”</p>
-       <ul class="who81"><?php foreach($tgt as $tid81): $sn=$N81['seen'][(string)$tid81]??null; ?><li class="<?= $sn?'on':'' ?>"><?= $e($nameOf81=($conf[$tid81]['name']??('Pitseeria '.$tid81))) ?><small><?= $sn?'nähtud '.$e((new DateTimeImmutable('@'.(int)$sn))->setTimezone($tz)->format('j.n H:i')):'veel mitte' ?></small></li><?php endforeach; ?></ul>
+       <?= pp218700_who(array_map(static function($i)use($N81,$conf,$tz){$sn=(int)($N81['seen'][(string)$i]??0);return [(string)($conf[$i]['name']??('Pitseeria '.$i)),$sn?'nähtud '.(new DateTimeImmutable('@'.$sn))->setTimezone($tz)->format('j.n H:i'):''];},$tgt),'nägi','veel mitte') ?>
        <form method="post"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="notice-clear"><button type="submit" class="ghost81">Eemalda teadaanne</button></form></div>
      <?php endif; ?>
      <?php if(!$N81): ?><p class="empty">Praegu teadaannet pole.</p><?= pp20600_stub('teade') ?><?php endif; ?>
@@ -1923,11 +1924,11 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
     </div>
     <div class="st19-col">
      <h3 class="h3">Ülesanded</h3>
-     <?php $open81=array_filter($TK81,static fn($x)=>is_array($x));uasort($open81,static fn($a,$b)=>($b['at']??0)<=>($a['at']??0)); ?>
+     <?php $open81=array_filter($TK81,static fn($x)=>is_array($x));$open81=pp218700_sort($open81,$allIds81); ?>
      <?php if($open81): ?><ul class="tasks81"><?php foreach(array_slice($open81,0,12,true) as $tid=>$x): $tgt=array_map('intval',(array)($x['to']??[]))?:$allIds81;$dn=(array)($x['done']??[]); ?>
       <li><div class="tt81"><b><?= $e($x['t']) ?></b><?php if(($x['due']??'')!==''): ?><span class="due81"><?= $e($wd81($x['due'])) ?></span><?php endif; ?>
        <form method="post"><input type="hidden" name="csrf" value="<?= $csrf81 ?>"><input type="hidden" name="action" value="task-del"><input type="hidden" name="tid" value="<?= $e($tid) ?>"><button type="submit" class="ghost81" aria-label="Kustuta ülesanne">Kustuta</button></form></div>
-       <ul class="who81"><?php foreach($tgt as $tid81): $d81=$dn[(string)$tid81]??null; ?><li class="<?= $d81?'on':'' ?>"><?= $e($conf[$tid81]['name']??('Pitseeria '.$tid81)) ?><small><?= $d81?'tehtud '.$e((new DateTimeImmutable('@'.(int)($d81['at']??0)))->setTimezone($tz)->format('j.n H:i')).(($d81['by']??'')!==''?', '.$e($d81['by']):''):'ootab' ?></small></li><?php endforeach; ?></ul></li>
+       <?= pp218700_who(array_map(static function($i)use($dn,$conf,$tz){$d=$dn[(string)$i]??null;return [(string)($conf[$i]['name']??('Pitseeria '.$i)),$d?'tehtud '.(new DateTimeImmutable('@'.(int)($d['at']??0)))->setTimezone($tz)->format('j.n H:i').(($d['by']??'')!==''?', '.$d['by']:''):''];},$tgt),'tehtud','ootab') ?></li>
      <?php endforeach; ?></ul><?php endif; ?>
      <?php if(!$open81): ?><p class="empty">Avatud ülesandeid pole.</p><?= pp20600_stub('ulesanne') ?><?php endif; ?>
      <details class="st19-add"<?= $ok19==='taskbad'?' open':'' ?>><summary><?= pp19190_ico('plus') ?>Uus ülesanne</summary>
