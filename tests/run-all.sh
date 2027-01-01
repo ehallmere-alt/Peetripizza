@@ -6,6 +6,7 @@
 #   tests/run-all.sh browser          # only the browser suite
 # Needs PHP 8.1+ (with gd), Python 3, Node 18+ with playwright. QR decode check also wants: pip install zxing-cpp pillow
 set -uo pipefail
+export TZ=Europe/Tallinn # 21.0.88: the kitchens live by Tallinn time; in UTC «tomorrow» of a test was already today between 00:00 and 02:00 (v215200, v215300)
 HERE="$(cd "$(dirname "$0")" && pwd)"; APP="$HERE/../app/peetripizza"; WHAT="${1:-all}"
 FAILED=(); PASSED=()
 run(){ local name="$1"; shift; echo; echo "=== $name"; if "$@"; then PASSED+=("$name"); else FAILED+=("$name"); fi; }
