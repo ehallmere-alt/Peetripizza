@@ -29,7 +29,7 @@ function pp214500_rows(array $P): array {
 /** The button above the menu, '' when there is no simple pizza. */
 function pp214500_button(array $P,string $l,string $href): string {
     if(!pp214500_rows($P)[1])return '';$e=static fn(string $x):string=>htmlspecialchars($x,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');$T=PP214500_T[$l];
-    return '<a class="ei50 la45" href="'.$e($href).'"><b>'.$e($T[0]).'</b><span>'.$e($T[1]).'</span></a>';
+    return '<a class="ei50 la45" href="'.$e($href).'"><b>'.$e($T[0]).'</b></a>';
 }
 /** The page; $row draws one line of the menu. */
 function pp214500_html(array $P,string $l,callable $row,string $menu): string {
