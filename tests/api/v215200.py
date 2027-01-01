@@ -54,7 +54,7 @@ check('v21.0.64: … in words','E-posti aadress on vigane' in req(o,'os/'+l[l.in
 P(action='i96',what='seller',m=M,s_name='Näidis OÜ',s_reg='87654321',s_iban='EE382200221020145685',s_vat='24',s_days='14')
 val=lambda h:(re.search(r'name="sum"[^>]*value="([^"]*)"',h) or [0,None])[1]
 lep('5%',(a-timedelta(days=60)).isoformat());h=page();check('whole month: 5 % of all days',val(h)=='%d,00'%(b.day*5) and 'Leping kehtis' not in h and not bad(h),val(h))
-lep('5%',(a+timedelta(days=9)).isoformat());h=page();check('from the 10th: only its own days, and it says so',val(h)=='%d,00'%((b.day-9)*5) and 'Leping kehtis 10.%d'%a.month in h,(val(h),h[-1500:]))
+lep('5%',(a+timedelta(days=9)).isoformat());h=page();check('from the 10th: only its own days, and it says so',val(h)=='%d,00'%((b.day-9)*5) and 'Leping kehtis 10.%02d'%a.month in h,(val(h),h[-1500:]))
 lep('300 €',(a-timedelta(days=60)).isoformat(),(a+timedelta(days=9)).isoformat());h=page();check('a fixed fee for a part of the month: for the owner to correct',val(h)=='300,00' and 'terve kuu eest' in h,val(h))
 check('orders not read to the end of the month: said','Võrdle käivet kassaga' in h or 'võib olla suurem' in h)
 lep('5% käibest, vähemalt 300 €',(a-timedelta(days=60)).isoformat());h=page();check('a mix: no sum, the words of the contract','Tasu ei saa ise arvutada („5% käibest, vähemalt 300 €”)' in h and not val(h),val(h))

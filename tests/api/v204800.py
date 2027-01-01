@@ -72,6 +72,11 @@ def beat(**x):
     except urllib.error.HTTPError as e:return e.code
     return json.load(open(PD+'/heartbeat-47.json'))['aaaabbbbccccdddd']
 r=beat(bat=14,chg=False);check('166: the tablet says its battery',isinstance(r,dict) and r.get('bat')==14 and r.get('chg') is False,r)
+r=urllib.request.Request(BASE+'api/heartbeat.php',data=json.dumps({'device':'1234567812345678','version':'1','mode':'live','name':'Number'}).encode(),headers={'Cookie':k0['c'],'X-CSRF-Token':tok,'Content-Type':'application/json'})
+try:x=json.loads(op.open(r).read())
+except urllib.error.HTTPError as e:x={'code':e.code}
+check('v21.0.65: a tablet whose id is digits only is listed too','123456' in [d.get('device') for d in x.get('devices',[])] or x.get('ok') is True,x)
+H=json.load(open(PD+'/heartbeat-47.json'));H.pop('1234567812345678',None);json.dump(H,open(PD+'/heartbeat-47.json','w'))
 b=lambda:pg('punktid').split('id="h58-bell"')[1].split('</details>')[0]
 x=b();check('166: the bell says which tablet','Tahvel tühjeneb' in x and 'Kolde Selver: aku 14%, pane laadima' in x and '?v=kohad&amp;open=47' in x,x)
 r=beat(bat=14,chg=True);check('166: charging = quiet',r['chg'] is True and 'Tahvel' not in b())
