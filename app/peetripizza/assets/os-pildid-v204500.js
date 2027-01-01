@@ -82,7 +82,7 @@
  /* ---------- (122) Wolt and Bolt: white background, the dish in the middle, no text and no logo ---------- */
  const wo=$('wo43');
  if(wo){
-  const S={wolt:[1920,1080],bolt:[1600,1200]},L=[...wo.querySelectorAll('[data-src]')];let to='wolt',busy=false;
+  const S={wolt:[1920,1080],bolt:[1600,1200]},L=[...wo.querySelectorAll('[data-src]')];let to=wo.querySelector('[data-w43="wolt"]')?'wolt':'bolt',busy=false;
   function draw(cv,b,z){
    const [W,H]=S[to],x=cv.getContext('2d'),im=T.I[b.dataset.src];cv.width=Math.round(W*z);cv.height=Math.round(H*z);x.scale(z,z);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,W,H);if(!im)return cv;const w=im.naturalWidth,h=im.naturalHeight;
    if(b.dataset.own==='1'){const s=Math.max(W/w,H/h);x.drawImage(im,(W-w*s)/2,(H-h*s)/2,w*s,h*s);return cv;} // the owner's photo fills the picture

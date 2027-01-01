@@ -22,7 +22,7 @@ function pp206000_map(): array {
         'ekraanid'=>['Ekraanid','?v=ekraanid',[['ekraanid','Ekraanid']]],
         'kkk'=>['Küsimused','?v=kkk',[['kkk','Klientide küsimused',1]]]]],
     'kohad'=>['Pitseeriad',[
-        'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
+        'kohad'=>['Pitseeriad','?v=kohad',[['kohad','Pitseeriad'],['toob','Kes toob',1],['tervis','Tervis'],['uus','Uus pitseeria',1]]],
         'koduleht'=>['Koduleht','?v=koduleht',[['koduleht','Koduleht',1]]], // v21.0.33
         'tainas'=>['Tainas ja ost','?v=tainas',[['tainas','Tainas'],['karbid','Karbid'],['ost','Ostunimekiri'],['fr&s=partnerid','Tarnijad'],['fr&s=pakkumised','Tarnijate pakkumised']]], // v21.0.67: everything we buy in one place
         'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['votjad','Partnerid',1],['teekond','Partneri teekond',1],['votjad&osa=kysimus','Küsimus partneritele',1],['votjad&osa=kirjad','Kirjad partneritele',1],['votjad&osa=pakk','Uue pitseeria pakk',1],['esitlus','Esitlus partnerile',1],['kaart','Kaart',1],

@@ -5,7 +5,7 @@ declare(strict_types=1);
    omanik.php includes this file with PP206100_EEL set (the kitchen session never carries owner rights).
    Needs the kitchen login: these are our own rules. Opened from ☰, nothing is saved or sent. */
 require_once __DIR__.'/auth/bootstrap.php';
-foreach(['owner-v1847','owner-more-v1881','os-raske-v206100','back-v19990'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
+foreach(['owner-v1847','owner-more-v1881','os-raske-v206100','back-v19990','os-toob-v217200','official-v1843'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
 $eel=defined('PP206100_EEL');$up=$eel?'../':'';
 if(!$eel)pp_require_login(false);
 $id=$eel?0:(int)($_SESSION['pp_pizzeria']['id']??0);session_write_close();
@@ -16,7 +16,8 @@ $lang=$_GET['lang']??'';if(!in_array($lang,['et','ru','en'],true))$lang='et';
 $T=['et'=>['Raske olukord','Jää rahulikuks ja tee järjest.','← Tellimused','Prindi A4','Reegleid veel pole. Helista juhatajale.','Juhataja number: ☰ → Seaded → Halduskeskus → Kellele helistada.','Mustand'],
     'ru'=>['Трудная ситуация','Не волнуйся и делай по порядку.','← Tellimused','Печать A4','Правил пока нет. Позвони руководителю.','Номер руководителя: ☰ → Seaded → Halduskeskus → Kellele helistada.','Черновик'],
     'en'=>['A difficult situation','Stay calm and go in order.','← Tellimused','Print A4','No rules yet. Call the manager.','The number of the manager: ☰ → Seaded → Halduskeskus → Kellele helistada.','Draft']][$lang];
-$K=$eel?pp206100_all():pp206100_public();$e='pp206100_e';$q=$eel?'&amp;v=raske&amp;eel=1'.($pappa?'&amp;brand=pappa':''):'';$i=0;
+$K=$eel?pp206100_all():pp206100_public();if(!$eel&&$id>0){if(pp217200_none($id))unset($K['kuller']);foreach($K as $k=>$x)foreach($x['s'] as $l=>$s)$K[$k]['s'][$l]=pp217200_steps($s,$id);} // v21.0.72
+$e='pp206100_e';$q=$eel?'&amp;v=raske&amp;eel=1'.($pappa?'&amp;brand=pappa':''):'';$i=0;
 ?>
 <!doctype html>
 <html lang="<?= $lang ?>"<?= $pappa?' class="pp-brand-pappa"':'' ?>>

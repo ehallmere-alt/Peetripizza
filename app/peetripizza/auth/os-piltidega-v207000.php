@@ -19,6 +19,7 @@ const PP207000_ICO=[
     'kampaaniad&osa=kuupitsa'=>'<path d="M12 3.500l2.6 5.4 5.9.8-4.3 4.1 1.1 5.900L12 16.900l-5.3 2.8 1.1-5.900L3.5 9.700l5.9-.8z"/>','kampaaniad&osa=uuspitsa'=>'<path d="M10.5 20 3.5 8c4-2 10-2 14 0l-1 1.7"/><path d="M17 12v8M13 16h8"/>',
     'kampaaniad&osa=tulemused'=>'<path d="M5 20V11M12 20V4M19 20v-6"/>','video'=>'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 11 6-3.500v9L15 13z"/>',
     'trykised&osa=tellimus'=>'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>',
+    'toob'=>'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.500" r="1.700"/><circle cx="17" cy="17.500" r="1.700"/>',
     'tervis'=>'<path d="M3 12h4l2.5-6 4 12 2.5-6h5"/>','uus'=>'<path d="M5 10v10h9M4 10h16l-1-5H5zM19 10v3"/><path d="M19 15v6M16 18h6"/>',
     'esitlus'=>'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="m10 7.5 4.5 2.5-4.5 2.500zM12 16v4M8 20h8"/>','arved'=>'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
     'pitseeriad#koogile'=>'<path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9.500a4 4 0 0 1 0 5"/>','pitseeriad#kontaktid'=>'<path d="M6.6 3.5 9 3l1.6 4.3-2 1.300a11 11 0 0 0 6.8 6.800l1.3-2L21 15l-.5 2.400A2.5 2.5 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6a2.5 2.5 0 0 1 2.1-2.500z"/>',

@@ -57,9 +57,12 @@ function pp204500_wolt_items(int $id,callable $nameOf,int $now): ?array {
     return [$L,$no];
 }
 function pp204500_wolt(array $c): string {
-    $e='pp19950_e';[$id,$pick]=pp204500_pick($c,'wolt');if($id<1)return '';$o='<section class="panel wide k95 wo43"><header><h2>Fotod Wolti ja Bolti</h2></header>'.$pick;$X=pp204500_wolt_items($id,$c['nameOf'],(int)$c['now']);
+    $e='pp19950_e';[$id,$pick]=pp204500_pick($c,'wolt');if($id<1)return '';$o='<section class="panel wide k95 wo43"><header><h2>Fotod Wolti ja Bolti</h2></header>'.$pick;
+    $w72=pp217200_may($id,'w');$b72=pp217200_may($id,'b'); // v21.0.72
+    if(!$w72&&!$b72)return $o.'<p class="empty">Siit ei too Wolt ega Bolt. <a href="?v=toob#t'.$id.'">Muuda: Kes toob</a></p></section>';
+    $X=pp204500_wolt_items($id,$c['nameOf'],(int)$c['now']);
     if(!$X||!$X[0])return $o.'<p class="empty">Selle pitseeria menüüd ei saanud kodulehelt lugeda. Proovi 5 minuti pärast uuesti.</p></section>';[$L,$no]=$X;
-    $o.='<div id="wo43" data-fn="'.pp204500_slugify(($c['nameOf'])($id)).'"><div class="seg37" role="group" aria-label="Kuhu"><button type="button" data-w43="wolt" aria-pressed="true">Wolt</button><button type="button" data-w43="bolt" aria-pressed="false">Bolt</button></div>'
+    $o.='<div id="wo43" data-fn="'.pp204500_slugify(($c['nameOf'])($id)).'"><div class="seg37" role="group" aria-label="Kuhu">'.($w72?'<button type="button" data-w43="wolt" aria-pressed="true">Wolt</button>':'').($b72?'<button type="button" data-w43="bolt" aria-pressed="'.($w72?'false':'true').'">Bolt</button>':'').'</div>'
         .'<div class="act95"><button type="button" class="primary" id="zip43">Salvesta kõik ('.count($L).')</button></div><p class="hint95" id="ms43" role="status"></p><p class="hint95" id="wi43"></p><ul class="wl43">';
     foreach($L as [$n,$f,$src,$own])$o.='<li><button type="button" data-src="'.$e($src).'" data-fn="'.$e($f).'" data-own="'.$own.'" aria-label="Salvesta: '.$e($n).'"><canvas width="16" height="9" aria-hidden="true"></canvas><b>'.$e($n).'</b><small></small></button></li>';
     $o.='</ul></div>';if($no)$o.='<details class="no43"><summary>Foto puudub <small>'.count($no).'</small></summary><p>'.$e(implode(', ',$no)).'</p></details>';
