@@ -230,3 +230,7 @@ html body.os93.org67 .pr69 .ln61{margin:0}
  html body.os93.org67:not(.tx1):not(.tx2) .box32 a span{grid-column:2;font-size:13.5px}
 }
 html body.os93.org67:is(.v-grammid,.v-allergeenid) main .hint30{margin-bottom:14px}
+/* v21.0.70: one pizzeria: the phone field (it was a 36 px circle since 20.70), switches in two columns on the computer */
+html body.os93.org67 .q37>.tf70{margin:0 0 12px}
+html body.os93.org67 .set70 .send>summary{color:#17643f}
+@media(min-width:1020px){html body.os93.org67 .set70 ul.g37l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}html body.os93.org67 .set70 ul.g37l>li:nth-child(2){border-top:0}}

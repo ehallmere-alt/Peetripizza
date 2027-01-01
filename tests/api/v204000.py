@@ -47,6 +47,9 @@ row_=lambda h,i:next((x for x in re.findall(r'<article class="point r02.*?</arti
 TEL='class="tel40 ic40"'
 c,h=page('?v=punktid')
 check('Täna: the phone stands in every row with a number, open or not',c==200 and not bad(h) and h.count(TEL)==2 and all(TEL in row_(h,i) and 'href="tel:+37255550047"' in row_(h,i) for i in(47,65)) and TEL not in row_(h,66) and 'aria-label="Helista: Kose"' in row_(h,65),h.count(TEL))
+c,k=page('?v=kohad&open=66');F='name="phone"';A=lambda i:k.split('id="s70%d"'%i);check('v21.0.70: no phone = the field is on top of the pizzeria, once; with a phone it stays in its Seaded',c==200 and not bad(k) and k.count(F)==3 and A(66)[0].rfind(F)>A(66)[0].rfind('aria-label="Kiirelt') and F not in A(66)[1].split('id="s70')[0] and F in A(47)[1].split('id="s70')[0] and 'ph70"><input' not in k and k.count('class="msg70 tf70"')==3,k.count(F))
+t=csrf(k);c,_,l=req(o,'os/',{'csrf':t,'action':'r70','id':'66','what':'phone','phone':'+372 600 1111'});check('v21.0.70: the number from that field is saved','+372 600 1111' in open(PH).read(),l);os.remove(PH)
+
 check('no second list of the same pizzerias','Helista ja küsi' not in h)
 json.dump({'66':'+372 600 1234'},open(PH,'w'))
 c,h=page('?v=punktid');check('kitchen phone from Seaded wins','href="tel:+3726001234"' in row_(h,66) and h.count(TEL)==3,row_(h,66))
