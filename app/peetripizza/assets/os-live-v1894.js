@@ -6,7 +6,7 @@
 (()=>{'use strict';
  const main=document.querySelector('main');const badge=document.getElementById('os94-live');
  if(!main||!badge||!window.fetch||!window.DOMParser||document.body.classList.contains('locked'))return;
- const EVERY=20000;let busy=false,last=Date.now(),okAt=Date.now();
+ const EVERY=20000;let busy=false,last=Date.now(),okAt=Date.now(),tag=''; // v21.0.71: tag = the mark of the page shown now
  // v19.59: the one-line header (data-st) says «2/2 töötab · 10:11» — no seconds; € today and the bell follow every refresh
  const st=('st' in badge.dataset);const pre=()=>badge.dataset.st||'Online';
  const hm=t=>new Date(t).toLocaleTimeString('et-EE',st?{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}:{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -35,8 +35,9 @@
   if(busy||document.hidden)return;busy=true;
   const c=new AbortController(),w=setTimeout(()=>c.abort(),15000); // v21.0.31: an answer that never comes stopped the page for good
   try{
-   const r=await fetch(location.pathname+location.search,{credentials:'same-origin',cache:'no-store',headers:{'X-PP-Live':'1'},signal:c.signal});
+   const r=await fetch(location.pathname+location.search,{credentials:'same-origin',cache:'no-store',headers:{'X-PP-Live':'1','X-PP-Have':tag},signal:c.signal});
    if(!r.ok)throw 0;
+   if(r.status===204){okAt=Date.now();say(true);return;} // nothing new: nothing is downloaded, read or drawn again
    const doc=new DOMParser().parseFromString(await r.text(),'text/html');
    if(doc.body.classList.contains('locked')){location.reload();return;}
    const fresh=doc.querySelector('main');if(!fresh)throw 0;
@@ -51,6 +52,7 @@
     keep.forEach(([f,g])=>{f.pp310=true;g.replaceWith(document.adoptNode(f));});
     main.replaceChildren(...Array.from(fresh.childNodes).map(n=>document.adoptNode(n)));
    }
+   tag=keep.length?'':r.headers.get('X-PP-Tag')||'';
    head(doc);okAt=Date.now();say(true);
   }catch(_){say(false);}
   finally{clearTimeout(w);busy=false;last=Date.now();}

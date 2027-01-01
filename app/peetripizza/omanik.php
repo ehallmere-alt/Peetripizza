@@ -233,6 +233,8 @@ if($post&&$owner&&!$csrfOk&&$_POST&&!in_array($_POST['action']??'',['owner-login
     pp206500_say(false,PP212400_LOST);$back212=pp212400_back((string)($_SERVER['QUERY_STRING']??''));header('Location: ./'.($back212!==''?'?'.$back212:''),true,303);exit;}
 // v18.48: «Kodulehel otsas» lives inside the Punktid cards now; an old ?v=kodulehel link just opens Punktid.
 if($owner&&($_GET['v']??'')==='menuu'){header('Location: ./?v=trykised&osa='.(($_GET['paber']??'')==='a3'?'suur':'menuu').'#valik64',true,302);exit;} // v20.99.9: one printed menu, in Trükised; the old address keeps working
+// v21.0.71: a page that refreshes itself asks with the mark of what it already shows; nothing new = an empty 204 instead of the same page again
+if(($_SERVER['HTTP_X_PP_LIVE']??'')==='1')ob_start(static function(string $b):string{$t=md5($b);if(headers_sent())return $b;header('X-PP-Tag: '.$t);if(http_response_code()===200&&hash_equals($t,(string)($_SERVER['HTTP_X_PP_HAVE']??''))){http_response_code(204);return '';}return $b;});
 $view=(string)($_GET['v']??'punktid');if(!in_array($view,['punktid','kalender','paevapilt','aastapilt','aruanne','tooted','tainas','kohad','pitseeriad','kuu','excel','video','brand','veel','koht','retseptid','retsept','rc-img','frantsiis','fr','fr-file','muuk','tervis','esitlus','kaebused','kaebus','kb-img','koduleht','kampaaniad','plakat','uus','arved','ekraan','aasta','toode','hinnad','grammid','allergeenid','ost','karbid','kontroll','trykised','ekraanid','ek-fail','ft-img','kkk','raske','teekond','eksam','raamat','kaart','yleandmine','votjad','sait'],true))$view='punktid';
 if($view==='sait'){if($boss)pp213400_send();if($mgr)$view='punktid';} // v21.0.34: the owner only; without a login the login page, then back here
 if($view==='koduleht'&&($_GET['osa']??'')==='menuu')$view='hinnad'; // v20.30: moved to Menüü, the old address keeps working
@@ -577,7 +579,7 @@ if($owner&&$view==='excel'){
 <link rel="manifest" href="manifest.php"><link rel="apple-touch-icon" href="../assets/os-apple-icon-v1894.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/os-icon-192-v1894.png">
 <meta name="theme-color" content="#0f3d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Robinsoni OS">
 <?php ob_start(); // v20.41 (103): the stylesheets below go out as a few files, see auth/os-css-v204100.php ?><?php $live94=$owner&&in_array($view,['ekraan','punktid','aruanne','tooted','tainas','kohad','koht','tervis'],true); // v19.44: + Tervis; v18.94: live every 20 s (os-live-v1894.js replaces owner-v18490.js here)
-if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.31" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
+if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script><noscript><meta http-equiv="refresh" content="60"></noscript><?php endif; ?>
 <?php if($owner): ?><script src="../assets/owner-v1861.js?v=18.61.0" defer></script><?php endif; ?>
 <link rel="stylesheet" href="../assets/os-base-a-v19650.css?v=19.65.0"><?php /* v19.65: = owner-v1861/1869/1871/1875/1881/1890.css in this order (tools/os-css-bundle.py) */ ?>
 <?php if($owner): ?><script src="../assets/owner-v1869.js?v=18.69.0" defer></script><?php endif; ?>
