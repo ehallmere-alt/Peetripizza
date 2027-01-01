@@ -46,7 +46,7 @@ function pp209950_supplier(): void {
 function pp209950_page(array $c): string {
     $e='pp209950_e';$n='pp209950_n';$ids=array_map('intval',$c['ids']);
     [$from,$to,,,$label,$pk]=pp1861_period(pp205700_key($c['get']));$since=pp209950_since($ids,$c['pts']);
-    $o='<p class="st19-backlink noprint">'.pp19980_back('?v=tainas','Tainas').'</p><nav class="pmini60" aria-label="Periood">';
+    $o='<p class="st19-backlink noprint">'.pp19980_back('?v=tainas','Tainas ja ost').'</p><nav class="pmini60" aria-label="Periood">';
     foreach(['7'=>'7 päeva','30'=>'30 päeva','kuu'=>'See kuu','eelmine'=>'Eelmine kuu'] as $k=>$v)$o.='<a href="?v=karbid&amp;p='.$k.'"'.((string)$k===$pk?' aria-current="true"':'').'>'.$v.'</a>';
     $o.='</nav>';
     $o.='<section class="panel wide kr99"><header><h2>'.str_replace('<svg ','<svg class="i95" ',pp207000_ico('karbid')).'Karpe kulus</h2><p>'.$e($label).'</p></header>';

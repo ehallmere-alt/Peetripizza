@@ -37,9 +37,9 @@ o=login('omanik-test-123');c,h,_=req(o,'os/?v=kohad');T=csrf(h)
 
 # 1. the menu
 check('the page is whole',c==200 and not bad(h) and bal(h),h[:300])
-N=nav(h);check('top menu: five for everybody + four only for the computer',re.findall(r'<span>([^<]+)</span>',N)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad','Koduleht','Tainas','Frantsiis','Kaebused','Kalender'] and N.count(' x96')==5 and N.count(' w96')==2,N)
+N=nav(h);check('top menu: five for everybody + four only for the computer',re.findall(r'<span>([^<]+)</span>',N)==['Täna','Aruanne','Menüü','Reklaam','Pitseeriad','Koduleht','Tainas ja ost','Frantsiis','Kaebused','Kalender'] and N.count(' x96')==5 and N.count(' w96')==2,N)
 check('every tab has an icon',N.count('<svg')==10,N)
-check('Pitseeriad: one lit tab, sub-tabs with Koduleht (v21.0.33)',lit(h)==[('kohad','')] and re.findall(r'<span>([^<]+)</span></a>',h.split('<nav class="sub67"')[1].split('</nav>')[0])==['Pitseeriad','Koduleht','Tainas','Frantsiis'],lit(h))
+check('Pitseeriad: one lit tab, sub-tabs with Koduleht (v21.0.33)',lit(h)==[('kohad','')] and re.findall(r'<span>([^<]+)</span></a>',h.split('<nav class="sub67"')[1].split('</nav>')[0])==['Pitseeriad','Koduleht','Tainas ja ost','Frantsiis'],lit(h))
 for v,w in(('tainas',[('kohad',' up96'),('tainas',' x96')]),('arved',[('kohad',' up96'),('frantsiis',' x96')]),('brand',[('kohad',' up96'),('frantsiis',' x96')]),('kaebused',[('punktid',' up96 upw96'),('kaebused',' x96 w96')]),('kalender',[('punktid',' up96 upw96 upw213'),('kalender',' x96 w96 w213')]),('punktid',[('punktid','')]),('tervis',[('kohad','')])):
     c,x,_=req(o,'os/?v='+v);check('%s lights the right tab on both screens'%v,c==200 and not bad(x) and lit(x)==w,lit(x))
 c,x,_=req(o,'os/?v=koduleht');check('v21.0.33: Koduleht is a page of its own again',c==200 and not bad(x) and bal(x) and '<h1>Koduleht</h1>' in x and lit(x)==[('kohad',' up96'),('koduleht',' x96')],lit(x))

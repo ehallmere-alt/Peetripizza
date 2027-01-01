@@ -29,7 +29,7 @@ import datetime
 now=datetime.datetime.now(datetime.timezone.utc).astimezone(__import__('zoneinfo').ZoneInfo('Europe/Tallinn')).date();day=lambda n:(now-datetime.timedelta(days=n)).isoformat()
 cut=lambda h,a,b:h.split(a,1)[1].split(b,1)[0] if a in h else ''
 J=lambda f:json.load(open(PD+'/'+f)) if os.path.exists(PD+'/'+f) else {}
-DAY=lambda z:{'n':10,'t':9000,'p':sum(z.values()),'h':{'12':4,'18':6},'m':{},'s':{},'z':z,'x':{},'hc':{'12':9000}}
+DAY=lambda z:{'n':10,'t':9000,'p':sum(z.values()),'h':{'12':4,'18':6},'m':9000,'s':{},'z':z,'x':{},'hc':{'12':9000}}
 json.dump({'days':{day(n):DAY({'Margherita':5,'Kebab pizza':2,'Coca-Cola':3}) for n in range(1,12)}},open(PD+'/analytics-days-47.json','w'))
 json.dump({'days':{day(n):DAY({'Margherita':1}) for n in range(1,12)}},open(PD+'/analytics-days-65.json','w'))
 row=lambda i,g:{'i':i,'g':{'0':g}}
@@ -67,7 +67,7 @@ c,_=req(o,'os/',{'csrf':T,'action':'aruanded64','p':'30','koik[]':K,'on[]':K[:2]
 check('263: two stay, the rest lie in «Näita kõiki»',h.split('id="koik64"')[0].count('class="rp13"')==2 and N.count('class="rp13"')==R0-2 and 'veel %d'%(R0-2) in N and not bad(h),N[:200])
 req(o,'os/',{'csrf':T,'action':'aruanded64','p':'30','koik[]':K,'on[]':K});check('263: all back','id="koik64"' not in page('?v=aruanne&p=30')[1])
 # ---- 264
-c,h=page('?v=frantsiis');check('264: Partnerid are the franchisees, Tarnijad the suppliers',re.search(r'v=votjad" class="t-votjad">.*?Partnerid',h,re.S) and 'Tarnijate pakkumised' in h and 'Frantsiisivõtjad' not in h)
+c,h=page('?v=frantsiis');T67=page('?v=tainas')[1];check('264: Partnerid are the franchisees, Tarnijad the suppliers',re.search(r'v=votjad" class="t-votjad">.*?Partnerid',h,re.S) and 't-partnerid' not in h and 'Tarnijad</span>' in T67 and 'Frantsiisivõtjad' not in h)
 old=[]
 for f in glob.glob(WEB+'/*.php')+glob.glob(WEB+'/auth/*.php')+glob.glob(WEB+'/api/*.php')+glob.glob(WEB+'/assets/*.js'):
     s=re.sub(r'/\*.*?\*/','',open(f,encoding='utf-8',errors='replace').read(),flags=re.S)

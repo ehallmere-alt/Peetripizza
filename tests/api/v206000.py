@@ -46,7 +46,7 @@ check('a new page can not be forgotten: every view is on the map (pp206000_map) 
 _,h=req(o,'os/?v=kampaaniad&osa=omahind');check('Omahind is in Menüü',lit(h)=='tooted' and '<h1>Omahind</h1>' in h)
 _,h=req(o,'os/?v=kampaaniad&osa=reklaam');check('Postitused is in Reklaam, one strip of tabs, no old strip',lit(h)=='kampaaniad' and '<h1>Postitused</h1>' in h and 'aria-label="Kampaaniad"' not in h)
 _,h=req(o,'os/?v=pitseeriad');check('Seaded: Kõik lehed and Lukusta, no video',lit(h)=='gear' and 'href="?v=veel"' in h and 'class="lk60"' in h and 'href="?v=video"' not in h)
-_,h=req(o,'os/?v=frantsiis');check('Frantsiis: four groups, no Retseptid / Menüükaart twice',h.count('class="fg60"')==4 and 'class="t-retseptid"' not in h and 'class="t-menuu"' not in h)
+_,h=req(o,'os/?v=frantsiis');check('Frantsiis: three groups, no Retseptid / Menüükaart twice, suppliers are in Tainas ja ost (v21.0.67)',h.count('class="fg60"')==3 and 's=partnerid"' not in h and 'class="t-retseptid"' not in h and 'class="t-menuu"' not in h)
 p=subprocess.run(['php','-r','function pp206400_hidden(){return[];}function pp211500_empty(){return[];}require $argv[1]."/auth/os-menuu-v206000.php";echo pp206000_tiles([["x","?v=uusasi","Uus","",false]],fn($t)=>"<li>".$t[2]);',WEB],capture_output=True,text=True).stdout
 check('a tile nobody grouped is still shown','<li>Uus' in p,p)
 req(o,'os/',{'csrf':csrf(h),'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['65']})
@@ -58,4 +58,9 @@ c,h=req(o,'os/',{'csrf':csrf(req(o,'os/?v=pitseeriad')[1]),'action':'owner-logou
 d=open(WEB+'/dashboard.php',encoding='utf-8').read();dr=d.split('<aside id="drawer"')[1].split('</aside>')[0]
 check('kitchen: Halduskeskus opens from Seaded, its row in ☰ is hidden but kept',re.search(r'<a class="navitem" href="settings-pro-v1795.php" hidden style="display:none"',dr) and '<div class="pp1834-guide pp206000-haldus">' in d.split('id="settingsPage"')[1])
 check('help page says the new way',open(WEB+'/abi.php',encoding='utf-8').read().count('☰ → Seaded → Halduskeskus')==3)
+sec=lambda h:re.findall(r'href="([^"]+)"',h.split('<nav class="sec67')[1].split('</nav>')[0]) if '<nav class="sec67' in h else []
+pg=lambda v:sec(html.unescape(req(o,'os/?v='+v)[1]))
+o=login('omanik-test-123')
+check('v21.0.67: what we buy stands together',pg('tainas')==['?v=karbid','?v=ost','?v=fr&s=partnerid','?v=fr&s=pakkumised'] and pg('fr&s=partnerid')==['?v=karbid','?v=ost','?v=fr&s=pakkumised'],(pg('tainas'),pg('fr&s=partnerid')))
+check('v21.0.67: Frantsiis only its own part, pages with their own list have no second one',pg('arved')==['?v=fr&s=lepingud','?v=yleandmine'] and not any(pg(v) for v in('frantsiis','kohad','kampaaniad','aruanne','pitseeriad','veel','koht&id=47')),pg('arved'))
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

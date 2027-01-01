@@ -44,9 +44,9 @@ a=m.split('Küsimusi pole <span>');check('Allergeenid: «Õige kõigile» leaves
 c,h=page('grammid');m=main(h);check('Grammid: the size in every cell',c==200 and not bad(h) and bal(h) and m.count('data-s="0"')>0 and m.count('data-s="0"')==m.count('placeholder="VÕ"'))
 c,h=page('votjad&osa=kirjad');m=main(h);check('Kirjad: icons, one heading',c==200 and not bad(h) and bal(h) and m.count('class="ic76"')==6 and m.count('class="sp89')==1 and 'k=onnitlus' in m)
 c,h=page('votjad&osa=pakk');m=main(h);check('Pakk: pictures of the sheets',c==200 and not bad(h) and bal(h) and m.count('trykis-pisi-v204000/')==7)
-c,h=page('frantsiis');check('Frantsiis: suppliers are Tarnijad',re.search(r's=partnerid"[^>]*>.*?Tarnijad',h,re.S) and h.count('<b>Partnerid</b>')<=1)
+c,h=page('tainas');check('Tainas ja ost: suppliers are Tarnijad',re.search(r's=partnerid"[^>]*>.*?Tarnijad',h,re.S) and h.count('<b>Partnerid</b>')<=1)
 c,h=page('votjad');check('Partnerid: a logo by every pizzeria',not bad(h) and main(h).count('name="pids[]"')>0 and main(h).count('name="pids[]"')<=main(h).count('class="bl95"'))
-for v,b in(('paevapilt','Täna'),('aastapilt','Aruanne')):
+for v,b in(('paevapilt','Postitused'),('aastapilt','Postitused')):
     c,h=page(v);check(v+': a way back',c==200 and not bad(h) and bal(h) and b in txt(main(h).split('<section')[0]))
 c,h=page('trykised&osa=tellimus');check('Tellimus: page is whole',c==200 and not bad(h) and bal(h))
 print(f'{sum(res)}/{len(res)}');sys.exit(0 if all(res) else 1)

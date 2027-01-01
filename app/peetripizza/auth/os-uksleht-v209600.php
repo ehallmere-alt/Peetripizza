@@ -9,7 +9,7 @@ declare(strict_types=1);
    v21.0.33: (3) moved to the page Koduleht, auth/os-koduleht-v213300.php. */
 
 /** Pages of the inner tabs that get their own tab on the computer: view => [name, group it lives in, 1 = only on a wide screen, 2 = only on a very wide one]. */
-const PP209600_TOP=['koduleht'=>['Koduleht','kohad',0],'tainas'=>['Tainas','kohad',0],'frantsiis'=>['Frantsiis','kohad',0],'kaebused'=>['Kaebused','punktid',1],'kalender'=>['Kalender','punktid',2]];
+const PP209600_TOP=['koduleht'=>['Koduleht','kohad',0],'tainas'=>['Tainas ja ost','kohad',0],'frantsiis'=>['Frantsiis','kohad',0],'kaebused'=>['Kaebused','punktid',1],'kalender'=>['Kalender','punktid',2]];
 
 /** The extra tab a page lights ('' = none): Tarnijad, Arved … light Frantsiis, one complaint lights Kaebused. */
 function pp209600_lit(string $view): string {
