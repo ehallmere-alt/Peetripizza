@@ -2938,6 +2938,17 @@ await test('v21.0.68: Seaded — a link opens a section at its heading, the phon
  await p.goto('about:blank');await p.goto(U+'#sms');await p.click('#sms [data-st19-back]');await p.waitForTimeout(80);assert(await st()==='0  true ','back from a link '+await st());
  await p.setViewportSize({width:1100,height:700});await p.goto('about:blank');await p.goto(U+'#lulitid');await p.waitForTimeout(150);assert(await st()==='0 lulitid74 true #lulitid','computer '+await st());await c.close();
 });
+await test('v21.0.86: menu behind the QR — a page seen before opens without the internet and says so, another pizzeria does not, prices come fresh when the internet is back',async()=>{
+ const c=await browser.newContext({viewport:{width:360,height:740}}),p=await c.newPage();await p.goto(BASE+'m.php?c=mffffffffff&l=et');const text=await (await fetch(await p.evaluate(()=>document.querySelector('link').href))).text(); // the page itself may not fetch (CSP)
+ await p.evaluate(async text=>{const g=await navigator.serviceWorker.register('menuu-sw-v218600.js',{scope:'./m.php'});await new Promise(ok=>{(function w(){if(g.active&&navigator.serviceWorker.controller)ok();else setTimeout(w,50);})();});
+  const css=document.querySelector('link').href,x=await caches.open('pp-menuu-1');await x.put(css,new Response(text,{headers:{'Content-Type':'text/css'}}));
+  await x.put(new URL('m.php?c=m0123456789&l=et',location.href).href,new Response('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="'+css+'"><body class="peetri on86"><header><div class="pr58">Praegu umbes 20 min</div></header><main><h2>Pitsad</h2></main><p class="va86">Internetti pole.</p><div class="ba86"><a class="te-86" href="#">Telli</a></div>',{headers:{'Content-Type':'text/html'}}));},text);
+ await c.setOffline(true);
+ for(const q of ['c=m0123456789&l=et','c=m0123456789','c=m0123456789&l=et&v=laps']){await p.goto(BASE+'m.php?'+q);
+  const r=await p.evaluate(()=>['.va86','.pr58','.ba86','h2'].map(x=>document.querySelector(x).getClientRects().length?1:0).join('')+' '+Math.round(document.querySelector('.va86').getBoundingClientRect().top));assert(r==='1001 0',q+' '+r);}
+ const no=await p.goto(BASE+'m.php?c=meeeeeeeeee').then(()=>'opened',()=>'no');assert(no==='no','another pizzeria '+no);
+ await c.setOffline(false);const f=await p.goto(BASE+'m.php?c=m0123456789&l=et');assert(f.status()===404&&await p.evaluate(()=>!document.body.dataset.vana),'the server first '+f.status());await c.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);
