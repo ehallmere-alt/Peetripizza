@@ -70,8 +70,8 @@ function pp19410_aruanne_html(array $c): string {
             $o.='</ul>';
         }
     }
-    if($rows&&$none&&count($c['ids'])>1)$o.='<p class="zero360">Boonuseid pole: '.$e(implode(', ',$none)).'</p>';
-    if($off)$o.='<p class="zero360">Boonused väljas: '.$e(implode(', ',$off)).'</p>';
+    if($rows&&$none&&count($c['ids'])>1)$o.=pp218700_names('Boonuseid pole',$none,0);
+    if($off)$o.=pp218700_names('Boonused väljas',$off,count($c['ids']));
     $first='';foreach($c['ids'] as $id){$d=array_key_first(pp19410_days((int)$id));if(is_string($d)&&($first===''||$d<$first))$first=$d;}
     $since=$first!==''?'Lugemine algas '.(new DateTimeImmutable($first.' 12:00'))->format('j.n.Y').'.':'Lugemine algab esimesest boonusest.';
     return $o.'<p class="hint">10 lõiku = 1 tasuta pitsa. '.$e($since).'</p></section>';

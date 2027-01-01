@@ -68,7 +68,7 @@ function pp201800_hints(string $html,array $pts,DateTimeImmutable $now): array {
     $f=$sec('tasu320');if($f!==''){if(preg_match('~<li class="tot">.*?<b class="s">(.*?)</b>~s',$f,$m)||(preg_match_all('~<b class="s">(.*?)</b>~s',$f,$a)===1&&$m=[0,$a[1][0]]))$o['tasu320']=$txt($m[1])==='—'?'':$txt($m[1]);}
     if(preg_match('~class="top480">Enim <b>(.*?)</b><span class="p480">(.*?)</span>~s',$sec('makseviis'),$m))$o['makseviis']=$txt($m[1]).' '.$txt($m[2]);
     if(preg_match('~class="g410"><b>(.*?)</b> lõiku~s',$sec('boonused410'),$m))$o['boonused410']=$txt($m[1]).' lõiku';
-    $M=pp19320_months($pts,$now);if($M['months']){$k=(string)end($M['months']);$o['kuud320']=pp19320_mon($k).' '.pp1881_eur0((int)($M['tot'][$k]??0));}
+    $M=pp19320_months($pts,$now);if($M['months']){$k=(string)end($M['months']);if(empty($M['tot'][$k])&&count($M['months'])>1)$k=(string)prev($M['months']);$o['kuud320']=pp19320_mon($k).' '.pp1881_eur0((int)($M['tot'][$k]??0));}
     if(preg_match('~<table class="mx13"><thead><tr><th>Pitseeria</th><th>(.*?)</th>~s',$sec('pitsad41'),$m))$o['pitsad41']=$txt($m[1]);
     foreach(['makseviis','boonused410'] as $k)if(!isset($o[$k])&&str_contains($sec($k),'class="empty"'))$o[$k]='pole veel';
     return $o;

@@ -111,3 +111,41 @@ html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 .v87{grid-column:6;justify
 }
 /* v21.0.85: the text of a campaign scrolls in its own box (18 addresses), no lonely «–» in Tulemused */
 @media(max-width:720px){html body.os93.org67 .ads204 .tx95{max-height:270px}html body.os93.org67 .tb41 td.z85{display:none}}
+/* v21.0.87: the whole name or address of the one who complains; examples of Koolitus under the own lessons */
+@media(max-width:720px){html body.os93 .kb47l b.n79{white-space:normal}html body.os93 .kb47l .nm79{overflow-wrap:anywhere;text-overflow:clip}html body.os93 .kb47l small.m47{white-space:normal}}
+html body.os93.org67 .nd87{margin:12px 0 0;padding:0 16px}
+html body.os93.org67 .nd87>.fr280-list{margin:0 -16px}
+/* v21.0.87: Köögile: one line per task, the kitchens open below */
+html body.os93 .who87{margin:4px 0 0}
+html body.os93 .who87>summary{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:#3d4f45;cursor:pointer;list-style:none}
+html body.os93 .who87>summary::-webkit-details-marker{display:none}
+html body.os93 .who87>summary b{color:#13241b;font-variant-numeric:tabular-nums}
+html body.os93 .who87>summary small{font-size:14px;color:#875200;font-weight:600}
+html body.os93 .who87>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 5px 0 auto;border:solid #8a978f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body.os93 .who87[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+html body.os93 .who87>summary:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px;border-radius:8px}
+html body.os93 .pa10 ol li small{white-space:nowrap}
+html body.os93 .iv96.noe87 summary{grid-template-columns:auto minmax(0,1fr) auto}
+@media screen and (max-width:640px){
+ html body.os93.org67 .jk30 table.report{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed;border:0}
+ html body.os93.org67 .jk30 .report :is(th,td)::before{display:none!important;content:none!important}
+ html body.os93.org67 .jk30 .report tr>:first-child{width:52%!important;white-space:normal!important;text-align:left}
+ html body.os93.org67 .jk30 .report thead{display:table-header-group!important}
+ html body.os93.org67 .jk30 .report tbody{display:table-row-group!important}
+ html body.os93.org67 .jk30 .report tr{display:table-row!important}
+ html body.os93.org67 .jk30 .report tr>*{display:table-cell!important;width:auto;padding:9px 6px!important;vertical-align:middle;border-top:1px solid #edf1ee}
+ html body.os93.org67 .jk30 .report thead th{border-top:0;font-size:13px;font-weight:600;color:#56655c}
+ html body.os93.org67 .mx13 th:first-child{width:35%}
+}
+/* v21.0.87: Pitseeriad kuude kaupa: twelve months need their names, so the table moves sideways and the pizzeria stays */
+@media screen and (max-width:640px){
+ html body.os93.org67 .mon320d .tablewrap{direction:rtl;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ html body.os93.org67 table.report.mon320t{direction:ltr;display:table!important;width:max-content!important;min-width:100%!important;border:0;border-collapse:separate;border-spacing:0}
+ html body.os93.org67 .mon320t thead{display:table-header-group!important}
+ html body.os93.org67 .mon320t tbody{display:table-row-group!important}
+ html body.os93.org67 .mon320t tr{display:table-row!important}
+ html body.os93.org67 .mon320t tr>*{display:table-cell!important;width:auto!important;padding:10px 8px!important;vertical-align:middle;text-align:right;border:0;border-top:1px solid #edf1ee;white-space:nowrap}
+ html body.os93.org67 .mon320t tr>*::before{display:none!important;content:none!important}
+ html body.os93.org67 .mon320t thead th{border-top:0;font-size:13px;font-weight:600;color:#56655c}
+ html body.os93.org67 .mon320t tr>:first-child{position:sticky;left:0;z-index:1;background:#fff;text-align:left;white-space:normal;min-width:112px;max-width:112px}
+}
