@@ -15,6 +15,8 @@ function pp217200_get(int $id): ?array {
 }
 /** false only when the owner has marked the pizzeria and this one is not in it; unknown = true. */
 function pp217200_may(int $id,string $k): bool {$w=pp217200_get($id);return $w===null||in_array($k,$w,true);}
+/** Has the switch a meaning here? Only «Wolt kuller» can have none: Wolt does not carry here and it is off. */
+function pp217300_sw(int $id,string $k,array $sw): bool {return $k!=='wolt'||!empty($sw['wolt'])||pp217200_may($id,'w');}
 /** Courier orders from the website in the last 30 days. */
 function pp217200_orders(int $id): int {
     $from=(new DateTimeImmutable('-30 days',new DateTimeZone('Europe/Tallinn')))->format('Y-m-d');$n=0;

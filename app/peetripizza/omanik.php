@@ -1692,7 +1692,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
      <?php if($boss&&!$mgr)echo pp204800_qr_html((int)$id,$hid70('qr48',$id),$now,$tz); // v20.48 (167) ?>
     </section>
 
-    <details class="b70 set70 set b-<?= $e(pp1848_brand($id)) ?>" id="s70<?= (int)$id ?>"><summary><h3><?= pp209100_ico('lulitid') ?>Seaded</h3><span><?php $on37=0;foreach(PP1861_SWITCHES as $kk=>$_)if(!empty($sw[$kk]))$on37++; // v19.39 (4) ?><?= $on37 ?> / <?= count(PP1861_SWITCHES) ?> lülitit sees</span></summary>
+    <details class="b70 set70 set b-<?= $e(pp1848_brand($id)) ?>" id="s70<?= (int)$id ?>"><summary><h3><?= pp209100_ico('lulitid') ?>Seaded</h3><span><?php $on37=0;foreach(PP1861_SWITCHES as $kk=>$_)if(!empty($sw[$kk]))$on37++; // v19.39 (4) ?><?= $on37 ?> / <?= count(array_filter(array_keys(PP1861_SWITCHES),static fn($kk)=>pp217300_sw((int)$id,(string)$kk,$sw))) ?> lülitit sees</span></summary>
      <?php $l=$conf70[$id];$br=pp1848_brand($id);$SW92=PP1861_SWITCHES; /* v19.29: «SMS kliendile» shown again (owner 17.12 «го») */$hid=$hid70;$conf=$conf70;$site_names=$siteNames70;$siteRows98=$site70;$smsS=$smsS70;
       require __DIR__.'/auth/os-point-v1970.inc.php'; ?>
      <?php if($tel!=='')echo $tel70; // v21.0.70: without a number the field stands on top of the pizzeria ?>

@@ -17,7 +17,7 @@ function pp20200_switch_list(array $ids,callable $nameOf): string {
     $sw=[];foreach($ids as $id)$sw[(int)$id]=pp1843_switches((int)$id);
     $n=count($sw);$o='<ul class="sl202">';
     foreach(PP19100_SW as $k=>$label){
-        $on=array_keys(array_filter($sw,static fn($s)=>!empty($s[$k])));$c=count($on);
+        $on=array_keys(array_filter($sw,static fn($s)=>!empty($s[$k])));$c=count($on);$n=count(array_filter(array_keys($sw),static fn($i)=>pp217300_sw((int)$i,$k,$sw[$i])));if(!$n)continue; // v21.0.73
         $o.='<li class="'.($c===$n?'all':($c?'some':'no')).'"><b>'.pp1861_e($label).'</b><span>'.($c===0?'väljas':($c===$n?($n>1?'kõigis sees':'sees'):$c.' / '.$n.' sees')).'</span>';
         if($c&&$c<$n){$o.='<p>';foreach($on as $id)$o.='<a href="?v=kohad&amp;open='.$id.'#s70'.$id.'">'.pp1861_e($nameOf($id)).'</a>';$o.='</p>';}
         $o.='</li>';

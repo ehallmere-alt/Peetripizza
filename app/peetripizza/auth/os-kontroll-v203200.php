@@ -37,7 +37,8 @@ function pp203200_k_post0(array $p,array $ids,string $today): bool {
 }
 function pp203200_k_page(array $ids,callable $nameOf,string $csrf,string $ok): string {
     $e='pp203000_e';$seen=pp203200_k_all();$sw=[];foreach($ids as $id)$sw[(int)$id]=pp1843_switches((int)$id);
-    $keys=array_keys(PP203200_TEST);$n=count(array_intersect_key($seen,PP203200_TEST));
+    $keys=array_values(array_filter(array_keys(PP203200_TEST),static fn($k)=>!$sw||isset($seen[$k])||array_filter(array_keys($sw),static fn($i)=>pp217300_sw((int)$i,$k,$sw[$i])))); // v21.0.73
+    $n=count(array_intersect_key($seen,PP203200_TEST));
     usort($keys,static fn($a,$b)=>isset($seen[$a])<=>isset($seen[$b]));
     $o='<p class="st19-backlink">'.pp19980_back('?v=pitseeriad&sec=lulitid#lulitid74','Lülitid').'</p><section class="panel wide ko32p"><header><h2>'.PP203200_ICO.'Lülitite kontroll</h2></header><p class="kes32">'.$n.' / '.count($keys).' kontrollitud</p>';
     if($ok!=='')$o.=$ok==='1'?'<div class="msg ok" role="status">Salvestatud.</div>':'<div class="msg bad" role="alert">Ei salvestunud. Lüliti peab selles pitseerias sees olema.</div>';
