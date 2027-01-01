@@ -196,7 +196,7 @@ function pp19280_send(string $sec,string $id,string $kind): void {
     header('Content-Type: '.($kind==='pdf'?'application/pdf':'image/jpeg'));
     if($kind==='pdf')header('Content-Disposition: inline; filename="'.$sec.'-'.$id.'.pdf"');
     header('Cache-Control: private, max-age=3600');header('X-Content-Type-Options: nosniff');header('Content-Length: '.(string)filesize($f));
-    readfile($f);exit;
+    while(ob_get_level()>0)ob_end_clean();readfile($f);exit;
 }
 
 /* ---------- Koolitus: who passed a lesson (per pizzeria, names only) ---------- */

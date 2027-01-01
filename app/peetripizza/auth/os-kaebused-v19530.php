@@ -671,5 +671,5 @@ function pp19530_send_img(bool $boss,array $scope): never {
     if(!$ok||!$in||!is_file($path)){http_response_code(404);exit;}
     header('Content-Type: '.['jpg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp','gif'=>'image/gif'][$m[1]]);
     header('Content-Length: '.(string)filesize($path));header('Cache-Control: private, max-age=86400');header("Content-Security-Policy: default-src 'none'; sandbox");
-    readfile($path);exit;
+    while(ob_get_level()>0)ob_end_clean();readfile($path);exit;
 }
