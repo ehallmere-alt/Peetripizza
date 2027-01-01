@@ -189,11 +189,11 @@ function pp204100_results(array $c): string {
     if(!$R&&!$T)$GLOBALS['pp215500_noprint']=true; // v21.0.66: only zeros
     $o='<section class="panel wide k95 tu41"><header><h2>Milline reklaam töötas</h2><p>QR-koodid ja müük, viimased 30 päeva</p></header>';
     if(!$R&&!$T&&!array_sum($kind))return $o.'<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud. QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p></section>'; // v21.0.81: no row of zeros
-    $o.='<dl class="res95">';
+    $z=!array_sum($kind);if(!$z){$o.='<dl class="res95">'; // v21.0.85: no row of zeros with campaigns either
     foreach($kind as $k=>$v)$o.='<div><dt>'.pp207000_ico(['Plakatid'=>'trykised','Lauamenüü'=>'menuu'][$k]??'kkk').$k.'</dt><dd>'.pp203000_n($v).'</dd><small>'.($k==='Küsimus karbil'?($v===1?'vastus':'vastust'):($v===1?'avamine':'avamist')).'</small></div>';
-    $o.='</dl>';
+    $o.='</dl>';}
     if($R){$o.='<h3>Kampaaniad</h3><div class="tablewrap"><table class="tb41 km87"><thead><tr><th>Kampaania</th><th>Avamisi</th><th>Käive</th></tr></thead><tbody>';
-        foreach($R as [$t,$w,$q,$x,$k])$o.='<tr><th><a href="?v=kampaaniad&amp;k='.$k.'">'.$e($t).'</a><small>'.$e($w).'</small></th><td data-s="'.($q===1?'avamine':'avamist').'"><b>'.$q.'</b></td><td>'.($x?(pp1861_delta($x['m'],$x['pm'])?:'sama').'<small>'.pp1861_eur($x['m'],true).', enne '.pp1861_eur($x['pm'],true).'</small>':'<small>andmeid veel pole</small>').'</td></tr>';
+        foreach($R as [$t,$w,$q,$x,$k])$o.='<tr><th><a href="?v=kampaaniad&amp;k='.$k.'">'.$e($t).'</a><small>'.$e($w).'</small></th><td'.($z?' class="z85">–':' data-s="'.($q===1?'avamine':'avamist').'"><b>'.$q.'</b>').'</td><td>'.($x?(pp1861_delta($x['m'],$x['pm'])?:'sama').'<small>'.pp1861_eur($x['m'],true).', enne '.pp1861_eur($x['pm'],true).'</small>':'<small>andmeid veel pole</small>').'</td></tr>';
         $o.='</tbody></table></div>';}
     else $o.='<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud.'.($T||array_sum($kind)?'':' QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.').'</p>';
     if($T){$o.='<h3>Pitseeriad</h3><div class="tablewrap"><table class="tb41"><thead><tr><th>Pitseeria</th><th>Plakat</th><th>Laud</th><th>Karp</th><th>Käive</th></tr></thead><tbody>';

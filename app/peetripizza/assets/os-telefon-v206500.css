@@ -109,3 +109,5 @@ html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 .sh87{grid-column:4;font-s
 html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 small{grid-column:5;min-width:0;white-space:normal;line-height:1.25}
 html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 .v87{grid-column:6;justify-content:flex-end;flex-direction:column;align-items:flex-end;gap:2px}
 }
+/* v21.0.85: the text of a campaign scrolls in its own box (18 addresses), no lonely «–» in Tulemused */
+@media(max-width:720px){html body.os93.org67 .ads204 .tx95{max-height:270px}html body.os93.org67 .tb41 td.z85{display:none}}
