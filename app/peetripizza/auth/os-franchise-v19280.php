@@ -299,7 +299,8 @@ function pp19280_hub(array $c): string {
 }
 
 function pp19280_crumb(string $sec='',string $of=''): string { // $of v21.0.67: the list itself, no second link
-    return '<p class="rc251-back fr280-crumb">'.(in_array($of!==''?$of:$sec,['partnerid','pakkumised'],true)?pp19980_back('?v=tainas','Tainas ja ost'):pp19980_back('?v=frantsiis','Frantsiis')).''.($sec!==''?' <span>/</span> <a href="?v=fr&amp;s='.$sec.'">'.pp19280_e(PP19280_SECTIONS[$sec]['t']).'</a>':'').'</p>';
+    if($sec!=='')return '<p class="rc251-back fr280-crumb">'.pp19980_back('?v=fr&s='.$sec,PP19280_SECTIONS[$sec]['t']).'</p>'; // v21.0.82: one step back is the list, not two
+    return '<p class="rc251-back fr280-crumb">'.(in_array($of,['partnerid','pakkumised'],true)?pp19980_back('?v=tainas','Tainas ja ost'):pp19980_back('?v=frantsiis','Frantsiis')).'</p>';
 }
 
 function pp19280_list(string $sec,array $c): string {
@@ -392,7 +393,7 @@ function pp19280_done_box(string $lid,array $c): string {
 function pp19280_form(string $sec,string $id,array $r,array $c,string $err): string {
     $e='pp19280_e';$S=PP19280_SECTIONS[$sec];$new=$id==='uus';
     $msg=['frreq'=>'Täida kohustuslikud väljad.','frfile'=>'Fail ei sobi. Foto: JPG, PNG või WebP. Leping: PDF.',
-        'frbig'=>'Fail on liiga suur. Server lubab kuni '.ini_get('upload_max_filesize').'.','frval'=>'Salvestatud, aga e-post või veebiaadress oli vigane ja jäi endiseks.','frorder'=>'Lepingu lõpp ei saa olla enne algust. Kuupäevad jäid endiseks.','frbad'=>'Ei salvestunud. Proovi uuesti.'][$err]??'';
+        'frbig'=>'Fail on liiga suur. Server lubab kuni '.preg_replace('/^(\d+)M$/','$1 MB',(string)ini_get('upload_max_filesize')).'.','frval'=>'Salvestatud, aga e-post või veebiaadress oli vigane ja jäi endiseks.','frorder'=>'Lepingu lõpp ei saa olla enne algust. Kuupäevad jäid endiseks.','frbad'=>'Ei salvestunud. Proovi uuesti.'][$err]??'';
     $o=pp19280_crumb($sec).'<form method="post" enctype="multipart/form-data" class="rc251-form fr280-form"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fr-save"><input type="hidden" name="s" value="'.$sec.'"><input type="hidden" name="id" value="'.($new?'':$e($id)).'">';
     $o.='<h2>'.$e($new?$S['new']:PP19280_SECTIONS[$sec]['t'].': muuda').'</h2>';
     if($msg!=='')$o.='<div class="msg bad" role="alert">'.$e($msg).'</div>';
@@ -410,7 +411,7 @@ function pp19280_form(string $sec,string $id,array $r,array $c,string $err): str
                 if($v!==''&&!$new)$o.=($t==='photo'?'<img src="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($v).'" alt="">':'<p><a href="?v=fr-file&amp;s='.$sec.'&amp;id='.$e($id).'&amp;k=pdf&amp;h='.$e($v).'" target="_blank" rel="noopener">Praegune fail ↗</a></p>')
                     .'<label class="chk"><input type="checkbox" name="'.$k.'_del" value="1"> Kustuta</label>';
                 $o.='<input type="file" name="'.$k.'" accept="'.($t==='photo'?'image/jpeg,image/png,image/webp':'application/pdf').'"'.($t==='photo'?' data-rc251-photo':'').'>'
-                    .'<small class="hint">'.($t==='pdf'?'Kuni '.$e(ini_get('upload_max_filesize')).'.':'').'</small></fieldset>';break;
+                    .'<small class="hint">'.($t==='pdf'?'Kuni '.$e((string)preg_replace('/^(\d+)M$/','$1 MB',(string)ini_get('upload_max_filesize'))).'.':'').'</small></fieldset>';break;
             default:
                 $type=['url'=>'url','email'=>'email'][$t]??'text';$ph=['pay'=>'nt 5% käibest või 300 € kuus','kw'=>'nt pepsi, 7up, mirinda (Tooted → Tarnijatele)','video'=>'https://youtube.com/…','phone'=>'+372 …'][$k]??'';
                 $o.='<label>'.$e($label).$star.'<input type="'.$type.'" name="'.$k.'" value="'.$e($v).'" maxlength="'.$max.'"'.($req?' required':'').($ph!==''?' placeholder="'.$e($ph).'"':'').'></label>';

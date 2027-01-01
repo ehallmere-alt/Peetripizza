@@ -215,7 +215,7 @@ function pp19950_page(array $c): string {
         $who=pp19860_who_html('k95',$c['ids'],$nameOf,$c['brandChip'],static fn(int $id):bool=>true,(bool)$c['twoBrands']);
         $who=str_replace('<legend>Kellele</legend>','<legend>Pitseeriad</legend>',$who);
         if($r){$who=str_replace([' value="all" checked',' value="valitud"'],[' value="all"',' value="valitud" checked'],$who);foreach($v['ids'] as $i)$who=str_replace('name="ids[]" value="'.$i.'"','name="ids[]" value="'.$i.'" checked',$who);}
-        $o.='<section class="panel wide k95"><header><h2>'.($r?'Muuda kampaaniat':'Uus kampaania').'</h2></header>'.($r?'':pp203000_mall_nav($ml)).'<form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="save"><input type="hidden" name="k" value="'.$k.'">'
+        $o.='<p class="st19-backlink">'.pp19980_back('?v=kampaaniad'.($r?'&k='.$k:''),$r?(string)$r['t']:'Kampaaniad').'</p><section class="panel wide k95"><header><h2>'.($r?'Muuda kampaaniat':'Uus kampaania').'</h2></header>'.($r?'':pp203000_mall_nav($ml)).'<form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="save"><input type="hidden" name="k" value="'.$k.'">'
             .pp203000_step(1,'Mida').'<label class="w95">Nimi<input name="t" maxlength="50" required value="'.$e($v['t']).'" placeholder="Nt: Jaanuari suur pitsa"></label>'
             .'<label class="w95">Mida pakume<textarea name="d" maxlength="240" rows="3" placeholder="Nt: kõik suured õhukesed pitsad E–R 11–15">'.$e($v['d']).'</textarea></label>'.pp203000_product_form($v,$c)
             .pp203000_step(2,'Hind').'<label class="w95 pr203">Hind<input name="p" maxlength="24" value="'.$e($v['p']).'" placeholder="Nt: 7,90"></label>'

@@ -57,6 +57,9 @@ put(f,d);h=P('ost');check('with a list: spare, print, no button',ok(h) and 'varu
 h=P('fr&s=koolitus').split('<main')[1];check('21.0.80: Koolitus leads to Eksam once',ok('<main'+h) and len(re.findall(r'href="\?v=eksam"',h))==1,re.findall(r'href="[^"]*eksam[^"]*"',h))
 h=P('kampaaniad&osa=kuupitsa');check('21.0.81: one brand, one card',ok(h) and h.count('kp41')==1)
 h=P('kaebused');check('21.0.81: Kaebused does not say «0 lahti»',ok(h) and '<b>0</b> lahti' not in h and 'tööpäeva jooksul' in h)
+bk=lambda h:re.findall(r'class="bk98[^"]*" href="([^"]*)"',h)
+for q,to in(('fr&s=koolitus&id=uus','?v=fr&amp;s=koolitus'),('fr&s=lepingud&id=uus','?v=fr&amp;s=lepingud'),('fr&s=partnerid&id=uus','?v=fr&amp;s=partnerid'),('esitlus&muuda=1','?v=esitlus'),('kampaaniad&uus=1','?v=kampaaniad'),('fr&s=koolitus','?v=frantsiis'),('fr&s=partnerid','?v=tainas')):
+    h=P(q);check('21.0.82: one step back from '+q,ok(h) and bk(h)==[to],bk(h))
 for f,v in KEEP.items():
     if v is None:
         if os.path.exists(f):os.remove(f)
