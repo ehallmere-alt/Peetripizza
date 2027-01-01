@@ -97,13 +97,27 @@ function pp1901_analytics_apply(int $id,?array $sync): array {
   $fresh[$d]=$x;
  }
  foreach($fresh as $d=>$x){arsort($x['z']);$x['z']=array_slice($x['z'],0,40,true);if(!empty($x['x'])){arsort($x['x']);$x['x']=array_slice($x['x'],0,40,true);}if(!empty($x['y'])){arsort($x['y']);$x['y']=array_slice($x['y'],0,160,true);}$x['ps']=round($x['ps'],1);$x['ts']=round($x['ts'],1);$fresh[$d]=$x;}
- $dfile=$dir.'/analytics-days-'.$id.'.json';$days=pp214100_json($dir,'analytics-days',$id,'days'); // v21.0.41: the whole history of sales is in this file
+ $dfile=$dir.'/analytics-days-'.$id.'.json';$dj=pp214200_file($dir,'analytics-days',$id,static fn(array $j):bool=>is_array($j['days']??null));$days=is_array($dj['days']??null)?$dj['days']:[]; // v21.0.41: the whole history of sales is in this file
+ // v21.0.58: a day is counted again only while ALL its orders are still in the list. Before, on its 35th day a day lost its orders one
+ // by one and was counted again each time, so the «kept forever» history ended up with one or two orders a day.
+ $whole=$nowMs-35*86400000;if(count($orders)>=6000)$whole=max($whole,min(array_map(static fn($r)=>(int)($r['c']??$r['a']??PHP_INT_MAX),$orders)));
+ $first=(new DateTimeImmutable('@'.intdiv($whole,1000)))->setTimezone($tz)->modify('+1 day')->format('Y-m-d');
+ $fix=(int)($dj['fix']??0);if($fix<215800)$days=pp215800_recover($dir,$id,$days,$first);
  $oldest=$orders?min(array_map(static fn($r)=>(int)($r['c']??$r['a']??PHP_INT_MAX),$orders)):PHP_INT_MAX;
  $covered=$oldest<PHP_INT_MAX?$dayOf($oldest):'9999-99-99';
- $merged=$days;foreach($merged as $d=>$_)if($d>=$covered&&!isset($fresh[$d]))unset($merged[$d]);
- foreach($fresh as $d=>$x)$merged[$d]=$x;ksort($merged);
- if($merged!==$days){$tmp=$dfile.'.'.bin2hex(random_bytes(6)).'.tmp';$data=json_encode(['days'=>$merged],JSON_UNESCAPED_UNICODE);
+ $merged=$days;foreach($merged as $d=>$_)if($d>=$covered&&$d>=$first&&!isset($fresh[$d]))unset($merged[$d]);
+ foreach($fresh as $d=>$x)if($d>=$first||!isset($merged[$d])||(int)($merged[$d]['n']??0)<$x['n'])$merged[$d]=$x;ksort($merged);
+ if($merged!==$days||$fix<215800){$tmp=$dfile.'.'.bin2hex(random_bytes(6)).'.tmp';$data=json_encode(['days'=>$merged,'fix'=>215800],JSON_UNESCAPED_UNICODE);
   if(is_string($data)&&file_put_contents($tmp,$data,LOCK_EX)!==false&&rename($tmp,$dfile))@chmod($dfile,0600);else @unlink($tmp);}
  $dayTotals=$merged;
  return ['orders'=>$orders,'days'=>$dayTotals];
+}
+/** v21.0.58: days the old count had worn down come back from the daily copies of the kitchen (private_data/backups, 14 days). Only days older
+ *  than the order list, only when the copy knows more orders of that day. Runs once: the days file is then marked with «fix». */
+function pp215800_recover(string $dir,int $id,array $days,string $first): array {
+ foreach(glob($dir.'/backups/'.$id.'/20??-??-??*/analytics-days.json')?:[] as $f){
+  $j=json_decode((string)@file_get_contents($f),true);if(!is_array($j)||!is_array($j['days']??null))continue;
+  foreach($j['days'] as $d=>$x)if(is_string($d)&&preg_match('/^\d{4}-\d\d-\d\d$/D',$d)&&$d<$first&&is_array($x)&&(int)($x['n']??0)>(int)($days[$d]['n']??0))$days[$d]=$x;
+ }
+ return $days;
 }
