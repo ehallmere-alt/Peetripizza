@@ -45,6 +45,13 @@ P(action='i96',what='seller',m=M,s_name='Näidis OÜ',s_reg='87654321',s_iban='E
 S=J('os-arved-v19960.json')['s'];check('IBAN with one wrong digit is not kept, the rest is',S['iban']=='' and S['name']=='Näidis OÜ',S)
 l=P(action='i96',what='seller',m=M,s_name='Näidis OÜ',s_reg='87654321',s_iban='ee38 2200 2210 2014 5685',s_kmkr='12',s_vat='24',s_days='14');S=J('os-arved-v19960.json')['s']
 check('good IBAN in groups of four; a bad KMKR is refused','ok96=kmkr' in l and S['iban']=='EE38 2200 2210 2014 5685' and S['kmkr']=='',(l,S))
+l=P(action='i96',what='seller',m=M,s_name='Näidis OÜ',s_reg='87654321',s_iban='EE382200221020145685',s_vat='22 %',s_days='21',s_email='arved@naidis.ee');S=J('os-arved-v19960.json')['s']
+check('v21.0.64: «22 %» is a VAT too',('ok96=seller' in l,S['vat'],S['days'],S['email'])==(True,'22','21','arved@naidis.ee'),(l,S))
+for k,v,c in [('s_vat','kaks','vat'),('s_vat','-1','vat'),('s_days','200','days'),('s_days','21 päeva','days'),('s_email','arved@','mail')]:
+    l=P(**{'action':'i96','what':'seller','m':M,'s_name':'Näidis OÜ','s_reg':'87654321','s_iban':'EE382200221020145685','s_vat':'22','s_days':'21','s_email':'arved@naidis.ee',k:v});S=J('os-arved-v19960.json')['s']
+    check('v21.0.64: a wrong %s (%s) keeps the old one and says so'%(k,v),'ok96='+c in l and (S['vat'],S['days'],S['email'])==('22','21','arved@naidis.ee'),(l,S))
+check('v21.0.64: … in words','E-posti aadress on vigane' in req(o,'os/'+l[l.index('?'):])[1],l)
+P(action='i96',what='seller',m=M,s_name='Näidis OÜ',s_reg='87654321',s_iban='EE382200221020145685',s_vat='24',s_days='14')
 val=lambda h:(re.search(r'name="sum"[^>]*value="([^"]*)"',h) or [0,None])[1]
 lep('5%',(a-timedelta(days=60)).isoformat());h=page();check('whole month: 5 % of all days',val(h)=='%d,00'%(b.day*5) and 'Leping kehtis' not in h and not bad(h),val(h))
 lep('5%',(a+timedelta(days=9)).isoformat());h=page();check('from the 10th: only its own days, and it says so',val(h)=='%d,00'%((b.day-9)*5) and 'Leping kehtis 10.%d'%a.month in h,(val(h),h[-1500:]))
