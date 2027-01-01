@@ -537,8 +537,8 @@ function pp19530_left(array $t): array {
 }
 function pp19530_list_html(array $c): string {
     $e='pp19530_e';$f=(string)($_GET['f']??'lahti');if(!in_array($f,['lahti','vastatud','suletud','koik'],true))$f='lahti';
-    $all=pp19530_visible($c['boss'],$c['scope']);$cnt=['lahti'=>0,'vastatud'=>0,'suletud'=>0,'koik'=>count($all)];$late=0;$demo59=0;
-    foreach($all as $t){$g=in_array($t['st'],['uus','toos'],true)?'lahti':$t['st'];$cnt[$g]++;if(!empty($t['demo']))$demo59+=$g==='lahti'?1:0;elseif(pp19530_left($t)[0]==='late')$late++;}
+    $all=pp19530_visible($c['boss'],$c['scope']);$cnt=['lahti'=>0,'vastatud'=>0,'suletud'=>0,'koik'=>count($all)];$late=0;$demo59=0;$dm=['lahti'=>0,'vastatud'=>0,'suletud'=>0,'koik'=>0]; // $dm v21.0.66: the examples are not counted in the tabs either
+    foreach($all as $t){$g=in_array($t['st'],['uus','toos'],true)?'lahti':$t['st'];$cnt[$g]++;if(!empty($t['demo'])){$dm[$g]++;$dm['koik']++;}if(!empty($t['demo']))$demo59+=$g==='lahti'?1:0;elseif(pp19530_left($t)[0]==='late')$late++;}
     $o='<section class="kb47sum'.($cnt['koik']?'':' empty74').'"><h1>Kaebused</h1><p><b>'.($cnt['lahti']-$demo59).'</b> lahti'.($late?' · <span class="w47">'.$late.' möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
     if($c['boss'])$o.='<p class="tools47"><a href="?v=kaebused&amp;seaded=1" class="set79" aria-label="Kaebuste seaded">'.PP19790_ICONS['gear'].'<span>Seaded</span></a>'.(pp19530_gmail_ready()?'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kb-poll"><button type="submit">Kontrolli postkasti</button></form>':'').'</p>';
     $o.='</section>';
@@ -547,7 +547,7 @@ function pp19530_list_html(array $c): string {
     if($c['boss']&&!pp19530_gmail_ready())$o.='<p class="note47">Gmail pole veel ühendatud. <a href="?v=kaebused&amp;seaded=1#gmail">Ühenda</a> või vaata näidiseid.</p>';
     $st=pp19530_state();if($c['boss']&&pp19530_gmail_ready()&&$st['err']!==''&&time()-$st['err_at']<3600)$o.='<p class="note47 w">'.($st['err']==='gauth'?'Gmail ei lase sisse: ühenda uuesti (Seaded).':'Gmail ei vastanud. Proovin minuti pärast uuesti.').'</p>';
     if(!$cnt['koik'])return $o.pp20600_stub('kaebus').pp19530_demo_form($c,false);
-    $o.='<nav class="f47" aria-label="Filter">';foreach(['lahti'=>'Lahti','vastatud'=>'Vastatud','suletud'=>'Suletud','koik'=>'Kõik'] as $k=>$v)$o.='<a href="?v=kaebused&amp;f='.$k.'"'.($k===$f?' aria-current="page"':'').'>'.$v.' <b>'.$cnt[$k].'</b></a>';$o.='</nav>';
+    $o.='<nav class="f47" aria-label="Filter">';foreach(['lahti'=>'Lahti','vastatud'=>'Vastatud','suletud'=>'Suletud','koik'=>'Kõik'] as $k=>$v)$o.='<a href="?v=kaebused&amp;f='.$k.'"'.($k===$f?' aria-current="page"':'').'>'.$v.' <b>'.($cnt[$k]-$dm[$k]).'</b></a>';$o.='</nav>';
     $rows=array_filter($all,static fn($t)=>$f==='koik'||($f==='lahti'?in_array($t['st'],['uus','toos'],true):$t['st']===$f));
     if($f==='lahti')uasort($rows,static fn($a,$b)=>(int)$a['due']<=>(int)$b['due']);
     if(!$rows)$o.='<p class="empty47">'.($f==='lahti'?'Kõik kaebused on vastatud.':'Siin pole midagi.').'</p>';

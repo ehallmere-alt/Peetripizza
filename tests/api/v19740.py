@@ -79,6 +79,7 @@ check('(6) «Kaebusi pole» in one line, no filters','<p class="none74">' in h a
 c,h,_=req(o,'os/?v=pitseeriad');c,_,hd=req(o,'os/?v=pitseeriad',{'csrf':csrf(h),'action':'kb-demo-add'})
 c,h,_=req(o,'os/?v=kaebused')
 check('(6) examples from Andmed land in Kaebused','class="f47"' in h and 'Näidis' in h and 'none74' not in h,(c,h[:200]))
+check('v21.0.66: the tabs do not count the examples','Lahti <b>0</b>' in h and 'Kõik <b>0</b>' in h,h[h.find('class="f47"'):][:400])
 c,h,_=req(o,'os/?v=pitseeriad');an=h[h.find('id="andmed"'):]
 check('(6) Andmed now offers «Eemalda» for Kaebused','value="kb-demo-del"' in an)
 req(o,'os/?v=pitseeriad',{'csrf':csrf(h),'action':'kb-demo-del'})

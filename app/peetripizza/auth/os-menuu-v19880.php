@@ -238,6 +238,7 @@ function pp19880_page(array $c): string {
     $o.='<section class="panel wide mn88" id="menuu88"><header><h2>'.pp1895_ico('pizza').'Menüü ja hinnad kodulehel</h2></header><p class="nt88">Nii näeb klient. Ainult vaatamiseks: menüüd, hindu ja kampaaniaid siit muuta ei saa.</p>';
     if(count($brands)>1){$o.='<nav class="br88" aria-label="Bränd">';foreach(['peetri'=>'Peetri Pizza','pappa'=>'Pappa Pizza'] as $k=>$v)$o.='<a class="'.$k.'88" href="?v=hinnad&amp;br='.$k.'"'.($k===$br?' aria-current="page"':'').'>'.$v.'</a>';$o.='</nav>';}
     if($p===''){
+        $GLOBALS['pp215500_noprint']=true;
         $o.='<p class="empty">'.($list?'Selle pitseeria lehte kodulehelt ei leitud.':$bn.' koduleht ei vastanud. Proovime 5 minuti pärast uuesti.').'</p></section>';
         return $o;
     }

@@ -117,7 +117,7 @@ function pp1921_pappa_guess(string $name): bool {
     return false;
 }
 
-/** v19.4: pizzas only (drinks, dips and desserts left out by the site catalogue + by volume/name), biggest first. */
+/** v19.4: pizzas only (drinks, dips, desserts and since v21.0.66 kebab rolls left out by the site catalogue + by volume/name), biggest first. */
 function pp1922_pizzas(array $z,int $limit=10): array {
     static $simple=null;
     if($simple===null){$simple=[];
@@ -126,7 +126,7 @@ function pp1922_pizzas(array $z,int $limit=10): array {
     $o=[];
     foreach($z as $n=>$q){$l=mb_strtolower(trim((string)$n),'UTF-8');
         if($l===''||isset($simple[$l]))continue;
-        if(!(function_exists('pp201100_is_pizza')&&pp201100_is_pizza($l))&&((function_exists('pp201100_not_pizza')&&pp201100_not_pizza($l))||preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|vesi|mahl|limonaad|kaste|dip|tiramisu|kook|friikart|jook/u',$l)))continue;
+        if(!(function_exists('pp201100_is_pizza')&&pp201100_is_pizza($l))&&((function_exists('pp201100_not_pizza')&&pp201100_not_pizza($l))||preg_match('/rull|tasku|wrap/u',$l)||preg_match('/\d\s*[,.]?\d*\s*(l|ml|cl)\b|cola|pepsi|fanta|sprite|vesi|mahl|limonaad|kaste|dip|tiramisu|kook|friikart|jook/u',$l)))continue;
         $o[(string)$n]=($o[(string)$n]??0)+(int)$q;}
     arsort($o);
     return array_slice($o,0,$limit,true);

@@ -80,7 +80,7 @@ post(what='kustuta',u=w);check('delete needs the second tap',w in js(F)['u']);po
 # 111
 json.dump({'u':{kid+'-p47':{'url':'https://peetripizza.ee','d':{D(2):7,D(45):100}},kid+'-p0':{'url':'https://peetripizza.ee','d':{D(1):2}}}},open(PD+'/os-qr-v19960.json','w'))
 json.dump({'c':{'m0123456789':65},'d':{'65':{D(3):5,D(40):50}}},open(PD+'/os-laud-v203900.json','w'))
-h=page('&osa=tulemused');row=lambda x:re.sub(r'<[^>]+>','|',re.search(r'<tr><th>(?:(?!</tr>).)*'+x+r'.*?</tr>',h,re.S).group(0))
+h=page('&osa=tulemused');check('v21.0.66: with numbers there is the print button','data-pr48' in h);row=lambda x:re.sub(r'<[^>]+>','|',re.search(r'<tr><th>(?:(?!</tr>).)*'+x+r'.*?</tr>',h,re.S).group(0))
 check('openings of 30 days only, by campaign','|9|' in row(A[0]),row(A[0]));check('by pizzeria','|7|' in row('Kolde Selver') and '|5|' in row('Kose'),(row('Kolde Selver'),row('Kose')))
 check('sums and the shared poster','<dd>9</dd>' in h and '<dd>5</dd>' in h and 'Ühist plakatit avati 2 korda' in h and not bad(h))
 check('steady sales show no change','–' not in row('Kose').split('|')[-3] and not re.search(r'[+−-](?:[2-9]|\d\d)\d*%',row('Kose')),row('Kose'))
