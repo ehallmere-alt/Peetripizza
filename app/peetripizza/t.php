@@ -39,4 +39,4 @@ $name=$pappa?'Pappa Pizza':'Peetri Pizza';$logo=$pappa?'assets/pappa-logo-96-v18
 </section>
 <?php if($kkk): ?><p class="kk53"><a href="kkk.php?b=<?= $pappa?'pappa':'peetri' ?>&amp;l=<?= $l ?>"><?= $T[8] ?></a></p>
 <?php endif; ?><p class="foot" id="t29-foot"></p>
-</main><script src="assets/tellimus-v1929.js?v=21.0.54" data-token="<?= $valid?htmlspecialchars($token,ENT_QUOTES,'UTF-8'):'' ?>" defer></script></body></html>
+</main><script src="assets/tellimus-v1929.js?v=21.0.63" data-token="<?= $valid?htmlspecialchars($token,ENT_QUOTES,'UTF-8'):'' ?>" defer></script></body></html>
