@@ -124,7 +124,7 @@ function pp19880_parse_menu(string $html): ?array {
         $o['combos'][]=['n'=>$n,'t'=>array_slice($ln,0,20),'c'=>pp19880_cents($c['price']['discounted']??null),'was'=>pp19880_cents($c['price']['original']??null)];
     }
     $lv=[];foreach((array)($j['deliveryCostLevels']??[]) as $x)if(is_array($x)&&($s=pp19880_cents($x['cost']??null))!==null)$lv[]=['from'=>pp19880_cents($x['threshold']??0)??0,'c'=>$s];
-    $o['delivery']=!empty($j['deliveryEnabled'])?$lv:[];$o['fee']=pp19880_cents($j['serviceFee']??null);
+    $o['delivery']=!empty($j['deliveryEnabled'])?$lv:[];if(is_bool($j['deliveryEnabled']??null))$o['del']=$j['deliveryEnabled']; /* v21.0.72 */$o['fee']=pp19880_cents($j['serviceFee']??null);
     return $o;
 }
 

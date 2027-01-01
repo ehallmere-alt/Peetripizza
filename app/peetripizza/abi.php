@@ -153,6 +153,8 @@ $T=[
 ];
 require_once __DIR__.'/auth/back-v19990.php';
 $t=$T[$lang];
+// v21.0.72: where Wolt does not carry, no step about Wolt
+if(($pp19480_pid??0)>0)try{foreach(['owner-more-v1881','official-v1843','os-toob-v217200'] as $f)require_once __DIR__.'/auth/'.$f.'.php';foreach($t['steps'] as $i=>$x)$t['steps'][$i][3]=pp217200_steps($x[3],(int)$pp19480_pid);}catch(Throwable $x){}
 // v20.23: a Pappa Pizza point has no «Peetri panel» (same words as Köögi juhend); the screen messages in quotes stay as they are.
 if($pp19480_pappa){$sw=(require __DIR__.'/juhend-pappa-v1862.php')[$lang]['swap'];array_walk_recursive($t,static function(&$x)use($sw){if(is_string($x))$x=strtr($x,$sw);});}
 $pp20170_brand=$pp19480_pappa?'Pappa Pizza':'Peetri Pizza';$pp20170_q=($_GET['brand']??'')==='pappa'?'&amp;brand=pappa':'';

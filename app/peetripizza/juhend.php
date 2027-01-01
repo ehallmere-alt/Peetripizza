@@ -27,6 +27,7 @@ $pp18490_pappa=($_GET['brand']??'')==='pappa';
 if(!$pp18490_pappa&&isset($_COOKIE['PEETRI_STAFF'])){
     require_once __DIR__.'/auth/bootstrap.php';pp_start();
     $pp18490_pid=(int)($_SESSION['pp_pizzeria']['id']??0);session_write_close();
+    try{foreach(['owner-more-v1881','official-v1843','os-toob-v217200'] as $f)require_once __DIR__.'/auth/'.$f.'.php';$t=pp217200_juhend($t,$lang,$pp18490_pid);$e=static fn(string $k):string=>$t[$k]??$T['et'][$k]??'';}catch(Throwable $x){} // v21.0.72: no delivery here = no word about it
     $pp18490_pappa=$pp18490_pid>0&&function_exists('pp1848_brand')&&pp1848_brand($pp18490_pid)==='pappa';
 }
 // v18.62: real Pappa pizzas (juhend-pappa-v1862.php) instead of the 18.49 placeholder names.

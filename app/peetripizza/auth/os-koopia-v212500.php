@@ -18,7 +18,7 @@ const PP212500_GROUPS=[
     'reklaam'=>['Kampaaniad ja postitused',['os-kampaaniad-v19950','os-kuupitsa-v204100','os-valmis-v205300','os-tellimus-v205300','os-reklaam-v203700','os-sait30-v213600']],
     'ekraanid'=>['Ekraanid, küsimused, lahtiolekuajad',['os-ekraanid-v203800','os-kkk-v205500','os-raske-v206100','os-ajad-v203900']],
     'frantsiis'=>['Frantsiis: lepingud, tarnijad, partnerid, esitlus',['frantsiis-v19280','frantsiis-koolitus-v19280','frantsiis-esitlus-v19480','os-teekond-v204400','os-eksam-v204400','os-raamat-v204400','os-votjad-v205900','os-kysimus-v206900','os-kirjad-v206900','os-avamised-v19950']],
-    'tapid'=>['Pitseeriate nimed, telefonid, märkmed',['owner-site-v1847','owner-contacts-v1890','os-phones-v1970','owner-daynotes-v1881','owner-memo-v19480']],
+    'tapid'=>['Pitseeriate nimed, telefonid, märkmed',['owner-site-v1847','owner-contacts-v1890','os-phones-v1970','owner-daynotes-v1881','owner-memo-v19480','os-toob-v217200']],
 ];
 /** Only repaired by itself when damaged. By hand it would do harm: used invoice numbers, printed QR codes, the schedule of the website, deleted photos. */
 const PP212500_QUIET=['os-arved-v19960'=>'Arved','os-qr-v19960'=>'Plakatite QR-koodid','os-laud-v203900'=>'Lauamenüü QR-koodid','os-kysitlus-v203400'=>'Karbi QR-koodid','os-brandkaust-v203900'=>'Brändikausta link',

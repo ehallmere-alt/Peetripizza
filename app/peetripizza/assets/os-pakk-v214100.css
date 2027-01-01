@@ -234,3 +234,26 @@ html body.os93.org67:is(.v-grammid,.v-allergeenid) main .hint30{margin-bottom:14
 html body.os93.org67 .q37>.tf70{margin:0 0 12px}
 html body.os93.org67 .set70 .send>summary{color:#17643f}
 @media(min-width:1020px){html body.os93.org67 .set70 ul.g37l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}html body.os93.org67 .set70 ul.g37l>li:nth-child(2){border-top:0}}
+/* v21.0.72: Kes toob */
+html body.os93.org67 .tb72p .s72{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:15px;color:#33453b}
+html body.os93.org67 .tb72p h3{margin:18px 0 0;font-size:17px}
+html body.os93.org67 .tb72p h3 small{color:#56655c;font-weight:500}
+html body.os93.org67 .tb72p .l72{list-style:none;margin:0;padding:0}
+html body.os93.org67 .tb72p .l72 li{display:grid;gap:10px;padding:14px 0;border-top:1px solid #e4ebe6}
+html body.os93.org67 .tb72p .n72{display:grid;gap:3px;min-width:0}
+html body.os93.org67 .tb72p .n72 b{display:flex;align-items:center;gap:8px;font-size:16px;overflow-wrap:anywhere}
+html body.os93.org67 .tb72p .n72 small{font-size:13.5px;color:#56655c}
+html body.os93.org67 .tb72p .n72 small.w72{color:#875200;font-weight:700}
+html body.os93.org67 .tb72p .c72{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px}
+html body.os93.org67 .tb72p .c72 label{position:relative;display:block;margin:0}
+html body.os93.org67 .tb72p .c72 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+html body.os93.org67 .tb72p .c72 span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 13px;border:1px solid #c6d3cb;border-radius:12px;background:#fff;color:#13241b;font-size:15px;font-weight:600;white-space:nowrap}
+html body.os93.org67 .tb72p .c72 input:checked+span{background:#17643f;border-color:#17643f;color:#fff}
+html body.os93.org67 .tb72p .c72 .x72n input:checked+span{background:#4b5a52;border-color:#4b5a52}
+html body.os93.org67 .tb72p .c72 input:focus-visible+span{outline:3px solid #1f7a4f;outline-offset:2px}
+html body.os93.org67 .tb72{display:flex;align-items:center;gap:9px;margin:8px 0 0;font-size:15px}
+html body.os93.org67 .tb72 svg{flex:none;width:20px;height:20px;fill:none;stroke:#17643f;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.org67 .tb72 a{display:inline-flex;align-items:center;min-height:36px;color:#17643f;font-weight:700}
+html body.os93.org67:is(.tx1,.tx2) .tb72p .c72{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:721px){html body.os93.org67 .tb72p .l72 li{grid-template-columns:minmax(0,1fr) 400px;align-items:center}html body.os93.org67 .tb72p .c72{grid-template-columns:80px 76px minmax(0,1fr) 92px}}
+@media(min-width:721px) and (max-width:1019px){html body.os93.org67:is(.tx1,.tx2) .tb72p .l72 li{grid-template-columns:minmax(0,1fr)}}

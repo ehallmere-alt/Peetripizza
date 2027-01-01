@@ -8,11 +8,11 @@ $s=static fn(string $k):string=>is_string($_GET[$k]??null)?$_GET[$k]:'';$e=stati
 $l=$s('l');if(!in_array($l,['et','ru','en'],true)){$l='et';foreach(explode(',',strtolower((string)($_SERVER['HTTP_ACCEPT_LANGUAGE']??''))) as $x){$x=substr(trim($x),0,2);if(in_array($x,['et','ru','en'],true)){$l=$x;break;}}}
 $c=$s('c');$br=$s('b')==='pappa'?'pappa':'peetri';$id=0;$Q=[];$name='';$tel='';
 try{
-    foreach(['bootstrap','pizzeria-list-v1815','owner-v1847','owner-v1861','owner-more-v1881','owner-video-v1883','stop-v19320','qr-v1865','notify-v1875','os-menu-v19450','os-recipes-v19250','os-kodufoto-v20500','os-tapp-v202800','os-kampaania-v19950','os-menuuleht-v203000','os-kkk-v205500'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
+    foreach(['bootstrap','pizzeria-list-v1815','owner-v1847','owner-v1861','owner-more-v1881','owner-video-v1883','stop-v19320','qr-v1865','notify-v1875','os-menu-v19450','os-recipes-v19250','os-kodufoto-v20500','os-tapp-v202800','os-kampaania-v19950','os-menuuleht-v203000','os-kkk-v205500','os-toob-v217200','official-v1843'] as $f)require_once __DIR__.'/auth/'.$f.'.php';
     $id=pp203900_place($c);
     if($id>0){$br=pp1848_brand($id)==='pappa'?'pappa':'peetri';foreach([...pp1815_locations(),...pp_locations()] as $x)if((int)$x['id']===$id)$name=(string)$x['name'];
         $name=(string)(pp1847_overrides()['names'][$id]??$name);$tel=pp214100_phone($id,(string)(pp1883_site_contacts()[(string)$id]['phone']??''));}
-    $Q=pp205500_public($br);
+    $Q=pp217200_kkk(pp205500_public($br),$id); // v21.0.72
 }catch(Throwable $x){error_log('[Peetri kkk.php] '.get_class($x));}
 $T=['et'=>['Korduvad küsimused'],'ru'=>['Частые вопросы'],'en'=>['Common questions']];$t=defined('PP205500_T')?PP205500_T[$l]:$T[$l]+['','','','',''];
 if(!$Q)http_response_code(404);$pp=$br==='pappa';$site=$pp?'pappapizza.ee':'peetripizza.ee';$q=$id>0?'c='.rawurlencode($c):'b='.$br;
