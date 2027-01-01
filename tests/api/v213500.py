@@ -40,6 +40,10 @@ const feat=()=>(STAR[S.pt]||STAR.kolde).map(n=>pt().menu.find(i=>P[i].n==n)).fil
 const head=()=>'',note=()=>'',menu=()=>`${head(1)}${note()}<section class="show"`;
 const prev=()=>['a','b'].map(s=>[s,s]).filter(x=>x[0]);
 const hf=()=>{const m=pt().menu.filter(i=>!P[i].hh);const o={},opts=pt().menu.filter(i=>!P[i].hh);return [m,opts]};
+const sz=(p,s)=>s,eur=n=>n.toFixed(2);
+const base=(p,s)=>{s=sz(p,s);return (p.b?p.b[s]:0)/100};
+const price=o=>Math.max(...o.h.map(i=>base(P[i],o.s)));
+const item=p=>`<span class="pr">${eur(base(p,S.size))} <small>`;
 let n=0;function draw(){n++}
 draw();document.fonts.ready.then(()=>{});
 </script></body></html>'''

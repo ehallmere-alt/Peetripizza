@@ -2,12 +2,12 @@
 declare(strict_types=1);
 /* Peetri Pizza v21.0.36 — Robinsoni OS, Koduleht: what the front page of the concept «3.0» shows (owner 30.12 «Продолжим с сайтом», «Улучшай пока не скажу стоп»).
    For every brand: a campaign of ours as a strip, the pizza the page opens with, a short notice with its last day.
-   The campaign itself lives in Kampaaniad, here only its number. Nothing goes to peetripizza.ee; the basket of the concept keeps the prices of the site. */
+   The campaign itself lives in Kampaaniad, here only its number. Nothing goes to peetripizza.ee. */
 const PP213600_FILE='os-sait30-v213600.json';
 const PP213600_LANG=['et'=>'Teade klientidele','ru'=>'Vene keeles','en'=>'Inglise keeles'];
 
 /** The strip inside the concept: slim, so that «Lisa» stays on the first screen of a phone. */
-const PP213600_CSS='<style>.os-tp{display:grid;gap:8px;margin:2px 16px 6px}.os-bn,.os-tx{width:100%;min-height:48px;border-radius:12px;padding:7px 14px;line-height:1.25;overflow-wrap:anywhere}.os-bn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffd200;color:#13241b;text-align:left}.os-bn span{display:grid;min-width:0}.os-bn b{font-size:16px;font-weight:800}.os-bn small{font-size:13px}.os-bn strong{font-size:18px;font-weight:800;white-space:nowrap}.os-bn s{font-size:14px;font-weight:500}.os-tx{display:flex;align-items:center;margin:0;background:#fff;color:#13241b;font-size:15px;font-weight:500}'
+const PP213600_CSS='<style>.os-tp{display:grid;gap:8px;margin:2px 16px 6px}.os-bn,.os-tx{width:100%;min-height:48px;border-radius:12px;padding:7px 14px;line-height:1.25;overflow-wrap:anywhere}.os-bn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffd200;color:#13241b;text-align:left}.os-bn span{display:grid;min-width:0}.os-bn b{font-size:16px;font-weight:800}.os-bn small{font-size:13px}.os-bn strong{font-size:18px;font-weight:800;white-space:nowrap}.os-bn s{font-size:14px;font-weight:500}.os-was{font-size:14px;font-weight:500;opacity:.65}.os-tx{display:flex;align-items:center;margin:0;background:#fff;color:#13241b;font-size:15px;font-weight:500}'
     .'@media(max-width:760px){.os-tp~.show .snm h1{height:112px}.os-tp.n1~.show .wheel{height:clamp(190px,calc(100dvh - 498px),366px)}.os-tp.n2~.show .wheel{height:clamp(190px,calc(100dvh - 560px),366px)}}@media(max-width:760px) and (max-height:770px){.os-tp.n1~.show .wheel{height:clamp(150px,calc(100dvh - 500px),366px)}.os-tp.n2~.show .wheel{height:clamp(130px,calc(100dvh - 556px),366px)}}@container app (min-width:900px){.os-tp{margin:6px 40px 0;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}</style>';
 
 /** brand => ['k'=>'auto'|''|campaign,'hp'=>pizza or '','tx'=>[et,ru,en],'to'=>last day or ''] */
@@ -43,8 +43,9 @@ function pp213600_point(int $id,array $C,DateTimeImmutable $now): array {
     $c=$C[pp19900_site_brand($id)];$today=$now->format('Y-m-d');$b=null;
     if($c['k']!=='')foreach(pp19950_all() as $k=>$r){
         if(($c['k']!=='auto'&&$c['k']!==(string)$k)||!in_array($id,$r['ids'],true)||pp19950_state($r,$today)!=='kaib'||!pp203000_day_ok($r,$now))continue;
-        $n=preg_match('/^([a-f0-9]{8}):[0-5]$/D',$r['rc'],$m)?(string)(pp19251_all()[$m[1]]['name']??''):'';
-        $b=['t'=>$r['t'],'p'=>$r['p'],'was'=>$r['was'],'w'=>pp203000_range($r),'n'=>$n];break;
+        $n=preg_match('/^([a-f0-9]{8}):([0-5])$/D',$r['rc'],$m)?(string)(pp19251_all()[$m[1]]['name']??''):'';$s=$n!==''?[0=>0,1=>1,4=>2][(int)$m[2]]??null:null;if($n==='')$n=(string)($r['tn']??'');
+        $hm=static fn(string $t):int=>(int)substr($t,0,2)*60+(int)substr($t,3,2);
+        $b=['t'=>$r['t'],'p'=>$r['p'],'was'=>$r['was'],'w'=>pp203000_range($r),'n'=>$n,'s'=>$s,'c'=>$s!==null?pp19962_price($r['p'])??0:0,'h'=>!empty($r['h1'])?[$hm($r['h1']),$hm($r['h2'])]:null];break;
     }
     return ['b'=>$b,'hp'=>$c['hp'],'tx'=>$c['tx'][0]!==''&&($c['to']===''||$today<=$c['to'])?$c['tx']:null];
 }
@@ -84,5 +85,5 @@ function pp213600_form(string $csrf,string $today): string {
         if($c['hp']!=='')$sum[]=$c['hp'];if($c['tx'][0]!==''&&($c['to']===''||$today<=$c['to']))$sum[]='teade';
     }
     return '<details class="m213 v216" id="avaleht"><summary>Avaleht<small>'.$e($sum?implode(', ',array_unique($sum)):'Kampaania, esimene pitsa, teade').'</small></summary><form method="post"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="sait-valik">'.$f
-        .'<p>Kampaaniad teed <a href="?v=kampaaniad">Kampaaniates</a>. Ostukorvis jääb kontseptsioonil kodulehe hind. Päris kodulehele siit midagi ei lähe.</p><button type="submit" class="go213b">Salvesta</button></form></details>';
+        .'<p>Kampaaniad teed <a href="?v=kampaaniad">Kampaaniates</a>. Ostukorv arvestab kampaania hinda, kui kampaanias on valitud „Kasumi arvutus: pitsa” õhukese põhjaga ja hind on number. Muidu jääb kodulehe hind. Päris kodulehele siit midagi ei lähe.</p><button type="submit" class="go213b">Salvesta</button></form></details>';
 }
