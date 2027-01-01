@@ -99,3 +99,13 @@ html body.os93.org67 .r21>.gh31~details .site70>b{display:none!important}
 html body.os93.org67 .r21>.gh31~details .site70{position:relative}
 html body.os93.org67 .r21>.gh31~details .site70>b.kinni70+small{color:#a5281b!important;font-weight:700}
 html body.os93.org67 .r21>.gh31~details .site70>b.lahti70+small{color:#155f39!important;font-weight:650}
+/* v21.0.84: Aruanne on a computer: a pizzeria takes one line, so the two lists are the same height */
+@media(min-width:1020px){
+html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87>li{grid-template-columns:28px minmax(0,1.3fr) minmax(50px,1fr) 34px 78px minmax(70px,auto);gap:0 10px;min-height:51px;padding:4px 0;box-sizing:border-box}
+html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 .s87{display:contents}
+html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87>li>*,html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 .s87>*{grid-row:1}
+html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 svg.bar87{grid-column:3;width:100%;min-width:0}
+html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 .sh87{grid-column:4;font-size:13px}
+html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 small{grid-column:5;min-width:0;white-space:normal;line-height:1.25}
+html body.os93.org67.v-aruanne:not(.tx1,.tx2) ol.pt87 .v87{grid-column:6;justify-content:flex-end;flex-direction:column;align-items:flex-end;gap:2px}
+}
