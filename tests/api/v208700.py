@@ -1,5 +1,5 @@
 # 20.87: nothing is confirmed from a closed row, Omahind and Tulemused on the phone, icons on Aasta, Retseptid and Partnerid. Run after tests/api/setup.sh.
-import html,urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json
+import html,urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,time
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__));WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'
 class NR(urllib.request.HTTPRedirectHandler):
@@ -48,7 +48,8 @@ RF=PD+'/recipes-v19250.json';OF=PD+'/os-omahind-v19960.json'
 json.dump({'list':{'11111111':{'name':'Margherita','brand':'peetri','rows':[row('Juust','90','120')],'steps':['Rulli']},'22222222':{'name':'Pepperoni','brand':'peetri','rows':[row('Sink','40')]}}},open(RF,'w'));json.dump({'p':{'juust':800},'fix':{},'vat':24},open(OF,'w'))
 c,h=page('retseptid');G=h[h.find('rc251-grid'):];G=G[:G.find('</ul>')]
 check('Retseptid: no logo in the rows of one brand, icons on what is missing',c==200 and not bad(h) and bal(h) and '<li>' in G and 'bl95' not in G and len(re.findall(r'<a href="\?v=(?:grammid|allergeenid)[^"]*"><svg',h))==2,G[:300])
-c,h=page('kampaaniad&osa=tulemused');D=h[h.find('class="res95"'):];D=D[:D.find('</dl>')]
+c,h=page('kampaaniad&osa=tulemused');check('21.0.81: nothing opened yet: no row of zeros',c==200 and not bad(h) and bal(h) and 'class="res95"' not in h and 'QR-koode pole veel avatud' in h)
+QF=PD+'/os-qr-v19960.json';json.dump({'u':{'abcdef12-p0':{'url':'https://peetripizza.ee','d':{time.strftime('%Y-%m-%d'):2}}}},open(QF,'w'));c,h=page('kampaaniad&osa=tulemused');os.remove(QF);D=h[h.find('class="res95"'):];D=D[:D.find('</dl>')]
 check('Tulemused: an icon on each number',c==200 and not bad(h) and bal(h) and D.count('<dt><svg')==3,D[:300])
 c,h=page('votjad');N=h[h.find('class="sec67 to69'):];N=N[:N.find('</nav>')];check('Partnerid: an icon on each button',not bad(h) and N.count('<svg')==N.count('<a ')==3,N)
 c,h=page('aasta');check('Aasta: icons on the buttons',c==200 and not bad(h) and bal(h) and ('class="empty"' in h or h.count('class="xlbtn81"')==h.count('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5"')+1),h[-300:])

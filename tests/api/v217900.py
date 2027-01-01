@@ -55,6 +55,8 @@ f=PD+'/analytics-days-47.json';d=json.load(open(f))
 for x in d['days'].values():x['y']={'VÕ|Kodupitsa':5}
 put(f,d);h=P('ost');check('with a list: spare, print, no button',ok(h) and 'varu=20' in h and 'data-pp1869-print' in h and 'Juust' in h)
 h=P('fr&s=koolitus').split('<main')[1];check('21.0.80: Koolitus leads to Eksam once',ok('<main'+h) and len(re.findall(r'href="\?v=eksam"',h))==1,re.findall(r'href="[^"]*eksam[^"]*"',h))
+h=P('kampaaniad&osa=kuupitsa');check('21.0.81: one brand, one card',ok(h) and h.count('kp41')==1)
+h=P('kaebused');check('21.0.81: Kaebused does not say «0 lahti»',ok(h) and '<b>0</b> lahti' not in h and 'tööpäeva jooksul' in h)
 for f,v in KEEP.items():
     if v is None:
         if os.path.exists(f):os.remove(f)

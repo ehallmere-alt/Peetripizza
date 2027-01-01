@@ -98,7 +98,7 @@ function pp204100_links(string $k,string $b): string {
     return '<div class="act95"><a class="btn95 primary" href="?v=plakat&amp;k='.$k.'&amp;br='.$b.'">Plakat</a><a class="btn95" href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">Postitus</a><a class="btn95" href="?v=kampaaniad&amp;k='.$k.'">Kampaania</a></div>';
 }
 function pp204100_kuupitsa(array $c): string {
-    $e='pp19950_e';$n=pp204100_now($c);$today=$n->format('Y-m-d');$B=pp19950_brands($c['ids']);[$m,$a,$z]=pp204100_month($n);$K=pp19950_visible($c['ids'],(bool)$c['boss']);$o='';
+    $e='pp19950_e';$n=pp204100_now($c);$today=$n->format('Y-m-d');$B=pp19950_brands($c['ids']);[$m,$a,$z]=pp204100_month($n);$K=pp19950_visible($c['ids'],(bool)$c['boss']);$S81=[];
     $M=array_filter((array)(pp1881m_read(PP204100_FILE)['m']??[]),static fn($r,$k)=>is_array($r)&&isset($K[$k]),ARRAY_FILTER_USE_BOTH);uasort($M,static fn($x,$y)=>$y['m']<=>$x['m']);
     foreach($B as $b=>$ids){
         $mine=array_filter($M,static fn($r)=>$r['b']===$b);$plan=array_filter($mine,static fn($r)=>$r['m']===$m);$li='';
@@ -106,7 +106,7 @@ function pp204100_kuupitsa(array $c): string {
             $li.='<li>'.($ph!==''?'<img src="'.$e(pp204100_small($ph)).'" alt="" width="56" height="56" loading="lazy">':'<i aria-hidden="true"></i>').'<div><b>'.$e($r['n']).'</b><small>'.$e(pp19950_range($x['from'],$x['to'])).'</small></div><p>'
                 .($P?($st==='labi'?'Tulemus: ':'Seni: ').'<b>'.$q[1].' tk</b> '.pp1861_delta($q[1],$q[0]).'<small>samadel nädalapäevadel enne '.$q[0].' tk</small>':'<small>'.($st==='tulemas'?'Algab '.$e(pp19950_range($x['from'],$x['from'])):'Võrdluseks pole veel andmeid').'</small>').'</p>'
                 .($st!=='labi'?pp204100_links((string)$k,$b):'').'</li>';}
-        $o.='<section class="panel wide k95 kp41"><header><h2>Kuu pitsa'.(count($B)>1?': '.pp204100_brand_name($b):'').'</h2></header>';
+        $o='';
         if(!$plan&&$c['boss']){$A=pp204100_advice($c,$b,$ids);$mn=pp204100_month_name($m);
             $o.='<h3>Soovitus: '.$mn.' pitsa</h3>';
             if(!$A){$Z52=pp204100_sold($c,$ids,$n->modify('-28 days')->format('Y-m-d'),$today);$en52=array_filter(array_slice($Z52,3,null,true),static fn($q)=>$q>=8);
@@ -117,8 +117,11 @@ function pp204100_kuupitsa(array $c): string {
                     .pp204100_form($c,['what'=>'kuu','b'=>$b,'n'=>$name],'Vali '.$mn.' pitsaks',!$i).'</li>';
                 $o.='</ul><p class="hint95">Need müüvad hästi, aga pole esikolmikus, seal müüb pitsa niigi. Üks vajutus teeb kampaania '.$e(pp19950_range($a,$z)).', plakati, postituse ja köökidele ülesande ('.count($ids).' '.(count($ids)===1?'pitseeria':'pitseeriat').'). Hind jääb samaks.</p>';}
         }
-        $o.=($li!==''?'<ul class="kl41">'.$li.'</ul>':($c['boss']?'':'<p class="empty">Kuu pitsat pole veel valitud.</p>')).'</section>';
+        $o.=($li!==''?'<ul class="kl41">'.$li.'</ul>':($c['boss']?'':'<p class="empty">Kuu pitsat pole veel valitud.</p>'));$S81[$b]=$o;
     }
+    // v21.0.81: both brands say the same words = one card
+    $one=count($S81)>1&&count(array_unique($S81))===1;$o='';
+    foreach($one?array_slice($S81,0,1,true):$S81 as $b=>$x)$o.='<section class="panel wide k95 kp41"><header><h2>Kuu pitsa'.(count($B)>1&&!$one?': '.pp204100_brand_name((string)$b):'').'</h2></header>'.$x.'</section>';
     return $o;
 }
 
@@ -162,7 +165,7 @@ function pp204100_uuspitsa(array $c,string $sel): string {
         $o.='<details class="act danger"><summary>Kustuta siit</summary>'.pp204100_form($c,['what'=>'kustuta','u'=>$id,'sure'=>'1'],'Jah, kustuta',false).'</details></details>';}
     $f='<section class="panel wide k95"><header><h2>Uus pitsa</h2></header><p>Kirjuta nimi ja esimene müügipäev. OS näitab, mis on tegemata, ja 4 nädala pärast, kas jätta või lõpetada.</p><form method="post" class="f95"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="m41"><input type="hidden" name="what" value="uus">'
         .'<label>Pitsa nimi<input name="n" maxlength="60" required autocomplete="off" placeholder="Täpselt nagu kodulehel"></label><label>Müügi algus<input type="date" name="from" required min="'.$n->modify('-60 days')->format('Y-m-d').'" max="'.$n->modify('+365 days')->format('Y-m-d').'" value="'.$today.'"></label>';
-    if(count($B)>1){$f.='<label>Kaubamärk<select name="b">';foreach($B as $b=>$x)$f.='<option value="'.$b.'">'.pp204100_brand_name($b).'</option>';$f.='</select></label>';}
+    if(count($B)>1){$f.='<label>Bränd<select name="b">';foreach($B as $b=>$x)$f.='<option value="'.$b.'">'.pp204100_brand_name($b).'</option>';$f.='</select></label>';}
     return $o.$f.'<div class="w95 act95"><button type="submit" class="primary">Lisa</button></div></form></section>';
 }
 
@@ -184,7 +187,9 @@ function pp204100_results(array $c): string {
     usort($T,static fn($x,$y)=>$y[1]+$y[2]+$y[3]<=>$x[1]+$x[2]+$x[3]);
     $kind=['Plakatid'=>array_sum($Q['p']),'Lauamenüü'=>array_sum(array_column($T,2)),'Küsimus karbil'=>array_sum(array_column($T,3))];
     if(!$R&&!$T)$GLOBALS['pp215500_noprint']=true; // v21.0.66: only zeros
-    $o='<section class="panel wide k95 tu41"><header><h2>Milline reklaam töötas</h2><p>QR-koodid ja müük, viimased 30 päeva</p></header><dl class="res95">';
+    $o='<section class="panel wide k95 tu41"><header><h2>Milline reklaam töötas</h2><p>QR-koodid ja müük, viimased 30 päeva</p></header>';
+    if(!$R&&!$T&&!array_sum($kind))return $o.'<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud. QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p></section>'; // v21.0.81: no row of zeros
+    $o.='<dl class="res95">';
     foreach($kind as $k=>$v)$o.='<div><dt>'.pp207000_ico(['Plakatid'=>'trykised','Lauamenüü'=>'menuu'][$k]??'kkk').$k.'</dt><dd>'.pp203000_n($v).'</dd><small>'.($k==='Küsimus karbil'?($v===1?'vastus':'vastust'):($v===1?'avamine':'avamist')).'</small></div>';
     $o.='</dl>';
     if($R){$o.='<h3>Kampaaniad</h3><div class="tablewrap"><table class="tb41 km87"><thead><tr><th>Kampaania</th><th>Avamisi</th><th>Käive</th></tr></thead><tbody>';
