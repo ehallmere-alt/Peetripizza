@@ -60,6 +60,9 @@ h=P('kaebused');check('21.0.81: Kaebused does not say «0 lahti»',ok(h) and '<b
 bk=lambda h:re.findall(r'class="bk98[^"]*" href="([^"]*)"',h)
 for q,to in(('fr&s=koolitus&id=uus','?v=fr&amp;s=koolitus'),('fr&s=lepingud&id=uus','?v=fr&amp;s=lepingud'),('fr&s=partnerid&id=uus','?v=fr&amp;s=partnerid'),('esitlus&muuda=1','?v=esitlus'),('kampaaniad&uus=1','?v=kampaaniad'),('fr&s=koolitus','?v=frantsiis'),('fr&s=partnerid','?v=tainas')):
     h=P(q);check('21.0.82: one step back from '+q,ok(h) and bk(h)==[to],bk(h))
+h=P('brand').split('<main')[1];check('21.0.83: brand book first',h.index('Brand book')<h.index('id="kaust39"')<h.index('id="kinnitus"'))
+h=P('koduleht').split('<main')[1];check('21.0.83: switches before the concept',h.index('class="kl213"')<h.index('id="sait30"'))
+h=P('kaart').split('<main')[1];check('21.0.83: towns folded',ok('<main'+h) and re.search(r'id="linn43"><details class="fo78"><summary><h2>Linnad',h) is not None)
 for f,v in KEEP.items():
     if v is None:
         if os.path.exists(f):os.remove(f)

@@ -267,7 +267,7 @@ function pp202500_left(array $x,string $state,string $today): string {
 function pp19950_ads(array $c,array $K,string $k,string $today): string {
     $e='pp19950_e';$boss=(bool)$c['boss'];
     $L=array_filter($K,static fn($r)=>$r['to']>=$today&&empty($r['dr']));if($k!==''&&!isset($L[$k]))$L=[$k=>$K[$k]]+$L;
-    if(!$L)return '<section class="panel wide k95"><header><h2>Kampaania postitus ja plakat</h2></header><p class="empty">Siia tuleb kampaania tekst kõigi pitseeriate aadressidega ja plakat QR-koodiga. Praegu ühtegi käivat või tulevat kampaaniat pole.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').pp20600_stub('reklaam').'</section>';
+    if(!$L)return '<section class="panel wide k95"><header><h2>Kampaania postitus ja plakat</h2></header><p class="empty">Kampaaniat praegu pole. Siia tuleb selle tekst ja plakat QR-koodiga.</p>'.($boss?'<div class="act95"><a class="btn95 primary" href="?v=kampaaniad&amp;uus=1">+ Uus kampaania</a></div>':'').'<details class="fo78"><summary>Näidis</summary>'.pp20600_stub('reklaam').'</details></section>';
     if($k===''){$k=(string)array_key_first($L);foreach($L as $id=>$x)if(pp19950_state($x,$today)==='kaib'){$k=(string)$id;break;}}
     $r=$L[$k];
     $o='<section class="panel wide k95"><header><h2>Kampaania: '.$e($r['t']).'</h2></header>';

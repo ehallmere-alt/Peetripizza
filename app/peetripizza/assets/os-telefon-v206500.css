@@ -94,3 +94,8 @@ html body.os93.org67.os93:is(.tx1,.tx2) .pr212 li{grid-template-columns:minmax(0
 @media(max-width:379px){html body.os93.org67.os93 .mx13 thead th{font-size:11.5px;letter-spacing:-.035em}html body.os93.org67.os93 .mx13 tbody a>.bl95{display:none!important}}
 @media(min-width:641px) and (max-width:1019px){html body.os93.org67.os93:is(.tx1,.tx2) .ppz41g ol.pop21l>li{grid-template-columns:24px minmax(0,1fr) auto}html body.os93.org67.os93:is(.tx1,.tx2) .ppz41g ol.pop21l>li svg.hb{display:none}html body.os93.org67.os93:is(.tx1,.tx2) .mx13 tr>:nth-child(n+6){display:none}html body.os93.org67.os93:is(.tx1,.tx2) ol.pop21l>li>b>span{display:block;margin:2px 0 0;line-height:1.2}}
 @media(min-width:641px){html body.os93.org67.os93 .mx13 thead th{overflow-wrap:break-word;word-break:normal;font-size:12px}}
+/* v21.0.83: «Online» / «Offline» stand in the heading of the list, a row says only the reason */
+html body.os93.org67 .r21>.gh31~details .site70>b{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important}
+html body.os93.org67 .r21>.gh31~details .site70{position:relative}
+html body.os93.org67 .r21>.gh31~details .site70>b.kinni70+small{color:#a5281b!important;font-weight:700}
+html body.os93.org67 .r21>.gh31~details .site70>b.lahti70+small{color:#155f39!important;font-weight:650}

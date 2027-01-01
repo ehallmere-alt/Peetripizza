@@ -42,7 +42,7 @@ check('owner: Bränd opens with Kinnitused 0 / 3',c==200 and 'Fatal' not in html
 check('owner: Kose and Kolde wait, Tartu has no Juhataja',line(b,'Kose')[0]=='wait' and line(b,'Kolde Selver')[0]=='wait' and line(b,'Tartu')[0]=='none' and 'Juhatajat pole' in b,b[:600])
 check('owner: no confirm button for the owner','Olen tutvunud ja kinnitan' not in html,'')
 check('brand book still there, CSS linked','class="bb99"' in html and 'os-brand-v19250.css' in html,'')
-check('owner box before the brand book',html.find('id="kinnitus"')<html.find('class="bb99"'),'')
+check('owner box after the brand book (21.0.83)',-1<html.find('class="bb99"')<html.find('id="kinnitus"'),'')
 m={};c,html=req(m,'os/');req(m,'os/',{'csrf':csrf(html),'action':'owner-login','password':'juhataja-mari-1'})
 c,html=req(m,'os/?v=brand');b=box(html)
 check('Juhataja: button under the brand book',c==200 and 'Olen tutvunud ja kinnitan' in b and 'name="action" value="bb-ok"' in b and html.find('class="bb99"')<html.find('id="kinnitus"'),b[:300])
