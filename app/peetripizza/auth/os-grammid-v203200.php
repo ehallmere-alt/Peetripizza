@@ -21,9 +21,9 @@ function pp203200_nav(string $view,array $all,string $b): string {
 }
 /** Two rows above the recipe list: what is still missing. */
 function pp203200_box(array $list,string $b): string {
-    if(!$list)return '';
+    if(!$list)return '';$list=pp215500_real($list); // v21.0.79: an example asks for nothing
     $g=pp203200_g_left($list);$a=pp203200_al_left($list);$n=count($list);
-    $row=static fn(string $v,string $t,int $left,string $done):string=>'<a href="?v='.$v.'&amp;b='.$b.'">'.pp207000_ico($v).'<b>'.$t.'</b><span'.($left?' class="w32"':'').'>'.($left?$left.' / '.$n.' puudu':$done).'</span></a>';
+    $row=static fn(string $v,string $t,int $left,string $done):string=>'<a href="?v='.$v.'&amp;b='.$b.'">'.pp207000_ico($v).'<b>'.$t.'</b><span'.($left?' class="w32"':'').'>'.($left?$left.' / '.$n.' puudu':($n?$done:'ainult näidised')).'</span></a>';
     return '<nav class="box32" aria-label="Retseptide täitmine">'.$row('grammid','Grammid',$g,'kõik olemas').$row('allergeenid','Allergeenid',$a,'kõik kinnitatud').'</nav>';
 }
 
@@ -77,7 +77,7 @@ function pp203200_g_page(array $all,string $b,string $csrf,string $ok,array $sol
         if($top&&$rest){$o.='<details class="m13"><summary>Veel '.count($rest).'</summary><fieldset class="pz32" data-id=""><legend>Ülejäänud</legend><div class="ingt">'.$hd;foreach($rest as $k=>$n)$o.=$row($n,$have[$k][1]??[],'');$o.='</div></fieldset></details>';}
     }else{
         $op78=false;foreach($list as $id=>$r){$id=(string)$id;$full=(bool)pp19251_used_sizes($r);$now78=!$full&&!$op78;if($now78)$op78=true; // v20.78 (1): a row per pizza, the first empty one open
-            $o.='<fieldset class="pz32" data-id="'.$id.'"'.($full?' data-full':'').'><legend class="sr">'.$e($r['name']).'</legend><details class="fo78 pz78"'.($now78?' open':'').'><summary>'.pp207000_pic((string)$r['name'],[$b]).'<span>'.$e($r['name']).pp207800_sizes($r).'</span></summary><div class="in78"><div class="top32"><label>Võta pitsalt<select data-vota32><option value="">vali…</option></select></label><a href="?v=retsept&amp;r='.$id.'&amp;muuda=1">Terve retsept</a></div><div class="ingt">'.$hd;
+            $o.='<fieldset class="pz32" data-id="'.$id.'"'.($full?' data-full':'').'><legend class="sr">'.$e($r['name']).'</legend><details class="fo78 pz78"'.($now78?' open':'').'><summary>'.pp217900_pic((string)$id,$r,[$b]).'<span>'.$e($r['name']).pp207800_sizes($r).'</span></summary><div class="in78"><div class="top32"><label>Võta pitsalt<select data-vota32><option value="">vali…</option></select></label><a href="?v=retsept&amp;r='.$id.'&amp;muuda=1">Terve retsept</a></div><div class="ingt">'.$hd;
             foreach($r['rows'] as $w)$o.=$row($w['i'],$w['g'],$r['name'].', ');
             $o.='</div><button type="button" class="sec32" data-rida32>Lisa koostisosa</button></div></details></fieldset>';}
         $o.=pp203000_dia_form();

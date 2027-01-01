@@ -21,14 +21,16 @@ function pp203200_ost_page(array $c): string {
     $sp=is_string($get['varu']??null)&&in_array($get['varu'],['0','10','20'],true)?(int)$get['varu']:10;
     $T=pp203200_ost($one?[$one]:$ids,$c['pts'],$c['now'],$sp);$title=$one?($c['nameOf'])($one):'Kõik pitseeriad';
     $o='<p class="st19-backlink noprint">'.pp19980_back('?v=tainas','Tainas ja ost').'</p>';
-    $o.='<section class="panel wide ost32"><header><h2>'.pp1895_ico('bag').'Ostunimekiri</h2></header><p class="kes32">'.$e($title).', üks nädal</p>';
+    $o.='<section class="panel wide ost32"><header><h2>'.str_replace('<svg ','<svg class="i95" ',pp207000_ico('ost')).'Ostunimekiri</h2></header><p class="kes32">'.$e($title).', üks nädal</p>';
     $o.='<div class="tools32 noprint">';
     if(count($ids)>1){$o.='<form method="get"><input type="hidden" name="v" value="ost"><input type="hidden" name="varu" value="'.$sp.'"><label>Pitseeria<select name="id"><option value="">Kõik pitseeriad</option>';
         foreach($ids as $id)$o.='<option value="'.(int)$id.'"'.((int)$id===$one?' selected':'').'>'.$e(($c['nameOf'])((int)$id)).'</option>';$o.='</select></label><button type="submit" class="sec32">Näita</button></form>';}
-    $o.='<nav class="seg32" aria-label="Varu">';foreach([0=>'Ilma varuta',10=>'Varu 10%',20=>'Varu 20%'] as $k=>$n)$o.='<a href="?v=ost'.($one?'&amp;id='.$one:'').'&amp;varu='.$k.'"'.($k===$sp?' aria-current="page"':'').'>'.$n.'</a>';$o.='</nav></div>';
+    if($T['g']){$o.='<nav class="seg32" aria-label="Varu">';foreach([0=>'Ilma varuta',10=>'Varu 10%',20=>'Varu 20%'] as $k=>$n)$o.='<a href="?v=ost'.($one?'&amp;id='.$one:'').'&amp;varu='.$k.'"'.($k===$sp?' aria-current="page"':'').'>'.$n.'</a>';$o.='</nav>';}
+    $o.='</div>'; // v21.0.79: no list yet, no spare to choose
     if(!$T['g']){
-        $why=!$T['all']?'Viimase 7 päeva müüki pole veel.':(!array_filter(pp19251_all(),static fn($r)=>(bool)pp19251_used_sizes($r))?'Nimekiri arvutatakse retseptide grammidest. Need on veel lisamata.':($T['miss']?'Müüdud pitsade retseptides pole veel gramme.':'Pitsa suurusi loeb OS alates 25.12.2026. Nimekiri tekib, kui on esimene täis päev.'));
-        return $o.'<p class="empty">'.$why.'</p>'.($c['boss']&&$T['all']?pp203000_next('?v=grammid','Lisa grammid'):'').'</section>';
+        $rc=array_filter(pp19251_all(),static fn($r)=>(bool)pp19251_used_sizes($r));$gr=$T['all']&&(!$rc||$T['miss']); // v21.0.79: the button only when grams are what is missing
+        $why=!$T['all']?'Viimase 7 päeva müüki pole veel.':(!$rc?'Nimekiri arvutatakse retseptide grammidest. Need on veel lisamata.':($T['miss']?'Müüdud pitsade retseptides pole veel gramme.':'Pitsa suurusi loeb OS alates 25.12.2026. Nimekiri tekib, kui on esimene täis päev.'));
+        return $o.'<p class="empty">'.$why.'</p>'.($c['boss']&&$gr?pp203000_next('?v=grammid','Lisa grammid'):'').'</section>';
     }
     $o.='<div class="tablewrap"><table class="report"><thead><tr><th>Koostisosa</th><th>Nädalaks</th><th class="w">Köögis on</th><th class="w">Telli</th></tr></thead><tbody>';
     foreach($T['g'] as $n=>$g)$o.='<tr><th>'.$e($n).'</th><td>'.pp203200_kg((float)$g).'</td><td class="w"></td><td class="w"></td></tr>';

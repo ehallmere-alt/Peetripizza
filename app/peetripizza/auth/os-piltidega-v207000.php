@@ -42,6 +42,10 @@ function pp207000_pic(string $name,array $brands=[]): string {
     foreach($brands?:pp211700_photo() as $b)if($s==='')$s=pp203000_photo($name,[$b]);
     return $m[$k]='<i class="ph70">'.($s!==''?'<img src="'.htmlspecialchars(pp204100_small($s),ENT_QUOTES).'" alt="" width="40" height="40" loading="lazy" decoding="async">':pp202800_sub_ico('tooted')).'</i>';
 }
+/** v21.0.79: the same for a recipe: the photo the owner gave it comes first, as in the list of recipes. */
+function pp217900_pic(string $id,array $r,array $brands=[]): string {
+    return ($r['photo']??'')===''?pp207000_pic((string)($r['name']??''),$brands):'<i class="ph70"><img src="'.pp204100_small(pp20500_src($id,$r)).'" alt="" width="40" height="40" loading="lazy" decoding="async"></i>';
+}
 /** A drawing of what the screen shows, 16:9. Colours of the class, nothing real in it. */
 function pp207000_screen(string $t): string {
     $c=static fn(float $x,float $y,float $r):string=>'<circle class="z" cx="'.$x.'" cy="'.$y.'" r="'.$r.'"/><circle class="j" cx="'.$x.'" cy="'.$y.'" r="'.($r*.74).'"/>';
