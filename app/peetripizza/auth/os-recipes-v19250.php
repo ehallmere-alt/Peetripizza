@@ -160,9 +160,9 @@ function pp19251_brand_tag(string $b): string {
 function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array $names=null,string $nav=''): string {
     $full=array_filter($list,'pp20500_filled'); // v20.5: only written recipes are printed
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-    $o='<section class="rc251" aria-label="Retseptid"><header class="rc251-head lt61"><div><span class="eyebrow">Robinsoni Restoranid</span><h2>Retseptid</h2>'
-        .'<p>Iga pitsa ühtemoodi: koostis grammides, ahi ja sammud.</p></div>'
-        .($full?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').'<a class="ln61" href="?v=trykised&amp;osa=menuu#valik64">Menüü trükkimiseks: Trükised<i class="ar52" aria-hidden="true"></i></a>'.'</header>'; // v19.45
+    // v21.0.69: print and the printed menu stand under the recipes
+    $o='<section class="rc251" aria-label="Retseptid"><h2 class="sr">Retseptid</h2>';
+    $out='<p class="pr69">'.($full?'<button type="button" class="bb99-print" data-bb99-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Prindi kõik</button>':'').'<a class="ln61" href="?v=trykised&amp;osa=menuu#valik64">Menüü trükkimiseks: Trükised<i class="ar52" aria-hidden="true"></i></a></p>';
     $add='';
     if($boss){
         $have=[];foreach($names??array_column($list,'name') as $hn)$have[mb_strtolower((string)$hn,'UTF-8')]=true;
@@ -184,7 +184,7 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
         $meta=!empty($r['site'])&&!pp20500_filled($r)?'Grammid lisamata':pp207800_meta($r);
         $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.($nav===''?pp19251_brand_tag($r['brand']):'').'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.(($nIng||$nSt)&&$meta!=='Grammid lisamata'?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
     }
-    $o.='</ul>'.$add; // v20.27 (3): the recipes first
+    $o.='</ul>'.$out.$add; // v20.27 (3): the recipes first
     // print: every recipe on its own page
     $o.='<div class="rc251-printall">';foreach($full as $id=>$r)$o.=pp19251_card((string)$id,$r,false,false) /* v19.72: an id of digits only is an int key */;$o.='</div>';
     return $o.'</section>';

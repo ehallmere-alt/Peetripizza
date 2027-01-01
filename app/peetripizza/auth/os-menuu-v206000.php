@@ -88,7 +88,8 @@ function pp216700_row(string $view,bool $mgr): string {
     $s=is_string($_GET['s']??null)?$_GET['s']:'';$osa=pp206000_osa();if(isset($_GET['id'])||isset($_GET['muuda'])||isset($_GET['k']))return '';
     $me=$osa!==''?$view.'&osa='.$osa:($view==='fr'&&$s!==''?$view.'&s='.$s:$view);if(in_array($me,PP216700_OWN,true))return '';
     [$g,$k]=pp206000_place($view,$osa);if($g==='pitseeriad')return '';
-    $part='';$L=[];$mine=null;$S=pp206000_map()[$g][1][$k][2];$top=$S[0][0]; // the first page is behind «‹» or the tab
+    $part='';$L=[];$mine=null;$S=pp206000_map()[$g][1][$k][2];if($view==='grammid'||$view==='allergeenid')$S=[['retseptid','Retseptid'],['grammid','Grammid',1],['allergeenid','Allergeenid',1]]; // v21.0.69: not in Kõik lehed (20.73), but they lead to each other
+    $top=$S[0][0]; // the first page is behind «‹» or the tab
     foreach($S as $p){if(isset(PP216700_PARTS[$p[0]]))$part=$p[0];$L[$part][]=$p;if($p[0]===$me)$mine=$part;}
     if($mine===null)return '';
     $off=[...pp206400_hidden(),...pp211500_empty()];$o='';
