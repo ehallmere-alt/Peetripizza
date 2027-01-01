@@ -19,6 +19,8 @@ const PP19190_ICONS=[
  'switch'=>'<rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="3"/>', // v19.74: Lülitid
  'lock'=>'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>', // v19.71: Andmed
 ];
+/** v21.0.68: the parts of Seaded, in this order. The same parts are in Kõik lehed (PP216700_PARTS). */
+const PP216800_PARTS=['Köök'=>['koogile','kontaktid','raske','abi'],'Kliendile'=>['sms','google'],'Sissepääs'=>['juhatajad','seadmed','lukusta'],'Robinsoni OS'=>['lulitid','andmed','kiri','tekst','koik']];
 function pp19190_ico(string $k): string {
     $p=PP19190_ICONS[$k]??'';if($p==='')return '';
     return '<svg class="i19" viewBox="0 0 24 24" aria-hidden="true">'.$p.'</svg>';

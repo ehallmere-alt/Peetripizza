@@ -18,7 +18,6 @@
     secs.forEach(function(s){s.classList.toggle('on',key(s)===id);});
     links.forEach(function(a){var on=a.getAttribute('data-st19')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
     box.classList.toggle('has19',!!id);
-    var rare=box.querySelector('.ha48');if(rare&&id&&rare.querySelector('[data-st19="'+id+'"]'))rare.open=true; // v20.48 (172): the open section is never hidden in the fold
     return id;
   }
   function fromHash(){var h=(location.hash||'').replace('#','');return has(h)?h:'';}
@@ -28,11 +27,17 @@
     var a=ev.target.closest&&ev.target.closest('[data-st19],[data-st19-back]');if(!a)return;
     ev.preventDefault();
     var id=a.hasAttribute('data-st19-back')?'':a.getAttribute('data-st19');
+    // v21.0.68: on the phone a section is a step of its own, the phone's «back» returns to the list
+    if(!id&&history.state&&history.state.st19){history.back();return;}
     show(id);
-    try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])ok=[^&]*&?/,'$1').replace(/[?&]$/,'')+(id?'#'+id:''));}catch(_){}
-    if(!wide.matches){var hb=document.querySelector('body.hd59 .band'),hd=hb&&getComputedStyle(hb).position==='sticky'?hb.offsetHeight:0;window.scrollTo(0,Math.max(0,box.getBoundingClientRect().top+window.pageYOffset-16-Math.max(64,hd)));} // v19.59: under the sticky header
+    var url=location.pathname+location.search.replace(/([?&])ok=[^&]*&?/,'$1').replace(/[?&]$/,'')+(id?'#'+id:'');
+    try{if(id&&!wide.matches)history.pushState({st19:1},'',url);else history.replaceState(null,'',url);}catch(_){}
+    if(!wide.matches)window.scrollTo(0,0);
   });
-  window.addEventListener('hashchange',function(){var h=fromHash();if(h)show(h);});
+  function follow(){var h=(location.hash||'').replace('#','');if(h&&!has(h))return;show(h);if(h)window.scrollTo(0,0);}
+  window.addEventListener('hashchange',follow);window.addEventListener('popstate',follow);
+  // v21.0.68: a link with #section opens at the heading; the browser jumped into the middle of Lülitid
+  if(fromHash()){var up=function(){window.scrollTo(0,0);};up();window.addEventListener('load',function(){setTimeout(up,0);});}
   var onWide=function(){if(wide.matches&&!box.classList.contains('has19'))show('');};
   if(wide.addEventListener)wide.addEventListener('change',onWide);else if(wide.addListener)wide.addListener(onWide);
 })();

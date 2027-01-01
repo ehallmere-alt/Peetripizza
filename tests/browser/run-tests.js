@@ -2926,6 +2926,18 @@ await test('v21.0.51: Ooteaeg not on the website yet is said once and stands in 
  await p.waitForFunction(()=>/Kodulehel on veel eelmine ooteaeg/.test(document.querySelector('#pp1884-pop')?.innerText||''));
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
+await test('v21.0.68: Seaded — a link opens a section at its heading, the phone\'s «back» returns to the list',async()=>{
+ const c=await browser.newContext({viewport:{width:390,height:700}}),p=await c.newPage(),U=BASE+'seaded-proov';
+ await p.route('**/seaded-proov*',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="'+BASE+'assets/os-v19190.css"><body class="os93"><main><div class="st19" id="st19" data-open=""><nav class="st19-nav"><a href="#sms" data-st19="sms">SMS</a><a href="#lulitid" data-st19="lulitid">Lülitid</a></nav><div class="st19-body"><section class="panel st19-sec" id="sms"><a href="#" data-st19-back>Seaded</a></section><section class="panel st19-sec" id="lulitid74" data-st19-sec="lulitid"><a href="#" data-st19-back>Seaded</a><div style="height:900px"></div><details id="lulitid" open><summary>x</summary></details><div style="height:900px"></div></section></div></div></main><script src="'+BASE+'assets/os-v19190.js"></script>'}));
+ const st=()=>p.evaluate(()=>[scrollY,[...document.querySelectorAll('.st19-sec.on')].map(s=>s.id).join(),!!document.querySelector('.st19-nav').offsetWidth,location.hash].join(' '));
+ await p.goto(U+'#lulitid');await p.waitForTimeout(150);assert(await st()==='0 lulitid74 false #lulitid','link '+await st());
+ await p.goto('about:blank');await p.goto(U);assert(await st()==='0  true ','list '+await st());
+ await p.click('[data-st19="sms"]');assert(await st()==='0 sms false #sms','open '+await st());
+ await p.goBack();await p.waitForTimeout(80);assert(await st()==='0  true ','phone back '+await st());
+ await p.click('[data-st19="lulitid"]');await p.click('#lulitid74 [data-st19-back]');await p.waitForTimeout(80);assert(await st()==='0  true ','own back '+await st());
+ await p.goto('about:blank');await p.goto(U+'#sms');await p.click('#sms [data-st19-back]');await p.waitForTimeout(80);assert(await st()==='0  true ','back from a link '+await st());
+ await p.setViewportSize({width:1100,height:700});await p.goto('about:blank');await p.goto(U+'#lulitid');await p.waitForTimeout(150);assert(await st()==='0 lulitid74 true #lulitid','computer '+await st());await c.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

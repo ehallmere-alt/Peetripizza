@@ -33,7 +33,7 @@ o=login('omanik-test-123');page=lambda q:req(o,'os/?v='+q)
 c,h=page('pitseeriad');A=h[h.find('id="andmed"'):];ph=A[A.find('class="ad18"'):];ph=ph[:ph.find('</div>')];tb=A[A.find('class="d71'):] if 'class="d71' in A else A[A.find('<table'):];tb=tb[:tb.find('</table>')]
 n=ph.count('Hoitakse: ')
 check('Andmed: five closed groups on the phone',c==200 and not bad(h) and bal(h) and ph.count('<details class="fo78 gr80">')==5 and n>=35 and sum(map(int,re.findall(r'<small>(\d+)</small></span></summary><details',ph)))==n,(n,ph.count('gr80')))
-check('Andmed: the table has every row under the same groups',tb.count('class="g80"')==5 and tb.count('<tr')==n+6,(tb.count('<tr'),n))
+check('v21.0.68: no second list of the same rows on the computer','class="d71' not in A and tb.count('<tr')==0,(tb.count('<tr'),n))
 g=json.loads(php('$o=[];foreach([["Logid (sait)","x"],["Kliendi telefon ja aadress","ei hoita"],["Midagi uut","ainult räsi"],["Eksami tulemused","x"],["Midagi muud","x"]] as $r)$o[]=pp208000_group($r);echo json_encode($o);'))
 check('Andmed: a row finds its group, a new one is not lost',g==['logi','klient','parool','partner','muu'],g)
 e=php('echo pp208000_hint(true,true,true),"|",pp208000_hint(false,false,false),"|",pp208000_hint(false,true,false);')

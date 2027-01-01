@@ -27,14 +27,14 @@ function pp206000_map(): array {
         'tainas'=>['Tainas ja ost','?v=tainas',[['tainas','Tainas'],['karbid','Karbid'],['ost','Ostunimekiri'],['fr&s=partnerid','Tarnijad'],['fr&s=pakkumised','Tarnijate pakkumised']]], // v21.0.67: everything we buy in one place
         'frantsiis'=>['Frantsiis','?v=frantsiis',[['frantsiis','Frantsiis'],['votjad','Partnerid',1],['teekond','Partneri teekond',1],['votjad&osa=kysimus','Küsimus partneritele',1],['votjad&osa=kirjad','Kirjad partneritele',1],['votjad&osa=pakk','Uue pitseeria pakk',1],['esitlus','Esitlus partnerile',1],['kaart','Kaart',1],
             ['fr&s=lepingud','Lepingud'],['arved','Arved',1],['yleandmine','Üleandmine',1],['brand','Bränd'],['raamat','Standardite raamat'],['fr&s=koolitus','Koolitus'],['eksam','Eksam']]]]],
-    'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['raske','Raske olukord',1],['pitseeriad#andmed','Andmed',1]]]]],
+    'pitseeriad'=>['Seaded',[''=>['','?v=pitseeriad',[['pitseeriad#koogile','Köögile',1],['pitseeriad#kontaktid','Kontaktid',1],['raske','Raske olukord',1],['pitseeriad#sms','SMS kliendile',1],['pitseeriad#google','Google’i hinne',1],['pitseeriad#juhatajad','Juhatajad',1],['pitseeriad#seadmed','Seadmed',1],['pitseeriad#lulitid','Lülitid',1],['kontroll','Lülitite kontroll',1],['pitseeriad#andmed','Andmed',1],['pitseeriad#kiri','Esmaspäeva kiri',1]]]]],
     ];
 }
 /** Views that are opened from another page and are not on the map: view => the page they belong to. */
 const PP206000_CHILD=['koht'=>'punktid','kaebus'=>'kaebused','excel'=>'aruanne','toode'=>'tooted','retsept'=>'retseptid','rc-img'=>'retseptid','grammid'=>'retseptid','allergeenid'=>'retseptid','plakat'=>'kampaaniad&osa=reklaam','muuk'=>'kohad','fr'=>'frantsiis','fr-file'=>'frantsiis','sait'=>'koduleht','veel'=>'pitseeriad'];
 
 /** v21.0.67: Frantsiis is long, so its pages stand in parts: first page of a part => its name. */
-const PP216700_PARTS=['votjad'=>'Inimesed ja kohad','fr&s=lepingud'=>'Lepingud ja raha','brand'=>'Õpe ja standard'];
+const PP216700_PARTS=['votjad'=>'Inimesed ja kohad','fr&s=lepingud'=>'Lepingud ja raha','brand'=>'Õpe ja standard','pitseeriad#koogile'=>'Köök','pitseeriad#sms'=>'Kliendile','pitseeriad#juhatajad'=>'Sissepääs','pitseeriad#lulitid'=>'Robinsoni OS'];
 
 /** [group, sub-tab] of a page. */
 function pp206000_place(string $view,string $osa=''): array {
@@ -76,9 +76,9 @@ function pp206000_tiles(array $tiles,callable $li): string {
 function pp206000_all(bool $mgr,DateTimeImmutable $now,string $csrf): string {
     $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$off=[...pp206400_hidden(),...pp211500_empty()];$o='<div class="koik60">'.pp206400_top($mgr,$now,$csrf).pp206400_often($mgr,$off); // v20.73 (262)
     foreach(pp206000_map() as $g=>[$n,$S]){$C=[];
-        foreach($S as $k=>[$sn,,$P])foreach($P as $p)if((!$mgr||empty($p[2]))&&!in_array($p[0],$off,true))$C[in_array($k,['frantsiis','tainas'],true)?$sn:$n][]=[...array_pad($p,3,0),(string)$k];
-        foreach($C as $t=>$P){$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';
-            foreach($P as $p)$o.=(isset(PP216700_PARTS[$p[0]])?'</ul><h3 class="pt67">'.PP216700_PARTS[$p[0]].'</h3><ul>':'').'<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.$p[1].'</span></a></li>'; // v20.70 (1)
+        foreach($S as $k=>[$sn,,$P]){$h='';foreach($P as $p){$h=PP216700_PARTS[$p[0]]??$h;if((!$mgr||empty($p[2]))&&!in_array($p[0],$off,true))$C[in_array($k,['frantsiis','tainas'],true)?$sn:$n][]=[...array_pad($p,3,0),(string)$k,$h];}} // v21.0.68: the heading stays when the first page of the part is hidden
+        foreach($C as $t=>$P){$h='';$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';
+            foreach($P as $p){if($p[4]!==$h){$h=$p[4];$o.='</ul><h3 class="pt67">'.$h.'</h3><ul>';}$o.='<li><a href="?v='.$e($p[0]).'">'.pp207000_ico($p[0],$p[3]).'<span>'.$p[1].'</span></a></li>';} // v20.70 (1)
             $o.='</ul></section>';}}
     return $o.pp206400_bottom($mgr,$csrf).'</div>';
 }
