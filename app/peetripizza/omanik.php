@@ -1754,7 +1754,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
   <?= pp207400_picture(['ids'=>$ids,'pts'=>$pts,'nameOf'=>$nameOf,'now'=>$nowT,'get'=>$_GET,'boss'=>$boss&&!$mgr,'months'=>$months]) ?>
  <?php elseif($view==='aasta'): ?><?= pp201100_year(['ids'=>$ids,'pts'=>$pts,'nameOf'=>$nameOf,'now'=>$nowT,'months'=>$months]) // v20.11 (5) ?>
  <?php elseif($view==='kuu'): // v18.69 (6): month report on one A4 page (print or «Save as PDF»)
-  $allPts320=$pts;$one=(int)($_GET['id']??0);if(!isset($pts[$one]))$one=0;if($one)$pts=[$one=>$pts[$one]]; // v19.32: one pizzeria (for the franchise partner)
+  $allPts320=$pts;$one=(int)($_GET['id']??0);if(!isset($pts[$one]))$one=0;if(!$one&&count($pts)===1)$one=(int)array_key_first($pts); /* v21.0.77: one pizzeria = its own report, no table of one row */ if($one)$pts=[$one=>$pts[$one]]; // v19.32: one pizzeria (for the franchise partner)
   $mList=pp1869_months($pts,$nowT);$mk=(string)($_GET['m']??'');$mk=pp1869_month($mk,$mList,$nowT); // v21.0.9
   $mA=new DateTimeImmutable($mk.'-01',$tz);$mFrom=$mA->format('Y-m-d');$mTo=$mA->modify('first day of next month')->format('Y-m-d');
   $pA=$mA->modify('first day of last month');$pFrom=$pA->format('Y-m-d');$pTo=$mFrom;$partial=$mk===$nowT->format('Y-m');
@@ -1775,7 +1775,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
    <?= pp19980_back('?v=aruanne','Aruanne','kback69') ?>
    <nav class="kmonths69" aria-label="Kuu"><?php if($older): ?><a href="?v=kuu&amp;m=<?= $e($older) ?><?= $one?'&amp;id='.$one:'' ?>">‹ <?= $e($months[(int)substr($older,5,2)]) ?></a><?php endif; ?><b><?= $e($mName) ?></b><?php if($newer): ?><a href="?v=kuu&amp;m=<?= $e($newer) ?><?= $one?'&amp;id='.$one:'' ?>"><?= $e($months[(int)substr($newer,5,2)]) ?> ›</a><?php endif; ?></nav>
    <?php if(count($allPts320)>1): // v19.32 ?><details class="pick320"><summary><?= $one?$e($nameOf($one)):'Kõik pitseeriad' ?></summary><ul><?php if($one): ?><li><a href="?v=kuu&amp;m=<?= $e($mk) ?>">Kõik pitseeriad</a></li><?php endif; ?><?php foreach(array_keys($allPts320) as $id): if($id===$one)continue; ?><li><a href="?v=kuu&amp;m=<?= $e($mk) ?>&amp;id=<?= (int)$id ?>"><?= $e($nameOf($id)) ?></a></li><?php endforeach; ?></ul></details><?php endif; ?>
-   <?php if(!$one): ?><a class="xlbtn81" href="?v=excel&amp;m=<?= $e($mk) ?>" download>Excel<span> raamatupidajale</span></a><?php endif; ?>
+   <?php if(!$one||count($allPts320)===1): ?><a class="xlbtn81" href="?v=excel&amp;m=<?= $e($mk) ?>" download>Excel<span> raamatupidajale</span></a><?php endif; ?>
    <button type="button" class="primary" data-pp1869-print>Prindi või salvesta PDF</button>
   </div>
   <article class="a4" aria-label="Kuu aruanne <?= $e($mName) ?>">
@@ -1798,14 +1798,16 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
     $fee320=$boss?array_filter(pp19320_fees(array_map(static fn($r)=>(int)$r['x']['m'],$mPer),$mFrom,$mTo,true,static fn(int $i,string $a,string $b):int=>(int)pp1861_sum((array)($pts[$i]['days']??[]),$a,$b)['m']),static fn(array $f):bool=>!$f['demo']):[]; // v21.0.56: example contracts are no money: the A4 had no «Näidis» on them
     if($one): $sr320=pp1847_site_rows()['rows']??[];$fd320=array_keys(array_filter((array)$pts[$one]['days'],static fn($v)=>is_array($v)&&(int)($v['n']??0)>0));
      $t320=pp19240_point($one,(array)($sr320[(string)$one]['hours']??[]),$mPer[$one]['x'],$fd320?max($mFrom,(string)min($fd320)):$mFrom,$mTo,$nowT); ?>
-   <h3>Käive tunnis<?= isset($fee320[$one])?' ja frantsiisitasu':'' ?></h3>
+   <?php $h77=$t320['work']>0||$t320['seen']||$t320['nh']!==null||$t320['mh']!==null;if($h77||isset($fee320[$one])): // v21.0.77: no table of dashes ?>
+   <h3><?= $h77?'Käive tunnis'.(isset($fee320[$one])?' ja frantsiisitasu':''):'Frantsiisitasu' ?></h3>
    <table class="a4t"><tbody>
-    <tr><th>Lahti</th><td><?= $t320['work']>0?$e(pp19240_min($t320['work'])):'—' ?></td></tr>
+    <?php if($h77): ?><tr><th>Lahti</th><td><?= $t320['work']>0?$e(pp19240_min($t320['work'])):'—' ?></td></tr>
     <tr><th>Ise kinni</th><td><?= !$t320['seen']?'—':($t320['ise']<1?'0':$e(pp19240_min($t320['ise'])).' ('.$e(number_format((float)$t320['pct'],1,',','')).'%)') ?></td></tr>
     <tr><th>Tellimusi tunnis</th><td><?= $t320['nh']!==null?$e(number_format($t320['nh'],1,',','')):'—' ?></td></tr>
-    <tr><th>Käive tunnis</th><td><?= $t320['mh']!==null?$e(pp1881_eur0((int)round($t320['mh']))):'—' ?></td></tr>
+    <tr><th>Käive tunnis</th><td><?= $t320['mh']!==null?$e(pp1881_eur0((int)round($t320['mh']))):'—' ?></td></tr><?php endif; ?>
     <?php if(isset($fee320[$one])): $f320=$fee320[$one]; ?><tr><th>Frantsiisitasu<?= $f320['pay']!==''?' <small>'.$e($f320['pay']).'</small>':'' ?></th><td><b><?= $f320['cents']!==null?$e(pp1861_eur($f320['cents'])):'—' ?></b></td></tr><?php endif; ?>
    </tbody></table>
+   <?php endif; ?>
    <?php else: ?>
    <?php if($fee320): ?><h3>Frantsiisitasu</h3><?= pp19320_fees_table($fee320,$nameOf,true) ?><?php endif; ?>
    <h3>Pitseeriad</h3>

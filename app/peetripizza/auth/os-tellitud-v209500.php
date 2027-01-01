@@ -82,7 +82,8 @@ function pp209500_html(array $c): string {
             $h.='</ul></div>';}
     }else $h.='<p class="empty">Ühtegi taignatellimust pole veel näha.</p>'.(pp20600_never('dough',$ids)?pp20600_stub('tainas'):'');
     $h.=$remind;
-    if($quiet||$hidden){$names=static fn(array $l):string=>$e(implode(', ',array_map($c['nameOf'],$l)));
+    if(count($ids)===1&&!$R&&($quiet||$hidden)){if($hidden)$h.='<p class="hint95">Köögi tahvel pole kodulehele sisse logitud.</p>';} // v21.0.77: one pizzeria: already said above
+    elseif($quiet||$hidden){$names=static fn(array $l):string=>$e(implode(', ',array_map($c['nameOf'],$l)));
         $h.='<details class="fo78 nv95"><summary><span>Ühtegi tellimust pole näha: '.(count($quiet)+count($hidden)).'</span></summary><p>See ei tähenda, et nad ei tellinud.</p>'
             .($quiet?'<p><b>Kodulehelt pole tellimust tulnud:</b> '.$names($quiet).'</p>':'')
             .($hidden?'<p><b>Köögi tahvel pole kodulehele sisse logitud:</b> '.$names($hidden).'</p>':'').'</details>';}
