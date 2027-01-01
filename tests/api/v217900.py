@@ -54,6 +54,7 @@ h=P('ost');check('grams are there, sizes not yet: no button',ok(h) and 'esimene 
 f=PD+'/analytics-days-47.json';d=json.load(open(f))
 for x in d['days'].values():x['y']={'VÕ|Kodupitsa':5}
 put(f,d);h=P('ost');check('with a list: spare, print, no button',ok(h) and 'varu=20' in h and 'data-pp1869-print' in h and 'Juust' in h)
+h=P('fr&s=koolitus').split('<main')[1];check('21.0.80: Koolitus leads to Eksam once',ok('<main'+h) and len(re.findall(r'href="\?v=eksam"',h))==1,re.findall(r'href="[^"]*eksam[^"]*"',h))
 for f,v in KEEP.items():
     if v is None:
         if os.path.exists(f):os.remove(f)
