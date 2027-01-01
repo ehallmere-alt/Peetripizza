@@ -161,3 +161,19 @@ html body.os93 .a4 .fn89{margin:6px 0 0;font-size:13px;color:#56655c}
  html body.os93 .a4 .fe89.nr215 :is(td,thead th):last-child{display:none}
 }
 @media print{html body.os93 .a4 .fe89.nr215 :is(td,thead th):last-child{display:none}html body.os93 .a4 .fe89 .f89 small{display:inline}}
+
+/* v21.0.91: Hinnad: drinks, sweets and the rest folded by group; Omahind: the sizes of a pizza in one line on a phone */
+html body.os93 .mn88 .gr91{border-top:1px solid #e4ebe6}
+html body.os93 .mn88 .gr91 .it88{border-top:0}
+html body.os93 .mn88 #muu91{margin-top:18px;scroll-margin-top:150px}
+@media(min-width:360px) and (max-width:640px){html body.os93.org67:not(.tx1):not(.tx2) .k95 .oh96:has([data-s]) tbody tr{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+html body.os93.org67:not(.tx1):not(.tx2) .k95 .oh96:has([data-s]) tbody tr>th{grid-column:1/-1}
+html body.os93.org67:not(.tx1):not(.tx2) .k95 .oh96:has([data-s]) tbody td{padding:6px 1px;border-radius:8px;font-size:13px}
+html body.os93.org67:not(.tx1):not(.tx2) .k95 .oh96:has([data-s]) tbody td::before{font-size:12px}
+html body.os93.org67:not(.tx1):not(.tx2) .k95 .oh96:has([data-s]) tbody td[colspan]{grid-column:1/-1}}
+html body.os93 .zero91{margin:14px 0 0;color:#5f6e65;font-size:14px;line-height:1.6}
+html body.os93 .zero91 a{color:#17643f;font-weight:650}
+html body.os93 .rc251-card h2{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.01em}
+@media(max-width:760px){html body.os93 .rc251-card h2{font-size:18px}}
+html body.os93 .kr99 .tk99 tbody th:has(>img){position:relative;padding-left:30px}
+html body.os93 .kr99 .tk99 tbody th>img{position:absolute;left:0;top:12px;margin:0}

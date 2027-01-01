@@ -254,7 +254,7 @@ function pp19880_page(array $c): string {
     // offers: kombos of this pizzeria + the campaign and discount pages of the brand
     $of=pp19880_offers($br,$now);$d=$m['d']??null;
     if(!empty($m['d'])&&function_exists('pp204800_menu_html'))$o.=pp204800_menu_html($m['d']); // v20.48 (175)
-    if($d){$o.='<nav class="to69 ju91" aria-label="Lehe osad"><a class="btn95" href="#kamp91">Kampaaniad</a><a class="btn95" href="#pits91">Pitsad <em>'.count($d['pizzas']).'</em></a>';foreach($d['groups'] as $i=>$G)$o.='<a class="btn95" href="#osa91-'.(int)$i.'">'.$e($G['n']).' <em>'.count($G['items']).'</em></a>';$o.='</nav>';} // v20.91 (3)
+    if($d){$o.='<nav class="to69 ju91" aria-label="Lehe osad"><a class="btn95" href="#kamp91">Kampaaniad</a><a class="btn95" href="#pits91">Pitsad <em>'.count($d['pizzas']).'</em></a>';if($d['groups'])$o.='<a class="btn95" href="#muu91">'.(count($d['groups'])===1?$e($d['groups'][0]['n']):'Joogid ja muu').' <em>'.array_sum(array_map(static fn($G)=>count($G['items']),$d['groups'])).'</em></a>';$o.='</nav>';} // v20.91 (3)
     $o.='<h3 class="t88" id="kamp91">Kampaaniad</h3>';$n=0;
     if($d&&$d['combos']){$o.='<ul class="cb88">';foreach($d['combos'] as $x){$n++;$save=$x['was']!==null&&$x['c']!==null?$x['was']-$x['c']:0;
         $o.='<li><b>'.$e($x['n']).'</b><p>'.implode('<br>',array_map($e,$x['t'])).'</p><div class="pr88"><strong>'.$e($eur($x['c'])).'</strong>'.($save>0?'<s>'.$e($eur($x['was'])).'</s><span>−'.$e($eur($save)).'</span>':'').'</div></li>';}
@@ -272,11 +272,14 @@ function pp19880_page(array $c): string {
         $t=$x['hh']?'Kaks pitsat, üks kummalegi poolele':implode(', ',$x['t']).($x['free']>0?($x['t']?', ':'').$x['free'].' lisandit kliendi valikul':'');
         $o.='<li>'.pp207000_pic((string)$x['n'],[$br]).'<div><b>'.$e($x['n']).'</b>'.($x['l']?'<span class="lb88">'.$e(implode(' · ',$x['l'])).'</span>':'').'<p>'.$e($t).'</p></div>'.($hk45?pp214500_cells($x['c'],$co45[$i45]):'<span class="c88"><small>alates</small> '.$e($eur($x['c'])).'</span>').'</li>';}
     $o.='</ul>';
+    if($d['groups'])$o.='<div id="muu91">';
     foreach($d['groups'] as $i=>$G){
-        $o.='<h3 class="t88" id="osa91-'.(int)$i.'">'.$e($G['n']).' <small>'.count($G['items']).'</small></h3><ul class="it88">';
+        $c91=array_filter(array_column($G['items'],'c'),'is_int'); // v21.0.91: a menu has up to 200 drinks and sweets, the pizzas stay open
+        $o.='<details class="fo78 gr91" id="osa91-'.(int)$i.'"><summary>'.$e($G['n']).' <small>'.count($G['items']).($c91?' · '.$e(min($c91)===max($c91)?$eur(min($c91)):number_format(min($c91)/100,2,',','').'–'.$eur(max($c91))):'').'</small></summary><ul class="it88">';
         foreach($G['items'] as $x)$o.='<li>'.pp209100_photo((string)$x['n'],$br).'<div><b>'.$e($x['n']).'</b>'.($x['off']>0?'<span class="lb88">−'.$x['off'].'%</span>':'').($x['t']!==''?'<p>'.$e($x['t']).'</p>':'').'</div><span class="c88">'.$e($eur($x['c'])).'</span></li>';
-        $o.='</ul>';
+        $o.='</ul></details>';
     }
+    if($d['groups'])$o.='</div>';
     $f=[];foreach($d['delivery'] as $x)$f[]='kohaletoomine '.($x['from']>0?'alates '.$eur($x['from']).' tellimusest ':'').($x['c']>0?$eur($x['c']):'tasuta');
     if($d['fee'])$f[]='teenustasu '.$eur($d['fee']);
     if($f)$o.='<p class="fe88">'.$e(mb_strtoupper(mb_substr($f[0],0,1,'UTF-8'),'UTF-8').mb_substr(implode(' · ',$f),1,null,'UTF-8')).'</p>';

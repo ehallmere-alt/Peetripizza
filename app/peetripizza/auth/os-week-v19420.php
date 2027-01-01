@@ -117,7 +117,7 @@ function pp212900_lastweek(array $days,DateTimeImmutable $mon): ?array {
 /** (4)(5) «Pitsad pitseeriate kaupa» for the Aruanne period. $perPt[id] = [period sum, previous period sum]. */
 function pp19420_points_pz_html(array $perPt,callable $nameOf,callable $brandChip,string $plabel,bool $compare): string {
     $e='pp19420_e';$C=[];
-    foreach($perPt as $id=>[$x,$y]){$pz=pp1922_pizzas((array)$x['z'],10);if(!$pz)continue;$C[$id]=['pz'=>$pz,'sum'=>array_sum($pz),'prev'=>$compare&&(int)($y['n']??0)>0?(array)$y['z']:null];}
+    foreach($perPt as $id=>[$x,$y]){$all=pp1922_pizzas((array)$x['z'],1000);if(!$all)continue;$pz=array_slice($all,0,10,true);$C[$id]=['pz'=>$pz,'sum'=>array_sum($all),'prev'=>$compare&&(int)($y['n']??0)>0?(array)$y['z']:null];}
     if(count($perPt)<2||!$C)return ''; // one pizzeria: «Populaarsemad pitsad» already is its list
     uasort($C,static fn($a,$b)=>$b['sum']<=>$a['sum']);
     $o='<section class="panel wide ppz41" id="pitsad41"><header><h2>'.pp1895_ico('pizza').'Pitsad pitseeriate kaupa</h2><p>'.$e($plabel).($compare?'. ▲▼ tükkides võrreldes eelmise perioodiga.':'.').'</p></header><div class="ppz41g">';

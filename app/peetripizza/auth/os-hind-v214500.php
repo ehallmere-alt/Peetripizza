@@ -11,7 +11,8 @@ declare(strict_types=1);
 function pp214500_recipe(string $name,string $brand): ?array {
     static $m=null;
     if($m===null){$m=[];foreach(pp19251_all() as $id=>$r)$m[(string)($r['brand']??'')][pp19962_key((string)$r['name'])]??=['id'=>(string)$id]+$r;}
-    $k=pp19962_key($name);return $m[$brand][$k]??$m['koik'][$k]??null;
+    $get=static fn(string $k)=>$m[$brand][$k]??$m['koik'][$k]??null;
+    return $get(pp19962_key($name))??(($b=preg_replace('/^uus\s*!\s*/iu','',$name))!==$name?$get(pp19962_key((string)$b)):null); // v21.0.91: «UUS! Frutti di Mare» is the same recipe
 }
 /** Rows of the menu copy → [index => ['c'=>cost, 'l'=>left without VAT] | null when a number is missing | false for a pizza the customer puts together]. */
 function pp214500_costs(array $pizzas,string $brand): array {
