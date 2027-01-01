@@ -141,7 +141,7 @@ function pp204800_print(string $view,string $title,string $sub): string {
     $e='pp204800_e';$quiet=in_array($view,PP204800_QUIET,true);
     if(!$quiet&&(!in_array($view,PP204800_PRINT,true)||$view==='kampaaniad'&&!in_array($_GET['osa']??'',['tulemused','omahind'],true)))return '';
     if($quiet)return '<header class="ph48 qt48" aria-hidden="true"><b>'.$e($title).'</b><span>'.$e($sub).'</span></header>';
-    return '<p class="pr48"><button type="button" data-pr48>Prindi A4</button></p><header class="ph48" aria-hidden="true"><b>'.$e($title).'</b><span>'.$e($sub).'</span></header>';
+    return ($view==='tainas'&&!empty($GLOBALS['ids'])?'':'<p class="pr48"><button type="button" data-pr48>Prindi A4</button></p>').'<header class="ph48" aria-hidden="true"><b>'.$e($title).'</b><span>'.$e($sub).'</span></header>';
 }
 
 /* ---------- 175 Menüü kontroll ---------- */

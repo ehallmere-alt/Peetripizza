@@ -108,7 +108,7 @@ function pp201100_year(array $c): string {
     foreach($days as $d=>$x){$k=(int)substr((string)$d,5,2);$M[$k]??=['n'=>0,'m'=>0];$M[$k]['n']+=(int)$x['n'];$M[$k]['m']+=(int)$x['m'];}
     $best=null;foreach($days as $d=>$x)if($best===null||(int)$x['n']>(int)$days[$best]['n'])$best=(string)$d;
     arsort($H);$hr=(int)array_key_first($H);$Z=pp1922_pizzas((array)$S['z'],10);$star=pp1861_stars($Rall,$from,$to);
-    $kpi=static fn(string $k,string $v,string $s=''):string=>'<div><span>'.$k.'</span><b>'.$v.'</b>'.($s!==''?'<small>'.$s.'</small>':'').'</div>';
+    $kpi=static fn(string $k,string $v,string $s=''):string=>$v==='—'?'':'<div><span>'.$k.'</span><b>'.$v.'</b>'.($s!==''?'<small>'.$s.'</small>':'').'</div>';
     $o.='<article class="a4 yr11" aria-label="Aasta kokkuvõte '.$y.'"><header class="a4h"><div><h2>Robinsoni Restoranid</h2><p>Aasta kokkuvõte · <b>'.$y.'</b></p></div><p class="a4when">Andmed '.$dt($first).'–'.$dt($last).'</p></header><section class="a4kpis">'
         .($money?$kpi('Käive',$e(pp1881_eur0($S['m']))):$kpi('Pitseeriaid',(string)count($P)))
         .$kpi('Tellimusi',$n($S['n']),'keskm. '.$n($S['n']/max(1,count($days))).' päevas').$kpi('Pitsasid',$n($S['p']))
@@ -119,7 +119,7 @@ function pp201100_year(array $c): string {
         .$kpi('Kulleriga',($sv=array_sum($S['s']))>0?(int)round($S['s']['d']*100/$sv).'%':'—',$sv>0?$n($S['s']['d']).' tellimust':'').'</section>';
     $mx=max(1,...array_map(static fn($v)=>$v[$money?'m':'n'],array_values($M)));
     $o.='<h3>Kuude kaupa</h3><table class="a4t mo11"><tbody>';foreach($M as $k=>$v)$o.='<tr><th>'.$e(ucfirst($c['months'][$k])).'</th><td class="bar11">'.pp1861_hbar($v[$money?'m':'n']*100/$mx).'</td>'.($money?'<td>'.$e(pp1881_eur0($v['m'])).'</td>':'').'<td>'.$n($v['n']).' tell.</td></tr>';
-    $o.='</tbody></table><div class="a4cols"><section><h3>Pitseeriad</h3><table class="a4t"><thead><tr><th>Pitseeria</th>'.($money?'<th>Käive</th>':'').'<th>Tell.</th><th>Hinne</th></tr></thead><tbody>';
+    $o.='</tbody></table><div class="a4cols"><section><h3>Pitseeriad</h3><table class="a4t'.(array_filter($st)?'':' nr215').'"><thead><tr><th>Pitseeria</th>'.($money?'<th>Käive</th>':'').'<th>Tell.</th><th>Hinne</th></tr></thead><tbody>';
     uasort($P,static fn($a,$b)=>$b[$money?'m':'n']<=>$a[$money?'m':'n']);
     foreach($P as $id=>$x)$o.='<tr><th>'.$e(($c['nameOf'])($id)).(pp1848_brand((int)$id)==='pappa'&&stripos((string)($c['nameOf'])($id),'pappa')===false?' <small>Pappa</small>':'').'</th>'.($money?'<td>'.$e(pp1881_eur0($x['m'])).'</td>':'').'<td>'.$n($x['n']).'</td><td>'.($st[$id]?number_format((float)$st[$id]['avg'],1,',',''):'—').'</td></tr>';
     $o.='</tbody></table></section><section><h3>Enim telliti</h3><table class="a4t pi87"><tbody>';foreach($Z as $k=>$v)$o.='<tr><th>'.pp207000_pic((string)$k).$e($k).'</th><td>'.$n($v).'</td></tr>';

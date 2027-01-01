@@ -51,9 +51,8 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done .product-qty::before{content:"✓";font-size:24px;font-weight:900}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems[data-pp1956]::before{content:attr(data-pp1956);display:block;justify-self:end;align-self:end;margin:0 0 6px auto;width:max-content;padding:4px 10px;border-radius:8px;background:#e7f5ea;color:#14632f;font:900 14px/1.2 inherit;letter-spacing:.02em}
 
-/* 5 — Tooted: every tile says what it is, not only by colour */
+/* 5 — Tooted. v21.0.61 (owner 01.01): only what is out is marked, «MÜÜB» on every tile said nothing */
 html body #productsPage #productList .pp140-card .pp140-card-details h4{font-size:16px!important}
-html body #productsPage #productList .pp140-card.is-available .pp140-card-details::after{content:"✓ MÜÜB";display:block;align-self:flex-start;width:max-content;margin-top:6px;padding:3px 9px;border-radius:999px;background:#e7f5ea;color:#14632f;font-size:12px;font-weight:900;line-height:1.2;letter-spacing:.04em}
 /* (an Otsas tile already has its red OTSAS chip and red frame) */
 
 /* 6 — readable from a metre: the smallest labels up to 12 px, SUUR and GLUTEENI-VABA in two lines at 10.5 px (they live inside a 60 px chip; JUUSTUÄÄR stays 10 px, wider does not fit) */

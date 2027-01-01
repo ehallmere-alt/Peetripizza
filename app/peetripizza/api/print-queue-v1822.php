@@ -136,6 +136,7 @@ if($action==='enqueue'){
  $clean=['id'=>$oid,'number'=>pp1822_str($d['number']??'',24),'items'=>$items,
   'customerName'=>pp1822_str($d['customerName']??($d['customer']??''),80),
   'customerPhone'=>pp1822_str($d['customerPhone']??'',30,'/^[0-9+ ()-]*$/'),
+  'customerAddress'=>pp1822_str($d['customerAddress']??'',140),'addressNote'=>pp1822_str($d['addressNote']??'',200), // v21.0.61: courier ticket; gone with the details after printing
   'dineIn'=>!empty($d['dineIn']),'serving'=>pp1822_str($d['serving']??'',20,'/^[A-Za-z_-]*$/'),
   'payment'=>pp1822_str($d['payment']??'',40),'note'=>pp1822_str($d['note']??'',1000,'/^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$/u'),
   'created'=>max(0,(int)($d['created']??0)),'deadline'=>max(0,(int)($d['deadline']??0)),

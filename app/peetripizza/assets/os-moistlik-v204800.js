@@ -20,5 +20,5 @@
   }
   function off(){document.body.classList.remove('pr48on');m.style.zoom='';m.style.removeProperty('width');}
   window.addEventListener('beforeprint',on);window.addEventListener('afterprint',off);
-  b.addEventListener('click',function(){on();try{window.print();}catch(_){}setTimeout(off,1500);});
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('[data-pr48]'))return;on();try{window.print();}catch(_){}setTimeout(off,1500);});
 })();

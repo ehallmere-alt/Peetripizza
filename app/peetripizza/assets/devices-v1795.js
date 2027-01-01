@@ -48,6 +48,10 @@ async function refresh() {
 
     const root = $('devices');
     root.replaceChildren();
+    // v21.0.61: two tablets of the same kind get a number, the one seen first here is 1 and stays 1
+    const twin = {}, no = new Map();
+    for (const {d} of rows) (twin[nameOf(d)] = twin[nameOf(d)] || []).push(d);
+    for (const same of Object.values(twin)) if (same.length > 1) same.sort((a,b) => (Number(a.first) - Number(b.first)) || String(a.device).localeCompare(String(b.device))).forEach((d,i) => no.set(d, i + 1));
     if (!rows.length) {
       const box = document.createElement('div');
       box.className = 'ty50'; box.innerHTML = ICON;
@@ -58,7 +62,7 @@ async function refresh() {
     }
     for (const {d, on, stale} of rows) {
       const card = document.createElement('article'); card.className = 'device';
-      const title = document.createElement('h3'); title.textContent = nameOf(d);
+      const title = document.createElement('h3'); title.textContent = nameOf(d) + (no.has(d) ? ' · ' + no.get(d) : '');
       const badge = document.createElement('span');
       badge.className = 'tag' + (stale ? ' bad' : on ? '' : ' off');
       badge.textContent = stale ? 'Tellimused ei uuene' : on ? 'Ühenduses' : 'Pole ühenduses';

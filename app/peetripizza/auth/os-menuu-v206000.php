@@ -70,7 +70,7 @@ function pp206000_tiles(array $tiles,callable $li): string {
 }
 /** «Kõik lehed»: every page by its tab, for the one who can not find something. */
 function pp206000_all(bool $mgr,DateTimeImmutable $now,string $csrf): string {
-    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$off=[...pp206400_hidden(),...pp211500_empty()];$o='<div class="koik60">'.pp206400_top($mgr,$now,$csrf); // v20.73 (262)
+    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES);$off=[...pp206400_hidden(),...pp211500_empty()];$o='<div class="koik60">'.pp206400_top($mgr,$now,$csrf).pp206400_often($mgr,$off); // v20.73 (262)
     foreach(pp206000_map() as $g=>[$n,$S]){$C=[];
         foreach($S as $k=>[$sn,,$P])foreach($P as $p)if((!$mgr||empty($p[2]))&&!in_array($p[0],$off,true))$C[$k==='frantsiis'?'Frantsiis':$n][]=[...array_pad($p,3,0),(string)$k];
         foreach($C as $t=>$P){$o.='<section class="panel k60"><h2>'.$t.'</h2><ul>';

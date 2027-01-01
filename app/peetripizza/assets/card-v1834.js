@@ -18,14 +18,19 @@
   if(s.textContent!==text){s.textContent=text;s.title='Tellimus '+r;}
   card.classList.add('pp1834-has-num');
  }
+ // 18.46.1: no country at the end; v21.0.61: no postcode and county either (the full text stays in the title and on the ticket of the courier)
+ const place=s=>s.replace(/,\s*(Эстония|Estonia|Eesti(\s+Vabariik)?|Estland)\s*$/i,'').replace(/,\s*\d{5}(\s+[^,]*maakond)?\s*$/i,'');
  // v18.35 owner: "не вижу адреса доставки" → delivery address (LIVE courier orders) on its own line under the chips.
  function address(card,anchor){
-  const o=raw(cid(card));const a=o&&typeof o.customerAddress==='string'?o.customerAddress.trim().replace(/,\s*(Эстония|Estonia|Eesti|Estland)\s*$/i,''):''; // 18.46.1: no country at the end
+  const o=raw(cid(card));const full=o&&typeof o.customerAddress==='string'?o.customerAddress.trim():'',a=place(full);
+  const note=o&&typeof o.addressNote==='string'?o.addressNote.trim():'',door=note&&!full.includes(note)?note:''; // v21.0.61: flat, staircase, door code
   let el=card.querySelector('.pp1835-addr');
-  if(!a||!anchor){if(el)el.remove();return;}
+  if(!(a||door)||!anchor){if(el)el.remove();return;}
   if(!el){el=document.createElement('div');el.className='pp1835-addr';}
   if(el.previousElementSibling!==anchor)anchor.after(el);
-  if(el.textContent!==a){el.textContent=a;el.title=a;}
+  const key=a+'\n'+door;
+  if(el.dataset.pp2161!==key){el.dataset.pp2161=key;el.textContent=a;el.title=[full,door].filter(Boolean).join(' · ');
+   if(door){const b=document.createElement('b');b.className='pp2161-door';b.textContent=door;el.append(b);}}
  }
  // v18.35 owner: "мак стул поставь под сумму" → MAKSTUD / MAKSA KOHAL under the sum.
  function sum(card){
@@ -137,7 +142,7 @@
     const nm=row?row.querySelector('.pp92-customer'):card.querySelector('.pp117-ticket-identity>.pp92-customer');
     card.classList.toggle('pp1837-norow',!row);
     putNum(card,nm,card.querySelector('.pp117-identity-line .order-number'));
-    address(card,card.querySelector('.pp117-identity-line'));
+    address(card,card.querySelector(':scope>.cardtop')||card.querySelector('.pp117-identity-line')); // v21.0.61: under the head, as wide as the card
     sum(card);
    }catch(_){}
   }

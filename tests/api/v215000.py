@@ -21,7 +21,7 @@ def kitchen(pid):
     j={};req(j,'',{'csrf':re.search(r'name="csrf" value="([^"]+)"',req(j,'')[1]).group(1),'pizzeria_id':str(pid),'password':'right-pass'});return j
 json.dump({'brands':{'65':'pappa'}},open(PD+'/owner-locations-v1847.json','w'));K=kitchen(47);P=kitchen(65);main=lambda h:h.split('<main')[1]
 for f in ('settings-pro-v1795','devices-v1795','site-sync-v1833','analytics-pro-v1795','health-v1795'):
-    c,h=req(K,f+'.php');check(f+': opens, new layer last, no shouting',c==200 and not bad(h) and h.rfind('korvallehed-v215000.css')>h.rfind('back-v19990.css') and 'VÄLJAS' not in h and '↻' not in h,h[-400:])
+    c,h=req(K,f+'.php'+('?vana=1' if f=='analytics-pro-v1795' else ''));check(f+': opens, new layer last, no shouting',c==200 and not bad(h) and h.rfind('korvallehed-v215000.css')>h.rfind('back-v19990.css') and 'VÄLJAS' not in h and '↻' not in h,h[-400:])
 c,h=req(K,'site-sync-v1833.php');check('Koduleht: three switches, state apart from the name, an error line at each',all('id="%s-%s"'%(k,x) in h for k in('pp1852','pp1853','pp1857') for x in('state','err','toggle')) and 'peetripizza.ee' in main(h) and 'pp19480-logo' in h)
 c,h=req(P,'site-sync-v1833.php');check('Pappa sees its own site and no Peetri panel','pappapizza.ee' in main(h) and 'eetri' not in main(h),main(h)[:900])
 now=time.time();row=lambda ago,r:json.dumps({'at':datetime.datetime.fromtimestamp(now-ago,datetime.timezone.utc).isoformat(),'action':'ready','number':'1','result':r})

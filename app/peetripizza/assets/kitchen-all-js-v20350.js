@@ -2530,7 +2530,7 @@ try{
   if(/^live-/.test(id)&&P&&typeof P.fromRaw==='function'){const r=P.fromRaw(id);if(r&&Array.isArray(r.items)&&r.items.length)return r;}
   const o=orders().find(x=>String(x.id)===String(id));if(!o)return null;
   let note='';try{note=typeof kitchenNote==='function'?kitchenNote(o):(o.note||'')}catch(_){note=o.note||''}
-  return {id:String(o.id),number:String(o.number),customer:String(o.customerName||''),customerName:String(o.customerName||''),customerPhone:String(o.customerPhone||''),dineIn:!!o.dineIn,status:String(o.status),serving:String(o.serving||''),payment:o.payment||'',deadline:Number(o.deadline)||((Number(o.accepted||o.created)>0&&Number(o.minutes)>0)?Number(o.accepted||o.created)+Number(o.minutes)*60000:0),note:String(note||''),created:Number(o.created)||0,items:(Array.isArray(o.items)?o.items:[]).map(v=>Array.isArray(v)?[String(v[0]),Number(v[1])||0]:[String(v?.name||''),Number(v?.quantity)||1])};
+  return {id:String(o.id),number:String(o.number),customer:String(o.customerName||''),customerName:String(o.customerName||''),customerPhone:String(o.customerPhone||''),customerAddress:String(o.customerAddress||''),addressNote:String(o.addressNote||''),dineIn:!!o.dineIn,status:String(o.status),serving:String(o.serving||''),payment:o.payment||'',deadline:Number(o.deadline)||((Number(o.accepted||o.created)>0&&Number(o.minutes)>0)?Number(o.accepted||o.created)+Number(o.minutes)*60000:0),note:String(note||''),created:Number(o.created)||0,items:(Array.isArray(o.items)?o.items:[]).map(v=>Array.isArray(v)?[String(v[0]),Number(v[1])||0]:[String(v?.name||''),Number(v?.quantity)||1])};
  }
  function add(){
   // 18.28 (owner): the button sits at the bottom of the card, left of the main button. Header line as fallback.
@@ -3036,14 +3036,19 @@ try{
   if(s.textContent!==text){s.textContent=text;s.title='Tellimus '+r;}
   card.classList.add('pp1834-has-num');
  }
+ // 18.46.1: no country at the end; v21.0.61: no postcode and county either (the full text stays in the title and on the ticket of the courier)
+ const place=s=>s.replace(/,\s*(Эстония|Estonia|Eesti(\s+Vabariik)?|Estland)\s*$/i,'').replace(/,\s*\d{5}(\s+[^,]*maakond)?\s*$/i,'');
  // v18.35 owner: "не вижу адреса доставки" → delivery address (LIVE courier orders) on its own line under the chips.
  function address(card,anchor){
-  const o=raw(cid(card));const a=o&&typeof o.customerAddress==='string'?o.customerAddress.trim().replace(/,\s*(Эстония|Estonia|Eesti|Estland)\s*$/i,''):''; // 18.46.1: no country at the end
+  const o=raw(cid(card));const full=o&&typeof o.customerAddress==='string'?o.customerAddress.trim():'',a=place(full);
+  const note=o&&typeof o.addressNote==='string'?o.addressNote.trim():'',door=note&&!full.includes(note)?note:''; // v21.0.61: flat, staircase, door code
   let el=card.querySelector('.pp1835-addr');
-  if(!a||!anchor){if(el)el.remove();return;}
+  if(!(a||door)||!anchor){if(el)el.remove();return;}
   if(!el){el=document.createElement('div');el.className='pp1835-addr';}
   if(el.previousElementSibling!==anchor)anchor.after(el);
-  if(el.textContent!==a){el.textContent=a;el.title=a;}
+  const key=a+'\n'+door;
+  if(el.dataset.pp2161!==key){el.dataset.pp2161=key;el.textContent=a;el.title=[full,door].filter(Boolean).join(' · ');
+   if(door){const b=document.createElement('b');b.className='pp2161-door';b.textContent=door;el.append(b);}}
  }
  // v18.35 owner: "мак стул поставь под сумму" → MAKSTUD / MAKSA KOHAL under the sum.
  function sum(card){
@@ -3155,7 +3160,7 @@ try{
     const nm=row?row.querySelector('.pp92-customer'):card.querySelector('.pp117-ticket-identity>.pp92-customer');
     card.classList.toggle('pp1837-norow',!row);
     putNum(card,nm,card.querySelector('.pp117-identity-line .order-number'));
-    address(card,card.querySelector('.pp117-identity-line'));
+    address(card,card.querySelector(':scope>.cardtop')||card.querySelector('.pp117-identity-line')); // v21.0.61: under the head, as wide as the card
     sum(card);
    }catch(_){}
   }

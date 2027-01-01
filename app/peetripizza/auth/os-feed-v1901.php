@@ -170,7 +170,7 @@ function pp1901_store(int $id,string $body): void {
     foreach($list as $o){if(!is_array($o))continue;
         $c=pp150_clean_order($o);
         // phone and address are never needed here (the name only gives the first name of a review, as on the tablet)
-        unset($c['customerPhone'],$c['customerAddress']);
+        unset($c['customerPhone'],$c['customerAddress'],$c['addressNote']);
         $all[]=$c;
         if($c['status']==='cancelled')continue;
         $k=(string)($c['id']??'');if(!preg_match('/^live-[a-f0-9]{24}$/D',$k)||isset($seen[$k]))continue;

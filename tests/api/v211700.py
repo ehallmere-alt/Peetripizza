@@ -34,8 +34,7 @@ P,K,M=login('juhataja-pia-11'),login('juhataja-kai-11'),login('juhataja-mai-11')
 pg=lambda j,v:req(j,'os/?v='+v)[1]
 for v in('frantsiis','kuu','trykised','brand','aruanne','tooted','punktid'):
     h=pg(P,v);check('Pappa: %s opens clean'%v,not bad(h) and bal(h) and 'v-'+v in h,h[:200])
-logo=lambda j:re.search(r'class="fr280-logo" src="../assets/([\w-]+)',pg(j,'frantsiis'))[1]
-check('Frantsiis logo by brand',(logo(P),logo(K),logo(M),logo(o))==('pappa-logo-v1848','peetri-pizza-logo','peetri-pizza-logo','peetri-pizza-logo'),(logo(P),logo(K),logo(M)))
+check('Frantsiis without the strip and its logo (21.0.61)',all('fr280-hero' not in pg(j,'frantsiis') and 'class="fr280"' in pg(j,'frantsiis') for j in (P,K,M,o)))
 foot=lambda j:re.search(r'<footer class="a4f">(.*?)</footer>',pg(j,'kuu'))[1]
 check('Kuu aruanne names the site of the orders','summa pappapizza.ee lehelt' in foot(P) and 'summa peetripizza.ee lehelt' in foot(K) and 'peetripizza.ee ja pappapizza.ee' in foot(M),(foot(P),foot(K),foot(M)))
 x=pg(P,'excel');y=pg(M,'excel');check('Excel too','andmed pappapizza.ee lehelt' in x and 'peetripizza.ee ja pappapizza.ee' in y,x[-300:])
