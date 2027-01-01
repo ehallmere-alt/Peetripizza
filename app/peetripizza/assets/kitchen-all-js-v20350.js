@@ -3333,8 +3333,8 @@ try{
  }
  function fit(){
   if(!frame||!page.classList.contains('active'))return;
-  const top=frame.getBoundingClientRect().top+window.scrollY;
-  frame.style.height=Math.max(520,Math.round(window.innerHeight-Math.min(top,window.innerHeight*0.45)-12))+'px';
+  const r=frame.getBoundingClientRect(),top=r.top+window.scrollY,k=frame.offsetHeight?r.height/frame.offsetHeight||1:1; // v21.0.60: k = CSS zoom of a computer, the frame ended early at 80 %
+  frame.style.height=Math.max(520,Math.round((window.innerHeight-Math.min(top,window.innerHeight*0.45)-12)/k))+'px';
  }
  function build(){
   if(page)return true;

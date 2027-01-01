@@ -8,6 +8,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+require_once __DIR__.'/auth/hop-v216000.php';if(!defined('PP1989_PAPPA_PAGE'))pp216000_go('PEETRI_STAFF','PEETRI_REMEMBER'); // v21.0.60: opened from a chat: the cookies come with our own step
 pp_start();
 // v19.89 (owner 23.12 «отдельная красная страница входа для Pappa»): /peetripizza/pappa/ opens this same form in red, with
 // only the Pappa Pizza points; their password is checked by pappapizza.ee (pp_upstream_login). A logged-in or remembered tablet goes to the kitchen.

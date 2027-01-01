@@ -101,6 +101,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+require_once __DIR__.'/auth/hop-v216000.php';if(($_GET['gmail']??'')!=='cb')pp216000_go('PEETRI_OS','PEETRI_OWNER'); // v21.0.60: opened from a chat: the cookies come with our own step
 pp_start();
 // v19.53: Google sends the owner back here after «Ühenda Gmail». The OS cookie is SameSite=Strict and does not come along,
 // so the one-time state (kept on the server) proves the request; then a same-site step back into the OS with the cookie.

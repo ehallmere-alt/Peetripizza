@@ -32,7 +32,7 @@ req(o,'',{'csrf':t,'pizzeria_id':'65','password':'right-pass'})
 c,b,hd=req(o,API);j=json.loads(b);by={x['n']:x for x in j['list']}
 check('Kose (Peetri): own and common recipes, not Pappa',c==200 and j['ok'] and set(by)=={'Margherita','Ühine'},by)
 m=by.get('Margherita',{});check('grams per size, oven, steps, own photo',j['sizes'][:2]==['VÕ','SÕ'] and m.get('r')==[['Juust',['100','200','','','','']]] and m['b']=='300 °C' and m['s']==['Kaste','Juust'] and m['p'].startswith(API+'?pilt=aaaaaaa1') and m['f']==1,m)
-check('allergens: only the confirmed ones',[a[0] for a in m['a']]==['Gluteen','Piim'] and by['Ühine']['a'] is None,by)
+check('allergens: only the confirmed ones',[a[0] for a in m['a']]==['Gluteen','Piim (laktoos)'] and by['Ühine']['a'] is None,by)
 check('without grams: marked',by['Ühine']['f']==0)
 check('not cached',hd.get('Cache-Control')=='no-store, private')
 c,b,hd=req(o,API+'?pilt=aaaaaaa1');check('photo of an own recipe',c==200 and b[:2]==b'\xff\xd8' and hd.get('Content-Type')=='image/jpeg',c)

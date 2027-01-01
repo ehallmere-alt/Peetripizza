@@ -13,6 +13,9 @@
  var coarse=false;try{coarse=matchMedia('(pointer: coarse)').matches&&(navigator.maxTouchPoints||0)>0;}catch(_){}
  // Android Chrome in „Desktop site“ mode hides „Android“ in the user agent, so a coarse pointer counts too
  var touch=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&(navigator.maxTouchPoints||0)>1)||coarse;
+ // v21.0.60: iPhone and iPad always take the viewport meta, only late on a slow load. CSS zoom on top of it shrank the page twice
+ // (Taigna tellimine: white strip, cut bottom, owner 01.01.2027)
+ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&(navigator.maxTouchPoints||0)>1);
  var fallback=false,lastMeta='',timer=0;
  function clamp(v){v=Math.round(Number(v)/STEP)*STEP;return Math.min(MAX,Math.max(MIN,v));}
  function num(k){try{var v=Number(localStorage.getItem(k));return v>0?clamp(v):0;}catch(_){return 0;}}
@@ -52,7 +55,8 @@
    if(content!==lastMeta){meta().setAttribute('content',content);lastMeta=content;}
    cssZoom(100);
    clearTimeout(timer);
-   if(z!==100)timer=setTimeout(function(){
+   if(z!==100&&!ios)timer=setTimeout(function check(){
+    if(document.readyState!=='complete'){timer=setTimeout(check,500);return;} // v21.0.60: before the first layout innerWidth is still the old one
     // the browser did not take the viewport meta (e.g. a Windows touch screen): use CSS zoom instead
     if(Math.abs(innerWidth-w)>40){
      fallback=true;meta().setAttribute('content','width=device-width,initial-scale=1,viewport-fit=cover');lastMeta='';cssZoom(z);

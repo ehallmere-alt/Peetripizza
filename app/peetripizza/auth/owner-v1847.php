@@ -91,7 +91,8 @@ function pp18490_owner_token_id(): ?string {
 }
 function pp18490_owner_device_add(): void {
     $raw=rtrim(strtr(base64_encode(random_bytes(32)),'+/','-_'),'=');
-    $d=pp18490_owner_devices();$d[hash('sha256','pp18490-dev:'.$raw)]=['used'=>time(),'fp'=>pp18490_owner_fp()];
+    $d=pp18490_owner_devices();$old=pp18490_owner_token_id();if($old!==null)unset($d[$old]); // v21.0.60: the same phone again is not an eleventh phone
+    $d[hash('sha256','pp18490-dev:'.$raw)]=['used'=>time(),'fp'=>pp18490_owner_fp()];
     if(count($d)>10){uasort($d,static fn($a,$b)=>$b['used']<=>$a['used']);$d=array_slice($d,0,10,true);}
     if(pp18490_owner_devices_save($d))pp18490_owner_cookie($raw,time()+PP18490_OWNER_TTL);
 }

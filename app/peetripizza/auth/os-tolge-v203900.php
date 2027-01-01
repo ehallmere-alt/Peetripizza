@@ -34,7 +34,7 @@ const PP203900_WORD=[
  'veisehakkliha'=>['говяжий фарш','minced beef'],'virsik'=>['персик','peach'],'värske petersell'=>['петрушка','fresh parsley'],'värske salat'=>['салат','fresh salad'],'šampinjonid'=>['шампиньоны','mushrooms'],
 ];
 const PP203900_GROUP=['Joogid'=>['Напитки','Drinks'],'Magus'=>['Сладкое','Sweets'],'Suupisted'=>['Закуски','Snacks'],'Pastad'=>['Паста','Pasta'],'Laste'=>['Детям','For kids'],'Salatid'=>['Салаты','Salads'],'Kebab'=>['Кебаб','Kebab'],'Kebabitasku'=>['Кебаб в кармашке','Kebab pocket'],'Focaccia'=>['Фокачча','Focaccia'],'Burger Express'=>['Бургеры','Burgers']];
-const PP203900_AL=['gluteen'=>['глютен','gluten'],'piim'=>['молоко','milk'],'muna'=>['яйцо','egg'],'kala'=>['рыба','fish'],'koorik'=>['ракообразные','crustaceans'],'mollusk'=>['моллюски','molluscs'],'pahkel'=>['орехи','nuts'],'maapahkel'=>['арахис','peanuts'],'soja'=>['соя','soya'],
+const PP203900_AL=['gluteen'=>['глютен','gluten'],'piim'=>['молоко (лактоза)','milk (lactose)'],'muna'=>['яйцо','egg'],'kala'=>['рыба','fish'],'koorik'=>['ракообразные','crustaceans'],'mollusk'=>['моллюски','molluscs'],'pahkel'=>['орехи','nuts'],'maapahkel'=>['арахис','peanuts'],'soja'=>['соя','soya'],
  'seller'=>['сельдерей','celery'],'sinep'=>['горчица','mustard'],'seesam'=>['кунжут','sesame'],'sulfit'=>['сульфиты','sulphites'],'lupiin'=>['люпин','lupin']];
 const PP203900_DAY=['et'=>['','E','T','K','N','R','L','P'],'ru'=>['','Пн','Вт','Ср','Чт','Пт','Сб','Вс'],'en'=>['','Mon','Tue','Wed','Thu','Fri','Sat','Sun']];
 const PP203900_HOLIDAY=['uusaasta'=>['Новый год','New Year'],'iseseisvuspäev'=>['День независимости','Independence Day'],'suur reede'=>['Страстная пятница','Good Friday'],'ülestõusmispühade 1. püha'=>['Пасха','Easter Sunday'],'kevadpüha'=>['1 мая','May Day'],

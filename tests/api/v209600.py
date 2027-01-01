@@ -61,7 +61,7 @@ check('v20.99.8: partly sent is not a failure',' class="msg86 ok"' in h)
 c,h,_=req(o,'os/?v=koduleht&ok86[]=x');check('a strange address does no harm',c==200 and not bad(h) and 'msg86' not in h)
 
 # owner 27.12 «Окошко 3 kaebust … уберем»
-c,_,_=req(o,'os/',{'csrf':T,'action':'kb-demo-add'});c,h,_=req(o,'os/?v=punktid');check('Täna: no box about complaints, the bell still counts them',c==200 and not bad(h) and 'kb47tana' not in h and 'vastust' not in h.split('<main')[1] and '3 ootab vastust' in h.split('<main')[0],re.findall('.{60}vastust',h))
+c,_,_=req(o,'os/',{'csrf':T,'action':'kb-demo-add'});c,h,_=req(o,'os/?v=punktid');check('Täna: no box about complaints, examples are not counted in the bell',c==200 and not bad(h) and 'kb47tana' not in h and 'vastust' not in h.split('<main')[1] and 'ootab vastust' not in h.split('<main')[0],re.findall('.{60}vastust',h))
 
 # 4. a Juhataja: rows only
 req(o,'os/',{'csrf':T,'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['47']})

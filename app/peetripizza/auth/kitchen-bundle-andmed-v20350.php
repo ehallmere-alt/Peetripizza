@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.57">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=54bc04f031d8',[
+ ['kitchen-all-js-v20350.js?v=69bd5f8d3674',[
   '<script src="assets/live-push-v1894.js?v=21.0.41" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -125,7 +125,7 @@ return [
   '<script src="assets/launch-v1833.js?v=21.0.53" defer></script>',
   '<script src="assets/card-v1834.js?v=19.66.0" defer></script>',
   '<script src="assets/products-v1839.js?v=21.0.51" defer></script>',
-  '<script src="assets/dough-embed-v1843.js?v=20.14.0" defer></script>',
+  '<script src="assets/dough-embed-v1843.js?v=21.0.60" defer></script>',
   '<script src="assets/boonused-v1843.js?v=21.0.56" defer></script>',
   '<script src="assets/tech-operations-v1845.js?v=18.45.0" defer></script>',
   '<script src="assets/settings-v1846.js?v=18.46.1" defer></script>',
