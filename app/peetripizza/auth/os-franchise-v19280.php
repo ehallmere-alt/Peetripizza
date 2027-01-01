@@ -293,7 +293,6 @@ function pp19280_hub(array $c): string {
      ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',pp215300_n(count($of),'kehtiv','kehtivat'),false],
     ];
     $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>').pp211500_later(); // v20.60, v21.0.15
-    if($boss&&function_exists('pp19430_ready'))$o.=pp19430_ready($c); // v19.43 (5): «Valmis 6.01?»
     if($boss)$o.=pp19280_demo_box($c['csrf']); // v19.29
     return $o.'</section>';
 }

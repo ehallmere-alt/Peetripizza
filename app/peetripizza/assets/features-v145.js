@@ -43,7 +43,7 @@ function updateStats(){
  $('pp145-done-total').textContent=String(done.length);
  $('pp145-average-time').textContent=averageValues.length?`${Math.round(averageValues.reduce((a,b)=>a+b,0)/averageValues.length)} min`:'—';
  $('pp145-stats-source').textContent=currentSource==='LIVE'?'LIVE · LAADITUD':currentSource==='JSON'?'JSON · EELVAADE':'DEMO';
- const bins=new Array(24).fill(0);currentOrders.forEach(o=>{if(o.created>0&&Number.isFinite(o.created)){const d=new Date(o.created);if(!isNaN(d))bins[d.getHours()]++}});
+ const bins=new Array(24).fill(0);currentOrders.forEach(o=>{if(o.created>0&&Number.isFinite(o.created)){const d=new Date(o.created);if(!isNaN(d))bins[window.PPHM?+PPHM(d).slice(0,2):d.getHours()]++}});
  const values=bins.map((count,hour)=>({hour,count})).filter(({count})=>count>0);
  const hours=values.length?Array.from({length:Math.min(8,Math.max(3,values[values.length-1].hour-values[0].hour+1))},(_,i)=>values.length>8?values[Math.round(i*(values.length-1)/7)].hour:Math.max(0,values[0].hour+i)).filter((h,i,a)=>a.indexOf(h)===i):[];
  const max=Math.max(1,...bins);

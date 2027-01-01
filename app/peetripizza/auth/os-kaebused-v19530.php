@@ -424,7 +424,7 @@ function pp19530_code_take(string $kind): string {
 // ---------------------------------------------------------------- access
 function pp19530_can(array $t,bool $boss,array $scope): bool {return $boss||((int)$t['pid']>0&&in_array((int)$t['pid'],$scope,true));}
 function pp19530_visible(bool $boss,array $scope): array {return array_filter(pp19530_all(),static fn($t)=>pp19530_can($t,$boss,$scope));}
-function pp19530_open_count(bool $boss,array $scope): int {$n=0;foreach(pp19530_visible($boss,$scope) as $t)if(in_array($t['st'],['uus','toos'],true))$n++;return $n;}
+function pp19530_open_count(bool $boss,array $scope): int {$n=0;foreach(pp19530_visible($boss,$scope) as $t)if(in_array($t['st'],['uus','toos'],true)&&empty($t['demo']))$n++;return $n;} // v21.0.59: an example is not a complaint
 
 /** Example tickets for showing (marked «Näidis», never sent). */
 function pp19530_demo_add(array $ids): void {
@@ -537,9 +537,9 @@ function pp19530_left(array $t): array {
 }
 function pp19530_list_html(array $c): string {
     $e='pp19530_e';$f=(string)($_GET['f']??'lahti');if(!in_array($f,['lahti','vastatud','suletud','koik'],true))$f='lahti';
-    $all=pp19530_visible($c['boss'],$c['scope']);$cnt=['lahti'=>0,'vastatud'=>0,'suletud'=>0,'koik'=>count($all)];$late=0;
-    foreach($all as $t){$g=in_array($t['st'],['uus','toos'],true)?'lahti':$t['st'];$cnt[$g]++;if(pp19530_left($t)[0]==='late')$late++;}
-    $o='<section class="kb47sum'.($cnt['koik']?'':' empty74').'"><h1>Kaebused</h1><p><b>'.$cnt['lahti'].'</b> lahti'.($late?' · <span class="w47">'.$late.' möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
+    $all=pp19530_visible($c['boss'],$c['scope']);$cnt=['lahti'=>0,'vastatud'=>0,'suletud'=>0,'koik'=>count($all)];$late=0;$demo59=0;
+    foreach($all as $t){$g=in_array($t['st'],['uus','toos'],true)?'lahti':$t['st'];$cnt[$g]++;if(!empty($t['demo']))$demo59+=$g==='lahti'?1:0;elseif(pp19530_left($t)[0]==='late')$late++;}
+    $o='<section class="kb47sum'.($cnt['koik']?'':' empty74').'"><h1>Kaebused</h1><p><b>'.($cnt['lahti']-$demo59).'</b> lahti'.($late?' · <span class="w47">'.$late.' möödas</span>':'').'<span class="sla47">Vastus 3 tööpäeva jooksul</span></p>';
     if($c['boss'])$o.='<p class="tools47"><a href="?v=kaebused&amp;seaded=1" class="set79" aria-label="Kaebuste seaded">'.PP19790_ICONS['gear'].'<span>Seaded</span></a>'.(pp19530_gmail_ready()?'<form method="post"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="kb-poll"><button type="submit">Kontrolli postkasti</button></form>':'').'</p>';
     $o.='</section>';
     if(pp214200_broken())return $o.'<p class="note47 w">Kaebuste faili ei saa praegu lugeda. Midagi ei kustutata ja uued kirjad ootavad Gmailis. Anna sellest teada.</p>'; // v21.0.46

@@ -8,6 +8,7 @@
  */
 declare(strict_types=1);
 require_once dirname(__DIR__).'/auth/bootstrap.php';
+require_once dirname(__DIR__).'/auth/koopia-v215900.php'; // v21.0.59: shared with the OS reader
 pp_require_login();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -23,44 +24,13 @@ $dir=dirname(__DIR__).'/private_data';
 if(!is_dir($dir)&&!@mkdir($dir,0700,true))pp1716b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 $root=$dir.'/backups/'.$id;
 if(!is_dir($root)&&!@mkdir($root,0700,true))pp1716b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
-// The kitchen data files of one pizzeria (each guarded by its own .lock used by the API that writes it).
-const PP1716B_NAMES=['internal-status','pickup','dough','wait','print-log','analytics','analytics-days','handed'];
 $tz=new DateTimeZone('Europe/Tallinn');
 $today=(new DateTimeImmutable('now',$tz))->format('Y-m-d');
 $global=@fopen($root.'/.lock','c');
 if(!$global||!flock($global,LOCK_EX))pp1716b_reply(503,['ok'=>false,'error'=>'storage_unavailable']);
 
-function pp1716b_copy(string $dir,int $id,string $target): int {
- if(!is_dir($target)&&!@mkdir($target,0700,true))return -1;
- $n=0;
- foreach(PP1716B_NAMES as $name){
-  $src=$dir.'/'.$name.'-'.$id.'.json';if(!is_file($src))continue;
-  $lock=@fopen($dir.'/'.($name==='analytics-days'?'analytics':$name).'-'.$id.'.lock','c');if($lock)flock($lock,LOCK_SH); // v21.0.41: the days are written under the lock of «analytics»
-  $ok=@copy($src,$target.'/'.$name.'.json.tmp')&&@rename($target.'/'.$name.'.json.tmp',$target.'/'.$name.'.json');
-  if($lock){flock($lock,LOCK_UN);fclose($lock);}
-  if($ok)$n++;
- }
- @file_put_contents($target.'/meta.json',json_encode(['at'=>time(),'files'=>$n]));
- return $n;
-}
-function pp1716b_list(string $root): array {
- $out=[];
- foreach((array)@scandir($root) as $d){
-  if(!is_string($d)||!preg_match('/^\d{4}-\d{2}-\d{2}(-enne)?$/',$d)||!is_dir($root.'/'.$d))continue;
-  $meta=json_decode((string)@file_get_contents($root.'/'.$d.'/meta.json'),true);
-  $out[]=['date'=>$d,'at'=>(int)($meta['at']??0),'files'=>(int)($meta['files']??0)];
- }
- usort($out,fn($a,$b)=>$b['at']<=>$a['at']);
- return $out;
-}
-function pp1716b_rmdir(string $path): void {foreach((array)@scandir($path) as $f){if($f==='.'||$f==='..'||!is_string($f))continue;@unlink($path.'/'.$f);}@rmdir($path);}
-
 if($method==='GET'){
- $made=false;
- if(!is_file($root.'/'.$today.'/meta.json')){$made=pp1716b_copy($dir,$id,$root.'/'.$today)>=0;}
- // Keep 14 days (and the "before restore" copies for the same time).
- $limit=(new DateTimeImmutable('now',$tz))->modify('-14 days')->format('Y-m-d');
- foreach(pp1716b_list($root) as $b)if(substr($b['date'],0,10)<$limit)pp1716b_rmdir($root.'/'.$b['date']);
+ $made=pp215900_daily($dir,$id);
  pp1716b_reply(200,['ok'=>true,'today'=>$today,'made'=>$made,'backups'=>pp1716b_list($root)]);
 }
 

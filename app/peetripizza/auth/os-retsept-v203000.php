@@ -12,7 +12,7 @@ const PP203000_DIA='os-suurused-v203000.json';
 /** key => [Estonian name, SVG path]. The 14 allergens of EU regulation 1169/2011, annex II. */
 const PP203000_AL=[
  'gluteen'=>['Gluteen','<path d="M12 21V9M12 9c-3 0-4-2-4-4 3 0 4 2 4 4zM12 9c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-5-2-5-4 3 0 5 2 5 4zM12 14c3 0 5-2 5-4-3 0-5 2-5 4zM12 19c-3 0-5-2-5-4 3 0 5 2 5 4zM12 19c3 0 5-2 5-4-3 0-5 2-5 4z"/>'],
- 'piim'=>['Piim','<path d="M9 3h6v4l2 4v10H7V11l2-4z"/><path d="M7 14h10"/>'],
+ 'piim'=>['Piim (laktoos)','<path d="M9 3h6v4l2 4v10H7V11l2-4z"/><path d="M7 14h10"/>'],
  'muna'=>['Muna','<path d="M12 3c4 0 6.5 6 6.5 10a6.5 6.5 0 0 1-13 0C5.5 9 8 3 12 3z"/>'],
  'kala'=>['Kala','<path d="M3 12c4-6 11-6 14 0-3 6-10 6-14 0zM17 12l4-4v8z"/><path d="M7.5 11.5v.01"/>'],
  'koorik'=>['Koorikloomad','<path d="M18 5c-8-1-13 4-12 9 1 4 6 5 9 3-3 0-5-1-5-4s3-5 8-5zM18 5l3-2M18 8l3 1M8 18l-2 3M12 19v2"/>'],

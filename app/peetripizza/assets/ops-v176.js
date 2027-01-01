@@ -87,7 +87,7 @@
  }
 
  /* ---------- 6: today's kitchen summary (Statistika) ---------- */
- const todayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();};
+ const todayKey=d=>{const x=new Date(d);try{return x.toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'});}catch(_){}return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();};
  // v17.8: pizza boxes used today (orders on screen, by size; branded counted separately).
  function boxesHtml(list){
   const info=window.PPOrderInfo;if(!info)return '';

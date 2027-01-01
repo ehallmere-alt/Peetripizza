@@ -28,7 +28,7 @@ async function test(name,fn){
 }
 function assert(c,m){if(!c)throw new Error(m)}
 async function page(browser,opts={}){
- const ctx=await browser.newContext({viewport:opts.viewport||{width:1180,height:820},...(opts.tz?{timezoneId:opts.tz}:{})});OPEN.add(ctx);ctx.on('close',()=>OPEN.delete(ctx));
+ const ctx=await browser.newContext({viewport:opts.viewport||{width:1180,height:820},...(opts.tz?{timezoneId:opts.tz}:{}),...(opts.ctx||{})});OPEN.add(ctx);ctx.on('close',()=>OPEN.delete(ctx));
  const p=await ctx.newPage();p.errors=[];
  p.on('pageerror',e=>p.errors.push('pageerror: '+e.message));
  p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource: the server responded with a status of (401|500)/.test(m.text()))p.errors.push('console: '+m.text())});
@@ -2796,6 +2796,16 @@ await test('v20.48: the tablet says its battery with the heartbeat; without a ba
   await p.addInitScript(h=>{Object.defineProperty(navigator,'getBattery',{configurable:true,value:h?async()=>({level:.14,charging:false}):undefined})},has);
   await p.goto(url);for(let i=0;i<40&&!got;i++)await p.waitForTimeout(250);
   assert(got&&got.device,'no heartbeat');assert(has?got.bat===14&&got.chg===false:!('bat' in got),JSON.stringify(got));assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();}
+});
+await test('v21.0.60: Ekraani suurus 85 %: an iPhone is never shrunk twice, the dough frame ends at the bottom of a computer too',async()=>{
+ for(const ios of [true,false]){const p=await page(browser,ios?{viewport:{width:375,height:812},ctx:{isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605 Mobile Safari'}}:{viewport:{width:1280,height:800}});
+  await p.addInitScript(i=>{localStorage.setItem('pp1897-zoom','85');if(i)Object.defineProperty(window,'innerWidth',{configurable:true,get:()=>375});},ios); // the slow phone: the old width is still told
+  await p.goto(url);await p.waitForFunction(()=>window.PP1843Dough&&document.readyState==='complete');await p.waitForTimeout(1200);
+  const z=await p.evaluate(()=>[document.documentElement.style.zoom,document.querySelector('meta[name=viewport]').content]);
+  if(ios)assert(z[0]===''&&/initial-scale=0.85/.test(z[1]),JSON.stringify(z));
+  else{assert(z[0]==='0.85',JSON.stringify(z));await p.evaluate(()=>PP1843Dough.open());await p.waitForTimeout(900);
+   const b=await p.evaluate(()=>innerHeight-document.querySelector('#pp1843-dough-frame').getBoundingClientRect().bottom);assert(b>=0&&b<30,'gap '+b);}
+  await p.ctx.close();}
 });
 await test('v20.48: «Prindi A4» — one sheet, no menus and buttons on the paper, the page comes back as it was',async()=>{
  const p=await page(browser,{viewport:{width:1280,height:900}});await p.goto(BASE+'assets/os-moistlik-v204800.css');

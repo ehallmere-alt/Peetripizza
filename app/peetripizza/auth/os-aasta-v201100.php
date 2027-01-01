@@ -123,5 +123,5 @@ function pp201100_year(array $c): string {
     uasort($P,static fn($a,$b)=>$b[$money?'m':'n']<=>$a[$money?'m':'n']);
     foreach($P as $id=>$x)$o.='<tr><th>'.$e(($c['nameOf'])($id)).(pp1848_brand((int)$id)==='pappa'&&stripos((string)($c['nameOf'])($id),'pappa')===false?' <small>Pappa</small>':'').'</th>'.($money?'<td>'.$e(pp1881_eur0($x['m'])).'</td>':'').'<td>'.$n($x['n']).'</td><td>'.($st[$id]?number_format((float)$st[$id]['avg'],1,',',''):'—').'</td></tr>';
     $o.='</tbody></table></section><section><h3>Enim telliti</h3><table class="a4t pi87"><tbody>';foreach($Z as $k=>$v)$o.='<tr><th>'.pp207000_pic((string)$k).$e($k).'</th><td>'.$n($v).'</td></tr>';
-    return $o.'</tbody></table></section></div><footer class="a4f">Ainult meie köögirakenduse andmed alates '.$dt($first).'.'.($money?' Käive = kodulehe tellimuste summa, mitte kassa.':'').'</footer></article>';
+    return $o.'</tbody></table></section></div><footer class="a4f">Ainult meie köögirakenduse andmed alates '.$dt($first).'.'.($money?' Käive = kodulehe tellimuste summa, mitte kassa.':'').(function_exists('pp215900_lost_line')&&($l59=pp215900_lost_line($c['pts'],$from))!==''&&$y<=2026?' '.$e($l59):'').'</footer></article>';
 }

@@ -56,7 +56,7 @@
   const list=document.getElementById('productList');if(!list)return;
   let prods=null;try{if(typeof products!=='undefined'&&Array.isArray(products))prods=products;}catch(_){}
   if(!prods)return;
-  const ok=prods.length>0&&prods.every(p=>p.available);
+  const ok=prods.length>0&&prods.every(p=>p.available)&&!document.querySelector('#pp176-missing .pp176-chip'); // v21.0.59: not green right under the red list of the site
   let l=document.getElementById('pp1913-allok');
   if(!ok){if(l)l.remove();return;}
   if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Siit pole midagi otsa pandud';list.before(l);}

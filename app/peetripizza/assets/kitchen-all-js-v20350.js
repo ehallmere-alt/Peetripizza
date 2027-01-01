@@ -2400,7 +2400,7 @@ try{
   const list=document.getElementById('productList');if(!list)return;
   let prods=null;try{if(typeof products!=='undefined'&&Array.isArray(products))prods=products;}catch(_){}
   if(!prods)return;
-  const ok=prods.length>0&&prods.every(p=>p.available);
+  const ok=prods.length>0&&prods.every(p=>p.available)&&!document.querySelector('#pp176-missing .pp176-chip'); // v21.0.59: not green right under the red list of the site
   let l=document.getElementById('pp1913-allok');
   if(!ok){if(l)l.remove();return;}
   if(!l){l=document.createElement('div');l.id='pp1913-allok';l.textContent='✓ Siit pole midagi otsa pandud';list.before(l);}
@@ -2474,7 +2474,7 @@ try{
  if(window.PP1916)return;window.PP1916=1;
  const orderOf=id=>{try{if(typeof shownOrders==='function')return shownOrders().find(o=>String(o.id)===String(id))||null;}catch(_){}return null;};
  const pad=n=>String(n).padStart(2,'0');
- const todayKey=()=>{const d=new Date();return pad(d.getFullYear()%100)+pad(d.getMonth()+1)+pad(d.getDate());};
+ const todayKey=()=>{try{const k=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'});if(/^\d{4}-\d\d-\d\d$/.test(k))return k.slice(2).replace(/-/g,'');}catch(_){}const d=new Date();return pad(d.getFullYear()%100)+pad(d.getMonth()+1)+pad(d.getDate());};
  // 3 — today's orders: only the day's number ("5"); yesterday/tomorrow keep the small date. Text stays the same.
  function today(){
   const k=todayKey();
@@ -3333,8 +3333,8 @@ try{
  }
  function fit(){
   if(!frame||!page.classList.contains('active'))return;
-  const top=frame.getBoundingClientRect().top+window.scrollY;
-  frame.style.height=Math.max(520,Math.round(window.innerHeight-Math.min(top,window.innerHeight*0.45)-12))+'px';
+  const r=frame.getBoundingClientRect(),top=r.top+window.scrollY,k=frame.offsetHeight?r.height/frame.offsetHeight||1:1; // v21.0.60: k = CSS zoom of a computer, the frame ended early at 80 %
+  frame.style.height=Math.max(520,Math.round((window.innerHeight-Math.min(top,window.innerHeight*0.45)-12)/k))+'px';
  }
  function build(){
   if(page)return true;
