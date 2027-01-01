@@ -10,7 +10,7 @@
     <?php // v19.39 (4): two short groups — what goes to the site, and the rest
      $grp37=['Kodulehele'=>['status','wait','pause','reopen','otsas','notify','ossend'],'Muu'=>['wolt','dough','bonus']];
      $grp37['Muu']=array_merge($grp37['Muu'],array_values(array_diff(array_keys($SW92),$grp37['Kodulehele'],$grp37['Muu'])));
-     if(!pp217200_may((int)$id,'w')&&empty($sw['wolt']))$grp37['Muu']=array_values(array_diff($grp37['Muu'],['wolt'])); // v21.0.72: Wolt does not carry here
+     if(!pp217300_sw((int)$id,'wolt',$sw))$grp37['Muu']=array_values(array_diff($grp37['Muu'],['wolt'])); // v21.0.72: Wolt does not carry here
      foreach($grp37 as $gName37=>$gKeys37): $gOn37=0;foreach($gKeys37 as $kk)if(isset($SW92[$kk])&&!empty($sw[$kk]))$gOn37++; ?>
     <h4 class="g37"><?= $e($gName37) ?> <small><?= $gOn37 ?> / <?= count(array_filter($gKeys37,static fn($kk)=>isset($SW92[$kk]))) ?></small></h4>
     <ul class="switches g37l">

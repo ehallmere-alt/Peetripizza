@@ -257,3 +257,8 @@ html body.os93.org67 .tb72 a{display:inline-flex;align-items:center;min-height:3
 html body.os93.org67:is(.tx1,.tx2) .tb72p .c72{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:721px){html body.os93.org67 .tb72p .l72 li{grid-template-columns:minmax(0,1fr) 400px;align-items:center}html body.os93.org67 .tb72p .c72{grid-template-columns:80px 76px minmax(0,1fr) 92px}}
 @media(min-width:721px) and (max-width:1019px){html body.os93.org67:is(.tx1,.tx2) .tb72p .l72 li{grid-template-columns:minmax(0,1fr)}}
+/* v21.0.73: Pitseeriad → Kes toob */
+html body.os93.org67 .to213{display:flex;flex-wrap:wrap;gap:10px}
+html body.os93.org67 .to213 a{gap:9px}
+html body.os93.org67 .to213 small{color:#875200;font-size:13.5px;font-weight:700}
+@media(max-width:720px){html body.os93.org67 .to213 a{flex:1 1 100%}}

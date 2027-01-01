@@ -34,6 +34,7 @@ o=login('omanik-test-123');c,h,_=req(o,'os/?v=toob');T=csrf(h)
 row=lambda h,i:h.split('<li id="t%d">'%i)[1].split('</li>')[0]
 check('the page: every pizzeria, nothing is guessed',c==200 and not bad(h) and bal(h) and '<h1>Kes toob</h1>' in h and all('value="%s"'%k in row(h,i) for i in(47,65) for k in 'wbon') and ' checked' not in h and ' style=' not in h.split('<main')[1],c)
 k=req(o,'os/?v=kohad&open=47')[1];check('the row of the pizzeria asks to mark it','href="?v=toob#t47">Märgi, kes toob' in k)
+check('Pitseeriad: a button with how many are not marked','<a href="?v=toob">Kes toob<small>2 märkimata</small></a>' in k)
 check('on Kõik lehed','href="?v=toob"' in req(o,'os/?v=veel')[1])
 S=lambda w,jar=None,t=None,**x:L(req(jar or o,'os/',dict({'csrf':t or T,'action':'toob-save','seen[]':[47,65]},**{'w[%d][]'%i:v for i,v in w.items()},**x))[2])
 check('saved','ok=1' in S({47:['w','b'],65:['n']}) and D()['47']['w']==['w','b'] and D()['65']['w']==['n'],D())
@@ -58,6 +59,13 @@ t=lambda:req(o,'os/?v=tervis')[1];check('Tervis: Bolt while not known','Boltil p
 W({'47':{'w':['w'],'at':1},'65':{'w':['n'],'at':1}});ids=[int(x) for x in re.findall(r'<li id="t(\d+)">',req(o,'os/?v=toob')[1])]
 check('Tervis: no Bolt when nobody uses it',sorted(ids)==[47,65] and 'Boltil pole ametlikku' not in t(),ids)
 p=req(o,'os/?v=kampaaniad&osa=reklaam&leht=wolt&id=65')[1];check('pictures: not for a pizzeria without Wolt and Bolt','Siit ei too Wolt ega Bolt' in p and not bad(p) and bal(p))
+# v21.0.73: the switch is not counted where Wolt does not carry
+W({});A=lambda:re.sub('<[^>]+>','',pt(65).split('id="s70')[1].split('</summary>')[0]);n0=int(re.search(r'/ (\d+) lülitit',A()).group(1))
+ls=lambda:req(o,'os/?v=pitseeriad&sec=lulitid')[1];li=lambda h:h.split('class="sl202"')[1].split('</ul>')[0]
+check('not marked: Wolt is in the lists','Wolt kuller' in li(ls()) and 'Wolt kuller' in req(o,'os/?v=kontroll')[1])
+W({'47':{'w':['o'],'at':1},'65':{'w':['n'],'at':1}});h=ls();check('nowhere Wolt: one switch less, not in the lists',int(re.search(r'/ (\d+) lülitit',A()).group(1))==n0-1 and 'Wolt kuller' not in li(h) and h.count('Wolt ei too')==2 and 'Wolt kuller' not in req(o,'os/?v=kontroll')[1] and not bad(h) and bal(h))
+req(o,'os/',{'csrf':T,'action':'switch','id':'65','what':'wolt','on':'1','back':'kohad'});h=ls();check('a switch that is on is always shown','Wolt kuller' in li(h) and h.count('Wolt ei too')==1);req(o,'os/',{'csrf':T,'action':'switch','id':'65','what':'wolt','on':'0','back':'kohad'})
+u=L(req(o,'os/',{'csrf':T,'action':'a95','what':'new','n':'Test','b':'peetri'})[2]);h=req(o,'os/'+u[2:])[1];check('a new pizzeria: a step of its own','id="s95-toob"' in h and not bad(h),u)
 # guests and the kitchen: nothing about a courier where there is none
 C='m0123456789';json.dump({'c':{C:65}},open(PD+'/os-laud-v203900.json','w'));json.dump({k:{'ok':1} for k in('kuller','makse','ette')},open(PD+'/os-kkk-v205500.json','w'))
 g=lambda u,j=None:req(j if j is not None else {},u)[1]

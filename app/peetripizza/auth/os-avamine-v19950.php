@@ -73,6 +73,7 @@ function pp19951_steps(array $r,array $site,array $conf,array $pts): array {
     $s=$pid?pp1865_status($pid)['steps']:[];$open='?v=kohad&open='.$pid.'#k'.$pid;
     $S[]=['Koduleht ja OS','sait','Kodulehe nimekirjas',$pid?'':'Uue pitseeria loob kodulehele '.($r['b']==='pappa'?'Pappa':'Peetri').' Pizza',$pid>0&&isset($site[$pid]),'auto',''];
     $S[]=['Koduleht ja OS','os','Robinsoni OS-is','',$in,'auto',$in?$open:''];
+    if(function_exists('pp217200_get'))$S[]=['Koduleht ja OS','toob','Kes toob','Wolt, Bolt, oma kuller või ei keegi',$in&&pp217200_get($pid)!==null,'auto',$in?'?v=toob#t'.$pid:'']; // v21.0.73
     $S[]=['Köök','tahvel','Tahvel sees ja avakuval','',!empty($s['tablet'])&&!empty($s['home']),'auto',''];
     $S[]=['Köök','printer','Printer ja proovitšekk','',!empty($s['printer'])&&!empty($s['test']),'auto',''];
     $S[]=['Köök','heli','Uue tellimuse heli kuuldud','',!empty($s['sound']),'auto',''];
