@@ -40,7 +40,7 @@ function pp201000_screen(array $c): string {
     else $o.='<p class="vl10">Täna veel tellimusi pole.</p>';
     $o.='</div><div class="pz10"><h3>'.($eile?'Eile enim tellitud':'Täna enim tellitud').'</h3>';
     if($Z){$o.='<ol>';foreach($Z as $n=>$q)$o.='<li>'.pp207000_pic((string)$n).'<span>'.$e($n).'</span><b>'.pp201000_n($q).'</b></li>';$o.='</ol>';}else $o.='<p class="vl10">Siia tulevad tänased pitsad.</p>';
-    return $o.'</div></div><nav aria-label="Ekraan"><a href="?v=punktid">Sulge</a><a href="?v=ekraan'.($raha?'&amp;raha=0':'').'">'.($raha?'Peida raha':'Näita raha').'</a></nav></section>';
+    return $o.'</div></div><nav aria-label="Ekraan"><a href="?v=punktid">Sulge</a><a href="?v=ekraan&amp;kuva=kaart">Kaart</a><a href="?v=ekraan'.($raha?'&amp;raha=0':'').'">'.($raha?'Peida raha':'Näita raha').'</a></nav></section>';
 }
 
 /* ---------- 2 Päeva kokkuvõte ---------- */

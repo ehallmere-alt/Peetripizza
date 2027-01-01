@@ -11,6 +11,7 @@ const PP207000_ICO=[
     'votjad&osa=kirjad'=>'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>','votjad&osa=pakk'=>'<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>',
     'punktid'=>'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>','kaebused'=>'<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M12 8v3.5M12 13.6v.1"/>',
     'kalender'=>'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>','paevapilt'=>'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m4 16 5-5 4 4 3-3 4 4"/>',
+    'hommik'=>'<path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 9V6M5.6 11.6 4 10M18.4 11.6 20 10"/>','ekraan&kuva=kaart'=>'<path d="M12 20s6-5.4 6-10a6 6 0 0 0-12 0c0 4.6 6 10 6 10Z"/><circle cx="12" cy="10" r="2"/>',
     'ekraan'=>'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4M8 12v-2M12 12V8M16 12V9"/>',
     'aruanne'=>'<path d="M5 20V11M12 20V4M19 20v-6"/>','kuu'=>'<path d="M6 3h9l4 4v14H6z"/><path d="M9 17v-3M12.5 17v-6M16 17v-4"/>','aasta'=>'<path d="M4 20h16M4 16l5-5 4 3 7-8"/><path d="M15.5 6H20v4.5"/>',
     'karbid'=>'<path d="M3 9.500 6 5h12l3 4.500V19H3zM3 9.500h18M10 5l-.7 4.500M14 5l.7 4.500"/><path d="M9 14h6"/>',
