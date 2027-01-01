@@ -2694,8 +2694,9 @@ await test('v21.0.57: Süsteemi tervis names a wrong clock and a wrong time zone
 await test('v21.0.57: ticket — allergy only from the note, dough on its pizza, «HOMME»; Tallinn time on a tablet of another time zone; closed menu',async()=>{
  const ctx=await browser.newContext({viewport:{width:1180,height:820},timezoneId:'America/New_York'});OPEN.add(ctx);const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  const t=Date.now();
+ const [h3,m3]=new Date(t).toLocaleTimeString('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).split(':').map(Number),s3=t+864e5-(h3*60+m3>=1410?18e5:0); // v21.0.87: late in the evening a pre-order «24 h later» is ready after midnight, that is the day after tomorrow
  const o1={...liveOrder(1,'new'),note:'Allergiaid ei ole, jätke uksele ilma helistamata',items:[['Margherita (large) — Põhi: gluten free; Juust: Vegan juust; Lisandid: Kreeka pähklid',1],['Hawaii (large) — Põhi: whole grain',1]]};
- const o2={...liveOrder(2,'new'),note:'Olen tsöliaakiaga'},o3={...liveOrder(3,'active'),preorder:true,startAt:t+864e5,deadline:t+864e5+12e5,minutes:1460};
+ const o2={...liveOrder(2,'new'),note:'Olen tsöliaakiaga'},o3={...liveOrder(3,'active'),preorder:true,startAt:s3,deadline:s3+12e5,minutes:Math.round((s3+12e5-t)/6e4)};
  await p.route('**/api/live.php*',r=>r.fulfill({json:{ok:true,orders:[o1,o2,o3],updated_at:Math.floor(Date.now()/1000)}}));
  await p.goto(url);await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
  await p.waitForFunction(()=>document.querySelectorAll('#ordersPage .ordercard .pp1728-due').length>=3&&window.PPPrint169,null,{timeout:15000});await p.waitForTimeout(1500);
