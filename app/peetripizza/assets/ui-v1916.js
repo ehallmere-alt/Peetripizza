@@ -4,7 +4,7 @@
  if(window.PP1916)return;window.PP1916=1;
  const orderOf=id=>{try{if(typeof shownOrders==='function')return shownOrders().find(o=>String(o.id)===String(id))||null;}catch(_){}return null;};
  const pad=n=>String(n).padStart(2,'0');
- const todayKey=()=>{const d=new Date();return pad(d.getFullYear()%100)+pad(d.getMonth()+1)+pad(d.getDate());};
+ const todayKey=()=>{try{const k=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Tallinn'});if(/^\d{4}-\d\d-\d\d$/.test(k))return k.slice(2).replace(/-/g,'');}catch(_){}const d=new Date();return pad(d.getFullYear()%100)+pad(d.getMonth()+1)+pad(d.getDate());};
  // 3 — today's orders: only the day's number ("5"); yesterday/tomorrow keep the small date. Text stays the same.
  function today(){
   const k=todayKey();

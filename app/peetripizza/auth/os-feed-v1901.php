@@ -182,6 +182,7 @@ function pp1901_store(int $id,string $body): void {
             'created'=>is_int($o['created']??null)?$o['created']:null,'deadline'=>is_int($o['deadline']??null)?$o['deadline']:null]+pp1901_facts($o);
     }
     pp1901_analytics_apply($id,$sync);
+    try{require_once __DIR__.'/koopia-v215900.php';pp215900_auto(dirname(__DIR__).'/private_data',$id);}catch(Throwable $e){} // v21.0.59
     try{require_once __DIR__.'/owner-v1861.php';pp1861_ratings_capture($id,$safe);}catch(Throwable $e){}
     try{require_once __DIR__.'/owner-v1881.php';pp1881_capture($id,$all);}catch(Throwable $e){}
 }

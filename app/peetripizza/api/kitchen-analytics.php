@@ -78,6 +78,9 @@ foreach($dayTotals as $d=>$x){if($d<$fd||$d>$td||!is_array($x))continue;
  foreach((array)($x['z']??[]) as $nm=>$q)$Tz[$nm]=($Tz[$nm]??0)+(int)$q;
  $Td[$d]=['n'=>(int)($x['n']??0),'m'=>(int)($x['m']??0),'p'=>(int)($x['p']??0)];} // v17.51: pizzas per day for the CSV
 arsort($Tz);
+// v21.0.59: «Populaarsemad pitsad» had Coca-Cola and water on top. Pizza or not says the menu (same rule as in Robinsoni OS).
+$Tp=$Tz;try{foreach(['sell-v19360','os-kodufoto-v20500','os-aasta-v201100'] as $f)require_once dirname(__DIR__).'/auth/'.$f.'.php';
+ $Tp=array_filter($Tz,static fn($nm)=>!pp201100_not_pizza((string)$nm),ARRAY_FILTER_USE_KEY);}catch(Throwable $e){$Tp=$Tz;}
 // v19.47 owner 18.12 «на кухне в статистике обозначь скоко кухня была закрыта»: KINNI on peetripizza.ee inside the site's own
 // opening hours, from the journal of closings the tablets already keep (auth/os-tohusus-v19240.php). Read only; never breaks the report.
 $closed=null;
@@ -91,7 +94,7 @@ try{
 }catch(Throwable $e){$closed=null;}
 $report=['orders'=>$T['n'],'amount_cents'=>$T['m'],'amount_orders'=>$T['mn'],'avg_check_cents'=>$T['mn']?(int)round($T['m']/$T['mn']):null,
  'pizzas'=>$T['p'],'prep_avg'=>$T['pn']?round($T['ps']/$T['pn'],1):null,'total_avg'=>$T['tn']?round($T['ts']/$T['tn'],1):null,
- 'late'=>$T['late'],'with_deadline'=>$T['dl'],'service'=>$T['s'],'hours'=>$Th,'top'=>(object)array_slice($Tz,0,10,true),'items'=>(object)array_slice($Tz,0,40,true),'days'=>(object)$Td,'first_day'=>$dayTotals?array_key_first($dayTotals):null,'closed'=>$closed];
+ 'late'=>$T['late'],'with_deadline'=>$T['dl'],'service'=>$T['s'],'hours'=>$Th,'top'=>(object)array_slice($Tp,0,10,true),'items'=>(object)array_slice($Tz,0,40,true),'days'=>(object)$Td,'first_day'=>$dayTotals?array_key_first($dayTotals):null,'closed'=>$closed];
 // v21.0.37: «today against yesterday» only up to the same minute; null when yesterday is not known order by order.
 $sofar=null;
 if($period==='today'){

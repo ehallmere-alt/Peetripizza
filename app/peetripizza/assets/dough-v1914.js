@@ -7,8 +7,10 @@
   let el=document.getElementById('pp1914-close');
   const m=src&&src.textContent.match(/Enne\s+(\d{1,2}):(\d{2})/i);
   if(!m){if(el)el.remove();return;}
-  const now=new Date(),cut=new Date(now);cut.setHours(+m[1],+m[2],0,0);
-  const left=Math.floor((cut-now)/60000);
+  // v21.0.59: the clock of Tallinn, not of the tablet (another time zone showed two hours too many)
+  let t=null;try{t=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':').map(Number);}catch(_){}
+  if(!t||isNaN(t[0])||isNaN(t[1])){const d=new Date();t=[d.getHours(),d.getMinutes()];}
+  const left=(+m[1])*60+(+m[2])-(t[0]%24)*60-t[1];
   if(left<=0){if(el)el.remove();return;}
   const h=Math.floor(left/60),mm=left%60;
   const txt='Tellimine sulgub '+(h?h+' h ':'')+mm+' min pärast (kell '+m[1]+':'+m[2]+')';

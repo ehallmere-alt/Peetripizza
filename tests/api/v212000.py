@@ -50,7 +50,7 @@ T=csrf(h)
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r75','what':'many','pw[65]':'','pw[66]':' '});check('nothing typed: says so',c==303 and 'ok=r75none' in hd['Location'] and not os.path.exists(PW),hd['Location'])
 c,_,hd=req(o,'os/',{'csrf':T,'action':'r75','what':'many','pw[65]':'salajane-65','pw[66]':'','pw[999]':''});raw=open(PW).read() if os.path.exists(PW) else ''
 check('typed ones are saved encrypted, empty ones skipped','ok=r75many' in hd['Location'] and list(json.loads(raw))==['65'] and 'pv1:' in raw and 'salajane' not in raw,(hd['Location'],raw))
-c,_,hd=req(o,'os/',{'csrf':T,'action':'r75','what':'many','pw[999]':'x'});check('a strange pizzeria is refused','ok=r75bad' in hd['Location'] and '999' not in open(PW).read(),hd['Location'])
+c,_,hd=req(o,'os/',{'csrf':T,'action':'r75','what':'many','pw[999]':'x'});check('a strange pizzeria is refused','ok=r75bad' in hd['Location'] and '999' not in json.load(open(PW)),hd['Location'])
 P=json.load(open(PW));P['65']['bad']=now;json.dump(P,open(PW,'w'))
 c,h=page('?v=kohad');check('a wrong password comes back to the list','Parool on vale' in box(h) and 'pw[65]' in box(h) and 'salajane' not in h,box(h))
 req(o,'os/',{'csrf':T,'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['65']})

@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.57">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=89518a8c0a4b',[
+ ['kitchen-all-js-v20350.js?v=54bc04f031d8',[
   '<script src="assets/live-push-v1894.js?v=21.0.41" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -115,9 +115,9 @@ return [
   '<script src="assets/ui-v1830.js?v=19.54.0" defer></script>',
   '<script src="assets/card-v1870.js?v=19.66.0" defer></script>',
   '<script src="assets/ui-v1912.js?v=21.0.57" defer></script>',
-  '<script src="assets/ui-v1913.js?v=21.0.56" defer></script>',
+  '<script src="assets/ui-v1913.js?v=21.0.59" defer></script>',
   '<script src="assets/ui-v1914.js?v=18.46.4" defer></script>',
-  '<script src="assets/ui-v1916.js?v=18.16.0" defer></script>',
+  '<script src="assets/ui-v1916.js?v=21.0.59" defer></script>',
   '<script src="assets/print-v1917.js?v=21.0.48" defer></script>',
   '<script src="assets/print-hub-v1822.js?v=21.0.57" defer></script>',
   '<script src="assets/shift-v1828.js?v=20.14.0" defer></script>',
@@ -182,9 +182,9 @@ return [
   '<link rel="stylesheet" href="assets/dough-tuleb-v208800.css?v=20.88.0">',
   '<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">',
  ]],
- ['dough-all-js-v204100.js?v=15b8214cd06b',[
+ ['dough-all-js-v204100.js?v=c3e446590ddf',[
   '<script src="assets/dough-v1913.js?v=20.14.0" defer></script>',
-  '<script src="assets/dough-v1914.js?v=18.14.0" defer></script>',
+  '<script src="assets/dough-v1914.js?v=21.0.59" defer></script>',
   '<script src="assets/dough-v1740.js?v=17.40.0" defer></script>',
   '<script src="assets/dough-v1748.js?v=17.48.0" defer></script>',
   '<script src="assets/dough-v1761.js?v=17.61.0" defer></script>',

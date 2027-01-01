@@ -17,3 +17,8 @@ html body.os93.os93.os93.os93 main .send>summary{color:#a3231c}
 html body.os93.os93.os93.os93 main .k93.warn .st93{color:#8a5a12}
 html body.os93.os93.os93.os93 main .dy42.out42 time{color:#66756c}
 html body.os93.os93.os93.os93 main .as53 li:not(:has(.n53 input:checked)) :is(.s53,.q53n){opacity:.85}
+/* v21.0.59: «Parim päev» with its sum, and the whole offer of a supplier, were cut with «…» on a phone */
+@media (max-width:430px){
+ html body.os93.org67.v-aruanne section.ar87 .sum830 b,html body.os93.org67.v-punktid section.hero .sum830 b{font-size:14px;letter-spacing:-.01em}
+}
+html body.os93.org67 .fr280-list small{display:block;white-space:normal;overflow:visible;-webkit-line-clamp:none;overflow-wrap:anywhere}

@@ -39,7 +39,7 @@ function pp19830_k(float $eur): string {
  * brand colours stay. $cal (v19.87, Aruanne): Saturdays and Sundays lighter behind the columns, dates on Mondays, amounts
  * written above the average line instead of under it. $today = the key of the unfinished day/week (drawn lighter), '' for none.
  */
-function pp19830_days_svg(array $daysList,array $series,array $names,array $notes,string $today,bool $week,bool $narrow,bool $cal=false): string {
+function pp19830_days_svg(array $daysList,array $series,array $names,array $notes,string $today,bool $week,bool $narrow,bool $cal=false,array $gap=[]): string { // $gap: days nobody has read (v21.0.59)
     $n=count($daysList);if(!$n)return '';
     $tz=new DateTimeZone('Europe/Tallinn');
     $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
@@ -79,7 +79,8 @@ function pp19830_days_svg(array $daysList,array $series,array $names,array $note
         $show=$tot[$d]>0&&($n<=($narrow?7:10)||$d===$best||$d===$last);
         $ly=$y($tot[$d])-6;if($ya>$ly-($narrow?13:16)&&$ya<$ly+5)$ly=$ya-6;
         if($show)$txt.='<text class="lbl'.($d===$best?' best830':'').'" x="'.$f($i===$n-1&&$n>8?$cx+$bw/2:$cx).'" y="'.$f($ly).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.pp1861_e($narrow?pp19830_k($tot[$d]/100):pp1861_eur($tot[$d],true)).'</text>';
-        $tip=($week?'Nädal alates ':PP1861_WD_LONG[(int)$dt->format('N')].' ').$dt->format('j.n').': '.pp1861_eur($tot[$d]).($d===$today?' (pooleli)':'');
+        if($tot[$d]<=0&&isset($gap[$d]))$txt.='<text class="lbl" x="'.$f($cx).'" y="'.$f($t+$ph-6).'" text-anchor="middle">–</text>';
+        $tip=($week?'Nädal alates ':PP1861_WD_LONG[(int)$dt->format('N')].' ').$dt->format('j.n').': '.($tot[$d]<=0&&isset($gap[$d])?'lugemata':pp1861_eur($tot[$d])).($d===$today?' (pooleli)':'');
         if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.$f($cx-5).' '.($t-16).' h10 l-5 7 z"/>';$tip.=' · „'.$notes[$d].'”';}
         if(count($series)>1)foreach($series as $k=>$v)$tip.=', '.($names[$k]??$k).' '.pp1861_eur((int)($v[$d]??0));
         $hit='<rect class="hit" x="'.$f($l+$slot*$i).'" y="'.$t.'" width="'.$f($slot).'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';
