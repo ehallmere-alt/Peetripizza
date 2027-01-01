@@ -142,7 +142,7 @@ function pp19251_send_img(string $id,bool $small=false): void {
     // v20.41 (104): 200 px for the list. Nothing is stored; without GD or with a strange file the whole photo goes as before.
     if($small&&function_exists('imagecreatefromjpeg')&&($z=@getimagesize($f))&&$z[2]===IMAGETYPE_JPEG&&$z[0]>240&&$z[0]*$z[1]<=9000000&&($im=@imagecreatefromjpeg($f))&&($t=imagescale($im,200))){imagejpeg($t,null,78);exit;}
     header('Content-Length: '.(string)filesize($f));
-    readfile($f);exit;
+    while(ob_get_level()>0)ob_end_clean();readfile($f);exit;
 }
 
 /** Sizes that have at least one gram value in this recipe (indexes). */

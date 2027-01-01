@@ -24,7 +24,7 @@ function ppfr_book_post(array $p,array $files): string {
 /** The photo of a part, for a logged-in owner or Juhataja (the caller has checked it). */
 function ppfr_book_send(string $k): void {
     $f=isset(PPFR_BOOK_PARTS[$k])?ppfr_book_photo($k):'';if($f===''||!is_file($f)){http_response_code(404);exit;}
-    header('Content-Type: image/jpeg');header('Cache-Control: private, max-age=3600');header('X-Content-Type-Options: nosniff');header('Content-Length: '.(string)filesize($f));readfile($f);exit;
+    header('Content-Type: image/jpeg');header('Cache-Control: private, max-age=3600');header('X-Content-Type-Options: nosniff');header('Content-Length: '.(string)filesize($f));while(ob_get_level()>0)ob_end_clean();readfile($f);exit;
 }
 /** Recipes of the brand, no examples: [filled with grams, without] */
 function ppfr_book_recipes(string $b): array {
