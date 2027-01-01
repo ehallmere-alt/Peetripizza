@@ -51,7 +51,7 @@ w=[nx-timedelta(days=7),nx-timedelta(days=14)]
 json.dump({'days':{(T-timedelta(days=i)).isoformat():{'n':9,'m':9000,'mn':9,'p':10} for i in range(1,30)}},open(PD+'/analytics-days-47.json','w'))
 put(47,{w[0].isoformat():{'jahutatud':26},w[1].isoformat():{'jahutatud':20}})
 c,h=page('tainas');m=main(h);t=txt(m)
-check('Tainas: one list, what a tub is stands on top',c==200 and not bad(h) and bal(h) and m.count('<section')==1 and '1 vann = 15 taignapalli' in t and '26 vanni' in t and '390 palli' in t and t.count('23 vanni')==(0 if hol else 1),t)
+check('Tainas: one list, what a tub is stands on top',c==200 and not bad(h) and bal(h) and m.count('<section')==1 and '1 vann = 15 taignapalli' in t and '26 vanni' in t and 'data-pr48' in h and '390 palli' in t and t.count('23 vanni')==(0 if hol else 1),t)
 check('no amount from pizzas, no «ei tellinud»',not any(x in t for x in('Kui palju tellida','Kes kui palju','pitsat','Ei tellinud','tellimata','Soovitus')) and 'Ühtegi tellimust pole näha: 1' in t and 'Kose' in t.split('Ühtegi tellimust pole näha')[1],t)
 put(47,{w[0].isoformat():{'jahutatud':26}});c,h=page('tainas');check('one order: nothing is called usual',not bad(h) and 'Tavaliselt' not in txt(main(h)),txt(main(h)))
 os.remove(SD(47));c,h=page('tainas');check('nothing seen at all: said plainly',c==200 and not bad(h) and bal(h) and 'Ühtegi taignatellimust pole veel näha' in h)

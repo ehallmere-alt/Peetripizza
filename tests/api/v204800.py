@@ -119,8 +119,8 @@ check('v21.0.68: Seaded in four named parts, no fold, nothing lost',G==[('Köök
 check('v21.0.68: every section opens by its address',all('data-open="'+k+'"' in pg('pitseeriad&sec='+k) for k in['koogile','sms','seadmed','lulitid','kiri','andmed']))
 v=pg('veel');check('v21.0.68: Kõik lehed has the same parts and every section',all('?v=pitseeriad#'+k+'"' in v for k in['koogile','kontaktid','sms','google','juhatajad','seadmed','lulitid','andmed','kiri']) and [x for x in re.findall('<h3 class="pt67">([^<]+)',v)][-4:]==['Köök','Kliendile','Sissepääs','Robinsoni OS'],re.findall('<h3 class="pt67">([^<]+)',v))
 # 173
-no=[v for v in['punktid','aruanne','tooted','tainas','koht&id=47','tervis','kalender','kohad','kampaaniad&osa=omahind','kaart'] if 'data-pr48' not in pg(v)]
-yes0=[v for v in['hinnad','kampaaniad&osa=tulemused','karbid'] if 'data-pr48' in pg(v)];check('v21.0.66: no button where there is nothing to print (no menu, only zeros)',not yes0,yes0)
+no=[v for v in['punktid','aruanne','tooted','koht&id=47','tervis','kalender','kohad','kampaaniad&osa=omahind','kaart'] if 'data-pr48' not in pg(v)]
+yes0=[v for v in['hinnad','tainas','kampaaniad&osa=tulemused','karbid'] if 'data-pr48' in pg(v)];check('v21.0.66: no button where there is nothing to print (no menu, only zeros, no dough orders: 21.0.79)',not yes0,yes0)
 if no:print(pg(no[0])[-900:])
 check('173: the button is on the pages with numbers',not no,no)
 check('173: not where there is nothing to print or an own button is',not any('data-pr48' in pg(v) for v in['pitseeriad','kuu','kampaaniad','aasta','trykised']))

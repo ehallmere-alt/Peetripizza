@@ -58,8 +58,8 @@ function pp203200_al_page(array $all,string $b,string $csrf,string $ok): string 
     $list=pp20500_sort(pp19251_for_brands($all,[$b]),$b);
     $o='<p class="st19-backlink">'.pp19980_back('?v=retseptid&b='.$b,'Retseptid').'</p>'.pp203200_nav('allergeenid',$all,$b);
     if(!$list)return $o.'<section class="panel wide"><p class="none40">Selle brändi retsepte veel pole. Lisa pitsa lehel Retseptid.</p></section>';
-    $left=pp203200_al_left($list);
-    $o.='<section class="panel wide al32"><header><h2>'.PP203200_ICO.'Allergeenid</h2></header><p class="kes32">'.($left?$left.' / '.count($list).' kinnitamata':'Kõik kinnitatud').'</p>';
+    $rl79=pp215500_real($list);$left=pp203200_al_left($rl79); // v21.0.79
+    $o.='<section class="panel wide al32"><header><h2>'.PP203200_ICO.'Allergeenid</h2></header><p class="kes32">'.(!$rl79?'Siin on ainult näidised':($left?$left.' / '.count($rl79).' kinnitamata':'Kõik kinnitatud')).'</p>';
     if($ok!=='')$o.=$ok==='1'?'<div class="msg ok" role="status">Salvestatud.</div>':'<div class="msg bad" role="alert">Ei salvestunud. Proovi uuesti.</div>';
     $o.='<p class="hint30">'.($b==='pappa'?'OS täitis koostisosade järgi.':'OS täitis kodulehe tabeli (allergeenid.pdf, 24.08.2026) ja koostisosade järgi.').' Vaata rida üle, puuduta nime ja paranda, siis märgi „Õige”. Kinnitamata pitsa allergeene ei näe keegi.</p>'
         .'<form method="post" class="alf32"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="al-save"><input type="hidden" name="b" value="'.$b.'"><input type="hidden" name="ids" value="'.$e(implode(',',array_keys($list))).'">'
@@ -71,7 +71,7 @@ function pp203200_al_page(array $all,string $b,string $csrf,string $ok): string 
             if($s['less'])$q[]='Tabelis on, aga koostisosadest ei paista: '.$names($s['less']).'.';
             if(!$r['rows'])$q[]='Koostisosad on lisamata.';
         }
-        $li='<li'.($q||$new?' class="q32"':'').'><details><summary>'.pp207000_pic((string)$r['name'],[$b]).'<b>'.$e($r['name']).'</b><span data-on32>'.($s['on']?$e(implode(', ',array_map(static fn($k)=>PP203000_AL[$k][0],$s['on']))):'Allergeene pole').'</span></summary>'
+        $li='<li'.($q||$new?' class="q32"':'').'><details><summary>'.pp217900_pic((string)$id,$r,[$b]).'<b>'.$e($r['name']).'</b><span data-on32>'.($s['on']?$e(implode(', ',array_map(static fn($k)=>PP203000_AL[$k][0],$s['on']))):'Allergeene pole').'</span></summary>'
             .'<p class="ko32">'.$e(implode(', ',array_column($r['rows'],'i'))).'</p><div class="alg30">';
         foreach(PP203000_AL as $k=>[$n])$li.='<label><input type="checkbox" name="al['.$id.'][]" value="'.$k.'"'.(in_array($k,$s['on'],true)?' checked':'').'><span>'.pp203000_al_ico($k).$n.'</span></label>';
         $li.='</div></details><label class="ok32"><input type="checkbox" name="ok['.$id.']" value="1"'.($s['ok']?' checked':'').'><span>Õige<span class="sr">: '.$e($r['name']).'</span></span></label>'

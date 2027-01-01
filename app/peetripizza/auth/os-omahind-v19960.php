@@ -104,7 +104,7 @@ function pp19962_page(array $c): string {
             $t.='<td data-s="'.PP19251_SIZES[$s].'">'.(!$x?'—':($x['miss']?'<span class="no96" title="'.$e(implode(', ',array_unique($x['miss']))).'">puudub</span>':$e(pp1861_eur($x['c'])))).'</td>';}
         if($any&&!$ok&&count($sz)>1)$t=pp20400_missing($ms,count($sz)); // v20.4 (3)
         if(!$any)continue;
-        $tr78='<tr><th scope="row" class="th70">'.pp207000_pic((string)$r['name'],in_array($r['brand']??'',['peetri','pappa'],true)?[$r['brand']]:[]).'<a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a>'.pp202700_left_html($r,pp19962_cost($r,0,$conf),$conf).'</th>'.$t.'</tr>';if($ok)$ok78.=$tr78;else{$wt78.=$tr78;$n78++;}}
+        $tr78='<tr><th scope="row" class="th70">'.pp217900_pic((string)$id,$r,in_array($r['brand']??'',['peetri','pappa'],true)?[$r['brand']]:[]).'<a href="?v=retsept&amp;r='.$e($id).'">'.$e($r['name']).'</a>'.pp202700_left_html($r,pp19962_cost($r,0,$conf),$conf).'</th>'.$t.'</tr>';if($ok)$ok78.=$tr78;else{$wt78.=$tr78;$n78++;}}
     $end78='</tbody></table></div>';if($ok78!=='')$o.=$hd78.$ok78.$end78;
     if($wt78!=='')$o.='<details class="fo78 wt78"><summary>'.($n78===1?'1 pitsa ootab':$n78.' pitsat ootavad').' hinda</summary>'.$hd78.$wt78.$end78.'</details>';
     $o.='<p class="hint95">Ilma käibemaksuta.</p></section>';
