@@ -1710,7 +1710,7 @@ try{(function(){
    (page.querySelector('.pp140-intro')||page.firstElementChild)?.insertAdjacentElement('afterend',box)||page.prepend(box);}
   if(!site){box.innerHTML='<div class="pp176-missing-head"><strong>Kodulehel otsas</strong><small>Andmeid ei saanud kodulehelt laadida.</small></div>';return;}
   const all=[...site.missing_products.map(x=>({...x,t:'Toode'})),...site.missing_toppings.map(x=>({...x,t:'Lisand'}))];
-  const when=new Date((site.checked_at||0)*1000).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
+  const when=new Date((site.checked_at||0)*1000).toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'});
   const head='<div class="pp176-missing-head"><strong>Kodulehel otsas · klient ei saa tellida</strong><small>'+(site.temporarily_closed?'<b class="pp176-closed">Pitseeria on kodulehel ajutiselt suletud.</b> ':'')+
    (site.today_hours?'Täna avatud '+esc(site.today_hours)+' · ':'')+'Kontrollitud '+esc(when)+(site.stale?' (vana andmestik)':'')+' · ainult vaatamiseks</small></div>';
   box.innerHTML=head+(all.length?'<div class="pp176-chips">'+all.map(x=>'<span class="pp176-chip" data-type="'+esc(x.t)+'"><em>'+esc(x.t)+'</em>'+esc(x.name)+'</span>').join('')+'</div>':'<p class="pp176-none">Kodulehel on kõik saadaval.</p>');
@@ -1967,7 +1967,7 @@ try{(function(){
     copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
    }
    const ht=pp18581Handed(card);copy.hidden=false;
-   if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
+   if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
    else if(copy.dataset.pp18581Handed!==undefined)delete copy.dataset.pp18581Handed;
    const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',false); // v18.69 owner: no lateness anywhere (was red frame after 15 min)
    list.push(copy);
@@ -2651,7 +2651,7 @@ try{(function(){
  const root=document.documentElement;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  function deadline(o){try{if(typeof orderDeadline==='function')return orderDeadline(o)}catch(_){}const d=Number(o.deadline);return d>0?d:(Number(o.created)||0)+(Number(o.minutes)||20)*60000;}
  const qty=q=>{const n=Number(q);return Number.isFinite(n)&&n>0?n:1;};
@@ -2758,7 +2758,7 @@ try{(function(){
  'use strict';
  if(window.PP1729)return;
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  const byId=id=>orders().find(o=>String(o.id)===String(id));
@@ -2787,7 +2787,7 @@ try{(function(){
    const pre=o.status!=='done'&&(o.preorder?dl>0:o.deadlineSource==='official'&&dl>0&&cr>0&&dl-cr>=PRE); // v18.55: timing=preorder from peetripizza.ee
    let p=card.querySelector(':scope>.pp1729-pre');
    if(pre&&!p){p=document.createElement('div');p.className='pp1729-pre';card.prepend(p);}
-   if(p){if(!pre)p.remove();else{const tx='ETTETELLIMUS · '+hm(dl);if(p.textContent!==tx)p.textContent=tx;}}
+   if(p){if(!pre)p.remove();else{const dd=window.PPDAY?PPDAY(dl):'',tx='ETTETELLIMUS · '+(dd?dd.toUpperCase()+' ':'')+hm(dl);if(p.textContent!==tx)p.textContent=tx;}}
    // 2
    if(pm&&typeof pm.record==='function'){
     const foot=card.querySelector('.cardfoot');if(!foot)continue;
@@ -2847,7 +2847,7 @@ try{(function(){
  if(window.PP1730)return;
  const root=document.documentElement;
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return isNaN(d)?'':pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return isNaN(d)?'':pad(d.getHours())+':'+pad(d.getMinutes());};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  const byId=id=>orders().find(o=>String(o.id)===String(id));
@@ -3113,7 +3113,7 @@ try{(function(){
    '<p>Kell valmis: <b class="pp1737-at"></b></p></div>';
   sheet.hidden=false;hover(d);
  }
- function hover(m){const at=sheet.querySelector('.pp1737-at');if(at){const x=new Date(Date.now()+m*60000);at.textContent=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');}}
+ function hover(m){const at=sheet.querySelector('.pp1737-at');if(at){const x=new Date(Date.now()+m*60000);at.textContent=window.PPHM?PPHM(x):String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');}}
  function close(){sheet.hidden=true;target=null;}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function choose(m){
@@ -3171,7 +3171,7 @@ try{(function(){
   const rows=[...lite.parentElement.querySelectorAll(':scope>.settingsrow,:scope>.pp163-setting-row')];const anchor=rows[rows.length-1]||lite;
   const d=document.createElement('div');d.className='settingsrow';d.id='pp1738-row';
   d.innerHTML='<div><strong>Ekraani suurus</strong><small>Kõik tekst ja nupud suuremaks või väiksemaks. Kehtib ainult selles tahvlis.</small></div>'+
-   '<div class="pp1738-ctl"><button type="button" data-z="-" aria-label="Väiksemaks">A−</button><input id="pp1738-range" type="range" min="'+MIN+'" max="'+MAX+'" step="'+STEP+'" value="'+z+'" aria-label="Ekraani suurus"><button type="button" data-z="+" aria-label="Suuremaks">A+</button><button type="button" data-z="0" id="pp1738-val" title="'+(Z?'Automaatne suurus':'Tagasi 100%')+'">'+z+'%</button></div>';
+   '<div class="pp1738-ctl"><button type="button" data-z="-" aria-label="A− väiksemaks">A−</button><input id="pp1738-range" type="range" min="'+MIN+'" max="'+MAX+'" step="'+STEP+'" value="'+z+'" aria-label="Ekraani suurus"><button type="button" data-z="+" aria-label="A+ suuremaks">A+</button><button type="button" data-z="0" id="pp1738-val" title="'+(Z?'Automaatne suurus':'Tagasi 100%')+'">'+z+'%</button></div>';
   anchor.after(d);
   const r=d.querySelector('#pp1738-range');
   r.addEventListener('change',()=>set(Number(r.value)));
@@ -3414,7 +3414,7 @@ try{(function(){
    let prep=0;try{if(typeof minutes!=='undefined')prep=Number(minutes);}catch(_){} // Seaded → Valmistamisaeg
    if(!(prep>0))prep=Number(o.minutes);
    if(!(prep>0))prep=20;
-   const st=new Date(o.preorder&&Number(o.startAt)>0?Number(o.startAt):deadline(o)-prep*60000),hm=String(st.getHours()).padStart(2,'0')+':'+String(st.getMinutes()).padStart(2,'0');
+   const st=new Date(o.preorder&&Number(o.startAt)>0?Number(o.startAt):deadline(o)-prep*60000),hm=window.PPHM?PPHM(st):String(st.getHours()).padStart(2,'0')+':'+String(st.getMinutes()).padStart(2,'0');
    const name=(card.querySelector('.pp1733-name')||card.querySelector('.pp92-customer'))?.textContent?.trim()||'';
    const [L,B]=[due.children[0]?.textContent||'',due.children[1]?.textContent||''];
    const t=(L+' '+B).trim();

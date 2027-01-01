@@ -1599,7 +1599,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.31" defer></script
     <?php endif; ?>
 
     <?php // v19.39 (3): the things done most, first and together — call, KINNI / Ava, Ooteaeg ?>
-    <section class="b70 q37" aria-label="Kiirelt">
+    <section class="b70 q37" aria-label="Kiirelt: <?= $e($nameOf($id)) ?>">
      <div class="q37r">
       <?php if($tel!==''): ?><a class="btn70 tel37" href="tel:<?= $e($tel) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.3-2 1.3a11 11 0 0 0 6.8 6.8l1.3-2L21 15l-.5 2.4A2.5 2.5 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6a2.5 2.5 0 0 1 2.1-2.5z"/></svg>Helista köögile</a><?php endif; ?>
       <?php if($boss&&$inConf&&$sw['pause']): ?>

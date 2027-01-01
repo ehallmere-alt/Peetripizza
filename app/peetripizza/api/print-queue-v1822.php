@@ -129,7 +129,7 @@ if($action==='enqueue'){
  if(!is_string($oid)||!preg_match('/^(?:live-[a-f0-9]{24}|demo-[a-z0-9-]{1,24})$/D',$oid))pp1822_reply(422,['ok'=>false,'error'=>'invalid_order']);
  $items=[];
  foreach(array_slice(is_array($d['items']??null)?$d['items']:[],0,80) as $it){
-  if(!is_array($it))continue;$name=pp1822_str($it[0]??'',400);$q=filter_var($it[1]??1,FILTER_VALIDATE_INT);
+  if(!is_array($it))continue;$name=pp1822_str($it[0]??'',1000);$q=filter_var($it[1]??1,FILTER_VALIDATE_INT);
   if($name==='')continue;$items[]=[$name,max(1,min(999,$q===false?1:$q))];
  }
  if(!$items)pp1822_reply(422,['ok'=>false,'error'=>'no_items']);

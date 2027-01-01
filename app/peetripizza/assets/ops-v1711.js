@@ -65,7 +65,7 @@
     copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
    }
    const ht=pp18581Handed(card);copy.hidden=false;
-   if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
+   if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
    else if(copy.dataset.pp18581Handed!==undefined)delete copy.dataset.pp18581Handed;
    const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',false); // v18.69 owner: no lateness anywhere (was red frame after 15 min)
    list.push(copy);

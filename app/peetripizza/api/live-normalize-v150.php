@@ -124,7 +124,7 @@ function pp150_items(array $order):array {
         $addedKeys=['addedToppings','additionalToppings','extraToppings','extras','additions','added_toppings','additional_toppings','extra_toppings','toppingsAdded','addons','addOns'];
         foreach($addedKeys as $key){
             if(!isset($item[$key])||!is_array($item[$key]))continue;
-            foreach(array_slice($item[$key],0,25) as $t)$addTop($t);
+            foreach(array_slice($item[$key],0,40) as $t)$addTop($t);
         }
         // v18.35 real shape (order-shape.php, 30.11): pizzas[].toppings[] = {topping_id, name, isSauce, isOriginal}, no amount.
         // isOriginal=false → the customer added it (the same one twice → "2x"); added on top of the pizza's own → "topelt".
@@ -151,7 +151,7 @@ function pp150_items(array $order):array {
         foreach($origN as $v=>$n){if($n>1&&!isset($addedN[$v]))$addedN[$v]=$n-1;}
         foreach($sauces as $v=>$n)$spec[]='Kaste: '.($n>1?$n.'x ':'').str_replace(';',',',$v);
         $added=[];
-        foreach(array_slice($addedN,0,15,true) as $v=>$n){
+        foreach(array_slice($addedN,0,30,true) as $v=>$n){
             // extra on top of the pizza's own topping counts the own one too: own + 1 added = "x2 pepperoni"
             // v18.36 owner: "Не topelt а x2" → "x2 pepperoni" (count in total, like the panel)
             // v18.38 owner: "Если два раза добавка то 2x, если просто одна ещё тогда просто +" → count the additions only.
@@ -179,12 +179,12 @@ function pp150_items(array $order):array {
         // {name|pizzaName|pizza:{name}…, toppings[] {name,isOriginal,isRemoved…}, addedToppings[], removedToppings[]}.
         // Each half becomes «½: Margherita + jalapeno − sibul» (card chip «½ …», own «½» line on the ticket).
         foreach(pp19210_halves($item['halves']??$item['half']??$item['pizzaHalves']??$item['halfPizzas']??null) as $h)$spec[]='½: '.str_replace(';',',',$h);
-        foreach(array_slice(array_unique($removed),0,15) as $v)$spec[]='Ilma: '.str_replace(';',',',$v);
+        foreach(array_slice(array_unique($removed),0,25) as $v)$spec[]='Ilma: '.str_replace(';',',',$v);
         if($added)$spec[]='Lisandid: '.implode(', ',$added);
         if($spec)$name.=' — '.implode('; ',$spec);
         $quantity=$item['quantity']??$item['qty']??1;
         $quantity=is_numeric($quantity)?(int)$quantity:1;
-        $result[]=[pp150_text($name,400),max(1,min(99,$quantity))];
+        $result[]=[pp150_text($name,1000),max(1,min(99,$quantity))];
         foreach(array_slice($dipN,0,10,true) as $v=>$n)$result[]=[pp150_text($v,400),max(1,min(99,$n*max(1,$quantity)))];
     }
     return $result;
@@ -223,7 +223,7 @@ function pp19210_halves(mixed $raw): array {
         $plusN=array_count_values($plus);$parts=[$name!==''?$name:'Pool'];
         foreach(array_slice($plusN,0,10,true) as $v=>$n)$parts[]='+ '.($n>1?$n.'x ':'').$v;
         foreach(array_slice(array_unique($minus),0,10) as $v)$parts[]='− '.$v;
-        $out[]=pp150_text(implode(' ',$parts),160);
+        $out[]=pp150_text(implode(' ',$parts),320);
     }
     return $out;
 }

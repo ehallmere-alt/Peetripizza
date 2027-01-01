@@ -7,7 +7,7 @@
  'use strict';
  if(window.PP1856)return;window.PP1856=true;
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
  const DONE='button[data-kitchen-action="done"],button[data-action="done"]';
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  const isPre=o=>!!(o&&o.preorder&&Number(o.startAt)>0&&o.status!=='done');
@@ -19,7 +19,7 @@
   const o=orders().find(x=>String(x.id)===String(id));
   if(!waiting(o))return;
   e.preventDefault();e.stopImmediatePropagation();
-  try{typeof toast==='function'&&toast('Ettetellimus: alusta '+hm(Number(o.startAt))+', valmis '+hm(Number(o.deadline)))}catch(_){}
+  try{typeof toast==='function'&&toast('Ettetellimus: alusta '+(window.PPDAY&&PPDAY(Number(o.startAt))?PPDAY(Number(o.startAt)).toLowerCase()+' ':'')+hm(Number(o.startAt))+', valmis '+hm(Number(o.deadline)))}catch(_){}
  },true);
 
  function tick(){
@@ -28,7 +28,7 @@
    const o=map.get(card.dataset.orderId);
    const wait=waiting(o);
    for(const b of card.querySelectorAll(DONE)){
-    const tx=wait?'Alusta '+hm(Number(o.startAt)):'';
+    const dd=wait&&window.PPDAY?PPDAY(Number(o.startAt)):'',tx=wait?(dd||'Alusta')+' '+hm(Number(o.startAt)):''; // v21.0.57: «Homme 11:40», not «Alusta 11:40»
     if(wait){if(b.dataset.pp1856!==tx)b.dataset.pp1856=tx;if(b.getAttribute('aria-disabled')!=='true')b.setAttribute('aria-disabled','true');}
     else if(b.dataset.pp1856!==undefined){delete b.dataset.pp1856;b.removeAttribute('aria-disabled');}
    }

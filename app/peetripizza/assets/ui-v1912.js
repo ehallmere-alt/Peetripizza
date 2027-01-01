@@ -3,7 +3,7 @@
  'use strict';
  if(window.PP1912)return;window.PP1912=1;
  const pad=n=>String(n).padStart(2,'0');
- const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+ const hm=d=>window.PPHM?PPHM(d):pad(d.getHours())+':'+pad(d.getMinutes());
  const prep=()=>{let m=0;try{if(typeof minutes!=='undefined')m=Number(minutes);}catch(_){}return m>0?m:20;};
  // 1 — pre-order for another day (grey, folded card in the work column): "Alusta HH:MM" = due time minus Valmistamisaeg
  function start(){

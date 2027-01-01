@@ -22,7 +22,7 @@
    '<p>Kell valmis: <b class="pp1737-at"></b></p></div>';
   sheet.hidden=false;hover(d);
  }
- function hover(m){const at=sheet.querySelector('.pp1737-at');if(at){const x=new Date(Date.now()+m*60000);at.textContent=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');}}
+ function hover(m){const at=sheet.querySelector('.pp1737-at');if(at){const x=new Date(Date.now()+m*60000);at.textContent=window.PPHM?PPHM(x):String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');}}
  function close(){sheet.hidden=true;target=null;}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function choose(m){

@@ -28,7 +28,7 @@ async function test(name,fn){
 }
 function assert(c,m){if(!c)throw new Error(m)}
 async function page(browser,opts={}){
- const ctx=await browser.newContext({viewport:opts.viewport||{width:1180,height:820}});OPEN.add(ctx);ctx.on('close',()=>OPEN.delete(ctx));
+ const ctx=await browser.newContext({viewport:opts.viewport||{width:1180,height:820},...(opts.tz?{timezoneId:opts.tz}:{})});OPEN.add(ctx);ctx.on('close',()=>OPEN.delete(ctx));
  const p=await ctx.newPage();p.errors=[];
  p.on('pageerror',e=>p.errors.push('pageerror: '+e.message));
  p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource: the server responded with a status of (401|500)/.test(m.text()))p.errors.push('console: '+m.text())});
@@ -1060,12 +1060,12 @@ await test('v18.46.5: Taigna tellimine on a closed day (not Mon/Wed/Fri) hides T
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.5: Süsteemi tervis turns the "Failide kaitse" note green when private_data is really closed',async()=>{
- const p=await page(browser);
+ const p=await page(browser,{tz:'Europe/Tallinn'});
  await p.route('**/api/system-health.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,read_only:true,checked_at:Math.floor(Date.now()/1000),checks:[{key:'runtime',state:'ok',message:'ok'},{key:'http_protection',state:'warn',message:'Apache .htaccess kaitse on kirjas'}]})}));
  await p.route('**/private_data/**',r=>r.fulfill({status:401,body:'no'}));
  await p.goto(BASE+'health-v1795.php');await p.waitForTimeout(1500);
  const r=await p.evaluate(()=>({warn:document.getElementById('warnCount')?.textContent,ok:document.getElementById('okCount')?.textContent,why:document.getElementById('pp1828-why')?.textContent||''}));
- assert(r.warn==='0'&&r.ok==='2','protection note not green: '+JSON.stringify(r));
+ assert(r.warn==='0'&&r.ok==='3','protection note not green: '+JSON.stringify(r));
  assert(!/Failide kaitse/.test(r.why),'top line still mentions Failide kaitse');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
@@ -1149,12 +1149,12 @@ await test('v18.46.5: Taigna tellimine on a closed day (not Mon/Wed/Fri) hides T
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 await test('v18.46.5: Süsteemi tervis turns the "Failide kaitse" note green when private_data is really closed',async()=>{
- const p=await page(browser);
+ const p=await page(browser,{tz:'Europe/Tallinn'});
  await p.route('**/api/system-health.php*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,read_only:true,checked_at:Math.floor(Date.now()/1000),checks:[{key:'runtime',state:'ok',message:'ok'},{key:'http_protection',state:'warn',message:'Apache .htaccess kaitse on kirjas'}]})}));
  await p.route('**/private_data/**',r=>r.fulfill({status:401,body:'no'}));
  await p.goto(BASE+'health-v1795.php');await p.waitForTimeout(1500);
  const r=await p.evaluate(()=>({warn:document.getElementById('warnCount')?.textContent,ok:document.getElementById('okCount')?.textContent,why:document.getElementById('pp1828-why')?.textContent||''}));
- assert(r.warn==='0'&&r.ok==='2','protection note not green: '+JSON.stringify(r));
+ assert(r.warn==='0'&&r.ok==='3','protection note not green: '+JSON.stringify(r));
  assert(!/Failide kaitse/.test(r.why),'top line still mentions Failide kaitse');
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
@@ -2664,6 +2664,31 @@ const kitchen2016=async(orders,o={})=>{const p=await page(browser,{viewport:o.vp
  p.is=(i,s)=>p.waitForFunction(([id,s])=>shownOrders().find(x=>x.id===id)?.status===s,[liveOrder(i,'new').id,s],{timeout:9000});
  p.until=async(f,m)=>{for(let i=0;i<60;i++){if(f())return;await p.waitForTimeout(150)}throw new Error(m+': '+JSON.stringify({gw:p.gw,done:p.done,dialogs:p.dialogs,claims:p.claims}))};
  return p;};
+await test('v21.0.57: Süsteemi tervis names a wrong clock and a wrong time zone of the device',async()=>{
+ for(const [tz,off,want] of [['Europe/Tallinn',0,/^$/],['America/New_York',0,/^Väike märkus.*Selle seadme kell/],['Europe/Tallinn',600,/^Probleem: Selle seadme kell/]]){
+  const p=await page(browser,{tz});await p.route('**/api/system-health.php*',r=>r.fulfill({json:{ok:true,read_only:true,checked_at:Math.floor(Date.now()/1000)-off,checks:[{key:'runtime',state:'ok',message:'ok'}]}}));
+  await p.goto(BASE+'health-v1795.php');await p.waitForTimeout(800);const r=await p.evaluate(()=>({why:document.getElementById('pp1828-why').textContent,all:document.getElementById('checks').textContent}));
+  assert(want.test(r.why)&&(!off||/kell on 10 minutit ees/.test(r.all)),tz+' '+off+': '+JSON.stringify(r));await p.ctx.close();}
+});
+await test('v21.0.57: ticket — allergy only from the note, dough on its pizza, «HOMME»; Tallinn time on a tablet of another time zone; closed menu',async()=>{
+ const ctx=await browser.newContext({viewport:{width:1180,height:820},timezoneId:'America/New_York'});OPEN.add(ctx);const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ const t=Date.now();
+ const o1={...liveOrder(1,'new'),note:'Allergiaid ei ole, jätke uksele ilma helistamata',items:[['Margherita (large) — Põhi: gluten free; Juust: Vegan juust; Lisandid: Kreeka pähklid',1],['Hawaii (large) — Põhi: whole grain',1]]};
+ const o2={...liveOrder(2,'new'),note:'Olen tsöliaakiaga'},o3={...liveOrder(3,'active'),preorder:true,startAt:t+864e5,deadline:t+864e5+12e5,minutes:1460};
+ await p.route('**/api/live.php*',r=>r.fulfill({json:{ok:true,orders:[o1,o2,o3],updated_at:Math.floor(Date.now()/1000)}}));
+ await p.goto(url);await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pp172-mode [data-mode="live"]').click());
+ await p.waitForFunction(()=>document.querySelectorAll('#ordersPage .ordercard .pp1728-due').length>=3&&window.PPPrint169,null,{timeout:15000});await p.waitForTimeout(1500);
+ const r=await p.evaluate(([a,b,c])=>{const card=n=>document.querySelector('#ordersPage .ordercard[data-order-id$="'+n+'"]');const h=o=>PPPrint169.html(o);const al=x=>(x.match(/class="allergy[^"]*">([^<]*)/)||['',''])[1];
+  return {t1:al(h(a)),dough:/GLUTEENIVABA/i.test(h(a))&&/>Täistera</i.test(h(a)),t2:al(h(b)),pre:h(c).includes('HOMME '),s1:!!card('1').querySelector('.pp19680-allergy'),s2:card('2').querySelector('.pp19680-allergy')?.textContent||'',
+   line:card('3').querySelector('.pp1729-pre')?.textContent||'',btn:card('3').querySelector('[data-pp1856]')?.dataset.pp1856||'',due:card('2').querySelector('.pp1728-due').textContent,want:new Date(b.deadline).toLocaleTimeString('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}),
+   drawer:getComputedStyle(document.querySelector('#drawer')).visibility}},[o1,o2,o3]);
+ assert(/^NB! gluten$/i.test(r.t1.trim())&&r.dough,'chosen toppings are not an allergy, dough is written: '+JSON.stringify(r));
+ assert(/^ALLERGIA: tsöliaakiaga/i.test(r.t2)&&/TSÖLIAAKIAGA/.test(r.s2)&&!r.s1,'coeliac / «ei ole»: '+JSON.stringify(r));
+ assert(r.pre&&/HOMME /.test(r.line)&&/^Homme \d\d:\d\d$/.test(r.btn),'pre-order for tomorrow: '+JSON.stringify(r));
+ assert(r.due.includes(r.want)&&r.drawer==='hidden','time / menu: '+JSON.stringify(r));
+ await p.click('#menuBtn');await p.waitForTimeout(400);assert(await p.evaluate(()=>getComputedStyle(document.querySelector('#drawer')).visibility)==='visible','menu opens');
+ assert(!errs.length,errs.join(' | '));await ctx.close();
+});
 await test('v20.16a: «Tagasi» after the site already accepted — Valmis still works and goes to the site',async()=>{
  const p=await kitchen2016([liveOrder(1,'new')]);
  await p.press(1,'active');await p.is(1,'active');await p.click('#pp1711-undo-btn');await p.is(1,'new');

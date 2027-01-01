@@ -27,7 +27,7 @@ function pp201000_screen(array $c): string {
     $eile=false;if($T['n']<=0){$Y=pp1861_empty();$RY=[];$y0=$now->modify('-1 day')->format('Y-m-d');foreach($c['ids'] as $id){$t=pp1861_sum($c['pts'][$id]['days'],$y0,$day);$Y=pp1861_merge($Y,$t);if($t['n']>0)$RY[$id]=$raha?$t['m']:$t['n'];}
         if($Y['n']>0){$eile=true;$R=$RY;}}
     arsort($R);$h=(int)$now->format('G');$mx=$R?max(1,max($R)):1;$Z=$eile?pp1922_pizzas($Y['z'],5):($T['n']>0?pp1922_pizzas($T['z'],5):[]);
-    $o='<section class="ek10'.($raha?'':' ilma10').'"><header><img src="../assets/os-icon-192-v1894.png" alt="" width="56" height="56"><h2>Robinsoni Restoranid</h2><p>'.$e(ucfirst(PP1861_WD_LONG[(int)$now->format('N')]).' '.$now->format('j.n.Y')).'<b>'.$now->format('H:i').'</b></p></header>';
+    $o='<section class="ek10'.($raha?'':' ilma10').'"><header><img src="../assets/os-icon-192-v1894.png" alt="" width="56" height="56"><h1 class="sr">Suur ekraan</h1><h2>Robinsoni Restoranid</h2><p>'.$e(ucfirst(PP1861_WD_LONG[(int)$now->format('N')]).' '.$now->format('j.n.Y')).'<b>'.$now->format('H:i').'</b></p></header>';
     $bl55=$T['n']<=0&&pp215500_blind($c['ids'],$c['pts'],$now); // v21.0.55: nobody read today yet: «–», not «0 €»
     $o.='<div class="nr10">';
     if($raha)$o.='<div><span>Käive täna</span><b>'.($bl55?'–':$e(pp1881_eur0($T['m']))).'</b></div>';

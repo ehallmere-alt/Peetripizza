@@ -112,7 +112,7 @@ try{
  'use strict';
  if(window.PP1856)return;window.PP1856=true;
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
  const DONE='button[data-kitchen-action="done"],button[data-action="done"]';
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  const isPre=o=>!!(o&&o.preorder&&Number(o.startAt)>0&&o.status!=='done');
@@ -124,7 +124,7 @@ try{
   const o=orders().find(x=>String(x.id)===String(id));
   if(!waiting(o))return;
   e.preventDefault();e.stopImmediatePropagation();
-  try{typeof toast==='function'&&toast('Ettetellimus: alusta '+hm(Number(o.startAt))+', valmis '+hm(Number(o.deadline)))}catch(_){}
+  try{typeof toast==='function'&&toast('Ettetellimus: alusta '+(window.PPDAY&&PPDAY(Number(o.startAt))?PPDAY(Number(o.startAt)).toLowerCase()+' ':'')+hm(Number(o.startAt))+', valmis '+hm(Number(o.deadline)))}catch(_){}
  },true);
 
  function tick(){
@@ -133,7 +133,7 @@ try{
    const o=map.get(card.dataset.orderId);
    const wait=waiting(o);
    for(const b of card.querySelectorAll(DONE)){
-    const tx=wait?'Alusta '+hm(Number(o.startAt)):'';
+    const dd=wait&&window.PPDAY?PPDAY(Number(o.startAt)):'',tx=wait?(dd||'Alusta')+' '+hm(Number(o.startAt)):''; // v21.0.57: «Homme 11:40», not «Alusta 11:40»
     if(wait){if(b.dataset.pp1856!==tx)b.dataset.pp1856=tx;if(b.getAttribute('aria-disabled')!=='true')b.setAttribute('aria-disabled','true');}
     else if(b.dataset.pp1856!==undefined){delete b.dataset.pp1856;b.removeAttribute('aria-disabled');}
    }
@@ -262,7 +262,7 @@ try{
  if(window.PP1874)return;window.PP1874=true;
  const SOON=90; // minutes; further away (pre-orders) only the clock time
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  function text(o){
   const w=o&&o.serving==='delivery'&&o.wolt;if(!w||typeof w!=='object')return '';
@@ -2273,7 +2273,7 @@ try{
  'use strict';
  if(window.PP1912)return;window.PP1912=1;
  const pad=n=>String(n).padStart(2,'0');
- const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+ const hm=d=>window.PPHM?PPHM(d):pad(d.getHours())+':'+pad(d.getMinutes());
  const prep=()=>{let m=0;try{if(typeof minutes!=='undefined')m=Number(minutes);}catch(_){}return m>0?m:20;};
  // 1 — pre-order for another day (grey, folded card in the work column): "Alusta HH:MM" = due time minus Valmistamisaeg
  function start(){
@@ -2656,7 +2656,7 @@ try{
     }
     const d=Object.assign({},j.job.details,{viaHub:true,logged:!!j.job.agent_failed}); // 21.0.39: a ticket the agent failed on is in the log already
     let ok=false;try{ok=j.job.kind==='summary'?!!(window.PP18470Day&&window.PP18470Day.printLocal(d.summary)):P.print(d,j.job.kind||'manual')!==false}catch(_){ok=false} // 18.47: day summary
-    lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
+    lastPrinted=(d.number||'')+' · '+new Date().toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'});
     // 18.46.2: if "done" is lost (Wi-Fi blip) the server re-sends the ticket after 90 s = double ticket.
     // Retry "done" every 5 s for about 60 s, so the server hears it before 90 s. A job that was never printed still comes again.
     {const id=j.job.id,t0=Date.now();for(;;){try{await api({action:'done',job:id,printed:ok});break;}catch(e){if(/not_found|invalid_job/.test(String(e&&e.message))||Date.now()-t0>60000)break;await new Promise(r=>setTimeout(r,5000));}}}
@@ -5598,7 +5598,7 @@ try{
  'use strict';
  if(window.PP19680)return;
  const HALF_NAME=/^\s*half\s*(and|&|n)\s*half\s*$/i;
- const ALLERGY=/(allerg\p{L}*|аллерг\p{L}*|pähke?l\p{L}*|maapähke?l\p{L}*|орех\p{L}*|арахис\p{L}*|laktoos\p{L}*|lactose\p{L}*|piimavaba\p{L}*|munavaba\p{L}*|peanut\p{L}*|\bnut\p{L}*)/giu;
+ const ALLERGY=/(allerg\p{L}*|аллерг\p{L}*|pähke?l\p{L}*|maapähke?l\p{L}*|орех\p{L}*|арахис\p{L}*|целиак\p{L}*|ts[öo]liaak\p{L}*|co?eliac\p{L}*|лактоз\p{L}*|laktoos\p{L}*|lactose\p{L}*|piimavaba\p{L}*|munavaba\p{L}*|peanut\p{L}*|\bnuts?\b)/giu;
  const JUST_ALLERGY=/^(allerg|аллерг)/i;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -5624,7 +5624,7 @@ try{
 
  // 6 — allergy strip
  function allergy(card){
-  const note=Array.from(card.querySelectorAll('.customer-note')).map(n=>n.textContent||'').join(' ');
+  const note=Array.from(card.querySelectorAll('.customer-note')).map(n=>n.textContent||'').map(t=>window.PPAlert&&PPAlert.none?PPAlert.none(t):t).join(' ');
   const found=[];ALLERGY.lastIndex=0;
   for(const m of note.matchAll(ALLERGY)){const w=m[0].toLocaleUpperCase('et-EE');if(!found.includes(w))found.push(w);}
   let el=card.querySelector(':scope>.pp19680-allergy');

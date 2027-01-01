@@ -10,7 +10,7 @@
  'use strict';
  if(window.PP1729)return;
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  const byId=id=>orders().find(o=>String(o.id)===String(id));
@@ -39,7 +39,7 @@
    const pre=o.status!=='done'&&(o.preorder?dl>0:o.deadlineSource==='official'&&dl>0&&cr>0&&dl-cr>=PRE); // v18.55: timing=preorder from peetripizza.ee
    let p=card.querySelector(':scope>.pp1729-pre');
    if(pre&&!p){p=document.createElement('div');p.className='pp1729-pre';card.prepend(p);}
-   if(p){if(!pre)p.remove();else{const tx='ETTETELLIMUS · '+hm(dl);if(p.textContent!==tx)p.textContent=tx;}}
+   if(p){if(!pre)p.remove();else{const dd=window.PPDAY?PPDAY(dl):'',tx='ETTETELLIMUS · '+(dd?dd.toUpperCase()+' ':'')+hm(dl);if(p.textContent!==tx)p.textContent=tx;}}
    // 2
    if(pm&&typeof pm.record==='function'){
     const foot=card.querySelector('.cardfoot');if(!foot)continue;

@@ -71,7 +71,7 @@ async function load(quiet) {
       outer.className = 'bar';
       outer.title = 'Kell ' + h + ': ' + n +
         (n === 1 ? ' tellimus' : ' tellimust');
-      outer.setAttribute('aria-label',outer.title);
+      outer.setAttribute('role','img');outer.setAttribute('aria-label',outer.title);
 
       const bar = document.createElement('div');
       bar.className = 'bar-inner' +

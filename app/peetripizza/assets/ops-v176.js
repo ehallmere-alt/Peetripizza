@@ -38,7 +38,7 @@
    (page.querySelector('.pp140-intro')||page.firstElementChild)?.insertAdjacentElement('afterend',box)||page.prepend(box);}
   if(!site){box.innerHTML='<div class="pp176-missing-head"><strong>Kodulehel otsas</strong><small>Andmeid ei saanud kodulehelt laadida.</small></div>';return;}
   const all=[...site.missing_products.map(x=>({...x,t:'Toode'})),...site.missing_toppings.map(x=>({...x,t:'Lisand'}))];
-  const when=new Date((site.checked_at||0)*1000).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});
+  const when=new Date((site.checked_at||0)*1000).toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'});
   const head='<div class="pp176-missing-head"><strong>Kodulehel otsas · klient ei saa tellida</strong><small>'+(site.temporarily_closed?'<b class="pp176-closed">Pitseeria on kodulehel ajutiselt suletud.</b> ':'')+
    (site.today_hours?'Täna avatud '+esc(site.today_hours)+' · ':'')+'Kontrollitud '+esc(when)+(site.stale?' (vana andmestik)':'')+' · ainult vaatamiseks</small></div>';
   box.innerHTML=head+(all.length?'<div class="pp176-chips">'+all.map(x=>'<span class="pp176-chip" data-type="'+esc(x.t)+'"><em>'+esc(x.t)+'</em>'+esc(x.name)+'</span>').join('')+'</div>':'<p class="pp176-none">Kodulehel on kõik saadaval.</p>');

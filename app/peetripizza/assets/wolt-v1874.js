@@ -10,7 +10,7 @@
  if(window.PP1874)return;window.PP1874=true;
  const SOON=90; // minutes; further away (pre-orders) only the clock time
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  function text(o){
   const w=o&&o.serving==='delivery'&&o.wolt;if(!w||typeof w!=='object')return '';

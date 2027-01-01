@@ -10,7 +10,7 @@
  const pass=$('password'),submit=$('pl-submit');
  // Clock & date
  const clock=$('pl-clock'),date=$('pl-date');
- function tick(){const d=new Date();if(clock)clock.textContent=d.toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'});if(date)date.textContent=d.toLocaleDateString('et-EE',{weekday:'long',day:'numeric',month:'long'});}
+ function tick(){const d=new Date();if(clock)clock.textContent=d.toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'});if(date)date.textContent=d.toLocaleDateString('et-EE',{timeZone:'Europe/Tallinn',weekday:'long',day:'numeric',month:'long'});}
  tick();setInterval(tick,10000);
  // Remember last pizzeria
  const last=read();
@@ -18,7 +18,7 @@
  const lastRadio=radios.find(x=>x.value===last);
  if(lastRadio)lastRadio.closest('.pl-place')?.querySelector('.pl-place-last')?.removeAttribute('hidden');
  const checked=radios.find(r=>r.checked);
- if(checked)checked.closest('.pl-place')?.scrollIntoView({block:'nearest'});
+ // 21.0.57: no scroll on load, the phone opened the page with the logo cut off (a chosen place is shown on top, folded).
  // Focus where the cook has to act
  // v17.20: on a phone/touch screen do not focus on load (the keyboard jumped up and covered the page).
  const touch=matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:600px)').matches;

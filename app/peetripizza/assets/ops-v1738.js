@@ -15,7 +15,7 @@
   const rows=[...lite.parentElement.querySelectorAll(':scope>.settingsrow,:scope>.pp163-setting-row')];const anchor=rows[rows.length-1]||lite;
   const d=document.createElement('div');d.className='settingsrow';d.id='pp1738-row';
   d.innerHTML='<div><strong>Ekraani suurus</strong><small>Kõik tekst ja nupud suuremaks või väiksemaks. Kehtib ainult selles tahvlis.</small></div>'+
-   '<div class="pp1738-ctl"><button type="button" data-z="-" aria-label="Väiksemaks">A−</button><input id="pp1738-range" type="range" min="'+MIN+'" max="'+MAX+'" step="'+STEP+'" value="'+z+'" aria-label="Ekraani suurus"><button type="button" data-z="+" aria-label="Suuremaks">A+</button><button type="button" data-z="0" id="pp1738-val" title="'+(Z?'Automaatne suurus':'Tagasi 100%')+'">'+z+'%</button></div>';
+   '<div class="pp1738-ctl"><button type="button" data-z="-" aria-label="A− väiksemaks">A−</button><input id="pp1738-range" type="range" min="'+MIN+'" max="'+MAX+'" step="'+STEP+'" value="'+z+'" aria-label="Ekraani suurus"><button type="button" data-z="+" aria-label="A+ suuremaks">A+</button><button type="button" data-z="0" id="pp1738-val" title="'+(Z?'Automaatne suurus':'Tagasi 100%')+'">'+z+'%</button></div>';
   anchor.after(d);
   const r=d.querySelector('#pp1738-range');
   r.addEventListener('change',()=>set(Number(r.value)));

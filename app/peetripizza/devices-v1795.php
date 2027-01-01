@@ -43,7 +43,7 @@ button{background:#16824f;color:white;border:0;border-radius:11px;padding:11px 1
 main{padding:16px 12px}
 }
 </style>
-<script src="assets/fetch-limit-v213800.js?v=21.0.40" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/devices-v1795.js?v=21.0.50" defer></script>
+<script src="assets/fetch-limit-v213800.js?v=21.0.57" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/devices-v1795.js?v=21.0.50" defer></script>
 <script src="assets/admin-v1890.js?v=21.0.50" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">

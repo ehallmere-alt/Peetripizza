@@ -10,7 +10,7 @@
  if(window.PP1730)return;
  const root=document.documentElement;
  const pad=n=>String(n).padStart(2,'0');
- const hm=t=>{const d=new Date(t);return isNaN(d)?'':pad(d.getHours())+':'+pad(d.getMinutes());};
+ const hm=t=>{if(window.PPHM)return PPHM(t);const d=new Date(t);return isNaN(d)?'':pad(d.getHours())+':'+pad(d.getMinutes());};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function orders(){try{return typeof shownOrders==='function'?shownOrders():[]}catch(_){return []}}
  const byId=id=>orders().find(o=>String(o.id)===String(id));
