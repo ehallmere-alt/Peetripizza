@@ -86,6 +86,14 @@ function pp206400_top(bool $mgr,DateTimeImmutable $now,string $csrf): string {
     foreach($L as $k)$o.='<li><a href="?v='.pp206400_e($k).'">'.pp206400_e(pp206400_pages()[$k][0]).'</a>'.pp206400_btn($k,$csrf,false).'</li>';
     return $o.'</ul></section>';
 }
+/** v21.0.61: the six pages opened most in the last 30 days; '' until at least three are known. */
+function pp206400_often(bool $mgr,array $off): string {
+    $P=pp206400_pages();$n=[];$sec=[];foreach(pp206000_map() as [,$S])foreach($S as $k=>[,,$L])foreach($L as $p)$sec[$p[0]]=(string)$k;
+    foreach((array)(pp1881m_read(PP206400_COUNT)['d']??[]) as $k=>$d)if(isset($P[$k])&&!($mgr&&$P[$k][1])&&!in_array($k,$off,true)&&($s=array_sum(array_map('intval',(array)$d)))>1)$n[$k]=$s;
+    if(count($n)<3)return '';arsort($n);$o='<section class="panel of61"><h2>Avad kõige rohkem</h2><ul>';
+    foreach(array_keys(array_slice($n,0,6,true)) as $k)$o.='<li><a href="?v='.pp206400_e($k).'">'.pp207000_ico($k,$sec[$k]??'').'<span>'.pp206400_e($P[$k][0]).'</span></a></li>';
+    return $o.'</ul></section>';
+}
 function pp206400_bottom(bool $mgr,string $csrf): string {
     $H=array_filter(pp206400_hidden(),static fn($k)=>!($mgr&&pp206400_pages()[$k][1]));if(!$H)return '';
     $o='<section class="panel k60 un64" id="peidetud64"><h2>Peidetud</h2><ul>';

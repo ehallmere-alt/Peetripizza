@@ -28,3 +28,12 @@ function pp215900_lost_line(array $pts,string $from): string {
     $l='';$c=0;foreach($pts as $p){$x=pp215900_lost((array)($p['days']??[]));if($x!==''&&$x>=$from){$c++;$l=max($l,$x);}}
     return $c?'Kuni '.(new DateTimeImmutable($l))->format('j.n.Y').' on osa päevade andmed puudulikud'.(count($pts)>1?' ('.$c.' '.($c===1?'pitseeria':'pitseeriat').')':'').': tegelik müük oli suurem.':'';
 }
+/** v21.0.61 Tervis → «Müügiajalugu»: since when every day is whole, and the last copy. [state, text]. */
+function pp216100_history(array $pts,array $copies,DateTimeImmutable $now): array {
+    $d=static fn(string $k,int $add=0):string=>(new DateTimeImmutable($k.' 12:00'))->modify('+'.$add.' days')->format('j.n.Y');
+    $from='';$lost='';foreach($pts as $p){$D=(array)($p['days']??[]);if(!$D)continue;$k=(string)min(array_keys($D));$from=$from===''?$k:min($from,$k);$lost=max($lost,pp215900_lost($D));}
+    if($from==='')return ['off','Päevi pole veel kogutud'];
+    [$at,$n,$m]=$copies;$t=$at>0?(new DateTimeImmutable('@'.$at))->setTimezone($now->getTimezone()):null;
+    $fresh=$t!==null&&$now->getTimestamp()-$at<3*86400;
+    return [$fresh?'ok':'warn',($lost!==''?'Terve alates '.$d($lost,1):'Alates '.$d($from)).'. '.($t===null?'Koopiat pole veel tehtud':'Viimane koopia '.$t->format('j.n').' kell '.$t->format('H:i').($m>0?', kuukoopiaid '.$m:''))];
+}

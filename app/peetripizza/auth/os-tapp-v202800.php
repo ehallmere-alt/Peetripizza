@@ -62,7 +62,7 @@ function pp202800_why(array $rows): string {
     $N=['tahvel'=>'Tahvel pole võrgus','printer'=>'Printer','sait'=>'Koduleht','wolt'=>'Wolt'];$n=[];
     foreach($rows as $r)if(!$r['idle'])foreach($r['parts'] as $k=>$x)if($x[0]==='warn')$n[$k]=($n[$k]??0)+1;
     $o=[];foreach($N as $k=>$t)if(isset($n[$k]))$o[]='<span>'.$t.': <b>'.$n[$k].'</b></span>';
-    return $o?'<p class="why28">'.implode('',$o).'</p>':'';
+    return array_sum($n)>1?'<p class="why28">'.implode('',$o).'</p>':'';
 }
 
 /** (8) */

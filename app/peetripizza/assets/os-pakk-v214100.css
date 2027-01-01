@@ -131,3 +131,28 @@ html body.os93 .pp42>form+.empty{margin-top:14px}
  html body.os93.org67.v-kohad:not(.tx1):not(.tx2) .r21 details.k93>summary>:not(h2,.site70,.chev81){grid-area:auto/1/auto/2!important;justify-self:start!important;margin:3px 0 0 32px!important;padding-left:0!important}
  html body.os93.org67.v-kohad:not(.tx1):not(.tx2) .r21 details.k93>summary>.chev81{grid-column:2;grid-row:1/span 3;align-self:center}
 }
+/* v21.0.61: buttons in the heading, no empty strips and tiles */
+html body.os93 .tn95>header .hb61{display:flex;gap:8px;margin-left:auto}
+html body.os93 .tn95>header .hb61>*{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 16px;border:1px solid #cfd9d2!important;border-radius:12px;background:#fff!important;color:#17643f!important;font:inherit;font-size:15px;font-weight:650;text-decoration:none;cursor:pointer}
+html body.os93 .tn95>header .hb61 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+html body.os93.pr48on .tn95>header .hb61{display:none}
+@media(max-width:560px){html body.os93 .tn95>header .hb61{order:3;width:100%;margin:0}html body.os93 .tn95>header .hb61>*{flex:1;justify-content:center}}
+html body.os93 .tv44list>.tv44p:not(.tv44p~.tv44p):not(:has(~.tv44p)){grid-column:1/-1}
+html body.os93.org67 .a4 .a4kpis:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){html body.os93.org67:not(.pr48on) .a4 .a4kpis:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}html body.os93.org67 .a4 .a4kpis>:nth-child(3):last-child{grid-column:1/-1}}
+html body.os93 .empty22 .ph61{display:block;margin-top:4px;font-size:14px;color:#56655c}
+html body.os93.org67 .koik60>.of61{column-span:all;grid-column:1/-1;margin:0 0 16px!important;padding:16px 20px 10px}
+@media(min-width:721px){html body.os93.org67 .koik60>.of61 ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body.os93.org67.v-retseptid .rc251>.rc251-head.lt61{background:none;color:#13241b;padding:2px 4px;border-radius:0;box-shadow:none}
+html body.os93.org67.v-retseptid .rc251>.rc251-head.lt61::before,html body.os93.org67.v-retseptid .rc251>.rc251-head.lt61::after{content:none}
+html body.os93.org67.v-retseptid .lt61 p{color:#56655c}
+html body.os93.org67.v-retseptid .lt61 .bb99-print{border:1px solid #cfd9d2}
+html body.os93 .ln61{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-weight:650;text-decoration:none}
+html body.os93.v-tooted .sold580>header{flex-wrap:wrap;gap:8px 12px}
+html body.os93.v-tooted .sold580>header>.dt57{margin:0;border-radius:12px}
+html body.os93.v-tooted .sold580>header>.dt57>summary{min-height:44px;gap:12px}
+html body.os93.v-tooted .sold580>header>.dt57[open]{flex:1 1 100%;order:9}
+html body.os93 .ad61 summary{font-weight:700;min-height:44px}
+html body.os93.v-tooted .sold580>header>.dt57:not([open]){order:1;margin-left:auto}
+html body.os93.v-tooted .sold580>header>:not(h2,.dt57){order:2;flex:1 1 100%;margin:0}
+@media screen and (min-width:721px){html body.os93 .a4 .nr215 :is(td,thead th):last-child{display:none}}

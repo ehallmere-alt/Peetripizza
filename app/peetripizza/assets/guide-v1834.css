@@ -4,3 +4,6 @@
 #settingsPage .pp1834-guide small{display:block;color:#4f5f56;font-size:14px}
 #settingsPage .pp1834-guide a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#14683f;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
 .pl-card .pl1834-guide{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:10px;border-radius:12px;border:1px solid #cfddd4;color:#14683f;font-weight:800;text-decoration:none;background:#fff}
+/* v21.0.61: help in one row */
+html body #settingsPage#settingsPage .pp2161-abi{justify-content:flex-start!important;gap:8px!important}
+html body #settingsPage#settingsPage .pp2161-abi>div{flex:1 1 60px!important}

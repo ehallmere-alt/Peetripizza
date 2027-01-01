@@ -95,7 +95,7 @@ css=open(WEB+'/assets/os-menu-v19450.css').read()
 pap=re.findall(r'\.mn450-pappa[^{]*\{([^}]*)\}',css)
 check('Pappa CSS has no green',pap and not any(g in ''.join(pap).lower() for g in ['#1f7a4f','#0f3d2a','#082619']),pap)
 cssx=re.sub(r'/\*.*?\*/','',css,flags=re.S);check('no animation in CSS','animation' not in cssx and 'transition' not in cssx)
-c,h,_=req(o,'os/?v=retseptid');check('Retseptid: «Prindi menüü» opens Trükised','class="bb99-print mn450-go" href="?v=trykised&amp;osa=menuu#valik64"' in h and 'v=menuu"' not in h)
+c,h,_=req(o,'os/?v=retseptid');check('Retseptid: the printed menu is a link to Trükised','class="ln61" href="?v=trykised&amp;osa=menuu#valik64"' in h and 'v=menuu"' not in h)
 
 # 6 Juhataja (Kose = Pappa): reads only, his brand only
 m={};c,html,_=req(m,'os/');req(m,'os/',{'csrf':csrf(html),'action':'owner-login','password':'juhataja-mari-1'})

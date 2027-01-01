@@ -24,10 +24,11 @@
   const key=JSON.stringify([c,d.order_day,d.holiday||null]);if(key===shown)return;shown=key;
   box.replaceChildren(...(c.list||[]).map(card));
   // 21.0.37: an order day on a public holiday (first: Fri 1.1). We do not know where it moves, so only «ask».
-  const h=d.holiday;
-  if(h){const a=el('article','cm88 ask88 ph137');
+  const h=d.holiday;let hol=null; // v21.0.61: the holiday and «pole näha» are one card, not two
+  if(h){const a=hol=el('article','cm88 ask88 ph137');
    a.append(el('h2','',(h.today?'Täna':DAY(h.day))+' on '+h.name),el('p','',h.today?'Küsi üle, kas täna saab tainast tellida.':'See on taigna tellimispäev. Küsi üle, kas siis saab tellida.'+(h.order_today?' Kui ei saa, arvesta sellega tänases tellimuses.':'')));box.prepend(a);}
-  if(c.state==='unknown'){const a=el('article','cm88'+(c.usual?' ask88':''));a.append(el('h2','','Eilset taignatellimust pole näha'),el('p','','Vaata kodulehe paneelist, kas ja kui palju tainast täna tuleb. '+(c.read?'Kodulehte loeti eile viimati kell '+c.read+'.':'Kodulehte eile ei loetud.')));box.append(a);}
+  if(c.state==='unknown'){const say='Vaata kodulehe paneelist, kas ja kui palju tainast täna tuleb. '+(c.read?'Kodulehte loeti eile viimati kell '+c.read+'.':'Kodulehte eile ei loetud.');
+   if(hol)hol.append(el('p','','Eilset taignatellimust pole näha. '+say));else{const a=el('article','cm88'+(c.usual?' ask88':''));a.append(el('h2','','Eilset taignatellimust pole näha'),el('p','',say));box.append(a);}}
   box.hidden=!box.childElementCount;
   // the old line «Kodulehel tellitud täna» says the same (or «veel mitte midagi» on a day without ordering)
   document.documentElement.classList.toggle('pp2088-line',(c.list||[]).some(x=>x.when==='tomorrow')||d.order_day===false);

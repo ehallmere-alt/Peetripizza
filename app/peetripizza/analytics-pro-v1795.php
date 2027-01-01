@@ -3,6 +3,8 @@ declare(strict_types=1);
 require_once __DIR__.'/auth/bootstrap.php';
 require_once __DIR__.'/auth/admin-v1890.php';require_once __DIR__.'/auth/back-v19990.php'; // v18.90: brand + one look
 pp_require_login(false); // 18.28: expired session → login page, not JSON
+// v21.0.61 owner 01.01: one Statistika in the kitchen. The old address (bookmark) opens it; the page below stays for ?vana=1.
+if(!isset($_GET['vana'])){header('Cache-Control: no-store');header('Location: dashboard.php#statistika',true,302);exit;}
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');

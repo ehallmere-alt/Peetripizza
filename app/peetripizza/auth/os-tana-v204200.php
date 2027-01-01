@@ -109,8 +109,8 @@ function pp204200_calendar(array $c): string {
         $o.='<div class="wk42">';for($i=0;$i<7;$i++){$d=$w->modify('+'.$i.' days');$k=$d->format('Y-m-d');$o.='<div class="dy42 s'.($i+1).($k===$today?' tn42':'').($d->format('Y-m')!==$m?' out42':'').'"><time datetime="'.$k.'">'.(int)$d->format('j').'</time>'.(pp204200_dough($k)?(pp212800_dough($k)!==''?'<em title="Püha: küsi, kas tainast saab tellida">tainas?</em>':'<em title="Tainapäev">tainas</em>'):'').'</div>';}
         $o.=$bars.'</div>';}
     $o.='</div><div class="ph42">'.pp207600_month($G,$g0,$g1,$m,$today).(pp204200_agenda($L,$a->format('Y-m-d'),$z->format('Y-m-d'),$today,false)?:'<p class="nt42">Sel kuul pole midagi plaanis.</p>').'<p class="nt42"><u class="dg76">Tainast</u> tellitakse E, K ja R kuni 15:05. Pühal küsi, kas saab tellida.</p></div>';
-    $o.='<ul class="lg42">';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&($c['boss']||!in_array($k,['postitus','uus','yleandmine'],true)))$o.='<li class="k-'.$k.'"><i aria-hidden="true">'.pp209400_kind($k).'</i>'.$n.'</li>';
-    return $o.'</ul></section>'.($c['boss']?'<p class="lk42"><a href="?v=kampaaniad&amp;uus=1">Lisa kampaania</a><a href="?v=kampaaniad&amp;osa=reklaam&amp;leht=plaan">Postituste plaan</a></p>':'');
+    $on=array_column([...$L,...$G],'k','k');$lg='';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&isset($on[$k])&&($c['boss']||!in_array($k,['postitus','uus','yleandmine'],true)))$lg.='<li class="k-'.$k.'"><i aria-hidden="true">'.pp209400_kind($k).'</i>'.$n.'</li>';
+    return $o.($lg!==''?'<ul class="lg42">'.$lg.'</ul>':'').'</section>'.($c['boss']?'<p class="lk42"><a href="?v=kampaaniad&amp;uus=1">Lisa kampaania</a><a href="?v=kampaaniad&amp;osa=reklaam&amp;leht=plaan">Postituste plaan</a></p>':'');
 }
 
 /* ---------------- 141 ---------------- */

@@ -11,7 +11,7 @@
   if(/^live-/.test(id)&&P&&typeof P.fromRaw==='function'){const r=P.fromRaw(id);if(r&&Array.isArray(r.items)&&r.items.length)return r;}
   const o=orders().find(x=>String(x.id)===String(id));if(!o)return null;
   let note='';try{note=typeof kitchenNote==='function'?kitchenNote(o):(o.note||'')}catch(_){note=o.note||''}
-  return {id:String(o.id),number:String(o.number),customer:String(o.customerName||''),customerName:String(o.customerName||''),customerPhone:String(o.customerPhone||''),dineIn:!!o.dineIn,status:String(o.status),serving:String(o.serving||''),payment:o.payment||'',deadline:Number(o.deadline)||((Number(o.accepted||o.created)>0&&Number(o.minutes)>0)?Number(o.accepted||o.created)+Number(o.minutes)*60000:0),note:String(note||''),created:Number(o.created)||0,items:(Array.isArray(o.items)?o.items:[]).map(v=>Array.isArray(v)?[String(v[0]),Number(v[1])||0]:[String(v?.name||''),Number(v?.quantity)||1])};
+  return {id:String(o.id),number:String(o.number),customer:String(o.customerName||''),customerName:String(o.customerName||''),customerPhone:String(o.customerPhone||''),customerAddress:String(o.customerAddress||''),addressNote:String(o.addressNote||''),dineIn:!!o.dineIn,status:String(o.status),serving:String(o.serving||''),payment:o.payment||'',deadline:Number(o.deadline)||((Number(o.accepted||o.created)>0&&Number(o.minutes)>0)?Number(o.accepted||o.created)+Number(o.minutes)*60000:0),note:String(note||''),created:Number(o.created)||0,items:(Array.isArray(o.items)?o.items:[]).map(v=>Array.isArray(v)?[String(v[0]),Number(v[1])||0]:[String(v?.name||''),Number(v?.quantity)||1])};
  }
  function add(){
   // 18.28 (owner): the button sits at the bottom of the card, left of the main button. Header line as fallback.

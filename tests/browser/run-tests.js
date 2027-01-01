@@ -1231,7 +1231,7 @@ await test('v18.47: Kui midagi ei tööta page has 8 cards in ET/RU/EN, opens fr
  await p.goto(url);await p.waitForTimeout(1000);await p.evaluate(()=>document.querySelector('#drawer [data-page="settings"]').click());await p.waitForTimeout(500);
  assert(await visible(p,'#settingsPage .pp18470-help a[href="abi.php"]'),'Seaded has no "Kui midagi ei tööta" row');
  const look=[];
- for(const f of ['settings-pro-v1795.php','health-v1795.php','devices-v1795.php','analytics-pro-v1795.php','site-sync-v1833.php','abi.php']){
+ for(const f of ['settings-pro-v1795.php','health-v1795.php','devices-v1795.php','analytics-pro-v1795.php?vana=1','site-sync-v1833.php','abi.php']){
   await p.goto(BASE+f);await p.waitForTimeout(300);
   look.push(await p.evaluate(()=>{const h=document.querySelector('main h1'),b=document.querySelector('header a');const hs=getComputedStyle(h);
    return [hs.fontSize,hs.fontWeight,Math.round(h.getBoundingClientRect().x),Math.round(b.getBoundingClientRect().x),Math.round(document.querySelector('body>header').getBoundingClientRect().height)].join(' ')}));
@@ -1338,13 +1338,13 @@ await test('v19.30: cards pack 2 — type stripe, note under the name, changed-p
   return {stripeA:getComputedStyle(a,'::after').display,stripeB:getComputedStyle(b,'::after').display,
    noteFirst:note.getBoundingClientRect().top<first.getBoundingClientRect().top,
    marks:lines.map(l=>getComputedStyle(l).boxShadow.includes('233, 162, 59')),
-   addrOne:addr?getComputedStyle(addr).whiteSpace==='nowrap':null,
+   addrOne:addr?addr.scrollWidth<=addr.clientWidth+1&&addr.getBoundingClientRect().width>a.getBoundingClientRect().width*.8:null,
    paid:parseFloat(getComputedStyle(b.querySelector('.price')).fontSize),cash:parseFloat(getComputedStyle(a.querySelector('.price')).fontSize)};});
  // v19.62 owner «что это на карточках за полосы лишние?»: the type stripe is off (the status frame stays)
  assert(r.stripeA==='none'&&r.stripeB==='none','type stripe still drawn: '+JSON.stringify(r));
  assert(r.noteFirst,'note is not above the products: '+JSON.stringify(r));
  assert(r.marks[0]===false&&r.marks[1]===false,'changed-pizza mark must be gone (19.68 owner pack, 5): '+JSON.stringify(r));
- assert(r.addrOne===true,'address not one line: '+JSON.stringify(r));
+ assert(r.addrOne===true,'v21.0.61: address cut or narrower than the card: '+JSON.stringify(r));
  assert(r.paid<r.cash&&r.paid<=20,'paid sum not smaller: '+JSON.stringify(r));
  await p.setViewportSize({width:430,height:900});await p.waitForTimeout(600);
  const btn=await p.evaluate(()=>{const b=[...document.querySelectorAll('#ordersPage .pp1741-start')].find(x=>x.getClientRects().length);return b?{after:getComputedStyle(b,'::after').content,label:b.getAttribute('aria-label')||'',h:b.getBoundingClientRect().height}:null;});
@@ -1734,7 +1734,7 @@ await test('v19.45: «Pildista» pizza photo is cut to a square (max 1200), a le
 });
 await test('v19.48: logo on the side pages (Halduskeskus, juhend, Köögi kontroll, Abi), loaded, logo and header inside the phone width',async()=>{
  const p=await browser.newPage({viewport:{width:390,height:800}});
- for(const [page,sel] of [['settings-pro-v1795.php','header .pp19480-brand img.pp19480-logo'],['analytics-pro-v1795.php','header .pp19480-brand img.pp19480-logo'],['devices-v1795.php','header.pp19480-head img.pp19480-logo'],['health-v1795.php','header.pp19480-head img.pp19480-logo'],['juhend.php','.top img.pp19480-juhend'],['abi.php','header img.pp19480-abi']]){
+ for(const [page,sel] of [['settings-pro-v1795.php','header .pp19480-brand img.pp19480-logo'],['analytics-pro-v1795.php?vana=1','header .pp19480-brand img.pp19480-logo'],['devices-v1795.php','header.pp19480-head img.pp19480-logo'],['health-v1795.php','header.pp19480-head img.pp19480-logo'],['juhend.php','.top img.pp19480-juhend'],['abi.php','header img.pp19480-abi']]){
   await p.goto(BASE+page);await p.waitForLoadState('load');
   const r=await p.evaluate(s=>{const i=document.querySelector(s);const h=i&&i.closest('header');return i?{ok:i.complete&&i.naturalWidth>0,w:Math.max(i.getBoundingClientRect().right,h?h.scrollWidth:0),alt:i.alt}:null},sel);
   assert(r&&r.ok,page+': logo missing or not loaded');assert(r.alt==='Peetri Pizza',page+': alt '+(r&&r.alt));assert(r.w<=390,page+': logo/header wider than the phone '+r.w);
@@ -1794,7 +1794,7 @@ await test('v19.56: kitchen even and finger-sized — tap a pizza = made (surviv
  assert(ed<=1,'Seaded right edge off by '+ed);
  await p.evaluate(()=>{const a=document.querySelector('#drawer [data-page=products]');a&&a.click()});await p.waitForTimeout(800);
  const m=await p.evaluate(()=>{const c=document.querySelector('#productList .pp140-card.is-available .pp140-card-details');return c?getComputedStyle(c,'::after').content:''});
- assert(/MÜÜB/.test(m),'Tooted tile without MÜÜB: '+m);
+ assert(!/MÜÜB/.test(m),'v21.0.61: Tooted says «MÜÜB» on every tile again: '+m);
  // dough: every control inside its tile at a narrow width
  await p.goto(BASE+'dough.php?embed=1');await p.waitForTimeout(1200);
  const out=await p.evaluate(()=>[...document.querySelectorAll('#items .item')].filter(it=>{const r=it.getBoundingClientRect();return [...it.querySelectorAll('.controls button')].some(b=>{const q=b.getBoundingClientRect();return q.right>r.right+0.5||q.height<56})}).map(it=>it.querySelector('.itemname').firstChild.textContent));
@@ -1831,7 +1831,7 @@ await test('v19.57: Halduskeskus — three tiles in one row on the tablet, «Kod
 await test('v19.99: one back button on the side pages — white pill, arrow, 44 px, nothing wider than the phone; not on the kitchen screen',async()=>{
  const p=await browser.newPage({viewport:{width:390,height:800}});
  for(const u of ['settings-pro-v1795','health-v1795','devices-v1795','analytics-pro-v1795','site-sync-v1833','abi','check','juhend','dough']){
-  await p.goto(BASE+u+'.php');
+  await p.goto(BASE+u+'.php?vana=1');
   const r=await p.evaluate(()=>{const a=document.querySelector('a.bk99');if(!a)return null;const q=a.getBoundingClientRect();return {t:a.innerText.trim(),h:q.height,r:q.right,bg:getComputedStyle(a).backgroundColor,svg:!!a.querySelector('i svg path'),w:document.documentElement.scrollWidth};});
   assert(r&&/^(Tellimused|Halduskeskus|Tagasi)$/.test(r.t)&&r.h>=44&&r.r<=390&&r.svg&&r.bg==='rgb(255, 255, 255)'&&r.w<=390,u+' '+JSON.stringify(r));
  }

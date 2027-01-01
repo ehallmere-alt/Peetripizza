@@ -282,6 +282,8 @@ function pp150_clean_order(array $order): array {
         'completed'=>$completed??0,'customerName'=>pp_kitchen_customer_name($order),'customerPhone'=>pp_kitchen_customer_phone($order),
         // v18.35: delivery address for the kitchen card (delivery orders only, kitchen session only, never logged).
         'customerAddress'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')&&function_exists('pp_kitchen_customer_address')?pp_kitchen_customer_address($order):'',
+        // v21.0.61: flat, staircase, door code: the site keeps them apart from the address (delivery_notes). Delivery only, never logged.
+        'addressNote'=>str_contains(strtolower(pp150_text($order['serving']??'',60)),'deliver')?pp150_text($order['delivery_notes']??null,200):'',
         // v18.59: customer's stars from peetripizza.ee (feedback {taste,service,process}, 1-5). Numbers only, no text.
         'rating'=>pp1859_rating($order['feedback']??null),
         // v18.61 (owner «добавь отзывы и оценки в статистику»): the customer's own review words, if the site sends any. Max 400 chars.

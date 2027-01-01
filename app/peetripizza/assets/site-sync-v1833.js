@@ -75,7 +75,7 @@ async function load(){
    const t=document.createElement('time');t.textContent=hm(row.at);
    const title=document.createElement('strong');title.textContent=(ACT[row.action]||'Muu')+(row.number?' · #'+row.number:'')+(row.wait?' · '+row.wait+' min':'');
    const ok=row.result==='would_send'||row.result==='sent';
-   const tag=document.createElement('span');tag.className='pp1833-tag '+(ok?'ok':'bad');tag.textContent=ok?(row.result==='sent'?'Saadetud':'Proov, sobiks'):(REASON[row.result]||'Ei läinud läbi');
+   const tag=document.createElement('span');tag.className='pp1833-tag '+(row.result==='sent'?'ok':ok?'try':'bad');tag.textContent=ok?(row.result==='sent'?'Saadetud':'Ei saadetud, lüliti oli väljas'):(REASON[row.result]||'Ei läinud läbi');
    el.append(t,title,tag);list.append(el);
   }
  }catch(e){$('pp1833-state').textContent='Ei saanud laadida';$('pp1833-why').textContent='';$('problem').textContent='Põhjus: '+why(e)+'. Leht proovib ise uuesti.';

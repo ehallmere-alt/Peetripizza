@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 /* Written by tools/kitchen-bundle.py. Do not edit. */
 return [
- ['kitchen-all-a-v20350.css?v=c840ec403644',[
+ ['kitchen-all-a-v20350.css?v=13f797af4b34',[
   '<link rel="stylesheet" href="assets/statistics-pro-v1800.css?v=18.00.2">',
   '<link rel="stylesheet" href="assets/kitchen-design-two-v1799.css?v=1860clean">',
   '<link rel="stylesheet" href="assets/ui-v1830.css?v=18.6.0">',
@@ -18,7 +18,7 @@ return [
   '<link rel="stylesheet" href="assets/shift-v1828.css?v=18.29.0">',
   '<link rel="stylesheet" href="assets/night-logo-v1831.css?v=18.31.0">',
   '<link rel="stylesheet" href="assets/ready-v18331.css?v=18.33.1">',
-  '<link rel="stylesheet" href="assets/guide-v1834.css?v=18.34.0">',
+  '<link rel="stylesheet" href="assets/guide-v1834.css?v=21.0.61">',
   '<link rel="stylesheet" href="assets/card-v1834.css?v=18.37.0">',
  ]],
  ['kitchen-all-b-v20350.css?v=27237df2d5f1',[
@@ -38,7 +38,7 @@ return [
   '<link rel="stylesheet" href="assets/look-v18491.css?v=18.49.2">',
   '<link rel="stylesheet" href="assets/tooted-v1854.css?v=18.54.0">',
  ]],
- ['kitchen-all-c-v20350.css?v=fbac2be169e5',[
+ ['kitchen-all-c-v20350.css?v=ab23843a1f02',[
   '<link rel="stylesheet" href="assets/preorder-v1856.css?v=18.58.0">',
   '<link rel="stylesheet" href="assets/decline-v1860.css?v=18.60.0">',
   '<link rel="stylesheet" href="assets/site-notes-v1862.css?v=18.63.0">',
@@ -66,7 +66,7 @@ return [
   '<link rel="stylesheet" href="assets/cols-v19150.css?v=19.16.0">',
   '<link rel="stylesheet" href="assets/mods-v19220.css?v=19.22.0">',
   '<link rel="stylesheet" href="assets/cards-v19250.css?v=19.27.0">',
-  '<link rel="stylesheet" href="assets/cards2-v19290.css?v=19.30.0">',
+  '<link rel="stylesheet" href="assets/cards2-v19290.css?v=21.0.61">',
   '<link rel="stylesheet" href="assets/half-v19210.css?v=19.23.0">',
   '<link rel="stylesheet" href="assets/bonus-head-v19240.css?v=20.85.0">',
   '<link rel="stylesheet" href="assets/notify-v1929.css?v=19.31.0">',
@@ -74,7 +74,7 @@ return [
   '<link rel="stylesheet" href="assets/pitsa-otsas-v209800.css?v=20.98.0">',
   '<link rel="stylesheet" href="assets/head-v19540.css?v=19.54.0">',
   '<link rel="stylesheet" href="assets/retseptid-v203100.css?v=20.85.0">',
-  '<link rel="stylesheet" href="assets/million-v1956.css?v=20.14.0">',
+  '<link rel="stylesheet" href="assets/million-v1956.css?v=21.0.61">',
   '<link rel="stylesheet" href="assets/cards-v19620.css?v=19.62.0">',
   '<link rel="stylesheet" href="assets/bonus-v1961.css?v=19.61.0">',
   '<link rel="stylesheet" href="assets/bonus-pizza-v19620.css?v=19.62.0">',
@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.57">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=69bd5f8d3674',[
+ ['kitchen-all-js-v20350.js?v=a8f8ed7f7e7b',[
   '<script src="assets/live-push-v1894.js?v=21.0.41" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -118,12 +118,12 @@ return [
   '<script src="assets/ui-v1913.js?v=21.0.59" defer></script>',
   '<script src="assets/ui-v1914.js?v=18.46.4" defer></script>',
   '<script src="assets/ui-v1916.js?v=21.0.59" defer></script>',
-  '<script src="assets/print-v1917.js?v=21.0.48" defer></script>',
+  '<script src="assets/print-v1917.js?v=21.0.61" defer></script>',
   '<script src="assets/print-hub-v1822.js?v=21.0.57" defer></script>',
   '<script src="assets/shift-v1828.js?v=20.14.0" defer></script>',
   '<script src="assets/ui-v1828.js?v=18.28.0" defer></script>',
   '<script src="assets/launch-v1833.js?v=21.0.53" defer></script>',
-  '<script src="assets/card-v1834.js?v=19.66.0" defer></script>',
+  '<script src="assets/card-v1834.js?v=21.0.61" defer></script>',
   '<script src="assets/products-v1839.js?v=21.0.51" defer></script>',
   '<script src="assets/dough-embed-v1843.js?v=21.0.60" defer></script>',
   '<script src="assets/boonused-v1843.js?v=21.0.56" defer></script>',
@@ -155,7 +155,7 @@ return [
   '<script src="assets/swap-v19780.js?v=20.16.0" defer></script>',
   '<script src="assets/kitchen-v19920.js?v=19.92.0" defer></script>',
  ]],
- ['dough-all-a-v204100.css?v=5651e958344a',[
+ ['dough-all-a-v204100.css?v=34165da94fa1',[
   '<link rel="stylesheet" href="assets/dough-v106.css?v=10.6.0">',
   '<link rel="stylesheet" href="assets/dough-v144.css?v=14.4.0">',
   '<link rel="stylesheet" href="assets/dough-v169.css?v=16.9.2">',
@@ -179,17 +179,17 @@ return [
   '<link rel="stylesheet" href="assets/dough-v1890.css?v=18.90.0">',
   '<link rel="stylesheet" href="assets/dough-v1956.css?v=19.56.0">',
   '<link rel="stylesheet" href="assets/dough-v1961.css?v=20.14.0">',
-  '<link rel="stylesheet" href="assets/dough-tuleb-v208800.css?v=20.88.0">',
+  '<link rel="stylesheet" href="assets/dough-tuleb-v208800.css?v=21.0.61">',
   '<link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">',
  ]],
- ['dough-all-js-v204100.js?v=c3e446590ddf',[
+ ['dough-all-js-v204100.js?v=12d1c247e704',[
   '<script src="assets/dough-v1913.js?v=20.14.0" defer></script>',
-  '<script src="assets/dough-v1914.js?v=21.0.59" defer></script>',
+  '<script src="assets/dough-v1914.js?v=21.0.61" defer></script>',
   '<script src="assets/dough-v1740.js?v=17.40.0" defer></script>',
   '<script src="assets/dough-v1748.js?v=17.48.0" defer></script>',
   '<script src="assets/dough-v1761.js?v=17.61.0" defer></script>',
   '<script src="assets/dough-send-v1843.js?v=20.14.0" defer></script>',
   '<script src="assets/dough-v18465.js?v=18.46.5" defer></script>',
-  '<script src="assets/dough-tuleb-v208800.js?v=21.0.37" defer></script>',
+  '<script src="assets/dough-tuleb-v208800.js?v=21.0.61" defer></script>',
  ]],
 ];
