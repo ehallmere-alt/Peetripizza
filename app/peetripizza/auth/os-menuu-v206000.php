@@ -88,5 +88,5 @@ function pp206000_ico(string $k): string {
 }
 /** Page name in the header: the sub-tab, when one view shows several of them. */
 function pp206000_title(string $view): string {
-    return ['kampaaniad&osa=omahind'=>'Omahind','kampaaniad&osa=reklaam'=>'Postitused','kampaaniad&osa=tulemused'=>'Tulemused','kampaaniad&osa=kuupitsa'=>'Kuu pitsa','kampaaniad&osa=uuspitsa'=>'Uus pitsa'][$view.'&osa='.pp206000_osa()]??pp19590_title($view);
+    return ['kampaaniad&osa=omahind'=>'Omahind','kampaaniad&osa=reklaam'=>'Postitused','kampaaniad&osa=tulemused'=>'Tulemused','kampaaniad&osa=kuupitsa'=>'Kuu pitsa','kampaaniad&osa=uuspitsa'=>'Uus pitsa','votjad&osa=kysimus'=>'Küsimus partneritele','votjad&osa=kirjad'=>'Kirjad partneritele','votjad&osa=pakk'=>'Uue pitseeria pakk','trykised&osa=tellimus'=>'Tellimus trükikojale'][$view.'&osa='.pp206000_osa()]??pp19590_title($view);
 }

@@ -116,19 +116,26 @@ function pp204200_calendar(array $c): string {
 /* ---------------- 141 ---------------- */
 /** $c: ids, pts, nameOf, now, get */
 function pp215600_any(array $c,array $ids,string $day): bool {foreach($ids as $i)if((int)($c['pts'][$i]['days'][$day]['n']??0)>0)return true;return false;}
+/** v21.0.62: today, or the newest of the last 60 days that had orders (yesterday when there is none). */
+function pp216200_lastday(array $c,array $ids,DateTimeImmutable $now): string {
+    for($i=0;$i<=60;$i++)if(pp215600_any($c,$ids,$d=$now->modify('-'.$i.' days')->format('Y-m-d')))return $d;
+    return $now->modify('-1 day')->format('Y-m-d');
+}
 function pp204200_picture(array $c): string {
     $now=$c['now'];$ids=array_map('intval',$c['ids']);$today=$now->format('Y-m-d');$g=$c['get'];
-    $d=is_string($g['p']??null)&&pp19950_date_ok($g['p'])&&$g['p']<=$today&&$g['p']>=$now->modify('-60 days')->format('Y-m-d')?$g['p']:(pp215600_any($c,$ids,$today)?$today:$now->modify('-1 day')->format('Y-m-d')); // v21.0.56: before the first order of the day (also a closed holiday) yesterday is shown
+    $d=is_string($g['p']??null)&&pp19950_date_ok($g['p'])&&$g['p']<=$today&&$g['p']>=$now->modify('-60 days')->format('Y-m-d')?$g['p']:pp216200_lastday($c,$ids,$now); // v21.0.56: before the first order of the day (also a closed holiday) yesterday is shown
     $id=is_string($g['id']??null)&&in_array((int)$g['id'],$ids,true)?(int)$g['id']:0;$S=$id?[$id]:$ids;$D=new DateTimeImmutable($d.' 12:00',$now->getTimezone());
     $T=pp1861_empty();$B=pp1861_empty();$R=[];
     foreach($S as $i){$x=pp1861_sum((array)$c['pts'][$i]['days'],$d,$D->modify('+1 day')->format('Y-m-d'));$T=pp1861_merge($T,$x);$B=pp1861_merge($B,pp1861_sum((array)$c['pts'][$i]['days'],$D->modify('-7 days')->format('Y-m-d'),$D->modify('-6 days')->format('Y-m-d')));if($x['n']>0)$R[$i]=[$x['m'],$x['n']];}
     if($d===$today)$B=pp1869_lastweek_sofar($B,$now);
+    $hole=false;$end=$D->modify('+1 day')->setTime(0,0)->getTimestamp();foreach($S as $i){$p=(array)$c['pts'][$i];$sn=pp211900_seen($i,$p);
+        if($d!==$today&&((int)($p['days'][$D->modify('-7 days')->format('Y-m-d')]['n']??0)>0&&$sn>0&&$sn<$end||pp215900_gaps($i,$p,$d,$D->modify('+1 day')->format('Y-m-d'),$now))){$hole=true;break;}} // v21.0.62: a day nobody has read to its end is not compared
     uasort($R,static fn($a,$b)=>$b[0]<=>$a[0]);$Z=pp1922_pizzas($T['z'],1);$top=(string)array_key_first($Z);$pic='';
     $br=array_values(array_unique(array_map('pp1848_brand',array_map('intval',array_keys($R)))));$brand=count($br)===1?$br[0]:'';
     if($top!=='')foreach($br as $b)foreach(pp203700_pizzas($b) as $n=>$p)if($pic===''&&pp203000_key((string)$n)===pp203000_key($top))$pic='../assets/reklaam-v203700/'.$p[2].'.webp';
     $wd=PP1861_WD_LONG[(int)$D->format('N')];
     $J=['date'=>mb_strtoupper(mb_substr($wd,0,1,'UTF-8'),'UTF-8').mb_substr($wd,1,null,'UTF-8').', '.$D->format('j.n.Y').($d===$today?', kell '.$now->format('H:i'):''),'name'=>$id?($c['nameOf'])($id):($brand!==''?($brand==='pappa'?'Pappa Pizza':'Peetri Pizza'):'Robinsoni Restoranid'),
-        'm'=>pp1881_eur0($T['m']),'pc'=>$B['m']>0?(int)round(($T['m']-$B['m'])*100/$B['m']):null,'vs'=>'võrreldes eelmise nädalaga','n'=>(int)$T['n'],'p'=>(int)$T['p'],'top'=>$top,'topn'=>$top!==''?(int)$Z[$top]:0,'pic'=>$pic,'pappa'=>$brand==='pappa'?1:0,'tile'=>$brand==='peetri'?1:0,
+        'm'=>pp1881_eur0($T['m']),'pc'=>$B['m']>0&&!$hole?(int)round(($T['m']-$B['m'])*100/$B['m']):null,'vs'=>'võrreldes eelmise nädalaga','n'=>(int)$T['n'],'p'=>(int)$T['p'],'top'=>$top,'topn'=>$top!==''?(int)$Z[$top]:0,'pic'=>$pic,'pappa'=>$brand==='pappa'?1:0,'tile'=>$brand==='peetri'?1:0,
         'logo'=>$brand!==''?PP203700_BR[$brand][2]:'../assets/os-icon-192-v1894.png','r'=>$id?[]:array_map(static fn($i,$x)=>[($c['nameOf'])((int)$i),pp1881_eur0($x[0]),$x[1].' tell.'],array_slice(array_keys($R),0,3),array_slice($R,0,3)),'fonts'=>pp203700_fonts(),'file'=>'paev-'.$d];
     $e='pp204200_e';$o='<p class="st19-backlink">'.pp19980_back('?v=punktid','Täna').'</p><section class="panel wide pp42"><header><h2>Päeva pilt</h2></header><form method="get"><input type="hidden" name="v" value="paevapilt"><label>Päev<input type="date" name="p" value="'.$d.'" max="'.$today.'" min="'.$now->modify('-60 days')->format('Y-m-d').'"></label>';
     if(count($ids)>1){$o.='<label>Pitseeria<select name="id"><option value="0">Kõik kokku</option>';foreach($ids as $i)$o.='<option value="'.$i.'"'.($i===$id?' selected':'').'>'.$e(($c['nameOf'])($i)).'</option>';$o.='</select></label>';}

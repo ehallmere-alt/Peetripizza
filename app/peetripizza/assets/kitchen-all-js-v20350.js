@@ -1761,7 +1761,7 @@ function init(){
   box.hidden=false;
   const n=integer(c.n);
   box.classList.remove('sp-closed-none');
-  if(!c.seen){$('sp-closed-min').textContent='—';$('sp-closed-n').textContent='Andmed puuduvad';return;}
+  if(!c.seen){box.hidden=true;return;} // v21.0.62: nothing known = no block
   $('sp-closed-min').textContent=n?dur(c.min):'0 min';
   $('sp-closed-n').textContent=n?n+' '+(n===1?'kord':'korda'):'Ei olnud kinni';
   box.classList.toggle('sp-closed-none',!n);
@@ -1853,9 +1853,10 @@ function init(){
    }
 
    ranking(r.top);
+   root.classList.toggle('sp-none',integer(r.orders)===0); // v21.0.62: no orders = one line, not five empty boxes
    closedBox(r.closed,period==='today' || period==='yesterday');
    good={period,day:dayKey(),at:Date.now()};
-   $('sp-state').textContent=
+   $('sp-state').textContent=integer(r.orders)===0?(period==='today'?'Täna pole veel ühtegi tellimust.':'Selles perioodis tellimusi pole.'):
     'Serveri andmed · '+number(r.orders)+(integer(r.orders)===1?' tellimus':' tellimust')+' valitud perioodil';
 
   }catch(e){
@@ -1865,7 +1866,7 @@ function init(){
     $('sp-state').textContent='Ühendust pole. Numbrid on kella '+hm(good.at)+' seisuga.';
     return;
    }
-   good=null;
+   good=null;root.classList.remove('sp-none');
    for(const id of ['sp-orders','sp-pizzas','sp-revenue','sp-average']){
     $(id).textContent='—';
    }

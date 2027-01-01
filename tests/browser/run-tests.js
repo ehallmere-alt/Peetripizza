@@ -615,7 +615,7 @@ await test('v17.19 Seaded: System Health, Köögitoimingute ajalugu, Ühendus ja
 // (#pp1719-stats) stays in the DOM, hidden: ops-v1719.js still syncs orders to kitchen-analytics.php.
 const fakeReport={orders:120,amount_cents:250000,amount_orders:120,avg_check_cents:2083,pizzas:180,prep_avg:14.5,total_avg:22,late:6,with_deadline:100,service:{k:70,d:40,h:10},hours:Array.from({length:24},(_,h)=>h>=11&&h<=22?10:0),top:{'Margherita':40,'Pepperoni':30},days:{'2026-11-01':{n:10,m:20000},'2026-11-02':{n:12,m:25000}},first_day:'2026-11-01'};
 await test('Statistika: server dashboard on top with Täna/Eile/See kuu/Eelmine kuu, tiles, chart, top pizzas; old blocks hidden',async()=>{
- const p=await page(browser);await p.goto(url);await late(p);
+ const p=await page(browser);await p.route('**/api/kitchen-analytics.php*',r=>{const u=new URL(r.request().url());if(r.request().method()!=='GET'||!u.searchParams.get('period'))return r.continue();return r.fulfill({json:{ok:true,period:u.searchParams.get('period'),orders:0,hours:Array(24).fill(0),late_list:[],report:fakeReport}});});await p.goto(url);await late(p);
  await p.evaluate(()=>document.querySelector('#drawer [data-page="statistics"]').click());
  await p.waitForFunction(()=>/Serveri andmed/.test(document.getElementById('sp-state')?.textContent||''),null,{timeout:8000});
  const r=await p.evaluate(()=>{const s=document.getElementById('pp1800-dashboard');const kids=[...document.querySelector('#statisticsPage .panel').children].filter(e=>e.getClientRects().length&&e.id!=='pp18470-day'); /* 18.47: the day summary line sits above it on purpose */
@@ -670,7 +670,7 @@ await test('v21.0.37: Statistika keeps its numbers when the internet is gone; an
  assert((await get())[0]==='—','month shows the numbers of today');await p.ctx.close();
 });
 
-await test('v19.47 Statistika: Kinni olnud — total, times, each closing with who; month = by who; no data = Andmed puuduvad',async()=>{
+await test('v19.47 Statistika: Kinni olnud — total, times, each closing with who; month = by who; no data = no block',async()=>{
  const p=await page(browser);let closed=null;
  const T=Date.parse('2026-12-18T12:05:00+02:00');
  await p.route('**/api/kitchen-analytics.php*',r=>{if(r.request().method()==='POST')return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});
@@ -691,7 +691,7 @@ await test('v19.47 Statistika: Kinni olnud — total, times, each closing with w
  closed={seen:true,min:0,n:0,by:{},list:[]};r=await open('today');
  assert(r.shown&&/0 min/.test(r.txt)&&/Ei olnud kinni/.test(r.txt),'none '+r.txt);
  closed={seen:false,min:0,n:0,by:{},list:[]};r=await open('yesterday');
- assert(r.shown&&/Andmed puuduvad/.test(r.txt),'no data '+r.txt);
+ assert(!r.shown,'v21.0.62: nothing known, so no block: '+r.txt);
  assert(!p.errors.length,p.errors.join(' | '));await p.ctx.close();
 });
 

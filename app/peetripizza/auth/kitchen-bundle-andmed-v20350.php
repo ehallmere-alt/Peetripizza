@@ -1,8 +1,8 @@
 <?php declare(strict_types=1);
 /* Written by tools/kitchen-bundle.py. Do not edit. */
 return [
- ['kitchen-all-a-v20350.css?v=2d6f6a53646a',[
-  '<link rel="stylesheet" href="assets/statistics-pro-v1800.css?v=18.00.2">',
+ ['kitchen-all-a-v20350.css?v=cff1d47e3190',[
+  '<link rel="stylesheet" href="assets/statistics-pro-v1800.css?v=21.0.62">',
   '<link rel="stylesheet" href="assets/kitchen-design-two-v1799.css?v=1860clean">',
   '<link rel="stylesheet" href="assets/ui-v1830.css?v=18.6.0">',
   '<link rel="stylesheet" href="assets/card-v1870.css?v=18.10.0">',
@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.57">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=a8f8ed7f7e7b',[
+ ['kitchen-all-js-v20350.js?v=f5e1fa294c31',[
   '<script src="assets/live-push-v1894.js?v=21.0.41" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -109,7 +109,7 @@ return [
   '<script src="assets/boonused-qr-v1776.js?v=17.82.20261114004833" defer></script>',
   '<script src="assets/settings-cleanup-v1782.js?v=17.90.20261114011921" defer></script>',
   '<script src="assets/logo-fallback-v1795.js?v=1795" defer></script>',
-  '<script src="assets/statistics-pro-v1800.js?v=21.0.55" defer></script>',
+  '<script src="assets/statistics-pro-v1800.js?v=21.0.62" defer></script>',
   '<script src="assets/kitchen-design-switch-v1799.js?v=18.2.0" defer></script>',
   '<script src="assets/order-dedup-v1801.js?v=18.1.0" defer></script>',
   '<script src="assets/ui-v1830.js?v=19.54.0" defer></script>',
