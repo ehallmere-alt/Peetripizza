@@ -262,7 +262,7 @@ if($owner&&$view==='fr-file'){ // v19.28: photo / PDF of a Frantsiis record, log
 const PP1847_OK=['add'=>'Lisatud sisselogimise nimekirja algusesse.','hide'=>'Peidetud sisselogimise nimekirjast.','show'=>'Jälle nähtav.','renamed'=>'Nimi muudetud.','restored'=>'Algne nimi taastatud.','brand'=>'Bränd muudetud. Köögi tahvel näeb seda pärast lehe värskendamist.',
  'copied'=>'Lülitid kopeeritud teistele pitseeriatele (Wolt kuller jäi igaühel endiseks).','goal'=>'Kuu eesmärk salvestatud.','goalbad'=>'Eesmärk peab olema summa eurodes, näiteks 15000.',
  'many'=>'Valitud pitseeriad on lisatud. Nad on nüüd nimekirjas üleval: saada igaühele „Seadistus” link või QR.','many0'=>'Midagi ei valitud.',
- 'son'=>'Lüliti on sees. Köök kasutab seda kohe.','sms'=>'SMS-i seaded salvestatud.','smsbad'=>'Ei saanud salvestada.','smstest'=>'Proov-SMS saadetud. Vaata telefoni.','smstestbad'=>'Proov-SMS ei läinud. Vaata allpool viga.','smsnum'=>'Telefoninumber pole õige (nt 5123 4567 või +372 5123 4567).','soff'=>'Lüliti on väljas.','forgot'=>'Teised seadmed unustatud. See seade jääb meelde.',
+ 'son'=>'Lüliti on sees. Köök kasutab seda kohe.','sms'=>'SMS-i seaded salvestatud.','smsbad'=>'Ei saanud salvestada.','smspart'=>'Salvestatud, aga SMS-i hind või saatja e-post oli vigane ja jäi endiseks.','smstest'=>'Proov-SMS saadetud. Vaata telefoni.','smstestbad'=>'Proov-SMS ei läinud. Vaata allpool viga.','smsnum'=>'Telefoninumber pole õige (nt 5123 4567 või +372 5123 4567).','soff'=>'Lüliti on väljas.','forgot'=>'Teised seadmed unustatud. See seade jääb meelde.',
  'notice'=>'Teadaanne saadetud. Köögi tahvlid näevad seda 2 minuti jooksul.','notice0'=>'Teadaanne eemaldatud.','task'=>'Ülesanne lisatud. Köök näeb seda 2 minuti jooksul.','taskbad'=>'Kirjuta ülesanne.','taskdel'=>'Ülesanne kustutatud.','note'=>'Päeva märge salvestatud.','notebad'=>'Vali päev.','contacts'=>'Kontaktid salvestatud. Köök näeb neid Halduskeskuses.','contactsbad'=>'Ei saanud salvestada (private_data).',
  'mgr'=>'Juhataja lisatud. Ta avab sama aadressi oma parooliga.','mgrdel'=>'Juhataja kustutatud. Tema sisselogimine lõppes.','mgrname'=>'Kirjuta juhataja nimi.',
  'sched'=>'Lahtiolekuaeg salvestatud. Köögi tahvel paneb pitseeria kodulehel KINNI väljaspool seda aega.','sched0'=>'Lahtiolekuaeg eemaldatud: kodulehe ajad kehtivad.','schedtime'=>'Kontrolli kellaaegu: „kuni” peab olema hiljem kui „alates”, näiteks 11:00 ja 21:00.','schedbad'=>'Ei saanud salvestada (private_data).',
@@ -423,12 +423,12 @@ if($owner&&$post&&$csrfOk&&in_array($_POST['action']??'',['sms-save','sms-test']
         if(!empty($_POST['sms_clear'])){$s['sms_user']='';$s['sms_pass']='';}
         $s['sender']=substr(preg_replace('/[^A-Za-z0-9 ._-]/','',(string)($_POST['sender']??''))??'',0,11);
         $s['accept']=!empty($_POST['accept']);$s['ready']=!empty($_POST['ready']);$s['link']=!empty($_POST['link']);
-        $pr=trim((string)($_POST['price']??''));$s['price']=$pr===''||pp1929_price($pr)===null?'':str_replace(',','.',$pr); // v19.29
+        $pr=trim((string)($_POST['price']??''));$part214=$pr!==''&&pp1929_price($pr)===null;if(!$part214)$s['price']=str_replace(',','.',$pr); // v19.29; v21.0.64: a wrong price or sender e-mail keeps the old one and says so
         $tp=trim((string)($_POST['test_phone']??''));
         if($tp!==''&&pp1875_phone($tp)===null){$code='smsnum';}
         else{$s['test_phone']=$tp===''?'':(string)pp1875_phone($tp);
-            $s['email_on']=!empty($_POST['email_on']);$ef=trim((string)($_POST['email_from']??''));$s['email_from']=filter_var($ef,FILTER_VALIDATE_EMAIL)?$ef:'';
-            $code=pp1875_save_settings($s)?'sms':'smsbad';}
+            $s['email_on']=!empty($_POST['email_on']);$ef=trim((string)($_POST['email_from']??''));if($ef===''||filter_var($ef,FILTER_VALIDATE_EMAIL))$s['email_from']=$ef;else $part214=true;
+            $code=pp1875_save_settings($s)?($part214?'smspart':'sms'):'smsbad';}
     }else{
         $to=pp1875_phone((string)($_POST['to']??''));
         if($to===null)$code='smsnum';

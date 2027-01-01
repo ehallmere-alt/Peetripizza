@@ -13,7 +13,7 @@ const PP19965_WHO=['name'=>['Ettevõte',90],'reg'=>['Registrikood',20],'kmkr'=>[
 const PP19965_SELL=PP19965_WHO+['iban'=>['IBAN',42],'email'=>['E-post',80],'vat'=>['Käibemaks, %',5],'days'=>['Maksetähtaeg, päeva',3]];
 const PP19965_MON=['','jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
 const PP19965_OK=['seller'=>'Sinu andmed salvestatud.','made'=>'Arve on koostatud. Laadi PDF alla ja saada ise.','void'=>'Arve on tühistatud, number jääb alles.','dup'=>'Selle kuu arve on juba olemas.',
-    'noseller'=>'Täida enne oma ettevõtte andmed: nimi, registrikood ja IBAN.','nobuyer'=>'Kirjuta ostja ettevõte ja registrikood.','sum'=>'Kontrolli summat.','month'=>'Arve saab teha lõppenud kuu kohta.','iban'=>'IBAN on vigane ja jäi endiseks. Muu on salvestatud.','kmkr'=>'KMKR number on EE ja 9 numbrit, see jäi endiseks. Muu on salvestatud.','fail'=>'Ei saanud salvestada (private_data).'];
+    'noseller'=>'Täida enne oma ettevõtte andmed: nimi, registrikood ja IBAN.','nobuyer'=>'Kirjuta ostja ettevõte ja registrikood.','sum'=>'Kontrolli summat.','month'=>'Arve saab teha lõppenud kuu kohta.','iban'=>'IBAN on vigane ja jäi endiseks. Muu on salvestatud.','kmkr'=>'KMKR number on EE ja 9 numbrit, see jäi endiseks. Muu on salvestatud.','vat'=>'Käibemaks on arv 0 kuni 40, see jäi endiseks. Muu on salvestatud.','days'=>'Maksetähtaeg on 1 kuni 90 päeva, see jäi endiseks. Muu on salvestatud.','mail'=>'E-posti aadress on vigane ja jäi endiseks. Muu on salvestatud.','fail'=>'Ei saanud salvestada (private_data).'];
 
 function pp19965_data(): array {
     $j=pp1881m_read(PP19965_FILE);$s=[];foreach(array_keys(PP19965_SELL) as $k)$s[$k]=(string)($j['s'][$k]??'');
@@ -59,7 +59,11 @@ function pp19965_post(array $p,array $pts,string $today): string {
     $m=(string)($p['m']??'');$back='v=arved'.(preg_match('/^\d{4}-\d{2}$/D',$m)?'&m='.$m:'');$w=(string)($p['what']??'');$D=pp19965_data();
     $take=static function(array $F,string $pre)use($p):array{$o=[];foreach($F as $k=>[,$max])$o[$k]=pp1881m_text((string)($p[$pre.$k]??''),$max);return $o;};
     if($w==='seller'){
-        $s=$take(PP19965_SELL,'s_');$v=str_replace(',','.',$s['vat']);$s['vat']=is_numeric($v)&&$v>=0&&$v<=40?(string)(float)$v:'24';$s['days']=(string)max(1,min(90,(int)$s['days']?:14));
+        $s=$take(PP19965_SELL,'s_');$v=rtrim(trim(str_replace(',','.',$s['vat'])),"% \u{a0}");
+        // v21.0.64: a wrong VAT, term or e-mail was quietly replaced with 24 %, 14 days or kept as typed: now the old value stays and the page says it
+        if(is_numeric($v)&&$v>=0&&$v<=40)$s['vat']=(string)(float)$v;else{if($v!=='')$bad52='vat';$s['vat']=$v===''?'24':$D['s']['vat'];}
+        if($s['days']==='')$s['days']='14';elseif(!ctype_digit($s['days'])||(int)$s['days']<1||(int)$s['days']>90){$bad52='days';$s['days']=$D['s']['days'];}else $s['days']=(string)(int)$s['days'];
+        if($s['email']!==''&&!filter_var($s['email'],FILTER_VALIDATE_EMAIL)){$bad52='mail';$s['email']=$D['s']['email'];}
         if($s['iban']!==''){if(!pp215200_iban_ok($s['iban'])){$bad52='iban';$s['iban']=$D['s']['iban'];}else $s['iban']=trim(chunk_split(strtoupper((string)preg_replace('/[\s\x{a0}]+/u','',$s['iban'])),4,' '));}
         $s['kmkr']=strtoupper((string)preg_replace('/\s+/u','',$s['kmkr']));if(str_starts_with($s['kmkr'],'EE')||ctype_digit($s['kmkr'])){if(ctype_digit($s['kmkr']))$s['kmkr']='EE'.$s['kmkr'];if(!preg_match('/^EE\d{9}$/D',$s['kmkr'])){$bad52??='kmkr';$s['kmkr']=$D['s']['kmkr'];}}
         return $back.'&ok96='.(pp19950_update(PP19965_FILE,static function(array $j)use($s):array{$j['s']=$s;return $j;})?($bad52??'seller'):'fail');}

@@ -133,9 +133,10 @@ sp=json.load(open(A+'/web/d1/peetri_notify_auth.json'))['sms_pass'] # v19.71: ke
 check('password kept when the field is empty (encrypted on disk)',sp.startswith('pv1:') and subprocess.run(['php',A+'/vault-worker.php',A+'/web/d1/d2/peetripizza/auth/bootstrap.php','open'],input=sp,capture_output=True,text=True).stdout=='pw',sp[:20])
 c,html,_=req(o,'os/?v=pitseeriad');sec=html.split('id="sms"')[1].split('</section>')[0]
 check('OS: 5 SMS · umbes 0,25 €','umbes 0,25 €' in sec,re.findall(r'See kuu.{0,120}',sec))
-c,_,_=req(o,'os/',{'csrf':csrf(html),'action':'sms-save','sms_user':'api-user','sender':'','link':'','price':'abc','test_phone':''})
+c,_,hd=req(o,'os/',{'csrf':csrf(html),'action':'sms-save','sms_user':'api-user','sender':'','link':'','price':'abc','test_phone':'','email_from':'info@'})
 cf=json.load(open(A+'/web/d1/peetri_notify_auth.json'))
-check('nonsense price → empty, link off saved',cf['price']=='' and cf['link'] is False,cf)
+check('v21.0.64: nonsense price or sender e-mail keeps the old one and is said, link off saved',cf['price']=='0.05' and cf['link'] is False and cf['email_from']=='' and 'ok=smspart' in hd.get('Location',''),(cf,hd.get('Location')))
+check('… in words','oli vigane ja jäi endiseks' in req(o,'os/?v=pitseeriad&ok=smspart')[1])
 php('pp1843_set_switch(65,"notify",false);pp1843_set_switch(47,"notify",false);')
 c,html,_=req(o,'os/?v=pitseeriad')
 check('OS: section stays when every pizzeria has it off («väljas»)','data-st19="sms"' in html and 'id="sms"' in html and '<small>väljas</small>' in html,re.findall(r'data-st19="sms".{0,300}',html)[:1])

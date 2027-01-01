@@ -29,7 +29,7 @@ function pp19190_open(string $ok): string {
      'koogile'=>['notice','notice0','task','taskbad','taskdel'],
      'kontaktid'=>['contacts','contactsbad'],
      'juhatajad'=>['mgr','mgrdel','mgrname','mgrpw','mgrids','mgrsame','mgrmany','mgrbad'],
-     'sms'=>['sms','smsbad','smstest','smstestbad','smsnum'],
+     'sms'=>['sms','smsbad','smspart','smstest','smstestbad','smsnum'],
      'seadmed'=>['forgot','osout'],
     ];
     foreach($map as $sec=>$codes)if(in_array($ok,$codes,true))return $sec;
