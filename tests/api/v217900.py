@@ -63,6 +63,7 @@ for q,to in(('fr&s=koolitus&id=uus','?v=fr&amp;s=koolitus'),('fr&s=lepingud&id=u
 h=P('brand').split('<main')[1];check('21.0.83: brand book first',h.index('Brand book')<h.index('id="kaust39"')<h.index('id="kinnitus"'))
 h=P('koduleht').split('<main')[1];check('21.0.83: switches before the concept',h.index('class="kl213"')<h.index('id="sait30"'))
 h=P('kaart').split('<main')[1];check('21.0.83: towns folded',ok('<main'+h) and re.search(r'id="linn43"><details class="fo78"><summary><h2>Linnad',h) is not None)
+c=open(WEB+'/assets/os-uksleht-v209600.css').read();m=re.search(r'min-width:1281px\)\{[^}]*padding-left:(\d+)px',c);check('21.0.84: eleven tabs fit on a wide screen',m is not None and int(m.group(1))<=10)
 for f,v in KEEP.items():
     if v is None:
         if os.path.exists(f):os.remove(f)
