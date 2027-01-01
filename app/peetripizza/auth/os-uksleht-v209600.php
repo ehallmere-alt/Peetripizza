@@ -74,7 +74,7 @@ function pp209600_many(array $c): string {
     $f='<p class="hint86">Töötab seal, kus „Pitseeria kodulehel sisse/välja” on sees ('.$nP.' / '.count($ids).').</p><form method="post" class="f86">'.$hid().pp19860_who_html('k',$ids,$nameOf,$chip,$pauseOk,(bool)$c['twoBrands'])
         .'<label class="sure86"><input type="checkbox" name="sure" value="1" required> Kinnitan, klient näeb seda kohe</label>'
         .'<div class="btn86"><span class="lbl86">Kinni</span><button type="submit" name="what" value="close30">30 min</button><button type="submit" name="what" value="close60">1 tund</button><button type="submit" name="what" value="closeday">Täna</button><button type="submit" name="what" value="open" class="primary">Ava</button></div></form>';
-    $o=$fold('kinni86','mk86','clock','Pane kinni või ava',$st('pause'),in_array($k,['close','open'],true),$f);
+    $o=$fold('kinni86','mk86','power','Pane kinni või ava',$st('pause'),in_array($k,['close','open'],true),$f);
     // v21.0.33: the wait for many, the same command as in a row of Pitseeriad
     $waitOk=static fn(int $id):bool=>!empty(pp1843_switches($id)['wait']);$nW=count(array_filter($ids,$waitOk));
     $f='<p class="hint86">Muutub ka köögi tahvlil. Töötab seal, kus „Ooteaeg kodulehele” on sees ('.$nW.' / '.count($ids).').</p><form method="post" class="f86">'.$hid('wait').pp19860_who_html('w',$ids,$nameOf,$chip,$waitOk,(bool)$c['twoBrands'])

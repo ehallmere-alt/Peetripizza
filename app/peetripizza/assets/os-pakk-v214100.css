@@ -272,3 +272,17 @@ html body.os93.org67 .bt74{margin:0 0 14px}
 @media(min-width:721px){html body.os93.org67 .bt74.k{display:block}}
 @media(min-width:1240px){html body.os93.org67 .bt74.k{display:none}}
 @media print{html body.os93.org67 .bt74{display:none!important}}
+/* v21.0.75: the groups of Frantsiis side by side, one kind of icon on Kampaaniad, «Salvesta» is as wide as the card on a phone */
+@media screen and (min-width:1180px){
+ html body.os93.org67 .fgs105{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+ html body.os93.org67 .fgs105 .fr280-tiles{grid-template-columns:minmax(0,1fr)}
+}
+html body.os93.org67 .vj74 .ls95>li>a,html body.os93.org67 .vj74 summary{grid-template-columns:38px minmax(0,1fr) auto;gap:12px}
+html body.os93.org67 .vj74 :is(li>a,summary)>svg{box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:11px;background:#e8f2ec}
+html body.os93.org67 .vj74 details>div{padding-left:50px}
+@media(max-width:720px){
+ html body.os93.org67 .st19-sec form button.primary[type=submit]:only-of-type,html body.os93.org67 .gr32 .save32>.btn30{width:100%;justify-content:center}
+ html body.os93.org67 .vj74 details>div{padding-left:0}
+ html body.os93.org67 .vj74 .ls95 .n95 b{font-size:16px}
+}
+html body.os93.org67 #koogile .nd206+.st19-add{margin-top:12px}
