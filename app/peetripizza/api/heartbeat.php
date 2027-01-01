@@ -34,7 +34,7 @@ if($method==='POST'){
     $ua=(string)($_SERVER['HTTP_USER_AGENT']??'');
     $kind=preg_match('/Android/i',$ua)?'Android':(preg_match('/iPhone|iPad/i',$ua)?'iPhone/iPad':(preg_match('/Windows/i',$ua)?'Windows':(preg_match('/Mac OS/i',$ua)?'Mac':'muu')));
     $kind.=preg_match('/Chrome\//',$ua)?' · Chrome':(preg_match('/Safari\//',$ua)?' · Safari':'');
-    if(count($all)>=30&&!isset($all[$dev])){uasort($all,static fn($a,$b)=>(int)$a['seen']<=>(int)$b['seen']);array_shift($all);}
+    if(count($all)>=30&&!isset($all[$dev])){uasort($all,static fn($a,$b)=>(int)$a['seen']<=>(int)$b['seen']);unset($all[array_key_first($all)]);} // v21.0.65: an id of digits only is a number for PHP: the answer broke and its name was lost
     $all[$dev]=['seen'=>$now,'kind'=>$kind,'version'=>$clean($in['version']??'',20),'mode'=>($in['mode']??'')==='live'?'live':'demo',
         'live_at'=>max(0,min($now,(int)(((int)($in['live_at']??0))/1000))),'page'=>$clean($in['page']??'',20),'screen'=>$clean($in['screen']??'',20),
         'name'=>$clean($in['name']??($all[$dev]['name']??''),30),'first'=>(int)($all[$dev]['first']??$now)];
@@ -45,6 +45,6 @@ if($method==='POST'){
 flock($h,LOCK_UN);fclose($h);
 @chmod($file,0600);
 $version='';$d=@file_get_contents(dirname(__DIR__).'/dashboard.php');if(is_string($d)&&preg_match('/name="peetri-release" content="([^"]+)"/',$d,$m))$version=$m[1];
-$list=[];foreach($all as $k=>$d)$list[]=['device'=>substr($k,0,6)]+$d;
+$list=[];foreach($all as $k=>$d)$list[]=['device'=>substr((string)$k,0,6)]+$d;
 usort($list,static fn($a,$b)=>(int)$b['seen']<=>(int)$a['seen']);
 pp1749_reply(200,['ok'=>true,'now'=>$now,'server_version'=>$version,'pizzeria'=>is_array($loc)?mb_substr((string)($loc['name']??''),0,60,'UTF-8'):'','devices'=>$list]);

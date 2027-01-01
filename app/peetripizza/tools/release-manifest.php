@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.64 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.65 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => 'ffccc0f921b54464d352d46d32dacb1993634f329d264d78a34bd3bb5f94c14c',
+    'CHANGELOG.md' => '677c80db759469f396148838a1642e1e992219552aab588ac421361e3ec9f424',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -25,7 +25,7 @@ return [
     'api/dough.php' => 'ffdd694e6941cae5e81771baac4e191898fb05c9bd2a51f2b1d64a0e5ba3d414',
     'api/gmail-push-v19530.php' => '299c4dec2d2391322d782c7d3ad75dff91087129b78cca9993f41eadfba24358',
     'api/handed-v1868.php' => '8e8bf27e77e94bb4792423bfd61da534401c92ccd957a2a6109aba599f8fc767',
-    'api/heartbeat.php' => '08d70d632e5b03a9b29e163f6b0b5c34e4fb2c117523b30e843c95fcf39491e5',
+    'api/heartbeat.php' => '32af31e5c3c8f58d307f1be5bcb5ca25ad3373d14696c82d60b090a7a8132959',
     'api/integration-audit-v1766.php' => '588c1b7d348aa5d7e745b4c633a00bd4768aa8b19d4dede5bb5d84545dc24295',
     'api/integration-health-v1768.php' => '3f30e6c6b63e08d66de84c6b7c5751bee9fe48a5e992c79d783aa3e5dd93cc4b',
     'api/integration-probe-v1768.php' => 'debf247ff40fcc86961b97fef254241bbd825b33313b71a467d646ba4bba953f',
@@ -1558,7 +1558,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => '086f8d195eccc186ccc9384caeae53e03cd3491b1d5b8b7d21a656fa0dbd413d',
     'check.php' => '13918c44df8b9c61fac3dc28e663fc093f4d1a2ce2ab20298fed6669641af39a',
-    'dashboard.php' => 'e24e25ce54dcf192cc03ee5226b24d47b23fae32204569013dd4298cc40aa35f',
+    'dashboard.php' => '3f9e06d00d4d898bc83019150ac2e4aea34ee14a22f54f9c7d454c948bcfa6ed',
     'devices-v1795.php' => 'b2106c44e64448cebe7fc6e48c9d0fc55190491925aad8b25966810bc6cc1685',
     'dough.php' => 'd946448337713faf1704c4416ff48875169d282dfaf399bcbb241f2ca815aa1c',
     'ekraan-sw-v203800.js' => '1c5ffff377027054ad764e7a47d859af7acd952814c3bb64bbacfcc516719620',

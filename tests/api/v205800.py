@@ -64,7 +64,7 @@ fs=re.search(r"foreach\((\['bootstrap'.*?\]) as",open(WEB+'/m.php').read()).grou
 def at(day,hm):
     code='foreach('+fs+' as $f)require_once $argv[1]."/auth/$f.php";$n=new DateTimeImmutable($argv[2],new DateTimeZone("Europe/Tallinn"));echo strip_tags(pp205800_strip(pp205800_now(47,$n),"et"));'
     return subprocess.run(['php','-r',code,WEB,day+' '+hm],capture_output=True,text=True).stdout
-site(hours=HR,at=int(time.time()));FR,SA,SU='2027-03-05','2027-03-06','2027-03-07'
+site(hours=HR,at=1798800000);FR,SA,SU='2027-03-05','2027-03-06','2027-03-07'
 w=[at(FR,'09:59'),at(FR,'10:00'),at(FR,'23:30'),at(SA,'01:59'),at(SA,'02:00'),at(SA,'20:59'),at(SA,'21:00'),at(SU,'12:00')]
 check('the clock: before, open, after midnight, next days unknown',w==['Kinni, avame kell 10:00','Lahti kuni 02:00','Lahti kuni 02:00','Lahti kuni 02:00','Kinni, avame kell 11:00','Lahti kuni 21:00','','Täna kinni'],w)
 w=at('2027-12-24','12:00');check('a holiday without own hours: told that the hours may differ',w=='Lahti kuni 02:00Täna on püha, kellaajad võivad erineda.',w)
