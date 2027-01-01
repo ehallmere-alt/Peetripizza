@@ -30,7 +30,7 @@ ok=lambda h:not bad(h) and bal(h)
 day=lambda n:time.strftime('%Y-%m-%d',time.localtime(time.time()-n*86400))
 def orders(i):
     f=PD+'/analytics-days-%d.json'%i;json.dump({'days':{day(k):{'n':4,'m':8000,'mn':4,'p':5,'s':{'k':4,'d':0,'h':0},'z':{'Margherita':5},'x':{},'h':[0]*12+[4]+[0]*11} for k in range(1,70)}},open(f,'w'));os.chmod(f,0o666)
-RF=PD+'/recipes-v19250.json';KEEP={f:(open(f).read() if os.path.exists(f) else None) for f in(RF,PD+'/analytics-days-47.json',PD+'/analytics-days-65.json')}
+RF=PD+'/recipes-v19250.json';KEEP={f:(open(f).read() if os.path.exists(f) else None) for f in(RF,PD+'/os-kampaaniad-v19950.json',PD+'/analytics-days-47.json',PD+'/analytics-days-65.json')}
 def put(f,d):json.dump(d,open(f,'w'));os.chmod(f,0o666)
 def rec(demo,g,photo=''):
     x={'name':'Kodupitsa','brand':'peetri','rows':[{'i':'Juust','g':[g,'','','','','']}],'bake':'','steps':['Küpseta'],'photo':photo,'at':1}
@@ -64,6 +64,12 @@ h=P('brand').split('<main')[1];check('21.0.83: brand book first',h.index('Brand 
 h=P('koduleht').split('<main')[1];check('21.0.83: switches before the concept',h.index('class="kl213"')<h.index('id="sait30"'))
 h=P('kaart').split('<main')[1];check('21.0.83: towns folded',ok('<main'+h) and re.search(r'id="linn43"><details class="fo78"><summary><h2>Linnad',h) is not None)
 c=open(WEB+'/assets/os-uksleht-v209600.css').read();m=re.search(r'min-width:1281px\)\{[^}]*padding-left:(\d+)px',c);check('21.0.84: eleven tabs fit on a wide screen',m is not None and int(m.group(1))<=10)
+import datetime
+dd=lambda n:(datetime.date.today()+datetime.timedelta(days=n)).isoformat()
+ka=lambda t,a,b:{'t':t,'d':'x','p':'7,90 €','was':'','from':dd(a),'to':dd(b),'ids':[47],'pic':'','cost':0,'task':'','at':1,'rc':'','tn':''}
+put(PD+'/os-kampaaniad-v19950.json',{'k':{'0000000%d'%i:ka(*x) for i,x in enumerate([('Hiljem',40,44),('Varsti',4,9),('Kaib',-3,5),('L1',-20,-10),('L2',-60,-50),('L3',-90,-80),('L4',-120,-110),('L5',-150,-140)])}})
+h=P('kampaaniad').split('<main')[1];check('21.0.85: nearest campaign first, old ones folded',ok('<main'+h) and h.index('<b>Kaib')<h.index('<b>Varsti')<h.index('<b>Hiljem')<h.index('<b>L1')<h.index('<b>L3')<h.index('Varasemad <small>2')<h.index('<b>L4'))
+h=P('kampaaniad&osa=tulemused').split('<main')[1];check('21.0.85: campaigns without openings: no zeros',ok('<main'+h) and 'L1' in h and 'class="res95"' not in h and 'class="z85">–' in h and 'QR-koode pole veel avatud' in h)
 for f,v in KEEP.items():
     if v is None:
         if os.path.exists(f):os.remove(f)
