@@ -21,6 +21,9 @@ const PP213500_CUT=[
     'opts=pt().menu.filter(i=>!P[i].hh'=>'opts=pt().menu.filter(i=>OS21.has(i)&&!P[i].hh',
     'const feat=()=>(STAR[S.pt]||STAR.kolde).map('=>'const feat=()=>OS21.first(STAR[S.pt]||STAR.kolde).map(',
     '${head(1)}${note()}<section class="show"'=>'${head(1)}${note()}${OS21.top()}<section class="show"',
+    'const base=(p,s)=>{s=sz(p,s);'=>'const base=(p,s,h)=>{s=sz(p,s);const a=h?0:OS21.deal(p,s);if(a)return a;',
+    '...o.h.map(i=>base(P[i],o.s))'=>'...o.h.map(i=>base(P[i],o.s,1))',
+    '<span class="pr">${eur(base(p,S.size))} <small>'=>'<span class="pr">${eur(base(p,S.size))}${OS21.was(p)} <small>',
     'draw();document.fonts.ready.then('=>'OS21.go();draw();document.fonts.ready.then(',
 ];
 function pp213500_fits(string $h): bool {foreach(PP213500_CUT as $a=>$_)if(substr_count($h,$a)!==1)return false;return stripos($h,'<body')!==false;}

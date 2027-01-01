@@ -37,6 +37,10 @@ const feat=()=>(STAR[S.pt]||STAR.kolde).map(n=>pt().menu.find(i=>P[i].n==n)).fil
 const head=()=>'',note=()=>'',menu=()=>`${head(1)}${note()}<section class="show"`;
 const prev=()=>['a','b'].map(s=>[s,s]).filter(x=>x[0]);
 const hf=()=>{const m=pt().menu.filter(i=>!P[i].hh);const o={},opts=pt().menu.filter(i=>!P[i].hh);return [m,opts]};
+const sz=(p,s)=>s,eur=n=>n.toFixed(2);
+const base=(p,s)=>{s=sz(p,s);return (p.b?p.b[s]:0)/100};
+const price=o=>Math.max(...o.h.map(i=>base(P[i],o.s)));
+const item=p=>`<span class="pr">${eur(base(p,S.size))} <small>`;
 let n=0;function draw(){n++}
 draw();document.fonts.ready.then(()=>{});
 </script></body></html>'''
@@ -52,7 +56,7 @@ h,_=req('os/');req('os/',{'csrf':csrf(h),'action':'owner-login','password':'oman
 def run(js=''):
     h,hd=req('os/?v=sait');assert not bad(h) and h.count('</script>')==3,h[:300]
     s='\n'.join(x for x in re.findall(r'<script>(.*?)</script>',h,re.S) if 'os213' not in x)
-    r=subprocess.run(['node','-e','const document={fonts:{ready:Promise.resolve()}};'+s+'\n'+js+';console.log(JSON.stringify({m:menu(),f:feat(),b:P["kolde-2"].b,g:PT.kolde.groups.Joogid,c:PT.kolde.combos,k:X.concept[0]}))'],capture_output=True,text=True)
+    r=subprocess.run(['node','-e','const document={fonts:{ready:Promise.resolve()}};'+s+'\n'+js+';console.log(JSON.stringify({m:menu(),f:feat(),i:[0,1,2].map(z=>{S.size=z;return item(P["kolde-2"])}),hf:price({h:["kolde-2"],s:1}),b:P["kolde-2"].b,g:PT.kolde.groups.Joogid,c:PT.kolde.combos,k:X.concept[0]}))'],capture_output=True,text=True)
     return json.loads(r.stdout) if r.returncode==0 else {'err':r.stderr[-400:],'m':'','f':[]}
 kset({});r=run();check('nothing chosen: the page is as it was',r['m']=='<section class="show"' and r['f']==['kolde-1','kolde-2'],r)
 kset({'aaaaaaa1':kamp()});r=run();check('a campaign that runs shows by itself, safely',r['m'].startswith('<div class="os-tp n1"><div class="os-bn">') and '8,90 €' in r['m'] and '<s>10,90 €</s>' in r['m'] and '</script>' not in r['m'],r)
@@ -71,7 +75,13 @@ req('os/',dict(P,to_peetri=day(-1)));check('after its last day the notice is gon
 req('os/',dict(P,k_peetri='',tet_peetri=''));check('switched off','os-tp' not in run()['m'])
 json.dump({'at':1,'tried':int(time.time()),'rows':{}},open(PD+'/owner-site-v1847.json','w'));req('os/',P);check('the choice does not need the site to answer','Valitud' in run()['m'])
 def menu(at):os.makedirs(PD+'/site-menu-v19880',exist_ok=True);json.dump({'at':int(at),'d':{'pizzas':[{'n':'Mafioso','c':700,'t':[]},{'n':'Margherita','c':None,'t':[]},{'n':'Talvine','c':900,'t':[]}],'groups':[{'n':'Joogid','items':[{'n':'Pepsi','c':220}]}],'combos':[{'n':'Top','c':4500,'was':5100,'t':[]}]}},open(PD+'/site-menu-v19880/peetri-m-kolde-selver.json','w'))
-site();menu(time.time()-3600);r=run();check('prices of the site: every size moves by the same sum',r['b']==[700,1100,2000] and r['g']==[['Vesi 0,5 l','',100],['Pepsi','',220]] and r['c'][0]['c']==4500 and r['c'][0]['was']==5100,r)
+def rec():json.dump({'list':{'abcdef12':{'name':'Mafioso','brand':'peetri','rows':[]}}},open(PD+'/recipes-v19250.json','w'))
+rec();site();req('os/',dict(P,k_peetri='auto'));kset({'aaaaaaa1':kamp()});r=run()
+check('the campaign pizza costs what the campaign says, in its size only, not as a half',r['i']==['<span class="pr">6.50 <small>','<span class="pr">8.90 <s class="os-was">10.50</s> <small>','<span class="pr">19.50 <small>'] and r['hf']==10.5 and 'data-a="open:kolde-2"' in r['m'],r)
+kset({'aaaaaaa1':kamp(rc='abcdef12:3')});a=run()['i'][1];kset({'aaaaaaa1':kamp(p='2 ühe hinnaga')});b=run()['i'][1];kset({'aaaaaaa1':kamp(h1='00:00',h2='00:01')});c=run('OS21.now')['i'][1]
+check('thick base, words for a price or other hours: the usual price',a==b==c=='<span class="pr">10.50 <small>',[a,b,c])
+kset({'aaaaaaa1':kamp(rc='',tn='Mafioso')});r=run();check('only the name of the product: opens it, the price stays','open:kolde-2' in r['m'] and '10.50' in r['i'][1],r)
+menu(time.time()-3600);r=run();check('prices of the site: every size moves by the same sum',r['b']==[700,1100,2000] and r['g']==[['Vesi 0,5 l','',100],['Pepsi','',220]] and r['c'][0]['c']==4500 and r['c'][0]['was']==5100,r)
 h,_=req('os/?v=koduleht');check('a pizza the concept does not have is said',not bad(h) and 'veel ei ole: Talvine.' in h,re.findall('nw213.*?</p>',h))
 menu(time.time()-8*86400);r=run();check('an old copy is not used',r['b']==[650,1050,1950] and 'Talvine' not in req('os/?v=koduleht')[0],r)
 req('os/',{'csrf':T,'action':'mgr-add','name':'Mari','password':'juhataja-mari-1','mgr_ids':['47']});jar={}
