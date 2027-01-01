@@ -166,7 +166,7 @@ function pp19480_page(array $ids,callable $nameOf,string $okMsg=''): string {
 /** The owner's form. */
 function pp19480_form(string $csrf,bool $bad=false): string {
     $e='pp19480_e';$c=pp19480_get();
-    $o='<p class="rc251-back fr280-crumb">'.pp19980_back('?v=frantsiis','Frantsiis').' <span>/</span> <a href="?v=esitlus">Esitlus</a></p>'
+    $o='<p class="rc251-back fr280-crumb">'.pp19980_back('?v=esitlus','Esitlus').'</p>'
         .'<form method="post" class="rc251-form fr280-form es480-form"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="action" value="es-save">'
         .'<h2>Esitlus: muuda</h2><p class="es480-hint">Tühja välja lehel ei näidata. Tekstid on võetud lehelt peetripizza.ee/frantsiis.</p>';
     if($bad)$o.='<div class="msg bad" role="alert">'.(($_GET['err']??'')==='2'?'Salvestatud, aga e-post oli vigane ja jäi endiseks.':'Ei salvestunud. Proovi uuesti.').'</div>';
