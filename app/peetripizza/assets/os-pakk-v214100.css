@@ -301,3 +301,9 @@ html body.os93.org67 .tb72p .hint30{padding-bottom:12px}
  html body.os93.org67:is(.tx1,.tx2) .rp13>summary .chev81{position:absolute;right:18px;top:50%;margin-top:-5px}
 }
 @media(max-width:480px){html body.os93.org67.v-aruanne:is(.tx1,.tx2) ol.pz87>li{grid-template-columns:12px minmax(0,1fr) auto auto auto!important;gap:6px}html body.os93.org67.v-aruanne:is(.tx1,.tx2) ol.pz87 svg.hb{display:none}}
+/* v21.0.78: the open pizzeria: «Kes toob» is one line on top, the phone and Ooteaeg stand beside the state again */
+@media(min-width:721px){
+ html body.os93.org67 .k70b>.ks96{order:-2}
+ html body.os93.org67 .k70b>.tb72{order:-1;grid-column:1/-1;margin:0}
+ html body.os93.org67 h1.h47+.sg207{margin-top:12px}
+}
