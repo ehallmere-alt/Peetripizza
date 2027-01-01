@@ -76,7 +76,7 @@ os.remove(PD+'/ratings-47.json')
 
 # 6. 21.0.5: the cash register screen
 x=req(o,'os/?v=frantsiis')[1];g=x[x.find('class="fgs105"'):]
-check('Frantsiis: four groups, each in its own card',g.count('<section><h3 class="fg60">')==4 and bal(x) and 'os-kassa-v210500.css' in x)
+check('Frantsiis: three groups, each in its own card',g.count('<section><h3 class="fg60">')==3 and bal(x) and 'os-kassa-v210500.css' in x)
 k=re.sub(r'/\*.*?\*/','',open(WEB+'/assets/os-kassa-v210500.css').read(),flags=re.S)
 check('the layer never touches a phone, except to undo the wrapper',all('min-width:' in m for m in re.findall(r'@media[^{]*',k)[:-1]) and re.findall(r'@media[^{]*',k)[-1]=='@media screen and (max-width:720px)' and 'animation' not in k,re.findall(r'@media[^{]*',k))
 # 7. 21.0.8: a tablet and the larger text

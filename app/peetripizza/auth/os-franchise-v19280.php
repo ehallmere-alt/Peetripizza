@@ -297,14 +297,14 @@ function pp19280_hub(array $c): string {
     return $o.'</section>';
 }
 
-function pp19280_crumb(string $sec=''): string {
-    return '<p class="rc251-back fr280-crumb">'.pp19980_back('?v=frantsiis','Frantsiis').''.($sec!==''?' <span>/</span> <a href="?v=fr&amp;s='.$sec.'">'.pp19280_e(PP19280_SECTIONS[$sec]['t']).'</a>':'').'</p>';
+function pp19280_crumb(string $sec='',string $of=''): string { // $of v21.0.67: the list itself, no second link
+    return '<p class="rc251-back fr280-crumb">'.(in_array($of!==''?$of:$sec,['partnerid','pakkumised'],true)?pp19980_back('?v=tainas','Tainas ja ost'):pp19980_back('?v=frantsiis','Frantsiis')).''.($sec!==''?' <span>/</span> <a href="?v=fr&amp;s='.$sec.'">'.pp19280_e(PP19280_SECTIONS[$sec]['t']).'</a>':'').'</p>';
 }
 
 function pp19280_list(string $sec,array $c): string {
     $e='pp19280_e';$S=PP19280_SECTIONS[$sec];$boss=$c['boss'];$today=$c['today'];
     $list=pp19280_visible($sec,pp19280_all($sec),$boss,$c['ids'],$today);
-    $o=pp19280_crumb().'<section class="fr280"><header class="rc251-head hd15"><div><span class="eyebrow">Frantsiis</span><h2>'.$e($S['t']).'</h2><p>'.$e($S['sub']).'</p></div>'
+    $o=pp19280_crumb('',$sec).'<section class="fr280"><header class="rc251-head hd15"><div><span class="eyebrow">'.(in_array($sec,['partnerid','pakkumised'],true)?'Tainas ja ost':'Frantsiis').'</span><h2>'.$e($S['t']).'</h2><p>'.$e($S['sub']).'</p></div>'
         .($boss?'<a class="fr280-new" href="?v=fr&amp;s='.$sec.'&amp;id=uus">+ '.$e($S['new']).'</a>':'').'</header>';
     if($sec==='partnerid'&&$boss&&!$list)
         $o.='<form method="post" class="rc251-add fr280-seed"><input type="hidden" name="csrf" value="'.$e($c['csrf']).'"><input type="hidden" name="action" value="fr-seed">'

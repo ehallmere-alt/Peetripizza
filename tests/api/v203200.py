@@ -91,7 +91,7 @@ check('(40) kitchen gets them',c==200 and j['extra']=={'pepperoni':G('20','30')}
 c,h=page('?v=ost&varu=0');x=txt(cut(h,'<section class="panel wide ost32"'));check('(39) kilos of a week, rounded up',"Juust 41,8 kg" in x and 'Kõik pitseeriad, üks nädal' in x,x[:400])
 c,h=page('?v=ost&id=47&varu=10');x=txt(cut(h,'<section class="panel wide ost32"'));check('(39) one pizzeria with 10% spare: (1500+170+480)·7·1,1','Juust 16,6 kg' in x and 'Kolde Selver, üks nädal' in x,x[:400])
 check('(39) says what is not counted','Nimekiri pole täielik: arvestatud 105 pitsat 140-st' in x,x)
-check('(39) link under «Tooraine kulu»','href="?v=ost"' in page('?v=tooted')[1])
+check('(39) v21.0.67: Ostunimekiri stands with the rest we buy, not under Tooted','href="?v=ost"' in page('?v=tainas')[1] and 'href="?v=ost"' not in page('?v=tooted')[1])
 seed2=rec();[r.update(rows=[{'i':w['i'],'g':G()} for w in r['rows']]) for r in seed2.values()];b4=open(RF).read();json.dump({'list':seed2},open(RF,'w'));c,h=page('?v=ost');check('(39) without grams: says so and leads there','Need on veel lisamata' in txt(h) and 'href="?v=grammid"' in h);open(RF,'w').write(b4)
 # (41)
 out=php('$o=["id"=>"live-".str_repeat("a",24),"created"=>time()*1000,"number"=>"1","customerName"=>"Mari Maasikas","customerPhone"=>"+3725551234","rating"=>["taste"=>4,"service"=>5],"ratingText"=>"Hea <b>","items"=>[["Margherita (large) — Põhi: thin; Lisandid: Oliivid",1],["Coca Cola 0,5 l",2],["Margherita (small)",1]]];pp1861_ratings_capture(47,[$o]);echo json_encode(array_values(pp1861_ratings(47)));')

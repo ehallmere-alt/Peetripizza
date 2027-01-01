@@ -67,7 +67,7 @@ c,h=page('?v=tainas');Q=''.join(re.findall(r'<ul class="ls95">.*?</ul>',h,re.S))
 check('(6) when they ordered stands in the row (v20.95: one list)',c==200 and not bad(h) and len(re.findall(r'class="or95"><i class="l95">Tellitud </i>(?:(?:täna|eile) 13:20|[EKRTNLP] \d+\.\d+)</span>',Q))==2,txt(Q))
 # (7) owner 25.12 «Это меню практически не видно»
 c,h=page('?v=kohad');N=cut(h,'<nav class="sub67"','</nav>');S=cut(h,'class="kt28"','</ul>')
-check('(7) four sub-tabs, each with an icon, one open',c==200 and not bad(h) and bal(h) and N.count('<svg')==4 and N.count('aria-current')==1 and all('<span>%s</span>'%x in N for x in('Pitseeriad','Koduleht','Tainas','Frantsiis')),N)
+check('(7) four sub-tabs, each with an icon, one open',c==200 and not bad(h) and bal(h) and N.count('<svg')==4 and N.count('aria-current')==1 and all('<span>%s</span>'%x in N for x in('Pitseeriad','Koduleht','Tainas ja ost','Frantsiis')),N)
 r=php('echo pp202800_summary(58,["ok"=>0,"all"=>5],5),"@@",pp202800_summary(1,["ok"=>1,"all"=>1],0),"@@",pp202800_summary(3,["ok"=>0,"all"=>0],0);').split('@@')
 check('(7) numbers count pizzerias; a problem opens Tervis','<b>58</b>' in r[0] and '<b>0 / 5</b>' in r[0] and '?v=tervis' in r[0] and 'vajavad pilku' in r[0],r[0])
 check('(7) all well; nothing started = no «0 / 0»','kõik korras' in r[1] and '?v=tervis' not in r[1] and r[2].count('<li')==1,r)

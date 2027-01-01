@@ -183,3 +183,21 @@ html body.os93.org67 .panel.ad61:not(:has(details[open]))>details{margin:0;paddi
  html body.os93.org67.os93.v-kohad .r21 details.k93:has(.hl67 li)>summary{grid-template-columns:minmax(0,1fr) auto 18px!important;grid-template-areas:"nm site ch" "hl hl ch"!important;row-gap:3px!important}
  html body.os93.org67.os93.v-kohad .r21 details.k93>summary>.hl67{margin-left:36px!important}
 }
+/* v21.0.67: the other pages of the same part stand in one place, at the end of the page */
+html body.os93.org67 .sec67{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+html body.os93.org67 .sec67 a{display:inline-flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:6px 16px 6px 8px;border:1px solid #dfe7e1;border-radius:14px;background:#fff;color:#13241b;font-weight:650;font-size:15px;line-height:1.2;text-decoration:none}
+html body.os93.org67 .sec67 a>svg{flex:none;box-sizing:border-box;width:34px;height:34px;padding:7px;border-radius:10px;background:#e8f2ec;fill:none;stroke:#17643f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body.os93.org67 .sec67 a:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+html body.os93.org67 .koik60 .pt67{margin:12px 0 2px;font-size:14px;font-weight:700;color:#56655c}
+@media(max-width:640px){
+ html body.os93.org67 .sec67{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.os93.org67 .sec67 a{min-width:0;padding:6px 8px 6px 7px;gap:8px;font-size:14px;letter-spacing:-.01em;overflow-wrap:break-word}
+ html body.os93.org67 .sec67 a>span{min-width:0}
+ html body.os93.org67:is(.tx1,.tx2) .sec67{grid-template-columns:minmax(0,1fr)}
+ html body.os93.org67 .sec67 a:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media print{html body.os93.org67 .sec67{display:none}}
+@media(max-width:720px){html body.os93.org67 .sec67 a[href="?v=ekraan"]{display:none}}
+@media(min-width:1020px){html body.os93.org67 .sec67 a[href="?v=kaebused"]{display:none}}
+@media(min-width:1240px){html body.os93.org67 .sec67 a[href="?v=kalender"]{display:none}}
+@media(min-width:1020px) and (max-width:1100px){html body.os93.org67 .band nav.tabs67 a{padding-left:8px!important;padding-right:9px!important;gap:5px!important}}

@@ -48,7 +48,7 @@ m=login('kose-juht-1234')
 c,h=pg(m,'punktid');check('one pizzeria: singular',c==200 and not bad(h) and 'Pitseeria pole veel alustanud' in h and 'Ükski pitseeria' not in h)
 c,h=pg(m,'kohad');check('Pitseeriad: the only one is open to see',not bad(h) and re.search(r'<details[^>]*idle37[^>]* open',h),re.findall(r'<details[^>]*idle37[^>]*>',h))
 c,h=pg(m,'tervis');check('Tervis: singular and open',not bad(h) and 'Pitseeria pole veel alustanud' in h and re.search(r'id="tv44idle" open',h))
-c,h=pg(m,'tooted');check('no hint to a page a Juhataja cannot open',not bad(h) and 'Frantsiis → Tarnijad' not in h and 'Ükski pitseeria' not in h)
+c,h=pg(m,'tooted');check('no hint to a page a Juhataja cannot open',not bad(h) and 'Tainas ja ost → Tarnijad' not in h and 'Ükski pitseeria' not in h)
 c,h=pg(m,'frantsiis');check('examples are nothing to confirm',not bad(h) and 'Kinnita retseptid' not in h)
 c,h=pg(m,'trykised');check('three tabs with icons above fit 360 px','data-five95' in h and not bad(h))
 # --- yesterday, forecast

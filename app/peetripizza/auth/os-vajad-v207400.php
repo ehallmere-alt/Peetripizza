@@ -37,7 +37,7 @@ function pp207400_year_data(array $pts,array $S,int $y): ?array {
 }
 function pp207400_picture(array $c): string {
     $e='pp204200_e';$now=$c['now'];$g=$c['get'];$ids=array_map('intval',$c['ids']);$boss=(bool)$c['boss'];$Y=pp201100_years($c['pts']);
-    $o='<p class="st19-backlink">'.pp19980_back('?v=aruanne','Aruanne').'</p><section class="panel wide pp42 ap74"><header><h2>Aasta pilt</h2></header>';
+    $o='<p class="st19-backlink">'.pp19980_back('?v=kampaaniad&amp;osa=reklaam','Postitused').'</p><section class="panel wide pp42 ap74"><header><h2>Aasta pilt</h2></header>';
     if(!$Y||!$ids)return $o.'<p class="empty">Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.</p></section>';
     $y=pp213000_year($g['y']??'',$Y,$now);
     $B=[];foreach($ids as $i)$B[pp1848_brand($i)==='pappa'?'pappa':'peetri'][]=$i;ksort($B);$B=array_reverse($B,true); // Peetri first

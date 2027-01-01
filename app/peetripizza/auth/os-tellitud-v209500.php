@@ -68,7 +68,7 @@ function pp209500_html(array $c): string {
     uasort($old,static fn($a,$b)=>[array_key_first($b),$size(reset($b))]<=>[array_key_first($a),$size(reset($a))]);
     $remind=pp201800_dough_html($ids,$now,(string)$c['csrf']);
     $h='<section class="panel wide k95 tn95" id="tainas81"><header><h2>'.pp1895_ico('dough').'Taigna tellimused</h2>'
-        .(pp201800_dough_open($now)?'<span class="wt95">'.(($h128=pp212800_dough($today))!==''?'Täna on '.$e($h128).': küsi, kas tainast saab tellida':'Täna saab tellida kuni 15:05').'</span>':'').'<span class="hb61"><a href="?v=karbid">'.pp207000_ico('karbid').'Karbid</a><button type="button" data-pr48>Prindi A4</button></span></header>' // v21.0.61: both buttons in the heading
+        .(pp201800_dough_open($now)?'<span class="wt95">'.(($h128=pp212800_dough($today))!==''?'Täna on '.$e($h128).': küsi, kas tainast saab tellida':'Täna saab tellida kuni 15:05').'</span>':'').'<span class="hb61"><button type="button" data-pr48>Prindi A4</button></span></header>' // v21.0.61: both buttons in the heading
         .'<p class="key95"><span class="nw11"><b>1 vann</b> = '.PP19963_BALLS.' taignapalli</span> <span class="nw11"><b>1 kast külmutatud</b> = '.PP19963_FROZEN.'</span></p>';
     if($R){
         $head=static fn(string $last):string=>'<div class="hd95" aria-hidden="true"><span>Pitseeria</span><span>Jahutatud</span><span>Külmutatud</span><span>Kokku</span><span>'.$last.'</span></div>';

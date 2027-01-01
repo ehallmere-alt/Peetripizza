@@ -13,7 +13,7 @@ function pp213300_all(string $view): string {
 }
 /** The same way on the phone, where the header has no room: the last line of a page. */
 function pp213300_foot(string $view): string {
-    return in_array($view,['veel','ekraan'],true)?'':'<p class="ft213"><a href="?v=veel">'.pp206000_ico('koik').'Kõik lehed</a></p>';
+    return in_array($view,['veel','ekraan','pitseeriad'],true)?'':'<p class="ft213"><a href="?v=veel">'.pp206000_ico('koik').'Kõik lehed</a></p>';
 }
 /** «3 / 23 pitseerias sees» + «proovimata» of one thing. $keys = the switches it needs. */
 function pp213300_state(array $ids,array $keys): string {

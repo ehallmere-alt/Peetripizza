@@ -20,7 +20,7 @@ function pp203200_ost_page(array $c): string {
     $e='pp203000_e';$ids=$c['ids'];$get=$c['get'];$one=is_string($get['id']??null)&&in_array((int)$get['id'],$ids,true)?(int)$get['id']:(count($ids)===1?(int)$ids[0]:0);
     $sp=is_string($get['varu']??null)&&in_array($get['varu'],['0','10','20'],true)?(int)$get['varu']:10;
     $T=pp203200_ost($one?[$one]:$ids,$c['pts'],$c['now'],$sp);$title=$one?($c['nameOf'])($one):'Kõik pitseeriad';
-    $o='<p class="st19-backlink noprint">'.pp19980_back('?v=tooted','Tooted').'</p>';
+    $o='<p class="st19-backlink noprint">'.pp19980_back('?v=tainas','Tainas ja ost').'</p>';
     $o.='<section class="panel wide ost32"><header><h2>'.pp1895_ico('bag').'Ostunimekiri</h2></header><p class="kes32">'.$e($title).', üks nädal</p>';
     $o.='<div class="tools32 noprint">';
     if(count($ids)>1){$o.='<form method="get"><input type="hidden" name="v" value="ost"><input type="hidden" name="varu" value="'.$sp.'"><label>Pitseeria<select name="id"><option value="">Kõik pitseeriad</option>';
