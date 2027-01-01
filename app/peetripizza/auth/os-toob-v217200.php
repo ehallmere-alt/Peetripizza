@@ -75,13 +75,14 @@ function pp217200_page(array $c): string {
         foreach(PP217200_W as $k=>$t)$r.='<label class="x72'.$k.'"><input type="checkbox" name="w['.$id.'][]" value="'.$k.'"'.(in_array($k,$w??[],true)?' checked':'').'><span>'.$t.'</span></label>';
         $r.='</div></li>';
         if($w===null){$todo.=$r;$nT++;}else{$done.=$r;$nD++;}}
-    $o='<section class="panel wide tb72p"><header><h2>Kes toob</h2></header>';
+    $o='<p class="rc251-back">'.pp19980_back('?v=kohad','Pitseeriad').'</p><section class="panel wide tb72p"><header><h2>Kes toob</h2></header>';
     if($ok==='1')$o.='<div class="msg ok" role="status">Salvestatud.</div>';elseif($ok==='0')$o.='<div class="msg bad" role="alert">'.($two?'Ühel pitseerial on korraga kuller ja „Ei too”. Ülejäänud on salvestatud.':'Ei salvestunud. Proovi uuesti.').'</div>';
     if(!$ids)return $o.'<p class="empty">Pitseeriaid pole veel.</p></section>';
     $o.='<p class="hint30">Märgi kõik, kes viivad selle pitseeria pitsad kliendile, ka Wolti ja Bolti äpist. Kui keegi ei too, vali „Ei too”.</p>';
     if($nD){$L=[];foreach(PP217200_W as $k=>$t)if($N[$k])$L[]='<span>'.$t.' <b>'.$N[$k].'</b></span>';$o.='<p class="s72">'.implode('',$L).'</p>';}
     $o.='<form method="post"><input type="hidden" name="csrf" value="'.$e((string)$c['csrf']).'"><input type="hidden" name="action" value="toob-save">';
-    if($todo!=='')$o.=($nD?'<h3>Märkimata <small>'.$nT.'</small></h3>':'').'<ul class="l72">'.$todo.'</ul>';
+    if($nT>2)$o.='<div class="f76" id="koik76" role="group" aria-label="Kõigile märkimata pitseeriatele korraga" hidden><span>Kõigile '.$nT.' korraga</span><button type="button" data-f76="w" aria-pressed="false">Wolt</button><button type="button" data-f76="b" aria-pressed="false">Bolt</button><button type="button" data-f76="o" aria-pressed="false">Oma kuller</button></div>'; // v21.0.76: ticks the rows, then the exceptions by hand and «Salvesta»
+    if($todo!=='')$o.=($nD?'<h3>Märkimata <small>'.$nT.'</small></h3>':'').'<ul class="l72" id="todo76">'.$todo.'</ul>';
     if($done!=='')$o.=$nT?'<details class="fo78"'.($two||$ok!==''?' open':'').'><summary>Märgitud <small>'.$nD.'</small></summary><ul class="l72">'.$done.'</ul></details>':'<ul class="l72">'.$done.'</ul>';
     return $o.'<div class="act95"><button type="submit" class="primary">Salvesta</button></div></form><p class="hint30">Kodulehel see midagi ei muuda. Kus kullerit ei ole, seal ei räägi sellest ka juhend, klientide küsimused ega Wolti ja Bolti pildid.</p></section>';
 }

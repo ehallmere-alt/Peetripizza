@@ -50,7 +50,7 @@ c,h=page('retseptid');G=h[h.find('rc251-grid'):];G=G[:G.find('</ul>')]
 check('Retseptid: no logo in the rows of one brand, icons on what is missing',c==200 and not bad(h) and bal(h) and '<li>' in G and 'bl95' not in G and len(re.findall(r'<a href="\?v=(?:grammid|allergeenid)[^"]*"><svg',h))==2,G[:300])
 c,h=page('kampaaniad&osa=tulemused');D=h[h.find('class="res95"'):];D=D[:D.find('</dl>')]
 check('Tulemused: an icon on each number',c==200 and not bad(h) and bal(h) and D.count('<dt><svg')==3,D[:300])
-c,h=page('votjad');N=h[h.find('class="to69"'):];N=N[:N.find('</nav>')];check('Partnerid: an icon on each button',not bad(h) and N.count('<svg')==N.count('<a ')==3,N)
+c,h=page('votjad');N=h[h.find('class="sec67 to69'):];N=N[:N.find('</nav>')];check('Partnerid: an icon on each button',not bad(h) and N.count('<svg')==N.count('<a ')==3,N)
 c,h=page('aasta');check('Aasta: icons on the buttons',c==200 and not bad(h) and bal(h) and ('class="empty"' in h or h.count('class="xlbtn81"')==h.count('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5"')+1),h[-300:])
 check('Aasta: no photos on paper','@media print{html body.os93 .pi87 .ph70{display:none}}' in CSS)
 c,h=page('kampaaniad&osa=omahind');check('Omahind: the size stays with its price on the phone',c==200 and not bad(h) and bal(h) and '<td data-s="VÕ">0,72 €</td>' in h and '<td data-s="SÕ">0,96 €</td>' in h,h[h.find('oh96'):][:900])

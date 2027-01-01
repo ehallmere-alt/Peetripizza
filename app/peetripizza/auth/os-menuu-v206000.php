@@ -93,7 +93,7 @@ function pp216700_row(string $view,bool $mgr): string {
     foreach($S as $p){if(isset(PP216700_PARTS[$p[0]]))$part=$p[0];$L[$part][]=$p;if($p[0]===$me)$mine=$part;}
     if($mine===null)return '';
     $off=[...pp206400_hidden(),...pp211500_empty()];$o='';
-    foreach($L[$mine] as $p)if($p[0]!==$me&&$p[0]!==$top&&!($mgr&&!empty($p[2]))&&!in_array($p[0],$off,true))
+    foreach($L[$mine] as $p)if($p[0]!==$me&&$p[0]!==$top&&!($view==='votjad'&&$osa!==''&&$p[0]==='votjad')/* v21.0.74: «‹ Partnerid» is on top */&&!($mgr&&!empty($p[2]))&&!in_array($p[0],$off,true))
         $o.='<a href="?v='.htmlspecialchars($p[0],ENT_QUOTES).'">'.pp207000_ico($p[0],$k).'<span>'.$p[1].'</span></a>';
     return $o===''?'':'<nav class="sec67 noprint" aria-label="Samas osas">'.$o.'</nav>';
 }

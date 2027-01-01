@@ -6,6 +6,7 @@ declare(strict_types=1);
  * Line icons (inline SVG, page CSP forbids style=""), brand logo, compact blocks. No customer phone/address/email anywhere.
  */
 const PP1895_ICONS=[
+ 'power'=>'<path d="M12 3.5v8"/><path d="M7 6.8a7.5 7.5 0 1 0 10 0"/>', // v21.0.75
  'cash'=>'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',
  'chart'=>'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
  'rank'=>'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',

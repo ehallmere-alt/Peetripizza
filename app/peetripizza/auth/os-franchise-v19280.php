@@ -276,6 +276,7 @@ function pp19280_hub(array $c): string {
     }
     $rcN=count($c['rc']);$kl=pp19280_all('koolitus');$lp=pp19280_visible('lepingud',pp19280_all('lepingud'),$boss,$ids,$today);
     $pa=pp19280_all('partnerid');$of=pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$ids,$today);
+    $kl=pp215500_real($kl);$lp=pp215500_real($lp);$pa=pp215500_real($pa);$of=pp215500_real($of); // v21.0.74: examples are not counted here either
     $soon=0;$over53=0;$next='';foreach($lp as $r){$d=pp19280_days($r['end'],$today);if($d!==null&&$d<0)$over53++;elseif($d!==null&&$d<=PP19280_SOON)$soon++;if($next===''&&$r['end']!==''&&($d??-1)>=0)$next=$r['end'];}
     [$tk43,$tl43]=$boss?ppfr_path_count($c['pts']??[]):[0,0]; // v20.47 (146)(150): who comes next, where we are
     $tiles=[
@@ -289,7 +290,7 @@ function pp19280_hub(array $c): string {
      ['lepingud','?v=fr&s=lepingud','Lepingud',$boss?pp215300_n(count($lp),'leping','lepingut').($soon?' · '.$soon.' lõpeb varsti':'').($over53?' · '.$over53.' on lõppenud':''):($next!==''?'Kehtib kuni '.pp19280_date($next):(count($lp)?pp215300_n(count($lp),'leping','lepingut'):'Lepingut pole')),$soon+$over53>0],
      ...($boss&&defined('PP19965_FILE')?[['arved','?v=arved','Arved','Frantsiisitasu PDF-ina',false]]:[]), // v19.96 (5)
      ...($boss?[['yleandmine','?v=yleandmine','Üleandmine',($n54=ppyl_count())?$n54.' pooleli':'Kui omanik vahetub',false]]:[]), // v20.54 (221)
-     ['partnerid','?v=fr&s=partnerid','Tarnijad',count($pa).(count($pa)===1?' tarnija':' tarnijat'),false],
+     ['partnerid','?v=fr&s=partnerid','Tarnijad',pp215300_n(count($pa),'tarnija','tarnijat'),false],
      ['pakkumised','?v=fr&s=pakkumised','Tarnijate pakkumised',pp215300_n(count($of),'kehtiv','kehtivat'),false],
     ];
     $o.=pp206000_tiles($tiles,static fn(array $t):string=>'<li><a href="'.$e($t[1]).'" class="t-'.$t[0].'"><i aria-hidden="true">'.(PP19280_ICONS[$t[0]]??(defined('PP19450_ICON')?PP19450_ICON:'')).'</i><b>'.$e($t[2]).'</b><small'.($t[4]?' class="warn"':'').'>'.$e($t[3]).'</small></a></li>').pp211500_later(); // v20.60, v21.0.15
