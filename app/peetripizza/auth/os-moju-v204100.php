@@ -183,6 +183,7 @@ function pp204100_results(array $c): string {
         $x=[$id,(int)($Q['p'][$id]??0),pp203900_opens($id,$from),array_sum($V[$id]??[]),(float)$a['m'],(float)$b['m']];if($x[1]+$x[2]+$x[3]>0)$T[]=$x;}
     usort($T,static fn($x,$y)=>$y[1]+$y[2]+$y[3]<=>$x[1]+$x[2]+$x[3]);
     $kind=['Plakatid'=>array_sum($Q['p']),'Lauamenüü'=>array_sum(array_column($T,2)),'Küsimus karbil'=>array_sum(array_column($T,3))];
+    if(!$R&&!$T)$GLOBALS['pp215500_noprint']=true; // v21.0.66: only zeros
     $o='<section class="panel wide k95 tu41"><header><h2>Milline reklaam töötas</h2><p>QR-koodid ja müük, viimased 30 päeva</p></header><dl class="res95">';
     foreach($kind as $k=>$v)$o.='<div><dt>'.pp207000_ico(['Plakatid'=>'trykised','Lauamenüü'=>'menuu'][$k]??'kkk').$k.'</dt><dd>'.pp203000_n($v).'</dd><small>'.($k==='Küsimus karbil'?($v===1?'vastus':'vastust'):($v===1?'avamine':'avamist')).'</small></div>';
     $o.='</dl>';

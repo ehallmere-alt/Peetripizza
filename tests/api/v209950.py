@@ -53,10 +53,11 @@ d=json.load(open(PD+'/analytics-days-47.json'))['days'];b=list(d.values())[0].ge
 d['2026-01-02']={'n':1,'p':9,'b':{'o':9}};d['2026-01-03']={'n':1,'p':9} # before sizes were read
 t=json.loads(run('require_once "auth/os-karbid-v209950.php";$d=json_decode($argv[2],true);echo json_encode([pp209950_sum($d,"2026-01-01","2099-01-01"),pp209950_since([47],[47=>["days"=>$d]])]);',json.dumps(d)))
 check('days before sizes were read are not made up',t[0]==b and t[1]>'2026-01-03',t)
-o=login('omanik-test-123');c,h=req(o,'os/?v=karbid');m=main(h);t=txt(m)
+o=login('omanik-test-123');c,h=req(o,'os/?v=karbid');m=main(h);t=txt(m);check('v21.0.66: with boxes there is the print button','data-pr48' in h)
 check('the page: totals and pizzerias, nothing to type in',c==200 and not bad(h) and bal(m) and 'Kokku 8' in t and 'Väike karp 5' in t and 'Suur karp 3' in t and 'Pere karp' not in t and re.search(r'Kolde Selver 5 2 7',t) and re.search(r'Kose 0 1 1',t) and 'method="post"' not in m,t)
 check('honest: not all sales, one pizza without a size, nothing about stock','OS ei näe kogu müüki' in t and 'Lisaks 1 pitsa,' in t and 'alles' not in t and 'cm' not in t,t)
 c,h=req(o,'os/?v=karbid&p=eelmine');check('a period without boxes says so','pole ühtegi pitsat' in main(h) and not bad(h))
+check('v21.0.66: nothing to print there','data-pr48' not in h)
 for q in('p=20261201-20261224','p[]=1','a=2026-12-01&b=x','p=koik'):c,h=req(o,'os/?v=karbid&'+q);check('address '+q,c==200 and not bad(h))
 subprocess.run(['php','-r','chdir($argv[1]);require "auth/bootstrap.php";foreach(["owner-v1861","os-v1894"] as $f)require_once "auth/$f.php";pp1894_managers_save(["ab12cd34ab12"=>["name"=>"Test","hash"=>password_hash("juhataja-65-pw",PASSWORD_DEFAULT),"ids"=>[65],"at"=>time()]]);','--',WEB],check=True)
 g=login('juhataja-65-pw');c,h=req(g,'os/?v=karbid');t=txt(main(h));check('Juhataja sees own pizzeria only',c==200 and not bad(h) and 'Kokku 1' in t and 'Kolde' not in t,t)

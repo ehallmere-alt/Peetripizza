@@ -118,7 +118,8 @@ h=pg('pitseeriad');nav=h.split('class="st19-nav"')[1].split('</nav>')[0];top,fol
 check('172: three first, the rest in one fold, nothing lost',re.findall('data-st19="(\\w+)"',top)==['koogile','kontaktid','juhatajad'] and re.findall('data-st19="(\\w+)"',fold.split('</details>')[0])==['sms','seadmed','lulitid','kiri','google','andmed'] and '?v=video' not in nav and 'abi.php' in fold.split('</details>')[1],re.findall('data-st19="(\\w+)"',nav))
 check('172: closed by default, open when its section is asked for',fold[:1]=='>' and '<details class="ha48" open' in pg('pitseeriad&sec=kiri'))
 # 173
-no=[v for v in['punktid','aruanne','tooted','tainas','koht&id=47','tervis','hinnad','kalender','kohad','kampaaniad&osa=tulemused','kampaaniad&osa=omahind','karbid','kaart'] if 'data-pr48' not in pg(v)]
+no=[v for v in['punktid','aruanne','tooted','tainas','koht&id=47','tervis','kalender','kohad','kampaaniad&osa=omahind','kaart'] if 'data-pr48' not in pg(v)]
+yes0=[v for v in['hinnad','kampaaniad&osa=tulemused','karbid'] if 'data-pr48' in pg(v)];check('v21.0.66: no button where there is nothing to print (no menu, only zeros)',not yes0,yes0)
 if no:print(pg(no[0])[-900:])
 check('173: the button is on the pages with numbers',not no,no)
 check('173: not where there is nothing to print or an own button is',not any('data-pr48' in pg(v) for v in['pitseeriad','kuu','kampaaniad','aasta','trykised']))

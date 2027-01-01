@@ -53,6 +53,7 @@ function pp209950_page(array $c): string {
     $R=[];$T=['v'=>0,'s'=>0,'p'=>0,'o'=>0];
     foreach($ids as $id){$b=pp209950_sum((array)($c['pts'][$id]['days']??[]),$from,$to);if($b['v']+$b['s']+$b['p']<1)continue;$R[$id]=$b;foreach($T as $k=>$_)$T[$k]+=$b[$k];}
     uasort($R,static fn($a,$b)=>$b['v']+$b['s']+$b['p']<=>$a['v']+$a['s']+$a['p']);
+    if(!$R)$GLOBALS['pp215500_noprint']=true; // v21.0.66
     if(!$R)$o.='<p class="empty">Sel ajal pole ühtegi pitsat, mille suurust OS teab.</p>';
     else{
         $L=['v'=>'Väike','s'=>'Suur','p'=>'Pere'];if(!$T['p'])unset($L['p']);
