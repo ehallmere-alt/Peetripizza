@@ -11,3 +11,8 @@ li a{display:block;overflow:hidden;border-radius:14px;background:#fff;color:#176
 li :is(img,video){display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#1c1f1d}.pysti li :is(img,video){aspect-ratio:9/16}
 li span{display:block;padding:11px}
 :focus-visible{outline:3px solid #ffd200;outline-offset:2px}
+.usb{margin:18px 0 26px;padding:18px 20px;border-radius:14px;background:#fff}
+h2{margin:0;font-size:21px;line-height:1.25}.usb ol{margin:10px 0 0;padding-left:22px}
+#valmis{display:flex;flex-wrap:wrap;align-items:center;gap:14px}#valmis[hidden]{display:none}#valmis video{width:min(100%,420px);aspect-ratio:16/9;border-radius:10px;background:#1c1f1d}
+.nupp{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;background:#17643f;color:#fff;font-weight:700;text-decoration:none}
+li label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px}li input{width:22px;height:22px;accent-color:#17643f}
