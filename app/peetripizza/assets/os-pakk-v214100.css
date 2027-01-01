@@ -286,3 +286,18 @@ html body.os93.org67 .vj74 details>div{padding-left:50px}
  html body.os93.org67 .vj74 .ls95 .n95 b{font-size:16px}
 }
 html body.os93.org67 #koogile .nd206+.st19-add{margin-top:12px}
+/* v21.0.76: Kes toob: one courier for all that are not marked; big text in Aruanne */
+html body.os93.org67 .f76{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;padding:12px 14px;border-radius:14px;background:#f1f6f2}
+html body.os93.org67 .f76[hidden]{display:none}
+html body.os93.org67 .f76>span{flex:1 1 auto;font-size:15px;font-weight:700}
+html body.os93.org67 .f76 button{min-height:46px;padding:0 14px;border:1px solid #c6d3cb;border-radius:12px;background:#fff;color:#13241b;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+html body.os93.org67 .f76 button[aria-pressed=true]{background:#17643f;border-color:#17643f;color:#fff}
+html body.os93.org67 .f76 button:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
+html body.os93.org67 .tb72p .hint30{padding-bottom:12px}
+@media(max-width:720px){html body.os93.org67 .f76>span{flex:1 1 100%}html body.os93.org67 .f76 button{flex:1 1 auto}
+ html body.os93.org67:is(.tx1,.tx2) .rp13>summary{flex-wrap:wrap;gap:2px 12px;padding-block:8px;position:relative;padding-right:40px}
+ html body.os93.org67:is(.tx1,.tx2) .rp13>summary .h13{flex:1 1 100%}
+ html body.os93.org67:is(.tx1,.tx2) .rp13>summary>b{max-width:100%;text-align:left;padding-left:29px}
+ html body.os93.org67:is(.tx1,.tx2) .rp13>summary .chev81{position:absolute;right:18px;top:50%;margin-top:-5px}
+}
+@media(max-width:480px){html body.os93.org67.v-aruanne:is(.tx1,.tx2) ol.pz87>li{grid-template-columns:12px minmax(0,1fr) auto auto auto!important;gap:6px}html body.os93.org67.v-aruanne:is(.tx1,.tx2) ol.pz87 svg.hb{display:none}}
