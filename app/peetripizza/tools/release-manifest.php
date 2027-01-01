@@ -1,8 +1,8 @@
 <?php
-/** Auto-generated 21.0.77 file checksum map; do not include this file itself. */
+/** Auto-generated 21.0.78 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => 'c84c40bf0736b60277fc5682908538ae6db9c5fa786e4d8d6b0dc553f8f7140e',
+    'CHANGELOG.md' => '8a5ab6490772a6823aef7a4789194acbcdfa0313a31f6417e1bbacc6f7767436',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -977,7 +977,7 @@ return [
     'assets/os-org-v19670.css' => '12a95ffef8f5407d9a66e8f84ecd64d87500d2741fba7cd3e3381e5cccd77526',
     'assets/os-otsus-v201000.css' => 'b495edbd82429ee01ba654fec8854a61c4ffda2b4b96c2418da0f77254e5edc4',
     'assets/os-otsus-v201000.js' => '86f73edc099492cfab128541d6d3846441677fba31eb61940962b844a72f61e6',
-    'assets/os-pakk-v214100.css' => '2a282c804ab3120544187cf59f093c934d5e9bc7ed097fa402788c5028fd530e',
+    'assets/os-pakk-v214100.css' => '6c8fcf49b345568a00dacfe174383a32ecaa9ebe4267e6b9e39daee0fb8ea86a',
     'assets/os-pay-v19480.css' => '964ad8a8d0a8a66cfd4bb9206a9eb9da7ffb03f284c4e903b879bf1dfca55a31',
     'assets/os-periood-v202600.css' => 'fe5b62b854631ccbe8d115952020a934db6a84d4aa67cf83c49a83f3f9a8a79f',
     'assets/os-phone-v19750.css' => 'f588dd021b368edee9061b61ee2f450feb9f19e5c3291cb51ed2210d0bc2c86c',
@@ -1560,7 +1560,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => '086f8d195eccc186ccc9384caeae53e03cd3491b1d5b8b7d21a656fa0dbd413d',
     'check.php' => '13918c44df8b9c61fac3dc28e663fc093f4d1a2ce2ab20298fed6669641af39a',
-    'dashboard.php' => '1fa3ad38658d2e1d49a5edf94f08c7582fc703d9ae3398bbda1680997ff4917a',
+    'dashboard.php' => '826dd4903e5eebea90002db222dc075fcb580b3b792a1edce41ba2fd613801c9',
     'devices-v1795.php' => 'b2106c44e64448cebe7fc6e48c9d0fc55190491925aad8b25966810bc6cc1685',
     'dough.php' => 'd946448337713faf1704c4416ff48875169d282dfaf399bcbb241f2ca815aa1c',
     'ekraan-sw-v203800.js' => '1c5ffff377027054ad764e7a47d859af7acd952814c3bb64bbacfcc516719620',
@@ -1574,7 +1574,7 @@ return [
     'live-config.example.php' => 'a0254a80a3e620460538639bb3f388f78866c4158d288df3e01c5bcce0c5a808',
     'locations.example.php' => '740c911e14d7ee558e5105b0ba0587e5774a9ac6df4b5cea06f6ac03f3aedd7c',
     'm.php' => '3ee65b4332544f4b4fd71f99c05ee6e583bf84bb31287c83797b980ce43d1683',
-    'omanik.php' => '7b12068b87f0942850ca6a724a6e9908cfd35aa5a0403657cff5122ac7ba7a64',
+    'omanik.php' => '839a601b31ecd27d1a81373fe1c0b6cfe608f09755d0073b0f1c27eac5697514',
     'os/index.php' => '98c3ea48909714b10cec394570fec539dc5cef6242e6fc3739cae8881c7ea7a7',
     'os/manifest.php' => 'b671d2aeb2045589ba570511b2efab2b98c887a9f1c9323bd18f57c33ffb3494',
     'oscss.php' => '0f9f2907df833297c06629728e044692b541ee95dab094f5edd50baef2a6a128',
