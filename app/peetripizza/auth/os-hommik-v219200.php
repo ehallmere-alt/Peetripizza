@@ -54,7 +54,7 @@ function pp219200_morning_page(array $c): string {
     $C=pp219200_morning($c);$n=count($C);
     $o='<section class="ho92" data-hommik92><header><h1>Hommik minutiga</h1><button type="button" data-kuula92 hidden>Kuula</button><a href="?v=punktid">Sulge</a></header><nav class="jo92" aria-label="Kaardid">';
     foreach($C as $i=>$x)$o.='<a href="#h92-'.$x[0].'" aria-label="'.$e(($i+1).'. '.$x[1]).'"><i></i></a>';
-    $o.='</nav><div class="ra92" tabindex="0" aria-label="Viis kaarti">';
+    $o.='</nav><div class="ra92" tabindex="0" role="group" aria-label="Viis kaarti">';
     foreach($C as $x){$len=mb_strlen($x[2],'UTF-8');
         $o.='<article id="h92-'.$x[0].'" class="ho92-'.$x[0].'" data-et="'.$e($x[6][0]).'" data-ru="'.$e($x[6][1]).'"><h2>'.$e($x[1]).'</h2>'.($x[7]??'').'<p class="su92h'.($len>9?' pk92':'').'">'.$e($x[2]).'</p>'.($x[3]!==''?'<p class="al92">'.$e($x[3]).'</p>':'');
         if($x[4]){$o.='<ul>';foreach($x[4] as $l)$o.='<li><span>'.$e($l[0]).'</span><b>'.$e($l[1]).'</b></li>';$o.='</ul>';}

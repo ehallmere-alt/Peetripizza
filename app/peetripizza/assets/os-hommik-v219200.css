@@ -6,13 +6,13 @@ html body.os93.org67.v-hommik>:is(header.band,nav,footer){display:none!important
 html body.os93.org67.v-hommik main.in{width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
 .v-hommik .ft213{display:none}
 .ho92{box-sizing:border-box;display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top,0px) 0 calc(12px + env(safe-area-inset-bottom,0px));color:#fff}
-.ho92>header{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.ho92>header{display:flex;align-items:center;gap:10px;padding:14px 16px 0}
 .ho92>header h1{margin:0 auto 0 0;font-size:18px;font-weight:700;color:#fff}
 html body.os93 .ho92 :is(header button,header a,.nu92 button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.34);border-radius:12px;background:none!important;color:#fff!important;font:650 16px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
 html body.os93 .ho92 [hidden]{display:none!important}
 html body.os93 .ho92 header [aria-pressed=true]{background:#fff!important;color:#0c2f20!important}
 .jo92{display:flex;gap:6px;padding:0 16px}
-html body.os93 .jo92 a{flex:1;padding:12px 0}
+html body.os93 .jo92 a{flex:1;padding:20px 0}
 .jo92 i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
 .jo92 .on92 i{background:#ffd400}
 .ra92{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}

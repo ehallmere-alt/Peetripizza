@@ -62,7 +62,7 @@ c,b,hd=menu();m=b.decode();K=re.findall(r'<a class="la92" href="([^"]+)"[^>]*>',
 u=H.unescape(K[0]);key=re.search('p=([a-z0-9-]+)',u).group(1);c,b,hd=raw(u);p=b.decode();check('table page: both sizes with centimetres, a hidden button, a way back, no set-cookie',c==200 and not bad(p) and '28 cm' in p and '38 cm' in p and 'class="w75"' in p and 'class="w100"' in p and re.search(r'id="laud92"[^>]*hidden',p) and 'Tagasi menüüsse' in p and not hd.get('Set-Cookie') and 'laud-v219200.js' in p and 'id="g0"' not in p,p[-900:])
 c,b,hd=raw(u+'&s=v');check('only the small one',b.decode().count('<figure')==1 and 'aria-current="true">Väike 28 cm' in b.decode())
 c,b,hd=raw(u.replace(key,'peetri-xxxxxxxxxxxx'));check('an unknown pizza shows the menu',c==200 and b'id="g0"' in b and b'laud92' not in b)
-ru=raw(u.replace('l=et','l=ru'))[1].decode();check('Russian',"Посмотреть на своём столе" in ru and 'v=laud&amp;p='+key in ru and '28 см' in ru)
+ru=raw(u.replace('l=et','l=ru'))[1].decode();check('how much more pizza the large one is: by the area',' 1,8 korda suurem' in p and 'в 1,8 раза' in ru and 'korda suurem' not in raw(u+'&s=v')[1].decode() and '&amp;s=s' in re.search(r'<nav class="lg".*?</nav>',raw(u+'&s=s')[1].decode(),re.S).group(0));check('Russian',"Посмотреть на своём столе" in ru and 'v=laud&amp;p='+key in ru and '28 см' in ru)
 ln=lambda s:raw('laud.php?p='+key+'&s='+s+'&f=pitsa.glb')
 c,g,hd=ln('m');mg,ver,tot,jl,jt=struct.unpack('<4sIIII',g[:20]);J=json.loads(g[20:20+jl]);P=[J['accessors'][x['attributes']['POSITION']] for x in J['meshes'][0]['primitives']]
 w=lambda a:round((a['max'][0]-a['min'][0])*100,2)
@@ -82,6 +82,11 @@ c,h=page('?v=ekraan&kuva=kaart');G=dict((a,(b2,nn)) for b2,a,nn in re.findall(r'
 check('map: one dot for every pizzeria with a known town, today\'s orders on it',c==200 and not bad(h) and len(G)==11 and G['47'][1]=='31' and G['65'][1]=='12' and G['9'][1]=='0' and 'pappa92' in G['900011'][0] and 'Kaardil puudu 1' in h,G)
 check('map: pizzas today, no money at all','data-pitsad92="126"' in h and '€' not in h[h.find('class="ek10 ka92"'):h.find('</main>')] and 'os-kaardil-v219200.js' in h)
 xy=re.findall(r'data-id="(?:47|23|24|900011)".*?<circle class="tp92" cx="([\d.]+)" cy="([\d.]+)"',h,re.S);check('map: pizzerias of Tallinn do not cover each other',len(set(xy))==4 and min(((float(a[0])-float(b3[0]))**2+(float(a[1])-float(b3[1]))**2)**.5 for i,a in enumerate(xy) for b3 in xy[i+1:])>13,xy)
+old=open(PD+'/pizzeria-list.json').read();J2=json.loads(old);J2['items']+=[L(200+i,t+' %d'%i,t) for i,t in enumerate(['Tallinn']*9+['Peetri','Viimsi','Maardu','Keila','Saue'])];json.dump(J2,open(PD+'/pizzeria-list.json','w'))
+c,h=page('?v=ekraan&kuva=kaart');T=h[h.find('class="tl92"'):h.find('<figcaption>')];xy=[(float(a),float(b3)) for a,b3 in re.findall(r'<circle class="tp92" cx="([\d.]+)" cy="([\d.]+)"',T)]
+tx=[(float(a),float(b3),len(H.unescape(w2))*(27 if k else 22)*.31,27 if k else 22) for k,a,b3,w2 in re.findall(r'<text( class="b92")? x="([\d.-]+)" y="([\d.-]+)">([^<]+)</text>',T)]
+check('20 pizzerias around Tallinn: no dot on a dot, no dot on a name, Tallinn has its name',c==200 and not bad(h) and len(xy)>=18 and min(((a[0]-b3[0])**2+(a[1]-b3[1])**2)**.5 for i,a in enumerate(xy) for b3 in xy[i+1:])>=16 and not [1 for q in xy for t2 in tx if abs(q[0]-t2[0])<t2[2]+7 and t2[1]-t2[3]*.8<q[1]+7 and q[1]-7<t2[1]+t2[3]*.2] and '>Tallinn</text>' in T,(len(xy),tx))
+open(PD+'/pizzeria-list.json','w').write(old)
 c,h=page('?v=ekraan');check('the screen with numbers is as before and links to the map',c==200 and 'class="ek10"' in h and 'kuva=kaart' in h and 'data-kaart92' not in h)
 c,h=page('?v=veel');check('both pages are in the list of pages','?v=hommik' in h and 'kuva=kaart' in h)
 # ---- 304

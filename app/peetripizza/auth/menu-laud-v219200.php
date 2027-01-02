@@ -6,9 +6,9 @@ declare(strict_types=1);
  * The files are made here from a round photo (assets/laud-v219200/) and the diameters the owner has written (os-retsept-v203000.php): no diameter =
  * nothing is offered, we never guess a size. Public, read only, no cookie, nothing about the visitor; the camera picture never leaves the phone.
  */
-const PP219200_T=['et'=>['Pitsa sinu laual','väike','suur','Mõlemad','Vaata oma laual','Suuna kaamera lauale. Pitsa ilmub sinna päris suuruses, pilt jääb ainult sinu telefoni.','See telefon ei oska pitsat lauale panna. Siin näed, kui palju suurem on suur pitsa.','Tagasi menüüsse','Puuduta pitsa pilti ja vaata seda oma laual päris suuruses.','Väike','Suur'],
- 'ru'=>['Пицца на твоём столе','маленькая','большая','Обе','Посмотреть на своём столе','Наведи камеру на стол. Пицца появится там в настоящем размере, картинка остаётся только в твоём телефоне.','Этот телефон не умеет ставить пиццу на стол. Здесь видно, насколько большая пицца больше.','Назад в меню','Нажми на фото пиццы и посмотри на неё у себя на столе в настоящем размере.','Маленькая','Большая'],
- 'en'=>['Pizza on your table','small','large','Both','See it on your table','Point the camera at the table. The pizza appears there in its real size, the picture stays in your phone.','This phone can not put the pizza on a table. Here you see how much bigger the large one is.','Back to the menu','Tap the photo of a pizza to see it on your table in its real size.','Small','Large']];
+const PP219200_T=['et'=>['Pitsa sinu laual','väike','suur','Mõlemad','Vaata oma laual','Suuna kaamera lauale. Pitsa ilmub sinna päris suuruses, pilt jääb ainult sinu telefoni.','Selles seadmes pitsat lauale panna ei saa. Proovi teise telefoniga.','Tagasi menüüsse','Puuduta pitsa pilti ja vaata seda oma laual päris suuruses.','Väike','Suur','Suur on %s korda suurem'],
+ 'ru'=>['Пицца на твоём столе','маленькая','большая','Обе','Посмотреть на своём столе','Наведи камеру на стол. Пицца появится там в настоящем размере, картинка остаётся только в твоём телефоне.','На этом устройстве поставить пиццу на стол нельзя. Попробуй с другого телефона.','Назад в меню','Нажми на фото пиццы и посмотри на неё у себя на столе в настоящем размере.','Маленькая','Большая','Большая в %s раза больше'],
+ 'en'=>['Pizza on your table','small','large','Both','See it on your table','Point the camera at the table. The pizza appears there in its real size, the picture stays in your phone.','This device can not put the pizza on your table. Try another phone.','Back to the menu','Tap the photo of a pizza to see it on your table in its real size.','Small','Large','The large one is %s× the size']];
 const PP219200_GAP=0.03; // metres between two pizzas
 const PP219200_SEG=72;
 
@@ -110,6 +110,8 @@ function pp219200_html(array $p,string $k,string $s,string $l,callable $url): st
     $f='laud.php?p='.$k.'&s='.$s.'&d='.rawurlencode(implode('-',$cm)).'&f=pitsa.';
     $o.='<button type="button" class="nu50 lb92" id="laud92" data-i="'.$e($f.'usdz').'" data-a="'.$e($f.'glb').'" data-n="'.$e($p[0]).'" hidden>'.$e($T[4]).'</button>';
     $o.='<div class="pa92'.(count($see)===2?' kaks92':'').'">';foreach($see as $x)$o.='<figure class="w'.$w($x).'"><img src="assets/laud-v219200/'.$k.'.jpg" alt="" width="512" height="512"><figcaption>'.$n($cm[$x]).'</figcaption></figure>';$o.='</div>';
+    // the area, not the diameter: that is how much pizza there is
+    if(count($see)===2&&($q=round(($cm['s']/$cm['v'])**2,1))>=1.1)$o.='<p class="kr92">'.$e(sprintf($T[11],$l==='en'?number_format($q,1):number_format($q,1,',',''))).'</p>';
     return $o.'<p class="vi92" id="abi92" hidden>'.$e($T[5]).'</p><p class="vi92" id="ei92">'.$e($T[6]).'</p><p><a class="ta50" href="'.$e($url('','')).'">'.$e($T[7]).'</a></p></section>';
 }
 
