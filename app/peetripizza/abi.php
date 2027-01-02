@@ -166,7 +166,7 @@ $pp20170_brand=$pp19480_pappa?'Pappa Pizza':'Peetri Pizza';$pp20170_q=($_GET['br
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $t['title'] ?> · <?= $pp20170_brand ?></title>
-<link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
+<link rel="stylesheet" href="assets/admin-v18470.css?v=21.1.9">
 <link rel="stylesheet" href="assets/abi-v18470.css?v=18.48.1">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=21.1.7">
 <script src="assets/abi-v18470.js?v=20.23.0" defer></script>

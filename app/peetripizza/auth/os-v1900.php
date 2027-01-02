@@ -9,7 +9,6 @@ require_once __DIR__.'/site-ids-v19900.php'; // v19.91
  * Only reads files that already exist; writes nothing.
  */
 
-const PP1900_TAB_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.6z"/></svg>';
 
 
 function pp1900_medal(int $place): string {

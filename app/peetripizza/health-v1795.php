@@ -19,7 +19,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 <script src="assets/fetch-limit-v213800.js?v=21.0.63" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/health-v1795.js?v=21.0.57" defer></script>
 <link rel="stylesheet" href="assets/premium-admin-v1796.css?v=1796">
 <link rel="stylesheet" href="assets/admin-v1828.css?v=18.28.0">
-<link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
+<link rel="stylesheet" href="assets/admin-v18470.css?v=21.1.9">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=21.0.41">
 <link rel="stylesheet" href="assets/logo-v19480.css?v=21.1.7">
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">

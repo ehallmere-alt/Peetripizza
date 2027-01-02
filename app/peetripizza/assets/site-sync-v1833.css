@@ -9,7 +9,6 @@
 .pp1833-tag.ok{background:#e3f4ea;color:#14532f}
 .pp1833-tag.bad{background:#fdeceb;color:#8a1f17}
 .pp1833-tag.try{background:#eef1ef;color:#4f5d55}
-.pp1833-empty{background:#fff;border:1px dashed #cfdcd4;border-radius:14px;padding:22px;color:#4f5f56;font-size:16px}
 @media (max-width:560px){.pp1833-row{grid-template-columns:52px 1fr}.pp1833-tag{grid-column:2;justify-self:start}}
 /* v18.52 — Ooteaeg saidile switch */
 .pp1852-wait{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e1e9e4;border-radius:16px;padding:16px 18px;margin:0 0 16px}

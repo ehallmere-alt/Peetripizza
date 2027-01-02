@@ -11,7 +11,6 @@ declare(strict_types=1);
  */
 
 const PP19450_TOP=20;          // «Pildista neid»: this many best sellers
-const PP19450_DESC=120;        // «Kirjeldus» length
 const PP19450_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3l9 9-9 9"/><circle cx="10" cy="9" r="1"/><circle cx="8" cy="14" r="1"/><circle cx="13" cy="15" r="1"/></svg>';
 const PP19450_BRANDS=['peetri'=>['Peetri Pizza','peetri-logo-square-v185.png'],'pappa'=>['Pappa Pizza','pappa-logo-v1848.png']];
 

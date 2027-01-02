@@ -104,7 +104,6 @@ function pp19710_account_fail(string $acct): void {
 function pp19710_account_ok(string $acct): void {
     pp19710_limit_edit(static function(array $d)use($acct):array{unset($d[$acct]);return $d;});
 }
-function pp19710_account_fails(string $acct): int {return count(pp19710_limit_edit(static fn(array $d):array=>$d)[$acct]??[]);}
 
 // ------------------------------------------------------------------ 3. Robinsoni OS logins
 function pp19710_login_log_file(): string {return pp19710_pd().'/os-logins-v19710.jsonl';}

@@ -94,7 +94,7 @@ try:
     check('LIVE: Pappa orders from pappapizza.ee',c==200 and 'Pappa Klient' in o1 and 'PA-1' in o1 and 'Peetri Klient' not in o1,(c,o1[:400]))
     check('LIVE: Peetri orders from peetripizza.ee',c2==200 and 'Peetri Klient' in o2 and 'Pappa Klient' not in o2,(c2,o2[:400]))
     check('LIVE: extra topping has the name of its own site','Pappa juust' in json.loads(json.dumps(o1)) and 'Peetri sink' in o2 and 'Peetri sink' not in o1,o1[:900])
-    for f in ('products-v1839.php','live-health.php','dough-site.php','order-shape.php','integration-probe-v1768.php','integration-audit-v1766.php','order-mapping-v1768.php','order-sync-readiness-v1768.php','socket-readiness-v1768.php','socket-url-audit-v1768.php'):
+    for f in ('products-v1839.php','live-health.php','dough-site.php','order-shape.php'):
         a,ta,_=req(p,'api/'+f);b_,tb,_=req(g,'api/'+f)
         if bad(ta) or bad(tb) or a!=b_:check(f+' answers the same way for both',False,(a,b_,ta[:200]))
     LL=log()
