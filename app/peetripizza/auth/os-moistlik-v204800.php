@@ -103,7 +103,7 @@ function pp204800_weak(array $H): ?array {
 }
 function pp204800_hours_html(array $H,callable $nameOf): string {
     $e='pp204800_e';$o='<section class="panel wide tu48" id="tund48"><header><h2>'.pp1895_ico('clock').'Kas viimane tund tasub</h2></header>';
-    if(!$H)return $o.'<p class="empty">Selleks on vaja vähemalt üht täis päeva müüki ja kodulehe lahtiolekuaega.</p></section>';
+    if(!$H)return $o.'<p class="empty">Selleks on vaja vähemalt üht täispäeva müüki ja kodulehe lahtiolekuaega.</p></section>';
     $eu=static fn(float $c):string=>number_format($c/100,0,',',"\u{00a0}");$hh=static fn(int $h):string=>$h.'–'.($h+1);
     if($b=pp204800_weak($H)){$r=$H[$b[0]][$b[1]];
         $o.='<p class="tw48">Kõige vaiksem: <b>'.$e($nameOf($b[0])).', '.PP1861_WD[$b[1]].' '.($b[2]==='f'?'esimene':'viimane').' tund '.$hh($r[$b[2]]).'</b>, keskmiselt '.$eu($b[3]).' € ja '.number_format($r[$b[2].'n'],1,',','').' tellimust.</p>';}
@@ -115,7 +115,7 @@ function pp204800_hours_html(array $H,callable $nameOf): string {
             for($w=1;$w<=7;$w++){$r=$S[$w]??null;$o.='<td>'.($r?'<b'.($r[$k.'n']<1?' class="lo48"':'').'>'.$eu($r[$k.'m']).'</b><small>'.$r[$k].'<span class="w48">–'.($r[$k]+1).'</span></small>':'<i>–</i>').'</td>';}
             $o.='</tr>';}
         $o.='</tbody></table></div>';}
-    return $o.'<p class="hint">Keskmine käive eurodes viimase 28 päeva täis päevadest, pühadeta. Väike number on tunni algus. Oranž: selles tunnis tuleb alla ühe tellimuse. Tellimus läheb tundi, millal klient selle tegi.</p></section>';
+    return $o.'<p class="hint">Keskmine käive eurodes viimase 28 päeva täispäevadest, pühadeta. Väike number on tunni algus. Oranž: selles tunnis tuleb alla ühe tellimuse. Tellimus läheb tundi, millal klient selle tegi.</p></section>';
 }
 
 /* ---------- 166 Tahvli aku ---------- */

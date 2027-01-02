@@ -92,5 +92,5 @@ function pp19250_owner_box(array $ids,callable $nameOf,callable $chip,string $do
     }
     $n=count($ids);$what=$doc==='brand'?'brand book':'retseptid';
     return '<details class="bb250 owner" id="kinnitus"'.($doc==='brand'&&$n<6?' open':'').'><summary class="h">'.($doc==='brand'?'':pp207000_ico('kontroll')).'<b>Kinnitused</b><span>'.$okN.' / '.$n.' pitseeriat</span></summary>'
-        .($any||$n<2?'<ul>'.$list.'</ul>':'<p class="no202">Ühelgi pitseerial pole juhatajat.<a href="?v=pitseeriad#juhatajad">Lisa juhataja</a></p>').'<p>Juhataja kinnitab oma parooliga. Kui '.$what.' muutub, küsitakse kinnitust uuesti.</p></details>';
+        .($any||$n<2?'<ul>'.$list.'</ul>':'<p class="no202">Ühelgi pitseerial pole juhatajat.<a href="?v=pitseeriad#juhatajad">Lisa juhataja</a></p>').'<p>Juhataja kinnitab oma parooliga. Pärast muudatust küsitakse kinnitust uuesti.</p></details>';
 }

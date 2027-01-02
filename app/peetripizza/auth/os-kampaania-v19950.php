@@ -129,9 +129,10 @@ function pp19950_result_html(array $r,array $pts,string $today,bool $boss): stri
     $x=pp19950_result($r,$pts,$today);
     if(!$x)return '<p class="empty">'.($today<=$r['from']?'Tulemus tuleb päev pärast algust.':'Võrdluseks pole veel piisavalt andmeid.').'</p>';
     $diff=$x['m']-$x['pm'];$sg=$diff>=0?'+':'−';
-    $o='<dl class="res95"><div><dt>Käive</dt><dd>'.pp208000_eur($x['m']).' '.pp1861_delta($x['m'],$x['pm']).'</dd><small>enne '.pp208000_eur($x['pm']).'</small></div>'
+    $nb11=static fn(int $v):string=>str_replace(' ',"\u{a0}",pp208000_eur($v)); // v21.1.2: a sum is never broken in two lines
+    $o='<dl class="res95"><div><dt>Käive</dt><dd>'.$nb11($x['m']).' '.pp1861_delta($x['m'],$x['pm']).'</dd><small>enne '.$nb11($x['pm']).'</small></div>'
         .'<div><dt>Tellimusi</dt><dd>'.pp203000_n((int)$x['n']).' '.pp1861_delta($x['n'],$x['pn']).'</dd><small>enne '.pp203000_n((int)$x['pn']).'</small></div>'
-        .'<div><dt>Käibe muutus</dt><dd>'.$sg.pp208000_eur(abs($diff)).'</dd>'.($boss&&$r['cost']?'<small>reklaam maksis '.pp1861_eur($r['cost']).'</small>':'').'</div></dl>';
+        .'<div><dt>Käibe muutus</dt><dd>'.$sg.$nb11(abs($diff)).'</dd>'.($boss&&$r['cost']?'<small>reklaam maksis '.pp1861_eur($r['cost']).'</small>':'').'</div></dl>';
     return $o.'<p class="hint95">Võrreldud samade nädalapäevadega enne kampaaniat: '.$x['days'].' '.($x['days']===1?'päev':'päeva').', '.$x['ids'].' '.($x['ids']===1?'pitseeria':'pitseeriat').'. Ilm ja pühad mõjutavad ka.</p>';
 }
 
