@@ -33,7 +33,7 @@ html body.os93.org67.v-kohad .kt28 .w28 b,html body.os93.org67.v-kohad .kt28 .w2
 html body.os93.org67.v-kohad .kt28 .ok28 b{color:#17643f}
 @media (max-width:720px){
  html body.os93.org67 main .sub67 a{min-height:52px}
- html body.os93.org67 main .sub67[data-five95]{gap:2px;padding:4px;justify-content:stretch;grid-auto-columns:auto}
+ html body.os93.org67 main .sub67[data-five95]{gap:2px;justify-content:stretch;grid-auto-columns:auto}
  html body.os93.org67 main .sub67[data-five95] a{flex-direction:column;gap:4px;min-height:60px;padding:0 3px;font-size:12.5px}
  html body.os93.org67.v-kohad .k93sum>*{width:100%}
  html body.os93.org67.v-kohad .kt28{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}

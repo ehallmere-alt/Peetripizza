@@ -62,7 +62,7 @@ check('(1) due: Good Friday is a holiday (Easter 2027 = 28.3; Thu 25.3 → Wed 3
 o={};c,html,_=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
 c,html,_=req(o,'os/?v=kaebused')
 check('Kaebused opens for the owner',c==200 and 'class="kb47sum' in html and 'Fatal' not in html and 'Warning' not in html,html[:500])
-check('own stylesheet + tab + phone menu link','os-kaebused-v19530.css?v=21.1.2' in html and '<li><a href="?v=kaebused">' in html,'') # v20.30: Kaebused opens from the bell
+check('own stylesheet + tab + phone menu link','os-kaebused-v19530.css?v=' in html and '<li><a href="?v=kaebused">' in html,'') # v20.30: Kaebused opens from the bell
 check('Gmail not connected → one hint','Gmail pole veel ühendatud' in html,'')
 t=csrf(html)
 

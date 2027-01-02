@@ -47,7 +47,7 @@
  const cards=()=>{
   if(!phone.matches)return;
   main.querySelectorAll('table:not(.tc65)').forEach(t=>{
-   const w=t.parentElement;if(!w||!seenBox(t)||t.closest('article,.noprint-sheet,.mon320t'))return;
+   const w=t.parentElement;if(!w||!seenBox(t)||t.closest('article,.mon320t'))return;
    if(w.scrollWidth<=w.clientWidth+2&&t.scrollWidth<=t.clientWidth+2)return;
    if(t.tBodies[0]&&t.tBodies[0].rows[0]&&getComputedStyle(t.tBodies[0].rows[0]).display==='grid')return; // has its own shape for the phone
    const h=t.tHead&&t.tHead.rows[t.tHead.rows.length-1];if(!h)return;

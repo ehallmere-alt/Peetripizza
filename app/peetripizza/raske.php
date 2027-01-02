@@ -27,7 +27,7 @@ $e='pp206100_e';$q=$eel?'&amp;v=raske&amp;eel=1'.($pappa?'&amp;brand=pappa':''):
 <title><?= $T[0] ?> · <?= $pappa?'Pappa Pizza':'Peetri Pizza' ?></title>
 <link rel="stylesheet" href="<?= $up ?>assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="<?= $up ?>assets/abi-v18470.css?v=18.48.1">
-<link rel="stylesheet" href="<?= $up ?>assets/logo-v19480.css?v=19.48.0">
+<link rel="stylesheet" href="<?= $up ?>assets/logo-v19480.css?v=21.1.7">
 <link rel="stylesheet" href="<?= $up ?>assets/back-v19990.css?v=19.99.0">
 <link rel="stylesheet" href="<?= $up ?>assets/abi-v20170.css?v=20.23.0">
 <link rel="stylesheet" href="<?= $up ?>assets/raske-v206100.css?v=20.61.0">

@@ -79,7 +79,7 @@ html body.os93 .ek10 figure svg text{font-size:15px!important}
 .ek10 li{display:grid;align-items:center;gap:1vw;padding:1.35vh 0;font-size:clamp(15px,1.5vw,32px);color:#fff}
 .ek10 .rk10 li{grid-template-columns:auto minmax(0,1fr) 22% auto}
 .ek10 .pz10 li{grid-template-columns:minmax(0,1fr) auto}
-.ek10 li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ek10 li span{text-overflow:ellipsis;}
 .ek10 li b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ek10 li img{width:1.6em;height:1.6em}
 .ek10 .hb{width:100%;height:.5em}
@@ -103,7 +103,7 @@ html body.os93.org67 .lg10 img{display:block;max-width:100%;max-height:100%;widt
 html body.os93.org67 .lg10.full10 img{width:100%;height:100%;object-fit:cover}
 html body.os93.org67 .lg10.tx10{background:#edf4ef;color:#14583a;font-size:16px;font-weight:800}
 html body.os93.org67 .lg10.ic10{background:#fbf6ea}
-html body.os93.org67 .lg10.ic10 svg{width:24px;height:24px;margin:0}
+html body.os93.org67 .lg10.ic10 svg{margin:0}
 html body.os93.org67 .pa10{list-style:none;margin:0;padding:0}
 html body.os93.org67 .pa10>li{padding:14px 0;border-top:1px solid #e4ebe6}
 html body.os93.org67 .pa10>li:first-child{padding-top:4px;border-top:0}

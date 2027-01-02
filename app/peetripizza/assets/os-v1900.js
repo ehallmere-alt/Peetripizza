@@ -71,8 +71,8 @@
  function fmt(v,dec){const p=v.toFixed(dec).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return p.join(',');}
  function textNode(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\d/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
   // only the number itself, not the small ▲ % chips inside
-  let n;while((n=w.nextNode())){if(!n.parentElement.closest('.dl,.dl69,small,.vs69,[class*="delta"]'))return n;}return null;}
- const SEL='.hero .big,.hero .facts dd,.point .today b,.kpis92 .kpi b';
+  let n;while((n=w.nextNode())){if(!n.parentElement.closest('.dl,small,.vs69,[class*="delta"]'))return n;}return null;}
+ const SEL='.hero .big,.hero .facts dd,.point .today b';
  const last=new Map();
  function keyOf(el,i){return (el.closest('.point')?'p:'+(el.closest('.point').querySelector('h3')||{}).textContent:'')+'|'+el.className+'|'+i+'|'+location.search;}
  function run(el,node,from,to,dec,ms){
@@ -95,9 +95,9 @@
  /* ---------- (3) charts: once on open ---------- */
  function intro(){
   if(calm||!main)return;
-  main.querySelectorAll('svg.cum96 .today,svg.spark99 .l').forEach(p=>p.setAttribute('pathLength','1'));
+  main.querySelectorAll('svg.cum96 .today').forEach(p=>p.setAttribute('pathLength','1'));
   main.querySelectorAll('svg.cols').forEach(svg=>{const xs=[];svg.querySelectorAll('.bar').forEach(b=>{const bb=b.getBBox?b.getBBox():null;const x=bb?Math.round(bb.x):0;if(!xs.includes(x))xs.push(x);b.style.setProperty('--i99',String(xs.indexOf(x)));});});
-  main.querySelectorAll('.points>.point,.kpis92>.kpi').forEach((c,i)=>c.style.setProperty('--i99',String(Math.min(i,8))));
+  main.querySelectorAll('.points>.point').forEach((c,i)=>c.style.setProperty('--i99',String(Math.min(i,8))));
   body.classList.add('intro99');
   // afterwards leave <main> exactly as the server sent it, so the live refresh only swaps when something changed
   setTimeout(()=>{body.classList.remove('intro99');

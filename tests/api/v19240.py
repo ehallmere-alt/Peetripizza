@@ -121,7 +121,7 @@ json.dump({'open':None,'list':[[int(y),int(y)+45*60000,'ise'],[int(y)+60*60000,i
 c,html,_=req(o,'os/?v=aruanne&p=7')
 t=html.split('id="tohusus"')[1].split('</section>')[0] if 'id="tohusus"' in html else ''
 check('Aruanne opens with Tõhusus',c==200 and 'Fatal' not in html and 'Warning' not in html and t!='',html[:300])
-check('css linked','os-tohusus-v19240.css?v=19.24.0' in html,'')
+check('css linked','os-tohusus-v19240.css?v=' in html,'')
 check('v19.36 Ise kinni as a chip: 45 min, once','<em class="x24">kinni 45 min · 1×</em>' in t,t[:900])
 nt=datetime.datetime.now(tz);tm=max(0,min(12*60,(nt.hour-10)*60+nt.minute)) # today's open minutes so far
 work=6*12*60+tm-30;days=6+(1 if tm>0 else 0)

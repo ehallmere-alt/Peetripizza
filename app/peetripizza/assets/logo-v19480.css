@@ -24,8 +24,6 @@ html body>header .top .pp19480-abi.pp19480-tile{width:40px}
 .heading .pp19480-track{height:48px}
 /* Robinsoni OS, Juhataja: logo left of «Robinsoni OS» */
 .pp1861-owner .band .title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pp1861-owner .band .title .pp19480-oslogo{width:48px;height:48px;border-radius:12px;background:#fff;flex:none}
-@media (max-width:600px){.pp1861-owner .band .title .pp19480-oslogo{width:40px;height:40px;border-radius:10px}}
 /* phone: smaller logo, no extra row */
 @media (max-width:600px){
  header.pp19480-check .pp19480-logo{height:32px}

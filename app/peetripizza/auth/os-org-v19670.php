@@ -12,10 +12,6 @@ function pp19670_group(string $view,bool $mgr): string {
     return pp206000_place($view,pp206000_osa())[0]; // v20.60: the map in os-menuu-v206000.php
 }
 
-/** The five main tabs (v20.30: Täna, Aruanne, Menüü, Pitseeriad, Seaded; a Juhataja has no Seaded: his fifth tab is Frantsiis). Labels come from omanik.php ($tabs). */
-function pp19670_tabs(array $tabs,bool $mgr): array {
-    return pp206000_tabs(); // v20.60
-}
 
 function pp19670_icon(string $k): string {
     if($k==='kaebused')return PP19530_TAB_ICON;

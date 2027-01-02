@@ -107,15 +107,6 @@ function pp1861_merge(array $a,array $b): array {
 }
 function pp1861_empty(): array {return pp1861_sum([],'1','0');}
 
-/** Last dough order of a pizzeria (internal list, dough-<id>.json). */
-function pp1861_dough_last(int $id): ?array {
-    $f=dirname(__DIR__).'/private_data/dough-'.$id.'.json';
-    if(!is_file($f)||@filesize($f)>2500000)return null;
-    $j=json_decode((string)@file_get_contents($f),true);
-    if(!is_array($j)||!$j)return null;
-    $r=end($j);if(!is_array($r))return null;
-    return ['delivery'=>(string)($r['delivery_date']??''),'status'=>(string)($r['status']??''),'packages'=>(int)($r['total_packages']??0),'created'=>(string)($r['created_at']??'')];
-}
 
 /* ---------- formatting ---------- */
 function pp1861_eur(int|float $cents,bool $short=false): string {
@@ -134,43 +125,6 @@ const PP1861_WD_LONG=[1=>'esmaspäev',2=>'teisipäev',3=>'kolmapäev',4=>'neljap
 
 /* ---------- charts (inline SVG, drawn on the server) ---------- */
 function pp1861_e(string $s): string {return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
-/** Nice round top for an axis. */
-function pp1861_nice(float $max): float {
-    if($max<=0)return 1;$p=10**floor(log10($max));
-    foreach([1,2,2.5,5,10] as $m)if($m*$p>=$max)return $m*$p;
-    return 10*$p;
-}
-/**
- * Revenue per day as columns. $series = ['peetri'=>[day=>cents], 'pappa'=>[...]] stacked in fixed order with a 2px gap.
- */
-/** v18.81: $notes = [Y-m-d => owner's day note] → a small marker over that day and the note in the tooltip. */
-function pp1861_days_svg(array $daysList,array $series,array $names,array $notes=[],int $H=300,string $cls=''): string { // v19.74 (5): $H, $cls for a taller phone copy
-    $n=count($daysList);if(!$n)return '';
-    $tot=[];foreach($daysList as $d){$s=0;foreach($series as $v)$s+=(int)($v[$d]??0);$tot[$d]=$s;}
-    $max=pp1861_nice(max(1,max($tot))/100)*100;
-    $W=900;$l=70;$r=10;$t=26;$b=34;$pw=$W-$l-$r;$ph=$H-$t-$b;$slot=$pw/$n;$bw=min(64,max(4,$slot*.62)); // v18.95: wider columns when there are few days
-    $y=static fn(float $v)=>$t+$ph-$v*$ph/$max;
-    $o='<svg class="cols'.($cls!==''?' '.$cls:'').'" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Käive päevade kaupa">';
-    for($i=0;$i<=4;$i++){$v=$max*$i/4;$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.pp1861_e(pp1861_eur($v,true)).'</text>';}
-    $best=$tot?array_search(max($tot),$tot,true):null;$step=max(1,(int)ceil($n/7)); // v18.92: fewer date labels, they overlapped on the phone
-    foreach($daysList as $i=>$d){
-        $cx=$l+$slot*$i+$slot/2;$x0=round($cx-$bw/2,1);$base=$y(0);$acc=0;$keys=array_keys($series);$lastK=null;
-        foreach($keys as $k)if((int)($series[$k][$d]??0)>0)$lastK=$k;
-        foreach($keys as $k){$v=(int)($series[$k][$d]??0);if($v<=0)continue;
-            $y1=$y($acc+$v);$y0=$y($acc);$h=max(1,$y0-$y1-($acc>0?2:0));
-            $o.=$k===$lastK?'<path class="bar '.$k.'" d="M'.$x0.' '.round($y1+$h,1).' V'.round($y1+4,1).' Q'.$x0.' '.round($y1,1).' '.round($x0+4,1).' '.round($y1,1).' H'.round($x0+$bw-4,1).' Q'.round($x0+$bw,1).' '.round($y1,1).' '.round($x0+$bw,1).' '.round($y1+4,1).' V'.round($y1+$h,1).' Z"/>'
-                :'<rect class="bar '.$k.'" x="'.$x0.'" y="'.round($y1,1).'" width="'.round($bw,1).'" height="'.round($h,1).'"/>';
-            $acc+=$v;}
-        $dt=new DateTimeImmutable($d.' 12:00',new DateTimeZone('Europe/Tallinn'));
-        if($i%$step===0||($i===$n-1&&($n-1)%$step>=(int)ceil($step*0.8)))$o.='<text class="tick" x="'.round($cx,1).'" y="'.($H-8).'" text-anchor="'.($i===$n-1&&$n>8?'end':'middle').'">'.($n<=8?PP1861_WD[(int)$dt->format('N')].' ':'').$dt->format('j.n').'</text>';
-        if($d===$best&&$tot[$d]>0)$o.='<text class="lbl" x="'.round($cx,1).'" y="'.round($y($tot[$d])-6,1).'" text-anchor="middle">'.pp1861_e(pp1861_eur($tot[$d],true)).'</text>';
-        $tip=PP1861_WD_LONG[(int)$dt->format('N')].' '.$dt->format('j.n').': '.pp1861_eur($tot[$d]);
-        if(isset($notes[$d])&&$notes[$d]!==''){$o.='<path class="note81" d="M'.round($cx-6,1).' '.($t-14).' h12 l-6 8 z"/>';$tip.=' · „'.$notes[$d].'”';}
-        if(count($series)>1)foreach($series as $k=>$v)$tip.=', '.($names[$k]??$k).' '.pp1861_eur((int)($v[$d]??0));
-        $o.='<rect class="hit" x="'.round($l+$slot*$i,1).'" y="'.$t.'" width="'.round($slot,1).'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';
-    }
-    return $o.'</svg>';
-}
 /** Weekday × hour: average orders per hour (sequential green, light → dark). */
 function pp1861_heat_html(array $wh,array $dayCountByWd): string {
     $from=24;$to=0;$max=0;$avg=[];

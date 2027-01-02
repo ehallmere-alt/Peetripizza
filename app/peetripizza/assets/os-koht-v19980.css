@@ -2,7 +2,7 @@
    график», «На второй фото надо как-то компактнее». Only overrides; older layers stay. */
 
 /* ---------- back button, the same on every page ---------- */
-html body.os93.os93 main a.bk98{box-sizing:border-box;align-items:center;gap:9px;min-height:44px;padding:5px 16px 5px 6px;border-radius:999px;background:#fff;border:1px solid #dfe8e2;box-shadow:0 1px 2px rgba(8,38,25,.06),0 6px 16px -10px rgba(8,38,25,.35);color:#0f3d2a;font-size:15px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+html body.os93.os93 main a.bk98{align-items:center;gap:9px;min-height:44px;padding:5px 16px 5px 6px;border-radius:999px;background:#fff;border:1px solid #dfe8e2;box-shadow:0 1px 2px rgba(8,38,25,.06),0 6px 16px -10px rgba(8,38,25,.35);color:#0f3d2a;font-size:15px;font-weight:700;line-height:1.1;text-decoration:none;-webkit-tap-highlight-color:transparent}
 html body.os93.os93 main a.bk98:not(.st19-back){display:inline-flex}
 html body.os93.os93 main a.bk98 i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#e4f1e9;color:#1f7a4f}
 html body.os93.os93 main a.bk98 svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}

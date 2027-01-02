@@ -174,12 +174,6 @@ function pp1847_site_rows(): array {
     if(is_array($old)&&is_array($old['rows']??null))return $old+['stale'=>true];
     return ['at'=>0,'rows'=>[],'stale'=>true];
 }
-function pp1847_today_hours(array $hours): ?string {
-    $dow=(int)(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('N');
-    foreach($hours as $h)if(is_array($h)&&in_array($dow,array_map('intval',(array)($h['days']??[])),true))
-        return ($h['mode']??'')==='range'?sprintf('%02d–%02d',(int)($h['fromHour']??0),(int)($h['toHour']??0)):'suletud';
-    return null;
-}
 function pp1847_json(string $file): ?array {
     if(!is_file($file)||@filesize($file)>4000000)return null;
     $j=json_decode((string)@file_get_contents($file),true);
