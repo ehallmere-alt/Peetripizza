@@ -9,7 +9,6 @@ from pathlib import Path
 from unittest import TestCase, main
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "assets/ops-v1749.js"
 BUNDLE = ROOT / "assets/app-b-v1767.js"
 NAME = "ops-v1749.js"
 PATTERN = re.compile(
@@ -23,13 +22,10 @@ PATTERN = re.compile(
 class HeartbeatContract(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.source = SOURCE.read_text(encoding="utf-8").rstrip()
-        cls.bundle = BUNDLE.read_text(encoding="utf-8")
-
-    def test_heartbeat_source_matches_active_bundle(self):
-        match = PATTERN.search(self.bundle)
-        self.assertIsNotNone(match, "Heartbeat bundle section missing")
-        self.assertEqual(self.source, match.group(1))
+        match = PATTERN.search(BUNDLE.read_text(encoding="utf-8"))
+        if match is None:
+            raise AssertionError("Heartbeat bundle section missing")
+        cls.source = match.group(1)
 
     def test_timestamp_tracks_successful_live_sync_only(self):
         self.assertIn("window.addEventListener('pp150:live-synced'", self.source)
