@@ -2971,6 +2971,21 @@ await test('v21.0.86: menu behind the QR — a page seen before opens without th
  const no=await p.goto(BASE+'m.php?c=meeeeeeeeee').then(()=>'opened',()=>'no');assert(no==='no','another pizzeria '+no);
  await c.setOffline(false);const f=await p.goto(BASE+'m.php?c=m0123456789&l=et');assert(f.status()===404&&await p.evaluate(()=>!document.body.dataset.vana),'the server first '+f.status());await c.close();
 });
+await test('v21.0.92: Hommik minutiga goes card by card with readable buttons, a new order lights its pizzeria on the map',async()=>{
+ const c=await browser.newContext({viewport:{width:360,height:740}}),p=await c.newPage(),A=BASE+'assets/';await p.goto(A+'os-hommik-v219200.css');
+ const css=['os-base-a-v19650','os-base-b-v19650','os-piltidega-v207000','os-menuu-v206000'];
+ await p.setContent('<meta charset="utf-8"><body class="pp1861-owner os93 org67 v-hommik"><main class="in"><section class="ho92" data-hommik92><header><h1>Hommik minutiga</h1><button type="button" data-kuula92 hidden>Kuula</button><a href="#">Sulge</a></header><nav class="jo92">'+[1,2,3].map(i=>'<a href="#k'+i+'"><i></i></a>').join('')+'</nav><div class="ra92" tabindex="0">'+[1,2,3].map(i=>'<article id="k'+i+'" data-et="" data-ru=""><h2>Kaart</h2><p class="su92h">12 580 €</p></article>').join('')+'</div><div class="nu92"><button type="button" data-tagasi92>Eelmine</button><button type="button" data-edasi92>Järgmine</button></div></section></main>');
+ for(const f of [...css,'os-hommik-v219200'])await p.addStyleTag({url:A+f+'.css'});await p.addScriptTag({url:A+'os-hommik-v219200.js'});
+ const st=()=>p.evaluate(()=>{const q=s=>document.querySelector(s),b=getComputedStyle(q('[data-edasi92]'));return {on:document.querySelectorAll('.jo92 .on92').length,white:b.backgroundColor==='rgb(255, 255, 255)',end:q('[data-edasi92]').disabled,w:document.documentElement.scrollWidth}});
+ const r=await st();assert(r.on===1&&!r.white&&!r.end&&r.w<=360,JSON.stringify(r));
+ await p.click('[data-edasi92]');await p.waitForFunction(()=>document.querySelectorAll('.jo92 .on92').length===2);await p.waitForTimeout(500);await p.keyboard.press('ArrowRight');await p.waitForFunction(()=>document.querySelector('[data-edasi92]').disabled);
+ const m=await c.newPage();await m.goto(A+'os-kaardil-v219200.css');
+ await m.setContent('<meta charset="utf-8"><body class="os93"><main><section class="ka92" data-kaart92><svg>'+[[47,3,'Kolde'],[65,0,'Kose']].map(x=>'<g class="kp92" data-id="'+x[0]+'" data-n="'+x[1]+'" data-nm="'+x[2]+'"><circle class="hl92"/><circle class="tp92"/></g>').join('')+'</svg><p data-uus92></p></section></main>');
+ await m.addScriptTag({url:A+'os-kaardil-v219200.js'});const lit=()=>m.evaluate(()=>[...document.querySelectorAll('.uus92')].map(x=>x.dataset.id).join());assert(await lit()==='','nothing lit at the start');
+ await m.evaluate(()=>{const e=document.querySelector('main'),n=e.cloneNode(true);n.querySelector('[data-id="65"]').dataset.n='1';e.replaceChildren(...n.childNodes);});
+ await m.waitForFunction(()=>/Kose/.test(document.querySelector('[data-uus92]').textContent));assert(await lit()==='65','lit '+await lit());
+ await c.close();
+});
 await browser.close();
 const failed=results.filter(r=>!r.ok);
 console.log(`\n${results.length-failed.length}/${results.length} passed`);

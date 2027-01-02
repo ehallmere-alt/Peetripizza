@@ -1,0 +1,9 @@
+/* Peetri Pizza v21.0.92 (301): Trükised → Menüü lauale → the two diameters */
+.lf92{margin:18px 0 4px;padding-top:16px;border-top:1px solid #e3eae5}
+.lf92 h3{margin:0 0 6px;font-size:18px;color:#13241b}
+html body.os93 .lf92 form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:10px}
+html body.os93 .lf92 label{display:block;flex:0 1 130px}
+.lf92 label span{display:block;margin-bottom:4px;font-size:15px;color:#3c4c43}
+html body.os93 .lf92 input[inputmode]{width:100%;min-height:48px;padding:0 14px;border:1px solid #b9c7be;border-radius:12px;font-size:17px;background:#fff;color:#13241b}
+html body.os93 .lf92 button{min-height:48px}
+@media print{.lf92{display:none}}

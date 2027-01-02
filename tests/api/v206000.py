@@ -28,7 +28,7 @@ tabs=lambda h:re.findall(r'<span>([^<]+)</span></a>',re.sub(r'<a [^>]*x96.*?</a>
 lit=lambda h:(re.findall(r't67-(\w+)[^"]*" aria-current',h) or ['gear' if re.search(r'gear60"[^>]*aria-current',h) else ''])[0]
 sub=lambda h:h.split('<nav class="sub67"')[1].split('</nav>')[0] if '<nav class="sub67"' in h else ''
 def walk(j,who,n=26):
-    _,h=req(j,'os/?v=veel');L=[html.unescape(x) for x in re.findall(r'<li><a href="(\?v=[^"]+)">',h.split('class="koik60"')[1].split('</main>')[0])]
+    _,h=req(j,'os/?v=veel');h=re.sub(r'<section class="panel of61">.*?</section>','',h,flags=re.S);L=[html.unescape(x) for x in re.findall(r'<li><a href="(\?v=[^"]+)">',h.split('class="koik60"')[1].split('</main>')[0])]
     fails=[]
     for u in L:
         c,p=req(j,'os/'+u.split('#')[0]);v=re.match(r'\?v=(\w+)',u).group(1)

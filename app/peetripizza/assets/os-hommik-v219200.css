@@ -1,0 +1,45 @@
+/* Peetri Pizza v21.0.92 (304): Hommik minutiga. Phone: one card on the screen, swiped; computer: all five next to each other. */
+html body.os93 a.hl92h{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;min-height:52px;margin:0 0 14px;padding:8px 18px;border-radius:16px;background:#ffd400;color:#13241b;text-decoration:none}
+.hl92h b{font-size:17px;font-weight:750}.hl92h span{font-size:15px}
+html body.os93.org67.v-hommik{background:#0c2f20!important;padding:0!important}
+html body.os93.org67.v-hommik>:is(header.band,nav,footer){display:none!important}
+html body.os93.org67.v-hommik main.in{width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+.v-hommik .ft213{display:none}
+.ho92{box-sizing:border-box;display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top,0px) 0 calc(12px + env(safe-area-inset-bottom,0px));color:#fff}
+.ho92>header{display:flex;align-items:center;gap:10px;padding:14px 16px 0}
+.ho92>header h1{margin:0 auto 0 0;font-size:18px;font-weight:700;color:#fff}
+html body.os93 .ho92 :is(header button,header a,.nu92 button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.34);border-radius:12px;background:none!important;color:#fff!important;font:650 16px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+html body.os93 .ho92 [hidden]{display:none!important}
+html body.os93 .ho92 header [aria-pressed=true]{background:#fff!important;color:#0c2f20!important}
+.jo92{display:flex;gap:6px;padding:0 16px}
+html body.os93 .jo92 a{flex:1;padding:20px 0}
+.jo92 i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
+.jo92 .on92 i{background:#ffd400}
+.ra92{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ra92::-webkit-scrollbar{display:none}
+.ra92:focus-visible{outline:3px solid #ffd400;outline-offset:-3px}
+.ra92 article{box-sizing:border-box;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:10px 24px;overflow-y:auto}
+.ra92 h2{margin:0;font-size:21px;font-weight:650;color:#b9d3c4}
+.ra92 .su92h{margin:0;font-size:clamp(50px,17vw,84px);line-height:1;font-weight:800;letter-spacing:-.025em;color:#fff;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ra92 .su92h.pk92{font-size:clamp(34px,10.5vw,54px);line-height:1.08}
+.ra92 .al92{margin:0;max-width:34ch;font-size:19px;line-height:1.4;color:#dbe9e0}
+.ra92 .pi92{display:block;width:min(52vw,240px);height:auto}
+.ra92 ul{list-style:none;margin:6px 0 0;padding:0}
+.ra92 li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18);font-size:18px;color:#fff}
+.ra92 li b{font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+html body.os93 .ra92 .av92{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:0 20px;border-radius:14px;background:#fff;color:#0c2f20;font-weight:700;font-size:17px;text-decoration:none}
+.nu92{display:flex;justify-content:space-between;gap:12px;padding:10px 16px 0}
+html body.os93 .nu92 button{flex:1;min-height:52px}
+html body.os93 .nu92 button:disabled{opacity:.35;cursor:default}
+.ho92 :is(a,button):focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+@media (min-width:1100px){
+ .ho92{height:auto;min-height:100vh;padding:20px 2vw 40px}
+ .ho92>header h1{font-size:26px}
+ .jo92,.nu92{display:none}
+ .ra92{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;overflow:visible;margin-top:14px}
+ .ra92 article{justify-content:flex-start;padding:26px 24px;overflow:visible;border-left:1px solid rgba(255,255,255,.18)}
+ .ra92 article:first-child{border-left:0}
+ .ra92 .su92h{font-size:clamp(34px,3vw,60px)}.ra92 .su92h.pk92{font-size:clamp(25px,2vw,40px)}
+ .ra92 .pi92{width:min(100%,200px)}.ra92 li{font-size:16px}.ra92 .al92{font-size:17px}
+ html body.os93 .ra92 .av92{margin-top:auto}
+}

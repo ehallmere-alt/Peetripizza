@@ -202,6 +202,7 @@ function pp203400_page(array $c): string {
         $o.='<nav class="seg34 two34" aria-label="Suurus"><a href="'.$q([]).'"'.($small?'':' aria-current="true"').'>Plakat A4</a><a href="'.$q(['suurus'=>'vaike']).'"'.($small?' aria-current="true"':'').'>Leht karpi (4 tk)</a></nav>';
         $sheet=pp203400_bonus($small);$tip='Ainult Peetri Pizza: programm on lehel peetripizza.ee. '.($small?'Lõika leht neljaks.':'Riputa uksele või kassa juurde.');
     }elseif($osa==='laud'){ // v20.39
+        if($c['boss'])$o.=pp219200_form((string)$c['csrf'],$id,in_array($g['ok92']??'',['1','viga'],true)?(string)$g['ok92']:''); // v21.0.92 (301)
         $sheet=pp203900_cards($id);$n9=pp203900_opens($id,$c['now']->modify('-29 days')->format('Y-m-d'));$ready=$sheet!=='';
         $tip='Lõika leht neljaks (A6) ja pane laudadele. Menüü on eesti, vene ja inglise keeles, hinnad tulevad ise kodulehelt.'.($ready?' 30 päevaga avatud: '.$n9.'.</p><p class="hint30"><a href="../m.php?c='.pp203900_code($id).'&amp;eel=1" target="_blank" rel="noopener">Vaata, mida klient näeb</a>.':'');
     }elseif($osa==='ajad'){

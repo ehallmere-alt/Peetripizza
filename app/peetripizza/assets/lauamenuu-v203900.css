@@ -70,3 +70,12 @@ body>header{gap:8px;padding:12px 16px 14px}body>header>img{height:60px}.pr58{pad
 .va86{display:none}[data-vana] .va86{position:sticky;top:0;z-index:3;display:block;order:-1;padding:12px 16px;background:#161616;color:#fff;font-weight:600;text-align:center}[data-vana] .pr58,[data-vana] .sa58,[data-vana] .ba86{display:none}
 @media(max-width:359px){.ko68 ul{gap:6px}.ko68 h3{font-size:13px}}
 [data-vana]{display:flex;flex-direction:column}[data-vana] .gr{top:0;position:static}[data-vana] main{width:100%}
+
+/* v21.0.92 (301): a pizza on the guest's table */
+.la92{display:block;border-radius:50%}main .vi92{margin:0 0 6px;color:#4a4a4a}
+.lp92{padding-top:22px;text-align:center}.lp92 h2{margin:0;font-size:32px;color:#161616;overflow-wrap:anywhere}.lp92 .to92{margin:6px auto 0;max-width:46ch}
+.su92{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.su92 a{display:flex;align-items:center;min-height:48px;padding:0 10px;border:2px solid var(--a);border-radius:14px;color:var(--a);font-weight:700;text-decoration:none}.su92 [aria-current]{background:var(--a);color:#fff}
+.pa92{display:flex;align-items:flex-end;justify-content:center;gap:14px;max-width:340px;margin:22px auto 20px}.pa92.kaks92{max-width:560px}.pa92 figure{flex:0 1 auto;margin:0}.pa92 img{display:block;width:100%;height:auto;border-radius:50%}.pa92 figcaption{margin-top:8px;font:800 19px/1.2 Montserrat,system-ui,sans-serif;color:#161616}
+.pa92 .w100{width:100%}.pa92 .w95{width:95%}.pa92 .w90{width:90%}.pa92 .w85{width:85%}.pa92 .w80{width:80%}.pa92 .w75{width:75%}.pa92 .w70{width:70%}.pa92 .w65{width:65%}.pa92 .w60{width:60%}.pa92 .w55{width:55%}.pa92 .w50{width:50%}.pa92 .w45{width:45%}.pa92 .w40{width:40%}.pa92 .w35{width:35%}.pa92 .w30{width:30%}.pa92 .w25{width:25%}.pa92 .w20{width:20%}.pa92 .w15{width:15%}
+.lb92{width:100%;max-width:358px;margin:14px auto 0;font-family:inherit;cursor:pointer}.lb92[hidden],.vi92[hidden]{display:none}.lp92 .vi92{max-width:42ch;margin:12px auto 0}[data-vana] .lb92,[data-vana] #abi92{display:none}
+.lp92 .kr92{margin:0 auto;max-width:30ch;font-size:19px;font-weight:700;line-height:1.35;color:#161616}

@@ -1,0 +1,40 @@
+/* Peetri Pizza v21.0.92 (303): Suur ekraan → Kaart. Loaded only with ?v=ekraan. Nothing blinks: a dot lights up, stays and goes out. */
+.ka92 .kg92{flex:1;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:3vw;align-items:start;min-height:0}
+.ka92 .km92{position:relative;width:100%;max-width:calc(80vh*1.301)}
+.ka92 svg{display:block!important;width:100%;height:auto}
+.ka92 .ma92{fill:#1b4a34;stroke:#3f7a5c;stroke-width:.8}
+.ka92 .tl92{position:absolute;left:0;bottom:0;width:36%;margin:0;padding:8px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:#0c2f20;overflow:hidden}
+.ka92 .tl92 .ma92{stroke-width:.25}
+.ka92 .tl92 figcaption{margin:6px 0 0;font-size:clamp(13px,1vw,22px)}
+.ka92 .ymb92{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1;stroke-dasharray:3 3}
+html body.os93 .ka92 svg text{fill:#b9d3c4!important;font-size:10px!important;font-weight:600;text-anchor:middle}
+html body.os93 .ka92 svg text.b92{fill:#fff!important;font-size:13px!important;font-weight:750}
+html body.os93 .ka92 .tl92 svg text{font-size:22px!important}
+html body.os93 .ka92 .tl92 svg text.b92{font-size:27px!important}
+.ka92 .tp92{fill:#ffd400;stroke:#0c2f20;stroke-width:1}
+.ka92 .pappa92 .tp92{fill:#ff5a45}
+.ka92 .off92 .tp92{fill:#0c2f20;stroke:#7fa08f;stroke-width:1.2}
+.ka92 .hl92{fill:#ffd400;opacity:0}
+.ka92 .pappa92 .hl92{fill:#ff5a45}
+.ka92 .uus92 .hl92{opacity:.42;transition:opacity 1s ease-out}
+.ka92 .uus92 .tp92{fill:#fff;stroke:#ffd400;stroke-width:2.4}
+.ka92 .pappa92.uus92 .tp92{stroke:#ff5a45}
+.ka92 .su92k span{display:block;font-size:clamp(15px,1.5vw,32px);color:#b9d3c4}
+.ka92 .su92k b{display:block;font-size:clamp(54px,8.6vw,180px);line-height:1;font-weight:800;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ka92 dl{display:flex;gap:3vw;margin:2vh 0 0}
+.ka92 dt{font-size:clamp(14px,1.2vw,26px);color:#b9d3c4}
+.ka92 dd{margin:0;font-size:clamp(22px,2.2vw,46px);font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.ka92 .uu92{min-height:1.3em;margin:2vh 0;font-size:clamp(17px,1.6vw,34px);font-weight:750;color:#ffd400}
+.ka92 .kr92 li{grid-template-columns:auto minmax(0,1fr) auto;padding:1vh 0}
+.ka92 nav{align-items:center}
+.ka92 nav small{margin-right:auto;font-size:13px;color:#b9d3c4}
+@media (prefers-reduced-motion:reduce){.ka92 .uus92 .hl92{transition:none}}
+@media (max-width:900px){
+ .ka92 .kg92{grid-template-columns:minmax(0,1fr)}
+ .ka92 .kr92{order:-1}
+ .ka92 .km92{max-width:none}
+ .ka92 .tl92{position:static;width:auto;margin-top:12px}
+ .ka92 nav{flex-wrap:wrap}.ka92 nav small{width:100%}
+ html body.os93 .ka92 .ee92 text:not(.b92){display:none}
+ html body.os93 .ka92 .ee92 text.b92{font-size:20px!important}
+}
