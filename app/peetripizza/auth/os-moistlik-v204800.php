@@ -162,15 +162,16 @@ function pp204800_menu_check(array $d): array {
         if(($x['img']??null)===false)$o[]=['foto',$n,'foto puudub'];
         $t=array_map($key,$x['t']);if(count($t)!==count(array_unique($t)))$o[]=['koostis',$n,'üks koostisosa on kirjas kaks korda'];
         sort($t);$tk=implode('|',$t).'#'.(int)$x['free'];
-        if(count($t)>1){if(isset($tops[$tk]))$o[]=['kordus',$n,'täpselt sama koostis nagu '.$tops[$tk]];else $tops[$tk]=$n;}
+        if(count($t)>1&&!preg_match('/^(pool|oma|fantaasia)\b/iu',$n)){if(isset($tops[$tk]))$o[]=['kordus',$n,'täpselt sama koostis nagu '.$tops[$tk]];else $tops[$tk]=$n;}
     }
     $seen=[];
     foreach((array)($d['groups']??[]) as $G)foreach((array)$G['items'] as $x){
-        $n=(string)$x['n'];$name($n);$k=$key($n);
-        if(isset($seen[$k]))$o[]=['kordus',$n,'sama nimi on menüüs kaks korda'];$seen[$k]=true;
+        $n=(string)$x['n'];$k=$key($n).'#'.$key((string)($x['t']??'')); // v21.0.91: Coca-Cola 0,33 l and 0,5 l are two products, one name three times is one line
+        $first=!isset($seen[$k]);$seen[$k]=[$n,($seen[$k][1]??0)+1];if($first)$name($n);
         if($x['c']===null||$x['c']<=0)$o[]=['hind',$n,'hind puudub'];
         if(($x['img']??null)===false)$o[]=['foto',$n,'foto puudub'];
     }
+    foreach($seen as [$n,$q])if($q>1)$o[]=['kordus',$n,'sama nimi on menüüs '.($q===2?'kaks':$q).' korda'];
     return $o;
 }
 function pp204800_menu_html(array $d): string {

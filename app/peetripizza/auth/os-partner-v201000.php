@@ -38,7 +38,7 @@ function pp201000_partners(array $c,array $rows,int $dv,array $dx): string {
     uasort($rows,static fn($a,$b)=>[$b['s']['n'],$a['p']['title']]<=>[$a['s']['n'],$b['p']['title']]);
     foreach($rows as $pid=>$r){$pid=(string)$pid;$S=pp201000_split($r['s']['items']);$sum=$S['z']+$S['x'];
         $hd='<a class="hd10" href="?v=fr&amp;s=partnerid&amp;id='.$e($pid).'">'.pp201000_logo($pid,$r['p']).'<span class="n"><b>'.$e(preg_replace('/\bBalbino\b/u','Balbiino',(string)$r['p']['title'])).'</b>'.($r['p']['what']!==''?'<small>'.$e($r['p']['what']).'</small>':'').'</span>';
-        if($sum<=0){$none.='<li class="zero10">'.$hd.'<span class="q0">ei müüdud</span></a></li>';continue;}
+        if($sum<=0){$none.=($none===''?'':', ').'<a href="?v=fr&amp;s=partnerid&amp;id='.$e($pid).'">'.$e($r['p']['title']).'</a>';continue;}
         $has=true;$tops=$tops||$S['x']>0;$d='';
         if(!empty($c['cmp'])&&($S['x']===0||!empty($c['xok']))){$b=pp19320_partner_sales((array)($c['P']['z']??[]),(array)($c['P']['x']??[]),pp19320_partner_kw($r['p']));$d=pp1869_delta((float)$sum,(float)$b['n']);}
         $o.='<li>'.$hd.'<span class="qq10"><b class="q">'.$n($sum).' tk</b>'.$d.'</span></a>';
@@ -50,7 +50,7 @@ function pp201000_partners(array $c,array $rows,int $dv,array $dx): string {
     if($dv||$dx){arsort($dx);$L=[];if($dv>0)$L[]=['jahutatud',pp19180_vanni($dv)];foreach($dx as $k=>$q)if($q>0)$L[]=[pp19370_name((string)$k),$n((int)$q)];
         $o.='<li class="dg10"><a class="hd10" href="?v=tainas&amp;p='.$e($c['pk']).'"><span class="lg10 ic10" aria-hidden="true">'.pp1895_ico('dough').'</span><span class="n"><b>Tainas</b><small>Kodulehelt tellitud</small></span></a><dl>';
         foreach($L as [$k,$v])$o.='<div><dt>'.$e(mb_strtoupper(mb_substr($k,0,1,'UTF-8'),'UTF-8').mb_substr($k,1,null,'UTF-8')).'</dt><dd>'.$e($v).'</dd></div>';$o.='</dl></li>';}
-    $o.=$none.'</ul>';
+    $o.='</ul>'.($none!==''?'<p class="zero91">Toodete nimedes ei leitud: '.$none.'.</p>':''); // v21.0.91: one line; cheese and sauces are bought, but no product is called that
     if($has)$o.='<p class="hint">Leitakse toote nime järgi. '.($tops?'Toode on terve pitsa või jook, lisand on kliendi juurde valitud. Liha kogust kilodes siit ei näe. ':'').(($c['boss']??true)?'Märksõnad: Tainas ja ost → Tarnijad.':'').'</p>';
     return $o.'</section>';
 }

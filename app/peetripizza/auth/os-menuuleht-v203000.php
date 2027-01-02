@@ -82,7 +82,7 @@ function pp203000_product(array $c): string {
     foreach($c['ids'] as $id){$days=(array)($c['pts'][$id]['days']??[]);
         foreach($rc?pp206400_days($days,$key,$from,$to):pp203000_days($days,$name,$from,$to) as $d=>$q)if($q>0){$sum[$d]=($sum[$d]??0)+$q;$pt[$id]=($pt[$id]??0)+$q;$known=true;}}
     $src=$rc&&$rc[1]['photo']!==''?pp20500_src($rc[0],$rc[1]):pp203000_photo($name,$B);
-    if(!$known&&!$rc&&$src==='')return $back.'<section class="panel wide"><p class="empty">Seda toodet ei leitud.</p>'.pp203000_next('?v=tooted','Kõik tooted').'</section>';
+    if(!$known&&!$rc&&$src===''){$GLOBALS['pp215500_noprint']=true;return $back.'<section class="panel wide"><p class="empty">Seda toodet ei leitud.</p>'.pp203000_next('?v=tooted','Kõik tooted').'</section>';}
     $all=array_sum($sum);$pr=pp203000_prices($name,$B);
     // ---- head: photo, name, price, pieces, recipe
     $o=$back.(count($two)>1?pp206400_seg($two,$rc[0]):'').'<section class="panel wide td30">'.($src!==''?'<img class="ph30" src="'.$src.'" alt="" width="180" height="180">':'').'<div class="in30"><h2>'.$e($name).'</h2><dl>';
