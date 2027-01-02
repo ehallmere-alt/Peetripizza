@@ -28,6 +28,14 @@ class DriftTests(TestCase):
                 count, errors = drift.check_bundle("app-a-v1767.js")
             self.assertEqual((count, errors), (1, []))
 
+    def test_section_without_a_separate_copy(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app-a-v1767.js").write_text(bundle_code("console.log(1);"))
+            with patch.object(drift, "ASSETS", root):
+                count, errors = drift.check_bundle("app-a-v1767.js")
+            self.assertEqual((count, errors), (1, []))
+
     def test_source_changed_after_bundle(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

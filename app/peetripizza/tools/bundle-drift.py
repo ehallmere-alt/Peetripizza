@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Compare bundled JS sections with their original source files, without writes.
+"""Check the sections of the two kitchen bundles, without writes.
+
+21.0.98: the bundles are the source, edit them directly. If a separate copy of a
+section exists in assets/ anyway, it must be the same.
 
 Run: python3 tools/bundle-drift.py
 Only compares assets/app-a-v1767.js and assets/app-b-v1767.js to embedded
@@ -44,8 +47,7 @@ def check_bundle(bundle_name):
             continue
         original = ASSETS / name
         if not original.is_file():
-            errors.append(f"{bundle_name}: missing source {name}")
-            continue
+            continue  # 21.0.98: the bundle is the source, a separate copy is not kept
         actual = original.read_text(encoding="utf-8", errors="replace").rstrip()
         if match.group("code") != actual:
             # Do not print source excerpts, only file paths/lengths.
@@ -69,7 +71,7 @@ def main():
             print("REVIEW:", item)
         print("DO NOT rebuild or deploy until drift is reconciled.")
         return 1
-    print("PASS: bundle/source sections match. No files were changed.")
+    print("PASS: bundle sections are in order. No files were changed.")
     return 0
 
 

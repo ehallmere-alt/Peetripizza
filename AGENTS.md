@@ -48,9 +48,9 @@
 
 ## Как устроен фронтенд (важно перед правкой)
 
-- Кухня: `dashboard.php`, ~50 JS и ~57 CSS слоёв `*-v1NN` в общем глобальном scope. Базовые бандлы `app-a-v1767.js`, `app-core-v141.js`, `app-b-v1767.js`, `app-v1767.css`; их исходники перечислены в HTML-комментарии. Правишь исходник — та же строка в бандле, `app/peetripizza/tools/bundle-drift.py` должен давать PASS.
+- Кухня: `dashboard.php`, ~50 JS и ~57 CSS слоёв `*-v1NN` в общем глобальном scope. Базовые файлы `app-a-v1767.js`, `app-core-v141.js`, `app-b-v1767.js`, `app-v1767.css` с 21.0.98 сами являются исходниками, правишь прямо в них: отдельные копии слоёв (`ops-v17…`, `live-status-v155.js`, `sound-v141.js` и др.) удалены, в JS каждый слой это секция `/* == assets/имя.js == */`. `app/peetripizza/tools/bundle-drift.py` должен давать PASS. Старый файл нужен — он есть в истории git до 21.0.98.
 - Внутри HTML-комментария в `dashboard.php` теги не работают (так 19.7 нашли сломанные live-push и schedule). Новый `<script>` ставить после комментария. Последний `<link>` перед `</body>` стоит внутри `<?php if($pp1848_pappa) ?>`.
-- `assets/kitchen-release-v166.css` и `app-v1767.css` огромные, тысячи `!important`. Не трогать, перекрывать новым файлом с усиленным селектором (`html body #ordersPage#ordersPage …`).
+- `assets/app-v1767.css` огромный, тысячи `!important`. Не трогать, перекрывать новым файлом с усиленным селектором (`html body #ordersPage#ordersPage …`).
 - `live-status-v155.js` ловит клики в document capture со `stopImmediatePropagation`: свои обработчики ставить на `window` в capture.
 - Taigna tellimine (20.14.0): история = настоящие заказы в Peetri по дням (`auth/dough-real-v201200.php` из `dough-site-days`), выключатель `dough` только в Robinsoni OS. Плашка «Seadista see töökoht» (`#shift-invite`) сама не показывается, настройка в Seaded.
 - Тесто в пути (20.92, `auth/dough-tuleb-v208800.php`, `assets/dough-tuleb-v208800.css/.js`): вверху Taigna tellimine «Täna / Homme tuleb tainas». Заказ привозят на следующий день (Eddyk 27.12). Считать только по настоящим заказам (`real`), сохранённое только у нас туда не попадает. Заказа не видно = так и писать, с часом, когда вчера читали сайт (`seen` в `dough-site-<id>.json`), никогда «ничего не приедет»: 26.12 (суббота) Kolde заказал 15 ванн, а в истории их нет. Пустой ответ сайта не стирает уже увиденный за день заказ.
