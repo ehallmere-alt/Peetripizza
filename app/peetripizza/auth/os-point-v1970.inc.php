@@ -5,7 +5,7 @@
 ?>
     <header>
      <div class="who"><h2><?= $e($l['name']) ?></h2><?php if(isset($site_names[$id])&&$site_names[$id]!==$l['name']): ?><small>kodulehel „<?= $e($site_names[$id]) ?>”</small><?php endif; ?></div>
-     <form method="post" class="seg" aria-label="Bränd"><?= $hid('brand',$id) ?><?php foreach(PP1848_BRANDS as $k=>$v): ?><button type="submit" name="brand" value="<?= $k ?>" class="<?= $k ?>"<?= $k===$br?' aria-pressed="true"':' aria-pressed="false"' ?>><?= $e($v) ?></button><?php endforeach; ?></form>
+     <form method="post" class="seg" role="group" aria-label="Bränd"><?= $hid('brand',$id) ?><?php foreach(PP1848_BRANDS as $k=>$v): ?><button type="submit" name="brand" value="<?= $k ?>" class="<?= $k ?>"<?= $k===$br?' aria-pressed="true"':' aria-pressed="false"' ?>><?= $e($v) ?></button><?php endforeach; ?></form>
     </header>
     <?php // v19.39 (4): two short groups — what goes to the site, and the rest
      $grp37=['Kodulehele'=>['status','wait','pause','reopen','otsas','notify','ossend'],'Muu'=>['wolt','dough','bonus']];

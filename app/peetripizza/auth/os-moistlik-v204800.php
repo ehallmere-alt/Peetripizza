@@ -178,7 +178,7 @@ function pp204800_menu_html(array $d): string {
     $e='pp204800_e';$C=pp204800_menu_check($d);$n=count($C);$np=count((array)$d['pizzas']);foreach((array)$d['groups'] as $G)$np+=count($G['items']);
     if(!$n)return '<p class="mk48 ok">Menüü kontroll: '.$np.' toodet, kõik korras.</p>';
     $L=['foto'=>'Foto','koostis'=>'Koostis','hind'=>'Hind','kordus'=>'Kordus','nimi'=>'Nimi'];
-    $o='<details class="mk48" id="kontroll48"'.($n<=6?' open':'').'><summary><b>Menüü kontroll</b><span>'.$n.' '.($n===1?'asi':'asja').' üle vaadata</span></summary><ul>';
+    $o='<details class="mk48" id="kontroll48"><summary><b>Menüü kontroll</b><span>'.$n.' '.($n===1?'asi':'asja').' üle vaadata</span></summary><ul>';
     foreach(array_keys($L) as $k)foreach($C as $x)if($x[0]===$k)$o.='<li><small>'.$L[$k].'</small><span><b>'.$e($x[1]).'</b> '.$e($x[2]).'</span></li>';
     return $o.'</ul><p class="hint">Parandada saab kodulehe halduses. OS ainult loeb.</p></details>';
 }
