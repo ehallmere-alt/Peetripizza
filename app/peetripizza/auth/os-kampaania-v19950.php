@@ -130,7 +130,7 @@ function pp19950_result_html(array $r,array $pts,string $today,bool $boss): stri
     if(!$x)return '<p class="empty">'.($today<=$r['from']?'Tulemus tuleb päev pärast algust.':'Võrdluseks pole veel piisavalt andmeid.').'</p>';
     $diff=$x['m']-$x['pm'];$sg=$diff>=0?'+':'−';
     $o='<dl class="res95"><div><dt>Käive</dt><dd>'.pp208000_eur($x['m']).' '.pp1861_delta($x['m'],$x['pm']).'</dd><small>enne '.pp208000_eur($x['pm']).'</small></div>'
-        .'<div><dt>Tellimusi</dt><dd>'.$x['n'].' '.pp1861_delta($x['n'],$x['pn']).'</dd><small>enne '.$x['pn'].'</small></div>'
+        .'<div><dt>Tellimusi</dt><dd>'.pp203000_n((int)$x['n']).' '.pp1861_delta($x['n'],$x['pn']).'</dd><small>enne '.pp203000_n((int)$x['pn']).'</small></div>'
         .'<div><dt>Käibe muutus</dt><dd>'.$sg.pp208000_eur(abs($diff)).'</dd>'.($boss&&$r['cost']?'<small>reklaam maksis '.pp1861_eur($r['cost']).'</small>':'').'</div></dl>';
     return $o.'<p class="hint95">Võrreldud samade nädalapäevadega enne kampaaniat: '.$x['days'].' '.($x['days']===1?'päev':'päeva').', '.$x['ids'].' '.($x['ids']===1?'pitseeria':'pitseeriat').'. Ilm ja pühad mõjutavad ka.</p>';
 }
@@ -236,7 +236,8 @@ function pp19950_page(array $c): string {
         $o.='<p class="st19-backlink">'.pp19980_back('?v=kampaaniad','Kõik kampaaniad').'</p><section class="panel wide k95"><header><h2>'.$e($r['t']).'</h2><span class="s95 '.$st.'95">'.$ST[$st].'</span></header>'
             .'<p class="off95">'.($r['p']!==''?'<b>'.$e($r['p']).'</b>'.($r['was']!==''?' <s>'.$e($r['was']).'</s>':'').' · ':'').$e(pp203000_range($r)).'</p>'.($r['d']!==''?'<p>'.nl2br($e($r['d']),false).'</p>':'')
             .'<ul class="pt95">';foreach($r['ids'] as $id)$o.='<li>'.($c['brandChip'])($id).$e($nameOf($id)).'</li>';$o.='</ul>';
-        $o.='<div class="act95 top204"><a class="btn95 primary" href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">Tee reklaam</a>'.($boss?'<a class="btn95" href="?v=kampaaniad&amp;uus=1&amp;k='.$k.'">Muuda</a>':'').'</div>'; // v20.4 (2): the buttons first, they were under everything
+        if(($n94=count($r['ids']))>6){$p94=(int)strrpos($o,'<ul class="pt95">');$o=substr($o,0,$p94).'<details class="fo78 pt94"><summary>'.(array_diff(array_map('intval',$c['ids']),array_map('intval',$r['ids']))?$n94.' pitseeriat':'Kõik '.$n94.' pitseeriat').'</summary>'.substr($o,$p94).'</details>';} // v21.0.94: 18 names filled the phone, the result was two screens below
+        $o.='<div class="act95 top204"><a class="btn95'.($st==='labi'?'':' primary').'" href="?v=kampaaniad&amp;osa=reklaam&amp;k='.$k.'">Tee reklaam</a>'.($boss?'<a class="btn95" href="?v=kampaaniad&amp;uus=1&amp;k='.$k.'">Muuda</a>':'').'</div>'; // v20.4 (2): the buttons first, they were under everything
         if($st==='tulemas'||$st==='kaib')$o.=pp205300_box($k,$r,$c); // v20.53 (206)
         $o.='<h3>Tulemus</h3>'.($st==='mustand'?'<p class="empty">Mustand. Köök ja juhatajad seda ei näe. Kui kõik on õige, vajuta „Muuda” ja „Salvesta”.</p>':pp19950_result_html($r,$c['pts'],$today,$boss)).(empty($r['tn'])?'':pp203000_pieces_html($r,$c,$today)); // v20.30 (8)(11)
         $qr80=!pp19961_stats($k,$c['ids'])['codes'];$rc80=$r['rc']===''; // v20.80 (3): no heading over an empty place

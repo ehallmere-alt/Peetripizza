@@ -182,3 +182,8 @@ html body.os93 .k-avamine i{background:#1f8a5b}html body.os93 .k-partner i{backg
 @media(min-width:761px){html body.os93 .c42 .k-avamine{background:#d9f2e4}html body.os93 .c42 .k-partner{background:#f3e8dc}}
 html body.os93 .hd38 em.zz93{color:#5f6e65}
 html body.os93 main p.td93{margin:0 0 8px;padding:0 2px;font-size:14px;color:#5f6e65}
+/* v21.0.94: contracts by year, older campaigns with their result */
+html body.os93 main li.yr94{grid-column:1/-1;padding:14px 16px 4px;border:0;background:none;box-shadow:none}html body.os93 main li.yr94 h3{margin:0;font-size:15px}html body.os93 main li.yr94 h3 span{display:inline;margin-left:4px;color:#5f6e65;font-weight:600}
+html body.os93 main .vk94 a{display:flex;justify-content:space-between;align-items:center;gap:12px}html body.os93 main .vk94 strong{text-align:right;margin:0}html body.os93 main .vk94 strong small{display:block;font-weight:400;color:#5f6e65;white-space:nowrap}
+html body.os93 main .k95>header h2>.bl95:first-child{margin:0 8px 0 0}
+html body.os93 main .fk59 .n95 small.wa59{color:#8a5200}
