@@ -82,7 +82,6 @@ html body .pp1859-rating span{font-weight:700}
 /* Peetri Pizza 18.68 — owner 09.12 (design change agreed in the same message):
    frames: new = green, cooking = blue, ready (waiting for client/courier) = yellow; 5 min before = orange, no sound, no blinking;
    customer name bigger; ready-but-not-handed stay in the work column; Valmis block = handed over, 31 days. Static, no animation. */
-
 /* ---- frames ---- */
 html body #ordersPage#ordersPage #newOrders .ordercard.ordercard{border:3px solid #1f9d55!important;box-shadow:0 1px 3px rgba(16,40,28,.08)!important}
 html body #ordersPage#ordersPage #activeOrders .ordercard.ordercard{border:3px solid #2f6fd6!important;box-shadow:0 1px 3px rgba(16,40,28,.08)!important}
@@ -90,7 +89,6 @@ html body #ordersPage#ordersPage :is(#newOrders,#activeOrders) .ordercard.orderc
 html body #ordersPage#ordersPage :is(#newOrders,#activeOrders) .ordercard.ordercard.urgency-late{border-color:#d93025!important}
 html body #ordersPage#ordersPage :is(#newOrders,#activeOrders) .ordercard.ordercard:is(.pp179-pulse,.urgency-soon,.urgency-late){animation:none!important}
 html body #ordersPage#ordersPage#ordersPage #pp1711-pickup#pp1711-pickup#pp1711-pickup .pp1711-copy.pp1711-copy.pp112-done-card:not([data-pp18581-handed]){border:3px solid #e0a800!important;background:#fffdf2!important;box-shadow:0 1px 3px rgba(16,40,28,.08)!important;animation:none!important}
-
 /* ---- customer name: bigger and heavier (was 28px / 800 on the tablet, 21px on the phone) ---- */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name,
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer,
@@ -105,7 +103,6 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .or
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer,
 html body #pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup#pp1711-pickup .pp112-done-card .pp112-customer.pp112-customer{font-size:25px!important}
 }
-
 /* ---- ready, not handed: inside «Valmistamisel», under the cooking ones ---- */
 html body #ordersPage #pp1711-pickup.pp1868-in-work{gap:14px!important;margin:14px 0 0!important;padding:0!important;grid-template-columns:minmax(0,1fr)!important}
 html body #ordersPage#ordersPage #pp1711-pickup.pp1868-in-work[data-pp1868-waiting="0"]{display:none!important}
@@ -115,7 +112,6 @@ html body #ordersPage #pp1711-pickup.pp1868-in-work > .pp1711-copy[data-pp18581-
 html body #ordersPage #pp1711-pickup.pp1868-in-work > .pp1711-empty{display:none!important}
 html body #ordersPage .pp1723-col-work.pp1868-has-ready .pp1723-empty{display:none!important}
 html body #ordersPage .pp1868-ready-n{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#fff1c2;color:#7a5600;font-size:13px;font-weight:900;vertical-align:middle}
-
 /* ---- Valmis block: handed over, 31 days ---- */
 html body #ordersPage #pp157-ready-section.pp1868-host #pp158-pickup-quick{display:none!important}
 html body #ordersPage .pp1868-month{display:block;margin:18px 0 0;border:1px solid #e3e8e5;border-radius:16px;background:#fff;color:#16241c}
@@ -135,7 +131,6 @@ html body #ordersPage .pp1868-time{font-weight:900;color:#3d4a43;font-variant-nu
 html body #ordersPage .pp1868-who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #ordersPage .pp1868-who b{font-size:16px;font-weight:900;color:#0d1a13}
 html body #ordersPage .pp1868-who i{font-style:normal;color:#68756e;font-weight:700;font-size:13px}
-html body #ordersPage .pp1868-items{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d4a43}
 html body #ordersPage .pp1868-tag{padding:2px 7px;border-radius:6px;background:#eef1ef;color:#3d4a43;font-size:11px;font-weight:900;letter-spacing:.04em}
 html body #ordersPage .pp1868-star{color:#18834a;font-weight:900;white-space:nowrap}
 html body #ordersPage .pp1868-sum{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -143,7 +138,6 @@ html body #ordersPage .pp1868-wait{margin:6px 2px 10px;color:#68756e;}
 @media (max-width:760px){
  html body #ordersPage .pp1868-row{grid-template-columns:46px minmax(0,1fr) auto;grid-template-areas:"t w s" "t i i";row-gap:2px}
  html body #ordersPage .pp1868-time{grid-area:t}html body #ordersPage .pp1868-who{grid-area:w}html body #ordersPage .pp1868-sum{grid-area:s}
- html body #ordersPage .pp1868-items{grid-area:i;font-size:13px}
  html body #ordersPage .pp1868-tag,html body #ordersPage .pp1868-star{display:none}
 }
 /* third-column mode: the block is the column itself */
@@ -152,7 +146,6 @@ html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-row{grid-template-col
 html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-time{grid-area:t}
 html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-who{grid-area:w}
 html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-sum{grid-area:s}
-html.pp1763-col body #ordersPage .pp1763-col-ready .pp1868-items{grid-area:i;font-size:13px}
 html.pp1763-col body #ordersPage .pp1763-col-ready :is(.pp1868-tag,.pp1868-star){display:none}
 /* == valmis-v1870.css == */
 /* Peetri Pizza 18.70 — owner 11.12: «Карточки уже готовых заказов можно сделать побольше и по информативнее?»
@@ -461,20 +454,9 @@ html body #pp1722-wait-pop #pp1884-pop .pp1884-auto{width:100%;min-height:58px;f
 html body #pp1722-wait-pop #pp1884-pop .pp1884-auto b{font-size:17px;letter-spacing:.04em}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-auto small{font-size:13px;font-weight:700}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-h{margin:18px 2px 8px}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open{width:100%;min-height:64px;flex-direction:row;justify-content:space-between;align-items:center;padding:10px 16px;text-align:left;background:#e9f6ee;border-color:#9fd3b2;color:#14532d}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open b{font-size:19px;letter-spacing:.02em}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open small{font-size:13px;font-weight:700;color:inherit;opacity:.85}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open .knob{position:relative;flex:0 0 auto;width:64px;height:36px;border-radius:18px;background:#1f8a4c}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open .knob::after{content:"";position:absolute;top:4px;left:32px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open.off{background:#fdeceb;border-color:#e8a19b;color:#9b1c14}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open.off .knob{background:#b8c2bc}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open.off .knob::after{left:4px}
-html body #pp1722-wait-pop #pp1884-pop .pp1884-open[disabled]{opacity:.6}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-now{margin:0 2px 10px;font-size:16px;font-weight:800;color:#8a4a00}
 html body #pp1722-wait-pop #pp1884-pop .pp1884-now.stuck{color:#b3261e}
 /* header: AUTO caption green, «Kodulehel KINNI» chip red (plain, no animation) */
-
 html body header.topbar #pp1884-chip{position:absolute;z-index:5;display:inline-flex;align-items:center;height:44px;margin:0;padding:0 14px;border-radius:12px;border:1px solid #f0b35a;background:#fff4e0;color:#7a4100;font:800 14px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
 html body header.topbar #pp1884-chip.stuck{border-color:#e08a84;background:#fdeceb;color:#9b1c14}
 html body header.topbar #pp1884-chip.bar{position:fixed;left:0;right:0;height:34px;justify-content:center;border-radius:0;border-width:0 0 1px;z-index:40}
@@ -735,8 +717,6 @@ html body .shell>header.topbar.topbar.topbar.topbar .pp19240-btn:focus-visible{o
 html body .shell>header.topbar.topbar.topbar.topbar .pp19240-btn.pp19240-icon{width:48px!important;padding:0!important;gap:0!important}
 html body .shell>header.topbar.topbar.topbar.topbar .pp19240-btn.pp19240-icon .pp19240-label{display:none!important}
 html body .shell>header.topbar.topbar.topbar.topbar .pp19240-btn[hidden]{display:none!important}
-html body .shell>header.topbar.topbar.topbar.topbar.pp19240-nologo .brandgroup .pp116-logo{visibility:hidden!important}
-html body .shell>header.topbar.topbar.topbar.topbar .pp19240-btn.pp19240-onlogo{width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important}
 html body .shell>header.topbar.topbar.topbar.topbar.pp19240-pair .top-right #pp171-stats{display:none!important}
 html body .shell>header.topbar.topbar.topbar.topbar .pp19240-btn.pp19240-small{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
 /* == notify-v1929.css == */
@@ -887,7 +867,6 @@ html.pp-brand-pappa #pp203100 .pp203100-grid button:active{background:#fdeceb}
 /* Peetri Pizza 19.56 — «кухня ровно, кликабельно, на миллион» (owner 18.12, pack of six, all six).
    Loaded last. Only sizes, edges and two small helpers; the main screen layout (new left, in work right) is unchanged.
    No animation, no blinking. The header is not touched here (a separate pack works on it).
-
    1 — finger-sized. A Kolde tablet shows the page at 70 % (zoom-v1897), so a 40 px button is only ~28 px under the
        finger. --pp-tap is the size in CSS px that gives ~46 px on the glass at the current Ekraani suurus.
        zoom-v1897 writes data-pp1897-zoom on <html>; on a mouse computer the plain 48 px is kept. */
@@ -900,35 +879,25 @@ html{--pp-tap:48px}
  html[data-pp1897-zoom="75"]{--pp-tap:62px}
  html:is([data-pp1897-zoom="70"],[data-pp1897-zoom="65"],[data-pp1897-zoom="60"],[data-pp1897-zoom="55"],[data-pp1897-zoom="50"]){--pp-tap:64px}
 }
-
 /* order card: phone and print are square tap zones, the main button a bit taller than a tap */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1736-call{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot .pp1917-print{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot :is(button.accept,button[data-action]):not(.pp1917-print){min-height:calc(var(--pp-tap) + 6px)!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp154-handover{min-height:calc(var(--pp-tap) + 6px)!important}
-
 /* side menu */
 html body #drawer .navitem,html body #drawer a.navitem,html body #drawer button.navitem{min-height:calc(var(--pp-tap) + 4px)!important}
-html body #drawer #closeDrawer{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
-
-/* Seaded / Statistika / Tooted: tabs, steppers, segments */
-html body #settingsPage #pp1721-tabs button,
-html body #statisticsPage .page-tabs button,html body #statisticsPage [role=tablist] button,
-html body #productsPage #pp137-category-tabs button{min-height:var(--pp-tap)!important}
+html body #drawer #closeDrawer{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}/* Seaded / Statistika / Tooted: tabs, steppers, segments */html body #settingsPage #pp1721-tabs button,html body #statisticsPage [role=tablist] button,html body #productsPage #pp137-category-tabs button{min-height:var(--pp-tap)!important}
 html body #settingsPage .stepper button,html body #settingsPage .pp1738-ctl button{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
 html body #settingsPage .pp1763-seg button{min-height:var(--pp-tap)!important}
 html body #settingsPage .pp1834-guide a,html body #settingsPage .pp18470-help a{align-items:center!important;}
 html body #productsPage #productList .pp140-card{min-height:calc(var(--pp-tap) + 18px)!important}
-
 /* 2 — even edges. Seaded: the tab panel stopped 30 px before the blocks above it. */
 html body #settingsPage>.panel.pp1721{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
-
 /* 3 — the action row stays in reach: on a long order «sum · print · Valmis» sticks to the bottom of the screen while
        the card is on screen (Domino's/Dodo kitchen screens). overflow:clip keeps the round corners but, unlike hidden,
        lets position:sticky follow the page. Nothing moves when the card is short. */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard{overflow:clip!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardfoot.cardfoot{position:sticky!important;bottom:0!important;z-index:3!important;background:inherit!important;box-shadow:0 -1px 0 rgba(15,33,23,.10)!important}
-
 /* 4 — tap a pizza line in Valmistamisel to mark it made (million-v1956.js). Grey + struck through + ✓, no animation. */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line:not(.pp1728-moved){cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done :is(.pp177-name,.pp94-pizza){text-decoration:line-through!important;text-decoration-thickness:2px!important;color:#7b8a80!important}
@@ -936,14 +905,11 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done .product-qty{color:#1f7a3d!important;font-size:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems .product-line.pp1956-done .product-qty::before{content:"✓";font-size:24px;font-weight:900}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp118-active .carditems[data-pp1956]::before{content:attr(data-pp1956);display:block;justify-self:end;align-self:end;margin:0 0 6px auto;width:max-content;padding:4px 10px;border-radius:8px;background:#e7f5ea;color:#14632f;font:900 14px/1.2 inherit;letter-spacing:.02em}
-
 /* 5 — Tooted. v21.0.61 (owner 01.01): only what is out is marked, «MÜÜB» on every tile said nothing */
 html body #productsPage #productList .pp140-card .pp140-card-details h4{font-size:16px!important}
 /* (an Otsas tile already has its red OTSAS chip and red frame) */
-
 /* 6 — readable from a metre: the smallest labels up to 12 px, SUUR and GLUTEENI-VABA in two lines at 10.5 px (they live inside a 60 px chip; JUUSTUÄÄR stays 10 px, wider does not fit) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay{font-size:12.5px!important}
-
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code.pp19250-gfcode>i.pp19250-gf{font-size:0!important;line-height:1!important;padding-top:2px!important;padding-bottom:2px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code.pp19250-gfcode>i.pp19250-gf::after{content:"GLUTEENI-\A VABA";white-space:pre;font-size:10.5px;line-height:1.05;font-weight:900;letter-spacing:.01em;display:block;text-align:center}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1837-grp{font-size:12px!important}
@@ -959,15 +925,12 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ord
    no «card in a card»; buttons like «Valmis» (green #18704a, radius 12) and the print button (white, thin border),
    every button at least 56 css px, the main ones 64–70. Only looks: scanning, balance, adding/using slices, the
    two-tap confirm and the bonus password (= panel password) work as before. Hidden rows stay hidden. No animation. */
-
 /* Taigna tellimine frame: no grey box around the cards */
 html body #pp1843-dough-frame{background:transparent!important;border-radius:0!important}
-
 /* Boonused: the outer white panel becomes the page, the blocks inside are the cards */
 html body #pp1775-bonus-page.page>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 html body #pp1775-bonus-page.page>.panel>p{text-align:left!important;font-size:16px!important;color:#4b5b52!important;margin:0 4px 12px!important}
 html body #pp1775-bonus-page .pp1843b{gap:14px!important;padding-bottom:24px!important}
-
 /* account row (only when not connected) */
 html body #pp1775-bonus-page .pp1843b-bar{background:#fff!important;border:1px solid #dfe6e1!important;border-radius:22px!important;box-shadow:0 6px 18px rgba(0,0,0,.06)!important;padding:16px 16px 16px 22px!important;gap:10px 14px!important}
 html body #pp1775-bonus-page .pp1843b-bar strong{font-size:18px!important;color:#15392a}
@@ -975,19 +938,16 @@ html body #pp1775-bonus-page .pp1843b-bar small{font-size:14px!important}
 html body #pp1775-bonus-page #pp1843b-login{gap:10px!important}
 html body #pp1775-bonus-page #pp1843b-login input{min-height:64px!important;border-radius:12px!important;font-size:18px!important;border:1px solid #cfd8d2!important;padding:0 16px!important;background:#fff!important}
 html body #pp1775-bonus-page #pp1843b-login button{min-height:64px!important;min-width:120px!important;border-radius:12px!important;font-size:18px!important;font-weight:800!important;background:#18704a!important;border:0!important;color:#fff!important}
-
 /* scan buttons: like Valmis / like the print button */
 html body #pp1775-bonus-page .pp1843b-scan{gap:12px!important}
 html body #pp1775-bonus-page .pp1843b-scan>button{min-height:70px!important;border-radius:12px!important;font-size:21px!important;font-weight:800!important;box-shadow:none!important}
 html body #pp1775-bonus-page .pp1843b-scan>button#pp1843b-cam{background:#18704a!important;border:0!important;color:#fff!important}
 html body #pp1775-bonus-page .pp1843b-scan>button:not(#pp1843b-cam){background:#fff!important;border:1px solid #cfd8d2!important;color:#1f2a24!important}
 html body #pp1775-bonus-page #pp18464-camwrap{border-radius:22px!important}
-
 /* customer = an order card (green edge like «Uued») */
 html body #pp1775-bonus-page #pp1843b-customer{background:#fff!important;border:3px solid #1f9d55!important;border-radius:22px!important;box-shadow:0 6px 18px rgba(0,0,0,.06)!important;padding:22px 24px 20px!important}
 html body #pp1775-bonus-page .pp1843b-head{padding-right:76px!important}
 html body #pp1775-bonus-page .pp1843b-x{width:64px!important;height:64px!important;top:16px!important;right:16px!important;border-radius:14px!important;background:#fff!important;border:1px solid #cfd8d2!important;font-size:22px!important}
-html body #pp1775-bonus-page .pp18464-meter span.on{background:#18704a!important}
 /* «+ Lisa lõigud» / «Kasuta pitsasid» like the Uued / Valmistamisel switch on the phone */
 html body #pp1775-bonus-page .pp1843b-tabs{gap:10px!important}
 html body #pp1775-bonus-page .pp1843b-tabs button{min-height:64px!important;border-radius:14px!important;font-size:18px!important;font-weight:800!important;background:#fff!important;border:1px solid #cfd8d2!important;color:#163c29!important;box-shadow:none!important}
@@ -999,11 +959,9 @@ html body #pp1775-bonus-page .pp1843b-act{gap:10px!important}
 html body #pp1775-bonus-page .pp1843b-act>button:not(.pp1843b-go){min-width:64px!important;min-height:64px!important;border-radius:12px!important;font-size:26px!important;background:#fff!important;border:1px solid #cfd8d2!important}
 html body #pp1775-bonus-page .pp1843b-act .pp1843b-go{min-height:70px!important;border-radius:12px!important;font-size:23px!important;font-weight:800!important}
 html body #pp1775-bonus-page .pp1843b-act .pp1843b-go:not(.pp1899b-armed):not(:disabled){background:#18704a!important;border-color:#18704a!important;color:#fff!important}
-
 /* «Täna …» line and «muutmine välja lülitatud» note: quiet cards */
 html body #pp1775-bonus-page .pp1899b-today{background:#fff!important;border:1px solid #dfe6e1!important;border-radius:14px!important;padding:14px 16px!important;font-size:16px!important}
 html body #pp1775-bonus-page .pp1899b-off{border-radius:14px!important}
-
 @media (max-width:600px){
  html body #pp1775-bonus-page #pp1843b-customer{padding:18px 16px 16px!important}
  html body #pp1775-bonus-page .pp1843b-head{padding-right:72px!important}
@@ -1011,10 +969,7 @@ html body #pp1775-bonus-page .pp1899b-off{border-radius:14px!important}
  html body #pp1775-bonus-page .pp1843b-scan>button{font-size:18px!important}
 }
 /* == bonus-pizza-v19620.css == */
-/* Peetri Pizza 19.62 — Boonused like the customer's page on peetripizza.ee (owner «Бонусы сделай такие»):
-   the balance is a pizza of 10 slices (slices the customer has = pizza photo, missing = plain colour, dashed cuts),
-   «Kogutud boonuslõike ×N» in big, and the short rules. Peetri green, Pappa red. No animation. */
-html body #pp1775-bonus-page .pp18464-meter{display:none!important} /* old 10-box row, if an old script paints it */
+ /* old 10-box row, if an old script paints it */
 html body #pp1775-bonus-page #pp1843b-customer .pp1843b-head{align-items:center!important}
 html body #pp1775-bonus-page #pp1843b-customer .pp1843b-head small{font-size:15px!important;color:#4b5b52!important}
 html body #pp1775-bonus-page .pp19620-pie{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px 28px;align-items:center;margin:34px 0 6px;padding:18px 22px;border-radius:18px;background:#f2f4f7}

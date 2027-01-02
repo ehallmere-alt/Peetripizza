@@ -230,9 +230,6 @@ html body #pp155-station-list .pp155-empty::before{content:"✓ ";}
 html body #ordersPage#ordersPage .pp112-done-card.pp1916-w0 :is(.pp1730-wait,.pp154-pickup-tag){color:#5d6b63!important}
 html body #ordersPage#ordersPage .pp112-done-card.pp1916-w30 :is(.pp1730-wait,.pp154-pickup-tag){color:#a05a00!important}
 html body #ordersPage#ordersPage .pp112-done-card.pp1916-w60 :is(.pp1730-wait,.pp154-pickup-tag){color:#b3261e!important}
-/* 2 — dough: same as last order */
-#pp1916-same{display:block;width:100%;min-height:48px;margin:0 0 12px;border:2px solid #1e6b43;border-radius:12px;background:#fff;color:#1e6b43;font-size:16px;font-weight:800;cursor:pointer}
-#pp1916-same[hidden]{display:none}
 /* == dough-v1843.css == */
 /* Peetri Pizza v18.43 — dough.php shown inside the kitchen app (?embed=1): the app's own header is above, so the page's header and big title are hidden. */
 html.pp1843-embed .pp1740-top,html.pp1843-embed .intro{display:none!important}

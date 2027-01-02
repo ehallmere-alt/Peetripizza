@@ -1,9 +1,7 @@
 /* Peetri Pizza 18.46.5 — Boonused page tidier, mostly for the phone. Layer over boonused-v1843.css (nothing removed). No animation. */
 #pp1775-bonus-page .pp1843b,#pp1775-bonus-page .pp1843b *{min-width:0;box-sizing:border-box}
-
 /* status rows: quiet */
 #pp1775-bonus-page .pp1843b-bar{flex-wrap:nowrap}
-
 #pp1775-bonus-page .pp1843b-bar>div{flex:1 1 auto}
 #pp1775-bonus-page #pp1843b-sw{flex:0 0 auto;min-width:88px;min-height:44px}
 #pp1775-bonus-page .pp1843b-bar:has(#pp1843b-login:not([hidden])){flex-wrap:wrap}
@@ -26,19 +24,11 @@
 #pp1775-bonus-page .pp1843b-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;}
 #pp1775-bonus-page .pp1843b-name{font-size:22px;line-height:1.15;overflow-wrap:anywhere}
 #pp1775-bonus-page .pp1843b-head small{font-size:13px}
-#pp1775-bonus-page .pp1843b-bal{text-align:right}
-#pp1775-bonus-page .pp1843b-bal b{font-size:40px}
-#pp1775-bonus-page .pp1843b-bal small{font-size:13px}
 #pp1775-bonus-page .pp1843b-x{position:absolute;}
-#pp1775-bonus-page .pp18464-meter{grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0 4px}
-#pp1775-bonus-page .pp18464-meter span{height:12px;border-radius:4px;background:#e3ebe6}
-
 #pp1775-bonus-page .pp1843b-tabs{margin:12px 0 4px}
-
 #pp1775-bonus-page .pp1843b-go{width:100%;min-height:56px;font-size:18px}
 @media(max-width:600px){
  #pp1775-bonus-page .pp1843b-head{grid-template-columns:1fr;align-items:start}
- #pp1775-bonus-page .pp1843b-bal{text-align:left}
  
 }
 #pp1775-bonus-page .pp1843b-tabs button{white-space:nowrap;padding:0 8px}
@@ -53,6 +43,5 @@
 #pp1775-bonus-page .pp1843b-head>div:first-child small{display:none}
 /* owner: «Вот этот поиск не надо» — manual code field hidden (not removed); a handheld scanner still works without it */
 #pp1775-bonus-page #pp1843b-manual{display:none!important}
-
 /* 18.52.1: camera help in several lines */
 #pp1775-bonus-page #pp1843b-msg{white-space:pre-line}

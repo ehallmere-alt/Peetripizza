@@ -217,4 +217,4 @@ def main():
             o=re.sub(r'(@(?:media|supports)[^{}]*)\{\s*\}','',o) if re.search(r'@(?:media|supports)[^{}]*\{\s*\}',mask(o)) else o
             o=re.sub(r'\n\s*\n(\s*\n)+','\n\n',o)
             open(app+'/assets/'+f,'w',encoding='utf-8').write(o);print(f,len(s),'->',len(o))
-main()
+if __name__=="__main__":main()

@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 /* Written by tools/kitchen-bundle.py. Do not edit. */
 return [
- ['kitchen-all-a-v20350.css?v=2083e45d2414',[
+ ['kitchen-all-a-v20350.css?v=bc412671cee7',[
   '<link rel="stylesheet" href="assets/statistics-pro-v1800.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/kitchen-design-two-v1799.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/ui-v1830.css?v=21.1.0">',
@@ -10,7 +10,7 @@ return [
   '<link rel="stylesheet" href="assets/ui-v1912.css?v=18.12.0">',
   '<link rel="stylesheet" href="assets/ui-v1913.css?v=18.13.0">',
   '<link rel="stylesheet" href="assets/ui-v1914.css?v=18.14.0">',
-  '<link rel="stylesheet" href="assets/ui-v1916.css?v=18.16.0">',
+  '<link rel="stylesheet" href="assets/ui-v1916.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/print-v1917.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/print-hub-v1822.css?v=18.22.0">',
   '<link rel="stylesheet" href="assets/smart-order-check-v1825.css?v=18.27.0">',
@@ -21,10 +21,10 @@ return [
   '<link rel="stylesheet" href="assets/guide-v1834.css?v=21.0.61">',
   '<link rel="stylesheet" href="assets/card-v1834.css?v=18.37.0">',
  ]],
- ['kitchen-all-b-v20350.css?v=311a77366205',[
+ ['kitchen-all-b-v20350.css?v=415b93468c37',[
   '<link rel="stylesheet" href="assets/products-v1839.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/dough-embed-v1843.css?v=21.1.0">',
-  '<link rel="stylesheet" href="assets/boonused-v1843.css?v=18.43.0">',
+  '<link rel="stylesheet" href="assets/boonused-v1843.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/boonused-v18465.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/boonused-v1899.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/look-v1901.css?v=19.0.1">',
@@ -38,7 +38,7 @@ return [
   '<link rel="stylesheet" href="assets/look-v18491.css?v=18.49.2">',
   '<link rel="stylesheet" href="assets/tooted-v1854.css?v=18.54.0">',
  ]],
- ['kitchen-all-c-v20350.css?v=4bd7872420f8',[
+ ['kitchen-all-c-v20350.css?v=ca7816828d18',[
   '<link rel="stylesheet" href="assets/preorder-v1856.css?v=18.58.0">',
   '<link rel="stylesheet" href="assets/decline-v1860.css?v=18.60.0">',
   '<link rel="stylesheet" href="assets/site-notes-v1862.css?v=18.63.0">',
@@ -68,7 +68,7 @@ return [
   '<link rel="stylesheet" href="assets/cards-v19250.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/cards2-v19290.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/half-v19210.css?v=19.23.0">',
-  '<link rel="stylesheet" href="assets/bonus-head-v19240.css?v=20.85.0">',
+  '<link rel="stylesheet" href="assets/bonus-head-v19240.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/notify-v1929.css?v=19.31.0">',
   '<link rel="stylesheet" href="assets/otsas-v19350.css?v=19.35.0">',
   '<link rel="stylesheet" href="assets/pitsa-otsas-v209800.css?v=20.98.0">',
@@ -76,8 +76,8 @@ return [
   '<link rel="stylesheet" href="assets/retseptid-v203100.css?v=20.85.0">',
   '<link rel="stylesheet" href="assets/million-v1956.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/cards-v19620.css?v=19.62.0">',
-  '<link rel="stylesheet" href="assets/bonus-v1961.css?v=19.61.0">',
-  '<link rel="stylesheet" href="assets/bonus-pizza-v19620.css?v=19.62.0">',
+  '<link rel="stylesheet" href="assets/bonus-v1961.css?v=21.1.0">',
+  '<link rel="stylesheet" href="assets/bonus-pizza-v19620.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/dot-v19640.css?v=20.85.0">',
   '<link rel="stylesheet" href="assets/cards-v19660.css?v=19.66.0">',
   '<link rel="stylesheet" href="assets/chip-v19680.css?v=19.68.0">',
@@ -155,7 +155,7 @@ return [
   '<script src="assets/swap-v19780.js?v=20.16.0" defer></script>',
   '<script src="assets/kitchen-v19920.js?v=19.92.0" defer></script>',
  ]],
- ['dough-all-a-v204100.css?v=34165da94fa1',[
+ ['dough-all-a-v204100.css?v=51461af90fce',[
   '<link rel="stylesheet" href="assets/dough-v106.css?v=10.6.0">',
   '<link rel="stylesheet" href="assets/dough-v144.css?v=14.4.0">',
   '<link rel="stylesheet" href="assets/dough-v169.css?v=16.9.2">',
@@ -171,7 +171,7 @@ return [
   '<link rel="stylesheet" href="assets/dough-v1870.css?v=18.10.0">',
   '<link rel="stylesheet" href="assets/ui-v1913.css?v=18.13.0">',
   '<link rel="stylesheet" href="assets/ui-v1914.css?v=18.14.0">',
-  '<link rel="stylesheet" href="assets/ui-v1916.css?v=18.16.0">',
+  '<link rel="stylesheet" href="assets/ui-v1916.css?v=21.1.0">',
   '<link rel="stylesheet" href="assets/dough-v1843.css?v=20.14.0">',
   '<link rel="stylesheet" href="assets/dough-v18465.css?v=18.46.5">',
   '<link rel="stylesheet" href="assets/dough-v1849.css?v=18.48.1">',
