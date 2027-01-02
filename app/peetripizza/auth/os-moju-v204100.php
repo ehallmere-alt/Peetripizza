@@ -186,9 +186,14 @@ function pp204100_results(array $c): string {
         $x=[$id,(int)($Q['p'][$id]??0),pp203900_opens($id,$from),array_sum($V[$id]??[]),(float)$a['m'],(float)$b['m']];if($x[1]+$x[2]+$x[3]>0)$T[]=$x;}
     usort($T,static fn($x,$y)=>$y[1]+$y[2]+$y[3]<=>$x[1]+$x[2]+$x[3]);
     $kind=['Plakatid'=>array_sum($Q['p']),'Lauamenüü'=>array_sum(array_column($T,2)),'Küsimus karbil'=>array_sum(array_column($T,3))];
-    if(!$R&&!$T)$GLOBALS['pp215500_noprint']=true; // v21.0.66: only zeros
+    // v21.0.94: with nothing in the last 30 days the page was empty, though older campaigns had their result
+    $O94=[];foreach(pp19950_visible($c['ids'],false) as $k=>$r)if($r['to']<$from&&pp19950_state($r,$today)==='labi'&&($x=pp19950_result($r,$c['pts'],$today)))$O94[]=[$r['t'],pp19950_range($r['from'],$r['to']),0,$x,$k,$r['to']];
+    usort($O94,static fn($x,$y)=>$y[5]<=>$x[5]);$old94='';
+    if($O94){$row=static fn(array $x):string=>'<li><a href="?v=kampaaniad&amp;k='.$x[4].'"><span class="n95"><b>'.$e($x[0]).'</b><small>'.$e($x[1]).'</small></span><strong>'.(pp1861_delta($x[3]['m'],$x[3]['pm'])?:'sama').'<small>'.pp1861_eur($x[3]['m'],true).', enne '.pp1861_eur($x[3]['pm'],true).'</small></strong></a></li>';
+        $old94='<h3>Varasemad kampaaniad</h3><p class="hint95">Käive kampaania ajal ja sama pikal ajal enne seda.</p><ul class="ls95 vk94">'.implode('',array_map($row,array_slice($O94,0,5))).'</ul>'.(count($O94)>5?'<details class="fo78"><summary>Vanemad <small>'.(count($O94)-5).'</small></summary><ul class="ls95 vk94">'.implode('',array_map($row,array_slice($O94,5,30))).'</ul></details>':'');}
+    if(!$R&&!$T&&!$O94)$GLOBALS['pp215500_noprint']=true; // v21.0.66: only zeros
     $o='<section class="panel wide k95 tu41"><header><h2>Milline reklaam töötas</h2><p>QR-koodid ja müük, viimased 30 päeva</p></header>';
-    if(!$R&&!$T&&!array_sum($kind))return $o.'<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud. QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p></section>'; // v21.0.81: no row of zeros
+    if(!$R&&!$T&&!array_sum($kind))return $o.'<p class="empty">Viimase 30 päeva jooksul kampaaniaid polnud. QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p>'.$old94.'</section>'; // v21.0.81: no row of zeros
     $z=!array_sum($kind);if(!$z){$o.='<dl class="res95">'; // v21.0.85: no row of zeros with campaigns either
     foreach($kind as $k=>$v)$o.='<div><dt>'.pp207000_ico(['Plakatid'=>'trykised','Lauamenüü'=>'menuu'][$k]??'kkk').$k.'</dt><dd>'.pp203000_n($v).'</dd><small>'.($k==='Küsimus karbil'?($v===1?'vastus':'vastust'):($v===1?'avamine':'avamist')).'</small></div>';
     $o.='</dl>';}
@@ -200,7 +205,7 @@ function pp204100_results(array $c): string {
         foreach($T as [$id,$p,$l,$v,$m,$b])$o.='<tr><th>'.($c['brandChip'])($id).'<a href="?v=koht&amp;id='.$id.'">'.$e(($c['nameOf'])($id)).'</a></th><td>'.($p?:'–').'</td><td>'.($l?:'–').'</td><td>'.($v?:'–').'</td><td>'.($b>0?(pp1861_delta($m,$b)?:'sama'):'–').'</td></tr>';
         $o.='</tbody></table></div>'.(!empty($Q['p'][0])?'<p class="hint95">Ühist plakatit avati '.$Q['p'][0].((int)$Q['p'][0]===1?' kord':' korda').', pitseeriat sealt ei näe. Et näha, vali plakatil pitseeria.</p>':'');}
     elseif($R&&!array_sum($kind))$o.='<p class="empty">QR-koode pole veel avatud. Prindi plakat või lauamenüü, siis tulevad arvud siia.</p>';
-    return $o.'<p class="hint95">Viimased 30 päeva. Loeme avamisi, mitte tellimusi. Käive on võrreldud sama pika ajaga enne, ka ilm ja pühad mõjutavad. Flaieri ja menüülehe kood viib otse kodulehele, seda me ei loe.</p></section>';
+    return $o.$old94.'<p class="hint95">Viimased 30 päeva. Loeme avamisi, mitte tellimusi. Käive on võrreldud sama pika ajaga enne, ka ilm ja pühad mõjutavad. Flaieri ja menüülehe kood viib otse kodulehele, seda me ei loe.</p></section>';
 }
 
 /* ---------------- pages ---------------- */

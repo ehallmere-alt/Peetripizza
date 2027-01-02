@@ -66,14 +66,14 @@ function ppfk_invoices(array $r,array $A): array {
 function ppfk_todo(array $r,array $x): array {
     $o=[];$exam=ppfr_exam_get()['ok']>0;
     foreach($r['pids'] as $p){if(!in_array($p,$x['ids'],true))continue;$n=($x['nameOf'])($p).': ';
-        foreach(ppyl_all() as $y)if($y['pid']===$p&&$y['done']>$r['at']){$o[]=[$n.'uus omanik on '.$y['n'],'#muuda59'];break;}
+        foreach(ppyl_all() as $y)if($y['pid']===$p&&$y['done']>$r['at']){$o[]=[$n.'uus omanik on '.$y['n'],'#muuda59','uus omanik'];break;}
         $c=ppfk_contract($p,$x['today']);
-        if(!$c)$o[]=[$n.'leping puudub','?v=fr&s=lepingud&id=uus'];
-        else{$d=pp19280_days($c[1]['end'],$x['today']);if($d!==null&&$d<=PP19280_SOON)$o[]=[$n.'leping '.($d<0?'on lõppenud':($d===0?'lõpeb täna':($d===1?'lõpeb homme':'lõpeb '.$d.' päeva pärast'))),'?v=fr&s=lepingud&id='.$c[0]];}
-        if(((int)($x['fees'][$p]['cents']??0)>0||isset($x['fees'][$p])&&$x['fees'][$p]['cents']===null&&preg_match('/\d/',$x['fees'][$p]['pay']))&&pp19965_live($x['A'],$p,$x['m'])===null)$o[]=[$n.pp19965_month_name($x['m']).' arve tegemata','?v=arved&m='.$x['m'].'&teha='.$p];
+        if(!$c)$o[]=[$n.'leping puudub','?v=fr&s=lepingud&id=uus','leping'];
+        else{$d=pp19280_days($c[1]['end'],$x['today']);if($d!==null&&$d<=PP19280_SOON)$o[]=[$n.'leping '.($d<0?'on lõppenud':($d===0?'lõpeb täna':($d===1?'lõpeb homme':'lõpeb '.$d.' päeva pärast'))),'?v=fr&s=lepingud&id='.$c[0],'leping'];}
+        if(((int)($x['fees'][$p]['cents']??0)>0||isset($x['fees'][$p])&&$x['fees'][$p]['cents']===null&&preg_match('/\d/',$x['fees'][$p]['pay']))&&pp19965_live($x['A'],$p,$x['m'])===null)$o[]=[$n.pp19965_month_name($x['m']).' arve tegemata','?v=arved&m='.$x['m'].'&teha='.$p,'arve'];
         [$ok,,$got,$all]=ppfk_people($p);
-        if($exam&&!$ok)$o[]=[$n.'keegi pole eksamit teinud','?v=eksam'];
-        if($got<$all)$o[]=[$n.($all-$got).' '.($all-$got===1?'õppetund':'õppetundi').' läbimata','?v=fr&s=koolitus'];
+        if($exam&&!$ok)$o[]=[$n.'keegi pole eksamit teinud','?v=eksam','eksam'];
+        if($got<$all)$o[]=[$n.($all-$got).' '.($all-$got===1?'õppetund':'õppetundi').' läbimata','?v=fr&s=koolitus','õppetunnid'];
     }
     return $o;
 }
@@ -153,8 +153,8 @@ function ppfk_page(array $c): string {
     }
     $F=ppfk_found($all,$X['ids']);$o.='<section class="panel wide k95 fk59"><header><h2>Partnerid</h2></header>';
     $names=static fn(array $P):string=>implode(', ',array_map($name,array_values(array_filter($P,static fn($p)=>in_array($p,$X['ids'],true)))));
-    if($all){$o.='<ul class="ls95 av95">';foreach($all as $k=>$x){$n=count(ppfk_todo($x,$X));
-        $o.='<li><a href="?v=votjad&amp;f='.$k.'"><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><strong class="'.($n?'wa59':'').'">'.($n?$n.' ootab':'Korras').'</strong></a></li>';}$o.='</ul>';}
+    if($all){$o.='<ul class="ls95 av95">';foreach($all as $k=>$x){$T94=ppfk_todo($x,$X);$n=count($T94); // v21.0.94: what is to be done, not a bare number
+        $o.='<li><a href="?v=votjad&amp;f='.$k.'"><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small>'.($T94?'<small class="wa59">Tegemata: '.$e(implode(', ',array_unique(array_column($T94,2)))).'</small>':'').'</span>'.($n?'':'<strong>Korras</strong>').'</a></li>';}$o.='</ul>';}
     else $o.='<p>Kelle pitseeriad need on, kuni millal kehtib leping, mis arved on tehtud ja kes on koolitatud. Kõik ühel lehel.</p>'.($F?'':pp20600_stub('votjad'));
     if($F){$o.='<h3>OS leidis ise</h3><ul class="fd59">';foreach($F as $k=>$x)$o.='<li><span class="n95"><b>'.$e($x['n']).'</b><small>'.$e($names($x['pids'])).'</small></span><form method="post">'.$hid('take').'<input type="hidden" name="k" value="'.$e((string)$k).'"><button type="submit" class="btn95" aria-label="Lisa: '.$e($x['n']).'">Lisa</button></form></li>';$o.='</ul>';}
     $known=$taken;foreach($F as $x)foreach($x['pids'] as $p)$known[$p]=1;$left=[];foreach($X['ids'] as $p)if(!isset($known[$p])&&ppyl_contracts($p))$left[]=$p;

@@ -134,9 +134,9 @@ function pp19580_sold_html(array $z,string $tab,string $base,string $pmini): str
     $h.='</nav>';}
     $l=$g[$tab];arsort($l);$l=array_slice($l,0,40,true);
     if(!$l)return $h.'<p class="empty">'.($z?'Selles perioodis pole siit midagi müüdud.':'Siin pole veel midagi näidata. See täitub, kui köök saab tellimusi.').'</p>'.($z?'':pp203000_next('?v=tooted&p=30','Vaata 30 päeva')).'</section>';
-    $mx=max($l);$h.='<ol class="top one580">';
-    foreach($l as $nm=>$q)$h.='<li><span class="nm">'.($tab==='pitsad'?pp207000_pic((string)$nm):'').pp203000_a((string)$nm).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.pp19580_e(pp202800_n((int)$q)).'</b></li>';
-    return $h.'</ol></section>';
+    $mx=max($l);$n98=count($l)>15?10:99;$i98=0;$h.='<ol class="top one580">'; // v21.0.99: ten on top, the rest under one tap
+    foreach($l as $nm=>$q){if($i98++===$n98)$h.='</ol><details class="m13 vm98"><summary>Veel '.(count($l)-$n98).($tab==='pitsad'?' pitsat':' toodet').'</summary><ol class="top one580" start="'.($n98+1).'">';$h.='<li><span class="nm">'.($tab==='pitsad'?pp207000_pic((string)$nm):'').pp203000_a((string)$nm).'</span>'.pp1861_hbar($q*100/$mx).'<b>'.pp19580_e(pp202800_n((int)$q)).'</b></li>';}
+    return $h.'</ol>'.($i98>$n98?'</details>':'').'</section>';
 }
 
 /** (5) Pitseeriad → pizzeria → Seaded: «Mida müüb» line with a link to the editor. */

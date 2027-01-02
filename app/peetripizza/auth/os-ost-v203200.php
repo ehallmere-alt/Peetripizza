@@ -25,8 +25,8 @@ function pp203200_ost_page(array $c): string {
     $o.='<div class="tools32 noprint">';
     if(count($ids)>1){$o.='<form method="get"><input type="hidden" name="v" value="ost"><input type="hidden" name="varu" value="'.$sp.'"><label>Pitseeria<select name="id"><option value="">Kõik pitseeriad</option>';
         foreach($ids as $id)$o.='<option value="'.(int)$id.'"'.((int)$id===$one?' selected':'').'>'.$e(($c['nameOf'])((int)$id)).'</option>';$o.='</select></label><button type="submit" class="sec32">Näita</button></form>';}
-    if($T['g']){$o.='<nav class="seg32" aria-label="Varu">';foreach([0=>'Ilma varuta',10=>'Varu 10%',20=>'Varu 20%'] as $k=>$n)$o.='<a href="?v=ost'.($one?'&amp;id='.$one:'').'&amp;varu='.$k.'"'.($k===$sp?' aria-current="page"':'').'>'.$n.'</a>';$o.='</nav>';}
-    $o.='</div>'; // v21.0.79: no list yet, no spare to choose
+    if($T['g']){$o.='<nav class="seg32" aria-label="Varu">';foreach([0=>'Ilma varuta',10=>'Varu 10%',20=>'Varu 20%'] as $k=>$n)$o.='<a href="?v=ost'.($one?'&amp;id='.$one:'').'&amp;varu='.$k.'"'.($k===$sp?' aria-current="page"':'').'>'.$n.'</a>';$o.='</nav><button type="button" class="sec32" data-pp1869-print>Prindi</button>';}
+    $o.='</div>'; // v21.0.97 (3): the button stands above the long list; v21.0.79: no list yet, no spare to choose
     if(!$T['g']){
         $rc=array_filter(pp19251_all(),static fn($r)=>(bool)pp19251_used_sizes($r));$gr=$T['all']&&(!$rc||$T['miss']); // v21.0.79: the button only when grams are what is missing
         $why=!$T['all']?'Viimase 7 päeva müüki pole veel.':(!$rc?'Nimekiri arvutatakse retseptide grammidest. Need on veel lisamata.':($T['miss']?'Müüdud pitsade retseptides pole veel gramme.':'Pitsa suurusi loeb OS alates 25.12.2026. Nimekiri tekib, kui on esimene täis päev.'));
@@ -39,7 +39,7 @@ function pp203200_ost_page(array $c): string {
     $o.='</tbody></table></div>';
     $o.='<p class="hint30">Viimase 7 täis päeva müük × retsept'.($sp?' + '.$sp.'% varu':'').', ümardatud üles. Lisandeid, jooke ja praaki see ei arvesta. OS ise midagi ei telli.</p>'
         .(($h54=pp212700_list($c['now']->modify('-7 days')->format('Y-m-d'),$c['now']->format('Y-m-d')))!==''?'<p class="hint30">Nende päevade sees oli püha ('.$h54.'), tavaline nädal võib olla teistsugune.</p>':'');
-    return $o.'<p class="noprint"><button type="button" class="btn30" data-pp1869-print>Prindi</button></p></section>';
+    return $o.'</section>';
 }
 
 /** (41) «Hinded» on the product page. Rows without names (before 20.32) are not counted. */

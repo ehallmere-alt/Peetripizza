@@ -16,6 +16,6 @@ r=php('echo pp201500_contracts([["pid"=>47,"end"=>"2099-01-01","demo"=>1]],["bos
 q=r.split('|');check('an example is not a valid contract','<b>0 / 2</b>' in q[0] and '<b>1 / 2</b>' in q[-1],r)
 s=open(WEB+'/omanik.php').read();check('the A4 counts no example contracts',re.search(r"\$fee320=\$boss\?array_filter\(pp19320_fees\(.*!\$f\['demo'\]",s))
 rd=lambda f:open(WEB+'/assets/'+f).read()
-check('«1 tellimus», «1 toode», «1 pilt», «1 tahvel»',"day.count===1?' tellimus · '" in rd('valmis-v1868.js') and "===1?' toode'" in rd('ops-v179.js') and "'1 pilt'" in rd('os-pildid-v204500.js') and "===1?' tahvel'" in rd('check-v1749.js'))
+check('«1 tellimus», «1 toode», «1 pilt», «1 tahvel»',"day.count===1?' tellimus · '" in rd('valmis-v1868.js') and "===1?' toode'" in rd('app-b-v1767.js') and "'1 pilt'" in rd('os-pildid-v204500.js') and "===1?' tahvel'" in rd('check-v1749.js'))
 check('Tooted does not say «everything can be ordered» next to a red line','Kõik tooted saadaval' not in rd('ui-v1913.js'))
 print('%d/%d'%(sum(res),len(res)));sys.exit(0 if all(res) else 1)

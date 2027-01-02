@@ -12,18 +12,36 @@ declare(strict_types=1);
  */
 function pp201300_e($v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 
+/** v21.0.97 (owner 02.01 «по красивее», «Можно даже плитками»): the reports are tiles in four groups, each with its own sign. A new report: one line here by its id. */
+const PP219700_GROUP=[
+ 'Raha'=>['kuud320'=>'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','tasu320'=>'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>','makseviis'=>'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>','tund48'=>'<path d="M4 6l6 6 4-4 6 7"/><path d="M20 10v5h-5"/>','tohusus'=>'<circle cx="12" cy="13" r="8"/><path d="M12 13l3-4M9 2h6"/>'],
+ 'Pitsad ja tooted'=>['pitsad41'=>'<path d="M12 3l9 16H3z"/><circle cx="10" cy="13" r="1.2"/><circle cx="14" cy="15" r="1.2"/><circle cx="12" cy="9.5" r="1"/>','suurus52'=>'<circle cx="9" cy="14" r="6"/><circle cx="18" cy="7" r="3"/>','joogid30'=>'<path d="M6 8h12l-1.5 13h-9z"/><path d="M5 8h14M12 8l1-5h3"/>','koos48'=>'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>'],
+ 'Kliendid'=>['hinded13'=>'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>','halvad'=>'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.4v.01"/>','hinne43'=>'<path d="M7 11v9H4v-9zM7 11l4-8c2 0 2.5 1.5 2 3l-1 3h6a2 2 0 0 1 2 2.4l-1.3 7A2 2 0 0 1 16.700 20H7"/>','maitse34'=>'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v6h-6"/>','kaebused'=>'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>','kuidas13'=>'<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>','boonused410'=>'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M12 9c-5 0-5-5-2-5 2 0 2 5 2 5s0-5 2-5c3 0 3 5-2 5"/>'],
+ 'Köök ja koduleht'=>['millal13'=>'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','kuller'=>'<path d="M2 6h12v10H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>','tagasilukatud'=>'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>','kinni52'=>'<path d="M12 3.500v8"/><path d="M7 6.800a7.500 7.500 0 1 0 10 0"/>'],
+];
+/** $T: key => [title html, tile]; the ones without numbers stand last, in their own group. */
+function pp219700_tiles(array $T,array $wait): string {
+    if(!$T)return '';
+    $g=[];foreach($T as $k=>$t){$to='Muu';if(in_array($k,$wait,true))$to='Andmeid veel pole';else foreach(PP219700_GROUP as $n=>$K)if(isset($K[$k]))$to=$n;$g[$to][$k]=$t;}
+    $o='';foreach([...array_keys(PP219700_GROUP),'Muu','Andmeid veel pole'] as $n)if(!empty($g[$n])){
+        $K=array_keys(PP219700_GROUP[$n]??[]);uksort($g[$n],static fn($a,$b)=>array_search($a,$K,true)<=>array_search($b,$K,true));
+        $o.='<h3 class="pg97">'.$n.'</h3><div class="pl97'.($n==='Andmeid veel pole'?' ei97':'').'">'.implode('',$g[$n]).'</div>';}
+    return $o;
+}
+
 /** (1) Every report section inside the fold becomes a closed row. $hint[id] = main number on the right (plain text). */
 function pp201300_rows(string $html,array $hint,string $csrf='',string $pk='7'): string {
-    $R=[];$tail='';$off=$csrf!==''?pp206400_mine('r'):[]; // v20.73 (263): what this login has put away
-    $o=(string)preg_replace_callback('~<section class="panel[^>]*>.*?</section>~s',static function(array $m) use ($hint,$off,&$R,&$tail): string {
+    $R=[];$show=[];$wait=[];$off=$csrf!==''?pp206400_mine('r'):[]; // v20.73 (263): what this login has put away
+    $o=(string)preg_replace_callback('~<section class="panel[^>]*>.*?</section>~s',static function(array $m) use ($hint,$off,&$R,&$show,&$wait): string {
         $s=$m[0];if(!preg_match('~<h2>(.*?)</h2>~s',$s,$h))return $s;
         $body=(string)preg_replace('~^.*?</header>~s','',$s);
         if(str_contains($body,'class="empty"')&&substr_count($body,'<p')===1&&!preg_match('~<(ul|ol|table|svg|details|div|article)\b~',$body))return $s; // nothing to read: the CSS of v19.57 hides it
         $id=preg_match('~^<section[^>]* id="([^"]+)"~',$s,$i)?$i[1]:'';
+        $k=pp206400_report_key($id,$h[1]);foreach(PP219700_GROUP as $K)if(isset($K[$k]))$h[1]='<svg class="i95" viewBox="0 0 24 24" aria-hidden="true">'.$K[$k].'</svg>'.trim((string)preg_replace('~<svg.*?</svg>~s','',$h[1]));
         $r='<details class="rp13"><summary><span class="h13">'.$h[1].'</span><b>'.pp201300_e($hint[$id]??'').'</b><span class="chev81" aria-hidden="true"></span></summary>'.$s.'</details>';
-        $k=pp206400_report_key($id,$h[1]);$R[$k]=[$h[1],$r];if(in_array($k,$off,true))return '';if(($hint[$id]??'')==='pole veel'){$tail.=$r;return '';}return $r; // v21.0.62: what has no numbers yet stands last
+        $R[$k]=[$h[1],$r];if(in_array($k,$off,true))return '';if(($hint[$id]??'')==='pole veel')$wait[]=$k;$show[$k]=$r;return ''; // v21.0.62: what has no numbers yet stands last
     },$html);
-    $o.=$tail;return $csrf!==''?$o.pp206400_reports($R,$csrf,$pk):$o;
+    $o.=pp219700_tiles($show,$wait);return $csrf!==''?$o.pp206400_reports($R,$csrf,$pk):$o;
 }
 
 /** (3) The task text for a rating: order, day, only the low marks. */

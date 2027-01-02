@@ -75,7 +75,7 @@ check('invoices: of this company only, cancelled not in the sum',Y+'-001' in A a
 check('says nothing about being paid',not re.search('tasumata|makstud|maksmata',m,re.I))
 check('last month without an invoice, only where there is a fee','arve tegemata' in m and '&amp;teha=47"' in m and '&amp;teha=65"' not in m)
 j=J(PD+'/os-arved-v19960.json');j['a'][Y+'-005']=inv(47,PM,'123456',50000);W('os-arved-v19960.json',j);check('and gone when it is made','arve tegemata' not in get(P))
-check('list: how much waits',re.search(r'wa59">\d ootab<',get('votjad')) and 'Kolde Selver, Kose' in get('votjad'))
+check('list: what waits, in words (21.0.94)',re.search(r'wa59">Tegemata: [a-zõ]',get('votjad')) and 'Kolde Selver, Kose' in get('votjad'))
 check('a pizzeria has one franchisee',post(o,'fk59',what='new',n='Teine',**{'pids[]':['65','900011']}).endswith('ok59=dup') and len(J()['v'])==1)
 r=post(o,'fk59',what='new',n='Üksik',reg='',e='vale',**{'pids[]':['900011']});I2=re.search(r'f=([a-f0-9]{8})&ok59=mail$',r).group(1);h=get('votjad&f='+I2)
 check('without a register code the pizzeria decides, wrong e-mail stays empty',not bad(h) and J()['v'][I2]['e']=='' and 'Arveid pole veel tehtud' in h and 'value="47"' not in h.split('id="muuda59"')[1])
