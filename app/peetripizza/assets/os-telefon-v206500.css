@@ -286,7 +286,7 @@ html body.os93 .iv96 summary b{color:#13241b}
 /* v21.1.10: complaints stand two in a row on a computer, like the other long lists */
 @media(min-width:1020px){html body.os93:not(.tx2) ul.kb47l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}html body.os93:not(.tx2) ul.kb47l>li{margin:0;min-width:0}html body.os93:not(.tx2) ul.kb47l>li:only-child{grid-column:1/-1}html body.os93:not(.tx2) ul.kb47l>li>a{height:100%;box-sizing:border-box}}
 /* v21.1.10: long lists of Frantsiis and Tarnijad stand in two columns on a computer, a heading keeps the whole row; a task keeps «Kustuta» at its end */
-@media(min-width:1020px){
+@media(min-width:721px){
  html body.os93:not(.tx2) .fr280-list:has(>li:nth-child(4)),html body.os93:not(.tx2) ul.av95:has(>li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}html body.os93:not(.tx2) :is(.fr280-list,ul.av95)>.yr94{grid-column:1/-1}
  html body.os93:not(.tx2) .fr280-list:has(>li:nth-child(4))>li{border-top:0;border-bottom:1px solid #eef2ee}html body.os93:not(.tx2) ul.av95:has(>li:nth-child(4)){column-gap:28px}
 }
@@ -294,4 +294,6 @@ html body.os93 .tasks81 .tt81{display:grid;grid-template-columns:minmax(0,1fr) a
 /* v21.1.10: «Kes toob» in two columns on a wide computer, half the scrolling */
 @media(min-width:1180px){html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)) li{grid-template-columns:minmax(0,1fr) 306px;min-width:0}html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)) .c72{grid-template-columns:62px 58px minmax(0,1fr) 68px;gap:6px}html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)) .c72 span{padding-inline:6px;font-size:14px}}
 /* v21.1.10: the written invoices of a month in two columns on a computer */
-@media(min-width:1020px){html body.os93:not(.tx2) .k95 ul.al96:has(>li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+@media(min-width:721px){html body.os93:not(.tx2) .k95 ul.al96:has(>li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+/* v21.1.11: the list of Seaded in two columns on a tablet, a group title stays with its rows */
+@media(min-width:721px) and (max-width:899px){html body.os93.org67:not(.tx1):not(.tx2) .st19-nav{display:block;columns:2;column-gap:28px}html body.os93.org67:not(.tx1):not(.tx2) .st19-nav>a{break-inside:avoid}html body.os93.org67:not(.tx1):not(.tx2) .st19-nav>.gr68{break-after:avoid}html body.os93.org67:not(.tx1):not(.tx2) .st19-nav>.gr68:nth-of-type(3){break-before:column;margin-top:6px}}
