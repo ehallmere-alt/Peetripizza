@@ -794,10 +794,13 @@ await test('v17.16 self-update: new server version reloads only when no orders, 
  await p.evaluate(()=>window.PP1716.checkVersion());await p.waitForTimeout(800);
  assert(await p.evaluate(()=>window.__same===1),'reloaded while an order was in work');
  assert(await visible(p,'#pp1716-update'),'update bar not shown');
- list=[];await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));await p.waitForTimeout(1500);
+ // 21.1.4: the page also reloads by itself every 15 s once it is free, so wait for the reload from the moment the order goes
  ver=await p.evaluate(()=>document.querySelector('meta[name="peetri-release"]').content);
- await p.evaluate(()=>window.PP1716._test.setServer('99.0.0'));
- await Promise.all([p.waitForNavigation({timeout:8000}),p.evaluate(()=>window.PP1716.tryUpdate())]);
+ const nav=p.waitForNavigation({timeout:20000});nav.catch(()=>{});list=[];
+ await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));
+ await p.waitForFunction(()=>window.__same===undefined||!window.PP1716.busyReason(),null,{timeout:12000});
+ await p.evaluate(()=>{if(window.__same===1){window.PP1716._test.setServer('99.0.0');window.PP1716.tryUpdate()}}).catch(()=>{});
+ await nav;
  await p.waitForTimeout(4500);
  assert(await p.evaluate(()=>window.__same===undefined),'page not reloaded');
  assert(await p.evaluate(()=>document.body.classList.contains('live-active')),'LIVE not switched back on after reload');
