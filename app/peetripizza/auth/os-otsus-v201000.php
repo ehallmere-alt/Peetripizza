@@ -13,8 +13,6 @@ declare(strict_types=1);
 require_once __DIR__.'/os-pyhad-v212700.php'; // v21.0.27
 function pp201000_e($s): string {return htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function pp201000_n(int|float $n): string {return number_format((float)$n,0,',',' ');}
-/** «+120 €» / «−120 €», whole euros. */
-function pp201000_d(float $cents): string {$v=(int)round($cents/100);return ($v>0?'+':($v<0?'−':'')).number_format(abs($v),0,',',' ').' €';}
 function pp201000_day(DateTimeImmutable $d): string {return PP1861_WD[(int)$d->format('N')].' '.$d->format('j.n');}
 
 /* ---------- 1 Suur ekraan ---------- */

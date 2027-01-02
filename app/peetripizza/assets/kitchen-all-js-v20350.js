@@ -3926,7 +3926,6 @@ try{
   const now=new Intl.DateTimeFormat('et-EE',{...tz,hour:'2-digit',minute:'2-digit'}).format(new Date());
   const row=(a,b,cls)=>`<div class="r${cls?' '+cls:''}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
   const head=t=>`<h3>${esc(t)}</h3>`;
-  const n=(v,one,many)=>v+' '+(v===1?one:many);
   const items=Array.isArray(s.items)?s.items:[];
   const sold=items.length?items.map(([nm,q])=>`<div class="i"><b>${esc(q)}×</b><span>${esc(nm)}</span></div>`).join(''):'<div class="c">Müüke pole.</div>';
   const css=`@page{margin:1mm 2mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font:700 12px/1.3 Arial,Roboto,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}`+
@@ -4749,7 +4748,6 @@ try{
   if(dot&&dot.parentNode===chip.parentNode&&dot.previousElementSibling!==chip)dot.before(chip);
  }
  window.addEventListener('resize',()=>{const c=$('pp1884-chip');if(c)place(c);});
- function closePop(){const p=$('pp1722-wait-pop');if(p)p.hidden=true;}
  function fillPop(pop){
   let box=$('pp1884-pop');
   if(!box){box=document.createElement('div');box.id='pp1884-pop';pop.appendChild(box);}

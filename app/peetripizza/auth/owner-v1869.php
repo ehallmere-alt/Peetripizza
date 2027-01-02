@@ -36,30 +36,7 @@ function pp1869_lastweek_sofar(array $B,DateTimeImmutable|int $at,bool $few=fals
 /** v21.0.30: how much of the hour of $now is gone, 0…1. */
 function pp213000_part(DateTimeImmutable $now): float {return (int)$now->format('i')/60;}
 
-/** Time of the newest order the kitchen tablets saw (ms), from analytics-<id>.json. */
-function pp1869_last_order(int $id): ?int {
-    $f=dirname(__DIR__).'/private_data/analytics-'.$id.'.json';
-    if(!is_file($f)||@filesize($f)>3000000)return null;
-    $j=json_decode((string)@file_get_contents($f),true);
-    if(!is_array($j)||!is_array($j['orders']??null))return null;
-    $max=0;foreach($j['orders'] as $r)if(is_array($r))$max=max($max,(int)($r['c']??0),(int)($r['a']??0));
-    return $max>0?$max:null;
-}
 
-/**
- * One health row per pizzeria. Each check is ok / bad / none (grey: not used there).
- * tablet: a tablet answered in the last 3 min; printer: the kitchen PC answered in the last minute (none when that
- * point never had one); version: every tablet on the server version; order: when the last order came.
- */
-function pp1869_health(array $p,string $release,int $now): array {
-    $tab=$p['devices']===0?'none':($p['devices_online']>0?'ok':'bad');
-    $pr=$p['station_ago']===null&&!$p['print_waiting']?'none':($p['station_ago']!==null&&$p['station_ago']<=60&&$p['print_waiting']<3?'ok':'bad');
-    $old=[];if($release!=='')foreach($p['versions'] as $v)if(version_compare((string)$v,$release,'<'))$old[]=$v;
-    $ver=!$p['versions']?'none':($old?'bad':'ok');
-    $vtext=!$p['versions']?'—':($old?implode(', ',$old):($release!==''?$release:implode(', ',$p['versions'])));
-    $all=[$tab,$pr,$ver];
-    return ['tablet'=>$tab,'printer'=>$pr,'version'=>$ver,'vtext'=>$vtext,'ok'=>!in_array('bad',$all,true)&&$tab!=='none'];
-}
 
 /**
  * Pizzerias side by side. $rows = [id => ['x'=>sum, 'y'=>sum before or null, 'st'=>stars or null]].
