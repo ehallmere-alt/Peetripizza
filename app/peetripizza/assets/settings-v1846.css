@@ -16,7 +16,7 @@ html body #settingsPage .pp1846-role-row{flex-wrap:wrap;gap:12px}
 html body #shift-setup .shift-check{display:none!important}
 
 /* 4. Süsteem: Toimingute kontroll (18.45) was hidden by an old 17.19 rule; "See seade" card */
-html body #settingsPage#settingsPage #pp1845-operations:not(.pp1721-off){display:grid!important}
+
 html body #settingsPage .pp1846-card{margin:18px 0;padding:16px;border:1px solid #d9e1db;border-radius:14px;background:#fff;display:grid;gap:4px}
 html body #settingsPage .pp1846-card h3{font-size:19px;margin:0 0 4px}
 html body #settingsPage .pp1846-card.pp1721-off{display:none!important}
@@ -42,7 +42,7 @@ html body #drawer #pp1846-place{flex:1;min-width:0;display:flex;flex-direction:c
 html body #drawer #pp1846-place small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b7c72}
 html body #drawer #pp1846-place strong{font-size:18px;font-weight:800;color:#14301f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #drawer .drawer-bottom{display:none!important}
-html body #drawer .logout-form{padding:0 20px 20px!important;margin-top:auto}
+html body #drawer .logout-form{padding:0 20px 20px!important;}
 html body #drawer .logout-form button.pp1846-logout{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%!important;min-height:52px!important;padding:0 16px!important;border:1.5px solid #e4b4ad!important;border-radius:14px!important;background:#fff5f3!important;color:#a5281b!important;font:inherit!important;font-size:16px!important;font-weight:800!important;text-decoration:none!important;cursor:pointer}
 html body #drawer .logout-form button.pp1846-logout .pp1846-ic{width:20px;height:20px}
 

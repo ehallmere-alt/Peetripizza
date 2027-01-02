@@ -21,13 +21,8 @@
 }
 
 #pp1800-dashboard .sp-hero {
-  background:linear-gradient(125deg,#164b32,#0d7143);
-  border-radius:21px;
-  padding:23px;
-  color:#fff;
   display:flex;
   align-items:center;
-  justify-content:space-between;
   flex-wrap:wrap;
   gap:14px;
   margin-bottom:14px;
@@ -59,18 +54,15 @@
   gap:5px;
   padding:5px;
   border-radius:13px;
-  background:rgba(255,255,255,.13);
   flex-wrap:wrap;
 }
 
 #pp1800-dashboard .sp-periods button {
   padding:10px 13px;
   border:0;
-  color:#fff;
   background:transparent;
   border-radius:9px;
   font-weight:800;
-  min-height:40px;
   cursor:pointer;
 }
 
@@ -238,7 +230,7 @@
 }
 
 @media(max-width:520px) {
-  #pp1800-dashboard .sp-hero {padding:16px}
+  
   #pp1800-dashboard .sp-periods {width:100%}
   #pp1800-dashboard .sp-periods button {
     flex:1;
@@ -251,7 +243,6 @@
   #pp1800-dashboard .sp-bars {gap:2px}
   #pp1800-dashboard .sp-bar b {font-size:9px}
 }
-
 
 /* STATISTIKA PRO: HIDE LEGACY UI v18.00.2 */
 
@@ -283,13 +274,7 @@
 /* == kitchen-design-two-v1799.css == */
 body.pp-design-two.pp-orders-view:has(#ordersPage.active)
 .topbar :is(.pp114-location,#clock,.pp1722-clock,.pp1722-date){color:#fff!important}body.pp-design-two.pp-orders-view:has(#ordersPage.active)
-.topbar #menuBtn{color:#fff!important}html body.pp-design-two #ordersPage#ordersPage
-.ordercol:first-child{border-top-color:#eb841f!important}html body.pp-design-two #ordersPage#ordersPage
-.ordercol:nth-child(2){border-top-color:#159b56!important}html body.pp-design-two #ordersPage#ordersPage
-.ordercol .section-head .count{background:#145e39!important;color:#fff!important;border-radius:9px!important}html body.pp-design-two #ordersPage#ordersPage
-.ordercol:first-child .section-head .count{background:#dd7b16!important}html body.pp-design-two #ordersPage#ordersPage
-.ordercard.pp117-ticket{background:#fff!important;border:1px solid #d9e8dd!important;border-radius:15px!important;box-shadow:0 5px 16px #173c2819!important}#pp1799-themes{margin:16px 0}#pp1799-themes h3{margin:0 0 7px}#pp1799-themes p{font-size:13px}#pp1799-themes label{display:inline-flex;align-items:center;gap:9px;margin:5px;padding:12px 15px;background:#fff;font-weight:800;cursor:pointer}#pp1799-themes input{width:19px;height:19px}@media(max-width:760px){html body.pp-design-two #ordersPage#ordersPage
-  .ordercol{border-radius:12px!important}}body.pp-design-two{--pp-premium-green:#078744;--pp-premium-deep:#063b2b;--pp-premium-ink:#17231e;--pp-premium-subtle:#67736d;--pp-premium-line:#e2e9e5}body.pp-design-two.pp-orders-view:has(#ordersPage.active){background:#f5f7f6 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .shell>header.topbar{background:#fff !important;border-bottom:1px solid #e4ebe6 !important;box-shadow:0 3px 14px #183d2610 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar :is(.pp114-location,#clock,.pp1722-clock,.pp1722-date),body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar #menuBtn{color:#193e2a !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .hamb i{background:#193e2a !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .pp116-logo{background:transparent !important;padding:0 !important;border-radius:0 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .pp114-wait{background:#fff !important;color:#243a2e !important;border:1px solid #e0e8e3 !important;border-radius:12px !important;box-shadow:0 3px 9px #173e2712 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .pp126-head-btn{border-color:#e0e7e1 !important;border-radius:10px !important}html body.pp-design-two #ordersPage#ordersPage .ordercol{background:#fff !important;border:1px solid #e1e7e3 !important;border-top:1px solid #e1e7e3 !important;border-radius:17px !important;box-shadow:0 8px 24px #2943310d !important}html body.pp-design-two #ordersPage#ordersPage .ordercol:first-child,html body.pp-design-two #ordersPage#ordersPage .ordercol:nth-child(2){border-top-color:#e1e7e3 !important}html body.pp-design-two #ordersPage#ordersPage .ordercol .section-head{background:#fff !important;border:0 !important;border-bottom:1px solid #edf0ed !important;border-radius:0 !important;padding:12px 14px 17px !important}html body.pp-design-two #ordersPage#ordersPage .ordercol .section-head h2{color:#15251d !important;font-weight:800 !important;letter-spacing:-.035em !important}html body.pp-design-two #ordersPage#ordersPage .ordercol .section-head .count,html body.pp-design-two #ordersPage#ordersPage .ordercol:first-child .section-head .count{background:#078744 !important;color:#fff !important;border-radius:8px !important}html body.pp-design-two #ordersPage#ordersPage .ordercard.pp117-ticket,html body.pp-design-two #ordersPage#ordersPage .cards>.ordercard{background:#fff !important;border:1px solid #e3e9e4 !important;border-radius:13px !important;box-shadow:0 3px 12px #16342211 !important;color:#17231e !important}html body.pp-design-two #ordersPage#ordersPage .ordercard.pp117-ticket:hover,html body.pp-design-two #ordersPage#ordersPage .cards>.ordercard:hover{border-color:#7cba95 !important;box-shadow:0 5px 17px #0e6d3a1c !important}html body.pp-design-two #ordersPage#ordersPage .ordercard :is(strong,b),html body.pp-design-two #ordersPage#ordersPage .cards>.ordercard :is(strong,b){font-weight:800}html body.pp-design-two #ordersPage#ordersPage button.primary,html body.pp-design-two #ordersPage#ordersPage button[class*="ready"]{background:linear-gradient(180deg,#0da45b,#00833f) !important;border-color:#087b40 !important;border-radius:10px !important}body.pp-design-two #settingsPage .panel,body.pp-design-two #statisticsPage .panel{background:#fff !important;border:1px solid #e2e9e4 !important;border-radius:18px !important;box-shadow:0 6px 20px #13371d0d !important}body.pp-design-two #settingsPage .settingsrow{border-color:#e2eae4 !important}body.pp-design-two #settingsPage h2,body.pp-design-two #statisticsPage h2{color:#113d2b !important}#pp1799-themes{background:#f6faf7;border:1px solid #e1eae4;border-radius:16px;padding:20px}#pp1799-themes h3{color:#17432d}#pp1799-themes p{color:#5b7061}#pp1799-themes label{border:1px solid #d8e5db;border-radius:12px;transition:border-color .15s ease,background .15s ease}#pp1799-themes label:has(input:checked){border-color:#079449;background:#e6f7ea}#pp1799-themes input{accent-color:#079449}@media (max-width:760px){body.pp-design-two #settingsPage .panel,body.pp-design-two #statisticsPage .panel{border-radius:12px !important}html body.pp-design-two #ordersPage#ordersPage .ordercol{border-radius:12px !important}}
+.topbar #menuBtn{color:#fff!important}#pp1799-themes{margin:16px 0}#pp1799-themes h3{margin:0 0 7px}#pp1799-themes p{font-size:13px}#pp1799-themes label{display:inline-flex;align-items:center;gap:9px;margin:5px;padding:12px 15px;background:#fff;font-weight:800;cursor:pointer}#pp1799-themes input{width:19px;height:19px}body.pp-design-two{--pp-premium-green:#078744;--pp-premium-deep:#063b2b;--pp-premium-ink:#17231e;--pp-premium-subtle:#67736d;--pp-premium-line:#e2e9e5}body.pp-design-two.pp-orders-view:has(#ordersPage.active){background:#f5f7f6 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .shell>header.topbar{background:#fff !important;border-bottom:1px solid #e4ebe6 !important;box-shadow:0 3px 14px #183d2610 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar :is(.pp114-location,#clock,.pp1722-clock,.pp1722-date),body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar #menuBtn{color:#193e2a !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .hamb i{background:#193e2a !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .pp116-logo{background:transparent !important;padding:0 !important;border-radius:0 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .pp114-wait{background:#fff !important;color:#243a2e !important;border:1px solid #e0e8e3 !important;border-radius:12px !important;box-shadow:0 3px 9px #173e2712 !important}body.pp-design-two.pp-orders-view:has(#ordersPage.active) .topbar .pp126-head-btn{border-color:#e0e7e1 !important;border-radius:10px !important}html body.pp-design-two #ordersPage#ordersPage .ordercol{background:#fff !important;border:1px solid #e1e7e3 !important;border-top:1px solid #e1e7e3 !important;border-radius:17px !important;box-shadow:0 8px 24px #2943310d !important}html body.pp-design-two #ordersPage#ordersPage .ordercol:first-child,html body.pp-design-two #ordersPage#ordersPage .ordercol:nth-child(2){border-top-color:#e1e7e3 !important}html body.pp-design-two #ordersPage#ordersPage .ordercol .section-head{background:#fff !important;border:0 !important;border-bottom:1px solid #edf0ed !important;border-radius:0 !important;padding:12px 14px 17px !important}html body.pp-design-two #ordersPage#ordersPage .ordercol .section-head h2{color:#15251d !important;font-weight:800 !important;letter-spacing:-.035em !important}html body.pp-design-two #ordersPage#ordersPage .ordercol .section-head .count,html body.pp-design-two #ordersPage#ordersPage .ordercol:first-child .section-head .count{background:#078744 !important;color:#fff !important;border-radius:8px !important}html body.pp-design-two #ordersPage#ordersPage .ordercard.pp117-ticket,html body.pp-design-two #ordersPage#ordersPage .cards>.ordercard{background:#fff !important;border:1px solid #e3e9e4 !important;border-radius:13px !important;box-shadow:0 3px 12px #16342211 !important;color:#17231e !important}html body.pp-design-two #ordersPage#ordersPage .ordercard.pp117-ticket:hover,html body.pp-design-two #ordersPage#ordersPage .cards>.ordercard:hover{border-color:#7cba95 !important;box-shadow:0 5px 17px #0e6d3a1c !important}html body.pp-design-two #ordersPage#ordersPage .ordercard :is(strong,b),html body.pp-design-two #ordersPage#ordersPage .cards>.ordercard :is(strong,b){font-weight:800}html body.pp-design-two #ordersPage#ordersPage button.primary,html body.pp-design-two #ordersPage#ordersPage button[class*="ready"]{background:linear-gradient(180deg,#0da45b,#00833f) !important;border-color:#087b40 !important;border-radius:10px !important}body.pp-design-two #settingsPage .panel,body.pp-design-two #statisticsPage .panel{background:#fff !important;border:1px solid #e2e9e4 !important;border-radius:18px !important;box-shadow:0 6px 20px #13371d0d !important}body.pp-design-two #settingsPage .settingsrow{border-color:#e2eae4 !important}body.pp-design-two #settingsPage h2,body.pp-design-two #statisticsPage h2{color:#113d2b !important}#pp1799-themes{background:#f6faf7;border:1px solid #e1eae4;border-radius:16px;padding:20px}#pp1799-themes h3{color:#17432d}#pp1799-themes p{color:#5b7061}#pp1799-themes label{border:1px solid #d8e5db;border-radius:12px;transition:border-color .15s ease,background .15s ease}#pp1799-themes label:has(input:checked){border-color:#079449;background:#e6f7ea}#pp1799-themes input{accent-color:#079449}@media (max-width:760px){body.pp-design-two #settingsPage .panel,body.pp-design-two #statisticsPage .panel{border-radius:12px !important}html body.pp-design-two #ordersPage#ordersPage .ordercol{border-radius:12px !important}}
 /* == ui-v1830.css == */
 /* Peetri Pizza v18.3 — design pack picked by the owner ("Го" to 1–5; 6 = keep both designs).
  * Layout/colour only, loaded last in <head>. Card bottom (sum / payment / main button) is NOT touched.
@@ -351,7 +336,7 @@ html body:not(.pp-design-two) #ordersPage#ordersPage .ordercol h2{font-size:18px
 html body:not(.pp-design-two) #ordersPage#ordersPage #newOrders,html body:not(.pp-design-two) #ordersPage#ordersPage #activeOrders,html body:not(.pp-design-two) #ordersPage#ordersPage .cards{gap:26px!important}
 html body:not(.pp-design-two) #ordersPage#ordersPage .ordercard{background:#fff!important;border:1px solid #dbe3dd!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(19,40,28,.05),0 14px 32px -16px rgba(19,40,28,.22)!important}
 /* new orders keep their green ring, finer and with the same depth */
-html body:not(.pp-design-two) #ordersPage#ordersPage #newOrders .ordercard{border-color:transparent!important;box-shadow:0 0 0 2px #2e9d62,0 1px 2px rgba(19,40,28,.05),0 14px 32px -16px rgba(19,40,28,.26)!important}
+
 /* calmer lines inside the card, numbers that do not jump */
 html body:not(.pp-design-two) #ordersPage#ordersPage .ordercard .product-line{border-color:#edf1ee!important}
 html body:not(.pp-design-two) #ordersPage .ordercard{font-variant-numeric:tabular-nums}
@@ -363,7 +348,7 @@ html body:not(.pp-design-two) #ordersPage .ordercard{font-variant-numeric:tabula
 /* 8 — owner 22.11 01:47: "лого и обозначение пиццерии". Brand lockup in the header:
  * bigger logo, hairline divider, pizzeria name as a quiet label with a green location dot.
  * The text stays "KOLDE" (scripts read it as the pizzeria name). Both designs. */
-html body .shell>header.topbar .brandgroup.brandgroup{display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important}
+html body .shell>header.topbar .brandgroup.brandgroup{min-width:0!important}
 @media (min-width:761px){
  html body .shell>header.topbar .brandgroup.brandgroup.brandgroup.brandgroup.brandgroup{display:grid!important;grid-template-columns:auto auto auto!important;grid-template-rows:auto!important;column-gap:14px!important;align-items:center!important}
  html body .shell>header.topbar .brandgroup.brandgroup.brandgroup.brandgroup.brandgroup>*{grid-row:1!important;align-self:center!important;justify-self:start!important}
@@ -372,13 +357,13 @@ html body .shell>header.topbar .brandgroup.brandgroup{display:flex!important;ali
  html body .shell>header.topbar .brandgroup.brandgroup.brandgroup.brandgroup.brandgroup>.pp114-location{grid-column:3!important}
 }
 html body .shell>header.topbar .brandgroup img.pp116-logo.pp116-logo{width:auto!important;height:36px!important;max-height:36px!important;max-width:170px!important;object-fit:contain!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;margin:0!important;position:static!important;transform:none!important}
-html body .shell>header.topbar .brandgroup.brandgroup .pp114-location{display:inline-flex!important;align-items:center!important;gap:7px!important;height:36px!important;margin:0!important;padding:0 0 0 14px!important;border:0!important;border-left:1px solid #dfe6e1!important;border-radius:0!important;background:none!important;color:#1d3a2a!important;font-size:13px!important;font-weight:800!important;letter-spacing:.12em!important;line-height:1!important;white-space:nowrap!important;max-width:none!important;overflow:visible!important}
-html body .shell>header.topbar .brandgroup.brandgroup .pp114-location::before{content:"";width:8px;height:8px;border-radius:50%;background:#2e9d62;box-shadow:0 0 0 3px rgba(46,157,98,.16);flex:none}
+html body .shell>header.topbar .brandgroup.brandgroup .pp114-location{display:inline-flex!important;align-items:center!important;gap:7px!important;height:36px!important;margin:0!important;padding:0 0 0 14px!important;border:0!important;border-left:1px solid #dfe6e1!important;border-radius:0!important;background:none!important;color:#1d3a2a!important;font-weight:800!important;letter-spacing:.12em!important;line-height:1!important;white-space:nowrap!important;max-width:none!important;overflow:visible!important}
+html body .shell>header.topbar .brandgroup.brandgroup .pp114-location::before{width:8px;height:8px;border-radius:50%;background:#2e9d62;box-shadow:0 0 0 3px rgba(46,157,98,.16);flex:none}
 @media (max-width:760px){
- html body .shell>header.topbar .brandgroup.brandgroup{display:grid!important;grid-template-columns:auto auto!important;grid-template-rows:auto auto!important;column-gap:8px!important;row-gap:2px!important;align-items:center!important}
+ 
  html body .shell>header.topbar .brandgroup.brandgroup>#menuBtn{grid-column:1!important;grid-row:1/3!important}
  html body .shell>header.topbar .brandgroup img.pp116-logo.pp116-logo{grid-column:2!important;grid-row:1!important;align-self:end!important;height:22px!important;max-height:22px!important;max-width:94px!important}
- html body .shell>header.topbar .brandgroup.brandgroup .pp114-location{grid-column:2!important;grid-row:2!important;align-self:start!important;justify-self:start!important;height:auto!important;padding:0!important;border-left:0!important;gap:5px!important;font-size:10px!important;letter-spacing:.14em!important;color:#3b5a48!important}
+ html body .shell>header.topbar .brandgroup.brandgroup .pp114-location{grid-column:2!important;grid-row:2!important;align-self:start!important;justify-self:start!important;height:auto!important;padding:0!important;border-left:0!important;gap:5px!important;letter-spacing:.14em!important;color:#3b5a48!important}
  html body .shell>header.topbar .brandgroup.brandgroup .pp114-location::before{width:6px;height:6px;box-shadow:0 0 0 2px rgba(46,157,98,.16)}
 }
 
@@ -406,7 +391,7 @@ html body #ordersPage#ordersPage#ordersPage .ordercard .pp177-boxes em[data-box^
  * Order number small and grey at the right end of the line. Item count: one dark chip.
  * Pizzas only -> "N pitsat" (same as the total); pizzas + extras -> "N toodet" dark and "N pitsat" light beside it. */
 html body #ordersPage#ordersPage#ordersPage .ordercard .pp117-identity-line{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important}
-html body #ordersPage#ordersPage#ordersPage .ordercard .pp117-identity-line .order-number{order:9!important;margin-left:auto!important;font-size:13px!important;font-weight:600!important;color:#8a958f!important;letter-spacing:0!important;background:none!important;border:0!important;padding:0!important}
+html body #ordersPage#ordersPage#ordersPage .ordercard .pp117-identity-line .order-number{order:9!important;margin-left:auto!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;background:none!important;border:0!important;padding:0!important}
 html body #ordersPage#ordersPage#ordersPage .ordercard .pp117-identity-line .pp1741-count{order:1!important}
 html body #ordersPage#ordersPage#ordersPage .ordercard:has(.pp1728-lisaks) .pp117-identity-line .pp177-count{order:0!important;display:inline-flex!important;align-items:center!important;min-height:28px!important;padding:0 11px!important;border-radius:8px!important;background:#16231b!important;color:#fff!important;font-size:13px!important;font-weight:900!important;letter-spacing:.05em!important;text-transform:uppercase!important;border:0!important}
 
@@ -432,8 +417,8 @@ html body #ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders):is(#
  * Size summary chip from ui-v1830.js replaces "N pitsat" (it says the same, split by size). */
 html body #ordersPage#ordersPage#ordersPage .pp1830-has-sizes .pp1741-count,
 html body #ordersPage#ordersPage#ordersPage .pp1830-has-sizes .pp1766-pz{display:none!important}
-html body #ordersPage#ordersPage#ordersPage .pp1830-sizes{order:2;display:inline-flex!important;align-items:center;gap:8px;min-height:30px;padding:0 12px;border-radius:8px;background:#16231b;color:#fff;font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap;width:max-content;max-width:100%}
-html body #ordersPage#ordersPage#ordersPage .pp1830-sizes b{font-size:18px;font-weight:900;margin-right:1px}
+html body #ordersPage#ordersPage#ordersPage .pp1830-sizes{order:2;display:inline-flex!important;align-items:center;min-height:30px;border-radius:8px;background:#16231b;color:#fff;font-weight:700;letter-spacing:.01em;white-space:nowrap;width:max-content;max-width:100%}
+html body #ordersPage#ordersPage#ordersPage .pp1830-sizes b{font-weight:900;margin-right:1px}
 html body #ordersPage#ordersPage#ordersPage .pp1830-sizes i{font-style:normal;opacity:.5}
 html body #ordersPage#ordersPage#ordersPage .pp112-done-card .pp1830-sizes{display:flex!important;margin-top:8px}
 html body #ordersPage#ordersPage#ordersPage .ordercard .pp117-identity-line .pp177-count{order:3!important}
@@ -455,7 +440,7 @@ html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar #pp1722-
 html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar .pp1754-wstep{font-weight:800!important}
 html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar :is(#pp171-stats,#pp173-fullscreen) svg{color:#fff!important;stroke:currentColor}
 html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar :is(#pp171-stats,#pp173-fullscreen) svg path{stroke:#fff}
-html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar #pp172-mode{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.18)!important;padding:3px!important;box-shadow:none!important}
+html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar #pp172-mode{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
 html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar #pp172-mode button{background:transparent!important;color:rgba(255,255,255,.72)!important;box-shadow:none!important}
 html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar #pp172-mode button i{background:rgba(255,255,255,.6)!important}
 html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar #pp172-mode button:is([aria-pressed="true"],.active,.on,[aria-checked="true"]){background:#fff!important;color:#0e3322!important}
@@ -468,16 +453,16 @@ html body:not(.pp-design-two) .shell>header.topbar.topbar.topbar.topbar #pp1722-
 /* 14 — owner 22.11 02:11 "Давай" to the six simplifications. */
 /* 1 column heads in words ("Ahju 2 väike · 1 suur"), the code list is hidden (stays in the page for other scripts) */
 html body #ordersPage#ordersPage#ordersPage .section-head.pp1830-head-has>.pp1746-oven{display:none!important}
-html body #ordersPage#ordersPage#ordersPage .pp1830-headsizes{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:0 12px;min-height:32px;border-radius:9px;background:#fff;border:1px solid #dbe3dd;color:#1d2b22;font-size:14px;font-weight:700;white-space:nowrap}
-html body #ordersPage#ordersPage#ordersPage .pp1830-headsizes b{font-size:16px;font-weight:900}
+html body #ordersPage#ordersPage#ordersPage .pp1830-headsizes{align-items:center;gap:7px;margin-left:auto;padding:0 12px;min-height:32px;border-radius:9px;background:#fff;border:1px solid #dbe3dd;color:#1d2b22;font-weight:700;white-space:nowrap}
+html body #ordersPage#ordersPage#ordersPage .pp1830-headsizes b{font-weight:900}
 html body #ordersPage#ordersPage#ordersPage .pp1830-headsizes i{font-style:normal;opacity:.45}
-html body #ordersPage#ordersPage#ordersPage .pp1830-headsizes em{font-style:normal;font-size:12px;font-weight:800;color:#5f6b64;margin-right:2px}
+html body #ordersPage#ordersPage#ordersPage .pp1830-headsizes em{font-style:normal;font-weight:800;margin-right:2px}
 html body #ordersPage#ordersPage#ordersPage .section-head.pp1830-head-has{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important}
 /* 2 top of the card in one row: number small under the name, then type · sizes (+ extras) */
 html body #ordersPage#ordersPage#ordersPage .ordercard.pp1830-has-sizes .pp117-identity-line .order-number{order:-1!important;flex:0 0 100%!important;margin:0 0 2px!important;text-align:left!important}
 html body #ordersPage#ordersPage#ordersPage .ordercard.pp1830-has-sizes .pp117-identity-line .pp177-count{display:none!important}
-html body #ordersPage#ordersPage#ordersPage .pp1830-sizes{font-size:14px!important;gap:6px!important;padding:0 11px!important}
-html body #ordersPage#ordersPage#ordersPage .pp1830-sizes b{font-size:16px!important}
+html body #ordersPage#ordersPage#ordersPage .pp1830-sizes{gap:6px!important;padding:0 11px!important}
+
 html body #ordersPage#ordersPage#ordersPage .pp1830-sizes .pp1830-extra{color:#bfe3cc;font-weight:800}
 html body #ordersPage#ordersPage#ordersPage .ordercard .pp118-serving{padding-left:10px!important;padding-right:10px!important}
 /* 3 boxes row hidden when it repeats the size chip */
@@ -491,7 +476,7 @@ html body:not(.pp-design-two) #ordersPage#ordersPage#ordersPage #pp158-pickup-qu
 /* 5 readable small text: order number 4.9:1, whole-grain size chip text larger */
 html body #ordersPage#ordersPage#ordersPage .ordercard .pp117-identity-line .order-number,
 html body #ordersPage#ordersPage#ordersPage #pp1711-pickup .pp112-done-card .pp112-number{color:#5f6b64!important}
-html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code.pp1755-fit b{font-size:12.5px!important;line-height:1.05!important;letter-spacing:0!important}
+html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code.pp1755-fit b{letter-spacing:0!important}
 /* 6 "Alusta valmistamist" no longer cut off next to the wider MAKSTUD chip (same layout, a bit smaller text only then) */
 html body #ordersPage#ordersPage#ordersPage .ordercard .cardfoot:has(.pp1728-pay-paid) .accept{font-size:18.5px!important;letter-spacing:-.01em!important;padding-left:12px!important;padding-right:12px!important}
 
@@ -505,17 +490,15 @@ html body #ordersPage#ordersPage#ordersPage .pp113-detail-toggle,
 html body #ordersPage#ordersPage#ordersPage .pp113-all-toggle{display:none!important}
 html body #ordersPage#ordersPage#ordersPage .pp112-done-card.pp113-compact :is(.pp94-specs,.pp94-extras){display:flex!important}
 /* size chip is the biggest thing in the line: solid green, larger than the pizza name and toppings */
-html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code{width:96px!important;min-width:96px!important;min-height:44px!important;background:#1b6b45!important;border:0!important;border-radius:11px!important;color:#fff!important;box-shadow:0 1px 0 rgba(255,255,255,.18) inset!important}
-html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code b{font-size:24px!important;font-weight:900!important;line-height:1!important;color:#fff!important;letter-spacing:.01em!important}
+html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code{background:#1b6b45!important;border:0!important;color:#fff!important;box-shadow:0 1px 0 rgba(255,255,255,.18) inset!important}
+html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code b{font-weight:900!important;line-height:1!important;color:#fff!important;letter-spacing:.01em!important}
 html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code small{display:none!important}
-html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code.pp1755-fit b{font-size:14px!important;line-height:1.05!important}
-html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code[data-size="P"]:not(.pp1755-fit) b{font-size:20px!important}
+html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code.pp1755-fit b{line-height:1.05!important}
+
 html body #ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-name{font-size:21px!important;font-weight:800!important}
 html body #ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod{font-size:14px!important}
 @media (max-width:700px){
- html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code{width:84px!important;min-width:84px!important;min-height:40px!important}
- html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code b{font-size:21px!important}
- html body #ordersPage#ordersPage#ordersPage .pp119-code.pp177-code[data-size="P"]:not(.pp1755-fit) b{font-size:17px!important}
+
  html body #ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-name{font-size:19px!important}
 }
 /* even: size text centred in its chip; ready list without the coloured side stripe, plain number and quantities */
@@ -544,9 +527,8 @@ html body.pp-design-two .shell>header.topbar.topbar.topbar.topbar .brandgroup.br
  * Only sizes and alignment of the order cards (Uued / Valmistamisel / Valmis). Card bottom keeps its layout:
  * price · payment · button; on ready cards the price is back on the left, the "Ootab" time goes to the right.
  * No animation. Loaded after ui-v1830.css; selectors are one id stronger. */
-
 /* 1 — product rows: one even grid (qty | size chip | name + chips), smaller chip, no thin divider line */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{grid-template-columns:40px 76px minmax(0,1fr)!important;column-gap:12px!important;padding:8px 0!important;align-items:center!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{column-gap:12px!important;padding:8px 0!important;align-items:center!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line .product-qty{justify-content:flex-start!important;padding:0!important;font-size:20px!important;min-width:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line :is(.pp177-name,.pp177-mods){border-left:0!important;padding-left:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line .pp177-mods{padding-top:0!important}
@@ -565,9 +547,7 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp119-code) .pp177-mods{grid-column:2/-1!important;grid-row:2!important;align-self:start!important}
 /* the "+ LISA" list was already copied into the chips (ops-v1754); the original stays hidden everywhere */
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp177-extras.pp1754-moved{display:none!important}
-
 /* 2 — card top: smaller name and time box, less empty space */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name{font-size:28px!important;line-height:1.15!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1736-call{width:40px!important;height:40px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1736-call svg{width:26px!important;height:26px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1728-due{padding:8px 14px 14px!important}
@@ -575,7 +555,6 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1728-due b{
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1728-due :is(i,small){font-size:15px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp117-identity-line{row-gap:6px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .cardtop{padding-bottom:10px!important}
-
 /* 3 — ready cards (Valmis column and Väljastus): same even grid as the order cards */
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-product[data-pp1830=pizza]{display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;column-gap:12px!important;align-items:start!important;padding:8px 0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-product[data-pp1830=pizza] .pp112-qty{align-self:start!important;min-height:38px!important;display:flex!important;align-items:center!important;font-size:20px!important;min-width:0!important}
@@ -594,31 +573,26 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneO
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-completed{padding:8px 14px!important;min-width:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-completed strong{font-size:28px!important;line-height:1.05!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-completed :is(span,em){font-size:13px!important}
-
 /* ready card top: type · payment · sizes in one row under the number (same as the order cards) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-card-identity>div{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;flex:1 1 auto!important;gap:6px 8px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-card-identity>div>:is(.pp112-customer,.pp112-number){flex:0 0 100%!important;margin:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp1830-sizes{margin:0!important;order:0!important}
-
 /* 4 — ready card bottom: price back on the left (as on the order cards), "Ootab …" on the right, button under them */
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-card-footer{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px 12px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-card-footer>strong{order:1!important;margin:0!important;flex:0 0 auto!important;text-align:left!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-card-footer>.pp154-pickup-tag{order:2!important;margin:0 0 0 auto!important;flex:0 0 auto!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-card-footer>:is(button,.pp153-local-btn){order:3!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-card-footer>.pp154-handover{flex:1 0 100%!important}
-
 /* 5 — cheese choice as one chip at the start of the topping chips (card-v1870.js) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp1870-cheese{display:inline-flex!important;align-items:center!important;gap:6px!important;background:#fff6e0!important;border:1px solid #e8c56d!important;color:#5a3d00!important;border-radius:8px!important;padding-left:8px!important;padding-right:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.02em!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp1870-cheese::before{content:none!important;display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp1870-cheese small{font-size:10.5px!important;font-weight:900!important;color:#8a6200!important;letter-spacing:.06em!important}
-
 /* 6 — owner 23:12: "кнопки демо и лайв выезжают" — the 44 px buttons stuck out of their 44 px frame; they now fit inside it */
-html body header.topbar.topbar #pp172-mode{display:flex!important;align-items:stretch!important;box-sizing:border-box!important;min-height:44px!important;height:44px!important;overflow:hidden!important}
+html body header.topbar.topbar #pp172-mode{display:flex!important;align-items:stretch!important;box-sizing:border-box!important;overflow:hidden!important}
 html body header.topbar.topbar #pp172-mode button{min-height:0!important;height:auto!important;align-self:stretch!important}
 /* "Kõik valmis" button hidden (element stays for other scripts) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage #pp158-view-ready{display:none!important}
 /* toppings under the size chip and name, from the left edge of the chip: more room, fewer lines */
-
 /* 7 — owner 23:15 "Время ожидания сделай по центру": Ooteaeg (− 20 min +) sits in the middle of the header on tablets and laptops */
 @media (min-width:1000px){
  html body header.topbar.topbar.topbar.topbar #pp1754-wminus{position:absolute!important;top:12px!important;left:calc(50% - 114px)!important;margin:0!important}
@@ -626,7 +600,6 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage #pp158-view-ready{display
  html body header.topbar.topbar.topbar.topbar #pp1754-wplus{position:absolute!important;top:12px!important;left:calc(50% + 66px)!important;margin:0!important}
  html body header.topbar.topbar.topbar.topbar .top-right{margin-left:auto!important}
 }
-
 /* 8 — owner 23:16 "Шрифты сделай супер читаемые": no kitchen text under 14 px, small grey text darker */
 html body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 html body header.topbar.topbar.topbar.topbar #pp1722-wait small{font-size:11.5px!important;letter-spacing:.06em!important;color:rgba(255,255,255,.85)!important}
@@ -649,15 +622,12 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneO
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp154-pickup-tag{font-size:16px!important;font-weight:800!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1728-due :is(i,small){font-size:16px!important;color:#2f3a33!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage #pp158-open-station{font-size:14.5px!important}
-
 /* 9 — Seaded: "Valmis tellimused" row no longer stretched to the height of the right column */
 html body #settingsPage .pp163-pref-group{align-items:start!important;align-content:start!important}
 html body #settingsPage #pp1763-row{align-self:start!important;min-height:0!important;height:auto!important}
-
 /* 10 — menu: the new square logo (was the old wide one, tiny), Halduskeskus icon in the same box as the others */
 html body #drawer img[src*="peetri-pizza-logo"]{content:url("peetri-logo-square-v185.png");width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:cover!important;border-radius:12px!important;padding:0!important;background:#00824a!important}
 html body #drawer a.navitem[href*="settings-pro"]>span:first-child:not(.pp162-nav-icon){display:inline-grid!important;place-items:center!important;width:32px!important;height:32px!important;border-radius:9px!important;background:#eef3ef!important;color:#2d5a3f!important;font-size:15px!important;margin-right:4px!important;flex:none!important}
-
 /* 11 — Boonused QR page: one title, real buttons instead of bare browser buttons and a blue link */
 html body #pp1775-bonus-page .ppmod>h3{display:none!important}
 html body #pp1775-bonus-page .ppmod{font-size:16px!important;line-height:1.5!important;color:#1d2b22!important}
@@ -667,7 +637,6 @@ html body #pp1775-bonus-page .ppmod-actions>:is(button,a){display:inline-flex!im
 html body #pp1775-bonus-page .ppmod-actions>.ppmod-primary{background:#1b6b45!important;border-color:#1b6b45!important;color:#fff!important}
 html body #pp1775-bonus-page .ppmod-actions>[hidden]{display:none!important}
 html body #pp1775-bonus-page #pp1776-qr-info{font-size:14px!important;color:#4a574f!important}
-
 /* 12 — owner 23:20 "в настройках много того, что работникам не надо видеть; второй дизайн убирай; принтер упрости;
  * Tooted сделай правильно, нижнее Tooted LIVE не надо". Everything is only hidden (scripts still find the elements). */
 /* Köök: lock menu, card-content switches and "Veel seadeid" hidden; kept: time, screen on, screen size, Valmis place */
@@ -696,15 +665,13 @@ html body #settingsPage #pp1716-backup{display:none!important}
 /* Tooted: no "Tooted LIVE" block under the list, category tabs without the odd symbols */
 html body #productsPage #pp1769{display:none!important}
 html body #productsPage .pp140-cat-icon{display:none!important}
-
 @media (max-width:700px){
- html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{grid-template-columns:34px 68px minmax(0,1fr)!important;column-gap:10px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{column-gap:10px!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp177-code{width:68px!important;min-width:68px!important;min-height:36px!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp177-code b{font-size:19px!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-name{font-size:18px!important}
- html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name{font-size:24px!important}
+ 
 }
-
 /* 13 — cheese swap on its own line above the toppings (owner 23:29) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp119-code) .pp1870-swap{grid-column:2/-1!important;grid-row:2!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp119-code):has(.pp1870-swap) .pp177-mods{grid-row:3!important}
@@ -715,10 +682,8 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-swap .pp177-mod.p
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-swap .pp1870-cheese i{font-style:normal;font-size:17px;font-weight:900;color:#b07800}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-swap .pp1870-cheese small{font-size:12px!important;font-weight:900!important;letter-spacing:.05em!important;color:#8a6200!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1870-swap .pp1870-cheese b{font-size:16px;font-weight:900;text-transform:uppercase}
-
 /* 14 — phone on ready cards (owner 23:30) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1880-phone{display:inline-flex!important;align-items:center;min-height:30px;padding:0 12px;border-radius:8px;background:#e8f1fb;border:1px solid #b7d0ec;color:#0f3459!important;font-size:16px;font-weight:800;text-decoration:none!important;white-space:nowrap}
-
 /* 15 — owner 23:34 pack (all but 6) */
 /* 1 one wait time on a ready card: only "⏱ Ootab …" at the bottom, the VALMIS box shows the time */
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card .pp112-completed .pp1730-wait{display:none!important}
@@ -726,8 +691,6 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneO
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1880-later:not(.pp1880-open){opacity:.6!important;filter:grayscale(.6)!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1880-later:not(.pp1880-open) :is(.carditems,.pp177-boxes,.cardfoot){display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1880-later .cardtop{cursor:pointer}
-/* 3 not paid: big red chip on ready cards */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1728-pay.pp1880-due{background:#c62828!important;color:#fff!important;border:0!important;font-size:16px!important;font-weight:900!important;padding:6px 12px!important;border-radius:8px!important;letter-spacing:.02em!important}
 /* 4 courier orders blue */
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp118-serving.pp118-delivery{background:#1f5fae!important;border-color:#1f5fae!important;color:#fff!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp118-serving.pp118-delivery *{color:#fff!important;stroke:#fff!important}
@@ -737,9 +700,8 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1730-
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1880-phone[hidden]{display:none!important}
 /* 18.10: owner "что за точки под именем" — no dotted line; a small grey 📞 after the name says "tap for the phone" */
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1880-has-phone .pp112-customer{cursor:pointer;text-decoration:none!important}
-html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1880-has-phone .pp112-customer::after{content:" 📞";font-size:.7em;opacity:.55;text-decoration:none}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1880-has-phone .pp112-customer::after{font-size:.7em;text-decoration:none}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1900-gone,html body #ordersPage#ordersPage#ordersPage#ordersPage .pp177-mod.pp1900-gone.pp1900-gone{display:none!important}
-
 /* 18.10 owner 00:07 "улучшай пока не скажу стоп" */
 /* 1 — ready card waiting over 2 h: dimmed, "Ootab üle 2 h" (it was "Ootab 9 h 44 min") */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage :is(#pp1711-pickup,#doneOrders):is(#pp1711-pickup,#doneOrders) .pp112-done-card.pp112-done-card.pp112-done-card.pp112-done-card.pp1900-old{opacity:.78!important}
@@ -749,7 +711,6 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1728-
 html body #ordersPage#ordersPage#ordersPage#ordersPage #pp158-pickup-count{display:inline-flex!important;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 8px;border-radius:8px;background:#16231c!important;color:#fff!important;font-weight:900!important}
 /* 5 — date in Estonian: "E, 23. nov" (no capital N) */
 html body header.topbar.topbar.topbar.topbar #pp1722-date{text-transform:none!important}
-
 /* 18.10 pack 2 (owner 00:12 "го дальше") */
 /* 1 — dark size chip: no "+1 lisa" (drinks are listed right below; "lisa" read like an extra topping) */
 html body #ordersPage .pp1830-sizes .pp1830-extra,html body #ordersPage .pp1830-sizes i:has(+.pp1830-extra){display:none!important}
@@ -777,11 +738,10 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1734-namero
 /* 4 — Logi välja: quiet text link, not a big green button */
 html body #drawer form button.secondary{background:transparent!important;border:0!important;box-shadow:none!important;color:#5b6a61!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:3px!important;min-height:44px!important}
 /* 5 — payment chips: one shape (KAART, SULARAHA, MAKSTUD, MAKSA KOHAL) */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay.pp1728-pay{display:inline-flex!important;align-items:center!important;height:32px!important;min-height:32px!important;padding:0 12px!important;border-radius:8px!important;font-size:14px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;border:1px solid transparent!important;line-height:1!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay.pp1728-pay{display:inline-flex!important;align-items:center!important;height:32px!important;min-height:32px!important;padding:0 12px!important;border-radius:8px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;border:1px solid transparent!important;line-height:1!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay.pp1728-pay-paid{background:#e7efe9!important;color:#2d5a3f!important;border-color:#cfdcd3!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay.pp1728-pay-card{background:#fff1dc!important;color:#7a4a00!important;border-color:#f0d2a4!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay.pp1728-pay-cash{background:#fff1dc!important;color:#7a4a00!important;border-color:#f0d2a4!important}
-html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay.pp1880-due{background:#c62828!important;color:#fff!important;border-color:#c62828!important}
 /* ready cards keep MAKSTUD hidden (18.10); the shape rule above must not bring it back */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1728-pay.pp1728-pay-paid{display:none!important}
 /* 6 — empty column: calm and big, readable from a metre */
@@ -843,12 +803,9 @@ html body #pp155-station-list .pp155-empty::before{content:"✓ ";}
 html body #ordersPage#ordersPage .pp112-done-card.pp1916-w0 :is(.pp1730-wait,.pp154-pickup-tag){color:#5d6b63!important}
 html body #ordersPage#ordersPage .pp112-done-card.pp1916-w30 :is(.pp1730-wait,.pp154-pickup-tag){color:#a05a00!important}
 html body #ordersPage#ordersPage .pp112-done-card.pp1916-w60 :is(.pp1730-wait,.pp154-pickup-tag){color:#b3261e!important}
-/* 2 — dough: same as last order */
-#pp1916-same{display:block;width:100%;min-height:48px;margin:0 0 12px;border:2px solid #1e6b43;border-radius:12px;background:#fff;color:#1e6b43;font-size:16px;font-weight:800;cursor:pointer}
-#pp1916-same[hidden]{display:none}
 /* == print-v1917.css == */
 /* Peetri Pizza v18.17 — small "Prindi" button next to the order number. Quiet, no animation. */
-html body #ordersPage#ordersPage .ordercard .pp117-identity-line>.pp1917-print{display:inline-flex!important;align-items:center;gap:5px;height:34px;min-width:34px;padding:0 10px;margin:0 2px;border:1.5px solid #cfd8d2!important;border-radius:9px;background:#fff!important;color:#1f2a24!important;font:700 13px/1 inherit;letter-spacing:.02em;cursor:pointer;box-shadow:none!important;transition:none!important;animation:none!important;vertical-align:middle;flex:none}
+html body #ordersPage#ordersPage .ordercard .pp117-identity-line>.pp1917-print{display:inline-flex!important;align-items:center;gap:5px;height:34px;min-width:34px;padding:0 10px;border:1.5px solid #cfd8d2!important;border-radius:9px;background:#fff!important;color:#1f2a24!important;font:700 13px/1 inherit;letter-spacing:.02em;cursor:pointer;box-shadow:none!important;transition:none!important;animation:none!important;vertical-align:middle;flex:none}
 html body #ordersPage#ordersPage .ordercard .pp117-identity-line>.pp1917-print:active{background:#eef3ef!important}
 html body #ordersPage#ordersPage .ordercard .pp117-identity-line>.pp1917-print svg{flex:none}
 html body #ordersPage#ordersPage .ordercard.pp1729-folded .pp1917-print{display:none!important}
@@ -898,26 +855,24 @@ html body:has(#drawer.open) #pp179-dough{visibility:hidden!important}
 
 /* Owner: "Prindi" at the bottom of the card, big enough for a finger */
 html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print{
- display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
- align-self:stretch;min-height:56px!important;min-width:56px;padding:0 16px!important;margin:0!important;
+ display:inline-flex!important;align-items:center;justify-content:center;
  border:1.5px solid #cfd8d2!important;border-radius:14px!important;background:#fff!important;color:#1f2a24!important;
  font-weight:800!important;font-size:16px!important;line-height:1!important;letter-spacing:.01em;cursor:pointer;box-shadow:none!important;
- transition:none!important;animation:none!important;flex:none!important;width:auto!important}
+ transition:none!important;animation:none!important;flex:none!important;}
 html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print:active{background:#eef3ef!important}
-html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print svg{flex:none;width:20px;height:20px}
+html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print svg{flex:none;}
 html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard.pp1729-folded .cardfoot>.pp1917-print.pp1917-print{display:none!important}
-@media(max-width:520px){html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard .cardfoot.cardfoot>.pp1917-print.pp1917-print span{display:none}}
 
 /* 5: Heli — the status line only when it says something the switch does not */
 #settingsPage .pp141-sound-status:has([data-state="off"]),
 #settingsPage .pp141-sound-head{display:none!important}
 #settingsPage .pp141-sound-buttons{display:flex;flex-wrap:wrap;gap:10px}
 #settingsPage .pp141-sound-buttons>button{min-height:48px;padding:0 18px;font-size:15px;font-weight:800;border-radius:12px}
-#settingsPage details.pp1828-more{margin-top:16px;border-top:1px solid #e4ebe6;padding-top:6px}
-#settingsPage details.pp1828-more>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#1f5a3a}
+
+#settingsPage details.pp1828-more>summary{list-style:none;display:flex;align-items:center;gap:8px;}
 #settingsPage details.pp1828-more>summary::-webkit-details-marker{display:none}
-#settingsPage details.pp1828-more>summary::after{content:'▾';font-size:14px}
-#settingsPage details.pp1828-more[open]>summary::after{content:'▴'}
+#settingsPage details.pp1828-more>summary::after{font-size:14px}
+
 #settingsPage .pp1828-more-body>*{margin-top:12px}
 /* == shift-v1828.css == */
 .shift-strip, #shift-setup { margin: 0 0 12px; border: 1px solid #cfddd4; border-radius: 12px; background: #fff; color: #173629; }
@@ -934,23 +889,18 @@ html body #ordersPage#ordersPage#ordersPage .ordercard.ordercard.pp1729-folded .
 html body #ordersPage#ordersPage .pp1917-print, html body #ordersPage#ordersPage .cardfoot button { min-height: 44px !important; }
 
 #drawer #pp1735-sound-nav > span:first-child {
-  font-size: 0 !important;
-  width: 20px; height: 20px; flex: 0 0 20px;
+  font-size: 0 !important; flex: 0 0 20px;
   background: currentColor !important;
   mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209h4l5-4v14l-5-4H4z%20M16%208q4%204%200%208%20M19%205q7%207%200%2014%27/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 #drawer #pp1755-ready-nav > span:first-child {
-  font-size: 0 !important;
-  width: 20px; height: 20px; flex: 0 0 20px;
+  font-size: 0 !important; flex: 0 0 20px;
   background: currentColor !important;
   mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2011a9%209%200%201%201%202%207%20M3%205v6h6%20M12%207v5l4%202%27/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 #drawer [data-page="settings"] > span:first-child {
-  font-size: 0 !important;
-  width: 20px; height: 20px; flex: 0 0 20px;
-  background: currentColor !important;
   mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206h8m4%200h6%20M3%2012h2m4%200h12%20M3%2018h12m4%200h2%20M11%203v6%20M5%209v6%20M15%2015v6%27/%3E%3C/svg%3E") center / contain no-repeat;
 }
 

@@ -2,7 +2,7 @@
 # Local files only, mock site. Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,datetime,time
 
-def os_css(html,name):  # 19.65: always-on OS stylesheets live in os-base-*-v19650.css (tools/os-css-bundle.py)
+def os_css(html,name):  # 19.65: always-on OS stylesheets live in os-base-*-v19650.css, one section each
     import pathlib
     if name in html: return True
     a=pathlib.Path(__file__).resolve().parents[2]/'app/peetripizza/assets'

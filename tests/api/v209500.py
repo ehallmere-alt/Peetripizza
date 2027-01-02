@@ -46,12 +46,13 @@ check('usual: the mean of two Mondays; one Saturday or today is not enough',U(1,
 # the page, any day of the week
 T=date.fromisoformat(run('echo (new DateTimeImmutable("now",'+TZ+'))->format("Y-m-d");'))
 nx=run('echo pp19963_orders(new DateTimeImmutable("now",'+TZ+'),1)[0]["day"];');nx=date.fromisoformat(nx)
-hol=run('echo isset(pp201000_holidays((int)$argv[2])[$argv[3]])?1:0;',str(nx.year),nx.isoformat())=='1' # on a holiday the page asks instead of naming an amount
-w=[nx-timedelta(days=7),nx-timedelta(days=14)]
+# the last two same weekdays that were not holidays (in January a Friday has 1.01 and 25.12 behind it)
+off=lambda d:run('echo isset(pp201000_holidays((int)$argv[2])[$argv[3]])?1:0;',str(d.year),d.isoformat())=='1'
+w=[d for d in (nx-timedelta(days=7*i) for i in range(1,7)) if not off(d)][:2]
 json.dump({'days':{(T-timedelta(days=i)).isoformat():{'n':9,'m':9000,'mn':9,'p':10} for i in range(1,30)}},open(PD+'/analytics-days-47.json','w'))
 put(47,{w[0].isoformat():{'jahutatud':26},w[1].isoformat():{'jahutatud':20}})
 c,h=page('tainas');m=main(h);t=txt(m)
-check('Tainas: one list, what a tub is stands on top',c==200 and not bad(h) and bal(h) and m.count('<section')==1 and '1 vann = 15 taignapalli' in t and '26 vanni' in t and 'data-pr48' in h and '390 palli' in t and t.count('23 vanni')==(0 if hol else 1),t)
+check('Tainas: one list, what a tub is stands on top',c==200 and not bad(h) and bal(h) and m.count('<section')==1 and '1 vann = 15 taignapalli' in t and '26 vanni' in t and 'data-pr48' in h and '390 palli' in t and t.count('23 vanni')==1,t)
 check('no amount from pizzas, no «ei tellinud»',not any(x in t for x in('Kui palju tellida','Kes kui palju','pitsat','Ei tellinud','tellimata','Soovitus')) and 'Ühtegi tellimust pole näha: 1' in t and 'Kose' in t.split('Ühtegi tellimust pole näha')[1],t)
 put(47,{w[0].isoformat():{'jahutatud':26}});c,h=page('tainas');check('one order: nothing is called usual',not bad(h) and 'Tavaliselt' not in txt(main(h)),txt(main(h)))
 os.remove(SD(47));c,h=page('tainas');check('nothing seen at all: said plainly',c==200 and not bad(h) and bal(h) and 'Ühtegi taignatellimust pole veel näha' in h)

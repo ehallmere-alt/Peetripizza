@@ -72,9 +72,9 @@ check('Tunnid: bars for both days, value on top','class="ba800"' in p and 'class
 # €: stored per hour, yesterday 220 €
 c,h,p=panel('&kd=e&ku=e')
 check('€: Kokku 220 €, peak 13–14 · 120 €','<b>220 €</b>' in p and '<b>13–14 · 120 €</b>' in p,re.findall(r'<li><span>.*?</li>',p))
-# 4-week average of the same weekday (3 when one of them was a holiday); 7 päeva hides Võrdle
+# 4-week average of the same weekday (fewer when some of them were holidays: 2 on 7., 8., 14. and 15. January); 7 päeva hides Võrdle
 c,h,p=panel('&kc=4')
-check('4 nädala keskm.: label with the weekday',re.search(r'aria-current="true">4 nädala keskm\.<',p) and re.search(r'[34] [EKTNRLP] keskm\.',p))
+check('4 nädala keskm.: label with the weekday',re.search(r'aria-current="true">4 nädala keskm\.<',p) and re.search(r'[1-4] [EKTNRLP] keskm\.',p))
 c,h,p=panel('&kd=7')
 check('7 päeva: average day, no Võrdle row','aria-label="Võrdle"' not in p and '7 p keskmine' in p and 'Eelmised 7 p' in p and '<span>Keskmine päev</span>' in p)
 # € on an old day without hm: spread like the orders (3/7 and 4/7 of 70 €)
