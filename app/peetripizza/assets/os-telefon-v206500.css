@@ -283,3 +283,15 @@ html body.os93 .iv96 summary b{color:#13241b}
 @media(max-width:720px){
  html body.os93:not(.tx2) .bd43 li>a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding-block:8px}html body.os93:not(.tx2) .bd43 li>a>.due43{grid-column:2;grid-row:1/3;margin:0}html body.os93:not(.tx2) .bd43 li>a>:is(b,small){grid-column:1}
 }
+/* v21.1.10: complaints stand two in a row on a computer, like the other long lists */
+@media(min-width:1020px){html body.os93:not(.tx2) ul.kb47l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}html body.os93:not(.tx2) ul.kb47l>li{margin:0;min-width:0}html body.os93:not(.tx2) ul.kb47l>li:only-child{grid-column:1/-1}html body.os93:not(.tx2) ul.kb47l>li>a{height:100%;box-sizing:border-box}}
+/* v21.1.10: long lists of Frantsiis and Tarnijad stand in two columns on a computer, a heading keeps the whole row; a task keeps «Kustuta» at its end */
+@media(min-width:1020px){
+ html body.os93:not(.tx2) .fr280-list:has(>li:nth-child(4)),html body.os93:not(.tx2) ul.av95:has(>li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}html body.os93:not(.tx2) :is(.fr280-list,ul.av95)>.yr94{grid-column:1/-1}
+ html body.os93:not(.tx2) .fr280-list:has(>li:nth-child(4))>li{border-top:0;border-bottom:1px solid #eef2ee}html body.os93:not(.tx2) ul.av95:has(>li:nth-child(4)){column-gap:28px}
+}
+html body.os93 .tasks81 .tt81{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}html body.os93 .tasks81 .tt81>b{grid-column:1;min-width:0;overflow-wrap:anywhere}html body.os93 .tasks81 .tt81>.due81{grid-column:1;justify-self:start;margin:0}html body.os93 .tasks81 .tt81>form{grid-column:2;grid-row:1/3;margin:0}
+/* v21.1.10: «Kes toob» in two columns on a wide computer, half the scrolling */
+@media(min-width:1180px){html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)) li{grid-template-columns:minmax(0,1fr) 306px;min-width:0}html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)) .c72{grid-template-columns:62px 58px minmax(0,1fr) 68px;gap:6px}html body.os93.org67:not(.tx1):not(.tx2) .tb72p .l72:has(>li:nth-child(6)) .c72 span{padding-inline:6px;font-size:14px}}
+/* v21.1.10: the written invoices of a month in two columns on a computer */
+@media(min-width:1020px){html body.os93:not(.tx2) .k95 ul.al96:has(>li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
