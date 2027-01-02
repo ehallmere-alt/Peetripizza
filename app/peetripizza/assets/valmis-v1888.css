@@ -26,8 +26,8 @@ html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item:not(.pp187
 html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item:not(.pp1872-sauce):not(.pp1872-drink) .pp1870-name{grid-column:3;min-width:0;overflow-wrap:anywhere}
 /* a product without a code (soup, salad…) still starts its name in the name column */
 html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item:not(.pp1872-sauce):not(.pp1872-drink) .pp1870-qty+.pp1870-name{grid-column:3}
-html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1888-mods{grid-column:3;display:flex;flex-wrap:wrap;gap:5px 6px;margin-bottom:2px}
-html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1888-mods .pp1870-chip{padding:2px 9px;font-size:15px;line-height:1.35;white-space:normal}
+html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1888-mods{display:flex;flex-wrap:wrap;margin-bottom:2px}
+html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1888-mods .pp1870-chip{font-size:15px;line-height:1.35;white-space:normal}
 /* a little air between two pizzas that have changes */
 html body #ordersPage#ordersPage#ordersPage .pp1870-card .pp1870-item:has(.pp1888-mods)+.pp1870-item{margin-top:4px}
 

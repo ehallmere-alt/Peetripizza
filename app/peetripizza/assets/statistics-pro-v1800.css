@@ -19,13 +19,8 @@
 }
 
 #pp1800-dashboard .sp-hero {
-  background:linear-gradient(125deg,#164b32,#0d7143);
-  border-radius:21px;
-  padding:23px;
-  color:#fff;
   display:flex;
   align-items:center;
-  justify-content:space-between;
   flex-wrap:wrap;
   gap:14px;
   margin-bottom:14px;
@@ -57,18 +52,15 @@
   gap:5px;
   padding:5px;
   border-radius:13px;
-  background:rgba(255,255,255,.13);
   flex-wrap:wrap;
 }
 
 #pp1800-dashboard .sp-periods button {
   padding:10px 13px;
   border:0;
-  color:#fff;
   background:transparent;
   border-radius:9px;
   font-weight:800;
-  min-height:40px;
   cursor:pointer;
 }
 
@@ -236,7 +228,7 @@
 }
 
 @media(max-width:520px) {
-  #pp1800-dashboard .sp-hero {padding:16px}
+  
   #pp1800-dashboard .sp-periods {width:100%}
   #pp1800-dashboard .sp-periods button {
     flex:1;
@@ -249,7 +241,6 @@
   #pp1800-dashboard .sp-bars {gap:2px}
   #pp1800-dashboard .sp-bar b {font-size:9px}
 }
-
 
 /* STATISTIKA PRO: HIDE LEGACY UI v18.00.2 */
 
