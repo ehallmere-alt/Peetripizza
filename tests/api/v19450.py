@@ -92,8 +92,7 @@ mreq(o,'os/',[('csrf',csrf(h)),('action','rc-save'),('r',hw[0]),('name','Hawaii'
 c,h,hd=req(o,'os/?v=menuu');check('v20.99.9: the old address opens Trükised → Menüü A4',c==302 and 'v=trykised&osa=menuu' in str(hd),str(hd))
 c,h,hd=req(o,'os/?v=menuu&paber=a3');check('v20.99.9: and A3 the big menu',c==302 and 'v=trykised&osa=suur' in str(hd),str(hd))
 css=open(WEB+'/assets/os-menu-v19450.css').read()
-pap=re.findall(r'\.mn450-pappa[^{]*\{([^}]*)\}',css)
-check('Pappa CSS has no green',pap and not any(g in ''.join(pap).lower() for g in ['#1f7a4f','#0f3d2a','#082619']),pap)
+check('the printed Pappa menu lives in Trükised now: no style of it is left here','mn450-pappa' not in css)
 cssx=re.sub(r'/\*.*?\*/','',css,flags=re.S);check('no animation in CSS','animation' not in cssx and 'transition' not in cssx)
 c,h,_=req(o,'os/?v=retseptid');check('Retseptid: the printed menu is a link to Trükised','class="ln61" href="?v=trykised&amp;osa=menuu#valik64"' in h and 'v=menuu"' not in h)
 
