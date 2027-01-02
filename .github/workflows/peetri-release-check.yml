@@ -24,7 +24,7 @@ on:
 permissions:
   contents: read
 
-# 21.1.0: a newer push to the same pull request stops the check of the older one (its red mail was about code already replaced).
+# 21.1.1: a newer push to the same pull request stops the check of the older one (its red mail was about code already replaced).
 # Every other run, main first of all, has a group of its own and is never stopped: the deploy waits for it.
 concurrency:
   group: release-check-${{ github.event_name == 'pull_request' && github.head_ref || github.run_id }}

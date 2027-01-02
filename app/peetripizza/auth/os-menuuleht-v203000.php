@@ -108,9 +108,10 @@ function pp203000_product(array $c): string {
     // ---- by pizzeria
     arsort($pt);$mx=max($pt);
     $o.='<section class="panel wide pt30"><header><h2>'.pp1895_ico('shop').'Pitseeriate kaupa</h2><p>Tükki ja osa kõigist pitseeria pitsadest</p></header><ol>';
-    foreach($pt as $id=>$q){$pz=(int)pp1861_sum((array)$c['pts'][$id]['days'],$from,$to)['p'];$is=(bool)pp1922_pizzas([$name=>1],1);
+    $n98=count($pt)>12?10:99;$i98=0; // v21.0.99: ten on top, the rest under one tap
+    foreach($pt as $id=>$q){if($i98++===$n98)$o.='</ol><details class="m13 vm98"><summary>Veel '.(count($pt)-$n98).' pitseeriat</summary><ol>';$pz=(int)pp1861_sum((array)$c['pts'][$id]['days'],$from,$to)['p'];$is=(bool)pp1922_pizzas([$name=>1],1);
         $o.='<li>'.($c['brandChip'])((int)$id).'<a href="?v=koht&amp;id='.(int)$id.'">'.$e(($c['nameOf'])((int)$id)).'</a>'.pp1861_hbar($q*100/$mx).'<b>'.$e(pp203000_n($q)).' tk</b><span>'.($is&&$pz>0?(int)round($q*100/$pz).'%':'').'</span></li>';}
-    return $o.'</ol></section>'.$hi;
+    return $o.'</ol>'.($i98>$n98?'</details>':'').'</section>'.$hi;
 }
 /** Bars, one per day; weekends are not coloured differently, the value is in the tip and in the text for screen readers. */
 function pp203000_bars(array $sum): string {

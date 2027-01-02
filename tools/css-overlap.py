@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Peetri Pizza 21.1.0: kitchen styles that can never show, because another rule of the page always wins over them.
+"""Peetri Pizza 21.1.1: kitchen styles that can never show, because another rule of the page always wins over them.
 A declaration is removed only when this is PROVEN from the text of the styles, not from what one screen looks like:
  * another rule of dashboard.php matches at least every element this one matches (its selector asks for less),
  * it holds under the same or fewer @media conditions, sets the same property (or its shorthand),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Peetri Pizza 21.1.0: kitchen styles for elements that no longer exist.
+"""Peetri Pizza 21.1.1: kitchen styles for elements that no longer exist.
 A selector is removed only when it asks for a class or an id that appears nowhere in the PHP, JS, HTML and JSON of the app.
 Names put together while running ('k-'+x, `k-${x}`, 'k-'.$x, k-<?=) keep everything that starts the same way.
 Inside :not() / :is() / [..] nothing is judged. Only files of dashboard.php.
