@@ -193,3 +193,23 @@ html body.os93 .sc38 p.kv38{margin:2px 0 0;font-size:14px;color:#5f6e65}
 /* v21.0.96: a month without one order: the line says it, no tables of zeros (a fixed fee keeps its table) */
 html body.os93 .a4.ze96>h3:not(:has(~.fe89)),html body.os93 .a4.ze96>table.a4t:not(.fe89),html body.os93 .a4.ze96>.a4cols>section:first-child{display:none!important}
 html body.os93 main .gm96{margin-top:18px}
+/* v21.0.97: complaints in parts by the deadline, openings on the map, the names of the recipes in the book */
+html body.os93 main h2.gr97{margin:20px 2px 8px;font-size:16px;font-weight:800;color:#3d4f45}html body.os93 main h2.gr97 small{font-size:14px;font-weight:700;color:#5f6e65;margin-left:4px}html body.os93 main h2.gr97.w97{color:#8a5a0b}
+.mp43 circle.s97{fill:#fff6d8;stroke:#b7791f;stroke-width:2.4}html body.os93 .lg43 .s97::before{border:2.4px solid #b7791f;background:#fff6d8}
+html body.os93 main ul.nv97{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px!important;padding:0}html body.os93 .nv97 a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #dbe3dc;border-radius:12px;color:#17643f;font-weight:700;font-size:14.5px;text-decoration:none}
+html body.os93 .rc43[id]{scroll-margin-top:150px}@media print{html body.os93 .nv97{display:none!important}}
+/* v21.0.97 (owner 02.01 «по красивее», «Можно даже плитками»): the reports are tiles; an opened one takes the whole row */
+html body.os93.org67 details.more570>.more570b.r13{display:block}
+html body.os93.org67 .r13 h3.pg97{margin:20px 2px 10px;font-size:15px;font-weight:700;color:#5f6e65}html body.os93.org67 .r13>h3.pg97:first-of-type{margin-top:4px}
+html body.os93.org67 .r13 .pl97{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
+html body.os93.org67 .pl97 .rp13{border-radius:16px}
+html body.os93.org67 .pl97 .rp13:not([open])>summary{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:100%;min-height:124px;padding:14px;position:relative}
+html body.os93.org67 .pl97 .rp13:not([open])>summary .h13{flex:none;width:100%;flex-direction:column;align-items:flex-start;gap:10px;font-size:15px;line-height:1.25}
+html body.os93.org67 .pl97 .rp13>summary .h13 .i95{box-sizing:border-box;width:38px;height:38px;padding:9px;margin:0;border-radius:11px;background:#e7f3eb;color:#17643f;flex:none}
+html body.os93.org67 .pl97 .rp13:not([open])>summary>b{max-width:100%;padding:0;margin-top:auto;text-align:left;font-size:16px;font-weight:700;color:#17643f;line-height:1.25}
+html body.os93.org67 .pl97 .rp13:not([open])>summary .chev81{display:block;position:absolute;right:16px;top:26px;margin:0}
+html body.os93.org67 .pl97 .rp13[open]{scroll-margin-top:140px;border-color:#b9d3c2}html body.os93.org67 .pl97 .rp13[open]>summary{min-height:60px;padding:10px 14px}
+html body.os93.org67 .ei97 .rp13:not([open])>summary{min-height:0;justify-content:center}html body.os93.org67 .ei97 .rp13>summary>b{display:none}html body.os93.org67 .ei97 .rp13:not([open])>summary .h13{flex-direction:row;align-items:center;padding-right:0;overflow-wrap:anywhere}html body.os93.org67 .ei97 .rp13>summary .h13 .i95{background:#eef2ee;color:#5f6e65}html body.os93.org67 .ei97 .rp13:not([open])>summary .chev81{display:none}
+@media(min-width:721px){html body.os93.org67 .r13 .pl97{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(max-width:720px){html body.os93.org67 .pl97>.rp13:last-child:nth-child(odd){grid-column:1/-1}html body.os93.org67.tx2 .ei97{grid-template-columns:minmax(0,1fr)}}
+html body.os93 .nt97{margin:12px 0 0;font-size:14px;color:#5f6e65}
