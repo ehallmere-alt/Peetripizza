@@ -222,3 +222,20 @@ html body.os93 .it88.hk45 li.hd98{display:none}
  html body.os93:not(.tx1):not(.tx2) .it88.hk45 li.hd98{display:flex;justify-content:flex-end;gap:4px;min-height:0;padding-block:6px;color:#5f6e65;font-size:12.5px;font-weight:600;text-align:right;white-space:nowrap}html body.os93 .hd98 span{width:47px}html body.os93 .hd98 span+span{width:50px}html body.os93 .hd98 span+span+span{width:44px}
  html body.os93:not(.tx1):not(.tx2) .it88.hk45 li>.ph70,html body.os93:not(.tx1):not(.tx2) .it88.hk45 li>.ph70 img{width:36px;height:36px}
 }
+/* v21.1.0: recipes are photo tiles on a phone; one line per Juhataja with «Kustuta» at its end */
+@media(max-width:720px){
+ html body.os93 .rc251-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html body.os93:is(.tx1,.tx2) .rc251-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.os93 .rc251-grid a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;text-align:center;border-radius:16px}
+ html body.os93 .rc251-grid .pic{width:100%;max-width:96px;aspect-ratio:1;flex:none}html body.os93 .rc251-grid .t{display:block;width:100%;padding:0}html body.os93 .rc251-grid .t b{display:block;font-size:14px;line-height:1.25;overflow-wrap:break-word;hyphens:none}html body.os93 .rc251-grid small:not(.empty){display:none}
+ html body.os93 .j93list>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}html body.os93 .j93list>li:has(>details[open]){grid-template-columns:minmax(0,1fr)}
+}
+html body.os93 .g32:has(>.pz32>.pz78){row-gap:0}
+/* v21.1.0: Frantsiis on a phone = tiles like in Aruanne */
+@media screen and (max-width:720px){
+ html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles{display:grid;grid-auto-rows:auto!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+ html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles>li{border:0}html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles>li:last-child:nth-child(odd){grid-column:1/-1}
+ html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:100%;box-sizing:border-box;padding:12px 14px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(15,45,32,.05),0 6px 16px rgba(15,45,32,.05)}
+ html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles a :is(b,small){align-self:flex-start;text-align:left}
+ html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles>li:last-child:nth-child(odd) a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles>li:last-child:nth-child(odd) a i{margin:0}html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles>li:last-child:nth-child(odd) a b{align-self:end}
+ html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles>li:not(:last-child:nth-child(odd)) a i{margin:0 0 6px}html body.os93.org67:not(.tx2) .fgs105 .fr280-tiles a::after{display:none}
+}

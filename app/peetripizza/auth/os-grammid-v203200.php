@@ -76,8 +76,9 @@ function pp203200_g_page(array $all,string $b,string $csrf,string $ok,array $sol
         $o.='</div></fieldset>';
         if($top&&$rest){$o.='<details class="m13"><summary>Veel '.count($rest).'</summary><fieldset class="pz32" data-id=""><legend>Ülejäänud</legend><div class="ingt">'.$hd;foreach($rest as $k=>$n)$o.=$row($n,$have[$k][1]??[],'');$o.='</div></fieldset></details>';}
     }else{
+        $c100=array_count_values(array_map('pp207800_sizes',array_filter($list,'pp19251_used_sizes')));arsort($c100);$eq100=(int)reset($c100)>3?(string)key($c100):''; // v21.1.0: sizes that most pizzas have are not repeated, a different set is
         $op78=false;foreach($list as $id=>$r){$id=(string)$id;$full=(bool)pp19251_used_sizes($r);$now78=!$full&&!$op78;if($now78)$op78=true; // v20.78 (1): a row per pizza, the first empty one open
-            $o.='<fieldset class="pz32" data-id="'.$id.'"'.($full?' data-full':'').'><legend class="sr">'.$e($r['name']).'</legend><details class="fo78 pz78"'.($now78?' open':'').'><summary>'.pp217900_pic((string)$id,$r,[$b]).'<span>'.$e($r['name']).pp207800_sizes($r).'</span></summary><div class="in78"><div class="top32"><label>Võta pitsalt<select data-vota32><option value="">vali…</option></select></label><a href="?v=retsept&amp;r='.$id.'&amp;muuda=1">Terve retsept</a></div><div class="ingt">'.$hd;
+            $o.='<fieldset class="pz32" data-id="'.$id.'"'.($full?' data-full':'').'><legend class="sr">'.$e($r['name']).'</legend><details class="fo78 pz78"'.($now78?' open':'').'><summary>'.pp217900_pic((string)$id,$r,[$b]).'<span>'.$e($r['name']).(pp207800_sizes($r)===$eq100?'':pp207800_sizes($r)).'</span></summary><div class="in78"><div class="top32"><label>Võta pitsalt<select data-vota32><option value="">vali…</option></select></label><a href="?v=retsept&amp;r='.$id.'&amp;muuda=1">Terve retsept</a></div><div class="ingt">'.$hd;
             foreach($r['rows'] as $w)$o.=$row($w['i'],$w['g'],$r['name'].', ');
             $o.='</div><button type="button" class="sec32" data-rida32>Lisa koostisosa</button></div></details></fieldset>';}
         $o.=pp203000_dia_form();
