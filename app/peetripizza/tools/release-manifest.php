@@ -1437,7 +1437,7 @@ return [
     'bonuses.php' => '3290c5d0466e2dcc5d8d3323c3155fd5a51f51d105725b70c9de0eb8a5b1e4d5',
     'brand.php' => '086f8d195eccc186ccc9384caeae53e03cd3491b1d5b8b7d21a656fa0dbd413d',
     'check.php' => '13918c44df8b9c61fac3dc28e663fc093f4d1a2ce2ab20298fed6669641af39a',
-    'dashboard.php' => '8c6588ab00ebb9c5a59adf92828bc4813487cbbe86fc44043f79cec417033b92',
+    'dashboard.php' => '80228257f40a0d25d9ef4aab8f5f44201af7e12b71c3138b0043899765987ef9',
     'devices-v1795.php' => 'b2106c44e64448cebe7fc6e48c9d0fc55190491925aad8b25966810bc6cc1685',
     'dough.php' => 'd946448337713faf1704c4416ff48875169d282dfaf399bcbb241f2ca815aa1c',
     'ekraan-sw-v203800.js' => '1c5ffff377027054ad764e7a47d859af7acd952814c3bb64bbacfcc516719620',
