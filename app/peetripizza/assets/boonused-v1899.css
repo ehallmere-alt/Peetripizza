@@ -13,7 +13,7 @@ html body #pp1775-bonus-page #pp1843b-customer .pp18464-meter{margin:12px 0 4px}
 html body #pp1775-bonus-page #pp1843b-customer .pp18464-meter span{height:22px}
 .pp1899b-off{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#f4f7f5;border:1px solid #dbe6df;color:#4b5b52;font-weight:700}
 /* #1: one big button; the second tap confirms (orange) */
-html body #pp1775-bonus-page .pp1843b-act .pp1843b-go{min-height:60px;font-size:20px;flex:1 1 260px}
+html body #pp1775-bonus-page .pp1843b-act .pp1843b-go{flex:1 1 260px}
 html body #pp1775-bonus-page .pp1843b-act .pp1843b-go.pp1899b-armed{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important}
 /* #3: with a customer open the scan buttons step back */
 html body #pp1775-bonus-page .pp1843b.pp1899b-has .pp1843b-scan>button{display:none!important}

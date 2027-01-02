@@ -4,7 +4,7 @@
  * No animation. Loaded after ui-v1830.css; selectors are one id stronger. */
 
 /* 1 — product rows: one even grid (qty | size chip | name + chips), smaller chip, no thin divider line */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{grid-template-columns:40px 76px minmax(0,1fr)!important;column-gap:12px!important;padding:8px 0!important;align-items:center!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{column-gap:12px!important;padding:8px 0!important;align-items:center!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line .product-qty{justify-content:flex-start!important;padding:0!important;font-size:20px!important;min-width:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line :is(.pp177-name,.pp177-mods){border-left:0!important;padding-left:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line .pp177-mods{padding-top:0!important}
@@ -25,7 +25,7 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp177-extras.pp1754-moved{display:none!important}
 
 /* 2 — card top: smaller name and time box, less empty space */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name{font-size:28px!important;line-height:1.15!important}
+
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1736-call{width:40px!important;height:40px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1736-call svg{width:26px!important;height:26px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp1728-due{padding:8px 14px 14px!important}
@@ -71,7 +71,7 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-don
 html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-mods .pp177-mod.pp1870-cheese small{font-size:10.5px!important;font-weight:900!important;color:#8a6200!important;letter-spacing:.06em!important}
 
 /* 6 — owner 23:12: "кнопки демо и лайв выезжают" — the 44 px buttons stuck out of their 44 px frame; they now fit inside it */
-html body header.topbar.topbar #pp172-mode{display:flex!important;align-items:stretch!important;box-sizing:border-box!important;min-height:44px!important;height:44px!important;overflow:hidden!important}
+html body header.topbar.topbar #pp172-mode{display:flex!important;align-items:stretch!important;box-sizing:border-box!important;overflow:hidden!important}
 html body header.topbar.topbar #pp172-mode button{min-height:0!important;height:auto!important;align-self:stretch!important}
 /* "Kõik valmis" button hidden (element stays for other scripts) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage #pp158-view-ready{display:none!important}
@@ -156,11 +156,11 @@ html body #productsPage #pp1769{display:none!important}
 html body #productsPage .pp140-cat-icon{display:none!important}
 
 @media (max-width:700px){
- html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{grid-template-columns:34px 68px minmax(0,1fr)!important;column-gap:10px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line{column-gap:10px!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp177-code{width:68px!important;min-width:68px!important;min-height:36px!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp177-code b{font-size:19px!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage :is(.ordercard,.pp112-done-card) .pp177-name{font-size:18px!important}
- html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp92-customer .pp1733-name{font-size:24px!important}
+ 
 }
 
 /* 13 — cheese swap on its own line above the toppings (owner 23:29) */
@@ -185,7 +185,7 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1880-later:n
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1880-later:not(.pp1880-open) :is(.carditems,.pp177-boxes,.cardfoot){display:none!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard.pp1880-later .cardtop{cursor:pointer}
 /* 3 not paid: big red chip on ready cards */
-html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1728-pay.pp1880-due{background:#c62828!important;color:#fff!important;border:0!important;font-size:16px!important;font-weight:900!important;padding:6px 12px!important;border-radius:8px!important;letter-spacing:.02em!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1728-pay.pp1880-due{background:#c62828!important;color:#fff!important;border:0!important;font-weight:900!important;padding:6px 12px!important;border-radius:8px!important;letter-spacing:.02em!important}
 /* 4 courier orders blue */
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp118-serving.pp118-delivery{background:#1f5fae!important;border-color:#1f5fae!important;color:#fff!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .ordercard .pp118-serving.pp118-delivery *{color:#fff!important;stroke:#fff!important}
@@ -195,7 +195,7 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1730-
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card .pp1880-phone[hidden]{display:none!important}
 /* 18.10: owner "что за точки под именем" — no dotted line; a small grey 📞 after the name says "tap for the phone" */
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1880-has-phone .pp112-customer{cursor:pointer;text-decoration:none!important}
-html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1880-has-phone .pp112-customer::after{content:" 📞";font-size:.7em;opacity:.55;text-decoration:none}
+html body #ordersPage#ordersPage#ordersPage#ordersPage .pp112-done-card.pp1880-has-phone .pp112-customer::after{font-size:.7em;text-decoration:none}
 html body #ordersPage#ordersPage#ordersPage#ordersPage .pp1900-gone,html body #ordersPage#ordersPage#ordersPage#ordersPage .pp177-mod.pp1900-gone.pp1900-gone{display:none!important}
 
 /* 18.10 owner 00:07 "улучшай пока не скажу стоп" */

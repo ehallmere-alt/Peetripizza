@@ -34,15 +34,15 @@ html body #statisticsPage#statisticsPage .sp-periods{gap:6px!important;backgroun
 /* buttons inside the pages: 12 px corners, one green */
 html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a,html body #settingsPage#settingsPage .pp1763-seg button.on,
 html body #settingsPage#settingsPage .pp1763-seg button[aria-pressed="true"],html body #settingsPage#settingsPage #shift-done{border-radius:12px!important}
-html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a{background:var(--pp-green)!important;color:#fff!important;min-height:44px!important;
- display:inline-flex!important;align-items:center;padding:0 18px!important;font-weight:800!important;text-decoration:none!important}
+html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a{background:var(--pp-green)!important;color:#fff!important;
+ display:inline-flex!important;text-decoration:none!important}
 html body #settingsPage#settingsPage #shift-setup button,html body #settingsPage#settingsPage .stepper button,html body #settingsPage#settingsPage #pp1738 button{border-radius:12px!important}
 html body #settingsPage#settingsPage .switch input:checked+span{background:var(--pp-green)!important}
 
 /* "Kui midagi ei tööta" row in Seaded (18.47), the same as the Köögi juhend row */
-#settingsPage .pp18470-help{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 10px 10px 15px;background:#fff;color:#173629}
-#settingsPage .pp18470-help strong{display:block;font-weight:750}
-#settingsPage .pp18470-help small{display:block;color:var(--pp-muted);font-size:14px}
+#settingsPage .pp18470-help{color:#173629}
+#settingsPage .pp18470-help strong{display:block;}
+#settingsPage .pp18470-help small{color:var(--pp-muted);font-size:14px}
 
 /* (2) grey bar: kitchen computer / printer does not answer. Calm, grey, no animation. Board only. */
 .pp18470-printer{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 12px 10px 16px;background:#eceeed;border:1px solid #d5dad7;border-radius:12px;color:#36423b;font-size:15px;line-height:1.35}

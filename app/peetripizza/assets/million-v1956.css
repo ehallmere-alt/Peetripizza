@@ -31,7 +31,7 @@ html body #statisticsPage .page-tabs button,html body #statisticsPage [role=tabl
 html body #productsPage #pp137-category-tabs button{min-height:var(--pp-tap)!important}
 html body #settingsPage .stepper button,html body #settingsPage .pp1738-ctl button{min-width:var(--pp-tap)!important;min-height:var(--pp-tap)!important}
 html body #settingsPage .pp1763-seg button{min-height:var(--pp-tap)!important}
-html body #settingsPage .pp1834-guide a,html body #settingsPage .pp18470-help a{min-height:var(--pp-tap)!important;display:inline-flex!important;align-items:center!important;padding:0 18px!important}
+html body #settingsPage .pp1834-guide a,html body #settingsPage .pp18470-help a{align-items:center!important;}
 html body #productsPage #productList .pp140-card{min-height:calc(var(--pp-tap) + 18px)!important}
 
 /* 2 — even edges. Seaded: the tab panel stopped 30 px before the blocks above it. */
@@ -57,7 +57,7 @@ html body #productsPage #productList .pp140-card .pp140-card-details h4{font-siz
 
 /* 6 — readable from a metre: the smallest labels up to 12 px, SUUR and GLUTEENI-VABA in two lines at 10.5 px (they live inside a 60 px chip; JUUSTUÄÄR stays 10 px, wider does not fit) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1728-pay{font-size:12.5px!important}
-html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code small{font-size:10.5px!important}
+
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code.pp19250-gfcode>i.pp19250-gf{font-size:0!important;line-height:1!important;padding-top:2px!important;padding-bottom:2px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp119-code.pp119-code.pp19250-gfcode>i.pp19250-gf::after{content:"GLUTEENI-\A VABA";white-space:pre;font-size:10.5px;line-height:1.05;font-weight:900;letter-spacing:.01em;display:block;text-align:center}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1837-grp{font-size:12px!important}
