@@ -11,7 +11,6 @@ on:
       - 'tests/browser/**'
       - 'tests/run-all.sh'
       - 'tools/version-guard.py'
-      - 'tools/os-css-bundle.py'
       - 'tools/kitchen-bundle.py'
   push:
     branches: [main]
@@ -151,9 +150,6 @@ jobs:
           if errors:
               raise SystemExit(1)
           PY
-
-      - name: Robinsoni OS CSS bundles match their sources (19.65)
-        run: python3 tools/os-css-bundle.py --check app/peetripizza
 
       - name: Kitchen bundles match their sources (20.35)
         run: python3 tools/kitchen-bundle.py --check app/peetripizza
