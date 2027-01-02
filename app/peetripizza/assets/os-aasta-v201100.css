@@ -1,12 +1,4 @@
-/* Peetri Pizza v20.11 — Robinsoni OS pack 10: last OS layer. See auth/os-aasta-v201100.php. */
-/* 2 dough: long list of other dough only where there is room */
-html body.os93.org67 .dt71 small .f11,html body.os93.org67 .dt71 small .s11{font-style:normal}
-html body.os93.org67 .dt71 small .s11{display:none}
-@media (max-width:760px){
- html body.os93.org67 .dt71 small .f11{display:none}
- html body.os93.org67 .dt71 small .s11{display:block;white-space:nowrap}
- html body.os93.org67 .dt71 td b{white-space:nowrap}
-}
+
 /* 3 month end */
 html body.os93.org67 .ml11>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 html body.os93.org67 .ml11>header>b{font-size:21px;font-weight:800;color:#13241b;font-variant-numeric:tabular-nums}

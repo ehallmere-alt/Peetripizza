@@ -94,7 +94,7 @@ return [
   '<link rel="stylesheet" href="assets/note-v210000.css?v=21.0.57">',
   '<link rel="stylesheet" href="assets/kitchen-v210900.css?v=21.0.37">',
  ]],
- ['kitchen-all-js-v20350.js?v=f5e1fa294c31',[
+ ['kitchen-all-js-v20350.js?v=3cb114153f1d',[
   '<script src="assets/live-push-v1894.js?v=21.0.41" defer></script>',
   '<script src="assets/schedule-v1898.js?v=18.98.0" defer></script>',
   '<script src="assets/os-remote-v1970.js?v=19.7.0" defer></script>',
@@ -131,7 +131,7 @@ return [
   '<script src="assets/settings-v1846.js?v=18.46.1" defer></script>',
   '<script src="assets/offline-v18461.js?v=18.46.1" defer></script>',
   '<script src="assets/printer-bar-v18470.js?v=18.47.0" defer></script>',
-  '<script src="assets/day-summary-v18470.js?v=21.0.53" defer></script>',
+  '<script src="assets/day-summary-v18470.js?v=21.1.3" defer></script>',
   '<script src="assets/ratings-v1861.js?v=21.0.54" defer></script>',
   '<script src="assets/setup-mark-v1865.js?v=18.65.0" defer></script>',
   '<script src="assets/print-agent-v1862.js?v=21.0.54" defer></script>',
@@ -139,7 +139,7 @@ return [
   '<script src="assets/valmis-v1868.js?v=21.0.56" defer></script>',
   '<script src="assets/handed-site-v1876.js?v=21.0.40" defer></script>',
   '<script src="assets/kitchen-msg-v1881.js?v=21.0.41" defer></script>',
-  '<script src="assets/site-v1884.js?v=21.0.55" defer></script>',
+  '<script src="assets/site-v1884.js?v=21.1.3" defer></script>',
   '<script src="assets/print-wait-v19100.js?v=21.0.39" defer></script>',
   '<script src="assets/bonus-head-v19240.js?v=20.85.0" defer></script>',
   '<script src="assets/notify-v1929.js?v=19.31.0" defer></script>',

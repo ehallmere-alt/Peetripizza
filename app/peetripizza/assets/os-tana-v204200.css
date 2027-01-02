@@ -41,7 +41,6 @@ html body.os93 .ag42 .ev42 small{font-size:13px;color:#56655c}html body.os93 .ag
 html body.os93 .lg42{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:#56655c}html body.os93 .lg42 li{display:flex;align-items:center;gap:7px}
 html body.os93 .mo42{display:none}
 html body.os93 .sr42{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:820px){html body.os93 .su42{display:none!important}}
 @media(min-width:821px){
  html body.os93 .ph42{display:none}html body.os93 .mo42{display:block;margin-top:14px;border:1px solid #dde6e0;border-radius:14px;overflow:hidden}
  html body.os93 .wd42{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#f1f5f2;color:#56655c;font-size:14px;font-weight:700}html body.os93 .wd42 span{padding:8px 10px}

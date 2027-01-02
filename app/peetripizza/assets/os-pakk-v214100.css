@@ -52,9 +52,6 @@ html body.os93.v-tainas main>.pr48{width:auto}
 @media(max-width:480px){
  html body.os93.v-punktid .hero .brandsplit{flex-wrap:wrap}
  html body.os93.v-punktid .hero .brandsplit .bs{flex:1 1 auto;justify-content:center;padding:5px 4px!important;gap:4px;font-size:11.5px!important;letter-spacing:-.01em}
- html body.os93.org67.org67 .rdy430 li:not(:has(.m>:nth-child(2))){flex-wrap:nowrap}
- html body.os93.org67.org67 .rdy430 li:not(:has(.m>:nth-child(2)))>b{flex:1 1 0;min-width:0}
- html body.os93.org67.org67 .rdy430 li:not(:has(.m>:nth-child(2)))>.m{width:auto}
 }
 @media(max-width:374px){html body.os93.os93.org67.org67 header h1{font-size:14px!important;letter-spacing:-.03em!important}}
 @media screen and (max-width:640px){
@@ -140,10 +137,6 @@ html body.os93.org67 .a4 .a4kpis:has(>:nth-child(3):last-child){grid-template-co
 html body.os93 .empty22 .ph61{display:block;margin-top:4px;font-size:14px;color:#56655c}
 html body.os93.org67 .koik60>.of61{column-span:all;grid-column:1/-1;margin:0 0 16px!important;padding:16px 20px 10px}
 @media(min-width:721px){html body.os93.org67 .koik60>.of61 ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-html body.os93.org67.v-retseptid .rc251>.rc251-head.lt61{background:none;color:#13241b;padding:2px 4px;border-radius:0;box-shadow:none}
-html body.os93.org67.v-retseptid .rc251>.rc251-head.lt61::before,html body.os93.org67.v-retseptid .rc251>.rc251-head.lt61::after{content:none}
-html body.os93.org67.v-retseptid .lt61 p{color:#56655c}
-html body.os93.org67.v-retseptid .lt61 .bb99-print{border:1px solid #cfd9d2}
 html body.os93 .ln61{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-weight:650;text-decoration:none}
 html body.os93.v-tooted .sold580>header{flex-wrap:wrap;gap:8px 12px}
 html body.os93.v-tooted .sold580>header>.dt57{margin:0;border-radius:12px}

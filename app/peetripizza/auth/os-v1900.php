@@ -11,23 +11,6 @@ require_once __DIR__.'/site-ids-v19900.php'; // v19.91
 
 const PP1900_TAB_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.6z"/></svg>';
 
-/** Today's orders as a growing line (10:00 → closing), up to the current hour. */
-function pp1900_spark(array $hours,int $nowHour,string $brand): string {
-    $from=10;$to=23;
-    for($h=0;$h<24;$h++)if((int)($hours[$h]??0)>0){$from=min($from,$h);$to=max($to,$h+1);}
-    $to=min(24,$to);$end=min($to,max($from,$nowHour+1));
-    $s=0;for($h=0;$h<$from;$h++)$s+=(int)($hours[$h]??0);
-    $pts=[$from=>$s];for($h=$from;$h<$end;$h++){$s+=(int)($hours[$h]??0);$pts[$h+1]=$s;}
-    if($s<=0||count($pts)<2)return '';
-    $W=300;$H=56;$pad=4;
-    $x=static fn(float $h)=>round($pad+($h-$from)*($W-2*$pad)/max(1,$to-$from),1);
-    $y=static fn(float $v)=>round($H-$pad-$v*($H-2*$pad)/max(1,$s),1);
-    $d='';foreach($pts as $h=>$v)$d.=($d===''?'M':'L').$x($h).' '.$y($v).' ';
-    $d=trim($d);$lx=$x($end);$ly=$y($s);
-    return '<svg class="spark99 '.($brand==='pappa'?'pappa':'peetri').'" viewBox="0 0 '.$W.' '.$H.'" preserveAspectRatio="none" aria-hidden="true">'
-        .'<path class="a" d="'.$d.' L'.$lx.' '.($H-$pad).' L'.$x($from).' '.($H-$pad).' Z"/>'
-        .'<path class="l" d="'.$d.'"/><circle cx="'.$lx.'" cy="'.$ly.'" r="3.5"/></svg>';
-}
 
 function pp1900_medal(int $place): string {
     if($place<1)return '';

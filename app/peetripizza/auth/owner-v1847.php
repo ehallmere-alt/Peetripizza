@@ -213,11 +213,3 @@ function pp1847_point(int $id): array {
         'station_ago'=>$station,'print_waiting'=>$waiting,'wait'=>is_array($wait)?(int)($wait['minutes']??0):null,
         'today_orders'=>(int)($t['n']??0),'today_cents'=>(int)($t['m']??0),'days'=>$days];
 }
-/** Week report from the daily totals kept by kitchen-analytics.php (Tallinn days). */
-function pp1847_week(array $days,int $offsetDays=0): array {
-    $tz=new DateTimeZone('Europe/Tallinn');$end=(new DateTimeImmutable('now',$tz))->setTime(0,0)->modify('-'.$offsetDays.' days');
-    $T=['n'=>0,'m'=>0,'mn'=>0,'p'=>0,'late'=>0,'dl'=>0,'ps'=>0,'pn'=>0];
-    for($i=0;$i<7;$i++){$k=$end->modify('-'.$i.' days')->format('Y-m-d');$x=$days[$k]??null;if(!is_array($x))continue;foreach($T as $f=>$_)$T[$f]+=(float)($x[$f]??0);}
-    return ['orders'=>(int)$T['n'],'cents'=>(int)$T['m'],'avg_cents'=>$T['mn']?(int)round($T['m']/$T['mn']):null,'pizzas'=>(int)$T['p'],
-        'prep'=>$T['pn']?round($T['ps']/$T['pn'],1):null,'late'=>(int)$T['late'],'with_deadline'=>(int)$T['dl']];
-}

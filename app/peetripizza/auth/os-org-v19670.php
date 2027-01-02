@@ -38,16 +38,6 @@ function pp19670_subnav(string $view,bool $mgr): string {
     return pp206000_subnav($view,$mgr); // v20.60
 }
 
-/** v19.67 (4): Tahvel · Printer · Sait in one line for a Pitseeriad row (same words as Tervis). */
-function pp19670_health_line(int $id,array $point,DateTimeImmutable $nowT): string {
-    try{$r=pp19440_row($id,$point,$nowT);}catch(Throwable $e){return '';}
-    if($r['idle'])return '';
-    $L=['tahvel'=>'Tahvel','printer'=>'Printer','sait'=>'Koduleht'];
-    $o='<ul class="hl67" aria-label="Tervis">';
-    foreach($L as $k=>$lbl){$x=$r['parts'][$k]??null;if(!$x)continue;
-        $o.='<li class="'.htmlspecialchars($x[0],ENT_QUOTES).'" title="'.htmlspecialchars($x[1],ENT_QUOTES).'"><i aria-hidden="true"></i>'.$lbl.'<span class="sr">: '.htmlspecialchars($x[1],ENT_QUOTES).'</span></li>';}
-    return $o.'</ul>';
-}
 
 /** v19.67 (4): opening hours of every pizzeria (was the «Lahtiolekuajad» fold on Täna), for the bottom of Pitseeriad. */
 function pp19670_hours(array $ids,callable $nameOf,callable $brandChip,DateTimeImmutable $nowT): string {

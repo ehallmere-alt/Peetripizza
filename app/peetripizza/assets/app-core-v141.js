@@ -643,8 +643,6 @@ $('urgentOnly').addEventListener('change',e=>{urgentOnly=e.target.checked;render
 $('historySearch').addEventListener('input',e=>{historyQuery=e.target.value.trim().toLocaleLowerCase('et-EE');renderOrders()});
 function renderRush(){
  const open=shownOrders().filter(o=>o.status==='new'||o.status==='active');
- const late=open.filter(o=>remaining(o).late).length;
- const soon=open.filter(o=>!remaining(o).late&&orderDeadline(o)-Date.now()<5*60000).length;
  document.querySelectorAll('.ordercard').forEach(card=>{
   const timer=card.querySelector('[data-timer]');
   if(!timer)return;

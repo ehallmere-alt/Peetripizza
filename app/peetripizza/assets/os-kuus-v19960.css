@@ -45,7 +45,6 @@ html body.os93 .iv96 .vd96 p{flex-basis:100%;margin:0}
 html body.os93 .al96 a{grid-template-columns:minmax(0,1fr) auto}
 html body.os93 .me96 summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}
 html body.os93 .me96 summary h2{margin:0}
-html body.os93 .dp96 .oh96 tbody th>*{display:inline-block;vertical-align:middle;margin:0 8px 0 0}
 html body.os93 .ml96{margin-top:10px}
 @media (max-width:760px){
  html body.os93 .pr96{grid-template-columns:minmax(0,1fr)}
@@ -54,5 +53,4 @@ html body.os93 .ml96{margin-top:10px}
  html body.os93 .iv96 summary{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 0}
  html body.os93 .iv96 summary em{grid-column:2/-1;justify-self:start}
  html body.os93 .oh96 th,html body.os93 .oh96 td{padding:10px 6px}
- html body.os93 .dp96 .oh96 small{white-space:normal}
 }

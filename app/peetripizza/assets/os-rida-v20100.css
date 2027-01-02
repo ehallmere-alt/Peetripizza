@@ -1,6 +1,5 @@
 /* v20.1 Robinsoni OS, pack 2 (owner 24.12 «Улучшаем дизайн и функционал админки пока не скажу стоп»). Last OS layer, only overrides.
    ink #13241b, quiet #56655c, line #e4ebe6, green #17643f. No animation. */
-
 /* ---------- 1 pizzeria page: straight to another pizzeria ---------- */
 html body.os93.org67.v-koht main .back22{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px}
 html body.os93.org67 .jump201{position:relative}
@@ -14,10 +13,8 @@ html body.os93.org67 .jump201 li{margin:0;padding:0}
 html body.os93.org67 .jump201 a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:10px;color:#13241b;font-size:15px;font-weight:650;text-decoration:none}
 html body.os93.org67 .jump201 a img{width:22px;height:22px;margin:0;border-radius:6px;flex:none}
 @media (hover:hover){html body.os93.org67 .jump201 a:hover{background:#eef5f0}}
-
 /* ---------- 2 Aruanne: two lists side by side on the computer ---------- */
 @media (min-width:1000px){html body.os93.org67.v-aruanne .two20>.panel{height:100%;box-sizing:border-box}}
-
 /* ---------- 3 month report ---------- */
 @media screen{
  html body.os93.org67 .a4 .a4kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -47,15 +44,9 @@ html body.os93.org67 .jump201 a img{width:22px;height:22px;margin:0;border-radiu
  html body.os93.org67.kuu69 .a4 .a4kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
  html body.os93.org67.kuu69 .a4 .a4f{margin-top:5px;padding-top:3px}
 }
-
 /* ---------- 5 Koduleht ---------- */
 html body.os93.org67 .list86 .q86{font-weight:600;color:#56655c}
 html body.os93.org67 .sure86{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 html body.os93.org67 .sure86 input{width:22px;height:22px;margin:0;accent-color:#17643f}
-
-/* ---------- 6 «Valmis 6.01?» ---------- */
-html body.os93.org67 .rdy430 .all201{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:0;padding:6px 0;font-size:15px;color:#13241b}
-html body.os93.org67 .rdy430 .all201 a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#8a5a12;text-decoration:none}
-html body.os93.org67 .rdy430 .all201+ul{border-top:1px solid #e4ebe6}
 /* three facts under the day chart: no hole on the phone */
 @media (max-width:640px){html body.os93.org67.v-koht .sum800>li:last-child:nth-child(odd){grid-column:1/-1}}

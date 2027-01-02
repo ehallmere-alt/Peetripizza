@@ -159,7 +159,6 @@ try{(function(){
    widget.classList.toggle('pp131-alert',urgentCount>0);
    widget.classList.toggle('pp132-calm',urgentCount===0);
    widget.classList.toggle('pp131-critical',lateCount>0);
-   const aria=`Kiired tellimused: ${urgentCount}`; // v18.69: no latenessif(widget.getAttribute('aria-label')!==aria)widget.setAttribute('aria-label',aria);
  };
  const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(update);};
  const observer=new MutationObserver(schedule);
@@ -1969,7 +1968,7 @@ try{(function(){
    const ht=pp18581Handed(card);copy.hidden=false;
    if(ht){const lbl='ÜLE ANTUD · '+new Date(ht).toLocaleTimeString('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'});if(copy.dataset.pp18581Handed!==lbl)copy.dataset.pp18581Handed=lbl;}
    else if(copy.dataset.pp18581Handed!==undefined)delete copy.dataset.pp18581Handed;
-   const at=Number(card.dataset.readyAt);copy.classList.toggle('pp1711-late',false); // v18.69 owner: no lateness anywhere (was red frame after 15 min)
+   copy.classList.toggle('pp1711-late',false); // v18.69 owner: no lateness anywhere (was red frame after 15 min)
    list.push(copy);
   }
   for(const el of [...box.children])if(!list.includes(el))el.remove();
@@ -2815,7 +2814,6 @@ try{(function(){
    if(p&&(p.size||p.code))continue;
    parts.push(qty(q)+'× '+String((p&&p.name)||raw||'').split(' — ')[0]);
   }
-  let boxes=null;try{boxes=window.PPOrderInfo?.boxes(o)}catch(_){}
   // 18.72 owner: no boxes in the reminder (was: n+' karp '+k)
   return parts;
  }
@@ -3264,55 +3262,6 @@ try{(function(){
  const $q=(s,r)=>(r||document).querySelector(s);
  const qn=t=>{const m=String(t||'').match(/(\d+)/);return m?Number(m[1]):1;};
 
- function header(){
-  const bg=$q('.topbar .brandgroup');
-  if(bg&&!$q('.pp1741-brand',bg)){
-   const loc=($q('.pp114-location',bg)?.textContent||'').trim();
-   const nice=loc?loc.charAt(0).toUpperCase()+loc.slice(1).toLowerCase():'';
-   const d=document.createElement('div');d.className='pp1741-brand';
-   d.innerHTML='<strong></strong><small>Peetri Pizza</small>';
-   d.firstChild.textContent=nice||'Peetri Pizza';
-   if(!nice)d.lastChild.remove();
-   const mb=$q('#menuBtn',bg);mb?mb.after(d):bg.append(d);
-  }
-  const clock=$q('#pp1722-clock');
-  if(clock&&!$q('#pp1741-dot')){
-   const i=document.createElement('i');i.id='pp1741-dot';i.setAttribute('aria-hidden','true');clock.before(i);
-  }
-  const dot=$q('#pp1741-dot');
-  if(dot){
-   const chip=$q('#pp160-live-chip'),mode=$q('#pp172-mode');
-   const s=(chip&&chip.dataset.state)||(mode&&mode.dataset.state)||'demo';
-   if(dot.dataset.state!==s){dot.dataset.state=s;dot.title=s==='live'?'LIVE ühendus':s==='demo'?'DEMO (näidisandmed)':'LIVE ühendus katkes';}
-  }
-  const w=$q('#pp1722-wait');
-  if(w&&!$q('.pp1741-wi',w)){
-   w.insertAdjacentHTML('afterbegin','<svg class="pp1741-wi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>');
-   w.insertAdjacentHTML('beforeend','<svg class="pp1741-wc" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-  }
- }
-
- function menu(){
-  const nav=$q('.drawer nav');if(!nav)return;
-  const anchor=$q('#pp1735-sound-nav',nav);
-  if(!$q('#pp1741-ready-nav',nav)){
-   const b=document.createElement('button');b.type='button';b.id='pp1741-ready-nav';b.className='navitem';
-   b.innerHTML='<span aria-hidden="true">✓</span> <em>Valmis tellimused</em> <b class="pp1741-n"></b>';
-   anchor?anchor.before(b):nav.append(b);
-  }
-  if(!$q('#pp1741-mode-nav',nav)){
-   const b=document.createElement('button');b.type='button';b.id='pp1741-mode-nav';b.className='navitem';
-   b.innerHTML='<span aria-hidden="true">●</span> <em class="pp1741-mt"></em>';
-   anchor?anchor.before(b):nav.append(b);
-  }
-  const n=$q('#pp171-ready-count')?.textContent.trim()||'';
-  const rn=$q('#pp1741-ready-nav .pp1741-n');if(rn&&rn.textContent!==n)rn.textContent=n;
-  const live=($q('#pp172-mode')?.dataset.state||'demo')!=='demo';
-  const t=live?'LIVE · vaheta DEMO peale':'DEMO · vaheta LIVE peale';
-  const mt=$q('#pp1741-mode-nav .pp1741-mt');if(mt&&mt.textContent!==t)mt.textContent=t;
-  const mb=$q('#pp1741-mode-nav');if(mb)mb.dataset.state=live?'live':'demo';
- }
-
  window.addEventListener('click',e=>{
   const t=e.target instanceof Element&&e.target.closest('#pp1741-ready-nav,#pp1741-mode-nav');if(!t)return;
   e.preventDefault();e.stopPropagation();
@@ -3321,14 +3270,6 @@ try{(function(){
   else{const live=($q('#pp172-mode')?.dataset.state||'demo')!=='demo';$q('#pp172-mode button[data-mode="'+(live?'demo':'live')+'"]')?.click();}
   setTimeout(tick,300);
  },true);
-
- function heads(){
-  for(const[sel,txt]of[['.pp1723-col-new .section-head h2','Uued'],['.pp1723-col-work .section-head h2','Valmistamisel']]){
-   const h=$q('#ordersPage '+sel);if(!h)continue;
-   const tn=[...h.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
-   if(tn&&tn.textContent.trim()!==txt)tn.textContent=txt+' ';
-  }
- }
 
  function cards(){
   for(const card of document.querySelectorAll('#ordersPage .ordercard[data-order-id]')){
@@ -3744,7 +3685,6 @@ try{(function(){
   const tiles=[...rep.querySelectorAll('.pp1719-tiles>.pp1719-tile')];if(tiles.length<4)return;
   const val=i=>tiles[i]?.querySelector('strong')?.textContent?.trim()||'';
   const n=val(0),money=val(1),pz=val(3);
-  const word=(v,one,many)=>v+' '+(String(v)==='1'?one:many);
   let hero=rep.querySelector(':scope>.pp1749-hero');
   if(!hero){hero=document.createElement('div');hero.className='pp1749-hero';rep.querySelector('.pp1719-tiles')?.before(hero);}
   const html='<span><b>'+esc(n)+'</b> '+(n==='1'?'tellimus':'tellimust')+'</span><span><b>'+esc(pz)+'</b> '+(pz==='1'?'pitsa':'pitsat')+'</span><span><b>'+esc(money)+'</b> käive</span>';

@@ -1,6 +1,5 @@
 /* v20.8 Robinsoni OS, pack 8 (owner 24.12 «Го дальше»). Last OS layer, only overrides.
    ink #13241b, quiet #56655c, line #e4ebe6, green #17643f. No animation. */
-
 /* ---------- 1–3 Pizzeria page ---------- */
 html body.os93.org67 .wk41 .wk41f{max-width:640px}
 html body.os93.org67 .wk41 .wk41s{max-height:none}
@@ -22,20 +21,14 @@ html body.os93.org67.v-koht .ch208{display:grid;grid-template-columns:minmax(0,1
  html body.os93.org67 .wk41 .wk41t li>.d69{justify-self:start}
  html body.os93.org67 .wk41 .wk41t li>small{color:#56655c}
 }
-
 html body.os93 #graafik .sum800 .w208{font-style:normal}
 @media (max-width:640px){html body.os93.org67 #graafik .sum800 .w208{display:none}}
 @media (min-width:1000px){
  html body.os93.org67.v-koht .ch208>.wk41{display:flex;flex-direction:column}
  html body.os93.org67.v-koht .ch208>.wk41 .wk41f{margin:auto 0;width:100%}
 }
-
-/* ---------- 4 Koduleht ---------- */
-html body.os93.org67 .un208{margin:8px 0 0}
-html body.os93.org67 .un208 summary{display:flex;align-items:center;min-height:44px;color:#56655c;font-size:14.5px;font-weight:650;cursor:pointer}
 html body.os93.org67 :is(.un208,.mr208,.pv208,.hw208) summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid #17643f;border-width:0 2px 2px 0;transform:rotate(45deg)}
 html body.os93.org67 :is(.un208,.mr208,.pv208,.hw208)[open] summary::after{margin-top:4px;transform:rotate(225deg)}
-
 /* ---------- 5 SMS kliendile ---------- */
 html body.os93.org67 .sms75f{gap:14px!important;max-width:760px!important}
 html body.os93.org67 .sms75f>:is(p,label),html body.os93.org67 .sms75f .mr208>label{margin:0!important}
@@ -46,7 +39,6 @@ html body.os93.org67 .sms75f .mr208[open]>label{margin-bottom:14px!important}
  html body.os93.org67 .sms75f{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  html body.os93.org67 .sms75f>:is(p,.chk,.mr208){grid-column:1/-1}
 }
-
 /* ---------- 6 Esmaspäeva kiri, Google ---------- */
 html body.os93.org67 .pv208{margin:14px 0 0}
 html body.os93.org67 .pv208 summary,html body.os93.org67 .hw208 summary{display:inline-flex;align-items:center;min-height:44px;color:#17643f;font-size:14.5px;font-weight:700;cursor:pointer}
