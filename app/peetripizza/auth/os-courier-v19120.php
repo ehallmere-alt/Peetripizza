@@ -35,6 +35,11 @@ function pp19120_wait(int $id,string $from,string $to): ?array {
     return ['n'=>$n,'med'=>$med,'long'=>count(array_filter($w,static fn($m)=>$m>PP19120_LONG_MIN))];
 }
 
+/** v21.0.97: the number on its tile: «4 min», with more pizzerias «4–9 min». */
+function pp19120_hint(array $ids,DateTimeImmutable $now): string {
+    $m=[];foreach($ids as $id)if($x=pp19120_wait((int)$id,$now->modify('-6 days')->format('Y-m-d'),$now->modify('+1 day')->format('Y-m-d')))$m[]=(int)round($x['med']);
+    return !$m?'':(min($m)===max($m)?'':min($m).'–').max($m).' min';
+}
 /** The «Kuller ootab» panel for the Täna view: last 7 days, one row per pizzeria with courier orders. '' when there is none. */
 function pp19120_panel(array $ids,DateTimeImmutable $now,callable $nameOf,callable $brandChip): string {
     $from=$now->modify('-6 days')->format('Y-m-d');$to=$now->modify('+1 day')->format('Y-m-d');
@@ -44,13 +49,13 @@ function pp19120_panel(array $ids,DateTimeImmutable $now,callable $nameOf,callab
     $worst=count($rows)>1&&reset($rows)['med']>end($rows)['med']?array_key_first($rows):null;
     $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $min=static fn(float $m):string=>number_format(round($m),0,',','').' min';
-    $o='<details class="panel wide cmpwrap69 daystable fold81" id="kuller"><summary><h2>'.(function_exists('pp1895_ico')?pp1895_ico('clock'):'').'Kuller ootab</h2><span>7 päeva</span></summary>';
+    $o='<section class="panel wide cmpwrap69 kl97" id="kuller"><header><h2>'.(function_exists('pp1895_ico')?pp1895_ico('clock'):'').'Kuller ootab</h2><p>Viimased 7 päeva.</p></header>';
     $o.='<div class="tablewrap"><table class="report cmp69"><caption class="sr">Kuller ootab, 7 päeva</caption><thead><tr><th>Pitseeria</th><th>Kulleri tellimusi</th><th>Tavaliselt ootab</th><th>Üle '.PP19120_LONG_MIN.' min</th></tr></thead><tbody>';
     foreach($rows as $id=>$x){
         $o.='<tr><th>'.$brandChip($id).$e($nameOf($id)).'</th><td data-l="Kulleri tellimusi">'.(int)$x['n'].'&nbsp;tell.</td>';
         $o.='<td data-l="Tavaliselt ootab"'.($id===$worst?' class="w69"':'').'>'.str_replace(' ','&nbsp;',$e($min($x['med']))).'</td>';
         $o.='<td data-l="Üle '.PP19120_LONG_MIN.' min">'.(int)$x['long'].'&nbsp;üle&nbsp;'.PP19120_LONG_MIN.'&nbsp;min</td></tr>';
     }
-    $o.='</tbody></table></div><p class="note">Aeg nupust Valmis kuni Üle antud, ainult kulleri tellimused. Mida vähem, seda soojem pitsa.</p></details>';
+    $o.='</tbody></table></div><p class="nt97">Viimased 7 päeva. Aeg nupust Valmis kuni Üle antud, ainult kulleri tellimused. Mida vähem, seda soojem pitsa.</p></section>';
     return $o;
 }

@@ -256,8 +256,7 @@ function pp19280_tasks(array $c): array {
     foreach(pp19280_visible('lepingud',pp19280_all('lepingud'),false,$c['ids'],$c['today']) as $r){if(!empty($r['demo']))continue;
         $d=pp19280_days($r['end'],$c['today']);if($d===null||$d>PP19280_SOON)continue;
         $t[]=['?v=fr&s=lepingud',($c['nameOf'])($r['pid']).': leping '.($d<0?'on lõppenud':($d===0?'lõpeb täna':'lõpeb '.$d.' päeva pärast'))];}
-    $of=count(array_filter(pp19280_visible('pakkumised',pp19280_all('pakkumised'),false,$c['ids'],$c['today']),static fn($r)=>empty($r['demo'])));
-    if($of)$t[]=['?v=fr&s=pakkumised',$of.' '.($of===1?'kehtiv pakkumine':'kehtivat pakkumist')];
+    // v21.0.96: an offer of a supplier is no task, it has its own page in Tainas ja ost
     return $t;
 }
 

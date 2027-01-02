@@ -74,14 +74,14 @@ function ppfr_book_page(array $c): string {
     if($h!=='')$S[]=['Koolitus',$h];
     [$F,$N]=ppfr_book_recipes($b);$h='';
     foreach($F+$N as $id=>$r){$sz=pp19251_used_sizes($r);$src=$r['photo']!==''?pp204100_small(pp20500_src((string)$id,$r)):'';
-        $h.='<article class="rc43"><header>'.($src!==''?'<img src="'.$src.'" alt="" loading="eager">':'').'<h4>'.$e($r['name']).'</h4></header>';
-        if($sz){$h.='<table><thead><tr><th>Koostis</th>';foreach($sz as $s)$h.='<th>'.$e(PP19251_SIZES[$s]).'</th>';$h.='</tr></thead><tbody>';
-            foreach($r['rows'] as $x){$h.='<tr><th>'.$e($x['i']).'</th>';foreach($sz as $s){$v=$x['g'][$s]??'';$h.='<td>'.($v===''?'–':$e($v.(preg_match('/^\d+([.,]\d+)?$/',$v)?' g':''))).'</td>';}$h.='</tr>';}$h.='</tbody></table>';}
+        $nv97=($nv97??'').'<li><a href="#r97-'.$e((string)$id).'">'.$e($r['name']).'</a></li>';$h.='<article class="rc43" id="r97-'.$e((string)$id).'"><header>'.($src!==''?'<img src="'.$src.'" alt="" loading="eager">':'').'<h4>'.$e($r['name']).'</h4></header>';
+        if($sz){$h.='<table><thead><tr><th>Koostis, g</th>';foreach($sz as $s)$h.='<th>'.$e(PP19251_SIZES[$s]).'</th>';$h.='</tr></thead><tbody>';
+            foreach($r['rows'] as $x){$h.='<tr><th>'.$e($x['i']).'</th>';foreach($sz as $s){$v=$x['g'][$s]??'';$h.='<td>'.($v===''?'–':$e($v)).'</td>';}$h.='</tr>';}$h.='</tbody></table>';}
         else $h.='<p>'.$e(implode(', ',array_column($r['rows'],'i'))).'</p><p class="no43">Grammid lisanduvad.</p>';
         if($r['bake']!=='')$h.='<p><b>Ahi:</b> '.$e($r['bake']).'</p>';
         if($r['steps']){$h.='<ol>';foreach($r['steps'] as $x)$h.='<li>'.$e($x).'</li>';$h.='</ol>';}
         $h.=pp203000_al_html($r).'</article>';}
-    if($h!=='')$S[]=['Retseptid','<div class="rs43b">'.$h.'</div>'];
+    if($h!=='')$S[]=['Retseptid',(count($F+$N)>5?'<ul class="nv97 noprint" aria-label="Pitsad">'.$nv97.'</ul>':'').'<div class="rs43b">'.$h.'</div>'];
 
     $o.='<article class="bk43 '.$b.'43"><header class="cv43"><img src="../assets/reel-v1883/'.($b==='pappa'?'pappa-logo.jpg':'peetri-logo-green.png').'" alt="'.$name.'"><h2>Standardite raamat</h2><p>'.$name.'</p><small>'.(new DateTimeImmutable('now',new DateTimeZone('Europe/Tallinn')))->format('j.m.Y').'</small></header><nav class="toc43" aria-label="Sisukord"><h3>Sisukord</h3><ol>';
     foreach($S as $i=>[$x])$o.='<li><a href="#o43-'.$i.'">'.$x.'</a></li>';$o.='</ol></nav>';
