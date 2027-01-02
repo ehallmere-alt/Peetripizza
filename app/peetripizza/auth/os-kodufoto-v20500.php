@@ -7,9 +7,6 @@ declare(strict_types=1);
  * The photos and the list came with the release (assets/menuu-v20500/, auth/os-kodufoto-andmed-v20500.php): nothing is asked from the sites.
  * An own photo, own ingredients and a deleted recipe are never touched. private_data/recipes-site-v20500.json remembers what was added.
  */
-const PP20500_COMMON=3; // a product of at least this many pizzerias is on the menu, the rest is folded
-// v20.9 owner 24.12 «Да, только в некоторых точках»: pizzas of single pizzerias that are on the menu anyway, with the pizzerias under them
-const PP20900_ONLY=['peetri|4-juustu pizza'=>[47=>'Kolde Selver',63=>'Telliskivi'],'peetri|caesari pizza'=>[47=>'Kolde Selver',63=>'Telliskivi']];
 
 function pp20500_data(): array {static $d=null;return $d??=require __DIR__.'/os-kodufoto-andmed-v20500.php';}
 function pp20500_url(string $file): string {return '../assets/menuu-v20500/'.rawurlencode($file).'.webp';}

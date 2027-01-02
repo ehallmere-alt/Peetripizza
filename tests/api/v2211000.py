@@ -1,4 +1,4 @@
-# 21.1.8: long lists of Robinsoni OS stand in two columns on a computer. Source check: the rules and the markup they hang on. Runs without the server.
+# 21.1.10: long lists of Robinsoni OS stand in two columns on a computer. Source check: the rules and the markup they hang on. Runs without the server.
 import os,re
 A=os.path.dirname(os.path.abspath(__file__));P=os.path.join(A,'..','..','app','peetripizza')
 rd=lambda f:open(os.path.join(P,f),encoding='utf-8').read()

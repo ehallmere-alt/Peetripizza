@@ -3,7 +3,7 @@
 A selector is removed only when it asks for a class or an id that appears nowhere in the PHP, JS, HTML and JSON of the app.
 Names put together while running ('k-'+x, `k-${x}`, 'k-'.$x, k-<?=) keep everything that starts the same way;
 $word.'41' keeps every word of the app that ends with 41.
-Inside :not() / :is() / [..] nothing is judged. Files of dashboard.php and omanik.php.
+Inside :not() / :is() / [..] nothing is judged. Every style file that a page of the app names (21.1.9: also the side pages and dough.php).
 usage: css-dead.py APP_DIR            count and names
        css-dead.py APP_DIR --write    remove (then run css-overlap.py, kitchen-bundle.py and raise ?v= of the changed files)"""
 import re,sys,glob,os,importlib.util,collections
@@ -12,9 +12,9 @@ o=importlib.util.module_from_spec(sp);sp.loader.exec_module(o)
 def main():
     app=sys.argv[1];write='--write' in sys.argv
     files=[]
-    for p in('dashboard.php','omanik.php') :
+    for p in ['dashboard.php','omanik.php']+sorted(os.path.relpath(x,app) for x in glob.glob(app+'/*.php')+glob.glob(app+'/auth/*.php')):
         page=re.sub(r'<!--.*?-->','',open(app+'/'+p,encoding='utf-8').read(),flags=re.S)
-        files+=[x for x in re.findall(r'<link rel="stylesheet" href="(?:\.\./)?assets/([^"?]+\.css)',page) if x not in files]
+        files+=[x for x in re.findall(r'assets/([\w.-]+\.css)',page) if x not in files and '-all-' not in x and os.path.isfile(app+'/assets/'+x)]
     corp=''
     for f in glob.glob(app+'/**/*',recursive=True):
         if f.endswith(('.php','.js','.html','.json')) and '/tools/' not in f and 'kitchen-all' not in f and 'dough-all' not in f:corp+=open(f,encoding='utf-8',errors='ignore').read()+'\n'
@@ -23,7 +23,7 @@ def main():
     ends=set(re.findall(r"(?:[.+]\s*['\"`]|\}|\?>)([\w-]+)",corp))  # $word.'41' : a name put together from the other side
     alone=set(re.findall(r'[\'"`]([\w-]+)[\'"`]',corp))|set(re.findall(r'[{,]\s*([\w]+)\s*:',corp))  # $brand.'-'.$colour : both halves are words of their own
     def alive(t):
-        return t in words or any(t[:i] in alone and t[i+1:] in alone for i,c in enumerate(t) if c=='-') or any(t!=e and t.endswith(e) and (t[:-len(e)] in words or t[:-len(e)] in glued) for e in ends) or any(t.startswith(p) and (p[-1] in '-_' or re.fullmatch(r'\w{1,8}' if len(p)>1 else r'\d{1,3}',t[len(p):])) for p in glued)
+        return t in words or any(t[:i] in alone and t[i+1:] in alone for i,c in enumerate(t) if c=='-') or any(t!=e and t.endswith(e) and (t[:-len(e)] in words or t[:-len(e)] in glued) for e in ends) or any(t.startswith(p) and (p[-1] in '-_' or re.fullmatch(r'\w{1,8}' if len(p)>1 else r'\d{1,3}|[0-9a-f]{6}',t[len(p):])) for p in glued)
     names=collections.Counter();rules=parts=0
     for f in files:
         p=app+'/assets/'+f;s=open(p,encoding='utf-8').read();cut=[]
