@@ -1771,7 +1771,7 @@ await test('v19.53: Kaebused tab hidden on the phone (it lives in «Veel»), sho
  const ph=await p.evaluate(()=>getComputedStyle(document.querySelector('.tab-kaebused')).display);
  await p.setViewportSize({width:1024,height:768});
  const tb=await p.evaluate(()=>[getComputedStyle(document.querySelector('.tab-kaebused')).display,getComputedStyle(document.querySelector('.send47 button')).backgroundColor,getComputedStyle(document.querySelector('.n47')).backgroundColor]);
- assert(ph==='none'&&tb[0]!=='none'&&tb[1]==='rgb(30, 138, 85)'&&tb[2]!=='rgba(0, 0, 0, 0)','phone '+ph+' tablet '+tb.join(','));
+ assert(ph==='none'&&tb[0]!=='none'&&tb[1]==='rgb(23, 100, 63)'&&tb[2]!=='rgba(0, 0, 0, 0)','phone '+ph+' tablet '+tb.join(','));
  await p.close();
 });
 await test('v19.54: size chip hidden over three 1× lines, shown from 4; phone 360 px — Boonused star does not touch the Ooteaeg «−»',async()=>{

@@ -37,7 +37,7 @@ function pp203200_ost_page(array $c): string {
     $o.='<div class="tablewrap"><table class="report"><thead><tr><th>Koostisosa</th><th>Nädalaks</th><th class="w">Köögis on</th><th class="w">Telli</th></tr></thead><tbody>';
     foreach($T['g'] as $n=>$g)$o.='<tr><th>'.$e($n).'</th><td>'.pp203200_kg((float)$g).'</td><td class="w"></td><td class="w"></td></tr>';
     $o.='</tbody></table></div>';
-    $o.='<p class="hint30">Viimase 7 täis päeva müük × retsept'.($sp?' + '.$sp.'% varu':'').', ümardatud üles. Lisandeid, jooke ja praaki see ei arvesta. OS ise midagi ei telli.</p>'
+    $o.='<p class="hint30">Viimase 7 täispäeva müük × retsept'.($sp?' + '.$sp.'% varu':'').', ümardatud üles. Lisandeid, jooke ja praaki see ei arvesta. OS ise midagi ei telli.</p>'
         .(($h54=pp212700_list($c['now']->modify('-7 days')->format('Y-m-d'),$c['now']->format('Y-m-d')))!==''?'<p class="hint30">Nende päevade sees oli püha ('.$h54.'), tavaline nädal võib olla teistsugune.</p>':'');
     return $o.'</section>';
 }

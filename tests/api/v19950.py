@@ -51,7 +51,7 @@ check('saved and sent to the kitchens',c==303 and 'ok95=sent' in l and r['p']=='
 t=J('owner-tasks-v1881.json')['t']
 check('the kitchens get one task, only the chosen ones',list(t)==[r['task']] and sorted(t[r['task']]['to'])==[47,65] and '7,90 €' in t[r['task']]['t'],t)
 c,h,_=req(o,'os/?v=kampaaniad&k='+k)
-check('result: +100 %, only days that both have, today left out',not bad(h) and '300,00 €' in h and 'enne 150,00 €' in h and '+100%' in h and '3 päeva, 1 pitseeria' in h and 'reklaam maksis 50,00 €' in h,re.findall(r'<dl class="res95">.*?</p>',h,re.S))
+check('result: +100 %, only days that both have, today left out',not bad(h) and '300,00\u00a0€' in h and 'enne 150,00\u00a0€' in h and '+100%' in h and '3 päeva, 1 pitseeria' in h and 'reklaam maksis 50,00 €' in h,re.findall(r'<dl class="res95">.*?</p>',h,re.S))
 camp(k=k,kitchen='1',d='Uus tekst');t=J('owner-tasks-v1881.json')['t']
 check('sent again: the old task is replaced',len(t)==1 and 'Uus tekst' in list(t.values())[0]['t'],t)
 c,h,_=req(o,'os/?v=kampaaniad');check('list: Käib',c==200 and not bad(h) and '<h3>Käib</h3>' in h and k in h)

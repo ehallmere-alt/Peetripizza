@@ -607,9 +607,11 @@ function pp19530_ticket_html(array $c,string $id,array $t): string {
     $o.='</div><section class="rep47" id="vastus"><h2>Vasta kliendile</h2>';
     $o.='<p class="tpl47">';foreach(PP19530_TPL_NAMES as $k=>$v)$o.='<a href="?v=kaebus&amp;k='.$e($id).'&amp;mall='.$k.'&amp;keel='.$e($lang).'#vastus"'.($k===$mall?' aria-current="true"':'').'>'.$e($v).'</a>';$o.='</p>';
     $o.='<p class="lang47">';foreach(PP19530_LANGS as $k=>$v)$o.='<a href="?v=kaebus&amp;k='.$e($id).'&amp;mall='.$e($mall!==''?$mall:'vabandus').'&amp;keel='.$k.'#vastus"'.($k===$lang?' aria-current="true"':'').'>'.strtoupper($k).'</a>';$o.='</p>';
-    $o.='<div class="comp47b"><span>Hüvitis ühe vajutusega:</span>';foreach(PP19530_CODE_KINDS as $k=>$v){$left=count($s['codes'][$k]);
-        $o.='<form method="post">'.$csrf.'<input type="hidden" name="action" value="kb-comp"><input type="hidden" name="kind" value="'.$k.'"><button type="submit"'.($left===0&&empty($t['demo'])?' disabled':'').'>'.$e($v).'<small>'.(!empty($t['demo'])?'näidiskood':$left.' koodi').'</small></button></form>';}
-    $o.='</div>';
+    $any11=!empty($t['demo'])||array_filter(array_map(static fn($k)=>count($s['codes'][$k]),array_keys(PP19530_CODE_KINDS))); // v21.1.2: two dead buttons with «0 koodi» were no help
+    if(!$any11)$o.='<p class="hint47">Hüvitise koode pole.'.(!empty($c['boss'])?' <a href="?v=kaebused&amp;seaded=1#koodid">Lisa koodid</a>':'').'</p>';
+    else{$o.='<div class="comp47b"><span>Hüvitis ühe vajutusega:</span>';foreach(PP19530_CODE_KINDS as $k=>$v){$left=count($s['codes'][$k]);
+        $o.='<form method="post">'.$csrf.'<input type="hidden" name="action" value="kb-comp"><input type="hidden" name="kind" value="'.$k.'"><button type="submit"'.($left===0&&empty($t['demo'])?' disabled':'').'>'.$e($v).'<small>'.(!empty($t['demo'])?'näidiskood':($left===1?'1 kood':$left.' koodi')).'</small></button></form>';}
+    $o.='</div>';}
     $o.='<form method="post" class="send47">'.$csrf.'<input type="hidden" name="action" value="kb-reply"><label for="kb47text">Vastus</label><textarea id="kb47text" name="text" rows="9" maxlength="6000">'.$e($text).'</textarea>';
     $live=!empty($t['demo'])?'Näidis: midagi ei saadeta.':($s['send']&&pp19530_gmail_ready()?'Läheb kliendile '.$t['email'].' samasse kirjavahetusse.':'Saatmine on väljas: vastus jääb mustandiks.');
     $o.='<p class="hint47">'.$e($live).'</p><button type="submit">'.($s['send']&&empty($t['demo'])&&pp19530_gmail_ready()?'Saada vastus':'Salvesta vastus').'</button></form></section></article>';

@@ -179,7 +179,7 @@ function pp1861_heat_html(array $wh,array $dayCountByWd): string {
     if($max<=0)return '';
     $from=min($from,11);$to=max($to,22);
     $o='<div class="heat" role="table" aria-label="Keskmiselt tellimusi tunnis"><div class="hr" role="row"><span role="columnheader" class="wd"><span class="sr">Päev</span></span>';
-    for($h=$from;$h<$to;$h++)$o.='<span role="columnheader" class="hh">'.($h%2===0?sprintf('%02d',$h):'').'</span>';
+    for($h=$from;$h<$to;$h++)$o.='<span role="columnheader" class="hh">'.($h%2===0?sprintf('%02d',$h):'<i class="sr">'.sprintf('%02d',$h).'</i>').'</span>';
     $o.='</div>';
     foreach(PP1861_WD as $wd=>$s){
         $o.='<div class="hr" role="row"><span role="rowheader" class="wd">'.$s.'</span>';

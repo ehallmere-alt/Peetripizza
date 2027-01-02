@@ -96,7 +96,7 @@ function pp203000_pieces_html(array $r,array $c,string $today): string {
     $P=pp203000_pieces($r,$c['pts'],$today);if(!$P)return '';
     uasort($P,static fn($x,$y)=>$y[1]<=>$x[1]);$e='pp19950_e';$s=[array_sum(array_column($P,0)),array_sum(array_column($P,1))];
     $row=static fn(string $n,array $x,string $cl=''):string=>'<tr'.$cl.'><th>'.$n.'</th><td>'.pp203000_n($x[0]).'</td><td><b>'.pp203000_n($x[1]).'</b> '.pp1861_delta($x[1],$x[0]).'</td></tr>';
-    $o='<h3>Müüdud: '.pp203000_a($r['tn']).'</h3><div class="tablewrap"><table class="report tk30"><thead><tr><th>Pitseeria</th><th>Enne</th><th>Ajal</th></tr></thead><tbody>';
+    $o='<h3>Müüdud: '.pp203000_a($r['tn']).'</h3><div class="tablewrap jk30"><table class="report tk30"><thead><tr><th>Pitseeria</th><th>Enne</th><th>Ajal</th></tr></thead><tbody>';
     if(count($P)>1)$o.=$row('Kokku',$s,' class="sum30"');
     foreach($P as $id=>$x)$o.=$row(($c['brandChip'])((int)$id).$e(($c['nameOf'])((int)$id)),$x);
     return $o.'</tbody></table></div>';
