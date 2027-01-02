@@ -2,7 +2,7 @@
 /** Auto-generated 21.1.3 file checksum map; do not include this file itself. */
 return [
     '.htaccess' => '01340306494229252838030ccd5be2a86ccdbe434513eb3258188443c7fd5db1',
-    'CHANGELOG.md' => '282c8aaff1c13c2dfdb7118a74df313643d6062eae404145e4619d1d69914de2',
+    'CHANGELOG.md' => 'dbd773df34e4de1bf8aa5e898b004123e394d70dcafd7498c4457f461cad43d3',
     'CLAUDE-HANDOFF.md' => '680231280713651685775d0cda10680a646809c96c57709377f84a450c9e95e5',
     'DEPLOY.md' => '68382b7ce9749f9dbef310ac30c6834b19e0c2479e01e42d8720aba0bb839918',
     'MAINTENANCE-AUDIT-2026-11-17.md' => '2c7da0ceda081899133a95f0afdbcd87e79de08548783808858d6656f79ce38e',
@@ -912,7 +912,7 @@ return [
     'assets/os-tana-v204200.js' => 'dfa13dfb69ccace2bbf2c8791e28fcebd0e8655b40eb21ae2f996ca6d61d240d',
     'assets/os-tapp-v202800.css' => 'bc5bc5c18680e9dc2221b8a043704c52cb271f91e41c6edf0fbbfbf21d7d56f1',
     'assets/os-teekond-v204400.css' => '01204bf414748eda8fffea1b34684cbd69b08b304406106f7d299cb30cbf1cf0',
-    'assets/os-telefon-v206500.css' => '117028cf8845e6bb567cd37b1c7f314fb1042cb26e3f21fc6b385ddf0d980593',
+    'assets/os-telefon-v206500.css' => '28c74cef75ccc215f1810e7c304407f806e6e9d13f081cf674ef019a3361732b',
     'assets/os-telefon-v206500.js' => '5a22fe9a8eb36a9e71cc5b325ffcb4e84f5ec42a2bda6d2285259acc81fe817b',
     'assets/os-tellimus-v205300.css' => '411b653224918376ddf94a5287f45de0faccb8c8499418dc64261337a9f94d96',
     'assets/os-tellimus-v205300.js' => 'f336cc50a54ca170aa446998bc6b8b9581833a5361da72b933e2a96bb4621471',
@@ -1257,7 +1257,7 @@ return [
     'auth/os-chart-v19800.php' => 'd3fa0d1ea7c3692354979bfb942d0bd86aabe72f8bcd519f8d544e67f8fde670',
     'auth/os-courier-v19120.php' => 'd2a374351cc377b28b9a8610d9b78811ef11456828afa9519f918b19dda3dffb',
     'auth/os-css-v204100.php' => 'b9fc83c048a98c13b1703ebe15932a8cf7cbc83c155a2771d38b697f1a19f7ad',
-    'auth/os-ekraanid-v203800.php' => '55b9253d35ce766fe372a17c3d96a845c25775061ea7beed8c625f5864535028',
+    'auth/os-ekraanid-v203800.php' => '3770962a37d82b8034457067dc025d2fb4145411c41fa6a51680c5d2c6a9fcf6',
     'auth/os-ekraanid2-v204200.php' => '8d1bd84924d412ae906af52fb27da432bacf8d794520200877b8203e7ee69c0b',
     'auth/os-eksam-v204400.php' => '5bb134a8612a8bc0397997d9953748c17a08b8a6967d3fe19f95d9678d40fb0f',
     'auth/os-feed-v1901.php' => '5855537c8005c2d179d7beabb5ebe3090312549de38b6db19fd7db91e6a89acd',

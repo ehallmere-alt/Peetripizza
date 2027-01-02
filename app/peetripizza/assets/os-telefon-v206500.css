@@ -272,3 +272,14 @@ html body.os93 .iv96 summary b{color:#13241b}
 }
 @media(min-width:375px) and (max-width:760px){html body.os93:not(.tx1):not(.tx2) .it88.hk45 li.hd98{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:2;background:#fff}}
 @media(min-width:721px){html body.os93 .iv96>summary{padding-block:9px}}html body.os93 .k95>header+.hint95{margin:2px 0 6px}
+/* v21.1.3: Ekraanid on a phone: first the picture of what the screen shows, then the list; parts to add are tiles, two in a row */
+@media(max-width:1099px){
+ html body.os93 .two38{gap:12px}html body.os93 .two38 aside{display:contents}html body.os93 .two38 aside>*{min-width:0;margin:0}html body.os93 .two38 aside>.rw42{margin-top:8px}html body.os93 .two38 aside>.rw42,html body.os93 .two38 aside>.rw42+.hint30,html body.os93 .two38 aside>.seg34{order:-1}
+}
+@media(max-width:720px){
+ html body.os93:not(.tx1):not(.tx2) .ad38{grid-template-columns:repeat(2,minmax(0,1fr))}html body.os93.org67:not(.tx1):not(.tx2) .kv38p .ad38 form button:not(.btn30):has(.sc70){grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;row-gap:6px;padding:10px 8px!important;text-align:center}html body.os93.org67:not(.tx1):not(.tx2) .kv38p .ad38 form button:not(.btn30) small{font-size:12.5px;line-height:1.3}
+}
+/* v21.1.3: Partneri teekond on a phone: the date stands at the end of the row, not on a third line */
+@media(max-width:720px){
+ html body.os93:not(.tx2) .bd43 li>a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding-block:8px}html body.os93:not(.tx2) .bd43 li>a>.due43{grid-column:2;grid-row:1/3;margin:0}html body.os93:not(.tx2) .bd43 li>a>:is(b,small){grid-column:1}
+}
