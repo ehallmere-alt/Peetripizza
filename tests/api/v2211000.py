@@ -15,5 +15,7 @@ for cls,name in(('kb47l','Kaebused'),('fr280-list','Lepingud, Tarnijad, Koolitus
 check('a year heading keeps the whole row',re.search(r'\.yr94\{grid-column:1/-1\}',css) and 'yr94' in php)
 check('no two columns on a phone',not re.search(r'@media\(max-width:\d+px\)\{[^@]*(kb47l|al96|\.l72):?[^{]*\{[^}]*repeat\(2',css))
 check('Köögile: «Kustuta» at the end of the task',re.search(r'\.tasks81 \.tt81>form\{grid-column:2',css) and 'tt81' in php)
+check('tablet: two columns from 721 px, Kaebused from 1020 px',re.search(r'@media\(min-width:721px\)\{[^@]*\.fr280-list',css) and re.search(r'@media\(min-width:1020px\)\{[^@]*ul\.kb47l',css))
+check('tablet: a group of Seaded stays whole',re.search(r'@media\(min-width:721px\) and \(max-width:899px\)\{[^@]*columns:2[^@]*nth-of-type\(3\)\{break-before:column',css))
 check('the page asks for the new styles',re.search(r'os-telefon-v206500\.css\?v=21\.(1\.[89]|1\.\d\d|[2-9])',rd('omanik.php')))
 print('ALL OK' if all(res) else 'FAILED');raise SystemExit(0 if all(res) else 1)
