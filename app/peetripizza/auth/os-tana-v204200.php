@@ -10,7 +10,7 @@ declare(strict_types=1);
 const PP204200_FILE='os-tana-v204200.json';
 const PP204200_BLOCKS=['raha'=>'Käive ja tellimused','pitseeriad'=>'Pitseeriad','kokku'=>'Päeva kokkuvõte','memo'=>'Meelespea','pilk'=>'Vajab pilku','kalender'=>'Järgmised 7 päeva','tainas'=>'Tainas','hinded'=>'Hinded','kampaania'=>'Kampaaniad'];
 const PP204200_USUAL=['raha','pitseeriad','kokku','memo'];
-const PP204200_KIND=['kampaania'=>'Kampaania','postitus'=>'Postitus','puha'=>'Püha','uus'=>'Uus pitsa','leping'=>'Leping lõpeb','yleandmine'=>'Üleandmine','tainas'=>'Tainapäev'];
+const PP204200_KIND=['kampaania'=>'Kampaania','postitus'=>'Postitus','puha'=>'Püha','uus'=>'Uus pitsa','leping'=>'Leping lõpeb','yleandmine'=>'Üleandmine','avamine'=>'Avamine','partner'=>'Partner','tainas'=>'Tainapäev'];
 const PP204200_MON=[1=>'Jaanuar','Veebruar','Märts','Aprill','Mai','Juuni','Juuli','August','September','Oktoober','November','Detsember'];
 
 function pp204200_e(mixed $v): string {return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -79,6 +79,10 @@ function pp204200_events(string $from,string $to,array $c): array {
         foreach(pp203700_items() as $id=>$x)if($x['date']!==''&&$in($x['date']))$o['r'.$id]=['a'=>$x['date'],'b'=>$x['date'],'k'=>'postitus','t'=>($x['o']['t']!==''?$x['o']['t']:pp203700_title($x['o']['p'])).($x['done']?' ✓':''),'h'=>'?v=kampaaniad&osa=reklaam&leht=plaan#r'.$id];
         foreach((array)(pp1881m_read(PP204100_FILE)['u']??[]) as $id=>$r)if(is_array($r)&&($r['dec']??'')!=='lopetan'&&pp19950_date_ok((string)($r['from']??''))&&$in($r['from']))$o['u'.$id]=['a'=>$r['from'],'b'=>$r['from'],'k'=>'uus','t'=>(string)$r['n'],'h'=>'?v=kampaaniad&osa=uuspitsa&u='.$id];
         if(function_exists('ppyl_all'))foreach(ppyl_all() as $id=>$r)if(!$r['done']&&$r['d']!==''&&$in($r['d']))$o['y'.$id]=['a'=>$r['d'],'b'=>$r['d'],'k'=>'yleandmine','t'=>($c['nameOf'])($r['pid']),'h'=>'?v=yleandmine&y='.$id]; // v20.54 (221)
+        // v21.0.93: the day a pizzeria opens and the next meeting with a future partner were typed in and never came to the calendar
+        foreach(pp19951_all() as $id=>$r)if(!$r['done']&&$r['open']!==''&&$in($r['open']))$o['a'.$id]=['a'=>$r['open'],'b'=>$r['open'],'k'=>'avamine','t'=>$r['n'],'h'=>'?v=uus&a='.$id];
+        $av=pp19951_all();foreach(ppfr_path_all() as $id=>$r)if(!$r['off']&&$r['d']!==''&&$in($r['d'])){$nx='';foreach(ppfr_path_steps($r,$av,(array)($c['pts']??[])) as $k=>$v)if($v===''){$nx=PPFR_STEPS[$k][0];break;}
+            if($nx!=='')$o['t'.$id]=['a'=>$r['d'],'b'=>$r['d'],'k'=>'partner','t'=>$r['n'].': '.mb_strtolower($nx,'UTF-8'),'h'=>'?v=teekond&p='.$id];}
     }
     foreach(pp19280_visible('lepingud',pp19280_all('lepingud'),$boss,$ids,$from) as $id=>$r)if(empty($r['demo'])&&pp19950_date_ok((string)$r['end'])&&$in($r['end']))$o['l'.$id]=['a'=>$r['end'],'b'=>$r['end'],'k'=>'leping','t'=>($c['nameOf'])($r['pid']),'h'=>'?v=fr&s=lepingud&id='.$id];
     uasort($o,static fn($x,$y)=>[$x['a'],-strcmp($x['b'],$y['b']),$x['t']]<=>[$y['a'],0,$y['t']]);return array_values($o);
@@ -109,7 +113,7 @@ function pp204200_calendar(array $c): string {
         $o.='<div class="wk42">';for($i=0;$i<7;$i++){$d=$w->modify('+'.$i.' days');$k=$d->format('Y-m-d');$o.='<div class="dy42 s'.($i+1).($k===$today?' tn42':'').($d->format('Y-m')!==$m?' out42':'').'"><time datetime="'.$k.'">'.(int)$d->format('j').'</time>'.(pp204200_dough($k)?(pp212800_dough($k)!==''?'<em title="Püha: küsi, kas tainast saab tellida">tainas?</em>':'<em title="Tainapäev">tainas</em>'):'').'</div>';}
         $o.=$bars.'</div>';}
     $o.='</div><div class="ph42">'.pp207600_month($G,$g0,$g1,$m,$today).(pp204200_agenda($L,$a->format('Y-m-d'),$z->format('Y-m-d'),$today,false)?:'<p class="nt42">Sel kuul pole midagi plaanis.</p>').'<p class="nt42"><u class="dg76">Tainast</u> tellitakse E, K ja R kuni 15:05. Pühal küsi, kas saab tellida.</p></div>';
-    $on=array_column([...$L,...$G],'k','k');$lg='';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&isset($on[$k])&&($c['boss']||!in_array($k,['postitus','uus','yleandmine'],true)))$lg.='<li class="k-'.$k.'"><i aria-hidden="true">'.pp209400_kind($k).'</i>'.$n.'</li>';
+    $on=array_column([...$L,...$G],'k','k');$lg='';foreach(PP204200_KIND as $k=>$n)if($k!=='tainas'&&isset($on[$k])&&($c['boss']||!in_array($k,['postitus','uus','yleandmine','avamine','partner'],true)))$lg.='<li class="k-'.$k.'"><i aria-hidden="true">'.pp209400_kind($k).'</i>'.$n.'</li>';
     return $o.($lg!==''?'<ul class="lg42">'.$lg.'</ul>':'').'</section>'.($c['boss']?'<p class="lk42"><a href="?v=kampaaniad&amp;uus=1">Lisa kampaania</a><a href="?v=kampaaniad&amp;osa=reklaam&amp;leht=plaan">Postituste plaan</a></p>':'');
 }
 

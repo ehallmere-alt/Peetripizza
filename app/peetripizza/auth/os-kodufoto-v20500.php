@@ -40,7 +40,7 @@ function pp20500_rare(array $r,string $brand): bool {return !pp20900_only($r,$br
 function pp20900_only(array $r,string $brand): array {return PP20900_ONLY[$brand.'|'.pp19450_low((string)$r['name'])]??[];}
 /** Own names first, then the pizzas most pizzerias have; the same count stays in ABC order. */
 function pp20500_sort(array $list,string $brand): array {
-    uasort($list,static fn($a,$b)=>(pp20500_count($b,$brand)??999)<=>(pp20500_count($a,$brand)??999));
+    uasort($list,static fn($a,$b)=>!empty($a['demo'])<=>!empty($b['demo'])?:(pp20500_count($b,$brand)??999)<=>(pp20500_count($a,$brand)??999));
     return $list;
 }
 /** A new recipe from the website: toppings without grams. */
