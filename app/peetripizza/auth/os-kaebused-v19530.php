@@ -551,12 +551,15 @@ function pp19530_list_html(array $c): string {
     $rows=array_filter($all,static fn($t)=>$f==='koik'||($f==='lahti'?in_array($t['st'],['uus','toos'],true):$t['st']===$f));
     if($f==='lahti')uasort($rows,static fn($a,$b)=>(int)$a['due']<=>(int)$b['due']);
     if(!$rows)$o.='<p class="empty47">'.($f==='lahti'?'Kõik kaebused on vastatud.':'Siin pole midagi.').'</p>';
-    else{$o.='<ul class="kb47l">';foreach($rows as $id=>$t){[$lc,$lt]=pp19530_left($t);$ph=0;foreach($t['msgs'] as $m)$ph+=count($m['ph']);
+    else{$gr97=[];if($f==='lahti'&&count($rows)>5)foreach($rows as $t){$g=pp19530_left($t)[0];$gr97[$g]=($gr97[$g]??0)+1;}if(count($gr97)<2)$gr97=[];$was97=null; // v21.0.97 (1): a long open list stands in parts by the deadline, the part says it once
+        $o.=$gr97?'':'<ul class="kb47l">';foreach($rows as $id=>$t){[$lc,$lt]=pp19530_left($t);$ph=0;
+        if($gr97&&$lc!==$was97){$o.=($was97===null?'':'</ul>').'<h2 class="gr97'.($lc==='late'?' w97':'').'">'.['late'=>'Tähtaeg möödas','soon'=>'Vasta täna',''=>'Aega veel on'][$lc].' <small>'.$gr97[$lc].'</small></h2><ul class="kb47l">';$was97=$lc;}
+        foreach($t['msgs'] as $m)$ph+=count($m['ph']);
         // v19.79: one line «● Name Näidis … date», status word in the grey line, «möödas» short next to the date
-        $lt79=$lc==='late'?'Möödas':($lc==='soon'?'Vasta täna':str_replace(' vastata','',$lt));
+        $lt79=$lc==='late'?'Möödas':($lc==='soon'?'Vasta täna':str_replace(' vastata','',$lt));if($gr97&&$lc!=='')$lt79='';
         $o.='<li class="st-'.$e($t['st']).($lc!==''?' '.$lc:'').'"><a href="?v=kaebus&amp;k='.$e($id).'">'
             .'<span class="w47l"><b class="n79"><i class="dot79" aria-hidden="true"></i><span class="nm79">'.str_replace('@','@<wbr>',$e($t['name']!==''?$t['name']:$t['email'])).'</span>'.(!empty($t['demo'])?'<em class="d47">Näidis</em>':'').'</b><small>'.$e($t['sum']!==''?$t['sum']:$t['subj']).'</small>'
-            .'<small class="m47"><span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span> · '.$e((int)$t['pid']>0?($c['nameOf'])((int)$t['pid']):'Pitseeria valimata').($t['cat']!==''?' · '.$e(PP19790_CATS_SHORT[$t['cat']]??''):'').($ph?' · <span class="ph79" title="'.$ph.' foto'.($ph>1?'t':'').'">'.PP19790_ICONS['cam'].$ph.'</span>':'').'</small></span>'
+            .'<small class="m47">'.($gr97&&$t['st']==='uus'?'':'<span class="p47">'.$e(PP19530_STATUS[$t['st']]??'').'</span> · ').$e((int)$t['pid']>0?($c['nameOf'])((int)$t['pid']):'Pitseeria valimata').($t['cat']!==''?' · '.$e(PP19790_CATS_SHORT[$t['cat']]??''):'').($ph?' · <span class="ph79" title="'.$ph.' foto'.($ph>1?'t':'').'">'.PP19790_ICONS['cam'].$ph.'</span>':'').'</small></span>'
             .'<span class="t47"><small>'.$e(pp19530_when((int)$t['at'])).'</small>'.($lt79!==''?'<small class="l47">'.($lc==='late'?PP19790_ICONS['clock']:'').$e($lt79).'</small>':'').'</span></a></li>';}
         $o.='</ul>';}
     $hasDemo=false;foreach($all as $t)if(!empty($t['demo']))$hasDemo=true;

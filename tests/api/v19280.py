@@ -114,7 +114,7 @@ check('hub: «1 lõpeb varsti» on Lepingud','2 lepingut · 1 lõpeb varsti' in 
 m={};c,html=req(m,'os/');req(m,'os/',{'csrf':csrf(html),'action':'owner-login','password':'juhataja-mari-1'})
 c,html=req(m,'os/')
 tk=html.split('class="fr280-tasks')[1].split('</div>')[0] if 'class="fr280-tasks' in html else ''
-check('(6) Juhataja lands on Frantsiis with tasks',c==200 and 'Sinu ülesanded' in tk and 'Kinnita brand book' in tk and '1 õppetund ilma läbinuteta' in tk and 'Kose: leping lõpeb 30 päeva pärast' in tk and '1 kehtiv pakkumine' in tk,tk[:600])
+check('(6) Juhataja lands on Frantsiis with tasks',c==200 and 'Sinu ülesanded' in tk and 'Kinnita brand book' in tk and '1 õppetund ilma läbinuteta' in tk and 'Kose: leping lõpeb 30 päeva pärast' in tk and 'kehtiv pakkumine' not in tk,tk[:600])
 c,html=req(m,'os/?v=fr&s=lepingud')
 check('Juhataja: only the own contract','Kose' in html and 'Kolde Selver' not in html and 'fr280-new' not in html,'')
 c,html=req(m,'os/?v=fr&s=lepingud&id='+lo);check('Juhataja: other contract by link → the list','Kolde Selver' not in html and 'class="fr280-list"' in html,'')
