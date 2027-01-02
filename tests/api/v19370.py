@@ -54,7 +54,7 @@ check('row opens the pizzeria','<li><a href="?v=koht&amp;id=65">' in t,t[:800])
 check('only Kose is a row; Keila and Kolde are «pole näha», not «ei tellinud»',t.count('<li><a ')==1 and 'Ühtegi tellimust pole näha: 2<' in t and 'Keila' in t.split('nv95')[1] and 'Ei tellinud' not in t and 'tellimata' not in t,t[-700:])
 check('(5) plain words','10 vanni</b>' in t and '1 kast</b><i class="l95"> külmutatud</i>' in t and 'Lisaks 1 gluteenivaba 30 cm' in t and 'gluteenivaba30' not in t and 'kylmutatud' not in t,t)
 check('(1) new stylesheet and fresh ?v= for os-v1923.css',os_css(html,'os-dough-v19370.css') and os_css(html,'os-v1923.css') and 'os-v1923.css?v=19.4.0' not in html)
-css=open(WEB+'/assets/os-dough-v19370.css',encoding='utf-8').read()
+css=open(WEB+'/assets/os-base-b-v19650.css',encoding='utf-8').read().split('/* == os-dough-v19370.css == */')[1] # the last section of the joined file
 check('(1)(2) CSS: list without bullets/underline, no glued «−» on the title','ul.dq41l>li{list-style:none' in css and 'text-decoration:none' in css and '#tainas81>summary h2::after{content:none' in css)
 check('no customer data on the page','customerPhone' not in html and 'customerAddress' not in html)
 for f in [PD+'/dough-site-days-65.json',PD+'/dough-site-days-50.json',LOC,OWNER]:
