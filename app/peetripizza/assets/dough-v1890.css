@@ -6,8 +6,6 @@ html body .panel>.footer.footer>div:first-child{display:none!important}
 html body .panel>.footer.footer{justify-content:flex-end!important}
 html body .panel>.footer.footer>.save{flex:1 1 auto!important;max-width:420px!important;margin-left:auto!important}
 @media (max-width:690px){html body .panel>.footer.footer>.save{max-width:none!important;width:100%!important}}
-#pp1916-same{display:none!important}
-
 #history .pp1890-order .pp169-history-top strong{font-size:19px!important;font-weight:900!important;letter-spacing:.01em}
 #history .pp1890-order .pp1890-made{display:block;margin:2px 0 6px;font-size:13px!important;color:#5d6b63}
 #history .pp1890-order .pp1890-site{display:block;margin:2px 0 6px;font-size:13px;font-weight:700;color:#1e6b43}

@@ -773,7 +773,6 @@ const $=id=>document.getElementById(id),ordersPage=$('ordersPage');if(!ordersPag
 const csrf=document.querySelector('meta[name="pp-wait-csrf"]')?.content||'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isLive=()=>document.body.classList.contains('live-active');
-const dataFresh=()=>isLive()&&!document.body.classList.contains('live-connection-error')&&Date.now()-Number(window.pp155LiveFreshAt||0)<30000;
 /* 1. Compare the before/after snapshots on connection recovery.
    Disappearances are only candidates for manual review, not proof of missed orders. */
 let previous=new Map(),outage=false,hasBaseline=false,checks=0,reconnects=0,changed=0;

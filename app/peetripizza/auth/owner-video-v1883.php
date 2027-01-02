@@ -65,4 +65,3 @@ function pp1883_points(): array {
 const PP1883_PIZZAS=['pepperoni'=>'Pepperoni','margherita'=>'Margherita','peetri'=>'Peetri Pizza','mafioso'=>'Mafioso','cananas'=>'Cananas','primavera'=>'Primavera Verde','bolognese'=>'Bolognese'];
 
 /** Tab icon (film frame), same line style as PP1881_TAB_ICONS. */
-const PP1883_TAB_ICONS=['video'=>'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>'];

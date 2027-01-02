@@ -14,7 +14,6 @@ const PP19251_BRANDS=['koik'=>'Mõlemad','peetri'=>'Peetri Pizza','pappa'=>'Papp
 const PP19251_MAX=300;      // recipes
 const PP19251_ROWS=30;      // ingredient rows per recipe
 const PP19251_STEPS=20;
-const PP19251_TAB_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>';
 
 function pp19251_file(): string {return pp1847_dir().'/recipes-v19250.json';}
 function pp19251_img_dir(): string {return pp1847_dir().'/recipes-v19250';}
