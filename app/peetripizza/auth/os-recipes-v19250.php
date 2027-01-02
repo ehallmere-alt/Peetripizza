@@ -178,12 +178,16 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
         return $o.'</section>';
     }
     $tag93=$nav===''&&count(array_unique(array_column($list,'brand')))>1; // v21.0.93: the same logo on every row says nothing
-    $o.=$nav.'<ul class="rc251-grid">';
+    // v21.0.96: «Grammid lisamata» on 60 rows = said once, those pizzas after the written ones
+    $nog=static fn(array $r):bool=>!empty($r['site'])&&!pp20500_filled($r);$L96=array_filter($list,$nog);$grp96=count($L96)>8;
+    if($grp96)$list=array_diff_key($list,$L96)+$L96;$h96='<h3 class="sp89 gm96">Grammid lisamata <span>'.count($L96).'</span></h3>';$open96=false;
+    $o.=$nav.($grp96&&count($L96)===count($list)?'':'<ul class="rc251-grid">');
     foreach($list as $id=>$r){
+        if($grp96&&!$open96&&isset($L96[$id])){$open96=true;$o.=(count($L96)===count($list)?'':'</ul>').$h96.'<ul class="rc251-grid">';}
         $pic=$r['photo']!==''?'<img src="'.pp204100_small(pp20500_src((string)$id,$r)).'" alt="" loading="lazy">':pp207000_pic((string)$r['name'],pp207800_brands($r)); // v20.78 (4)
         $nIng=count($r['rows']);$nSt=count($r['steps']);
         $meta=!empty($r['site'])&&!pp20500_filled($r)?'Grammid lisamata':pp207800_meta($r);
-        $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.($tag93?pp19251_brand_tag($r['brand']):'').'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.(($nIng||$nSt)&&$meta!=='Grammid lisamata'?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
+        $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.($tag93?pp19251_brand_tag($r['brand']):'').'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.(($nIng||$nSt)&&$meta!=='Grammid lisamata'?'':' class="empty"').'>'.($grp96&&$meta==='Grammid lisamata'?'':$e($meta)).'</small></a></li>';
     }
     $o.='</ul>'.$out.$add; // v20.27 (3): the recipes first
     // print: every recipe on its own page

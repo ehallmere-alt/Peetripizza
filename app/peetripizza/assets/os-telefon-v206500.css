@@ -187,3 +187,9 @@ html body.os93 main li.yr94{grid-column:1/-1;padding:14px 16px 4px;border:0;back
 html body.os93 main .vk94 a{display:flex;justify-content:space-between;align-items:center;gap:12px}html body.os93 main .vk94 strong{text-align:right;margin:0}html body.os93 main .vk94 strong small{display:block;font-weight:400;color:#5f6e65;white-space:nowrap}
 html body.os93 main .k95>header h2>.bl95:first-child{margin:0 8px 0 0}
 html body.os93 main .fk59 .n95 small.wa59{color:#8a5200}
+/* v21.0.96: a long name of a pizzeria under the chart goes to a second line, the sum stays inside; a screen and its programme side by side */
+html body.os93 .hero .leg90 li>span{white-space:normal;min-width:0;line-height:1.2}html body.os93 .hero .leg90 li>b{flex:none;white-space:nowrap}
+html body.os93 .sc38 p.kv38{margin:2px 0 0;font-size:14px;color:#5f6e65}
+/* v21.0.96: a month without one order: the line says it, no tables of zeros (a fixed fee keeps its table) */
+html body.os93 .a4.ze96>h3:not(:has(~.fe89)),html body.os93 .a4.ze96>table.a4t:not(.fe89),html body.os93 .a4.ze96>.a4cols>section:first-child{display:none!important}
+html body.os93 main .gm96{margin-top:18px}
