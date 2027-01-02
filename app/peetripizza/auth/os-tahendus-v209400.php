@@ -21,7 +21,7 @@ const PP209400_ICO=[
     'jook'=>'<path d="M10 2.500h4v4l2 3.500v11H8V10l2-3.500zM8 13h8M8 17h8"/>','karp'=>'<path d="M3 10h18v9H3zM3 10l3-5h12l3 5M9 14.500h6"/>',
 ];
 /** Kind of a calendar event => icon. A new kind of pp204200_events() goes here too. */
-const PP209400_KIND=['kampaania'=>'kampaania','postitus'=>'postitus','puha'=>'puha','uus'=>'menuu','leping'=>'leping','yleandmine'=>'votmed','tainas'=>'tainas'];
+const PP209400_KIND=['kampaania'=>'kampaania','postitus'=>'postitus','puha'=>'puha','uus'=>'menuu','leping'=>'leping','yleandmine'=>'votmed','avamine'=>'avamine','partner'=>'kohtumine','tainas'=>'tainas'];
 /** Words of a benefit or a step => icon, first match wins. The owner writes these lines himself: no match = a tick. */
 const PP209400_WORD=[
     'akadeemia|koolitus|väljaõp|õpe'=>'koolitus','kuller|tarne'=>'d','digi|tahvel|tarkvara|köögisüsteem|robinsoni os|äpp|tellimisplatvorm'=>'tahvel','turundus|reklaam'=>'turundus','menüü|pitsa(d|de)?$|toode|tooted'=>'menuu',

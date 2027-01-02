@@ -82,10 +82,10 @@ for f,x in AD.items():
     j=json.loads(x);j['days'][D(7)].pop('h',None);open(f,'w').write(json.dumps(j))
 c,h=page('?v=tooted&p=7');P=h[h.find('id="partner320"'):];P=P[:P.find('</section>')];N=P[P.find('<b>Nõo'):P.find('<b>Pepsi')]
 for f,x in AD.items():open(f,'w').write(x)
-check('Partneritele: three real logos',c==200 and not bad(h) and bal(h) and all('partner-%s-v201000.png'%x in P for x in('noo','pepsi','balbiino')),P[:600])
+check('Partneritele: real logos; who has no product by name is in one line (21.0.91)',c==200 and not bad(h) and bal(h) and all('partner-%s-v201000.png'%x in P for x in('noo','pepsi')) and 'Balbiino</a>' in P,P[:600])
 check('Partneritele: whole pizzas and toppings apart, share, ▲',all(x in N for x in('<b class="q">350 tk</b>','<b>280</b> toodet','<b>70</b> lisandit','<i>lisand</i>','<small>80%</small>','<small>20%</small>','▲ 4%')),N)
 check('Partneritele: one drink under two names = one row','Coca Cola või Pepsi</span>' in P and ' or ' not in P and P.count('Coca Cola')==1 and '<b>42</b>' in P,P)
-check('Partneritele: nothing sold is said in words','ei müüdud' in P and '>0 tk<' not in P)
+check('Partneritele: nothing sold is said in words','Toodete nimedes ei leitud: ' in P and '>0 tk<' not in P)
 check('Partneritele: dough as rows','<dt>Jahutatud</dt><dd>129 vanni</dd>' in P and '<dt>Külmutatud</dt><dd>4</dd>' in P and '<dt>Gluteenivaba 30 cm</dt><dd>1</dd>' in P,P[-900:])
 c,h=page('?v=tooted&p=koik');P=h[h.find('id="partner320"'):];check('Partneritele: whole time = no ▲▼',c==200 and 'class="d69' not in P[:P.find('</section>')])
 c,h=page('?v=fr&s=partnerid');check('Frantsiis → Partnerid: the same logos',c==200 and h.count('-v201000.png')==3 and bal(h))

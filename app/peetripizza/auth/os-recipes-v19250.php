@@ -177,12 +177,13 @@ function pp19251_list(array $list,bool $boss,string $csrf,array $suggest,?array 
         $o.=$add.'<div class="rc251-empty"><b>Retsepte veel pole.</b><span>'.($boss?'Kirjuta üles pitsa nimi ja vajuta „Lisa”. Grammid, ahi, sammud ja foto lisad järgmisel lehel.':'Omanik pole siia veel midagi lisanud.').'</span></div>';
         return $o.'</section>';
     }
+    $tag93=$nav===''&&count(array_unique(array_column($list,'brand')))>1; // v21.0.93: the same logo on every row says nothing
     $o.=$nav.'<ul class="rc251-grid">';
     foreach($list as $id=>$r){
         $pic=$r['photo']!==''?'<img src="'.pp204100_small(pp20500_src((string)$id,$r)).'" alt="" loading="lazy">':pp207000_pic((string)$r['name'],pp207800_brands($r)); // v20.78 (4)
         $nIng=count($r['rows']);$nSt=count($r['steps']);
         $meta=!empty($r['site'])&&!pp20500_filled($r)?'Grammid lisamata':pp207800_meta($r);
-        $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.($nav===''?pp19251_brand_tag($r['brand']):'').'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.(($nIng||$nSt)&&$meta!=='Grammid lisamata'?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
+        $o.='<li><a href="?v=retsept&amp;r='.$e($id).'"><span class="pic">'.$pic.'</span><span class="t">'.($tag93?pp19251_brand_tag($r['brand']):'').'<b>'.$e($r['name']).'</b>'.(!empty($r['demo'])?'<em class="demo290">Näidis</em>':'').'</span><small'.(($nIng||$nSt)&&$meta!=='Grammid lisamata'?'':' class="empty"').'>'.$e($meta).'</small></a></li>';
     }
     $o.='</ul>'.$out.$add; // v20.27 (3): the recipes first
     // print: every recipe on its own page
