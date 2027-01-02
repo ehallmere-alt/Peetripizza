@@ -285,3 +285,9 @@ html body.os93 .iv96 summary b{color:#13241b}
 }
 /* v21.1.6: complaints stand two in a row on a computer, like the other long lists */
 @media(min-width:1020px){html body.os93:not(.tx2) ul.kb47l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}html body.os93:not(.tx2) ul.kb47l>li{margin:0;min-width:0}html body.os93:not(.tx2) ul.kb47l>li:only-child{grid-column:1/-1}html body.os93:not(.tx2) ul.kb47l>li>a{height:100%;box-sizing:border-box}}
+/* v21.1.6: long lists of Frantsiis and Tarnijad stand in two columns on a computer, a heading keeps the whole row; a task keeps «Kustuta» at its end */
+@media(min-width:1020px){
+ html body.os93:not(.tx2) .fr280-list:has(>li:nth-child(4)),html body.os93:not(.tx2) ul.av95:has(>li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}html body.os93:not(.tx2) :is(.fr280-list,ul.av95)>.yr94{grid-column:1/-1}
+ html body.os93:not(.tx2) .fr280-list:has(>li:nth-child(4))>li{border-top:0;border-bottom:1px solid #eef2ee}html body.os93:not(.tx2) ul.av95:has(>li:nth-child(4)){column-gap:28px}
+}
+html body.os93 .tasks81 .tt81{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}html body.os93 .tasks81 .tt81>b{grid-column:1;min-width:0;overflow-wrap:anywhere}html body.os93 .tasks81 .tt81>.due81{grid-column:1;justify-self:start;margin:0}html body.os93 .tasks81 .tt81>form{grid-column:2;grid-row:1/3;margin:0}
