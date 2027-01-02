@@ -128,13 +128,16 @@ function pp19965_page(array $c): string {
     if(!$F)$o.='<p class="empty">Selle kuu kohta pole kehtivaid lepinguid. Tasu tuleb Frantsiis → Lepingud väljalt „Tasu”, näiteks 5% käibest.</p><div class="act95 go203"><a class="btn95 primary" href="?v=fr&amp;s=lepingud">Ava Lepingud</a></div>'.($D['a']?'':pp20600_stub('arved'));
     $full=$D['s']['name']!==''&&$D['s']['reg']!==''&&$D['s']['iban']!=='';
     uksort($F,static fn($a,$b)=>(pp19965_live($D['a'],(int)$a,$m)!==null)<=>(pp19965_live($D['a'],(int)$b,$m)!==null)); // v21.0.93: what is still to be written first
+    $w100=count(array_filter(array_keys($F),static fn($x)=>pp19965_live($D['a'],(int)$x,$m)!==null));$fo100=$w100>3;$in100=false; // v21.1.0: the written ones of the month under one tap
     foreach($F as $id=>$f){$n=pp19965_live($D['a'],$id,$m);$r=$n!==null?$D['a'][$n]:null;
+        if($fo100&&$r&&!$in100){$in100=true;$o.='<details class="fo78 kt100"'.(pp19965_live($D['a'],(int)($g['teha']??0),$m)!==null||$ok!==''?' open':'').'><summary>Arve koostatud <small>'.$w100.'</small></summary>';}
         $o.='<details class="iv96'.($r||$full?'':' noe87').'"'.((int)($g['teha']??0)===$id?' open':'').'><summary>'.($c['brandChip'])($id).'<span><b>'.$e(($c['nameOf'])($id)).'</b><small>'.$e($f['pay']!==''?$f['pay']:'tasu kirjas pole').' · käive '.$e(pp1861_eur($f['m'])).'</small></span><strong>'.($r?$e(pp1861_eur($r['sum'])):($f['cents']!==null?$e(pp1861_eur($f['cents'])):'—')).'</strong>'.($r||$full?'<em class="s95'.($r?' kaib95':'').'">'.($r?'Arve '.$e($n):'Koosta arve').'</em>':'').'</summary>';
         if($r)$o.='<p>'.$e($r['b']['name']).', tähtaeg '.(new DateTimeImmutable($r['due']))->format('d.m.Y').'</p><div class="act95"><a class="btn95 primary" href="?v=arved&amp;pdf='.$e($n).'">Laadi PDF alla</a></div><form method="post" class="vd96">'.$hid.'<input type="hidden" name="what" value="void"><input type="hidden" name="n" value="'.$e($n).'"><label class="chk96"><input type="checkbox" name="sure" value="1" required> Arve on vale</label><button type="submit">Tühista arve</button><p class="hint95">Kui arve on juba saadetud, küsi raamatupidajalt kreeditarvet.</p></form>';
         elseif(!$full)$o.='<p class="say96">Täida enne <a href="#mina96">Minu ettevõte</a>.</p>';
         else $o.=(($w52=pp215200_check((int)$id,$f,(array)($c['pts'][$id]??[]),$m))?'<p class="say96">'.$e(implode(' ',$w52)).'</p>':'').'<form method="post" class="f95">'.$hid.'<input type="hidden" name="what" value="make"><input type="hidden" name="pid" value="'.$id.'">'.$fld(PP19965_WHO,'b_',pp215200_buyer((int)$id,$D['b']),['name','reg'])
             .'<label>Tasu ilma käibemaksuta, €<input name="sum" inputmode="decimal" required maxlength="10" value="'.pp19962_num($f['cents']).'"></label><div class="w95 act95"><button type="submit" class="primary">Koosta arve</button></div></form>';
         $o.='</details>';}
+    if($in100)$o.='</details>';
     $o.='<p class="hint95">Käive on köögirakendusest, mitte kassast: võrdle enne raamatupidajaga. Arvet ise ei saadeta.</p></section>';
     $V=array_filter($D['a'],static fn($r)=>is_array($r));krsort($V);
     if($V){$o.='<section class="panel wide k95"><header><h2>Kõik arved</h2></header>';$V=array_slice($V,0,240,true);$M93=[];foreach($V as $n=>$r)$M93[(string)$r['m']][$n]=$r;krsort($M93);$i93=0; // v21.0.93: by month, the newest open
