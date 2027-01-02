@@ -645,7 +645,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
 <?php if($owner&&$view==='kampaaniad'): // v20.41 (109–111) ?><link rel="stylesheet" href="../assets/os-moju-v204100.css?v=20.41.0"><?php endif; ?>
 <?php if($owner&&$org67): // v20.60: the menu in order, the last layer ?><link rel="stylesheet" href="../assets/os-kindel-v208700.css?v=20.87.0"><link rel="stylesheet" href="../assets/os-ruhmad-v208900.css?v=20.89.0"><link rel="stylesheet" href="../assets/os-sammud-v209100.css?v=20.91.0"><link rel="stylesheet" href="../assets/os-tahendus-v209400.css?v=21.0.9"><link rel="stylesheet" href="../assets/os-tellitud-v209500.css?v=21.0.21"><link rel="stylesheet" href="../assets/os-kord-v209990.css?v=20.99.9"><link rel="stylesheet" href="../assets/os-kassa-v210500.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-tahvel-v210700.css?v=21.0.8"><link rel="stylesheet" href="../assets/os-pikk-v210900.css?v=21.0.59"><link rel="stylesheet" href="../assets/os-juhataja-v211500.css?v=21.0.16"><link rel="stylesheet" href="../assets/os-pyhad-v212700.css?v=21.0.27"><link rel="stylesheet" href="../assets/os-koht-v212900.css?v=21.0.29"><link rel="stylesheet" href="../assets/os-koduleht-v213300.css?v=21.0.33"><link rel="stylesheet" href="../assets/os-sait30-v213400.css?v=21.0.83"><link rel="stylesheet" href="../assets/os-pakk-v214100.css?v=21.0.80"><link rel="stylesheet" href="../assets/os-retseptifail-v209900.css?v=20.99.0"><link rel="stylesheet" href="../assets/os-uksleht-v209600.css?v=21.0.84"><link rel="stylesheet" href="../assets/os-karbid-v209950.css?v=21.0.4"><link rel="stylesheet" href="../assets/os-pitsa-v206400.css?v=20.73.0"><link rel="stylesheet" href="../assets/os-menuu-v206000.css?v=20.96.0"><?php endif; ?>
 <?= pp204100_css((string)ob_get_clean()) ?>
-<?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=21.1.2"><script src="../assets/os-telefon-v206500.js?v=21.0.87" defer></script><script src="../assets/os-kaks-v212600.js?v=21.0.31" defer></script><?php if($view==='toob'): ?><script src="../assets/os-toob-v217200.js?v=21.0.76" defer></script><?php endif; ?><?php if($view==='koduleht'): ?><script src="../assets/os-sait30-v213400.js?v=21.0.34" defer></script><?php endif; ?><?php endif; ?>
+<?php if($org67): // v20.65 (265)–(270) ?><link rel="stylesheet" href="../assets/os-telefon-v206500.css?v=21.1.3"><script src="../assets/os-telefon-v206500.js?v=21.0.87" defer></script><script src="../assets/os-kaks-v212600.js?v=21.0.31" defer></script><?php if($view==='toob'): ?><script src="../assets/os-toob-v217200.js?v=21.0.76" defer></script><?php endif; ?><?php if($view==='koduleht'): ?><script src="../assets/os-sait30-v213400.js?v=21.0.34" defer></script><?php endif; ?><?php endif; ?>
 </head><body class="pp1861-owner os93<?= $hd59?' hd59':'' ?><?= $org67?' org67 g67-'.$e(pp19670_group($view,(bool)$mgr)):'' ?> v-<?= $e($view) ?><?= $mgr?' mgr93'.(count($kbScope)===1?' yk215'.(isset($_GET['g'])?'':' t215'):''):'' ?><?= $owner?'':' locked' ?><?= $owner&&($x65=pp206500_size($view==='veel'))?' tx'.$x65:'' ?><?= $owner&&in_array($view,['kuu','aasta'],true)?' kuu69':'' ?>">
 <?= pp1900_defs() ?>
 <header class="band"><div class="in">
@@ -1647,7 +1647,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
     </section>
 
     <?php if($boss&&$inConf): ?>
-    <section class="b70" aria-label="Köök">
+    <section class="b70" role="group" aria-label="Köök">
      <h3><?= pp209100_ico('kook') ?>Köök</h3>
      <form method="post" class="msg70 m37"><?= $hid70('r70',$id) ?><input type="hidden" name="what" value="task"><input name="text" maxlength="160" placeholder="Kirjuta köögile…" aria-label="Sõnum köögile"><button type="submit" class="primary">Saada</button></form>
      <?php if($lastTask): $dd=(array)($lastTask['done']??[]);$dx=$dd[(string)$id]??null; ?><p class="note70">„<?= $e(mb_strimwidth((string)$lastTask['t'],0,60,'…','UTF-8')) ?>” · <?= is_array($dx)?'✓ tehtud '.$e($hmT((int)$dx['at'])).((string)($dx['by']??'')!==''?' · '.$e((string)$dx['by']):''):'ootab' ?></p><?php endif; ?>
@@ -1655,7 +1655,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
     <?php endif; ?>
 
     <?php if($boss&&!$mgr&&$inConf): require_once __DIR__.'/auth/os-pass-v19750.php';$ps75=pp19750_status((int)$id);$fd75=function_exists('pp1901_state')?pp1901_state((int)$id):['at'=>0]; // v19.75 ?>
-    <section class="b70 os75" aria-label="OS loeb ise">
+    <section class="b70 os75" role="group" aria-label="OS loeb ise">
      <details class="ls203"<?= $ps75['s']==='bad'||($isOpen&&!empty($o29['fix']))?' open':'' ?>><summary><h3><?= pp209100_ico('loeb') ?>OS loeb ise</h3><span class="<?= $ps75['s']==='ok'?'on':($ps75['s']==='bad'?'bad':'') ?>"><?= $e(pp20300_reads((string)$ps75['s'])) ?></span></summary>
      <p class="muted70">Summa ja tellimused kodulehelt ka siis, kui pitseeria on kinni ja tahvel väljas. Parool hoitakse krüpteeritult, OS ainult loeb.</p>
      <?php if($ps75['s']==='none'): ?>
@@ -1671,7 +1671,7 @@ if($live94): ?><script src="../assets/os-live-v1894.js?v=21.0.71" defer></script
     <?php endif; ?>
 
     <?php if($boss&&$inConf): ?>
-    <section class="b70" aria-label="Tahvel">
+    <section class="b70" role="group" aria-label="Tahvel">
      <h3><?= pp209100_ico('tahvel') ?>Tahvel</h3>
      <form method="post" class="row70"><?= $hid70('r70',$id) ?>
       <button type="submit" name="what" value="reload"<?= $tabOk?'':' disabled' ?>><?= pp209100_ico('varskenda') ?>Värskenda<span class="w91">&nbsp;tahvel</span></button>
