@@ -34,10 +34,6 @@ function pp20500_count(array $r,string $brand): ?int {
     if($k===null){$k=[];foreach(pp20500_data()['pizzas'] as $p)$k[$p[0].'|'.pp19450_low($p[1])]=$p[4];}
     return $k[$brand.'|'.pp19450_low((string)$r['name'])]??null;
 }
-/** A special of one or two pizzerias. */
-function pp20500_rare(array $r,string $brand): bool {return !pp20900_only($r,$brand)&&(pp20500_count($r,$brand)??PP20500_COMMON)<PP20500_COMMON;}
-/** [our pizzeria id => name] when the pizza is on the menu but sold only there; [] = no such limit. */
-function pp20900_only(array $r,string $brand): array {return PP20900_ONLY[$brand.'|'.pp19450_low((string)$r['name'])]??[];}
 /** Own names first, then the pizzas most pizzerias have; the same count stays in ABC order. */
 function pp20500_sort(array $list,string $brand): array {
     uasort($list,static fn($a,$b)=>!empty($a['demo'])<=>!empty($b['demo'])?:(pp20500_count($b,$brand)??999)<=>(pp20500_count($a,$brand)??999));

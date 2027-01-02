@@ -21,10 +21,6 @@ function pp202800_names(array $z): array {
 /** (4) 5059 → «5 059». */
 function pp202800_n(int|float $v): string {return number_format((float)$v,0,',',"\u{00a0}");}
 
-/** (6) A line of parts may break between the parts, not inside one («gluteenivaba 30 / cm»). */
-function pp202800_line(string $s): string {
-    return implode(' · ',array_map(static fn($p)=>str_replace(' ',"\u{00a0}",$p),explode(' · ',$s)));
-}
 
 /** (5) Pühad with the reminder inside; when the reminder tells about the dough, the note under the list does not repeat it. */
 function pp202800_holidays(array $ids,DateTimeImmutable $now,string $csrf,array $names=[]): string {

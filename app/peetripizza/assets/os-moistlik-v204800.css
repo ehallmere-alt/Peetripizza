@@ -27,14 +27,6 @@ html body.os93 .tb48 td b{display:inline-block;min-width:32px;padding:2px 4px;bo
 html body.os93 .tb48 td b.lo48{background:#fbe6cc;color:#6b3f00}
 html body.os93 .tb48 td small{display:block;font-size:12.5px;color:#56655c;white-space:nowrap}
 html body.os93 .tb48 td i{font-style:normal;color:#8a968f}
-/* 172 */
-html body.os93 .ha48{border-top:1px solid #eef2ef}
-html body.os93 .ha48>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px;border-radius:12px;color:#13261c;cursor:pointer;list-style:none}
-html body.os93 .ha48>summary::-webkit-details-marker{display:none}
-html body.os93 .ha48>summary:hover{background:#f4f8f5}
-html body.os93 .ha48>summary .st19-t{flex:1}
-html body.os93 .ha48>summary .chev81{flex:none;margin:-4px 4px 0 0}
-html body.os93 .ha48[open]>summary .chev81{transform:rotate(-135deg);margin-top:4px}
 /* 167 */
 html body.os93 .qr48{margin-top:10px}
 html body.os93 .qr48>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:650}

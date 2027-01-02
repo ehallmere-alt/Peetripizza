@@ -1,7 +1,6 @@
 /* Peetri Pizza v19.67 — Robinsoni OS in order (owner 20.12 «Организуем админку», «Все»).
    Menu of five + one row of sub-tabs, Tervis line in Pitseeriad rows, Aruanne with one comparison, two columns on the
    computer where the panels are short. Loaded last for the owner and Juhataja (body.org67). No animation. */
-
 /* (1) the sub-tabs: one quiet segmented row, same look as the period chips */
 html body.os93.org67 main .sub67{display:inline-flex;gap:2px;padding:4px;margin:0 0 18px;background:#dfe8e1;border-radius:14px;max-width:100%;box-sizing:border-box}
 html body.os93.org67 main .sub67 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:11px;box-sizing:border-box;
@@ -20,7 +19,6 @@ html body.os93.org67 main .sub67 a:focus-visible{outline:3px solid #1f7a4f;outli
  html:has(body.os93.hd59.org67){scroll-padding-top:calc(74px + env(safe-area-inset-top))}
  html body.os93.hd59.org67 .band .h58{padding-bottom:10px}
 }
-
 /* (1) the main menu: five tabs, nothing hidden on the phone */
 html body.os93.org67 .band nav.tabs67 a.t67{display:inline-flex!important}
 html body.os93.org67 .band nav.tabs67 .n47{margin-left:6px}
@@ -29,7 +27,6 @@ html body.os93.org67 .band nav.tabs67 .n47{margin-left:6px}
  html body.os93.org67 .band nav.tabs67 .n47{position:absolute;margin:0;transform:translate(14px,-12px)}
  html body.os93.org67 .band nav.tabs67 a.t67{position:relative}
 }
-
 /* (4) Pitseeriad: Tahvel · Printer · Sait in the row of every pizzeria */
 html body.os93.org67 .hl67{grid-area:hl;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:13px;font-weight:600;color:#5b6b61}
 html body.os93.org67 .hl67 li{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0}
@@ -53,7 +50,6 @@ html body.os93.org67 details.aj67>summary h2{font-size:15px!important;font-weigh
 html body.os93.org67 details.aj67>summary h2 svg{display:none}
 html body.os93.org67 details.aj67[open]{padding-bottom:12px}
 html body.os93.org67.v-kohad .k93sum{margin-top:0}
-
 /* (3) Aruanne: one line says what every ▲▼ compares with; the colour legend only names (sums are in «Pitseeriad») */
 html body.os93.org67 .pbar69{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
 html body.os93.org67 .pbar69 .periods{margin-bottom:0}
@@ -61,10 +57,8 @@ html body.os93.org67 .pbar69 .vs67{font-size:13px;font-weight:600;color:#5b6b61}
 html body.os93.org67.v-aruanne .pbar69{margin-bottom:16px}
 html body.os93.org67 .leg570 li b{display:none}
 @media (max-width:720px){html body.os93.org67 .pbar69{display:block}html body.os93.org67 .pbar69 .vs67{display:block;margin-top:8px}}
-
 /* (5) the page name is already in the header: no second «Kaebused» title */
 html body.os93.hd59.org67 .kb47sum h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
 /* (5) computer: short panels side by side instead of one long column with empty right halves */
 @media (min-width:1100px){
  html body.os93.org67.v-tooted main.in,html body.os93.org67.v-tainas main.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
@@ -72,19 +66,15 @@ html body.os93.hd59.org67 .kb47sum h1{position:absolute;width:1px;height:1px;ove
  html body.os93.org67.v-tooted main.in>.sub67,html body.os93.org67.v-tainas main.in>.sub67{justify-self:start}
  html body.os93.org67.v-tooted main.in>section.sold580{grid-column:1}
  html body.os93.org67.v-tooted main.in>section.grp320{grid-column:2}
- html body.os93.org67.v-tainas main.in>section.dq41{grid-column:1}
- html body.os93.org67.v-tainas main.in>section.dg81{grid-column:2}
  html body.os93.org67.v-tervis .tv44list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
  html body.os93.org67.v-tervis .tv44list>details{grid-column:1/-1}
  html body.os93.org67.v-tervis .tv44list>article{margin:0!important}
 }
-
 /* (5) Tootegrupid: one group per row with a full bar (the two-column list left a 25 px bar beside a single group) */
 html body.os93.org67 ol.grp320l{display:block}
 html body.os93.org67 ol.grp320l li{grid-template-columns:minmax(110px,.8fr) minmax(0,1.4fr) 84px}
 html body.os93.org67 ol.grp320l li svg.hb{width:100%}
 html body.os93.hd59.org67 .tv44sum h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
 /* (6) contrast WCAG AA (axe, 20.12): green numbers and links on white were 4.35:1, grey notes 3.6:1, amber 3.2:1 */
 html body.os93.org67 main .up,html body.os93.org67 main .dl.up,html body.os93.org67 main .d69.up,html body.os93.org67 main .pz41.up{color:#16703f!important}
 html body.os93.org67 main .pop21 a,html body.os93.org67 main .tools47 a,html body.os93.org67 main .note47 a,html body.os93.org67 main .kb47sum a{color:#16703f!important}

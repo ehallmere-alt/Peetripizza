@@ -141,42 +141,6 @@ function pp1861_nice(float $max): float {
     return 10*$p;
 }
 /**
- * Today vs the same weekday a week ago: orders added up hour by hour (the owner's «are we ahead?»).
- * $today and $before are 24 hourly counts. Only hours up to now are drawn for today.
- */
-function pp1861_race_svg(array $today,array $before,int $nowHour,string $beforeLabel): string {
-    $from=10;$to=23; // the kitchen day; widened if orders came earlier/later
-    for($h=0;$h<24;$h++)if(($today[$h]??0)+($before[$h]??0)>0){$from=min($from,$h);$to=max($to,$h+1);}
-    $to=min(24,$to);
-    $cum=static function(array $a,int $from,int $to):array{$o=[];$s=0;for($h=0;$h<$from;$h++)$s+=(int)($a[$h]??0);$o[$from]=$s;for($h=$from;$h<$to;$h++){$s+=(int)($a[$h]??0);$o[$h+1]=$s;}return $o;};
-    $A=$cum($today,$from,$to);$B=$cum($before,$from,$to);
-    $endToday=min($to,max($from,$nowHour+1));
-    $max=pp1861_nice(max(4,max($B),$A[$endToday]??0));
-    $W=640;$H=220;$l=34;$r=104;$t=14;$b=28;$pw=$W-$l-$r;$ph=$H-$t-$b;
-    $x=static fn(int $h)=>$l+($h-$from)*$pw/max(1,$to-$from);$y=static fn(float $v)=>$t+$ph-$v*$ph/$max;
-    $o='<svg class="race" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="Tellimusi täna kella kaupa võrreldes '.pp1861_e($beforeLabel).'">';
-    for($i=0;$i<=4;$i++){$v=$max*$i/4;$yy=round($y($v),1);$o.='<line class="grid" x1="'.$l.'" x2="'.($W-$r).'" y1="'.$yy.'" y2="'.$yy.'"/><text class="tick" x="'.($l-8).'" y="'.($yy+4).'" text-anchor="end">'.(int)round($v).'</text>';}
-    for($h=$from;$h<=$to;$h+=2)$o.='<text class="tick" x="'.round($x($h),1).'" y="'.($H-8).'" text-anchor="middle">'.sprintf('%02d',$h%24).'</text>';
-    $path=static function(array $C,int $upto)use($x,$y,$from):string{$p='';foreach($C as $h=>$v){if($h>$upto)break;$p.=($p===''?'M':'L').round($x($h),1).' '.round($y($v),1).' ';}return trim($p);};
-    $o.='<path class="before" d="'.$path($B,$to).'"/>';
-    $bEnd=$B[$to];$yB=$y($bEnd)+4;
-    $area=$path($A,$endToday);$yT=null;
-    if($area!==''){$v=$A[$endToday];$cx=round($x($endToday),1);$cy=round($y($v),1);$yT=$cy+4;
-        if($endToday>=$to&&abs($yT-$yB)<18){$mid=($yT+$yB)/2;if($v>=$bEnd){$yT=$mid-9;$yB=$mid+9;}else{$yT=$mid+9;$yB=$mid-9;}}}
-    $o.='<text class="lbl before-l" x="'.($W-$r+8).'" y="'.round($yB,1).'">'.pp1861_e($beforeLabel).' '.$bEnd.'</text>';
-    if($area!==''){
-        $o.='<path class="area" d="'.$area.' L'.round($x($endToday),1).' '.round($y(0),1).' L'.round($x($from),1).' '.round($y(0),1).' Z"/>';
-        $o.='<path class="today" d="'.$area.'"/>';
-        $o.='<circle class="dot" cx="'.$cx.'" cy="'.$cy.'" r="5"/>';
-        if($endToday>$from)$o.='<text class="lbl today-l" x="'.($endToday>=$to?$W-$r+8:$cx+10).'" y="'.round($yT,1).'">Täna '.$v.'</text>';
-    }
-    // invisible hour columns with a tooltip (tap or hover)
-    for($h=$from;$h<$to;$h++){$x0=round($x($h),1);$w=round($pw/max(1,$to-$from),1);
-        $tip=sprintf('%02d–%02d',$h%24,($h+1)%24).': täna '.(int)($today[$h]??0).', '.$beforeLabel.' '.(int)($before[$h]??0);
-        $o.='<rect class="hit" x="'.$x0.'" y="'.$t.'" width="'.$w.'" height="'.$ph.'" data-tip="'.pp1861_e($tip).'"/>';}
-    return $o.'</svg>';
-}
-/**
  * Revenue per day as columns. $series = ['peetri'=>[day=>cents], 'pappa'=>[...]] stacked in fixed order with a 2px gap.
  */
 /** v18.81: $notes = [Y-m-d => owner's day note] → a small marker over that day and the note in the tooltip. */
@@ -230,15 +194,6 @@ function pp1861_heat_html(array $wh,array $dayCountByWd): string {
 function pp1861_hbar(float $pct,string $class=''): string {
     $w=max(0.0,min(100.0,$pct));
     return '<svg class="hb '.$class.'" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="tr" width="100" height="12" rx="2" ry="6"/>'.($w>0?'<rect class="fl" width="'.round(max(1.2,$w),1).'" height="12" rx="2" ry="6"/>':'').'</svg>';
-}
-/** 100% split bar (kaasa / kuller / kohapeal) as SVG with a 2px gap. $parts = [class=>[count,label]]. */
-function pp1861_split_svg(array $parts): string {
-    $tot=0;foreach($parts as [$n])$tot+=$n;if($tot<=0)return '';
-    $W=600;$gap=2;$k=count(array_filter($parts,static fn($p)=>$p[0]>0));$avail=$W-$gap*max(0,$k-1);$x=0;
-    $o='<svg class="split" viewBox="0 0 '.$W.' 22" preserveAspectRatio="none" aria-hidden="true">';
-    foreach($parts as $c=>[$n,$lab]){if($n<=0)continue;$w=$avail*$n/$tot;
-        $o.='<rect class="'.$c.'" x="'.round($x,1).'" width="'.round($w,1).'" height="22" data-tip="'.pp1861_e($lab.': '.$n.' tellimust').'"/>';$x+=$w+$gap;}
-    return $o.'</svg>';
 }
 /** Newest reviews in [from,to): [{d,at,n,avg,t,s,p,c}], those with words first in time order. */
 function pp1861_reviews(array $ratings,string $from,string $to,int $max=10): array {

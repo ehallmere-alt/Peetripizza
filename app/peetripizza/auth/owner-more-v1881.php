@@ -108,28 +108,7 @@ function pp1881m_daynote_set0(string $date,string $text): bool {
     return pp1881m_write('owner-daynotes-v1881.json',['d'=>(object)$n]);
 }
 
-/* ---------- 3) dough vs pizzas ---------- */
-/** Packages ordered (not cancelled) with delivery in [from,to). */
-function pp1881m_dough_packages(int $id,string $from,string $to): int {
-    $f=dirname(__DIR__).'/private_data/dough-'.$id.'.json';if(!is_file($f)||@filesize($f)>2500000)return 0;
-    $j=json_decode((string)@file_get_contents($f),true);if(!is_array($j))return 0;$n=0;
-    foreach($j as $r){if(!is_array($r))continue;$d=(string)($r['delivery_date']??'');if($d<$from||$d>=$to)continue;
-        if(preg_match('/tühist|cancel/i',(string)($r['status']??'')))continue;$n+=(int)($r['total_packages']??0);}
-    return $n;
-}
 
-/* ---------- 4) slow sellers ---------- */
-/**
- * $z = [product => qty] for one pizzeria, $zAll = [id => z]. Returns ['low'=>[name=>qty] (up to 8 sold less than a fifth of the best seller),
- * 'missing'=>[name=>qtyElsewhere] (sold at least 10× in the other pizzerias together, 0 here)].
- * The kitchen keeps the top 40 products per day, so very rare items may be missing everywhere.
- */
-function pp1881m_slow(array $z,array $zOthers): array {
-    $best=$z?max(array_map('intval',$z)):0; // «little» = under a fifth of this pizzeria's best seller
-    $low=array_filter($z,static fn($q)=>(int)$q>0&&(int)$q<$best*0.2);asort($low);$low=array_slice($low,0,8,true);
-    $miss=[];foreach($zOthers as $nm=>$q)if((int)$q>=10&&!isset($z[$nm]))$miss[$nm]=(int)$q;arsort($miss);
-    return ['low'=>$low,'missing'=>array_slice($miss,0,8,true)];
-}
 
 /* ---------- 5) opening hours ---------- */
 /** [weekday 1..7 => '11–22' | 'kinni' | null] from the site's opening_hours. */

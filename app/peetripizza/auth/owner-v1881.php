@@ -193,58 +193,6 @@ function pp1881_siteoff_names0(int $id,array $tops,array $prods): void {
     pp1881_write($f,$j);
 }
 
-/**
- * Off-time in [fromMs,toMs): ['c'=>closed minutes, 'items'=>[key=>[name,minutes]], 'seen'=>bool, 'chunks'=>[[weekday,hour,minutes]] for closed].
- */
-function pp1881_siteoff(int $id,int $fromMs,int $toMs,?int $nowMs=null): array {
-    $j=pp1881_read(pp1881_siteoff_file($id),3000000);$nowMs=$nowMs??time()*1000;
-    $out=['c'=>0.0,'items'=>[],'seen'=>(int)($j['last']??0)>=$fromMs,'chunks'=>[]];
-    if(!$j)return $out;
-    $spans=is_array($j['spans']??null)?$j['spans']:[];
-    $last=(int)($j['last']??0);
-    if($nowMs-$last<=PP1881_GAP_MS)foreach((array)($j['open']??[]) as $k=>$a)$spans[]=[(string)$k,(int)$a,$nowMs];
-    elseif($last>0)foreach((array)($j['open']??[]) as $k=>$a)if($last>(int)$a)$spans[]=[(string)$k,(int)$a,$last];
-    if($spans)$out['seen']=true;
-    $names=is_array($j['names']??null)?$j['names']:[];$tz=new DateTimeZone('Europe/Tallinn');
-    foreach($spans as $s){
-        if(!is_array($s)||count($s)<3)continue;$k=(string)$s[0];$a=max((int)$s[1],$fromMs);$b=min((int)$s[2],$toMs);if($b<=$a)continue;
-        $min=($b-$a)/60000;
-        if($k==='c'){
-            $out['c']+=$min;
-            // split by hour for the estimate
-            for($t=$a;$t<$b;){$T=(new DateTimeImmutable('@'.intdiv($t,1000)))->setTimezone($tz);
-                $next=$T->setTime((int)$T->format('G'),0)->modify('+1 hour')->getTimestamp()*1000;$e=min($b,$next);
-                $out['chunks'][]=[(int)$T->format('N'),(int)$T->format('G'),($e-$t)/60000];$t=$e;}
-        }else{
-            $nm=(string)($names[$k]??'');if($nm==='')continue; // like the kitchen (v18.42): no name → not shown
-            $out['items'][$k]=[$nm,($out['items'][$k][1]??0)+$min];
-        }
-    }
-    uasort($out['items'],static fn($x,$y)=>$y[1]<=>$x[1]);
-    return $out;
-}
-/**
- * Rough money lost while the pizzeria was closed on the site: for every closed hour, the average number of orders this
- * pizzeria gets in that weekday+hour (last 28 days before $from, from analytics-days) × its average check.
- * Returns cents or null when there is no history to compare with.
- */
-function pp1881_lost_cents(array $days,array $chunks,string $from): ?int {
-    if(!$chunks)return 0;
-    $tz=new DateTimeZone('Europe/Tallinn');$a=(new DateTimeImmutable($from.' 00:00',$tz))->modify('-28 days')->format('Y-m-d');
-    $wh=[];$wdN=[];$m=0;$mn=0;
-    foreach($days as $d=>$x){if(!is_array($x)||!is_string($d)||$d<$a||$d>=$from)continue;
-        $wd=(int)(new DateTimeImmutable($d.' 12:00',$tz))->format('N');$wdN[$wd]=($wdN[$wd]??0)+1;
-        foreach((array)($x['h']??[]) as $h=>$c)$wh[$wd][(int)$h]=($wh[$wd][(int)$h]??0)+(int)$c;
-        $m+=(int)($x['m']??0);$mn+=(int)($x['mn']??0);}
-    if(!$mn||!$wdN)return null;
-    $check=$m/$mn;$lost=0.0;
-    foreach($chunks as [$wd,$h,$min]){$n=$wdN[$wd]??0;if(!$n)continue;$lost+=(($wh[$wd][$h]??0)/$n)*($min/60)*$check;}
-    return (int)round($lost);
-}
-function pp1881_hm(float $min): string {
-    $m=(int)round($min);if($m<1)return '0 min';if($m<60)return $m.' min';
-    return intdiv($m,60).' h'.($m%60?' '.($m%60).' min':'');
-}
 
 /* ---------- 5) month for the accountant (CSV for Excel) ---------- */
 /** Rows for one month: one row per day per pizzeria with orders, then totals per pizzeria. */

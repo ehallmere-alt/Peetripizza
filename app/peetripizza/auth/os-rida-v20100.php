@@ -18,9 +18,3 @@ function pp20100_jump(array $ids,int $cur,callable $nameOf,callable $brandChip):
     return $o===''?'':'<details class="jump201"><summary>Teine pitseeria</summary><ul>'.$o.'</ul></details>';
 }
 
-/** (6) Marks missing in every row: [column => true]. $rows = [id, mgr, contract, tablet, confirmed, all]; the tablet link is per pizzeria, so it stays in the rows. */
-function pp20100_common(array $rows): array {
-    if(count($rows)<2)return [];
-    $o=[];foreach([1,2,4] as $c)if(!array_filter($rows,static fn($r)=>$r[$c]))$o[$c]=true;
-    return $o;
-}

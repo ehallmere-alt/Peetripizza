@@ -31,25 +31,6 @@ function pp1895_brand(int $id): string {
     $b=pp1848_brand($id)==='pappa'?'pappa':'peetri';$n=$b==='pappa'?'Pappa Pizza':'Peetri Pizza';
     return '<img class="bl95" src="../assets/brand-'.$b.'-v1895.png" alt="'.$n.'" title="'.$n.'" width="20" height="20">';
 }
-/**
- * Why Täna may show old numbers: the kitchen tablet is the only source (it reads peetripizza.ee and sends totals).
- * Returns [[id, minutes since LIVE], …] for pizzerias whose tablet did send before but not in the last 15 min,
- * only while the pizzeria is open on the site (or hours unknown).
- */
-function pp1895_stale(array $ids,array $pts,array $siteRows,int $now): array {
-    $o=[];
-    foreach($ids as $id){$p=$pts[$id]??null;if(!$p||!$p['devices'])continue;
-        $r=$siteRows[(string)$id]??null;if($r&&!empty($r['closed']))continue;
-        $open=$r?pp1847_today_hours((array)($r['hours']??[])):null;if($open==='suletud')continue;
-        if($open!==null&&preg_match('/^(\d{1,2})(?::(\d{2}))?–(\d{1,2})(?::(\d{2}))?$/u',$open,$m)){
-            $tz=new DateTimeZone('Europe/Tallinn');$t=new DateTimeImmutable('@'.$now);$t=$t->setTimezone($tz);$mins=(int)$t->format('G')*60+(int)$t->format('i');
-            $a=(int)$m[1]*60+(int)($m[2]??0);$b=(int)$m[3]*60+(int)($m[4]??0);if($b<=$a)$b+=1440;
-            if($mins<$a||$mins>$b)continue;}
-        $age=$p['live_at']?$now-(int)$p['live_at']:null;
-        if($age===null||$age>900)$o[]=[$id,$age];
-    }
-    return $o;
-}
 /** One review row: stars, first name, order number, pizzeria + brand, when; the customer's words; the three scores as chips. */
 function pp1895_review(array $rv,callable $nameOf,DateTimeZone $tz): string {
     $e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');

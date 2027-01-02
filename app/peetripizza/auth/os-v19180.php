@@ -14,12 +14,6 @@ declare(strict_types=1);
 function pp19180_is_vann(string $k): bool {return (bool)preg_match('/jahut|chilled/i',$k);}
 function pp19180_vanni(int $n): string {return $n===1?'1 vann':$n.' vanni';}
 
-/** The last $count dough order days (Mon, Wed, Fri), today included, oldest first. */
-function pp19180_order_days(DateTimeImmutable $now,int $count=2): array {
-    $o=[];$d=$now->setTime(0,0);
-    for($i=0;$i<14&&count($o)<$count;$i++,$d=$d->modify('-1 day'))if(in_array((int)$d->format('N'),[1,3,5],true))$o[]=$d->format('Y-m-d');
-    return array_reverse($o);
-}
 
 /** Our own kitchen dough list, not cancelled. */
 function pp19180_own(int $id): array {
@@ -64,10 +58,6 @@ function pp19180_vanni_period(int $id,string $from,string $to): int {
     return max($site,$own);
 }
 
-/** Short line of what was ordered: «6 vanni · 1 külmutatud». */
-function pp19180_line(int $v,array $x): string {
-    $p=[];if($v>0)$p[]=pp19180_vanni($v);arsort($x);foreach($x as $k=>$q)$p[]=(int)$q.' '.pp19370_name((string)$k);return implode(' · ',$p);
-}
 
 /** v19.37 (5) owner 18.12: site keys in plain words. «gluteenivaba30» → «gluteenivaba 30 cm», «kylmutatud» → «külmutatud». */
 function pp19370_name(string $k): string {

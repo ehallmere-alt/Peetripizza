@@ -115,7 +115,6 @@
   if(dot&&dot.parentNode===chip.parentNode&&dot.previousElementSibling!==chip)dot.before(chip);
  }
  window.addEventListener('resize',()=>{const c=$('pp1884-chip');if(c)place(c);});
- function closePop(){const p=$('pp1722-wait-pop');if(p)p.hidden=true;}
  function fillPop(pop){
   let box=$('pp1884-pop');
   if(!box){box=document.createElement('div');box.id='pp1884-pop';pop.appendChild(box);}

@@ -67,7 +67,6 @@ try{(function(){
  */
 (function (root) {
  'use strict';
- const own=(v,k)=>Object.prototype.hasOwnProperty.call(v,k);
  const statuses={new:'new',pending:'new',received:'new',sent:'new',waiting:'new',confirmed:'active',accepted:'active',preparing:'active',in_progress:'active',processing:'active',ready:'done',completed:'done',picked_up:'done',cancelled:'done',canceled:'done',declined:'done'};
  function unwrap(payload){
   if(Array.isArray(payload))return payload;
