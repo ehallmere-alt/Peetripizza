@@ -51,15 +51,6 @@ function pp19360_catalog(int $id=0): array {
     return ['toppings'=>['Lisandid'=>$t],'products'=>['Joogid'=>$drinks,'Muud tooted'=>$other]];
 }
 
-/** Robinsoni OS → Tooted: one line per pizzeria with how many it does not sell and «Muuda». */
-function pp19360_list_html(array $ids,callable $nameOf,callable $brandChip): string {
-    $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES,'UTF-8');
-    $all=pp19360_all();
-    $h='<section class="panel wide sell36" id="muuk36"><header><h2>Mida pitseeria müüb</h2><p>Mida pitseeria ei müü, seda köök Tootes ei näe ja klient kodulehel tellida ei saa (kui „Otsas kodulehele” on sees).</p></header><ul class="sl36">';
-    foreach($ids as $id){$id=(int)$id;$r=$all[(string)$id]??[];$n=count(pp19360_ids($r['toppings']??null))+count(pp19360_ids($r['products']??null));
-        $h.='<li><a href="?v=muuk&amp;id='.$id.'"><span class="n">'.$brandChip($id).'<b>'.$e($nameOf($id)).'</b></span><span class="c'.($n?' no':'').'">'.($n?'ei müü '.$n:'müüb kõike').'</span><span class="go">Muuda<i class="ar52" aria-hidden="true"></i></span></a></li>';}
-    return $h.'</ul></section>';
-}
 
 /** The editor for one pizzeria: checkboxes «Müüme», one Salvesta. Not in the 20-second live views, so a half-done form is never swapped. */
 function pp19360_edit_html(int $id,string $name,string $chip,string $csrf,bool $saved,bool $otsasOn,array $siteMissing): string {

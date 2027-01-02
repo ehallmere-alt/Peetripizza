@@ -2,7 +2,6 @@
    Owner 17.12 «как в лучшей админке», «Päevapakkumised отдельным пунктом, везде иконки». No animation. */
 .os93 .st19{grid-column:1/-1;display:block;width:100%;min-width:0}
 .os93 .st19 .i19{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-
 /* menu */
 .os93 .st19-nav{display:flex;flex-direction:column;background:#fff;border:1px solid #e4ebe6;border-radius:18px;padding:6px;box-shadow:var(--sh1);margin-bottom:16px}
 .os93 .st19-nav a{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:12px;color:#13261c;text-decoration:none;min-height:56px}
@@ -17,9 +16,6 @@
 .os93 .st19-t b{font-size:15.5px;font-weight:700;line-height:1.25}
 .os93 .st19-t small{font-size:13px;color:#66756c;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .os93 .st19-go{flex:none;width:8px;height:8px;border-right:2px solid #a3b0a8;border-top:2px solid #a3b0a8;transform:rotate(45deg);margin-right:6px}
-.os93 .st19-sep{display:block;height:1px;background:#e4ebe6;margin:6px 10px}
-.os93 .st19-sep+a{box-shadow:none!important}
-
 /* section */
 .os93 .st19 .st19-sec{margin:0 0 16px;padding:22px 24px;border-radius:18px}
 .os93 main .st19 .panel>.st19-head{display:flex;justify-content:flex-start;align-items:center;gap:14px;text-align:left;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid #eef2ef}
@@ -34,19 +30,16 @@
 .os93 .st19 .hint{font-size:14px;color:#66756c;line-height:1.45;margin:0 0 14px}
 .os93 .st19 .grid81{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .os93 .st19 .st19-col{min-width:0}
-
 .os93 .st19 .st19-ico .i19{width:20px!important;height:20px!important}
 .os93 .st19 .st19-head .st19-ico .i19{width:22px!important;height:22px!important}
 .os93 .st19 form .pick71{display:flex;align-items:center;gap:12px;margin:0;min-height:44px}
 .os93 .st19 form .all71{display:flex;align-items:center;gap:12px;margin:0}
-
 /* «+ Uus …» opens the form */
 .os93 .st19-add{margin-top:4px}
 .os93 .st19-add>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px dashed #b9cdbf;color:#1f7a4f;font-weight:700;font-size:14.5px;background:#fff}
 .os93 .st19-add>summary::-webkit-details-marker{display:none}
 .os93 .st19-add>summary .i19{width:18px;height:18px}
 .os93 .st19-add[open]>summary{border-style:solid;background:#eef5f0;margin-bottom:12px}
-
 /* same form look everywhere (point 4) */
 .os93 .st19 form label{display:block;font-size:13px;font-weight:650;color:#4d5d54;margin:0 0 6px}
 .os93 .st19 form label.chk,.os93 .st19 .to81 label,.os93 .st19 .pick71,.os93 .st19 .all71,.os93 .st19 .seg71 label{font-weight:500;font-size:14.5px;color:#13261c}
@@ -62,26 +55,21 @@
 .os93 .st19 .row90+.row90 label input{font-size:15px}
 .os93 .st19 .f90>button{margin-top:4px}
 .os93 .st19 .j93form{max-width:460px}
-
 /* Juhatajad: «Lisa juhataja» first, then the list (point 3) */
 .os93 .st19 #juhatajad>.j93add{margin:0 0 16px}
 .os93 .st19 #juhatajad>.j93add>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#1f7a4f;color:#fff;font-weight:700;font-size:14.5px}
 .os93 .st19 #juhatajad>.j93add>summary::-webkit-details-marker{display:none}
 .os93 .st19 #juhatajad>.j93add>summary::before{content:"+";font-size:20px;line-height:1;margin-right:8px;font-weight:600}
 .os93 .st19 #juhatajad>.j93add[open]>summary{background:#eef5f0;color:#1f7a4f;margin-bottom:14px}
-
 /* Seadmed */
 .os93 .st19 #seadmed .bigline{margin:0 0 12px}
 .os93 .st19 #seadmed .sys{margin-top:14px}
-
 /* the video page: back to Seaded */
 .os93 .st19-backlink{grid-column:1/-1;margin:0 0 10px}
 .os93 .st19-backlink a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid #e4ebe6;color:#1f7a4f;font-weight:700;text-decoration:none;font-size:14.5px}
-
 /* with the script: one section at a time */
 .os93 .st19.js19 .st19-sec{display:none}
 .os93 .st19.js19 .st19-sec.on{display:block}
-
 /* computer: menu left, section right */
 @media (min-width:900px){
  .os93 .st19{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}

@@ -19,7 +19,6 @@ body.pp1861-owner{margin:0;background:var(--paper);color:var(--ink);font-size:15
 .pp1861-owner a{color:var(--g)}
 .pp1861-owner :focus-visible{outline:3px solid #f0b429;outline-offset:2px;border-radius:6px}
 .pp1861-owner button,.pp1861-owner select,.pp1861-owner input{font:inherit;color:inherit}
-
 /* ---------- band ---------- */
 .pp1861-owner .band{background:var(--forest);color:#eaf3ec;padding-top:env(safe-area-inset-top)}
 .pp1861-owner .band .bar{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
@@ -35,9 +34,7 @@ body.pp1861-owner{margin:0;background:var(--paper);color:var(--ink);font-size:15
 .pp1861-owner .tabs a{color:#bcd8c7;text-decoration:none;font-weight:700;font-size:16px;padding:12px 18px 14px;border-radius:12px 12px 0 0;min-height:48px;display:inline-flex;align-items:center}
 .pp1861-owner .tabs a:hover{color:#fff;background:var(--forest2)}
 .pp1861-owner .tabs a[aria-current]{background:var(--paper);color:var(--ink)}
-
 main.in{padding-top:20px!important;padding-bottom:48px!important}
-
 /* ---------- messages ---------- */
 .pp1861-owner .msg{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-weight:600}
 .pp1861-owner .msg.bad{border-left-color:var(--bad)}
@@ -46,7 +43,6 @@ main.in{padding-top:20px!important;padding-bottom:48px!important}
 .pp1861-owner .note{color:var(--mut);font-size:13.5px;margin:12px 2px 0}
 .pp1861-owner .lead{color:var(--mut);font-size:16px;margin:0 0 18px;max-width:70ch}
 .pp1861-owner .empty{color:var(--mut);margin:8px 0}
-
 /* ---------- login ---------- */
 body.locked .band .title{padding-bottom:26px}
 .pp1861-owner .login{max-width:440px;margin:12px auto 0;background:#fff;border-radius:20px;padding:26px 24px;border:1px solid var(--line)}
@@ -57,13 +53,11 @@ body.locked .band .title{padding-bottom:26px}
 .pp1861-owner .remember{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer;margin:4px 0}
 .pp1861-owner .remember input{width:22px;height:22px;accent-color:var(--g);margin:1px 0 0}
 .pp1861-owner .remember small{display:block;font-weight:500;color:var(--mut);font-size:13px}
-
 /* ---------- buttons ---------- */
 .pp1861-owner button.primary{background:var(--g);color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 20px;font-weight:700;cursor:pointer}
 .pp1861-owner button.primary:hover{background:#125a3b}
 .pp1861-owner button.danger{background:var(--bad);color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700;cursor:pointer}
 .pp1861-owner main button:not(.primary):not(.danger):not(.tog):not([name=brand]){background:#fff;border:1.5px solid #c8d3cb;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
-
 /* ---------- Täna: hero ---------- */
 .pp1861-owner .hero{display:grid;grid-template-columns:minmax(280px,.9fr) 1.4fr;gap:8px 28px;background:var(--forest);color:#eaf3ec;border-radius:22px;padding:24px 26px 18px;margin:0 0 18px}
 .pp1861-owner .hero .k{font-size:15px;color:#a9c9b6;font-weight:600}
@@ -94,7 +88,6 @@ svg.race .today-l{fill:#fff}
 svg.race .before-l{fill:#9db7a8}
 svg .hit{fill:transparent;cursor:crosshair}
 svg .hit:hover{fill:rgba(255,255,255,.06)}
-
 /* ---------- Täna: alert + points ---------- */
 .pp1861-owner .alert{background:#fff;border-radius:14px;border:1px solid var(--line);border-left:6px solid var(--warn);padding:12px 16px;margin:0 0 18px}
 .pp1861-owner .alert.bad{border-left-color:var(--bad)}
@@ -131,7 +124,6 @@ svg .hit:hover{fill:rgba(255,255,255,.06)}
 .pp1861-owner .chips .muted{background:#f2f4f2;color:var(--mut);border-color:var(--line)}
 .pp1861-owner .old{margin-top:12px;background:#fff8e6;border-radius:10px;padding:8px 12px;font-size:14px;color:#6b4a00}
 .pp1861-owner .idle{color:var(--mut);margin:14px 2px 0}
-
 /* ---------- Aruanne ---------- */
 .pp1861-owner .periods{display:inline-flex;background:#dfe8e1;border-radius:14px;padding:4px;gap:2px;margin:0 0 16px;flex-wrap:wrap}
 .pp1861-owner .periods a{text-decoration:none;color:#2c4337;font-weight:650;padding:9px 16px;border-radius:11px;min-height:42px;display:inline-flex;align-items:center}
@@ -161,7 +153,6 @@ svg .hit:hover{fill:rgba(255,255,255,.06)}
 .pp1861-owner .lg{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)!important}
 .pp1861-owner .lg i{width:12px;height:12px;border-radius:3px;background:var(--g1)}
 .pp1861-owner .lg.pappa i{background:var(--pappa)}
-.pp1861-owner .chartwrap{overflow-x:auto}
 svg.cols{width:100%;min-width:560px;height:auto;display:block}
 svg.cols .grid{stroke:#e8eee9;stroke-width:1}
 svg.cols .tick{fill:#6d7c72;font-size:15px}
@@ -186,11 +177,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 /* service split */
 .pp1861-owner svg.split{display:block;width:100%;height:22px;border-radius:6px;margin:6px 0 12px}
 .pp1861-owner .s-k{background:var(--kaasa);fill:var(--kaasa)}.pp1861-owner .s-d{background:var(--kuller);fill:var(--kuller)}.pp1861-owner .s-h{background:var(--koht);fill:var(--koht)}
-.pp1861-owner .splitlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.pp1861-owner .splitlist li{display:grid;grid-template-columns:14px 1fr auto 48px;gap:10px;align-items:center}
-.pp1861-owner .splitlist i{width:12px;height:12px;border-radius:3px}
-.pp1861-owner .splitlist b{font-size:17px}
-.pp1861-owner .splitlist small{color:var(--mut);text-align:right}
 /* stars */
 .pp1861-owner .stars3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
 .pp1861-owner .stars3 div{background:#f6f8f6;border-radius:12px;padding:10px 12px}
@@ -221,9 +207,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner details.daystable>summary h2::after{content:" +";color:var(--mut)}
 .pp1861-owner details.daystable[open]>summary{margin-bottom:10px}
 .pp1861-owner details.daystable[open]>summary h2::after{content:" −"}
-
-/* ---------- Seaded ---------- */
-.pp1861-owner .setlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px}
 .pp1861-owner .set{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;scroll-margin-top:16px;border-top:6px solid var(--g1)}
 .pp1861-owner .set.b-pappa{border-top-color:var(--pappa)}
 .pp1861-owner .set>header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
@@ -256,9 +239,7 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner details.act.danger>summary{color:var(--bad)}
 .pp1861-owner details.act[open]{flex-basis:100%}
 .pp1861-owner details.act p{margin:4px 0 8px;color:var(--mut)}
-.pp1861-owner details.act small{display:block;color:var(--mut);margin-top:4px}
-.pp1861-owner .inline,.pp1861-owner .addform{display:flex;gap:10px;flex-wrap:wrap}
-.pp1861-owner .inline input,.pp1861-owner .addform select{flex:1 1 220px;min-height:48px;border:1.5px solid #c8d3cb;border-radius:12px;padding:0 12px;background:#fbfcfb}
+.pp1861-owner details.act small{display:block;color:var(--mut);margin-top:4px}.pp1861-owner .inline{display:flex;gap:10px;flex-wrap:wrap}.pp1861-owner .inline input{flex:1 1 220px;min-height:48px;border:1.5px solid #c8d3cb;border-radius:12px;padding:0 12px;background:#fbfcfb}
 .pp1861-owner .h3{font-size:16px;margin:18px 0 8px}
 .pp1861-owner .hiddenlist{list-style:none;margin:0;padding:0}
 .pp1861-owner .hiddenlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #edf1ee}
@@ -272,7 +253,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner .sys code{font-size:13px;background:#f2f5f2;padding:2px 6px;border-radius:6px}
 .pp1861-owner .links{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0}
 .pp1861-owner .links a{font-weight:650}
-
 /* reviews */
 .pp1861-owner .perpt{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid #edf1ee;display:grid;gap:6px}
 .pp1861-owner .perpt li{display:grid;grid-template-columns:1fr auto 96px;gap:10px;align-items:center}
@@ -289,10 +269,8 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner .rc{margin:6px 0 4px;font-size:15.5px;line-height:1.45;max-width:60ch}
 .pp1861-owner .reviews small{color:var(--mut);font-size:13px}
 @media (max-width:900px){.pp1861-owner .reviews{grid-template-columns:1fr}}
-
 /* tooltip */
 #pp1861-tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-
 /* ---------- tablet / phone ---------- */
 @media (max-width:1100px){
  .pp1861-owner .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -303,7 +281,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
  .pp1861-owner .grid2{grid-template-columns:1fr;gap:0}
  .pp1861-owner .top{grid-template-columns:1fr}
  .pp1861-owner .point dl{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pp1861-owner .setlist{grid-template-columns:1fr}
 }
 @media (max-width:560px){
  .pp1861-owner .in{padding:0 14px}
@@ -336,7 +313,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 /* == owner-v1869.css == */
 /* Peetri Pizza v18.69 — Robinsoni Restoranid OS (owner 11.12, picked 1, 2, 4, 5, 6). Loaded after owner-v1861.css.
    Arrows vs last week, health rows, pizzerias side by side, low ratings, month report on A4. No blinking, no pulsing. */
-
 /* ---------- arrows ▲▼ (2) ---------- */
 .pp1861-owner .d69{display:inline-block;font-size:13px;font-weight:750;white-space:nowrap;vertical-align:middle;letter-spacing:0}
 .pp1861-owner .d69.up{color:var(--ok)}
@@ -350,17 +326,12 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner .hero .vs69 .d69{font-size:16px;margin-right:4px}
 .pp1861-owner .hero .facts dd .d69{margin-left:4px;font-size:13px}
 .pp1861-owner .point .today b .d69{font-size:14px;margin-left:4px}
-
 /* ---------- health (5) ---------- */
 .pp1861-owner .h69{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .pp1861-owner .h69 i{width:11px;height:11px;border-radius:50%;background:#b9c4bd;flex:0 0 11px}
 .pp1861-owner .h69.ok i{background:var(--ok)}
 .pp1861-owner .h69.bad i{background:var(--bad)}
 .pp1861-owner .h69.bad{color:var(--bad);font-weight:700}
-.pp1861-owner .hl69 tbody th .h69{margin-right:9px}
-.pp1861-owner .hl69 tr.bad th{color:var(--bad)}
-.pp1861-owner .hl69 tr.idle{color:#8b978f}
-
 /* ---------- side by side (1) ---------- */
 .pp1861-owner .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pp1861-owner .seg69{display:inline-flex;background:#dfe8e1;border-radius:12px;padding:3px;gap:2px}
@@ -370,20 +341,12 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner .cmp69 tr.weak69 th{color:#9f2a1e}
 .pp1861-owner .tag69{display:inline-flex;font-size:12px;font-weight:750;padding:2px 8px;border-radius:999px;background:#fdecea;color:#9f2a1e;border:1px solid #f2c0bc;margin-left:8px;vertical-align:middle}
 .pp1861-owner .cmp69 td .d69{margin-left:6px}
-
-/* ---------- low ratings (4) ---------- */
-.pp1861-owner .lowlink69{margin:14px 2px 0}
-.pp1861-owner .lowlink69 a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;background:#fdecea;color:#9f2a1e;border:1px solid #f2c0bc;border-radius:12px;padding:10px 14px;font-weight:650;min-height:44px}
-.pp1861-owner .low69 .av69{color:#9f2a1e;font-size:17px;white-space:nowrap}
-.pp1861-owner .low69 .num69{font-weight:750;font-variant-numeric:tabular-nums}
 .pp1861-owner .low69 .rh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .pp1861-owner .low69 .who .brand{margin-left:6px}
-
 /* ---------- Aruanne bar + A4 button (6) ---------- */
 .pp1861-owner .pbar69{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;justify-content:space-between}
 .pp1861-owner .a4btn69{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
 .pp1861-owner .a4btn69 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-
 /* ---------- month report (6) ---------- */
 .pp1861-owner .kuubar69{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px}
 .pp1861-owner .kback69{text-decoration:none;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
@@ -464,34 +427,9 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner .seg71 input:focus-visible+span{outline:3px solid #f0b429;outline-offset:1px}
 .pp1861-owner .mbtn71{margin:14px 0 0}
 .pp1861-owner .mbtn71 .primary{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;min-height:46px;cursor:pointer}
-
-/* ---------- v18.71 «Все»: Eile, month goals, dough, Kodulehel otsas, Seaded tools ---------- */
-.pp1861-owner .eile71{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;margin:0 0 6px;font-size:15px}
-.pp1861-owner .eile71 .d{color:var(--mut)}
-.pp1861-owner .gl71{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.pp1861-owner .gl71 li{display:grid;grid-template-columns:minmax(140px,1.2fr) 2fr 52px minmax(110px,auto);gap:12px;align-items:center;min-height:34px}
-.pp1861-owner .gl71 .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pp1861-owner .gl71 .nm .brand{margin-left:6px}
-.pp1861-owner .gl71 b{text-align:right}
-.pp1861-owner .gl71 small{color:var(--mut);white-space:nowrap}
-.pp1861-owner .gl71 li.behind b{color:var(--warn)}
 .pp1861-owner svg.hb.warn .fl{fill:#d39b2a}
-.pp1861-owner .dt71 .no71{color:var(--bad);font-weight:700}
-.pp1861-owner .ol71{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-.pp1861-owner .ol71 li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #edf1ee}
-.pp1861-owner .ol71 li span{color:var(--mut);text-align:right}
 .pp1861-owner .tools71{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px 0 4px;border-top:1px solid #edf1ee;margin-top:6px}
 .pp1861-owner .copy71 p{color:var(--mut);font-size:14px;max-width:60ch}
-.pp1861-owner .goal71{display:flex;align-items:center;gap:8px;margin:0}
-.pp1861-owner .goal71 label{font-weight:650}
-.pp1861-owner .goal71 input{width:110px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;text-align:right}
-.pp1861-owner .goal71 button{min-height:42px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;font-weight:650;cursor:pointer}
-@media (max-width:700px){
- .pp1861-owner .gl71 li{grid-template-columns:1fr 52px;row-gap:4px}
- .pp1861-owner .gl71 svg.hb{grid-column:1/-1;grid-row:2}
- .pp1861-owner .gl71 small{grid-column:1/-1}
- .pp1861-owner .ol71{grid-template-columns:1fr}
-}
 /* == owner-v1875.css == */
 /* v18.75: Omaniku keskus → Seaded → «SMS kliendile» */
 .sms75 .sms75f{display:grid;gap:10px;max-width:520px;margin-top:10px}
@@ -515,26 +453,9 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
    Same quiet panels as v18.61/18.69. No blinking, no animation. */
 .pbtn81{display:flex;flex-wrap:wrap;gap:10px}
 .xlbtn81{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
-.kpis81{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
-.kpis81>div{background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
-.kpis81 span{display:block;font-size:13px;color:var(--mut);font-weight:600}
-.kpis81 b{display:block;font-size:22px;font-weight:800;line-height:1.2;margin:2px 0}
-.kpis81 small{display:block;font-size:12px;color:var(--mut)}
-.x81 .kpis81>div:nth-child(2) b{color:var(--bad)}
-.xl81list{list-style:none;margin:12px 0 0;padding:0}
-.xl81list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-top:1px solid #edf1ee}
-.xl81list .when{color:var(--mut);min-width:86px}
-.xl81list .who{color:var(--mut)}
-.xl81list .r81{margin-left:auto;display:inline-flex;align-items:baseline;gap:10px}
-.xl81list b{font-weight:750}
-.xl81list .w81{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eef2ee;color:var(--mut)}
-.xl81list .w81.k{background:#fbeceb;color:var(--bad)}
-.xl81list .rc{flex:1 0 100%;order:9;margin:2px 0 0;color:var(--ink)}
 .off81i{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
 .off81i small{color:var(--mut)}
-@media (max-width:720px){.kpis81{grid-template-columns:repeat(2,minmax(0,1fr))}.xl81list .r81{margin-left:0}}
 @media print{.xl81,.xlbtn81{display:none}}
-
 /* ---------- v18.81 design (owner «Го все») ---------- */
 /* tabs: icon + word; on a phone they sit at the bottom under the thumb */
 .pp1861-owner .tabs a{gap:8px}
@@ -548,37 +469,21 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
  .pp1861-owner .band .title{padding-bottom:14px}
 }
 @media print{.pp1861-owner .band .tabs{display:none}}
-
 /* Täna: folded parts under «Veel» */
 .pp1861-owner .sect.more81{margin-top:26px}
 .pp1861-owner details.fold81>summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
 .pp1861-owner details.fold81>summary h2{margin:0}
 .pp1861-owner details.fold81>summary span{color:var(--mut);font-size:14px}
 .pp1861-owner details.fold81 .seg69{margin:0 0 12px}
-
-/* Aruanne: Raha / Kliendid / Köök */
-.sub81{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
-.sub81 a{padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
-.sub81 a[aria-current]{color:var(--ink);border-bottom-color:var(--g)}
-
-/* Seaded: one row per pizzeria, opens on tap */
-.pp1861-owner .setlist{grid-template-columns:1fr;gap:10px}
 .set.s81{padding:0;border-top-width:0;border-left:6px solid var(--g1)}
 .set.s81.b-pappa{border-left-color:var(--pappa)}
-.set.s81>details>summary.row81{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 18px;min-height:60px}
-.set.s81>details>summary.row81::-webkit-details-marker{display:none}
-.row81 .nm81{display:flex;align-items:center;gap:10px;font-size:19px;min-width:0}
-.row81 .st81{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;font-size:13.5px}
-.row81 .st81 span{background:#f1f4f1;color:var(--mut);border-radius:999px;padding:3px 10px;font-weight:650}
-.row81 .st81 span.on{background:#e3f3ea;color:var(--ok)}
-.row81 .chev81{width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 4px;flex:none}
 .set.s81>details[open]>summary .chev81{transform:rotate(-135deg);margin-bottom:-4px}
 .set.s81>details[open]>summary{border-bottom:1px solid #edf1ee}
 .set.s81>details>*:not(summary){margin-left:18px;margin-right:18px}
 .set.s81>details>header{margin-top:12px}
 .set.s81>details>header .who{display:none}
 .set.s81>details>footer.acts{padding-bottom:16px}
-@media (max-width:560px){.row81 .st81{margin-left:0}.set.s81>details>*:not(summary){margin-left:12px;margin-right:12px}}
+@media (max-width:560px){.set.s81>details>*:not(summary){margin-left:12px;margin-right:12px}}
 .pp1861-owner .hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pp1861-owner .hero .facts dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 @media (max-width:560px){
@@ -588,10 +493,7 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
  .pp1861-owner .pbar69 .periods{margin-bottom:10px}
  .pbtn81 a{font-size:13.5px;padding:8px 10px;justify-content:center;text-align:center}
  .pbtn81 a svg{display:none}
- .sub81{display:grid;grid-template-columns:repeat(3,1fr)}
- .sub81 a{justify-content:center}
 }
-
 /* ---------- v18.81 functions (owner «Можно все») ---------- */
 .k81 .grid81{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .k81 .h3{margin:0 0 8px;font-size:17px}
@@ -618,7 +520,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .due81{font-size:13px;font-weight:700;background:#eef2ee;border-radius:999px;padding:2px 9px;color:var(--mut)}
 .hrs81 .today81{background:#eef7f1;font-weight:750}
 .hrs81 .off81h{color:var(--bad)}
-.dn81{color:var(--mut);font-style:italic}
 .dn81list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
 .dn81list .when{color:var(--mut);margin-right:6px}
 .dnf81{margin-top:10px}
@@ -628,12 +529,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .dnf81 small{color:var(--mut)}
 svg.cols .note81{fill:#c08a2e}
 .dn81a4{font-weight:500;color:#555}
-.slowgrid81{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px 24px}
-.slowgrid81 h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center}
-.low81{margin:0;padding-left:22px}
-.low81 li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.low81 b{font-weight:750}
-.miss81{margin:8px 0 0;font-size:14px;color:var(--mut)}
 @media (max-width:720px){.k81 .grid81{grid-template-columns:1fr}}
 /* == owner-v1890.css == */
 /* Peetri Pizza v18.90 — Robinsoni OS → Seaded → Köögi kontaktid (shown in every kitchen's Halduskeskus). */
@@ -643,7 +538,6 @@ svg.cols .note81{fill:#c08a2e}
 .f90 input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:#fff;width:100%;font:inherit;color:inherit}
 .f90 .primary{justify-self:start;margin-top:6px}
 @media(max-width:640px){.f90 .row90{grid-template-columns:1fr 1fr;gap:6px}}
-
 /* v18.90 Täna: chart Täna / 7 päeva / 30 päeva in the green hero */
 .pp1861-owner .hero .chart90 figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .pp1861-owner .seg90{display:inline-flex;background:rgba(255,255,255,.08);border-radius:11px;padding:3px;gap:2px}
@@ -669,7 +563,6 @@ svg.cols .note81{fill:#c08a2e}
 .pp1861-owner .leg90 i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .pp1861-owner .leg90 b{color:#fff}
 .pp1861-owner .empty90{color:#a9c9b6;margin:30px 0}
-
 /* v18.90 Täna: compact pizzeria rows — one line of facts instead of 8 boxes */
 .pp1861-owner .point{padding:12px 16px 12px 20px}
 .pp1861-owner .point .today b{font-size:22px}
@@ -687,19 +580,15 @@ svg.cols .note81{fill:#c08a2e}
  .pp1861-owner .hero svg.cols .lbl{font-size:18px}
  .pp1861-owner .f90l li{font-size:12px}
 }
-
 /* v18.90 owner 14.12 «слишком много текста»: explanations hidden (data, buttons and forms stay) */
 .pp1861-owner main .note,
 .pp1861-owner main>.lead,
 .pp1861-owner main .panel>header>p{display:none!important}
 .pp1861-owner main .panel>header{margin-bottom:8px}
 .pp1861-owner main .panel{padding-top:16px;padding-bottom:16px}
-
 /* v18.92: «Otsas N» chip is a link; one short alert line per problem kind */
 .pp1861-owner .f90l li a{color:inherit;text-decoration:none}
 .pp1861-owner .f90l li a b{text-decoration:underline;text-underline-offset:2px}
-.pp1861-owner .alert92 p{margin:2px 0;font-size:14px;line-height:1.45}
-
 /* v18.92: 10 colours (9 pizzerias + «Teised»); phone: the whole 30 days fit, no sideways scroll, no € axis (best day and tap show €) */
 .pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#e6d3a8;background:#e6d3a8}
 .pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#f5a3d0;background:#f5a3d0}
@@ -717,11 +606,9 @@ svg.cols .note81{fill:#c08a2e}
 .pp1861-owner .hero .money .seg90{display:flex;width:max-content;max-width:100%;margin:0 0 12px}
 .pp1861-owner .hero .money .seg90+.k{display:block}
 @media (max-width:640px){.pp1861-owner .seg90 a{padding:6px 10px}}
-
 /* v18.92 Aruanne (owner 14.12 «логичнее, не понятно что где»): one order — numbers, chart, pizzerias, losses, downloads */
 .pp1861-owner .kpis92{grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}
 .pp1861-owner .kpis92.t-kliendid,.pp1861-owner .kpis92.t-kook{grid-template-columns:1.4fr repeat(2,minmax(0,1fr))}
-.pp1861-owner .cmp92{margin:6px 2px 14px;font-size:12.5px;color:var(--mut)}
 .pp1861-owner .pz92 svg.cols .bar.p0,.pp1861-owner .rank92 rect.p0{fill:#3fae6f;background:#3fae6f}
 .pp1861-owner .pz92 svg.cols .bar.p1,.pp1861-owner .rank92 rect.p1{fill:#e0a92a;background:#e0a92a}
 .pp1861-owner .pz92 svg.cols .bar.p2,.pp1861-owner .rank92 rect.p2{fill:#4aa3df;background:#4aa3df}
@@ -766,27 +653,6 @@ svg.cols .note81{fill:#c08a2e}
 }
 .pp1861-owner main .panel:has(>p.empty):not(:has(>:not(header):not(p.empty))){display:none}
 .pp1861-owner main .grid2:not(:has(>.panel:not(:has(>p.empty)))){display:none}
-.pp1861-owner .none92{color:var(--mut);font-weight:500}
-/* v18.92 Seaded (owner 14.12 «в настройках тоже компактнее»): Köögile and contacts folded, one line each */
-.pp1861-owner details.fold92>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.pp1861-owner details.fold92>summary::-webkit-details-marker{display:none}
-.pp1861-owner details.fold92>summary h2{margin:0}
-.pp1861-owner details.fold92>summary h2::after{content:" +";color:var(--mut)}
-.pp1861-owner details.fold92[open]>summary h2::after{content:" −"}
-.pp1861-owner details.fold92>summary span{font-size:13px;color:var(--mut)}
-.pp1861-owner details.fold92[open]>summary{margin-bottom:12px}
-.pp1861-owner details.fold92 .f90 .row90+.row90 label{font-size:0}
-.pp1861-owner details.fold92 .f90 .row90+.row90 label input{font-size:15px;margin-top:0}
-/* v18.92 Seaded: one pizzeria = one short line (name, switches, setup, arrow) */
-.pp1861-owner .setlist{margin-top:14px}
-.pp1861-owner .set.s81>details>summary.row81{flex-wrap:nowrap;padding:12px 14px;min-height:52px}
-.pp1861-owner .row81 .nm81{flex:1;font-size:17px;overflow:hidden}
-.pp1861-owner .row81 .nm81 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pp1861-owner .row81 .st81{flex-wrap:nowrap;margin-left:auto!important;font-size:12px;gap:6px}
-.pp1861-owner .row81 .st81 span{padding:3px 8px;white-space:nowrap}
-.pp1861-owner .setlist>.set{min-width:0;max-width:100%}
-.pp1861-owner .row81 .nm81{flex:1 1 0;min-width:0}
-@media(max-width:400px){.pp1861-owner .row81 .nm81{font-size:16px}.pp1861-owner .row81 .st81 span{padding:3px 7px}}
 /* v18.93 Aruanne on one page (owner 14.12 «все в ряд, не по разным окнам») */
 .pp1861-owner .kpis92.t-all{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .pp1861-owner .kpis92.t-all .kpi.main{grid-column:span 2}
