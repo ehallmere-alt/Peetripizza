@@ -14,4 +14,4 @@ unshare -rnpmf --mount-proc bash -c '
   python3 -c "import fcntl,socket,struct; fcntl.ioctl(socket.socket(),0x8914,struct.pack(\"16sh14x\",b\"lo\",73))" # loopback up
   exec faketime "$1" bash -c "
     [[ -z \$SUITES ]] && exec bash tests/run-all.sh api
-    bad=0; for s in \$SUITES; do echo \"=== api/\$s.py\"; bash tests/api/setup.sh app/peetripizza >/dev/null; python3 tests/api/\$s.py || bad=1; done; pkill -f \"php -S\" || true; exit \$bad"' _ "$WHEN"
+    bad=0; for s in \$SUITES; do echo \"=== api/\$s.py\"; bash tests/api/setup.sh app/peetripizza >/dev/null; python3 tests/api/\$s.py || bad=1; done; pkill -f \"^php -S 127\" || true; exit \$bad"' _ "$WHEN"
