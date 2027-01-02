@@ -317,16 +317,22 @@ function pp19280_list(string $sec,array $c): string {
     if($none)$o.='<p class="no204">Ühtegi õppetundi pole veel läbitud.</p>';
     if($sec==='lepingud')$o.=pp201500_contracts($list,$c); // v20.15 (4)
     $o.='<ul class="fr280-list">';$ex87=array_filter($list,static fn($r)=>!empty($r['demo']));$ex87=count($ex87)<count($list)?$ex87:[];$list=array_diff_key($list,$ex87)+$ex87;$n87=count($list)-count($ex87); // v21.0.87: the examples after the own ones, folded
-    foreach($list as $id=>$r){if($ex87&&$n87--===0)$o.='</ul><details class="fo78 nd87"><summary>Näidised <small>'.count($ex87).'</small></summary><ul class="fr280-list">';
+    // v21.0.94: many contracts = what ends soon first, then by year; one fee for all is said once
+    $real94=array_diff_key($list,$ex87);$yr94=$sec==='lepingud'&&count($real94)>5;$pay94='';$cnt94=[];$last94='';
+    $key94=static function(array $r)use($today):string{$d=pp19280_days($r['end'],$today);return $d===null||$d<=PP19280_SOON?'!':substr((string)$r['end'],0,4);};
+    if($yr94){foreach($real94 as $r)$cnt94[$key94($r)]=($cnt94[$key94($r)]??0)+1;$pays=array_unique(array_column($real94,'pay'));if(count($pays)===1&&(string)reset($pays)!=='')$pay94=(string)reset($pays);
+        $o=substr($o,0,-strlen('<ul class="fr280-list">')).'<p class="no204">'.($pay94!==''?'Tasu on kõigil '.$e($pay94).'. ':'').'Kuupäev on lepingu lõpp.</p><ul class="fr280-list">';}
+    foreach($list as $id=>$r){if($yr94&&isset($real94[$id])&&($k94=$key94($r))!==$last94){$last94=$k94;$o.='<li class="yr94"><h3>'.($k94==='!'?'Vajab pilku':'Lõpeb '.$k94).' <span>'.$cnt94[$k94].'</span></h3></li>';}
+        if($ex87&&$n87--===0)$o.='</ul><details class="fo78 nd87"><summary>Näidised <small>'.count($ex87).'</small></summary><ul class="fr280-list">';
         $title=$sec==='lepingud'?($c['nameOf'])($r['pid']):$r['title'];$sub='';$cls='';
         if($sec==='koolitus'){$k=0;foreach($done[$id]??[] as $x)if(in_array($x['p'],array_map('intval',$c['ids']),true))$k++;$sub=$k?$k.' läbinud':'Keegi pole veel läbinud';if(!$k)$cls='warn';if($none){$sub='';$cls='';}}
         if($sec==='lepingud'){$d=pp19280_days($r['end'],$today);
-            $sub=$r['end']===''?'Kuupäev puudub':($d<0?'Lõppenud '.pp19280_date($r['end']):'Kehtib kuni '.pp19280_date($r['end']).($d<=PP19280_SOON?' · '.($d===0?'lõpeb täna':'veel '.pp215300_n($d,'päev','päeva')):''));
-            if($r['pay']!=='')$sub.=' · '.$r['pay']; // v20.15 (4)
+            $sub=$r['end']===''?'Kuupäev puudub':($d<0?'Lõppenud '.pp19280_date($r['end']):($yr94?'':'Kehtib kuni ').pp19280_date($r['end']).($d<=PP19280_SOON?' · '.($d===0?'lõpeb täna':'veel '.pp215300_n($d,'päev','päeva')):''));
+            if($r['pay']!==''&&$r['pay']!==$pay94)$sub.=' · '.$r['pay']; // v20.15 (4)
             if($d!==null&&$d<=PP19280_SOON)$cls=$d<0?'bad':'warn';}
         if($sec==='partnerid')$sub=$r['what'];
         if($sec==='pakkumised'){$pn=$partners[$r['partner']]['title']??'';$d=pp19280_days($r['until'],$today);$desc=trim((string)($r['text']??''));$desc=preg_replace('/\\s+/u',' ',$desc)??$desc;if(mb_strlen($desc,'UTF-8')>105)$desc=(preg_replace('/[\s,.;:(–-]+\S*$/u','',mb_substr($desc,0,105,'UTF-8'))??'').'…'; // v21.0.53: cut at a word, and seen
-            $sub=trim(($pn!==''?$pn.' · ':'').($d!==null&&$d<0?'Aegunud '.pp19280_date($r['until']):'Kehtib kuni '.pp19280_date($r['until'])).($desc!==''?' · '.$desc:''));if($d!==null&&$d<0)$cls='old';}
+            $sub=trim(($pn!==''?$pn.' · ':'').($d!==null&&$d<0?'Aegunud '.pp19280_date($r['until']):'Kehtib kuni '.pp19280_date($r['until']).($d!==null&&$d<=7?' · '.($d===0?'viimane päev':'veel '.pp215300_n($d,'päev','päeva')):'')).($desc!==''?' · '.$desc:''));if($d!==null&&$d<0)$cls='old';elseif($d!==null&&$d<=7)$cls='warn';}
         if($sec==='partnerid'){$mark=mb_strtoupper(mb_substr($title,0,2,'UTF-8'),'UTF-8');$chip=($r['photo']??'')!==''?'<img class="fr280-brand-img" src="?v=fr-file&amp;s=partnerid&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':(function_exists('pp201000_logo')&&str_contains($l10=pp201000_logo((string)$id,['title'=>$title]),'full10')?$l10:'<i class="fr280-brand-mark" aria-hidden="true">'.$e($mark).'</i>');} // v20.10: real logo
         elseif($sec==='pakkumised'){$chip=($r['photo']??'')!==''?'<img class="fr280-offer-img" src="?v=fr-file&amp;s=pakkumised&amp;id='.$e($id).'&amp;k=photo&amp;h='.$e($r['photo']).'" alt="">':'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';}
         else $chip=$sec==='lepingud'?($c['chip'])($r['pid']):'<i aria-hidden="true">'.PP19280_ICONS[$sec].'</i>';
