@@ -84,7 +84,7 @@ function ppfr_map_page(array $c): string {
     $ids=array_flip(array_map('intval',$c['ids']));
     $o.='<div class="two95"><div class="cl43">';
     $B=array_filter($D,static fn($p)=>$p['m']!==null);uasort($B,static fn($a,$b)=>$b['m']<=>$a['m']);
-    if($B){$o.='<section class="panel k95 ka43"><header><h2>Kus müüakse rohkem</h2></header><p class="hint30">30 täis päeva, ilma tänaseta.</p><ol class="ls43b">';foreach(array_slice($B,0,10,true) as $id=>$p)$o.=$row($id,$p,isset($ids[$id]),false);$o.='</ol></section>';}
+    if($B){$o.='<section class="panel k95 ka43"><header><h2>Kus müüakse rohkem</h2></header><p class="hint30">30 täispäeva, ilma tänaseta.</p><ol class="ls43b">';foreach(array_slice($B,0,10,true) as $id=>$p)$o.=$row($id,$p,isset($ids[$id]),false);$o.='</ol></section>';}
     $o.='<section class="panel k95 ka43" id="linn43"><details class="fo78"'.($sel!==''?' open':'').'><summary><h2>Linnad</h2><small>'.count($T).($lost?' · kaardil puudu '.count($lost):'').'</small></summary><div class="in83">'; // v21.0.83: the money of a town with one pizzeria is that pizzeria's own, it stands in the list next to it
     foreach($T as $t=>$P){uasort($P,static fn($a,$b)=>[$b['m']??-1,$a['n']]<=>[$a['m']??-1,$b['n']]);$m=ppfr_map_sum($P);
         $o.='<details class="tw43"'.($t===$sel?' open':'').'><summary><i class="p43-'.ppfr_map_kind($P).'" aria-hidden="true"></i><b>'.$e($t).'</b><span>'.count($P).'</span><strong>'.($m===null||count($P)<2?'':$e(pp1861_eur($m,true))).'</strong></summary><ul>';foreach($P as $id=>$p)$o.=$row($id,$p,isset($ids[$id]));$o.='</ul></details>';}

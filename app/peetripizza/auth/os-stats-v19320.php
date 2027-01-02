@@ -184,7 +184,7 @@ function pp19320_aruanne_html(array $c): string {
         $o.='<section class="panel wide mon320" id="kuud320"><header><h2>'.pp1895_ico('chart').'Käive kuude kaupa</h2><p>▲▼ võrreldes eelmise kuuga</p></header>'
           .'<div class="mon320w" tabindex="0" role="group" aria-label="Käive kuude kaupa, liigub külgsuunas">'.pp19320_months_svg($M).'</div>';
         if(count($M['per'])>1){
-            $o.='<details class="mon320d"><summary>Pitseeriad kuude kaupa</summary><div class="tablewrap"><table class="report mon320t"><thead><tr><th>Pitseeria</th>';
+            $o.='<details class="mon320d"><summary>Pitseeriad kuude kaupa</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Pitseeriad kuude kaupa"><table class="report mon320t"><thead><tr><th>Pitseeria</th>';
             foreach($M['months'] as $k)$o.='<th>'.$e(pp19320_mon($k)).'</th>';
             $o.='</tr></thead><tbody>';
             foreach($M['per'] as $id=>$row){$o.='<tr><th scope="row">'.$e($nameOf((int)$id)).'</th>';foreach($M['months'] as $k)$o.='<td>'.(isset($row[$k])?$e(pp19320_k((int)$row[$k])):'<span class="muted">—</span>').'</td>';$o.='</tr>';}

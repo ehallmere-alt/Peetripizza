@@ -208,7 +208,7 @@ function pp19251_card(string $id,array $r,bool $boss,bool $acts=true): string {
     $o.='<div class="info">';
     if($r['rows']){
         $o.='<table class="ing"><thead><tr><th>Koostis</th>';foreach($sz as $s)$o.='<th>'.$e(PP19251_SIZES[$s]).'</th>';$o.='</tr></thead><tbody>';
-        foreach($r['rows'] as $x){$o.='<tr><th>'.$e($x['i']).'</th>';foreach($sz as $s){$v=$x['g'][$s]??'';$o.='<td>'.($v===''?'—':$e($v.(preg_match('/^\d+([.,]\d+)?$/',$v)?' g':''))).'</td>';}$o.='</tr>';}
+        foreach($r['rows'] as $x){$o.='<tr><th>'.$e($x['i']).'</th>';foreach($sz as $s){$v=$x['g'][$s]??'';$o.='<td>'.($v===''?'—':$e($v).(preg_match('/^\d+([.,]\d+)?$/',$v)?'<i class="gu11"> g</i>':'')).'</td>';}$o.='</tr>';}
         $o.='</tbody></table>';
     }
     if($r['bake']!=='')$o.='<p class="bake"><b>Ahi</b> '.$e($r['bake']).'</p>';

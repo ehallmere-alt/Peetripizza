@@ -113,7 +113,7 @@ img=PD+'/recipes-v19250/'+rid+'.jpg'
 check('photo re-encoded to JPEG, max 1400 px',os.path.exists(img) and open(img,'rb').read(2)==b'\xff\xd8' and subprocess.run(['php','-r','echo getimagesize($argv[1])[0];',img],capture_output=True).stdout==b'1400','')
 c,html=req(o,'os/?v=retsept&r='+rid)
 card=html.split('class="rc251-card"')[1].split('</article>')[0] if 'class="rc251-card"' in html else ''
-check('card: only the sizes in use (VÕ, SÕ), grams, oven, 2 steps, photo, Muuda + Prindi','<th>VÕ</th><th>SÕ</th></tr>' in card and '<th>VP</th>' not in card and '<td>120 g</td>' in card and '300 °C · 4 min' in card and card.count('<li>')==2 and '?v=rc-img&amp;r='+rid in card and '>Muuda<' in card and 'data-bb99-print' in card,card[:600])
+check('card: only the sizes in use (VÕ, SÕ), grams, oven, 2 steps, photo, Muuda + Prindi','<th>VÕ</th><th>SÕ</th></tr>' in card and '<th>VP</th>' not in card and '<td>120<i class="gu11"> g</i></td>' in card and '300 °C · 4 min' in card and card.count('<li>')==2 and '?v=rc-img&amp;r='+rid in card and '>Muuda<' in card and 'data-bb99-print' in card,card[:600])
 r=urllib.request.Request(BASE+'os/?v=rc-img&r='+rid,headers={'Cookie':o['c']});resp=op.open(r);data=resp.read()
 check('photo served to the owner as JPEG',resp.headers.get('Content-Type')=='image/jpeg' and data[:2]==b'\xff\xd8','')
 c,txt=req({},'os/?v=rc-img&r='+rid)

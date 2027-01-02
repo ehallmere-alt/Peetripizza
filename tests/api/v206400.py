@@ -41,8 +41,8 @@ _,h=page('?v=retseptid');T=csrf(h);F=PD+'/recipes-v19250.json'
 st=J('recipes-v19250.json');L=st.get('list') or {};L.update({'aaaaaaaa':rec('Margherita','peetri','150'),'bbbbbbbb':rec('Kebab','peetri','',al=['gluteen']),'cccccccc':rec('Margherita','pappa','140')});st['list']=L;json.dump(st,open(F,'w'))
 # ---- 259
 c,h=page('?v=retsept&r=aaaaaaaa');M=cut(h,'<main','</main>');c2,h2=page('?v=toode&n=Margherita');M2=cut(h2,'<main','</main>')
-check('259: recipe address: pieces, grams, days and pizzerias on one page',c==200 and not bad(h) and all(x in M for x in ['7 päeva','30 päeva','Retsept ja grammid','150 g','id="paevad30"','Pitseeriate kaupa']),re.sub(r'<[^>]+>',' ',M)[:700])
-check('259: the product address shows the same',c2==200 and not bad(h2) and 'Retsept ja grammid' in M2 and '150 g' in M2 and 'id="paevad30"' in M2)
+check('259: recipe address: pieces, grams, days and pizzerias on one page',c==200 and not bad(h) and all(x in M for x in ['7 päeva','30 päeva','Retsept ja grammid','150<i class="gu11"> g</i>','id="paevad30"','Pitseeriate kaupa']),re.sub(r'<[^>]+>',' ',M)[:700])
+check('259: the product address shows the same',c2==200 and not bad(h2) and 'Retsept ja grammid' in M2 and '150<i class="gu11"> g</i>' in M2 and 'id="paevad30"' in M2)
 check('259: allergens nobody confirmed are named as missing, with the way to them','Allergeenid kinnitamata' in M and 'muuda=1#allergeenid' in M)
 check('259: a site name with «pizza» at the end is counted for the recipe',re.search(r'30 päeva</dt><dd>22 tk',page('?v=retsept&r=bbbbbbbb')[1]),re.findall(r'päeva</dt><dd>[^<]*',page('?v=retsept&r=bbbbbbbb')[1]))
 check('259: a drink keeps its own page',all(x in page('?v=toode&n=Coca-Cola')[1] for x in ['Coca-Cola','id="paevad30"']) and 'Retsept ja grammid' not in page('?v=toode&n=Coca-Cola')[1])

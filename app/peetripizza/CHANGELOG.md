@@ -1,5 +1,16 @@
 # Changelog
 
+## 21.1.2 (02.01.2027)
+
+Страница пиццы и итоги кампании на телефоне.
+- Страница пиццы: название рядом с фото, цены и продажи под ними на всю ширину карточки.
+- Кампания → Müüdud: одна строка на пиццерию и подписи «Enne» и «Ajal» над числами (раньше на телефоне было не видно, какое число что значит).
+- Рецепт с крупным текстом: граммы шести размеров больше не налезают друг на друга.
+- Сумма в итогах кампании не переносится на вторую строку.
+- Главные кнопки в админке одного зелёного цвета (было пять оттенков).
+- Kaebused: бледные подписи и числа стали читаемыми; без кодов вместо двух мёртвых кнопок «0 koodi» одна строка со ссылкой «Lisa koodid».
+- Таблицу «Pitseeriad kuude kaupa» можно листать с клавиатуры, у часов в «Tipptunnid» есть подписи для чтения вслух. Две фразы исправлены по-эстонски.
+
 ## 21.1.1 (02.01.2027)
 
 Чистка кода кухни, второй пакет: стили больше не накладываются друг на друга там, где нижний никогда не виден. Вид и кнопки не меняются.
@@ -3157,7 +3168,6 @@ Owner picked 5, 6, 2, 1 from the "more professional" pack. Base: 18.46.7 (PR #86
 - Expanded isolated CI coverage for concurrent tablet sessions, duplicate submissions, uncertain outcomes, API request limits, CSRF, QR fallback and safe operations reporting. All tests use local mock services only.
 - The agreed kitchen screen, LIVE read-only behaviour, real bonus balances, supplier orders, POS-58 and SUNMI settings are not changed or tested against production.
 
-
 ## 18.44.0 — 2026-12-01 (safe official writes)
 - Dough sending now writes a durable sending marker before calling the official internal-orders API. A sent/uncertain result cannot be automatically retried; a final local write failure is reported as unknown rather than success. Only local Tellitud / Salvestatud orders can be sent.
 - Bonus QR customer lookup now uses a CSRF-protected POST body, keeping the QR identifier out of the URL. The server verifies closed/open invoice state, used flags and available slice balance before an operation.
@@ -3248,7 +3258,6 @@ Owner picked 5, 6, 2, 1 from the "more professional" pack. Base: 18.46.7 (PR #86
 - Offer setup per pizzeria and browser. Reopen it in Seaded, choose a print role, set text and sound, and try a labelled test ticket through the selected route.
 - Keep a selected preparation time when a LIVE refresh replaces the card during acceptance. Group standalone and embedded sides by quantity in the existing ready reminder.
 - Shorten connection messages, enlarge card actions, unify drawer icons and scope the offline order snapshot to its pizzeria and session.
-
 
 ## 18.28.0 — 2026-11-30 (audit pack: menu, Halduskeskus, Heli, texts, Prindi at the bottom)
 - Owner asked to check the whole app and Halduskeskus (also with the Claude design / accessibility / copy / security plugins) and said "делаем все" to the six fixes, plus "Принт можно перенести в низ".
