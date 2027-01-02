@@ -258,12 +258,12 @@ html body.os93.org67 main .nav205 a[aria-current] small{color:#e3f0e8!important;
 html body.os93.org67 main a.tl30{padding-block:10px}
 html body.os93:is(.v-kaebus,.v-kaebused,.v-tervis) main{--ok:#17643f}
 html body.os93 main .f47 a b{opacity:1;color:#4f5e55}html body.os93 .comp47b button small{font-size:12.5px;color:#6b4a12}
-/* v21.1.3: Arved on a phone: the same button in every row was a third line; the row opens, a chevron says so */
+/* v21.1.4: Arved on a phone: the same button in every row was a third line; the row opens, a chevron says so */
 @media(max-width:720px){
  html body.os93 .iv96:has(.te13) summary{grid-template-columns:auto minmax(0,1fr) auto 18px}html body.os93 .iv96 summary em.te13{width:9px;height:9px;padding:0;border-radius:0;background:none;border:solid #5f6e65;border-width:0 2px 2px 0;transform:rotate(45deg);font-size:0;grid-column:auto;justify-self:center}html body.os93 .iv96[open] summary em.te13{transform:rotate(-135deg)}
 }
 html body.os93 .iv96 summary b{color:#13241b}
-/* v21.1.3: Omahind and Hinnad on a phone: the names of the columns stand once and stay in sight while the list moves (big letters keep the old rows) */
+/* v21.1.4: Omahind and Hinnad on a phone: the names of the columns stand once and stay in sight while the list moves (big letters keep the old rows) */
 @media(min-width:360px) and (max-width:640px){
  html body.os93.org67:not(.tx1):not(.tx2) .k95 .tw96:has(.oh96 [data-s]){overflow:visible}
  html body.os93.org67:not(.tx1):not(.tx2) .k95 .oh96:has([data-s]) thead{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:2;display:block;width:auto;height:auto;overflow:visible;clip-path:none;background:#fff}
@@ -272,14 +272,14 @@ html body.os93 .iv96 summary b{color:#13241b}
 }
 @media(min-width:375px) and (max-width:760px){html body.os93:not(.tx1):not(.tx2) .it88.hk45 li.hd98{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:2;background:#fff}}
 @media(min-width:721px){html body.os93 .iv96>summary{padding-block:9px}}html body.os93 .k95>header+.hint95{margin:2px 0 6px}
-/* v21.1.3: Ekraanid on a phone: first the picture of what the screen shows, then the list; parts to add are tiles, two in a row */
+/* v21.1.4: Ekraanid on a phone: first the picture of what the screen shows, then the list; parts to add are tiles, two in a row */
 @media(max-width:1099px){
  html body.os93 .two38{gap:12px}html body.os93 .two38 aside{display:contents}html body.os93 .two38 aside>*{min-width:0;margin:0}html body.os93 .two38 aside>.rw42{margin-top:8px}html body.os93 .two38 aside>.rw42,html body.os93 .two38 aside>.rw42+.hint30,html body.os93 .two38 aside>.seg34{order:-1}
 }
 @media(max-width:720px){
  html body.os93:not(.tx1):not(.tx2) .ad38{grid-template-columns:repeat(2,minmax(0,1fr))}html body.os93.org67:not(.tx1):not(.tx2) .kv38p .ad38 form button:not(.btn30):has(.sc70){grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;row-gap:6px;padding:10px 8px!important;text-align:center}html body.os93.org67:not(.tx1):not(.tx2) .kv38p .ad38 form button:not(.btn30) small{font-size:12.5px;line-height:1.3}
 }
-/* v21.1.3: Partneri teekond on a phone: the date stands at the end of the row, not on a third line */
+/* v21.1.4: Partneri teekond on a phone: the date stands at the end of the row, not on a third line */
 @media(max-width:720px){
  html body.os93:not(.tx2) .bd43 li>a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding-block:8px}html body.os93:not(.tx2) .bd43 li>a>.due43{grid-column:2;grid-row:1/3;margin:0}html body.os93:not(.tx2) .bd43 li>a>:is(b,small){grid-column:1}
 }

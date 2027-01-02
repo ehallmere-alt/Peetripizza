@@ -254,7 +254,7 @@ function pp19880_page(array $c): string {
     // offers: kombos of this pizzeria + the campaign and discount pages of the brand
     $of=pp19880_offers($br,$now);$d=$m['d']??null;
     if(!empty($m['d'])&&function_exists('pp204800_menu_html'))$o.=pp204800_menu_html($m['d']); // v20.48 (175)
-    $kn=($d&&$d['combos'])||!empty($of['now']['d'])||!empty($of['always']['d']); // v21.1.3: no campaign = one line, not a part of the page
+    $kn=($d&&$d['combos'])||!empty($of['now']['d'])||!empty($of['always']['d']); // v21.1.4: no campaign = one line, not a part of the page
     if($d){$o.='<nav class="to69 ju91" aria-label="Lehe osad">'.($kn?'<a class="btn95" href="#kamp91">Kampaaniad</a>':'').'<a class="btn95" href="#pits91">Pitsad <em>'.count($d['pizzas']).'</em></a>';if($d['groups'])$o.='<a class="btn95" href="#muu91">'.(count($d['groups'])===1?$e($d['groups'][0]['n']):'Joogid ja muu').' <em>'.array_sum(array_map(static fn($G)=>count($G['items']),$d['groups'])).'</em></a>';$o.='</nav>';} // v20.91 (3)
     $o.=$kn?'<h3 class="t88" id="kamp91">Kampaaniad</h3>':'<p class="nt88">Praegu kampaaniaid ei leitud.</p>';
     if($d&&$d['combos']){$o.='<ul class="cb88">';foreach($d['combos'] as $x){$save=$x['was']!==null&&$x['c']!==null?$x['was']-$x['c']:0;

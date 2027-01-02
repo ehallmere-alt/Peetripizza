@@ -1,4 +1,4 @@
-# 21.1.3: prices first in Hinnad, column names in sight, one fee said once in Arved. Local files only. Run after tests/api/setup.sh.
+# 21.1.4: prices first in Hinnad, column names in sight, one fee said once in Arved. Local files only. Run after tests/api/setup.sh.
 import urllib.request,urllib.parse,urllib.error,re,os,glob,sys,subprocess,tempfile,json,time,html
 BASE='http://127.0.0.1:8097/peetripizza/'
 A=os.path.dirname(os.path.abspath(__file__));WEB=A+'/web/d1/d2/peetripizza';PD=WEB+'/private_data'

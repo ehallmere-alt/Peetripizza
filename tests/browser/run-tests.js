@@ -794,7 +794,7 @@ await test('v17.16 self-update: new server version reloads only when no orders, 
  await p.evaluate(()=>window.PP1716.checkVersion());await p.waitForTimeout(800);
  assert(await p.evaluate(()=>window.__same===1),'reloaded while an order was in work');
  assert(await visible(p,'#pp1716-update'),'update bar not shown');
- // 21.1.3: the page also reloads by itself every 15 s once it is free, so wait for the reload from the moment the order goes
+ // 21.1.4: the page also reloads by itself every 15 s once it is free, so wait for the reload from the moment the order goes
  ver=await p.evaluate(()=>document.querySelector('meta[name="peetri-release"]').content);
  const nav=p.waitForNavigation({timeout:20000});nav.catch(()=>{});list=[];
  await p.evaluate(()=>document.dispatchEvent(new Event('pp:refresh-live')));
