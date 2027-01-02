@@ -1,12 +1,6 @@
 /* 19.86 owner 23.12 «управление сайтом», «Берем все»: Robinsoni OS → Pitseeriad → Koduleht (+ ✓ / ✗ in Pitseeriad rows).
-   Own layer, not in the OS bundle. Colours as 19.74: ok #1e8a55, warn #b7791f, bad #b42318, off #c9d2cc, line #e4ebe6. No animation. */
-
-html body.os93 .kl86 header,html body.os93 .mk86 header,html body.os93 .ot86 header{display:block}
-html body.os93 .kl86 header p,html body.os93 .mk86 header p,html body.os93 .ot86 header p{margin:4px 0 0;color:#3d4f45;font-size:14px;line-height:1.4}
-html body.os93 .sum86 b{font-weight:800;color:#13241b}
-html body.os93 .sum86 b.k86{color:#b42318}
+   Own layer, not in the OS bundle. Colours as 19.74: ok #1e8a55, warn #b7791f, bad #b42318, off #c9d2cc, line #e4ebe6. No animation. */html body.os93 .mk86 header,html body.os93 .ot86 header{display:block}html body.os93 .mk86 header p,html body.os93 .ot86 header p{margin:4px 0 0;color:#3d4f45;font-size:14px;line-height:1.4}
 html body.os93 .q86{color:#7a8a80;font-weight:600}
-
 /* 1 every pizzeria in one row */
 html body.os93 .list86{list-style:none;margin:12px 0 0;padding:0;border:1px solid #e4ebe6;border-radius:14px;background:#fff}
 html body.os93 .list86 .r86{display:grid;grid-template-columns:minmax(0,1.6fr) 120px 92px 110px 130px minmax(0,1.4fr);align-items:center;gap:12px;padding:12px 14px;font-size:14px;line-height:1.3}
@@ -15,13 +9,7 @@ html body.os93 .list86 .n86{display:flex;align-items:center;gap:8px;min-width:0;
 html body.os93 .list86 .n86 b{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body.os93 .list86 .l86{color:#1e8a55;font-weight:800}
 html body.os93 .list86 .k86{color:#b42318;font-weight:800;letter-spacing:.02em}
-html body.os93 .list86 .wt86{font-variant-numeric:tabular-nums;font-weight:700;color:#13241b}
-html body.os93 .list86 .wt86 small{display:block;font-weight:500;color:#7a8a80;font-size:12px}
 html body.os93 .list86 .ot86{color:#3d4f45}
-html body.os93 .list86 .ot86.has86{color:#7a4b00;font-weight:700}
-html body.os93 .list86 .sd86{font-size:13px;color:#3d4f45}
-html body.os93 .list86 .sd86.os86{color:#1e8a55;font-weight:700}
-html body.os93 .list86 .sd86.nologin86,html body.os93 .list86 .sd86.none86{color:#7a4b00}
 html body.os93 .ck86{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0}
 html body.os93 .k70b .ck86{margin:8px 0 0}
 html body.os93 .b86{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:650;line-height:1.3;border:1px solid #e4ebe6;background:#f6f8f6;color:#3d4f45;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -34,16 +22,12 @@ html body.os93 .msg86.ok{background:#eaf5ee;border-color:#cfe6d8;color:#17643f}
 @media (max-width:900px){
  html body.os93 .list86 .r86{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
  html body.os93 .list86 .n86{grid-column:1}
- html body.os93 .list86 .st86{grid-column:2;grid-row:1;text-align:right}
- html body.os93 .list86 .wt86,html body.os93 .list86 .ot86,html body.os93 .list86 .sd86{grid-column:1/-1;display:inline}
- html body.os93 .list86 .r86>.wt86,html body.os93 .list86 .r86>.ot86,html body.os93 .list86 .r86>.sd86{grid-column:auto}
+ html body.os93 .list86 .st86{grid-column:2;grid-row:1;text-align:right}html body.os93 .list86 .ot86{grid-column:1/-1;display:inline}html body.os93 .list86 .r86>.ot86{grid-column:auto}
  html body.os93 .list86 .r86{grid-template-columns:repeat(3,auto);justify-content:space-between}
  html body.os93 .list86 .n86{grid-column:1/3}
  html body.os93 .list86 .st86{grid-column:3}
- html body.os93 .list86 .wt86 small{display:inline;margin-left:4px}
  html body.os93 .list86 .ck86{grid-column:1/-1}
 }
-
 /* 4 + 3 forms */
 html body.os93 .f86{display:grid;gap:14px;margin-top:12px}
 html body.os93 .who86{border:0;margin:0;padding:0;min-width:0}
@@ -70,7 +54,6 @@ html body.os93 .btn86 button{min-height:44px;padding:0 18px;border-radius:12px;f
 html body.os93 .it86{display:grid;gap:6px;max-width:460px}
 html body.os93 .it86 span{font-size:13px;font-weight:700;color:#3d4f45}
 html body.os93 .it86 select{min-height:44px;border-radius:12px;padding:0 12px;font-size:15px}
-
 /* what we put otsas → one tap back */
 html body.os93 .ours86{margin-top:16px;border-top:1px solid #eef2ee;padding-top:12px}
 html body.os93 .ours86 summary{font-weight:750;color:#13241b;cursor:pointer;min-height:32px}

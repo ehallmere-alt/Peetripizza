@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Peetri Pizza 21.1.1: kitchen styles for elements that no longer exist.
+"""Peetri Pizza 21.1.1: styles for elements that no longer exist.
 A selector is removed only when it asks for a class or an id that appears nowhere in the PHP, JS, HTML and JSON of the app.
-Names put together while running ('k-'+x, `k-${x}`, 'k-'.$x, k-<?=) keep everything that starts the same way.
-Inside :not() / :is() / [..] nothing is judged. Only files of dashboard.php.
+Names put together while running ('k-'+x, `k-${x}`, 'k-'.$x, k-<?=) keep everything that starts the same way;
+$word.'41' keeps every word of the app that ends with 41.
+Inside :not() / :is() / [..] nothing is judged. Files of dashboard.php and omanik.php.
 usage: css-dead.py APP_DIR            count and names
        css-dead.py APP_DIR --write    remove (then run css-overlap.py, kitchen-bundle.py and raise ?v= of the changed files)"""
 import re,sys,glob,os,importlib.util,collections
@@ -10,15 +11,19 @@ sp=importlib.util.spec_from_file_location('css_overlap',os.path.join(os.path.dir
 o=importlib.util.module_from_spec(sp);sp.loader.exec_module(o)
 def main():
     app=sys.argv[1];write='--write' in sys.argv
-    page=re.sub(r'<!--.*?-->','',open(app+'/dashboard.php',encoding='utf-8').read(),flags=re.S)
-    files=[os.path.basename(x) for x in re.findall(r'<link rel="stylesheet" href="(assets/[^"?]+\.css)',page)]
+    files=[]
+    for p in('dashboard.php','omanik.php') :
+        page=re.sub(r'<!--.*?-->','',open(app+'/'+p,encoding='utf-8').read(),flags=re.S)
+        files+=[x for x in re.findall(r'<link rel="stylesheet" href="(?:\.\./)?assets/([^"?]+\.css)',page) if x not in files]
     corp=''
     for f in glob.glob(app+'/**/*',recursive=True):
         if f.endswith(('.php','.js','.html','.json')) and '/tools/' not in f and 'kitchen-all' not in f and 'dough-all' not in f:corp+=open(f,encoding='utf-8',errors='ignore').read()+'\n'
     words=set(re.findall(r'[\w-]+',corp));words|={x for w in words for x in w.split('--')}
     glued=set(re.findall(r'(?<![\w-])([A-Za-z][\w-]*)(?:[\'"`]\s*[+.]|\$\{|<\?|\{\$)',corp))
+    ends=set(re.findall(r"(?:[.+]\s*['\"`]|\}|\?>)([\w-]+)",corp))  # $word.'41' : a name put together from the other side
+    alone=set(re.findall(r'[\'"`]([\w-]+)[\'"`]',corp))|set(re.findall(r'[{,]\s*([\w]+)\s*:',corp))  # $brand.'-'.$colour : both halves are words of their own
     def alive(t):
-        return t in words or any(t.startswith(p) and (p[-1] in '-_' or len(p)>1 and re.fullmatch(r'\w{1,8}',t[len(p):])) for p in glued)
+        return t in words or any(t[:i] in alone and t[i+1:] in alone for i,c in enumerate(t) if c=='-') or any(t!=e and t.endswith(e) and (t[:-len(e)] in words or t[:-len(e)] in glued) for e in ends) or any(t.startswith(p) and (p[-1] in '-_' or re.fullmatch(r'\w{1,8}' if len(p)>1 else r'\d{1,3}',t[len(p):])) for p in glued)
     names=collections.Counter();rules=parts=0
     for f in files:
         p=app+'/assets/'+f;s=open(p,encoding='utf-8').read();cut=[]

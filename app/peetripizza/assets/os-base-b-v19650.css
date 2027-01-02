@@ -7,13 +7,11 @@
 .os93 .os93-mark img{width:28px;height:28px;border-radius:7px;flex:none}
 .os93 .os93-mark small{display:block;font-weight:600;font-size:12px;color:#a9cdb8;margin-top:1px}
 .os93.mgr93 .os93-mark{flex-wrap:wrap;row-gap:0}
-
 /* «Pitseeriad» */
 .os93 .k93sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin:18px 0 4px}
 .os93 .k93sum p{margin:0;font-size:16px}
 .os93 .k93sum .w93{color:var(--warn);font-weight:700}
 .os93 .k93sum .ok93{color:var(--ok);font-weight:700}
-.os93 .k93sum .mut93{color:var(--mut);font-size:14px}
 .os93 .k93grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
 .os93 .k93{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:var(--r);padding:14px 16px;min-width:0}
 .os93 .k93.warn{border-left-color:var(--warn)}
@@ -25,7 +23,6 @@
 .os93 .k93.warn .st93{color:var(--warn)}
 .os93 .k93.bad .st93{color:var(--bad)}
 .os93 .k93.idle .st93{color:var(--mut)}
-.os93 .why93{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
 .os93 .f93{margin:10px 0 0;display:grid;gap:4px}
 .os93 .f93>div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid #eef2ee;padding-top:4px}
 .os93 .f93 dt{color:var(--mut)}
@@ -38,7 +35,6 @@
 .os93 .t93 li{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}
 .os93 .t93 li span{color:var(--ink);font-weight:600}
 .os93 .t93 li.on small{color:var(--ok)}
-
 /* Seaded → «Juhatajad» */
 .os93 .j93list{list-style:none;margin:8px 0 0;padding:0}
 .os93 .j93list>li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid #eef2ee}
@@ -49,7 +45,6 @@
 .os93 .j93form label{font-weight:650;font-size:14px}
 .os93 .j93form input[type=text],.os93 .j93form input:not([type]),.os93 .j93form input[type=password]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
 .os93 .j93form .primary{justify-self:start;margin-top:6px}
-
 /* manager: three tabs on the phone bar */
 @media (max-width:720px){.os93.mgr93 .band .tabs{grid-template-columns:repeat(3,1fr)}}
 .os93 .lock{white-space:nowrap}
@@ -66,19 +61,15 @@
 .os93 .i95{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:8px;color:var(--g)}
 .os93 main h2{display:inline-flex;align-items:center}
 .os93 .bl95{width:20px;height:20px;border-radius:6px;flex:none;vertical-align:-4px;margin:0 6px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.06);background:#fff}
-.os93 th .bl95,.os93 h2 .bl95,.os93 h3 .bl95{margin:0 0 0 8px}
-.os93 .off95h .bl95,.os93 .dg95h .bl95,.os93 .rv95m .bl95{margin:0}
-
+.os93 th .bl95,.os93 h2 .bl95,.os93 h3 .bl95{margin:0 0 0 8px}.os93 .off95h .bl95,.os93 .rv95m .bl95{margin:0}
 /* less text: explanations under titles and footnotes are hidden (data, buttons and forms stay) */
 .os93.v-aruanne main .panel>header>p,.os93.v-aruanne main .note,.os93.v-punktid main .panel>header>p{display:none}
 .os93 main .panel>header{margin-bottom:10px}
-
 /* top line on a phone: logo + Online only */
 @media (max-width:520px){
  .os93 .os93-mark{font-size:0;gap:8px}
  .os93 .os93-mark small,.os93 .os93-mark .os94-live{font-size:12px}
 }
-
 /* charts: lighter grid, clearer numbers */
 .os93 svg.cols .grid{stroke:#edf1ee;stroke-dasharray:3 4}
 .os93 svg.cols .tick{fill:#8a978f}
@@ -86,11 +77,9 @@
 .os93 svg.hb .tr{fill:#eef2ef}
 .os93 svg.hb.red .fl{fill:var(--bad)}
 .os93 .heat .c{border-radius:4px}
-
 /* Täna: why the numbers may be old */
 .os93 .stale95{display:flex;gap:10px;align-items:flex-start;background:#fff8e8;border:1px solid #f0d9a4;border-radius:14px;padding:12px 14px;margin:14px 0 0;font-size:14px;line-height:1.4;color:#5a4410}
 .os93 .stale95 .i95{color:#b7791f;margin:1px 0 0}
-
 /* pills + chips */
 .os93 .pill95{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px;background:#eef4f0;color:var(--ink);white-space:nowrap}
 .os93 .pill95 .i95{width:15px;height:15px;margin:0;color:currentColor}
@@ -99,7 +88,6 @@
 .os93 .chips95{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .os93 .chips95 li{font-size:13px;background:#f3f6f4;border-radius:8px;padding:3px 8px}
 .os93 .chips95 small{color:var(--mut)}
-
 /* Kodulehel kinni või otsas */
 .os93 .off95{list-style:none;margin:0;padding:0}
 .os93 .off95>li{padding:10px 0;border-top:1px solid #eef2ee}
@@ -107,19 +95,10 @@
 .os93 .off95h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .os93 .off95h>b{font-size:15px;margin-right:auto}
 .os93 .off95d>summary{cursor:pointer;color:var(--g);font-weight:650;font-size:14px;margin-top:6px;min-height:32px;display:inline-flex;align-items:center}
-
 /* Tainas ja pitsad */
 .os93 .dg95{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .os93 .dg95>li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
 .os93 .dg95>li.low{border-color:#f2c0bc;background:#fffafa}
-.os93 .dg95h{display:flex;align-items:center;gap:8px}
-.os93 .dg95h>b{margin-right:auto}
-.os93 .dg95r{font-size:20px;font-weight:800}
-.os93 .dg95r small{font-size:12px;font-weight:600;color:var(--mut)}
-.os93 .dg95f{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
-.os93 .dg95f span{display:inline-flex;align-items:center}
-.os93 .dg95f .i95{width:16px;height:16px;margin-right:4px;color:var(--mut)}
-
 /* reviews: who, what, where */
 .os93 .rv95l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .os93 .rv95{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:10px 12px;background:#fff}
@@ -152,11 +131,9 @@
  .os93 .band .tabs a{font-size:11px;padding:6px 1px;min-height:56px;letter-spacing:-.01em}
  .os93 .band .tabs a svg{width:22px;height:22px}
  .os93 .band .tabs a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-}
-.os93.v-tooted .ol71,.os93.v-tainas .dg95{margin-top:4px}
+}.os93.v-tainas .dg95{margin-top:4px}
 /* v18.96 Täna chart «C»: today line, dashed forecast, grey last week */
 .os93 svg.cum96 .fc96{fill:none;stroke:var(--mint);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:round;opacity:.9}
-.os93 svg.cum96 .fc-l{fill:var(--mint)}
 .os93 svg.cum96 .now96{fill:#fff;font-size:13px;font-weight:800}
 .os93 .chart90 .fc96c{color:#bcd8c7;font-size:14px}
 .os93 .chart90 .fc96c b{color:var(--mint);font-size:16px}
@@ -193,11 +170,9 @@
  font-family:Inter99,Inter,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
 .os93 button,.os93 input,.os93 select,.os93 textarea{font-family:inherit}
 .defs99{position:absolute;width:0;height:0;overflow:hidden}
-
 /* header band: soft light, gold hairline under it */
 .os93 .band{background:radial-gradient(900px 260px at 85% -40%,rgba(134,220,170,.18),transparent 60%),linear-gradient(160deg,#0f3d2a,#0b3122 70%);position:relative}
 .os93 .band .title h1{letter-spacing:-.03em}
-
 /* (1) hero «private bank» */
 .os93 .hero{position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(255,255,255,.06);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.08);
  background:radial-gradient(760px 360px at 88% -18%,rgba(134,220,170,.22),transparent 62%),radial-gradient(520px 280px at -6% 118%,rgba(201,164,92,.16),transparent 62%),linear-gradient(140deg,#103f2c,#0a2c1f 58%,var(--deep))}
@@ -209,7 +184,6 @@
 .os93 .hero .facts dt{color:#a9c9b6}
 .os93 .hero .brandsplit .bs{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
 .os93 .hero .seg90 a[aria-current]{box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
-
 /* (3) charts: gradient under the day line, soft glow, ruler on touch */
 .os93 svg.cum96 .area{fill:url(#g99area)!important;opacity:1!important}
 .os93 svg.cum96 .today{filter:drop-shadow(0 0 6px rgba(134,220,170,.35))}
@@ -219,7 +193,6 @@
 .os93 svg.cols .bar{transition:opacity .2s ease}
 .os93 svg.cols:hover .bar{opacity:.82}
 #pp1861-tip{background:#fff!important;color:#13241b!important;border-left:3px solid var(--gold,#c9a45c);border-radius:12px!important;padding:9px 12px!important;font-size:14px!important;box-shadow:0 18px 40px -12px rgba(8,38,25,.45),0 2px 6px rgba(0,0,0,.08)!important}
-
 /* intro: once, when the page opens */
 @keyframes os99draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes os99wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -235,7 +208,6 @@ body.intro99 svg.cols .bar{transform-box:fill-box;transform-origin:50% 100%;anim
 body.intro99 svg.cols .lbl{animation:os99fade .5s ease .7s both}
 body.intro99 .kpis92>.kpi{animation:os99rise .55s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i99,0)*60ms)}
 body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
-
 /* (4) tabs: one pill slides to the tab you pressed */
 @media (min-width:721px){.os93 .band .tabs{position:relative}} /* on the phone the bar is position:fixed already */
 .os93 .band .tabs .pill99{position:absolute;z-index:0;pointer-events:none;transition:transform .32s cubic-bezier(.3,.7,.2,1),width .32s cubic-bezier(.3,.7,.2,1);will-change:transform}
@@ -246,7 +218,6 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
 .os93 main.in.wait99>*{display:none!important}
 .os93 main.in.wait99::before{content:"";display:block;height:220px;border-radius:24px;background:#e3e9e4;margin:0 0 14px}
 .os93 main.in.wait99::after{content:"";display:block;height:340px;border-radius:24px;background:linear-gradient(#e7ece8 0 30%,transparent 30% 36%,#e7ece8 36% 64%,transparent 64% 70%,#e7ece8 70%)}
-
 /* (5) pizzerias: rows since 19.2.1 (os-v1921.css); medal and spark styles below */
 .os93 .medal99{position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:15px;color:#4d3a0e;
  background:radial-gradient(circle at 32% 28%,#fbeac0,#d4ac57 60%,#a9832f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px -3px rgba(120,90,20,.5)}
@@ -257,7 +228,6 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
 .os93 svg.spark99 .a{fill:url(#g99peetri)}
 .os93 svg.spark99 circle{fill:#1f7a4f;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
 .os93 svg.spark99.pappa .l{stroke:#c8102e}.os93 svg.spark99.pappa .a{fill:url(#g99pappa)}.os93 svg.spark99.pappa circle{fill:#c8102e}
-
 /* (6) one style everywhere: soft cards, gold detail in headings */
 .os93 main .panel,.os93 main details.panel,.os93 main .kpis92 .kpi{border-radius:20px;box-shadow:var(--sh1);border-color:#e4ebe6}
 .os93 main .panel h2 svg,.os93 main .panel summary h2 svg{color:var(--gold);stroke:var(--gold)}
@@ -269,7 +239,6 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
 .os93.locked .login{max-width:460px;margin:28px auto;background:#fff;border:1px solid #e4ebe6;border-radius:28px;padding:30px 30px 26px;box-shadow:var(--sh2);position:relative}
 .os93.locked .login::before{content:"";position:absolute;left:30px;right:30px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .os93.locked .login .primary{background:linear-gradient(180deg,#165238,#0f3d2a);box-shadow:0 10px 22px -10px rgba(8,38,25,.7)}
-
 /* Bränd tab */
 @media (max-width:720px){.os93 .band .tabs{grid-template-columns:repeat(7,1fr)}.os93.mgr93 .band .tabs{grid-template-columns:repeat(6,1fr)}.os93 .band .tabs a{font-size:10.5px}}
 .bb99{display:grid;gap:16px}
@@ -317,7 +286,6 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
  .os93.v-brand .bb99-panel,.os93.v-brand .bb99-head{box-shadow:none;break-inside:avoid}
  .os93.v-brand .bb99-head,.os93.v-brand .bb99-logo.dark .pic,.os93.v-brand .bb99-color i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-
 @media (prefers-reduced-motion:reduce){
  .os93 *,.os93 *::before,.os93 *::after{animation:none!important;transition:none!important}
 }
@@ -380,14 +348,12 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
  .os93.v-punktid .point.r02 .f90l li{font-size:12px;padding:3px 8px}
 }
 .os93 p.idle{display:none}
-
 /* iPhone (app on the home screen): page content never slides under the clock / battery */
 @supports (padding-top:env(safe-area-inset-top)){
  .os93::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0d3626;z-index:60;pointer-events:none}
 }
 /* Täna chart on the phone: right-edge labels were cut / on top of each other */
 @media (max-width:520px){.os93 svg.cum96 .lbl.before-l{display:none}}
-
 /* many pizzerias: one colour per brand in the charts and the ranking */
 .os93 .hero svg.cols .bar.bp,.os93 .leg90 .bp i{fill:#86dcaa;background:#86dcaa}
 .os93 .hero svg.cols .bar.bq,.os93 .leg90 .bq i{fill:#f28b82;background:#f28b82}
@@ -406,7 +372,6 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
  .os93 .kpis92.t-all .kpi b{font-size:18px;white-space:nowrap}
  .os93 .kpis92.t-all .kpi .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 }
-
 /* v19.2.1: Pitseeriad = rows in one white panel, offline grey, no red bars */
 .os93 .k93grid.r21{display:block;background:#fff;border:1px solid #e4ebe6;border-radius:22px;box-shadow:0 1px 2px rgba(10,40,25,.06),0 10px 28px -14px rgba(10,40,25,.28);padding:2px 18px;gap:0}
 .os93 .r21 .k93{display:grid;grid-template-columns:minmax(200px,1.2fr) minmax(0,2fr) auto;align-items:center;gap:6px 18px;background:none;border:0;border-radius:0;padding:12px 0;box-shadow:none}
@@ -436,37 +401,8 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
  .os93 .r21 .f93>div{font-size:13px}
  .os93 .r21 .t93{grid-column:2;grid-row:1;align-self:start}
 }
-
 /* v19.2.1: Seaded rows on phone, full pizzeria name, chips on the second line */
-@media(max-width:640px){
- html body.os93 .set.s81>details>summary.row81{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 14px}
- html body.os93 .row81 .nm81{grid-column:1;grid-row:1;font-size:17px}
- html body.os93 .row81 .nm81 b{white-space:normal;overflow:visible}
- html body.os93 .row81 .st81{grid-column:1;grid-row:2;margin:0;font-size:12px}
- html body.os93 .row81 .chev81{grid-column:2;grid-row:1/3;align-self:center}
-}
-@media(max-width:640px){html body.os93 .row81 .st81{justify-content:flex-start;justify-self:start;margin-left:0!important;padding-left:36px}}
-
-/* v19.2.1: Tainas next deliveries, calm: not ordered = grey dash, one line per pizzeria on phone */
-.os93 .dt71 .none21{color:#b3bcb6;font-weight:600}
-@media(max-width:640px){
- html body.os93 .dt71 tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr) 84px 84px;align-items:center;gap:8px;padding:9px 0}
- html body.os93 .dt71 tbody th{grid-column:auto;display:flex;align-items:center;gap:8px;font-size:15px;padding:0!important;border:0}
- html body.os93 .dt71 tbody td{display:block!important;padding:0!important;border:0;font-size:13px}
- html body.os93 .dt71 tbody td::before{display:block;font-size:11px;color:var(--mut);font-weight:500}
-}
-.os93 .dt71 tbody th>:first-child{margin:0 8px 0 0!important;vertical-align:middle}
-
-/* v19.2.1: «Klient ei saa praegu tellida» — one row per pizzeria in plain words */
-.os93 .off21 .every21{margin:4px 0 10px;padding:10px 14px;background:#f6f8f6;border-radius:12px;font-size:14px;color:#3d4a42}
-.os93 .ol21{list-style:none;margin:0;padding:0}
-.os93 .ol21 li{padding:11px 0;border-top:1px solid #eef2ee}
-.os93 .ol21 li:first-child{border-top:0}
-.os93 .ol21 .h21{display:flex;align-items:center;gap:8px;font-size:15px}
-.os93 .ol21 .h21 span{margin-left:auto;font-size:13px;font-weight:700;color:var(--warn);white-space:nowrap}
-.os93 .ol21 p{margin:4px 0 0 32px;font-size:14px;line-height:1.45;color:#3d4a42}
 .os93 .off21>header p{display:block!important;margin:4px 0 0;font-size:14px;color:var(--mut)}
-
 /* v19.2.1: Aruanne «Populaarsemad pitsad» */
 .os93 .pop21l{list-style:none;margin:0;padding:0}
 .os93 .pop21l li{display:grid;grid-template-columns:26px minmax(0,1.2fr) minmax(60px,1fr) 64px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eef2ee}
@@ -479,14 +415,12 @@ body.slide99 main.in{animation:os99in .35s cubic-bezier(.3,.7,.2,1) both}
 @media(max-width:640px){.os93 .pop21l li{grid-template-columns:20px minmax(0,1fr) 56px auto;gap:8px}}
 .os93 .f90l a{text-decoration:none}
 @media(min-width:641px){.os93 .r21 .t93:not([open]){grid-column:3;grid-row:1;justify-self:end}}
-
 /* v19.2.1: one-tap Pappa suggestion in Seaded */
 html body.os93 form.guess21{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-left:4px solid #c8102e!important}
 .os93 .guess21 p{margin:0;flex:1 1 260px;font-size:15px;line-height:1.45}
 html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!important;border:0!important;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
 /* == os-v1922.css == */
 /* v19.3 Robinsoni OS — design pack of six (owner 14.12 «давай еще 6»). Only looks; data and links unchanged. */
-
 /* (6) strict grid: one heading size, one panel padding, one gap, numbers in even columns */
 .os93 main .panel{border-radius:22px}
 .os93 main .panel>header h2,.os93 main details.panel>summary h2,.os93 main h2.sect{font-size:18px!important;line-height:1.25;letter-spacing:-.01em;font-weight:750}
@@ -494,7 +428,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 main .panel+.panel,.os93 main .panel+details.panel,.os93 main details.panel+.panel{margin-top:16px}
 .os93 main b,.os93 main dd,.os93 main td,.os93 .today b,.os93 .rank92 .m92{font-variant-numeric:tabular-nums}
 .os93 main .panel>header h2 svg,.os93 main details.panel>summary h2 svg{width:20px;height:20px;flex:none}
-
 /* (1) Täna shorter on the phone */
 @media(max-width:640px){
  html body.os93.v-punktid .hero{padding:16px 16px 12px!important;margin-top:10px!important;border-radius:22px!important}
@@ -515,7 +448,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
  html body.os93.v-punktid .hero .leg96{margin-top:2px!important;font-size:12px}
  html body.os93.v-punktid h2.sect{margin-top:18px!important}
 }
-
 /* (2) Päevade tabel: one line per day on the phone («E 14.12 · 20 289 € · 622 tell.») */
 @media(max-width:640px){
  html body.os93 .daystable .report tbody tr{display:grid!important;grid-template-columns:62px minmax(0,1fr) auto;align-items:baseline;gap:4px 10px;padding:9px 2px!important}
@@ -529,7 +461,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
  html body.os93 .daystable .report tbody td[data-l="Märge"]{grid-column:1/-1;font-size:13px;color:var(--mut)}
  html body.os93 .daystable .report tbody td[data-l="Märge"]:empty{display:none}
 }
-
 /* (3) Aruanne ranking = the same rows as Täna: place, logo, name, money ▲▼, small facts; no bars */
 .os93 .rank92{list-style:none;margin:0;padding:0}
 .os93 .rank92>li{display:grid!important;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:12px;padding:11px 0!important;border-top:1px solid #eef2ee;margin:0!important;background:none!important;box-shadow:none!important}
@@ -544,7 +475,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 .rank92 .t92 .d69{white-space:nowrap;font-size:12px}
 .os93 .rank92 .bar92{display:none!important}
 .os93 .rank92 small{display:block;margin-top:2px;font-size:12.5px;color:var(--mut)}
-
 /* (4) phone menu: Täna, Aruanne, Tooted, Pitseeriad, Seaded + Veel (Tainas, Bränd, Kuu aruanne, Video) */
 @media(min-width:721px){.os93 .band .tabs a.tab-veel{display:none!important}}
 @media(max-width:720px){
@@ -560,7 +490,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 .veel22 b{display:block;font-size:16px}
 .os93 .veel22 small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
 .os93 .veel22 a::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid #9aa79f;border-top:2px solid #9aa79f;transform:rotate(45deg);flex:none}
-
 /* (5) Kuidas telliti: one calm line, zeros hidden */
 .os93 .svc22{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .os93 .svc22 li{display:flex;align-items:baseline;gap:6px;background:#f4f7f5;border-radius:999px;padding:7px 14px;font-size:14px}
@@ -573,7 +502,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 .rank92 small{padding-left:28px}
 /* == os-v1923.css == */
 /* v19.4 Robinsoni OS (owner 15.12 picked 6, 4, 2) */
-
 /* (2) offline pizzerias with nothing sold today: one quiet line, opens on tap */
 .os93 details.fold22{margin-top:12px}
 .os93 details.fold22>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;border:1px solid #e4ebe6;border-radius:18px;color:#56615b;font-weight:650;font-size:15px}
@@ -583,13 +511,11 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 details.fold22[open]>summary{border-radius:18px 18px 0 0;border-bottom-color:transparent}
 .os93 details.fold22[open]>summary::after{transform:rotate(-135deg)}
 .os93 details.fold22>.points{border-radius:0 0 22px 22px!important;border-top:0!important;margin-top:0!important;box-shadow:none!important}
-
 /* (4) the whole row opens the pizzeria page; links inside stay on top */
 .os93.v-punktid .point.r02{position:relative;cursor:pointer}
 .os93 .point .go22{position:absolute;inset:0;z-index:1;border-radius:inherit}
 .os93 .point .f90l a{position:relative;z-index:2}
 .os93 .point .go22:focus-visible{outline:3px solid #86dcaa;outline-offset:-3px}
-
 /* (4) pizzeria page */
 .os93 .back22{margin:14px 0 0}
 .os93 .back22 a{color:#1f7a4f;font-weight:650;text-decoration:none;font-size:15px}
@@ -613,14 +539,12 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 .d22 span{font-weight:750;font-variant-numeric:tabular-nums}
 .os93 .d22 small{color:var(--mut);font-size:13px}
 .os93 .d22 li.z22{color:#9aa79f}
-.os93 .k22off{margin:0;font-size:15px;line-height:1.5}
 .os93 .t22{list-style:none;margin:0;padding:0}
 .os93 .t22 li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef2ee;font-size:15px}
 .os93 .t22 li:first-child{border-top:0}
 .os93 .t22 li i{width:8px;height:8px;border-radius:50%;background:#c9cfcb;flex:none}
 .os93 .t22 li.on i{background:#1f9d5b}
 .os93 .t22 small{margin-left:auto;color:var(--mut);font-size:13px}
-
 /* (6) human empty states: icon + one plain sentence */
 .os93 .empty22{display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;background:#f4f7f5;border-radius:16px;color:#3d4a42;font-size:14.5px;line-height:1.45}
 .os93 .empty22 svg{width:26px;height:26px;flex:none;color:#1f7a4f;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -628,7 +552,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 .empty22.big{margin-top:14px;padding:18px 18px;background:#fff;border:1px solid #e4ebe6;box-shadow:0 1px 2px rgba(10,40,25,.06)}
 .os93 .empty22.ok svg{color:#1f9d5b}
 .os93 main p.empty,.os93 main p.empty90{margin:0;padding:12px 16px;background:#f4f7f5;border-radius:14px;color:#3d4a42;font-size:14.5px}
-
 /* v19.4 (5) Seaded button on the pizzeria page, (3) its customers */
 .os93 .kh22{position:relative}
 .os93 .kh22 .set22{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:650;font-size:14px;text-decoration:none;min-height:40px}
@@ -638,7 +561,6 @@ html body.os93 form.guess21 button{background:#c8102e!important;color:#fff!impor
 .os93 .rv22 .st22 b{font-size:18px;color:#b8860b}
 .os93 .rv22 .st22 small{color:var(--mut)}
 .os93 .rv22 .rv95m>img,.os93 .rv22 .rv95m>span:nth-of-type(1){display:none}
-
 /* v19.4 owner 15.12 «оценки выровняй»: score column on the left, everything else in one straight column */
 html body.os93 li.rv95{display:grid!important;grid-template-columns:58px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:start;padding:12px 14px 12px 12px!important;border-radius:14px!important}
 html body.os93 li.rv95 .rv95h{display:contents!important}
@@ -649,7 +571,6 @@ html body.os93 li.rv95 .who95{grid-column:2;grid-row:1;align-self:center;font-si
 html body.os93 li.rv95 .rv95m{grid-column:2;grid-row:2;margin:0;font-size:12.5px}
 html body.os93 li.rv95 .rc95{grid-column:2;grid-row:3;margin:6px 0 0;padding:0}
 html body.os93 li.rv95 .ch95{grid-column:2;grid-row:4;margin:8px 0 0}
-
 /* v19.4.1 owner 15.12: logos glued to names → logo first with a gap; long «otsas» lists folded */
 .os93 .perpt li>span>.bl95,.os93 table.report tbody th>.bl95{display:inline-block;vertical-align:middle;margin:0 8px 0 0!important}
 .os93 details.more21d{margin:4px 0 0 32px}
@@ -657,42 +578,8 @@ html body.os93 li.rv95 .ch95{grid-column:2;grid-row:4;margin:8px 0 0}
 .os93 details.more21d>summary::-webkit-details-marker{display:none}
 .os93 details.more21d[open]>summary{margin-bottom:4px}
 .os93 details.more21d p{margin:0;font-size:13.5px;color:#56615b;line-height:1.45}
-.os93 .k22off+details.more21d{margin-left:0}
 /* v19.4.1 owner 15.12: yesterday's revenue under today's, small */
 .os93 .hero .eile41{display:block;margin:2px 0 6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.62);letter-spacing:.01em}
-/* v19.4.1 Tainas: who ordered how much dough on the Peetri site */
-.os93 .dq41>header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.os93 ul.dq41l{list-style:none;margin:6px 0 0;padding:0}
-.os93 ul.dq41l>li{border-top:1px solid #edf2ef}
-.os93 ul.dq41l>li:first-child{border-top:0}
-.os93 ul.dq41l a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:11px 2px;color:inherit;text-decoration:none}
-.os93 ul.dq41l .n{display:flex;align-items:center;gap:8px;min-width:0;font-size:15.5px}
-.os93 ul.dq41l .n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.os93 ul.dq41l .n .bl95{margin:0!important;flex:none}
-.os93 ul.dq41l .q{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#0f3d2a}
-.os93 ul.dq41l .bar{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:#eef3f0;overflow:hidden}
-.os93 ul.dq41l .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1f7a4f,#86dcaa)}
-.os93 ul.dq41l small{grid-column:1/-1;font-size:12.5px;color:#6b7a72}
-.os93 ul.dq41l .bar i.w1{width:5%}
-.os93 ul.dq41l .bar i.w2{width:10%}
-.os93 ul.dq41l .bar i.w3{width:15%}
-.os93 ul.dq41l .bar i.w4{width:20%}
-.os93 ul.dq41l .bar i.w5{width:25%}
-.os93 ul.dq41l .bar i.w6{width:30%}
-.os93 ul.dq41l .bar i.w7{width:35%}
-.os93 ul.dq41l .bar i.w8{width:40%}
-.os93 ul.dq41l .bar i.w9{width:45%}
-.os93 ul.dq41l .bar i.w10{width:50%}
-.os93 ul.dq41l .bar i.w11{width:55%}
-.os93 ul.dq41l .bar i.w12{width:60%}
-.os93 ul.dq41l .bar i.w13{width:65%}
-.os93 ul.dq41l .bar i.w14{width:70%}
-.os93 ul.dq41l .bar i.w15{width:75%}
-.os93 ul.dq41l .bar i.w16{width:80%}
-.os93 ul.dq41l .bar i.w17{width:85%}
-.os93 ul.dq41l .bar i.w18{width:90%}
-.os93 ul.dq41l .bar i.w19{width:95%}
-.os93 ul.dq41l .bar i.w20{width:100%}
 .os93 .today .eile41p{display:block;margin-top:1px;font-size:12px;font-weight:600;color:#8a978f;white-space:nowrap}
 .os93.v-punktid .point.r02 .today>small.eile41p{flex-basis:100%!important;text-align:right}
 /* == os-v1960.css == */
@@ -787,11 +674,6 @@ html body.os93.pp1861-owner main .k70b .b70 .seg70 button[aria-pressed="true"]{b
 .os93 .mu19100 li small{color:#5d6e64;font-size:12px}
 .os93 .mu19100.own{margin-top:12px}
 .os93 .mu19100.own h4{margin:0 0 4px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#5d6e64}
-/* 19.10 (6) Seaded: four folds (Köögile, Kontaktid ja juhatajad, Lisa pitseeriad, Süsteem); blocks inside a fold are flat, no box in a box */
-.os93 details.g19100 .panel,.os93 details.g19100 .sub19100{background:none;border:0;box-shadow:none;padding:0;margin:0}
-.os93 details.g19100 .sub19100+.sub19100,.os93 details.g19100 .sub19100+.grid2{margin-top:18px;padding-top:16px;border-top:1px solid #e6ece8}
-.os93 details.g19100 .sub19100>header h2,.os93 details.g19100 .grid2 header h2{font-size:15px}
-.os93 details.g19100 .grid2{gap:18px}
 /* == os-v19130.css == */
 /* v19.13 Robinsoni OS → Täna, pizzeria rows (owner 16.12 «красиво, текст выровняем, лишнюю инфу уберем, маленькие графики»)
    and Aruanne → «Tühistatud tellimused» compact. Overrides os-v1921.css / os-v1923.css; nothing removed there. */
@@ -826,22 +708,13 @@ html body.os93.v-punktid .point.r02 .today.t13 .s13 .d69{font-size:12px;font-wei
 }
 @media (max-width:380px){html body.os93.v-punktid .point.r02{grid-template-columns:26px minmax(0,1fr) 48px 100px;gap:3px 7px}
  html body.os93.v-punktid .point.r02 svg.bars13{width:48px}}
-
-/* Tühistatud tellimused: one line of totals, short rows */
-.os93 .x81 .sum13{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:2px 0 10px;font-size:14px;color:#5b6b61}
-.os93 .x81 .sum13 b{font-size:24px;font-weight:800;color:#13261c;margin-right:-6px}
-.os93 .x81 .sum13 .m13{font-size:18px;font-weight:800;color:#b42318}
-.os93 .x81 .k13{color:#b42318;font-weight:700}
-.os93 .x81 .xp13,.os93 .x81 .xl13{list-style:none;margin:0;padding:0}
-.os93 .x81 .xp13{margin-bottom:8px}
-.os93 .x81 .xp13 li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13.5px;color:#5b6b61;border-top:1px solid #eef2ee}
+.os93 .x81 .k13{color:#b42318;font-weight:700}.os93 .x81 .xl13{list-style:none;margin:0;padding:0}
 .os93 .x81 .w13{display:flex;align-items:center;gap:7px;min-width:0;font-weight:700;color:#13261c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .os93 .x81 .w13 .brand95,.os93 .x81 .w13 img{width:18px;height:18px;flex:none}
 .os93 .x81 .xl13 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:8px 0;border-top:1px solid #eef2ee}
 .os93 .x81 .xl13 li>b{font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 .os93 .x81 .xl13 li>small{grid-column:1/-1;font-size:12.5px;color:#8a978f}
 .os93 .x81 .xl13 li>.rc{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
-
 /* Köögile → Kellele: one line, folds open (os-v19130.js counts) */
 .os93 fieldset.to13{display:block}
 .os93 .to13 .pk13>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:10px 14px;border:1px solid #e4ebe6;border-radius:12px;background:#f7faf7;font-size:15px;font-weight:650;color:#13261c}
@@ -856,9 +729,6 @@ html body.os93.v-punktid .point.r02 .today.t13 .s13 .d69{font-size:12px;font-wei
 html body.os93 .to13 .ls13 label{display:flex;align-items:center;gap:8px;min-height:34px;font-size:14px;font-weight:500;min-width:0}
 html body.os93 .to13 .ls13 label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body.os93 .to13 .ls13 input{width:18px;height:18px;flex:none}
-
-/* Tooted → Klient ei saa praegu tellida: one line per pizzeria, chips inside */
-.os93 .off21 .ol13{border-top:1px solid #eef2ee}
 .os93 .off21 .r13{border-bottom:1px solid #eef2ee}
 .os93 .off21 .r13>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:11px 2px;min-height:44px}
 .os93 .off21 .r13>summary::-webkit-details-marker{display:none}
@@ -885,19 +755,12 @@ html body.os93 .kpis92 .kpi.main .wave17{position:absolute;left:0;right:0;bottom
    tellimused) got the same 62px column, so the name ran over the money / hours / tubs. Here each of them gets its
    own phone row. Lülitid kõrvuti (Pitseeriad) grew wider than the screen when opened: its grid track now shrinks
    and the table scrolls sideways inside the card, as it was meant to. Only CSS, nothing is removed. */
-
 /* Lülitid kõrvuti: an open wide table must not widen the page (grid auto track = min-content of the table) */
 .os93 .t19100{grid-template-columns:minmax(0,1fr)}
 .os93 .t19100>details{min-width:0}
 .os93 .sc19100{contain:paint} /* without it the phone browser widened the whole page to the table (Chromium, iPhone size) */
-
-@media(max-width:640px){
- /* name line: logo + name, cut with … if it does not fit */
- html body.os93 .daystable .report.cmp69 tbody th,
- html body.os93 .daystable .report.hrs81 tbody th,
- html body.os93 .daystable .report.dt71 tbody th{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){/* name line: logo + name, cut with … if it does not fit */html body.os93 .daystable .report.cmp69 tbody th,html body.os93 .daystable .report.hrs81 tbody th{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  html body.os93 .daystable .report tbody th img.bl95{vertical-align:-4px;margin-right:6px}
-
  /* (1) Pitseeriad kõrvuti: «logo Name ……… 345,71 € ▲ 211%» / «13 tell. ▲ 160% ……… ★ 4,8 (4)» */
  html body.os93 .daystable .report.cmp69 tbody tr{grid-template-columns:minmax(0,1fr) auto!important;align-items:baseline;gap:3px 12px}
  html body.os93 .daystable .report.cmp69 tbody th{grid-column:1!important;grid-row:1}
@@ -908,79 +771,16 @@ html body.os93 .kpis92 .kpi.main .wave17{position:absolute;left:0;right:0;bottom
  html body.os93 .daystable .report.cmp69 tbody td[data-l="Tellimusi"]{justify-self:start}
  html body.os93 .daystable .report.cmp69 tbody td[data-l="Käive"],html body.os93 .daystable .report.cmp69 tbody td[data-l="Hinne"]{justify-self:end}
  html body.os93 .daystable .report.cmp69 tbody td:not([data-l="Käive"]):not([data-l="Tellimusi"]):not([data-l="Hinne"]){display:none}
-
  /* (2) Lahtiolekuajad: name on its own line, then the 7 days in one row with the day letter above */
  html body.os93 .daystable .report.hrs81 tbody tr{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px 2px;align-items:start}
  html body.os93 .daystable .report.hrs81 tbody th{grid-column:1/-1!important;margin-bottom:2px}
  html body.os93 .daystable .report.hrs81 tbody td{text-align:center;font-size:12px;line-height:1.25;border-radius:6px;padding:3px 0!important;white-space:nowrap}
  html body.os93 .daystable .report.hrs81 tbody td::before{display:block!important;content:attr(data-l);font-size:11px;font-weight:700;color:var(--mut)}
  html body.os93 .daystable .report.hrs81 tbody td .os98{font-size:10px;white-space:normal}
-
- /* (3) Tainas → Viimased tellimused: name, then the two order days side by side with their day above */
- html body.os93 .daystable .report.dt71 tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 12px;align-items:start}
- html body.os93 .daystable .report.dt71 tbody th{grid-column:1/-1!important}
- html body.os93 .daystable .report.dt71 tbody td{font-size:14px;line-height:1.3}
- html body.os93 .daystable .report.dt71 tbody td::before{display:block!important;content:attr(data-l);font-size:11px;font-weight:700;color:var(--mut)}
-}
-/* == os-dough-v19370.css == */
-/* v19.37 Robinsoni OS → Tainas (owner 18.12 «Улучшим», all six).
-   (1) «Kes kui palju tellis» list again under a new file name: phones kept os-v1923.css from before 19.4.1 in their cache
-       (same ?v=), so the list showed as bullets with underlined links and the number stuck to the name («Viimsi14»).
-   (2) «Viimased tellimused»: no «−» glued to the title, the same chevron as other folds.
-   (3) grey «Täna kuni 15:05 · tellinud X/N» before the cut-off, red «N tellimata» after.
-   (4) «Ei tellinud: …» one line instead of rows of dashes. (6) the whole row opens the pizzeria. */
-html body.os93 .dq41>header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-html body.os93 ul.dq41l{list-style:none;margin:6px 0 0;padding:0}
-html body.os93 ul.dq41l>li{list-style:none;border-top:1px solid #edf2ef;margin:0;padding:0}
-html body.os93 ul.dq41l>li::marker{content:none}
-html body.os93 ul.dq41l>li:first-child{border-top:0}
-html body.os93 ul.dq41l a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:11px 2px;color:inherit;text-decoration:none}
-html body.os93 ul.dq41l .n{display:flex;align-items:center;gap:8px;min-width:0;font-size:15.5px}
-html body.os93 ul.dq41l .n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body.os93 ul.dq41l .n .bl95{margin:0!important;flex:none}
-html body.os93 ul.dq41l .q{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#0f3d2a}
-html body.os93 ul.dq41l .bar{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:#eef3f0;overflow:hidden}
-html body.os93 ul.dq41l .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1f7a4f,#86dcaa)}
-html body.os93 ul.dq41l small{grid-column:1/-1;font-size:12.5px;line-height:1.35;color:#6b7a72}
-
+}/* == os-dough-v19370.css == */
 html body.os93 details#tainas81>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
 html body.os93 details#tainas81>summary h2{flex:1 1 auto;min-width:0}
 html body.os93 details#tainas81>summary h2::after{content:none!important}
 html body.os93 details#tainas81>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 0;border-right:2px solid #9aa79f;border-bottom:2px solid #9aa79f;transform:rotate(45deg);transition:transform .2s}
 html body.os93 details#tainas81[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
 html body.os93 details#tainas81>summary>span{font-size:14px;color:#6b7a72}
-html body.os93 details#tainas81 .wait37{color:#6b7a72;font-weight:600}
-html body.os93 details#tainas81 .miss37{color:#b42318;font-weight:800}
-
-html body.os93 details#tainas81 .dt71 tbody tr{position:relative;cursor:pointer}
-html body.os93 details#tainas81 .dt71 a.go37{color:inherit;text-decoration:none}
-html body.os93 details#tainas81 .dt71 a.go37::after{content:"";position:absolute;inset:0}
-html body.os93 details#tainas81 .dt71 a.go37:focus-visible{outline:2px solid #1f7a4f;outline-offset:2px;border-radius:6px}
-@media (hover:hover){html body.os93 details#tainas81 .dt71 tbody tr:hover{background:#f6f9f7}}
-
-html body.os93 details#tainas81 .none37{margin:12px 0 0;padding:12px 0 0;border-top:1px solid #edf2ef;font-size:14px;line-height:1.55;color:#6b7a72}
-html body.os93 details#tainas81 .none37 b{color:#33413a;margin-right:4px}
-html body.os93 details#tainas81 .none37 a{color:inherit;text-decoration:none;white-space:nowrap}
-html body.os93 ul.dq41l .bar i.w1{width:5%}
-html body.os93 ul.dq41l .bar i.w2{width:10%}
-html body.os93 ul.dq41l .bar i.w3{width:15%}
-html body.os93 ul.dq41l .bar i.w4{width:20%}
-html body.os93 ul.dq41l .bar i.w5{width:25%}
-html body.os93 ul.dq41l .bar i.w6{width:30%}
-html body.os93 ul.dq41l .bar i.w7{width:35%}
-html body.os93 ul.dq41l .bar i.w8{width:40%}
-html body.os93 ul.dq41l .bar i.w9{width:45%}
-html body.os93 ul.dq41l .bar i.w10{width:50%}
-html body.os93 ul.dq41l .bar i.w11{width:55%}
-html body.os93 ul.dq41l .bar i.w12{width:60%}
-html body.os93 ul.dq41l .bar i.w13{width:65%}
-html body.os93 ul.dq41l .bar i.w14{width:70%}
-html body.os93 ul.dq41l .bar i.w15{width:75%}
-html body.os93 ul.dq41l .bar i.w16{width:80%}
-html body.os93 ul.dq41l .bar i.w17{width:85%}
-html body.os93 ul.dq41l .bar i.w18{width:90%}
-html body.os93 ul.dq41l .bar i.w19{width:95%}
-html body.os93 ul.dq41l .bar i.w20{width:100%}
-html body.os93 details#tainas81 .none37+.hid18{margin-top:8px}
-html body.os93 details#tainas81 .dt71 a.go37{display:inline-flex;align-items:center;gap:8px;max-width:100%}
-html body.os93 details#tainas81 .dt71 a.go37 .bl95{margin:0!important;flex:none}

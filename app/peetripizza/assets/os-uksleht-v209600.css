@@ -1,5 +1,4 @@
 /* Peetri Pizza v20.96 — Robinsoni OS: Koduleht and Pitseeriad are one page, more tabs on the computer (owner 27.12). */
-
 /* 1 more tabs on the computer; the phone keeps the five with the sub-tabs in the green header */
 html body.os93.org67 .band nav.tabs67 a.x96{display:none!important}
 @media (min-width:721px){
@@ -15,17 +14,14 @@ html body.os93.org67 .band nav.tabs67 a.x96{display:none!important}
  html body.os93.org67 .band nav.tabs67 a.w213{display:inline-flex!important}
  html body.os93.org67 .band nav.tabs67 a.upw213[aria-current]{background:transparent!important;color:#bcd8c7!important}
 }
-
 /* 2 a row of Pitseeriad: what is otsas on the site */
 html body.os93.org67 .site70 .n96{font-style:normal;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px;background:#fff6e2;color:#875200;white-space:nowrap}
-
 /* 3 inside the row: who sends, what is otsas */
 html body.os93.org67 .k70b>.ks96{order:-1;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:8px 0 0;padding:10px 14px;border:1px solid #e4ebe6;border-radius:14px;background:#fff;font-size:14px;line-height:1.35;color:#3d4f45}
 html body.os93.org67 .ks96 svg{width:20px;height:20px;flex:none;fill:none;stroke:#1c7a4c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html body.os93.org67 .ks96 .sd96{color:#13241b}
 html body.os93.org67 .ks96 .nologin96,html body.os93.org67 .ks96 .none96{color:#7a4b00}
 html body.os93.org67 .ks96 span{overflow-wrap:anywhere}
-
 /* 4 «Mitu pitseeriat korraga» */
 html body.os93.org67 .many96{margin-top:18px}
 html body.os93.org67 .mt96{border-top:1px solid #e4ebe6}
@@ -41,7 +37,6 @@ html body.os93.org67 .mb96 .hint86{margin:0;color:#56655c}
 html body.os93.org67 .mb96 .ours86 h3{margin:0;font-size:15px}
 html body.os93.org67 .mb96 .empty90{margin:12px 0 0}
 html body.os93.org67 .mt96[open]>summary>.chev81{transform:rotate(-135deg)}
-
 /* 5 owner 27.12 «Aruanne на весь экран», then «слиплась»: as wide as the window, but a card of its own with air around it and inside */
 @media screen and (min-width:900px){
  html body.os93.org67.v-aruanne main.in{max-width:none;padding:18px 24px 48px!important}
@@ -77,11 +72,7 @@ html body.os93.org67 .mt96[open]>summary>.chev81{transform:rotate(-135deg)}
  html body.os93.org67.v-aruanne section.ar87 .fr207 :is(.sum830,ul.leg87){grid-template-columns:minmax(0,1fr);gap:8px}
  html body.os93.org67.v-aruanne section.ar87 .fr207 .sum830 li{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
 }
-@media (min-width:1281px){html body.os93.org67 nav.tabs67 a.t67{padding-left:10px!important;padding-right:10px!important;font-size:14.5px!important;gap:6px!important}} /* v21.0.84: eleven tabs, the same as at 1280: with 12 px «Kalender» was cut off */
-
-/* 6 «?» stands beside the logo, not on it (20.99.8) */
-html body.os93.hd59.org67 .band .abi30>summary{margin-right:24px}
-html body.os93.hd59.org67 .band .abi30>summary>b{left:calc(100% + 6px);bottom:auto;top:calc(50% - 10px)}
+@media (min-width:1281px){html body.os93.org67 nav.tabs67 a.t67{padding-left:10px!important;padding-right:10px!important;font-size:14.5px!important;gap:6px!important}}
 @media screen and (min-width:1020px) and (max-width:1240px){
  html body.os93.org67.v-aruanne section.ar87 .fr207{margin-right:6px}
  html body.os93.org67.v-aruanne section.ar87 :is(.sum830,.leg87) li{padding:10px 11px}

@@ -1,12 +1,4 @@
-/* Peetri Pizza v19.36 — Robinsoni OS: «Mida pitseeria müüb» (Müüme / Ei müü per pizzeria). Same calm look as the other Tooted lists. */
-.sell36 .sl36{list-style:none;margin:0;padding:0;border-top:1px solid #eef2ee}
-.sell36 .sl36 li{border-bottom:1px solid #eef2ee}
-.sell36 .sl36 a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 2px;text-decoration:none;color:#13261c}
-.sell36 .sl36 .n{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
-.sell36 .sl36 .n b{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sell36 .sl36 .n .bl95{width:20px;height:20px}
-.sell36 .sl36 .c{flex:none;font-size:14px;font-weight:700;color:#8a5a00}
-.sell36 .sl36 .go{flex:none;font-size:14px;font-weight:800;color:#1f6b3a}
+
 .sell36e header h2{display:flex;align-items:center;gap:8px}
 .sell36e header h2 .bl95{width:24px;height:24px}
 .sell36e .ok36{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#eef7f0;color:#1f6b3a;font-weight:700}

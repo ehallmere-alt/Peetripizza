@@ -4,12 +4,4 @@
 .pp1861-owner .log71 li b{font-weight:700}
 .pp1861-owner .log71 li small{color:#56655c}
 .pp1861-owner .log71 li.no b{color:#a3261b}
-.pp1861-owner .tbl71{overflow-x:auto;margin:0 0 14px}
-.pp1861-owner .d71{width:100%;border-collapse:collapse;font-size:14px}
-.pp1861-owner .d71 th,.pp1861-owner .d71 td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid #edf1ee}
-.pp1861-owner .d71 thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#56655c}
-.pp1861-owner .d71 tbody th{font-weight:700}
-.pp1861-owner .d71 tbody th small{display:block;font-weight:400;color:#56655c;margin-top:2px}
-.pp1861-owner .d71 td{white-space:nowrap}
 .pp1861-owner .k71{margin-top:10px}
-@media (max-width:640px){.pp1861-owner .d71 td{white-space:normal}}
