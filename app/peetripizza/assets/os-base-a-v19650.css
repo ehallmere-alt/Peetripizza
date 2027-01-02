@@ -1,4 +1,4 @@
-/* Robinsoni OS: always-on stylesheets in one file, same order and bytes as before (tools/os-css-bundle.py). Do not edit; edit the sources and rebuild. */
+/* Robinsoni OS: always-on stylesheets in one file. Edit right here: this is the source since 21.1.1, every old layer is a section. */
 /* == owner-v1861.css == */
 /* Peetri Pizza v18.61 — Omaniku keskus «вау» (owner 07.12). Stand-alone stylesheet for omanik.php only:
    the older owner-v1847/1848/18490 and admin-v18470 sheets are no longer loaded on this page (files stay for other pages).

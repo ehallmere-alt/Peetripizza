@@ -16,10 +16,10 @@ html body #ordersPage .ordercard.urgency-late{animation:none!important}
 /* 2 */
 @media (max-width:760px){
  html body header.topbar #pp1722-wait.pp1754-wmid{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:76px!important;padding:0 4px!important}
- html body header.topbar #pp1722-wait.pp1754-wmid small{margin:0!important;font-size:9.5px!important;line-height:1!important;letter-spacing:.08em!important}
- html body header.topbar #pp1722-wait.pp1754-wmid b{font-size:18px!important;line-height:1!important}
+ html body header.topbar #pp1722-wait.pp1754-wmid small{margin:0!important;line-height:1!important;}
+ html body header.topbar #pp1722-wait.pp1754-wmid b{line-height:1!important}
 }
 @media (max-width:360px){
  html body header.topbar #pp1722-wait.pp1754-wmid{min-width:66px!important}
- html body header.topbar #pp1722-wait.pp1754-wmid b{font-size:16px!important}
+ 
 }

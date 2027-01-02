@@ -1,11 +1,10 @@
 /* Kitchen layers in one file, same order as in dashboard.php (tools/kitchen-bundle.py). Do not edit; edit the sources and rebuild. */
 /* == products-v1839.css == */
 /* v18.39 owner: "уберем Kõik" — three category tabs fill the row. */
-html body #productsPage#productsPage #pp137-category-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 /* == dough-embed-v1843.css == */
 /* Peetri Pizza v18.43 — Taigna tellimine inside the kitchen app (frame). */
 #pp1843-dough-page{padding:0}
-#pp1843-dough-frame{display:block;width:100%;min-height:520px;border:0;border-radius:22px;background:#f5f7f5;color-scheme:light}
+#pp1843-dough-frame{display:block;width:100%;min-height:520px;border:0;color-scheme:light}
 /* == boonused-v1843.css == */
 /* Peetri Pizza v18.43 — Boonused that work (scan → balance → add / use slices). The old QR card is hidden, not removed. */
 html body #pp1775-bonus-container>.ppmod{display:none!important}
@@ -23,7 +22,6 @@ html body #pp1775-bonus-container>.ppmod{display:none!important}
 #pp1843b-customer{border:2px solid #14683f;border-radius:20px;padding:16px;background:#fff}
 .pp1843b-head{display:flex;gap:16px;align-items:center}.pp1843b-head>div:first-child{flex:1}
 .pp1843b-name{display:block;font-size:22px}.pp1843b-head small{color:#4b5b52}
-.pp1843b-bal{text-align:right}.pp1843b-bal b{font-size:34px;line-height:1}.pp1843b-bal small{display:block;color:#14683f;font-weight:700}
 .pp1843b-x{width:44px;height:44px;border-radius:12px;border:1px solid #dbe6df;background:#f4f7f5;font-size:18px;cursor:pointer}
 .pp1843b-tabs{display:flex;gap:8px;margin:14px 0 6px}.pp1843b-tabs button{flex:1;min-height:46px;border-radius:12px;border:2px solid #dbe6df;background:#f4f7f5;font:inherit;font-weight:800;cursor:pointer}
 .pp1843b-tabs button.on{background:#13241b;border-color:#13241b;color:#fff}
@@ -36,60 +34,48 @@ html body #pp1775-bonus-container>.ppmod{display:none!important}
 .pp1843b-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px}
 .pp1843b-act>button:not(.pp1843b-go){width:48px;height:48px;border-radius:12px;border:2px solid #b9c9be;background:#fff;font-size:22px;font-weight:900;cursor:pointer}
 .pp1843b-go{min-height:52px;padding:0 22px;border-radius:14px;border:0;background:#14683f;color:#fff;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
-.pp1843b-go:disabled{background:#a9c2b3;cursor:default}.pp1843b-off{color:#9a5b00;font-weight:700}
-@media(max-width:600px){.pp1843b-head{flex-wrap:wrap}.pp1843b-bal{text-align:left}}
+.pp1843b-go:disabled{background:#a9c2b3;cursor:default}
+@media(max-width:600px){.pp1843b-head{flex-wrap:wrap}}
 .pp1843b [hidden]{display:none!important}
 /* == boonused-v18465.css == */
 /* Peetri Pizza 18.46.5 — Boonused page tidier, mostly for the phone. Layer over boonused-v1843.css (nothing removed). No animation. */
 #pp1775-bonus-page .pp1843b,#pp1775-bonus-page .pp1843b *{min-width:0;box-sizing:border-box}
-#pp1775-bonus-page .pp1843b{gap:10px;padding-bottom:120px;max-width:640px}
 /* status rows: quiet */
-#pp1775-bonus-page .pp1843b-bar{padding:10px 14px;border-radius:14px;flex-wrap:nowrap}
-#pp1775-bonus-page .pp1843b-bar strong{font-size:16px}
-#pp1775-bonus-page .pp1843b-bar small{font-size:13px}
+#pp1775-bonus-page .pp1843b-bar{flex-wrap:nowrap}
 #pp1775-bonus-page .pp1843b-bar>div{flex:1 1 auto}
 #pp1775-bonus-page #pp1843b-sw{flex:0 0 auto;min-width:88px;min-height:44px}
 #pp1775-bonus-page .pp1843b-bar:has(#pp1843b-login:not([hidden])){flex-wrap:wrap}
 /* scan block: two buttons in one row, then camera, then message, then manual code */
-#pp1775-bonus-page .pp1843b-scan{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:stretch}
-#pp1775-bonus-page .pp1843b-scan>button{min-height:58px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;padding:0 10px;white-space:nowrap}
+#pp1775-bonus-page .pp1843b-scan{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch}
+#pp1775-bonus-page .pp1843b-scan>button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;white-space:nowrap}
 #pp1775-bonus-page .pp1843b-scan>#pp18464-camwrap,#pp1775-bonus-page .pp1843b-scan>#pp1843b-msg,#pp1775-bonus-page .pp1843b-scan>#pp1843b-manual{grid-column:1/-1}
-#pp1775-bonus-page #pp18464-camwrap{order:1;position:relative;width:100%;aspect-ratio:1/1;max-height:62vh;border-radius:18px;overflow:hidden;background:#0e1a14}
+#pp1775-bonus-page #pp18464-camwrap{order:1;position:relative;width:100%;aspect-ratio:1/1;max-height:62vh;overflow:hidden;background:#0e1a14}
 #pp1775-bonus-page #pp1843b-video{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
 #pp1775-bonus-page .pp18464-aim{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none;
  background:linear-gradient(#fff,#fff) top left/34px 5px,linear-gradient(#fff,#fff) top left/5px 34px,linear-gradient(#fff,#fff) top right/34px 5px,linear-gradient(#fff,#fff) top right/5px 34px,
  linear-gradient(#fff,#fff) bottom left/34px 5px,linear-gradient(#fff,#fff) bottom left/5px 34px,linear-gradient(#fff,#fff) bottom right/34px 5px,linear-gradient(#fff,#fff) bottom right/5px 34px;background-repeat:no-repeat}
 #pp1775-bonus-page #pp1843b-msg{order:2;font-size:16px;line-height:1.35}
-#pp1775-bonus-page #pp1843b-manual{order:3;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#pp1775-bonus-page #pp1843b-manual{order:3;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 #pp1775-bonus-page #pp1843b-manual label{grid-column:1/-1;font-size:14px;font-weight:700;color:#4b5b52}
 #pp1775-bonus-page #pp1843b-manual input{min-width:0;width:100%;min-height:48px}
 #pp1775-bonus-page #pp1843b-manual button{min-height:48px}
 /* customer card */
-#pp1775-bonus-page #pp1843b-customer{position:relative;padding:16px;border-radius:20px}
-#pp1775-bonus-page .pp1843b-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;padding-right:52px}
+#pp1775-bonus-page #pp1843b-customer{position:relative;}
+#pp1775-bonus-page .pp1843b-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;}
 #pp1775-bonus-page .pp1843b-name{font-size:22px;line-height:1.15;overflow-wrap:anywhere}
 #pp1775-bonus-page .pp1843b-head small{font-size:13px}
-#pp1775-bonus-page .pp1843b-bal{text-align:right}
-#pp1775-bonus-page .pp1843b-bal b{font-size:40px}
-#pp1775-bonus-page .pp1843b-bal small{font-size:13px}
-#pp1775-bonus-page .pp1843b-x{position:absolute;top:12px;right:12px;width:44px;height:44px}
-#pp1775-bonus-page .pp18464-meter{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0 4px}
-#pp1775-bonus-page .pp18464-meter span{height:12px;border-radius:4px;background:#e3ebe6}
-#pp1775-bonus-page .pp18464-meter span.on{background:#14683f}
+#pp1775-bonus-page .pp1843b-x{position:absolute;}
 #pp1775-bonus-page .pp1843b-tabs{margin:12px 0 4px}
-#pp1775-bonus-page .pp1843b-tabs button{min-height:50px;font-size:16px}
-#pp1775-bonus-page .pp1843b-inv{padding:12px 14px}
 #pp1775-bonus-page .pp1843b-go{width:100%;min-height:56px;font-size:18px}
 @media(max-width:600px){
  #pp1775-bonus-page .pp1843b-head{grid-template-columns:1fr;align-items:start}
- #pp1775-bonus-page .pp1843b-bal{text-align:left}
- #pp1775-bonus-page .pp1843b-scan>button{font-size:16px}
+ 
 }
 #pp1775-bonus-page .pp1843b-tabs button{white-space:nowrap;padding:0 8px}
-#pp1775-bonus-page .pp1843b-inv>div{flex-wrap:nowrap;gap:10px;white-space:nowrap}
+#pp1775-bonus-page .pp1843b-inv>div{gap:10px;white-space:nowrap}
 #pp1775-bonus-page .pp1843b-inv>div em{flex:0 0 auto}
 #pp1775-bonus-page .pp1843b-head small:empty{display:none}
-@media(max-width:600px){#pp1775-bonus-page .pp1843b-tabs button{font-size:15px}#pp1775-bonus-page .pp1843b-inv>div{font-size:15px;gap:8px}}
+@media(max-width:600px){#pp1775-bonus-page .pp1843b-inv>div{font-size:15px;gap:8px}}
 #pp1775-bonus-page .pp1843b-inv>div{flex-wrap:wrap;row-gap:2px}
 #pp1775-bonus-page .pp1843b-inv>div>*{flex:0 0 auto}
 #pp1775-bonus-page .pp1843b-inv>div em{margin-left:auto}
@@ -97,7 +83,6 @@ html body #pp1775-bonus-container>.ppmod{display:none!important}
 #pp1775-bonus-page .pp1843b-head>div:first-child small{display:none}
 /* owner: «Вот этот поиск не надо» — manual code field hidden (not removed); a handheld scanner still works without it */
 #pp1775-bonus-page #pp1843b-manual{display:none!important}
-
 /* 18.52.1: camera help in several lines */
 #pp1775-bonus-page #pp1843b-msg{white-space:pre-line}
 /* == boonused-v1899.css == */
@@ -106,25 +91,19 @@ html body #pp1775-bonus-container>.ppmod{display:none!important}
 html body #pp1775-bonus-page .pp1843b .pp1843b-bar:nth-child(2){display:none!important}
 /* #4: name and balance big */
 html body #pp1775-bonus-page #pp1843b-customer .pp1843b-name{font-size:30px;line-height:1.1;font-weight:900;overflow-wrap:anywhere}
-html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 html body #pp1775-bonus-page #pp1843b-customer .pp1899b-num{white-space:nowrap;line-height:1}
-html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal b{font-size:52px;font-weight:900}
-html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal span{font-size:24px;font-weight:800;color:#4b5b52}
-html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal small{font-size:16px;margin-top:4px}
 html body #pp1775-bonus-page #pp1843b-customer .pp1899b-free{display:inline-block!important;margin-top:4px!important;padding:4px 10px;border-radius:10px;background:#14683f;color:#fff!important}
-html body #pp1775-bonus-page #pp1843b-customer .pp18464-meter{margin:12px 0 4px}
-html body #pp1775-bonus-page #pp1843b-customer .pp18464-meter span{height:22px}
 .pp1899b-off{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#f4f7f5;border:1px solid #dbe6df;color:#4b5b52;font-weight:700}
 /* #1: one big button; the second tap confirms (orange) */
-html body #pp1775-bonus-page .pp1843b-act .pp1843b-go{min-height:60px;font-size:20px;flex:1 1 260px}
+html body #pp1775-bonus-page .pp1843b-act .pp1843b-go{flex:1 1 260px}
 html body #pp1775-bonus-page .pp1843b-act .pp1843b-go.pp1899b-armed{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important}
 /* #3: with a customer open the scan buttons step back */
 html body #pp1775-bonus-page .pp1843b.pp1899b-has .pp1843b-scan>button{display:none!important}
 /* #6 */
 .pp1899b-today{margin:0;padding:10px 14px;border-radius:12px;background:#f4f7f5;border:1px solid #dbe6df;font-weight:800;color:#13241b;text-align:center}
-@media (max-width:600px){html body #pp1775-bonus-page #pp1843b-customer .pp1843b-name{font-size:24px}html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+@media (max-width:600px){html body #pp1775-bonus-page #pp1843b-customer .pp1843b-name{font-size:24px}
 html body #pp1775-bonus-page #pp1843b-customer .pp1899b-num{white-space:nowrap;line-height:1}
-html body #pp1775-bonus-page #pp1843b-customer .pp1843b-bal b{font-size:40px}}
+}
 /* == look-v1901.css == */
 /* Peetri Pizza v19.0.1 — owner 14.12: «где-то плашки вылезают с текстом».
  * 1) In two narrow columns (tablet upright, ~800 px) «Alusta valmistamist» was cut («usta valmistami»).
@@ -155,7 +134,7 @@ html body #settingsPage .pp1846-role-row{flex-wrap:wrap;gap:12px}
 html body #shift-setup .shift-check{display:none!important}
 
 /* 4. Süsteem: Toimingute kontroll (18.45) was hidden by an old 17.19 rule; "See seade" card */
-html body #settingsPage#settingsPage #pp1845-operations:not(.pp1721-off){display:grid!important}
+
 html body #settingsPage .pp1846-card{margin:18px 0;padding:16px;border:1px solid #d9e1db;border-radius:14px;background:#fff;display:grid;gap:4px}
 html body #settingsPage .pp1846-card h3{font-size:19px;margin:0 0 4px}
 html body #settingsPage .pp1846-card.pp1721-off{display:none!important}
@@ -181,7 +160,7 @@ html body #drawer #pp1846-place{flex:1;min-width:0;display:flex;flex-direction:c
 html body #drawer #pp1846-place small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b7c72}
 html body #drawer #pp1846-place strong{font-size:18px;font-weight:800;color:#14301f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #drawer .drawer-bottom{display:none!important}
-html body #drawer .logout-form{padding:0 20px 20px!important;margin-top:auto}
+html body #drawer .logout-form{padding:0 20px 20px!important;}
 html body #drawer .logout-form button.pp1846-logout{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%!important;min-height:52px!important;padding:0 16px!important;border:1.5px solid #e4b4ad!important;border-radius:14px!important;background:#fff5f3!important;color:#a5281b!important;font:inherit!important;font-size:16px!important;font-weight:800!important;text-decoration:none!important;cursor:pointer}
 html body #drawer .logout-form button.pp1846-logout .pp1846-ic{width:20px;height:20px}
 
@@ -217,13 +196,13 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ord
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .pp1728-due b{font-size:22px!important;line-height:1.1!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .pp1728-due i,
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .pp1728-due small{font-size:12px!important}
- html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .pp1835-addr{font-size:14px!important;line-height:1.3!important}
+ 
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot{gap:8px!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .pp1835-sum{flex:0 0 auto!important}
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .pp1835-sum .price{font-size:21px!important}
- html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1917-print{height:54px!important;width:54px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1917-print{height:54px!important;}
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-done,
- html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{height:54px!important;font-size:18px!important;padding:0 10px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{height:54px!important;}
 }
 /* name gets its own line, number + phone together under it (no lone phone icon) */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .pp1734-namerow>.pp92-customer{flex:1 1 100%!important}
@@ -233,11 +212,9 @@ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ord
  * Same font as the board, one title size, one green (the board's button green), 16 px cards, 12 px buttons and tabs. */
 html body{--pp-green:#18704a;--pp-green-ink:#14532f;--pp-soft:#f1f6f2;--pp-line:#dfe8e2;--pp-ink:#14281e;--pp-muted:#4f5f56;
  --pp-font:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;--pp-shadow:0 1px 3px rgba(20,40,30,.06)}
-
 /* page title: was Manrope (not installed on the tablet → a different font on every screen), 29–32 px */
 html body:not(.pp-orders-view) #pageTitle#pageTitle{font-family:var(--pp-font)!important;font-size:30px!important;font-weight:800!important;
  letter-spacing:-.02em!important;line-height:1.15!important;color:var(--pp-ink)!important}
-
 /* cards */
 html body #settingsPage#settingsPage #shift-setup,html body #settingsPage#settingsPage .pp1834-guide,html body #settingsPage#settingsPage .pp18470-help,
 html body #productsPage#productsPage .pp140-toolbar,html body #productsPage#productsPage #pp1913-allok,
@@ -248,7 +225,6 @@ html body #productsPage#productsPage .pp140-card{border-radius:12px!important}
 html body #statisticsPage#statisticsPage .panel{max-width:none!important}
 html body #statisticsPage#statisticsPage .sp-kpi:first-child,html body #statisticsPage#statisticsPage .sp-kpi:nth-child(2){border-top:1px solid var(--pp-line)!important}
 html body #statisticsPage#statisticsPage .sp-kpi::before,html body #statisticsPage#statisticsPage .sp-kpi::after{display:none!important}
-
 /* tabs: Seaded (Köök/Heli/Printer/Süsteem), Tooted (Pitsad/Lisandid/Joogid), Statistika (Täna/Eile/...) look the same */
 html body #settingsPage#settingsPage #pp1721-tabs,html body #productsPage#productsPage .pp140-toolbar{border-radius:16px!important;padding:8px!important;background:#fff!important}
 html body #settingsPage#settingsPage #pp1721-tabs button,html body #productsPage#productsPage #pp137-category-tabs button,
@@ -260,20 +236,16 @@ html body #settingsPage#settingsPage #pp1721-tabs button.on,html body #productsP
 html body #statisticsPage#statisticsPage .sp-periods button.active,html body #statisticsPage#statisticsPage .sp-periods button[aria-pressed="true"],
 html body #statisticsPage#statisticsPage .sp-periods button.on,html body #statisticsPage#statisticsPage .sp-periods button.is-active{background:var(--pp-green)!important;color:#fff!important}
 html body #statisticsPage#statisticsPage .sp-periods{gap:6px!important;background:#fff!important;border:1px solid var(--pp-line)!important;border-radius:16px!important;padding:6px!important}
-
 /* buttons inside the pages: 12 px corners, one green */
 html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a,html body #settingsPage#settingsPage .pp1763-seg button.on,
 html body #settingsPage#settingsPage .pp1763-seg button[aria-pressed="true"],html body #settingsPage#settingsPage #shift-done{border-radius:12px!important}
-html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a{background:var(--pp-green)!important;color:#fff!important;min-height:44px!important;
- display:inline-flex!important;align-items:center;padding:0 18px!important;font-weight:800!important;text-decoration:none!important}
-html body #settingsPage#settingsPage #shift-setup button,html body #settingsPage#settingsPage .stepper button,html body #settingsPage#settingsPage #pp1738 button{border-radius:12px!important}
+html body #settingsPage#settingsPage .pp1834-guide a,html body #settingsPage#settingsPage .pp18470-help a{background:var(--pp-green)!important;color:#fff!important;
+ display:inline-flex!important;text-decoration:none!important}html body #settingsPage#settingsPage #shift-setup button,html body #settingsPage#settingsPage .stepper button{border-radius:12px!important}
 html body #settingsPage#settingsPage .switch input:checked+span{background:var(--pp-green)!important}
-
 /* "Kui midagi ei tööta" row in Seaded (18.47), the same as the Köögi juhend row */
-#settingsPage .pp18470-help{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 10px 10px 15px;background:#fff;color:#173629}
-#settingsPage .pp18470-help strong{display:block;font-weight:750}
-#settingsPage .pp18470-help small{display:block;color:var(--pp-muted);font-size:14px}
-
+#settingsPage .pp18470-help{color:#173629}
+#settingsPage .pp18470-help strong{display:block;}
+#settingsPage .pp18470-help small{color:var(--pp-muted);font-size:14px}
 /* (2) grey bar: kitchen computer / printer does not answer. Calm, grey, no animation. Board only. */
 .pp18470-printer{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 12px 10px 16px;background:#eceeed;border:1px solid #d5dad7;border-radius:12px;color:#36423b;font-size:15px;line-height:1.35}
 .pp18470-printer[hidden],html body:not(.pp-orders-view) .pp18470-printer{display:none!important}
@@ -281,7 +253,6 @@ html body #settingsPage#settingsPage .switch input:checked+span{background:var(-
 .pp18470-printer .t{flex:1 1 auto;min-width:0}
 .pp18470-printer strong{font-weight:800;color:#26302a}
 .pp18470-printer a{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#fff;border:1px solid #d5dad7;color:#26302a;font-weight:800;font-size:14px;text-decoration:none}
-
 /* (1) Statistika: day summary line + print button */
 html body #statisticsPage#statisticsPage .panel #pp18470-day#pp18470-day{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 12px 12px 18px;background:#fff}
 #statisticsPage .pp18470-day .t{min-width:0}
@@ -311,7 +282,7 @@ html body #statisticsPage#statisticsPage .pp18470-day button:disabled{opacity:.6
 @media (max-width:600px){
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-start,
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-done,
- html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{white-space:normal!important;line-height:1.1!important;text-align:center!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
 }
 /* == look-v1849.css == */
 /* Peetri Pizza v18.48.1 — look check on phones (owner 06.12: «ровно, удобно, видно»).
@@ -320,15 +291,12 @@ html body #statisticsPage#statisticsPage .pp18470-day button:disabled{opacity:.6
  * Pure CSS, no animation. */
 @media (max-width:600px){
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>button.details{width:32px!important;min-width:32px!important;flex:0 0 32px!important;margin-right:0!important}
- html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1917-print{width:48px!important;min-width:48px!important}
+ html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1917-print{width:48px!important;}
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-start,
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>.pp1741-done,
  html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>[data-kitchen-action]{font-size:16px!important;padding:0 6px!important;gap:6px!important}
 }
 /* 360–389 px: the ▶ in front of «Alusta valmistamist» takes the last free room, so it goes; the green button stays. */
-@media (max-width:389px){
- html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard.ordercard.ordercard.ordercard .cardfoot>button.pp1741-start::before{display:none!important}
-}
 
 /* LIVE / OFFLINE pill on a phone: the status dot was glued to the word («◯LIVE»). */
 @media (max-width:600px){
@@ -337,8 +305,8 @@ html body #statisticsPage#statisticsPage .pp18470-day button:disabled{opacity:.6
 
 /* Boonused QR on a 360–375 px phone: «QR pildilt» stuck out of the card. Both buttons fit, text may wrap. */
 @media (max-width:420px){
- html body #pp1775-bonus-page .pp1843b-scan{gap:8px}
- html body #pp1775-bonus-page .pp1843b-scan>button{font-size:15px;padding:0 8px;gap:6px;white-space:normal;line-height:1.15;text-align:center}
+ 
+ html body #pp1775-bonus-page .pp1843b-scan>button{padding:0 8px;gap:6px;white-space:normal;line-height:1.15;text-align:center}
 }
 
 /* Tooted: four more tabs (Fit Lap, Pastad, Kastmed, Magus) → seven tabs in one row on tablet and computer; on a phone four per row,

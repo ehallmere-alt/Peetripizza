@@ -4,7 +4,7 @@
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:76px!important;min-width:76px!important;min-height:38px!important;padding:3px 4px!important;margin:0!important;border-radius:10px!important;line-height:1!important;background:#8a4b1c!important;color:#fff!important;border:0!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code b{font-size:19px!important;font-weight:950!important;letter-spacing:.02em!important;color:inherit!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code:is([data-food="TASKU"],[data-food="PASTA"]) b{font-size:16px!important}
-html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code small{display:block!important;margin-top:2px!important;font-size:10px!important;font-weight:850!important;letter-spacing:.06em!important;color:inherit!important;opacity:.9!important}
+html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .pp1876-code small{display:block!important;margin-top:2px!important;font-weight:850!important;letter-spacing:.06em!important;color:inherit!important;opacity:.9!important}
 /* active card: qty | chip | name on one row, like :has(.pp119-code) in card-v1870 */
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code){row-gap:4px!important}
 html body #ordersPage#ordersPage#ordersPage#ordersPage#ordersPage .ordercard .product-line:has(.pp1876-code) .product-qty{grid-column:1!important;grid-row:1!important;align-self:center!important}

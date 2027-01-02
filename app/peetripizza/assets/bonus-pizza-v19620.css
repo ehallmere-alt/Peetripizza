@@ -1,7 +1,4 @@
-/* Peetri Pizza 19.62 — Boonused like the customer's page on peetripizza.ee (owner «Бонусы сделай такие»):
-   the balance is a pizza of 10 slices (slices the customer has = pizza photo, missing = plain colour, dashed cuts),
-   «Kogutud boonuslõike ×N» in big, and the short rules. Peetri green, Pappa red. No animation. */
-html body #pp1775-bonus-page .pp18464-meter{display:none!important} /* old 10-box row, if an old script paints it */
+ /* old 10-box row, if an old script paints it */
 html body #pp1775-bonus-page #pp1843b-customer .pp1843b-head{align-items:center!important}
 html body #pp1775-bonus-page #pp1843b-customer .pp1843b-head small{font-size:15px!important;color:#4b5b52!important}
 html body #pp1775-bonus-page .pp19620-pie{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px 28px;align-items:center;margin:34px 0 6px;padding:18px 22px;border-radius:18px;background:#f2f4f7}
