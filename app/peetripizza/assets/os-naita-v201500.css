@@ -89,8 +89,8 @@ html.on-sl15{overflow:hidden}
  .os93 .es480-offer,.os93 .es480-steps{gap:0;overflow:hidden;border:1px solid #ece6d8;border-radius:16px;background:#fff}
  .os93 .es480-offer li,.os93 .es480-steps li{padding:10px 14px;border:0;border-top:1px solid #f0ebdf;border-radius:0}
  .os93 .es480-offer li:first-child,.os93 .es480-steps li:first-child{border-top:0}
- .os93 .es480-offer i{flex-basis:22px;height:22px;font-size:12px}
- .os93 .es480-steps i{flex-basis:26px;height:26px;font-size:14px}
+ .os93 .es480-offer i{font-size:12px}
+ .os93 .es480-steps i{font-size:14px}
  .os93 .es480-offer b,.os93 .es480-steps b{font-size:15.5px}
  .os93 .es480-offer small,.os93 .es480-steps small{font-size:13.5px}
  .os93 .sl15 .bar15{justify-content:flex-start;left:16px}

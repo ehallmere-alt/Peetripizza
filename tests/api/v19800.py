@@ -48,7 +48,7 @@ def panel(q):
     i=h.find('id="graafik"');j=h.find('</section>',i)
     return c,h,h[i:j]
 c,h,p=panel('')
-check('page opens, chart panel with its own CSS layer',c==200 and not bad(h) and p!='' and 'os-chart-v19800.css?v=19.80.0' in h,c)
+check('page opens, chart panel with its own CSS layer',c==200 and not bad(h) and p!='' and 'os-chart-v19800.css?v=' in h,c)
 check('(4 switches) Päev · Vaade · Ühik · Võrdle',all('aria-label="%s"'%k in p for k in ['Päev','Vaade','Ühik','Võrdle']),p[:800])
 check('defaults lit: Täna, Kokku, Tellimused, Eelmine <weekday>',re.search(r'kd=t[^"]*#graafik" aria-current="true">Täna<',p) and re.search(r'aria-current="true">Kokku<',p) and re.search(r'aria-current="true">Tellimused<',p) and re.search(r'aria-current="true">Eelmine [EKTNRLP]<',p),p[:1200])
 check('links keep the pizzeria and the other switches','href="?v=koht&amp;id=47&amp;kv=t&amp;ku=n&amp;kd=t&amp;kc=n#graafik"' in p)

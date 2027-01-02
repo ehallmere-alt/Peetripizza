@@ -24,7 +24,7 @@ $site=pp1890_pappa()?'pappapizza.ee':'peetripizza.ee';$panel=pp1890_pappa()?'ame
 <script src="assets/fetch-limit-v213800.js?v=21.0.63" data-loc="<?= (int)($_SESSION['pp_pizzeria']['id']??0) ?>"></script><script src="assets/teade-v214000.js?v=21.0.40" defer></script><script src="assets/site-sync-v1833.js?v=21.0.61" data-panel="<?= $panel ?>" defer></script>
 <link rel="stylesheet" href="assets/admin-v18470.css?v=18.47.0">
 <link rel="stylesheet" href="assets/admin-v1890.css?v=21.0.41">
-<link rel="stylesheet" href="assets/logo-v19480.css?v=19.48.0">
+<link rel="stylesheet" href="assets/logo-v19480.css?v=21.1.7">
 <link rel="stylesheet" href="assets/back-v19990.css?v=19.99.0">
 <link rel="stylesheet" href="assets/korvallehed-v215000.css?v=21.0.50">
 </head>

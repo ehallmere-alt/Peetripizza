@@ -30,12 +30,12 @@ html body.os93 main form.auto580 button{min-height:44px!important;padding:0 18px
 
 html body.os93 main nav.tabs580{display:flex;gap:6px;margin:0 0 12px;padding:4px;background:#f1f4f2;border-radius:12px}
 html body.os93 main nav.tabs580 a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;font-size:14.5px;font-weight:600;color:#3d4a42;text-decoration:none}
-html body.os93 main nav.tabs580 a small{font-size:12.5px;color:#7a877f;font-weight:600}
+html body.os93 main nav.tabs580 a small{font-size:12.5px;font-weight:600}
 html body.os93 main nav.tabs580 a[aria-current]{background:#fff;color:#13241b;box-shadow:0 1px 3px rgba(19,36,27,.12)}
 /* one even column (it read in a zigzag on the tablet) */
 html body.os93 main .sold580 ol.one580{columns:auto!important;column-count:1!important;display:block!important;grid-template-columns:none!important}
 html body.os93 main .sold580 ol.one580>li{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(60px,32%) 44px!important;align-items:center;gap:12px;width:auto!important;min-height:40px;break-inside:avoid}
-html body.os93 main .sold580 ol.one580>li .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.os93 main .sold580 ol.one580>li .nm{text-overflow:ellipsis}
 html body.os93 main .sold580 ol.one580>li b{text-align:right}
 
 /* Pitseeriad → pizzeria → Seaded: «Mida müüb» */

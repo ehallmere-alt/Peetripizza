@@ -5,21 +5,10 @@
  * (3) Aruanne: «Veel aruandeid» fold, colour legend, empty reports hidden inside the fold
  * (4) Pitseeriad on the phone: «Lülitid kõrvuti» as one card per pizzeria, Tervis as a button
  * (5) calm: no slide-in of the page and no drawing of the charts
- */
-
-/* ---------- (5) calm ---------- */
-html body.os93 main.in,
-html body.os93.slide99 main.in,
-html body.os93.intro99 svg *,
-html body.os93.intro99 .kpis92>.kpi{animation:none!important;transition-property:background-color,border-color,color,box-shadow!important}
-
+ *//* ---------- (5) calm ---------- */html body.os93 main.in,html body.os93.slide99 main.in,html body.os93.intro99 svg *{animation:none!important;transition-property:background-color,border-color,color,box-shadow!important}
 /* ---------- (1) taps 44 px ---------- */
 html body.os93 main.in details>summary{min-height:44px;box-sizing:border-box}
-html body.os93 main.in details>summary:not([class*="h"]){align-items:center}
-html body.os93 nav.seg90 a,
-html body.os93 nav.seg69 a,
-html body.os93 nav.pmini60 a,
-html body.os93 .pbar69 nav.periods a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+html body.os93 main.in details>summary:not([class*="h"]){align-items:center}html body.os93 nav.seg90 a,html body.os93 nav.pmini60 a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 html body.os93 .k93 form.seg70 button,
 html body.os93 .k93 form.seg button,
 html body.os93 .sched98f select,
@@ -58,7 +47,6 @@ html body.os93 main.in table.a4t td,
 html body.os93 article.a4 .a4kpis span,
 html body.os93 article.a4 .a4note,
 html body.os93 article.a4 .a4when{font-size:12.5px!important}
-
 /* ---------- (2) Täna ---------- */
 @media (min-width:761px){
   /* bars stand next to the money, the name takes the free room: no hole in the middle */
@@ -70,7 +58,6 @@ html body.os93 #meelespea input:not([type=hidden]):not([type=checkbox]){
 html body.os93 #meelespea input:not([type=hidden]):focus{border-color:#1f7a4f;box-shadow:0 0 0 3px rgba(31,122,79,.18)}
 html body.os93 #meelespea button{min-height:48px}
 html body.os93 .chart90 figcaption>span:first-child{font-size:13px;font-weight:600;color:rgba(255,255,255,.72)}
-
 /* ---------- (3) Aruanne ---------- */
 html body.os93 details.more570{padding:0;overflow:hidden}
 html body.os93 details.more570>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 22px;cursor:pointer;list-style:none}
@@ -83,14 +70,6 @@ html body.os93 details.more570>.more570b>.panel,
 html body.os93 details.more570>.more570b>section{margin:0!important;box-shadow:none!important;border:1px solid #e3e9e5}
 /* a report with only «nothing here» inside is not shown */
 html body.os93 details.more570 section.panel:has(>p.empty:only-of-type){display:none!important}
-/* legend under «Käive päevade kaupa»: the same colours as the bars on a white card */
-html body.os93 .pz92 ul.leg570{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:#3d4d44}
-html body.os93 .pz92 ul.leg570 li{display:inline-flex;align-items:center;gap:7px}
-html body.os93 .pz92 ul.leg570 li i{width:12px;height:12px;border-radius:4px;flex:none}
-html body.os93 .pz92 ul.leg570 li b{color:#13241b}
-
-/* ---------- (4) Pitseeriad ---------- */
-html body.os93 .k93sum a.tv44{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #c8d3cb;border-radius:12px;background:#fff;color:#13241b;font-weight:600;text-decoration:none;box-sizing:border-box}
 @media (max-width:760px){
   html body.os93 .sc19100{overflow:visible!important}
   html body.os93 .sc19100 table,
@@ -110,7 +89,6 @@ html body.os93 .k93sum a.tv44{display:inline-flex;align-items:center;gap:6px;min
   html body.os93 .sc19100 td.y19100 .sr{background:#e3f4ea;color:#17603d}
   html body.os93 .sc19100 td.n19100 .sr{background:#f0f2f1;color:#5b6a61}
 }
-
 /* ---------- 19.57.1 owner 19.12 «Seaded практически не видно» ---------- */
 /* Pitseeriad → a pizzeria → «Seaded»: a real row you can see is a button: dark title, count chip, chevron */
 html body.os93 .k93 details.set70>summary{position:relative;align-items:center!important;gap:10px;min-height:52px;padding:4px 40px 4px 0;box-sizing:border-box}

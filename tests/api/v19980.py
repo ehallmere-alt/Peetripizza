@@ -40,7 +40,7 @@ o={};c,h,_=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','pass
 def page(q):
     c,h,_=req(o,'os/'+q);return c,h
 c,h=page('?v=koht&id=47')
-check('pizzeria page opens with the new layer last',c==200 and not bad(h) and 'os-koht-v19980.css?v=19.98.0' in h,c)
+check('pizzeria page opens with the new layer last',c==200 and not bad(h) and 'os-koht-v19980.css?v=' in h,c)
 tile=h[h.find('<section class="kh22'):];tile=tile[:tile.find('</section>')]
 bars=re.findall(r'<b>([^<]*)</b><svg width="100%" height="(\d+)"',tile)
 check('tile: 7 columns, today last, an empty day is a dash',[b[0] for b in bars]==['700','600','500','–','300','200','100'] and '<li class="now98"><b>100</b>' in tile,bars)

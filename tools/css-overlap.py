@@ -6,8 +6,10 @@ A declaration is removed only when this is PROVEN from the text of the styles, n
  * and it always wins: !important, then specificity, then order.
 The winner must be a rule and a value every old tablet browser understands (Safari 13), otherwise it does not count.
 Files that other pages load too, Pappa-only styles and print rules are only read, never changed.
-usage: css-overlap.py APP_DIR            count
-       css-overlap.py APP_DIR --write    remove (then run kitchen-bundle.py and raise ?v= of the changed files)"""
+--os looks at Robinsoni OS (omanik.php) instead: a file loaded only on some pages can win only over a file with the very same
+condition, a file for everybody logged in only over files for the logged in.
+usage: css-overlap.py APP_DIR [--os]     count
+       css-overlap.py APP_DIR [--os] --write    remove (then run kitchen-bundle.py and raise ?v= of the changed files)"""
 import os,re,sys,glob,collections
 def mask(s):
     """Same length: comments and strings become blanks, so braces and ; inside them do not count."""
@@ -33,6 +35,21 @@ def top_split(s,ch):
         elif c==ch and d==0:out.append((a,i));a=i+1
     out.append((a,len(s)));return out
 class Rule:pass
+OWNER=('$owner','$org67','$owner&&$org67','$hd59')  # all three are set for everybody who is logged in (omanik.php)
+def os_files(app):
+    """[(file, condition)] of the <head> of omanik.php, in order; '' = also on the login page, 'owner' = everybody logged in"""
+    s=open(app+'/omanik.php',encoding='utf-8').read();i=s.index('os-base-a-v19650.css');s=s[s.rindex('ob_start',0,i):s.index('</head>',i)]
+    out=[];cur=[]
+    for m in re.finditer(r'<\?php(.*?)\?>|<link rel="stylesheet" href="\.\./assets/([^"?]+)',s,re.S):
+        if m[2]:
+            c=[x for x in cur if x not in OWNER];out.append((m[2],'owner' if cur and not c else ' & '.join(c)));continue
+        for k in re.findall(r'\b(endif|else)\b\s*[;:]|\bif\s*\((.*)\):',re.sub(r'//[^\n]*','',re.sub(r'/\*.*?\*/','',m[1],flags=re.S))):
+            if k[0]=='endif':cur.pop()
+            elif k[0]=='else':cur[-1]='not '+cur[-1]
+            else:cur.append(k[1])
+    if cur:sys.exit('FAIL: the <head> of omanik.php is not understood')
+    n=collections.Counter(f for f,_ in out)
+    return [x for x in out if n[x[0]]==1 and x[0].endswith('.css')]  # loaded in two places or under a name made while running: not judged
 def rules(src,name,start=0):
     m=mask(src);out=[]
     def walk(i,end,cond):
@@ -143,12 +160,13 @@ def old_value(prop,v):
     if re.search(r'[^\w\s,()+*./-]',t):return False
     return all(w.lower() in OKWORD for w in re.findall(r'[a-zA-Z][\w-]*',t))
 def main():
-    app=sys.argv[1];write='--write' in sys.argv
-    page=re.sub(r'<!--.*?-->','',open(app+'/dashboard.php',encoding='utf-8').read(),flags=re.S)
-    files=[os.path.basename(x) for x in re.findall(r'<link rel="stylesheet" href="(assets/[^"?]+\.css)',page)]
+    app=sys.argv[1];write='--write' in sys.argv;osm='--os' in sys.argv;me='omanik.php' if osm else 'dashboard.php'
+    page=re.sub(r'<!--.*?-->','',open(app+'/'+me,encoding='utf-8').read(),flags=re.S)
+    lvl=dict(os_files(app)) if osm else {}
+    files=list(lvl) if osm else [os.path.basename(x) for x in re.findall(r'<link rel="stylesheet" href="(assets/[^"?]+\.css)',page)]
     others=''
     for f in glob.glob(app+'/*.php')+glob.glob(app+'/auth/*.php')+glob.glob(app+'/assets/*.js'):
-        if not f.endswith(('dashboard.php','kitchen-bundle-andmed-v20350.php')):others+=open(f,encoding='utf-8',errors='ignore').read()
+        if not f.endswith(('/'+me,'kitchen-bundle-andmed-v20350.php')):others+=open(f,encoding='utf-8',errors='ignore').read()
     src={};R=[]
     for f in files:
         src[f]=open(app+'/assets/'+f,encoding='utf-8').read();R+=rules(src[f],f)
@@ -156,6 +174,13 @@ def main():
     for r in R:
         for c in re.findall(r'(?:^|[\s,>])(?:html|body)((?:[.#\[:][\w="\'()-]+\]?)+)',r.sel):rootcls|=set(re.findall(r'[.#][\w-]+',c))
     rootcls|={'.'+x for m in re.findall(r'<(?:html|body)[^>]*class="([^"]*)"',page) for x in re.findall(r'[\w-]+',m)}
+    # classes <body> always has, so a rule that asks for them asks for nothing
+    ALWAYS={'.pp1861-owner','.os93'} if osm else set();LOGGED=ALWAYS|{'.hd59','.org67'} if osm else set()
+    def bare(parts,always):return [(c,t,frozenset(x for x in si if x not in always) if t=='body' else si,pe) for c,t,si,pe in parts]
+    def may(win,lose):
+        if not osm:return True
+        a,b=lvl[win.file],lvl[lose.file]
+        return a=='' or a==b or a=='owner' and b!='' and not b.startswith('not ')
     def rooty(c):return c[1] in('html','body') or any(x in rootcls or x.startswith((':root','[')) for x in c[2]) or not(c[1] or c[2])
     W=collections.defaultdict(list)  # property -> possible winners
     for o,r in enumerate(R):
@@ -187,7 +212,7 @@ def main():
                         for w in IX.get(p,{}).get(k,()):
                             if w[2]==r.o:
                                 continue
-                            if (w[0],w[1],w[2])>(d[2],s[1],r.o) and w[4]<=frozenset(r.cond) and covers(w[3],s[0],rooty):hit=w;break
+                            if (w[0],w[1],w[2])>(d[2],s[1],r.o) and w[4]<=frozenset(r.cond) and may(w[5],r) and covers(bare(w[3],ALWAYS if osm and (lvl[r.file]=='' or lvl[r.file].startswith('not ')) else LOGGED),s[0],rooty):hit=w;break
                         if hit:break
                     if hit:break
                 if not hit:allok=False;break

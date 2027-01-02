@@ -65,7 +65,7 @@ body.locked .band .title{padding-bottom:26px}
 .pp1861-owner .hero .vs{display:block;color:#cfe5d7;font-size:15px;max-width:34ch}
 .pp1861-owner .hero .vs b.up{color:var(--mint)}
 .pp1861-owner .hero .vs b.down{color:#ffb4a8}
-.pp1861-owner .hero .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #2a5c45}
+.pp1861-owner .hero .facts{display:grid;gap:12px 18px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #2a5c45}
 .pp1861-owner .hero .facts dt{font-size:13px;color:#a9c9b6}
 .pp1861-owner .hero .facts dd{margin:2px 0 0;font-size:22px;font-weight:750;color:#fff}
 .pp1861-owner .brandsplit{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -94,8 +94,8 @@ svg .hit:hover{fill:rgba(255,255,255,.06)}
 .pp1861-owner .alert p{margin:2px 0}
 .pp1861-owner .sect{font-size:20px;margin:6px 2px 12px;display:flex;align-items:center;gap:10px}
 .pp1861-owner .sect span{font-size:13px;background:#dfe8e1;color:#3b5246;border-radius:999px;padding:2px 9px}
-.pp1861-owner .points{display:grid;gap:12px}
-.pp1861-owner .point{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px 22px;position:relative;overflow:hidden}
+.pp1861-owner .points{display:grid;}
+.pp1861-owner .point{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
 .pp1861-owner .point::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ok)}
 .pp1861-owner .point.warn::before{background:var(--warn)}
 .pp1861-owner .point.bad::before{background:var(--bad)}
@@ -107,8 +107,8 @@ svg .hit:hover{fill:rgba(255,255,255,.06)}
 .pp1861-owner .warn .state{color:var(--warn)}
 .pp1861-owner .bad .state{color:var(--bad)}
 .pp1861-owner .point .today{text-align:right}
-.pp1861-owner .point .today b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.pp1861-owner .point .today span{color:var(--mut);font-size:14px}
+.pp1861-owner .point .today b{display:block;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pp1861-owner .point .today span{color:var(--mut);}
 .pp1861-owner .point dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid #edf1ee}
 .pp1861-owner .point dt{font-size:13px;color:var(--mut)}
 .pp1861-owner .point dd{margin:2px 0 0;font-weight:650}
@@ -128,7 +128,6 @@ svg .hit:hover{fill:rgba(255,255,255,.06)}
 .pp1861-owner .periods{display:inline-flex;background:#dfe8e1;border-radius:14px;padding:4px;gap:2px;margin:0 0 16px;flex-wrap:wrap}
 .pp1861-owner .periods a{text-decoration:none;color:#2c4337;font-weight:650;padding:9px 16px;border-radius:11px;min-height:42px;display:inline-flex;align-items:center}
 .pp1861-owner .periods a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 0 #c9d5cc}
-.pp1861-owner .kpis{display:grid;grid-template-columns:1.5fr repeat(6,minmax(0,1fr));gap:10px}
 .pp1861-owner .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .pp1861-owner .kpi .k{font-size:13px;color:var(--mut);font-weight:600}
 .pp1861-owner .kpi b{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -270,10 +269,9 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner .reviews small{color:var(--mut);font-size:13px}
 @media (max-width:900px){.pp1861-owner .reviews{grid-template-columns:1fr}}
 /* tooltip */
-#pp1861-tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:9px;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#pp1861-tip{position:fixed;z-index:20;pointer-events:none;font-weight:600;max-width:280px;}
 /* ---------- tablet / phone ---------- */
 @media (max-width:1100px){
- .pp1861-owner .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
  .pp1861-owner .kpi.main{grid-column:span 2}
 }
 @media (max-width:900px){
@@ -291,10 +289,9 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
  .pp1861-owner .hero .facts dd{font-size:19px}
  svg.race .tick{font-size:19px}
  svg.race .lbl{font-size:20px}
- .pp1861-owner .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pp1861-owner .kpi b{font-size:19px}
  .pp1861-owner .kpi.main b{font-size:26px}
- .pp1861-owner .point{padding:14px 14px 12px 18px}
+ 
  .pp1861-owner .point .today{text-align:left}
  .pp1861-owner .panel{padding:16px 14px}
  .pp1861-owner .set{padding:16px 14px}
@@ -334,17 +331,9 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .pp1861-owner .h69.bad{color:var(--bad);font-weight:700}
 /* ---------- side by side (1) ---------- */
 .pp1861-owner .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pp1861-owner .seg69{display:inline-flex;background:#dfe8e1;border-radius:12px;padding:3px;gap:2px}
-.pp1861-owner .seg69 a{text-decoration:none;color:#2c4337;font-weight:650;font-size:14px;padding:7px 14px;border-radius:9px;min-height:38px;display:inline-flex;align-items:center}
-.pp1861-owner .seg69 a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 0 #c9d5cc}
 .pp1861-owner .cmp69 td.w69{background:#fdecea;color:#9f2a1e;font-weight:700}
-.pp1861-owner .cmp69 tr.weak69 th{color:#9f2a1e}
 .pp1861-owner .tag69{display:inline-flex;font-size:12px;font-weight:750;padding:2px 8px;border-radius:999px;background:#fdecea;color:#9f2a1e;border:1px solid #f2c0bc;margin-left:8px;vertical-align:middle}
 .pp1861-owner .cmp69 td .d69{margin-left:6px}
-.pp1861-owner .low69 .rh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-.pp1861-owner .low69 .who .brand{margin-left:6px}
-/* ---------- Aruanne bar + A4 button (6) ---------- */
-.pp1861-owner .pbar69{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;justify-content:space-between}
 .pp1861-owner .a4btn69{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
 .pp1861-owner .a4btn69 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* ---------- month report (6) ---------- */
@@ -447,15 +436,11 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 .sms75 .sms75j li.r-sent b{color:#17803d}
 .sms75 .sms75j li.r-fail b{color:#b42318}
 .sms75 .sms75j li.r-skip b{color:#7a6a00;font-weight:600}
-@media (max-width:640px){.sms75 .sms75j li{grid-template-columns:70px 1fr}.sms75 .sms75j li b{grid-column:1/-1}}
-/* == owner-v1881.css == */
-/* Peetri Pizza v18.81 — Robinsoni OS: «Tühistatud tellimused», «Kodulehel kinni või otsas», «Excel raamatupidajale».
-   Same quiet panels as v18.61/18.69. No blinking, no animation. */
-.pbtn81{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:640px){.sms75 .sms75j li{grid-template-columns:70px 1fr}.sms75 .sms75j li b{grid-column:1/-1}}/* == owner-v1881.css == */
 .xlbtn81{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px}
 .off81i{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
 .off81i small{color:var(--mut)}
-@media print{.xl81,.xlbtn81{display:none}}
+@media print{.xlbtn81{display:none}}
 /* ---------- v18.81 design (owner «Го все») ---------- */
 /* tabs: icon + word; on a phone they sit at the bottom under the thumb */
 .pp1861-owner .tabs a{gap:8px}
@@ -469,12 +454,9 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
  .pp1861-owner .band .title{padding-bottom:14px}
 }
 @media print{.pp1861-owner .band .tabs{display:none}}
-/* Täna: folded parts under «Veel» */
-.pp1861-owner .sect.more81{margin-top:26px}
 .pp1861-owner details.fold81>summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
 .pp1861-owner details.fold81>summary h2{margin:0}
 .pp1861-owner details.fold81>summary span{color:var(--mut);font-size:14px}
-.pp1861-owner details.fold81 .seg69{margin:0 0 12px}
 .set.s81{padding:0;border-top-width:0;border-left:6px solid var(--g1)}
 .set.s81.b-pappa{border-left-color:var(--pappa)}
 .set.s81>details[open]>summary .chev81{transform:rotate(-135deg);margin-bottom:-4px}
@@ -486,14 +468,6 @@ svg.cols .hit:hover{fill:rgba(19,36,27,.05)}
 @media (max-width:560px){.set.s81>details>*:not(summary){margin-left:12px;margin-right:12px}}
 .pp1861-owner .hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pp1861-owner .hero .facts dd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-@media (max-width:560px){
- .pp1861-owner .pbar69 .periods{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
- .pp1861-owner .pbar69 .periods a{padding:8px 2px;font-size:13.5px;text-align:center;justify-content:center;min-height:44px}
- .pbtn81{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px;margin-bottom:14px}
- .pp1861-owner .pbar69 .periods{margin-bottom:10px}
- .pbtn81 a{font-size:13.5px;padding:8px 10px;justify-content:center;text-align:center}
- .pbtn81 a svg{display:none}
-}
 /* ---------- v18.81 functions (owner «Можно все») ---------- */
 .k81 .grid81{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .k81 .h3{margin:0 0 8px;font-size:17px}
@@ -554,10 +528,8 @@ svg.cols .note81{fill:#c08a2e}
 .pp1861-owner .hero svg.cols .bar.p2,.pp1861-owner .leg90 .p2 i{fill:#7cc4f2;background:#7cc4f2}
 .pp1861-owner .hero svg.cols .bar.p3,.pp1861-owner .leg90 .p3 i{fill:#f28b82;background:#f28b82}
 .pp1861-owner .hero svg.cols .bar.p4,.pp1861-owner .leg90 .p4 i{fill:#c9a7f2;background:#c9a7f2}
-.pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#e6d3a8;background:#e6d3a8}
-.pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#b9c6be;background:#b9c6be}
-.pp1861-owner .sum90{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:13px;color:#a9c9b6}
-.pp1861-owner .sum90 b{color:#fff}
+.pp1861-owner .hero svg.cols .bar.p5,.pp1861-owner .leg90 .p5 i{fill:#e6d3a8;}
+.pp1861-owner .hero svg.cols .bar.p6,.pp1861-owner .leg90 .p6 i{fill:#b9c6be;}
 .pp1861-owner .leg90{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;padding:0;font-size:13px;color:#cfe5d7}
 .pp1861-owner .leg90 li{display:inline-flex;align-items:center;gap:6px}
 .pp1861-owner .leg90 i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -574,10 +546,7 @@ svg.cols .note81{fill:#c08a2e}
 .pp1861-owner .f90l li.warn{background:#fbf1dc}.pp1861-owner .f90l li.warn b{color:#8a5a00}
 .pp1861-owner .f90l li.bad{background:#fbe3e4}.pp1861-owner .f90l li.bad b{color:#a4262c}
 @media(max-width:640px){
- .pp1861-owner .chartwrap90{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
- .pp1861-owner .hero svg.cols{min-width:620px}
- .pp1861-owner .hero svg.cols .tick{font-size:17px}
- .pp1861-owner .hero svg.cols .lbl{font-size:18px}
+ .pp1861-owner .chartwrap90{-webkit-overflow-scrolling:touch;}
  .pp1861-owner .f90l li{font-size:12px}
 }
 /* v18.90 owner 14.12 «слишком много текста»: explanations hidden (data, buttons and forms stay) */
@@ -606,41 +575,10 @@ svg.cols .note81{fill:#c08a2e}
 .pp1861-owner .hero .money .seg90{display:flex;width:max-content;max-width:100%;margin:0 0 12px}
 .pp1861-owner .hero .money .seg90+.k{display:block}
 @media (max-width:640px){.pp1861-owner .seg90 a{padding:6px 10px}}
-/* v18.92 Aruanne (owner 14.12 «логичнее, не понятно что где»): one order — numbers, chart, pizzerias, losses, downloads */
-.pp1861-owner .kpis92{grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}
-.pp1861-owner .kpis92.t-kliendid,.pp1861-owner .kpis92.t-kook{grid-template-columns:1.4fr repeat(2,minmax(0,1fr))}
-.pp1861-owner .pz92 svg.cols .bar.p0,.pp1861-owner .rank92 rect.p0{fill:#3fae6f;background:#3fae6f}
-.pp1861-owner .pz92 svg.cols .bar.p1,.pp1861-owner .rank92 rect.p1{fill:#e0a92a;background:#e0a92a}
-.pp1861-owner .pz92 svg.cols .bar.p2,.pp1861-owner .rank92 rect.p2{fill:#4aa3df;background:#4aa3df}
-.pp1861-owner .pz92 svg.cols .bar.p3,.pp1861-owner .rank92 rect.p3{fill:#e26b60;background:#e26b60}
-.pp1861-owner .pz92 svg.cols .bar.p4,.pp1861-owner .rank92 rect.p4{fill:#9b7ad8;background:#9b7ad8}
-.pp1861-owner .pz92 svg.cols .bar.p5,.pp1861-owner .rank92 rect.p5{fill:#e27fb5;background:#e27fb5}
-.pp1861-owner .pz92 svg.cols .bar.p6,.pp1861-owner .rank92 rect.p6{fill:#c4a774;background:#c4a774}
-.pp1861-owner .pz92 svg.cols .bar.p7,.pp1861-owner .rank92 rect.p7{fill:#4cbcbc;background:#4cbcbc}
-.pp1861-owner .pz92 svg.cols .bar.p8,.pp1861-owner .rank92 rect.p8{fill:#a6b94a;background:#a6b94a}
-.pp1861-owner .pz92 svg.cols .bar.p9,.pp1861-owner .rank92 rect.p9{fill:#93a39a;background:#93a39a}
-.pp1861-owner .pz92 .sum90{color:var(--mut)}.pp1861-owner .pz92 .sum90 b{color:var(--ink)}
-.pp1861-owner .rank92{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.pp1861-owner .rank92 li{display:flex;gap:10px;align-items:flex-start}
-.pp1861-owner .rank92 .n92{flex:0 0 24px;height:24px;border-radius:50%;background:#eef3ef;color:var(--mut);font-size:12px;font-weight:700;display:grid;place-items:center}
-.pp1861-owner .rank92 .b92{flex:1;min-width:0}
-.pp1861-owner .rank92 .t92{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pp1861-owner .rank92 .nm{font-weight:700}
-.pp1861-owner .rank92 .m92{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
-.pp1861-owner .rank92 .bar92{display:block;width:100%;height:6px;background:#eef3ef;border-radius:3px;margin:5px 0 4px;overflow:hidden}
-.pp1861-owner .bar92 rect{fill:var(--forest)}
-.pp1861-owner .rank92 small{font-size:12.5px;color:var(--mut)}
+.pp1861-owner .pz92 svg.cols .bar.p0{fill:#3fae6f;background:#3fae6f}.pp1861-owner .pz92 svg.cols .bar.p1{fill:#e0a92a;background:#e0a92a}.pp1861-owner .pz92 svg.cols .bar.p2{fill:#4aa3df;background:#4aa3df}.pp1861-owner .pz92 svg.cols .bar.p3{fill:#e26b60;background:#e26b60}.pp1861-owner .pz92 svg.cols .bar.p4{fill:#9b7ad8;background:#9b7ad8}.pp1861-owner .pz92 svg.cols .bar.p5{fill:#e27fb5;background:#e27fb5}.pp1861-owner .pz92 svg.cols .bar.p6{fill:#c4a774;background:#c4a774}.pp1861-owner .pz92 svg.cols .bar.p7{fill:#4cbcbc;background:#4cbcbc}.pp1861-owner .pz92 svg.cols .bar.p8{fill:#a6b94a;background:#a6b94a}.pp1861-owner .pz92 svg.cols .bar.p9{fill:#93a39a;background:#93a39a}
 .pp1861-owner .ok92{margin:4px 2px 16px;font-size:14px;color:#2f7a4b;font-weight:600}
-.pp1861-owner .dl92{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 8px}
-.pp1861-owner .dl92>span:first-child{font-size:13px;font-weight:700;color:var(--mut)}
-.pp1861-owner .dl92 .pbtn81{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){
- .pp1861-owner .kpis92{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .pp1861-owner .kpis92.t-kliendid,.pp1861-owner .kpis92.t-kook{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pp1861-owner .kpis92 .kpi{padding:10px 10px 9px}
- .pp1861-owner .kpis92 .kpi:not(.main) b{font-size:17px}
  .pp1861-owner .pz92 svg.cols{min-width:0!important;width:100%}
- .pp1861-owner .kpis92 .kpi.main{grid-column:1/-1}
  .pp1861-owner .pz92 svg.cols .tick[text-anchor="end"]{display:none}
  .pp1861-owner .pz92 svg.cols .tick{font-size:26px!important}
  .pp1861-owner .pz92 svg.cols .lbl{font-size:32px}
@@ -653,8 +591,3 @@ svg.cols .note81{fill:#c08a2e}
 }
 .pp1861-owner main .panel:has(>p.empty):not(:has(>:not(header):not(p.empty))){display:none}
 .pp1861-owner main .grid2:not(:has(>.panel:not(:has(>p.empty)))){display:none}
-/* v18.93 Aruanne on one page (owner 14.12 «все в ряд, не по разным окнам») */
-.pp1861-owner .kpis92.t-all{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.pp1861-owner .kpis92.t-all .kpi.main{grid-column:span 2}
-@media(max-width:640px){.pp1861-owner .kpis92.t-all{grid-template-columns:repeat(2,minmax(0,1fr))}.pp1861-owner .kpis92.t-all .kpi.main{grid-column:1/-1}}
-@media(max-width:640px){.pp1861-owner .pbar69{display:block}.pp1861-owner .pbar69 .periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px}.pp1861-owner .pbar69 .periods a{white-space:normal;text-align:center;justify-content:center;padding:6px 4px;font-size:13px;line-height:1.15;min-width:0}}
