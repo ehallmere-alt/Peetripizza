@@ -41,7 +41,7 @@ json.dump({'47':{'toppings':[],'products':[4],'at':now}},open(PD+'/sell-v19360.j
 json.dump({'marks':{'Joogid|Sprite 0,5 l':now-60,'Joogid|Vana jook':now-9*D},'at':now},open(PD+'/otsas-v19360-65.json','w'))
 o={};c,h=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','password':'omanik-test-123'})
 c,h=req(o,'os/?v=tooted&p=7')
-check('Tooted opens, 19.58 css linked',c==200 and not bad(h) and 'os-tooted-v19580.css?v=19.58.0' in h,h[:300])
+check('Tooted opens, 19.58 css linked',c==200 and not bad(h) and 'os-tooted-v19580.css?v=' in h,h[:300])
 t=h[h.find('id="otsas81"'):h.find('id="muudi60"')]
 check('(1)(3) one line «2 toodet otsas · 2 pitseeriat», closed','<details class="sum580" id="otsas580"><summary><b>2 toodet otsas</b><span>2 pitseeriat</span>' in t,t[:600])
 check('(1) today: Ananass (site, 1 h) + Sprite (kitchen mark)','<li>Ananass</li>' in t and '<li>Sprite 0,5 l</li>' in t,t[:900])

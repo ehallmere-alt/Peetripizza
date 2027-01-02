@@ -4,7 +4,7 @@ html body.os93 svg.s91{flex:none;width:20px;height:20px;fill:none;stroke:#17643f
 html body.os93 .b70 h3:has(>.s91){display:flex;align-items:center;gap:8px}
 html body.os93 .b70 .row70 button:has(>.s91){display:inline-flex;align-items:center;justify-content:center;gap:0}
 html body.os93 .b70 .row70 button>.s91{margin-right:8px}
-@media(max-width:640px){html body.os93 .b70 .row70 .w91{display:none}html body.os93 .st91 li{font-size:12.5px}}
+@media(max-width:640px){html body.os93 .b70 .row70 .w91{display:none}}
 html body.os93 .b70 button:disabled>.s91{opacity:.5}
 html body.os93 .b70 summary>.s91{margin-right:9px;vertical-align:-5px}
 html body.os93 .b70 .danger summary>.s91{stroke:currentColor}

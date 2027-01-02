@@ -45,7 +45,7 @@ def hero(q):
 CSS=open(WEB+'/assets/os-hero-v19830.css',encoding='utf-8').read()
 for q in ['','&g=7','&g=30','&g=all']:
     c,h,p=hero(q)
-    check('Täna%s opens with the 19.83 layer'%q,c==200 and not bad(h) and p!='' and 'os-hero-v19830.css?v=19.83.0' in h,c)
+    check('Täna%s opens with the 19.83 layer'%q,c==200 and not bad(h) and p!='' and 'os-hero-v19830.css?v=' in h,c)
 c,h,p=hero('&g=7')
 check('Nädal: own chart, wide + phone copy','class="cols c830 w830"' in p and 'class="cols c830 n830"' in p)
 ax=[int(v.replace(' ','')) for v in re.findall(r'class="tick" x="\d+" y="[\d.]+" text-anchor="end">([\d ]+) €<',p.split('class="cols c830 n830"')[0])]

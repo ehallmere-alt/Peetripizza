@@ -45,12 +45,12 @@ html body.os93.org67.v-punktid section.hero svg.ch800 .hv800{fill:#a6f0c4;font-s
 html body.os93.org67.v-punktid section.hero svg.ch800 .now96{fill:#fff!important;font-size:15px!important;font-weight:800}
 
 /* ---------- Kokku · Keskmiselt · Parim ---------- */
-html body.os93.org67.v-punktid section.hero .sum830{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+html body.os93.org67.v-punktid section.hero .sum830{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;width:100%}
 html body.os93.org67.v-punktid section.hero .sum830 li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
 html body.os93.org67.v-punktid section.hero .sum830 span{font-size:12px;color:#a9c7b6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body.os93.org67.v-punktid section.hero .sum830 b{font-size:16px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body.os93.org67.v-punktid section.hero .sum830 .avg i{display:inline-block;width:14px;height:0;border-top:2px dashed #e9c46a;vertical-align:middle;margin-right:6px}
-@media (max-width:520px){html body.os93.org67.v-punktid section.hero .sum830{grid-template-columns:1fr 1fr}html body.os93.org67.v-punktid section.hero .sum830 li:nth-child(3){grid-column:1/-1}}
+@media (max-width:520px){html body.os93.org67.v-punktid section.hero .sum830 li:nth-child(3){grid-column:1/-1}}
 
 /* ---------- brand logos back (19.74 hid the Peetri one) ---------- */
 html body.os93.org67.v-punktid .points .point.r02:not(.b-pappa) .nm img.bl95,

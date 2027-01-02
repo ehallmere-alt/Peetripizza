@@ -2,18 +2,16 @@
    Menu of five + one row of sub-tabs, Tervis line in Pitseeriad rows, Aruanne with one comparison, two columns on the
    computer where the panels are short. Loaded last for the owner and Juhataja (body.org67). No animation. */
 /* (1) the sub-tabs: one quiet segmented row, same look as the period chips */
-html body.os93.org67 main .sub67{display:inline-flex;gap:2px;padding:4px;margin:0 0 18px;background:#dfe8e1;border-radius:14px;max-width:100%;box-sizing:border-box}
-html body.os93.org67 main .sub67 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:11px;box-sizing:border-box;
- color:#2c4337;font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}
-html body.os93.org67 main .sub67 a:hover{color:var(--ink,#13241b);background:rgba(255,255,255,.55)}
-html body.os93.org67 main .sub67 a[aria-current]{background:#fff;color:var(--ink,#13241b);box-shadow:0 1px 0 #c9d5cc,0 4px 12px -6px rgba(8,38,25,.45)}
+html body.os93.org67 main .sub67{display:inline-flex;margin:0 0 18px;max-width:100%;box-sizing:border-box}
+html body.os93.org67 main .sub67 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;box-sizing:border-box;font-size:15px;text-decoration:none;white-space:nowrap}
+html body.os93.org67 main .sub67 a:hover{color:var(--ink,#13241b);}
 html body.os93.org67 main .sub67 a:focus-visible{outline:3px solid #1f7a4f;outline-offset:2px}
 @media (max-width:720px){
- html body.os93.org67 main .sub67{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;margin-bottom:14px}
+ html body.os93.org67 main .sub67{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
  html body.os93.org67 main .sub67 a{padding:0 6px;font-size:14px}
  /* 19.95: five sub-tabs (+ Kampaaniad) are as wide as their words, the row slides sideways on a narrow phone */
- html body.os93.org67 main .sub67[data-five95]{grid-auto-columns:max-content;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
- html body.os93.org67 main .sub67[data-five95] a{padding:0 5px;font-size:13px}
+ html body.os93.org67 main .sub67[data-five95]{grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none}
+ 
  /* the phone header lost its second row (Tainas · Kaebused · Frantsiis are in the menu now) */
  html body.os93.hd59.org67{--hd59:calc(64px + env(safe-area-inset-top))}
  html:has(body.os93.hd59.org67){scroll-padding-top:calc(74px + env(safe-area-inset-top))}
@@ -44,19 +42,11 @@ html body.os93.org67 .r21 details.k70.idle>summary,html body.os93.org67 .r21 det
  html body.os93.org67 .hl67{margin-top:4px;gap:4px 12px}
 }
 /* opening hours: the same quiet fold as «Lülitid kõrvuti» and «Muudatused» under it */
-html body.os93.org67 details.aj67{margin:14px 0 10px;padding:0 14px;background:#f5f8f6;border:1px solid #e6ece8;border-radius:16px;box-shadow:none}
+html body.os93.org67 details.aj67{margin:14px 0 10px;padding:0 14px;}
 html body.os93.org67 details.aj67>summary{margin:0;padding:12px 0;min-height:44px;box-sizing:border-box;align-items:center}
 html body.os93.org67 details.aj67>summary h2{font-size:15px!important;font-weight:750;letter-spacing:0}
 html body.os93.org67 details.aj67>summary h2 svg{display:none}
 html body.os93.org67 details.aj67[open]{padding-bottom:12px}
-html body.os93.org67.v-kohad .k93sum{margin-top:0}
-/* (3) Aruanne: one line says what every ▲▼ compares with; the colour legend only names (sums are in «Pitseeriad») */
-html body.os93.org67 .pbar69{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
-html body.os93.org67 .pbar69 .periods{margin-bottom:0}
-html body.os93.org67 .pbar69 .vs67{font-size:13px;font-weight:600;color:#5b6b61}
-html body.os93.org67.v-aruanne .pbar69{margin-bottom:16px}
-html body.os93.org67 .leg570 li b{display:none}
-@media (max-width:720px){html body.os93.org67 .pbar69{display:block}html body.os93.org67 .pbar69 .vs67{display:block;margin-top:8px}}
 /* (5) the page name is already in the header: no second «Kaebused» title */
 html body.os93.hd59.org67 .kb47sum h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* (5) computer: short panels side by side instead of one long column with empty right halves */

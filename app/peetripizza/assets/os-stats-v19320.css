@@ -51,7 +51,7 @@ html body.os93 .par320l .t{grid-column:1/-1}
 html body.os93 .pick320[open]{flex-basis:100%;order:9}
 html body.os93 .pick320 summary{cursor:pointer;list-style:none;display:inline-block;padding:8px 12px;border:1px solid #dfe7e1;border-radius:10px;background:#fff;font-weight:700}
 html body.os93 .pick320 summary::-webkit-details-marker{display:none}
-html body.os93 .pick320 summary::after{content:" ▾";color:#8a978f}
+html body.os93 .pick320 summary::after{color:#8a978f}
 html body.os93 .pick320 ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}
 html body.os93 .pick320 li a{display:block;padding:7px 12px;border:1px solid #dfe7e1;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-size:14px}
 html body.os93 .pick320 li a:hover{background:#f1f6f2}

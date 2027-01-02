@@ -1,4 +1,4 @@
-# 21.1.6: long lists of Robinsoni OS stand in two columns on a computer. Source check: the rules and the markup they hang on. Runs without the server.
+# 21.1.8: long lists of Robinsoni OS stand in two columns on a computer. Source check: the rules and the markup they hang on. Runs without the server.
 import os,re
 A=os.path.dirname(os.path.abspath(__file__));P=os.path.join(A,'..','..','app','peetripizza')
 rd=lambda f:open(os.path.join(P,f),encoding='utf-8').read()
@@ -15,5 +15,5 @@ for cls,name in(('kb47l','Kaebused'),('fr280-list','Lepingud, Tarnijad, Koolitus
 check('a year heading keeps the whole row',re.search(r'\.yr94\{grid-column:1/-1\}',css) and 'yr94' in php)
 check('no two columns on a phone',not re.search(r'@media\(max-width:\d+px\)\{[^@]*(kb47l|al96|\.l72):?[^{]*\{[^}]*repeat\(2',css))
 check('Köögile: «Kustuta» at the end of the task',re.search(r'\.tasks81 \.tt81>form\{grid-column:2',css) and 'tt81' in php)
-check('the page asks for the new styles',re.search(r'os-telefon-v206500\.css\?v=21\.(1\.[6-9]|1\.\d\d|[2-9])',rd('omanik.php')))
+check('the page asks for the new styles',re.search(r'os-telefon-v206500\.css\?v=21\.(1\.[89]|1\.\d\d|[2-9])',rd('omanik.php')))
 print('ALL OK' if all(res) else 'FAILED');raise SystemExit(0 if all(res) else 1)

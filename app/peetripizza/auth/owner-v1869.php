@@ -38,41 +38,6 @@ function pp213000_part(DateTimeImmutable $now): float {return (int)$now->format(
 
 
 
-/**
- * Pizzerias side by side. $rows = [id => ['x'=>sum, 'y'=>sum before or null, 'st'=>stars or null]].
- * The weakest value in each column gets a red mark (only when at least two pizzerias had orders);
- * the pizzeria with the most marks is the weakest row.
- */
-function pp1869_compare(array $rows,callable $nameOf,callable $brandChip,string $caption): string {
-    $act=array_filter($rows,static fn($r)=>$r['x']['n']>0);
-    $val=static function(array $r,string $c): ?float {
-        $x=$r['x'];
-        return match($c){'m'=>(float)$x['m'],'n'=>(float)$x['n'],'avg'=>$x['mn']?$x['m']/$x['mn']:null,'prep'=>$x['pn']?$x['ps']/$x['pn']:null,'st'=>$r['st']?(float)$r['st']['avg']:null};
-    };
-    $worse=['m'=>'min','n'=>'min','st'=>'min']; // v19.17 owner 17.12: «Keskmine tšekk» and «Valmistamine» columns removed
-    $mark=[];$hits=[];
-    if(count($act)>1)foreach($worse as $c=>$how){
-        $vals=[];foreach($act as $id=>$r){$v=$val($r,$c);if($v!==null)$vals[$id]=$v;}
-        if(count($vals)<2||max($vals)==min($vals))continue;
-        $w=$how==='min'?min($vals):max($vals);
-        foreach($vals as $id=>$v)if($v==$w){$mark[$id][$c]=true;$hits[$id]=($hits[$id]??0)+1;}
-    }
-    $weakest=null;if($hits){arsort($hits);$top=reset($hits);$cand=array_keys(array_filter($hits,static fn($h)=>$h===$top));
-        usort($cand,static fn($a,$b)=>$rows[$a]['x']['m']<=>$rows[$b]['x']['m']);$weakest=$cand[0];}
-    uasort($rows,static fn($a,$b)=>$b['x']['m']<=>$a['x']['m']);
-    $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-    $td=static function(string $label,string $html,bool $bad): string {return '<td data-l="'.$label.'"'.($bad?' class="w69"':'').'>'.$html.'</td>';};
-    $o='<div class="tablewrap"><table class="report cmp69"><caption class="sr">'.$e($caption).'</caption><thead><tr><th>Pitseeria</th><th>Käive</th><th>Tellimusi</th><th>Hinne</th></tr></thead><tbody>';
-    foreach($rows as $id=>$r){$x=$r['x'];$y=$r['y'];$m=$mark[$id]??[];$avg=$val($r,'avg');$prep=$val($r,'prep');$st=$r['st'];
-        $o.='<tr'.($id===$weakest?' class="weak69"':'').($x['n']?'':' class="empty"').'><th>'.$brandChip($id).$e($nameOf($id)).'</th>';
-        $o.=$td('Käive',$e(pp1861_eur($x['m'])).($y?' '.pp1869_delta($x['m'],$y['m']):''),!empty($m['m']));
-        $o.=$td('Tellimusi',(string)(int)$x['n'].($y?' '.pp1869_delta($x['n'],$y['n']):''),!empty($m['n']));
-        $o.=$td('Hinne',$st?'<span class="star" aria-hidden="true">★</span> '.$e(number_format($st['avg'],1,',','')).' <small class="muted">('.(int)$st['n'].')</small>':'—',!empty($m['st']));
-        $o.='</tr>';}
-    $o.='</tbody></table></div>';
-    if($mark)$o.='<p class="note">Punane = selles veerus kõige nõrgem.</p>';
-    return $o;
-}
 
 /** Ratings under 4 (average of taste/service/process) in [from,to), newest first, with the pizzeria id. */
 function pp1869_low_ratings(array $byPoint,string $from,string $to,int $max=100): array {

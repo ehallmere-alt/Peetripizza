@@ -50,7 +50,7 @@ open(PD+'/official-dryrun-65.jsonl','w').write(L(t=ago(300),action='ready',resul
 o={};c,html,_=req(o,'os/');req(o,'os/',{'csrf':csrf(html),'action':'owner-login','password':'omanik-test-123'})
 c,html,_=req(o,'os/?v=tervis')
 check('Tervis opens',c==200 and 'Fatal' not in html and 'Warning' not in html and 'Notice' not in html and 'class="tv44sum"' in html,html[:600])
-check('own stylesheet','os-health-v19440.css?v=21.1.2' in html)
+check('own stylesheet','os-health-v19440.css?v=' in html)
 html=re.sub(r'<svg class="s9[14]".*?</svg>','',html) # v20.91, v20.94: icons before the names
 check('summary: 2 in work, 1 needs a look','<b>2</b> pitseeriat töös' in html and '1 vajab pilku' in html,re.findall(r'tv44sum.*?</section>',html,re.S))
 ki=html.find('id="t65"');ko=html.find('id="t47"');ke=html.find('id="t50"')

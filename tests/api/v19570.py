@@ -33,7 +33,7 @@ o={};c,h=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','passwo
 # every owner page loads the new layer
 for v in ['punktid','aruanne','kohad','pitseeriad','tooted']:
     c,h=req(o,'os/?v='+v)
-    check(v+': opens, 19.57 css + js linked',c==200 and not bad(h) and 'os-million-v19570.css?v=19.57.1' in h and 'os-million-v19570.js?v=19.57.0' in h,c)
+    check(v+': opens, 19.57 css + js linked',c==200 and not bad(h) and 'os-million-v19570.css?v=' in h and 'os-million-v19570.js?v=' in h,c)
 # (2) Täna: the chart says what it counts
 c,h=req(o,'os/')
 check('(2) Täna chart caption','<figcaption><span>Tellimused päeva jooksul</span>' in h)

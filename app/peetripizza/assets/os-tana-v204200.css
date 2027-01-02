@@ -36,8 +36,8 @@ html body.os93 .ag42>li{display:grid;grid-template-columns:52px minmax(0,1fr);ga
 html body.os93 .ag42 time{display:grid;align-content:start;justify-items:center;padding-top:6px}html body.os93 .ag42 time b{font-size:20px;line-height:1.1}html body.os93 .ag42 time small{font-size:13px;color:#56655c}
 html body.os93 .ag42 .tn42 time b{color:#17643f}
 html body.os93 .ag42 .old42{opacity:.6}
-html body.os93 .ag42 .ev42{flex-wrap:wrap;min-height:44px;gap:2px 8px}
-html body.os93 .ag42 .ev42 small{font-size:13px;color:#56655c}html body.os93 .ag42 .ev42 b{flex-basis:100%;padding-left:18px;font-weight:650;overflow-wrap:anywhere}
+html body.os93 .ag42 .ev42{flex-wrap:wrap;min-height:44px;}
+html body.os93 .ag42 .ev42 small{font-size:13px;color:#56655c}html body.os93 .ag42 .ev42 b{flex-basis:100%;font-weight:650;overflow-wrap:anywhere}
 html body.os93 .lg42{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:#56655c}html body.os93 .lg42 li{display:flex;align-items:center;gap:7px}
 html body.os93 .mo42{display:none}
 html body.os93 .sr42{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

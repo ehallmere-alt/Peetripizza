@@ -17,7 +17,7 @@
 .os93 .bb250.owner .h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;cursor:pointer;list-style:none}
 .os93 .bb250.owner .h::-webkit-details-marker{display:none}
 .os93 .bb250.owner[open] .h{margin:0 0 10px}
-.os93 .bb250.owner:not([open]) .h span::after{content:"  ▾";color:#8b978f}
+.os93 .bb250.owner:not([open]) .h span::after{color:#8b978f}
 .os93 .bb250.owner .h span{font-weight:800;font-size:15px;color:#13241b;font-variant-numeric:tabular-nums}
 .os93 .bb250.owner ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .os93 .bb250.owner li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef2ee}
@@ -26,7 +26,7 @@
 .os93 .bb250.owner li .ok{color:#1e8a55;font-weight:700}
 .os93 .bb250.owner li .ok::before{content:"✓ "}
 .os93 .bb250.owner li .wait{color:#8a6a1f;font-weight:700}
-.os93 .bb250.owner li .none{color:#8b978f}
+
 .os93 .bb250.owner p{margin:10px 0 0;color:#5b6b61;font-size:13px}
 @media (max-width:520px){
  .os93 .bb250{padding:16px}
@@ -65,7 +65,7 @@
 /* one recipe */
 .os93 .rc251-card header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
 .os93 .rc251-card header .t{display:flex;align-items:center;gap:10px}
-.os93 .rc251-card h2{margin:0;font-size:clamp(26px,4vw,36px);letter-spacing:-.03em}
+.os93 .rc251-card h2{margin:0;font-size:clamp(26px,4vw,36px);}
 .os93 .rc251-card .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
 .os93 .rc251-card .body:not(:has(.ph)){grid-template-columns:1fr}
 .os93 .rc251-card .ph{margin:0;border-radius:18px;overflow:hidden;background:#f4f7f4}

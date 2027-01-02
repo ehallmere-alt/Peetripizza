@@ -14,8 +14,8 @@
 .os93 .note47{margin:8px 0;padding:10px 14px;border-radius:12px;background:#f6f8f6;border:1px solid var(--line,#dbe3dc);font-size:14px;color:#3d4f45}
 .os93 .note47.w{background:#fff7e8;border-color:#f0d9ad;color:#6b4a12}
 .os93 .note47 a{color:var(--ok,#17643f);font-weight:700}
-.os93 .f47{display:flex;gap:6px;overflow-x:auto;margin:10px 0 12px;padding-bottom:2px}
-.os93 .f47 a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#dbe3dc);background:#fff;color:#3d4f45;text-decoration:none;font-weight:700;font-size:14px}
+.os93 .f47{overflow-x:auto;margin:10px 0 12px;}
+.os93 .f47 a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px;text-decoration:none;font-weight:700;font-size:14px}
 .os93 .f47 a[aria-current]{background:#13241b;border-color:#13241b;color:#fff}
 .os93 .f47 a b{font-weight:800;opacity:.7}
 .os93 .empty47{margin:24px 0;color:#5d6e64;font-size:15px}
@@ -51,7 +51,7 @@
 .os93 .hint47 code,.os93 .steps47 code{font-size:12px;background:#f1f4f1;border-radius:6px;padding:1px 5px;word-break:break-all}
 .os93 .msgs47{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .os93 .msgs47 li{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line,#dbe3dc);min-width:0}
-.os93 .msgs47 li.out{background:#f2f8f4;border-color:#cfe3d6;margin-left:18px}
+.os93 .msgs47 li.out{background:#f2f8f4;border-color:#cfe3d6;}
 .os93 .msgs47 small{display:block;font-size:12px;color:#5f6e65;margin-bottom:4px}
 .os93 .msgs47 small b{color:#7a4f0e}
 .os93 .msgs47 p{margin:0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
@@ -79,13 +79,13 @@ html body.os93 .meta47 button,html body.os93 .send47 button,html body.os93 .f47s
 .os93 .comp47b>span{font-size:13px;font-weight:700;color:#3d4f45;width:100%}
 .os93 .comp47b form{margin:0}
 .os93 .comp47b button{min-height:44px;padding:4px 14px;border-radius:12px;border:1px solid #f0d9ad;background:#fff7e8;color:#6b4a12;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-align:left}
-.os93 .comp47b button small{display:block;font-weight:600;font-size:11px;color:#8a6a2a}
+.os93 .comp47b button small{display:block;font-weight:600;}
 .os93 .comp47b button[disabled]{opacity:.5;cursor:default}
 .os93 .send47{display:grid;gap:6px}
 .os93 .send47 label{font-size:13px;font-weight:700;color:#3d4f45}
 .os93 .send47 textarea{min-height:200px;line-height:1.45;resize:vertical}
 /* settings */
-.os93 .set47{margin:12px 0;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line,#dbe3dc);display:grid;gap:10px;min-width:0}
+.os93 .set47{margin:12px 0;background:#fff;border:1px solid var(--line,#dbe3dc);display:grid;gap:10px;min-width:0}
 .os93 .set47 h2{margin:0;font-size:17px}
 .os93 .okline47{margin:0;font-size:14px;color:#14633d}
 .os93 .steps47{margin:0;padding-left:20px;font-size:14px;color:#3d4f45;display:grid;gap:4px}

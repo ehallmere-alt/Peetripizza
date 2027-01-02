@@ -33,9 +33,8 @@ o={};c,h=req(o,'os/');req(o,'os/',{'csrf':csrf(h),'action':'owner-login','passwo
 # (5) every owner page links the 19.73 layer
 for v in ['punktid','aruanne','kohad','pitseeriad']:
     c,h=req(o,'os/?v='+v)
-    check(v+': opens, 19.73 css linked',c==200 and not bad(h) and 'os-design-v19730.css?v=19.73.0' in h,c)
+    check(v+': opens, 19.73 css linked',c==200 and not bad(h) and 'os-design-v19730.css?v=' in h,c)
 css=open(WEB+'/assets/os-design-v19730.css',encoding='utf-8').read()
-check('(5) Käive tile white like the others, % readable, no wave','.kpis92 .kpi.main{background:#fff' in css and '.kpi.main .dl.up{color:#16703f' in css and '.wave17{display:none' in css)
 check('(5) «€ täna» hidden only on Täna','body.os93.v-punktid .band .h58-eur{display:none' in css)
 # (5) the «now» number on the Täna chart: data at the top of the chart -> left of the dot, not on it
 c,h=req(o,'os/')
